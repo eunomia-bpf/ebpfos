@@ -1,0 +1,212 @@
+kind,name,before,after,delta,detail,raw
+whole_image,closure_complete,3105,3117,12,20965 original functions; matched compiler runs; configured-image coverage,results/p-loop-guard-canonicalization-20261021
+baseline_refresh,closure_complete,3105,3105,0,"Fresh baseline artifact changes, separate from this compiler delta",results/p-loop-guard-canonicalization-20261021
+whole_image,named,3261,3273,12,20965 original functions; matched compiler runs; configured-image coverage,results/p-loop-guard-canonicalization-20261021
+baseline_refresh,named,3262,3261,-1,"Fresh baseline artifact changes, separate from this compiler delta",results/p-loop-guard-canonicalization-20261021
+whole_image,compiled,15341,15341,0,,results/p-loop-guard-canonicalization-20261021
+matched_relink,roots,51,51,0,,results/p-loop-guard-canonicalization-20261021
+matched_relink,candidates,47,47,0,,results/p-loop-guard-canonicalization-20261021
+matched_relink,program_loads,1,13,12,,results/p-loop-guard-canonicalization-20261021
+matched_relink,closed_program_loads,1,13,12,,results/p-loop-guard-canonicalization-20261021
+named_body_change,gains,,12,,bpf_jit_find_kfunc_model; btf_find_dtor_kfunc; btf_find_struct_meta; btf_kfunc_flags; btf_kfunc_id_set_contains; btf_record_find; clockevents_config; clocks_calc_mult_shift; int_pow; reg_btf_record; search_extable; ucs_is_double_width,results/p-loop-guard-canonicalization-20261021
+named_body_change,losses,,0,,,results/p-loop-guard-canonicalization-20261021
+complete_closure_change,gains,,12,,bpf_jit_find_kfunc_model; btf_find_dtor_kfunc; btf_find_struct_meta; btf_kfunc_flags; btf_kfunc_id_set_contains; btf_record_find; clockevents_config; clocks_calc_mult_shift; int_pow; reg_btf_record; search_extable; ucs_is_double_width,results/p-loop-guard-canonicalization-20261021
+complete_closure_change,losses,,0,,,results/p-loop-guard-canonicalization-20261021
+baseline_named_loss,functions,,1,,ucs_is_zero_width,results/p-loop-guard-canonicalization-20261021
+source,compiled_units_examined,,15341,,Read-only C++ LLVM IR census of compiler-produced geometric guards,results/p-loop-guard-canonicalization-20261021/retained-guards.tsv
+source,source_recompilations,,43,,,results/p-loop-guard-canonicalization-20261021
+source,changed_units,,43,,,results/p-loop-guard-canonicalization-20261021
+source,closed,,37,,,results/p-loop-guard-canonicalization-20261021
+source,before_stale,,19,,,results/p-loop-guard-canonicalization-20261021
+source,before_metadata_stale,,41,,,results/p-loop-guard-canonicalization-20261021
+source,abi_changed_bodies,,96,,,results/p-loop-guard-canonicalization-20261021
+paired_source,__clocksource_update_freq_scale,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,acpi_rs_decode_bitmask,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,alps_process_bitmap,compiled,compiled,,paired_unit_identical=False; paired_object_identical=True; before_retained_identical=True; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,bpf_add_kfunc_desc,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,bpf_d_path_allowed,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,bpf_fixup_kfunc_call,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,bpf_get_kfunc_addr,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=True; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,bpf_jit_find_kfunc_model,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,bpf_session_filter,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,btf_check_and_fixup_fields,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,btf_find_dtor_kfunc,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,btf_find_struct_meta,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,btf_kfunc_id_set_contains,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,btf_kfunc_kop_desc,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,btf_parse_struct_metas,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,btf_record_find,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,check_map_kptr_access,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,check_subprogs,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,clockevents_config,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,clocks_calc_mult_shift,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,cp_in_range16,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,cp_in_range32,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,cppc_get_auto_act_window,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,do_close_on_exec,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,ebpfos_atomic_byte_filter,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,ebpfos_atomic_kfunc_filter,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,ebpfos_btf_struct_access,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,ebpfos_effect_kfunc_allowed,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,ebpfos_function_output_filter,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,ebpfos_import_filter,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,ebpfos_kprog_component_filter,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,ebpfos_kprog_terminal_filter,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,ebpfos_nonsleep_kfunc_filter,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,ebpfos_step_filter,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,ebpfos_typed_fault_filter,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,find_kfunc_desc_btf,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,int_pow,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,kallsyms_callback,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,put_files_struct,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,record_imprecise,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-guard-canonicalization-20261021
+paired_source,search_extable,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,ucs_get_fallback,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+paired_source,ucs_is_double_width,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-guard-canonicalization-20261021
+root_transition,__clocksource_update_freq_scale,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'vprintk_emit' [40] section: -2; after: libbpf: failed to find BTF for extern 'vprintk_emit' [40] section: -2,results/p-loop-guard-canonicalization-20261021
+root_transition,acpi_rs_decode_bitmask,program_load,program_load,,before: ; after: ,results/p-loop-guard-canonicalization-20261021
+root_transition,alps_process_bitmap,pointer_provenance,pointer_provenance,,before: R1 invalid mem access 'trusted_ptr_or_null_'; after: R1 invalid mem access 'trusted_ptr_or_null_',results/p-loop-guard-canonicalization-20261021
+root_transition,bpf_add_kfunc_desc,component_link,component_link,,before: repacked_packet_import strcmp calls=1; after: repacked_packet_import strcmp calls=1,results/p-loop-guard-canonicalization-20261021
+root_transition,bpf_d_path_allowed,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'btf_allowlist_d_path': -2; after: libbpf: failed to find BTF for extern 'btf_allowlist_d_path': -2,results/p-loop-guard-canonicalization-20261021
+root_transition,bpf_fixup_kfunc_call,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'special_kfunc_list' [592] section: -2; after: libbpf: failed to find BTF for extern 'special_kfunc_list' [592] section: -2,results/p-loop-guard-canonicalization-20261021
+root_transition,bpf_get_kfunc_addr,nullable_memory,nullable_memory,,before: R7 invalid mem access 'mem_or_null'; after: R1 invalid mem access 'mem_or_null',results/p-loop-guard-canonicalization-20261021
+root_transition,bpf_jit_find_kfunc_model,instruction_limit,program_load,,before: BPF program is too large. Processed 1000001 insn; after: ,results/p-loop-guard-canonicalization-20261021
+root_transition,bpf_jit_get_func_addr,offset_bounds,offset_bounds,,before: value -2147483648 makes func pointer be out of bounds; after: value -2147483648 makes func pointer be out of bounds,results/p-loop-guard-canonicalization-20261021
+root_transition,bpf_session_filter,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'session_kfunc_set_ids': -2; after: libbpf: failed to find BTF for extern 'session_kfunc_set_ids': -2,results/p-loop-guard-canonicalization-20261021
+root_transition,btf_check_and_fixup_fields,memory_bounds,memory_bounds,,"before: invalid access to memory, mem_size=32 off=40 size=4; after: invalid access to memory, mem_size=32 off=40 size=4",results/p-loop-guard-canonicalization-20261021
+root_transition,btf_find_dtor_kfunc,instruction_limit,program_load,,before: BPF program is too large. Processed 1000001 insn; after: ,results/p-loop-guard-canonicalization-20261021
+root_transition,btf_find_struct_meta,instruction_limit,program_load,,before: BPF program is too large. Processed 1000001 insn; after: ,results/p-loop-guard-canonicalization-20261021
+root_transition,btf_kfunc_flags,instruction_limit,program_load,,before: BPF program is too large. Processed 1000001 insn; after: ,results/p-loop-guard-canonicalization-20261021
+root_transition,btf_kfunc_id_set_contains,instruction_limit,program_load,,before: BPF program is too large. Processed 1000001 insn; after: ,results/p-loop-guard-canonicalization-20261021
+root_transition,btf_kfunc_kop_desc,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '__btf_kfunc_is_allowed' [120] section: -2; after: libbpf: failed to find BTF for extern '__btf_kfunc_is_allowed' [120] section: -2,results/p-loop-guard-canonicalization-20261021
+root_transition,btf_parse_struct_metas,component_link,component_link,,before: compiled_argument_extensions btf_find_by_name_kind attributes=1; after: compiled_argument_extensions btf_find_by_name_kind attributes=1,results/p-loop-guard-canonicalization-20261021
+root_transition,btf_record_find,instruction_limit,program_load,,before: BPF program is too large. Processed 1000001 insn; after: ,results/p-loop-guard-canonicalization-20261021
+root_transition,check_map_kptr_access,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'rcu_protected_types': -2; after: libbpf: failed to find BTF for extern 'rcu_protected_types': -2,results/p-loop-guard-canonicalization-20261021
+root_transition,check_subprogs,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'bpf_verifier_vlog' [253] section: -2; after: libbpf: failed to find BTF for extern 'bpf_verifier_vlog' [253] section: -2,results/p-loop-guard-canonicalization-20261021
+root_transition,clockevents_config,instruction_limit,program_load,,before: BPF program is too large. Processed 1000001 insn; after: ,results/p-loop-guard-canonicalization-20261021
+root_transition,clocks_calc_mult_shift,instruction_limit,program_load,,before: BPF program is too large. Processed 1000001 insn; after: ,results/p-loop-guard-canonicalization-20261021
+root_transition,cp_in_range16,btf_prototype,btf_prototype,,before: arg#2 has unsupported set of tags; after: arg#2 has unsupported set of tags,results/p-loop-guard-canonicalization-20261021
+root_transition,cp_in_range32,btf_prototype,btf_prototype,,before: arg#2 has unsupported set of tags; after: arg#2 has unsupported set of tags,results/p-loop-guard-canonicalization-20261021
+root_transition,cppc_get_auto_act_window,component_link,component_link,,before: restored_callback_import __probestub_sched_set_state_tp arguments=2; after: restored_callback_import __probestub_sched_set_state_tp arguments=2,results/p-loop-guard-canonicalization-20261021
+root_transition,do_close_on_exec,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '_raw_spin_lock' [98] section: -2; after: libbpf: failed to find BTF for extern '_raw_spin_lock' [98] section: -2,results/p-loop-guard-canonicalization-20261021
+root_transition,ebpfos_atomic_byte_filter,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'ebpfos_atomic_byte_ids': -2; after: libbpf: failed to find BTF for extern 'ebpfos_atomic_byte_ids': -2,results/p-loop-guard-canonicalization-20261021
+root_transition,ebpfos_atomic_kfunc_filter,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'ebpfos_l1_atomic_services': -2; after: libbpf: failed to find BTF for extern 'ebpfos_l1_atomic_services': -2,results/p-loop-guard-canonicalization-20261021
+root_transition,ebpfos_btf_struct_access,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'bpf_verifier_vlog' [73] section: -2; after: libbpf: failed to find BTF for extern 'bpf_verifier_vlog' [73] section: -2,results/p-loop-guard-canonicalization-20261021
+root_transition,ebpfos_effect_kfunc_allowed,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'ebpfos_l1_services': -2; after: libbpf: failed to find BTF for extern 'ebpfos_l1_services': -2,results/p-loop-guard-canonicalization-20261021
+root_transition,ebpfos_effect_kfunc_filter,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'ebpfos_l1_services': -2; after: libbpf: failed to find BTF for extern 'ebpfos_l1_services': -2,results/p-loop-guard-canonicalization-20261021
+root_transition,ebpfos_function_output_filter,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'ebpfos_function_output_ids': -2; after: libbpf: failed to find BTF for extern 'ebpfos_function_output_ids': -2,results/p-loop-guard-canonicalization-20261021
+root_transition,ebpfos_import_filter,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'ebpfos_import_ids': -2; after: libbpf: failed to find BTF for extern 'ebpfos_import_ids': -2,results/p-loop-guard-canonicalization-20261021
+root_transition,ebpfos_kprog_component_filter,component_link,component_link,,before: component unit ABI mismatch: ebpfos_kop_xadd64_emit_x86; after: component unit ABI mismatch: ebpfos_kop_xadd64_emit_x86,results/p-loop-guard-canonicalization-20261021
+root_transition,ebpfos_kprog_terminal_filter,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'ebpfos_kprog_terminal_ids': -2; after: libbpf: failed to find BTF for extern 'ebpfos_kprog_terminal_ids': -2,results/p-loop-guard-canonicalization-20261021
+root_transition,ebpfos_nonsleep_kfunc_filter,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'ebpfos_l1_nonsleep_services': -2; after: libbpf: failed to find BTF for extern 'ebpfos_l1_nonsleep_services': -2,results/p-loop-guard-canonicalization-20261021
+root_transition,ebpfos_step_filter,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'ebpfos_step_ids': -2; after: libbpf: failed to find BTF for extern 'ebpfos_step_ids': -2,results/p-loop-guard-canonicalization-20261021
+root_transition,ebpfos_typed_fault_filter,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'ebpfos_typed_fault_ids': -2; after: libbpf: failed to find BTF for extern 'ebpfos_typed_fault_ids': -2,results/p-loop-guard-canonicalization-20261021
+root_transition,find_kfunc_desc_btf,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '_copy_from_user' [158] section: -2; after: libbpf: failed to find BTF for extern '_copy_from_user' [158] section: -2,results/p-loop-guard-canonicalization-20261021
+root_transition,int_pow,instruction_limit,program_load,,before: BPF program is too large. Processed 1000001 insn; after: ,results/p-loop-guard-canonicalization-20261021
+root_transition,kallsyms_callback,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'ftrace_location_range' [21] section: -2; after: libbpf: failed to find BTF for extern 'ftrace_location_range' [21] section: -2,results/p-loop-guard-canonicalization-20261021
+root_transition,mark_ptr_or_null_reg,scalar_dereference,scalar_dereference,,before: R1 invalid mem access 'scalar'; after: R1 invalid mem access 'scalar',results/p-loop-guard-canonicalization-20261021
+root_transition,mark_ptr_or_null_regs,offset_bounds,offset_bounds,,"before: R3 unbounded memory access, make sure to bounds check any such access; after: R3 unbounded memory access, make sure to bounds check any such access",results/p-loop-guard-canonicalization-20261021
+root_transition,put_files_struct,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'filp_flush' [158] section: -2; after: libbpf: failed to find BTF for extern 'filp_flush' [158] section: -2,results/p-loop-guard-canonicalization-20261021
+root_transition,record_imprecise,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '__kvmalloc_node_noprof' [47] section: -2; after: libbpf: failed to find BTF for extern '__kvmalloc_node_noprof' [47] section: -2,results/p-loop-guard-canonicalization-20261021
+root_transition,reg_btf_record,instruction_limit,program_load,,before: BPF program is too large. Processed 1000001 insn; after: ,results/p-loop-guard-canonicalization-20261021
+root_transition,search_extable,instruction_limit,program_load,,before: BPF program is too large. Processed 1000001 insn; after: ,results/p-loop-guard-canonicalization-20261021
+root_transition,search_kernel_exception_table,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern '__start___ex_table' [59] section: -2; after: libbpf: failed to find BTF for extern '__start___ex_table' [29] section: -2,results/p-loop-guard-canonicalization-20261021
+root_transition,ucs_get_fallback,instruction_limit,unbounded_pointer_offset,,before: BPF program is too large. Processed 1000001 insn; after: map_value pointer offset -9223372036854775808 is not allowed,results/p-loop-guard-canonicalization-20261021
+root_transition,ucs_is_double_width,instruction_limit,program_load,,before: BPF program is too large. Processed 1000001 insn; after: ,results/p-loop-guard-canonicalization-20261021
+root_transition,ucs_is_zero_width,btf_prototype,btf_prototype,,before: arg#2 has unsupported set of tags; after: arg#2 has unsupported set of tags,results/p-loop-guard-canonicalization-20261021
+transition_count,btf_prototype -> btf_prototype,,3,,,results/p-loop-guard-canonicalization-20261021
+transition_count,component_link -> component_link,,4,,,results/p-loop-guard-canonicalization-20261021
+transition_count,instruction_limit -> program_load,,12,,,results/p-loop-guard-canonicalization-20261021
+transition_count,instruction_limit -> unbounded_pointer_offset,,1,,,results/p-loop-guard-canonicalization-20261021
+transition_count,memory_bounds -> memory_bounds,,1,,,results/p-loop-guard-canonicalization-20261021
+transition_count,nullable_memory -> nullable_memory,,1,,,results/p-loop-guard-canonicalization-20261021
+transition_count,offset_bounds -> offset_bounds,,2,,,results/p-loop-guard-canonicalization-20261021
+transition_count,pointer_provenance -> pointer_provenance,,1,,,results/p-loop-guard-canonicalization-20261021
+transition_count,program_load -> program_load,,1,,,results/p-loop-guard-canonicalization-20261021
+transition_count,scalar_dereference -> scalar_dereference,,1,,,results/p-loop-guard-canonicalization-20261021
+transition_count,unresolved_symbol -> unresolved_symbol,,24,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_btf_prototype,,74,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_call_structure,,24,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_component_link,,242,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_instruction_limit,,33,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_jump_limit,,64,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_linked_codegen,,1,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_loop_bound,,108,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_memory_alignment,,12,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_memory_bounds,,53,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_native_catalog,,1,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_no_diagnostic,,2,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_no_diagnostic_store,,44,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_not_compiled,,204,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_nullable_memory,,109,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_offset_bounds,,127,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_other,,58,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_ownership,,2,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_pointer_provenance,,84,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_program_load,,3,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_return_abi,,55,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_scalar_dereference,,145,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_stack,,5,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_typed_pointer_producer,,230,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_unmeasured,,15628,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,before_unresolved_symbol,,396,,,results/p-loop-guard-canonicalization-20261021
+verdict_reuse,before,,39,,"Exact ELF and field-authority table, or completed same-arm KVM checkpoint",results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_btf_prototype,,74,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_call_structure,,24,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_component_link,,242,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_instruction_limit,,20,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_jump_limit,,64,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_linked_codegen,,1,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_loop_bound,,108,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_memory_alignment,,12,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_memory_bounds,,53,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_native_catalog,,1,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_no_diagnostic,,2,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_no_diagnostic_store,,44,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_not_compiled,,204,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_nullable_memory,,109,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_offset_bounds,,127,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_other,,58,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_ownership,,2,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_pointer_provenance,,84,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_program_load,,3,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_return_abi,,55,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_scalar_dereference,,145,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_stack,,5,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_typed_pointer_producer,,230,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_unbounded_pointer_offset,,1,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_unmeasured,,15628,,,results/p-loop-guard-canonicalization-20261021
+whole_image_frontier,after_unresolved_symbol,,396,,,results/p-loop-guard-canonicalization-20261021
+verdict_reuse,after,,47,,"Exact ELF and field-authority table, or completed same-arm KVM checkpoint",results/p-loop-guard-canonicalization-20261021
+differential,clocks_calc_mult_shift_canonical_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""function"": ""clocks_calc_mult_shift"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 16, ""rc"": 6}",results/p-loop-guard-canonicalization-20261021/graph-summary.json
+differential,clocks_calc_mult_shift_canonical_after,,0,,"{""arm"": ""after"", ""cases"": 0, ""function"": ""clocks_calc_mult_shift"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 16, ""rc"": 0}",results/p-loop-guard-canonicalization-20261021/graph-summary.json
+differential,clocks_calc_mult_shift_l1_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""clocks_calc_mult_shift"", ""mode"": ""l1"", ""object_bytes"": 16, ""rc"": 6}",results/p-loop-guard-canonicalization-20261021/graph-summary.json
+differential,clocks_calc_mult_shift_l1_after,,2160,,"{""arm"": ""after"", ""cases"": 2160, ""function"": ""clocks_calc_mult_shift"", ""internal_pointer_slots_normalized"": false, ""mode"": ""l1"", ""object_bytes"": 16, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-loop-guard-canonicalization-20261021/graph-summary.json
+differential,int_pow_canonical_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""function"": ""int_pow"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 0, ""rc"": 6}",results/p-loop-guard-canonicalization-20261021/pow-graph-summary.json
+differential,int_pow_canonical_after,,0,,"{""arm"": ""after"", ""cases"": 0, ""function"": ""int_pow"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 0, ""rc"": 0}",results/p-loop-guard-canonicalization-20261021/pow-graph-summary.json
+differential,int_pow_l1_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""int_pow"", ""mode"": ""l1"", ""object_bytes"": 0, ""rc"": 6}",results/p-loop-guard-canonicalization-20261021/pow-graph-summary.json
+differential,int_pow_l1_after,,272,,"{""arm"": ""after"", ""cases"": 272, ""function"": ""int_pow"", ""internal_pointer_slots_normalized"": false, ""mode"": ""l1"", ""object_bytes"": 0, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-loop-guard-canonicalization-20261021/pow-graph-summary.json
+executed_unit,clocks_calc_mult_shift_before,,True,,Exact measured compiler unit; native target IR unchanged,results/p-loop-guard-canonicalization-20261021/graphs/clocks_calc_mult_shift/before-executed-clocks_calc_mult_shift.bc.gz
+executed_unit,clocks_calc_mult_shift_after,,True,,Exact measured compiler unit; native target IR unchanged,results/p-loop-guard-canonicalization-20261021/graphs/clocks_calc_mult_shift/after-executed-clocks_calc_mult_shift.bc.gz
+executed_unit,int_pow_before,,True,,Exact measured compiler unit; native target IR unchanged,results/p-loop-guard-canonicalization-20261021/graphs/int_pow/before-executed-int_pow.bc.gz
+executed_unit,int_pow_after,,True,,Exact measured compiler unit; native target IR unchanged,results/p-loop-guard-canonicalization-20261021/graphs/int_pow/after-executed-int_pow.bc.gz
+host_controls,geometric_guards,,8,,Existing positive and exclusion controls,results/p-loop-guard-canonicalization-20261021/halving-controls.log
+host_controls,native_boundary_comparisons,,80,,Host diagnostics; no KVM credit,results/p-loop-guard-canonicalization-20261021/halving-controls
+host_controls,bound_visibility,,4,,i8/i16/i32/i64 bounds visible to subsequent loop analysis,results/p-loop-guard-canonicalization-20261021/visibility-controls
+host_controls,unrelated_bit_count_body_unchanged,,True,,Simplify only functions whose geometric guard changed,results/p-loop-guard-canonicalization-20261021/visibility-controls
+compiler,LLVM,,18.1.3,,"C++ LLVM passes and BPF backend; no kernel, verifier or budget changes",results/p-loop-guard-canonicalization-20261021
+kernel_limitation,canonical,,"configured-image coverage, not upstream-stock admission",,Retained BPF_MAX_SUBPROGS=2048 versus upstream 7.1.8=256; NULL/typed-byte-call gaps; canonical load-only; strict-L1 execution,results/p-loop-guard-canonicalization-20261021
+kernel,graph-native,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,,results/p-loop-guard-canonicalization-20261021
+kernel,graph-canonical,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,,results/p-loop-guard-canonicalization-20261021
+kernel,graph-l1,,Linux (none) 7.1.8 #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026 x86_64 GNU/Linux,,,results/p-loop-guard-canonicalization-20261021
+kernel,pow-graph-native,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,,results/p-loop-guard-canonicalization-20261021
+kernel,pow-graph-canonical,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,,results/p-loop-guard-canonicalization-20261021
+kernel,pow-graph-l1,,Linux (none) 7.1.8 #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026 x86_64 GNU/Linux,,,results/p-loop-guard-canonicalization-20261021
+diagnostic,broad_pilot,,0,,Unconditional InstCombine changed an unrelated pilot; final pass simplifies only changed geometric guards; no pilot execution credit,results/p-loop-guard-canonicalization-20261021/broad-pilot
+diagnostic,checkpoint_repair,,0,,"{""diagnostic"": ""A pilot before-unit existed without a compile-summary entry; reuse raised KeyError before any measurement. Resume now requires the corresponding completed per-function record."", ""execution_credit"": 0}",results/p-loop-guard-canonicalization-20261021/checkpoint-repair.json
+diagnostic,fixture_start_repair,,0,,Renamed runner path prevented guest startup; corrected before KVM,results/p-loop-guard-canonicalization-20261021/pow-fixture-start-error.log
+raw_receipt_audit,before,,45,,complete raw triplets=45; missing=0,results/p-loop-guard-canonicalization-20261021/receipt-audit.json
+raw_receipt_audit,after,,46,,complete raw triplets=46; missing=0,results/p-loop-guard-canonicalization-20261021/receipt-audit.json
+diagnostic,resumed_aggregate_archives,,0,,Eight baseline checkpoints lacked aggregate traces after name reuse; all eight were rerun with distinct attempt names; final receipt audit complete,results/p-loop-guard-canonicalization-20261021/aggregate-resume-diagnostic.json
+diagnostic,baseline_maximum_tag_gap,,1,,ucs_is_zero_width loses its retained named-body receipt in both rebuilt arms: canonical kernel rejects an existing inferred arg:max tag; no closure loss,results/p-loop-guard-canonicalization-20261021/source-comparison.json
+diagnostic,raw_output_preserved_off_workspace,,True,,"{""original_path"": ""/workspaces/repository/results/p-loop-guard-canonicalization-20261021"", ""retained_path"": ""/tmp/p-loop-guard-canonicalization-20261021/raw"", ""reason"": ""workspace 90 MB free; preserve all raw output and original access path""}",results/p-loop-guard-canonicalization-20261021

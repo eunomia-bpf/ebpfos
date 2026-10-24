@@ -50,6 +50,17 @@ struct FiniteEffectCleanup : PassInfoMixin<FiniteEffectCleanup> {
     return PreservedAnalyses::none();
   }
 };
+// Expose only the newly proved geometric guard to subsequent loop analysis.
+// An unconditional late InstCombine can undo unrelated zero-count lowering.
+struct CanonicalHalvingLoopBounds : PassInfoMixin<CanonicalHalvingLoopBounds> {
+  PreservedAnalyses run(Function &function, FunctionAnalysisManager &analyses) {
+    auto preserved=ebpfos::HalvingLoopBounds().run(function,analyses);
+    if(preserved.areAllPreserved())return preserved;
+    analyses.invalidate(function,preserved);
+    InstCombinePass().run(function,analyses);
+    return PreservedAnalyses::none();
+  }
+};
 bool addressCondition(Value *value, SmallPtrSetImpl<Value *> &seen) {
   if (value->getType()->isPointerTy()) return true;
   if (!seen.insert(value).second) return false;
@@ -198,7 +209,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
       }
       if (name!="ebpfos-constant-loop-counts" && name!="ebpfos-exact-loop-counts") return false;
       passes.addPass(ConstantLoopCounts(name=="ebpfos-exact-loop-counts"));
-      passes.addPass(ebpfos::HalvingLoopBounds());return true;
+      passes.addPass(CanonicalHalvingLoopBounds());return true;
     });
   }};
 }
