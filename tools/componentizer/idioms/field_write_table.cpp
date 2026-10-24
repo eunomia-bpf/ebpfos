@@ -1405,16 +1405,14 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         continue;
       }
       auto bindings=loadingBindings(destination,function,signature,image,true);
-      // An erased/loop-carried pointer can retain a checked source aggregate
-      // GEP even when its instance binding is unknown. Keep that actual write
-      // in the value census, with its destination obligation still open. This
-      // fallback supplies neither a permission declaration nor a postcondition.
-      bool censusOnly=bindings.empty();
-      if(censusOnly && SourceAccesses)
+      // Optimization can spell an access with another struct's prefix layout.
+      // Without an independent object binding, that GEP names a layout
+      // candidate, not the field actually written. Keep its diagnostic span
+      // and the unknown writer; never mix it into a declaring field's values.
+      if(bindings.empty() && SourceAccesses)
         for(auto address:SourceAccesses->writes(destination,bytes)) {
-          Binding binding;binding.root=address.object;binding.offset=address.offset;
-          binding.origin="source_aggregate_access";binding.unresolvedStorage=true;
-          bindings.push_back(std::move(binding));
+          effects<<function.getName()<<'\t'<<site<<"\tsource_aggregate_layout_candidate\t"
+              <<address.object<<'\t'<<address.offset<<'\t'<<bytes<<"\t0\t1\t0\n";
         }
       if (bindings.empty() || !bytes) {openWriter(false,function.getName(),std::to_string(site),"unbound_destination_or_extent");continue;}
       // Array instances share a declaring field. Count each source store
@@ -1425,8 +1423,6 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       for (auto binding:bindings) {
         unknownSpan |= binding.unresolvedStorage;
         if (!binding.root || binding.offset<0 || !bytes) { unknownSpan=true;continue; }
-        if(censusOnly)effects<<function.getName()<<'\t'<<site<<"\tsource_aggregate_write\t"
-            <<binding.root<<'\t'<<binding.offset<<'\t'<<bytes<<"\t0\t1\t0\n";
         auto *fact=registerSlot(binding.root,binding.offset,bytes);
         if (!fact) {
           // A scalar member cannot hold a pointer. Other regions, including
@@ -1466,7 +1462,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         assert(field && "registered pointer field lost its identity");
         bool first=counted.emplace(field->root,field->offset).second;
         if (first) ++fact->writes;
-        if (!censusOnly && (postconditions || constructionCalls))if (auto *store=dyn_cast<StoreInst>(&instruction);
+        if (postconditions || constructionCalls)if (auto *store=dyn_cast<StoreInst>(&instruction);
             store && value->getType()->isPointerTy()) {
           auto *object=getUnderlyingObject(destination);
           auto *objectArgument=dyn_cast<Argument>(object);
@@ -1555,7 +1551,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
             if (origin==PointerOrigin::Unknown) obligation="unproved_pointer_origin";
           }
         }
-        if(!censusOnly)authority.emplace(binding.root,binding.offset,bytes,obligation);
+        authority.emplace(binding.root,binding.offset,bytes,obligation);
       }
       if (unknownSpan)openWriter(false,function.getName(),std::to_string(site),"unresolved_destination_span");
     }

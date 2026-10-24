@@ -142,9 +142,13 @@ Nine controls now retain those construction/publication obligations and withhold
 six unsupported source candidates. This changes no read permission or admission.
 
 The [source aggregate writer correction](../../experiments/u-imports/aggregate-field-writers-20261024/analysis.md)
-retains10,913 writes behind erased or loop-carried instance bindings, withdrawing
-94 bounded-value observations. A surviving layout-checked GEP supplies coordinates,
-not permission or a postcondition; an optimized-away zero-offset GEP stays unknown.
+retained10,913 writes behind erased or loop-carried instance bindings, withdrawing
+94 bounded-value observations. The [layout attribution correction](../../experiments/u-imports/field-layout-candidates-20261024/analysis.md)
+then found optimized VMA accesses using a timestamp struct's prefix layout. Such a
+GEP supplies a physical layout candidate, not a declaring field identity: retain
+its diagnostic span and unknown writer, but exclude it from field value summaries
+unless an independent object binding identifies the field. An optimized-away
+zero-offset GEP stays unknown; no permission or postcondition comes from this census.
 
 The [initializer-binding correction](../../experiments/u-imports/field-initializers-20261024/analysis.md)
 withholds eight unsupported closed source censuses behind missing constant
