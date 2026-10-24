@@ -1,0 +1,10 @@
+{
+  "command": "python3 tools/rt.py object-link --mode native-comparison",
+  "inputs": "retained full plans, source IR and native modules from results/rt-file-errors-20261024-{02,03}/check",
+  "image": "results/rt-file-errors-20261024-01/image-bzImage.gz",
+  "kernel": "96ae9e877286e93040891fa64905b3668ff28319",
+  "raw": "results/rt-file-recovery-20261024-01",
+  "scratch": "/var/tmp/rt-recovery-20261024-1030",
+  "cap_gib": 40,
+  "report": "python3 -m runtime.measurement --kind file-trials results/rt-file-recovery-20261024-01/trials results/rt-file-recovery-20261024-01/native --out EXTRACT"
+}
