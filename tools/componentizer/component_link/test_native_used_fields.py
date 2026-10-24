@@ -14,6 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tool', type=Path, required=True)
     parser.add_argument('--before', type=Path)
+    parser.add_argument('--pointer-before', type=Path)
     parser.add_argument('--plugin', type=Path)
     parser.add_argument('--register', type=Path)
     parser.add_argument('--out', type=Path, required=True)
@@ -199,6 +200,129 @@ int root(struct object *o,int index){BODY}
                     host_pairs += 1
             if name == 'integer-address-only':
                 assert functions[0](None, 0) == functions[1](None, 0) == 0
+                host_pairs += 1
+    # Pointer cells retain their complete native leaf type. This is an ABI
+    # comparison only; the default object-inference path remains unchanged.
+    pointer_prefix = 'struct final {long value;long other;};\nstruct pointed {long value;long other;struct final *next;};\nstruct child {long stable;char flag;long *ref;struct pointed *record;};\nstruct object {long value;long *slot;struct child child;char tail;};\n'
+    pointer_source = pointer_prefix.replace('char flag;', 'char flag;char added;')
+    (out / 'pointer-native.c').write_text(pointer_prefix +
+        'int root(struct object *o,int index){return o->slot!=0;}\nint main(void){return 0;}\n')
+    run('pointer-native', ['clang-18', '-g', '-O1', '-fno-eliminate-unused-debug-types',
+        '-fno-pie', '-no-pie', out / 'pointer-native.c', '-o', out / 'pointer-native'])
+    run('pointer-btf', ['pahole', '-J', out / 'pointer-native'])
+    pointer_cases = [
+        ('pointer-read', 'return o->slot!=0;', True),
+        ('pointer-dereference', 'return *o->slot+index;', True),
+        ('pointer-null-write', 'o->slot=0;return index;', True),
+        ('pointer-advance', 'o->slot+=index;return *o->slot;', True),
+        ('pointer-volatile-read', 'return *(long *volatile*)&o->slot!=0;', True),
+        ('pointer-volatile-write', '*(long *volatile*)&o->slot=0;return index;', True),
+        ('pointer-nested-read', 'return o->child.ref!=0;', True),
+        ('pointer-nested-dereference', 'return *o->child.ref+index;', True),
+        ('pointer-nested-write', 'o->child.ref=0;return index;', True),
+        ('pointer-nested-record-read', 'return o->child.record->value+index;', True),
+        ('pointer-nested-target-layout', 'return o->child.record->value;', False),
+        ('pointer-transitive-target-layout', 'return o->child.record->next->value;', False),
+        ('pointer-moved-field', 'return o->slot!=0;', False),
+        ('pointer-other-leaf', 'return o->slot!=0;', False),
+        ('pointer-qualified-leaf', 'return o->slot!=0;', False),
+        ('pointer-address-space', 'return o->slot!=0;', False),
+        ('pointer-renamed-field', 'return o->renamed!=0;', False),
+        ('pointer-from-integer', 'return *(long *volatile*)&o->value!=0;', False),
+        ('pointer-into-integer', '*(long *volatile*)&o->value=0;return index;', False),
+        ('pointer-interior-escape', 'return (unsigned long)&o->slot;', False),
+    ]
+    (out / 'members').write_text('root\n')
+    for name, body, accepted in pointer_cases:
+        prefix = pointer_source
+        if name == 'pointer-moved-field':
+            prefix = prefix.replace('long value;long *slot;', 'long *slot;long value;')
+        elif name == 'pointer-other-leaf':
+            prefix = prefix.replace('long *slot;', 'int *slot;')
+        elif name == 'pointer-qualified-leaf':
+            prefix = prefix.replace('long *slot;', 'const long *slot;')
+        elif name == 'pointer-address-space':
+            prefix = prefix.replace('long *slot;', 'long __attribute__((address_space(1))) *slot;')
+        elif name == 'pointer-renamed-field':
+            prefix = prefix.replace('long *slot;', 'long *renamed;')
+        elif name == 'pointer-nested-target-layout':
+            # The containing child has equal storage and nominal pointer
+            # targets. Its loaded target embeds a different field offset.
+            prefix = pointer_prefix.replace('struct pointed {long value;long other;',
+                'struct pointed {long other;long value;').replace('char tail;', 'char tail;long more;')
+        elif name == 'pointer-transitive-target-layout':
+            prefix = pointer_prefix.replace('struct final {long value;long other;}',
+                'struct final {long other;long value;}').replace('char tail;', 'char tail;long more;')
+        path = out / (name + '.c')
+        path.write_text(prefix + 'int root(struct object *o,int index){' + body + '}\n')
+        unit = out / (name + '.bc')
+        run(name + '-compile', ['clang-18', '-g', '-O1', '-fPIC',
+            '-fno-eliminate-unused-debug-types', '-emit-llvm', '-c', path, '-o', unit])
+        pointer_before = args.pointer_before or args.before
+        for arm, tool, expected in [('after', args.tool, accepted)] + (
+                [('before', pointer_before, False)] if pointer_before else []):
+            report = out / (name + '-' + arm + '.json')
+            run(name + '-' + arm, [tool.resolve(), unit, out / 'pointer-native',
+                out / 'members', report], 0 if expected else 6)
+            checks.append(dict(control=name, arm=arm, compatible=int(expected),
+                expected=int(expected), status=json.loads(report.read_text())['functions'][0]['status']))
+        if args.plugin:
+            run(name + '-object-contract', ['opt-18', '-load-pass-plugin', args.plugin.resolve(),
+                '-passes=ebpfos-btf-native-object-arguments', unit, '-S', '-o',
+                out / (name + '-contract.ll')],
+                env=dict(os.environ, EBPFOS_TYPE_BTF=str(out / 'pointer-native')))
+            definition = next(line for line in (out / (name + '-contract.ll')).read_text().splitlines()
+                if re.match(r'define .*@root\(', line))
+            assert '"ebpfos.typed.object"' not in definition, (name, definition)
+            checks.append(dict(control=name, arm='object-contract', compatible=0,
+                expected=0, status='unchanged'))
+        if args.register:
+            ir = subprocess.check_output(['llvm-dis-18', unit, '-o', '-'], text=True)
+            header = next(line for line in ir.splitlines() if line.startswith('define ') and '@root(' in line)
+            scope = re.search(r'!dbg !(\d+)', header)[1]
+            node = next(line for line in ir.splitlines() if line.startswith('!' + scope + ' ='))
+            signature = re.search(r'type: !(\d+)', node)[1]
+            ir = ir.replace(header, header.replace(' {', ' !ebpfos.source.value-abi !99999 {'))
+            ir += '\n!99999 = !{!' + signature + '}\n'
+            source_ir = out / (name + '-source.ll')
+            source_ir.write_text(ir)
+            restored = out / (name + '-register.bc')
+            report = out / (name + '-register.json')
+            run(name + '-register', [args.register.resolve(), source_ir,
+                out / 'pointer-native', out / 'members', restored, report])
+            run(name + '-unchanged-body', ['llvm-diff-18', source_ir, restored])
+            result = json.loads(report.read_text())[0]
+            assert bool(result['native_pointees_restored']) == accepted, (name, result)
+            run(name + '-register-abi', [args.tool.resolve(), restored, out / 'pointer-native',
+                out / 'members', out / (name + '-register-abi.json')], 0 if accepted else 6)
+            checks.append(dict(control=name, arm='physical-pointer', compatible=int(accepted),
+                expected=int(accepted), status=result['status']))
+        if not accepted:
+            continue
+        oracle = out / (name + '-oracle.c')
+        oracle.write_text(pointer_prefix + 'int root(struct object *o,int index){' + body + '}\n')
+        run(name + '-oracle', ['clang-18', '-O1', '-shared', '-fPIC', oracle,
+            '-o', out / (name + '-oracle.so')])
+        run(name + '-host', ['clang-18', '-O1', '-shared', '-fPIC', unit,
+            '-o', out / (name + '-host.so')])
+        functions = [ctypes.CDLL(str(out / (name + suffix))).root
+            for suffix in ['-oracle.so', '-host.so']]
+        for function in functions:
+            function.argtypes = [ctypes.c_void_p, ctypes.c_int]
+            function.restype = ctypes.c_int
+        for seed in range(129):
+            cells = (ctypes.c_long * 8)(*(seed * 71 + i for i in range(8)))
+            for index in range(4):
+                buffers = [(ctypes.c_uint64 * 9)(*(seed * 37 + j for j in range(9)))
+                    for _ in range(2)]
+                for buffer in buffers:
+                    buffer[2] = ctypes.addressof(cells)
+                    buffer[5] = ctypes.addressof(cells)
+                    buffer[6] = ctypes.addressof(cells)
+                answers = [function(ctypes.byref(buffer, 8), index)
+                    for function, buffer in zip(functions, buffers)]
+                assert answers[0] == answers[1], (name, seed, index)
+                assert bytes(buffers[0]) == bytes(buffers[1]), (name, 'object/guard mismatch')
                 host_pairs += 1
     (out / 'summary.json.gz').write_bytes(gzip.compress(json.dumps(checks).encode()))
     (out / 'host-differential.json.gz').write_bytes(gzip.compress(json.dumps(dict(

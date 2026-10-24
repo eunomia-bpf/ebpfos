@@ -18,25 +18,36 @@ namespace ebpfos {
 // accessed field still matches in identity, offset, width and complete type,
 // and must fit in both source and native objects.
 inline bool nativeFieldRange(ImageTypes &types,unsigned id,llvm::DIType *source,
-                             uint64_t offset,uint64_t bytes,bool entryABI=false) {
+                             uint64_t offset,uint64_t bytes,bool entryABI=false,
+                             bool pointerCell=false) {
  using namespace llvm;
  if(!source || !bytes)return false;
- if(objectParameterLayout(types,id,source)) {
+ auto *native=types.image.type(id);if(!native)return false;
+ // Aggregate layout matching intentionally compares stored pointer targets
+ // nominally. A pointer-valued access must instead reach its actual pointer
+ // leaf and compare the complete target layout before its uses can be kept.
+ // Integer cells cannot acquire a pointer interpretation through this rule.
+ if(pointerCell && btf_is_ptr(native)) {
+  auto *pointer=dyn_cast<DIDerivedType>(source);
+  if(offset || bytes!=8 || !pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+      pointer->getDWARFAddressSpace() || !pointer->getAnnotations().empty())return false;
+  return objectParameterLayout(types,id,source) && types.describes(id,source);
+ }
+ if(!pointerCell && objectParameterLayout(types,id,source)) {
   int64_t size=btf__resolve_size(types.image.data,id);
   return size>0 && offset<=uint64_t(size) && bytes<=uint64_t(size)-offset;
  }
- auto *native=types.image.type(id);
  auto *derived=dyn_cast<DIDerivedType>(source);
  if(btf_is_typedef(native))return nativeFieldRange(types,native->type,
      derived && derived->getTag()==dwarf::DW_TAG_typedef ? derived->getBaseType():source,
-     offset,bytes,entryABI);
+     offset,bytes,entryABI,pointerCell);
  if(derived && derived->getTag()==dwarf::DW_TAG_typedef)
-  return nativeFieldRange(types,id,derived->getBaseType(),offset,bytes,entryABI);
+  return nativeFieldRange(types,id,derived->getBaseType(),offset,bytes,entryABI,pointerCell);
  if(btf_is_const(native) || btf_is_volatile(native) || btf_is_restrict(native)) {
   unsigned tag=btf_is_const(native) ? dwarf::DW_TAG_const_type :
       btf_is_volatile(native) ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
   return derived && derived->getTag()==tag && derived->getAnnotations().empty() &&
-      nativeFieldRange(types,native->type,derived->getBaseType(),offset,bytes,entryABI);
+      nativeFieldRange(types,native->type,derived->getBaseType(),offset,bytes,entryABI,pointerCell);
  }
  // Unions keep their complete existing comparison.
  // A partial bitfield storage unit can include a newly added or moved field.
@@ -61,7 +72,7 @@ inline bool nativeFieldRange(ImageTypes &types,unsigned id,llvm::DIType *source,
        member->getOffsetInBits()!=btf_member_bit_offset(native,i) ||
        btf_member_bitfield_size(native,i) ||
        btf__resolve_size(types.image.data,field.type)!=int64_t(size))continue;
-   return nativeFieldRange(types,field.type,member->getBaseType(),offset-start,bytes,entryABI);
+   return nativeFieldRange(types,field.type,member->getBaseType(),offset-start,bytes,entryABI,pointerCell);
   }
  }
  return false;
@@ -69,7 +80,8 @@ inline bool nativeFieldRange(ImageTypes &types,unsigned id,llvm::DIType *source,
 
 // Compatibility audit: no debug type, attribute, instruction or contract is
 // rewritten. Only constant in-object addresses, scalar accesses and checked
-// native forwarding are supported. Pointer loads/escapes, dynamic offsets,
+// native forwarding are supported. Entry ABI checks can also retain complete
+// pointer fields with matching leaf layouts. Pointer escapes, dynamic offsets,
 // bulk operations and merged address origins retain their existing refusal.
 // The body is still verified with the actual image's BTF and writer authority.
 inline bool nativeUsedFieldValue(ImageTypes &types,unsigned id,llvm::DIType *source,
@@ -129,16 +141,21 @@ inline bool nativeUsedFieldValue(ImageTypes &types,unsigned id,llvm::DIType *sou
     pending.push_back({gep,uint64_t(next),state.calls});continue;
    }
    if(auto *load=dyn_cast<LoadInst>(user)) {
-    if(load->getPointerOperand()!=value || !load->getType()->isIntegerTy())return false;
+    bool pointer=entryABI && load->getType()->isPointerTy() &&
+        !load->getType()->getPointerAddressSpace();
+    if(load->getPointerOperand()!=value || !(load->getType()->isIntegerTy() || pointer))return false;
     auto width=types.layout.getTypeStoreSize(load->getType());
-    if(width.isScalable() || !nativeFieldRange(types,object,source,offset,width.getFixedValue(),entryABI))return false;
+    if(width.isScalable() || !nativeFieldRange(types,object,source,offset,width.getFixedValue(),entryABI,pointer))return false;
     continue;
    }
    if(auto *store=dyn_cast<StoreInst>(user)) {
+    auto *stored=store->getValueOperand();
+    bool pointer=entryABI && stored->getType()->isPointerTy() &&
+        !stored->getType()->getPointerAddressSpace();
     if(store->getPointerOperand()!=value || store->getValueOperand()==value ||
-        !store->getValueOperand()->getType()->isIntegerTy())return false;
+        !(stored->getType()->isIntegerTy() || pointer))return false;
     auto width=types.layout.getTypeStoreSize(store->getValueOperand()->getType());
-    if(width.isScalable() || !nativeFieldRange(types,object,source,offset,width.getFixedValue(),entryABI))return false;
+    if(width.isScalable() || !nativeFieldRange(types,object,source,offset,width.getFixedValue(),entryABI,pointer))return false;
     continue;
    }
    if(auto *call=dyn_cast<CallBase>(user)) {

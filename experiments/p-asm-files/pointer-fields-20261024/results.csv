@@ -1,0 +1,44 @@
+kind,function,metric,before,after,delta,owner,source
+audit,,historical_names,709,709,0,P,results/p-abi-next-20261024/final-audit.json.gz
+audit,,available_inputs,677,677,0,P,results/p-abi-next-20261024/final-audit.json.gz
+audit,,missing_inputs,32,32,0,P,results/p-abi-next-20261024/final-audit.json.gz
+audit,,compatible_ABIs,520,526,6,P,results/p-abi-next-20261024/final-audit.json.gz
+audit,,logical_argument_layout_refusals,57,51,-6,P,results/p-abi-next-20261024/final-audit.json.gz
+audit,,ABI_regressions,0,0,0,P,results/p-abi-next-20261024/final-audit.json.gz
+audit,,identical_bitcode_outputs,,671,,P,results/p-abi-next-20261024/final-audit.json.gz
+audit,,equal_executable_IR_comparisons,,6,,P,results/p-abi-next-20261024/final-audit.json.gz
+KVM,,selected_roots,8,8,0,P,results/p-abi-next-20261024/final/per-function.jsonl.gz
+KVM,,prepared_entries,0,1,1,P,results/p-abi-next-20261024/final/per-function.jsonl.gz
+KVM,,verified_candidate_programs,0,0,0,P,results/p-abi-next-20261024/final/per-function.jsonl.gz
+KVM,,verified_links,0,0,0,P,results/p-abi-next-20261024/final/per-function.jsonl.gz
+KVM,,whole_image_denominator,20965,20965,0,P,results/p-abi-next-20261024/final/per-function.jsonl.gz
+KVM,,whole_image_link_gain,0,0,0,P,results/p-abi-next-20261024/final/per-function.jsonl.gz
+KVM,,whole_image_percentage_point_gain,0,0,0,P,results/p-abi-next-20261024/final/per-function.jsonl.gz
+KVM,,entry_byte_checks,0,0,0,P,results/p-abi-next-20261024/final/per-function.jsonl.gz
+KVM,,matched_workload_windows,,6,,P,results/p-abi-next-20261024/final-windows.json.gz
+KVM,,activated_changed_entries,,0,,P,results/p-abi-next-20261024/final-windows.json.gz
+controls,,field_ABI_controls,,206,,P,results/p-abi-next-20261024/final-verified-controls.log
+controls,,pointee_controls,,85,,P,results/p-abi-next-20261024/final-pointee-controls.log
+controls,,runtime_controls,,26,,P,results/p-abi-next-20261024/runtime-controls.log
+controls,,host_return_object_guard_comparisons,,5673,,P,results/p-abi-next-20261024/final-verified-controls.log
+controls,,nested_target_draft_false_acceptance_caught,,1,,P,results/p-abi-next-20261024/nested-control.log
+controls,,nested_and_transitive_target_final_refusals,,2,,P,results/p-abi-next-20261024/final-controls.tar.gz
+function,tracing_open_generic,entry_ABI,logical_argument_layout,compatible,1,P,results/p-abi-next-20261024/final-audit.json.gz
+function,tracing_open_generic,verified_link,0,0,0,V,entry_site: no_entry_trace_site
+function,generic_llseek_cookie,entry_ABI,logical_argument_layout,logical_argument_layout,0,P,results/p-abi-next-20261024/final-audit.json.gz
+function,generic_llseek_cookie,verified_link,0,0,0,P,entry_prepare: emit: logical_argument_layout
+function,simple_transaction_release,entry_ABI,logical_argument_layout,compatible,1,P,results/p-abi-next-20261024/final-audit.json.gz
+function,simple_transaction_release,verified_link,0,0,0,P,entry_prepare: emit: missing_compiled_dependency
+function,simple_open,entry_ABI,logical_argument_layout,compatible,1,P,results/p-abi-next-20261024/final-audit.json.gz
+function,simple_open,verified_link,0,0,0,U,program_load: bpf_throw kfunc (insn 30) cannot be called from callback subprog 2
+function,pagemap_open,entry_ABI,logical_argument_layout,compatible,1,P,results/p-abi-next-20261024/final-audit.json.gz
+function,pagemap_open,verified_link,0,0,0,P,entry_prepare: emit: missing_compiled_dependency
+function,mem_open,entry_ABI,logical_argument_layout,logical_argument_layout,0,P,results/p-abi-next-20261024/final-audit.json.gz
+function,mem_open,verified_link,0,0,0,P,entry_prepare: emit: missing_compiled_dependency
+function,auxv_open,entry_ABI,logical_argument_layout,compatible,1,P,results/p-abi-next-20261024/final-audit.json.gz
+function,auxv_open,verified_link,0,0,0,P,entry_prepare: emit: missing_compiled_dependency
+function,environ_open,entry_ABI,logical_argument_layout,compatible,1,P,results/p-abi-next-20261024/final-audit.json.gz
+function,environ_open,verified_link,0,0,0,P,entry_prepare: emit: missing_compiled_dependency
+checks,,new_index_NULL_loop_checks,,0,,P,results/p-abi-next-20261024/final-body-diffs.json.gz
+checks,,stable_fix_inserted_check_ns_per_call,,unmeasured,,P,No changed stable fix admitted through newly inserted checks in this step
+scratch,,removed_bytes,,4667041328,,P,results/p-abi-next-20261024/cleanup.json
