@@ -4,6 +4,7 @@
 // be bound only when every direct caller discards the original C result.
 #include "import_abi.h"
 #include "constant_imports.h"
+#include "opaque_source_identity.h"
 #include "../compiler_functions.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -78,11 +79,7 @@ static bool completeSourceArgumentRecords(const Function &declaration,
    auto *argument=provider.getArg(i-1);
    if(!indirect || !argument->getType()->isPointerTy() ||
       argument->getType()->getPointerAddressSpace()!=0)return false;
-   for(auto *user:argument->users()) {
-    if(isa<DbgInfoIntrinsic>(user))continue;
-    auto *compare=dyn_cast<ICmpInst>(user);
-    if(!compare || !compare->isEquality())return false;
-   }
+   if(!component_link::opaqueSourceIdentity(*argument))return false;
   }
  }
  return true;
