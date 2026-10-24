@@ -1,0 +1,47 @@
+check,value,unit,evidence
+unavailable_retained_member,14740,sysctl_head_grab;intake_failure_before_guest_launch,results/rt-sysctl-state-batches-20261021-01/initial-missing-unit.json.gz
+proc_sys_open,native,image-link: 7,results/rt-sysctl-state-batches-20261021-01/functions.json.gz
+sysctl_head_finish,native,emit: missing_compiled_dependency,results/rt-sysctl-state-batches-20261021-01/functions.json.gz
+proc_sys_setattr,native,emit: missing_compiled_dependency,results/rt-sysctl-state-batches-20261021-01/functions.json.gz
+proc_sys_getattr,native,emit: missing_compiled_dependency,results/rt-sysctl-state-batches-20261021-01/functions.json.gz
+sysctl_head_finish,_raw_spin_lock,missing_compiled_callee;not_published,results/rt-sysctl-state-batches-20261021-01/wave-final/14744/component/closure-selection.json.gz
+sysctl_head_finish,complete_with_flags,missing_compiled_callee;not_published,results/rt-sysctl-state-batches-20261021-01/wave-final/14744/component/closure-selection.json.gz
+sysctl_head_finish,_raw_spin_unlock,missing_compiled_callee;not_published,results/rt-sysctl-state-batches-20261021-01/wave-final/14744/component/closure-selection.json.gz
+proc_sys_setattr,setattr_prepare,missing_compiled_callee;not_published,results/rt-sysctl-state-batches-20261021-01/wave-final/14756/component/closure-selection.json.gz
+proc_sys_setattr,setattr_copy,missing_compiled_callee;not_published,results/rt-sysctl-state-batches-20261021-01/wave-final/14756/component/closure-selection.json.gz
+proc_sys_getattr,sysctl_head_grab,missing_compiled_callee;not_published,results/rt-sysctl-state-batches-20261021-01/wave-final/14757/component/closure-selection.json.gz
+proc_sys_getattr,generic_fillattr,missing_compiled_callee;not_published,results/rt-sysctl-state-batches-20261021-01/wave-final/14757/component/closure-selection.json.gz
+proc_sys_getattr,sysctl_head_finish,missing_compiled_callee;not_published,results/rt-sysctl-state-batches-20261021-01/wave-final/14757/component/closure-selection.json.gz
+proc_sys_open_layout_refusal,1,before_admission;source_file_layout_not_bound,results/rt-sysctl-state-batches-20261021-01/wave-final/14752/image-link.log.gz
+initial_native_test_failure,1,zero_length_sysctl_truncate_succeeds;refusal_expectation_corrected_before_compiled_execution,results/rt-sysctl-state-batches-20261021-01/initial-native-rejection/native/console.csv.gz
+command_0_link,2,active_bindings,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_2_link,6,active_bindings,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_3_link,6,active_bindings,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_7_unlink,0,active_bindings,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_8_rollback,6,active_bindings,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+command_12_unlink,0,active_bindings,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+proc_sys_open,0,framework_refused_offer;resident_bindings_unchanged;image-link: 7,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+sysctl_head_finish,0,framework_refused_offer;resident_bindings_unchanged;emit: missing_compiled_dependency,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+proc_sys_setattr,0,framework_refused_offer;resident_bindings_unchanged;emit: missing_compiled_dependency,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+proc_sys_getattr,0,framework_refused_offer;resident_bindings_unchanged;emit: missing_compiled_dependency,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+sysctl_metadata_cases,64,per_execution;13_checks;chmod_chown_EPERM;zero_truncate_success;inode_size_mode_owner_data_and_offsets_unchanged;timestamps_not_compared,results/rt-sysctl-state-batches-20261021-01/guest-checked/native/console.csv.gz
+process_and_terminal_cases,192,native_cases_per_execution,results/rt-sysctl-state-batches-20261021-01/guest-checked/native/maps.csv.gz
+maps_first,192,native_matching_cases,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+maps_restored,192,native_matching_cases,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+console_first,64,native_matching_cases,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/console-first.csv.gz
+console_restored,64,native_matching_cases,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/console-restored.csv.gz
+__x64_sys_geteuid,771,actual_preexisting_entry_calls;new_unclosed_offers_unpublished,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid,771,actual_preexisting_entry_calls;new_unclosed_offers_unpublished,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+always_delete_dentry,0,actual_preexisting_entry_calls;new_unclosed_offers_unpublished,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+pid_delete_dentry,262,actual_preexisting_entry_calls;new_unclosed_offers_unpublished,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+proc_sys_delete,128,actual_preexisting_entry_calls;new_unclosed_offers_unpublished,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+proc_sys_revalidate,2046,actual_preexisting_entry_calls;new_unclosed_offers_unpublished,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+command_5_proc_sys_revalidate,1022,actual_console_parent_entries,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_5_proc_sys_delete,64,actual_console_parent_entries,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_10_proc_sys_revalidate,1024,actual_console_parent_entries,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+command_10_proc_sys_delete,64,actual_console_parent_entries,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/call-counts-pid.csv.gz
+closed_component_descriptors,6,resident_components;no_new_offer_loaded,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+native_comparisons,7,separate_native_matching_files,results/rt-sysctl-state-batches-20261021-01/guest-checked/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-sysctl-state-batches-20261021-01/guest-checked/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",guest_kernel_identity,results/rt-sysctl-state-batches-20261021-01/guest-checked/compiled/version.gz
+kvm_boots,3,one_initial_failed_native;one_final_native_one_compiled,results/rt-sysctl-state-batches-20261021-01/guest-checked/differential.json.gz
