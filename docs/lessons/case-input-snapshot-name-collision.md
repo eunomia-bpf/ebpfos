@@ -11,6 +11,14 @@ are recurrences; both original records, failures and trade-offs are retained.
 
 ## What happened
 
+The October 23 [scalar-memory replay](../../experiments/p-asm-files/scalar-memory-refresh-20261023/analysis.md)
+repeats the file-key collision when a retained compiler bank points to several
+files named `unit.bc.gz` in different source directories. Materializing each
+under that basename loses the image-ID paths expected by the linker. Name
+cache entries by their recorded image function IDs and storage format; the
+original file basename is independent of that key. The failed preparation
+stays diagnostic, and the corrected paired links retain the original bytes.
+
 SC's [October 12 binding-body control/CSV](../../experiments/sc-static-calls/BINDING-BODY-EVIDENCE-20261012.md)
 repeats the flat-name collision for files: the census wrote `before-census.json`,
 then the command logger overwrote it with argv/return-code metadata. Reading
