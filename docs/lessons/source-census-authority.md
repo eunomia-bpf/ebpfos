@@ -109,6 +109,11 @@ supplies no index bound or storage/lifetime fact. Linux `get_data` now passes
 both self-comparisons but its changed call/control graph still refuses. Retain
 compressed input IR before reading borrowed builds: the study inputs disappeared
 before public RT preflight, which succeeded from the captured copies.
+The [local-storage comparison](../../experiments/u-imports/local-effects-20261024/analysis.md)
+requires one complete source declaration and a matching fixed allocation size.
+Every local byte or scalar access must fit it; fragments, ambiguous bindings,
+unions and variable extents still refuse. Recording the complete local access
+and copy graph supplies no field-read, stored-pointer lifetime or loop-bound fact.
 
 The [M3 discovery archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md) records interior array aliases, empty members versus unknown size, folded source-type ambiguities and a null debug location crash whose partial inventory was discarded. The [kfifo lifecycle archive](../history/toolchain-before-end-state/kfifo-lifecycle/README.md) records a parser emitting a plan after skipping the fifth `void *data` member. The 2026-10-05 [M3 port archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/CPP-PORT.md) rejects stale ownership layout versions.
 

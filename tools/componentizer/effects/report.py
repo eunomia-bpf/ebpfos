@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Summarize a shared image, migration checks and completed control suites."""
 import argparse
+import collections
 import csv
 import gzip
 import json
@@ -213,6 +214,30 @@ def main():
                           detail='only unresolved_shared_byte_extent may disappear; remaining unknowns retained'),
                      dict(kind='migration', item='reclassified_missing_storage', count=reclassified,
                           detail='wrapper resolves to absent storage; still unresolved and refused')])
+    if config.get('source_storage_migration'):
+        record = config['source_storage_migration']
+        removed, added, complete = collections.Counter(), collections.Counter(), collections.Counter()
+        with Path(record['pairs']).open() as stream:
+            pairs = list(csv.DictReader(stream))
+        for pair in pairs:
+            for version in ('old', 'new'):
+                effects = []
+                for side in ('before', 'after'):
+                    with opened(Path(record[side]) / (pair['index'] + '-' + version + '-effects.json')) as stream:
+                        effect = json.load(stream)
+                    effects.append(effect)
+                    complete[side] += bool(effect['complete'])
+                before_effect, after_effect = effects
+                removed.update(set(before_effect['unresolved']) - set(after_effect['unresolved']))
+                added.update(set(after_effect['unresolved']) - set(before_effect['unresolved']))
+        rows.extend(dict(kind='source_storage_migration', item=side + '_complete_version_reports', count=count)
+                    for side, count in sorted(complete.items()))
+        rows.extend(dict(kind='source_error_removed', item=reason, count=count,
+                         detail='source-version reports; remaining errors still refuse')
+                    for reason, count in sorted(removed.items()))
+        rows.extend(dict(kind='source_error_added', item=reason, count=count,
+                         detail='explicit unresolved local source, union or extent obligation')
+                    for reason, count in sorted(added.items()))
     for record in config.get('identical_outputs', []):
         assert same(Path(record['old']), Path(record['new'])), record['name']
         rows.append(dict(kind='migration', item=record['name'], count=1,

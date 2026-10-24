@@ -4,6 +4,7 @@
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/CFG.h"
+#include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/GlobalIFunc.h"
@@ -163,6 +164,32 @@ struct Reader {
     return SharedState ? sharedType(type, active) : sourceType(type, active);
   }
 
+  DIType *localStorage(const AllocaInst &allocation) {
+    auto *count = dyn_cast<ConstantInt>(allocation.getArraySize());
+    if (!count || !count->isOne() || !allocation.getAllocatedType()->isSized() ||
+        module.getDataLayout().getTypeAllocSize(allocation.getAllocatedType()).isScalable()) {
+      unknown("unresolved_local_extent");return nullptr;
+    }
+    SmallPtrSet<DIType *, 4> types;
+    for (auto *declaration : findDbgDeclares(const_cast<AllocaInst *>(&allocation))) {
+      if (declaration->getFunction() != allocation.getFunction() ||
+          declaration->getExpression()->getNumElements()) {
+        unknown("unresolved_local_source_binding");return nullptr;
+      }
+      types.insert(declaration->getVariable()->getType());
+    }
+    if (types.size() != 1 || !*types.begin()) {
+      unknown("local_without_unique_source_type");return nullptr;
+    }
+    DIType *type = storageType(*types.begin());
+    if (!type || !type->getSizeInBits() || type->isForwardDecl() ||
+        type->getSizeInBits() != module.getDataLayout().getTypeAllocSizeInBits(
+            allocation.getAllocatedType()).getFixedValue()) {
+      unknown("unresolved_local_source_extent");return nullptr;
+    }
+    return *types.begin();
+  }
+
   void memoryBytes(const Value *pointer, uint64_t bytes, bool bounded = false) {
     if (!SharedState) return;
     int64_t offset = 0;
@@ -179,6 +206,11 @@ struct Reader {
       SmallVector<DIGlobalVariableExpression *> debug;
       global->getDebugInfo(debug);
       if (debug.size() == 1) type = debug[0]->getVariable()->getType();
+    } else if (auto *allocation = dyn_cast<AllocaInst>(base)) {
+      type = localStorage(*allocation);
+      // The source object and fixed allocation must cover every local access,
+      // including scalar accesses. This supplies no shared-object permission.
+      bounded = true;
     } else {
       unknown("unresolved_shared_memory_base");return;
     }
@@ -288,8 +320,17 @@ struct Reader {
       return "global(" + g->getName().str() + ":" +
           type + ")";
     }
-    if (auto *a = dyn_cast<AllocaInst>(v))
-      return "local(" + identity(a) + ":" + irType(a->getAllocatedType()) + ")";
+    if (auto *a = dyn_cast<AllocaInst>(v)) {
+      std::string result = "local(" + identity(a) + ":" + irType(a->getAllocatedType());
+      if (SharedState) {
+        SmallPtrSet<DIType *, 16> active;
+        DIType *type = localStorage(*a);
+        auto source = sharedType(type, active, false);
+        if (StringRef(source).contains("unresolved")) unknown("incomplete_local_source_layout");
+        result += ":source=" + source;
+      }
+      return result + ")";
+    }
     if (auto *g = dyn_cast<GEPOperator>(v)) {
       APInt offset(module.getDataLayout().getIndexSizeInBits(g->getPointerAddressSpace()), 0);
       if (!g->accumulateConstantOffset(module.getDataLayout(), offset)) {

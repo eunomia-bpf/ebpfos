@@ -81,6 +81,7 @@ def main():
         reference = None
         if args.reference:
             reference = json.loads(gzip.decompress((args.reference / (str(index) + '-comparison.json.gz')).read_bytes()))
+            reference = reference.get('tool', reference)
         record = dict(tool=result, host=host, self_allowed=selves, reference=reference, inputs=hashes)
         (out / (str(index) + '-comparison.json.gz')).write_bytes(gzip.compress(json.dumps(record).encode()))
         rows.append(dict(index=index, commit=pair['commit'], function=pair['function'],

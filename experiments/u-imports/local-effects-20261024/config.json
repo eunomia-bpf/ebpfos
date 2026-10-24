@@ -1,0 +1,111 @@
+{
+  "raw": "results/u-local-effects-20261024",
+  "image_summary": "results/u-protocol-uses-20261024/hint-summary.csv",
+  "image_summary_scope": "retained 20,965-function source image; no field-reader/inventory/hint change and no verifier/link run",
+  "byte_contract_cohort": "results/u-local-effects-20261024/bytes/controls.csv",
+  "source_storage_migration": {
+    "before": "results/u-local-effects-20261024/history-before",
+    "after": "results/u-local-effects-20261024/history",
+    "pairs": "results/u-local-effects-20261024/history/pairs.csv"
+  },
+  "suites": [
+    {
+      "name": "effect_contracts",
+      "path": "results/u-local-effects-20261024/contracts/controls.csv",
+      "expected": 91,
+      "format": "effect_contract"
+    },
+    {
+      "name": "bytes_and_originals",
+      "path": "results/u-local-effects-20261024/bytes/controls.csv",
+      "expected": 124,
+      "format": "passed"
+    },
+    {
+      "name": "complete_source",
+      "path": "results/u-local-effects-20261024/complete/results.csv",
+      "expected": 23,
+      "format": "host_control"
+    },
+    {
+      "name": "shared_storage",
+      "path": "results/u-local-effects-20261024/storage/controls.csv",
+      "expected": 17,
+      "format": "rows"
+    },
+    {
+      "name": "Linux_protocols",
+      "path": "results/u-local-effects-20261024/linux/controls.csv",
+      "expected": 25,
+      "format": "rows"
+    },
+    {
+      "name": "Linux_guarded_updates",
+      "path": "results/u-local-effects-20261024/guard/controls.csv",
+      "expected": 5,
+      "format": "effect_contract"
+    },
+    {
+      "name": "every_recorded_writer",
+      "path": "results/u-local-effects-20261024/hints/controls.csv",
+      "expected": 40,
+      "format": "passed"
+    },
+    {
+      "name": "address_graphs",
+      "path": "results/u-local-effects-20261024/addresses/controls.csv",
+      "expected": 30,
+      "format": "address_graph"
+    },
+    {
+      "name": "source_local_storage",
+      "path": "results/u-local-effects-20261024/local-public/controls.csv",
+      "expected": 25,
+      "format": "address_graph"
+    },
+    {
+      "name": "stable_source_pairs",
+      "path": "results/u-local-effects-20261024/history/pairs.csv",
+      "expected": 89,
+      "format": "source_replay"
+    }
+  ],
+  "identical_outputs": [
+    {
+      "name": "shared_storage_outcomes",
+      "old": "results/u-address-effects-20261024/storage-owned/controls.csv",
+      "new": "results/u-local-effects-20261024/storage/controls.csv"
+    },
+    {
+      "name": "protocol_outcomes",
+      "old": "results/u-address-effects-20261024/linux-owned/controls.csv",
+      "new": "results/u-local-effects-20261024/linux/controls.csv"
+    },
+    {
+      "name": "guard_outcomes",
+      "old": "results/u-address-effects-20261024/guard-owned/controls.csv",
+      "new": "results/u-local-effects-20261024/guard/controls.csv"
+    },
+    {
+      "name": "every_writer_outcomes",
+      "old": "results/u-address-effects-20261024/hints-owned/controls.csv",
+      "new": "results/u-local-effects-20261024/hints/controls.csv"
+    },
+    {
+      "name": "address_outcomes",
+      "old": "results/u-address-effects-20261024/addresses-owned/controls.csv",
+      "new": "results/u-local-effects-20261024/addresses/controls.csv"
+    },
+    {
+      "name": "real_pair_outcomes",
+      "old": "results/u-local-effects-20261024/history-before/pairs.csv",
+      "new": "results/u-local-effects-20261024/history/pairs.csv"
+    }
+  ],
+  "reuse": [
+    {
+      "source": "experiments/u-imports/shared-effects-20261024/config.json",
+      "status": "prior four retired private scripts and retained P/process-version measurements unchanged; no new retirement"
+    }
+  ]
+}
