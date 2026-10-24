@@ -1,0 +1,483 @@
+kind,name,before,after,delta,detail,raw
+whole_image,closure_complete,3175,3181,6,20965 original functions; configured-image coverage,results/p-loop-local-effects-20261021
+baseline_refresh,closure_complete,3171,3175,4,Fresh baseline differences are separate from candidate effects,results/p-loop-local-effects-20261021
+retained_to_after,closure_complete,3171,3181,10,,results/p-loop-local-effects-20261021
+whole_image,named,3329,3335,6,20965 original functions; configured-image coverage,results/p-loop-local-effects-20261021
+baseline_refresh,named,3325,3329,4,Fresh baseline differences are separate from candidate effects,results/p-loop-local-effects-20261021
+retained_to_after,named,3325,3335,10,,results/p-loop-local-effects-20261021
+whole_image,compiled,15341,15341,0,,results/p-loop-local-effects-20261021
+matched_relink,roots,120,120,0,,results/p-loop-local-effects-20261021
+matched_relink,candidates,114,114,0,,results/p-loop-local-effects-20261021
+matched_relink,program_loads,4,10,6,,results/p-loop-local-effects-20261021
+matched_relink,closed_program_loads,4,10,6,,results/p-loop-local-effects-20261021
+named_body_change,gains,,6,,_find_first_and_and_bit; _find_first_and_bit; _find_first_andnot_bit; _find_first_bit; _find_first_zero_bit; xxh64_digest,results/p-loop-local-effects-20261021
+named_body_change,losses,,0,,,results/p-loop-local-effects-20261021
+complete_closure_change,gains,,6,,_find_first_and_and_bit; _find_first_and_bit; _find_first_andnot_bit; _find_first_bit; _find_first_zero_bit; xxh64_digest,results/p-loop-local-effects-20261021
+complete_closure_change,losses,,0,,,results/p-loop-local-effects-20261021
+baseline_named_loss,functions,,5,,early_memblock; ftrace_match; init_rootfs; regex_match_middle; strict_iomem,results/p-loop-local-effects-20261021
+baseline_closure_change,gains,,4,,hash; htab_map_hash; strcspn; xxh32,results/p-loop-local-effects-20261021/baseline-refresh.json
+baseline_closure_change,losses,,0,,,results/p-loop-local-effects-20261021/baseline-refresh.json
+source,frontier_units_examined,,84,,64 jump-limit and 20 instruction-limit roots; read-only C++ census,results/p-loop-local-effects-20261021/census.cpp
+loop_proof,init_amd_cacheinfo_init_amd_cacheinfo_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,rwsem_spin_on_owner_rwsem_spin_on_owner_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,adjust_historical_crosststamp_adjust_historical_crosststamp_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,get_pi_state_get_pi_state_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,ops_equal_ops_equal_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,ops_equal_ops_equal_2,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,ops_equal_ops_equal_3,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,fgraph_retrieve_parent_data_fgraph_retrieve_parent_data_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,fgraph_retrieve_parent_data_fgraph_retrieve_parent_data_1,refused,64,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,bpf_prog_get_file_line_bpf_prog_get_file_line_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,bpf_map_inc_not_zero_bpf_map_inc_not_zero_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,bpf_task_acquire_bpf_task_acquire_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,clear_stack_for_all_offs_clear_stack_for_all_offs_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,clear_stack_for_all_offs_clear_stack_for_all_offs_2,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,clear_stack_for_all_offs_clear_stack_for_all_offs_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,clear_stack_for_all_offs_clear_stack_for_all_offs_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,clear_stack_for_all_offs_clear_stack_for_all_offs_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,arg_track_eq_arg_track_eq_1,64,64,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,htab_map_hash_htab_map_hash_1,192,192,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,trie_lookup_elem_trie_lookup_elem_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,trie_lookup_elem_trie_lookup_elem_2,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,longest_prefix_match_longest_prefix_match_1,refused,refused,,owner_nosync=1; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,bloom_map_peek_elem_bloom_map_peek_elem_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hash_hash_1,192,192,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,btf_find_next_decl_tag_btf_find_next_decl_tag_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,btf_find_next_decl_tag_btf_find_next_decl_tag_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,btf_find_next_decl_tag_btf_find_next_decl_tag_2,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,btf_find_next_decl_tag_btf_find_next_decl_tag_3,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,btf_find_next_decl_tag_btf_find_next_decl_tag_3,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,btf_find_next_decl_tag_btf_find_next_decl_tag_2,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,btf_name_valid_identifier_btf_name_valid_identifier_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,btf_name_valid_identifier_btf_name_valid_identifier_1,refused,72,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,btf_ctx_arg_offset_btf_ctx_arg_offset_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,btf_ctx_arg_offset_btf_ctx_arg_offset_2,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,btf_type_ids_nocast_alias_btf_type_ids_nocast_alias_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,btf_type_ids_nocast_alias_btf_type_ids_nocast_alias_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,btf_type_ids_nocast_alias_btf_type_ids_nocast_alias_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,btf_type_ids_nocast_alias_btf_type_ids_nocast_alias_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,refcount_inc_not_zero_refcount_inc_not_zero_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,pgdat_balanced_pgdat_balanced_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,pgdat_balanced_pgdat_balanced_2,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,lruvec_lru_size_lruvec_lru_size_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,__absent_pages_in_range___absent_pages_in_range_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,__absent_pages_in_range___absent_pages_in_range_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,__absent_pages_in_range___absent_pages_in_range_2,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,get_pfn_range_for_nid_get_pfn_range_for_nid_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,get_pfn_range_for_nid_get_pfn_range_for_nid_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,get_pfn_range_for_nid_get_pfn_range_for_nid_2,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,node_map_pfn_alignment_node_map_pfn_alignment_1,refused,32,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,node_map_pfn_alignment_node_map_pfn_alignment_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,node_map_pfn_alignment_node_map_pfn_alignment_2,refused,64,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,node_map_pfn_alignment_node_map_pfn_alignment_2,refused,32,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,early_calculate_totalpages_early_calculate_totalpages_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,early_calculate_totalpages_early_calculate_totalpages_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,early_calculate_totalpages_early_calculate_totalpages_2,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,vma_interval_tree_iter_first_vma_interval_tree_iter_first_1,refused,refused,,owner_nosync=1; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,vmap_node_shrink_count_vmap_node_shrink_count_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,vmap_node_shrink_count_vmap_node_shrink_count_2,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,reserve_mem_find_by_name_nolock_reserve_mem_find_by_name_nolock_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,refcount_inc_not_zero.15179_refcount_inc_not_zero.15179_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,llist_add.15339_llist_add.15339_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,refcount_inc_not_zero.15343_refcount_inc_not_zero.15343_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,utf16s_to_utf8s_utf16s_to_utf8s_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,utf16s_to_utf8s_utf16s_to_utf8s_2,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,match_wildcard_match_wildcard_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,match_wildcard_match_wildcard_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,bitmap_find_next_zero_area_off_bitmap_find_next_zero_area_off_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,xas_next_entry_xas_next_entry_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,iov_iter_gap_alignment_iov_iter_gap_alignment_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,iov_iter_alignment_iov_iter_alignment_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,__find_nth_bit___find_nth_bit_1,refused,192,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,__find_nth_bit___find_nth_bit_1,refused,96,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,_find_first_zero_bit__find_first_zero_bit_1,refused,64,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,_find_first_bit__find_first_bit_1,refused,64,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,_find_first_andnot_bit__find_first_andnot_bit_1,refused,64,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,_find_first_and_bit__find_first_and_bit_1,refused,64,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,_find_first_and_and_bit__find_first_and_and_bit_1,refused,64,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,__find_nth_and_bit___find_nth_and_bit_1,refused,192,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,__find_nth_and_bit___find_nth_and_bit_1,refused,96,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,__find_nth_and_andnot_bit___find_nth_and_andnot_bit_1,refused,192,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,__find_nth_and_andnot_bit___find_nth_and_andnot_bit_1,refused,96,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,match_string_match_string_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,__sysfs_match_string___sysfs_match_string_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,sha256_blocks_generic_sha256_blocks_generic_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,sha256_blocks_generic_sha256_blocks_generic_2,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,sha256_blocks_generic_sha256_blocks_generic_2,refused,320,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,xxh64_digest_xxh64_digest_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,xxh64_digest_xxh64_digest_1,refused,128,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,xxh32_xxh32_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,xxh32_xxh32_1,160,160,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,xxh32_xxh32_1,96,96,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,zlib_adler32_zlib_adler32_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,zlib_adler32_zlib_adler32_2,refused,224,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,zlib_adler32_zlib_adler32_2,refused,224,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,ZSTD_findFrameSizeInfo_ZSTD_findFrameSizeInfo_1,refused,refused,,owner_nosync=1; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,glob_match_str_glob_match_str_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,glob_match_str_glob_match_str_2,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,glob_match_str_glob_match_str_2,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,acpi_of_match_device_acpi_of_match_device_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,acpi_of_match_device_acpi_of_match_device_2,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,acpi_info_matches_ids_acpi_info_matches_ids_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,acpi_info_matches_ids_acpi_info_matches_ids_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,acpi_info_matches_ids_acpi_info_matches_ids_2,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,map_madt_entry_map_madt_entry_1,refused,refused,,owner_nosync=1; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,acpi_rs_encode_bitmask_acpi_rs_encode_bitmask_1,80,80,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,acpi_tb_validate_rsdp_acpi_tb_validate_rsdp_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,acpi_tb_validate_rsdp_acpi_tb_validate_rsdp_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,acpi_tb_validate_rsdp_acpi_tb_validate_rsdp_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,match_device_match_device_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,auxiliary_match_id_auxiliary_match_id_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,__power_supply_is_supplied_by___power_supply_is_supplied_by_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,__power_supply_is_supplied_by___power_supply_is_supplied_by_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,cpufreq_table_index_unsorted_cpufreq_table_index_unsorted_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,cpufreq_frequency_table_get_index_cpufreq_frequency_table_get_index_1,62,62,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hid_find_field_hid_find_field_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hid_find_field_hid_find_field_2,refused,32,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hid_find_field_hid_find_field_3,refused,32,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hidinput_get_led_field_hidinput_get_led_field_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hidinput_get_led_field_hidinput_get_led_field_2,refused,32,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hidinput_get_led_field_hidinput_get_led_field_3,refused,32,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hidinput_count_leds_hidinput_count_leds_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hidinput_count_leds_hidinput_count_leds_2,refused,64,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hidinput_count_leds_hidinput_count_leds_3,refused,64,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hidinput_locate_usage_hidinput_locate_usage_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hidinput_locate_usage_hidinput_locate_usage_2,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hidinput_locate_usage_hidinput_locate_usage_3,96,96,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hidinput_locate_usage_hidinput_locate_usage_4,96,96,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hidinput_locate_usage_hidinput_locate_usage_1,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hidinput_locate_usage_hidinput_locate_usage_2,refused,refused,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hidinput_locate_usage_hidinput_locate_usage_3,96,96,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hidinput_locate_usage_hidinput_locate_usage_4,96,96,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hid_ignore_hid_ignore_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hid_ignore_hid_ignore_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hid_ignore_hid_ignore_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hid_ignore_hid_ignore_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,hid_ignore_hid_ignore_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,strstr_strstr_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,strstr_strstr_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,strstr_strstr_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,strnstr_strnstr_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,strnstr_strnstr_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,strcspn_strcspn_1,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,strcspn_strcspn_2,refused,refused,,owner_nosync=0; mustprogress=0,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,memchr_inv_memchr_inv_1,64,64,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,memchr_inv_memchr_inv_1,61,61,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,memchr_inv_memchr_inv_1,64,64,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,memchr_inv_memchr_inv_1,64,64,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,memchr_inv_memchr_inv_1,64,64,,owner_nosync=1; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+loop_proof,try_get_uprobe_try_get_uprobe_1,refused,refused,,owner_nosync=0; mustprogress=1,results/p-loop-local-effects-20261021/frontier-after.tsv
+source,newly_proved_loops,,26,,No source state-space bound or loop effect exclusions changed,results/p-loop-local-effects-20261021
+source,newly_eligible_roots,,17,,,results/p-loop-local-effects-20261021
+source,source_recompilations,,84,,,results/p-loop-local-effects-20261021
+source,changed_units,,12,,,results/p-loop-local-effects-20261021
+source,closed,,97,,,results/p-loop-local-effects-20261021
+source,before_stale,,58,,,results/p-loop-local-effects-20261021
+source,before_metadata_stale,,81,,,results/p-loop-local-effects-20261021
+source,abi_changed_bodies,,172,,,results/p-loop-local-effects-20261021
+source,before_abi_changed_bodies,,171,,,results/p-loop-local-effects-20261021
+paired_source,_find_first_bit,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,btf_name_valid_identifier,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,hidinput_count_leds,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,init_amd_cacheinfo,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,rwsem_spin_on_owner,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=True; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,adjust_historical_crosststamp,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,get_pi_state,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,ops_equal,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,err_pos,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,fgraph_retrieve_data,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,fgraph_retrieve_parent_data,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,bpf_prog_get_file_line,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,bpf_map_inc_not_zero,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,bpf_task_acquire,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,clear_stack_for_all_offs,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,arg_track_eq,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,__htab_map_lookup_elem,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,htab_map_hash,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,htab_map_lookup_elem,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,htab_lru_map_lookup_elem_sys,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,htab_percpu_map_lookup_percpu_elem,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,htab_of_map_lookup_elem,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,trie_lookup_elem,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,longest_prefix_match,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,bloom_map_peek_elem,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,hash,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,btf_find_next_decl_tag,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,btf_ctx_arg_offset,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,btf_type_ids_nocast_alias,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=True; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,refcount_inc_not_zero,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,pgdat_balanced,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,lruvec_lru_size,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,__absent_pages_in_range,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,get_pfn_range_for_nid,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,node_map_pfn_alignment,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,early_calculate_totalpages,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,vma_interval_tree_iter_first,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,vmap_node_shrink_count,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,reserve_mem_find_by_name_nolock,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,refcount_inc_not_zero.15179,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,llist_add.15339,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,refcount_inc_not_zero.15343,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,utf16s_to_utf8s,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,match_wildcard,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,bitmap_find_next_zero_area_off,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,bitmap_bitremap,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,xas_next_entry,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,iov_iter_gap_alignment,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,iov_iter_alignment,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,__find_nth_bit,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,_find_first_zero_bit,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,_find_first_andnot_bit,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,_find_first_and_bit,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,_find_first_and_and_bit,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,__find_nth_and_bit,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,__find_nth_and_andnot_bit,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,match_string,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,__sysfs_match_string,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,sha256_blocks_generic,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,xxh64_digest,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,xxh32,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,zlib_adler32,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,ZSTD_findFrameSizeInfo,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,glob_match_str,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,acpi_os_name_setup,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,acpi_of_match_device,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,acpi_info_matches_ids,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,map_madt_entry,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,acpi_rs_encode_bitmask,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,acpi_tb_validate_rsdp,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,match_device,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,auxiliary_match_id,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=True; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+paired_source,__power_supply_is_supplied_by,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,cpufreq_table_index_unsorted,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,cpufreq_frequency_table_get_index,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,hid_find_field,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,hidinput_get_led_field,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,hidinput_locate_usage,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,hid_ignore,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,strstr,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,strnstr,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,strcspn,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,memchr_inv,compiled,compiled,,paired_unit_identical=False; paired_object_identical=False; before_retained_identical=False; before_object_retained_identical=False,results/p-loop-local-effects-20261021
+paired_source,try_get_uprobe,compiled,compiled,,paired_unit_identical=True; paired_object_identical=True; before_retained_identical=False; before_object_retained_identical=True,results/p-loop-local-effects-20261021
+root_transition,ZSTD_decompressBound,component_link,component_link,,before: component unit ABI mismatch: ZSTD_findFrameSizeInfo; after: component unit ABI mismatch: ZSTD_findFrameSizeInfo,results/p-loop-local-effects-20261021
+root_transition,ZSTD_decompressionMargin,component_link,component_link,,before: component unit ABI mismatch: ZSTD_findFrameSizeInfo; after: component unit ABI mismatch: ZSTD_findFrameSizeInfo,results/p-loop-local-effects-20261021
+root_transition,ZSTD_findDecompressedSize,component_link,component_link,,before: component unit ABI mismatch: ZSTD_findFrameSizeInfo; after: component unit ABI mismatch: ZSTD_findFrameSizeInfo,results/p-loop-local-effects-20261021
+root_transition,ZSTD_findFrameCompressedSize,component_link,component_link,,before: component unit ABI mismatch: ZSTD_findFrameSizeInfo; after: component unit ABI mismatch: ZSTD_findFrameSizeInfo,results/p-loop-local-effects-20261021
+root_transition,ZSTD_findFrameSizeInfo,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,__absent_pages_in_range,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,__find_nth_and_andnot_bit,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,__find_nth_and_bit,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,__find_nth_bit,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,__htab_map_lookup_elem,loop_bound,loop_bound,,before: infinite loop detected at insn 761; after: infinite loop detected at insn 761,results/p-loop-local-effects-20261021
+root_transition,__power_supply_is_supplied_by,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,__resolve_freq,typed_pointer_producer,typed_pointer_producer,,"before: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-loop-local-effects-20261021
+root_transition,__sysfs_match_string,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,_find_first_and_and_bit,jump_limit,program_load,,before: The sequence of 8193 jumps is too complex.; after: ,results/p-loop-local-effects-20261021
+root_transition,_find_first_and_bit,jump_limit,program_load,,before: The sequence of 8193 jumps is too complex.; after: ,results/p-loop-local-effects-20261021
+root_transition,_find_first_andnot_bit,jump_limit,program_load,,before: The sequence of 8193 jumps is too complex.; after: ,results/p-loop-local-effects-20261021
+root_transition,_find_first_bit,jump_limit,program_load,,before: The sequence of 8193 jumps is too complex.; after: ,results/p-loop-local-effects-20261021
+root_transition,_find_first_zero_bit,jump_limit,program_load,,before: The sequence of 8193 jumps is too complex.; after: ,results/p-loop-local-effects-20261021
+root_transition,acpi_info_matches_ids,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,acpi_of_match_device,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,acpi_os_name_setup,instruction_limit,instruction_limit,,before: BPF program is too large. Processed 1000001 insn; after: BPF program is too large. Processed 1000001 insn,results/p-loop-local-effects-20261021
+root_transition,acpi_rs_encode_bitmask,instruction_limit,instruction_limit,,before: BPF program is too large. Processed 1000001 insn; after: BPF program is too large. Processed 1000001 insn,results/p-loop-local-effects-20261021
+root_transition,acpi_tb_validate_rsdp,unresolved_symbol,unresolved_symbol,,before: libbpf: failed to find BTF for extern 'strncmp' [18] section: -2; after: libbpf: failed to find BTF for extern 'strncmp' [18] section: -2,results/p-loop-local-effects-20261021
+root_transition,adjust_historical_crosststamp,instruction_limit,instruction_limit,,before: BPF program is too large. Processed 1000001 insn; after: BPF program is too large. Processed 1000001 insn,results/p-loop-local-effects-20261021
+root_transition,arg_track_eq,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,auxiliary_match_id,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,bitmap_bitremap,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,bitmap_find_next_zero_area_off,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,bitmap_remap,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-loop-local-effects-20261021
+root_transition,bloom_map_peek_elem,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-loop-local-effects-20261021
+root_transition,bloom_map_push_elem,nullable_memory,nullable_memory,,before: R8 invalid mem access 'mem_or_null'; after: R8 invalid mem access 'mem_or_null',results/p-loop-local-effects-20261021
+root_transition,bpf_map_inc_not_zero,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,bpf_prog_get_file_line,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,bpf_task_acquire,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,btf_ctx_arg_offset,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,btf_find_decl_tag_value,offset_bounds,offset_bounds,,before: value -2147483648 makes map_value pointer be out of bounds; after: value -2147483648 makes map_value pointer be out of bounds,results/p-loop-local-effects-20261021
+root_transition,btf_find_next_decl_tag,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,btf_name_valid_identifier,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,btf_type_ids_nocast_alias,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-loop-local-effects-20261021
+root_transition,check_zero_holes,loop_bound,loop_bound,,before: infinite loop detected at insn 142; after: infinite loop detected at insn 142,results/p-loop-local-effects-20261021
+root_transition,clear_stack_for_all_offs,btf_prototype,btf_prototype,,before: arg#1 has unsupported set of tags; after: arg#1 has unsupported set of tags,results/p-loop-local-effects-20261021
+root_transition,cpufreq_driver_resolve_freq,no_diagnostic_store,no_diagnostic_store,,before: ; after: ,results/p-loop-local-effects-20261021
+root_transition,cpufreq_frequency_table_get_index,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,cpufreq_table_index_unsorted,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,early_calculate_totalpages,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,early_memblock,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-loop-local-effects-20261021
+root_transition,err_pos,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-loop-local-effects-20261021
+root_transition,fgraph_retrieve_data,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,fgraph_retrieve_parent_data,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,filter_assign_type,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-loop-local-effects-20261021
+root_transition,filter_build_regex,component_link,component_link,,before: component unit ABI mismatch: regex_match_end; after: component unit ABI mismatch: regex_match_end,results/p-loop-local-effects-20261021
+root_transition,ftrace_match,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-loop-local-effects-20261021
+root_transition,get_next_freq,typed_pointer_producer,typed_pointer_producer,,"before: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-loop-local-effects-20261021
+root_transition,get_pfn_range_for_nid,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,get_pi_state,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,glob_match,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,glob_match_len,nullable_memory,nullable_memory,,"before: R2 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-loop-local-effects-20261021
+root_transition,glob_match_str,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,hash,program_load,program_load,,before: ; after: ,results/p-loop-local-effects-20261021
+root_transition,hid_find_field,loop_bound,loop_bound,,before: infinite loop detected at insn 81; after: infinite loop detected at insn 81,results/p-loop-local-effects-20261021
+root_transition,hid_ignore,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,hidinput_count_leds,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,hidinput_get_led_field,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,hidinput_getkeycode,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,hidinput_locate_usage,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,hidinput_setkeycode,pointer_provenance,pointer_provenance,,before: R6 invalid mem access 'trusted_ptr_or_null_'; after: R6 invalid mem access 'trusted_ptr_or_null_',results/p-loop-local-effects-20261021
+root_transition,htab_lru_map_gen_lookup,global_linkage,global_linkage,,before: callback function not static; after: callback function not static,results/p-loop-local-effects-20261021
+root_transition,htab_lru_map_lookup_elem,scalar_dereference,scalar_dereference,,before: R6 invalid mem access 'scalar'; after: R6 invalid mem access 'scalar',results/p-loop-local-effects-20261021
+root_transition,htab_lru_map_lookup_elem_sys,loop_bound,loop_bound,,before: infinite loop detected at insn 780; after: infinite loop detected at insn 780,results/p-loop-local-effects-20261021
+root_transition,htab_lru_percpu_map_lookup_percpu_elem,scalar_dereference,scalar_dereference,,before: R7 invalid mem access 'scalar'; after: R7 invalid mem access 'scalar',results/p-loop-local-effects-20261021
+root_transition,htab_map_gen_lookup,global_linkage,global_linkage,,before: callback function not static; after: callback function not static,results/p-loop-local-effects-20261021
+root_transition,htab_map_get_next_key,other,other,,before: libbpf: failed to alloc map '.bss.wkarg1' content buffer: -EINVAL; after: libbpf: failed to alloc map '.bss.wkarg1' content buffer: -EINVAL,results/p-loop-local-effects-20261021
+root_transition,htab_map_hash,program_load,program_load,,before: ; after: ,results/p-loop-local-effects-20261021
+root_transition,htab_map_lookup_elem,loop_bound,loop_bound,,before: infinite loop detected at insn 780; after: infinite loop detected at insn 780,results/p-loop-local-effects-20261021
+root_transition,htab_of_map_gen_lookup,global_linkage,global_linkage,,before: callback function not static; after: callback function not static,results/p-loop-local-effects-20261021
+root_transition,htab_of_map_lookup_elem,loop_bound,loop_bound,,before: infinite loop detected at insn 788; after: infinite loop detected at insn 788,results/p-loop-local-effects-20261021
+root_transition,htab_percpu_map_gen_lookup,global_linkage,global_linkage,,before: callback function not static; after: callback function not static,results/p-loop-local-effects-20261021
+root_transition,htab_percpu_map_lookup_percpu_elem,loop_bound,loop_bound,,before: infinite loop detected at insn 802; after: infinite loop detected at insn 802,results/p-loop-local-effects-20261021
+root_transition,init_amd_cacheinfo,unresolved_symbol,unresolved_symbol,,before: libbpf: extern (func ksym) 'native_cpuid': not found in kernel or module BTFs; after: libbpf: extern (func ksym) 'native_cpuid': not found in kernel or module BTFs,results/p-loop-local-effects-20261021
+root_transition,init_rootfs,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-loop-local-effects-20261021
+root_transition,iov_iter_alignment,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-loop-local-effects-20261021
+root_transition,iov_iter_gap_alignment,instruction_limit,instruction_limit,,before: BPF program is too large. Processed 1000001 insn; after: BPF program is too large. Processed 1000001 insn,results/p-loop-local-effects-20261021
+root_transition,llist_add.15339,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,longest_prefix_match,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,lruvec_lru_size,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,map_madt_entry,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,match_device,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,match_string,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,match_wildcard,instruction_limit,instruction_limit,,before: BPF program is too large. Processed 1000001 insn; after: BPF program is too large. Processed 1000001 insn,results/p-loop-local-effects-20261021
+root_transition,matrix_alloc_area,memory_bounds,memory_bounds,,"before: invalid access to memory, mem_size=56 off=56 size=8; after: invalid access to memory, mem_size=56 off=56 size=8",results/p-loop-local-effects-20261021
+root_transition,memchr_inv,btf_prototype,btf_prototype,,before: arg#0 reference type('UNKNOWN ') size cannot be determined: -22; after: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/p-loop-local-effects-20261021
+root_transition,node_map_pfn_alignment,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,ops_equal,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,pgdat_balanced,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,pnp_bus_match,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,process_pointer,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-loop-local-effects-20261021
+root_transition,refcount_inc_not_zero,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,refcount_inc_not_zero.15179,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,refcount_inc_not_zero.15343,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,regex_match_glob,nullable_memory,nullable_memory,,"before: R1 pointer arithmetic on mem_or_null prohibited, null-check it first; after: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/p-loop-local-effects-20261021
+root_transition,regex_match_middle,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-loop-local-effects-20261021
+root_transition,reserve_mem_find_by_name_nolock,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,rwsem_spin_on_owner,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,sha256_blocks_generic,instruction_limit,instruction_limit,,before: BPF program is too large. Processed 1000001 insn; after: BPF program is too large. Processed 1000001 insn,results/p-loop-local-effects-20261021
+root_transition,strcspn,program_load,program_load,,before: ; after: ,results/p-loop-local-effects-20261021
+root_transition,strict_iomem,other,other,,before: R1 type=scalar expected=fp; after: R1 type=scalar expected=fp,results/p-loop-local-effects-20261021
+root_transition,strnstr,nullable_memory,nullable_memory,,before: At subprogram exit the register R0 is not a scalar value (mem_or_null); after: At subprogram exit the register R0 is not a scalar value (mem_or_null),results/p-loop-local-effects-20261021
+root_transition,strstr,nullable_memory,nullable_memory,,before: At subprogram exit the register R0 is not a scalar value (mem_or_null); after: At subprogram exit the register R0 is not a scalar value (mem_or_null),results/p-loop-local-effects-20261021
+root_transition,trie_lookup_elem,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,try_get_uprobe,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,utf16s_to_utf8s,loop_bound,loop_bound,,before: infinite loop detected at insn 41; after: infinite loop detected at insn 41,results/p-loop-local-effects-20261021
+root_transition,vma_interval_tree_iter_first,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,vmap_node_shrink_count,instruction_limit,instruction_limit,,before: BPF program is too large. Processed 1000001 insn; after: BPF program is too large. Processed 1000001 insn,results/p-loop-local-effects-20261021
+root_transition,xas_next_entry,jump_limit,jump_limit,,before: The sequence of 8193 jumps is too complex.; after: The sequence of 8193 jumps is too complex.,results/p-loop-local-effects-20261021
+root_transition,xxh32,program_load,program_load,,before: ; after: ,results/p-loop-local-effects-20261021
+root_transition,xxh64_digest,loop_bound,program_load,,before: infinite loop detected at insn 153; after: ,results/p-loop-local-effects-20261021
+root_transition,zlib_adler32,loop_bound,loop_bound,,before: infinite loop detected at insn 250; after: infinite loop detected at insn 250,results/p-loop-local-effects-20261021
+root_transition,zlib_inflate,other,other,,before: R5 cannot write into rdonly_untrusted_mem; after: R5 cannot write into rdonly_untrusted_mem,results/p-loop-local-effects-20261021
+root_transition,zlib_inflateIncomp,typed_pointer_producer,typed_pointer_producer,,"before: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_; after: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/p-loop-local-effects-20261021
+root_transition,zstd_find_frame_compressed_size,component_link,component_link,,before: component unit ABI mismatch: ZSTD_findFrameSizeInfo; after: component unit ABI mismatch: ZSTD_findFrameSizeInfo,results/p-loop-local-effects-20261021
+transition_count,btf_prototype -> btf_prototype,,2,,,results/p-loop-local-effects-20261021
+transition_count,component_link -> component_link,,6,,,results/p-loop-local-effects-20261021
+transition_count,global_linkage -> global_linkage,,4,,,results/p-loop-local-effects-20261021
+transition_count,instruction_limit -> instruction_limit,,7,,,results/p-loop-local-effects-20261021
+transition_count,jump_limit -> jump_limit,,52,,,results/p-loop-local-effects-20261021
+transition_count,jump_limit -> program_load,,5,,,results/p-loop-local-effects-20261021
+transition_count,loop_bound -> loop_bound,,9,,,results/p-loop-local-effects-20261021
+transition_count,loop_bound -> program_load,,1,,,results/p-loop-local-effects-20261021
+transition_count,memory_bounds -> memory_bounds,,1,,,results/p-loop-local-effects-20261021
+transition_count,no_diagnostic_store -> no_diagnostic_store,,1,,,results/p-loop-local-effects-20261021
+transition_count,nullable_memory -> nullable_memory,,8,,,results/p-loop-local-effects-20261021
+transition_count,offset_bounds -> offset_bounds,,1,,,results/p-loop-local-effects-20261021
+transition_count,other -> other,,11,,,results/p-loop-local-effects-20261021
+transition_count,pointer_provenance -> pointer_provenance,,1,,,results/p-loop-local-effects-20261021
+transition_count,program_load -> program_load,,4,,,results/p-loop-local-effects-20261021
+transition_count,scalar_dereference -> scalar_dereference,,2,,,results/p-loop-local-effects-20261021
+transition_count,typed_pointer_producer -> typed_pointer_producer,,3,,,results/p-loop-local-effects-20261021
+transition_count,unresolved_symbol -> unresolved_symbol,,2,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_btf_prototype,,80,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_call_structure,,24,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_component_link,,269,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_global_linkage,,4,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_instruction_limit,,7,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_jump_limit,,54,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_linked_codegen,,1,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_loop_bound,,113,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_memory_alignment,,12,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_memory_bounds,,53,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_native_catalog,,1,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_no_diagnostic,,2,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_no_diagnostic_store,,44,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_not_compiled,,204,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_nullable_memory,,113,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_offset_bounds,,15,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_other,,65,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_ownership,,2,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_pointer_provenance,,84,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_program_load,,4,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_return_abi,,55,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_scalar_dereference,,145,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_stack,,5,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_typed_pointer_producer,,230,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_unbounded_pointer_offset,,57,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_unmeasured,,15543,,,results/p-loop-local-effects-20261021
+whole_image_frontier,before_unresolved_symbol,,450,,,results/p-loop-local-effects-20261021
+verdict_reuse,before,,6,,Exact ELF/field-authority reuse or completed same-arm KVM checkpoint,results/p-loop-local-effects-20261021
+whole_image_frontier,after_btf_prototype,,80,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_call_structure,,24,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_component_link,,269,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_global_linkage,,4,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_instruction_limit,,7,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_jump_limit,,49,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_linked_codegen,,1,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_loop_bound,,112,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_memory_alignment,,12,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_memory_bounds,,53,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_native_catalog,,1,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_no_diagnostic,,2,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_no_diagnostic_store,,44,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_not_compiled,,204,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_nullable_memory,,113,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_offset_bounds,,15,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_other,,65,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_ownership,,2,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_pointer_provenance,,84,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_program_load,,4,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_return_abi,,55,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_scalar_dereference,,145,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_stack,,5,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_typed_pointer_producer,,230,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_unbounded_pointer_offset,,57,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_unmeasured,,15543,,,results/p-loop-local-effects-20261021
+whole_image_frontier,after_unresolved_symbol,,450,,,results/p-loop-local-effects-20261021
+verdict_reuse,after,,99,,Exact ELF/field-authority reuse or completed same-arm KVM checkpoint,results/p-loop-local-effects-20261021
+differential,_find_first_bit_canonical_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""function"": ""_find_first_bit"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 1032, ""rc"": 6}",results/p-loop-local-effects-20261021/graph-summary.json
+differential,_find_first_bit_canonical_after,,0,,"{""arm"": ""after"", ""cases"": 0, ""function"": ""_find_first_bit"", ""load_only"": true, ""mode"": ""canonical"", ""object_bytes"": 1032, ""rc"": 0}",results/p-loop-local-effects-20261021/graph-summary.json
+differential,_find_first_bit_l1_before,,0,,"{""arm"": ""before"", ""cases"": 0, ""expected_binding_refusal"": false, ""function"": ""_find_first_bit"", ""mode"": ""l1"", ""object_bytes"": 1032, ""rc"": 6}",results/p-loop-local-effects-20261021/graph-summary.json
+differential,_find_first_bit_l1_after,,3979,,"{""arm"": ""after"", ""cases"": 3979, ""function"": ""_find_first_bit"", ""internal_pointer_slots_normalized"": false, ""mode"": ""l1"", ""object_bytes"": 1032, ""rc"": 0, ""return_and_all_bytes_equal"": true}",results/p-loop-local-effects-20261021/graph-summary.json
+executed_unit,_find_first_bit_before,,True,,Exact measured compiler unit before normal target-image relocation; separate original canonical IR execution,results/p-loop-local-effects-20261021/graphs/_find_first_bit/before-executed-_find_first_bit.bc.gz
+executed_unit,_find_first_bit_after,,True,,Exact measured compiler unit before normal target-image relocation; separate original canonical IR execution,results/p-loop-local-effects-20261021/graphs/_find_first_bit/after-executed-_find_first_bit.bc.gz
+execution_scope,bitmap_inputs,,3979,,"_find_first_bit: 23 sizes through 1024 bits, byte positions, scalar bit patterns including bit63, three fills; compare result and all 1032 bytes; no pointer normalization",results/p-loop-local-effects-20261021
+host_controls,test_finite_memory_loop_iterators,,54,,"Loop-local reads/writes and out-of-loop synchronization; in-loop synchronization, volatile reads and unknown effects stay excluded",results/p-loop-local-effects-20261021/test_finite_memory_loop_iterators.log
+host_controls,test_finite_read_calls,,12,,"Loop-local reads/writes and out-of-loop synchronization; in-loop synchronization, volatile reads and unknown effects stay excluded",results/p-loop-local-effects-20261021/test_finite_read_calls.log
+host_controls,test_periodic_read_calls,,10,,"Loop-local reads/writes and out-of-loop synchronization; in-loop synchronization, volatile reads and unknown effects stay excluded",results/p-loop-local-effects-20261021/test_periodic_read_calls.log
+host_controls,periodic_native_comparisons,,63,,Host diagnostics; no KVM credit,results/p-loop-local-effects-20261021/periodic-controls.log
+host_controls,source_iterator_controls,,17,,Existing source progress and refusal controls pass,results/p-loop-local-effects-20261021/iterator-controls.log
+execution_image_relocation,before,,1,,Existing C++ image linker checks target KOperation prototype; no field offsets change,results/p-loop-local-effects-20261021/graphs/_find_first_bit/before-image-relocation.log
+execution_image_relocation,after,,1,,Existing C++ image linker checks target KOperation prototype; no field offsets change,results/p-loop-local-effects-20261021/graphs/_find_first_bit/after-image-relocation.log
+compiler,LLVM,,18.1.3,,"C++ LLVM passes and BPF backend; no kernel, verifier or budget changes",results/p-loop-local-effects-20261021
+lowering_scope,loop_effects,,existing complete state-space proof,,"Loop body checks still exclude atomic/volatile synchronization, unknown calls and variable write addresses; no enclosing nosync attribute or new LLVM fact is needed",results/p-loop-local-effects-20261021
+kernel_limitation,canonical,,"configured-image coverage, not upstream-stock admission",,Retained BPF_MAX_SUBPROGS=2048 versus upstream 7.1.8=256; NULL/typed-byte-call gaps; canonical load-only; strict-L1 execution,results/p-loop-local-effects-20261021
+kernel,native,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,,results/p-loop-local-effects-20261021
+kernel,canonical,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,,results/p-loop-local-effects-20261021
+kernel,l1,,Linux (none) 7.1.8 #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026 x86_64 GNU/Linux,,,results/p-loop-local-effects-20261021
+raw_receipt_audit,before,,111,,complete raw triplets=111; missing=0,results/p-loop-local-effects-20261021/receipt-audit.json
+raw_receipt_audit,after,,16,,complete raw triplets=16; missing=0,results/p-loop-local-effects-20261021/receipt-audit.json
+remaining_context_problem,typed_entry_producers,,169,,Previous C++ probe found no existing scalar-writer proof for the inferred profiles; typed context authority remains required,results/p-scalar-data-results-20261021/remaining-entry-census
+diagnostic,initial_fixture,,0,,Unbounded fixture payload offset refused canonical admission; bounded private input writes in corrected fixture. Original KOperation numeric ID refused L1 load; normal image relocation repairs it. Initial attempts get no execution credit,results/p-loop-local-effects-20261021/initial-fixture
+diagnostic,utility_build,,0,,LLVM-config supplied -fno-exceptions; corrected diagnostic image-link build enables its existing C++ exceptions,results/p-loop-local-effects-20261021/build-image-link-command.json
+exploratory,scalar_memory_census,,145,,C++ memory census; mixed reads/writes need separate contracts; no candidate from this probe was applied,results/p-scalar-read-frontier-20261021/memory-census.cpp
+exploratory,loaded_word_prototype,,3,,Three scalar-failing roots matched a source-layout prototype; prototype was not applied to this batch,results/p-scalar-read-frontier-20261021/probe-loaded.tsv

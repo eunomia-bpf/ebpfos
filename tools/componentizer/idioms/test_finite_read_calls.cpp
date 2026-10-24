@@ -90,7 +90,7 @@ exit:
     if(test==7)loop.setLoopID(nullptr);
     if(test==8)owner.removeFnAttr(Attribute::NoSync);
     if(verifyModule(*module,&errs()))return 3;
-    auto bits=ebpfos::finiteMemoryLoopStateBits(loop);bool expected=test<2 || test==10;
+    auto bits=ebpfos::finiteMemoryLoopStateBits(loop);bool expected=test<2 || test==8 || test==10;
     if(bool(bits)!=expected || bits && *bits!=16) {
       std::cerr<<"case="<<test<<" unexpected source state\n";return 4;
     }

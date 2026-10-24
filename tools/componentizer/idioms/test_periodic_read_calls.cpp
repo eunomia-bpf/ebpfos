@@ -67,7 +67,7 @@ exit:
     if(test==7)loop.setLoopID(nullptr);
     if(test==8)owner.removeFnAttr(Attribute::NoSync);
     if(verifyModule(*module,&errs()))return 3;
-    auto bound=ebpfos::periodicReadLoopBound(loop);bool expected=test<2;
+    auto bound=ebpfos::periodicReadLoopBound(loop);bool expected=test<2 || test==8;
     if(bool(bound)!=expected || bound && *bound!=255) {
       std::cerr<<"case="<<test<<" unexpected bound\n";return 4;
     }

@@ -164,7 +164,7 @@ After w iterations it must be zero. The added scalar predicate is therefore
 redundant, with every original exit and memory effect retained. No memory
 bound, pointer fact or verifier budget follows from that termination proof.
 
-The [October 21 guard-visibility comparison](../../experiments/p-asm-files/loop-guard-canonicalization-20261021/analysis.md) found that later loop analysis missed the redundant guard's Boolean form and replaced a finite loop with nested iterators. Run LLVM simplification only when the geometric pass changed a function; broad late simplification can undo unrelated bit-count lowering. The source recurrence, effects and complete iteration range stay intact. The adjacent CSV separates baseline prototype changes from the compiler gain.
+The [October 21 guard-visibility comparison](../../experiments/p-asm-files/loop-guard-canonicalization-20261021/analysis.md) found that later loop analysis missed the redundant guard's Boolean form and replaced a finite loop with nested iterators. Run LLVM simplification only when the geometric pass changed a function; broad late simplification can undo unrelated bit-count lowering. The source recurrence, effects and complete iteration range stay intact. The adjacent CSV separates baseline prototype changes from the compiler gain. The [loop effect follow-up](../../experiments/p-asm-files/loop-local-effects-20261021/analysis.md) recovers the existing source bound when surrounding effects remove `nosync`; synchronization, volatile reads and unknown calls inside the loop remain exclusions.
 
 An initial host expectation of 65 iterations for unguarded zero was wrong:
 the original IR takes 64. The 80 retained native boundary comparisons include

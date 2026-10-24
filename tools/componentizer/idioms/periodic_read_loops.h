@@ -14,9 +14,7 @@ namespace ebpfos {
 // before that repeated state. This is a source bound, not a verifier work cap.
 inline std::optional<uint64_t> periodicReadLoopBound(llvm::Loop &loop) {
   using namespace llvm;
-  Function &function = *loop.getHeader()->getParent();
-  if (!hasMustProgress(&loop) || !loop.getSubLoops().empty() ||
-      !function.hasFnAttribute(Attribute::NoSync))
+  if (!hasMustProgress(&loop) || !loop.getSubLoops().empty())
     return std::nullopt;
   auto *latch = loop.getLoopLatch();
   auto *outside = loop.getLoopPredecessor();

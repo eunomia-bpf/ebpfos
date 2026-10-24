@@ -22,7 +22,9 @@ inline std::optional<unsigned> finiteMemoryLoopStateBits(llvm::Loop &loop) {
   using namespace llvm;
   Function &owner=*loop.getHeader()->getParent();
   const auto &layout=owner.getParent()->getDataLayout();
-  if (!hasMustProgress(&loop) || !owner.hasFnAttribute(Attribute::NoSync) ||
+  // The loop body below excludes synchronization; effects elsewhere in the
+  // function do not change this transition or establish its finite bound.
+  if (!hasMustProgress(&loop) ||
       layout.getPointerSize(0)!=8 || layout.getIndexSizeInBits(0)!=64 ||
       !loop.getLoopPredecessor() || !loop.getLoopLatch())return std::nullopt;
   // An outer transition includes complete inner traversals. Each inner loop
