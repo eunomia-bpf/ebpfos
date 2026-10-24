@@ -1,0 +1,278 @@
+kind,item,count,function,id,instruction,btf_id,type,field,offset,property,stop_class,conditional,associated_functions,null_observations,integer_addresses,read_promotion,verified_gain,linked_gain,detail
+unchanged_output,scalar,1,,,,,,,,,,,,,,,,,
+unchanged_output,sites,1,,,,,,,,,,,,,,,,,
+unchanged_output,pointers,1,,,,,,,,,,,,,,,,,
+unchanged_output,nulls,1,,,,,,,,,,,,,,,,,
+unchanged_output,hints.writers.tsv,1,,,,,,,,,,,,,,,,,
+unchanged_output,hints.writers.tsv.fields.tsv,1,,,,,,,,,,,,,,,,,
+unchanged_output,hints.writers.tsv.effects.tsv,1,,,,,,,,,,,,,,,,,
+unchanged_output,hints.writers.tsv.unknown.tsv,1,,,,,,,,,,,,,,,,,
+unchanged_output,hints.writers.tsv.arguments.tsv,1,,,,,,,,,,,,,,,,,
+field_name_repair,__cacheline_group_end__net_device_read_txrx -> xdp_prog,1,,,,46758,net_device,xdp_prog,168,rcu,,,,,,0,,,zero-size member shared the offset; properties/counts/permissions unchanged
+field_name_repair,__cacheline_group_end__net_device_read_txrx -> xdp_prog,1,,,,46759,net_device,xdp_prog,168,rcu,,,,,,0,,,zero-size member shared the offset; properties/counts/permissions unchanged
+field_name_repair,dev_tracker -> qdisc,1,,,,46781,netdev_queue,qdisc,8,rcu,,,,,,0,,,zero-size member shared the offset; properties/counts/permissions unchanged
+field_name_repair,dev_tracker -> qdisc,1,,,,46782,netdev_queue,qdisc,8,rcu,,,,,,0,,,zero-size member shared the offset; properties/counts/permissions unchanged
+field_name_repair,_pad2_ -> per_cpu_nodestats,1,,,,48656,pglist_data,per_cpu_nodestats,4160,percpu,,,,,,0,,,zero-size member shared the offset; properties/counts/permissions unchanged
+field_name_repair,__cacheline_group_end__sock_write_rx -> sk_rx_dst,1,,,,53373,sock,sk_rx_dst,176,rcu,,,,,,0,,,zero-size member shared the offset; properties/counts/permissions unchanged
+field_name_repair,posix_cputimers -> ptracer_cred,1,,,,54422,task_struct,ptracer_cred,1416,rcu,,,,,,0,,,zero-size member shared the offset; properties/counts/permissions unchanged
+field_name_repair,posix_cputimers -> ptracer_cred,1,,,,54423,task_struct,ptracer_cred,1416,rcu,,,,,,0,,,zero-size member shared the offset; properties/counts/permissions unchanged
+scope,source_functions,20965,,,,,,,,,,,,,,,,,
+annotation_obligations,percpu,85,,,,,,,,,,,,,,0,,,
+annotation_obligations,rcu,168,,,,,,,,,,,,,,0,,,
+source_reader,annotation_field_load,1,flush_signal_handlers,,5,54422,task_struct,sighand,1496,rcu,pointer_origin,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,flag_nproc_exceeded,,10,54422,task_struct,cred,1432,rcu,loop_bounds,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,ops_references_ip,,11,41557,ftrace_ops_hash,filter_hash,8,rcu,loop_bounds,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,ops_references_ip,,24,41557,ftrace_ops_hash,notrace_hash,0,rcu,loop_bounds,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,ops_references_ip,,79,41557,ftrace_ops_hash,notrace_hash,0,rcu,loop_bounds,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,__ftrace_hash_rec_update,,20,41557,ftrace_ops_hash,filter_hash,8,rcu,pointer_origin,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,__ftrace_hash_rec_update,,22,41557,ftrace_ops_hash,notrace_hash,0,rcu,pointer_origin,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,ftrace_ops_test,,19,41557,ftrace_ops_hash,filter_hash,8,rcu,pointer_origin,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,ftrace_ops_test,,26,41557,ftrace_ops_hash,notrace_hash,0,rcu,pointer_origin,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,hash_contains_ip,,3,41557,ftrace_ops_hash,filter_hash,8,rcu,loop_bounds,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,hash_contains_ip,,47,41557,ftrace_ops_hash,notrace_hash,0,rcu,loop_bounds,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,ftrace_find_tramp_ops_next,,8,41552,ftrace_ops,next,8,rcu,loop_bounds,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,trace_set_buffer_entries,,26,32224,array_buffer,data,16,percpu,index_range,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,bpf_get_current_uid_gid,,25,54422,task_struct,cred,1432,rcu,index_range,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,refresh_zone_stat_thresholds,,24,48656,pglist_data,per_cpu_nodestats,4160,percpu,index_range,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,cpu_vm_stats_fold,,78,48656,pglist_data,per_cpu_nodestats,4160,percpu,pointer_origin,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,__zone_set_pageset_high_and_batch,,32,59356,zone,per_cpu_pageset,88,percpu,index_range,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,mas_empty_area,,38,45745,maple_tree,ma_root,8,rcu,pointer_may_be_NULL,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,mas_state_walk,,23,45745,maple_tree,ma_root,8,rcu,pointer_origin,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,radix_tree_tag_get,,21,59183,xarray,xa_head,8,rcu,loop_bounds,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,radix_tree_tag_clear,,13,59183,xarray,xa_head,8,rcu,pointer_origin,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,radix_tree_next_chunk,,41,59183,xarray,xa_head,8,rcu,pointer_may_be_NULL,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,radix_tree_next_chunk,,57,59183,xarray,xa_head,8,rcu,pointer_may_be_NULL,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,__radix_tree_lookup,,17,59183,xarray,xa_head,8,rcu,loop_bounds,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,__radix_tree_lookup,,33,59183,xarray,xa_head,8,rcu,loop_bounds,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,xas_start,,52,59183,xarray,xa_head,8,rcu,pointer_origin,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_reader,annotation_field_load,1,xas_find_marked,,39,59183,xarray,xa_head,8,rcu,pointer_origin,,,,,0,,,source association; not mapped to rejected bytecode PC; instance/lifetime proof open
+source_write,null,1,perf_event_ibs_init,,20,48235,perf_ibs,pcpu,400,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,perf_event_ibs_init,,28,48235,perf_ibs,pcpu,400,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,perf_ibs_pmu_init,,12,48235,perf_ibs,pcpu,400,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,perf_ibs_pmu_init,,17,48235,perf_ibs,pcpu,400,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,bpf_int_jit_compile,,140,34102,bpf_prog_aux,priv_stack_ptr,88,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,bpf_int_jit_compile,,599,34102,bpf_prog_aux,priv_stack_ptr,88,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,__mmput,,13,253,,exe_file,1152,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,dup_mm_exe_file,,6,253,,exe_file,1152,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,set_mm_exe_file,,76,253,,exe_file,1152,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,replace_mm_exe_file,,238,253,,exe_file,1152,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,copy_sighand,,45,54422,task_struct,sighand,1496,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,ptrace_init_task,,19,54422,task_struct,parent,1120,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,ptrace_init_task,,98,54422,task_struct,ptracer_cred,1416,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,__ptrace_link,,24,54422,task_struct,parent,1120,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,__ptrace_link,,45,54422,task_struct,ptracer_cred,1416,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,__ptrace_unlink,,22,54422,task_struct,parent,1120,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,__ptrace_unlink,,40,54422,task_struct,ptracer_cred,1416,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,ptrace_link,,34,54422,task_struct,parent,1120,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,ptrace_link,,55,54422,task_struct,ptracer_cred,1416,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,init_worker_pool,,127,59183,xarray,xa_head,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,put_unbound_pool,,73,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,alloc_workqueue_va,,323,58856,workqueue_struct,cpu_pwq,264,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,alloc_workqueue_va,,594,58856,workqueue_struct,cpu_pwq,264,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,destroy_workqueue,,451,58856,workqueue_struct,dfl_pwq,168,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,apply_wqattrs_commit,,174,58856,workqueue_struct,dfl_pwq,168,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,notifier_chain_register,,29,46952,notifier_block,next,8,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,srcu_init_notifier_head,,46,53570,srcu_notifier_head,head,432,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,commit_creds,,188,54422,task_struct,real_cred,1424,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,commit_creds,,191,54422,task_struct,cred,1432,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,exit_creds,,6,54422,task_struct,real_cred,1424,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,exit_creds,,10,54422,task_struct,cred,1432,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,copy_creds,,28,54422,task_struct,real_cred,1424,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,copy_creds,,150,54422,task_struct,real_cred,1424,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,copy_creds,,152,54422,task_struct,cred,1432,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,housekeeping_setup,,148,42527,housekeeping,cpumasks[],0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,housekeeping_setup,,338,42527,housekeeping,cpumasks[],0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,init_rootdomain,,50,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,cpu_attach_domain,,126,52039,sched_domain,child,8,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,housekeeping_update,,106,42527,housekeeping,cpumasks[],0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,housekeeping_init,,75,42527,housekeeping,cpumasks[],0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,percpu_free_rwsem,,8,48023,percpu_rw_semaphore,read_count,48,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,percpu_down_write,,50,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,__percpu_init_rwsem,,8,48023,percpu_rw_semaphore,read_count,48,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,__percpu_init_rwsem,,23,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,freq_constraints_init,,63,32705,blocking_notifier_head,head,32,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,freq_constraints_init,,126,32705,blocking_notifier_head,head,32,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,nbcon_alloc,,24,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,alloc_desc,,31,44188,irq_desc,kstat_irqs,96,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,alloc_desc,,180,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,irq_alloc_matrix,,57,44282,irq_matrix,maps,40,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,rcu_tasks_one_gp,,103,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,rcu_tasks_one_gp,,431,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,finish_rcuwait,,3,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,init_srcu_struct_fields,,228,53576,srcu_struct,sda,8,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,init_srcu_struct_fields,,229,53576,srcu_struct,srcu_ctrp,0,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,cleanup_srcu_struct,,136,53576,srcu_struct,sda,8,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,__do_trace_sys_enter,,30,54422,task_struct,trc_reader_scp,896,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,__do_trace_sys_exit,,30,54422,task_struct,trc_reader_scp,896,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,__futex_pivot_hash,,112,253,,futex_phash,224,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,futex_mm_init,,38,253,,futex_phash,224,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,futex_mm_init,,42,253,,futex_ref,272,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,futex_hash_allocate,,72,253,,futex_ref,272,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,tracepoint_probe_unregister,,240,56702,tracepoint,funcs,48,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,tracepoint_probe_unregister,,304,56702,tracepoint,funcs,48,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,ftrace_shutdown,,68,41557,ftrace_ops_hash,filter_hash,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,ftrace_shutdown,,70,41557,ftrace_ops_hash,notrace_hash,0,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,ftrace_free_filter,,70,41557,ftrace_ops_hash,filter_hash,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,ftrace_free_filter,,72,41557,ftrace_ops_hash,notrace_hash,0,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,__register_ftrace_function,,37,41552,ftrace_ops,next,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,ftrace_startup_subops,,134,41557,ftrace_ops_hash,filter_hash,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,ftrace_startup_subops,,149,41557,ftrace_ops_hash,filter_hash,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,ftrace_startup_subops,,178,41557,ftrace_ops_hash,filter_hash,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,ftrace_startup_subops,,182,41557,ftrace_ops_hash,notrace_hash,0,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,ftrace_startup_subops,,213,41557,ftrace_ops_hash,filter_hash,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,ftrace_startup_subops,,215,41557,ftrace_ops_hash,notrace_hash,0,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,ftrace_shutdown_subops,,68,41557,ftrace_ops_hash,filter_hash,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,ftrace_shutdown_subops,,70,41557,ftrace_ops_hash,notrace_hash,0,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,update_ftrace_direct_add,,178,41557,ftrace_ops_hash,filter_hash,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,update_ftrace_direct_add,,183,41557,ftrace_ops_hash,filter_hash,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,update_ftrace_direct_del,,181,41557,ftrace_ops_hash,filter_hash,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,clear_ftrace_pids,,80,54986,trace_array,function_pids,440,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,clear_ftrace_pids,,86,54986,trace_array,function_no_pids,448,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,alloc_buffer,,81,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,rb_allocate_cpu_buffer,,73,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,allocate_trace_buffer,,179,32224,array_buffer,data,16,percpu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,free_trace_buffers,,12,32224,array_buffer,data,16,percpu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,register_ftrace_export,,209,56129,trace_export,next,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,trace_pid_list_alloc,,25,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,handle_func_repeats,,13,54986,trace_array,last_func_repeats,544,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,__ftrace_clear_event_pids,,127,54986,trace_array,filtered_pids,128,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,__ftrace_clear_event_pids,,133,54986,trace_array,filtered_no_pids,136,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,perf_trace_event_init,,204,55069,trace_event_call,perf_events,96,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,perf_trace_event_init,,258,55069,trace_event_call,perf_events,96,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,process_preds,,1401,39909,event_filter,prog,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,apply_event_filter,,38,55491,trace_event_file,filter,24,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,apply_event_filter,,81,55491,trace_event_file,filter,24,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,trigger_data_alloc,,48,40128,event_trigger_data,filter,24,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,set_trigger_filter,,65,40128,event_trigger_data,filter,24,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,set_trigger_filter,,93,40128,event_trigger_data,filter,24,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,perf_event_attach_bpf_prog,,113,55069,trace_event_call,prog_array,104,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,perf_event_detach_bpf_prog,,135,55069,trace_event_call,prog_array,104,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,uprobe_prog_run,,75,54422,task_struct,trc_reader_scp,896,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,__uprobe_perf_func,,48,54422,task_struct,trc_reader_scp,896,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,irq_work_sync,,31,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,check_special_kfunc,,117,33934,bpf_mem_alloc,caches,0,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,bpf_async_refcount_put,,51,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,bpf_async_update_prog_callback,,39,32813,bpf_async_cb,callback_fn,16,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,bpf_wq_work,,80,54422,task_struct,trc_reader_scp,896,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,bpf_task_work_ctx_put,,51,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,bpf_task_work_callback,,38,54422,task_struct,trc_reader_scp,896,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,bpf_iter_run_prog,,35,54422,task_struct,trc_reader_scp,896,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,alloc_extra_elems,,75,33257,bpf_htab,extra_elems,768,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,pcpu_freelist_init,,6,47717,pcpu_freelist,freelist,0,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,bpf_ringbuf_alloc,,177,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,bpf_selem_alloc,,33,33812,bpf_local_storage_data,smap,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,bpf_selem_link_storage_nolock,,16,33814,bpf_local_storage_elem,local_storage,32,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,bpf_local_storage_alloc,,62,33814,bpf_local_storage_elem,local_storage,32,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,bpf_selem_unlink_nofail,,206,33812,bpf_local_storage_data,smap,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,bpf_selem_unlink_nofail,,383,33814,bpf_local_storage_elem,local_storage,32,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,bpf_selem_unlink_nofail,,389,33814,bpf_local_storage_elem,local_storage,32,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,__bpf_prog_enter_sleepable_recur,,26,54422,task_struct,trc_reader_scp,896,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,__bpf_prog_enter_sleepable,,26,54422,task_struct,trc_reader_scp,896,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,bpf_mem_alloc_init,,99,33934,bpf_mem_alloc,cache,8,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,bpf_mem_alloc_init,,183,33934,bpf_mem_alloc,caches,0,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,init_refill_work,,8,51157,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,bpf_mem_alloc_percpu_init,,10,33934,bpf_mem_alloc,caches,0,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,bpf_prog_assoc_struct_ops,,87,34102,bpf_prog_aux,st_ops_assoc,1368,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,ebpfos_executor_root_commit,,113,38939,ebpfos_executor_root_slot,active,40,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,perf_pmu_register,,133,48957,pmu,cpu_pmu_context,104,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,perf_event_init_task,,50,54422,task_struct,perf_ctx_data,1864,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,uprobe_apply,,32,54422,task_struct,trc_reader_scp,896,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,uprobe_handle_trampoline,,118,54422,task_struct,trc_reader_scp,896,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,handle_syscall_uprobe,,34,54422,task_struct,trc_reader_scp,896,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,uprobe_notify_resume,,130,54422,task_struct,trc_reader_scp,896,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,free_area_init_node,,18,48656,pglist_data,per_cpu_nodestats,4160,percpu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,free_area_init_core,,5,48656,pglist_data,per_cpu_nodestats,4160,percpu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,__vma_start_exclude_readers,,115,51158,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,setup_zone_pageset,,7,59356,zone,per_cpu_zonestats,96,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,setup_zone_pageset,,13,59356,zone,per_cpu_pageset,88,percpu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,setup_per_cpu_pageset,,31,48656,pglist_data,per_cpu_nodestats,4160,percpu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,zone_pcp_init,,2,59356,zone,per_cpu_pageset,88,percpu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,zone_pcp_init,,4,59356,zone,per_cpu_zonestats,96,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,zone_pcp_reset,,92,59356,zone,per_cpu_pageset,88,percpu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,zone_pcp_reset,,97,59356,zone,per_cpu_zonestats,96,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,__kmem_cache_release,,8,44912,kmem_cache,cpu_sheaves,0,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,do_kmem_cache_create,,435,44912,kmem_cache,cpu_sheaves,0,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,do_faccessat,,125,54422,task_struct,cred,1432,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,do_faccessat,,251,54422,task_struct,cred,1432,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,unshare_sighand,,41,54423,task_struct,sighand,1496,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,inode_init_once,,36,59183,xarray,xa_head,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,expand_files,,215,40630,files_struct,fdt,32,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,alloc_vfsmnt,,53,46414,mount,mnt_pcp,88,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,simple_xattr_add,,321,51602,rhash_head,next,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,simple_offset_init,,8,45745,maple_tree,ma_root,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,pidfs_add_pid,,540,51602,rhash_head,next,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,kernfs_rename_ns,,154,44754,kernfs_node,__parent,8,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,kernfs_rename_ns,,162,44754,kernfs_node,name,16,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,kernfs_rename_ns,,171,44754,kernfs_node,name,16,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,rhashtable_insert_slow,,316,51602,rhash_head,next,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,rhashtable_insert_slow,,437,51602,rhash_head,next,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,__rhashtable_init_noprof,,202,51605,rhashtable,tbl,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,__rhashtable_init_noprof,,219,51158,rcuwait,task,0,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,__percpu_counter_init_many,,27,47991,percpu_counter,counters,32,percpu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,__input_release_device,,13,43381,input_dev,grab,488,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,input_grab_device,,84,43381,input_dev,grab,488,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,mas_wr_store_entry,,645,45745,maple_tree,ma_root,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,mas_wr_store_entry,,2893,45745,maple_tree,ma_root,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,mas_wr_store_entry,,3049,45745,maple_tree,ma_root,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,mas_wr_store_entry,,3061,45745,maple_tree,ma_root,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,mas_new_root,,33,45745,maple_tree,ma_root,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,mas_new_root,,120,45745,maple_tree,ma_root,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,cp_is_new_root,,310,45736,maple_copy,slot[],168,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,mas_wmb_replace,,65,45745,maple_tree,ma_root,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,mas_root_expand,,154,45745,maple_tree,ma_root,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,mas_dup_build,,657,45745,maple_tree,ma_root,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,__mt_destroy,,8,45745,maple_tree,ma_root,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,delete_node,,91,59183,xarray,xa_head,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,delete_node,,185,59183,xarray,xa_head,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,radix_tree_extend,,134,59183,xarray,xa_head,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,idr_destroy,,78,59183,xarray,xa_head,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,xas_store,,300,59183,xarray,xa_head,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,source_origin_needs_lifetime_and_null_check,1,xas_store,,378,59183,xarray,xa_head,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,integer_address_not_pointee,1,xas_create,,239,59183,xarray,xa_head,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,__xas_nomem,,109,59178,xa_node,parent,8,rcu,,0,0,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_write,null,1,xa_destroy,,19,59183,xarray,xa_head,8,rcu,,0,1,,,0,,,full pointer-cell write only; initialization/bulk/aliases/publication/replacement remain obligations
+source_bulk_write,fill_value_and_phase_need_proof,1,native_smp_cpus_done,,8,52144,sd_data,sd,0,percpu,,,,,,0,,,"existing whole-field effect, not a typed new pointer or closed writer graph"
+source_bulk_write,fill_value_and_phase_need_proof,1,native_smp_cpus_done,,8,52144,sd_data,sg,8,percpu,,,,,,0,,,"existing whole-field effect, not a typed new pointer or closed writer graph"
+source_bulk_write,fill_value_and_phase_need_proof,1,native_smp_cpus_done,,8,52144,sd_data,sgc,16,percpu,,,,,,0,,,"existing whole-field effect, not a typed new pointer or closed writer graph"
+source_bulk_write,fill_value_and_phase_need_proof,1,pid_idr_init,,34,59183,xarray,xa_head,8,rcu,,,,,,0,,,"existing whole-field effect, not a typed new pointer or closed writer graph"
+source_bulk_write,fill_value_and_phase_need_proof,1,unregister_sys_off_handler,,23,46952,notifier_block,next,8,rcu,,,,,,0,,,"existing whole-field effect, not a typed new pointer or closed writer graph"
+source_bulk_write,fill_value_and_phase_need_proof,1,register_sys_off_handler,,60,46952,notifier_block,next,8,rcu,,,,,,0,,,"existing whole-field effect, not a typed new pointer or closed writer graph"
+source_bulk_write,fill_value_and_phase_need_proof,1,register_sys_off_handler,,104,46952,notifier_block,next,8,rcu,,,,,,0,,,"existing whole-field effect, not a typed new pointer or closed writer graph"
+source_bulk_write,fill_value_and_phase_need_proof,1,ftrace_shutdown,,126,41557,ftrace_ops_hash,notrace_hash,0,rcu,,,,,,0,,,"existing whole-field effect, not a typed new pointer or closed writer graph"
+source_bulk_write,fill_value_and_phase_need_proof,1,ftrace_shutdown,,126,41557,ftrace_ops_hash,filter_hash,8,rcu,,,,,,0,,,"existing whole-field effect, not a typed new pointer or closed writer graph"
+source_bulk_write,fill_value_and_phase_need_proof,1,destroy_mem_alloc,,28,33934,bpf_mem_alloc,caches,0,percpu,,,,,,0,,,"existing whole-field effect, not a typed new pointer or closed writer graph"
+source_bulk_write,fill_value_and_phase_need_proof,1,destroy_mem_alloc,,28,33934,bpf_mem_alloc,cache,8,percpu,,,,,,0,,,"existing whole-field effect, not a typed new pointer or closed writer graph"
+source_bulk_write,fill_value_and_phase_need_proof,1,free_mem_alloc_no_barrier,,180,33934,bpf_mem_alloc,caches,0,percpu,,,,,,0,,,"existing whole-field effect, not a typed new pointer or closed writer graph"
+source_bulk_write,fill_value_and_phase_need_proof,1,free_mem_alloc_no_barrier,,180,33934,bpf_mem_alloc,cache,8,percpu,,,,,,0,,,"existing whole-field effect, not a typed new pointer or closed writer graph"
+source_bulk_write,fill_value_and_phase_need_proof,1,perf_event_init,,9,59183,xarray,xa_head,8,rcu,,,,,,0,,,"existing whole-field effect, not a typed new pointer or closed writer graph"
+scope,individual_pointer_write_records,185,,,,,,,,,,,,,,,,,
+scope,whole_field_bulk_write_records,14,,,,,,,,,,,,,,,,,
+scope,all_annotation_writer_counts_reconciled,199,,,,,,,,,,,,,,,,,every recorded write; all unknown/initialization/phase obligations retained
+scope,annotated_fields_read_by_stop_functions,10,,,,,,,,,,,,,,,,,
+scope,associated_stop_functions,20,,,,,,,,,,,,,,,,,
+field_obligation,writer_initialization_and_phase_proof_open,2,,,,32224,array_buffer,data,16,percpu,,,,2,0,0,,,NULL/encoded values may be valid alternatives; annotation grants neither non-NULL nor lifetime
+field_obligation,writer_initialization_and_phase_proof_open,1,,,,41552,ftrace_ops,next,8,rcu,,,,8,0,0,,,NULL/encoded values may be valid alternatives; annotation grants neither non-NULL nor lifetime
+field_obligation,writer_initialization_and_phase_proof_open,6,,,,41557,ftrace_ops_hash,notrace_hash,0,rcu,,,,16,0,0,,,NULL/encoded values may be valid alternatives; annotation grants neither non-NULL nor lifetime
+field_obligation,writer_initialization_and_phase_proof_open,11,,,,41557,ftrace_ops_hash,filter_hash,8,rcu,,,,17,0,0,,,NULL/encoded values may be valid alternatives; annotation grants neither non-NULL nor lifetime
+field_obligation,writer_initialization_and_phase_proof_open,11,,,,45745,maple_tree,ma_root,8,rcu,,,,5,6,0,,,NULL/encoded values may be valid alternatives; annotation grants neither non-NULL nor lifetime
+field_obligation,writer_initialization_and_phase_proof_open,3,,,,48656,pglist_data,per_cpu_nodestats,4160,percpu,,,,2,0,0,,,NULL/encoded values may be valid alternatives; annotation grants neither non-NULL nor lifetime
+field_obligation,writer_initialization_and_phase_proof_open,5,,,,54422,task_struct,cred,1432,rcu,,,,1,0,0,,,NULL/encoded values may be valid alternatives; annotation grants neither non-NULL nor lifetime
+field_obligation,writer_initialization_and_phase_proof_open,1,,,,54422,task_struct,sighand,1496,rcu,,,,0,0,0,,,NULL/encoded values may be valid alternatives; annotation grants neither non-NULL nor lifetime
+field_obligation,writer_initialization_and_phase_proof_open,12,,,,59183,xarray,xa_head,8,rcu,,,,36,2,0,,,NULL/encoded values may be valid alternatives; annotation grants neither non-NULL nor lifetime
+field_obligation,writer_initialization_and_phase_proof_open,3,,,,59356,zone,per_cpu_pageset,88,percpu,,,,3,0,0,,,NULL/encoded values may be valid alternatives; annotation grants neither non-NULL nor lifetime
+retained_stop_class,index_range,133,,,,,,,,,,,4,,,,0,0,no accepted field read facts; no new admission run
+retained_stop_class,loop_bounds,105,,,,,,,,,,,6,,,,0,0,no accepted field read facts; no new admission run
+retained_stop_class,pointer_may_be_NULL,198,,,,,,,,,,,2,,,,0,0,no accepted field read facts; no new admission run
+retained_stop_class,pointer_origin,177,,,,,,,,,,,8,,,,0,0,no accepted field read facts; no new admission run
+retained_stop_class,verifier_complexity,54,,,,,,,,,,,0,,,,0,0,no accepted field read facts; no new admission run
+check,field_name_regression_reproduced_then_passed,1,,,,,,,,,,,,,,,,,
+check,flexible_member_name_preserved,1,,,,,,,,,,,,,,,,,
+check,individual_write_and_origin_controls,6,,,,,,,,,,,,,,,,,
+check,existing_generated_hint_controls,20,,,,,,,,,,,,,,,,,
+paired_host_relink,ready_identical_load_objects,1,,11514,,,,,,,,,,,,,,,"fresh field authority absent; host diagnostic, no KVM/runtime activation"
+paired_host_relink,ready_identical_load_objects,1,,11526,,,,,,,,,,,,,,,"fresh field authority absent; host diagnostic, no KVM/runtime activation"
+paired_host_relink,ready_identical_load_objects,1,,12477,,,,,,,,,,,,,,,"fresh field authority absent; host diagnostic, no KVM/runtime activation"
+delivered,accepted_field_read_facts,0,,,,,,,,,,,,,,,,,
+delivered,new_KVM_runs,0,,,,,,,,,,,,,,,,,
+delivered,delivered_verified_gain,0,,,,,,,,,,,,,,,,,
+delivered,delivered_linked_gain,0,,,,,,,,,,,,,,,,,

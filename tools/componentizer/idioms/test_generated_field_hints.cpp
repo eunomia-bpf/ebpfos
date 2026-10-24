@@ -20,6 +20,13 @@ int main(int argc,char **argv) {
   int pointerToArray=btf__add_ptr(data,array);
   int cpuArray=btf__add_array(data,word,cpuPointer,4);
   int indirectArray=btf__add_array(data,word,indirect,3);
+  int padding=btf__add_array(data,word,word,0);
+  int padded=btf__add_struct(data,"padded",8);assert(padded>0);
+  assert(!btf__add_field(data,"padding",padding,0,0));
+  assert(!btf__add_field(data,"pointer",rcuPointer,0,0));
+  int flexOnly=btf__add_struct(data,"flex_only",4);assert(flexOnly>0);
+  assert(!btf__add_field(data,"count",word,0,0));
+  assert(!btf__add_field(data,"entries",flexible,32,0));
   unsigned size;const void *raw=btf__raw_data(data,&size);assert(raw);
   std::ofstream file(argv[1],std::ios::binary);file.write((const char *)raw,size);file.close();
   ebpfos::BTF image(argv[1]);assert(image.data);
@@ -38,6 +45,8 @@ int main(int argc,char **argv) {
   hints.annotations(image,cell,56,pointerToArray);
   hints.annotations(image,cell,64,cpuArray,13,17);
   hints.annotations(image,cell,72,indirectArray);
+  hints.annotations(image,padded,0,rcuPointer);
+  hints.annotations(image,flexOnly,4,flexible);
   std::string text;llvm::raw_string_ostream out(text);hints.write(out,image);out.flush();
   assert(text.find("\t0\tnonnull\t1\t4\t0\t1\t0\tclosed_source_writers")!=std::string::npos);
   assert(text.find("\t0\tpercpu\t2\t0\t0\t0\t0\tlinux_type_tag")!=std::string::npos);
@@ -52,5 +61,8 @@ int main(int argc,char **argv) {
   assert(text.find("\t64\trcu\t2\t13\t17\t0\t0\tlinux_type_tag")!=std::string::npos);
   assert(text.find("\t56\t")==std::string::npos);
   assert(text.find("\t72\t")==std::string::npos);
+  assert(text.find(std::to_string(padded)+"\tpadded\tpointer\t0\trcu\t")!=std::string::npos);
+  assert(text.find(std::to_string(padded)+"\tpadded\tpadding\t")==std::string::npos);
+  assert(text.find(std::to_string(flexOnly)+"\tflex_only\tentries\t4\trcu\t")!=std::string::npos);
   llvm::outs()<<text;btf__free(data);
 }

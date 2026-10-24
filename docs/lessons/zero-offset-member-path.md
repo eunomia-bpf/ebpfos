@@ -8,6 +8,16 @@ On 2026-10-05, 01006605 changed exact E2 matching to strip pointer casts only. S
 
 ## Root cause
 
+The [October 24 annotation/writer join](../../experiments/u-imports/annotated-field-writers-20261024/analysis.md)
+found a related reporting error: eight RCU/per-CPU hint names selected a
+zero-size padding, cacheline marker or empty record before the actual member
+at the same offset. `pglist_data.per_cpu_nodestats` appeared as `_pad2_`.
+Prefer the member with storage, retaining a flexible member's name when no
+later member occupies that offset. The regression fails before the repair
+and passes afterward; all field keys, properties, writer counts and read
+permissions remain unchanged. Equal offsets still grant no pointer origin,
+non-NULL, object instance or lifetime fact.
+
 The whole M3 record states stripPointerCasts also removed all-zero GEPs. Inference: equal numerical addresses were treated as equal source member descriptions. [Whole M3 exact first-field record](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/01006605).
 
 ## Options and trade-offs

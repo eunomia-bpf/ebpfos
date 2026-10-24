@@ -73,7 +73,14 @@ public:
       if(record && btf_is_struct(record))
         for(unsigned i=0;i<btf_vlen(record);++i)
           if(btf_member_bit_offset(record,i)/8==offset) {
-            field=btf__name_by_offset(image.data,btf_members(record)[i].name_off);break;
+            auto &member=btf_members(record)[i];
+            // Zero-length padding can share an offset with the real field.
+            // Prefer the member with storage; retain a flexible member's
+            // name when no later member occupies this offset.
+            if(field.empty())field=btf__name_by_offset(image.data,member.name_off);
+            if(btf__resolve_size(image.data,member.type)>0) {
+              field=btf__name_by_offset(image.data,member.name_off);break;
+            }
           }
       out<<root<<'\t'<<image.name(root)<<'\t'<<field<<'\t'<<offset<<'\t'<<property<<'\t'
          <<hint.source<<'\t'<<hint.writes<<'\t'<<hint.unknown<<'\t'<<hint.closed
