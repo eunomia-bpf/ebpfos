@@ -1,0 +1,53 @@
+check,value,unit,evidence
+stream_open,emitted,original_C_prepared_for_named_admission,results/rt-file-callback-source-batches-20261021-01/functions.json.gz
+nonseekable_open,emitted,original_C_prepared_for_named_admission,results/rt-file-callback-source-batches-20261021-01/functions.json.gz
+noop_llseek,emitted,original_C_prepared_for_named_admission,results/rt-file-callback-source-batches-20261021-01/functions.json.gz
+guest-checked_command_0_link,2,active_bindings,results/rt-file-callback-source-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+guest-checked_command_2_link,5,active_bindings,results/rt-file-callback-source-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+guest-checked_command_6_unlink,0,active_bindings,results/rt-file-callback-source-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+guest-checked_command_7_rollback,5,active_bindings,results/rt-file-callback-source-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+guest-checked_command_11_unlink,0,active_bindings,results/rt-file-callback-source-batches-20261021-01/guest-checked/compiled/session-0/commands.jsonl.gz
+guest-checked_file_callback_cases,64,per_execution;37_checks;pipe_FIFO_terminal_ESPIPE;bidirectional_terminal_bytes;duplicate_device_positions,results/rt-file-callback-source-batches-20261021-01/guest-checked/native/console.csv.gz
+guest-checked_console_first,64,separate_native_matching_cases,results/rt-file-callback-source-batches-20261021-01/guest-checked/compiled/console-first.csv.gz
+guest-checked_process_and_terminal_first,192,separate_native_matching_cases,results/rt-file-callback-source-batches-20261021-01/guest-checked/compiled/maps-first.csv.gz
+guest-checked_console_restored,64,separate_native_matching_cases,results/rt-file-callback-source-batches-20261021-01/guest-checked/compiled/console-restored.csv.gz
+guest-checked_process_and_terminal_restored,192,separate_native_matching_cases,results/rt-file-callback-source-batches-20261021-01/guest-checked/compiled/maps-restored.csv.gz
+guest-checked___x64_sys_geteuid_actual_calls,771,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-file-callback-source-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+guest-checked___x64_sys_getuid_actual_calls,771,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-file-callback-source-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+guest-checked_nonseekable_open_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-file-callback-source-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+guest-checked_noop_llseek_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-file-callback-source-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+guest-checked_stream_open_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-file-callback-source-batches-20261021-01/guest-checked/compiled/session-0/call-counts.csv.gz
+guest-checked_closed_component_descriptors,5,descriptors,results/rt-file-callback-source-batches-20261021-01/guest-checked/compiled/session-0/link-journal.csv.gz
+guest-checked_native_comparisons,7,separate_native_matching_outputs,results/rt-file-callback-source-batches-20261021-01/guest-checked/differential.json.gz
+guest-checked_native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-file-callback-source-batches-20261021-01/guest-checked/native/version.gz
+guest-checked_compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-file-callback-source-batches-20261021-01/guest-checked/compiled/version.gz
+guest-callers_command_0_link,2,active_bindings,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_command_2_link,5,active_bindings,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_command_6_unlink,0,active_bindings,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_command_7_rollback,5,active_bindings,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_command_11_unlink,0,active_bindings,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+guest-callers_file_callback_cases,64,per_execution;44_checks;pipe_FIFO_terminal_ESPIPE;bidirectional_terminal_bytes;duplicate_device_positions,results/rt-file-callback-source-batches-20261021-01/guest-callers/native/console.csv.gz
+guest-callers_console_first,64,separate_native_matching_cases,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/console-first.csv.gz
+guest-callers_process_and_terminal_first,192,separate_native_matching_cases,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/maps-first.csv.gz
+guest-callers_console_restored,64,separate_native_matching_cases,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/console-restored.csv.gz
+guest-callers_process_and_terminal_restored,192,separate_native_matching_cases,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/maps-restored.csv.gz
+guest-callers___x64_sys_geteuid_actual_calls,771,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+guest-callers___x64_sys_getuid_actual_calls,771,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+guest-callers_nonseekable_open_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+guest-callers_noop_llseek_actual_calls,384,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+guest-callers_stream_open_actual_calls,0,all_observed_compiled_entry_calls;zero_is_publication_only,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+command_4_noop_llseek_calls,192,actual_console_parent_entries;64_cases_three_seeks,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts-pid.csv.gz
+command_9_noop_llseek_calls,192,actual_console_parent_entries;64_cases_three_seeks,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts-pid.csv.gz
+guest-callers_closed_component_descriptors,5,descriptors,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/session-0/link-journal.csv.gz
+guest-callers_native_comparisons,7,separate_native_matching_outputs,results/rt-file-callback-source-batches-20261021-01/guest-callers/differential.json.gz
+guest-callers_native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-file-callback-source-batches-20261021-01/guest-callers/native/version.gz
+guest-callers_compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/version.gz
+nonseekable_open_named_verifier,29,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/session-0/candidate7.verifier.gz
+noop_llseek_named_verifier,28,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/session-0/candidate9.verifier.gz
+stream_open_named_verifier,30,processed_instructions;admitted;unchanged_L1_1000000_limit,results/rt-file-callback-source-batches-20261021-01/guest-callers/compiled/session-0/candidate5.verifier.gz
+stream_open_independent_source_verifier,30,processed_instructions;original_configured_C;admitted,results/rt-file-callback-source-batches-20261021-01/pipeline/independent-verified.json.gz
+nonseekable_open_independent_source_verifier,29,processed_instructions;original_configured_C;admitted,results/rt-file-callback-source-batches-20261021-01/pipeline/independent-verified.json.gz
+noop_llseek_independent_source_verifier,28,processed_instructions;original_configured_C;admitted,results/rt-file-callback-source-batches-20261021-01/pipeline/independent-verified.json.gz
+new_verified_exports,3,original_C_ABIs;resident_UID_bindings_preserved,results/rt-file-callback-source-batches-20261021-01/functions.json.gz
+independent_source_kvm_boots,1,three_roots_two_C_TUs,results/rt-file-callback-source-batches-20261021-01/pipeline/verify/kvm/named-source-list.serial.gz
+all_recorded_kvm_boots,5,source_admission_plus_separate_native_compiled_pairs,results/rt-file-callback-source-batches-20261021-01/pipeline/verify/kvm/named-source-list.serial.gz
