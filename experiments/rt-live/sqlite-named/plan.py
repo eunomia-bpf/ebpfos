@@ -12,6 +12,7 @@ def main():
     for name in ['original','eager','catalog-index']:parser.add_argument('--'+name,type=Path)
     parser.add_argument('--observer',type=Path)
     parser.add_argument('--blocks',type=int,choices=[1,32],default=32)
+    parser.add_argument('--learn-policies',action='store_true',help='freeze choices from eight pilot blocks;validate on the remaining blocks')
     parser.add_argument('--worker-threads',action='store_true')
     parser.add_argument('--open-retry',action='store_true',help='check failed owner setup preserves descriptors and permits retry')
     parser.add_argument('--recover-views',action='store_true')
@@ -29,6 +30,9 @@ def main():
     for name,host in [('ld.so','/lib64/ld-linux-x86-64.so.2'),('libsqlite3.so.0','/usr/lib/x86_64-linux-gnu/libsqlite3.so.0'),('libm.so.6','/lib/x86_64-linux-gnu/libm.so.6'),('libc.so.6','/lib/x86_64-linux-gnu/libc.so.6')]:files[name]=str(Path(host).resolve())
     names=component_names(catalogs)
     commands=[dict(op='link',functions=names,catalog=catalogs[0],require_all=True),dict(op='link',functions=names,catalog=catalogs[1],require_all=True),dict(op='exec',argv=['/sqlite-app',str(args.blocks)],inherit_views=[0,1,2],stdout='/output/workload.stdout'),dict(op='rollback'),dict(op='rollback')]
+    if args.learn_policies:
+        if args.blocks!=32 or args.worker_threads:parser.error('--learn-policies requires32 blocks and process owners')
+        commands[2]['argv'].append('--learn-policies')
     if args.open_retry:commands[2]['argv'].append('--open-retry')
     if args.worker_threads:commands[2]['argv'].append('--worker-threads')
     if args.recover_views:commands[2]['argv'].append('--recover-views')
@@ -73,7 +77,7 @@ def main():
     comparisons=[dict(native='workload.stdout',compiled='workload.stdout')]
     comparisons.extend(dict(native=name,compiled=name)for name in ['database-before.sha256','database-after.sha256'])
     comparisons.append(dict(native='database-before.sha256',compiled='database-after.sha256'))
-    plan=dict(image=str(args.image.resolve()),controller='controller',manager='manager.o',task_manager='task-manager.o',files=files,sessions=[session],native=f'/sqlite-app {args.blocks}'+(' --open-retry'if args.open_retry else'')+(' --worker-threads'if args.worker_threads else'')+(' --recover-views'if args.recover_views else'')+(' --sqlite-cli'if args.sqlite_cli else'')+(' --retire-views'if args.retire_views else'')+(' --live-offers'if args.live_offers else'')+(' --late-offer'if args.late_offer else'')+(' --owner-alias'if args.owner_alias else'')+(' --transfer-alias'if args.transfer_alias else'')+' > /output/workload.stdout\n',compare=comparisons,table_checks=checks,compare_tables=tables,memory_mib=4096,timeout_seconds=600,policy_oracle='Separate native Linux performs the same SQLite queries and mapping/error checks. MAP_POPULATE intentionally changes residency/resource work; equal application outputs are not unchanged-argument resource equivalence.')
+    plan=dict(image=str(args.image.resolve()),controller='controller',manager='manager.o',task_manager='task-manager.o',files=files,sessions=[session],native=f'/sqlite-app {args.blocks}'+(' --learn-policies'if args.learn_policies else'')+(' --open-retry'if args.open_retry else'')+(' --worker-threads'if args.worker_threads else'')+(' --recover-views'if args.recover_views else'')+(' --sqlite-cli'if args.sqlite_cli else'')+(' --retire-views'if args.retire_views else'')+(' --live-offers'if args.live_offers else'')+(' --late-offer'if args.late_offer else'')+(' --owner-alias'if args.owner_alias else'')+(' --transfer-alias'if args.transfer_alias else'')+' > /output/workload.stdout\n',compare=comparisons,table_checks=checks,compare_tables=tables,memory_mib=4096,timeout_seconds=600,policy_oracle='Separate native Linux performs the same SQLite queries and mapping/error checks. MAP_POPULATE intentionally changes residency/resource work; equal application outputs are not unchanged-argument resource equivalence.')
     (args.out/'plan.json').write_text(json.dumps(plan,indent=2));print(args.out/'plan.json')
 
 if __name__=='__main__':main()
