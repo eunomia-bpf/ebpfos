@@ -1,0 +1,23 @@
+{
+  "driver": "python3 tools/rt.py check-task-transition --native-comparison",
+  "raw": "results/v-native-task-20261024",
+  "kernel": "ecf32b0ce3f74628198eb9aaa82337b9909ca04a",
+  "native_roots": [
+    "__x64_sys_sched_get_priority_min",
+    "__x64_sys_sched_get_priority_max"
+  ],
+  "translation_unit": "kernel/sched/build_policy.c",
+  "edited_source": "kernel/sched/syscalls.c",
+  "values": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "minimum": "ret = 1 + value",
+  "maximum": "ret = MAX_RT_PRIO - 1 - value",
+  "diagnostic_extension": "1500ms sleep in the first native minimum-priority body; verified explicit fault body remains separate",
+  "source_unit_originals_previously_exercised": 4,
+  "scope": "selected native task interfaces; module trust; no native automatic fault revocation",
+  "scratch_cap_bytes": 40000000000
+}

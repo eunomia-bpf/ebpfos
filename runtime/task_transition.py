@@ -20,26 +20,32 @@ def main(arguments=None):
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--replay', type=Path,
                    help='Replay retained compressed images, controller, manager and versions without build scratch')
+    p.add_argument('--native-comparison', action='store_true',
+                   help='Compare changed Linux native syscall modules through the same task-view journal')
+    p.add_argument('--extractor', type=Path, help='Native source extractor for --native-comparison')
     p.add_argument('--csv', type=Path)
     a = p.parse_args(arguments)
     w, out = a.work.resolve(), a.out.resolve()
     w.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
     if a.replay:
         directory = w/'replay'; directory.mkdir(exist_ok=True)
-        names = ['transition', 'manager.o', 'rt_revoke_hold.ko', 'fault.o',
-                 *['v'+str(value)+'.o' for value in range(2, 6)]]
+        versions = (['rt_task_native'+str(i)+suffix for i in range(1, 5) for suffix in ['.ko', '.tsv']]
+                    if a.native_comparison else ['v'+str(value)+'.o' for value in range(2, 6)])
+        names = ['transition', 'manager.o', 'rt_revoke_hold.ko', 'fault.o', *versions]
         for name in [*names, 'bzImage', 'native-bzImage']:
             with gzip.open(a.replay/(name+'.gz'), 'rb') as source, (directory/name).open('wb') as target:
                 shutil.copyfileobj(source, target)
         execute(w, out, directory/'bzImage', directory/'native-bzImage',
-                {name: directory/name for name in names})
+                {name: directory/name for name in names}, native=a.native_comparison)
         if a.csv:
-            report(out, a.csv)
+            report(out, a.csv, native=a.native_comparison)
         return
     missing = [name for name in ['sdk', 'kernel_source', 'kernel_build', 'image',
                'native_image', 'libbpf', 'pahole'] if getattr(a, name) is None]
     if missing:
         p.error('build requires '+', '.join('--'+name.replace('_', '-') for name in missing))
+    if a.native_comparison and not a.extractor:
+        p.error('--native-comparison requires --extractor')
 
     def run(label, args):
         args = list(map(str, args)); q = subprocess.run(args, capture_output=True)
@@ -58,7 +64,7 @@ def main(arguments=None):
         ROOT/'tools/ownership/btf_header.c', libbpf, '-lelf', '-lz', '-o', w/'btf-header'])
     (w/'native.h').write_bytes(run('native-types', [w/'btf-header',
         a.kernel_build.resolve()/'vmlinux', '__x64_sys_sched_get_priority_min']))
-    for value in range(2, 6):
+    for value in ([] if a.native_comparison else range(2, 6)):
         defines = ['-DUNIT_VALUE='+str(value)]+(['-DUNIT_HOLD'] if value == 2 else [])
         run('version-'+str(value), ['clang-18', '-target', 'bpf', '-mcpu=v3', '-g', '-O2',
             *defines, *includes, '-I/usr/include/x86_64-linux-gnu', '-I'+str(w), '-c',
@@ -70,6 +76,7 @@ def main(arguments=None):
         '-I/usr/include/x86_64-linux-gnu', '-c', ROOT/'experiments/rt-live/task_views.bpf.c',
         '-o', w/'manager.o'])
     run('controller', ['cc', '-static', '-O2', '-Wall', *includes,
+        *(['-DRT_NATIVE_TASKS'] if a.native_comparison else []),
         ROOT/'runtime/host/task_transition.c', libbpf, '-lelf', '-lz', '-lzstd', '-o', w/'transition'])
     modules = w/'modules'; modules.mkdir(exist_ok=True)
     (modules/'hold.c').write_bytes((ROOT/'tests/task-revocation/hold.c').read_bytes())
@@ -79,16 +86,67 @@ def main(arguments=None):
         'M='+str(modules), 'modules'])
     files = {'transition': w/'transition', 'manager.o': w/'manager.o',
              'rt_revoke_hold.ko': modules/'rt_revoke_hold.ko'}
-    files.update({'v'+str(value)+'.o': w/('v'+str(value)+'.o') for value in range(2, 6)})
+    if not a.native_comparison:
+        files.update({'v'+str(value)+'.o': w/('v'+str(value)+'.o') for value in range(2, 6)})
     files['fault.o'] = w/'fault.o'
-    execute(w, out, a.image.resolve(), a.native_image.resolve(), files)
+    if a.native_comparison:
+        files.update(build_native(a, w, out, run))
+    execute(w, out, a.image.resolve(), a.native_image.resolve(), files, native=a.native_comparison)
     if a.csv:
-        report(out, a.csv)
+        report(out, a.csv, native=a.native_comparison)
 
 
-def execute(w, out, image, native_image, files):
-    launch = ('/bin/busybox insmod /rt_revoke_hold.ko || exit 1\n'
-        '/bin/busybox taskset -c 0 /transition /manager.o /v2.o /v3.o /v4.o /v5.o /fault.o'
+def build_native(a, w, out, run):
+    """Edit actual Linux syscall bodies inside their complete configured TU."""
+    from runtime.source_names import source_manifest
+    names = ['__x64_sys_sched_get_priority_min', '__x64_sys_sched_get_priority_max']
+    rows = source_manifest(names, a.kernel_build, a.kernel_source)
+    if any(row.get('source_error') for row in rows):
+        raise ValueError('native source unavailable: '+json.dumps(rows))
+    if len({row['source'] for row in rows}) != 1:
+        raise ValueError('this two-syscall check requires their shared configured translation unit')
+    configured = Path(rows[0]['source'])
+    recipe = a.kernel_build.resolve()/rows[0]['source_command']
+    (w/'native-roots').write_text('\n'.join(names)+'\n')
+    files = {}
+    for index in range(1, 5):
+        source = w/('native-source'+str(index))
+        shutil.copytree(configured.parent, source)
+        syscalls = source/'syscalls.c'
+        text = syscalls.read_text()
+        start = text.index('SYSCALL_DEFINE1(sched_get_priority_min')
+        end = text.index('static int sched_rr_get_interval', start)
+        body = text[start:end]
+        if body.count('ret = 1;') != 1:
+            raise ValueError('original minimum-priority expression changed')
+        body = body.replace('ret = 1;', ('msleep(1500); ' if index == 1 else '')+'ret = '+str(index+1)+';')
+        text = text[:start]+body+text[end:]
+        start = text.index('SYSCALL_DEFINE1(sched_get_priority_max')
+        end = text.index('SYSCALL_DEFINE1(sched_get_priority_min', start)
+        body = text[start:end]
+        if body.count('ret = MAX_RT_PRIO-1;') != 1:
+            raise ValueError('original maximum-priority expression changed')
+        body = body.replace('ret = MAX_RT_PRIO-1;', 'ret = MAX_RT_PRIO-'+str(index+1)+';')
+        syscalls.write_text('#include <linux/delay.h>\n'+text[:start]+body+text[end:])
+        module = 'rt_task_native'+str(index)
+        destination = w/module
+        run('native-build-'+str(index), [sys.executable, ROOT/'tools/rt.py', 'native-build',
+            '--build', a.kernel_build.resolve(), '--source-tree', a.kernel_source.resolve(),
+            '--recipe', recipe, '--roots', w/'native-roots', '--source', source/configured.name,
+            '--extractor', a.extractor.resolve(), '--pahole', a.pahole.resolve(),
+            '--module', module, '--out', destination])
+        files[module+'.ko'] = destination/(module+'.ko')
+        files[module+'.tsv'] = destination/'functions.tsv'
+    return files
+
+
+def execute(w, out, image, native_image, files, *, native=False):
+    versions = (['/rt_task_native'+str(i)+'.tsv' for i in range(1, 5)] if native else
+                ['/v'+str(i)+'.o' for i in range(2, 6)])
+    load = ''.join('/bin/busybox insmod /rt_task_native'+str(i)+'.ko || exit 1\n'
+                   for i in range(1, 5)) if native else ''
+    launch = ('/bin/busybox insmod /rt_revoke_hold.ko || exit 1\n'+load+
+        '/bin/busybox taskset -c 0 /transition /manager.o '+' '.join(versions)+' /fault.o'
         ' > /output/transition.csv 2> /output/transition.err\n'
         'echo $? > /output/controller.rc\n')
     guest(w/'compiled', out, image, files, launch,
@@ -98,7 +156,7 @@ def execute(w, out, image, native_image, files):
           'echo $? > /output/controller.rc\n', 'native', memory_mib=2048, timeout_seconds=180)
 
 
-def report(directory, destination):
+def report(directory, destination, *, native=False):
     directory, destination = Path(directory), Path(destination)
     def read(path):
         return gzip.decompress((directory/(path+'.gz')).read_bytes()).decode()
@@ -108,27 +166,34 @@ def report(directory, destination):
     checks = [row for row in rows if row[0] == 'check']
     assert checks and all(row[2] == row[3] for row in checks)
     held, = [row for row in rows if row[0] == 'held']
-    assert list(map(int, held[1:4])) == [2, 3, 13]
+    assert list(map(int, held[1:4])) == [2, 3, 97 if native else 13]
     begin, request, end = map(int, held[4:])
     assert begin < request < end and end-begin >= 1500000000
     assert request-begin < 1000000000
     transitions = [row for row in rows if row[0] == 'transition']
     assert len(transitions) == 4
-    assert sum(row[1] == 'program-retired' for row in checks) == 5
+    retired = 1 if native else 5
+    assert sum(row[1] == 'program-retired' for row in checks) == retired
+    if native:
+        assert sum(row[1] == 'native-module-unloaded' for row in checks) == 4
+        assert any(row[0] == 'held-native-stack' for row in rows)
     records = []
     def add(metric, value, unit, scope):
         records.append([metric, value, unit, scope])
     add('canonical_image_functions', 20965, 'functions', 'fixed denominator')
     add('whole_image_relinkable', '', 'functions', 'not established by this focused syscall-unit check')
-    add('source_unit_originals_previously_exercised', 2, 'functions', 'separate Linux lcm source-unit report')
-    add('task_unit_syscall_entries', 2, 'entries', 'sched_get_priority_min and max; diagnostic directly verified bodies')
-    add('task_unit_generations', 4, 'generations', 'four immutable two-entry views; one nested sleeping old function')
+    add('source_unit_originals_previously_exercised', 4 if native else 2, 'functions', 'separate computed Linux source-unit reports; not expanded by this task-interface check')
+    add('task_unit_syscall_entries', 2, 'entries', 'sched_get_priority_min and max; '+('changed Linux native bodies' if native else 'diagnostic directly verified bodies'))
+    add('task_unit_generations', 4, 'generations', 'four immutable two-entry views; one sleeping old function')
     add('task_boundary_publications', 5, 'operations', 'held-frame change; two later generations; predecessor rollback; native restore')
-    add('held_call_elapsed', end-begin, 'ns', 'native helper sleeps 1500ms inside old nested verified function')
+    add('held_call_elapsed', end-begin, 'ns', '1500ms sleep inside '+('changed Linux native body' if native else 'old nested verified function'))
     add('request_after_old_call_begin', request-begin, 'ns', 'request issued while old nested function is still on stack')
     add('fault_overrides_pending_change', 1, 'operations', 'unprivileged old body revokes; pending new view cannot reinstate changed code')
     add('pending_task_exit', 1, 'operations', 'SIGKILL while blocked drops the only pending lease; incoming version never runs')
-    add('retired_program_ids', 5, 'programs', 'four generations plus fault graph disappear after descriptors close and RCU/stack retirement')
+    add('retired_program_ids', retired, 'programs', 'verified code IDs disappear after descriptors close and RCU/stack retirement')
+    if native:
+        add('native_task_modules_unloaded', 4, 'modules', 'all provider/BTF descriptors close before calls; task leases retain native code')
+        add('native_automatic_fault_revocation', 0, 'guarantees', 'ordinary native module trust; in-body fault revocation refuses; explicit boundary rollback succeeds')
     add('old_helper_unloads', 1, 'modules', 'ordinary delete_module succeeds after old-frame retention')
     add('control_assertions', len(checks), 'checks', 'actual stock loads; stale/invalid/duplicate/cancel; results; exited target; leases')
     for row in transitions:
@@ -147,7 +212,7 @@ def report(directory, destination):
     with destination.open('w') as stream:
         writer = csv.writer(stream, lineterminator='\n')
         writer.writerow(['metric', 'value', 'unit', 'scope']); writer.writerows(records)
-    print(json.dumps(dict(checks=len(checks), publications=5, retired_programs=5)))
+    print(json.dumps(dict(checks=len(checks), publications=5, retired_programs=retired, native_modules=4 if native else 0)))
 
 
 if __name__ == '__main__':

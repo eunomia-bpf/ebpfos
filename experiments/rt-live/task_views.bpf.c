@@ -13,6 +13,10 @@ extern int bpf_ebpfos_task_view_select(int descriptor) __ksym;
 extern int bpf_ebpfos_task_view_request(int pidfd,int expected,int next) __ksym;
 extern int bpf_ebpfos_task_view_pending(int pidfd) __ksym;
 extern int bpf_ebpfos_task_view_cancel(int pidfd) __ksym;
+extern int bpf_ebpfos_task_view_import(__u32 descriptor,__u64 generation) __ksym;
+extern int bpf_ebpfos_task_view_revoke(void) __ksym;
+extern int bpf_ebpfos_function_view_open_native_btf(
+ const struct rt_function_view_native_source *,__u32 sources__sz,__u64 generation,__u32 descriptor) __ksym;
 extern int bpf_ebpfos_task_view_open_revocable(const struct rt_function_view_source *sources,
  __u32 sources__sz, __u64 generation) __ksym;
 struct {__uint(type,BPF_MAP_TYPE_ARRAY);__uint(max_entries,1);
@@ -101,6 +105,10 @@ SEC("syscall") int task_control(void *context)
  else if(r->operation==5)r->result=bpf_ebpfos_task_view_request(r->pidfd,r->expected_descriptor,r->descriptor);
  else if(r->operation==6)r->result=bpf_ebpfos_task_view_pending(r->pidfd);
  else if(r->operation==7)r->result=bpf_ebpfos_task_view_cancel(r->pidfd);
+ else if(r->operation==8)r->result=bpf_ebpfos_task_view_import(r->descriptor,r->generation);
+ else if(r->operation==9 && r->count && r->count<=RT_TASK_EXPORTS)
+  r->result=bpf_ebpfos_function_view_open_native_btf(r->native_sources,r->count*sizeof(r->native_sources[0]),r->generation,r->descriptor);
+ else if(r->operation==10)r->result=bpf_ebpfos_task_view_revoke();
  else r->result=-22;
  return 0;
 }

@@ -6,6 +6,7 @@
 #define RT_VIEW_CAPACITY 2
 #endif
 struct rt_function_view_source { __u32 program,native_function,compiled_function; };
+struct rt_function_view_native_source { __u32 native_function,replacement; };
 struct rt_function_view_request {
  struct rt_function_view_source sources[RT_VIEW_CAPACITY];
  __u64 generation;
