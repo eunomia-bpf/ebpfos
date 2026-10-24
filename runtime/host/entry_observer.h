@@ -2,13 +2,16 @@
 // Removable measurement only. Resolved source calls do not enter this controller.
 #ifndef RT_ONDEMAND_OBSERVE_H
 #define RT_ONDEMAND_OBSERVE_H
+#include <map>
 #include "../../experiments/rt-live/function_entries_observe.h"
 struct RtSample {std::string name;unsigned slot,bits;bool scalar;};
 class RtObserver {
  struct Watch {bpf_object *object;std::vector<bpf_link *> links;std::string name;unsigned version;};
- struct Slot {std::string name;unsigned key,version;};
+ struct Slot {std::string name;unsigned key,version,bank;};
+ struct CounterBank {int entries=-1,pids=-1,objects=-1,parents=-1;};
+ std::vector<CounterBank> banks;
  std::vector<RtSample> plan;std::vector<Watch> watches;std::vector<Slot> slots;
- int samples=-1,starts=-1,records=-1,entryCounts=-1,pidCounts=-1,objectIdentities=-1,pidParents=-1;std::string path,directory="/output";bool countOnly=false;unsigned versionSlots=16;
+ int samples=-1,starts=-1,records=-1;std::string path,directory="/output";bool countOnly=false;unsigned versionSlots=16;
 public:
  unsigned long long count=0,calls=0;
  bool open(const std::string &file,const std::string &object,bool countsOnly=false,const std::string &out="/output"){
@@ -30,27 +33,35 @@ public:
  }
  void attach(int fd,const std::string &name,unsigned version){
   for(auto &cfg:plan)if(cfg.name==name){
-   unsigned slot=cfg.slot+(version==2?versionSlots:0);auto *obj=bpf_object__open_file(path.c_str(),nullptr);int rc=libbpf_get_error(obj);Watch watch{obj,{},name,version};
+   unsigned slot=cfg.slot+(version==2?versionSlots:0),bank=0;auto *obj=bpf_object__open_file(path.c_str(),nullptr);int rc=libbpf_get_error(obj);Watch watch{obj,{},name,version};
    if(!rc){
     // A third resident copy (or native+compiled observation) must not alias
     // another version's counter. Resolve constant probe slots once, here.
     auto known=std::find_if(slots.begin(),slots.end(),[&](auto &s){return s.name==name&&s.version==version;});
-    if(known!=slots.end())slot=known->key;
+    if(countOnly&&banks.empty())banks.emplace_back();
+    if(known!=slots.end()){slot=known->key;bank=known->bank;}
     else{
      auto *map=bpf_object__find_map_by_name(obj,countOnly?"calls":"samples");
      unsigned capacity=map?bpf_map__max_entries(map):0;
-     auto occupied=[&](unsigned key){return std::any_of(slots.begin(),slots.end(),[&](auto &s){return s.key==key;});};
+     if(countOnly)bank=banks.size()-1;
+     auto occupied=[&](unsigned key){return std::any_of(slots.begin(),slots.end(),[&](auto &s){return s.bank==bank&&s.key==key;});};
      if(slot>=capacity||occupied(slot)){slot=0;while(slot<capacity&&occupied(slot))++slot;}
-     if(slot>=capacity)rc=-ENOSPC;
+     if(slot>=capacity){
+      // Count-only observers have fixed-size maps. Start another bank rather
+      // than silently lose later versions or enlarge a running map. Each
+      // bank keeps its own slot/PID keys; labels remain unique across banks.
+      if(countOnly&&capacity){bank=banks.size();banks.emplace_back();slot=0;}
+      else rc=-ENOSPC;
+     }
     }
    }
    if(!rc){
-    if(countOnly){if(entryCounts>=0)rc=bpf_map__reuse_fd(bpf_object__find_map_by_name(obj,"calls"),entryCounts);
-     auto *pid_map=bpf_object__find_map_by_name(obj,"pid_calls");if(!rc&&pid_map&&pidCounts>=0)rc=bpf_map__reuse_fd(pid_map,pidCounts);
-     auto *objects=bpf_object__find_map_by_name(obj,"object_ids");if(!rc&&objects&&objectIdentities>=0)rc=bpf_map__reuse_fd(objects,objectIdentities);
+    if(countOnly){auto &counters=banks[bank];if(counters.entries>=0)rc=bpf_map__reuse_fd(bpf_object__find_map_by_name(obj,"calls"),counters.entries);
+     auto *pid_map=bpf_object__find_map_by_name(obj,"pid_calls");if(!rc&&pid_map&&counters.pids>=0)rc=bpf_map__reuse_fd(pid_map,counters.pids);
+     auto *objects=bpf_object__find_map_by_name(obj,"object_ids");if(!rc&&objects&&counters.objects>=0)rc=bpf_map__reuse_fd(objects,counters.objects);
      auto *parents=bpf_object__find_map_by_name(obj,"pid_parents");
      if(!rc&&parents&&(bpf_map__type(parents)!=BPF_MAP_TYPE_HASH||bpf_map__key_size(parents)!=sizeof(unsigned)||bpf_map__value_size(parents)!=sizeof(unsigned)))rc=-EPROTOTYPE;
-     if(!rc&&parents&&pidParents>=0)rc=bpf_map__reuse_fd(parents,pidParents);}
+     if(!rc&&parents&&counters.parents>=0)rc=bpf_map__reuse_fd(parents,counters.parents);}
     else for(auto pair:{std::make_pair("samples",samples),std::make_pair("starts",starts),std::make_pair("records",records)})if(!rc&&pair.second>=0)rc=bpf_map__reuse_fd(bpf_object__find_map_by_name(obj,pair.first),pair.second);
     rt_observer_config config{slot,cfg.bits,cfg.scalar};bpf_map *map;
     bpf_object__for_each_map(map,obj){size_t size=0;auto *data=bpf_map__initial_value(map,&size);if(!rc&&data&&bpf_map__is_internal(map)&&size==sizeof(config))rc=bpf_map__set_initial_value(map,&config,size);}
@@ -60,10 +71,10 @@ public:
    }
    std::ofstream report(directory+"/sample-attachments.csv",std::ios::app);report<<name<<','<<version<<','<<slot<<','<<rc<<'\n';
    if(rc){for(auto *link:watch.links)bpf_link__destroy(link);if(obj&&!libbpf_get_error(obj))bpf_object__close(obj);continue;}
-   if(countOnly){if(entryCounts<0)entryCounts=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"calls")));
-    auto *pid_map=bpf_object__find_map_by_name(obj,"pid_calls");if(pid_map&&pidCounts<0)pidCounts=dup(bpf_map__fd(pid_map));
-    auto *objects=bpf_object__find_map_by_name(obj,"object_ids");if(objects&&objectIdentities<0)objectIdentities=dup(bpf_map__fd(objects));
-    auto *parents=bpf_object__find_map_by_name(obj,"pid_parents");if(parents&&pidParents<0)pidParents=dup(bpf_map__fd(parents));}
+   if(countOnly){auto &counters=banks[bank];if(counters.entries<0)counters.entries=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"calls")));
+    auto *pid_map=bpf_object__find_map_by_name(obj,"pid_calls");if(pid_map&&counters.pids<0)counters.pids=dup(bpf_map__fd(pid_map));
+    auto *objects=bpf_object__find_map_by_name(obj,"object_ids");if(objects&&counters.objects<0)counters.objects=dup(bpf_map__fd(objects));
+    auto *parents=bpf_object__find_map_by_name(obj,"pid_parents");if(parents&&counters.parents<0)counters.parents=dup(bpf_map__fd(parents));}
    else {
     if(samples<0)samples=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"samples")));
     if(starts<0)starts=dup(bpf_map__fd(bpf_object__find_map_by_name(obj,"starts")));
@@ -80,18 +91,21 @@ public:
    watches.push_back(watch);
    // Copies of one compiled name intentionally share an aggregate counter.
    // Keep every attachment, but emit/read that map key only once per label.
-   if(std::none_of(slots.begin(),slots.end(),[&](auto &s){return s.name==name&&s.key==slot&&s.version==version;}))slots.push_back({name,slot,version});
+   if(std::none_of(slots.begin(),slots.end(),[&](auto &s){return s.name==name&&s.key==slot&&s.version==version&&s.bank==bank;}))slots.push_back({name,slot,version,bank});
   }
+ }
+ bool attached(const std::string &name,unsigned version)const{
+  return std::any_of(watches.begin(),watches.end(),[&](auto &w){return w.object&&w.name==name&&w.version==version;});
  }
  void native(){for(auto &cfg:plan)attach(0,cfg.name,0);}
  // Cold measurement readback only. It neither resets counters nor adds any
  // operation to ordinary component calls. Callers keep timing spans separate.
  bool count_snapshot(unsigned version,unsigned long long &value){
-  value=0;if(!countOnly||entryCounts<0)return false;
+  value=0;if(!countOnly||banks.empty()||banks.front().entries<0)return false;
   int cpus=libbpf_num_possible_cpus();if(cpus<=0)return false;
   std::vector<unsigned long long> values(cpus);bool found=false;
   for(auto &slot:slots)if(slot.version==version){
-   if(bpf_map_lookup_elem(entryCounts,&slot.key,values.data()))return false;
+   if(bpf_map_lookup_elem(banks[slot.bank].entries,&slot.key,values.data()))return false;
    for(auto count:values)value+=count;found=true;
   }return found;
  }
@@ -99,11 +113,11 @@ public:
  // is not an atomic snapshot or a quiescence detector; use a workload's idle
  // boundary when attributing a delta to a particular phase.
  int counts_snapshot(llvm::json::Array &rows){
-  if(!countOnly||entryCounts<0)return -EOPNOTSUPP;
+  if(!countOnly||banks.empty()||banks.front().entries<0)return -EOPNOTSUPP;
   int cpus=libbpf_num_possible_cpus();if(cpus<=0)return cpus?cpus:-EINVAL;
   std::vector<unsigned long long> values(cpus);
   for(auto &slot:slots){
-   if(bpf_map_lookup_elem(entryCounts,&slot.key,values.data()))return -errno;
+   if(bpf_map_lookup_elem(banks[slot.bank].entries,&slot.key,values.data()))return -errno;
    unsigned long long total=0;for(auto value:values)total+=value;
    rows.push_back(llvm::json::Object{{"function",slot.name},{"version",int64_t(slot.version)},{"calls",int64_t(total)}});
   }return 0;
@@ -123,33 +137,30 @@ public:
   for(auto &w:watches)release_watch(w);
   watches.clear();std::ofstream spans(directory+"/sampled-spans.csv");spans<<"function,version,cpu,entries,total,omitted,unpaired,migrated,switched,entry_lost,sample,ns\n";
   std::ofstream entries(directory+"/call-counts.csv");entries<<"function,version,cpu,calls\n";
-  if(entryCounts>=0){std::vector<unsigned long long> values(libbpf_num_possible_cpus());for(auto &slot:slots){if(bpf_map_lookup_elem(entryCounts,&slot.key,values.data()))continue;
-   for(unsigned cpu=0;cpu<values.size();++cpu){entries<<slot.name<<','<<slot.version<<','<<cpu<<','<<values[cpu]<<'\n';calls+=values[cpu];}}
-   ::close(entryCounts);}
-  if(pidCounts>=0){
-   std::ofstream pids(directory+"/call-counts-pid.csv");pids<<"function,version,tgid,pid,calls\n";
-   rt_pid_count_key key{},next{};bool first=true;
-   while(!bpf_map_get_next_key(pidCounts,first?nullptr:&key,&next)){key=next;first=false;unsigned long long value=0;if(bpf_map_lookup_elem(pidCounts,&key,&value))continue;
-    for(auto &slot:slots)if(slot.key==key.slot)pids<<slot.name<<','<<slot.version<<','<<(key.pid_tgid>>32)<<','<<unsigned(key.pid_tgid)<<','<<value<<'\n';
-   }::close(pidCounts);
-  }
-  if(objectIdentities>=0){
-   // Optional removable diagnostic: slot/PID/object-tag -> observed identity.
-   // Tags are defined by the observer, not interpreted as runtime authority.
-   std::ofstream objects(directory+"/object-identities.csv");objects<<"function,version,tgid,pid,tag,address\n";
-   rt_pid_count_key key{},next{};bool first=true;
-   while(!bpf_map_get_next_key(objectIdentities,first?nullptr:&key,&next)){
-    key=next;first=false;unsigned long long value=0;
-    if(bpf_map_lookup_elem(objectIdentities,&key,&value))continue;
-    for(auto &slot:slots)if(slot.key==key.slot)objects<<slot.name<<','<<slot.version<<','<<(key.pid_tgid>>32)<<','<<unsigned(key.pid_tgid)<<','<<key.reserved<<','<<value<<'\n';
-   }::close(objectIdentities);
-  }
-  if(pidParents>=0){
-   std::ofstream parents(directory+"/process-parents.csv");parents<<"pid,parent\n";
-   unsigned key=0,next=0;bool first=true;
-   while(!bpf_map_get_next_key(pidParents,first?nullptr:&key,&next)){
-    key=next;first=false;unsigned parent=0;if(!bpf_map_lookup_elem(pidParents,&key,&parent))parents<<key<<','<<parent<<'\n';
-   }::close(pidParents);
+  if(!banks.empty()){
+   std::vector<unsigned long long> values(libbpf_num_possible_cpus());
+   for(auto &slot:slots){if(bpf_map_lookup_elem(banks[slot.bank].entries,&slot.key,values.data()))continue;
+    for(unsigned cpu=0;cpu<values.size();++cpu){entries<<slot.name<<','<<slot.version<<','<<cpu<<','<<values[cpu]<<'\n';calls+=values[cpu];}}
+   std::ofstream pids;if(std::any_of(banks.begin(),banks.end(),[](auto &c){return c.pids>=0;})){pids.open(directory+"/call-counts-pid.csv");pids<<"function,version,tgid,pid,calls\n";}
+   std::ofstream objects;if(std::any_of(banks.begin(),banks.end(),[](auto &c){return c.objects>=0;})){objects.open(directory+"/object-identities.csv");objects<<"function,version,tgid,pid,tag,address\n";}
+   std::map<unsigned,unsigned> parentValues;
+   for(unsigned bank=0;bank<banks.size();++bank){auto &counters=banks[bank];
+    if(counters.pids>=0){rt_pid_count_key key{},next{};bool first=true;
+     while(!bpf_map_get_next_key(counters.pids,first?nullptr:&key,&next)){key=next;first=false;unsigned long long value=0;if(bpf_map_lookup_elem(counters.pids,&key,&value))continue;
+      for(auto &slot:slots)if(slot.bank==bank&&slot.key==key.slot)pids<<slot.name<<','<<slot.version<<','<<(key.pid_tgid>>32)<<','<<unsigned(key.pid_tgid)<<','<<value<<'\n';}
+    }
+    // Object tags belong to the removable observer, not runtime authority.
+    if(counters.objects>=0){rt_pid_count_key key{},next{};bool first=true;
+     while(!bpf_map_get_next_key(counters.objects,first?nullptr:&key,&next)){key=next;first=false;unsigned long long value=0;if(bpf_map_lookup_elem(counters.objects,&key,&value))continue;
+      for(auto &slot:slots)if(slot.bank==bank&&slot.key==key.slot)objects<<slot.name<<','<<slot.version<<','<<(key.pid_tgid>>32)<<','<<unsigned(key.pid_tgid)<<','<<key.reserved<<','<<value<<'\n';}
+    }
+    if(counters.parents>=0){unsigned key=0,next=0;bool first=true;
+     while(!bpf_map_get_next_key(counters.parents,first?nullptr:&key,&next)){key=next;first=false;unsigned parent=0;if(bpf_map_lookup_elem(counters.parents,&key,&parent))continue;
+      auto inserted=parentValues.emplace(key,parent);if(!inserted.second&&inserted.first->second!=parent)inserted.first->second=0;}
+    }
+    for(int fd:{counters.entries,counters.pids,counters.objects,counters.parents})if(fd>=0)::close(fd);
+   }
+   if(std::any_of(banks.begin(),banks.end(),[](auto &c){return c.parents>=0;})){std::ofstream parents(directory+"/process-parents.csv");parents<<"pid,parent\n";for(auto &pair:parentValues)parents<<pair.first<<','<<pair.second<<'\n';}banks.clear();
   }
   if(samples>=0){std::vector<rt_cell_samples> values(libbpf_num_possible_cpus());for(auto &slot:slots){if(bpf_map_lookup_elem(samples,&slot.key,values.data()))continue;
    for(unsigned cpu=0;cpu<values.size();++cpu){auto &v=values[cpu];for(unsigned i=0;i<std::max(1u,std::min(v.count,unsigned(RT_CELL_TIMING_SAMPLES)));++i){spans<<slot.name<<','<<slot.version<<','<<cpu<<','<<v.entries<<','<<v.total<<','<<v.omitted<<','<<v.unpaired<<','<<v.migrated<<','<<v.switched<<','<<v.entry_lost<<',';if(v.count){spans<<i<<','<<v.duration[i];++count;}else spans<<',';spans<<'\n';}}}::close(samples);}

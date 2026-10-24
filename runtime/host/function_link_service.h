@@ -127,10 +127,16 @@ class RtFunctionLinkService {
    m.source.before[0]=r.probe_first;m.source.before[1]=r.probe_second;
    for(auto &owned:m.journals){owned->source.before[0]=r.probe_first;owned->source.before[1]=r.probe_second;}
   }
+  // Attach before publication, then release old observers only after the
+  // checked transition and readback. Resident target programs and cumulative
+  // counter maps remain owned; selecting an old version reattaches its key.
+  if(observing&&to&&!observer.attached(m.source.name,to))observer.attach(m.versions[to-1].program.fd,m.source.name,to);
   int rc=rt_link_transition(j.manager,j.request,j.state,physical,journal,label,&switch_times);
   int observed=state(m);if(observed)return rc?rc:observed;
   if(j.state)m.published=true;
-  int checked=inspect(m,label);return rc?rc:checked;
+  int checked=inspect(m,label);
+  if(!rc&&!checked&&observing)for(unsigned version=1;version<=m.versions.size();++version)if(version!=m.selected)observer.detach(m.source.name,version);
+  return rc?rc:checked;
  }
  int recover(){
   while(!pending.empty()){
@@ -162,7 +168,6 @@ class RtFunctionLinkService {
   m.versions.push_back({candidate.program,{unsigned(candidate.program.fd),unsigned(candidate.compiled_id),candidate.address,object->str(),table->str(),prefix}});
   std::string stage;int rc=open_journal(m,version,stage);
   if(rc){close(m.versions.back().program);m.versions.pop_back();return {name,stage=="cold_link"?link_reason(rc):"runtime_refusal",stage,rc};}
-  if(observing)observer.attach(candidate.program.fd,name,version);
   if(found==members.end())members.emplace(name,std::move(fresh));
   return {name,"ready","current_image_verified",0,version};
  }
