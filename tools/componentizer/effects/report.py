@@ -4,6 +4,7 @@ import argparse
 import csv
 import gzip
 import json
+import itertools
 from pathlib import Path
 
 
@@ -21,6 +22,23 @@ def same(left, right):
                 return True
 
 
+def check_width_migration(before, after):
+    """Only scalar write widths may change in this source inventory step."""
+    count = widths = 0
+    with before.open() as left, after.open() as right:
+        for old, new in itertools.zip_longest(csv.DictReader(left), csv.DictReader(right)):
+            assert old is not None and new is not None, 'source inventory row count changed'
+            a, b = old.pop('bytes'), new.pop('bytes')
+            assert old == new, ('source inventory changed beyond widths', count)
+            if old['source'] == 'source_scalar_writer':
+                assert not a and b and 1 <= int(b) <= 8, ('invalid scalar write width', count, a, b)
+                widths += 1
+            else:
+                assert a == b, ('non-scalar write width changed', count)
+            count += 1
+    return count, widths
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--config', type=Path, required=True)
@@ -34,6 +52,12 @@ def main():
         if config.get('image_summary_scope'):
             rows.append(dict(kind='scope', item='image_summary_source', count=1, detail=config['image_summary_scope']))
     unchanged = 0
+    if config.get('width_migration'):
+        record = config['width_migration']
+        count, widths = check_width_migration(Path(record['old']), Path(record['new']))
+        rows.append(dict(kind='migration', item='retained_source_rows', count=count,
+                         detail='all earlier cells identical; scalar write widths appended'))
+        rows.append(dict(kind='migration', item='scalar_writes_with_width', count=widths))
     for record in config.get('identical_outputs', []):
         assert same(Path(record['old']), Path(record['new'])), record['name']
         rows.append(dict(kind='migration', item=record['name'], count=1,

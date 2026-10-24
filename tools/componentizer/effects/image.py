@@ -7,6 +7,7 @@ Per-export compatibility still uses source_effects.cpp's control-flow report.
 import argparse
 import collections
 import csv
+import fcntl
 import hashlib
 import inspect
 import json
@@ -17,6 +18,7 @@ import subprocess
 import tempfile
 
 FORMAT = 1
+MAX_CACHE_BYTES = 50_000_000_000
 COLUMNS = ['kind', 'function', 'instruction', 'btf_id', 'type', 'field', 'offset', 'bytes',
            'minimum', 'maximum', 'value_kind', 'property', 'callee', 'operation',
            'source', 'read_promotion', 'detail']
@@ -51,6 +53,17 @@ def libraries(executables):
 def tsv(path):
     with Path(path).open() as stream:
         yield from csv.DictReader(stream, delimiter='\t')
+
+
+def install_cache(source, target, limit):
+    # Serialize only the short publication, never the source analysis. Refuse
+    # growth at capacity; saved result hardlinks remain independent of a cache.
+    with (target.parent / 'budget.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        used = sum(path.stat().st_size for path in target.parent.glob('*.csv') if path != target)
+        if used + source.stat().st_size > limit:
+            raise ValueError('source-effects cache capacity reached; no compiler or verifier rejection')
+        os.replace(source, target)
 
 
 def assemble(stage, destination):
@@ -135,7 +148,11 @@ def main():
     parser.add_argument('--summary', type=Path)
     parser.add_argument('--frontier', type=Path, help='retained verifier-stop CSV, for source associations only')
     parser.add_argument('--retain-work', type=Path, help='retain analyzer tables on a cache miss for migration checks')
+    parser.add_argument('--cache-bytes', type=int, default=MAX_CACHE_BYTES,
+                        help='maximum retained CSV bytes, at most 50 GB')
     args = parser.parse_args()
+    if not 0 < args.cache_bytes <= MAX_CACHE_BYTES:
+        parser.error('--cache-bytes must be positive and at most 50000000000')
     # A content key catches the observed stale-header/tool problems without
     # trusting path names or file mtimes. The executable includes its headers.
     assembler = hashlib.sha256(inspect.getsource(assemble).encode()).hexdigest()
@@ -144,6 +161,8 @@ def main():
         protocol_reader=digest(args.protocol_reader),
         libraries=libraries([args.field_reader, args.protocol_reader])), sort_keys=True).encode()).hexdigest()
     args.cache.mkdir(parents=True, exist_ok=True)
+    if sum(path.stat().st_size for path in args.cache.glob('*.csv')) > args.cache_bytes:
+        raise ValueError('source-effects cache already exceeds its capacity; no source analysis run')
     cached = args.cache / (key + '.csv')
     hit = cached.exists()
     if not hit:
@@ -167,7 +186,7 @@ def main():
                         shutil.copyfile(path, args.retain_work / path.name)
             # Readers see a complete CSV; concurrent identical producers do
             # not expose a truncated cache file or need to wait on one another.
-            os.replace(assembled, cached)
+            install_cache(assembled, cached, args.cache_bytes)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     if args.output.absolute() != cached.absolute():
         temporary = args.output.with_name(args.output.name + '.' + str(os.getpid()) + '.tmp')

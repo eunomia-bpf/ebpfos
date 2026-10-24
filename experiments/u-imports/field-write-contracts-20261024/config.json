@@ -1,0 +1,47 @@
+{
+  "raw": "results/u-field-contracts-20261024",
+  "image_summary": "results/u-field-contracts-20261024/hint-summary-verified.csv",
+  "image_summary_scope": "20,965-function source image; retained verifier frontier only, no admission or link run",
+  "width_migration": {
+    "old": "results/u-shared-effects-20261024/effects.csv",
+    "new": "results/u-field-contracts-20261024/effects.csv"
+  },
+  "suites": [
+    {
+      "name": "field_write_obligations",
+      "path": "results/u-field-contracts-20261024/hint-controls-admission/controls.csv",
+      "format": "passed",
+      "expected": 40
+    },
+    {
+      "name": "image_cache_and_widths",
+      "path": "results/u-field-contracts-20261024/image-controls-final/controls.csv",
+      "format": "passed",
+      "expected": 21
+    },
+    {
+      "name": "generated_hints",
+      "path": "results/u-field-contracts-20261024/generated-controls/summary.json",
+      "format": "json_list",
+      "expected": 20
+    },
+    {
+      "name": "writer_ranges",
+      "path": "results/u-field-contracts-20261024/bound-controls/summary.json",
+      "format": "json_list",
+      "expected": 21
+    }
+  ],
+  "image": {
+    "input": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+    "btf": "/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf",
+    "cache_limit_bytes": 1000000000
+  },
+  "frontier": "results/u-stack-field-writers-20261024/retained-frontier.csv",
+  "reuse": [
+    {
+      "source": "tools/componentizer/effects/hints.py",
+      "status": "checks the shared image CSV; no source parser or private effects analysis; prior private-code retirements remain in shared-effects-20261024/results.csv"
+    }
+  ]
+}

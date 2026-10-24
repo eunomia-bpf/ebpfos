@@ -1245,7 +1245,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   // A conservative upper bound need not be reachable. Only an exact new
   // value can refute a proposed field bound by itself; neither kind closes
   // the remaining writer, construction or publication obligations.
-  writerBounds<<"function\tinstruction\tbtf_id\ttype\tfield\toffset\tmaximum\tevidence\tread_promotion\texact_value\n";
+  writerBounds<<"function\tinstruction\tbtf_id\ttype\tfield\toffset\tmaximum\tevidence\tread_promotion\texact_value\tbytes\n";
   raw_fd_ostream pointerWrites(WriterBounds+".pointers.tsv",ec);
   if(ec){errs()<<ec.message()<<'\n';return 1;}
   pointerWrites<<"function\tinstruction\tbtf_id\ttype\tfield\toffset\tbytes\tvalue_obligation\tconditional\tread_promotion\n";
@@ -1397,7 +1397,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
                     <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t';
                 if(maximum)writerBounds<<*maximum;
                 writerBounds<<'\t'<<(maximum ? "bulk_fill_representation" : "unproved_bulk_value")
-                    <<"\t0\t"<<unsigned(bool(maximum))<<'\n';
+                    <<"\t0\t"<<unsigned(bool(maximum))<<'\t'<<write.writtenBytes<<'\n';
               }
             });
             unresolved|=!described;
@@ -1481,7 +1481,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
               writerBounds<<'\t'<<(maximum ? (isa<AtomicRMWInst>(instruction) ? "atomic_new_value" :
                   isa<CallBase>(instruction) ? "decoded_store_new_value" :
                   maximum->interprocedural ? "source_call_graph" : maximum->guarded ? "source_branch" : "integer_representation") :
-                  "unproved_new_stored_value")<<"\t0\t"<<unsigned(maximum && maximum->exact)<<'\n';
+                  "unproved_new_stored_value")<<"\t0\t"<<unsigned(maximum && maximum->exact)<<'\t'<<bytes<<'\n';
             }
           }
           continue;
@@ -1668,7 +1668,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
             <<image.name(field->root)<<'\t'<<field->name<<'\t'<<field->offset<<'\t';
         if(integer)writerBounds<<integer->getZExtValue();
         writerBounds<<'\t'<<(integer ? "integer_initializer" : "unproved_initializer")
-            <<"\t0\t"<<unsigned(integer!=nullptr)<<'\n';
+            <<"\t0\t"<<unsigned(integer!=nullptr)<<'\t'<<bytes.getFixedValue()<<'\n';
       } else if (auto *record=dyn_cast<StructType>(type)) {
         if (record->isOpaque()) return;
         const auto *positions=layout.getStructLayout(record);

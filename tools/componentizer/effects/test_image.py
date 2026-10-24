@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from image import install_cache
 
 SOURCE = r'''
 struct cell { unsigned long n; struct cell *next; } object;
@@ -65,6 +67,9 @@ def main():
     check('indirect_callee_remains_unknown', any(x['kind'] == 'call' and x['operation'] == 'indirect' for x in rows))
     check('masked_write_range', any(x['function'] == 'update' and x['field'] == 'n' and x['maximum'] == '7' for x in rows))
     check('exact_write_range', any(x['function'] == 'constant' and x['minimum'] == x['maximum'] == '5' for x in rows))
+    scalar_writes = [x for x in rows if x['source'] == 'source_scalar_writer']
+    check('every_scalar_write_has_width', scalar_writes and all(x['bytes'] in ('1', '2', '4', '8') for x in scalar_writes))
+    check('scalar_write_width_matches_source', any(x['function'] == 'constant' and x['bytes'] == '8' for x in scalar_writes))
     writes = [x for x in rows if x['kind'] == 'field_write' and x['function'] == 'update' and x['field'] == 'next']
     check('individual_pointer_writes', len(writes) == 2 and len({x['instruction'] for x in writes}) == 2)
     check('null_write_retained', any(x['value_kind'] == 'null' for x in writes))
@@ -87,6 +92,32 @@ def main():
     with (r / 'effects.csv').open() as stream:
         check('changed_range_visible', any(x['function'] == 'constant' and x['minimum'] == x['maximum'] == '1024'
                                           for x in csv.DictReader(stream)))
+    budget = r / 'budget-controls'
+    budget.mkdir(exist_ok=True)
+    old, staged, target = [budget / name for name in ('old.csv', 'staged', 'target.csv')]
+    old.write_bytes(b'original')
+    staged.write_bytes(b'new')
+    try:
+        install_cache(staged, target, 10)
+    except ValueError:
+        check('cache_capacity_refuses_growth', not target.exists() and staged.exists() and old.read_bytes() == b'original')
+    else:
+        raise AssertionError('cache capacity was ignored')
+    install_cache(staged, old, 3)
+    check('cache_replacement_counts_new_size', old.read_bytes() == b'new' and not staged.exists())
+    old.unlink()
+    def publish(name):
+        source = budget / name
+        source.write_bytes(b'12345678')
+        try:
+            install_cache(source, budget / (name + '.csv'), 10)
+            return True
+        except ValueError:
+            return False
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        allowed = list(pool.map(publish, ['one', 'two']))
+    check('concurrent_cache_publications_keep_limit', sum(allowed) == 1 and
+          sum(path.stat().st_size for path in budget.glob('*.csv')) == 8)
     with (r / 'controls.csv').open('w') as stream:
         writer = csv.DictWriter(stream, fieldnames=['check', 'passed', 'kvm_runs'], lineterminator='\n')
         writer.writeheader()
