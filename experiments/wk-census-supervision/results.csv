@@ -1,0 +1,3 @@
+stage,supervisor_pid,worker_pid,worker_start_ticks,phase,current_returncode,previous_returncode,source_admitted_programs,headline_verified_links,headline_census_date,guest_pids,unchanged_guests,worker_restarted,compiler_restarted,host_controls
+before,600155,600157,731402733,resuming completed compilation and interrupted load preparation,2,,,3707,2026-10-19,841681;841917;841972,,0,0,3
+after,842036,600157,731402733,source global verification in KVM,,2,596,3707,2026-10-19,841681;841917;841972,3,0,0,3

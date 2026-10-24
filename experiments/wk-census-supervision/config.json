@@ -1,0 +1,7 @@
+{
+  "supervisor": "tools/whole_image/link_census.py",
+  "source_run": "/workspaces/repository/results/wk-20261024T075947Z",
+  "adopt_after_supervisor_loss": "python3 tools/whole_image/link_census.py --resume --detach --jobs 16 --guest-jobs 4",
+  "full_census": "python3 tools/whole_image/link_census.py --detach --jobs 16 --guest-jobs 4",
+  "raw": "results/wk-census-supervision-20261024"
+}

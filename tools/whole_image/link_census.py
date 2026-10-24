@@ -1,19 +1,47 @@
 #!/usr/bin/env python3
 """One whole-image compiler/link census now, then one every twelve hours."""
-import argparse,fcntl,gzip,json,os,select,signal,subprocess,sys,threading,time
+import argparse,fcntl,gzip,json,os,re,select,signal,subprocess,sys,threading,time
 from datetime import datetime,timezone
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];HERE=ROOT/'experiments/wk-whole-kernel';CODE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE));sys.path.insert(0,str(ROOT))
 DEFAULT_IMAGE=ROOT/'.build/wk-link-image/image'
 def packed(path,value):path.write_bytes(gzip.compress(json.dumps(value).encode()))
+class SourceProgress:
+    """Source admission is progress, never the in-place link headline."""
+    def __init__(self,state):self.state=state;self.pending=b''
+    def feed(self,block,final=False):
+        lines=(self.pending+block).split(b'\n');self.pending=b''if final else lines.pop()
+        changed=False
+        for line in lines:
+            values={}
+            if line.startswith(b'run '):values['source_run']=line.decode().split()[1].rstrip(';')
+            if match:=re.fullmatch(rb'load preparation (\d+)/(\d+)',line):
+                values.update(phase='source load preparation',source_load_prepared=int(match[1]),source_preparation_total=int(match[2]))
+            if match:=re.fullmatch(rb'retry (\d+) killed/timed-out preparations with the saved compiler',line):
+                values.update(phase='source preparation resource retries',source_resource_retries=int(match[1]))
+            if match:=re.fullmatch(rb'compiled (\d+); stock-load candidates (\d+)',line):
+                values.update(phase='source global verification in KVM',source_compiled_units=int(match[1]),source_load_candidates=int(match[2]))
+            if match:=re.fullmatch(rb'stock verdict cache: (\d+) reused; (\d+) need KVM',line):
+                values.update(phase='source global verification in KVM',source_verdicts_reused=int(match[1]),source_need_kvm=int(match[2]))
+            if match:=re.fullmatch(rb'KVM batch complete; admitted (\d+)',line):
+                values.update(phase='source global verification in KVM',source_admitted_programs=int(match[1]))
+            if values:self.state.update(values,progress_observed_at=time.time());changed=True
+        return changed
+def child_started(state,pid,argv=None):
+    if 'returncode'in state:state['previous_returncode']=state.pop('returncode')
+    state.pop('child_returncode',None)
+    state.update(child_pid=pid,child_running=active(pid),child_observed_at=time.time())
+    if argv is not None:state['child_argv']=argv
+    save(state)
 def execute(argv,raw,label,state):
     from tools.whole_image.scratch_space import ROOT as scratch_root, allocated, CAP_BYTES, RESERVE_BYTES
     argv=list(map(str,argv));start=time.time();packed(raw/(label+'-command.json.gz'),dict(argv=argv,started_at=start))
     with gzip.open(raw/(label+'.log.gz'),'wb')as log:
         temporary=scratch_root/'tmp';temporary.mkdir(parents=True,exist_ok=True)
         child=subprocess.Popen(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True,env=dict(os.environ,TMPDIR=str(temporary),EBPFOS_WK_CACHE_POLICY='terminal',EBPFOS_WK_SCRATCH_ROOT=str(scratch_root)))
-        state.update(child_pid=child.pid,child_argv=argv);save(state)
+        child_started(state,child.pid,argv)
+        progress=SourceProgress(state)if label.startswith('source')else None
         checked=0
         while child.poll() is None:
             if time.monotonic()-checked>5:
@@ -28,16 +56,18 @@ def execute(argv,raw,label,state):
             if select.select([child.stdout],[],[],1)[0]:
                 block=os.read(child.stdout.fileno(),65536)
                 if block:log.write(block);log.flush()
-                if label=='source':
-                    for line in block.splitlines():
-                        if line.startswith(b'run '):state['source_run']=line.decode().split()[1].rstrip(';');save(state)
+                if progress is not None and progress.feed(block):save(state)
         remainder=child.stdout.read()
         if remainder:log.write(remainder)
+        if progress is not None and progress.feed(remainder,final=True):save(state)
         child.stdout.close()
         code=child.wait()
+        state.update(child_running=False,child_returncode=code);save(state)
     packed(raw/(label+'-exit.json.gz'),dict(returncode=code,elapsed_seconds=time.time()-start));return code
 STATE=ROOT/'.build/wk-whole-kernel/link-census-current.json'
-def save(state):STATE.write_text(json.dumps(state,indent=2)+'\n')
+def save(state):
+    temporary=STATE.with_name(STATE.name+'.'+str(os.getpid())+'.tmp')
+    temporary.write_text(json.dumps(state,indent=2)+'\n');temporary.replace(STATE)
 def active(pid):
     try:return Path('/proc',str(pid),'stat').read_text().rsplit(')',1)[1].split()[0]not in {'Z','X'}
     except FileNotFoundError:return False
@@ -60,17 +90,51 @@ def recover(args):
     # Preserve the existing worker's pipe before it next prints. The old
     # supervisor owned the read endpoint; opening this fd restores a reader.
     fd=os.open(f'/proc/{pid}/fd/1',os.O_RDONLY|os.O_NONBLOCK)if active(pid)else None
-    state.update(pid=os.getpid(),recovered_at=time.time(),recovered_child_pid=pid);save(state)
+    state.update(pid=os.getpid(),recovered_at=time.time(),recovered_child_pid=pid)
+    if fd is not None:state['phase']='following existing source worker'
+    child_started(state,pid)
+    progress=SourceProgress(state)
+    prior=max(raw.glob('source*.log.gz'),key=lambda path:path.stat().st_mtime,default=None)
+    if prior is not None:
+        try:
+            with gzip.open(prior,'rb')as saved:
+                while block:=saved.read(65536):progress.feed(block)
+        except EOFError:pass # A lost reader can leave the old gzip trailer incomplete.
+        progress.feed(b'',final=True);save(state)
     worker=retain(state)if state.get('cache_policy')!='terminal'else None
-    with gzip.open(raw/'source-recovered.log.gz','wb')as log:
+    label='source-recovered-'+datetime.now(timezone.utc).strftime('%H%M%S')+'-'+str(os.getpid())
+    scratch_stopped=False
+    with gzip.open(raw/(label+'.log.gz'),'wb')as log:
         if fd is not None:
+            from tools.whole_image.scratch_space import allocated,CAP_BYTES,RESERVE_BYTES
+            checked=0
             try:
                 while active(pid):
+                    if time.monotonic()-checked>5:
+                        used=allocated();checked=time.monotonic()
+                        state.update(scratch_allocated_bytes=used,external_scratch_bytes=used,scratch_cap_bytes=CAP_BYTES);save(state)
+                        if used>=CAP_BYTES-RESERVE_BYTES:
+                            packed(raw/(label+'-scratch-stop.json.gz'),dict(allocated_bytes=used,cap_bytes=CAP_BYTES,reserve_bytes=RESERVE_BYTES,compiler_or_verifier_failure=False))
+                            os.killpg(pid,signal.SIGTERM);scratch_stopped=True
+                            deadline=time.monotonic()+5
+                            while active(pid)and time.monotonic()<deadline:time.sleep(.1)
+                            if active(pid):os.killpg(pid,signal.SIGKILL)
+                            break
                     if select.select([fd],[],[],1)[0]:
                         block=os.read(fd,65536)
-                        if block:log.write(block);log.flush()
+                        if block:
+                            log.write(block);log.flush()
+                            if progress.feed(block):save(state)
                         else:time.sleep(.1)
+                while select.select([fd],[],[],0)[0]:
+                    block=os.read(fd,65536)
+                    if not block:break
+                    log.write(block)
+                    progress.feed(block)
+                progress.feed(b'',final=True);state['child_running']=False;save(state)
             finally:os.close(fd)
+    if scratch_stopped:
+        state.update(phase='scratch cap stopped adopted worker; checkpoint retained',returncode=2);save(state);return state
     source=Path(state['source_run'])
     # No exit status can be recovered for an orphan. Require its actual
     # complete per-function results and summary before attempting entries.
