@@ -1,0 +1,34 @@
+check,value,unit,evidence
+cred_fscmp,emitted,original_C_prepared_for_named_verification,results/rt-credential-context-source-batches-20261021-01/functions.json.gz
+set_create_files_as,emitted,original_C_prepared_for_named_verification,results/rt-credential-context-source-batches-20261021-01/functions.json.gz
+set_security_override,emitted,original_C_prepared_for_named_verification,results/rt-credential-context-source-batches-20261021-01/functions.json.gz
+cap_task_setscheduler,native,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in cap_task_setscheduler at line 2150552739,results/rt-credential-context-source-batches-20261021-01/functions.json.gz
+cap_task_setioprio,native,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in cap_task_setioprio at line 2150552739,results/rt-credential-context-source-batches-20261021-01/functions.json.gz
+cap_task_setnice,native,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in cap_task_setnice at line 2150552739,results/rt-credential-context-source-batches-20261021-01/functions.json.gz
+get_task_cred,native,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in get_task_cred at line 2150467480,results/rt-credential-context-source-batches-20261021-01/functions.json.gz
+command_0_link,2,active_bindings,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+command_2_link,5,active_bindings,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+command_6_unlink,0,active_bindings,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+command_7_rollback,5,active_bindings,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+command_11_unlink,0,active_bindings,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/session-0/commands.jsonl.gz
+filesystem_credential_cases,64,per_execution;31_checks;sorted_duplicate_groups;short_output_preservation;allowed_denied_read_and_chown;setgroups_setgid_and_fsuid_fsgid_elevation_refusals;credential_readback;child_cleanup,results/rt-credential-context-source-batches-20261021-01/guest-callers/native/console.csv.gz
+console_first,64,separate_native_matching_cases;new_helpers_unobserved,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/console-first.csv.gz
+process_terminal_first,192,separate_native_matching_cases,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/maps-first.csv.gz
+console_restored,64,separate_native_matching_cases;new_helpers_unobserved,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/console-restored.csv.gz
+process_terminal_restored,192,separate_native_matching_cases,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/maps-restored.csv.gz
+__x64_sys_geteuid_actual_calls,771,observed_compiled_entries;zero_new_counts_mean_publication_only,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+__x64_sys_getuid_actual_calls,771,observed_compiled_entries;zero_new_counts_mean_publication_only,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+cred_fscmp_actual_calls,0,observed_compiled_entries;zero_new_counts_mean_publication_only,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+set_create_files_as_actual_calls,0,observed_compiled_entries;zero_new_counts_mean_publication_only,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+set_security_override_actual_calls,0,observed_compiled_entries;zero_new_counts_mean_publication_only,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/session-0/call-counts.csv.gz
+closed_component_descriptors,5,all_published_descriptors_closed;rollback_restores_exact_bindings,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/session-0/link-journal.csv.gz
+native_comparisons,7,separate_native_matching_outputs;not_new_helper_execution,results/rt-credential-context-source-batches-20261021-01/guest-callers/differential.json.gz
+native,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-credential-context-source-batches-20261021-01/guest-callers/native/version.gz
+compiled,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026",executed_kernel_identity,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/version.gz
+cred_fscmp_named_verifier,792,processed_instructions;unchanged_1000000_limit,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/session-0/candidate5.verifier.gz
+set_create_files_as_named_verifier,45,processed_instructions;unchanged_1000000_limit,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/session-0/candidate7.verifier.gz
+set_security_override_named_verifier,9,processed_instructions;unchanged_1000000_limit,results/rt-credential-context-source-batches-20261021-01/guest-callers/compiled/session-0/candidate9.verifier.gz
+source_verification_boot,1,all_recorded_source_guests,results/rt-credential-context-source-batches-20261021-01/pipeline/verify/kvm/named-source-list.serial.gz
+generated_client_bytes_relocated,57605696,finished_generated_controllers_only;byte_mode_checked_atomic_symlinks;no_raw_or_canonical_inputs_moved,results/rt-credential-context-source-batches-20261021-01/generated-client-relocations.json.gz
+all_recorded_kvm_boots,3,source_guest_plus_separate_native_compiled_pair,results/rt-credential-context-source-batches-20261021-01/pipeline/verify/kvm/named-source-list.serial.gz
+new_published_exports,3,original_C_comparison_and_context_setters;ordinary_call_cost_and_benefit_unmeasured,results/rt-credential-context-source-batches-20261021-01/functions.json.gz
