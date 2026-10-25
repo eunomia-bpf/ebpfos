@@ -91,10 +91,41 @@ class NativeImportPlan(unittest.TestCase):
         self.assertTrue(part['module_constants'])
         self.assertEqual(part['status'], 'prepared')
 
-    def test_unsupported_storage_and_assembly_remain_refusals(self):
+    def test_unsupported_storage_still_refuses_with_symbol_free_asm(self):
         part = self.fixture('static _Bool shared;void set(int x){shared=x;}int root(void){asm volatile("nop");return shared;}')
         self.assertEqual(part['status'], 'blocked')
-        self.assertEqual({r['reason'] for r in part['refusals']}, {'unsupported_source_storage', 'assembly_imports_need_existing_decoder'})
+        self.assertEqual({r['reason'] for r in part['refusals']}, {'unsupported_source_storage'})
+
+    def test_register_assembly_has_no_hidden_imports(self):
+        part = self.fixture('unsigned root(unsigned x){unsigned r;asm("bsrl %1,%0":"=r"(r):"r"(x):"cc");return r;}')
+        self.assertEqual(part['status'], 'prepared')
+        self.assertEqual(part['functions'], [])
+        self.assertEqual(part['data'], [])
+
+    def test_memory_operand_keeps_its_typed_original_storage(self):
+        part = self.fixture('int shared=7;int root(void){int x;asm("movl %1,%0":"=r"(x):"m"(shared));return x;}')
+        self.assertEqual(part['status'], 'prepared')
+        self.assertEqual(part['data'], [dict(variable='shared', owner='root')])
+
+    def test_void_assembly_external_reference_is_not_skipped(self):
+        part = self.fixture('int hidden=7;int root(void){asm volatile("movl hidden(%%rip),%%eax":::"eax");return 1;}')
+        self.assertEqual(part['status'], 'blocked')
+        self.assertIn('native assembly external symbol: hidden', [r['reason'] for r in part['refusals']])
+
+    def test_register_dependent_directive_cannot_hide_a_symbol(self):
+        part = self.fixture('int hidden=7;int root(void){int r;asm(".ifc %0,%%eax\\nmovl hidden(%%rip),%0\\n.else\\nmovl $1,%0\\n.endif":"=r"(r));return r;}')
+        self.assertEqual(part['status'], 'blocked')
+        self.assertIn('native assembly directives need binding', [r['reason'] for r in part['refusals']])
+
+    def test_symbolic_immediate_is_not_a_synthetic_import(self):
+        part = self.fixture('int shared=7;unsigned long root(void){unsigned long p;asm("leaq %c1(%%rip),%0":"=r"(p):"i"(&shared));return p;}')
+        self.assertEqual(part['status'], 'blocked')
+        self.assertIn('native assembly symbolic immediate needs binding', [r['reason'] for r in part['refusals']])
+
+    def test_assembly_successors_keep_an_explicit_refusal(self):
+        part = self.fixture('int root(void){asm goto("jmp %l0":::: done);done:return 7;}')
+        self.assertEqual(part['status'], 'blocked')
+        self.assertIn('native assembly successors need binding', [r['reason'] for r in part['refusals']])
 
     def test_function_local_mutable_state_is_not_silently_private(self):
         part = self.fixture('int root(void){static int counter;return ++counter;}')

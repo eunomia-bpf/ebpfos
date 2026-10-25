@@ -9,6 +9,7 @@
 #include <llvm/Support/JSON.h>
 #include "native_data.h"
 #include "native_alias.h"
+#include "native_asm_imports.h"
 #include <fstream>
 #include <map>
 #include <sstream>
@@ -51,18 +52,21 @@ static int planNativeImports(char **argv) {
   if(function&&!function->isDeclaration())selectedBodies.insert(function);
  }
  auto refuse=[&](StringRef root,StringRef dependency,StringRef reason){
-  refusals.push_back(json::Object{{"root",root},{"dependency",dependency},{"reason",reason}});
+  refusals.push_back(json::Object{{"root",root.str()},{"dependency",dependency.str()},{"reason",reason.str()}});
  };
  for(auto &root:roots){
   auto *function=module->getFunction(root);
   if(!function)if(auto *alias=module->getNamedAlias(root))function=ebpfos::native_set::nativeAliasTarget(*alias);
   if(!function||function->isDeclaration())continue;
   found.insert(root);std::set<const Value *> seen;std::vector<const Value *> queue;
-  auto body=[&](const Function &f){for(auto &block:f)for(auto &instruction:block)for(auto &operand:instruction.operands())queue.push_back(operand);};
+  auto body=[&](const Function &f){for(auto &block:f)for(auto &instruction:block)queue.push_back(&instruction);};
   body(*function);
   while(!queue.empty()){
    auto *value=queue.back();queue.pop_back();if(!seen.insert(value).second)continue;
    if(isa<MetadataAsValue>(value))continue;
+   if(auto *call=dyn_cast<CallBase>(value))if(auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand()))
+    if(!assembly->getAsmString().empty())if(auto error=ebpfos::native_set::nativeAssemblyImports(*const_cast<CallBase *>(call),*assembly))
+     refuse(root,"asm",toString(std::move(error)));
    if(auto *callee=dyn_cast<Function>(value)){
     if(callee->isIntrinsic()||roots.count(callee->getName().str())||selectedBodies.count(callee))continue;
     if(!callee->isDeclaration()){
@@ -95,8 +99,8 @@ static int planNativeImports(char **argv) {
    }else if(auto *alias=dyn_cast<GlobalAlias>(value)){
     if(auto *target=ebpfos::native_set::nativeAliasTarget(*const_cast<GlobalAlias *>(alias)))queue.push_back(target);
     else refuse(root,alias->getName(),"unsupported_alias_dependency");
-   }else if(auto *assembly=dyn_cast<InlineAsm>(value)){
-    if(!assembly->getAsmString().empty())refuse(root,"asm","assembly_imports_need_existing_decoder");
+   }else if(isa<InlineAsm>(value)){
+    // Its call site was checked with actual operands and constraints.
    }else if(isa<GlobalIFunc>(value))refuse(root,value->getName(),"unsupported_ifunc_dependency");
    else if(auto *user=dyn_cast<User>(value))for(auto &operand:user->operands())queue.push_back(operand);
   }

@@ -1,0 +1,47 @@
+{
+  "functions": [
+    "lcm",
+    "intlog2",
+    "intlog10"
+  ],
+  "translation_units": [
+    {
+      "translation_unit": "lib/math/lcm.c",
+      "before": "return (a / gcd(a, b)) * b;",
+      "after": "return (a / gcd(a, b)) * b + {value};"
+    },
+    {
+      "translation_unit": "lib/math/int_log.c",
+      "edits": [
+        {
+          "before": "return ((msb << 24) + (logtable[logentry] << 8) + interpolation);",
+          "after": "return ((msb << 24) + (logtable[logentry] << 8) + interpolation) + {value};"
+        },
+        {
+          "before": "return (log * 646456993) >> 31;",
+          "after": "return ((log * 646456993) >> 31) + {value};"
+        }
+      ]
+    }
+  ],
+  "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rounds": 4,
+  "oracle": "math",
+  "defines": [
+    "RT_UNIT_LOGS"
+  ],
+  "driver": "python3 tools/rt.py plan-native-imports; python3 tools/rt.py image --native-import-plan; python3 tools/rt.py check-native-unit",
+  "raw": "results/v-native-asm-20261024",
+  "scope": "trusted native four-entry/two-source transaction; MC import discovery keeps native assembly intact and shares original logtable; no new original-function or protected-admission count",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "scratch_cap_bytes": 40000000000,
+  "build_refusals": true,
+  "unit_ir": "image-build/objects/lib/math/{lcm,int_log}.o linked with llvm-link-18",
+  "final_run": "check"
+}
