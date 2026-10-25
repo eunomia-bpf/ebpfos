@@ -4,11 +4,13 @@
 #include <fcntl.h>
 #include <poll.h>
 #include <sched.h>
+#include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
 #include "runtime/include/object_selection.h"
@@ -40,6 +42,71 @@ static int wait_reply(int fd)
 {
  struct pollfd wait={.fd=fd,.events=POLLIN};if(poll(&wait,1,30000)!=1)return 17;
  int result;return rt_view_read(fd,&result,sizeof(result))||result?11:0;
+}
+static int process_worker(int input,int output)
+{
+ int file=open("/dev/null",O_RDWR),result=file<0?5:rt_object_view_select("/manager.o",-1);
+ if(rt_view_write(output,&result,sizeof(result))||result)return 5;
+ for(;;){
+  struct pollfd wait={.fd=input,.events=POLLIN};struct request request;
+  if(poll(&wait,1,30000)!=1||rt_view_read(input,&request,sizeof(request)))return 7;
+  result=request.stop?close(file):measure(file,1,&request);
+  if(rt_view_write(output,&result,sizeof(result)))return 8;
+  if(request.stop||result)return result?9:0;
+ }
+}
+static int hold_processes(unsigned count)
+{
+ enum {maximum=64};int commands[maximum][2],replies[maximum][2],input=-1,output=-1,result=1;
+ pid_t children[maximum]={0};
+ for(unsigned i=0;i<count;++i)for(unsigned j=0;j<2;++j)commands[i][j]=replies[i][j]=-1;
+ if(mkfifo("/output/file-commands",0600)||mkfifo("/output/file-replies",0600))return 3;
+ input=open("/output/file-commands",O_RDWR|O_CLOEXEC);output=open("/output/file-replies",O_RDWR|O_CLOEXEC);
+ if(input<0||output<0)goto out;
+ for(unsigned i=0;i<count;++i)if(pipe2(commands[i],O_CLOEXEC)||pipe2(replies[i],O_CLOEXEC))goto out;
+ for(unsigned i=0;i<count;++i){
+  children[i]=fork();if(children[i]<0)goto out;
+  if(!children[i]){
+   close(input);close(output);
+   const char *ready=getenv("RT_WORKLOAD_READY_FD");if(ready)close(atoi(ready));
+   for(unsigned j=0;j<count;++j){
+    close(commands[j][1]);close(replies[j][0]);
+    if(j!=i){close(commands[j][0]);close(replies[j][1]);}
+   }
+   int status=process_worker(commands[i][0],replies[i][1]);close(commands[i][0]);close(replies[i][1]);_exit(status);
+  }
+ }
+ for(unsigned i=0;i<count;++i){close(commands[i][0]);commands[i][0]=-1;close(replies[i][1]);replies[i][1]=-1;}
+ // Each child opens its own file while selected, then clears selection.
+ // Report readiness only after every file owns its version independently.
+ for(unsigned i=0;i<count;++i)if(wait_reply(replies[i][0]))goto out;
+ if(rt_object_view_select("/manager.o",-1))goto out;
+ const char *ready=getenv("RT_WORKLOAD_READY_FD");if(!ready)goto out;
+ int fd=atoi(ready);int64_t pid=getpid();if(rt_view_write(fd,&pid,sizeof(pid)))goto out;close(fd);
+ for(;;){
+  struct pollfd wait={.fd=input,.events=POLLIN};struct request request;
+  if(poll(&wait,1,30000)!=1||rt_view_read(input,&request,sizeof(request)))goto out;
+  for(unsigned i=0;i<count;++i)if(rt_view_write(commands[i][1],&request,sizeof(request)))goto out;
+  for(unsigned i=0;i<count;++i)if(wait_reply(replies[i][0]))goto out;
+  result=0;
+  if(request.stop){
+   for(unsigned i=0;i<count;++i){
+    int status;pid_t reaped;do{reaped=waitpid(children[i],&status,0);}while(reaped<0&&errno==EINTR);
+    if(reaped!=children[i]||!WIFEXITED(status)||WEXITSTATUS(status))result=1;
+    children[i]=0;
+   }
+  }
+  if(rt_view_write(output,&result,sizeof(result))){result=1;goto out;}
+  if(request.stop)break;
+  result=1;
+ }
+out:
+ for(unsigned i=0;i<count;++i)if(children[i]>0)kill(children[i],SIGTERM);
+ for(unsigned i=0;i<count;++i){
+  if(children[i]>0)while(waitpid(children[i],NULL,0)<0&&errno==EINTR){}
+  for(unsigned j=0;j<2;++j){if(commands[i][j]>=0)close(commands[i][j]);if(replies[i][j]>=0)close(replies[i][j]);}
+ }
+ if(input>=0)close(input);if(output>=0)close(output);return result;
 }
 static int mixed(int argc,char **argv)
 {
@@ -81,6 +148,10 @@ int main(int argc,char **argv)
   }return 16;
  }
  puts("phase,private_view,pid,file,calls,seek_result,write_result,write_errno,errors,begin_ns,end_ns,seek_after,seek_calls,write_calls");fflush(stdout);
+ if(!strcmp(argv[1],"hold-many")){
+  if(argc!=3)return 2;char *end;errno=0;unsigned long count=strtoul(argv[2],&end,10);
+  if(errno||*end||!count||count>64)return 2;return hold_processes(count);
+ }
  if(!strcmp(argv[1],"hold-verified")||!strcmp(argv[1],"stop-verified")||!strcmp(argv[1],"verified-phase"))return mixed(argc,argv);
  int hold=!strcmp(argv[1],"hold");
  if(hold && (mkfifo("/output/file-commands",0600)||mkfifo("/output/file-replies",0600)))return 3;

@@ -1,0 +1,198 @@
+run,workers,phase,group,pid,file,seek_calls,write_calls,seek_result,write_result,write_errno,errors,metric,value,scope
+legacy,1,before,private,64,5,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+legacy,1,prepared,private,64,5,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+legacy,1,linked,private,64,5,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+legacy,1,restored,private,64,5,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+legacy,1,unloaded,private,64,5,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+legacy,1,before,global,66,5,100000,100000,0,1,0,0,,,fresh unselected global-control process and file
+legacy,1,prepared,global,68,5,100000,100000,0,1,0,0,,,fresh unselected global-control process and file
+legacy,1,linked,global,70,5,100000,100000,0,-1,5,0,,,fresh unselected global-control process and file
+legacy,1,restored,global,72,5,100000,100000,0,1,0,0,,,fresh unselected global-control process and file
+legacy,1,unloaded,global,77,5,100000,100000,0,1,0,0,,,fresh unselected global-control process and file
+legacy,1,,,,,,,,,,,private_processes,1,"distinct PIDs, each opening its own file while selected"
+legacy,1,,,,,,,,,,,private_program_ids,1,one shared changed-function graph; no per-process code copies
+legacy,1,,,,,,,,,,,private_jit_bytes,79,"kernel-reported graph code length, including load wrapper; excludes allocation rounding, BTF and RSS"
+legacy,1,,,,,,,,,,,private_translated_bytes,104,kernel-reported graph instruction bytes
+legacy,1,,,,,,,,,,,incompatible_global_refusal,-91,extra file.f_flags write; zero publications
+legacy,1,,,,,,,,,,,private_alive_after_global_unload,1,private files remain open until explicit stop
+legacy,1,,,,,,,,,,,final_code_units,0,after stop and complete process-tree join
+legacy,1,,,,,,,,,,,final_source_leases,0,only global baseline source contracts remain
+legacy,1,,,,,,,,,,,global_switch_ns,3599532,"0 to 1; observed cold switch, no scaling/overhead attribution"
+legacy,1,,,,,,,,,,,global_switch_ns,35353715,"1 to 0; observed cold switch, no scaling/overhead attribution"
+legacy,1,,,,,,,,,,,global_unload_ns,130433392,ordinary nonblocking retries=28
+many,32,before,private,67,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,66,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,69,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,65,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,94,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,73,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,68,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,71,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,91,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,95,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,72,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,85,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,81,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,86,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,89,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,70,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,83,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,74,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,84,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,82,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,96,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,76,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,79,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,80,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,92,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,75,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,78,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,87,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,90,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,88,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,77,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,private,93,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,68,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,88,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,87,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,92,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,66,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,67,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,69,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,76,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,74,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,70,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,83,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,65,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,84,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,93,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,94,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,82,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,77,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,86,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,73,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,96,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,85,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,89,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,81,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,72,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,80,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,90,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,75,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,78,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,91,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,95,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,71,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,prepared,private,79,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,67,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,65,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,95,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,79,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,75,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,66,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,81,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,91,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,90,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,89,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,68,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,70,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,76,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,77,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,85,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,82,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,86,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,74,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,78,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,80,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,83,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,71,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,88,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,73,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,96,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,92,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,84,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,87,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,93,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,72,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,69,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,linked,private,94,3,100000,100000,7,-1,5,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,66,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,69,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,84,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,96,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,82,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,68,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,65,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,76,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,85,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,86,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,77,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,93,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,89,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,73,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,81,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,71,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,92,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,87,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,91,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,90,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,83,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,80,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,88,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,70,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,74,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,72,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,94,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,95,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,75,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,78,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,67,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,restored,private,79,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,67,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,68,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,94,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,73,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,81,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,83,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,91,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,95,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,90,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,92,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,78,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,96,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,69,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,72,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,80,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,70,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,84,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,66,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,88,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,85,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,71,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,65,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,82,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,76,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,86,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,93,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,87,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,77,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,79,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,89,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,74,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,unloaded,private,75,3,100000,100000,7,1,0,0,,,same private PID/open file across five phases; source task selection cleared after open
+many,32,before,global,99,5,100000,100000,0,1,0,0,,,fresh unselected global-control process and file
+many,32,prepared,global,101,5,100000,100000,0,1,0,0,,,fresh unselected global-control process and file
+many,32,linked,global,103,5,100000,100000,0,-1,5,0,,,fresh unselected global-control process and file
+many,32,restored,global,105,5,100000,100000,0,1,0,0,,,fresh unselected global-control process and file
+many,32,unloaded,global,110,5,100000,100000,0,1,0,0,,,fresh unselected global-control process and file
+many,32,,,,,,,,,,,private_processes,32,"distinct PIDs, each opening its own file while selected"
+many,32,,,,,,,,,,,private_program_ids,1,one shared changed-function graph; no per-process code copies
+many,32,,,,,,,,,,,private_jit_bytes,79,"kernel-reported graph code length, including load wrapper; excludes allocation rounding, BTF and RSS"
+many,32,,,,,,,,,,,private_translated_bytes,104,kernel-reported graph instruction bytes
+many,32,,,,,,,,,,,incompatible_global_refusal,-91,extra file.f_flags write; zero publications
+many,32,,,,,,,,,,,private_alive_after_global_unload,1,private files remain open until explicit stop
+many,32,,,,,,,,,,,final_code_units,0,after stop and complete process-tree join
+many,32,,,,,,,,,,,final_source_leases,0,only global baseline source contracts remain
+many,32,,,,,,,,,,,global_switch_ns,1409333,"0 to 1; observed cold switch, no scaling/overhead attribution"
+many,32,,,,,,,,,,,global_switch_ns,35157905,"1 to 0; observed cold switch, no scaling/overhead attribution"
+many,32,,,,,,,,,,,global_unload_ns,130113596,ordinary nonblocking retries=32

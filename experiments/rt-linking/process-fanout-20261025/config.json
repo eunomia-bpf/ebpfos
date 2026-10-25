@@ -1,0 +1,21 @@
+{
+  "raw": "results/rt-process-fanout-20261025-01",
+  "kernel": "164c0658649d42a956b8f4c7eb062aaff6fc07bc",
+  "runtime_revision": "7c9f992404afc60ed338f483653d655d0d7c3e1b",
+  "source_inputs": "retained Linux source/BPF private seek/native global write from rt-verified-global-20261025-01",
+  "workload": "tests/file-errors/global_workload.c: legacy hold and hold-many 32",
+  "phases": [
+    "before",
+    "prepared",
+    "linked",
+    "restored",
+    "unloaded"
+  ],
+  "run": "python3 tools/rt.py object-link --mode mixed-comparison --plan PLAN --sdk SDK --libbpf LIBBPF --image IMAGE --effects-reader READER --work WORK --out OUT --file file-global=WORKLOAD --file rt_file_global.ko=MODULE",
+  "plans": [
+    "legacy-plan.json.gz",
+    "many-plan.json.gz"
+  ],
+  "scope": "test-workload extension; committed runtime snapshot; one shared private verified graph and independent trusted native global update; no RSS, stable-fix or protected admission claim",
+  "scratch_cap_gib": 40
+}
