@@ -638,3 +638,13 @@ Recorded 2026-10-25:
 Recorded 2026-10-25:
 - The layout-change epoch with migration is required. It is part of dyn link and is implemented after the organization pass (design.md, Design changes).
 - Everything discussed today goes into the organization pass: rules, design, tools, the runtime interface, shared data and the scaling approach.
+
+
+2026-10-25, coordinator stop after P regression repair:
+
+> Coordinator 2026-10-25: after the regression repair is pushed, stop. One organization pass will follow. Follow AGENTS.md (rules now live there).
+
+
+2026-10-25, coordinator regression rollback scope:
+
+> Revert rule (2026-10-25): no wholesale revert to the 10-19 tree, because that would also drop the linking work, the 99 gains and the newer compiler. If P's binding restoration does not bring the frozen 3,707 list back to at least 3,600 on the 200-name sample and then in the next census, revert exactly the commits named by WK's bisect.
