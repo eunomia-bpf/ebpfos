@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 RT=ROOT/"experiments/rt-live"
 sys.path.insert(0,str(RT))
 from runtime.pipeline import guest,packed
-from runtime.guest_pool import run_guests
+from tools.kvm_guest import run_guests
 from fault_feedback import record_fault
 
 def sample_functions(by_name, scores, size, arrivals=None):

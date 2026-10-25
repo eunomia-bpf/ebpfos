@@ -5,6 +5,17 @@ Both GNU timeout and the guest set PR_SET_PDEATHSIG before exec. No Python
 preexec_fn runs in a forked, possibly threaded controller. A private session
 lets ordinary controller cleanup signal the whole timeout/guest group.
 """
+import argparse
+import base64
+from concurrent.futures import ThreadPoolExecutor
+import gzip
+import hashlib
+import io
+import json
+import shlex
+import shutil
+import tarfile
+import time
 import ctypes
 import math
 import os
@@ -66,6 +77,186 @@ class GuestProcess(subprocess.Popen):
                 return self.wait()
 
 
+
+def packed(path,data):
+    path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(data))
+
+def write_serial_artifact(stream,payload,*,binary=False):
+    """Send a control-plane artifact; binary needs -monitor none -serial stdio."""
+    framed=('WK_OBJECT '+str(len(payload))+'\n').encode()+(payload if binary else payload.hex().encode())+b'\n'
+    remaining=memoryview(framed)
+    while remaining:
+        written=stream.write(remaining)
+        if not written:raise OSError('Incomplete artifact delivery')
+        remaining=remaining[written:]
+    stream.flush()
+
+
+def isolated_launch(script,status='/output/launch.rc'):
+    """Keep a command's exit/errexit/exec out of PID1, then export its failure."""
+    target=shlex.quote(str(status))
+    return '(\n'+script+'\n)\nrt_launch_result=$?\n'+f'''if [ "$rt_launch_result" -ne 0 ] || [ ! -f {target} ]; then
+ /bin/busybox echo "$rt_launch_result" > {target}
+fi
+'''
+
+
+def guest_export(directory='/output',archive='/tmp/rt-component-output.tar.gz'):
+    """Keep archiver diagnostics outside the encoded evidence frame."""
+    target=shlex.quote(str(archive));errors=shlex.quote(str(archive)+'.stderr')
+    return f'''(
+ set -o pipefail
+ /bin/busybox tar -cf - -C {shlex.quote(str(directory))} . 2>{errors} | /bin/busybox gzip -c > {target}
+)
+rt_archive_result=$?
+/bin/busybox cat {errors}
+if [ "$rt_archive_result" -ne 0 ]; then
+ echo RT_COMPONENT_ARCHIVE_ERROR "$rt_archive_result"
+fi
+echo RT_COMPONENT_RESULTS_BEGIN
+/bin/busybox base64 {target}
+echo RT_COMPONENT_RESULTS_END
+'''
+
+
+def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),timeout_seconds=1800,retire_staging=False,on_serial=None):
+    fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
+    for name in ['bin','dev','proc','sys','output','trace','tmp']:(fs/name).mkdir()
+    shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
+    for name,source in files.items():
+        shutil.copyfile(source,fs/name);(fs/name).chmod(0o755)
+    (fs/'init').write_text('''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox dmesg -n 1
+# TSC calibration may still be completing when PID1 starts.
+attempt=0
+while [ "$attempt" -lt 60 ]; do
+ current=$(/bin/busybox cat /sys/devices/system/clocksource/clocksource0/current_clocksource)
+ [ "$current" = tsc ] && break
+ attempt=$((attempt + 1))
+ /bin/busybox sleep 1
+done
+/bin/busybox echo "$attempt" > /output/clock-wait-seconds
+/bin/busybox cat /proc/cmdline > /output/cmdline
+/bin/busybox cat /sys/devices/system/clocksource/clocksource0/current_clocksource > /output/clock-before
+current=$(/bin/busybox cat /output/clock-before)
+if [ "$current" = tsc ]; then
+'''+isolated_launch(launch)+'''
+else
+ /bin/busybox echo "controller skipped: clocksource $current" > /output/clock-not-ready
+fi
+/bin/busybox cat /sys/devices/system/clocksource/clocksource0/current_clocksource > /output/clock-after
+/bin/busybox dmesg > /output/kernel.log
+/bin/busybox cat /proc/cpuinfo > /output/cpuinfo
+/bin/busybox cat /proc/version > /output/version
+'''+guest_export()+'''
+echo RT_COMPONENT_COMPLETE
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
+''');(fs/'init').chmod(0o755)
+    listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
+    archive=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],cwd=fs,input=listing,capture_output=True,check=True)
+    initrd=fs.parent/'initramfs.gz';packed(initrd,archive.stdout)
+    # Both arms use the same explicit clock contract. Check actual before/after
+    # readbacks as well; forcing a clock is not a cross-CPU synchronization proof.
+    args=['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','4','-m',str(memory_mib),'-kernel',str(image),'-initrd',str(initrd),'-append','console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init','-nographic','-no-reboot']
+    args.extend(map(str,extra_qemu_args))
+    packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image_sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode())
+    serial=fs.parent/'serial.log'
+    with serial.open('wb') as stream:
+        process=GuestProcess(args,timeout=timeout_seconds,stdout=stream,stderr=subprocess.STDOUT,stdin=subprocess.PIPE if on_serial else None);start=time.monotonic();serial_offset=0
+        try:
+            while process.poll() is None and time.monotonic()-start<timeout_seconds:
+                with serial.open('rb') as source:
+                    if on_serial:
+                        source.seek(serial_offset);new=source.read();serial_offset=source.tell()
+                    source.seek(max(0,serial.stat().st_size-8192));tail=source.read()
+                if on_serial and new:on_serial(process,new)
+                if b'RT_COMPONENT_COMPLETE' in tail:break
+                if b'Oops:' in tail or b'Kernel panic' in tail:break
+                time.sleep(.5)
+            process.shutdown(grace=5)
+        finally:
+            if process.poll() is None:process.kill();process.wait(timeout=10)
+            if process.stdin:process.stdin.close()
+            # Callback failure must retain the real guest transcript as well.
+            packed(out/(label+'-serial.log.gz'),serial.read_bytes())
+    body=serial.read_bytes();packed(out/(label+'-serial.log.gz'),body)
+    if b'RT_COMPONENT_COMPLETE' not in body:raise RuntimeError(label+' guest incomplete')
+    data=base64.b64decode(b''.join(body.split(b'RT_COMPONENT_RESULTS_BEGIN',1)[1].split(b'RT_COMPONENT_RESULTS_END',1)[0].split()),validate=True)
+    (out/(label+'-output.tar.gz')).write_bytes(data)
+    if b'\nRT_COMPONENT_ARCHIVE_ERROR 'in body:
+        raise RuntimeError(label+' guest output archive failed; raw serial/archive retained')
+    with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz') as archive:
+        for member in archive:
+            if member.isfile():packed(out/label/(member.name.removeprefix('./')+'.gz'),archive.extractfile(member).read())
+    kernel=gzip.decompress((out/label/'kernel.log.gz').read_bytes())
+    if b'Oops:' in kernel or b'Kernel panic' in kernel:raise RuntimeError(label+' kernel fault')
+    clocks=[gzip.decompress((out/label/(name+'.gz')).read_bytes()).strip().decode() for name in ['clock-before','clock-after']]
+    if clocks!=['tsc','tsc']:raise RuntimeError(label+' did not retain TSC: '+str(clocks))
+    if retire_staging:
+        # Raw serial/output receipts and original input files remain in out
+        # and files. These are duplicate, rebuildable guest launch inputs.
+        shutil.rmtree(fs)
+        initrd.unlink()
+        serial.unlink()
+
+
+
+def run_guests(arms, run, *, jobs=2, receipt):
+    """Join all guests before a differential reader consumes either arm.
+
+    Each arm owns its staging/output label. Verification and publication stay
+    inside its guest; concurrency never shares a running kernel or journal.
+    """
+    if jobs not in (1,2,3):raise ValueError('guest jobs must be 1, 2 or 3')
+    arms=list(arms)
+    if len(set(arms))!=len(arms):raise ValueError('guest arm labels must be unique')
+    start=time.monotonic()
+    def execute(arm):
+        began=time.monotonic()
+        try:
+            run(arm)
+            return dict(arm=arm,start_seconds=began-start,
+                        end_seconds=time.monotonic()-start,ok=True,error='')
+        except Exception as error:
+            return dict(arm=arm,start_seconds=began-start,
+                        end_seconds=time.monotonic()-start,ok=False,
+                        error=type(error).__name__+': '+str(error))
+    with ThreadPoolExecutor(max_workers=jobs)as pool:
+        results=list(pool.map(execute,arms))
+    report=dict(jobs=jobs,wall_seconds=time.monotonic()-start,arms=results,
+                scope='guest staging, boot, execution and export; excludes build/preparation and differential readback')
+    receipt.parent.mkdir(parents=True,exist_ok=True)
+    receipt.write_bytes(gzip.compress(json.dumps(report).encode()))
+    failed=[row for row in results if not row['ok']]
+    if failed:raise RuntimeError('guest arms failed: '+'; '.join(row['arm']+': '+row['error']for row in failed))
+    return report
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ['config', 'image', 'work', 'out']:
+        parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--memory-mib', type=int, default=1024)
+    args = parser.parse_args()
+    config = json.loads(args.config.read_text())
+    work, out = args.work.resolve(), args.out.resolve()
+    work.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'config.json.gz').write_bytes(gzip.compress(args.config.read_bytes()))
+    launch = '\n'.join(config['launch']) + '\n'
+    guest(work, out, args.image.resolve(), {name: Path(path).resolve()
+        for name, path in config.get('files', {}).items()}, launch, 'guest',
+        memory_mib=args.memory_mib, timeout_seconds=180, retire_staging=True)
+    code = int(gzip.decompress((out / 'guest/launch.rc.gz').read_bytes()))
+    print(json.dumps(dict(kvm_runs=1, command_exit=code)))
+    if code:
+        raise SystemExit(code)
+
+
+
 if __name__ == '__main__':
     if len(sys.argv) >= 4 and sys.argv[1] == '--timeout':
         seconds = float(sys.argv[2])
@@ -76,5 +267,7 @@ if __name__ == '__main__':
             '--owned-exec', '0', *sys.argv[3:]])
     elif len(sys.argv) >= 4 and sys.argv[1] == '--owned-exec':
         owned_exec(int(sys.argv[2]), sys.argv[3:])
+    elif '--config' in sys.argv or sys.argv[1:] in (['--help'], ['-h']):
+        main()
     else:
         raise SystemExit('usage: kvm_guest.py --timeout SECONDS COMMAND [ARG ...]')

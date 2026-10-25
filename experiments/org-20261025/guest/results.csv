@@ -1,0 +1,9 @@
+check,count,value,scope
+host_controls,24,24,before and after
+moved_syntax_trees,1,1,all moved function/class bodies identical
+census-3707,3707,0,names replayed; lost plans
+census-1465,1465,0,names replayed; lost plans
+configured_export,1,0,KVM command exit status
+poweroff,1,0,KVM lifecycle; survivors=0
+timeout,1,124,KVM lifecycle; survivors=0
+controller-death,1,-9,KVM lifecycle; survivors=0

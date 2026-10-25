@@ -1,7 +1,7 @@
 """Independent guest scheduling keeps failures and waits for every export."""
 import gzip,json,tempfile,threading,unittest
 from pathlib import Path
-from runtime.guest_pool import run_guests
+from tools.kvm_guest import run_guests
 
 class GuestPoolTests(unittest.TestCase):
     def test_independent_arms_overlap_before_readback(self):

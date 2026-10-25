@@ -519,6 +519,8 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
 - **2026-10-25:** fixing function by function is forbidden. The verified tier scales only through a whole-image failure table ranked by class, one generic compiler rule or one generic, upstreamable verifier rule per class, and acceptance by whole-image gain (rule in AGENTS.md).
 - **2026-10-25:** the layout-change epoch with migration ("Components, data and versions") must be implemented as part of dyn link, after the organization pass.
 
+- **2026-10-25 (organization):** operator: "One guest module." The shared guest implementation is now `tools/kvm_guest.py`; the earlier code-map paths record the pre-organization layout. [Organization record](repo-layout.md#current-organization-2026-10-25).
+
 ### Not in the design
 
 - Run-time checks inserted into versions: the checked compile mode, index guards and loop budgets (retired 2026-10-25).

@@ -1,0 +1,10 @@
+{
+  "raw": "results/org-20261025/guest",
+  "image": ".build/wk-link-image/image/arch/x86/boot/bzImage",
+  "guest_module": "tools/kvm_guest.py",
+  "cohorts": [
+    "census-3707",
+    "census-1465"
+  ],
+  "scope": "guest transport and cleanup; frozen link-unit preparation"
+}

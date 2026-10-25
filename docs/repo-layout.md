@@ -190,3 +190,5 @@ commit `771df893c42b` and before the final documentation publication.
 ## Current organization (2026-10-25)
 
 The staged code map in [design.md](design.md#current-staged-plan-supplement-2026-10-25) is the source for this pass. Evaluation code now lives in [tools/eval](../tools/eval/README.md); experiment reports stay at their existing paths. [Evaluation move and checks](../experiments/org-20261025/eval/analysis.md) records the original test failures and both frozen-list comparisons.
+
+The single guest module is [tools/kvm_guest.py](../tools/kvm_guest.py): owned launch, transport/export, independent arms and configured commands. The runtime pipeline imports it. [Guest consolidation and checks](../experiments/org-20261025/guest/analysis.md) records four KVM transport/lifecycle controls and the frozen-list replay.
