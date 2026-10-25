@@ -702,3 +702,7 @@ Recorded 2026-10-25:
 2026-10-25 09:25 UTC, coordinator kernel regression isolation:
 
 > Coordinator 2026-10-25 09:25: the canonical configuration did not change the 80/200, so the remaining 88 verifier stops come from what changed in the kernel tree or the compiler inputs since the pre-eviction image. Bisect the kernel submodule commits between the pre-eviction image pin and the current pin on the 88 stopped names (about five builds), name the commit, then fix or revert it under the revert rule. Then create P/STOP in the lanes directory (/workspaces/.agent-state/ebpfos-lanes/P/STOP).
+
+> 可以适当给出选项放宽 verifier 的保证范围, 但是不应该插入检查
+
+Recorded 2026-10-25. The coordinator lists options that narrow what the verifier proves without inserting checks. The operator chooses, and the choice then goes into design.md (Design changes) and the AGENTS.md safety invariant.
