@@ -687,3 +687,8 @@ Recorded 2026-10-25:
 2026-10-25 06:25 UTC, coordinator rebuilt-image regression repair:
 
 > Coordinator 2026-10-25 06:25: WK matrix: old compiler/old image 174/200, new compiler/old image 157/200, new/new 0/200. Your repair gives 177/200 on the old image. The remaining loss is the new image or recipe. After your old-image check, find what in the rebuilt image blocks linking (configuration, BTF, entry reservation, recipe), restore it and verify on the 200-name sample with the new image. Then stop. ORG is now organizing tools/eval, guests, runtime and docs; it will not touch tools/componentizer until you stop.
+
+
+2026-10-25 08:25, coordinator componentizer test ownership:
+
+> Coordinator 2026-10-25 08:25: P is not organizing tools/componentizer; item 9 stays yours once P/STOP exists.
