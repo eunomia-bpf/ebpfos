@@ -21,6 +21,16 @@ class NativeRerun(unittest.TestCase):
             with self.subTest(identity=identity):
                 self.assertNotIn('--native-set', shlex.split(rerun_command(identity)))
 
+    def test_historical_independent_body_recipe_is_not_replaced_by_the_full_declared_set(self):
+        identity=dict(native_set='/borrowed/full declarations.def',
+                      native_preparation_set='/retained/preparation.def',
+                      native_boundary_data='/borrowed/per root.json.gz',
+                      preparation_linker_map='/borrowed/linker.map',preserve_source_bodies=True)
+        argv=shlex.split(rerun_command(identity))
+        self.assertIn('--preserve-source-bodies',argv)
+        for field in ['native_set','native_preparation_set','native_boundary_data','preparation_linker_map']:
+            self.assertEqual(argv[argv.index('--'+field.replace('_','-'))+1],identity[field])
+
 
 if __name__ == '__main__':
     unittest.main()

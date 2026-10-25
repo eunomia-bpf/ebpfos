@@ -44,6 +44,9 @@ def rerun_command(identity):
         argv.extend(['--kernel-build', str(identity['kernel_build'])])
     if identity.get('native_set'):
         argv.extend(['--native-set', str(identity['native_set'])])
+    for field in ['native_preparation_set','native_boundary_data','native_support','preparation_linker_map']:
+        if identity.get(field):argv.extend(['--'+field.replace('_','-'),str(identity[field])])
+    if identity.get('preserve_source_bodies'):argv.append('--preserve-source-bodies')
     return shlex.join(argv)
 
 
@@ -729,7 +732,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     summary = dict(denominator=20965, measured=len(rows), compiled=sum(r['compiled'] for r in rows),
         admitted=sum(r['admitted'] for r in rows), closure_complete=len(complete),
         statuses=dict(Counter(r['verification'] for r in rows)), clusters=clusters, blocking_callees=dependencies,
-        raw=str(run.relative_to(ROOT)), diagnostic=bool(limit))
+        raw=str(Path('results')/run.relative_to((ROOT/'results').resolve())), diagnostic=bool(limit))
     summary['own_body_admitted'] = summary['admitted']
     summary['idiom_annotation_coverage'] = dict(Counter(r['idiom_annotation_status'] for r in rows))
     from busybox_coverage import measure as measure_busybox, trace_names, line as busybox_line

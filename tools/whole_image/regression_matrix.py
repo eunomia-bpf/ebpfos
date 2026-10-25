@@ -75,6 +75,24 @@ def snapshot(base,destination,source,image,native):
     return destination
 
 
+def entry_compiler(config,work,out):
+    # Entry construction is the fixed framework factor. Borrowing plugins
+    # from each body compiler mixed a current driver with an older plugin
+    # that did not implement ebpfos-complete-koperation-bindings.
+    source=Path(config['entry_compiler_run']).resolve()
+    destination=work/'entry-compiler';destination.mkdir(exist_ok=True)
+    binaries={}
+    for archive in (source/'compiler').glob('*.gz'):
+        data=gzip.decompress(archive.read_bytes());target=destination/archive.name.removesuffix('.gz')
+        if not target.exists()or hashlib.sha256(target.read_bytes()).digest()!=hashlib.sha256(data).digest():
+            target.write_bytes(data);target.chmod(0o755)
+        binaries[target.name]=hashlib.sha256(data).hexdigest()
+    if not binaries:raise ValueError('entry framework has no retained compiler support tools')
+    packed(out/'entry-compiler.json.gz',dict(source_run=str(source),compiler=binaries,
+        scope='fixed entry-support tools in every body-compiler/image cell'))
+    return destination
+
+
 def framework(config,work):
     target=work/'framework'
     if not(target/'.complete').exists():
@@ -83,7 +101,7 @@ def framework(config,work):
             archive.extractall(target,filter='data')
         # Only diagnostic selection/orchestration is overlaid; product sources
         # remain the exact entry-framework archive consumed by the fresh census.
-        overlays=['experiments/wk-whole-kernel/run.py','tools/whole_image/function_selection.py',
+        overlays=['experiments/wk-whole-kernel/run.py','experiments/wk-whole-kernel/report.py','tools/whole_image/function_selection.py',
                   'tools/whole_image/scratch_space.py','tools/whole_image/cache_budget.py']
         for name in overlays:
             p=target/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,p)
@@ -102,13 +120,17 @@ def framework(config,work):
         (target/'.complete').touch()
     # Carry already-verified batch resource/selection repairs into a resumed
     # archived framework; its product compiler/runtime sources stay frozen.
-    for name in ['experiments/wk-whole-kernel/run.py','tools/whole_image/function_selection.py',
+    for name in ['experiments/wk-whole-kernel/run.py','experiments/wk-whole-kernel/report.py','tools/whole_image/function_selection.py',
                  'tools/whole_image/scratch_space.py','tools/whole_image/cache_budget.py']:
         shutil.copyfile(ROOT/name,target/name)
+    if config.get('historical_boundary_writer'):
+        writer=target/'experiments/wk-busybox-open/scoped.py';writer.parent.mkdir(exist_ok=True)
+        writer.write_bytes(gzip.decompress(Path(config['historical_boundary_writer']).read_bytes()))
     return target
 
 
 def report(config,out,destination):
+    out=Path(out).resolve();destination=Path(destination)
     names=[r['function']for r in read(config['selection'])['selected']]
     records=[]
     for compiler in ['old','new']:
@@ -124,12 +146,15 @@ def report(config,out,destination):
                     measured=int(bool(row)),compiled=row.get('compiled',''),source_admitted=row.get('source_admitted',''),
                     entry_prepared=row.get('entry_prepared',''),linked=row.get('linked',''),
                     stage=row.get('stage','pending'),reason=str(row.get('reason',''))[:500],raw=str(path if retained else cell)))
-    control=Path(config['framework_control_entries'])if config.get('framework_control_entries')else None
-    if control and control.exists():
+    controls=[('framework_control_entries','new','new','current-control'),
+              ('old_image_control_entries','old','old','old-image-control')]
+    for key,compiler,environment,label in controls:
+        control=Path(config[key])if config.get(key)else None
+        if not control or not control.exists():continue
         rows={r['function']:r for r in map(json.loads,gzip.open(control,'rt'))}
-        for name in names:
-            row=rows[name]
-            records.append(dict(function=name,compiler='new',image_recipe='new',entry_framework='current-control',retained=0,
+        for name,row in rows.items():
+            if name not in names:raise ValueError('framework control outside the sampled roots: '+name)
+            records.append(dict(function=name,compiler=compiler,image_recipe=environment,entry_framework=label,retained=0,
                 measured=1,compiled=row['compiled'],source_admitted=row['source_admitted'],entry_prepared=row['entry_prepared'],
                 linked=row['linked'],stage=row['stage'],reason=str(row.get('reason',''))[:500],raw=str(control)))
     destination.mkdir(parents=True,exist_ok=True)
@@ -141,8 +166,10 @@ def report(config,out,destination):
             for c in ['old','new']for e in ['old','new']}
     measured=sum(r['measured']for r in records if r['entry_framework']=='fresh-census')
     control_count=sum(r['linked']is True for r in records if r['entry_framework']=='current-control')
-    control_scope=f"The independently frozen current framework checks {control_count}/200 links on the same new compiler/image; its source archive explicitly includes RT’s pending stock-kfunc import repair. "if control and control.exists()else"The same-compiler/image framework control is running. "
-    (destination/'analysis.md').write_text(f"The 200-name lost-coverage sample crosses old/new compiler snapshots with old/new image/recipe: {measured}/800 cell-functions measured, checked links {counts}; the new/new baseline is retained from the actual fresh census until replayed. The old recipe’s native declaration and preparation lists are captured separately; the fresh recipe uses compiled callees. Real callees remain, without placeholders or raised budgets. Historical tools are source-rebuilt with common libbpf;25/37 match recorded bytes, so exact executable restoration is not claimed. {control_scope}Other entry-framework sources stay at the fresh census archive. Incomplete cells establish no final attribution. Headline stays 1,465/20,965 (regression under attribution). Raw `{out.parent.relative_to(ROOT)}/`; [CSV](results.csv).\n")
+    old_control=[r for r in records if r['entry_framework']=='old-image-control']
+    control_scope=f"The independently frozen current framework checks {control_count}/200 links on the same new compiler/image; its source archive includes the stock-kfunc import repair committed as 04010b690e. "
+    if old_control:control_scope+=f"The common-framework old-image leaf control checks {sum(r['linked']is True for r in old_control)}/{len(old_control)} links. "
+    (destination/'analysis.md').write_text(f"The 200-name lost-coverage sample crosses old/new compiler snapshots with old/new image/recipe: {measured}/800 cell-functions measured, checked links {counts}; the new/new baseline is retained from the fresh census until replayed. The historical commands preserve source bodies, use the linker map and select native declarations per root; the corrected old-recipe arm is running. An initial mixed entry-plugin setup failed before loading and is excluded. Report-only recovery preserves 134/200 stock admissions from the initial, different-recipe diagnostic (`results/wk-20261025T032437Z/`). Entry-support tools now stay fixed across factors. Historical body tools are source-rebuilt with common libbpf;25/37 match recorded bytes. {control_scope}Real callees and verifier budgets remain unchanged. Incomplete cells establish no final attribution; headline stays 1,465/20,965 (regression under attribution). Raw `{out.parent.relative_to(ROOT)}/`; [CSV](results.csv).\n")
 
 
 def main():
@@ -153,6 +180,7 @@ def main():
     p.add_argument('--supervise-worker',action='store_true',help=argparse.SUPPRESS)
     a=p.parse_args();a.work=a.work.resolve();a.out=a.out.resolve();a.report=a.report.resolve()
     a.work.mkdir(parents=True,exist_ok=True);a.out.mkdir(parents=True,exist_ok=True);(a.work/'tmp').mkdir(exist_ok=True)
+    os.environ['TMPDIR']=str(a.work/'tmp')
     if a.detach:
         argv=[sys.executable,'-m','tools.whole_image.regression_matrix',*sys.argv[1:]];argv.remove('--detach');argv.append('--supervise-worker')
         child=subprocess.Popen(argv,cwd=ROOT,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
@@ -207,10 +235,15 @@ def main():
                   '--bpf-cpu','v4','--jobs',a.jobs,'--load-jobs',a.jobs,'--guest-jobs','2',
                   '--batch-size','32','--retain-build']
             if native:argv+=['--native-set',native]
+            historical=config.get('preparation_recipes',{}).get(environment,{})
+            if historical.get('preserve_source_bodies'):argv+=['--preserve-source-bodies']
+            if historical.get('linker_map'):argv+=['--preparation-linker-map',Path(historical['linker_map']).resolve()]
+            if historical.get('native_boundary_data'):argv+=['--native-boundary-data',Path(historical['native_boundary_data']).resolve()]
             prepared=config.get('prepared_resumes',{}).get(label)
             if prepared:argv+=['--prepared-snapshot',Path(prepared).resolve()]
-            resumed=config.get('source_resumes',{}).get(label)
-            if resumed:argv+=['--resume',Path(resumed).resolve()]
+            report_resume=config.get('source_report_resumes',{}).get(label)
+            resumed=report_resume or config.get('source_resumes',{}).get(label)
+            if resumed:argv+=['--resume-report'if report_resume else'--resume',Path(resumed).resolve()]
             preparation=config.get('preparation_native_sets',{}).get(environment)
             if preparation:
                 preparation=Path(preparation).resolve()
@@ -227,7 +260,8 @@ def main():
         identity=read(source/'identity.json.gz');build=ROOT/'.build/wk-whole-kernel'/source.name.removeprefix('wk-')
         # Both compiler factors use the same archived entry-framework sources.
         from tools.whole_image.entry_tools import build as build_entries
-        kit=build_entries(a.work/label/'entry-tools',cell/'entry-tools',build,a.jobs,
+        support=entry_compiler(config,a.work,a.out)
+        kit=build_entries(a.work/label/'entry-tools',cell/'entry-tools',support,a.jobs,
                           source_root=common,source_revision=config['entry_framework_revision'])
         kitfile=cell/'entry-kit.json.gz';packed(kitfile,kit)
         state['phase']='entry preparation and real KVM binding checks';packed(a.out/'state.json.gz',serial(state))

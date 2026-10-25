@@ -38,6 +38,8 @@ BPF_CPU = None
 CACHE = None
 NATIVE_UNITS = None
 NATIVE_PREPARATION_SET = None
+PRESERVE_SOURCE_BODIES = False
+PREPARATION_LINKER_MAP = None
 from source_callsite_types import SourceCallsiteTypes
 SOURCE_CALLSITE_TYPES = SourceCallsiteTypes()
 TOTAL = 20965
@@ -165,7 +167,7 @@ def libbpf_archive():
 
 
 def configure_image(args, identity=None):
-    global KERNEL_BUILD, NATIVE_SET, NATIVE_REGISTRY, NATIVE_UNITS, NATIVE_PREPARATION_SET, BPF_CPU, SOURCE_CALLSITE_TYPES
+    global KERNEL_BUILD, NATIVE_SET, NATIVE_REGISTRY, NATIVE_UNITS, NATIVE_PREPARATION_SET, BPF_CPU, SOURCE_CALLSITE_TYPES, PRESERVE_SOURCE_BODIES, PREPARATION_LINKER_MAP
     SOURCE_CALLSITE_TYPES = SourceCallsiteTypes.configure(
         args, identity, source_btf=CANONICAL/'vmlinux.btf')
     requested_cpu = getattr(args,"bpf_cpu",None)
@@ -189,6 +191,9 @@ def configure_image(args, identity=None):
         return getattr(args, name, None) or (identity.get(name) if identity else None)
     preparation = option('native_preparation_set')
     NATIVE_PREPARATION_SET = Path(preparation).resolve() if preparation else None
+    PRESERVE_SOURCE_BODIES = bool(option('preserve_source_bodies'))
+    linker_map=option('preparation_linker_map')
+    PREPARATION_LINKER_MAP=Path(linker_map).resolve()if linker_map else None
     boundary = option('native_boundary_data')
     if boundary:
         from per_function_native import NativeUnits
@@ -198,6 +203,10 @@ def configure_image(args, identity=None):
     if NATIVE_SET and not KERNEL_BUILD:
         raise RuntimeError('native-set preparation requires an explicit registered L1 --kernel-build')
     if identity is not None:
+        if PRESERVE_SOURCE_BODIES!=bool(identity.get('preserve_source_bodies')):
+            raise RuntimeError('resume requires the recorded source-body preparation recipe')
+        if PREPARATION_LINKER_MAP is not None and digest(PREPARATION_LINKER_MAP)!=identity['input'].get('linker.map'):
+            raise RuntimeError('resume requires the recorded preparation linker map')
         # Numeric KOperation IDs in completed objects belong to this BTF/image.
         # Changing the image requires compilation, not replaying stale objects.
         for name, path in [('vmlinux.btf', image_btf()), ('image.bzImage', image_binary())]:
@@ -496,6 +505,7 @@ def preparation_linker_map(snapshot):
     # Frozen compilers retain their original preparation interface. Earlier
     # unit readers have no linker-map option; current snapshots record this
     # actual input and can repeat the same preparation for an image comparison.
+    if PREPARATION_LINKER_MAP is not None:return PREPARATION_LINKER_MAP
     if snapshot:
         with gzip.open(snapshot/'identity.json.gz', 'rt') as stream:
             if 'linker.map' not in json.load(stream)['input']:
@@ -1397,6 +1407,8 @@ def run_once(args):
         libbpf=digest(libbpf_archive()),
         llvm=digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'))
     CACHE.context.update(source_types_input)
+    if PRESERVE_SOURCE_BODIES:CACHE.context['preserve_source_bodies']=True
+    if PREPARATION_LINKER_MAP is not None:CACHE.context['preparation_linker_map']=digest(PREPARATION_LINKER_MAP)
     if native_input:
         CACHE.context['native_set'] = digest(native_input)
         if NATIVE_PREPARATION_SET:
@@ -1468,6 +1480,8 @@ def run_once(args):
         native_registry=str(NATIVE_REGISTRY) if NATIVE_REGISTRY else None,
         source_callsite_types=str(SOURCE_CALLSITE_TYPES.path) if SOURCE_CALLSITE_TYPES.path else None,
         native_preparation_set=str(NATIVE_PREPARATION_SET) if NATIVE_PREPARATION_SET else None,
+        preserve_source_bodies=PRESERVE_SOURCE_BODIES,
+        preparation_linker_map=str(PREPARATION_LINKER_MAP)if PREPARATION_LINKER_MAP else None,
         native_boundary_data=str(NATIVE_UNITS.data_path) if NATIVE_UNITS else None,
         native_support=str(NATIVE_UNITS.support_path) if NATIVE_UNITS and NATIVE_UNITS.support_path else None,
         llvm=subprocess.check_output(['llc-18', '--version'], text=True), git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
@@ -1493,7 +1507,7 @@ def run_once(args):
         rc, text = invoke(['python3', ROOT/'experiments/p-asm-files/prepare-batch.py',
             '--out', build/'assembly-catalog.json'], run/'assembly-catalog.gz')
         if rc: raise RuntimeError(text)
-        assembly_source = prepare_native_set(build, run, CANONICAL/'linked-ir.bc')
+        assembly_source = prepare_native_set(build, run, CANONICAL/'linked-ir.bc',catalog=PRESERVE_SOURCE_BODIES)
         # The persistent vmlinux differs from the canonical build. Read the
         # original ELF from its archive or the byte-identical canonical boot
         # payload, and stream it to LLVM without writing another image.
@@ -1521,9 +1535,10 @@ def run_once(args):
         # Call target sets include the calls and stores emitted by source assembly
         # lifting. The assembly batch excludes static-call trampoline definitions;
         # they acquire only their typed runtime bindings here.
-        prepared = prepare_call_bindings(build, run)
+        prepared = prepare_call_bindings(build, run,catalog=PRESERVE_SOURCE_BODIES,preserve_source_bodies=PRESERVE_SOURCE_BODIES)
         (build/'assembly.bc').unlink()
         argv = [build/'units','--input',prepared,'--out',build/'prepared','--prepare']
+        if PRESERVE_SOURCE_BODIES:argv+=['--preserve-source-bodies']
         if linker_map is not None: argv += ['--linker-map',linker_map]
         native_forwarding = NATIVE_SET if (NATIVE_SET and
             (TOOLS/'native_set/forward_varargs.h').is_file()) else None
@@ -1876,10 +1891,18 @@ def resume_report(args):
         inventory = list(csv.DictReader(stream, delimiter='\t'))
     with gzip.open(run/'per-function.jsonl.gz', 'rt') as stream:
         rows = [json.loads(line) for line in stream]
+    if getattr(args,'functions_file',None):
+        selection=json.loads(gzip.decompress((run/'selection.json.gz').read_bytes()))
+        names=set(args.functions_file.read_text().split())
+        if names!=set(selection['requested']) or names!={r['function']for r in rows}:
+            raise ValueError('saved diagnostic report changed its selected roots')
+        members=set(selection['compiled_closure'])
+        inventory=[r for r in inventory if r['function']in members]
+        args.limit=len(inventory)
     from report import publish
-    publish(run, rows, inventory, 0)
-    audit_results(run)
-    if args.watch or args.publish: publish_status(run)
+    publish(run, rows, inventory, args.limit)
+    if not args.limit:audit_results(run)
+    if not args.limit and (args.watch or args.publish): publish_status(run)
     print(f'completed saved-log report/audit {run}; no new compiler or KVM calls', flush=True)
     return identity['source_key']
 
@@ -1899,6 +1922,8 @@ def main():
     p.add_argument('--native-set', type=Path, nargs='?', const=ROOT/'kernel/include/linux/ebpfos_native_set.def', help='explicit declared native imports using this list (default shared kernel list); requires its registered L1 --kernel-build')
     p.add_argument('--native-registry', type=Path, help='full matching-image registrations for source-aware original ABI choices')
     p.add_argument('--native-preparation-set', type=Path, help='measured baseline imports for global preparation; open imports are marked per function')
+    p.add_argument('--preserve-source-bodies',action='store_true',default=None,help='replay independent-body preparation; retain source bodies until their per-root native boundary')
+    p.add_argument('--preparation-linker-map',type=Path,help='replay an explicitly recorded linker-map preparation input')
     p.add_argument('--source-callsite-types', type=Path, help='captured C call types before optimization; retained as a compiler input')
     p.add_argument('--native-boundary-data', type=Path, help='scoped boundary JSON; retain each root while marking its native calls')
     p.add_argument('--native-support', type=Path, help='retain named admitted bodies from this audited scoped run as real eBPF callees')
@@ -2012,6 +2037,8 @@ def main():
         if KERNEL_BUILD: argv.extend(['--kernel-build', str(KERNEL_BUILD)])
         if NATIVE_SET: argv.extend(['--native-set', str(NATIVE_SET)])
         if NATIVE_PREPARATION_SET: argv.extend(['--native-preparation-set', str(NATIVE_PREPARATION_SET)])
+        if PRESERVE_SOURCE_BODIES:argv.append('--preserve-source-bodies')
+        if PREPARATION_LINKER_MAP is not None:argv.extend(['--preparation-linker-map',str(PREPARATION_LINKER_MAP)])
         if NATIVE_UNITS:
             argv.extend(['--native-boundary-data', str(NATIVE_UNITS.data_path)])
             if NATIVE_UNITS.support_path: argv.extend(['--native-support', str(NATIVE_UNITS.support_path)])
