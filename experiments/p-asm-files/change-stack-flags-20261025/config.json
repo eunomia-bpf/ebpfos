@@ -1,0 +1,16 @@
+{
+  "raw": "results/p-change-entry-values-20261025",
+  "benchmark": "experiments/wk-change-study/results.csv",
+  "baseline": "results/p-change-entry-values-20261025/before/replay",
+  "candidate": "results/p-change-entry-values-20261025/after/replay",
+  "source_basis": "WK configured-C frontend IR snapshots, re-extracted; C frontend not rerun",
+  "source_manifest": "results/p-change-entry-values-20261025/portable-manifest.json.gz",
+  "changed_tool": "arg-packets.so",
+  "native_image": "results/p-change-entry-values-20261025/bzImage.gz",
+  "native_set": "results/p-change-entry-values-20261025/native-set.def",
+  "guest_subprogram_cap": 2048,
+  "upstream_256_tested": false,
+  "whole_image_gain": "unmeasured",
+  "inserted_check_cost_ns_per_call": "unmeasured",
+  "paired_compiler": "arg-packets rebuilt twice from the same frozen framework; candidate patch absent/present"
+}

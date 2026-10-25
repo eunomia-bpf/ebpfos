@@ -13,7 +13,8 @@ namespace ebpfos {
 // mutable, unowned pointer slot. This establishes storage only: a saved value
 // supplies no pointee authority, and subsequent accesses keep their ordinary
 // read-graph and stock-verifier obligations.
-inline bool localPointerRepresentationStorage(llvm::Value &address) {
+template<class Span>
+inline bool localRepresentationStorage(llvm::Value &address, uint64_t bytes, Span span) {
   using namespace llvm;
   auto *instruction=dyn_cast<Instruction>(&address);
   if(!instruction)return false;
@@ -23,8 +24,8 @@ inline bool localPointerRepresentationStorage(llvm::Value &address) {
   auto *count=allocation ? dyn_cast<ConstantInt>(allocation->getArraySize()) : nullptr;
   if(!allocation || allocation->getAddressSpace() || !count || !count->isOne() || offset<0)return false;
   auto size=layout.getTypeAllocSize(allocation->getAllocatedType());
-  if(size.isScalable() || uint64_t(offset)>size.getFixedValue() ||
-      8>size.getFixedValue()-uint64_t(offset))return false;
+  if(size.isScalable() || !bytes || uint64_t(offset)>size.getFixedValue() ||
+      bytes>size.getFixedValue()-uint64_t(offset))return false;
   bool described=false,valid=true;
   auto inspect=[&](DILocalVariable *variable,DIExpression *expression) {
     described=true;
@@ -32,7 +33,7 @@ inline bool localPointerRepresentationStorage(llvm::Value &address) {
     valid &= variable && !variable->getArg() && variable->getAnnotations().empty() &&
         expression && expression->getElements().empty() && type &&
         type->getSizeInBits()==size.getFixedValue()*8 &&
-        pointerSourceSpan(type,uint64_t(offset),8,8);
+        span(type,uint64_t(offset),bytes);
   };
   for(auto *declaration:findDbgDeclares(allocation))
     inspect(declaration->getVariable(),declaration->getExpression());
@@ -52,6 +53,11 @@ inline bool localPointerRepresentationStorage(llvm::Value &address) {
       inspect(assignment->getVariable(),assignment->getExpression());
     }
   return described && valid;
+}
+inline bool localPointerRepresentationStorage(llvm::Value &address) {
+  return localRepresentationStorage(address,8,[](llvm::DIType *type,uint64_t offset,uint64_t bytes) {
+    return pointerSourceSpan(type,offset,bytes,8);
+  });
 }
 // An ordinary full-slot copy observes address bits, without establishing an
 // owned reference or pointee access. Only declared mutable, unannotated output

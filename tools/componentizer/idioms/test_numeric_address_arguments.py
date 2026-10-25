@@ -89,11 +89,16 @@ def main():
     run('prepare', [a.units.resolve(), '--prepare', '--input', a.out / 'source.bc',
                     '--out', a.out / 'prepared'])
     text = run('prepared-ir', ['llvm-dis-18', a.out / 'prepared/linked.bc', '-o', '-'])
-    positive = ('hash', 'member', 'equal', 'record_bits', 'nested_bits', 'array_bits')
-    excluded = ('read', 'write', 'rebuild', 'escape', 'store', 'owned',
-                'pointer_field_bits', 'padding_bits', 'partial_field_bits',
+    # Current storage ABIs include unowned pointer copies and mutable numeric
+    # bytes (including padding/partial integer storage units). These preserve
+    # bits, not pointee authority. Mixed pointer fields still need their exact
+    # declared representation; the new stack-field rule is stricter too.
+    positive = ('hash', 'member', 'equal', 'record_bits', 'nested_bits', 'array_bits',
+                'store', 'padding_bits', 'partial_field_bits', 'bitfield_bits')
+    excluded = ('read', 'write', 'rebuild', 'escape', 'owned',
+                'pointer_field_bits',
                 'const_field_bits', 'union_pointer_bits', 'atomic_field_bits',
-                'rebuilt_record_bits', 'bitfield_bits', 'tagged_field_bits')
+                'rebuilt_record_bits', 'tagged_field_bits')
     for name in (*positive, *excluded):
         header = next(line for line in text.splitlines()
                       if line.startswith('define ') and '@' + name + '(' in line)

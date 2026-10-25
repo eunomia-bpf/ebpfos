@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "writable_scalar_arguments.h"
+#include "pointer_representation_stores.h"
 #include "llvm/Analysis/ValueTracking.h"
 
 namespace ebpfos {
@@ -75,7 +76,7 @@ inline bool integerObservationField(llvm::DIType *type, uint64_t offset,
 }
 // Only the argument-value classifier consumes this terminal. It changes
 // physical transport of observed bits, not pointer-read or writer contracts.
-inline bool integerFieldAddressObservationStore(llvm::User &user, llvm::Value &value,
+static inline bool integerFieldAddressObservationStore(llvm::User &user, llvm::Value &value,
                                                 llvm::Use &use) {
   using namespace llvm;
   auto *store=dyn_cast<StoreInst>(&user);
@@ -84,12 +85,20 @@ inline bool integerFieldAddressObservationStore(llvm::User &user, llvm::Value &v
       value.getType()->getIntegerBitWidth()>64 ||
       store->getPointerOperand()->getType()->getPointerAddressSpace()) return false;
   const auto &layout=store->getModule()->getDataLayout(); int64_t offset=0;
+  auto bytes=layout.getTypeStoreSize(value.getType());
+  if (bytes.isScalable()) return false;
+  // A source-described stack field consumes numeric bits too. This is only
+  // the existing argument-value classifier: keep the store and all later
+  // consumers, without granting a pointee, field permission or lifetime.
+  if(localRepresentationStorage(*store->getPointerOperand(),bytes.getFixedValue(),
+      [](DIType *type,uint64_t offset,uint64_t size) {
+        SmallPtrSet<DIType *,16> active;
+        return integerObservationField(type,offset,size,active);
+      }))return true;
   auto *argument=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
       store->getPointerOperand(),offset,layout));
   if (!argument || offset<0) return false;
   DIType *source=scalarArgumentSource(*argument,false,true);
-  auto bytes=layout.getTypeStoreSize(value.getType());
-  if (bytes.isScalable()) return false;
   if (argument->hasByValAttr() || argument->hasInAllocaAttr() ||
       argument->hasPreallocatedAttr()) return false;
   while (auto *alias=dyn_cast_or_null<DIDerivedType>(source)) {

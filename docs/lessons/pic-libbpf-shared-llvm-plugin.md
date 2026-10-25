@@ -2,8 +2,7 @@
 
 The [October20 file-assembly memory runner](../../experiments/p-asm-files/memory-20261020/analysis.md)
 repeats the missing transitive include dependency in its loop and subprogram
-plugins. Both recipes now include the kernel tools headers and link shared
-`libbpf.so.1`, ELF and zlib. Preparation failures remain separate from the
+plugins. Those recipes and the [October25 scalar-argument plugin](../../experiments/p-asm-files/change-stack-flags-20261025/analysis.md) include the kernel tools headers and link shared `libbpf.so.1`, ELF and zlib; its initial missing `bpf/btf.h` failure is retained. Preparation failures remain separate from the
 later stock admission and L1 execution of the unchanged memory bodies.
 
 The [October19 type-closure continuation](../../experiments/v-verifier/TYPE-CLOSURE-SRCU-20261019.md)
