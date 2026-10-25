@@ -58,10 +58,20 @@ def units(inventory):
 
 def transaction(prepared, names, *, reserve_entries=False):
     """Union complete source units before any binding is opened or modified."""
+    return transactions(prepared, [names], reserve_entries=reserve_entries)[0]
+
+
+def transactions(prepared, selections, *, reserve_entries=False):
+    """Plan independent selections with one index, retaining whole-unit refusals."""
     by_name = {row['function']: row for row in prepared}
     by_source_name = defaultdict(list)
     for row in prepared:
         by_source_name[row['source_name']].append(row)
+    return [_transaction(by_name, by_source_name, names, reserve_entries)
+            for names in selections]
+
+
+def _transaction(by_name, by_source_name, names, reserve_entries):
     requested = sorted(set(names))
     symbols = set()
     refused = []

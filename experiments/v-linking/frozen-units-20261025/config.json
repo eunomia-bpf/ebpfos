@@ -1,0 +1,21 @@
+{
+  "driver": "python3 -m runtime.link_unit_census",
+  "raw": "results/v-frozen-link-units-20261025",
+  "producer_base": "772818480cfcb78667e3b2a1f6529238d276da0c",
+  "before": "dwarf-inventory.json.gz",
+  "after": "records-inventory.json.gz",
+  "cohorts": {
+    "census-3707": "experiments/wk-whole-kernel/linked-coverage/functions.csv",
+    "census-1465": "results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz: linked=true",
+    "canonical-20965": "same per-function rows, all names"
+  },
+  "modes": [
+    "existing entry sites required",
+    "--reserve-entries"
+  ],
+  "source_ir": ".build/wk-link-image/image/kernel/printk/printk.o",
+  "image": ".build/wk-link-image/image/vmlinux",
+  "records": "results/v-unit-callers-20261025/inline-records.yaml.gz",
+  "scope": "source-unit preparation only; batch framework parity against frozen before module; no new compiler admission or KVM execution",
+  "scratch_cap_bytes": 40000000000
+}

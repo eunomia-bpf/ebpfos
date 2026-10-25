@@ -1,0 +1,115 @@
+scope,mode,cohort,metric,function,value,reason
+earlier_record_repair,existing,census-3707,names,,3707,
+earlier_record_repair,existing,census-3707,reserve_entries,,0,
+earlier_record_repair,existing,census-3707,before_prepared,,3159,
+earlier_record_repair,existing,census-3707,after_prepared,,3155,
+earlier_record_repair,existing,census-3707,retained,,3155,
+earlier_record_repair,existing,census-3707,blocked,,548,
+earlier_record_repair,existing,census-3707,gained,,0,
+earlier_record_repair,existing,census-3707,lost,,4,
+earlier_record_repair,existing,census-3707,lost_name,ZSTD_getErrorCode,1,"[{""function"": ""ZSTD_getErrorCode"", ""symbol"": ""handle_zstd_error"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,existing,census-3707,lost_name,get_taint,1,"[{""function"": ""get_taint"", ""symbol"": ""dump_stack_print_info"", ""reason"": ""missing_entry""}]"
+earlier_record_repair,existing,census-3707,lost_name,tracefs_initialized,1,"[{""function"": ""tracefs_initialized"", ""symbol"": ""init_dynamic_event"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_graph_tracefs"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_trace_printk_function_export"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_uprobe_trace"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""register_stat_tracer"", ""reason"": ""missing_entry""}, {""function"": ""tracefs_initialized"", ""symbol"": ""tracer_init_tracefs"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""tracing_init_dentry"", ""reason"": ""missing_entry""}]"
+earlier_record_repair,existing,census-3707,lost_name,zstd_get_error_code,1,"[{""function"": ""zstd_get_error_code"", ""symbol"": ""handle_zstd_error"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,existing,census-1465,names,,1465,
+earlier_record_repair,existing,census-1465,reserve_entries,,0,
+earlier_record_repair,existing,census-1465,before_prepared,,1385,
+earlier_record_repair,existing,census-1465,after_prepared,,1381,
+earlier_record_repair,existing,census-1465,retained,,1381,
+earlier_record_repair,existing,census-1465,blocked,,80,
+earlier_record_repair,existing,census-1465,gained,,0,
+earlier_record_repair,existing,census-1465,lost,,4,
+earlier_record_repair,existing,census-1465,lost_name,ZSTD_getErrorCode,1,"[{""function"": ""ZSTD_getErrorCode"", ""symbol"": ""handle_zstd_error"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,existing,census-1465,lost_name,get_taint,1,"[{""function"": ""get_taint"", ""symbol"": ""dump_stack_print_info"", ""reason"": ""missing_entry""}]"
+earlier_record_repair,existing,census-1465,lost_name,tracefs_initialized,1,"[{""function"": ""tracefs_initialized"", ""symbol"": ""init_dynamic_event"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_graph_tracefs"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_trace_printk_function_export"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_uprobe_trace"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""register_stat_tracer"", ""reason"": ""missing_entry""}, {""function"": ""tracefs_initialized"", ""symbol"": ""tracer_init_tracefs"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""tracing_init_dentry"", ""reason"": ""missing_entry""}]"
+earlier_record_repair,existing,census-1465,lost_name,zstd_get_error_code,1,"[{""function"": ""zstd_get_error_code"", ""symbol"": ""handle_zstd_error"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,existing,canonical-20965,names,,20965,
+earlier_record_repair,existing,canonical-20965,reserve_entries,,0,
+earlier_record_repair,existing,canonical-20965,before_prepared,,14645,
+earlier_record_repair,existing,canonical-20965,after_prepared,,14634,
+earlier_record_repair,existing,canonical-20965,retained,,14634,
+earlier_record_repair,existing,canonical-20965,blocked,,6320,
+earlier_record_repair,existing,canonical-20965,gained,,0,
+earlier_record_repair,existing,canonical-20965,lost,,11,
+earlier_record_repair,existing,canonical-20965,lost_name,ZSTD_getErrorCode,1,"[{""function"": ""ZSTD_getErrorCode"", ""symbol"": ""handle_zstd_error"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,existing,canonical-20965,lost_name,cpufreq_get_current_driver,1,"[{""function"": ""cpufreq_get_current_driver"", ""symbol"": ""amd_pstate_init"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,existing,canonical-20965,lost_name,get_taint,1,"[{""function"": ""get_taint"", ""symbol"": ""dump_stack_print_info"", ""reason"": ""missing_entry""}]"
+earlier_record_repair,existing,canonical-20965,lost_name,ioremap_uc,1,"[{""function"": ""ioremap_uc"", ""symbol"": ""__devm_ioremap"", ""reason"": ""missing_entry""}]"
+earlier_record_repair,existing,canonical-20965,lost_name,ioremap_wc,1,"[{""function"": ""ioremap_wc"", ""symbol"": ""__devm_ioremap"", ""reason"": ""missing_entry""}]"
+earlier_record_repair,existing,canonical-20965,lost_name,serial8250_get_port,1,"[{""function"": ""serial8250_get_port"", ""symbol"": ""__serial8250_isa_init_ports"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,existing,canonical-20965,lost_name,sprint_backtrace,1,"[{""function"": ""sprint_backtrace"", ""symbol"": ""symbol_string"", ""reason"": ""missing_entry""}]"
+earlier_record_repair,existing,canonical-20965,lost_name,sprint_backtrace_build_id,1,"[{""function"": ""sprint_backtrace_build_id"", ""symbol"": ""symbol_string"", ""reason"": ""missing_entry""}]"
+earlier_record_repair,existing,canonical-20965,lost_name,sprint_symbol_build_id,1,"[{""function"": ""sprint_symbol_build_id"", ""symbol"": ""symbol_string"", ""reason"": ""missing_entry""}]"
+earlier_record_repair,existing,canonical-20965,lost_name,tracefs_initialized,1,"[{""function"": ""tracefs_initialized"", ""symbol"": ""init_dynamic_event"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_graph_tracefs"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_trace_printk_function_export"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_uprobe_trace"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""register_stat_tracer"", ""reason"": ""missing_entry""}, {""function"": ""tracefs_initialized"", ""symbol"": ""tracer_init_tracefs"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""tracing_init_dentry"", ""reason"": ""missing_entry""}]"
+earlier_record_repair,existing,canonical-20965,lost_name,zstd_get_error_code,1,"[{""function"": ""zstd_get_error_code"", ""symbol"": ""handle_zstd_error"", ""reason"": ""discarded_text""}]"
+current_framework_refactor,existing,census-3707,names,,3707,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,existing,census-3707,plan_mismatches,,0,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,existing,census-3707,lost,,0,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,existing,census-3707,prepared,,3155,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,existing,census-3707,separate_plans_ns,,310867682707,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,existing,census-3707,indexed_batch_ns,,61961284,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,existing,census-1465,names,,1465,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,existing,census-1465,plan_mismatches,,0,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,existing,census-1465,lost,,0,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,existing,census-1465,prepared,,1381,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,existing,census-1465,separate_plans_ns,,116860907914,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,existing,census-1465,indexed_batch_ns,,53257941,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+earlier_record_repair,reservation,census-3707,names,,3707,
+earlier_record_repair,reservation,census-3707,reserve_entries,,1,
+earlier_record_repair,reservation,census-3707,before_prepared,,3577,
+earlier_record_repair,reservation,census-3707,after_prepared,,3574,
+earlier_record_repair,reservation,census-3707,retained,,3574,
+earlier_record_repair,reservation,census-3707,blocked,,130,
+earlier_record_repair,reservation,census-3707,gained,,0,
+earlier_record_repair,reservation,census-3707,lost,,3,
+earlier_record_repair,reservation,census-3707,lost_name,ZSTD_getErrorCode,1,"[{""function"": ""ZSTD_getErrorCode"", ""symbol"": ""handle_zstd_error"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,reservation,census-3707,lost_name,tracefs_initialized,1,"[{""function"": ""tracefs_initialized"", ""symbol"": ""init_dynamic_event"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_graph_tracefs"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_trace_printk_function_export"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_uprobe_trace"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""tracer_init_tracefs"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,reservation,census-3707,lost_name,zstd_get_error_code,1,"[{""function"": ""zstd_get_error_code"", ""symbol"": ""handle_zstd_error"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,reservation,census-1465,names,,1465,
+earlier_record_repair,reservation,census-1465,reserve_entries,,1,
+earlier_record_repair,reservation,census-1465,before_prepared,,1405,
+earlier_record_repair,reservation,census-1465,after_prepared,,1402,
+earlier_record_repair,reservation,census-1465,retained,,1402,
+earlier_record_repair,reservation,census-1465,blocked,,60,
+earlier_record_repair,reservation,census-1465,gained,,0,
+earlier_record_repair,reservation,census-1465,lost,,3,
+earlier_record_repair,reservation,census-1465,lost_name,ZSTD_getErrorCode,1,"[{""function"": ""ZSTD_getErrorCode"", ""symbol"": ""handle_zstd_error"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,reservation,census-1465,lost_name,tracefs_initialized,1,"[{""function"": ""tracefs_initialized"", ""symbol"": ""init_dynamic_event"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_graph_tracefs"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_trace_printk_function_export"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_uprobe_trace"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""tracer_init_tracefs"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,reservation,census-1465,lost_name,zstd_get_error_code,1,"[{""function"": ""zstd_get_error_code"", ""symbol"": ""handle_zstd_error"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,reservation,canonical-20965,names,,20965,
+earlier_record_repair,reservation,canonical-20965,reserve_entries,,1,
+earlier_record_repair,reservation,canonical-20965,before_prepared,,18535,
+earlier_record_repair,reservation,canonical-20965,after_prepared,,18529,
+earlier_record_repair,reservation,canonical-20965,retained,,18529,
+earlier_record_repair,reservation,canonical-20965,blocked,,2430,
+earlier_record_repair,reservation,canonical-20965,gained,,0,
+earlier_record_repair,reservation,canonical-20965,lost,,6,
+earlier_record_repair,reservation,canonical-20965,lost_name,ZSTD_getErrorCode,1,"[{""function"": ""ZSTD_getErrorCode"", ""symbol"": ""handle_zstd_error"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,reservation,canonical-20965,lost_name,__sort_r,1,"[{""function"": ""__sort_r"", ""symbol"": ""e820__update_table"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,reservation,canonical-20965,lost_name,cpufreq_get_current_driver,1,"[{""function"": ""cpufreq_get_current_driver"", ""symbol"": ""amd_pstate_init"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,reservation,canonical-20965,lost_name,serial8250_get_port,1,"[{""function"": ""serial8250_get_port"", ""symbol"": ""__serial8250_isa_init_ports"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,reservation,canonical-20965,lost_name,tracefs_initialized,1,"[{""function"": ""tracefs_initialized"", ""symbol"": ""init_dynamic_event"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_graph_tracefs"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_trace_printk_function_export"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""init_uprobe_trace"", ""reason"": ""discarded_text""}, {""function"": ""tracefs_initialized"", ""symbol"": ""tracer_init_tracefs"", ""reason"": ""discarded_text""}]"
+earlier_record_repair,reservation,canonical-20965,lost_name,zstd_get_error_code,1,"[{""function"": ""zstd_get_error_code"", ""symbol"": ""handle_zstd_error"", ""reason"": ""discarded_text""}]"
+current_framework_refactor,reservation,census-3707,names,,3707,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,reservation,census-3707,plan_mismatches,,0,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,reservation,census-3707,lost,,0,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,reservation,census-3707,prepared,,3574,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,reservation,census-3707,separate_plans_ns,,338830693199,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,reservation,census-3707,indexed_batch_ns,,60744025,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,reservation,census-1465,names,,1465,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,reservation,census-1465,plan_mismatches,,0,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,reservation,census-1465,lost,,0,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,reservation,census-1465,prepared,,1402,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,reservation,census-1465,separate_plans_ns,,126528686977,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+current_framework_refactor,reservation,census-1465,indexed_batch_ns,,49238993,Same LTO-record inventory; prior frozen resolver versus candidate; host planning only
+validation_or_prior_execution,,,host_controls_passed,,34,Frozen candidate source; actual Clang/LLD fixtures
+validation_or_prior_execution,,,new_kvm_runs,,0,Preparation audit only
+validation_or_prior_execution,,,executed_native_originals,,23,Cumulative prior changed-source KVM evidence
+validation_or_prior_execution,,,original_functions,,20965,Fixed canonical names
+validation_or_prior_execution,,,protected_admissions,,0,Native module comparison trust tier
+validation_or_prior_execution,,,large_transaction_entries,,20965,Prior generated-entry fixture; not 20965 executed Linux functions
+validation_or_prior_execution,,,switch_no_extra_stop_machine_ns,,22377930,Prior generated-entry KVM fixture
+validation_or_prior_execution,,,switch_extra_stop_machine_ns,,27951632,Prior generated-entry KVM fixture; necessity unproved; default retained
+validation_or_prior_execution,,,retirement_ns,,90645195,Prior generated-entry KVM fixture; RCU-tasks and module stack audit
+validation_or_prior_execution,,,changed_call_min_ns,,3.6922,Prior native math KVM regression; includes probe/loop/body
+validation_or_prior_execution,,,changed_call_max_ns,,4.9454,Prior native math KVM regression; includes probe/loop/body
