@@ -596,3 +596,9 @@ Coordinator adjustment, 2026-10-25 01:45 UTC (census regression):
 - No-loss rule: every compiler or framework change is first run on the frozen in-place name lists and reports its losses.
 - Change study at the same point: 53/100 fixes reach the verifier (3 before), 7 functions admitted (2 direct, 5 with inserted checks) and binding failures down to 5 fixes. Effects remain the blocker: 4/103 pairs complete, none pass containment.
 - Route change for U, 2026-10-25 (stall rule: 2 to 4 of 103 effect pairs complete in about 9 hours). The effects check becomes differential. It slices forward from the changed instructions to the effects that depend on the change. Only those effects must be resolved and covered by an effect of the same kind in the original. Effects that do not depend on the change are identical in both versions and need no description.
+
+> 整理了吗? 两份冻结名单（3,707 个和 1,465 个）为啥退化了?
+
+Coordinator note, 2026-10-25 05:30 UTC:
+- Organization: since the 10-24 cleanup, lanes created 153 experiment directories with only config, CSV and analysis, plus 6 family-level WK census scripts, and changed shared tools instead.
+- Regression: the frozen lists are the reference lists and did not regress. The census fell from 3,707 to 1,465. On the old image, the historical recipe links 174/200 sampled lost names and the current framework links 2/200; all 200 compiled bodies match. The cause is our current linking recipe: it replaces already-bound stock kfuncs such as bpf_iter_num_next with compiled providers instead of binding native callees to existing kernel symbols. P restores the historical binding behaviour. WK bisects the introducing commit and reruns the census.
