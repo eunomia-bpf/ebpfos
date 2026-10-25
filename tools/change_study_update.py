@@ -100,7 +100,7 @@ def replay_effects(a,work,out,report):
     before=(report/'results.csv').read_bytes();(out/'before.csv.gz').write_bytes(gzip.compress(before))
     private=work/'report';private.mkdir()
     (private/'results.csv').write_bytes(before);(private/'analysis.md').write_text('[CSV](results.csv).\n')
-    pairs=(json.loads(a.effects_config.read_text())['pairs'] if getattr(a,'effects_config',None)
+    pairs=(read(a.effects_config)['pairs'] if getattr(a,'effects_config',None)
            else effects_pairs(a.retained_run.resolve()));config=work/'pairs.json'
     config.write_text(json.dumps(dict(pairs=pairs)))
     identities={}
@@ -237,6 +237,14 @@ def collect(out, report):
             old=before[row['commit']]
             for field in ['compiled','direct_admitted','checks_admitted','direct_verifier_attempted','direct_extern_binding_failures']:
                 row['delta_'+field]=int(row[field])-int(old[field])
+            # The binding join compares with fresh frontend rows. These fix
+            # flags must instead compare with the preceding published replay.
+            prior_binding=bool(int(old['direct_extern_binding_failures']))
+            prior_reached=bool(int(old['direct_verifier_attempted']))
+            for field,value in dict(binding_failed=prior_binding,verifier_reached=prior_reached,
+                                    unreached_without_binding=not prior_binding and not prior_reached).items():
+                previous_value=old.get(field)
+                row['delta_'+field]=int(row[field])-int(value if previous_value in (None,'') else previous_value)
             if inputs.get('compiler_identity'):row['compiler_revision']=inputs['compiler_identity']
             row['effects_revision']=inputs.get('effects_revision',revision)
             if inputs.get('footprint_reader_sha256'):row['footprint_reader_sha256']=inputs['footprint_reader_sha256']

@@ -16,7 +16,8 @@ def row(commit, compiled, admitted):
     return dict(commit=commit, parent='parent-'+commit, upstream='upstream-'+commit,
         functions='function-'+commit, patch_application='reverse', compiled=str(compiled),
         direct_admitted=str(admitted), checks_admitted='0', direct_verifier_attempted='1',
-        direct_extern_binding_failures='0', effects_complete='1', effects_allowed='0')
+        direct_extern_binding_failures='0', effects_complete='1', effects_allowed='0',
+        binding_failed='0',verifier_reached='1',unreached_without_binding='0')
 
 
 class ReplayUpdateTest(unittest.TestCase):
@@ -26,16 +27,22 @@ class ReplayUpdateTest(unittest.TestCase):
             for path in [out,report,study,binding]:path.mkdir(parents=True,exist_ok=True)
             preceding=root/'previous-binding';preceding.mkdir()
             item=dict(row('one',1,0),effects_complete='0',effects_unresolved='0',both_direct='0',both_checks='0',
-                binding_replay_raw=str(preceding),direct_emitted='0')
+                binding_replay_raw=str(preceding),direct_emitted='0',binding_failed='1',verifier_reached='0',
+                unreached_without_binding='0')
             stream=io.StringIO();writer=csv.DictWriter(stream,fieldnames=list(item));writer.writeheader();writer.writerow(item);data=stream.getvalue().encode()
             (report/'results.csv').write_bytes(data)
             for name,value in [('before.csv.gz',data),('fresh.csv.gz',data)]:(out/name).write_bytes(gzip.compress(value))
+            fresh=dict(item,binding_failed='0',verifier_reached='1')
+            fresh_stream=io.StringIO();fresh_writer=csv.DictWriter(fresh_stream,fieldnames=list(fresh))
+            fresh_writer.writeheader();fresh_writer.writerow(fresh)
+            (out/'fresh.csv.gz').write_bytes(gzip.compress(fresh_stream.getvalue().encode()))
             (out/'inputs.json.gz').write_bytes(gzip.compress(json.dumps(dict(revision='revision',source_run=str(study),guard_shared_benchmark=True)).encode()))
             instance=dict(commit='one',function=dict(id=1,function='function-one',versions=dict(new=dict(compiled=False)),effects={}))
             (study/'per-function.jsonl.gz').write_bytes(gzip.compress((json.dumps(instance)+'\n').encode()))
             direct=dict(id=1,function='function-one',version='one',ready=True,verdict=dict(stock_verifier_attempted=True,admitted=False))
+            prior=dict(direct,verdict=dict(stock_verifier_attempted=False,admitted=False,verifier_class='unresolved_symbol'))
             for name in ['verified.json.gz','direct-verified.json.gz']:
-                (preceding/name).write_bytes(gzip.compress(json.dumps([direct]).encode()))
+                (preceding/name).write_bytes(gzip.compress(json.dumps([prior]).encode()))
             final=dict(direct,ready=False,checked_retry=True,direct_verdict=direct['verdict'],verdict=dict(own_body_verdict='not_compiled'))
             for name,value in [('verified.json.gz',[final]),('direct-verified.json.gz',[direct])]:
                 (binding/name).write_bytes(gzip.compress(json.dumps(value).encode()))
@@ -45,6 +52,11 @@ class ReplayUpdateTest(unittest.TestCase):
             self.assertEqual(actual['direct_emitted'],'1');self.assertEqual(actual['final_ready'],'0')
             self.assertEqual(actual['compiled'],'0');self.assertEqual(actual['direct_verifier_attempted'],'1')
             self.assertEqual(actual['previous_admission_direct_emitted'],'1')
+            self.assertEqual(actual['delta_binding_failed'],'-1')
+            self.assertEqual(actual['delta_verifier_reached'],'1')
+            delta=json.loads(gzip.decompress((out/'delta.json.gz').read_bytes()))['delta']
+            self.assertEqual(delta['delta_binding_failed'],-1)
+            self.assertEqual(delta['delta_verifier_reached'],1)
 
     def test_new_worker_replaces_stale_state_but_old_completion_cannot_replace_new_worker(self):
         with tempfile.TemporaryDirectory()as directory:

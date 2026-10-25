@@ -111,8 +111,8 @@ def _push(root, path, state, now):
     except RuntimeError as error:
         # A shared dirty checkout cannot rebase. A checked fast-forward push
         # still preserves those edits when upstream is already included.
-        if not any(text in str(error) for text in (
-                'You have unstaged changes', 'your index contains uncommitted changes')):
+        if not any(text in str(error).lower() for text in (
+                'you have unstaged changes', 'your index contains uncommitted changes')):
             raise
         git(root, 'fetch', 'origin')
         git(root, 'merge-base', '--is-ancestor', 'origin/main', 'HEAD')
