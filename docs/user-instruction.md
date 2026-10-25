@@ -589,3 +589,9 @@ Coordinator adjustment, 2026-10-24 16:20 UTC (change study result):
 - Of 100 real stable fixes, 3 reach the verifier: 1 is admitted directly and none more after inserted checks. 62 stop at extern binding failures before the verifier. 77 have unresolved source effects, and none passes the effects check.
 - The blocker is our binding and effects tooling, not the verifier.
 - The change study (experiments/wk-change-study/results.csv) becomes the shared benchmark. P fixes the binding classes, U the effects classes, and WK splits the remaining 38 fixes by their stopping stage and reruns the study after each fix.
+
+Coordinator adjustment, 2026-10-25 01:45 UTC (census regression):
+- The fresh census (link-census/20261024T075946Z) measures 1,465/20,965 in place, against 3,707 before. 2,341 names were lost and 99 gained, with no attribution yet.
+- WK attributes the loss with a 2x2 of old and new compiler against old and new image on about 200 lost names, restores what was lost, and reruns the census with the current compiler.
+- No-loss rule: every compiler or framework change is first run on the frozen in-place name lists and reports its losses.
+- Change study at the same point: 53/100 fixes reach the verifier (3 before), 7 functions admitted (2 direct, 5 with inserted checks) and binding failures down to 5 fixes. Effects remain the blocker: 4/103 pairs complete, none pass containment.
