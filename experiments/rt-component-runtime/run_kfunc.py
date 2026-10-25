@@ -25,7 +25,9 @@ def main():
  (out/'abi-source.tar.gz').write_bytes(archive);snapshot=work/'abi-source';snapshot.mkdir()
  import io
  with tarfile.open(fileobj=io.BytesIO(archive),mode='r:gz') as stream:stream.extractall(snapshot,filter='data')
- command(out,['clang++-18',*flags,'-std=c++17','-O2','-fPIC','-shared',snapshot/'tools/componentizer/abi_debug_pass.cpp',
+ abi_source=snapshot/'tools/componentizer/abi/abi_debug_pass.cpp'
+ if not abi_source.is_file():abi_source=snapshot/'tools/componentizer/abi_debug_pass.cpp'
+ command(out,['clang++-18',*flags,'-std=c++17','-O2','-fPIC','-shared',abi_source,
   '-o',work/'compiler/abi.so'],'build-abi')
  record['overrides']={'abi':dict(revision=revision,source_archive_sha256=hashlib.sha256(archive).hexdigest(),
   plugin_sha256=hashlib.sha256((work/'compiler/abi.so').read_bytes()).hexdigest())}

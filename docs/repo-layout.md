@@ -200,3 +200,6 @@ Runtime code is grouped under `runtime/link`, `runtime/process`, `runtime/native
 The kernel view implementations now share `kernel/kernel/ebpfos/views.c`; unused `step_scope` is removed, while tracked consumers retain the other handle files and `admission.c` stays unchanged. Matching full builds and current task/file/handle KVM controls pass. Both frozen cohorts have identical before/after admission and publication verdicts, with two shared failing batches explicitly retained. [Kernel move/check report](../experiments/org-20261025/kernel-views/analysis.md).
 
 The design supplement's code map, tools layout and adjacent references now name those organized paths; its original design text is unchanged. [Design path/check report](../experiments/org-20261025/design-paths/analysis.md). The remaining componentizer test move requires the actual `P/STOP` file, which is absent at this handoff.
+
+
+The ABI description pass is under [tools/componentizer/abi](../tools/componentizer/abi/abi_debug_pass.cpp). Its public pass name and artifact name are unchanged; current builders and archive replay paths follow the move. [Compiler ABI organization/checks](../experiments/org-20261025/compiler-abi/analysis.md) records the whole-source comparison, both frozen lists and the existing nonintegral-pointer control failure.

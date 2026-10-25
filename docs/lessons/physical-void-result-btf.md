@@ -57,7 +57,7 @@ caller masks; neither repair measures an isolated runtime cost.
 
 ## Decision and rule location
 
-[`normalizeVoidResultABI` and `normalizePrunedIntegerResultABI`](../../tools/componentizer/component_link/value_debug.h) own BPF-only physical-result normalization for definitions and declarations; [the ABI debug pass](../../tools/componentizer/abi_debug_pass.cpp) invokes them. The latter uses the optimizer's noncallable source-prototype marker and integer-only source eligibility, without reconstructing eliminated fields or granting pointer authority. [Design Compilation](../design.md) owns faithful source/physical contracts, and [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics and honest measured scope.
+[`normalizeVoidResultABI` and `normalizePrunedIntegerResultABI`](../../tools/componentizer/component_link/value_debug.h) own BPF-only physical-result normalization for definitions and declarations; [the ABI debug pass](../../tools/componentizer/abi/abi_debug_pass.cpp) invokes them. The latter uses the optimizer's noncallable source-prototype marker and integer-only source eligibility, without reconstructing eliminated fields or granting pointer authority. [Design Compilation](../design.md) owns faithful source/physical contracts, and [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics and honest measured scope.
 
 ## Notice it early
 

@@ -37,11 +37,15 @@ def replay(archive, out, build):
     by_label = {r['label']: r['argv'] for r in commands}
     source_projection = recheck(manifest, recorded, out/'source')
     # Preserve include relationships for the archived C++ sources.
+    abi_source = ('tools/componentizer/abi/abi_debug_pass.cpp'
+                  if any(str(arg).endswith('/abi/abi_debug_pass.cpp')
+                         for arg in by_label['build-abi-debug'])
+                  else 'tools/componentizer/abi_debug_pass.cpp')
     paths = {'closure_tool.cpp': 'experiments/v-verifier/closure_tool.cpp',
              'closure_asm_pass.cpp': 'experiments/v-verifier/closure_asm_pass.cpp',
              'asm_lifter.h': 'tools/componentizer/plan/asm_lifter.h',
              'mc_bit_update.h': 'tools/componentizer/plan/mc_bit_update.h',
-             'abi_debug_pass.cpp': 'tools/componentizer/abi_debug_pass.cpp',
+             'abi_debug_pass.cpp': abi_source,
              'debug_linkage.h': 'tools/componentizer/debug_linkage.h',
              'pointer_low_bits.cpp': 'tools/componentizer/idioms/pointer_low_bits.cpp',
              'private_tag_facts.h': 'tools/componentizer/idioms/private_tag_facts.h',

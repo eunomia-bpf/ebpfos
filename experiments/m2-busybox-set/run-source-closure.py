@@ -66,7 +66,7 @@ def main():
     library=manifest['libbpf_static'];includes=['-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include']
     command('build-extractor',['clang++-18','-O2',*flags('core','irreader','bitwriter','transformutils'),'-std=c++17',*includes,V/'closure_tool.cpp',library,'-lelf','-lz','-lzstd','-o',build/'closure-tool'])
     command('build-mc',['clang++-18','-O2','-shared','-fPIC',*flags('core','passes','mc','mcparser','x86'),'-std=c++17',V/'closure_asm_pass.cpp','-Wl,-z,defs','-o',build/'closure_asm.so'])
-    command('build-abi-debug',['clang++-18','-O2','-shared','-fPIC',*flags('core','passes'),'-std=c++17',ROOT/'tools/componentizer/abi_debug_pass.cpp','-Wl,-z,defs','-o',build/'abi_debug.so'])
+    command('build-abi-debug',['clang++-18','-O2','-shared','-fPIC',*flags('core','passes'),'-std=c++17',ROOT/'tools/componentizer/abi/abi_debug_pass.cpp','-Wl,-z,defs','-o',build/'abi_debug.so'])
     command('extract-source',['llvm-extract-18','--recursive',*['--func='+n for n in args.root],*['--glob='+n for n in args.source_global],manifest['ir'],'-o',build/'extracted.bc'])
     command('closure-and-types',[build/'closure-tool','--input',build/'extracted.bc',*[v for n in args.root for v in ('--root',n)],'--retain-members','--out',build/'closure.bc','--graph',run/'source-closure.tsv','--btf',manifest['btf'],'--header',build/'types.h',*[v for n in args.type for v in ('--type',n)]])
     command('lower-mc',['opt-18','-load-pass-plugin',build/'closure_asm.so','-passes=v-closure-asm,verify',build/'closure.bc','-o',build/'closure-bpf.bc'])
@@ -82,7 +82,7 @@ def main():
     command('build-loader',['cc','-O2','-static',*includes,V/'list_closure_runner.c',library,'-lelf','-lz','-lzstd','-o',build/'runner'])
     for name in ('extracted.bc','closure.bc','closure-bpf.bc','final.bc','closure.o','types.h','oracle','runner'):
         shutil.copyfile(build/name,run/name)
-    sources=[V/'closure_tool.cpp',V/'closure_asm_pass.cpp',V/'list_closure_runner.c',fixture,Path(__file__),ROOT/'tools/componentizer/abi_debug_pass.cpp',ROOT/'tools/componentizer/debug_linkage.h',ROOT/'tools/componentizer/plan/asm_lifter.h',ROOT/'tools/componentizer/plan/mc_bit_update.h']
+    sources=[V/'closure_tool.cpp',V/'closure_asm_pass.cpp',V/'list_closure_runner.c',fixture,Path(__file__),ROOT/'tools/componentizer/abi/abi_debug_pass.cpp',ROOT/'tools/componentizer/debug_linkage.h',ROOT/'tools/componentizer/plan/asm_lifter.h',ROOT/'tools/componentizer/plan/mc_bit_update.h']
     for path in sources:shutil.copyfile(path,run/path.name)
     identities={str(path):digest(path) for path in [*[Path(manifest[k]) for k in ('ir','btf','image','config','libbpf_static')],image,ROOT/'kernel/kernel/bpf/verifier.c',*sources]}
     (run/'input-identities.json').write_text(json.dumps(identities,indent=2)+'\n')

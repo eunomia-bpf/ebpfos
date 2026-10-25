@@ -1,0 +1,3 @@
+Compiler source and test edits stopped after the ABI description pass move.
+Evidence: experiments/org-20261025/compiler-abi/analysis.md
+ORG may continue the componentizer test relocation.

@@ -1,0 +1,28 @@
+{
+  "raw": "results/p-abi-organization-20261025",
+  "move": {
+    "from": "tools/componentizer/abi_debug_pass.cpp",
+    "to": "tools/componentizer/abi/abi_debug_pass.cpp"
+  },
+  "whole_source": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+  "native_source": ".build/wk-link-image/image/kernel/printk/printk.o",
+  "image": ".build/wk-link-image/image/vmlinux",
+  "frozen_names": "results/p-preserve-native-imports-20261025/frozen-names.json.gz",
+  "compiler": "LLVM 18.1.3",
+  "pass_name": "ebpfos-abi-debug",
+  "artifact": "abi.so",
+  "whole_source_byte_identical": true,
+  "frozen_scope": "link-unit preparation only",
+  "frozen_losses": {
+    "old": 0,
+    "new": 0
+  },
+  "host_controls_passed": 4,
+  "host_controls_existing_failure": 1,
+  "new_KVM_runs": 0,
+  "new_census": false,
+  "source_behavior_change": false,
+  "stop_marker": "P/STOP",
+  "stop_marker_exists": true,
+  "active_dependency_paths": 32
+}

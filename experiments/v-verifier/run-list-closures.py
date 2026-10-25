@@ -236,7 +236,7 @@ def main():
         "-o", build / "closure_asm.so"])
     command("build-abi-debug", ["clang++-18", "-O2", "-shared", "-fPIC",
         *llvm_flags("--cxxflags"), "-std=c++17",
-        ROOT / "tools/componentizer/abi_debug_pass.cpp",
+        ROOT / "tools/componentizer/abi/abi_debug_pass.cpp",
         *llvm_flags("--ldflags", "--system-libs", "--libs", "core", "passes"),
         "-Wl,-z,defs", "-o", build / "abi_debug.so"])
     # LLVM's standard function extraction removes unrelated file assembly.
@@ -401,8 +401,8 @@ def main():
                    ROOT / "tools/componentizer/idioms/assembly_dependencies.h"):
         shutil.copy2(source, run / source.name)
     shutil.copy2(ROOT / "tools/componentizer/plan/mc_bit_update.h", run / "mc_bit_update.h")
-    for name in ("abi_debug_pass.cpp", "debug_linkage.h"):
-        shutil.copy2(ROOT / "tools/componentizer" / name, run / name)
+    for name in ("abi/abi_debug_pass.cpp", "debug_linkage.h"):
+        shutil.copy2(ROOT / "tools/componentizer" / name, run / Path(name).name)
     if args.pointer_low_bits or args.private_tag_facts or args.private_argument_equalities or args.private_encoded_slots:
         for name in ("pointer_low_bits.so",):
             shutil.copy2(build / name, run / name)
