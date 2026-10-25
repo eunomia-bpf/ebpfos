@@ -1,0 +1,12 @@
+metric,value
+total_originals,20965
+partial_prepared_unit_rows,9519
+partial_compiler_successes,7406
+new_stock_verdicts,0
+new_verified_links,0
+prior_verified_linked,1465
+offline_cache_old_bytes,12884901888
+offline_cache_new_bytes,24000000000
+lane_scratch_cap_bytes,40000000000
+scratch_reserve_bytes,4000000000
+cache_controls_passed,4

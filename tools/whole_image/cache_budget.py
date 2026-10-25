@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 
-DEFAULT_BYTES = 12 * (1 << 30)
+DEFAULT_BYTES = 24_000_000_000  # Leaves 16 GB of the lane cap for live work.
 MAX_BYTES = 40_000_000_000
 
 
