@@ -1,0 +1,17 @@
+{
+  "raw": "results/rt-independent-bindings-20261025-01",
+  "kernel": "164c0658649d42a956b8f4c7eb062aaff6fc07bc",
+  "runtime_revision": "7c9f992404afc60ed338f483653d655d0d7c3e1b",
+  "plans": [
+    "plan-1.json.gz",
+    "plan-32.json.gz"
+  ],
+  "workload": "tests/file-errors/global_workload.c: hold-verified/single-phase/stop-verified",
+  "inputs": {
+    "seek": "retained verified-global seek graph, original/private full-source IR",
+    "write": "retained stateful-guards effect-free checked loop and pre-guard source IR"
+  },
+  "command": "python3 tools/rt.py object-link --mode verified-comparison --plan PLAN --sdk SDK --libbpf LIBBPF --image IMAGE --effects-reader READER --work WORK --out OUT --file file-global=WORKLOAD",
+  "scope": "test workload only; committed framework and retained compiler outputs; no compiler/framework change or frozen-census replay; effect-free fault recovery only",
+  "scratch_cap_gib": 40
+}

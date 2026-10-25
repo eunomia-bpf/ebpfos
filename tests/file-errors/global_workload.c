@@ -28,7 +28,7 @@ static int measure(int file,int selected,const struct request *request)
   errno=0;written=write(file,"x",1);error=errno;
   errors+=written!=(request->error?-1:1)||error!=request->error;
  }
- long after=seek;if(request->mixed){errno=0;after=lseek(file,0,SEEK_SET);errors+=after!=expected_seek||errno;}
+ long after=seek;if(request->mixed){errno=0;after=lseek(file,0,SEEK_SET);errors+=after!=(request->error==ELOOP?0:expected_seek)||errno;}
  printf("%s,%d,%d,%d,%u,%ld,%ld,%d,%u,%llu,%llu,%ld,%u,%u\n",request->phase,selected,getpid(),file,calls,seek,written,error,errors,(unsigned long long)begin,(unsigned long long)now(),after,calls+!!request->mixed,request->skip_write?0:calls);fflush(stdout);
  return errors?1:0;
 }
@@ -127,6 +127,15 @@ static int mixed(int argc,char **argv)
   struct request request={.stop=1};if(rt_view_write(input,&request,sizeof(request)))return 10;
   int result=wait_reply(output);close(input);close(output);return result;
  }
+ if(!strcmp(argv[1],"single-phase")){
+  if(argc!=7)return 2;char *end;errno=0;unsigned long calls=strtoul(argv[6],&end,10);
+  if(errno||*end||!calls||calls>1000000)return 2;
+  int mode=atoi(argv[5]);if(mode<0||mode>2||(mode==1&&calls!=1))return 2;
+  struct request request={.mixed=1,.skip_write=mode==0,.calls=calls,.seek=strtol(argv[4],NULL,10),.error=mode==1?ELOOP:0};
+  snprintf(request.phase,sizeof(request.phase),"%s",argv[3]);int input,output;
+  if(channels(argv[2],0,&input,&output)||rt_view_write(input,&request,sizeof(request)))return 10;
+  int result=wait_reply(output);close(input);close(output);return result;
+ }
  if(argc!=5)return 2;long seek=strtol(argv[3],NULL,10);int mode=atoi(argv[4]);
  struct request requests[2]={{.mixed=1,.skip_write=mode==0,.calls=mode<2?1:100000,.seek=seek,.error=mode==1?40:0},
                             {.mixed=1,.calls=mode==1?3000000:100000,.seek=seek,.error=5}};
@@ -152,7 +161,7 @@ int main(int argc,char **argv)
   if(argc!=3)return 2;char *end;errno=0;unsigned long count=strtoul(argv[2],&end,10);
   if(errno||*end||!count||count>64)return 2;return hold_processes(count);
  }
- if(!strcmp(argv[1],"hold-verified")||!strcmp(argv[1],"stop-verified")||!strcmp(argv[1],"verified-phase"))return mixed(argc,argv);
+ if(!strcmp(argv[1],"hold-verified")||!strcmp(argv[1],"stop-verified")||!strcmp(argv[1],"verified-phase")||!strcmp(argv[1],"single-phase"))return mixed(argc,argv);
  int hold=!strcmp(argv[1],"hold");
  if(hold && (mkfifo("/output/file-commands",0600)||mkfifo("/output/file-replies",0600)))return 3;
  int input=open("/output/file-commands",O_RDWR|O_CLOEXEC),output=open("/output/file-replies",O_RDWR|O_CLOEXEC);
