@@ -90,6 +90,43 @@ class NativeSource(unittest.TestCase):
         q,_=self.extract(source.replace('static int shared','static unsigned int shared'),native=native,imports=imports)
         self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
 
+    def boolean_fixture(self, declaration='static _Bool shared'):
+        source=declaration+'; void set_shared(int x){shared=x;} int read_shared(void){return shared;} int entry(void){shared=!shared;return shared;} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        return source,native,imports
+
+    def test_native_boolean_import_keeps_original_reads_and_writes(self):
+        source,native,imports=self.boolean_fixture()
+        q,ir=self.extract(source.replace('shared=!shared;return shared;', 'shared=!shared;return shared+4;'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertIn('@__ebpfos_native_import_shared = external',ir)
+        self.assertNotIn('@shared =',ir)
+        (self.root/'main.c').write_text('int entry(void),version_0(void),read_shared(void);void set_shared(int);int main(void){set_shared(0);if(version_0()!=5||read_shared()!=1)return 1;if(entry()!=0||read_shared()!=0)return 2;set_shared(9);return version_0()!=4||read_shared()!=0;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_boolean_import_refuses_character_storage(self):
+        source,native,imports=self.boolean_fixture()
+        q,_=self.extract(source.replace('_Bool shared','unsigned char shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_boolean_import_refuses_qualifier_change(self):
+        source,native,imports=self.boolean_fixture()
+        q,_=self.extract(source.replace('_Bool shared','volatile _Bool shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_boolean_array_and_record_keep_original_cells(self):
+        source='struct state {_Bool flag;_Bool cells[2];int count;};static struct state shared;void set_shared(int x){shared.flag=x;shared.cells[1]=!x;shared.count=7;}int read_shared(void){return shared.flag+2*shared.cells[1]+shared.count;}int entry(void){shared.flag=!shared.flag;shared.cells[1]=!shared.cells[1];return shared.flag+2*shared.cells[1]+shared.count;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        q,ir=self.extract(source.replace('return shared.flag+2*shared.cells[1]+shared.count;}extern','return shared.flag+2*shared.cells[1]+shared.count+4;}extern'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('@shared =',ir)
+        (self.root/'main.c').write_text('int entry(void),version_0(void),read_shared(void);void set_shared(int);int main(void){set_shared(0);if(version_0()!=12||read_shared()!=8)return 1;return entry()!=9||read_shared()!=9;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
     def test_native_data_import_rejects_alignment_change(self):
         source,native,imports=self.data_fixture()
         q,_=self.extract(source.replace('shared=7','shared __attribute__((aligned(32)))=7'),native=native,imports=imports)

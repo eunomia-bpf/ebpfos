@@ -10,6 +10,7 @@ from pathlib import Path
 
 def prepare_sources(functions, rows, base, source, work, out, tool_source, run, data_imports=None, public_exports=None):
     from runtime.native_entries import source_member
+    from runtime.native_build import compiler_command
     wanted=set(Path(functions).read_text().split())
     data=json.loads(Path(data_imports).read_text()) if data_imports else []
     exports=json.loads(Path(public_exports).read_text()) if public_exports else []
@@ -42,7 +43,18 @@ def prepare_sources(functions, rows, base, source, work, out, tool_source, run, 
         names_file=work/(str(index)+'.names');names_file.write_text('\n'.join(names)+'\n')
         report=work/(str(index)+'.json')
         direct=work/(str(index)+'.exports');direct.write_text('\n'.join(direct_groups[member])+'\n')
-        run('native-import-source-'+str(index),[tool,base/member,names_file,original,target,report,direct])
+        # Read C storage before GlobalOpt changes it into a value expression
+        # (for example an i1 Boolean plus DW_OP_stack_value). The wrapper then
+        # takes the original C object's address before optimization; do not
+        # reinterpret a computed debug value as the object's storage type.
+        description=work/(str(index)+'.source.bc')
+        recipe=base/member.parent/('.'+member.name+'.cmd')
+        configured=[word.replace(str((base/'source').resolve()),str(source))
+                    for word in compiler_command(recipe)]
+        run('native-import-frontend-'+str(index),[*configured,
+            '-fno-lto','-emit-llvm','-Xclang','-disable-llvm-passes',
+            '-c',original,'-o',description],cwd=base)
+        run('native-import-source-'+str(index),[tool,description,names_file,original,target,report,direct])
         document=json.loads(report.read_text());exported.extend(document['exports'])
         for item in document['imports']:
             if 'variable' in item:

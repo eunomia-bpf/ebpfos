@@ -92,9 +92,14 @@ class NativeImportPlan(unittest.TestCase):
         self.assertEqual(part['status'], 'prepared')
 
     def test_unsupported_storage_still_refuses_with_symbol_free_asm(self):
-        part = self.fixture('static _Bool shared;void set(int x){shared=x;}int root(void){asm volatile("nop");return shared;}')
+        part = self.fixture('static union {int value;char bytes[4];} shared;void set(int x){shared.value=x;}int root(void){asm volatile("nop");return shared.value;}')
         self.assertEqual(part['status'], 'blocked')
         self.assertEqual({r['reason'] for r in part['refusals']}, {'unsupported_source_storage'})
+
+    def test_boolean_storage_uses_its_original_byte(self):
+        part = self.fixture('static _Bool shared;void set(int x){shared=x;}int root(void){return shared;}')
+        self.assertEqual(part['status'], 'prepared')
+        self.assertEqual(part['data'], [dict(variable='shared', owner='root')])
 
     def test_register_assembly_has_no_hidden_imports(self):
         part = self.fixture('unsigned root(unsigned x){unsigned r;asm("bsrl %1,%0":"=r"(r):"r"(x):"cc");return r;}')

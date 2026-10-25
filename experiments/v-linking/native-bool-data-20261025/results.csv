@@ -1,0 +1,44 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator; current test is a 1-entry cut
+native_originals_relinked,1,functions,"printk_timed_ratelimit; actual Linux source, not fixture entries"
+whole_image_relinkable,,functions,unmeasured outside this executed source unit
+changed_source_functions,1,functions,printk_timed_ratelimit source expressions; every containing entry rebuilt automatically
+original_boolean_storage_cases,552,cases,real module-parameter writes control the original Boolean; caller timestamp is preserved on refusal and updated from original jiffies on success
+native_source_generations,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+source_unit_switches,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+source_modules_unloaded,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+entry_bytes_checked,120,entries,direct JMP targets and exact original restorations
+behavior_cases,552,cases,independent caller ratelimit and original console policy Boolean oracle covers all original entries and all generations
+benchmark_calls,24117248,calls,volatile imported function pointers prevent const-call hoisting
+unit_switch_p50,481141.5,ns,1 original Linux entries; atomic source-unit publication and restoration
+unit_switch_p50_without_extra_stop_machine,513102.0,ns,same 1 Linux entries; alternating control order
+unit_switch_p50_with_extra_stop_machine,3187246.0,ns,same 1 Linux entries; alternating control order
+printk_timed_ratelimit_call_p50_generation_0,2.1224746704101562,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+printk_timed_ratelimit_call_p50_generation_1,3.4093551635742188,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+printk_timed_ratelimit_call_p50_generation_2,3.384857177734375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+printk_timed_ratelimit_call_p50_generation_3,3.49639892578125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+printk_timed_ratelimit_call_p50_generation_4,3.4505538940429688,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+printk_timed_ratelimit_call_p50_generation_5,3.4948806762695312,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+printk_timed_ratelimit_unmodified_native_reference,2.1378021240234375,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+cumulative_originals_relinked_and_executed,23,functions,prior 22 plus printk_timed_ratelimit; tracefs baseline and generated scale entries do not count
+new_originals_relinked_and_executed,1,functions,one complete original Linux source unit; actual replacement entry calls
+focused_host_controls,165,controls,all pass; none skipped; native type/qualifier refusals and live shared-cell controls
+stock_exports_preserved,4447,exports,all original module exports survive; the only added export aliases the original policy Boolean
+image_exports,4448,exports,ordinary Linux module exports; no private Boolean allocation in any of five source generations
+protected_changed_function_admissions,0,functions,native-comparison tier trusted like a module; no stock-verifier/effects/fault-recovery guarantee claimed
+old_ratelimit_plan_refusals,1,refusals,same changed source and original ELF/IR; Boolean storage unsupported before this step
+new_ratelimit_plan_refusals,0,refusals,"same inputs; original Boolean import, stock jiffies and stock __msecs_to_jiffies"
+tracefs_native_baseline_cases,8,cases,original kernel only; baseline passes but changed unit refuses before module build
+tracefs_changed_source_generations_run,0,generations,do not count the source-only/native baseline as relinking
+tracefs_prepared_containing_entries,8,entries,five discarded init entries and two missing entries block the complete unit
+tracefs_prepared_discarded_init_entries,5,entries,reported by actual prepared image; no partial-unit override
+tracefs_prepared_missing_entries,2,entries,register_stat_tracer and tracing_init_dentry; no partial-unit override
+console_source_unit_roots,4,entries,separate console_verbose proposal; source parser retains all inline callers
+console_source_plan_refusals,7,refusals,"assembly, storage and original dependency failures retained; no changed KVM run"
+initial_boolean_image_refusals,1,refusals,computed i1 debug value is not storage; fixed by pre-optimization configured C description
+initial_report_allowlist_failures,1,failures,KVM had completed successfully; shared ratelimit oracle added to allowlist and report re-read raw output
+prior_large_transaction_entries,20965,fixture entries,separate module-scale-20261024 run; generated entries do not increase original Linux count
+prior_large_switch_without_extra_stop_machine,22377930.0,ns,separate 20965-entry fixture; batched text update retains its own CPU synchronization
+prior_large_switch_with_extra_stop_machine,27951632.0,ns,same separate fixture; default remains enabled; necessity not proved by bounded runs
+prior_large_module_retirement_p50,90645195.0,ns,separate module-scale-20261024 run; synchronize_rcu_tasks plus reliable whole-module stack audit
+scratch_cap,40000000000,bytes,owned scratch in /var/tmp; borrowed caches untouched; step scratch retired after publication

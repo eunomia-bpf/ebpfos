@@ -50,6 +50,11 @@ inline std::optional<std::string> nativeDataType(llvm::DIType *source,llvm::Type
  if(auto *basic=dyn_cast<DIBasicType>(source)){
   auto *integer=dyn_cast<IntegerType>(physical);if(!integer)return {};
   unsigned bits=integer->getBitWidth(),encoding=basic->getEncoding();
+  // C _Bool occupies a byte in memory even though loads become i1 values.
+  // Keep its encoding distinct from char; this describes the stored cell,
+  // not a permission to read it or a proof that arbitrary bytes are Boolean.
+  if(encoding==dwarf::DW_ATE_boolean)
+   return bits==8 && basic->getSizeInBits()==8 ? std::optional<std::string>("b8") : std::nullopt;
   if((bits!=8&&bits!=16&&bits!=32&&bits!=64) || basic->getSizeInBits()!=bits ||
      (encoding!=dwarf::DW_ATE_signed && encoding!=dwarf::DW_ATE_unsigned &&
       encoding!=dwarf::DW_ATE_signed_char && encoding!=dwarf::DW_ATE_unsigned_char))return {};

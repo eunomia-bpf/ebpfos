@@ -129,7 +129,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  operations=list(csv.DictReader(io.StringIO(raw('transactions.csv'))))
  checks=list(csv.DictReader(io.StringIO(raw('entry-bytes.csv'))))
  plan=json.loads(gzip.decompress((root/'unit.json.gz').read_bytes()))
- assert oracle in ['lcm','cmdline','math','constant','sha256','cppc','threads','devkmsg','loadavg','ntp','string','uuid','guid','logbuf']
+ assert oracle in ['lcm','cmdline','math','constant','sha256','cppc','threads','devkmsg','loadavg','ntp','string','uuid','guid','logbuf','ratelimit']
  cmdline=oracle=='cmdline'
  math_units=oracle=='math'
  constant_unit=oracle=='constant'
@@ -143,6 +143,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  uuid_unit=oracle=='uuid'
  guid_unit=oracle=='guid'
  logbuf_unit=oracle=='logbuf'
+ ratelimit_unit=oracle=='ratelimit'
  source_names=['myisspace'] if cmdline else ['intlog10','intlog2','lcm'] if math_units else ['lcm']
  symbols=['cmdline_find_option','cmdline_find_option_bool'] if cmdline else ['intlog10','intlog2','lcm','lcm_not_zero'] if math_units else ['lcm','lcm_not_zero']
  if constant_unit:source_names=symbols=[constant['function']]
@@ -156,6 +157,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  if uuid_unit:source_names=symbols=['uuid_parse']
  if guid_unit:source_names=['guid_parse'];symbols=['acpi_osc_handshake','acpi_run_osc','guid_parse']
  if logbuf_unit:source_names=symbols=['log_buf_addr_get','log_buf_len_get']
+ if ratelimit_unit:source_names=symbols=['printk_timed_ratelimit']
  cost_symbols=['guid_parse'] if guid_unit else ['get_avenrun'] if loadavg_unit else symbols
  assert plan['functions']==source_names and plan['symbols']==symbols
  if cmdline:
@@ -282,7 +284,15 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
   assert case==index and 0<=case<8 and size>=64 and offset==generation and length==size-generation and unchanged==1
   assert previous is None or previous==size
   return size
+ def check_ratelimit(fields,generation,index):
+  case,flag,interval,recent,actual,stamp,before,after,initial=map(int,fields[1:]);mask=(1<<64)-1
+  assert case==index and 0<=case<24 and flag==case//12 and recent==(case%12>=8)
+  assert interval==(1000000 if recent else case%12+1)
+  expected=int(not recent and not(flag and generation==interval))
+  assert actual==expected and initial==((before-(case%12-8))&mask if recent else 0)
+  assert ((stamp-before)&mask)<=((after-before)&mask) if expected else stamp==initial
  def batch_expected(name,generation):
+  if ratelimit_unit:return 1
   if logbuf_unit:return generation if name=='log_buf_addr_get' else logbuf_size-generation
   if guid_unit:return 120+generation
   if uuid_unit:return 18+generation
@@ -308,6 +318,9 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
      a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b+generation if a and b else 0
      assert actual==expected and nonzero==(expected or b or a)
     cases+=1
+   elif fields[0]=='ratelimit':
+    assert ratelimit_unit
+    check_ratelimit(fields,generation,cases%24);cases+=1
    elif fields[0]=='logbuf':
     assert logbuf_unit
     logbuf_size=check_logbuf(fields,generation,logbuf_cases,logbuf_size);logbuf_cases+=1;cases+=1
@@ -379,7 +392,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
     assert count==65536 and total==((expected*count)&((1<<64)-1)) and ns>0
     costs[(name,generation)].append(ns/count);observed+=1;calls+=count
     if loadavg_unit:assert loadavg_pending;loadavg_pending=False
-  assert observed==(16 if constant_unit or sha256_unit or cppc_unit or threads_unit or devkmsg_unit or loadavg_unit or ntp_unit or string_unit or uuid_unit or guid_unit else 64 if math_units else 32)
+  assert observed==(16 if ratelimit_unit or constant_unit or sha256_unit or cppc_unit or threads_unit or devkmsg_unit or loadavg_unit or ntp_unit or string_unit or uuid_unit or guid_unit else 64 if math_units else 32)
   if guid_unit:assert guid_cases==osc_cases==handshake_cases==8 and guid_entries==3
   if logbuf_unit:assert logbuf_cases==8 and logbuf_size is not None
   if uuid_unit:assert uuid_cases==8
@@ -403,6 +416,9 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
     a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b if a and b else 0
     assert actual==expected and nonzero==(expected or b or a)
    native_cases+=1
+  elif fields[0]=='ratelimit':
+   assert ratelimit_unit
+   check_ratelimit(fields,0,native_cases);native_cases+=1
   elif fields[0]=='logbuf':
    assert logbuf_unit
    logbuf_size=check_logbuf(fields,0,native_cases,logbuf_size);native_cases+=1
@@ -468,7 +484,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
    assert count==65536 and total==((expected*count)&((1<<64)-1)) and ns>0
    references[name].append(ns/count)
    if loadavg_unit:assert loadavg_pending;loadavg_pending=False
- assert native_cases==(16 if guid_unit else 32 if string_unit else 6 if ntp_unit else 16 if loadavg_unit else 7 if devkmsg_unit else 6 if threads_unit else 11 if cmdline else 40 if math_units else 8) and all(len(references[name])==16 for name in cost_symbols)
+ assert native_cases==(24 if ratelimit_unit else 16 if guid_unit else 32 if string_unit else 6 if ntp_unit else 16 if loadavg_unit else 7 if devkmsg_unit else 6 if threads_unit else 11 if cmdline else 40 if math_units else 8) and all(len(references[name])==16 for name in cost_symbols)
  if guid_unit:assert guid_cases==osc_cases==8 and guid_entries==2
  rows=[]
  def add(metric,value,unit,scope):rows.append([metric,value,unit,scope])
@@ -477,6 +493,11 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  if cmdline:add('inline_only_functions_relinked',1,'functions','myisspace has no LLVM definition or native body; both containing parsers switch together')
  add('whole_image_relinkable','','functions','unmeasured outside this executed source unit')
  add('changed_source_functions',len(source_names),'functions',', '.join(source_names)+' source expressions; every containing entry rebuilt automatically')
+ if ratelimit_unit:
+  imports=list(csv.reader(io.StringIO(raw('native-imports.csv'))))
+  assert len(imports)==1 and imports[0][0:2]==['printk_console_no_auto_verbose','__ebpfos_native_import_printk_console_no_auto_verbose']
+  assert imports[0][2]==imports[0][3] and int(imports[0][2],16)>0
+  add('original_boolean_storage_cases',cases,'cases','real module-parameter writes control the original Boolean; caller timestamp is preserved on refusal and updated from original jiffies on success')
  if logbuf_unit:
   imports=list(csv.reader(io.StringIO(raw('native-imports.csv'))))
   expected={name:'__ebpfos_native_import_'+name for name in ['log_buf','log_buf_len']}
@@ -548,7 +569,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  add('source_unit_switches',len(switches),'transactions','includes publication, rollback and paired stop-machine controls; all restored')
  add('source_modules_unloaded',len(unloads),'modules','only after journal retirement; RCU-tasks plus reliable stack checks')
  add('entry_bytes_checked',len(checks),'entries','direct JMP targets and exact original restorations')
- add('behavior_cases',cases,'cases','independent '+('printk-buffer/original-pointer-cell and length' if logbuf_unit else 'GUID bytes, unchanged UUID parser and both ACPI inline callers' if guid_unit else 'UUID bytes and unchanged native GUID parser' if uuid_unit else 'sysctl-string/shared-enum and uname' if string_unit else 'adjtimex/shared-record and original-native reset' if ntp_unit else 'load-average/shared-array and real syscall/proc callers' if loadavg_unit else 'printk-sysctl/shared-array' if devkmsg_unit else 'sysctl/shared-data' if threads_unit else 'token' if cmdline else 'OpenSSL SHA256_Transform' if sha256_unit else 'errno/output' if cppc_unit else 'arithmetic')+' oracle covers all original entries and all generations')
+ add('behavior_cases',cases,'cases','independent '+('caller ratelimit and original console policy Boolean' if ratelimit_unit else 'printk-buffer/original-pointer-cell and length' if logbuf_unit else 'GUID bytes, unchanged UUID parser and both ACPI inline callers' if guid_unit else 'UUID bytes and unchanged native GUID parser' if uuid_unit else 'sysctl-string/shared-enum and uname' if string_unit else 'adjtimex/shared-record and original-native reset' if ntp_unit else 'load-average/shared-array and real syscall/proc callers' if loadavg_unit else 'printk-sysctl/shared-array' if devkmsg_unit else 'sysctl/shared-data' if threads_unit else 'token' if cmdline else 'OpenSSL SHA256_Transform' if sha256_unit else 'errno/output' if cppc_unit else 'arithmetic')+' oracle covers all original entries and all generations')
  add('benchmark_calls',calls,'calls','volatile imported function pointers prevent const-call hoisting')
  initial=[int(r['end_ns'])-int(r['begin_ns']) for r in operations if r['step'].startswith('switch-')]
  add('unit_switch_p50',statistics.median(initial),'ns',str(len(symbols))+' original Linux entries; atomic source-unit publication and restoration')

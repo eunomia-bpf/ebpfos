@@ -1,0 +1,36 @@
+{
+  "functions": [
+    "printk_timed_ratelimit"
+  ],
+  "translation_unit": "kernel/printk/printk.c",
+  "before": "unsigned long elapsed = jiffies - *caller_jiffies;",
+  "after": "unsigned long elapsed = jiffies - *caller_jiffies;\n\tif (printk_console_no_auto_verbose && interval_msecs == {value})\n\t\treturn false;",
+  "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rounds": 4,
+  "oracle": "ratelimit",
+  "probe_source": "ratelimit_probe.c",
+  "workload_source": "ratelimit_workload.c",
+  "probe_symbols": {
+    "entry_address": "printk_timed_ratelimit",
+    "state_address": "printk_console_no_auto_verbose"
+  },
+  "linked_probe_symbols": {
+    "entry_address": "printk_timed_ratelimit",
+    "state_address": "__ebpfos_native_import_printk_console_no_auto_verbose"
+  },
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "raw": "results/v-native-bool-20261025",
+  "driver": "python3 tools/rt.py plan-native-imports; python3 tools/rt.py image --native-import-plan; python3 tools/rt.py check-native-unit",
+  "scope": "trusted native caller-controlled ratelimit with a new read of original console policy Boolean; no protected admission",
+  "scratch_cap_bytes": 40000000000,
+  "import_plan_source": "first changed generation, configured C frontend before optimization",
+  "final_run": "ratelimit-check",
+  "final_image": "ratelimit-image",
+  "unit_ir": "image-build/objects/kernel/printk/printk.o"
+}

@@ -15,11 +15,22 @@ class PublicExports(unittest.TestCase):
         self.tool=os.environ.get('RT_NATIVE_IMPORT_GENERATOR')
         if not self.tool:self.skipTest('set RT_NATIVE_IMPORT_GENERATOR to the native export tool')
 
-    def export(self,source,names,imports=''):
+    def export(self,source,names,imports='',frontend=False):
         (self.root/'original.c').write_text(source)
-        subprocess.run(['clang-18','-g','-O2','-emit-llvm','-c',self.root/'original.c','-o',self.root/'source.bc'],check=True,capture_output=True)
+        subprocess.run(['clang-18','-g','-O2','-emit-llvm',*(['-Xclang','-disable-llvm-passes'] if frontend else []),'-c',self.root/'original.c','-o',self.root/'source.bc'],check=True,capture_output=True)
         (self.root/'imports').write_text(imports);(self.root/'exports').write_text(names)
         return subprocess.run([self.tool,str(self.root/'source.bc'),str(self.root/'imports'),str(self.root/'original.c'),str(self.root/'wrapper.c'),str(self.root/'report.json'),str(self.root/'exports')],capture_output=True)
+
+    def test_boolean_source_exports_the_original_c_byte_before_globalopt(self):
+        source='static _Bool shared;void set(int x){shared=x;}int root(void){return shared;}'
+        q=self.export(source,'','shared\n',frontend=True);self.assertEqual(q.returncode,0,q.stderr)
+        ir=subprocess.check_output(['llvm-dis-18',self.root/'source.bc','-o','-'],text=True)
+        self.assertRegex(ir,r'@shared = internal[^\n]*global i8 ')
+        header=self.root/'linux';header.mkdir();(header/'export.h').write_text('#define EXPORT_SYMBOL_GPL(name)\n')
+        (self.root/'main.c').write_text('extern _Bool __ebpfos_native_import_shared;int root(void);void set(int);int main(void){set(9);if(!__ebpfos_native_import_shared||root()!=1)return 1;__ebpfos_native_import_shared=0;return root()!=0;}')
+        q=subprocess.run(['clang-18','-O2','-I'+str(self.root),self.root/'wrapper.c',self.root/'main.c','-o',self.root/'check'],capture_output=True)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(subprocess.run([self.root/'check']).returncode,0)
 
     def test_public_function_and_array_share_original_storage(self):
         q=self.export('int shared[2]={7,9};int entry(int x){return shared[0]+x;}','shared\nentry\n')
