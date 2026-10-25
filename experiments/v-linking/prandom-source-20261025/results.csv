@@ -98,3 +98,21 @@ verified_scope,,,optional_import_planner_exit,,1,exit code,retained diagnostic; 
 verified_scope,,,optional_llvm_instcombine_exit,,-6,exit code,LLVM18.1.3: Instruction Combining did not reach a fixpoint after 1 iterations; full native source-ABI optimization succeeds
 verified_scope,,,first_driver_setup_exit,,1,exit code,stale math-import argument removed; baseline boot succeeded before setup refusal
 verified_scope,,,extra_stop_machine_necessity_proved,,0,boolean,timing/check controls only; existing default retained
+whole_image_refusal_classes,existing,canonical-20965,missing_entry,,3969,names,before; rank=1; names with this refusal anywhere in their complete unit; classes overlap; 6331 blocked canonical names
+whole_image_refusal_classes,existing,canonical-20965,discarded_text,,1960,names,before; rank=2; names with this refusal anywhere in their complete unit; classes overlap; 6331 blocked canonical names
+whole_image_refusal_classes,existing,canonical-20965,unknown_source_function,,416,names,before; rank=3; names with this refusal anywhere in their complete unit; classes overlap; 6331 blocked canonical names
+whole_image_refusal_classes,existing,canonical-20965,ambiguous_source_function,,60,names,before; rank=4; names with this refusal anywhere in their complete unit; classes overlap; 6331 blocked canonical names
+whole_image_refusal_classes,existing,canonical-20965,unresolved_inline_record,,2,names,before; rank=5; names with this refusal anywhere in their complete unit; classes overlap; 6331 blocked canonical names
+whole_image_refusal_classes,existing,canonical-20965,missing_entry,,3968,names,after; rank=1; names with this refusal anywhere in their complete unit; classes overlap; 6330 blocked canonical names
+whole_image_refusal_classes,existing,canonical-20965,discarded_text,,1960,names,after; rank=2; names with this refusal anywhere in their complete unit; classes overlap; 6330 blocked canonical names
+whole_image_refusal_classes,existing,canonical-20965,unknown_source_function,,416,names,after; rank=3; names with this refusal anywhere in their complete unit; classes overlap; 6330 blocked canonical names
+whole_image_refusal_classes,existing,canonical-20965,ambiguous_source_function,,60,names,after; rank=4; names with this refusal anywhere in their complete unit; classes overlap; 6330 blocked canonical names
+whole_image_refusal_classes,existing,canonical-20965,unresolved_inline_record,,2,names,after; rank=5; names with this refusal anywhere in their complete unit; classes overlap; 6330 blocked canonical names
+whole_image_refusal_classes,reservation,canonical-20965,discarded_text,,1960,names,before; rank=1; names with this refusal anywhere in their complete unit; classes overlap; 2436 blocked canonical names
+whole_image_refusal_classes,reservation,canonical-20965,unknown_source_function,,416,names,before; rank=2; names with this refusal anywhere in their complete unit; classes overlap; 2436 blocked canonical names
+whole_image_refusal_classes,reservation,canonical-20965,ambiguous_source_function,,60,names,before; rank=3; names with this refusal anywhere in their complete unit; classes overlap; 2436 blocked canonical names
+whole_image_refusal_classes,reservation,canonical-20965,unresolved_inline_record,,2,names,before; rank=4; names with this refusal anywhere in their complete unit; classes overlap; 2436 blocked canonical names
+whole_image_refusal_classes,reservation,canonical-20965,discarded_text,,1960,names,after; rank=1; names with this refusal anywhere in their complete unit; classes overlap; 2436 blocked canonical names
+whole_image_refusal_classes,reservation,canonical-20965,unknown_source_function,,416,names,after; rank=2; names with this refusal anywhere in their complete unit; classes overlap; 2436 blocked canonical names
+whole_image_refusal_classes,reservation,canonical-20965,ambiguous_source_function,,60,names,after; rank=3; names with this refusal anywhere in their complete unit; classes overlap; 2436 blocked canonical names
+whole_image_refusal_classes,reservation,canonical-20965,unresolved_inline_record,,2,names,after; rank=4; names with this refusal anywhere in their complete unit; classes overlap; 2436 blocked canonical names
