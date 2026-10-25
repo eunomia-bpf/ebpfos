@@ -17,7 +17,7 @@ while an old table pins its independent verified program graph; the new
 consumer recognizes and executes the original table. Its owner module cannot
 unload while that table remains live. Both policy versions pass.
 
-`function_views.c` now owns the single file type and exports the cold APIs.
+`kernel/kernel/ebpfos/views.c` now owns the single file type and exports the cold APIs.
 The header exposes declarations and data layouts. Function contract checking
 is unchanged. Native diagnostic oracle callbacks live with the common owner,
 because table files can now outlive the diagnostic producer module. The

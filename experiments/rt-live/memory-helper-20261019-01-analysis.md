@@ -81,7 +81,7 @@ link with ENOENT/missing_native_entry. Neither valid syscall graph partially
 publishes;both histories remain empty,exec refuses and rollback reports empty
 history. vm_munmap actually has a native ELF body,and the host already found its
 BTF FUNC before calling L1. The task-view substrate in this kernel binds only
-actual syscall-table entries (`kernel/kernel/ebpfos/task_views.c`);vm_munmap is
+actual syscall-table entries (`kernel/kernel/ebpfos/views.c`);vm_munmap is
 not one. This is a per-task routing limitation,not evidence that its native
 body is absent. Native disassembly also shows no direct calls to vm_munmap:
 the observed ELF-loading callers call __vm_munmap after wrapper inlining.

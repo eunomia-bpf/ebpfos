@@ -26,11 +26,13 @@ def main():
   run('module-config',[a.kernel_source.resolve()/'scripts/config','--file',config,'-e','MODULES','-e','MODULE_UNLOAD'])
   make=['make','-s','-C',a.kernel_source.resolve(),'O='+str(a.kernel_build.resolve()),'LLVM=-18','PAHOLE='+a.pahole,'KCFLAGS='+a.kernel_cflags]
   run('module-olddefconfig',make+['olddefconfig'])
-  source=ROOT/'kernel/kernel/ebpfos/file_views.c'
-  (a.kernel_source.resolve()/'kernel/ebpfos/file_views.c').write_bytes(source.read_bytes())
+  source=ROOT/'kernel/kernel/ebpfos/views.c'
+  (a.kernel_source.resolve()/'kernel/ebpfos/views.c').write_bytes(source.read_bytes())
   header=ROOT/'kernel/kernel/ebpfos/function_views.h'
   (a.kernel_source.resolve()/'kernel/ebpfos/function_views.h').write_bytes(header.read_bytes())
-  (out/'file_views.c.gz').write_bytes(gzip.compress(source.read_bytes()))
+  (out/'views.c.gz').write_bytes(gzip.compress(source.read_bytes()))
+  makefile=ROOT/'kernel/kernel/ebpfos/Makefile'
+  (a.kernel_source.resolve()/'kernel/ebpfos/Makefile').write_bytes(makefile.read_bytes())
   run('module-image',make+['-j8','bzImage','modules'])
   (out/'config-after.gz').write_bytes(gzip.compress(config.read_bytes()))
  sys.path.insert(0,str(ROOT/'experiments/rt-live'))

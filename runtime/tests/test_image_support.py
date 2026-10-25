@@ -15,13 +15,13 @@ class SupportUnits(unittest.TestCase):
    return image.configured_support_units(base,ROOT/'kernel')
  def test_new_units_are_selected_without_archive_members(self):
   units=self.units()
-  self.assertTrue({'kernel/ebpfos/'+n for n in ['checked_dispatch','function_entries','function_views','task_views']}<=units)
+  self.assertTrue({'kernel/ebpfos/'+n for n in ['checked_dispatch','function_entries','views']}<=units)
  def test_cfi_entry_contract_is_not_bypassed(self):
   self.assertNotIn('kernel/ebpfos/function_entries',self.units(CFI='y'))
   self.assertNotIn('kernel/ebpfos/function_entries',self.units(DYNAMIC_FTRACE_WITH_DIRECT_CALLS=''))
  def test_architecture_and_koperation_selection(self):
   units=self.units(X86_64='',EBPFOS_KOPERATION='')
-  self.assertNotIn('kernel/ebpfos/task_views',units)
+  self.assertIn('kernel/ebpfos/views',units)
   self.assertNotIn('kernel/ebpfos/function_entries',units)
   self.assertNotIn('kernel/ebpfos/koperation',units)
   self.assertIn('kernel/ebpfos/checked_dispatch',units)

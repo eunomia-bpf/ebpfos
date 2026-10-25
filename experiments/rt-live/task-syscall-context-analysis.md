@@ -12,7 +12,7 @@ the new real task entry. These are historical distinct names, not2,440 active
 in one guest. The four task exports are already represented except time.
 [Scope table](task-syscall-context-data/named-scopes.csv).
 
-The [task-view publication service](../../kernel/kernel/ebpfos/task_views.c),
+The [task-view publication service](../../kernel/kernel/ebpfos/views.c),
 kernel commit `b63b2cdf8`, changes only cold task-view publication. It
 accepts an actual sleepable `BPF_PROG_TYPE_SYSCALL` graph with attach type0,
 alongside the existing non-sleepable TRACING/REPLACE form. It retains component,

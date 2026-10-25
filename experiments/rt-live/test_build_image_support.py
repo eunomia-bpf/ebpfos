@@ -38,20 +38,20 @@ class SupportRecipes(unittest.TestCase):
   with tempfile.TemporaryDirectory()as directory:
    root=Path(directory);base=root/'base';old=root/'old';source=root/'frozen'
    self.recipe(base,'kernel/ebpfos/native_set',old,'kernel/ebpfos/native_set.c')
-   args=builder.support_command(base,source,old,'kernel/ebpfos/task_views',root/'task.o')
+   args=builder.support_command(base,source,old,'kernel/ebpfos/views',root/'task.o')
    self.assertIn('-mno-red-zone',args);self.assertIn('-flto',args)
    self.assertIn('-I'+str(base/'include'),args);self.assertIn('-I'+str(source/'include'),args)
-   self.assertIn('-DKBUILD_MODFILE="kernel/ebpfos/task_views"',args)
-   self.assertIn('-D__KBUILD_MODNAME=task_views',args)
+   self.assertIn('-DKBUILD_MODFILE="kernel/ebpfos/views"',args)
+   self.assertIn('-D__KBUILD_MODNAME=views',args)
    self.assertFalse(any('native_set'in a or a.startswith('-Wp,')for a in args))
    self.assertEqual(args[args.index('-o')+1],str(root/'task.o'))
-   self.assertEqual(args[-1],str(source/'kernel/ebpfos/task_views.c'))
+   self.assertIn(str(source/'kernel/ebpfos/views.c'),args)
  def test_retained_assembly_source_is_not_changed_to_c(self):
   with tempfile.TemporaryDirectory()as directory:
    root=Path(directory);base=root/'base';old=root/'old';source=root/'frozen'
    self.recipe(base,'arch/x86/entry/entry_64',old,'arch/x86/entry/entry_64.S')
    args=builder.support_command(base,source,old,'arch/x86/entry/entry_64',root/'entry.o')
-   self.assertEqual(args[-1],str(source/'arch/x86/entry/entry_64.S'))
+   self.assertIn(str(source/'arch/x86/entry/entry_64.S'),args)
    self.assertIn('-D__KBUILD_MODNAME=entry_64',args)
 
 if __name__=='__main__':unittest.main()

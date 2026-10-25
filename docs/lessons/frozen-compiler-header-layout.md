@@ -1287,3 +1287,6 @@ The [October25 early-inlining check](../../experiments/v-linking/early-inlining-
 
 
 The [October25 P rebuilt-image replay/CSV](../../experiments/p-asm-files/rebuilt-image-binding-20261025/analysis.md) also requires the entry builder’s primitive aliases: `bounds.so` must name `global-bounds.so`, not the optimizer’s `bounds.so`. A restored source extractor must support the consumer’s `--native-symbols` option. Removing check passes alone does not disable checks nested in other passes or entry preparation: use the existing direct mode’s empty scope. Final scope and insertion-counter audits cover all 190 emitted units; setup failures remain separate from KVM binding outcomes.
+
+
+The October25 [views consolidation](../../experiments/org-20261025/kernel-views/analysis.md) first tries a partial relink of an older retained archive. Current view headers require `ebpfos_prog_native_result2`, absent from that archive's old BPF core. Keep the failed link and use complete matching source/configuration builds on both sides; repairing one missing symbol would not establish a consistent header closure. A fresh external hold module is built against the matching release and split BTF before the successful task-transition KVM replay.

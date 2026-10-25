@@ -1,0 +1,6 @@
+unit,action,consumers,reason
+step_scope,remove,,"no callers, includes, exports or current tests; archived diagnostic patch contexts refer to historical pins"
+executor_root,keep,tests/component-call-execution/runner.c;tests/component-runtime-replace/runner.c;tests/component-multimap-lease/runner.c;runtime/link/ebpfos_control.c,"root calls, replacement and map leases still have tracked controls"
+component_graph,keep,kernel/kernel/ebpfos/executor_root.c,executor-root enter/leave gates call graph epoch operations
+core,keep,kernel/kernel/ebpfos/admission.c;runtime/link/ebpfos_control.c,device session and admission/version/root ioctls remain current
+admission,keep,kernel/kernel/ebpfos/views.c,shared admission remains unchanged

@@ -33,7 +33,7 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
 
 | Lane | Current work | Evidence / handoff |
 |---|---|---|
-| ORG | Continue the sequential pass: evaluation, guest, runtime and plan areas are organized; finish kernel views/unused-handle retirement and design paths. Componentizer tests require `P/STOP`; create `ORG/STOP` after all work is complete. | [Organization record](repo-layout.md#current-organization-2026-10-25) |
+| ORG | Evaluation, guest, runtime, plan and kernel-view organization are pushed; update the design supplement paths next. Componentizer tests still require the actual `P/STOP` file; create `ORG/STOP` after all work is complete. | [Organization record](repo-layout.md#current-organization-2026-10-25), [kernel checks](../experiments/org-20261025/kernel-views/analysis.md) |
 | WK | Run the current-compiler census after P's binding repair; attribute remaining losses, then carry the linking evaluation. | [Regression](../experiments/wk-link-regression-20261025/analysis.md), [change study](../experiments/wk-change-study/analysis.md), [STATUS](../experiments/wk-whole-kernel/STATUS.md) |
 | P | **P/STOP.** Rebuilt-image catalog/header replay checks 80/200 direct bindings; recovery is partial, with 90 verifier stops for U and one sample loop-proof loss. ORG may organize componentizer. | [Rebuilt-image evidence/CSV](../experiments/p-asm-files/rebuilt-image-binding-20261025/analysis.md) |
 | RT | Organize the shared task/object binding interface; dyn link completion follows this pass. | [Acceptance table](acceptance-pocs.md), [binding domains](../experiments/rt-linking/binding-domains-20261025/analysis.md) |

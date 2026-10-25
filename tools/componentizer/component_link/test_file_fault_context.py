@@ -7,7 +7,7 @@ def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
  out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
  root=Path(__file__).resolve().parents[3]
- source=(root/'kernel/kernel/ebpfos/file_views.c').read_text()
+ source=(root/'kernel/kernel/ebpfos/views.c').read_text()
  predicate=source[source.index('bool ebpfos_file_view_fault_call('):source.index('static const struct btf_kfunc_id_set file_fault_kfuncs')]
  harness=r'''
 #include <stdbool.h>

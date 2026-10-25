@@ -1,0 +1,49 @@
+cohort,metric,value,scope
+all,kernel_builds,2,matching complete source/configuration builds
+all,view_bodies_preserved,3,three original source sections verbatim
+all,public_view_api_symbols_unchanged,27,generated initcall labels follow the compilation unit
+all,unused_source_files_removed,2,step_scope.c and step_scope.h
+all,host_controls_passed,17,3 configuration; 4 build recipe; 10 fault-call predicate
+all,handle_kvm_controls_passed,3,call execution; replacement; multimap leases
+all,task_transition_checks,183,five publications and five retired programs
+all,file_calls,400000,selected and global seek/write calls; zero errors
+all,frozen_unique_names,3806,union of the 3707 and 1465 lists
+all,relocated_candidates_per_image,2039,90 matching layout/per-CPU relocation refusals
+all,frozen_comparison_boots,120,"native/compiled, before/after, 30 cuts; includes failures"
+all,fully_passing_cuts_per_image,28,public batch validator passes; all workloads and final restoration
+all,failed_cuts_per_image,2,one workload abort; one CPU-hotplug panic
+all,changed_name_verdicts,0,status/candidate/publication/stage/reason/errno
+all,lost_publications,0,matching pre-merge build; not differential acceptance
+all,gained_publications,0,matching pre-merge build; not differential acceptance
+3707,names,3707,retained P source preparation; image-specific IR/field relocation
+3707,before_published,1377,retained P source preparation; image-specific IR/field relocation
+3707,after_published,1377,retained P source preparation; image-specific IR/field relocation
+3707,before_passing_batch_publications,1312,retained P source preparation; image-specific IR/field relocation
+3707,after_passing_batch_publications,1312,retained P source preparation; image-specific IR/field relocation
+3707,lost_publications,0,retained P source preparation; image-specific IR/field relocation
+3707,gained_publications,0,retained P source preparation; image-specific IR/field relocation
+1465,names,1465,retained P source preparation; image-specific IR/field relocation
+1465,before_published,1462,retained P source preparation; image-specific IR/field relocation
+1465,after_published,1462,retained P source preparation; image-specific IR/field relocation
+1465,before_passing_batch_publications,1394,retained P source preparation; image-specific IR/field relocation
+1465,after_passing_batch_publications,1394,retained P source preparation; image-specific IR/field relocation
+1465,lost_publications,0,retained P source preparation; image-specific IR/field relocation
+1465,gained_publications,0,retained P source preparation; image-specific IR/field relocation
+before,verdict_class,1754,"{""stage"": ""catalog"", ""reason"": ""not_verified_current_image"", ""errno"": -2}"
+before,verdict_class,388,"{""stage"": ""cold_link"", ""reason"": ""execution_context"", ""errno"": -95}"
+before,verdict_class,1476,"{""stage"": ""current_image_verified"", ""reason"": ""linked"", ""errno"": 0}"
+before,verdict_class,13,"{""stage"": ""native_entry"", ""reason"": ""missing_native_entry"", ""errno"": -2}"
+before,verdict_class,28,"{""stage"": ""program_load"", ""reason"": ""not_verified_current_image"", ""errno"": -13}"
+before,verdict_class,4,"{""stage"": ""program_load"", ""reason"": ""not_verified_current_image"", ""errno"": -14}"
+before,verdict_class,23,"{""stage"": ""program_load"", ""reason"": ""not_verified_current_image"", ""errno"": -2}"
+before,verdict_class,116,"{""stage"": ""program_load"", ""reason"": ""not_verified_current_image"", ""errno"": -22}"
+before,verdict_class,4,"{""stage"": ""program_load"", ""reason"": ""not_verified_current_image"", ""errno"": -7}"
+after,verdict_class,1754,"{""stage"": ""catalog"", ""reason"": ""not_verified_current_image"", ""errno"": -2}"
+after,verdict_class,388,"{""stage"": ""cold_link"", ""reason"": ""execution_context"", ""errno"": -95}"
+after,verdict_class,1476,"{""stage"": ""current_image_verified"", ""reason"": ""linked"", ""errno"": 0}"
+after,verdict_class,13,"{""stage"": ""native_entry"", ""reason"": ""missing_native_entry"", ""errno"": -2}"
+after,verdict_class,28,"{""stage"": ""program_load"", ""reason"": ""not_verified_current_image"", ""errno"": -13}"
+after,verdict_class,4,"{""stage"": ""program_load"", ""reason"": ""not_verified_current_image"", ""errno"": -14}"
+after,verdict_class,23,"{""stage"": ""program_load"", ""reason"": ""not_verified_current_image"", ""errno"": -2}"
+after,verdict_class,116,"{""stage"": ""program_load"", ""reason"": ""not_verified_current_image"", ""errno"": -22}"
+after,verdict_class,4,"{""stage"": ""program_load"", ""reason"": ""not_verified_current_image"", ""errno"": -7}"

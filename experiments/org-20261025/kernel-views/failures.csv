@@ -1,0 +1,5 @@
+image,cut,failure,published,shutdown_restored,raw
+before,15,"workload abort: stack smashing, rc134",39,39,results/org-20261025/kernel-views/frozen/before/cut-15
+before,25,CPU hotplug panic at cpuhp_report_idle_dead+0x5e/0x60 after publication,31,,results/org-20261025/kernel-views/frozen/before/cut-25-observed-commands
+after,15,"workload abort: stack smashing, rc134",39,39,results/org-20261025/kernel-views/frozen/after/cut-15
+after,25,CPU hotplug panic at cpuhp_report_idle_dead+0x5e/0x60 after publication,31,,results/org-20261025/kernel-views/frozen/after/cut-25-observed-commands
