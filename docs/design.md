@@ -510,6 +510,7 @@ Scale is a design constraint (P9).
 This file is baseline v1: the original text plus this supplement, as of 2026-10-25. Changes are added here as dated entries that record the operator's words. Implementation follows only what is written in this file.
 
 - **2026-10-25:** the current staged plan (this section). The end state is unchanged, and no run-time checks are added.
+- **2026-10-25:** fixing function by function is forbidden. The verified tier scales only through a whole-image failure table ranked by class, one generic compiler rule or one generic, upstreamable verifier rule per class, and acceptance by whole-image gain (rule in AGENTS.md).
 
 ### Not in the design
 

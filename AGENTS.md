@@ -61,7 +61,10 @@ The design is the frozen baseline. Change it only through a dated entry in its "
 
 ## Work rules
 
-- Judge every mechanism by its whole-image effect on a failure class. Never fix function by function.
+- Fixing function by function is forbidden (operator, 2026-10-15, 2026-10-25). Work in three steps:
+  1. Rank all whole-image failures by class, largest first, in one table.
+  2. Fix each class with one generic compiler rule, or with one generic, upstreamable verifier rule.
+  3. Accept a fix only by its whole-image gain.
 - The headline in `docs/design.md` is fixed. Do not redefine it.
 - Before committing a compiler or framework change, run it on the frozen in-place name lists: the 3,707 names of 2026-10-19 and the latest census. Report any losses. Do not commit a change that loses names without a stated reason.
 - An experiment directory holds a config, the results CSV and `analysis.md`. Code goes into the shared tools (`tools/`, `runtime/`).

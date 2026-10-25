@@ -626,3 +626,9 @@ Coordinator changes, 2026-10-25:
 - docs/design.md is restored to its 2026-10-12 text. The current staged plan is a separate supplement section (`d236623379`); the original text is not rewritten.
 - Organization phase: lanes finish their current step and then only organize code in their area by the code map, with no new features. The regression repair continues because it restores earlier behaviour.
 - Lane-directed coordinator messages quoted above (at lines 228, 232, 241, 483, 521 and 571–586) are coordinator text, not operator statements.
+
+> 验证这部分做不到，3,707 也只占 18%。更好地 scale，靠的是不再按函数修：1. 先在全镜像上把所有失败按类别排一张表，最大的类别排前面；2. 每一类只用一条通用的编译器规则，或一条通用、可进上游的验证器规则；3. 按全镜像增加了多少来验收。这个记录了吗? 我们有没有说过严禁按照函数修? 记录
+
+Recorded 2026-10-25:
+- Fixing function by function is forbidden. The operator said this on 2026-10-15 ("这些应该统一修, 用 poc 修, 而不是一个个函数停下来") and again here.
+- The three steps are now the rule in AGENTS.md (Work rules) and a dated entry in design.md (Design changes). The design already required this in P2 ("no per-function cases") and P9 ("failures clustered and fixed once in the compiler").
