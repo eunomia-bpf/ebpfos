@@ -20,10 +20,7 @@ static DISubroutineType *logicalSignature(const Function &function)
   if(original->getNumOperands()==1)return dyn_cast_or_null<DISubroutineType>(original->getOperand(0));
  auto *scope=function.getSubprogram();return scope?scope->getType():nullptr;
 }
-static bool completeArgumentRecords(const Function &function,bool opaquePointers=false)
-{
- auto *signature=logicalSignature(function);if(!signature)return false;
- auto types=signature->getTypeArray();
+static bool completeArgumentRecord(DIType *type,bool opaquePointers=false) {
  auto unqualified=[](DIType *type){
   while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)){
    auto tag=derived->getTag();
@@ -31,16 +28,22 @@ static bool completeArgumentRecords(const Function &function,bool opaquePointers
    type=derived->getBaseType();
   }return type;
  };
- for(unsigned i=1;i<types.size();++i){
-  auto *type=unqualified(dyn_cast_or_null<DIType>(types[i]));
-  bool pointerArgument=false;
-  if(auto *pointer=dyn_cast_or_null<DIDerivedType>(type))
-   if(pointer->getTag()==dwarf::DW_TAG_pointer_type){
-    pointerArgument=true;type=unqualified(pointer->getBaseType());
-   }
-  if(auto *record=dyn_cast_or_null<DICompositeType>(type))
-   if(record->isForwardDecl() && !(opaquePointers && pointerArgument))return false;
- }return true;
+ type=unqualified(type);
+ bool pointerArgument=false;
+ if(auto *pointer=dyn_cast_or_null<DIDerivedType>(type))
+  if(pointer->getTag()==dwarf::DW_TAG_pointer_type){
+   pointerArgument=true;type=unqualified(pointer->getBaseType());
+  }
+ if(auto *record=dyn_cast_or_null<DICompositeType>(type))
+  if(record->isForwardDecl() && !(opaquePointers && pointerArgument))return false;
+ return true;
+}
+static bool completeArgumentRecords(const Function &function,bool opaquePointers=false)
+{
+ auto *signature=logicalSignature(function);if(!signature)return false;
+ for(unsigned i=1;i<signature->getTypeArray().size();++i)
+  if(!completeArgumentRecord(dyn_cast_or_null<DIType>(signature->getTypeArray()[i]),opaquePointers))return false;
+ return true;
 }
 static bool sameRegisterABI(const Function &left,const Function &right,bool erasedResult=false)
 {

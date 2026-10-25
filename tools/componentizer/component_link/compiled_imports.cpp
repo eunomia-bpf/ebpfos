@@ -7,6 +7,7 @@
 #include "opaque_source_identity.h"
 #include "register_results.h"
 #include "../compiler_functions.h"
+#include "projected_record_arguments.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/Instructions.h"
@@ -53,6 +54,7 @@ static bool completeSourceArgumentRecords(const Function &declaration,
                                          const Function &provider,
                                          bool sourceClosure) {
  if(completeArgumentRecords(declaration) && completeArgumentRecords(provider))return true;
+ if(sourceClosure && completeProjectedArgumentRecords(declaration,provider))return true;
  if(!sourceClosure || provider.isDeclaration() ||
     Triple(declaration.getParent()->getTargetTriple()).isBPF() ||
     Triple(provider.getParent()->getTargetTriple()).isBPF() ||
@@ -207,12 +209,11 @@ int main(int argc,char **argv)
   }
   Function &function=*candidate;
   if(function.getCallingConv()!=provider.getCallingConv())directSourceCImport(function,provider,sourceClosure);
-  // Ordinary C imports need the same one-way narrow-input reconciliation as
-  // compiled-unit and packet joins. A real BPF definition normalizes its own
+  // Ordinary C imports and equal private packets need the same one-way
+  // narrow-input reconciliation. A real BPF definition normalizes its own
   // inputs; retain the caller's operands/promises and every result distinction.
   // Full source records and the existing normalization proof remain required.
-  if(!packet && !function.hasFnAttribute("ebpfos.scalar-tail") &&
-     !provider.hasFnAttribute("ebpfos.scalar-tail") &&
+  if(!packet &&
      function.getCallingConv()==provider.getCallingConv() &&
      provider.getSection()!=".ksyms" &&
      completeArgumentRecords(function) && completeArgumentRecords(provider))

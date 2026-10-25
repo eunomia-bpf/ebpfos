@@ -1,0 +1,43 @@
+{
+  "raw": "results/p-projected-records-20261025",
+  "baseline_revision": "04010b690ebb6b28312c968499a1953d796b4c86",
+  "baseline": [
+    "results/p-preserve-native-imports-20261025/candidate/per-function.jsonl.gz",
+    "results/p-preserve-native-imports-20261025/entry-check/per-function.jsonl.gz"
+  ],
+  "candidate": "results/p-projected-records-20261025/relink/per-function.jsonl.gz",
+  "frozen_names": "results/p-preserve-native-imports-20261025/frozen-names.json.gz",
+  "entry_check_names": "results/p-preserve-native-imports-20261025/entry-check-names.json.gz",
+  "old_list_names": 3707,
+  "new_list_names": 1465,
+  "tested_names": 4288,
+  "source_run": "results/wk-20261024T075947Z",
+  "source_frontend_rerun": false,
+  "policy": "Unique equal ordered projection of retained source arguments; require complete active layouts and unchanged physical pointers; only vanished unannotated opaque record pointers may lack layout; source closure only, no native ABI relaxation; reconcile only caller-provided narrow integer extension promises for equal private packets through the existing compiled-input proof; preserve calls and provider instructions",
+  "kernel_build": ".build/wk-link-image/image",
+  "image_sha256": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+  "guest_subprogram_cap": 2048,
+  "upstream_256_tested": false,
+  "checked_cost_ns_per_call": "unmeasured",
+  "compiler_workers": 8,
+  "study": "results/p-projected-records-20261025/study/replay",
+  "study_baseline": "results/p-preserve-native-imports-20261025/study-final/replay",
+  "study_snapshot": {
+    "image": "results/p-change-entry-values-20261025/bzImage.gz",
+    "btf": "results/p-change-entry-values-20261025/vmlinux.gz",
+    "native_set": "results/p-change-entry-values-20261025/native-set.def"
+  },
+  "source_archive": "results/p-projected-records-20261025/build-v2/source.tar.gz",
+  "fixture": "results/p-projected-records-20261025/execution-v2",
+  "scope": "Sequential KVM load/bind/restore cuts; no simultaneous residency or per-function hit claim; reported gain is lower bound on original full image",
+  "known_linked_before": 1477,
+  "known_linked_after": 1477,
+  "whole_image_gain_lower_bound": 0,
+  "new_losses": 0,
+  "old_list_remaining_absent": 2329,
+  "offers_before": 2175,
+  "offers_after": 2179,
+  "study_versions_with_selected_functions": 98,
+  "source_effects_rerun": false,
+  "full_census_rerun": false
+}

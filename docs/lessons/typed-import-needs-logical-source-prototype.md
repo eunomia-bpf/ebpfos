@@ -1,5 +1,7 @@
 # Equal physical arguments did not supply a typed source import
 
+The [October25 projected-argument repair](../../experiments/p-asm-files/projected-records-20261025/analysis.md) finds that source optimization can remove an unused pointer to an incomplete record while the logical signature retains it. Check layout completeness against a unique, ordered projection of retained source arguments, equal in caller and provider; require every surviving layout and physical pointer description to match. Only a vanished, unannotated record pointer may lack layout. Equal private argument packets also need the existing one-way narrow integer input reconciliation; retain the caller promises and provider instructions, and still refuse new callee preconditions. Keep the full original source comparison, other register attributes, native-call boundaries and stock verifier checks. Accepting the erased argument can reveal a later ABI refusal; count bindings only after KVM replay.
+
 The [October19 native-boundary repair](../../experiments/v-verifier/ENTRY-NULL-OPERANDS-20261019/analysis.md)
 confirms that retaining a definition's address still lets IPO poison unused
 native call operands. Make direct native calls opaque before IPO, preserving
