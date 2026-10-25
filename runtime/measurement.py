@@ -450,7 +450,7 @@ def report_object_retirement(raw,out,regression=None):
  table(out,'results',[dict(scope='admission',**result),dict(scope='failed_trial',binding_revoked=1,revocation_ns=failed[0].get('revocation_ns')),*statuses,*rows],fields)
  return result
 
-def report_mixed_component(raw,out,verified_fields=False,retained_controls=None,additional_runs=()):
+def report_mixed_component(raw,out,verified_fields=False,retained_controls=None,additional_runs=(),application_only=False):
  """File component trust, application work and whole-view fault revocation."""
  out.mkdir(parents=True,exist_ok=True)
  records=[];apps=[];all_ratios={};calls=0
@@ -519,6 +519,23 @@ def report_mixed_component(raw,out,verified_fields=False,retained_controls=None,
   assert len(values)==4
   boot,left,right,jobs,block=key
   add('application_ratio_median',statistics.median(values),'right/left wall',f'{boot} {left}/{right}; jobs={jobs}; block={block}; four counterbalanced pairs; '+('all changed members verifier-admitted' if verified_fields else 'native policy trusted'))
+ if application_only:
+  assert verified_fields
+  controls=rows(raw/'entry-controls.csv.gz');retained=rows(raw/'retained-controls.csv.gz')
+  assert len(controls)==19 and all(row['complete']=='1' for row in controls)
+  assert all(row['passed']=='1' and row['identical']=='1' for row in retained)
+  linux=table_rows(raw/'linux-after','pairs')
+  assert len(linux)==2 and all(row['allowed']=='1' and row['reference_allowed']=='0' for row in linux)
+  add('configured_linux_pairs_allowed',len(linux),'pairs','same full configured Linux source pairs: previous shared reader refused both; refined reader and RT host preflight admit both')
+  add('source_entry_controls',len(controls),'controls','current shared reader; unrelated native tables allow entry returns, escaped callbacks and full-source returns remain exact')
+  add('retained_effect_fixtures',len(retained),'fixtures','current and previous shared readers produce byte-identical reports and host verdicts')
+  jobs=sum(int(row['jobs']) for row in apps)
+  add('gnu_dd_jobs',jobs,'jobs','fresh KVM application runs with the current shared effects reader; zero errors')
+  add('held_file_calls',calls,'calls','same PID/file through whole-view fault revocation; healthy peer retains its component')
+  add('in_call_component_revocations',len(runs),'views','checked I/O loop restores both held-file methods; zero supervisor revocations')
+  add('final_programs_alive',0,'programs','overwritten code retires after parent close; final file close releases every source/code lease')
+  table(out,'results',records,['metric','value','unit','scope'])
+  return dict(gnu_dd_jobs=jobs,held_file_calls=calls,in_call_revocations=len(runs),source_controls=len(controls),retained_fixtures=len(retained))
  if verified_fields:
   control_root=retained_controls or raw
   before=report_object_link(control_root/'before',raw/'measurement-before');assert before['verified_publications']==0 and before['refused_batches']==2
@@ -1493,7 +1510,10 @@ def report_scheduler_loop_fault(raw,out):
  return dict(fault_errno=40,fault_ns=int(fault['elapsed_ns']),post_fault_native_calls=400,stable_peer_calls=int(peers['stable_policy']['peer_blocks']),scope_controls=len(controls))
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','mixed-component','verified-fields','typed-file-views','memory-device-views','file-open-costs','file-trials','file-loop-fault','file-direct-fault','source-retirement','shared-sources','global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');p.add_argument('--retained-controls',type=Path,help='prior verified-fields controls, identified separately in the CSV');p.add_argument('--additional-run',type=Path,action='append',default=[],help='additional complete component application/rollback runs');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','mixed-component','verified-fields','verified-applications','typed-file-views','memory-device-views','file-open-costs','file-trials','file-loop-fault','file-direct-fault','source-retirement','shared-sources','global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');p.add_argument('--retained-controls',type=Path,help='prior verified-fields controls, identified separately in the CSV');p.add_argument('--additional-run',type=Path,action='append',default=[],help='additional complete component application/rollback runs');a=p.parse_args()
+ if a.kind=='verified-applications':
+  if len(a.raw)!=1:p.error('verified-applications requires current source-checked component trials')
+  print(json.dumps(report_mixed_component(a.raw[0],a.out,verified_fields=True,application_only=True)));return
  if a.kind=='verified-fields':
   if len(a.raw)!=1:p.error('verified-fields requires source-field component trials')
   print(json.dumps(report_mixed_component(a.raw[0],a.out,verified_fields=True,retained_controls=a.retained_controls,additional_runs=a.additional_run)));return

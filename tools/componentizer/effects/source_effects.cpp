@@ -1519,7 +1519,7 @@ struct Reader {
   // verifier obligations. Do not apply this to helpers (their result may
   // feed a caller's effects), pointer computations, or effectful loops.
   bool effectFreeIntegerEntry(Function &function) {
-    if (!SharedState || function.getName() != Root || function.hasAddressTaken() ||
+    if (!SharedState || function.getName() != Root ||
         !function.getReturnType()->isIntegerTy()) return false;
     for (auto &instruction : instructions(function)) {
       if (isa<DbgInfoIntrinsic>(instruction)) continue;
@@ -1571,7 +1571,7 @@ struct Reader {
       if (StringRef(description).contains("unresolved")) unknown("incomplete_source_layout");
       signature.push_back(description);
     }
-    if (effectFreeIntegerEntry(function)) {
+    if (!function.hasAddressTaken() && effectFreeIntegerEntry(function)) {
       blocks = std::move(saved_blocks);
       positions = std::move(saved_positions);
       return json::Object{{"signature", std::move(signature)}, {"ir_signature", irType(function.getFunctionType())},
@@ -1740,6 +1740,27 @@ struct Reader {
       for (auto *target : addressedFunctions) if (!finished.count(target)) { pending = target;break; }
       if (!pending) break;
       scan(*pending);
+    }
+    // A native operations table elsewhere in the translation unit does not
+    // make the entry's scalar result an effect of this source graph. Keep
+    // the result when this graph actually exposes its own address, including
+    // through a callback discovered after the entry was read. Do this only
+    // after completing that closure; hasAddressTaken() alone is module-wide.
+    if (SharedState && !addressedFunctions.count(&function)) {
+      auto *graph = definitions[function.getName().str()].getArray("blocks");
+      if (graph && effectFreeIntegerEntry(function)) {
+        graph->clear();
+        definitions[function.getName().str()]["effect_free_integer_entry"] = true;
+      }
+      unsigned index = 0;
+      for (auto &block : function) {
+        auto *returned = dyn_cast<ReturnInst>(block.getTerminator());
+        auto *result = returned ? returned->getReturnValue() : nullptr;
+        if (graph && index < graph->size() && result && result->getType()->isIntegerTy() &&
+            !isa<UndefValue>(result) && !isa<PoisonValue>(result))
+          (*graph)[index].getAsObject()->erase("return");
+        ++index;
+      }
     }
     // A callee's store may feed a read in its caller after it returns. Keep
     // its value expression exact in that context, including through loops.
