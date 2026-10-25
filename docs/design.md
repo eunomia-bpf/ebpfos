@@ -476,6 +476,40 @@ A version that fails a check is not linked. Nothing is inserted into a version t
 
 Every code move runs the frozen in-place lists (the 3,707 and 1,465 names) and loses nothing.
 
+### Shared data
+
+Shared data is unchanged from the design ("Components, data and versions", "Per-process kernels"):
+- Data stays where it is, in one memory, typed by BTF. Every version reads and writes the same objects.
+- A type's version is the hash of its BTF layout, and each shared type has one live version. Linking refuses a version compiled against another layout.
+- A version's write authority is the set of fields its own source writes.
+- Globals and per-CPU data are accessed in place, through typed globals and the per-CPU KOperations. They are never copied.
+
+In the staged plan:
+- Layout changes are refused at link time. The design's epoch-with-migration path is not implemented yet.
+- For a changed version, the differential contract requires that every effect that depends on the change stays within the original's effects.
+- Versions that run at the same time, per process or per object, must agree on the locks, RCU, reference counts and field invariants of the objects they share. The co-running compatibility check refuses a binding that does not.
+
+### Scale
+
+Scale is a design constraint (P9).
+- Linking and bindings cost constant work per function and per call site. F1 and F2 measure them over the whole image.
+- The verified tier does not reach the whole image yet (1,465 to 3,707 of 20,965). Each remaining failure class needs a generic compiler lowering or a generic, upstreamable verifier rule, judged by its whole-image gain. This is the main open design problem.
+
+### Tools layout
+
+| Area | Location | Target |
+|---|---|---|
+| Compiler | `tools/componentizer` (2,022 files; 77 at the root, 54 of them tests) | tests move under `tests/`; root passes move into subdirectories by stage (BTF, ABI, link) |
+| Census, change study, evaluation | `tools/whole_image`, `tools/change_study*.py`, `tools/evaluate_changes.py`, `tools/native_change_study.py`, `tools/stable_compatibility.py`, `experiments/wk-whole-kernel/*.py` | `tools/eval` |
+| Linker command and host runtime | `tools/rt.py`, `runtime/` (217 flat files) | `runtime/{link,process,native,measure,tests}` |
+| Guests | `tools/kvm_guest.py`, `runtime/guest.py`, `runtime/guest_pool.py` | one guest module |
+
+### Design changes
+
+This file is baseline v1: the original text plus this supplement, as of 2026-10-25. Changes are added here as dated entries that record the operator's words. Implementation follows only what is written in this file.
+
+- **2026-10-25:** the current staged plan (this section). The end state is unchanged, and no run-time checks are added.
+
 ### Not in the design
 
 - Run-time checks inserted into versions: the checked compile mode, index guards and loop budgets (retired 2026-10-25).
