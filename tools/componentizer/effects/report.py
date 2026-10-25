@@ -152,6 +152,27 @@ def flexible_field_migration(record):
     return rows
 
 
+def scalar_byte_migration(record):
+    rows=memory_classification(record);counts=collections.Counter()
+    for pair in csv.DictReader(Path(record['pairs']).open()):
+        complete={side:[] for side in ('before','after')}
+        for version in ('old','new'):
+            effects=[]
+            for side in ('before','after'):
+                with opened(Path(record[side])/(pair['index']+'-'+version+'-effects.json'))as stream:effect=json.load(stream)
+                effects.append(effect);complete[side].append(effect['complete'])
+            before,after=effects;audit_flexible_fields(before,after);counts['source_reports_audited']+=1
+            assert before['definitions']==after['definitions'], 'source operations/range facts changed'
+            views=after.get('source_scalar_byte_views',{})
+            counts['scalar_byte_views']+=len(views)
+            for view in views.values():assert view['extent_proved']is False and view['element_identity_proved']is False
+            counts['new_complete_reports']+=not before['complete'] and after['complete']
+        for side,values in complete.items():counts[side+'_complete_pairs']+=all(values)
+    rows.extend(dict(kind='scalar_byte_migration',item=key,count=value,
+                     detail='observations across paired reports; no pointer-cell, allocation/index/loop fact')for key,value in sorted(counts.items()))
+    return rows
+
+
 def function_address_migration(record):
     rows=memory_classification(dict(record,diagnostics='memory'))
     counts=collections.Counter();pairs=list(csv.DictReader(Path(record['pairs']).open()))
@@ -835,6 +856,8 @@ def main():
         rows.extend(qualified_pointer_migration(config['qualified_pointer_migration']))
     if config.get('flexible_field_migration'):
         rows.extend(flexible_field_migration(config['flexible_field_migration']))
+    if config.get('scalar_byte_migration'):
+        rows.extend(scalar_byte_migration(config['scalar_byte_migration']))
     if config.get('address_classification'):
         rows.extend(address_classification(config['address_classification']))
     if config.get('array_inventory'):

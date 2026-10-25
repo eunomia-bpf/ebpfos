@@ -290,6 +290,8 @@ struct Reader {
   SmallPtrSet<DIType *,32> flexibleArrays;
   SmallPtrSet<const Value *,32> flexibleValues;
   std::map<std::string,json::Object> flexibleDeclarations;
+  SmallPtrSet<const Value *,32> scalarByteValues;
+  std::map<std::string,json::Object> scalarByteViews;
   std::set<Function *> addressedFunctions;
   SmallPtrSet<const StoreInst *, 32> overlappingWrites;
   json::Array missingMemory;
@@ -781,6 +783,7 @@ struct Reader {
       }
       unsigned dimension = 0;
       bool flexible=flexibleValues.count(root);
+      bool scalarBytes=scalarByteValues.count(root);
       bool valid = true;
       for (const auto *part : reverse(path)) {
         Type *physical = part->getSourceElementType();
@@ -794,6 +797,20 @@ struct Reader {
             if (!source || source->getTag() != dwarf::DW_TAG_array_type || !arrayShape(*source, dimensions) ||
                 dimension >= dimensions.size()) { valid = false;break; }
             for (unsigned n = 0; n < dimension; ++n) bits /= dimensions[n];
+          }
+          // C byte offsets into a declared integer retain that integer's
+          // storage type. The exact byte address stays in value(); this is
+          // neither an element identity nor an allocation/index bound.
+          // Aggregates, pointer cells and float representations need other
+          // source views and cannot obtain one from this byte stride.
+          auto *scalar=dyn_cast_or_null<DIBasicType>(storage);
+          bool integer=scalar && (scalar->getEncoding()==dwarf::DW_ATE_signed ||
+              scalar->getEncoding()==dwarf::DW_ATE_unsigned);
+          if (first && !dimension && part->getNumIndices()==1 && physical->isIntegerTy(8) &&
+              integer && bits>8 && bits%8==0) {
+            auto *constant=dyn_cast<ConstantInt>(index);
+            if (constant && constant->isNegative()) {valid=false;break;}
+            scalarBytes=true;first=false;continue;
           }
           if (!storage || !physical->isSized() || module.getDataLayout().getTypeAllocSizeInBits(physical).isScalable() ||
               bits != module.getDataLayout().getTypeAllocSizeInBits(physical).getFixedValue()) {
@@ -840,10 +857,22 @@ struct Reader {
         if (!dimension && part != pointer) {
           bindSourceStorage(part, current);
           if (flexible) flexibleValues.insert(part);
+          if (scalarBytes) scalarByteValues.insert(part);
         }
       }
       if (valid && !dimension) {
         result=current;
+        if (scalarBytes) {
+          scalarByteValues.insert(pointer);
+          auto scope=memorySite->getFunction()->getName()==Root ? "$entry" : memorySite->getFunction()->getName().str();
+          json::Array details;SmallPtrSet<DIType *,16> types;overlapTypes(current,"",details,types);
+          json::Object view{{"source",storageLayout(current)},{"details",std::move(details)},
+              {"extent_proved",false},{"element_identity_proved",false}};
+          auto key=scope+":"+value(pointer);auto prior=scalarByteViews.find(key);
+          if (prior!=scalarByteViews.end() && json::Value(json::Object(prior->second))!=json::Value(json::Object(view)))
+            unknown("ambiguous_scalar_byte_view");
+          scalarByteViews[key]=std::move(view);
+        }
         if (flexible) {
           // Keep an existing explicit record view over a byte tail (e.g.
           // ring-buffer event headers), and compatible typedef views. The
@@ -2002,6 +2031,11 @@ struct Reader {
       json::Object declarations;
       for (auto &entry : qualifiedStorage) declarations[entry.first] = std::move(entry.second);
       result["source_type_qualifiers"] = std::move(declarations);
+    }
+    if (!scalarByteViews.empty()) {
+      json::Object views;
+      for (auto &entry:scalarByteViews) views[entry.first]=std::move(entry.second);
+      result["source_scalar_byte_views"]=std::move(views);
     }
     if (!flexibleDeclarations.empty()) {
       json::Object declarations;
