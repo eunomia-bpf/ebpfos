@@ -2,7 +2,7 @@
 """Retained writer requirements survive extraction without granting effects."""
 import argparse,csv,json,os,re,struct,subprocess,sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tests"))
 from test_abi_frame_types import btf_types
 from test_elf_types import sections
 

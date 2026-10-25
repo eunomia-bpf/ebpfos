@@ -1,0 +1,41 @@
+test,before_rc,after_rc,scope,diagnostic
+test_abi_debug.py,1,1,matched current tools; host diagnostic,RuntimeError: opt: unknown module pass 'ebpfos-pack-defined-return'
+test_abi_frame_lifetimes.py,1,1,matched current tools; host diagnostic,RuntimeError: opt: unknown pass name 'ebpfos-pack-defined-return'
+test_argument_field_publication.py,1,1,matched current tools; host diagnostic,AssertionError: direct
+test_binding_domains.py,0,0,matched current tools; host diagnostic,
+test_btf_definition_parameters.py,1,1,matched current tools; host diagnostic,"AssertionError: ('plain', {('arg:nonnull', 0), ('arg:nonnull', 1)}, {'call_parameters': 3, 'fixed_memory_equalities': 0, 'indexed_object_arguments': 0, 'pointer_exchanges': 0, 'same_object_pointer_differences': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0})"
+test_btf_forward_enums.py,0,0,matched current tools; host diagnostic,
+test_btf_kfunc_marker.py,0,0,matched current tools; host diagnostic,
+test_btf_koperation_readers.py,1,1,matched current tools; host diagnostic,"AssertionError: {'call_parameters': 8, 'fixed_memory_equalities': 0, 'indexed_object_arguments': 0, 'pointer_exchanges': 0, 'same_object_pointer_differences': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+test_btf_object_arguments.py,1,1,matched current tools; host diagnostic,AssertionError: caller
+test_btf_packed_parameters.py,0,0,matched current tools; host diagnostic,
+test_btf_readonly_chains.py,1,1,matched current tools; host diagnostic,"AssertionError: {'prepared_primitive_reads': 0, 'read_chain_loads': 79}"
+test_btf_readonly_memory.py,1,1,matched current tools; host diagnostic,"AssertionError: {'call_parameters': 26, 'fixed_memory_equalities': 0, 'indexed_object_arguments': 0, 'pointer_exchanges': 0, 'same_object_pointer_differences': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+test_btf_readonly_records.py,1,1,matched current tools; host diagnostic,"AssertionError: {'call_parameters': 24, 'fixed_memory_equalities': 0, 'indexed_object_arguments': 0, 'pointer_exchanges': 0, 'same_object_pointer_differences': 0, 'unused_pointer_operands': 0, 'user_address_copies': 0}"
+test_btf_renamed_functions.py,1,1,matched current tools; host diagnostic,AssertionError
+test_btf_source_records.py,1,1,matched current tools; host diagnostic,"AssertionError: ({'bound_object_consumers': 0, 'call_parameters': 1, 'container_argument_contracts': 0, 'container_relations': 0, 'field_accesses': 2, 'field_memory_operations': 0, 'fixed_memory_equalities': 0, 'forward_enums': 0, 'forwarded_trusted_arguments': 0, 'global_storage_roots': 0, 'import_prototypes': 0, 'indexed_object_arguments': 0, 'initializer_witnesses': 0, 'instruction_reader_contracts': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'native_global_identities': 0, 'native_global_object_arguments': 0, 'native_global_scalar_reads': 0, 'pointer_exchanges': 0, 'pointer_values': 2, 'prototypes': 0, 'read_chain_loads': 0, 'record_represen"
+test_btf_storage.py,0,0,matched current tools; host diagnostic,
+test_btf_storage_tails.py,1,1,matched current tools; host diagnostic,"subprocess.CalledProcessError: Command '['<scratch>/after/test-binaries/test_btf_storage_tails', '<scratch>/outputs/after/test_btf_storage_tails/source.bc', '<scratch>/outputs/after/test_btf_storage_tails/image', 'before']' returned non-zero exit status 5."
+test_btf_typed_read_slices.py,1,1,matched current tools; host diagnostic,"AssertionError: ('baseline', 'mixed_write')"
+test_btf_types.py,1,1,matched current tools; host diagnostic,RuntimeError
+test_btf_unobserved_arguments.py,1,1,matched current tools; host diagnostic,"AssertionError: {'call_parameters': 6, 'fixed_memory_equalities': 0, 'indexed_object_arguments': 0, 'pointer_exchanges': 0, 'same_object_pointer_differences': 0, 'unused_pointer_operands': 1, 'user_address_copies': 0}"
+test_btf_unobserved_pointees.py,0,0,matched current tools; host diagnostic,
+test_byval_arguments.py,0,0,matched current tools; host diagnostic,
+test_fragment_unused_parameters.py,1,1,matched current tools; host diagnostic,"AssertionError: {'before': [1, 1, 2, 1], 'after': [1, 1, 2, 1]}"
+test_global_fragment_debug.py,0,0,matched current tools; host diagnostic,
+test_global_publication_arguments.py,0,0,matched current tools; host diagnostic,
+test_halving_bound_visibility.py,1,1,matched current tools; host diagnostic,"AssertionError: ('halve_8', 'baseline did not reproduce lost bound')"
+test_halving_loop_bounds.py,0,0,matched current tools; host diagnostic,
+test_implicit_integer_results.py,1,1,matched current tools; host diagnostic,AssertionError: missing-result-binding
+test_koperation_types.py,0,0,matched current tools; host diagnostic,
+test_native_object_transport.py,1,1,matched current tools; host diagnostic,"AssertionError: ('candidate', {('untrusted', 'arg:untrusted', 0), ('scalar_only', 'arg:nonnull', 0), ('transported', 'arg:nonnull', 0), ('opaque', 'arg:nonnull', 0)})"
+test_pointer_result_abi.py,1,1,matched current tools; host diagnostic,AssertionError
+test_promoted_pointer_args.py,0,0,matched current tools; host diagnostic,
+test_pruned_integer_result.py,0,0,matched current tools; host diagnostic,
+test_required_object_inputs.py,1,1,matched current tools; host diagnostic,"AssertionError: ('before', 'required')"
+test_scalar_register_records.py,1,1,matched current tools; host diagnostic,"AssertionError: {'before': [1, 1, 1, 1], 'after': [1, 1, 1, 1]}"
+test_shift_threshold_bounds.py,0,0,matched current tools; host diagnostic,
+test_source_return_types.py,1,1,matched current tools; host diagnostic,AssertionError
+test_stored_pointer_arrays.py,1,1,matched current tools; host diagnostic,"AssertionError: ('poc', 'before', [{'status': 'typed kernel symbol', 'storage': 1, 'storage_view': False, 'symbol': 'stable', 'value': 1, 'var': 30}, {'status': 'typed kernel symbol', 'storage': 7, 'storage_view': False, 'symbol': 'flat', 'value': 7, 'var': 31}, {'status': 'typed kernel symbol', 'storage': 8, 'storage_view': False, 'symbol': 'matrix', 'value': 8, 'var': 32}, {'status': 'typed kernel symbol', 'storage': 9, 'storage_view': False, 'symbol': 'boxed', 'value': 9, 'var': 33}, {'status': 'typed kernel symbol', 'storage': 10, 'storage_view': False, 'symbol': 'nested', 'value': 10, 'var': 34}, {'status': 'typed kernel symbol', 'storage': 12, 'storage_view': False, 'symbol': 'qualifie"
+test_undefined_scalar_calls.py,0,0,matched current tools; host diagnostic,
+test_variadic_abi.py,1,1,matched current tools; host diagnostic,RuntimeError: opt: unknown pass name 'ebpfos-specialize-variadic'

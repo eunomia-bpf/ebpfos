@@ -4,7 +4,7 @@
 import argparse,csv,hashlib,json,subprocess,sys
 from pathlib import Path
 p=argparse.ArgumentParser()
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tests"))
 from test_abi_frame_types import btf_types
 for n in ['tool','out']:p.add_argument('--'+n,type=Path,required=True)
 a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)

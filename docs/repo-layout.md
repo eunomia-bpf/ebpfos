@@ -203,3 +203,5 @@ The design supplement's code map, tools layout and adjacent references now name 
 
 
 The ABI description pass is under [tools/componentizer/abi](../tools/componentizer/abi/abi_debug_pass.cpp). Its public pass name and artifact name are unchanged; current builders and archive replay paths follow the move. [Compiler ABI organization/checks](../experiments/org-20261025/compiler-abi/analysis.md) records the whole-source comparison, both frozen lists and the existing nonintegral-pointer control failure.
+
+After `P/STOP`, 55 compiler-root test/helper files moved into `tools/componentizer/tests`; active paths and 48 stage-local helper consumers were updated together. The 40 paired script runs have unchanged results (15 pass, 25 fail with the supplied current tools), all 468 assertions remain, and both frozen plan cohorts lose zero names. [Test move/check report](../experiments/org-20261025/componentizer-tests/analysis.md). This organization pass is complete; `ORG/STOP` records the handoff to dyn link completion.

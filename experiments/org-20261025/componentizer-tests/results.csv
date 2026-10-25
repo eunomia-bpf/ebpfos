@@ -1,0 +1,12 @@
+metric,value,scope
+root_files_moved,55,42 Python drivers/helpers; 13 C++ fixtures
+python_test_scripts,40,original and moved layouts
+passing_scripts_per_layout,15,matched supplied current tools
+failing_scripts_per_layout,25,same status in both layouts; several require historical inputs
+new_script_failures,0,no changed return codes
+python_helpers_imported_per_layout,2,BTF and ELF readers
+unchanged_python_assertions,468,AST comparison of original/moved assertions
+cpp_fixtures_built_per_layout,13,all builds pass
+direct_cpp_suites_passed_per_layout,3,array layout; storage arrays; duplicate primitives
+import_consumers_checked_per_layout,48,existing stage-specific CLI imports; all pass
+new_KVM_runs,0,host diagnostics and frozen source-unit plans only

@@ -16,7 +16,7 @@ def main():
     p.add_argument('--out',type=Path,required=True)
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
     root=Path(__file__).resolve().parents[3]
-    spec=importlib.util.spec_from_file_location('elf_types',root/'tools/componentizer/test_elf_types.py')
+    spec=importlib.util.spec_from_file_location('elf_types',root/'tools/componentizer/tests/test_elf_types.py')
     elf_types=importlib.util.module_from_spec(spec);spec.loader.exec_module(elf_types)
     def run(label,argv,fail=False,env=None):
         r=subprocess.run(list(map(str,argv)),capture_output=True,env=env)

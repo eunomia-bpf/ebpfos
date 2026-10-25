@@ -37,7 +37,7 @@ int main(void){return 0;}
     run('native', ['clang-18', '-g', '-O1', '-fno-eliminate-unused-debug-types',
                    '-fno-pie', '-no-pie', out / 'native.c', '-o', out / 'native'])
     run('btf', ['pahole', '-J', out / 'native'])
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"tests"))
     from test_abi_frame_types import btf_types
     types = btf_types(out / 'native')
     functions = {v['name']: (k, v['target']) for k, v in types.items() if v['kind'] == 12}

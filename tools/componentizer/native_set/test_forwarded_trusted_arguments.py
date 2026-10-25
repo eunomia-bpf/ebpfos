@@ -3,7 +3,7 @@
 """Actual native-import and compiled-global BTF contract controls."""
 from pathlib import Path
 import argparse,os,subprocess,json,struct,sys,re
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tests"))
 from test_abi_frame_types import btf_types
 NATIVE=r'''
 struct item { long value; struct item *next; };

@@ -58,7 +58,7 @@ int main(void){for(long v=-64;v<=64;v++)for(long d=-16;d<=16;d++){struct object 
  inspect=run('unused-restored-ir',['llvm-dis-18',restored_unused,'-o','-']).decode();assert re.search(r'define i64 @root\(ptr %native0, i64(?: noundef)? %native1\)',inspect)
  # Check emitted BTF as well as IR: a stale pointer debug type would recreate
  # the live-loader failure even if the LLVM register stayed integer.
- sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tests"))
  from test_abi_frame_types import btf_types
  run('unused-object',['llc-18','-mtriple=bpf','-filetype=obj',restored_unused,'-o',o/'unused.o'])
  types=btf_types(o/'unused.o');root_btf=next(t for t in types.values()if t['kind']==12 and t['name']=='root')
@@ -192,7 +192,7 @@ for(unsigned long i=0;i<sizeof s;i++)printf(",%02x",((unsigned char*)&s)[i]);put
  ident=re.search(r'!dbg !(\d+)',line)[1];node=next(x for x in tagged.splitlines()if x.startswith('!'+ident+' ='));signature=re.search(r'type: !(\d+)',node)[1]
  tagged='\n'.join(x.replace(' !dbg',' "ebpfos.scalar-tail"="r1,;0:i64;" !dbg').replace(' {',' !ebpfos.source.value-abi !99999 {')if x.startswith('define ')and'@root('in x else x for x in tagged.splitlines())+'\n!99999 = !{!'+signature+'}\n'
  result=transform('retained-contracts',tagged,'registers_restored')
- sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tests"))
  from test_abi_frame_types import btf_types
  run('tagged-object',['llc-18','-mtriple=bpf','-filetype=obj',result,'-o',o/'tagged.o'])
  types=btf_types(o/'tagged.o');functions={i:t['name']for i,t in types.items()if t['kind']==12}

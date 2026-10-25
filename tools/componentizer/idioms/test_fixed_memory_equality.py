@@ -2,7 +2,7 @@
 """Equality libcall semantics and closed unowned representation readers."""
 import argparse, json, os, struct, subprocess, sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"tests"))
 from test_abi_frame_types import btf_types
 
 SIZES = (0, 1, 2, 3, 7, 8, 9, 15, 88, 1024)

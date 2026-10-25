@@ -7,7 +7,7 @@ tools/componentizer/build-btf-types.sh .build/v-btf-types
 EBPFOS_TYPE_BTF=/path/to/matching/vmlinux.btf opt \
   -load-pass-plugin=.build/v-btf-types/btf-types.so \
   -passes=ebpfos-btf-types,verify source.bc -o typed.bc
-python3 tools/componentizer/test_btf_types.py \
+python3 tools/componentizer/tests/test_btf_types.py \
   --plugin .build/v-btf-types/btf-types.so
 ```
 
@@ -69,7 +69,7 @@ cannot bypass the layout comparison. The source-only regression checks both
 direct and typedef-wrapped pointers against distinct native translation units:
 
 ```sh
-python3 tools/componentizer/test_btf_source_records.py \
+python3 tools/componentizer/tests/test_btf_source_records.py \
   --plugin .build/v-btf-types/btf-types.so
 ```
 
@@ -144,7 +144,7 @@ kfuncs or change native call authority. Source annotations remain intact.
 The registration-marker regression reads actual emitted BTF:
 
 ```sh
-python3 tools/componentizer/test_btf_kfunc_marker.py \
+python3 tools/componentizer/tests/test_btf_kfunc_marker.py \
   --plugin .build/v-btf-types/btf-types.so
 ```
 

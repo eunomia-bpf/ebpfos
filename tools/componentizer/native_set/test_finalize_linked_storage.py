@@ -2,7 +2,7 @@
 """Host checks over every real linked allocation; no original body executes."""
 import argparse, gzip, json, struct, subprocess, sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"tests"))
 from test_elf_types import sections, FIXED, VARIABLE
 
 

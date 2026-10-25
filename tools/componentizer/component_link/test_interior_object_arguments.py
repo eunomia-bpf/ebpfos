@@ -3,7 +3,7 @@
 """Compose checked compiled interior-object requirements without pointer facts."""
 import argparse,json,os,struct,subprocess,sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tests"))
 from test_abi_frame_types import btf_types
 SHAPES='''struct leaf {long value;};
 struct item {long value;struct leaf *next;};

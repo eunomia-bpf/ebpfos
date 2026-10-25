@@ -1728,7 +1728,7 @@ changed by this step.
 <a id="btf-kfunc-marker-validation"></a>
 ## Validation
 
-The [registration regression](../../tools/componentizer/test_btf_kfunc_marker.py)
+The [registration regression](../../tools/componentizer/tests/test_btf_kfunc_marker.py)
 checks actual emitted BTF for seven native/source cases. The registered
 function case receives the checked pointer contract; a parameter marker,
 unknown function annotation, marker plus unknown annotation and wrong source

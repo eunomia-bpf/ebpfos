@@ -2,7 +2,7 @@
 """Complete retained storage from the current machine ELF without renumbering."""
 import argparse,csv,gzip,importlib.util,json,struct,subprocess,sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tests"))
 from test_abi_frame_types import btf_types
 from test_fresh_storage import SOURCE
 

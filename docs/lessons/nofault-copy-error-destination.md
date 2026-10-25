@@ -63,7 +63,7 @@ faults or the complete original copy.
 
 The subsequent source-ABI screen finds a separate constraint: decoded MOV
 read footprints describe accesses, not the extent of the advancing source
-object. Existing [KOperation reader controls](../../tools/componentizer/test_btf_koperation_readers.py)
+object. Existing [KOperation reader controls](../../tools/componentizer/tests/test_btf_koperation_readers.py)
 retain a bounded pointee and decline void-input promotion; zero-byte
 untrusted memory cannot satisfy the typed MOV proof. The copy's observed
 fault-address bits also reach an opaque advancing destination rather than

@@ -3,7 +3,7 @@
 """Settle inferred read and consumer contracts before source uses are captured."""
 from pathlib import Path
 import argparse,json,os,struct,subprocess,sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tests"))
 from test_abi_frame_types import btf_types
 
 def main():

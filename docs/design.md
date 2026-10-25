@@ -469,7 +469,7 @@ A version that fails a check is not linked. Nothing is inserted into a version t
 | Program admission (map leases, sealing) | `admission.c` | RT | shared by views and KOperations; keep |
 | KOperations | `koperation.c`, `fault_*`, `percpu_*`, `locked_*`, `buffer_*`, `rdmsr.c`, `wrmsr.c`, `sfence.c`, `user_access_window.c`, `irq_restore_if.c`, `invalid_opcode.c`, `pointer_tag.c` | P | current |
 | Native boundary | `checked_dispatch.c`, `native_set.c`, `native_inline.c` | P | current |
-| Compiler | `tools/componentizer` | P; `effects/` U | current |
+| Compiler | `tools/componentizer`, `tools/componentizer/tests` | P; `effects/` U | current |
 | Linker CLI and host runtime | `tools/rt.py`, `runtime/{link,process,native,measure,tests}`, `runtime/link/host` | RT, V | group into `runtime/link`, `runtime/process`, `runtime/native` and `runtime/measure` |
 | Census and evaluation | `tools/eval/whole_image`, `tools/eval/binding_domains.py`, `tools/eval/change_study*.py`, `tools/eval/whole_image/*.py` | WK | move into `tools/eval` |
 | Guests | `tools/kvm_guest.py` | WK | merge into one |
@@ -505,7 +505,7 @@ Scale is a design constraint (P9).
 
 | Area | Location | Target |
 |---|---|---|
-| Compiler | `tools/componentizer` (2,022 files; 77 at the root, 54 of them tests) | tests move under `tests/`; root passes move into subdirectories by stage (BTF, ABI, link) |
+| Compiler | `tools/componentizer`, `tools/componentizer/tests` | tests move under `tools/componentizer/tests`; root passes move into subdirectories by stage (BTF, ABI, link) |
 | Census, change study, evaluation | `tools/eval/whole_image`, `tools/eval/binding_domains.py`, `tools/eval/change_study*.py`, `tools/eval/evaluate_changes.py`, `tools/eval/native_change_study.py`, `tools/eval/stable_compatibility.py`, `tools/eval/whole_image/*.py` | `tools/eval` |
 | Linker command and host runtime | `tools/rt.py`, `runtime/{link,process,native,measure,tests}` | `runtime/{link,process,native,measure,tests}` |
 | Guests | `tools/kvm_guest.py` | one guest module |
@@ -524,6 +524,8 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
 - **2026-10-25 (organization):** operator: "runtime/ grouped into link, process, native, measure and tests." Those groups are now the runtime source layout; [runtime navigation](../runtime/README.md) gives current paths. The earlier code map records the pre-organization layout.
 
 - **2026-10-25 (organization paths):** operator: "Update the paths in the code map and tools layout of the design supplement to the organized state (paths only)." The supplement now names the organized evaluation, guest, runtime and views paths; the design and delivery order are unchanged.
+
+- **2026-10-25 (organization paths):** operator: "tools/componentizer tests into tests/, only after P has stopped (P/STOP exists)." The compiler-root controls now live in `tools/componentizer/tests`; stage-specific controls retain their paths.
 
 ### Not in the design
 

@@ -3,7 +3,7 @@
 """Mixed native object/buffer contracts retain each argument's own role."""
 import argparse,json,os,struct,subprocess,sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tests"))
 from test_abi_frame_types import btf_types
 
 COMMON='struct item { long value; struct item *next; }; struct scalar { long value; };\n'
