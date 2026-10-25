@@ -1,0 +1,32 @@
+case,stage,outcome,value,scope
+field,source derivation,complete,1,full configured drivers/char/mem.c; shared reader; zero unresolved effects
+field,KVM binding,refused,-91,zero publications; actual native module target compiled from the changed source
+lock,source derivation,complete,1,full configured drivers/char/mem.c; shared reader; zero unresolved effects
+lock,KVM binding,refused,-91,zero publications; actual native module target compiled from the changed source
+rcu,source derivation,complete,1,full configured drivers/char/mem.c; shared reader; zero unresolved effects
+rcu,KVM binding,refused,-91,zero publications; actual native module target compiled from the changed source
+reference,source derivation,complete,1,full configured drivers/char/mem.c; shared reader; zero unresolved effects
+reference,KVM binding,refused,-91,zero publications; actual native module target compiled from the changed source
+mixed batch,KVM binding,refused,-91,compatible write_null EIO member plus incompatible null_lseek field17; zero publications
+private-seven,KVM binding,published,1,native trusted body; checked against 1 co-running source versions; no replacement verifier admission
+compatible-nine,KVM binding,published,1,native trusted body; checked against 2 co-running source versions; no replacement verifier admission
+global-before,KVM actual file callbacks,zero errors,2100000,return=0; task selection cleared after opening held file; ordinary file-operation dispatch
+private-held,KVM actual file callbacks,zero errors,8000000,return=7; task selection cleared after opening held file; ordinary file-operation dispatch
+private-nine,KVM actual file callbacks,zero errors,2100000,return=9; task selection cleared after opening held file; ordinary file-operation dispatch
+global-after,KVM actual file callbacks,zero errors,2100000,return=0; task selection cleared after opening held file; ordinary file-operation dispatch
+private co-running intervals,KVM timing,overlap ns,122500442,"distinct processes and versions7/9; interval overlap, no overhead estimate"
+module-pinned,KVM lifetime,module errno,-11,pin held by live file; successful unload after final close
+module-unloaded,KVM lifetime,module errno,0,pin held by live file; successful unload after final close
+final source registry,KVM lifetime,code leases,0,only two global baseline contracts remain after module unload
+actual callbacks,KVM total,zero errors,14300000,CSV-counted calls only; final held-file close check is additional
+production changes,scope,none,0,data-only experiment; compiler/framework unchanged; no frozen census rerun or new in-place-name count
+field,resolved source write,i64,17..17,"field(arg0:%struct.file = type { %struct.spinlock, i32, ptr, ptr, ptr, ptr, i32, i32, ptr, ptr, %union.anon.18, %union.anon.19, i64, i32, i32, %union.anon.20, %struct.file_ref_t }:104:inbounds)"
+lock,resolved source primitive,lock:acquire,spin_lock,"field(arg0:%struct.file = type { %struct.spinlock, i32, ptr, ptr, ptr, ptr, i32, i32, ptr, ptr, %union.anon.18, %union.anon.19, i64, i32, i32, %union.anon.20, %struct.file_ref_t }:0:inbounds)"
+lock,resolved source write,i64,0..0,"field(arg0:%struct.file = type { %struct.spinlock, i32, ptr, ptr, ptr, ptr, i32, i32, ptr, ptr, %union.anon.18, %union.anon.19, i64, i32, i32, %union.anon.20, %struct.file_ref_t }:104:inbounds)"
+lock,resolved source primitive,lock:release,spin_unlock,"field(arg0:%struct.file = type { %struct.spinlock, i32, ptr, ptr, ptr, ptr, i32, i32, ptr, ptr, %union.anon.18, %union.anon.19, i64, i32, i32, %union.anon.20, %struct.file_ref_t }:0:inbounds)"
+rcu,resolved source primitive,rcu:read_enter,rcu_read_lock,RCU
+rcu,resolved source write,i64,0..0,"field(arg0:%struct.file = type { %struct.spinlock, i32, ptr, ptr, ptr, ptr, i32, i32, ptr, ptr, %union.anon.18, %union.anon.19, i64, i32, i32, %union.anon.20, %struct.file_ref_t }:104:inbounds)"
+rcu,resolved source primitive,rcu:read_exit,rcu_read_unlock,RCU
+reference,resolved source primitive,reference:get,get_file,arg0
+reference,resolved source write,i64,0..0,"field(arg0:%struct.file = type { %struct.spinlock, i32, ptr, ptr, ptr, ptr, i32, i32, ptr, ptr, %union.anon.18, %union.anon.19, i64, i32, i32, %union.anon.20, %struct.file_ref_t }:104:inbounds)"
+reference,resolved source primitive,reference:put_may_destroy,fput,arg0

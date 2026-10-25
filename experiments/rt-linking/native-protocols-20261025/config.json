@@ -1,0 +1,22 @@
+{
+  "raw": "results/rt-native-protocols-20261025-01",
+  "kernel": "164c0658649d42a956b8f4c7eb062aaff6fc07bc",
+  "reader": "retained shared reader from results/rt-stateful-20261025-01/reader.gz (65da1107f0 source)",
+  "source": "full configured drivers/char/mem.c, null_lseek and write_null",
+  "changes": {
+    "original": "return file->f_pos = 0;",
+    "seven": "file->f_pos = 0; return 7;",
+    "nine": "file->f_pos = 0; return 9;",
+    "field": "file->f_pos = 17; return 7;",
+    "lock": "spin_lock(&file->f_lock); file->f_pos = 0; spin_unlock(&file->f_lock); return 7;",
+    "rcu": "rcu_read_lock(); file->f_pos = 0; rcu_read_unlock(); return 7;",
+    "reference": "get_file(file); file->f_pos = 0; fput(file); return 7;"
+  },
+  "io": "write_null returns -EIO; compatible first member of refused batch",
+  "build": "runtime.source_module.build_versions; module rt_file_versions; two exported roots per source version",
+  "run": "python3 tools/rt.py object-link --mode native-comparison --plan PLAN --sdk SDK --libbpf LIBBPF --image IMAGE --effects-reader READER --work WORK --out OUT --file native-workload=WORKLOAD --file rt_file_versions.ko=MODULE",
+  "plan": "results/rt-native-protocols-20261025-01/plan.json.gz",
+  "workload": "tests/object-views/native_workload.c",
+  "extract": "runtime.measurement.report_object_link plus raw native workload CSVs",
+  "scratch_cap_gib": 40
+}
