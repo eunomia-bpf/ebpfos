@@ -1,0 +1,546 @@
+kind,cohort,kernel_pin,function,stage,linked,entry_prepared,entry_instructions,verifier_instruction,category,detail,count,same_message_vs_current
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,__irq_msi_compose_msg,program_load,0,1,28,16,program_load:pointer_provenance,R4 invalid mem access 'ptr_or_null_',1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,__cond_resched_lock,program_load,0,1,18,20,program_load:ownership,R1 must be referenced or trusted,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,__cond_resched_rwlock_read,program_load,0,1,18,19,program_load:ownership,R1 must be referenced or trusted,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,__cond_resched_rwlock_write,program_load,0,1,18,19,program_load:ownership,R1 must be referenced or trusted,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,__enable_irq,program_load,0,1,16,2,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,__free_pages,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,__register_binfmt,program_load,0,1,21,21,program_load:pointer_provenance,R1 invalid mem access 'ptr_or_null_',1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,__set_cpus_allowed_ptr,program_load,0,1,29,15,program_load:pointer_provenance,R6 invalid mem access 'trusted_ptr_or_null_',1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,acpi_isa_irq_to_gsi,program_load,0,1,75,15,program_load:pointer_provenance,R1 invalid mem access 'ptr_or_null_',1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,adjust_resource,program_load,0,1,207,54,program_load:pointer_provenance,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,blocking_notifier_chain_register,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,bdi_set_min_ratio,program_load,0,1,3,9,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,blocking_notifier_chain_register_unique_prio,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,bdi_set_min_ratio_no_scale,program_load,0,1,2,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,devpts_new_index,program_load,0,1,29,2,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,balance_push_set,program_load,0,1,36,16,program_load:pointer_provenance,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,bpf_task_release,program_load,0,1,2,5,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,cap_task_setscheduler,program_load,0,1,2,5,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,default_cpu_present_to_apicid,program_load,0,1,24,19,program_load:other,"R4 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,choose_mountpoint,program_load,0,1,61,31,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,cpuhp_rollback_install,program_load,0,1,37,34,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,decay_pcp_high,program_load,0,1,43,44,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,dl_server_stop,program_load,0,1,27,11,program_load:pointer_provenance,R1 invalid mem access 'ptr_or_null_',1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,dma_direct_free_pages,program_load,0,1,9,24,program_load:other,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,filemap_fdatawait_range,program_load,0,1,5,33,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,filemap_get_folios,program_load,0,1,4,39,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,free_frozen_pages,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,free_frozen_pages_nolock,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,folio_end_private_2,program_load,0,1,18,2,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,free_pages_nolock,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,get_nr_dirty_inodes,program_load,0,1,38,27,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,generic_error_remove_folio,program_load,0,1,16,32,program_load:pointer_provenance,R2 invalid mem access 'untrusted_ptr_or_null_',1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,hrtimer_cancel,program_load,0,1,7,7,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,hrtimer_sleeper_start_expires,program_load,0,1,6,5,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,irq_activate_and_startup,program_load,0,1,20,5,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,iomem_fs_init_fs_context,program_load,0,1,7,5,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,irq_force_affinity,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,irq_affinity_list_proc_show,program_load,0,1,4,9,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,irq_affinity_proc_show,program_load,0,1,4,9,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,irq_effective_aff_proc_show,program_load,0,1,4,9,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,irq_set_affinity,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,mod_timer,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,mod_timer_pending,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,irq_shutdown_and_deactivate,program_load,0,1,6,5,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,mlock_drain_remote,program_load,0,1,16,12,program_load:other,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,nr_iowait_cpu,program_load,0,1,7,10,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,need_mlock_drain,program_load,0,1,10,10,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,mnt_may_suid,program_load,0,1,27,27,program_load:pointer_provenance,R1 invalid mem access 'ptr_or_null_',1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,pid_update_inode,program_load,0,1,11,31,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,quiet_vmstat,program_load,0,1,24,14,program_load:offset_bounds,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,proc_flush_pid,program_load,0,1,5,5,program_load:pointer_provenance,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,print_dl_stats,program_load,0,1,11,12,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,print_rt_stats,program_load,0,1,20,15,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,request_resource,program_load,0,1,16,14,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,ptrace_may_access,program_load,0,1,16,11,program_load:pointer_provenance,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,rcu_get_gpwrap_count,program_load,0,1,7,10,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,proc_tgid_stat,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,shmem_uncharge,program_load,0,1,4,30,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,rt_mutex_postunlock,program_load,0,1,9,2,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,resched_curr_lazy,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,set_direct_map_valid_noflush,program_load,0,1,6,12,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,resched_cpu,program_load,0,1,35,13,program_load:pointer_provenance,"R9 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,set_anon_super_fc,program_load,0,1,15,19,program_load:pointer_provenance,R6 invalid mem access 'trusted_ptr_or_null_',1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,set_dumpable,program_load,0,1,18,25,program_load:pointer_provenance,R1 invalid mem access 'trusted_ptr_or_null_',1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,shrink_dcache_parent,program_load,0,1,3,5,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,set_user_nice,program_load,0,1,68,62,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,text_poke_apply_relocation,program_load,0,1,9,18,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,simple_done_creating,program_load,0,1,2,4,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,sysfs_create_link_sd,program_load,0,1,3,12,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,task_dump_owner,program_load,0,1,51,24,program_load:pointer_provenance,R1 invalid mem access 'scalar',1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,tid_fd_update_inode,program_load,0,1,21,35,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,simple_unlink,program_load,0,1,6,27,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,task_dead_fair,program_load,0,1,33,20,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,tick_handle_periodic,program_load,0,1,27,30,program_load:loop_bound,infinite loop detected at insn 21,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,timer_reduce,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,trace_syscall_exit,program_load,0,1,6,15,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,truncate_inode_folio,program_load,0,1,10,5,program_load:other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,unmap_mapping_range,program_load,0,1,9,42,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,unlink_file_vma_batch_final,program_load,0,1,4,2,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,try_to_writeback_inodes_sb,program_load,0,1,22,10,program_load:pointer_provenance,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,unpin_folio,program_load,0,1,4,6,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,unpin_user_folio,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,update_curr_fair,program_load,0,1,21,23,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,recovered control,e96d53bd85913f540a76d132d39646061aa1befd,__local_bh_enable_ip,manager_load,0,1,30,,manager_load:runtime_refusal,runtime_refusal,1,
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,xfeature_get_offset,program_load,0,1,295,18,program_load:loop_bound,infinite loop detected at insn 19,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,update_other_load_avgs,program_load,0,1,29,12,program_load:pointer_provenance,R1 invalid mem access 'rcu_untrusted_ptr_or_null_',1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,uprobe_munmap,program_load,0,1,30,27,program_load:pointer_provenance,R6 invalid mem access 'trusted_ptr_or_null_',1,1
+guest_function,recovered control,e96d53bd85913f540a76d132d39646061aa1befd,__ns_common_free,entry_prepare,0,0,,,uncompiled_callee,emit: missing_compiled_dependency,1,
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,writeback_inodes_sb,program_load,0,1,15,20,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered stopped,e96d53bd85913f540a76d132d39646061aa1befd,writeback_inodes_sb_nr,program_load,0,1,3,11,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,recovered control,e96d53bd85913f540a76d132d39646061aa1befd,_raw_read_lock_bh,manager_load,0,1,13,,manager_load:runtime_refusal,runtime_refusal,1,
+guest_function,recovered control,e96d53bd85913f540a76d132d39646061aa1befd,acpi_get_override_irq,manager_load,0,1,4,,manager_load:runtime_refusal,runtime_refusal,1,
+guest_function,recovered control,e96d53bd85913f540a76d132d39646061aa1befd,add_timer,manager_load,0,1,6,,manager_load:runtime_refusal,runtime_refusal,1,
+guest_function,recovered control,e96d53bd85913f540a76d132d39646061aa1befd,__x64_sys_sched_getscheduler,manager_load,0,1,25,,manager_load:runtime_refusal,runtime_refusal,1,
+guest_function,recovered control,e96d53bd85913f540a76d132d39646061aa1befd,_raw_read_unlock_bh,manager_load,0,1,11,,manager_load:runtime_refusal,runtime_refusal,1,
+guest_function,recovered control,e96d53bd85913f540a76d132d39646061aa1befd,add_timer_global,manager_load,0,1,9,,manager_load:runtime_refusal,runtime_refusal,1,
+guest_function,recovered control,e96d53bd85913f540a76d132d39646061aa1befd,add_timer_local,manager_load,0,1,9,,manager_load:runtime_refusal,runtime_refusal,1,
+guest_function,recovered control,e96d53bd85913f540a76d132d39646061aa1befd,apic_ap_setup,manager_load,0,1,3,,manager_load:runtime_refusal,runtime_refusal,1,
+guest_function,recovered control,e96d53bd85913f540a76d132d39646061aa1befd,arch_sync_kernel_mappings,manager_load,0,1,2,,manager_load:runtime_refusal,runtime_refusal,1,
+guest_function,recovered control,e96d53bd85913f540a76d132d39646061aa1befd,arch_randomize_brk,manager_load,0,1,4,,manager_load:runtime_refusal,runtime_refusal,1,
+ranked_class,recovered,e96d53bd85913f540a76d132d39646061aa1befd,,,,,,,program_load:pointer_provenance,,71,
+ranked_class,recovered,e96d53bd85913f540a76d132d39646061aa1befd,,,,,,,program_load:other,,11,
+ranked_class,recovered,e96d53bd85913f540a76d132d39646061aa1befd,,,,,,,manager_load:runtime_refusal,,11,
+ranked_class,recovered,e96d53bd85913f540a76d132d39646061aa1befd,,,,,,,program_load:ownership,,3,
+ranked_class,recovered,e96d53bd85913f540a76d132d39646061aa1befd,,,,,,,program_load:loop_bound,,2,
+ranked_class,recovered,e96d53bd85913f540a76d132d39646061aa1befd,,,,,,,program_load:offset_bounds,,1,
+ranked_class,recovered,e96d53bd85913f540a76d132d39646061aa1befd,,,,,,,uncompiled_callee,,1,
+summary,recovered,e96d53bd85913f540a76d132d39646061aa1befd,,,,,,,,program_load_refusals,88,
+summary,recovered,e96d53bd85913f540a76d132d39646061aa1befd,,,,,,,,exact_messages_vs_current,88,
+summary,recovered,e96d53bd85913f540a76d132d39646061aa1befd,,,,,,,,exact_positions_vs_current,88,
+summary,recovered,e96d53bd85913f540a76d132d39646061aa1befd,,,,,,,,exact_entry_instruction_counts_vs_current,88,
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,__irq_msi_compose_msg,program_load,0,1,28,16,program_load:pointer_provenance,R4 invalid mem access 'ptr_or_null_',1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,__cond_resched_lock,program_load,0,1,18,20,program_load:ownership,R1 must be referenced or trusted,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,__cond_resched_rwlock_read,program_load,0,1,18,19,program_load:ownership,R1 must be referenced or trusted,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,__cond_resched_rwlock_write,program_load,0,1,18,19,program_load:ownership,R1 must be referenced or trusted,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,__enable_irq,program_load,0,1,16,2,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,__free_pages,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,__register_binfmt,program_load,0,1,21,21,program_load:pointer_provenance,R1 invalid mem access 'ptr_or_null_',1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,__set_cpus_allowed_ptr,program_load,0,1,29,15,program_load:pointer_provenance,R6 invalid mem access 'trusted_ptr_or_null_',1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,acpi_isa_irq_to_gsi,program_load,0,1,75,15,program_load:pointer_provenance,R1 invalid mem access 'ptr_or_null_',1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,adjust_resource,program_load,0,1,207,54,program_load:pointer_provenance,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,blocking_notifier_chain_register,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,bdi_set_min_ratio,program_load,0,1,3,9,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,blocking_notifier_chain_register_unique_prio,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,bdi_set_min_ratio_no_scale,program_load,0,1,2,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,devpts_new_index,program_load,0,1,29,2,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,balance_push_set,program_load,0,1,36,16,program_load:pointer_provenance,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,bpf_task_release,program_load,0,1,2,5,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,cap_task_setscheduler,program_load,0,1,2,5,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,default_cpu_present_to_apicid,program_load,0,1,24,19,program_load:other,"R4 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,choose_mountpoint,program_load,0,1,61,31,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,cpuhp_rollback_install,program_load,0,1,37,34,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,decay_pcp_high,program_load,0,1,43,44,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,dl_server_stop,program_load,0,1,27,11,program_load:pointer_provenance,R1 invalid mem access 'ptr_or_null_',1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,dma_direct_free_pages,program_load,0,1,9,24,program_load:other,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,filemap_fdatawait_range,program_load,0,1,5,33,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,filemap_get_folios,program_load,0,1,4,39,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,free_frozen_pages,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,free_frozen_pages_nolock,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,folio_end_private_2,program_load,0,1,18,2,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,free_pages_nolock,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,get_nr_dirty_inodes,program_load,0,1,38,27,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,generic_error_remove_folio,program_load,0,1,16,32,program_load:pointer_provenance,R2 invalid mem access 'untrusted_ptr_or_null_',1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,hrtimer_cancel,program_load,0,1,7,7,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,hrtimer_sleeper_start_expires,program_load,0,1,6,5,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,irq_activate_and_startup,program_load,0,1,20,5,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,iomem_fs_init_fs_context,program_load,0,1,7,5,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,irq_force_affinity,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,irq_affinity_list_proc_show,program_load,0,1,4,9,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,irq_affinity_proc_show,program_load,0,1,4,9,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,irq_effective_aff_proc_show,program_load,0,1,4,9,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,irq_set_affinity,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,mod_timer,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,mod_timer_pending,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,irq_shutdown_and_deactivate,program_load,0,1,6,5,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,mlock_drain_remote,program_load,0,1,16,12,program_load:other,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,nr_iowait_cpu,program_load,0,1,7,10,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,need_mlock_drain,program_load,0,1,10,10,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,mnt_may_suid,program_load,0,1,27,27,program_load:pointer_provenance,R1 invalid mem access 'ptr_or_null_',1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,pid_update_inode,program_load,0,1,11,31,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,quiet_vmstat,program_load,0,1,24,14,program_load:offset_bounds,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,proc_flush_pid,program_load,0,1,5,5,program_load:pointer_provenance,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,print_dl_stats,program_load,0,1,11,12,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,print_rt_stats,program_load,0,1,20,15,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,request_resource,program_load,0,1,16,14,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,ptrace_may_access,program_load,0,1,16,11,program_load:pointer_provenance,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,rcu_get_gpwrap_count,program_load,0,1,7,10,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,proc_tgid_stat,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,shmem_uncharge,program_load,0,1,4,30,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,rt_mutex_postunlock,program_load,0,1,9,2,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,resched_curr_lazy,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,set_direct_map_valid_noflush,program_load,0,1,6,12,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,resched_cpu,program_load,0,1,35,13,program_load:pointer_provenance,"R9 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,set_anon_super_fc,program_load,0,1,15,19,program_load:pointer_provenance,R6 invalid mem access 'trusted_ptr_or_null_',1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,set_dumpable,program_load,0,1,18,25,program_load:pointer_provenance,R1 invalid mem access 'trusted_ptr_or_null_',1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,shrink_dcache_parent,program_load,0,1,3,5,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,set_user_nice,program_load,0,1,68,62,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,text_poke_apply_relocation,program_load,0,1,9,18,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,simple_done_creating,program_load,0,1,2,4,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,sysfs_create_link_sd,program_load,0,1,3,12,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,task_dump_owner,program_load,0,1,51,24,program_load:pointer_provenance,R1 invalid mem access 'scalar',1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,tid_fd_update_inode,program_load,0,1,21,35,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,simple_unlink,program_load,0,1,6,27,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,task_dead_fair,program_load,0,1,33,20,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,tick_handle_periodic,program_load,0,1,27,30,program_load:loop_bound,infinite loop detected at insn 21,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,timer_reduce,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,trace_syscall_exit,program_load,0,1,6,15,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,truncate_inode_folio,program_load,0,1,10,5,program_load:other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,unmap_mapping_range,program_load,0,1,9,42,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,unlink_file_vma_batch_final,program_load,0,1,4,2,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,try_to_writeback_inodes_sb,program_load,0,1,22,10,program_load:pointer_provenance,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,unpin_folio,program_load,0,1,4,6,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,unpin_user_folio,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,update_curr_fair,program_load,0,1,21,23,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,earlier control,728fff134a40d41ef111350f880a35db49903958,__local_bh_enable_ip,linked,1,1,30,,linked,linked,1,
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,xfeature_get_offset,program_load,0,1,295,18,program_load:loop_bound,infinite loop detected at insn 19,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,update_other_load_avgs,program_load,0,1,29,12,program_load:pointer_provenance,R1 invalid mem access 'rcu_untrusted_ptr_or_null_',1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,uprobe_munmap,program_load,0,1,30,27,program_load:pointer_provenance,R6 invalid mem access 'trusted_ptr_or_null_',1,1
+guest_function,earlier control,728fff134a40d41ef111350f880a35db49903958,__ns_common_free,entry_prepare,0,0,,,uncompiled_callee,emit: missing_compiled_dependency,1,
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,writeback_inodes_sb,program_load,0,1,15,20,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier stopped,728fff134a40d41ef111350f880a35db49903958,writeback_inodes_sb_nr,program_load,0,1,3,11,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,earlier control,728fff134a40d41ef111350f880a35db49903958,_raw_read_lock_bh,linked,1,1,13,,linked,linked,1,
+guest_function,earlier control,728fff134a40d41ef111350f880a35db49903958,acpi_get_override_irq,linked,1,1,4,,linked,linked,1,
+guest_function,earlier control,728fff134a40d41ef111350f880a35db49903958,add_timer,linked,1,1,6,,linked,linked,1,
+guest_function,earlier control,728fff134a40d41ef111350f880a35db49903958,__x64_sys_sched_getscheduler,linked,1,1,25,,linked,linked,1,
+guest_function,earlier control,728fff134a40d41ef111350f880a35db49903958,_raw_read_unlock_bh,linked,1,1,11,,linked,linked,1,
+guest_function,earlier control,728fff134a40d41ef111350f880a35db49903958,add_timer_global,linked,1,1,9,,linked,linked,1,
+guest_function,earlier control,728fff134a40d41ef111350f880a35db49903958,add_timer_local,linked,1,1,9,,linked,linked,1,
+guest_function,earlier control,728fff134a40d41ef111350f880a35db49903958,apic_ap_setup,linked,1,1,3,,linked,linked,1,
+guest_function,earlier control,728fff134a40d41ef111350f880a35db49903958,arch_sync_kernel_mappings,linked,1,1,2,,linked,linked,1,
+guest_function,earlier control,728fff134a40d41ef111350f880a35db49903958,arch_randomize_brk,linked,1,1,4,,linked,linked,1,
+ranked_class,earlier,728fff134a40d41ef111350f880a35db49903958,,,,,,,program_load:pointer_provenance,,71,
+ranked_class,earlier,728fff134a40d41ef111350f880a35db49903958,,,,,,,program_load:other,,11,
+ranked_class,earlier,728fff134a40d41ef111350f880a35db49903958,,,,,,,linked,,11,
+ranked_class,earlier,728fff134a40d41ef111350f880a35db49903958,,,,,,,program_load:ownership,,3,
+ranked_class,earlier,728fff134a40d41ef111350f880a35db49903958,,,,,,,program_load:loop_bound,,2,
+ranked_class,earlier,728fff134a40d41ef111350f880a35db49903958,,,,,,,program_load:offset_bounds,,1,
+ranked_class,earlier,728fff134a40d41ef111350f880a35db49903958,,,,,,,uncompiled_callee,,1,
+summary,earlier,728fff134a40d41ef111350f880a35db49903958,,,,,,,,program_load_refusals,88,
+summary,earlier,728fff134a40d41ef111350f880a35db49903958,,,,,,,,exact_messages_vs_current,88,
+summary,earlier,728fff134a40d41ef111350f880a35db49903958,,,,,,,,exact_positions_vs_current,88,
+summary,earlier,728fff134a40d41ef111350f880a35db49903958,,,,,,,,exact_entry_instruction_counts_vs_current,88,
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,__irq_msi_compose_msg,program_load,0,1,28,16,program_load:pointer_provenance,R4 invalid mem access 'ptr_or_null_',1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,__cond_resched_lock,program_load,0,1,18,20,program_load:ownership,R1 must be referenced or trusted,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,__cond_resched_rwlock_read,program_load,0,1,18,19,program_load:ownership,R1 must be referenced or trusted,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,__cond_resched_rwlock_write,program_load,0,1,18,19,program_load:ownership,R1 must be referenced or trusted,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,__enable_irq,program_load,0,1,16,2,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,__free_pages,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,__register_binfmt,program_load,0,1,21,21,program_load:pointer_provenance,R1 invalid mem access 'ptr_or_null_',1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,__set_cpus_allowed_ptr,program_load,0,1,29,15,program_load:pointer_provenance,R6 invalid mem access 'trusted_ptr_or_null_',1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,acpi_isa_irq_to_gsi,program_load,0,1,75,15,program_load:pointer_provenance,R1 invalid mem access 'ptr_or_null_',1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,adjust_resource,program_load,0,1,207,54,program_load:pointer_provenance,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,blocking_notifier_chain_register,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,bdi_set_min_ratio,program_load,0,1,3,9,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,blocking_notifier_chain_register_unique_prio,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,balance_push_set,program_load,0,1,36,16,program_load:pointer_provenance,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,devpts_new_index,program_load,0,1,29,2,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,bdi_set_min_ratio_no_scale,program_load,0,1,2,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,bpf_task_release,program_load,0,1,2,5,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,cap_task_setscheduler,program_load,0,1,2,5,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,default_cpu_present_to_apicid,program_load,0,1,24,19,program_load:other,"R4 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,choose_mountpoint,program_load,0,1,61,31,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,cpuhp_rollback_install,program_load,0,1,37,34,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,decay_pcp_high,program_load,0,1,43,44,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,dl_server_stop,program_load,0,1,27,11,program_load:pointer_provenance,R1 invalid mem access 'ptr_or_null_',1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,dma_direct_free_pages,program_load,0,1,9,24,program_load:other,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,filemap_fdatawait_range,program_load,0,1,5,33,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,filemap_get_folios,program_load,0,1,4,39,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,free_frozen_pages,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,free_frozen_pages_nolock,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,folio_end_private_2,program_load,0,1,18,2,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,free_pages_nolock,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,get_nr_dirty_inodes,program_load,0,1,38,27,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,generic_error_remove_folio,program_load,0,1,16,32,program_load:pointer_provenance,R2 invalid mem access 'untrusted_ptr_or_null_',1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,hrtimer_cancel,program_load,0,1,7,7,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,hrtimer_sleeper_start_expires,program_load,0,1,6,5,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,irq_activate_and_startup,program_load,0,1,20,5,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,iomem_fs_init_fs_context,program_load,0,1,7,5,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,irq_force_affinity,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,irq_affinity_list_proc_show,program_load,0,1,4,9,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,irq_affinity_proc_show,program_load,0,1,4,9,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,irq_effective_aff_proc_show,program_load,0,1,4,9,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,irq_set_affinity,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,mod_timer_pending,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,mod_timer,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,irq_shutdown_and_deactivate,program_load,0,1,6,5,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,nr_iowait_cpu,program_load,0,1,7,10,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,mlock_drain_remote,program_load,0,1,16,12,program_load:other,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,need_mlock_drain,program_load,0,1,10,10,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,mnt_may_suid,program_load,0,1,27,27,program_load:pointer_provenance,R1 invalid mem access 'ptr_or_null_',1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,pid_update_inode,program_load,0,1,11,31,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,quiet_vmstat,program_load,0,1,24,14,program_load:offset_bounds,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,request_resource,program_load,0,1,16,14,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,proc_flush_pid,program_load,0,1,5,5,program_load:pointer_provenance,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,print_dl_stats,program_load,0,1,11,12,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,print_rt_stats,program_load,0,1,20,15,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,rcu_get_gpwrap_count,program_load,0,1,7,10,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,ptrace_may_access,program_load,0,1,16,11,program_load:pointer_provenance,"R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,proc_tgid_stat,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,shmem_uncharge,program_load,0,1,4,30,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,rt_mutex_postunlock,program_load,0,1,9,2,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,set_anon_super_fc,program_load,0,1,15,19,program_load:pointer_provenance,R6 invalid mem access 'trusted_ptr_or_null_',1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,set_direct_map_valid_noflush,program_load,0,1,6,12,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,resched_cpu,program_load,0,1,35,13,program_load:pointer_provenance,"R9 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,resched_curr_lazy,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,set_dumpable,program_load,0,1,18,25,program_load:pointer_provenance,R1 invalid mem access 'trusted_ptr_or_null_',1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,shrink_dcache_parent,program_load,0,1,3,5,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,set_user_nice,program_load,0,1,68,62,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,text_poke_apply_relocation,program_load,0,1,9,18,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,simple_done_creating,program_load,0,1,2,4,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,task_dump_owner,program_load,0,1,51,24,program_load:pointer_provenance,R1 invalid mem access 'scalar',1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,simple_unlink,program_load,0,1,6,27,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,sysfs_create_link_sd,program_load,0,1,3,12,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,tid_fd_update_inode,program_load,0,1,21,35,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,task_dead_fair,program_load,0,1,33,20,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,tick_handle_periodic,program_load,0,1,27,30,program_load:loop_bound,infinite loop detected at insn 21,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,timer_reduce,program_load,0,1,3,10,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,trace_syscall_exit,program_load,0,1,6,15,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,truncate_inode_folio,program_load,0,1,10,5,program_load:other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,unpin_folio,program_load,0,1,4,6,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,try_to_writeback_inodes_sb,program_load,0,1,22,10,program_load:pointer_provenance,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,unmap_mapping_range,program_load,0,1,9,42,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,unlink_file_vma_batch_final,program_load,0,1,4,2,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,unpin_user_folio,program_load,0,1,3,8,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,update_curr_fair,program_load,0,1,21,23,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,uprobe_munmap,program_load,0,1,30,27,program_load:pointer_provenance,R6 invalid mem access 'trusted_ptr_or_null_',1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,xfeature_get_offset,program_load,0,1,295,18,program_load:loop_bound,infinite loop detected at insn 19,1,1
+guest_function,current control,ea749ead1d8d985a45c2850a54dacaae042aea1b,__local_bh_enable_ip,linked,1,1,30,,linked,linked,1,
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,update_other_load_avgs,program_load,0,1,29,12,program_load:pointer_provenance,R1 invalid mem access 'rcu_untrusted_ptr_or_null_',1,1
+guest_function,current control,ea749ead1d8d985a45c2850a54dacaae042aea1b,__ns_common_free,entry_prepare,0,0,,,uncompiled_callee,emit: missing_compiled_dependency,1,
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,writeback_inodes_sb,program_load,0,1,15,20,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current stopped,ea749ead1d8d985a45c2850a54dacaae042aea1b,writeback_inodes_sb_nr,program_load,0,1,3,11,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,1
+guest_function,current control,ea749ead1d8d985a45c2850a54dacaae042aea1b,__x64_sys_sched_getscheduler,linked,1,1,25,,linked,linked,1,
+guest_function,current control,ea749ead1d8d985a45c2850a54dacaae042aea1b,acpi_get_override_irq,linked,1,1,4,,linked,linked,1,
+guest_function,current control,ea749ead1d8d985a45c2850a54dacaae042aea1b,_raw_read_lock_bh,linked,1,1,13,,linked,linked,1,
+guest_function,current control,ea749ead1d8d985a45c2850a54dacaae042aea1b,add_timer,linked,1,1,6,,linked,linked,1,
+guest_function,current control,ea749ead1d8d985a45c2850a54dacaae042aea1b,_raw_read_unlock_bh,linked,1,1,11,,linked,linked,1,
+guest_function,current control,ea749ead1d8d985a45c2850a54dacaae042aea1b,add_timer_global,linked,1,1,9,,linked,linked,1,
+guest_function,current control,ea749ead1d8d985a45c2850a54dacaae042aea1b,apic_ap_setup,linked,1,1,3,,linked,linked,1,
+guest_function,current control,ea749ead1d8d985a45c2850a54dacaae042aea1b,add_timer_local,linked,1,1,9,,linked,linked,1,
+guest_function,current control,ea749ead1d8d985a45c2850a54dacaae042aea1b,arch_sync_kernel_mappings,linked,1,1,2,,linked,linked,1,
+guest_function,current control,ea749ead1d8d985a45c2850a54dacaae042aea1b,arch_randomize_brk,linked,1,1,4,,linked,linked,1,
+ranked_class,current,ea749ead1d8d985a45c2850a54dacaae042aea1b,,,,,,,program_load:pointer_provenance,,71,
+ranked_class,current,ea749ead1d8d985a45c2850a54dacaae042aea1b,,,,,,,program_load:other,,11,
+ranked_class,current,ea749ead1d8d985a45c2850a54dacaae042aea1b,,,,,,,linked,,11,
+ranked_class,current,ea749ead1d8d985a45c2850a54dacaae042aea1b,,,,,,,program_load:ownership,,3,
+ranked_class,current,ea749ead1d8d985a45c2850a54dacaae042aea1b,,,,,,,program_load:loop_bound,,2,
+ranked_class,current,ea749ead1d8d985a45c2850a54dacaae042aea1b,,,,,,,program_load:offset_bounds,,1,
+ranked_class,current,ea749ead1d8d985a45c2850a54dacaae042aea1b,,,,,,,uncompiled_callee,,1,
+summary,current,ea749ead1d8d985a45c2850a54dacaae042aea1b,,,,,,,,program_load_refusals,88,
+summary,current,ea749ead1d8d985a45c2850a54dacaae042aea1b,,,,,,,,exact_messages_vs_current,88,
+summary,current,ea749ead1d8d985a45c2850a54dacaae042aea1b,,,,,,,,exact_positions_vs_current,88,
+summary,current,ea749ead1d8d985a45c2850a54dacaae042aea1b,,,,,,,,exact_entry_instruction_counts_vs_current,88,
+retained_image_fixed_body,control,retained aa8331 image; source verifier checksum e96d53bd8,_raw_read_unlock_bh,linked,1,1,,,linked,linked,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,nr_iowait_cpu,program_load,0,1,,,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,__free_pages,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,set_user_nice,image-link,0,0,,,image-link,"image-link: unmatched source storage type 62443 task_struct
+",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,__cond_resched_rwlock_read,entry_site,0,0,,,entry_site,emitted_native_contract_context_contract,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,uprobe_munmap,image-link,0,0,,,image-link,"image-link: unmatched source storage type 53579 mm_struct
+",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,print_dl_stats,program_load,0,1,,,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,acpi_isa_irq_to_gsi,program_load,0,1,,,program_load:pointer_provenance,R1 invalid mem access 'ptr_or_null_',1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,update_curr_fair,program_load,0,1,,,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,resched_cpu,program_load,0,1,,,program_load:pointer_provenance,"R9 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,balance_push_set,program_load,0,1,,,program_load:pointer_provenance,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,__enable_irq,program_load,0,1,,,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,unmap_mapping_range,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,writeback_inodes_sb_nr,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,__irq_msi_compose_msg,program_load,0,1,,,program_load:pointer_provenance,R4 invalid mem access 'ptr_or_null_',1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,simple_unlink,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,proc_flush_pid,image-link,0,0,,,image-link,"image-link: unmatched source storage type 56638 pid
+",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,simple_done_creating,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,filemap_get_folios,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,cpuhp_rollback_install,program_load,0,1,,,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,try_to_writeback_inodes_sb,program_load,0,1,,,program_load:pointer_provenance,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,update_other_load_avgs,image-link,0,0,,,image-link,"image-link: unmatched source storage type 58688 rcu
+",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,quiet_vmstat,program_load,0,1,,,program_load:offset_bounds,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,
+retained_image_fixed_body,control,retained aa8331 image; source verifier checksum e96d53bd8,__ns_common_free,entry_prepare,0,0,,,uncompiled_callee,emit: missing_compiled_dependency,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,sysfs_create_link_sd,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,irq_force_affinity,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,mod_timer_pending,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,dl_server_stop,program_load,0,1,,,program_load:pointer_provenance,R1 invalid mem access 'ptr_or_null_',1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,__set_cpus_allowed_ptr,image-link,0,0,,,image-link,"image-link: unmatched source storage type 62443 task_struct
+",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,unpin_folio,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,rt_mutex_postunlock,program_load,0,1,,,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,print_rt_stats,program_load,0,1,,,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,shrink_dcache_parent,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,task_dead_fair,image-link,0,0,,,image-link,"image-link: unmatched source storage type 62443 task_struct
+",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,choose_mountpoint,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,default_cpu_present_to_apicid,program_load,0,1,,,program_load:other,"R4 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,adjust_resource,program_load,0,1,,,program_load:pointer_provenance,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,blocking_notifier_chain_register,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,pid_update_inode,image-link,0,0,,,image-link,"image-link: unmatched source storage type 62443 task_struct
+",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,unlink_file_vma_batch_final,program_load,0,1,,,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,
+retained_image_fixed_body,control,retained aa8331 image; source verifier checksum e96d53bd8,add_timer,linked,1,1,,,linked,linked,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,bpf_task_release,image-link,0,0,,,image-link,"image-link: unmatched source storage type 62443 task_struct
+",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,__cond_resched_rwlock_write,entry_site,0,0,,,entry_site,emitted_native_contract_context_contract,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,truncate_inode_folio,program_load,0,1,,,program_load:other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,
+retained_image_fixed_body,control,retained aa8331 image; source verifier checksum e96d53bd8,arch_randomize_brk,image-link,0,0,,,image-link,"image-link: unmatched source storage type 53579 mm_struct
+",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,unpin_user_folio,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,irq_activate_and_startup,program_load,0,1,,,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,irq_shutdown_and_deactivate,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,decay_pcp_high,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,control,retained aa8331 image; source verifier checksum e96d53bd8,_raw_read_lock_bh,linked,1,1,,,linked,linked,1,
+retained_image_fixed_body,control,retained aa8331 image; source verifier checksum e96d53bd8,add_timer_local,linked,1,1,,,linked,linked,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,irq_affinity_proc_show,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,shmem_uncharge,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,hrtimer_cancel,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,generic_error_remove_folio,program_load,0,1,,,program_load:pointer_provenance,R2 invalid mem access 'untrusted_ptr_or_null_',1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,__cond_resched_lock,entry_site,0,0,,,entry_site,emitted_native_contract_context_contract,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,free_frozen_pages_nolock,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,folio_end_private_2,program_load,0,1,,,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,text_poke_apply_relocation,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,control,retained aa8331 image; source verifier checksum e96d53bd8,add_timer_global,linked,1,1,,,linked,linked,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,irq_effective_aff_proc_show,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,
+retained_image_fixed_body,control,retained aa8331 image; source verifier checksum e96d53bd8,arch_sync_kernel_mappings,linked,1,1,,,linked,linked,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,free_frozen_pages,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,iomem_fs_init_fs_context,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,control,retained aa8331 image; source verifier checksum e96d53bd8,__x64_sys_sched_getscheduler,image-link,0,0,,,image-link,"image-link: unmatched source storage type 62443 task_struct
+",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,xfeature_get_offset,program_load,0,1,,,program_load:loop_bound,infinite loop detected at insn 19,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,free_pages_nolock,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,tid_fd_update_inode,image-link,0,0,,,image-link,"image-link: unmatched source storage type 62443 task_struct
+",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,timer_reduce,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,task_dump_owner,image-link,0,0,,,image-link,"image-link: unmatched source storage type 62443 task_struct
+",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,__register_binfmt,program_load,0,1,,,program_load:pointer_provenance,R1 invalid mem access 'ptr_or_null_',1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,hrtimer_sleeper_start_expires,program_load,0,1,,,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,
+retained_image_fixed_body,control,retained aa8331 image; source verifier checksum e96d53bd8,__local_bh_enable_ip,linked,1,1,,,linked,linked,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,ptrace_may_access,image-link,0,0,,,image-link,"image-link: unmatched source storage type 62443 task_struct
+",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,mlock_drain_remote,program_load,0,1,,,program_load:other,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",1,
+retained_image_fixed_body,control,retained aa8331 image; source verifier checksum e96d53bd8,apic_ap_setup,linked,1,1,,,linked,linked,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,irq_set_affinity,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,writeback_inodes_sb,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,request_resource,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,bdi_set_min_ratio,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,cap_task_setscheduler,image-link,0,0,,,image-link,"image-link: unmatched source storage type 62443 task_struct
+",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,set_dumpable,image-link,0,0,,,image-link,"image-link: unmatched source storage type 53579 mm_struct
+",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,set_anon_super_fc,program_load,0,1,,,program_load:pointer_provenance,R6 invalid mem access 'trusted_ptr_or_null_',1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,proc_tgid_stat,image-link,0,0,,,image-link,"image-link: unmatched source storage type 56638 pid
+",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,trace_syscall_exit,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,set_direct_map_valid_noflush,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,control,retained aa8331 image; source verifier checksum e96d53bd8,acpi_get_override_irq,linked,1,1,,,linked,linked,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,resched_curr_lazy,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,rcu_get_gpwrap_count,program_load,0,1,,,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,dma_direct_free_pages,program_load,0,1,,,program_load:other,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,blocking_notifier_chain_register_unique_prio,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,tick_handle_periodic,program_load,0,1,,,program_load:loop_bound,infinite loop detected at insn 21,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,bdi_set_min_ratio_no_scale,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,devpts_new_index,program_load,0,1,,,program_load:other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,need_mlock_drain,program_load,0,1,,,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,mnt_may_suid,program_load,0,1,,,program_load:pointer_provenance,R1 invalid mem access 'ptr_or_null_',1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,filemap_fdatawait_range,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,mod_timer,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg0,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,irq_affinity_list_proc_show,program_load,0,1,,,program_load:pointer_provenance,Possibly NULL pointer passed to trusted arg1,1,
+retained_image_fixed_body,stopped,retained aa8331 image; source verifier checksum e96d53bd8,get_nr_dirty_inodes,program_load,0,1,,,program_load:pointer_provenance,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,
+historical_body,stopped,,text_poke_apply_relocation,,1,,,,,inserted NULL checks and fault paths,3,
+historical_body,stopped,,xfeature_get_offset,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,acpi_isa_irq_to_gsi,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,__irq_msi_compose_msg,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,default_cpu_present_to_apicid,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,set_direct_map_valid_noflush,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,cpuhp_rollback_install,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,request_resource,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,adjust_resource,,1,,,,,inserted NULL checks and fault paths,5,
+historical_body,stopped,,iomem_fs_init_fs_context,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,ptrace_may_access,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,blocking_notifier_chain_register_unique_prio,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,blocking_notifier_chain_register,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,__set_cpus_allowed_ptr,,1,,,,,inserted NULL checks and fault paths,6,
+historical_body,stopped,,__cond_resched_rwlock_write,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,__cond_resched_rwlock_read,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,__cond_resched_lock,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,resched_curr_lazy,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,resched_cpu,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,nr_iowait_cpu,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,balance_push_set,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,task_dead_fair,,1,,,,,inserted NULL checks and fault paths,3,
+historical_body,stopped,,update_curr_fair,,1,,,,,inserted NULL checks and fault paths,6,
+historical_body,stopped,,set_user_nice,,1,,,,,inserted NULL checks and fault paths,3,
+historical_body,stopped,,print_rt_stats,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,update_other_load_avgs,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,dl_server_stop,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,print_dl_stats,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,rt_mutex_postunlock,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,__enable_irq,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,irq_set_affinity,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,irq_force_affinity,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,irq_activate_and_startup,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,irq_shutdown_and_deactivate,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,irq_effective_aff_proc_show,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,irq_affinity_list_proc_show,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,irq_affinity_proc_show,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,rcu_get_gpwrap_count,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,dma_direct_free_pages,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,trace_syscall_exit,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,timer_reduce,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,mod_timer_pending,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,mod_timer,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,hrtimer_sleeper_start_expires,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,hrtimer_cancel,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,tick_handle_periodic,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,bpf_task_release,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,uprobe_munmap,,1,,,,,inserted NULL checks and fault paths,3,
+historical_body,stopped,,folio_end_private_2,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,filemap_get_folios,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,filemap_fdatawait_range,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,bdi_set_min_ratio_no_scale,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,bdi_set_min_ratio,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,generic_error_remove_folio,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,truncate_inode_folio,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,shmem_uncharge,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,quiet_vmstat,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,unpin_user_folio,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,unpin_folio,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,unmap_mapping_range,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,mlock_drain_remote,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,need_mlock_drain,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,unlink_file_vma_batch_final,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,__free_pages,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,decay_pcp_high,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,free_frozen_pages,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,free_frozen_pages_nolock,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,free_pages_nolock,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,set_anon_super_fc,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,set_dumpable,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,__register_binfmt,,1,,,,,inserted NULL checks and fault paths,4,
+historical_body,stopped,,choose_mountpoint,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,shrink_dcache_parent,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,get_nr_dirty_inodes,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,mnt_may_suid,,0,,,,,inserted NULL checks and fault paths,6,
+historical_body,stopped,,simple_unlink,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,simple_done_creating,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,writeback_inodes_sb_nr,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,writeback_inodes_sb,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,try_to_writeback_inodes_sb,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,task_dump_owner,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,pid_update_inode,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,proc_flush_pid,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,proc_tgid_stat,,1,,,,,inserted NULL checks and fault paths,4,
+historical_body,stopped,,tid_fd_update_inode,,1,,,,,inserted NULL checks and fault paths,2,
+historical_body,stopped,,sysfs_create_link_sd,,1,,,,,inserted NULL checks and fault paths,3,
+historical_body,stopped,,devpts_new_index,,1,,,,,inserted NULL checks and fault paths,1,
+historical_body,stopped,,cap_task_setscheduler,,1,,,,,inserted NULL checks and fault paths,1,
+scope,,,,,,,,,,kernel_good_bad_bracket,0,
+scope,,,,,,,,,,kernel_commits_reverted,0,
+scope,,,,,,,,,,compiler_framework_source_changes,0,
+scope,,,,,,,,,,frozen_binding_census_rerun,0,
+scope,,,,,,,,,,whole_image_gain_unmeasured,,
+scope,,,,,,,,,,target_174_of_200_unmet,,
+input_history,,0b71ae5349b89fb19549961dd61ed6597db91612,,,,,,,,"introduced direct compile default and empty check scope; static history, not a proven census culprit",,
+input_history,,ea2f69ea155de98f83d6db95daddd85453041396,,,,,,,,measurement switched retained guarded bodies to fresh configured-C direct bodies; comparison is not a kernel-only test,,

@@ -1,0 +1,25 @@
+{
+  "raw": "results/p-kernel-bisect-20261025",
+  "pins": {
+    "earlier": "728fff134a40d41ef111350f880a35db49903958",
+    "current": "ea749ead1d8d985a45c2850a54dacaae042aea1b",
+    "recovered": "e96d53bd85913f540a76d132d39646061aa1befd"
+  },
+  "selection": {
+    "verifier_stops": 88,
+    "previously_linked_controls": 12,
+    "source": "results/p-kernel-bisect-20261025/selection.json"
+  },
+  "configuration": "/workspaces/canonical/20261006-2d3e88d9f/kernel.config",
+  "header_overlay": "include/linux/module.h from ea749ead1; identical disabled-module API stub in all builds",
+  "compiler": "LLVM18.1.3 BPFv4; ca06ac5f6c tool bank",
+  "verifier": "Linux7.1.8 L1, inherited2048 subprogram limit (upstream256 not measured), unchanged1M instruction budget",
+  "framework": "results/p-kernel-bisect-20261025/kit.json",
+  "source_checks_inserted": 0,
+  "recovered_input_recipe": "earlier-pin final IR and fields rebound to recovered image with shared image-link and field-relocate",
+  "rebuilt_input_recipe": "configured C, direct mode, matching native headers/BTF; existing optional-collector fallback for two roots",
+  "frozen_census": "not rerun: measurement only, no compiler/framework/kernel source change",
+  "whole_image_gain": "unmeasured",
+  "kernel_revert": null,
+  "stop": "/workspaces/.agent-state/ebpfos-lanes/P/STOP"
+}

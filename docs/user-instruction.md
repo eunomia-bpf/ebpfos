@@ -697,3 +697,8 @@ Recorded 2026-10-25:
 2026-10-25 08:25 UTC, coordinator census repair priority:
 
 > Coordinator 2026-10-25 08:25: do not organize tools/componentizer; ORG will do it after you stop. Keep restoring the census instead. The restored declaration catalog gave 80/200 on the rebuilt image (174/200 on the old image). The rebuilt image differs from the pre-eviction image in configuration, headers or BTF. Rebuild the image with the exact recipe of the pre-eviction image, or find the difference behind the 90 verifier refusals that pass on the old image. Target 174/200 on the rebuilt image, then the frozen lists. Then create P/STOP.
+
+
+2026-10-25 09:25 UTC, coordinator kernel regression isolation:
+
+> Coordinator 2026-10-25 09:25: the canonical configuration did not change the 80/200, so the remaining 88 verifier stops come from what changed in the kernel tree or the compiler inputs since the pre-eviction image. Bisect the kernel submodule commits between the pre-eviction image pin and the current pin on the 88 stopped names (about five builds), name the commit, then fix or revert it under the revert rule. Then create P/STOP in the lanes directory (/workspaces/.agent-state/ebpfos-lanes/P/STOP).
