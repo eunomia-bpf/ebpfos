@@ -115,6 +115,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [A weak source body is not the winning entry](lessons/weak-source-native-entry.md) — A discarded weak definition must not inherit another source file's native symbol; retain the winning declaration's separate unit.
+
 - [Copied source declarations](lessons/copied-source-declarations.md) — Copied SDK paths can split one inline unit; debug-prefix mapping retains source identity without changing runtime file strings.
 
 - [Clang treated bitcode .o as a linker input](lessons/clang-bitcode-input-suffix.md) — Compile retained ThinLTO members with an explicit IR input kind; a zero driver exit can accompany an unused input and no output.

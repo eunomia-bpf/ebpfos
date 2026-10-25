@@ -143,6 +143,38 @@ const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));
             self.assertEqual(plan['symbols'],[])
             self.assertIn('unresolved_inline_record',{r['reason'] for r in plan['refusals']})
 
+    def test_discarded_weak_source_cannot_bind_the_winning_definition(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            (root/'weak.c').write_text('__attribute__((weak,noinline)) int helper(int x){return x*3+7;}int first(int x){return helper(x)+1;}\n')
+            (root/'winner.c').write_text('__attribute__((noinline)) int helper(int x){return x+100;}\n')
+            (root/'main.c').write_text('int first(int),helper(int);int main(void){return first(3)!=104 || helper(7)!=107;}const void *__start_mcount_loc[] __attribute__((section(".sites"),used))={helper,first,main};const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));\n')
+            subprocess.run(['clang-18','-O2','-g','-fno-pie','-no-pie',root/'weak.c',root/'winner.c',root/'main.c','-o',root/'image'],check=True,capture_output=True)
+            subprocess.run([root/'image'],check=True)
+            subprocess.run(['clang-18','-O2','-g','-emit-llvm','-Xclang','-disable-llvm-passes','-c',root/'weak.c','-o',root/'source.bc'],check=True,capture_output=True)
+            inventory=json.loads(subprocess.check_output([self.reader,root/'source.bc',root/'image']))
+            prepared=units(inventory)
+            weak,=[r for r in prepared if r['function']=='helper']
+            self.assertEqual(weak['native_definitions'],[])
+            self.assertEqual(weak['native_copies'],[])
+            self.assertEqual(transaction(prepared,['helper','first'])['symbols'],[])
+            winner,=[r for r in prepared if r['source_name']=='helper' and r['file']==str(root/'winner.c')]
+            self.assertEqual(transaction(prepared,[winner['function']])['symbols'],['helper'])
+            self.assertEqual(transaction(prepared,['first'])['symbols'],['first'])
+            (root/'external.c').write_text('int helper(int x){return x*9;}\n')
+            subprocess.run(['clang-18','-O2','-g','-emit-llvm','-c',root/'external.c','-o',root/'external.bc'],check=True,capture_output=True)
+            mismatched=units(json.loads(subprocess.check_output([self.reader,root/'external.bc',root/'image'])))
+            external,=[r for r in mismatched if r['function']=='helper']
+            self.assertEqual(external['native_definitions'],[])
+            self.assertEqual(transaction(mismatched,['helper'])['symbols'],[])
+            stripped=root/'stripped'
+            subprocess.run(['llvm-objcopy-18','--remove-section=.debug_info',root/'image',stripped],check=True,capture_output=True)
+            missing=units(json.loads(subprocess.check_output([self.reader,root/'source.bc',stripped])))
+            weak,=[r for r in missing if r['function']=='helper']
+            self.assertEqual(weak['native_definitions'],[])
+            self.assertEqual(weak['unresolved_native_ranges'],1)
+            self.assertEqual(transaction(missing,['helper'])['symbols'],[])
+
     def test_bad_inlining_record_refuses_before_inventory_publication(self):
         with tempfile.TemporaryDirectory() as directory:
             root,records=self.record_fixture(directory)

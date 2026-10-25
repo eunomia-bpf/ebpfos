@@ -1,0 +1,228 @@
+scope,mode,cohort,metric,function,value,unit,detail
+canonical_source_preparation,existing,census-3707,names,,3707,names,
+canonical_source_preparation,existing,census-3707,reserve_entries,,0,names,
+canonical_source_preparation,existing,census-3707,before_prepared,,3155,names,
+canonical_source_preparation,existing,census-3707,after_prepared,,3155,names,
+canonical_source_preparation,existing,census-3707,retained,,3155,names,
+canonical_source_preparation,existing,census-3707,blocked,,552,names,
+canonical_source_preparation,existing,census-3707,gained,,0,names,
+canonical_source_preparation,existing,census-3707,lost,,0,names,
+canonical_source_preparation,existing,census-1465,names,,1465,names,
+canonical_source_preparation,existing,census-1465,reserve_entries,,0,names,
+canonical_source_preparation,existing,census-1465,before_prepared,,1381,names,
+canonical_source_preparation,existing,census-1465,after_prepared,,1381,names,
+canonical_source_preparation,existing,census-1465,retained,,1381,names,
+canonical_source_preparation,existing,census-1465,blocked,,84,names,
+canonical_source_preparation,existing,census-1465,gained,,0,names,
+canonical_source_preparation,existing,census-1465,lost,,0,names,
+canonical_source_preparation,existing,canonical-20965,names,,20965,names,
+canonical_source_preparation,existing,canonical-20965,reserve_entries,,0,names,
+canonical_source_preparation,existing,canonical-20965,before_prepared,,14634,names,
+canonical_source_preparation,existing,canonical-20965,after_prepared,,14634,names,
+canonical_source_preparation,existing,canonical-20965,retained,,14634,names,
+canonical_source_preparation,existing,canonical-20965,blocked,,6331,names,
+canonical_source_preparation,existing,canonical-20965,gained,,0,names,
+canonical_source_preparation,existing,canonical-20965,lost,,0,names,
+canonical_source_preparation,reservation,census-3707,names,,3707,names,
+canonical_source_preparation,reservation,census-3707,reserve_entries,,1,names,
+canonical_source_preparation,reservation,census-3707,before_prepared,,3574,names,
+canonical_source_preparation,reservation,census-3707,after_prepared,,3574,names,
+canonical_source_preparation,reservation,census-3707,retained,,3574,names,
+canonical_source_preparation,reservation,census-3707,blocked,,133,names,
+canonical_source_preparation,reservation,census-3707,gained,,0,names,
+canonical_source_preparation,reservation,census-3707,lost,,0,names,
+canonical_source_preparation,reservation,census-1465,names,,1465,names,
+canonical_source_preparation,reservation,census-1465,reserve_entries,,1,names,
+canonical_source_preparation,reservation,census-1465,before_prepared,,1402,names,
+canonical_source_preparation,reservation,census-1465,after_prepared,,1402,names,
+canonical_source_preparation,reservation,census-1465,retained,,1402,names,
+canonical_source_preparation,reservation,census-1465,blocked,,63,names,
+canonical_source_preparation,reservation,census-1465,gained,,0,names,
+canonical_source_preparation,reservation,census-1465,lost,,0,names,
+canonical_source_preparation,reservation,canonical-20965,names,,20965,names,
+canonical_source_preparation,reservation,canonical-20965,reserve_entries,,1,names,
+canonical_source_preparation,reservation,canonical-20965,before_prepared,,18529,names,
+canonical_source_preparation,reservation,canonical-20965,after_prepared,,18529,names,
+canonical_source_preparation,reservation,canonical-20965,retained,,18529,names,
+canonical_source_preparation,reservation,canonical-20965,blocked,,2436,names,
+canonical_source_preparation,reservation,canonical-20965,gained,,0,names,
+canonical_source_preparation,reservation,canonical-20965,lost,,0,names,
+weak_source_preparation,existing,census-3707,names,,3707,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,census-3707,reserve_entries,,0,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,census-3707,before_prepared,,3155,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,census-3707,after_prepared,,3154,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,census-3707,retained,,3154,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,census-3707,blocked,,552,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,census-3707,gained,,0,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,census-3707,lost,,1,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,census-3707,lost_name,arch_protect_bpf_trampoline,1,names,"Discarded weak source input; winning native source units remain prepared. [{""function"": ""arch_protect_bpf_trampoline"", ""symbol"": ""arch_protect_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}]"
+weak_source_preparation,existing,census-1465,names,,1465,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,census-1465,reserve_entries,,0,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,census-1465,before_prepared,,1381,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,census-1465,after_prepared,,1380,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,census-1465,retained,,1380,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,census-1465,blocked,,84,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,census-1465,gained,,0,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,census-1465,lost,,1,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,census-1465,lost_name,arch_protect_bpf_trampoline,1,names,"Discarded weak source input; winning native source units remain prepared. [{""function"": ""arch_protect_bpf_trampoline"", ""symbol"": ""arch_protect_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}]"
+weak_source_preparation,existing,canonical-20965,names,,20965,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,canonical-20965,reserve_entries,,0,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,canonical-20965,before_prepared,,14634,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,canonical-20965,after_prepared,,14628,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,canonical-20965,retained,,14628,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,canonical-20965,blocked,,6331,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,canonical-20965,gained,,0,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,canonical-20965,lost,,6,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,existing,canonical-20965,lost_name,arch_alloc_bpf_trampoline,1,names,"Discarded weak source input; winning native source units remain prepared. [{""function"": ""arch_alloc_bpf_trampoline"", ""symbol"": ""arch_alloc_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}, {""function"": ""arch_alloc_bpf_trampoline"", ""symbol"": ""arch_alloc_bpf_trampoline"", ""reason"": ""unresolved_inline_record""}]"
+weak_source_preparation,existing,canonical-20965,lost_name,arch_bpf_trampoline_size,1,names,"Discarded weak source input; winning native source units remain prepared. [{""function"": ""arch_bpf_trampoline_size"", ""symbol"": ""arch_bpf_trampoline_size"", ""reason"": ""no_surviving_native_copy""}]"
+weak_source_preparation,existing,canonical-20965,lost_name,arch_free_bpf_trampoline,1,names,"Discarded weak source input; winning native source units remain prepared. [{""function"": ""arch_free_bpf_trampoline"", ""symbol"": ""arch_free_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}]"
+weak_source_preparation,existing,canonical-20965,lost_name,arch_prepare_bpf_call,1,names,"Discarded weak source input; winning native source units remain prepared. [{""function"": ""arch_prepare_bpf_call"", ""symbol"": ""arch_prepare_bpf_call"", ""reason"": ""no_surviving_native_copy""}]"
+weak_source_preparation,existing,canonical-20965,lost_name,arch_prepare_bpf_trampoline,1,names,"Discarded weak source input; winning native source units remain prepared. [{""function"": ""arch_prepare_bpf_trampoline"", ""symbol"": ""arch_prepare_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}]"
+weak_source_preparation,existing,canonical-20965,lost_name,arch_protect_bpf_trampoline,1,names,"Discarded weak source input; winning native source units remain prepared. [{""function"": ""arch_protect_bpf_trampoline"", ""symbol"": ""arch_protect_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}]"
+weak_source_preparation,reservation,census-3707,names,,3707,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,census-3707,reserve_entries,,1,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,census-3707,before_prepared,,3574,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,census-3707,after_prepared,,3573,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,census-3707,retained,,3573,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,census-3707,blocked,,133,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,census-3707,gained,,0,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,census-3707,lost,,1,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,census-3707,lost_name,arch_protect_bpf_trampoline,1,names,"Discarded weak source input; winning native source units remain prepared. [{""function"": ""arch_protect_bpf_trampoline"", ""symbol"": ""arch_protect_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}]"
+weak_source_preparation,reservation,census-1465,names,,1465,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,census-1465,reserve_entries,,1,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,census-1465,before_prepared,,1402,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,census-1465,after_prepared,,1401,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,census-1465,retained,,1401,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,census-1465,blocked,,63,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,census-1465,gained,,0,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,census-1465,lost,,1,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,census-1465,lost_name,arch_protect_bpf_trampoline,1,names,"Discarded weak source input; winning native source units remain prepared. [{""function"": ""arch_protect_bpf_trampoline"", ""symbol"": ""arch_protect_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}]"
+weak_source_preparation,reservation,canonical-20965,names,,20965,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,canonical-20965,reserve_entries,,1,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,canonical-20965,before_prepared,,18529,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,canonical-20965,after_prepared,,18523,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,canonical-20965,retained,,18523,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,canonical-20965,blocked,,2436,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,canonical-20965,gained,,0,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,canonical-20965,lost,,6,names,Discarded weak source input; winning native source units remain prepared.
+weak_source_preparation,reservation,canonical-20965,lost_name,arch_alloc_bpf_trampoline,1,names,"Discarded weak source input; winning native source units remain prepared. [{""function"": ""arch_alloc_bpf_trampoline"", ""symbol"": ""arch_alloc_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}, {""function"": ""arch_alloc_bpf_trampoline"", ""symbol"": ""arch_alloc_bpf_trampoline"", ""reason"": ""unresolved_inline_record""}]"
+weak_source_preparation,reservation,canonical-20965,lost_name,arch_bpf_trampoline_size,1,names,"Discarded weak source input; winning native source units remain prepared. [{""function"": ""arch_bpf_trampoline_size"", ""symbol"": ""arch_bpf_trampoline_size"", ""reason"": ""no_surviving_native_copy""}]"
+weak_source_preparation,reservation,canonical-20965,lost_name,arch_free_bpf_trampoline,1,names,"Discarded weak source input; winning native source units remain prepared. [{""function"": ""arch_free_bpf_trampoline"", ""symbol"": ""arch_free_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}]"
+weak_source_preparation,reservation,canonical-20965,lost_name,arch_prepare_bpf_call,1,names,"Discarded weak source input; winning native source units remain prepared. [{""function"": ""arch_prepare_bpf_call"", ""symbol"": ""arch_prepare_bpf_call"", ""reason"": ""no_surviving_native_copy""}]"
+weak_source_preparation,reservation,canonical-20965,lost_name,arch_prepare_bpf_trampoline,1,names,"Discarded weak source input; winning native source units remain prepared. [{""function"": ""arch_prepare_bpf_trampoline"", ""symbol"": ""arch_prepare_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}]"
+weak_source_preparation,reservation,canonical-20965,lost_name,arch_protect_bpf_trampoline,1,names,"Discarded weak source input; winning native source units remain prepared. [{""function"": ""arch_protect_bpf_trampoline"", ""symbol"": ""arch_protect_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}]"
+common_source_preparation,existing,common-source-selectors,names,,35409,names,
+common_source_preparation,existing,common-source-selectors,reserve_entries,,0,names,
+common_source_preparation,existing,common-source-selectors,before_prepared,,25368,names,
+common_source_preparation,existing,common-source-selectors,after_prepared,,25361,names,
+common_source_preparation,existing,common-source-selectors,retained,,25361,names,
+common_source_preparation,existing,common-source-selectors,blocked,,10041,names,
+common_source_preparation,existing,common-source-selectors,gained,,0,names,
+common_source_preparation,existing,common-source-selectors,lost,,7,names,
+common_source_preparation,existing,common-source-selectors,lost_name,arch_alloc_bpf_trampoline,1,names,"Refuse discarded weak source or its unresolved inline caller; no guessed native binding. [{""function"": ""arch_alloc_bpf_trampoline"", ""symbol"": ""arch_alloc_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}, {""function"": ""arch_alloc_bpf_trampoline"", ""symbol"": ""arch_alloc_bpf_trampoline"", ""reason"": ""unresolved_inline_record""}]"
+common_source_preparation,existing,common-source-selectors,lost_name,arch_bpf_trampoline_size,1,names,"Refuse discarded weak source or its unresolved inline caller; no guessed native binding. [{""function"": ""arch_bpf_trampoline_size"", ""symbol"": ""arch_bpf_trampoline_size"", ""reason"": ""no_surviving_native_copy""}]"
+common_source_preparation,existing,common-source-selectors,lost_name,arch_free_bpf_trampoline,1,names,"Refuse discarded weak source or its unresolved inline caller; no guessed native binding. [{""function"": ""arch_free_bpf_trampoline"", ""symbol"": ""arch_free_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}]"
+common_source_preparation,existing,common-source-selectors,lost_name,arch_prepare_bpf_call,1,names,"Refuse discarded weak source or its unresolved inline caller; no guessed native binding. [{""function"": ""arch_prepare_bpf_call"", ""symbol"": ""arch_prepare_bpf_call"", ""reason"": ""no_surviving_native_copy""}]"
+common_source_preparation,existing,common-source-selectors,lost_name,arch_prepare_bpf_trampoline,1,names,"Refuse discarded weak source or its unresolved inline caller; no guessed native binding. [{""function"": ""arch_prepare_bpf_trampoline"", ""symbol"": ""arch_prepare_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}]"
+common_source_preparation,existing,common-source-selectors,lost_name,arch_protect_bpf_trampoline,1,names,"Refuse discarded weak source or its unresolved inline caller; no guessed native binding. [{""function"": ""arch_protect_bpf_trampoline"", ""symbol"": ""arch_protect_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}]"
+common_source_preparation,existing,common-source-selectors,lost_name,source:/workspaces/repository/.build/wk-link-image/source/include/linux/vmalloc.h:297:set_vm_flush_reset_perms,1,names,"Refuse discarded weak source or its unresolved inline caller; no guessed native binding. [{""function"": ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/vmalloc.h:297:set_vm_flush_reset_perms"", ""symbol"": ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/vmalloc.h:297:set_vm_flush_reset_perms"", ""reason"": ""unresolved_inline_record""}]"
+common_source_preparation,reservation,common-source-selectors,names,,35409,names,
+common_source_preparation,reservation,common-source-selectors,reserve_entries,,1,names,
+common_source_preparation,reservation,common-source-selectors,before_prepared,,32283,names,
+common_source_preparation,reservation,common-source-selectors,after_prepared,,32276,names,
+common_source_preparation,reservation,common-source-selectors,retained,,32276,names,
+common_source_preparation,reservation,common-source-selectors,blocked,,3126,names,
+common_source_preparation,reservation,common-source-selectors,gained,,0,names,
+common_source_preparation,reservation,common-source-selectors,lost,,7,names,
+common_source_preparation,reservation,common-source-selectors,lost_name,arch_alloc_bpf_trampoline,1,names,"Refuse discarded weak source or its unresolved inline caller; no guessed native binding. [{""function"": ""arch_alloc_bpf_trampoline"", ""symbol"": ""arch_alloc_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}, {""function"": ""arch_alloc_bpf_trampoline"", ""symbol"": ""arch_alloc_bpf_trampoline"", ""reason"": ""unresolved_inline_record""}]"
+common_source_preparation,reservation,common-source-selectors,lost_name,arch_bpf_trampoline_size,1,names,"Refuse discarded weak source or its unresolved inline caller; no guessed native binding. [{""function"": ""arch_bpf_trampoline_size"", ""symbol"": ""arch_bpf_trampoline_size"", ""reason"": ""no_surviving_native_copy""}]"
+common_source_preparation,reservation,common-source-selectors,lost_name,arch_free_bpf_trampoline,1,names,"Refuse discarded weak source or its unresolved inline caller; no guessed native binding. [{""function"": ""arch_free_bpf_trampoline"", ""symbol"": ""arch_free_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}]"
+common_source_preparation,reservation,common-source-selectors,lost_name,arch_prepare_bpf_call,1,names,"Refuse discarded weak source or its unresolved inline caller; no guessed native binding. [{""function"": ""arch_prepare_bpf_call"", ""symbol"": ""arch_prepare_bpf_call"", ""reason"": ""no_surviving_native_copy""}]"
+common_source_preparation,reservation,common-source-selectors,lost_name,arch_prepare_bpf_trampoline,1,names,"Refuse discarded weak source or its unresolved inline caller; no guessed native binding. [{""function"": ""arch_prepare_bpf_trampoline"", ""symbol"": ""arch_prepare_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}]"
+common_source_preparation,reservation,common-source-selectors,lost_name,arch_protect_bpf_trampoline,1,names,"Refuse discarded weak source or its unresolved inline caller; no guessed native binding. [{""function"": ""arch_protect_bpf_trampoline"", ""symbol"": ""arch_protect_bpf_trampoline"", ""reason"": ""no_surviving_native_copy""}]"
+common_source_preparation,reservation,common-source-selectors,lost_name,source:/workspaces/repository/.build/wk-link-image/source/include/linux/vmalloc.h:297:set_vm_flush_reset_perms,1,names,"Refuse discarded weak source or its unresolved inline caller; no guessed native binding. [{""function"": ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/vmalloc.h:297:set_vm_flush_reset_perms"", ""symbol"": ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/vmalloc.h:297:set_vm_flush_reset_perms"", ""reason"": ""unresolved_inline_record""}]"
+real_linux_weak_binding,,,wrong_native_definition_before,arch_alloc_bpf_trampoline,1,entries,/workspaces/repository/.build/wk-link-image/source/kernel/bpf/trampoline.c:1538
+real_linux_weak_binding,,,wrong_native_definition_after,arch_alloc_bpf_trampoline,0,entries,"[{""function"": ""arch_alloc_bpf_trampoline"", ""reason"": ""no_surviving_native_copy"", ""symbol"": ""arch_alloc_bpf_trampoline""}, {""function"": ""arch_alloc_bpf_trampoline"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""arch_alloc_bpf_trampoline""}]"
+real_linux_winning_definition,,,source_unit_prepared,arch_alloc_bpf_trampoline,1,boolean,"{""selector"": ""source:/workspaces/repository/.build/wk-link-image/source/arch/x86/net/bpf_jit_comp.c:3709:arch_alloc_bpf_trampoline"", ""symbols"": [""arch_alloc_bpf_trampoline"", ""bpf_struct_ops_prepare_trampoline"", ""bpf_trampoline_update""]}"
+real_linux_weak_binding,,,wrong_native_definition_before,arch_bpf_trampoline_size,1,entries,/workspaces/repository/.build/wk-link-image/source/kernel/bpf/trampoline.c:1565
+real_linux_weak_binding,,,wrong_native_definition_after,arch_bpf_trampoline_size,0,entries,"[{""function"": ""arch_bpf_trampoline_size"", ""reason"": ""no_surviving_native_copy"", ""symbol"": ""arch_bpf_trampoline_size""}]"
+real_linux_winning_definition,,,source_unit_prepared,arch_bpf_trampoline_size,1,boolean,"{""selector"": ""source:/workspaces/repository/.build/wk-link-image/source/arch/x86/net/bpf_jit_comp.c:3753:arch_bpf_trampoline_size"", ""symbols"": [""arch_bpf_trampoline_size""]}"
+real_linux_weak_binding,,,wrong_native_definition_before,arch_free_bpf_trampoline,1,entries,/workspaces/repository/.build/wk-link-image/source/kernel/bpf/trampoline.c:1550
+real_linux_weak_binding,,,wrong_native_definition_after,arch_free_bpf_trampoline,0,entries,"[{""function"": ""arch_free_bpf_trampoline"", ""reason"": ""no_surviving_native_copy"", ""symbol"": ""arch_free_bpf_trampoline""}]"
+real_linux_winning_definition,,,source_unit_prepared,arch_free_bpf_trampoline,1,boolean,"{""selector"": ""source:/workspaces/repository/.build/wk-link-image/source/arch/x86/net/bpf_jit_comp.c:3714:arch_free_bpf_trampoline"", ""symbols"": [""arch_free_bpf_trampoline"", ""bpf_struct_ops_image_free"", ""bpf_struct_ops_map_free_image"", ""bpf_struct_ops_prepare_trampoline"", ""bpf_tramp_image_free"", ""bpf_trampoline_update""]}"
+real_linux_weak_binding,,,wrong_native_definition_before,arch_prepare_bpf_call,1,entries,/workspaces/repository/.build/wk-link-image/source/kernel/bpf/trampoline.c:1571
+real_linux_weak_binding,,,wrong_native_definition_after,arch_prepare_bpf_call,0,entries,"[{""function"": ""arch_prepare_bpf_call"", ""reason"": ""no_surviving_native_copy"", ""symbol"": ""arch_prepare_bpf_call""}]"
+real_linux_winning_definition,,,source_unit_prepared,arch_prepare_bpf_call,1,boolean,"{""selector"": ""source:/workspaces/repository/.build/wk-link-image/source/arch/x86/net/bpf_jit_comp.c:3781:arch_prepare_bpf_call"", ""symbols"": [""arch_prepare_bpf_call""]}"
+real_linux_weak_binding,,,wrong_native_definition_before,arch_prepare_bpf_trampoline,1,entries,/workspaces/repository/.build/wk-link-image/source/kernel/bpf/trampoline.c:1530
+real_linux_weak_binding,,,wrong_native_definition_after,arch_prepare_bpf_trampoline,0,entries,"[{""function"": ""arch_prepare_bpf_trampoline"", ""reason"": ""no_surviving_native_copy"", ""symbol"": ""arch_prepare_bpf_trampoline""}]"
+real_linux_winning_definition,,,source_unit_prepared,arch_prepare_bpf_trampoline,1,boolean,"{""selector"": ""source:/workspaces/repository/.build/wk-link-image/source/arch/x86/net/bpf_jit_comp.c:3724:arch_prepare_bpf_trampoline"", ""symbols"": [""arch_prepare_bpf_trampoline""]}"
+real_linux_weak_binding,,,wrong_native_definition_before,arch_protect_bpf_trampoline,1,entries,/workspaces/repository/.build/wk-link-image/source/kernel/bpf/trampoline.c:1559
+real_linux_weak_binding,,,wrong_native_definition_after,arch_protect_bpf_trampoline,0,entries,"[{""function"": ""arch_protect_bpf_trampoline"", ""reason"": ""no_surviving_native_copy"", ""symbol"": ""arch_protect_bpf_trampoline""}]"
+real_linux_winning_definition,,,source_unit_prepared,arch_protect_bpf_trampoline,1,boolean,"{""selector"": ""source:/workspaces/repository/.build/wk-link-image/source/arch/x86/net/bpf_jit_comp.c:3719:arch_protect_bpf_trampoline"", ""symbols"": [""arch_protect_bpf_trampoline""]}"
+current_native_kvm,,,canonical_image_functions,,20965,functions,fixed denominator; current test is a 4-entry cut
+current_native_kvm,,,native_originals_relinked,,4,functions,"intlog10, intlog2, lcm, lcm_not_zero; actual Linux source, not fixture entries"
+current_native_kvm,,,whole_image_relinkable,,,functions,unmeasured outside this executed source unit
+current_native_kvm,,,changed_source_functions,,3,functions,"intlog10, intlog2, lcm source expressions; every containing entry rebuilt automatically"
+current_native_kvm,,,translation_units_per_generation,,2,translation units,full lib/math/lcm.c and lib/math/int_log.c; separate saved compiler recipes
+current_native_kvm,,,native_build_refusals,,2,refusals,omitted translation unit and duplicate translation unit; no module or manifest published
+current_native_kvm,,,native_source_generations,,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+current_native_kvm,,,source_unit_switches,,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+current_native_kvm,,,source_modules_unloaded,,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+current_native_kvm,,,entry_bytes_checked,,480,entries,direct JMP targets and exact original restorations
+current_native_kvm,,,behavior_cases,,920,cases,independent arithmetic oracle covers all original entries and all generations
+current_native_kvm,,,benchmark_calls,,96468992,calls,volatile imported function pointers prevent const-call hoisting
+current_native_kvm,,,unit_switch_p50,,578238.0,ns,4 original Linux entries; atomic source-unit publication and restoration
+current_native_kvm,,,unit_switch_p50_without_extra_stop_machine,,468365.5,ns,same 4 Linux entries; alternating control order
+current_native_kvm,,,unit_switch_p50_with_extra_stop_machine,,7962402.0,ns,same 4 Linux entries; alternating control order
+current_native_kvm,,,intlog10_call_p50_generation_0,,4.966468811035156,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog10_call_p50_generation_1,,4.65289306640625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog10_call_p50_generation_2,,4.6389312744140625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog10_call_p50_generation_3,,4.6802825927734375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog10_call_p50_generation_4,,4.6114654541015625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog10_call_p50_generation_5,,4.6354217529296875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog2_call_p50_generation_0,,3.979644775390625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog2_call_p50_generation_1,,3.9339599609375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog2_call_p50_generation_2,,3.9824066162109375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog2_call_p50_generation_3,,4.0559539794921875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog2_call_p50_generation_4,,3.903594970703125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog2_call_p50_generation_5,,3.9199981689453125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_call_p50_generation_0,,4.926719665527344,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_call_p50_generation_1,,5.251808166503906,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_call_p50_generation_2,,4.95989990234375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_call_p50_generation_3,,5.144691467285156,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_call_p50_generation_4,,4.9850006103515625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_call_p50_generation_5,,5.007972717285156,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_not_zero_call_p50_generation_0,,5.6120758056640625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_not_zero_call_p50_generation_1,,5.156982421875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_not_zero_call_p50_generation_2,,4.985313415527344,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_not_zero_call_p50_generation_3,,4.980506896972656,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_not_zero_call_p50_generation_4,,5.053291320800781,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_not_zero_call_p50_generation_5,,5.1780242919921875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog10_unmodified_native_reference,,4.2982635498046875,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+current_native_kvm,,,intlog2_unmodified_native_reference,,3.7456512451171875,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+current_native_kvm,,,lcm_unmodified_native_reference,,4.95989990234375,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+current_native_kvm,,,lcm_not_zero_unmodified_native_reference,,5.562858581542969,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+prior_20965_generated_fixture,,,retirement_attempts,,3,attempts,includes refused attempts; never hides retries; experiments/v-linking/module-scale-20261024; not rerun or real Linux coverage
+prior_20965_generated_fixture,,,retirement_p50,,90645195,ns,native ioctl elapsed when used; RCU and stack checks included; experiments/v-linking/module-scale-20261024; not rerun or real Linux coverage
+prior_20965_generated_fixture,,,entry_bytes_checked,,607985,entries,independently decoded JMP or exact original bytes; experiments/v-linking/module-scale-20261024; not rerun or real Linux coverage
+prior_20965_generated_fixture,,,switch_samples_without_extra_stop_machine,,8,transactions,same 20965 entries; alternating control order; experiments/v-linking/module-scale-20261024; not rerun or real Linux coverage
+prior_20965_generated_fixture,,,switch_p50_without_extra_stop_machine,,22377930.0,ns,kernel elapsed; includes text patch CPU synchronization; experiments/v-linking/module-scale-20261024; not rerun or real Linux coverage
+prior_20965_generated_fixture,,,switch_p99_without_extra_stop_machine,,39821347,ns,kernel elapsed; includes text patch CPU synchronization; experiments/v-linking/module-scale-20261024; not rerun or real Linux coverage
+prior_20965_generated_fixture,,,switch_samples_with_extra_stop_machine,,8,transactions,same 20965 entries; alternating control order; experiments/v-linking/module-scale-20261024; not rerun or real Linux coverage
+prior_20965_generated_fixture,,,switch_p50_with_extra_stop_machine,,27951632.0,ns,kernel elapsed; includes text patch CPU synchronization; experiments/v-linking/module-scale-20261024; not rerun or real Linux coverage
+prior_20965_generated_fixture,,,switch_p99_with_extra_stop_machine,,45676290,ns,kernel elapsed; includes text patch CPU synchronization; experiments/v-linking/module-scale-20261024; not rerun or real Linux coverage
+prior_20965_generated_fixture,,,call_p50_generation_0,,16.66402467654424,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not rerun or real Linux coverage
+prior_20965_generated_fixture,,,call_p50_generation_1,,22.063196380127593,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not rerun or real Linux coverage
+prior_20965_generated_fixture,,,call_p50_generation_2,,23.4811554413606,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not rerun or real Linux coverage
+prior_20965_generated_fixture,,,call_p50_generation_3,,21.933650950989744,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not rerun or real Linux coverage
+prior_20965_generated_fixture,,,call_p50_generation_4,,21.78189802945385,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not rerun or real Linux coverage
+prior_20965_generated_fixture,,,call_p50_generation_5,,22.099650272776056,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not rerun or real Linux coverage
+verified_scope,,,canonical_image_functions,,20965,functions,fixed denominator
+verified_scope,,,cumulative_executed_originals,,23,functions,unchanged; current four already counted
+verified_scope,,,protected_admissions,,0,functions,trusted native module comparison; general process-unit transitions and native fault revocation remain open
+verified_scope,,,host_controls_passed,,53,tests,"real weak/strong C linking, exact winning source selection, external mismatch, missing DWARF and whole-transaction refusal"
+verified_scope,,,old_reader_wrong_definition_control,,1,observed failures,new regression test fails on old reader after actual strong winner runs successfully
+verified_scope,,,clean_kvm_boots,,2,boots,"native baseline and source-version journal, both controller rc=0"
+verified_scope,,,kernel_images_equal_previous_run,,1,boolean,"exact QEMU kernel hashes match previous step; timings are observations, not a compiler performance delta"
+verified_scope,,,canonical_full_inventory_equal,,1,boolean,"before, after and prior inventory all identical"
+verified_scope,,,extra_stop_machine_necessity_proved,,0,boolean,timing/check controls only; keep existing default

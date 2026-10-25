@@ -154,9 +154,12 @@ int main(int argc,char **argv) {
  for(auto &f:*module)if(!f.isDeclaration()){
   roots[f.getName().str()]=source(f.getSubprogram());
   if(symbols.count(f.getName().str())){
-   if(f.hasLocalLinkage()&&!definitions[roots[f.getName().str()]].count(f.getName().str())){
-    // Another source file may retain the same static name after this
-    // definition was inlined away. A spelling alone cannot bind its body.
+   if(!definitions[roots[f.getName().str()]].count(f.getName().str())&&
+      (f.hasLocalLinkage()||f.isWeakForLinker()||locatedDefinitions.count(f.getName().str()))){
+    // Another source file may retain this name after a static definition
+    // was inlined away or a weak definition lost to the linker. A known
+    // different declaration also excludes an unmatched external definition.
+    // A spelling alone cannot bind any of these source bodies.
     if(!locatedDefinitions.count(f.getName().str())){
      ++unresolved[roots[f.getName().str()]];++unresolvedRanges;
     }
