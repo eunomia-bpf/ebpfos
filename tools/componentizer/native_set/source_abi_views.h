@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "declarations.h"
+#include "source_boundary_calls.h"
 #include "../btf_image.h"
 #include <llvm/ADT/SmallVector.h>
 #include <llvm/IR/Module.h>
@@ -33,25 +34,37 @@ unsigned sourceABIViews(llvm::Module &module,List &selected,const List &registry
   for(auto &[name,target]:selected.sources) {
     if(name==target)continue;
     auto *source=module.getFunction(name);if(!source || !source->isDeclaration())continue;
-    auto old=image.find(BTF_KIND_FUNC,target),original=image.find(BTF_KIND_FUNC,name);
+    llvm::StringRef originalName(name);originalName.consume_back(sourceBoundarySuffix);
+    std::string candidateName=originalName.str();
+    auto old=image.find(BTF_KIND_FUNC,target),original=image.find(BTF_KIND_FUNC,candidateName);
+    // A complete source-register export keeps the original instructions but
+    // restores IPO-erased argument slots. Its deterministic name alone grants
+    // nothing: registration, flags, prototype and ordinary call checks remain.
+    auto *before=old.size()==1?image.type(image.type(old[0])->type):nullptr;
+    if(before && btf_is_func_proto(before) && match(*source,before))continue;
+    if(original.size()!=1 || !match(*source,image.type(image.type(original[0])->type)) ||
+       !registry.entries.count(candidateName)) {
+      candidateName="__ebpfos_native_source_abi_"+originalName.str();
+      original=image.find(BTF_KIND_FUNC,candidateName);
+    }
     if(old.size()!=1 || original.size()!=1)continue;
-    auto *before=image.type(image.type(old[0])->type);
     auto *after=image.type(image.type(original[0])->type);
     if(!before || !after || !btf_is_func_proto(before) || !btf_is_func_proto(after) ||
        match(*source,before) || !match(*source,after))continue;
     auto chosen=selected.entries.find(target);
-    auto registered=registry.entries.find(target),candidate=registry.entries.find(name);
+    auto registered=registry.entries.find(target),candidate=registry.entries.find(candidateName);
     if(chosen==selected.entries.end() || registered==registry.entries.end() ||
        candidate==registry.entries.end() || chosen->second.macro!="NATIVE_FUNCTION" ||
        registered->second.macro!="NATIVE_FUNCTION" || candidate->second.macro!="NATIVE_FUNCTION" ||
-       registered->second.arguments[0]!=name || candidate->second.arguments[0]!=name ||
+       registered->second.arguments[0]!=originalName ||
+       candidate->second.arguments[0]!=candidateName ||
        chosen->second.arguments!=registered->second.arguments ||
        flags(chosen->second.arguments.back())!=flags(candidate->second.arguments.back()) ||
-       !plain(selected,target) || !plain(registry,target) || !plain(registry,name))continue;
-    if(auto existing=selected.entries.find(name);existing!=selected.entries.end() &&
+       !plain(selected,target) || !plain(registry,target) || !plain(registry,candidateName))continue;
+    if(auto existing=selected.entries.find(candidateName);existing!=selected.entries.end() &&
        existing->second.arguments!=candidate->second.arguments)continue;
-    llvm::errs()<<"native source ABI view "<<name<<": "<<target<<" -> "<<name<<'\n';
-    selected.entries.emplace(name,candidate->second);target=name;++changed;
+    llvm::errs()<<"native source ABI view "<<name<<": "<<target<<" -> "<<candidateName<<'\n';
+    selected.entries.emplace(candidateName,candidate->second);target=candidateName;++changed;
   }
   return changed;
 }

@@ -1,0 +1,17 @@
+{
+  "raw": "results/p-change-source-boundaries-20261025",
+  "benchmark": "experiments/wk-change-study/results.csv",
+  "source_manifest": "results/p-change-error-results-20261024/configured-portable-manifest.json.gz",
+  "source_basis": "WK 233124 configured-C frontend IR snapshots, re-extracted; C frontend not rerun",
+  "paired_compiler": "same frozen toolkit; NativeSet source ABI selection differs",
+  "compile_mode": "direct_then_changed_function_checks",
+  "native_exports": [
+    "may_o_create",
+    "set_tlb_ubc_flush_pending",
+    "print_bad_page_map"
+  ],
+  "guest_subprogram_cap": 2048,
+  "upstream_256_tested": false,
+  "whole_image_gain": "unmeasured",
+  "inserted_check_cost_ns_per_call": "unmeasured"
+}

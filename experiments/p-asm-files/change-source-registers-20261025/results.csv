@@ -1,0 +1,195 @@
+metric,function,commit,before,after,delta,before_body,after_body,detail
+fixes,,,100,100,0,,,fixed 100-fix cohort; any changed member reaches stock load-time verifier
+verifier_reached,,,54,57,3,,,fixed 100-fix cohort; any changed member reaches stock load-time verifier
+direct_admitted,,,2,2,0,,,fixed 100-fix cohort; any changed member reaches stock load-time verifier
+checked_admitted,,,5,5,0,,,fixed 100-fix cohort; any changed member reaches stock load-time verifier
+binding_failed,,,4,4,0,,,fixed 100-fix cohort; any changed member reaches stock load-time verifier
+complete_direct_fix,,,1,1,0,,,fixed 100-fix cohort; any changed member reaches stock load-time verifier
+direct_emitted,,,71,74,3,,,
+direct_verifier_function_attempts,,,66,69,3,,,
+direct_changed_bodies_checked,,,52,54,2,,,
+final_ready,,,71,74,3,,,
+checked_retries,,,50,52,2,,,
+checked_emitted,,,50,52,2,,,
+complete_admissions,,,7,7,0,,,
+native_imports,,,513,516,3,,,all prior registration directives retained
+source_register_controls,,,,14,,,,
+source_view_controls,,,,72,,,,
+existing_export_controls,,,,65,,,,
+runtime_python_tests,,,,6,,,,
+report_python_tests,,,,6,,,,
+KVM_userspace_comparison_pairs,,,,8192,,,,
+KVM_userspace_mismatches,,,,0,,,,
+changed_study_bodies_executed,,,0,0,0,,,
+changed_study_bodies_published,,,0,0,0,,,
+whole_image_admission_gain,,,unmeasured,unmeasured,,,,
+inserted_check_cost_ns_per_call,,,unmeasured,unmeasured,,,,
+source_effects_allowed,,,0,0,0,,,retained U result; effects not replayed in this step
+remaining_binding_class,,,1,1,0,,,native_symbol_absent
+remaining_binding_class,,,1,1,0,,,no_checked_native_declaration
+remaining_binding_class,,,2,2,0,,,native_function_without_BTF_prototype
+remaining_binding_class,,,1,1,0,,,native_abi_adapter_required
+function_verifier_attempt,check_mem_reg,b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,1,1,0,rejected,rejected,Possibly NULL pointer passed to trusted arg0
+function_verifier_attempt,futex_private_hash_put,12cd315a7b6a7d7db3f69d98bfe3909275e9451d,1,1,0,not_checked,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+function_verifier_attempt,futex_hash_allocate,36e6dc9f9caeb5885a51b102187b51af1d0de19d,0,0,0,not_checked,not_checked,libbpf: failed to find BTF for extern 'woken_wake_bit_function' [88] section: -2
+function_verifier_attempt,futex_hash_allocate,ff252ed45c8263525f2f54d81c5fa6d547fba344,1,1,0,rejected,rejected,R8 invalid mem access 'untrusted_ptr_or_null_'
+function_verifier_attempt,futex_pivot_pending,19b4be0717fa83265d66aea836b7022d898422cf,1,1,0,rejected,rejected,Possibly NULL pointer passed to trusted arg0
+function_verifier_attempt,exec_mmap,0478bc6bf197629fea0331d65b39eeea043c6cf0,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,futex_cleanup_begin,0478bc6bf197629fea0331d65b39eeea043c6cf0,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,futex_exec_release,0478bc6bf197629fea0331d65b39eeea043c6cf0,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,futex_exit_release,0478bc6bf197629fea0331d65b39eeea043c6cf0,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,put_pi_state,0478bc6bf197629fea0331d65b39eeea043c6cf0,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,handle_exit_race,19702d0396ee5f656e954bda434897c9b0ca0c49,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,put_pi_state,19702d0396ee5f656e954bda434897c9b0ca0c49,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,hid_set_field,5215ea00a747eca34cb2f603cfef91fef76c2558,1,1,0,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+function_verifier_attempt,alloc_pid,d7c413bd421ce91093ae68adcac223c87937e36b,0,0,0,not_compiled,not_compiled,"{""bindings"":[{""status"":""missing or ambiguous image VAR"",""symbol"":"".str""},{""status"":""missing or ambiguous image VAR"",""symbol"":""alloc_pid.__key""},{""status"":""typed kernel symbol"",""storage"":57326,""storage_view"":false,""symbol"":""pidmap_lock"",""value"":57326,""var"":52545}],""native_kernel_storage"":true}"
+function_verifier_attempt,ftrace_free_mem,7e65a89124c1cdce0f4b3195a95cdb6456539955,0,0,0,not_compiled,not_compiled,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":23875,""storage_view"":true,""symbol"":""ftrace_pages_start"",""value"":7049,""var"":44473},{""status"":""typed kernel symbol"",""storage"":49757,""storage_view"":false,""symbol"":""ftrace_lock"",""value"":49757,""var"":44427},{""status"":""typed kernel symbol"",""storage"":24209,""storage_view"":true,""symbol"":""ftrace_ops_list"",""value"":926,""var"":44466},{""status"":""typed kernel "
+function_verifier_attempt,update_ftrace_direct_mod,bd75a42cea7ef4a3ca3e59f200aeae17b8d74478,1,1,0,rejected,rejected,R9 invalid mem access 'trusted_ptr_or_null_'
+function_verifier_attempt,update_ftrace_direct_del,35f8e0989985de09b29af407315af2e9cf31dd67,1,1,0,rejected,rejected,R1 invalid mem access 'trusted_ptr_or_null_'
+function_verifier_attempt,ftrace_find_rec_direct,5ac91943ee59cf32fa2ce54d4fd8ba78e40c87fd,1,1,0,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+function_verifier_attempt,byd_disconnect,2e509ef60ee41a2da0deb062c262bb530143fb37,1,1,0,not_checked,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+function_verifier_attempt,setattr_prepare,2d2b2ed7bdcc6df4942292318c5455b5e94ba525,1,1,0,not_checked,not_checked,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+function_verifier_attempt,walk_page_range_debug,4adc4c9a9a43d61fe476dfe10811f3df2e7e4106,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,rb_allocate_cpu_buffer,3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,0,0,0,not_compiled,not_compiled,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":39218,""storage_view"":false,""symbol"":""boot_cpu_data"",""value"":39218,""var"":33805},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.45""},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_completion.__key""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.36""},{""status"":""missing or ambiguous image VAR"",""symbol"":""rb_allocat"
+function_verifier_attempt,rb_allocate_cpu_buffer,c4d0c93d246945898d4ee33c42179e083b88ca0e,0,0,0,not_compiled,not_compiled,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":39218,""storage_view"":false,""symbol"":""boot_cpu_data"",""value"":39218,""var"":33805},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.45""},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_completion.__key""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.36""},{""status"":""missing or ambiguous image VAR"",""symbol"":""rb_allocat"
+function_verifier_attempt,eventfs_create_dir,004f7232e49730448f91665e76bdd7dff8e0c638,0,0,0,not_compiled,not_compiled,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+function_verifier_attempt,eventfs_create_events_dir,004f7232e49730448f91665e76bdd7dff8e0c638,0,0,0,not_compiled,not_compiled,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+function_verifier_attempt,eventfs_iterate,004f7232e49730448f91665e76bdd7dff8e0c638,0,0,0,not_compiled,not_compiled,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+function_verifier_attempt,eventfs_remove_rec,004f7232e49730448f91665e76bdd7dff8e0c638,0,0,0,not_compiled,not_compiled,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+function_verifier_attempt,eventfs_remove_rec,74bb1eaf72d185a78c879eb2678ea500f82f46a8,0,0,0,not_compiled,not_compiled,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+function_verifier_attempt,ring_buffer_subbuf_order_set,7568e9e717e7540bd05bcc007f5d76fcaff3cdff,1,1,0,rejected,rejected,R1 type=scalar expected=fp
+function_verifier_attempt,trace_event_update_all,f128740f39ab28d1f4ad5bdd10f3e117eec0c374,1,1,0,rejected,rejected,R2 invalid mem access 'ptr_or_null_'
+function_verifier_attempt,__perf_event_disable,1e7abfeb23c12bf46f6457e4a3e1a1a300d50619,0,0,0,not_compiled,not_compiled,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+function_verifier_attempt,__perf_remove_from_context,1e7abfeb23c12bf46f6457e4a3e1a1a300d50619,1,1,0,rejected,rejected,R7 invalid mem access 'trusted_ptr_or_null_'
+function_verifier_attempt,walk_page_range_debug,3cc26c8907db0f5d1ff8043b5851ee572e9b3c98,0,0,0,not_compiled,not_compiled,"{""bindings"":[{""status"":""ambiguous static allocation"",""symbol"":""init_mm""}],""native_kernel_storage"":true}"
+function_verifier_attempt,vmap_range_noflush,3cc26c8907db0f5d1ff8043b5851ee572e9b3c98,0,0,0,not_compiled,not_compiled,"{""bindings"":[{""status"":""ambiguous static allocation"",""symbol"":""init_mm""},{""status"":""typed kernel symbol"",""storage"":23859,""storage_view"":true,""symbol"":""pgdir_shift"",""value"":61588,""var"":52409},{""status"":""typed kernel symbol"",""storage"":39218,""storage_view"":false,""symbol"":""boot_cpu_data"",""value"":39218,""var"":33805},{""status"":""typed kernel symbol"",""storage"":24145,""storage_view"":true,""symbol"":""page_offse"
+function_verifier_attempt,adjust_ptr_min_max_vals,d90e72e5e0f900f9bda5f00cf0a35e67fef41e00,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,adjust_ptr_min_max_vals,eaffa1495e4fe6330aeff9f323ea3d48b01f118a,0,0,0,not_compiled,not_compiled,"source/kernel/bpf/verifier.c:15224:9: in function adjust_ptr_min_max_vals i32 (ptr, ptr, ptr, ptr): 0x6540f934ff30: i64 = GlobalAddress<ptr @sanitize_ptr_alu> 0, source/kernel/bpf/verifier.c:15224:9 too many arguments"
+function_verifier_attempt,adjust_reg_min_max_vals,eaffa1495e4fe6330aeff9f323ea3d48b01f118a,0,0,0,not_compiled,not_compiled,"source/kernel/bpf/verifier.c:4310:34: in function adjust_reg_min_max_vals i32 (ptr, ptr): only small returns supported"
+function_verifier_attempt,regex_match_full,83c756f3f7a5b1ef720d710de9dfd035b5caadd3,1,1,0,rejected,rejected,"invalid access to memory, mem_size=0 off=0 size=1"
+function_verifier_attempt,hprobe_expire,06c275a6c0a953ef1d763d11a6891fcc69ae2ac0,1,1,0,not_checked,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+function_verifier_attempt,bsp_init_amd,882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,1,1,0,rejected,rejected,kernel function native_read_msr_safe args#1 pointer type INT unsigned long long is not supported
+function_verifier_attempt,traceprobe_expand_meta_args,cad531c857f4886c1871b181085efe6b1b9bc7c1,1,1,0,rejected,rejected,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+function_verifier_attempt,pagemap_scan_pte_hole,f7e22bcbec1affd03f136ef681c6678fb15e4378,1,1,0,rejected,rejected,R2 invalid mem access 'scalar'
+function_verifier_attempt,cppc_allow_fast_switch,51b4c3743ab223703e68aa6e959195e9e562bebe,1,1,0,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+function_verifier_attempt,rb_allocate_cpu_buffer,6f9fe8087bf13c577d63d6553999af34920daccd,0,0,0,not_compiled,not_compiled,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":39218,""storage_view"":false,""symbol"":""boot_cpu_data"",""value"":39218,""var"":33805},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.45""},{""status"":""missing or ambiguous image VAR"",""symbol"":""init_completion.__key""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.36""},{""status"":""missing or ambiguous image VAR"",""symbol"":""rb_allocat"
+function_verifier_attempt,cppc_set_perf,9703abd39ef0493a60c4a89c8a4172dcee1d1ae8,1,1,0,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+function_verifier_attempt,create_kmalloc_caches,ebefca49e4c69df24ba9307bfe0806230301d5c6,0,0,0,not_checked,not_checked,libbpf: failed to find BTF for extern 'create_kmalloc_cache' [10] section: -2
+function_verifier_attempt,new_kmalloc_cache,ebefca49e4c69df24ba9307bfe0806230301d5c6,0,0,0,not_compiled,not_compiled,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":24129,""storage_view"":true,""symbol"":""kmalloc_caches"",""value"":8771,""var"":47885},{""status"":""no persistent allocation"",""symbol"":""kmalloc_info""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.52""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.53""},{""status"":""missing or ambiguous image VAR"",""symbol"":"".str.54""},{""status"":""missi"
+function_verifier_attempt,do_kmem_cache_create,ebefca49e4c69df24ba9307bfe0806230301d5c6,1,1,0,not_checked,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+function_verifier_attempt,kmem_cache_init,4349e4dd25b2e66cbd59dde429dd83b15131f9d0,0,0,0,not_compiled,not_compiled,"{""bindings"":[{""status"":""missing or ambiguous image VAR"",""symbol"":""kmem_cache_init.boot_kmem_cache_node""},{""status"":""typed kernel symbol"",""storage"":24735,""storage_view"":true,""symbol"":""kmem_cache_node"",""value"":318,""var"":47921},{""status"":""missing or ambiguous image VAR"",""symbol"":""kmem_cache_init.boot_kmem_cache""},{""status"":""typed kernel symbol"",""storage"":24735,""storage_view"":true,""symbol"":""kmem_cache"
+function_verifier_attempt,get_boot_config_from_initrd,18c946a3b7b0984e14f30a4beb5a202d4de6d24d,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,do_thaw_all_callback,4c483644d1a7709efe7d1be7dbf88cf4008a7864,1,1,0,rejected,rejected,Possibly NULL pointer passed to trusted arg0
+function_verifier_attempt,filesystems_freeze_callback,4c483644d1a7709efe7d1be7dbf88cf4008a7864,0,0,0,not_compiled,not_compiled,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+function_verifier_attempt,filesystems_thaw_callback,4c483644d1a7709efe7d1be7dbf88cf4008a7864,0,0,0,not_compiled,not_compiled,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+function_verifier_attempt,proc_ns_get_link,21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,1,1,0,rejected,rejected,R6 invalid mem access 'mem_or_null'
+function_verifier_attempt,proc_ns_readlink,21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,1,1,0,rejected,rejected,R1 invalid mem access 'scalar'
+function_verifier_attempt,ftrace_graph_release,e807c9193d9493c7a0d039158ebb955050a76df1,1,1,0,rejected,rejected,Possibly NULL pointer passed to trusted arg0
+function_verifier_attempt,ftrace_graph_write,e807c9193d9493c7a0d039158ebb955050a76df1,1,1,0,rejected,rejected,"arg#0 pointer type STRUCT trace_parser must point to scalar, or struct with scalar"
+function_verifier_attempt,ftrace_regex_release,e807c9193d9493c7a0d039158ebb955050a76df1,0,0,0,not_checked,not_checked,libbpf: failed to find BTF for extern 'ftrace_process_regex' [467] section: -2
+function_verifier_attempt,ftrace_regex_write,e807c9193d9493c7a0d039158ebb955050a76df1,0,0,0,not_checked,not_checked,libbpf: failed to find BTF for extern 'ftrace_process_regex' [122] section: -2
+function_verifier_attempt,do_thaw_all,64017df6e61a3ce7159cee284109b92009985361,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,do_thaw_all_callback,64017df6e61a3ce7159cee284109b92009985361,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,__trace_probe_log_err,b174d40adda6678c52cf5268a7bb0a21967b16a8,1,1,0,rejected,rejected,R1 type=scalar expected=fp
+function_verifier_attempt,__set_print_fmt,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,1,1,0,rejected,rejected,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+function_verifier_attempt,trace_probe_match_command_args,1ddf73ad334f2030a19052c1bbfc393eeca93749,1,1,0,rejected,rejected,"invalid access to memory, mem_size=48 off=72 size=8"
+function_verifier_attempt,eprobe_dyn_event_match,1e8d254cb586b98177f5dbe8bc1623f1194f1335,1,1,0,not_checked,not_checked,Caller passes invalid args into func#1 ('__wk_btf_6570726f62655f64796e5f6576656e745f6d61746368')
+function_verifier_attempt,__ftrace_set_clr_event_nolock,43a23dfe0024afd3d2b0232e987d0292919a9b24,0,0,0,not_compiled,not_compiled,"<unknown>:0:0: in function __ftrace_set_clr_event_nolock i32 (ptr, ptr, ptr, ptr, i32, ptr): stack arguments are not supported"
+function_verifier_attempt,trace_user_fault_read,57027f36023190c727527668932f439bcc2ceb62,0,0,0,not_compiled,not_compiled,Per-CPU original symbols: 2 matching storage layouts
+function_verifier_attempt,enable_trigger_private_data_free,159fdc3e01dca5fdbc412fcd8b239895733a270d,1,1,0,rejected,rejected,R6 invalid mem access 'scalar'
+function_verifier_attempt,event_enable_trigger_free,159fdc3e01dca5fdbc412fcd8b239895733a270d,1,1,0,not_checked,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+function_verifier_attempt,rhashtable_walk_start_check,4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,1,1,0,not_checked,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+function_verifier_attempt,event_enable_trigger_free,b9c8a1400a3bf633f32820d184f3e05fed0f4af7,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,event_enable_trigger_print,b9c8a1400a3bf633f32820d184f3e05fed0f4af7,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,trigger_create_kthread_locked,b9c8a1400a3bf633f32820d184f3e05fed0f4af7,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,trigger_data_free_queued_locked,b9c8a1400a3bf633f32820d184f3e05fed0f4af7,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,trigger_kthread_fn,b9c8a1400a3bf633f32820d184f3e05fed0f4af7,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,release_task,ad1cafa1bdaa71da85d71cac053838bbe97852b6,1,1,0,rejected,rejected,R7 invalid mem access 'trusted_ptr_or_null_'
+function_verifier_attempt,lock_task_sighand,ad1cafa1bdaa71da85d71cac053838bbe97852b6,1,1,0,rejected,rejected,R1 type=scalar expected=fp
+function_verifier_attempt,__check_buffer_access,314bd592085c0720ef519f6edbc5f41440ff78d4,1,1,0,rejected,rejected,kernel function __ebpfos_native_literal_words_2_wws_kiswiidjnz3gc3djmqqhmylsnfqwe3dfebrhkztgmvzca33gmzzwk5b2ebxwmzr5evscyidwmfzf633gmy6sk4yk_verbose args#0 pointer type UNKNOWN  is not supported
+function_verifier_attempt,check_buffer_access,314bd592085c0720ef519f6edbc5f41440ff78d4,1,1,0,rejected,rejected,R7 invalid mem access 'trusted_ptr_or_null_'
+function_verifier_attempt,check_tp_buffer_access,314bd592085c0720ef519f6edbc5f41440ff78d4,1,1,0,rejected,rejected,Possibly NULL pointer passed to trusted arg0
+function_verifier_attempt,parse_probe_arg,aac98ec816b080cc49c4dd55e8e61ffdfae73aee,0,0,0,not_compiled,not_compiled,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+function_verifier_attempt,vcs_write,74be188eb2dc1c99d63986167b9a67d415fe7326,1,1,0,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+function_verifier_attempt,bus_add_device,fcb813b12e5ba8d17d71fd560f724434a7dd85f5,1,1,0,rejected,rejected,R1 must be referenced or trusted
+function_verifier_attempt,faux_bus_init,a7b01a2dfc6d18360651d737d5a320b53b6b5697,1,1,0,rejected,rejected,"write into map forbidden, value_size=17 off=0 size=1"
+function_verifier_attempt,faux_device_create_with_groups,a7b01a2dfc6d18360651d737d5a320b53b6b5697,1,1,0,rejected,rejected,Possibly NULL pointer passed to trusted arg0
+function_verifier_attempt,send_sigio,bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,1,1,0,not_checked,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+function_verifier_attempt,send_sigurg,bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,1,1,0,rejected,rejected,R1 must be referenced or trusted
+function_verifier_attempt,rt_mutex_start_proxy_lock,55363fa0a04524d11efeaadee734d2db1756ed27,1,1,0,rejected,rejected,Possibly NULL pointer passed to trusted arg0
+function_verifier_attempt,mnt_add_to_ns,a8ed2c29fcfdac78db96c9da4e659c8a513f2a94,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,mnt_make_shortterm,a8ed2c29fcfdac78db96c9da4e659c8a513f2a94,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,umount_tree,a8ed2c29fcfdac78db96c9da4e659c8a513f2a94,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,dma_direct_map_sg,ac3e23900e4fc76524e45f5d11952b216e36bde3,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,dentry_create,ee1f40759a50b1800c98c1c369afd5b3e44ad987,0,1,1,not_compiled,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+function_verifier_attempt,zap_other_threads,dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29,1,1,0,rejected,rejected,R1 invalid mem access 'untrusted_ptr_or_null_'
+function_verifier_attempt,__mbox_bind_client,c14c09650e6fe3b3f067184e50abd4935e8f069e,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,mbox_controller_register,c14c09650e6fe3b3f067184e50abd4935e8f069e,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,mbox_free_channel,c14c09650e6fe3b3f067184e50abd4935e8f069e,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,mbox_send_message,c14c09650e6fe3b3f067184e50abd4935e8f069e,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,msg_submit,c14c09650e6fe3b3f067184e50abd4935e8f069e,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,tx_tick,c14c09650e6fe3b3f067184e50abd4935e8f069e,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,txdone_hrtimer,c14c09650e6fe3b3f067184e50abd4935e8f069e,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,serial8250_handle_irq,dd3dba6c2270f0da97218e11ecbb1fc52f30119e,1,1,0,rejected,rejected,Possibly NULL pointer passed to trusted arg0
+function_verifier_attempt,try_to_unmap_one,f611db9b771b2b6775357555d2517af044fca4f0,0,1,1,not_compiled,not_checked,arg#3 reference type('UNKNOWN ') size cannot be determined: -22
+function_verifier_attempt,memfd_add_seals,555702282d4536a865dfffb1cd4f6028f196e7e8,1,1,0,rejected,rejected,R8 invalid mem access 'trusted_ptr_or_null_'
+function_verifier_attempt,__get_vm_area_node,ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,1,1,0,not_checked,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+function_verifier_attempt,acpi_enable_gpe,43b7c57281313b0609fc0220dded67817a094a13,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,acpi_button_probe,43b7c57281313b0609fc0220dded67817a094a13,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,acpi_button_remove,43b7c57281313b0609fc0220dded67817a094a13,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,acpi_button_remove,614cb8c26c5aa53196ee9b211b76ee618b147d32,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,process_srcu,a4153538fcd2361c4e0039eb103265492d26044e,1,1,0,rejected,rejected,R8 invalid mem access 'trusted_ptr_or_null_'
+function_verifier_attempt,srcu_gp_start_if_needed,a4153538fcd2361c4e0039eb103265492d26044e,1,1,0,rejected,rejected,"R1 type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+function_verifier_attempt,dma_map_resource,004a777879ff629f6e0ca3d09ad09fa3452bcc4d,1,1,0,rejected,rejected,Possibly NULL pointer passed to trusted arg0
+function_verifier_attempt,irq_work_sync,81b582784518196eff1050212a046bc29d3a05dd,1,1,0,rejected,rejected,infinite loop detected at insn 17
+function_verifier_attempt,ns_ioctl,cefc3d1c1d828355e8d4f265a3cd902f39a3f610,0,0,0,not_compiled,not_compiled,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+function_verifier_attempt,statmount_mnt_idmap,93614949dc86f068e3c32c32cf1ee2a2323177a7,1,1,0,rejected,rejected,Possibly NULL pointer passed to trusted arg0
+function_verifier_attempt,hwp_get_cpu_scaling,1d1546027b6a4e1eff40f3075e0ce38cb6d2d075,1,1,0,rejected,rejected,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+function_verifier_attempt,flush_rcu_sheaves_on_cache,fd5d03cab3eeeed0ff534a6baf5018aaac09e7e8,1,1,0,rejected,rejected,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+function_verifier_attempt,alloc_buffer,d8d66d20cfee4771cb5aaa420bdefc15f96d967e,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,rb_free_cpu_buffer,d8d66d20cfee4771cb5aaa420bdefc15f96d967e,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,ring_buffer_free,d8d66d20cfee4771cb5aaa420bdefc15f96d967e,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,rb_iter_reset,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,1,1,0,not_checked,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+function_verifier_attempt,ring_buffer_iter_advance,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,1,1,0,not_checked,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+function_verifier_attempt,ring_buffer_iter_dropped,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,1,1,0,admitted,admitted,
+function_verifier_attempt,acpi_ac_probe,612ddab8fce04394bd7aebe8e0f2599642e30859,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,acpi_battery_probe,612ddab8fce04394bd7aebe8e0f2599642e30859,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,acpi_button_probe,612ddab8fce04394bd7aebe8e0f2599642e30859,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,acpi_ec_probe,612ddab8fce04394bd7aebe8e0f2599642e30859,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,acpi_thermal_probe,612ddab8fce04394bd7aebe8e0f2599642e30859,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,post_alloc_hook,2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6,1,1,0,not_checked,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+function_verifier_attempt,prep_new_page,2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6,1,1,0,not_checked,not_checked,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+function_verifier_attempt,vm_normal_page,9052ea2ee2233be5d4786b8909151ca2bfbedf99,0,1,1,not_compiled,rejected,R1 invalid mem access 'trusted_ptr_or_null_'
+function_verifier_attempt,acpi_battery_probe,dc084c1a0644bd6509d4a6c6d376be747f0459fc,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,acpi_battery_update,dc084c1a0644bd6509d4a6c6d376be747f0459fc,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,internal_create_group,708f6926f61f71e09b5e9fd668b9882ccd46e69f,0,0,0,not_compiled,not_compiled,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+function_verifier_attempt,eventfs_iterate,661b296ac50b45e8828423208b711f5bdae78570,0,0,0,not_compiled,not_compiled,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+function_verifier_attempt,eventfs_create_dir,286d151c45ef2ed40e9e017628d3cb828ba26622,0,0,0,not_compiled,not_compiled,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+function_verifier_attempt,eventfs_create_dir,000742ef517930db6280a46e1f8637fe98781c38,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,eventfs_iterate,000742ef517930db6280a46e1f8637fe98781c38,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,eventfs_remove_dir,000742ef517930db6280a46e1f8637fe98781c38,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,eventfs_root_lookup,000742ef517930db6280a46e1f8637fe98781c38,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,eventfs_set_attr,000742ef517930db6280a46e1f8637fe98781c38,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,hid_report_raw_event,074d60a49e54cbc2c988046092c5a87e6dcf6e7a,0,0,0,not_compiled,not_compiled,bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+function_verifier_attempt,__hid_input_report,710a946b1aa2c35dc56f86621f436938f31ba1a5,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,hid_input_report,710a946b1aa2c35dc56f86621f436938f31ba1a5,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,hid_report_raw_event,710a946b1aa2c35dc56f86621f436938f31ba1a5,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,alloc_workqueue_noprof,ca0871348058f00d145eb17ceeec7d70f798a849,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,copy_process,974ac49a9a068b0591a59f65c63eb06579a13091,0,0,0,not_compiled,not_compiled,"{""bindings"":[{""status"":""typed kernel symbol"",""storage"":61972,""storage_view"":false,""symbol"":""init_user_ns"",""value"":61972,""var"":46190},{""status"":""typed kernel symbol"",""storage"":61993,""storage_view"":false,""symbol"":""root_user"",""value"":61993,""var"":55577},{""status"":""typed kernel symbol"",""storage"":24543,""storage_view"":true,""symbol"":""nr_threads"",""value"":46503,""var"":50183},{""status"":""typed kernel symbol"","""
+function_verifier_attempt,__sched_fork,8f4a16200785f49cf02c5b71bdfe7a9dab63f23a,1,1,0,admitted,admitted,
+function_verifier_attempt,pick_next_entity,59f5aa871718a950c5fca88e177db3b21da49899,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,wakeup_preempt_fair,59f5aa871718a950c5fca88e177db3b21da49899,0,0,0,not_compiled,not_compiled,stable patch does not apply forward or backward to the image source
+function_verifier_attempt,mbox_controller_register,37792091ab28ba030fd8d61184c47d4d51294170,1,1,0,rejected,rejected,R1 must be referenced or trusted
+function_verifier_attempt,get_data,9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1,1,1,0,rejected,rejected,At subprogram exit the register R0 is not a scalar value (map_value)
+function_verifier_attempt,reserve_mem_release_by_name,b1f267b2ea79fb31ccd14cf1c723720586004bc1,1,1,0,rejected,rejected,Possibly NULL pointer passed to trusted arg0
+function_verifier_attempt,arena_alloc_pages,fb66e20130f95a93ffea1677252526a9e39170b2,0,0,0,not_compiled,not_compiled,"call to __compiletime_assert_563 marked ""dontcall-error"": min(page_cnt, (1UL << (12 + 1)) / sizeof(struct page *)) signedness error"
+function_verifier_attempt,bpf_bprintf_prepare,a9a532d35ebbdd5e6f604019c48fa007f098df04,0,0,0,not_checked,not_checked,libbpf: failed to find BTF for extern 'snprintf' [81] section: -2
+function_verifier_attempt,map_kptr_match_type,da1d615ce49a47986a8864e2371a26e97861085c,1,1,0,rejected,rejected,"arg#0 pointer type STRUCT btf must point to scalar, or struct with scalar"
+remaining_extern,futex_hash_allocate,36e6dc9f9caeb5885a51b102187b51af1d0de19d,1,1,0,,,woken_wake_bit_function: native_symbol_absent; native_symbol_absent
+remaining_extern,create_kmalloc_caches,ebefca49e4c69df24ba9307bfe0806230301d5c6,1,1,0,,,create_kmalloc_cache: no_checked_native_declaration; no_checked_native_declaration
+remaining_extern,ftrace_regex_release,e807c9193d9493c7a0d039158ebb955050a76df1,1,1,0,,,ftrace_process_regex: native_function_without_BTF_prototype; native_function_without_BTF_prototype
+remaining_extern,ftrace_regex_write,e807c9193d9493c7a0d039158ebb955050a76df1,1,1,0,,,ftrace_process_regex: native_function_without_BTF_prototype; native_function_without_BTF_prototype
+remaining_extern,bpf_bprintf_prepare,a9a532d35ebbdd5e6f604019c48fa007f098df04,1,1,0,,,snprintf: native_abi_adapter_required; variadic
+affected_function_final,dentry_create,ee1f40759a50b1800c98c1c369afd5b3e44ad987,native-boundary,ready,,not_compiled,rejected,pointer store: stored value is untrusted or expired; checks=dentry_create
+affected_function_final,try_to_unmap_one,f611db9b771b2b6775357555d2517af044fca4f0,native-boundary,ready,,not_compiled,not_checked,arg#3 reference type('UNKNOWN ') size cannot be determined: -22; checks=
+affected_function_final,vm_normal_page,9052ea2ee2233be5d4786b8909151ca2bfbedf99,native-boundary,ready,,not_compiled,rejected,Possibly NULL pointer passed to trusted arg3; checks=vm_normal_page

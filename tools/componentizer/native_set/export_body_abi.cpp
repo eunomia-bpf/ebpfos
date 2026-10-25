@@ -116,6 +116,28 @@ static bool registerType(DIType *source, Type *physical) {
        (physical->isIntegerTy(1) && basic->getEncoding() == dwarf::DW_ATE_boolean));
 }
 
+// Recover only ordinary C register types for formals that IPO removed. The
+// live-formal mapping and erased-pointer witnesses below remain mandatory.
+static Type *sourceRegister(DIType *source, LLVMContext &context) {
+  std::set<DIType *> seen;
+  while (auto *derived = dyn_cast_or_null<DIDerivedType>(source)) {
+    if (!seen.insert(source).second || !derived->getAnnotations().empty()) return nullptr;
+    if (derived->getTag() == dwarf::DW_TAG_pointer_type)
+      return derived->getSizeInBits() == 64 ? PointerType::get(context, 0) : nullptr;
+    if (derived->getTag() != dwarf::DW_TAG_typedef &&
+        derived->getTag() != dwarf::DW_TAG_const_type &&
+        derived->getTag() != dwarf::DW_TAG_volatile_type) return nullptr;
+    source = derived->getBaseType();
+  }
+  if (auto *enumeration = dyn_cast_or_null<DICompositeType>(source))
+    return enumeration->getTag() == dwarf::DW_TAG_enumeration_type ?
+        sourceRegister(enumeration->getBaseType(), context) : nullptr;
+  auto *basic = dyn_cast_or_null<DIBasicType>(source);
+  if (!basic || !scalar(basic)) return nullptr;
+  unsigned bits = basic->getEncoding() == dwarf::DW_ATE_boolean ? 1 : basic->getSizeInBits();
+  return bits && bits <= 64 ? IntegerType::get(context, bits) : nullptr;
+}
+
 struct RecordField { DIType *type; uint64_t offset, width; };
 // Project only complete, ordinary value records. Each leaf remains a typed
 // pointer or a same-width integer. A union with several alternatives, padding
@@ -479,7 +501,7 @@ static bool registerFragment(DbgValueInst &value, Argument *&argument, uint64_t 
 
 int main(int argc, char **argv) {
   if (argc != 6 && argc != 7) {
-    errs() << "usage: export-body-abi NATIVE_MEMBER BASE_DEF FUNCTIONS_OR_--all_OR_--all-interfaces_OR_--interfaces=FILE_OR_--scalar-interfaces=FILE OUTPUT_BC DEFINITION_FRAGMENT [SYMBOL_PREFIX]\n";
+    errs() << "usage: export-body-abi NATIVE_MEMBER BASE_DEF FUNCTIONS_OR_--all_OR_--all-interfaces_OR_--interfaces=FILE_OR_--scalar-interfaces=FILE_OR_--source-interfaces=FILE OUTPUT_BC DEFINITION_FRAGMENT [SYMBOL_PREFIX]\n";
     return 2;
   }
   LLVMContext context; SMDiagnostic error;
@@ -489,7 +511,8 @@ int main(int argc, char **argv) {
   SmallVector<std::string, 32> requests;
   StringRef selection(argv[3]);
   bool scalarImports=selection.starts_with("--scalar-interfaces=");
-  bool interfaces = scalarImports || selection == "--all-interfaces" || selection.starts_with("--interfaces=");
+  bool sourceInterfaces=selection.starts_with("--source-interfaces=");
+  bool interfaces = sourceInterfaces || scalarImports || selection == "--all-interfaces" || selection.starts_with("--interfaces=");
   if (selection == "--all" || selection == "--all-interfaces") {
     // One physical boundary per registered native symbol. Source aliases
     // share its export; matching ordinary C ABIs retain their direct entry.
@@ -497,7 +520,8 @@ int main(int argc, char **argv) {
       if (auto *body = native->getFunction(symbol); interfaces || (body && !body->isDeclaration()))
         requests.push_back(registration.arguments[0]);
   } else {
-    std::ifstream names((scalarImports ? selection.drop_front(StringRef("--scalar-interfaces=").size()) :
+    std::ifstream names((sourceInterfaces ? selection.drop_front(StringRef("--source-interfaces=").size()) :
+        scalarImports ? selection.drop_front(StringRef("--scalar-interfaces=").size()) :
         selection.starts_with("--interfaces=") ? selection.drop_front(StringRef("--interfaces=").size()) : selection).str());
     if (!names) return 1;
     std::string name;
@@ -691,6 +715,96 @@ int main(int argc, char **argv) {
       refuse("no complete live-formal mapping with supported erased inputs");
     else if (!abi || body->hasFnAttribute(Attribute::Naked)) refuse("unsupported physical C export ABI");
     else if (!contracts) refuse("erased or ambiguous contracted formal");
+    else if (sourceInterfaces) {
+      // Keep every source slot, including unused inputs. Clone the original
+      // instructions and map their live SSA inputs to those slots; no erased
+      // input is filled with a constant or a manufactured pointer.
+      Triple target(native->getTargetTriple());
+      SmallVector<Type *, 8> parameters(signature.size() - 1, nullptr);
+      SmallVector<Metadata *, 8> descriptions(signature.begin(), signature.end());
+      SmallVector<AttributeSet, 8> attributes(parameters.size());
+      bool valid = target.getArch() == Triple::x86_64 && target.isOSLinux() &&
+          native->getDataLayout().isLittleEndian() &&
+          native->getDataLayout().getPointerSizeInBits() == 64 &&
+          !native->getDataLayout().isNonIntegralAddressSpace(0) &&
+          parameters.size() <= 5 && split.empty() &&
+          !body->hasFnAttribute(Attribute::AllocSize) && scope->getAnnotations().empty();
+      for (DINode *node : scope->getRetainedNodes())
+        if (auto *variable = dyn_cast<DILocalVariable>(node))
+          valid &= variable->getAnnotations().empty();
+      // Kfuncs also encode argument contracts in formal-name suffixes, such
+      // as __sz and __ign. This flag-only mode does not translate those
+      // contracts into its new source slots or manufacture ignored inputs.
+      auto plainFormal = [&](DILocalVariable *variable) {
+        if (variable->getScope() == scope && variable->isParameter())
+          valid &= variable->getAnnotations().empty() && !variable->getName().contains("__");
+      };
+      for (DINode *node : scope->getRetainedNodes())
+        if (auto *variable = dyn_cast<DILocalVariable>(node)) plainFormal(variable);
+      for (Instruction &instruction : instructions(*body))
+        if (auto *value = dyn_cast<DbgVariableIntrinsic>(&instruction)) plainFormal(value->getVariable());
+      for (Argument &argument : body->args()) {
+        unsigned slot = variables[argument.getArgNo()]->getArg() - 1;
+        parameters[slot] = argument.getType();
+        descriptions[slot + 1] = types[argument.getArgNo() + 1];
+        attributes[slot] = body->getAttributes().getParamAttrs(argument.getArgNo());
+      }
+      descriptions[0] = types[0];
+      for (unsigned slot = 0; slot < parameters.size(); ++slot)
+        if (!parameters[slot]) parameters[slot] = sourceRegister(
+            dyn_cast_or_null<DIType>(signature[slot + 1]), context);
+      for (Type *parameter : parameters) valid &= parameter && registers(parameter);
+      for (const auto &contract : list.contracts)
+        if (contract.arguments[0] == binding->second) valid = false;
+      // Reindexing source contracts needs a separate proof. This mode only
+      // handles flag-only entries; ordinary exports retain their old rules.
+      for (unsigned index = 0; index <= body->arg_size(); ++index)
+        for (Attribute attribute : body->getAttributes().getAttributes(index))
+          if (attribute.hasAttribute(Attribute::ByVal) || attribute.hasAttribute(Attribute::ByRef) ||
+              attribute.hasAttribute(Attribute::StructRet) || attribute.hasAttribute(Attribute::InReg) ||
+              attribute.hasAttribute(Attribute::InAlloca) || attribute.hasAttribute(Attribute::Preallocated) ||
+              attribute.hasAttribute(Attribute::Nest) || attribute.hasAttribute(Attribute::SwiftSelf) ||
+              attribute.hasAttribute(Attribute::SwiftError)) valid = false;
+      if (!valid) { refuse("unsupported complete source register interface"); rows.push_back(std::move(row)); continue; }
+      std::string exportedName = "__ebpfos_native_source_abi_" + name;
+      if (native->getNamedValue(exportedName)) { errs() << "export symbol collision\n"; return 1; }
+      auto *entry = Function::Create(FunctionType::get(body->getReturnType(), parameters, false),
+          GlobalValue::ExternalLinkage, exportedName, native.get());
+      ValueToValueMapTy values;
+      for (Argument &argument : body->args())
+        values[&argument] = entry->getArg(variables[argument.getArgNo()]->getArg() - 1);
+      SmallVector<ReturnInst *, 8> returns;
+      CloneFunctionInto(entry, body, values, CloneFunctionChangeType::LocalChangesOnly, returns);
+      stripDebugInfo(*entry);
+      entry->setCallingConv(CallingConv::C);
+      entry->setAttributes(AttributeList::get(context, body->getAttributes().getFnAttrs(),
+          body->getAttributes().getRetAttrs(), attributes));
+      entry->removeFnAttr(Attribute::AlwaysInline); entry->addFnAttr(Attribute::NoInline);
+      auto *prototype = debug.createSubroutineType(debug.getOrCreateTypeArray(descriptions));
+      auto *entryScope = debug.createFunction(scope->getScope(), exportedName, exportedName,
+          scope->getFile(), scope->getLine(), prototype, scope->getScopeLine(), scope->getFlags(),
+          DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized,
+          nullptr, nullptr, nullptr, scope->getAnnotations());
+      entryScope->replaceUnit(scope->getUnit()); entry->setSubprogram(entryScope);
+      auto *location = DILocation::get(context, scope->getLine(), 0, entryScope);
+      for (Instruction &instruction : instructions(*entry)) instruction.setDebugLoc(location);
+      SmallVector<Metadata *, 8> formals;
+      for (Argument &argument : entry->args()) {
+        auto *variable = debug.createParameterVariable(entryScope,
+            "arg" + std::to_string(argument.getArgNo()), argument.getArgNo() + 1,
+            scope->getFile(), scope->getLine(), cast<DIType>(descriptions[argument.getArgNo() + 1]), true);
+        formals.push_back(variable);
+        debug.insertDbgValueIntrinsic(&argument, variable, debug.createExpression(), location,
+            &*entry->getEntryBlock().getFirstInsertionPt());
+      }
+      entryScope->replaceRetainedNodes(debug.getOrCreateArray(formals));
+      appendToCompilerUsed(*native, {entry});
+      definition << "NATIVE_FUNCTION(" << exportedName << ", " << exportedName << ", "
+          << list.entries.at(binding->second).arguments.back() << ")\n";
+      row["status"] = "exported"; row["native_symbol"] = exportedName;
+      row["physical_arguments"] = entry->arg_size(); row["source_arguments"] = parameters.size();
+      ++exported;
+    }
     else if (fullC && ignoredArguments.empty()) {
       // Recover the existing complete C interface when linked-image BTF
       // omitted it. Keep its body, calling convention and address; encode

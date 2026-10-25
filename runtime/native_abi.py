@@ -116,7 +116,7 @@ def compose_interfaces(registry, fragments, work, merge, run):
 
 
 def export_interfaces(*, catalog, registry, base, source, work, out, helper,
-                      replacements, run):
+                      replacements, run, source_registers=False):
     from runtime.imports import records, REGISTRATIONS
     from runtime.source_names import source_manifest
     declarations = list(records(Path(catalog).read_text()))
@@ -151,7 +151,9 @@ def export_interfaces(*, catalog, registry, base, source, work, out, helper,
         exported = work/(str(index)+'.o')
         fragment = work/(str(index)+'.def')
         result = json.loads(run('native-abi-export-'+str(index), [tool,
-            current.get(original, original), catalog, '--interfaces='+str(requests), exported, fragment]))
+            current.get(original, original), catalog,
+            ('--source-interfaces=' if source_registers else '--interfaces=')+str(requests),
+            exported, fragment]))
         reports.append(dict(member=str(member), functions=functions, result=result))
         (out/'native-abi-interfaces.json.gz').write_bytes(gzip.compress(json.dumps(reports).encode()))
         selected = [row for row in result['entries'] if row['status'] in {'exported', 'retained'}]
@@ -380,6 +382,8 @@ def main():
     selection.add_argument('--predicate-profiles', type=Path,
                            help='LLVM inventory of complete pointer-result comparisons')
     parser.add_argument('--abi-detail', help='select this ABI detail instead of the largest class')
+    parser.add_argument('--source-registers', action='store_true',
+                        help='also retain IPO-erased slots in a checked source register interface')
     parser.add_argument('--binding-class', default='native_abi_adapter_required',
                         help='select this shared binding class (default: native_abi_adapter_required)')
     parser.add_argument('--objects', type=Path, action='append', default=[],
@@ -428,7 +432,7 @@ def main():
     helper = Path(__file__).resolve().parents[1]/'tools/componentizer/native_set'
     registry, replacements = export_interfaces(catalog=catalog, registry=args.registry,
         base=args.base, source=args.source, work=args.work, out=args.out, helper=helper,
-        replacements=args.replace, run=run)
+        replacements=args.replace, run=run, source_registers=args.source_registers)
     result = dict(native_set=str(registry), replacements=replacements, refusals=refusals,
                   functions=functions, abi_detail=detail)
     (args.out/'selection.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()))
