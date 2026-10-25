@@ -61,6 +61,29 @@ FIELD_COPY=DIRECT_READ.replace('native_unknown(p->value);','p->other=p->value;')
 CYCLE='''struct state {unsigned value,other;};
 int entry(struct state *p,unsigned x){for(unsigned i=0;i<x;i++){p->value=p->other;p->other=p->value;}return 1;}
 '''
+PURE_SOURCE='''struct state {unsigned value,other;};
+__attribute__((noinline)) unsigned helper(unsigned x){return x+1;}
+int entry(struct state *p,unsigned x){p->value=x&7;p->other=helper(x);return 1;}
+'''
+READONLY_SOURCE='''struct state {unsigned value,other;};
+__attribute__((noinline)) unsigned helper(struct state *p){return p->other;}
+int entry(struct state *p,unsigned x){helper(p);p->other=p->value;return 1;}
+'''
+WRITEONLY_SOURCE='''struct state {unsigned value,other;};
+__attribute__((noinline)) void helper(struct state *p,unsigned x){p->other=x;}
+int entry(struct state *p,unsigned x){p->value=x&7;helper(p,x);p->value=p->other;return 1;}
+'''
+MUTUAL_SOURCE='''struct state {unsigned value,other;};
+static unsigned other(struct state *p,unsigned n);
+__attribute__((noinline)) static unsigned helper(struct state *p,unsigned n){if(n)return other(p,n-1);return p->value;}
+__attribute__((noinline)) static unsigned other(struct state *p,unsigned n){if(n)return helper(p,n-1);return p->value;}
+int entry(struct state *p,unsigned x){helper(p,x&3);p->other=p->value;return 1;}
+'''
+MUTUAL_WRITE=MUTUAL_SOURCE.replace('if(n)return helper(p,n-1);return p->value;','p->value=n;if(n)return helper(p,n-1);return p->value;')
+FRAME_SOURCE='''unsigned long shared;
+__attribute__((noinline)) static unsigned long helper(void){unsigned long x;asm volatile("mov %%rsp,%0":"=r"(x));return x;}
+int entry(unsigned x){volatile char scratch[8];scratch[0]=x;shared=helper();return 1;}
+'''
 
 def main():
  parser=argparse.ArgumentParser(description=__doc__)
@@ -75,6 +98,9 @@ def main():
   work=out/name;work.mkdir(exist_ok=True);(work/'source.c').write_text(source)
   run(name+'-compile',['clang-18','-O1','-g','-fno-discard-value-names','-Xclang','-disable-llvm-passes','-emit-llvm','-c',work/'source.c','-o',work/'frontend.bc'])
   run(name+'-promote',['opt-18','-passes=function(sroa,mem2reg,simplifycfg),inferattrs',work/'frontend.bc','-o',work/'source.bc'])
+  if name.startswith('extern-inline-'):
+   definition=run(name+'-linkage',['llvm-dis-18',work/'source.bc','-o','-'])
+   assert any(line.startswith('define available_externally ')and'@helper('in line for line in definition.splitlines()),name
   run(name+'-model',[args.reader,'--input',work/'source.bc','--function','entry','--shared-state','--differential','--output',work/'model.json'])
   return json.loads((work/'model.json').read_text())
  cases=[
@@ -119,6 +145,23 @@ def main():
  ('cycle-original','cycle',CYCLE,True),
  ('cycle-value','cycle',CYCLE.replace('p->value=p->other;','p->value=p->other&3;'),False),
  ('cycle-bound','cycle',CYCLE.replace('i<x;','i<=x;'),False),
+ ('pure-source-original','pure-source',PURE_SOURCE,True),
+ ('pure-source-guard','pure-source',PURE_SOURCE.replace('p->value=x&7;','if(x)p->value=x&7;'),True),
+ ('readonly-source-original','readonly-source',READONLY_SOURCE,True),
+ ('readonly-source-guard','readonly-source',READONLY_SOURCE.replace('helper(p);','if(x)helper(p);'),True),
+ ('writeonly-source-original','writeonly-source',WRITEONLY_SOURCE,True),
+ ('writeonly-source-independent','writeonly-source',WRITEONLY_SOURCE.replace('p->value=x&7;','if(x)p->value=x&7;'),True),
+ ('writeonly-source-guard','writeonly-source',WRITEONLY_SOURCE.replace('helper(p,x);','if(x)helper(p,x);'),False),
+ ('weak-source-original','weak-source',PURE_SOURCE.replace('__attribute__((noinline))','__attribute__((noinline,weak))'),True),
+ ('weak-source-guard','weak-source',PURE_SOURCE.replace('__attribute__((noinline))','__attribute__((noinline,weak))').replace('p->value=x&7;','if(x)p->value=x&7;'),False),
+ ('extern-inline-original','extern-inline',PURE_SOURCE.replace('__attribute__((noinline)) unsigned helper','inline __attribute__((visibility("hidden"))) unsigned helper'),True),
+ ('extern-inline-guard','extern-inline',PURE_SOURCE.replace('__attribute__((noinline)) unsigned helper','inline __attribute__((visibility("hidden"))) unsigned helper').replace('p->value=x&7;','if(x)p->value=x&7;'),False),
+ ('mutual-source-original','mutual-source',MUTUAL_SOURCE,True),
+ ('mutual-source-guard','mutual-source',MUTUAL_SOURCE.replace('helper(p,x&3);','if(x)helper(p,x&3);'),True),
+ ('mutual-write-original','mutual-write',MUTUAL_WRITE,True),
+ ('mutual-write-guard','mutual-write',MUTUAL_WRITE.replace('helper(p,x&3);','if(x)helper(p,x&3);'),False),
+ ('wrapped-frame-original','wrapped-frame',FRAME_SOURCE,True),
+ ('wrapped-frame-size','wrapped-frame',FRAME_SOURCE.replace('scratch[8]','scratch[16]'),False),
  ]
  for name,family,source,allowed in cases:
   after=model(name,source);reports.setdefault(family,after);old=reports[family];payload=dict(old=old,new=after)

@@ -103,8 +103,85 @@ inline bool undefined(const Value *value,SmallPtrSetImpl<const Value *> &seen) {
   return false;
 }
 
+// Source definitions can prove that a call does not read or modify caller
+// storage even when its frontend IR lacks inferred memory attributes. This
+// only removes impossible dependencies; the existing resolver still checks
+// every affected call, argument, field and protocol operation.
+struct SourceMemory {
+  enum : unsigned { Read=1,Write=2,Frame=4 };
+  DenseMap<const Function *,unsigned> effects;
+  static bool available(const Function *function) {
+    return function && !function->isDeclarationForLinker() && !function->isInterposable() &&
+      (function->isDSOLocal() || function->hasLocalLinkage());
+  }
+  static unsigned opaque(const CallBase &call) {
+    if(call.isInlineAsm())return Read|Write|Frame;
+    auto *target=call.getCalledFunction();
+    if(!target || !target->isIntrinsic())return Read|Write;
+    switch(target->getIntrinsicID()) {
+      case Intrinsic::read_register:case Intrinsic::write_register:
+      case Intrinsic::frameaddress:case Intrinsic::returnaddress:case Intrinsic::addressofreturnaddress:
+      case Intrinsic::localaddress:case Intrinsic::localescape:case Intrinsic::localrecover:case Intrinsic::stackprotector:
+      case Intrinsic::stacksave:case Intrinsic::stackrestore:return Read|Write|Frame;
+      default:break;
+    }
+    if(call.mayHaveSideEffects())return Read|Write;
+    return (call.mayReadFromMemory()?Read:0)|(call.mayWriteToMemory()?Write:0);
+  }
+  explicit SourceMemory(Module &module) {
+    DenseMap<const Function *,SmallVector<const Function *,4>> callers;
+    std::deque<const Function *> pending;
+    for(auto &function:module)if(available(&function)) {
+      unsigned bits=0;DenseMap<const AllocaInst *,bool> allocations;
+      auto local=[&](const Value *pointer) {
+        auto *allocation=dyn_cast<AllocaInst>(getUnderlyingObject(pointer));if(!allocation)return false;
+        auto found=allocations.find(allocation);
+        if(found==allocations.end())found=allocations.try_emplace(allocation,!PointerMayBeCaptured(allocation,true,true)).first;
+        return found->second;
+      };
+      for(auto &instruction:instructions(function)) {
+        if(ignored(instruction))continue;
+        if(auto *allocation=dyn_cast<AllocaInst>(&instruction))if(!local(allocation))bits|=Frame;
+        if(auto *call=dyn_cast<CallBase>(&instruction)) {
+          auto *target=call->getCalledFunction();
+          if(!call->isInlineAsm() && available(target) && !target->isIntrinsic())callers[target].push_back(&function);
+          else bits|=opaque(*call);
+        } else if(auto *load=dyn_cast<LoadInst>(&instruction)) {
+          if(load->isAtomic() || load->isVolatile() || !local(load->getPointerOperand()))bits|=Read;
+        } else if(auto *store=dyn_cast<StoreInst>(&instruction)) {
+          if(store->isAtomic() || store->isVolatile() || !local(store->getPointerOperand()))bits|=Write;
+        } else if(isa<FenceInst>(instruction))bits|=Read|Write;
+        else bits|=(instruction.mayReadFromMemory()?Read:0)|(instruction.mayWriteToMemory()?Write:0);
+      }
+      effects[&function]=bits;if(bits)pending.push_back(&function);
+    }
+    // A monotone call-graph fixed point handles recursive and mutually
+    // recursive definitions without treating an unfinished visit as pure.
+    while(!pending.empty()) {
+      auto *function=pending.front();pending.pop_front();
+      for(auto *caller:callers[function]) {
+        unsigned combined=effects[caller]|effects[function];
+        if(combined!=effects[caller]) {effects[caller]=combined;pending.push_back(caller);}
+      }
+    }
+  }
+  unsigned behavior(const CallBase &call) const {
+    auto *target=call.getCalledFunction();
+    return !call.isInlineAsm() && available(target) && !target->isIntrinsic()?effects.lookup(target):opaque(call);
+  }
+  bool writes(const Instruction *instruction) const {
+    if(auto *call=dyn_cast<CallBase>(instruction))return behavior(*call)&Write;
+    return instruction->mayWriteToMemory();
+  }
+  bool observes(const Instruction *instruction) const {
+    if(auto *call=dyn_cast<CallBase>(instruction))return behavior(*call)&(Read|Frame);
+    return observesMemory(instruction);
+  }
+};
+
 struct Graph {
   Function &function;
+  SourceMemory memoryBehavior;
   std::vector<const Instruction *> nodes;
   DenseMap<const Instruction *,unsigned> ids;
   DenseMap<const BasicBlock *,unsigned> blocks;
@@ -133,7 +210,7 @@ struct Graph {
     }
     return false;
   }
-  explicit Graph(Function &function):function(function) {
+  explicit Graph(Function &function):function(function),memoryBehavior(*function.getParent()) {
     bool escaped=addressEscapes();
     DenseMap<const AllocaInst *,bool> privateAllocations;
     auto privateMemory=[&](const Value *pointer) {
@@ -190,7 +267,7 @@ struct Graph {
     for(unsigned i=0;i<nodes.size();++i)if(isa<AllocaInst>(nodes[i]))
       for(unsigned j=0;j<nodes.size();++j)if(auto *call=dyn_cast<CallBase>(nodes[j])) {
         auto *target=call->getCalledFunction();
-        bool frame=call->isInlineAsm();
+        bool frame=memoryBehavior.behavior(*call)&SourceMemory::Frame;
         if(target && target->isIntrinsic())switch(target->getIntrinsicID()) {
           case Intrinsic::read_register:case Intrinsic::frameaddress:case Intrinsic::returnaddress:
           case Intrinsic::stacksave:case Intrinsic::stackrestore:frame=true;break;
@@ -221,7 +298,7 @@ struct Graph {
         if(auto *phi=dyn_cast<MemoryPhi>(item)) {for(auto &incoming:phi->incoming_values())todo.push_back(cast<MemoryAccess>(incoming.get()));continue;}
         auto *definition=dyn_cast<MemoryDef>(item);if(!definition)continue;
         auto *write=definition->getMemoryInst();
-        if(isModSet(aliases.getModRefInfo(write,location))) {
+        if(memoryBehavior.writes(write) && isModSet(aliases.getModRefInfo(write,location))) {
           auto id=ids.find(write);if(id!=ids.end())memoryUsers[id->second].push_back(j);
           if(auto *store=dyn_cast<StoreInst>(write)) {
             auto destination=MemoryLocation::get(store);
@@ -234,8 +311,8 @@ struct Graph {
       }
       if(complete && sources.size()==1)reachingStores[load]=*sources.begin();
     }
-    for(unsigned i=0;i<nodes.size();++i)if(nodes[i]->mayWriteToMemory())
-      for(unsigned j=0;j<nodes.size();++j)if(observesMemory(nodes[j])) {
+    for(unsigned i=0;i<nodes.size();++i)if(memoryBehavior.writes(nodes[i]))
+      for(unsigned j=0;j<nodes.size();++j)if(memoryBehavior.observes(nodes[j])) {
         if(auto *load=dyn_cast<LoadInst>(nodes[j]))if(!load->isAtomic() && !load->isVolatile())continue;
         if(!isPotentiallyReachable(nodes[i]->getNextNode()?nodes[i]->getNextNode():nodes[i],nodes[j],nullptr,&dominance))continue;
         auto location=MemoryLocation::getOrNone(nodes[j]);
@@ -245,7 +322,7 @@ struct Graph {
         if(auto *store=dyn_cast<StoreInst>(nodes[j]))if(store->getValueOperand()->getType()->isPointerTy())location=std::nullopt;
         if(location && !isModSet(aliases.getModRefInfo(nodes[i],*location)))continue;
         if(auto *call=dyn_cast<CallBase>(nodes[j])) {
-          auto *target=call->getCalledFunction();bool implicit=call->isInlineAsm() || (target && target->getIntrinsicID()==Intrinsic::read_register);
+          bool implicit=memoryBehavior.behavior(*call)&SourceMemory::Frame;
           if(!implicit)if(auto written=MemoryLocation::getOrNone(nodes[i]);written && !isRefSet(aliases.getModRefInfo(call,*written)))continue;
         }
         memoryUsers[i].push_back(j);
