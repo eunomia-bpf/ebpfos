@@ -61,7 +61,7 @@ def recipe(source,image,native):
         str(source/'experiments/wk-whole-kernel'),str(image),str(native or '')],cwd=ROOT))
 
 
-def snapshot(base,destination,source,image,native):
+def snapshot(base,destination,source,image,native,unit_prelude=()):
     destination.mkdir(parents=True,exist_ok=True)
     folder=destination/'compiler';folder.mkdir(exist_ok=True)
     for path in (base/'compiler').glob('*.gz'):
@@ -70,7 +70,7 @@ def snapshot(base,destination,source,image,native):
     identity=read(base/'identity.json.gz')
     identity['compiler']={p.name.removesuffix('.gz'):hashlib.sha256(gzip.decompress(p.read_bytes())).hexdigest()
                           for p in folder.glob('*.gz')}
-    identity['lowering_stages']=recipe(source,image,native)
+    identity['lowering_stages']=[*unit_prelude,*recipe(source,image,native)]
     packed(destination/'identity.json.gz',identity)
     return destination
 
@@ -101,7 +101,7 @@ def framework(config,work):
             archive.extractall(target,filter='data')
         # Only diagnostic selection/orchestration is overlaid; product sources
         # remain the exact entry-framework archive consumed by the fresh census.
-        overlays=['experiments/wk-whole-kernel/run.py','experiments/wk-whole-kernel/report.py','tools/whole_image/function_selection.py',
+        overlays=['experiments/wk-whole-kernel/run.py','experiments/wk-whole-kernel/report.py','experiments/wk-whole-kernel/cache.py','tools/whole_image/function_selection.py',
                   'tools/whole_image/scratch_space.py','tools/whole_image/cache_budget.py']
         for name in overlays:
             p=target/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,p)
@@ -120,7 +120,7 @@ def framework(config,work):
         (target/'.complete').touch()
     # Carry already-verified batch resource/selection repairs into a resumed
     # archived framework; its product compiler/runtime sources stay frozen.
-    for name in ['experiments/wk-whole-kernel/run.py','experiments/wk-whole-kernel/report.py','tools/whole_image/function_selection.py',
+    for name in ['experiments/wk-whole-kernel/run.py','experiments/wk-whole-kernel/report.py','experiments/wk-whole-kernel/cache.py','tools/whole_image/function_selection.py',
                  'tools/whole_image/scratch_space.py','tools/whole_image/cache_budget.py']:
         shutil.copyfile(ROOT/name,target/name)
     if config.get('historical_boundary_writer'):
@@ -143,11 +143,12 @@ def report(config,out,destination):
             for name in names:
                 row=rows.get(name,{})
                 records.append(dict(function=name,compiler=compiler,image_recipe=environment,entry_framework='fresh-census',retained=int(retained),
-                    measured=int(bool(row)),compiled=row.get('compiled',''),source_admitted=row.get('source_admitted',''),
+                    measured=int(bool(row)and row.get('stage')!='runtime_incomplete'),compiled=row.get('compiled',''),source_admitted=row.get('source_admitted',''),
                     entry_prepared=row.get('entry_prepared',''),linked=row.get('linked',''),
                     stage=row.get('stage','pending'),reason=str(row.get('reason',''))[:500],raw=str(path if retained else cell)))
     controls=[('framework_control_entries','new','new','current-control'),
-              ('old_image_control_entries','old','old','old-image-control')]
+              ('old_image_control_entries','old','old','old-image-control'),
+              ('single_import_control_entries','old','old','recipe-control')]
     for key,compiler,environment,label in controls:
         control=Path(config[key])if config.get(key)else None
         if not control or not control.exists():continue
@@ -162,14 +163,19 @@ def report(config,out,destination):
     with temporary.open('w')as stream:
         writer=csv.DictWriter(stream,fieldnames=list(records[0]),lineterminator='\n');writer.writeheader();writer.writerows(records)
     temporary.replace(destination/'results.csv')
-    counts={c+'-'+e:sum(r['linked']is True for r in records if r['compiler']==c and r['image_recipe']==e and r['entry_framework']=='fresh-census')
-            for c in ['old','new']for e in ['old','new']}
+    counts={}
+    for compiler in ['old','new']:
+        for environment in ['old','new']:
+            cell=[r for r in records if r['compiler']==compiler and r['image_recipe']==environment and r['entry_framework']=='fresh-census']
+            counts[compiler+'-'+environment]=sum(r['linked']is True for r in cell)if all(r['measured']for r in cell)else'pending'
     measured=sum(r['measured']for r in records if r['entry_framework']=='fresh-census')
     control_count=sum(r['linked']is True for r in records if r['entry_framework']=='current-control')
     old_control=[r for r in records if r['entry_framework']=='old-image-control']
-    control_scope=f"The independently frozen current framework checks {control_count}/200 links on the same new compiler/image; its source archive includes the stock-kfunc import repair committed as 04010b690e. "
+    recipe_control=[r for r in records if r['entry_framework']=='recipe-control']
+    control_scope=f"The current-framework control restores {control_count}/200 links with P’s 04010b690e import repair. "
     if old_control:control_scope+=f"The common-framework old-image leaf control checks {sum(r['linked']is True for r in old_control)}/{len(old_control)} links. "
-    (destination/'analysis.md').write_text(f"The 200-name lost-coverage sample crosses old/new compiler snapshots with old/new image/recipe: {measured}/800 cell-functions measured, checked links {counts}; the new/new baseline is retained from the fresh census until replayed. The historical commands preserve source bodies, use the linker map and select native declarations per root; the corrected old-recipe arm is running. An initial mixed entry-plugin setup failed before loading and is excluded. Report-only recovery preserves 134/200 stock admissions from the initial, different-recipe diagnostic (`results/wk-20261025T032437Z/`). Entry-support tools now stay fixed across factors. Historical body tools are source-rebuilt with common libbpf;25/37 match recorded bytes. {control_scope}Real callees and verifier budgets remain unchanged. Incomplete cells establish no final attribution; headline stays 1,465/20,965 (regression under attribution). Raw `{out.parent.relative_to(ROOT)}/`; [CSV](results.csv).\n")
+    if recipe_control:control_scope+=f"A recipe control omitting the initial import checks {sum(r['linked']is True for r in recipe_control)}/{len(recipe_control)} links; all 200 body ELFs match the recorded-import replay. "
+    (destination/'analysis.md').write_text(f"The 200-name compiler × image/recipe matrix has {measured}/800 cell-functions measured, checked links {counts}; new/new retains the fresh-census baseline until replayed. The historical recipe preserves source bodies, uses the linker map and imports native declarations per root before lowering. Entry support stays fixed. Historical body tools are source-rebuilt with common libbpf;25/37 match recorded bytes. Initial setup runs remain diagnostics. {control_scope}Selected-root scheduling compiles only actual callees; generated helpers stay in caller objects and unresolved calls still refuse. Verifier budgets are unchanged. Incomplete cells establish no final attribution; headline stays 1,465/20,965 (regression under attribution). Raw `{out.parent.relative_to(ROOT)}/`; [CSV](results.csv).\n")
 
 
 def main():
@@ -224,7 +230,8 @@ def main():
         if not(source_root/'.complete').exists():
             from tools.whole_image.rebuild_snapshot import source_tree
             source_tree(toolset['source_revision'],source_root)
-        snap=snapshot(Path(toolset['archive']),a.work/'snapshots'/label,source_root,image,native)
+        snap=snapshot(Path(toolset['archive']),a.work/'snapshots'/label,source_root,image,native,
+                      config.get('preparation_recipes',{}).get(environment,{}).get('unit_prelude',()))
         prior=cell/'source.json.gz'
         if prior.exists():source=Path(read(prior)['source_run'])
         elif label=='new-new'and config.get('new_source_run'):

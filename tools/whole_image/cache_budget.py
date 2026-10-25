@@ -9,6 +9,17 @@ DEFAULT_BYTES = 24_000_000_000  # Leaves 16 GB of the lane cap for live work.
 MAX_BYTES = 40_000_000_000
 
 
+def below_collection_target(root,maximum):
+    """Avoid scanning every historical result when collection can free nothing."""
+    from .scratch_space import allocated
+    used=allocated(Path(root).resolve())
+    target=maximum-min(10_000_000_000,maximum//20)
+    if used<=target:
+        return dict(max_bytes=maximum,before_allocated_bytes=used,after_allocated_bytes=used,
+                    bounded=True,target_bytes=target,collection_skipped_below_target=True)
+    return None
+
+
 class CacheCapacityError(RuntimeError):
     pass
 

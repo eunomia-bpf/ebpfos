@@ -3,11 +3,47 @@ from unittest.mock import patch
 import tempfile
 import gzip,json,hashlib
 from types import SimpleNamespace
-from tools.whole_image.function_selection import select, extraction_ranges, restore_prepared
+from tools.whole_image.function_selection import select, extraction_ranges, restore_prepared, compile_native_selection
 from tools.whole_image.rebuild_snapshot import rewrite
 from pathlib import Path
 
 class Selection(unittest.TestCase):
+    def native_selection(self,inventory,outcomes):
+        with tempfile.TemporaryDirectory()as directory:
+            raw=Path(directory)
+            (raw/'selection.json.gz').write_bytes(gzip.compress(json.dumps(dict(compiled_closure=[r['function']for r in inventory])).encode()))
+            calls=[]
+            def compile_all(build,raw,prepared,group,jobs,limit,completed):
+                calls.append([r['function']for r in group]);rows=dict(completed)
+                for r in group:rows[int(r['id'])]=dict(id=int(r['id']),function=r['function'],**outcomes[r['function']])
+                return rows
+            runner=SimpleNamespace(compile_all=compile_all,NATIVE_UNITS=SimpleNamespace(update_graph=lambda *args:None),
+                packed=lambda p,d:p.write_bytes(gzip.compress(d)))
+            rows,selected=compile_native_selection(runner,None,raw,None,[inventory[0]],inventory,2)
+            return calls,rows,selected,json.loads(gzip.decompress((raw/'selection.json.gz').read_bytes()))
+
+    def test_per_root_imports_keep_every_real_callee_and_do_not_compile_imported_bodies(self):
+        inventory=[dict(id=str(i),function=n,callees=c)for i,n,c in
+                   [(1,'root','helper,trusted,stale'),(2,'helper','root,leaf'),(3,'leaf',''),(4,'trusted',''),(5,'stale','')]]
+        outcomes={n:dict(compiled=True)for n in ['helper','leaf']}
+        outcomes['root']=dict(compiled=True,native_source_graph=dict(callees='helper,trusted',native_callees='trusted'))
+        calls,rows,selected,metadata=self.native_selection(inventory,outcomes)
+        self.assertEqual(calls,[['root'],['helper'],['leaf']])
+        self.assertEqual([r['function']for r in selected],['root','helper','leaf'])
+        self.assertEqual(metadata['outside_prepared_inventory'],[])
+
+    def test_failed_body_keeps_its_failure_without_scheduling_irrelevant_descendants(self):
+        calls,rows,selected,metadata=self.native_selection(
+            [dict(id='1',function='root',callees='unneeded')],dict(root=dict(compiled=False,compiler_stage='types')))
+        self.assertEqual(calls,[['root']]);self.assertEqual(rows[1]['compiler_stage'],'types')
+        self.assertEqual(metadata['outside_prepared_inventory'],[])
+
+    def test_missing_actual_callee_is_explicit_and_never_supplied_as_a_placeholder(self):
+        calls,rows,selected,metadata=self.native_selection(
+            [dict(id='1',function='root',callees='missing')],dict(root=dict(compiled=True)))
+        self.assertEqual(calls,[['root']]);self.assertEqual(metadata['outside_prepared_inventory'],['missing'])
+        self.assertEqual(set(rows),{1})
+
     def test_killed_reader_resumes_only_the_exact_compiler_recipe_and_image(self):
         with tempfile.TemporaryDirectory()as directory:
             root=Path(directory);prior=root/'results/wk-before';prior.mkdir(parents=True)
@@ -27,6 +63,12 @@ class Selection(unittest.TestCase):
             (build/'pass.so').write_bytes(b'frozen compiler')
             target=restore_prepared(runner,build,raw,prior)
             self.assertTrue(target.is_symlink());self.assertEqual(target.resolve(),original)
+            target.unlink()
+            runner.stages=lambda *_:[['native-root-import',['types'],'ebpfos-native-set,verify'],*identity['lowering_stages']]
+            restore_prepared(runner,build,raw,prior)
+            self.assertTrue(json.loads(gzip.decompress((raw/'prepared-resume.json.gz').read_bytes()))['body_native_prelude_changed'])
+            target.unlink();runner.stages=lambda *_:[['changed-global-recipe',['pass'],'different,verify']]
+            with self.assertRaisesRegex(ValueError,'lowering recipe'):restore_prepared(runner,build,raw,prior)
     def test_historical_image_borrows_explicit_library_and_existing_sdk(self):
         from tools.whole_image.link_entries import runtime_inputs
         with tempfile.TemporaryDirectory()as directory:

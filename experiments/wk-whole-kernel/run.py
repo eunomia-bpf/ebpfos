@@ -1569,7 +1569,11 @@ def run_once(args):
     packed(run/'prepared-image.json.gz', json.dumps(dict(
         sha256=CACHE.file(prepared), context=CACHE.context,
         bytes=prepared.stat().st_size)).encode())
-    rows = compile_all(build, run, prepared, inventory, args.jobs, args.limit)
+    if getattr(args,'functions_file',None)and NATIVE_UNITS:
+        from tools.whole_image.function_selection import compile_native_selection
+        rows,inventory=compile_native_selection(sys.modules[__name__],build,run,prepared,original,inventory,args.jobs)
+        args.limit=len(inventory)
+    else:rows = compile_all(build, run, prepared, inventory, args.jobs, args.limit)
     return finish_run(args, run, build, prepared, original, inventory, rows, key)
 
 

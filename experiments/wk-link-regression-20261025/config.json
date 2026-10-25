@@ -24,23 +24,38 @@
     }
   },
   "new_source_run": "results/wk-20261024T075947Z",
-  "rerun": "python3 -m tools.whole_image.regression_matrix --config experiments/wk-link-regression-20261025/config.json --work /var/tmp/ebpfos-wk/link-regression-20261025T0147/matrix --out results/wk-link-regression-20261025T0147/matrix --report experiments/wk-link-regression-20261025 --jobs 8 --detach",
+  "rerun": "python3 -m tools.whole_image.regression_matrix --config experiments/wk-link-regression-20261025/config.json --work /var/tmp/ebpfos-wk/link-regression-20261025T0147/recorded-matrix --out results/wk-link-regression-20261025T0147/recorded-matrix --report experiments/wk-link-regression-20261025 --jobs 8 --detach",
   "preparation_native_sets": {
     "old": "results/wk-link-regression-20261025T0147/preparation-native.def.gz",
     "new": null
   },
   "retained_new_entries": "results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz",
   "framework_control_entries": "results/wk-link-regression-20261025T0147/current-framework-control/entries/per-function.jsonl.gz",
-  "matrix_out": "results/wk-link-regression-20261025T0147/matrix",
+  "matrix_out": "results/wk-link-regression-20261025T0147/recorded-matrix",
   "entry_compiler_run": "results/wk-20261024T075947Z",
   "historical_boundary_writer": "results/wk-link-regression-20261025T0147/old-preparation-commands/controller.py.gz",
   "preparation_recipes": {
     "old": {
       "preserve_source_bodies": true,
       "linker_map": "/workspaces/canonical/20261006-2d3e88d9f/linker.map",
-      "native_boundary_data": "/workspaces/canonical/wk-live-20261017/runtime358/selected-candidate-definition-v2.json.gz"
+      "native_boundary_data": "/workspaces/canonical/wk-live-20261017/runtime358/selected-candidate-definition-v2.json.gz",
+      "unit_prelude": [
+        [
+          "native-root-import",
+          [
+            "types"
+          ],
+          "ebpfos-native-set,verify"
+        ]
+      ]
     },
-    "new": {}
+    "new": {
+      "linker_map": "/workspaces/canonical/20261006-2d3e88d9f/linker.map"
+    }
   },
-  "old_image_control_entries": "results/wk-link-regression-20261025T0147/old-image-framework-control/entries/per-function.jsonl.gz"
+  "old_image_control_entries": "results/wk-link-regression-20261025T0147/old-image-framework-control/entries/per-function.jsonl.gz",
+  "prepared_resumes": {
+    "old-old": "results/wk-20261025T035908Z"
+  },
+  "single_import_control_entries": "results/wk-link-regression-20261025T0147/matrix/old-old/entries/per-function.jsonl.gz"
 }

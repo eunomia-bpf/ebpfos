@@ -591,6 +591,9 @@ class Cache:
             self.decoded_bytes = 0
 
     def prune(self, max_bytes=MAX_CACHE_BYTES):
+        from whole_image.cache_budget import below_collection_target
+        below=below_collection_target(self.root,max_bytes)
+        if below is not None:return below
         workspace = self.root.parent.parent if self.root.parent.name == 'results' else self.root.parent
         return collect(self.root, trees=[workspace/'results', workspace/'.build'], max_bytes=max_bytes)
 

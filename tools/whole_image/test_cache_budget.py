@@ -15,6 +15,21 @@ from whole_image.cache_budget import Budget, CacheCapacityError, MAX_BYTES
 
 
 class CapacityTest(unittest.TestCase):
+    def test_small_symlinked_cache_does_not_scan_old_result_trees(self):
+        with tempfile.TemporaryDirectory()as directory:
+            root=Path(directory);actual=root/'actual';actual.mkdir();link=root/'cache';link.symlink_to(actual,target_is_directory=True)
+            writer=Cache(link,root/'run')
+            try:
+                writer.blob(b'retained input')
+                with patch('cache.collect')as collector:
+                    result=writer.prune()
+                collector.assert_not_called();self.assertTrue(result['bounded'])
+                self.assertGreater(result['after_allocated_bytes'],0)
+                with patch('cache.collect',return_value={'collected':True})as collector:
+                    self.assertEqual(writer.prune(1),{'collected':True})
+                    collector.assert_called_once()
+            finally:writer.close()
+
     def test_concurrent_publishers_cannot_both_spend_the_remaining_capacity(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
