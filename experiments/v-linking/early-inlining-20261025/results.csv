@@ -1,0 +1,186 @@
+scope,mode,cohort,metric,function,value,unit,detail
+early_record_capture,existing,census-3707,names,,3707,names,
+early_record_capture,existing,census-3707,reserve_entries,,0,boolean,
+early_record_capture,existing,census-3707,before_prepared,,3155,names,
+early_record_capture,existing,census-3707,after_prepared,,3155,names,
+early_record_capture,existing,census-3707,retained,,3155,names,
+early_record_capture,existing,census-3707,blocked,,552,names,
+early_record_capture,existing,census-3707,gained,,0,names,
+early_record_capture,existing,census-3707,lost,,0,names,
+early_record_capture,existing,census-1465,names,,1465,names,
+early_record_capture,existing,census-1465,reserve_entries,,0,boolean,
+early_record_capture,existing,census-1465,before_prepared,,1381,names,
+early_record_capture,existing,census-1465,after_prepared,,1381,names,
+early_record_capture,existing,census-1465,retained,,1381,names,
+early_record_capture,existing,census-1465,blocked,,84,names,
+early_record_capture,existing,census-1465,gained,,0,names,
+early_record_capture,existing,census-1465,lost,,0,names,
+early_record_capture,existing,canonical-20965,names,,20965,names,
+early_record_capture,existing,canonical-20965,reserve_entries,,0,boolean,
+early_record_capture,existing,canonical-20965,before_prepared,,14633,names,
+early_record_capture,existing,canonical-20965,after_prepared,,14633,names,
+early_record_capture,existing,canonical-20965,retained,,14633,names,
+early_record_capture,existing,canonical-20965,blocked,,6332,names,
+early_record_capture,existing,canonical-20965,gained,,0,names,
+early_record_capture,existing,canonical-20965,lost,,0,names,
+early_record_capture,reservation,census-3707,names,,3707,names,
+early_record_capture,reservation,census-3707,reserve_entries,,1,boolean,
+early_record_capture,reservation,census-3707,before_prepared,,3568,names,
+early_record_capture,reservation,census-3707,after_prepared,,3568,names,
+early_record_capture,reservation,census-3707,retained,,3568,names,
+early_record_capture,reservation,census-3707,blocked,,139,names,
+early_record_capture,reservation,census-3707,gained,,0,names,
+early_record_capture,reservation,census-3707,lost,,0,names,
+early_record_capture,reservation,census-1465,names,,1465,names,
+early_record_capture,reservation,census-1465,reserve_entries,,1,boolean,
+early_record_capture,reservation,census-1465,before_prepared,,1402,names,
+early_record_capture,reservation,census-1465,after_prepared,,1402,names,
+early_record_capture,reservation,census-1465,retained,,1402,names,
+early_record_capture,reservation,census-1465,blocked,,63,names,
+early_record_capture,reservation,census-1465,gained,,0,names,
+early_record_capture,reservation,census-1465,lost,,0,names,
+early_record_capture,reservation,canonical-20965,names,,20965,names,
+early_record_capture,reservation,canonical-20965,reserve_entries,,1,boolean,
+early_record_capture,reservation,canonical-20965,before_prepared,,18512,names,
+early_record_capture,reservation,canonical-20965,after_prepared,,18512,names,
+early_record_capture,reservation,canonical-20965,retained,,18512,names,
+early_record_capture,reservation,canonical-20965,blocked,,2453,names,
+early_record_capture,reservation,canonical-20965,gained,,0,names,
+early_record_capture,reservation,canonical-20965,lost,,0,names,
+rebuilt_image_vs_original,existing,census-3707,names,,3707,names,
+rebuilt_image_vs_original,existing,census-3707,reserve_entries,,0,boolean,
+rebuilt_image_vs_original,existing,census-3707,before_prepared,,3155,names,
+rebuilt_image_vs_original,existing,census-3707,after_prepared,,3155,names,
+rebuilt_image_vs_original,existing,census-3707,retained,,3155,names,
+rebuilt_image_vs_original,existing,census-3707,blocked,,552,names,
+rebuilt_image_vs_original,existing,census-3707,gained,,0,names,
+rebuilt_image_vs_original,existing,census-3707,lost,,0,names,
+rebuilt_image_vs_original,existing,census-1465,names,,1465,names,
+rebuilt_image_vs_original,existing,census-1465,reserve_entries,,0,boolean,
+rebuilt_image_vs_original,existing,census-1465,before_prepared,,1381,names,
+rebuilt_image_vs_original,existing,census-1465,after_prepared,,1381,names,
+rebuilt_image_vs_original,existing,census-1465,retained,,1381,names,
+rebuilt_image_vs_original,existing,census-1465,blocked,,84,names,
+rebuilt_image_vs_original,existing,census-1465,gained,,0,names,
+rebuilt_image_vs_original,existing,census-1465,lost,,0,names,
+rebuilt_image_vs_original,existing,canonical-20965,names,,20965,names,
+rebuilt_image_vs_original,existing,canonical-20965,reserve_entries,,0,boolean,
+rebuilt_image_vs_original,existing,canonical-20965,before_prepared,,14634,names,
+rebuilt_image_vs_original,existing,canonical-20965,after_prepared,,14633,names,
+rebuilt_image_vs_original,existing,canonical-20965,retained,,14633,names,
+rebuilt_image_vs_original,existing,canonical-20965,blocked,,6331,names,
+rebuilt_image_vs_original,existing,canonical-20965,gained,,0,names,
+rebuilt_image_vs_original,existing,canonical-20965,lost,,1,names,
+rebuilt_image_vs_original,existing,canonical-20965,lost_name,xa_insert,1,names,"[{""function"": ""xa_insert"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/xarray.h:778:xa_insert"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/xarray.h:778:xa_insert""]}]"
+rebuilt_image_vs_original,reservation,census-3707,names,,3707,names,
+rebuilt_image_vs_original,reservation,census-3707,reserve_entries,,1,boolean,
+rebuilt_image_vs_original,reservation,census-3707,before_prepared,,3574,names,
+rebuilt_image_vs_original,reservation,census-3707,after_prepared,,3568,names,
+rebuilt_image_vs_original,reservation,census-3707,retained,,3568,names,
+rebuilt_image_vs_original,reservation,census-3707,blocked,,133,names,
+rebuilt_image_vs_original,reservation,census-3707,gained,,0,names,
+rebuilt_image_vs_original,reservation,census-3707,lost,,6,names,
+rebuilt_image_vs_original,reservation,census-3707,lost_name,__migrate_enable,1,names,"[{""function"": ""__migrate_enable"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/sched.h:2444:__migrate_enable"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/sched.h:2444:__migrate_enable""]}]"
+rebuilt_image_vs_original,reservation,census-3707,lost_name,bpf_disable_instrumentation,1,names,"[{""function"": ""bpf_disable_instrumentation"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/bpf.h:2798:bpf_disable_instrumentation"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/bpf.h:2798:bpf_disable_instrumentation""]}]"
+rebuilt_image_vs_original,reservation,census-3707,lost_name,bpf_enable_instrumentation,1,names,"[{""function"": ""bpf_enable_instrumentation"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/bpf.h:2804:bpf_enable_instrumentation"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/bpf.h:2804:bpf_enable_instrumentation""]}]"
+rebuilt_image_vs_original,reservation,census-3707,lost_name,ktime_get_boottime,1,names,"[{""function"": ""ktime_get_boottime"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/timekeeping.h:104:ktime_get_boottime"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/timekeeping.h:104:ktime_get_boottime""]}]"
+rebuilt_image_vs_original,reservation,census-3707,lost_name,ktime_get_boottime_ns,1,names,"[{""function"": ""ktime_get_boottime_ns"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/timekeeping.h:193:ktime_get_boottime_ns"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/timekeeping.h:193:ktime_get_boottime_ns""]}]"
+rebuilt_image_vs_original,reservation,census-3707,lost_name,pfnmap_untrack,1,names,"[{""function"": ""pfnmap_untrack"", ""symbol"": ""source:/workspaces/repository/.build/wk-link-image/source/arch/x86/mm/pat/memtype.c:937:pfnmap_untrack"", ""reason"": ""unresolved_inline_record""}]"
+rebuilt_image_vs_original,reservation,census-1465,names,,1465,names,
+rebuilt_image_vs_original,reservation,census-1465,reserve_entries,,1,boolean,
+rebuilt_image_vs_original,reservation,census-1465,before_prepared,,1402,names,
+rebuilt_image_vs_original,reservation,census-1465,after_prepared,,1402,names,
+rebuilt_image_vs_original,reservation,census-1465,retained,,1402,names,
+rebuilt_image_vs_original,reservation,census-1465,blocked,,63,names,
+rebuilt_image_vs_original,reservation,census-1465,gained,,0,names,
+rebuilt_image_vs_original,reservation,census-1465,lost,,0,names,
+rebuilt_image_vs_original,reservation,canonical-20965,names,,20965,names,
+rebuilt_image_vs_original,reservation,canonical-20965,reserve_entries,,1,boolean,
+rebuilt_image_vs_original,reservation,canonical-20965,before_prepared,,18529,names,
+rebuilt_image_vs_original,reservation,canonical-20965,after_prepared,,18512,names,
+rebuilt_image_vs_original,reservation,canonical-20965,retained,,18512,names,
+rebuilt_image_vs_original,reservation,canonical-20965,blocked,,2436,names,
+rebuilt_image_vs_original,reservation,canonical-20965,gained,,0,names,
+rebuilt_image_vs_original,reservation,canonical-20965,lost,,17,names,
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,__migrate_enable,1,names,"[{""function"": ""__migrate_enable"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/sched.h:2444:__migrate_enable"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/sched.h:2444:__migrate_enable""]}]"
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,bpf_disable_instrumentation,1,names,"[{""function"": ""bpf_disable_instrumentation"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/bpf.h:2798:bpf_disable_instrumentation"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/bpf.h:2798:bpf_disable_instrumentation""]}]"
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,bpf_dispatcher_nop_func,1,names,"[{""function"": ""bpf_dispatcher_nop_func"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/bpf.h:1617:bpf_dispatcher_nop_func"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/bpf.h:1617:bpf_dispatcher_nop_func""]}]"
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,bpf_enable_instrumentation,1,names,"[{""function"": ""bpf_enable_instrumentation"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/bpf.h:2804:bpf_enable_instrumentation"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/bpf.h:2804:bpf_enable_instrumentation""]}]"
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,check_and_init_map_value,1,names,"[{""function"": ""check_and_init_map_value"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/bpf.h:609:check_and_init_map_value"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/bpf.h:609:check_and_init_map_value""]}]"
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,copy_from_bpfptr,1,names,"[{""function"": ""copy_from_bpfptr"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/bpfptr.h:57:copy_from_bpfptr"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/bpfptr.h:57:copy_from_bpfptr""]}]"
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,copy_map_value,1,names,"[{""function"": ""copy_map_value"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/bpf.h:656:copy_map_value"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/bpf.h:656:copy_map_value""]}]"
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,jhash,1,names,"[{""function"": ""jhash"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/jhash.h:70:jhash"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/jhash.h:70:jhash""]}]"
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,kref_put,1,names,"[{""function"": ""kref_put"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/kref.h:62:kref_put"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/kref.h:62:kref_put""]}]"
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,ktime_get_boottime,1,names,"[{""function"": ""ktime_get_boottime"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/timekeeping.h:104:ktime_get_boottime"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/timekeeping.h:104:ktime_get_boottime""]}]"
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,ktime_get_boottime_ns,1,names,"[{""function"": ""ktime_get_boottime_ns"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/timekeeping.h:193:ktime_get_boottime_ns"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/timekeeping.h:193:ktime_get_boottime_ns""]}]"
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,license_is_gpl_compatible,1,names,"[{""function"": ""license_is_gpl_compatible"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/license.h:5:license_is_gpl_compatible"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/license.h:5:license_is_gpl_compatible""]}]"
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,pfnmap_track_ctx_release,1,names,"[{""function"": ""pfnmap_track_ctx_release"", ""symbol"": ""source:/workspaces/repository/.build/wk-link-image/source/mm/memory.c:3094:pfnmap_track_ctx_release"", ""reason"": ""unresolved_inline_record""}]"
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,pfnmap_untrack,1,names,"[{""function"": ""pfnmap_untrack"", ""symbol"": ""source:/workspaces/repository/.build/wk-link-image/source/arch/x86/mm/pat/memtype.c:937:pfnmap_untrack"", ""reason"": ""unresolved_inline_record""}]"
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,put_task_struct,1,names,"[{""function"": ""put_task_struct"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/sched/task.h:128:put_task_struct"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/sched/task.h:128:put_task_struct""]}]"
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,refcount_inc_not_zero,1,names,"[{""function"": ""refcount_inc_not_zero"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/refcount.h:333:refcount_inc_not_zero"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/refcount.h:333:refcount_inc_not_zero""]}]"
+rebuilt_image_vs_original,reservation,canonical-20965,lost_name,xa_insert,1,names,"[{""function"": ""xa_insert"", ""reason"": ""ambiguous_source_function"", ""candidates"": [""source:/var/tmp/v-early-inlining-20261025/prior/image-build/source/include/linux/xarray.h:778:xa_insert"", ""source:/workspaces/repository/.build/wk-link-image/source/include/linux/xarray.h:778:xa_insert""]}]"
+current_kvm,,,canonical_image_functions,,20965,functions,fixed denominator; current test is a 4-entry cut
+current_kvm,,,native_originals_relinked,,4,functions,"intlog10, intlog2, lcm, lcm_not_zero; actual Linux source, not fixture entries"
+current_kvm,,,whole_image_relinkable,,,functions,unmeasured outside this executed source unit
+current_kvm,,,changed_source_functions,,3,functions,"intlog10, intlog2, lcm source expressions; every containing entry rebuilt automatically"
+current_kvm,,,translation_units_per_generation,,2,translation units,full lib/math/lcm.c and lib/math/int_log.c; separate saved compiler recipes
+current_kvm,,,native_build_refusals,,2,refusals,omitted translation unit and duplicate translation unit; no module or manifest published
+current_kvm,,,native_source_generations,,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+current_kvm,,,source_unit_switches,,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+current_kvm,,,source_modules_unloaded,,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+current_kvm,,,entry_bytes_checked,,480,entries,direct JMP targets and exact original restorations
+current_kvm,,,behavior_cases,,920,cases,independent arithmetic oracle covers all original entries and all generations
+current_kvm,,,benchmark_calls,,96468992,calls,volatile imported function pointers prevent const-call hoisting
+current_kvm,,,unit_switch_p50,,533637.0,ns,4 original Linux entries; atomic source-unit publication and restoration
+current_kvm,,,unit_switch_p50_without_extra_stop_machine,,586533.0,ns,same 4 Linux entries; alternating control order
+current_kvm,,,unit_switch_p50_with_extra_stop_machine,,4540296.5,ns,same 4 Linux entries; alternating control order
+current_kvm,,,intlog10_call_p50_generation_0,,4.6955413818359375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog10_call_p50_generation_1,,4.401115417480469,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog10_call_p50_generation_2,,4.490234375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog10_call_p50_generation_3,,4.392799377441406,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog10_call_p50_generation_4,,4.357635498046875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog10_call_p50_generation_5,,4.504119873046875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog2_call_p50_generation_0,,3.7734375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog2_call_p50_generation_1,,3.7482528686523438,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog2_call_p50_generation_2,,3.6943893432617188,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog2_call_p50_generation_3,,3.7619171142578125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog2_call_p50_generation_4,,3.6652450561523438,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog2_call_p50_generation_5,,3.7654953002929688,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_call_p50_generation_0,,4.7094268798828125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_call_p50_generation_1,,4.875213623046875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_call_p50_generation_2,,4.895057678222656,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_call_p50_generation_3,,4.69378662109375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_call_p50_generation_4,,4.930229187011719,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_call_p50_generation_5,,4.861175537109375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_not_zero_call_p50_generation_0,,5.3201751708984375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_not_zero_call_p50_generation_1,,4.696525573730469,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_not_zero_call_p50_generation_2,,4.87994384765625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_not_zero_call_p50_generation_3,,4.9259490966796875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_not_zero_call_p50_generation_4,,4.706748962402344,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_not_zero_call_p50_generation_5,,4.881858825683594,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog10_unmodified_native_reference,,4.43927001953125,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+current_kvm,,,intlog2_unmodified_native_reference,,3.3599090576171875,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+current_kvm,,,lcm_unmodified_native_reference,,5.026214599609375,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+current_kvm,,,lcm_not_zero_unmodified_native_reference,,5.2777557373046875,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+reader,,,before_optimization_inline_records,,14402,records,"same rebuilt native image; source-unit accounting, not execution"
+reader,,,before_ambiguous_inline_record_locations,,22,records,"same rebuilt native image; source-unit accounting, not execution"
+reader,,,before_unresolved_inline_record_owners,,8,records,"same rebuilt native image; source-unit accounting, not execution"
+reader,,,before_source_units,,35731,units,"all discovered source declarations, including helpers outside canonical names"
+reader,,,after_optimization_inline_records,,20697,records,"same rebuilt native image; source-unit accounting, not execution"
+reader,,,after_ambiguous_inline_record_locations,,426,records,"same rebuilt native image; source-unit accounting, not execution"
+reader,,,after_unresolved_inline_record_owners,,15,records,"same rebuilt native image; source-unit accounting, not execution"
+reader,,,after_source_units,,35799,units,"all discovered source declarations, including helpers outside canonical names"
+validation,,,early_record_files,,38,files,all rebuilt C source objects
+validation,,,retained_record_files,,39,files,early records plus final LTO record
+validation,,,identical_object_pairs,,38,objects,same configured source/flags with record options removed
+validation,,,expanded_source_units,,92,units,existing source keys acquire additional containing entries
+validation,,,new_source_units,,68,units,source declarations absent from LTO/DWARF-only inventory
+validation,,,host_controls_passed,,50,controls,real Clang/opt/reservation/record-reader tests
+validation,,,executed_native_originals,,23,functions,cumulative changed-source KVM evidence; current four entries previously counted
+validation,,,previous_executed_unit_plans_retained,,23,units,all previous changed-source unit selections still prepare with reservation
+validation,,,protected_admissions,,0,functions,trusted native comparison; general process-unit transitions/fault revocation remain open
+validation,,,guest_boots,,3,boots,two successful original baselines plus one successful changed-source journal run
+prior_large_kvm,,,large_transaction_entries,,20965,entries,prior generated-entry module fixture; separate from original Linux coverage
+prior_large_kvm,,,switch_without_extra_stop_machine,,22377930,ns,prior generated-entry KVM fixture
+prior_large_kvm,,,switch_with_extra_stop_machine,,27951632,ns,"prior generated-entry KVM fixture; necessity unproved, default retained"
+prior_large_kvm,,,retirement,,90645195,ns,prior generated-entry KVM fixture; RCU-tasks and reliable stack audit

@@ -1,0 +1,58 @@
+{
+  "functions": [
+    "lcm",
+    "intlog2",
+    "intlog10"
+  ],
+  "translation_units": [
+    {
+      "translation_unit": "lib/math/lcm.c",
+      "before": "return (a / gcd(a, b)) * b;",
+      "after": "return (a / gcd(a, b)) * b + {value};"
+    },
+    {
+      "translation_unit": "lib/math/int_log.c",
+      "edits": [
+        {
+          "before": "return ((msb << 24) + (logtable[logentry] << 8) + interpolation);",
+          "after": "return ((msb << 24) + (logtable[logentry] << 8) + interpolation) + {value};"
+        },
+        {
+          "before": "return (log * 646456993) >> 31;",
+          "after": "return ((log * 646456993) >> 31) + {value};"
+        }
+      ]
+    }
+  ],
+  "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rounds": 4,
+  "oracle": "math",
+  "defines": [
+    "RT_UNIT_LOGS"
+  ],
+  "driver": "shared RT build_image.py and tools/rt.py check-native-unit",
+  "raw": "results/v-early-inlining-20261025",
+  "scope": "early Clang/opt inlining-record capture and native four-entry KVM journal check; no new original-function count",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "scratch_cap_bytes": 40000000000,
+  "build_refusals": true,
+  "unit_ir": "prior/image-build/entry-reservations/reserved.bc",
+  "record_source": "Clang frontend and source-entry opt before final LTO; 38 rebuilt object pairs byte-identical",
+  "kvm_record_mode": "automatic discovery of retained early and LTO records",
+  "source_ir": "prior/image-build/entry-reservations/reserved.bc",
+  "repository": "/workspaces/repository",
+  "final_run": "check03/run-resumed",
+  "original_lto_inputs": "results/v-unit-callers-20261025/original-link-inputs.tar.gz",
+  "record_counts": {
+    "early": 38,
+    "lto": 1
+  },
+  "cohort_comparison": "same rebuilt image, LTO-only versus early+LTO; separately original-image versus rebuilt-image",
+  "native_source_selection": "retained .native-original.c before image export wrapper"
+}

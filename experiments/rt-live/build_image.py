@@ -46,6 +46,7 @@ def support_command(base,source,original_source,stem,target):
 def main():
  script_source=Path(__file__).read_bytes()
  p=argparse.ArgumentParser(description=__doc__)
+ p.add_argument('--repository',type=Path,default=ROOT,help='Repository providing committed parent/kernel source for a frozen tool tree')
  for name in ['work','out','base','native-set','pahole']:p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--needed-native-set',type=Path,help='Select required registrations while retaining their full declaration metadata')
  p.add_argument('--import-refusals',type=Path,action='append',default=[],help='Prepared-function receipts whose missing native imports form the scoped registration cut')
@@ -75,6 +76,7 @@ def main():
  p.add_argument('--jobs',type=int,default=2);p.add_argument('--archive',type=Path);p.add_argument('--tool-source',type=Path);p.add_argument('--resume',action='store_true');a=p.parse_args()
  if a.native_import_plan and (a.native_import_functions or a.native_import_data or a.native_exports):p.error('--native-import-plan replaces the three manual native import/export request files')
  if a.entry_units and not a.entry_functions:p.error('--entry-units requires changed source functions in --entry-functions')
+ repository=a.repository.resolve()
  w=a.work.resolve();o=a.out.resolve();base=a.base.resolve();w.mkdir(exist_ok=a.resume);o.mkdir(parents=True,exist_ok=True)
  if a.refresh_kernel and (not a.resume or not a.kernel_revision):p.error('--refresh-kernel requires --resume and an explicit --kernel-revision')
  if a.refresh_unit and not a.refresh_kernel:p.error('--refresh-unit requires --refresh-kernel')
@@ -146,14 +148,14 @@ def main():
    pin=body.decode().strip()
    if json.loads(header)['rc'] or not re.fullmatch(r'[0-9a-f]{40}',pin):raise RuntimeError('missing successful initial kernel pin')
   if a.refresh_kernel:
-   previous=pin;pin=run('kernel-refresh-pin',['git','-C',ROOT/'kernel','rev-parse',a.kernel_revision+'^{commit}']).decode().strip()
-   paths=run('kernel-refresh-paths',['git','-C',ROOT/'kernel','diff','--name-only',previous,pin]).decode().splitlines()
-   removed=set(run('kernel-refresh-removed',['git','-C',ROOT/'kernel','diff','--name-only','--diff-filter=D',previous,pin]).decode().splitlines())
+   previous=pin;pin=run('kernel-refresh-pin',['git','-C',repository/'kernel','rev-parse',a.kernel_revision+'^{commit}']).decode().strip()
+   paths=run('kernel-refresh-paths',['git','-C',repository/'kernel','diff','--name-only',previous,pin]).decode().splitlines()
+   removed=set(run('kernel-refresh-removed',['git','-C',repository/'kernel','diff','--name-only','--diff-filter=D',previous,pin]).decode().splitlines())
    for path in removed:
     if (source/path).is_file():(source/path).unlink()
    changed=[path for path in paths if path not in removed]
    if changed:
-    snapshot=run('kernel-refresh-source',['git','-C',ROOT/'kernel','archive',pin,*changed])
+    snapshot=run('kernel-refresh-source',['git','-C',repository/'kernel','archive',pin,*changed])
     with tarfile.open(fileobj=io.BytesIO(snapshot)) as t:t.extractall(source,filter='data')
    cut=set(a.refresh_unit)
    # Reusing a source-only cut is an explicit caller choice. Headers and
@@ -161,9 +163,9 @@ def main():
    all_objects=not cut or any(path not in {unit+'.c' for unit in cut} for path in paths)
    refreshed=dict(previous=previous,kernel=pin,paths=paths,units=sorted(cut),all_objects=all_objects)
  else:
-  pin=run('kernel-pin',['git','-C',ROOT/'kernel','rev-parse',(a.kernel_revision or 'HEAD')+'^{commit}']).decode().strip()
+  pin=run('kernel-pin',['git','-C',repository/'kernel','rev-parse',(a.kernel_revision or 'HEAD')+'^{commit}']).decode().strip()
   source.mkdir()
-  snapshot=run('kernel-source',['git','-C',ROOT/'kernel','archive',pin,'include','arch/x86/include','arch/x86/boot','kernel/bpf','kernel/ebpfos','tools/bpf/resolve_btfids','tools/lib/bpf','tools/include','tools/arch','scripts'])
+  snapshot=run('kernel-source',['git','-C',repository/'kernel','archive',pin,'include','arch/x86/include','arch/x86/boot','kernel/bpf','kernel/ebpfos','tools/bpf/resolve_btfids','tools/lib/bpf','tools/include','tools/arch','scripts'])
   with tarfile.open(fileobj=io.BytesIO(snapshot)) as t:t.extractall(source,filter='data')
  # Resolve all source and include paths against the frozen source/configuration.
  # The saved build command keeps Linux's actual compiler flags.
@@ -201,7 +203,7 @@ def main():
    for path in re.findall(re.escape(str(original_source))+r'/([^\s\\]+)',text):
     if not (source/path).is_file() and (original_source/path).is_file():extra.add(path)
   if not extra:break
-  data=run('native-dependency-sources-'+str(round_number),['git','-C',ROOT/'kernel','archive',pin,*sorted(extra)])
+  data=run('native-dependency-sources-'+str(round_number),['git','-C',repository/'kernel','archive',pin,*sorted(extra)])
   with tarfile.open(fileobj=io.BytesIO(data)) as t:t.extractall(source,filter='data')
   round_number+=1
  (o/'native-dependencies.json.gz').write_bytes(gzip.compress(json.dumps(dict(changed_headers=sorted(changed),objects=dependencies),indent=2).encode()))
@@ -214,7 +216,7 @@ def main():
  # The linker regenerates these two objects using the selected declarations.
  # Do not replace them again with objects compiled against the source default.
  objects-={'kernel/ebpfos/native_set','kernel/ebpfos/native_inline'}
- replacements=[];extras=[path.resolve() for path in a.native_object];builds=[]
+ replacements=[];extras=[path.resolve() for path in a.native_object];builds=[];compilation_records=[]
  source_entries={}
  if entry_rows:
   from runtime.native_entries import source_entry_tool,compile_source_entries
@@ -232,6 +234,11 @@ def main():
   args=support_command(base,source,original_source,stem,target)
   label=stem.replace('/','-')+'-build';log=o/(label+'.log.gz')
   completed=target.is_file() and log.is_file() and json.loads(gzip.decompress(log.read_bytes()).split(b'\n',1)[0])['rc']==0
+  # Earlier Clang/opt inlining can disappear from both LTO remarks and DWARF.
+  # An older cached object needs one rebuild to retain those decisions.
+  record=w/'inlining'/(stem+'.yaml')
+  compilation_records.append(record)
+  if not record.is_file():completed=False
   # Re-derive source entry ABIs on resume; an older optimized object may have
   # already lost a formal, even though its entry-padding build succeeded.
   if stem in source_entries:completed=False
@@ -241,21 +248,23 @@ def main():
   else:extras.append(target)
  with ThreadPoolExecutor(max_workers=max(1,a.jobs)) as pool:
   def compile_native(stem,label,args):
+   record=w/'inlining'/(stem+'.yaml')
    if stem in source_entries:
-    return compile_source_entries(args,source_entries[stem],abi_tool,w/'source-entry-abi'/stem,label,run,base)
-   return run(label,args,cwd=base)
+    return compile_source_entries(args,source_entries[stem],abi_tool,w/'source-entry-abi'/stem,label,run,base,inlining=record)
+   from runtime.inlining_records import clang_command
+   return run(label,clang_command(args,record),cwd=base)
   futures=[pool.submit(compile_native,stem,label,args) for stem,label,args in builds]
   for future in futures:future.result()
  # Helpers invoke sibling programs and include headers across componentizer
  # subdirectories. Preserve that relative tree,including dynamically selected
  # siblings,just as the configured kernel source snapshot does.
- parent=run('parent-pin',['git','-C',ROOT,'rev-parse','HEAD']).decode().strip()
+ parent=run('parent-pin',['git','-C',repository,'rev-parse','HEAD']).decode().strip()
  tool_root=w/'tools';tool_root.mkdir(exist_ok=a.resume)
  if a.tool_source:
   import shutil
   shutil.copytree(a.tool_source.resolve().parent,tool_root/'componentizer',dirs_exist_ok=True)
  else:
-  data=run('freeze-linker-tree',['git','-C',ROOT,'archive',parent,'tools/componentizer'])
+  data=run('freeze-linker-tree',['git','-C',repository,'archive',parent,'tools/componentizer'])
   with tarfile.open(fileobj=io.BytesIO(data)) as t:t.extractall(w,filter='data')
  helper=tool_root/'componentizer/native_set'
  if a.variadic_profiles:
@@ -292,6 +301,7 @@ def main():
  args=['python3',helper/'relink_registered_image.py','--base',base,'--source',source,'--archive',link_archive,'--initcall-archive',order_archive,'--native-set',native,'--typed-globals','--output',image_output,'--raw',o/'image','--pahole',a.pahole.resolve()]
  for replacement in replacements:args+=['--replacement',replacement]
  for extra in extras:args+=['--extra-object',extra]
+ for record in compilation_records:args+=['--inlining-record',record]
  if a.native_import_functions:args+=['--refresh-exports']
  # Resume the metadata-only stage from its already linked, retained ELF.
  retained=o/'relink.log.gz'

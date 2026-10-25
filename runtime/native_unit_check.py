@@ -14,6 +14,8 @@ def main(arguments=None):
                  'reader', 'extractor', 'libbpf', 'pahole', 'work', 'out']:
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--csv', type=Path)
+    p.add_argument('--repository', type=Path, default=ROOT,
+                   help='Repository providing the committed controller for frozen tools')
     p.add_argument('--native-ir',type=Path,help='Prepared native image IR for static source entry ABI checks')
     p.add_argument('--native-imports',type=Path,help='Unchanged functions exported by this image')
     a = p.parse_args(arguments)
@@ -37,7 +39,7 @@ def main(arguments=None):
 
     rt = [sys.executable, ROOT/'tools/rt.py']
     controller = w/'controller-source.cpp'
-    controller.write_bytes(subprocess.check_output(['git', '-C', ROOT,
+    controller.write_bytes(subprocess.check_output(['git', '-C', a.repository.resolve(),
         'show', 'HEAD:runtime/host/native_link.cpp']))
     (out/'controller-source.cpp.gz').write_bytes(gzip.compress(controller.read_bytes()))
     changed = w/'changed.txt'
@@ -90,7 +92,10 @@ def main(arguments=None):
             relative = Path(unit['translation_unit'])
             target = directory/relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            original = (source/relative).read_text()
+            # Image exports can wrap the C file around its retained original.
+            # Apply the source edit to Linux's body, before those export shims.
+            original_source = (source/relative).with_name(relative.stem+'.native-original.c')
+            original = (original_source if original_source.is_file() else source/relative).read_text()
             for edit in unit.get('edits', [unit]):
                 if original.count(edit['before']) != 1:
                     raise ValueError('source edit must select one original expression')
