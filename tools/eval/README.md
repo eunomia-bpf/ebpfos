@@ -23,3 +23,5 @@ The organization [report](../../experiments/org-20261025/eval/analysis.md)
 retains the pre-existing failures and the comparison with the original suites.
 Historical snapshots retain their recorded compiler and data; replay resolves
 the snapshot's source layout without replacing its compiler.
+
+`binding_domains.py` measures syscall, object and asynchronous binding domains from retained whole-image inputs; its output is static evidence, not binding admission.

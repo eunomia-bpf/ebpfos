@@ -11,7 +11,7 @@ import re
 import shlex
 import subprocess
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 CONTEXTS = {'syscall': 1, 'ops': 2, 'interrupt': 4, 'worker': 8, 'timer': 16, 'other': 32}
 DISPATCHERS = {'do_syscall_64', 'do_int80_emulation', 'do_fast_syscall_32',
                'x64_sys_call', 'x32_sys_call', 'ia32_sys_call'}
@@ -246,7 +246,7 @@ def main():
     summary['extractor_sha256'] = digest(extractor)
     summary['kvm_runs'] = 0
     (out/'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
-    for relative in ['tools/binding_domains.py', 'tools/componentizer/binding_domains.cpp']:
+    for relative in ['tools/eval/binding_domains.py', 'tools/componentizer/binding_domains.cpp']:
         (out/(relative.replace('/', '-')+'.gz')).write_bytes(gzip.compress((ROOT/relative).read_bytes()))
     (out/'extractor.gz').write_bytes(gzip.compress(extractor.read_bytes()))
     print(json.dumps({key: summary[key] for key in ['functions', 'contexts', 'per_process', 'unbound', 'approximate']}))

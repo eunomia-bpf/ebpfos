@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-spec = importlib.util.spec_from_file_location('domains', Path(__file__).parents[1]/'binding_domains.py')
+spec = importlib.util.spec_from_file_location('domains', Path(__file__).parents[1]/'eval/binding_domains.py')
 domains = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(domains)
 

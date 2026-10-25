@@ -672,3 +672,13 @@ Recorded 2026-10-25:
 >       - evaluation of switch time and per-call cost against livepatch and a trampoline baseline, and of per-process benefit on real workloads;
 >    c. the whole-image failure table ranked by class for the verified tier, with one generic rule per class (AGENTS.md);
 >    d. the census restored to at least 3,707.
+
+
+2026-10-25 07:25, coordinator ORG continuation:
+
+> Coordinator 2026-10-25 07:25: do not wait for P. Do these next, one commit each:
+> 6. Move tools/whole_image and tools/binding_domains.py under tools/eval.
+> 7. In kernel/kernel/ebpfos, merge task_views, function_views and file_views into one views module, and retire the handle-runtime parts (executor_root, component_graph, core, step_scope) that no current path or test uses. Use a kernel build, the KVM tests and the frozen lists; keep admission.c.
+> 8. Update the paths in the code map and tools layout of the design supplement to the organized state (paths only).
+> 9. Do the componentizer tests once P/STOP exists.
+> When everything is done, write a final paragraph and create ORG/STOP.

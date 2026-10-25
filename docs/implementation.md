@@ -33,7 +33,7 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
 
 | Lane | Current work | Evidence / handoff |
 |---|---|---|
-| ORG | Finish this sequential organization pass. Evaluation, guest, runtime and plan areas are organized; componentizer test relocation requires `P/STOP`, which is absent. | [Organization record](repo-layout.md#current-organization-2026-10-25) |
+| ORG | Continue the sequential pass: evaluation, guest, runtime and plan areas are organized; finish kernel views/unused-handle retirement and design paths. Componentizer tests require `P/STOP`; create `ORG/STOP` after all work is complete. | [Organization record](repo-layout.md#current-organization-2026-10-25) |
 | WK | Run the current-compiler census after P's binding repair; attribute remaining losses, then carry the linking evaluation. | [Regression](../experiments/wk-link-regression-20261025/analysis.md), [change study](../experiments/wk-change-study/analysis.md), [STATUS](../experiments/wk-whole-kernel/STATUS.md) |
 | P | Old-image binding repair handoff is pushed. The latest coordinator entry requests rebuilt-image/recipe repair before stopping; ORG still requires `P/STOP` for test relocation. | [Binding repair and census handoff](../experiments/p-asm-files/binding-regression-20261025/analysis.md) |
 | RT | Organize the shared task/object binding interface; dyn link completion follows this pass. | [Acceptance table](acceptance-pocs.md), [binding domains](../experiments/rt-linking/binding-domains-20261025/analysis.md) |

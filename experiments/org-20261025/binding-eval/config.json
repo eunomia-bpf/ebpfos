@@ -1,0 +1,7 @@
+{
+  "raw": "results/org-20261025/binding-eval",
+  "reference": "results/rt-binding-domains-20261025-01",
+  "source": "tools/eval/binding_domains.py",
+  "whole_image_move": "already completed by f3a6bdc5eb",
+  "scope": "unchanged static binding analysis; no KVM"
+}

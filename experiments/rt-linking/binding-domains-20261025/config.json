@@ -3,7 +3,7 @@
   "canonical": "/workspaces/canonical/20261006-2d3e88d9f",
   "inputs": "linked-ir.bc + inventory/functions.tsv + vmlinux; exact hashes in raw summary.json",
   "functions": 20965,
-  "command": "python3 tools/binding_domains.py --ir CANONICAL/linked-ir.bc --inventory CANONICAL/inventory/functions.tsv --image CANONICAL/vmlinux --work /var/tmp/rt-binding-domains-20261025/full --out RAW --csv results.csv",
+  "command": "python3 tools/eval/binding_domains.py --ir CANONICAL/linked-ir.bc --inventory CANONICAL/inventory/functions.tsv --image CANONICAL/vmlinux --work /var/tmp/rt-binding-domains-20261025/full --out RAW --csv results.csv",
   "context_bits": {
     "syscall": 1,
     "ops": 2,
