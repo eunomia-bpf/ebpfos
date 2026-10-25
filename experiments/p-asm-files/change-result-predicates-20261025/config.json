@@ -1,0 +1,18 @@
+{
+  "raw": "results/p-change-error-results-20261024",
+  "benchmark": "experiments/wk-change-study/results.csv",
+  "source_manifest": "results/p-change-error-results-20261024/configured-portable-manifest.json.gz",
+  "source_basis": "WK 233124 configured-C frontend IR snapshots, re-extracted; C frontend not rerun",
+  "baseline": "configured-before",
+  "candidate": "configured-after",
+  "secondary_retained_IR": [
+    "before",
+    "after"
+  ],
+  "compile_mode": "direct_then_changed_function_checks",
+  "compiler": "retained LLVM18.1.3 -mcpu=v4; rebuilt types.so",
+  "native_set": "results/p-change-error-results-20261024/native-set.def",
+  "image": "results/p-change-error-results-20261024/bzImage.gz",
+  "whole_image_gain": "unmeasured",
+  "inserted_check_cost_ns_per_call": "unmeasured"
+}

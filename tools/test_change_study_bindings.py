@@ -32,6 +32,8 @@ class StableBindings(unittest.TestCase):
         row=join_benchmark(previous,result,'raw')[0]
         self.assertEqual((row['direct_admitted'],row['checks_admitted']),(0,1))
         self.assertEqual(row['binding_baseline_direct_extern_binding_failures'],'1')
+        self.assertEqual(row['delta_direct_extern_binding_failures'],-1)
+        self.assertEqual(row['delta_checks_admitted'],1)
         self.assertEqual(row['effects_allowed'],'0');self.assertEqual(row['native_compiled'],'1')
         with self.assertRaisesRegex(ValueError,'source cut'):
             join_benchmark(previous,[dict(result[0],function='other')],'raw')
@@ -47,6 +49,21 @@ class StableBindings(unittest.TestCase):
             'native_abi_adapter_required','native_data_import','native_symbol_absent'])
         self.assertEqual(result[2]['abi_detail'],'argument_register_overflow')
         self.assertEqual(result[2]['abi_signature'],protos['wide']['abi_signature'])
+    def test_new_verdicts_do_not_retain_an_old_image_or_tool_selection(self):
+        previous=[dict(commit='fix',functions='changed',effects_allowed='0',
+            binding_image='old-image',binding_compiler_tools='old-tools',
+            binding_selection='old-set',binding_source_manifest='old-source',
+            binding_comparison_raw='historical-baseline')]
+        result=[dict(version='fix',function='changed',ready=True,verdict=dict(
+            stock_verifier_attempted=True,admitted=False))]
+        inputs=dict(binding_image='new-image',binding_compiler_tools='new-tools',
+            binding_selection='new-set',binding_source_manifest='new-source')
+        row=join_benchmark(previous,result,'new-replay',replay_inputs=inputs)[0]
+        self.assertEqual({key:row[key]for key in inputs},inputs)
+        self.assertEqual(row['binding_comparison_raw'],'historical-baseline')
+        self.assertEqual(row['effects_allowed'],'0')
+        unknown=join_benchmark(previous,result,'new-replay')[0]
+        self.assertTrue(all(unknown[key]==''for key in inputs))
     def test_fix_counts_include_empty_footprints_and_refused_siblings(self):
         rows=[dict(version='mixed',verdict=dict(stock_verifier_attempted=True,admitted=True)),
               dict(version='mixed',verdict=dict(verifier_class='unresolved_symbol')),

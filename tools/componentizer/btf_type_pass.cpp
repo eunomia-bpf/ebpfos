@@ -64,6 +64,7 @@
 #include "native_set/string_contract_calls.h"
 #include "native_set/bound_object_consumers.h"
 #include "native_set/scalar_packet_calls.h"
+#include "native_set/result_predicate_calls.h"
 #include "native_set/scalar_result_calls.h"
 #include "native_set/data_descriptions.h"
 #include "native_set/constant_formal_calls.h"
@@ -766,6 +767,8 @@ struct NativeSet : PassInfoMixin<NativeSet> {
         [](ImageTypes &types,Type *value,unsigned id){return matches(types,value,id);},
         [](ImageTypes &types,Type *value,unsigned id){return matchesStorage(types,value,id);});
     if(nativeScalarResults)outs()<<"{\"native_scalar_results\":"<<nativeScalarResults<<"}\n";
+    unsigned nativeResultPredicates=ebpfos::native_set::bindResultPredicateCalls(module,list);
+    if(nativeResultPredicates)outs()<<"{\"native_result_predicates\":"<<nativeResultPredicates<<"}\n";
     unsigned nativeScalarPackets=ebpfos::native_set::bindScalarPacketCalls(module,list,types,
         [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto);});
     if(nativeScalarPackets)outs()<<"{\"native_scalar_packets\":"<<nativeScalarPackets<<"}\n";

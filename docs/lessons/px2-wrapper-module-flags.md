@@ -83,3 +83,5 @@ repairs that link without deleting module flags. The initial failure and
 corrected commands remain under `results/ev-eval-20261016-07/revision.log.gz`
 and `policy-02.log.gz`; the adjacent evaluation CSV separates this host
 failure from the later KVM loads and executions.
+
+P’s October25 [native result-comparison fixture/CSV](../../experiments/p-asm-files/change-result-predicates-20261025/analysis.md) repeats the native wchar mismatch. Replaying the saved Kbuild C command, including its forced headers and ABI flags, fixes the fixture; GNU __noinline__ spelling also avoids that header’s noinline macro. No conflicting module flag is deleted. Initial and corrected commands remain in `results/p-change-error-results-20261024/`.

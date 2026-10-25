@@ -110,7 +110,7 @@ def summarize(rows,commits=()):
     return dict(counts)
 
 
-def join_benchmark(previous,results,raw):
+def join_benchmark(previous,results,raw,*,replay_inputs=None):
     """Keep the fixed cohort and all other lanes' columns; replace admission."""
     direct_path=Path(raw)/'direct-verified.json.gz'
     direct_rows={str(r['id']):r for r in read(direct_path)}if direct_path.exists()else None
@@ -143,9 +143,21 @@ def join_benchmark(previous,results,raw):
         for key,value in values.items():
             fresh.setdefault('binding_baseline_'+key,row.get(key,''))
             fresh[key]=value
+            try:fresh['delta_'+key]=value-int(row[key])
+            except (KeyError,TypeError,ValueError):fresh['delta_'+key]=''
         fresh.update(binding_replay_raw=str(raw),binding_replay_mode='direct_then_changed_function_checks',
             binding_failed=int(bool(values['direct_extern_binding_failures'])),
             verifier_reached=int(bool(values['direct_verifier_attempted'])))
+        for key in ['binding_failed','verifier_reached']:
+            try:fresh['delta_'+key]=fresh[key]-int(row[key])
+            except (KeyError,TypeError,ValueError):fresh['delta_'+key]=''
+        # These describe this replay, not its historical comparison. Keeping
+        # an old image/tool selection beside new verdicts mislabels the run.
+        for key in ['binding_compiler_tools','binding_image','binding_selection','binding_source_manifest']:
+            if replay_inputs is not None:
+                fresh[key]=str(replay_inputs.get(key,''))
+            elif key in fresh:
+                fresh[key]=''
         stages=collections.Counter(r.get('stage','')for r in members)
         if values['direct_extern_binding_failures']:stage,owner='extern_binding','P'
         elif row.get('patch_application')=='refused':stage,owner='patch_application','WK'
@@ -234,7 +246,9 @@ def main():
     packed(a.out/'summary.json.gz',summarize(result,commits));print(json.dumps(summarize(result,commits)))
     if a.join_benchmark:
         previous=list(csv.DictReader(a.benchmark.open()))
-        updated=join_benchmark(previous,result,a.out/'replay')
+        updated=join_benchmark(previous,result,a.out/'replay',replay_inputs=dict(
+            binding_compiler_tools=a.compiler_tools,binding_image=a.image_build/'vmlinux',
+            binding_selection=a.native_set,binding_source_manifest=manifest))
         fields=list(dict.fromkeys(key for row in updated for key in row))
         with a.benchmark.open('w')as stream:
             writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n')

@@ -87,11 +87,15 @@ def original_contracts(*, functions, catalog, image, registrar, work, run):
     return target, refused
 
 
-def interface_tools(work, helper, run, *, scalar_results=False):
+def interface_tools(work, helper, run, *, scalar_results=False, predicate_results=False):
     flags = shlex.split(subprocess.check_output(
         ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', '--system-libs'], text=True))
     result = []
     units = [('export-body-abi', 'export_body_abi.cpp'), ('merge-exports', 'merge_exports.cpp')]
+    if predicate_results:
+        units = [('export-result-predicates', 'export_result_predicates.cpp'),
+                 ('merge-exports', 'merge_exports.cpp'),
+                 ('export-scalar-packets', 'export_scalar_packets.cpp')]
     if scalar_results:
         units.append(('export-scalar-results', 'export_scalar_results.cpp'))
     for name, unit in units:
@@ -177,6 +181,64 @@ def export_interfaces(*, catalog, registry, base, source, work, out, helper,
             current[original] = str(exported)
     if combined == Path(registry):
         combined = compose_interfaces(registry, [], work, merge, run)
+    return combined, [name+'='+target for name, target in current.items()]
+
+
+def export_predicate_interfaces(*, profiles, catalog, registry, base, work, out,
+                                helper, replacements, run):
+    """Compose scalar observations of native pointer results, retaining calls.
+
+    The LLVM reader accepts only complete, identical pointer-result tests.
+    The exporter checks the original parameter ABI/contracts; packet lowering
+    subsequently moves only integer tail arguments into initialized storage.
+    """
+    from runtime.source_names import source_manifest
+    data = Path(profiles).read_bytes()
+    requests = json.loads(gzip.decompress(data) if str(profiles).endswith('.gz') else data)
+    if not isinstance(requests, list):raise ValueError('predicate profiles must be an array')
+    names = sorted({row['function'] for row in requests})
+    source_rows = source_manifest(names, base, (base/'source').resolve())
+    units = defaultdict(list)
+    for row in source_rows:
+        if row.get('source_error'):raise ValueError(row['source_error'])
+        command = Path(row['source_command'])
+        units[command.parent/command.name.removeprefix('.').removesuffix('.cmd')].append(row['function'])
+    work.mkdir(parents=True, exist_ok=True)
+    exporter, merge, packets = interface_tools(work, helper, run, predicate_results=True)
+    current = dict(item.split('=', 1) for item in replacements)
+    combined = Path(registry)
+    reports = []
+    for index, (member, functions) in enumerate(sorted(units.items())):
+        original = str(base/member)
+        selected = work/(str(index)+'.profiles.json')
+        selected.write_text(json.dumps([row for row in requests if row['function'] in functions]))
+        exported = work/(str(index)+'.o');fragment = work/(str(index)+'.def')
+        report = work/(str(index)+'.json')
+        run('native-predicate-export-'+str(index), [exporter, 'export',
+            current.get(original, original), catalog, selected, exported, fragment, report])
+        entries = json.loads(report.read_text())
+        result = dict(member=str(member), entries=entries)
+        if any(row['status'] == 'exported' for row in entries):
+            combined = compose_interfaces(combined, [fragment], work, merge, run)
+            packet_body = work/(str(index)+'.packet.o')
+            packet_fragment = work/(str(index)+'.packet.def')
+            packet_result = json.loads(run('native-predicate-packets-'+str(index),
+                [packets, exported, combined, '--all', packet_body, packet_fragment]))
+            result['scalar_packets'] = packet_result
+            wide = {row['source'] for row in entries if row['status'] == 'exported'
+                    and row['physical_arguments'] > 5}
+            packed = {row['function'] for row in packet_result['entries']
+                      if row['status'] == 'exported'}
+            if wide - packed:
+                raise ValueError('native predicates lack a checked scalar packet: '+
+                                 ', '.join(sorted(wide - packed)))
+            if packet_result['exported']:
+                exported = packet_body
+                combined = compose_interfaces(combined, [packet_fragment], work, merge, run)
+            current[original] = str(exported)
+        reports.append(result)
+        (out/'predicate-interfaces.json.gz').write_bytes(gzip.compress(json.dumps(reports).encode()))
+    if combined == Path(registry):combined = compose_interfaces(registry, [], work, merge, run)
     return combined, [name+'='+target for name, target in current.items()]
 
 
@@ -315,15 +377,18 @@ def main():
     selection.add_argument('--functions', type=Path)
     selection.add_argument('--classification', type=Path,
                            help='shared binding classification; default to its largest ABI class')
+    selection.add_argument('--predicate-profiles', type=Path,
+                           help='LLVM inventory of complete pointer-result comparisons')
     parser.add_argument('--abi-detail', help='select this ABI detail instead of the largest class')
     parser.add_argument('--binding-class', default='native_abi_adapter_required',
                         help='select this shared binding class (default: native_abi_adapter_required)')
     parser.add_argument('--objects', type=Path, action='append', default=[],
                         help='retained object receipts; include later imports of the selected ABI class')
     parser.add_argument('--function-probe', type=Path, help='shared BTF prototype reader for --objects')
-    for name in ['catalog', 'registry', 'image', 'registrar', 'base',
-                 'source', 'work', 'out']:
+    for name in ['catalog', 'registry', 'base', 'work', 'out']:
         parser.add_argument('--'+name, type=Path, required=True)
+    for name in ['image', 'registrar', 'source']:
+        parser.add_argument('--'+name, type=Path)
     parser.add_argument('--replace', action='append', default=[],
                         help='retain an earlier native member replacement: ORIGINAL=EXPORTED')
     args = parser.parse_args()
@@ -339,6 +404,17 @@ def main():
             stderr=result.stderr.decode(errors='replace'))).encode()))
         result.check_returncode()
         return result.stdout
+    helper = Path(__file__).resolve().parents[1]/'tools/componentizer/native_set'
+    if args.predicate_profiles:
+        registry, replacements = export_predicate_interfaces(profiles=args.predicate_profiles,
+            catalog=args.catalog, registry=args.registry, base=args.base, work=args.work,
+            out=args.out, helper=helper, replacements=args.replace, run=run)
+        result = dict(native_set=str(registry), replacements=replacements,
+                      predicate_profiles=str(args.predicate_profiles))
+        (args.out/'selection.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()))
+        print(json.dumps(result));return
+    if not all([args.image, args.registrar, args.source]):
+        parser.error('ordinary ABI export needs --image, --registrar and --source')
     functions, detail = requested_functions(functions=args.functions,
         classification=args.classification, abi_detail=args.abi_detail,
         binding_class=args.binding_class)
