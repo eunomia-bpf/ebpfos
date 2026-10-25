@@ -115,6 +115,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [An optional native import scan stopped in LLVM](lessons/native-planner-instcombine-fixpoint.md) — The import prepass aborts on the full random32 unit; the ordinary source-ABI/module path succeeds for its import-free selected body.
+
 - [A weak source body is not the winning entry](lessons/weak-source-native-entry.md) — A discarded weak definition must not inherit another source file's native symbol; retain the winning declaration's separate unit.
 
 - [Copied source declarations](lessons/copied-source-declarations.md) — Copied SDK paths can split one inline unit; debug-prefix mapping retains source identity without changing runtime file strings.

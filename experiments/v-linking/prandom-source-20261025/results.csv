@@ -1,0 +1,100 @@
+scope,mode,cohort,metric,function,value,unit,detail
+frozen_name_preparation,existing,census-3707,names,,3707,names,
+frozen_name_preparation,existing,census-3707,reserve_entries,,0,names,
+frozen_name_preparation,existing,census-3707,before_prepared,,3155,names,
+frozen_name_preparation,existing,census-3707,after_prepared,,3156,names,
+frozen_name_preparation,existing,census-3707,retained,,3155,names,
+frozen_name_preparation,existing,census-3707,blocked,,551,names,
+frozen_name_preparation,existing,census-3707,gained,,1,names,
+frozen_name_preparation,existing,census-3707,lost,,0,names,
+frozen_name_preparation,existing,census-1465,names,,1465,names,
+frozen_name_preparation,existing,census-1465,reserve_entries,,0,names,
+frozen_name_preparation,existing,census-1465,before_prepared,,1381,names,
+frozen_name_preparation,existing,census-1465,after_prepared,,1381,names,
+frozen_name_preparation,existing,census-1465,retained,,1381,names,
+frozen_name_preparation,existing,census-1465,blocked,,84,names,
+frozen_name_preparation,existing,census-1465,gained,,0,names,
+frozen_name_preparation,existing,census-1465,lost,,0,names,
+frozen_name_preparation,existing,canonical-20965,names,,20965,names,
+frozen_name_preparation,existing,canonical-20965,reserve_entries,,0,names,
+frozen_name_preparation,existing,canonical-20965,before_prepared,,14634,names,
+frozen_name_preparation,existing,canonical-20965,after_prepared,,14635,names,
+frozen_name_preparation,existing,canonical-20965,retained,,14634,names,
+frozen_name_preparation,existing,canonical-20965,blocked,,6330,names,
+frozen_name_preparation,existing,canonical-20965,gained,,1,names,
+frozen_name_preparation,existing,canonical-20965,lost,,0,names,
+frozen_name_preparation,existing,census-3707,gained_name,prandom_u32_state,1,names,
+frozen_name_preparation,existing,canonical-20965,gained_name,prandom_u32_state,1,names,
+frozen_name_preparation,reservation,census-3707,names,,3707,names,
+frozen_name_preparation,reservation,census-3707,reserve_entries,,1,names,
+frozen_name_preparation,reservation,census-3707,before_prepared,,3574,names,
+frozen_name_preparation,reservation,census-3707,after_prepared,,3574,names,
+frozen_name_preparation,reservation,census-3707,retained,,3574,names,
+frozen_name_preparation,reservation,census-3707,blocked,,133,names,
+frozen_name_preparation,reservation,census-3707,gained,,0,names,
+frozen_name_preparation,reservation,census-3707,lost,,0,names,
+frozen_name_preparation,reservation,census-1465,names,,1465,names,
+frozen_name_preparation,reservation,census-1465,reserve_entries,,1,names,
+frozen_name_preparation,reservation,census-1465,before_prepared,,1402,names,
+frozen_name_preparation,reservation,census-1465,after_prepared,,1402,names,
+frozen_name_preparation,reservation,census-1465,retained,,1402,names,
+frozen_name_preparation,reservation,census-1465,blocked,,63,names,
+frozen_name_preparation,reservation,census-1465,gained,,0,names,
+frozen_name_preparation,reservation,census-1465,lost,,0,names,
+frozen_name_preparation,reservation,canonical-20965,names,,20965,names,
+frozen_name_preparation,reservation,canonical-20965,reserve_entries,,1,names,
+frozen_name_preparation,reservation,canonical-20965,before_prepared,,18529,names,
+frozen_name_preparation,reservation,canonical-20965,after_prepared,,18529,names,
+frozen_name_preparation,reservation,canonical-20965,retained,,18529,names,
+frozen_name_preparation,reservation,canonical-20965,blocked,,2436,names,
+frozen_name_preparation,reservation,canonical-20965,gained,,0,names,
+frozen_name_preparation,reservation,canonical-20965,lost,,0,names,
+current_native_kvm,,,canonical_image_functions,,20965,functions,fixed denominator; current test is a 1-entry cut
+current_native_kvm,,,native_originals_relinked,,1,functions,"prandom_u32_state; actual Linux source, not fixture entries"
+current_native_kvm,,,whole_image_relinkable,,,functions,unmeasured outside this executed source unit
+current_native_kvm,,,changed_source_functions,,1,functions,prandom_u32_state source expressions; every containing entry rebuilt automatically
+current_native_kvm,,,original_prng_state_cases,,184,cases,Linux known-answer vectors and all four post-call state words match the separate unmodified-native boot
+current_native_kvm,,,original_prng_batch_states,,368,batches,nonzero seeded streams; final state and generation-corrected checksums match the separate native boot
+current_native_kvm,,,native_source_generations,,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+current_native_kvm,,,source_unit_switches,,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+current_native_kvm,,,source_modules_unloaded,,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+current_native_kvm,,,entry_bytes_checked,,120,entries,direct JMP targets and exact original restorations
+current_native_kvm,,,behavior_cases,,184,cases,independent arithmetic oracle covers all original entries and all generations
+current_native_kvm,,,benchmark_calls,,24117248,calls,volatile imported function pointers prevent const-call hoisting
+current_native_kvm,,,unit_switch_p50,,583217.5,ns,1 original Linux entries; atomic source-unit publication and restoration
+current_native_kvm,,,unit_switch_p50_without_extra_stop_machine,,491820.0,ns,same 1 Linux entries; alternating control order
+current_native_kvm,,,unit_switch_p50_with_extra_stop_machine,,6619158.0,ns,same 1 Linux entries; alternating control order
+current_native_kvm,,,prandom_u32_state_call_p50_generation_0,,4.621604919433594,ns/call,median native batch mean; probe indirect call and loop and caller XOR included; generation zero has reserved entry space
+current_native_kvm,,,prandom_u32_state_call_p50_generation_1,,4.665168762207031,ns/call,median native batch mean; probe indirect call and loop and caller XOR included; generation zero has reserved entry space
+current_native_kvm,,,prandom_u32_state_call_p50_generation_2,,4.6537933349609375,ns/call,median native batch mean; probe indirect call and loop and caller XOR included; generation zero has reserved entry space
+current_native_kvm,,,prandom_u32_state_call_p50_generation_3,,4.704681396484375,ns/call,median native batch mean; probe indirect call and loop and caller XOR included; generation zero has reserved entry space
+current_native_kvm,,,prandom_u32_state_call_p50_generation_4,,4.6907196044921875,ns/call,median native batch mean; probe indirect call and loop and caller XOR included; generation zero has reserved entry space
+current_native_kvm,,,prandom_u32_state_call_p50_generation_5,,4.686149597167969,ns/call,median native batch mean; probe indirect call and loop and caller XOR included; generation zero has reserved entry space
+current_native_kvm,,,prandom_u32_state_unmodified_native_reference,,4.5150909423828125,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+prior_20965_generated_fixture,,,retirement_attempts,,3,attempts,includes refused attempts; never hides retries; experiments/v-linking/module-scale-20261024; not rerun or original Linux coverage
+prior_20965_generated_fixture,,,retirement_p50,,90645195,ns,native ioctl elapsed when used; RCU and stack checks included; experiments/v-linking/module-scale-20261024; not rerun or original Linux coverage
+prior_20965_generated_fixture,,,entry_bytes_checked,,607985,entries,independently decoded JMP or exact original bytes; experiments/v-linking/module-scale-20261024; not rerun or original Linux coverage
+prior_20965_generated_fixture,,,switch_samples_without_extra_stop_machine,,8,transactions,same 20965 entries; alternating control order; experiments/v-linking/module-scale-20261024; not rerun or original Linux coverage
+prior_20965_generated_fixture,,,switch_p50_without_extra_stop_machine,,22377930.0,ns,kernel elapsed; includes text patch CPU synchronization; experiments/v-linking/module-scale-20261024; not rerun or original Linux coverage
+prior_20965_generated_fixture,,,switch_p99_without_extra_stop_machine,,39821347,ns,kernel elapsed; includes text patch CPU synchronization; experiments/v-linking/module-scale-20261024; not rerun or original Linux coverage
+prior_20965_generated_fixture,,,switch_samples_with_extra_stop_machine,,8,transactions,same 20965 entries; alternating control order; experiments/v-linking/module-scale-20261024; not rerun or original Linux coverage
+prior_20965_generated_fixture,,,switch_p50_with_extra_stop_machine,,27951632.0,ns,kernel elapsed; includes text patch CPU synchronization; experiments/v-linking/module-scale-20261024; not rerun or original Linux coverage
+prior_20965_generated_fixture,,,switch_p99_with_extra_stop_machine,,45676290,ns,kernel elapsed; includes text patch CPU synchronization; experiments/v-linking/module-scale-20261024; not rerun or original Linux coverage
+prior_20965_generated_fixture,,,call_p50_generation_0,,16.66402467654424,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not rerun or original Linux coverage
+prior_20965_generated_fixture,,,call_p50_generation_1,,22.063196380127593,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not rerun or original Linux coverage
+prior_20965_generated_fixture,,,call_p50_generation_2,,23.4811554413606,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not rerun or original Linux coverage
+prior_20965_generated_fixture,,,call_p50_generation_3,,21.933650950989744,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not rerun or original Linux coverage
+prior_20965_generated_fixture,,,call_p50_generation_4,,21.78189802945385,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not rerun or original Linux coverage
+prior_20965_generated_fixture,,,call_p50_generation_5,,22.099650272776056,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not rerun or original Linux coverage
+verified_scope,,,cumulative_executed_originals_before,,23,functions,distinct original native entries; earlier steps
+verified_scope,,,cumulative_executed_originals_after,,24,functions,new prandom_u32_state; five native source versions execute through its reserved original entry
+verified_scope,,,canonical_image_functions,,20965,functions,fixed denominator
+verified_scope,,,protected_admissions,,0,functions,trusted native module comparison; general process-unit transitions and native fault revocation remain open
+verified_scope,,,host_controls_passed,,58,tests,53 existing source/ABI controls plus five known-answer/state-oracle controls
+verified_scope,,,prior_math_report_byte_identical,,1,boolean,new reporter reproduces the prior actual four-entry KVM report
+verified_scope,,,clean_kvm_boots,,3,boots,first setup stops after successful native baseline; corrected launch has a second native baseline and changed-source journal
+verified_scope,,,selected_machine_objects,,5,objects,all five version body objects have no undefined ELF symbols
+verified_scope,,,optional_import_planner_exit,,1,exit code,retained diagnostic; unused for this import-free body
+verified_scope,,,optional_llvm_instcombine_exit,,-6,exit code,LLVM18.1.3: Instruction Combining did not reach a fixpoint after 1 iterations; full native source-ABI optimization succeeds
+verified_scope,,,first_driver_setup_exit,,1,exit code,stale math-import argument removed; baseline boot succeeded before setup refusal
+verified_scope,,,extra_stop_machine_necessity_proved,,0,boolean,timing/check controls only; existing default retained

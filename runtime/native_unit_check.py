@@ -52,6 +52,8 @@ def main(arguments=None):
     fixtures = ROOT/'tests/native-source'
     probe = w/'probe'; probe.mkdir(exist_ok=True)
     (probe/'probe.c').write_bytes((fixtures/config.get('probe_source', 'unit_probe.c')).read_bytes())
+    for header in config.get('probe_headers', []):
+        (probe/header).write_bytes((fixtures/header).read_bytes())
     defines = ['-D'+name for name in config.get('defines', [])]
     (probe/'Makefile').write_text('obj-m += rt_unit_probe.o\nrt_unit_probe-y := probe.o\nccflags-y += '+' '.join(defines)+'\n')
     run('probe-module', ['make', '-s', '-C', source, 'O='+str(build), 'LLVM=-18',
@@ -145,6 +147,10 @@ def main(arguments=None):
     initial = compile_versions('rt_linux_unit', versions[:2])
     files = ['--file', 'unit-workload='+str(w/'unit-workload'),
              '--file', 'rt_unit_probe.ko='+str(probe/'rt_unit_probe.ko')]
+    if config.get('baseline_reference'):
+        reference = w/'native-reference.csv'
+        reference.write_bytes(gzip.decompress((out/'native/native-source/native-source.csv.gz').read_bytes()))
+        files += ['--file', 'native-reference.csv='+str(reference)]
     if a.native_imports:
         (w/'native-imports.tsv').write_text(''.join((row['function'] if 'function' in row else row['variable'])+' '+row['alias']+'\n'
             for row in json.loads(a.native_imports.read_text())['imports']))

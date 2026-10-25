@@ -18,7 +18,7 @@ def main(arguments=None):
   parser.add_argument('--raw',type=Path,required=True);parser.add_argument('--csv',type=Path,required=True)
   parser.add_argument('--large-csv',type=Path)
   parser.add_argument('--task-csv',type=Path)
-  parser.add_argument('--oracle',choices=['lcm','cmdline','math','constant','sha256','cppc','threads','devkmsg','loadavg','ntp','string','uuid','guid','logbuf'],default='lcm')
+  parser.add_argument('--oracle',choices=['lcm','cmdline','math','constant','sha256','cppc','threads','devkmsg','loadavg','ntp','string','uuid','guid','logbuf','prandom'],default='lcm')
   parser.add_argument('--constant-function');parser.add_argument('--constant-base',type=int)
   args=parser.parse_args(arguments[1:])
   if args.oracle=='constant' and (not args.constant_function or args.constant_base is None):parser.error('constant oracle needs --constant-function and --constant-base')
@@ -129,7 +129,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  operations=list(csv.DictReader(io.StringIO(raw('transactions.csv'))))
  checks=list(csv.DictReader(io.StringIO(raw('entry-bytes.csv'))))
  plan=json.loads(gzip.decompress((root/'unit.json.gz').read_bytes()))
- assert oracle in ['lcm','cmdline','math','constant','sha256','cppc','threads','devkmsg','loadavg','ntp','string','uuid','guid','logbuf','ratelimit']
+ assert oracle in ['lcm','cmdline','math','constant','sha256','cppc','threads','devkmsg','loadavg','ntp','string','uuid','guid','logbuf','ratelimit','prandom']
  cmdline=oracle=='cmdline'
  math_units=oracle=='math'
  constant_unit=oracle=='constant'
@@ -144,6 +144,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  guid_unit=oracle=='guid'
  logbuf_unit=oracle=='logbuf'
  ratelimit_unit=oracle=='ratelimit'
+ prandom_unit=oracle=='prandom'
  source_names=['myisspace'] if cmdline else ['intlog10','intlog2','lcm'] if math_units else ['lcm']
  symbols=['cmdline_find_option','cmdline_find_option_bool'] if cmdline else ['intlog10','intlog2','lcm','lcm_not_zero'] if math_units else ['lcm','lcm_not_zero']
  if constant_unit:source_names=symbols=[constant['function']]
@@ -158,6 +159,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  if guid_unit:source_names=['guid_parse'];symbols=['acpi_osc_handshake','acpi_run_osc','guid_parse']
  if logbuf_unit:source_names=symbols=['log_buf_addr_get','log_buf_len_get']
  if ratelimit_unit:source_names=symbols=['printk_timed_ratelimit']
+ if prandom_unit:source_names=symbols=['prandom_u32_state']
  cost_symbols=['guid_parse'] if guid_unit else ['get_avenrun'] if loadavg_unit else symbols
  assert plan['functions']==source_names and plan['symbols']==symbols
  if cmdline:
@@ -187,6 +189,10 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  generations=[0]+[int(r['to']) for r in operations if r['step'].startswith(('switch-','generation-'))]
  assert len(receipts)==len(generations) and all(not r.get('errno') for r in receipts)
  costs=defaultdict(list);cases=0;calls=0
+ prandom_reference=None
+ if prandom_unit:
+  from runtime.native_prandom import PrandomReference
+  prandom_reference=PrandomReference(gzip.decompress((root.parent/'native/native-source/native-source.csv.gz').read_bytes()).decode())
  sha256_reference={}
  if sha256_unit:
   text=gzip.decompress((root.parent/'native/native-source/native-source.csv.gz').read_bytes()).decode()
@@ -292,6 +298,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
   assert actual==expected and initial==((before-(case%12-8))&mask if recent else 0)
   assert ((stamp-before)&mask)<=((after-before)&mask) if expected else stamp==initial
  def batch_expected(name,generation):
+  if prandom_unit:return prandom_reference.total
   if ratelimit_unit:return 1
   if logbuf_unit:return generation if name=='log_buf_addr_get' else logbuf_size-generation
   if guid_unit:return 120+generation
@@ -308,6 +315,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
   if name in ['intlog2','intlog10']:return log_expected(3,generation)[name=='intlog10']
   return 24+generation
  for window,generation in enumerate(generations):
+  prandom_cases=prandom_batches=0
   logbuf_cases=0;logbuf_size=None
   observed=0;imports_observed=0;thread_cases=0;thread_state=None;devkmsg_cases=0;loadavg_cases=0;caller_cases=0;loadavg_pending=False;loadavg_value=None;ntp_cases=0;ntp_initial=None;string_cases=0;sysctlstring_cases=0;uuid_cases=0;guid_cases=0;osc_cases=0;handshake_cases=0;guid_entries=None
   for fields in csv.reader(io.StringIO(raw('workload'+str(window)+'.stdout'))):
@@ -318,6 +326,12 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
      a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b+generation if a and b else 0
      assert actual==expected and nonzero==(expected or b or a)
     cases+=1
+   elif fields[0]=='prandom':
+    assert prandom_unit
+    prandom_reference.check_case(fields,generation,prandom_cases);prandom_cases+=1;cases+=1
+   elif fields[0]=='prandom-batch':
+    assert prandom_unit and prandom_batches==observed
+    prandom_reference.check_batch(fields,observed);prandom_batches+=1
    elif fields[0]=='ratelimit':
     assert ratelimit_unit
     check_ratelimit(fields,generation,cases%24);cases+=1
@@ -389,10 +403,11 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
     assert fields[0]=='cost' and name in cost_symbols
     sample,count,ns,total=map(int,fields[2:])
     expected=batch_expected(name,generation)
-    assert count==65536 and total==((expected*count)&((1<<64)-1)) and ns>0
+    if prandom_unit:assert prandom_batches==observed+1
+    assert count==65536 and total==(expected if prandom_unit else ((expected*count)&((1<<64)-1))) and ns>0
     costs[(name,generation)].append(ns/count);observed+=1;calls+=count
     if loadavg_unit:assert loadavg_pending;loadavg_pending=False
-  assert observed==(16 if ratelimit_unit or constant_unit or sha256_unit or cppc_unit or threads_unit or devkmsg_unit or loadavg_unit or ntp_unit or string_unit or uuid_unit or guid_unit else 64 if math_units else 32)
+  assert observed==(16 if prandom_unit or ratelimit_unit or constant_unit or sha256_unit or cppc_unit or threads_unit or devkmsg_unit or loadavg_unit or ntp_unit or string_unit or uuid_unit or guid_unit else 64 if math_units else 32)
   if guid_unit:assert guid_cases==osc_cases==handshake_cases==8 and guid_entries==3
   if logbuf_unit:assert logbuf_cases==8 and logbuf_size is not None
   if uuid_unit:assert uuid_cases==8
@@ -402,6 +417,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
   if devkmsg_unit:assert devkmsg_cases==7
   if threads_unit:assert thread_cases==6
   if cppc_unit:assert imports_observed==1
+  if prandom_unit:assert prandom_cases==8 and prandom_batches==16
  assert set(generations)=={0,1,2,3,4,5}
  native=root.parent/'native/native-source'
  def native_raw(name):return gzip.decompress((native/(name+'.gz')).read_bytes()).decode()
@@ -416,6 +432,12 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
     a,b,actual,nonzero=map(int,fields[1:]);expected=(a//math.gcd(a,b))*b if a and b else 0
     assert actual==expected and nonzero==(expected or b or a)
    native_cases+=1
+  elif fields[0]=='prandom':
+   assert prandom_unit
+   prandom_reference.check_case(fields,0,native_cases);native_cases+=1
+  elif fields[0]=='prandom-batch':
+   assert prandom_unit
+   prandom_reference.check_batch(fields,len(references['prandom_u32_state']))
   elif fields[0]=='ratelimit':
    assert ratelimit_unit
    check_ratelimit(fields,0,native_cases);native_cases+=1
@@ -481,7 +503,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
    assert fields[0]=='cost' and name in cost_symbols
    sample,count,ns,total=map(int,fields[2:])
    expected=batch_expected(name,0)
-   assert count==65536 and total==((expected*count)&((1<<64)-1)) and ns>0
+   assert count==65536 and total==(expected if prandom_unit else ((expected*count)&((1<<64)-1))) and ns>0
    references[name].append(ns/count)
    if loadavg_unit:assert loadavg_pending;loadavg_pending=False
  assert native_cases==(24 if ratelimit_unit else 16 if guid_unit else 32 if string_unit else 6 if ntp_unit else 16 if loadavg_unit else 7 if devkmsg_unit else 6 if threads_unit else 11 if cmdline else 40 if math_units else 8) and all(len(references[name])==16 for name in cost_symbols)
@@ -493,6 +515,9 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
  if cmdline:add('inline_only_functions_relinked',1,'functions','myisspace has no LLVM definition or native body; both containing parsers switch together')
  add('whole_image_relinkable','','functions','unmeasured outside this executed source unit')
  add('changed_source_functions',len(source_names),'functions',', '.join(source_names)+' source expressions; every containing entry rebuilt automatically')
+ if prandom_unit:
+  add('original_prng_state_cases',cases,'cases','Linux known-answer vectors and all four post-call state words match the separate unmodified-native boot')
+  add('original_prng_batch_states',16*len(generations),'batches','nonzero seeded streams; final state and generation-corrected checksums match the separate native boot')
  if ratelimit_unit:
   imports=list(csv.reader(io.StringIO(raw('native-imports.csv'))))
   assert len(imports)==1 and imports[0][0:2]==['printk_console_no_auto_verbose','__ebpfos_native_import_printk_console_no_auto_verbose']
@@ -579,7 +604,7 @@ def linux_units_report(raw_directory,csv_path,large_csv=None,task_csv=None,*,ora
   label='with_extra_stop_machine' if mode else 'without_extra_stop_machine'
   add('unit_switch_p50_'+label,statistics.median(values),'ns','same '+str(len(symbols))+' Linux entries; alternating control order')
  for (name,generation),values in sorted(costs.items()):
-  add(name+'_call_p50_generation_'+str(generation),statistics.median(values),'ns/call','median native batch mean; probe indirect call and loop included; generation zero has reserved entry space')
+  add(name+'_call_p50_generation_'+str(generation),statistics.median(values),'ns/call','median native batch mean; probe indirect call and loop'+(' and caller XOR' if prandom_unit else '')+' included; generation zero has reserved entry space')
  for name,values in sorted(references.items()):
   add(name+'_unmodified_native_reference',statistics.median(values),'ns/call','separate original-source boot before entry reservation; same native probe; not isolated branch cost')
  if large_csv:

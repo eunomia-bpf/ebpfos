@@ -1,0 +1,26 @@
+{
+  "functions": [
+    "prandom_u32_state"
+  ],
+  "translation_unit": "lib/random32.c",
+  "before": "return (state->s1 ^ state->s2 ^ state->s3 ^ state->s4);",
+  "after": "return (state->s1 ^ state->s2 ^ state->s3 ^ state->s4) ^ {value}U;",
+  "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rounds": 4,
+  "oracle": "prandom",
+  "probe_source": "prandom_probe.c",
+  "probe_headers": [
+    "prandom_vectors.h"
+  ],
+  "workload_source": "prandom_workload.c",
+  "baseline_reference": true,
+  "driver": "shared RT build_image.py and tools/rt.py check-native-unit",
+  "raw": "results/v-prandom-source-20261025",
+  "scope": "trusted native module comparison; original caller-owned state and Linux selftest vectors; protected admission is not exercised"
+}
