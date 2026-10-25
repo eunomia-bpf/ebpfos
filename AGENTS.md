@@ -46,18 +46,31 @@ problem. Merge records of the same problem while preserving their content.
   policy-free L1 substrate in `docs/design.md` and should be upstreamable.
   Raising verifier budgets, forking verifier analyses, or rewriting bytecode
   to hide structure from the verifier is not a fix for a rejection.
+- Add no run-time checks to any version. Nothing runs on the call path that
+  the original Linux function did not run; every check happens at link time
+  (operator, 2026-10-15, 2026-10-17, 2026-10-25).
 - Report real compiler/verifier identities and raw failures honestly — never
   hide limitations, claim an unexecuted experiment, or promote a bounded check
   to a proof.
 
 ## Product architecture
 
-The architecture is `docs/design.md`: all kernel code is compiled eBPF except
-single-instruction KOperations. Components own data fields and typed exports;
-the runtime is itself compiled code. Native Linux runs separately as the
-differential oracle. Transitional native/eBPF coexistence mechanisms are removed.
-Progress follows `docs/implementation.md`: closure-complete compilation and
-stock admission, then an eBPF kernel that boots and runs BusyBox.
+The architecture is `docs/design.md`. Its end state is fixed: all kernel code is compiled, statically verified eBPF, except single-instruction KOperations (operator, 2026-10-25). The design's "Current staged plan" section is the current plan. Dyn link of the running kernel comes first. Until a function's verified eBPF version exists, the function may run a native version built from source, which is counted as a staged exception. Native Linux also runs separately as the differential oracle.
+
+The design is the frozen baseline. Change it only through a dated entry in its "Design changes" list, recording the operator's words. Never rewrite its original text. Implement only what it states.
+
+## Work rules
+
+- Fixing function by function is forbidden (operator, 2026-10-15, 2026-10-25). Work in three steps:
+  1. Rank all whole-image failures by class, largest first, in one table.
+  2. Fix each class with one generic compiler rule, or with one generic, upstreamable verifier rule.
+  3. Accept a fix only by its whole-image gain.
+- The headline in `docs/design.md` is fixed. Do not redefine it.
+- Before committing a compiler or framework change, run it on the frozen in-place name lists: the 3,707 names of 2026-10-19 and the latest census. Report any losses. Do not commit a change that loses names without a stated reason.
+- An experiment directory holds a config, the results CSV and `analysis.md`. Code goes into the shared tools (`tools/`, `runtime/`).
+- Caches and scratch go in `/var/tmp` on the node disk, at most 40 GB per lane. Never put them on `/workspaces`.
+- Start every commit subject with the lane name and a colon.
+- After 3–6 hours without clear progress, stop and review the route.
 
 ## Execution evidence
 
