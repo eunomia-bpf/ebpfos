@@ -5,6 +5,7 @@
 #include "protocol_uses.h"
 #include "llvm/Analysis/PostDominators.h"
 #include "llvm/Analysis/CaptureTracking.h"
+#include "llvm/Analysis/MemorySSA.h"
 #include "llvm/Support/Base64.h"
 #include "llvm/Support/SHA256.h"
 #include "llvm/ADT/StringExtras.h"
@@ -109,6 +110,8 @@ struct Graph {
   DenseMap<const BasicBlock *,unsigned> blocks;
   std::vector<std::string> shapes;
   std::vector<std::vector<unsigned>> users,controlUsers,memoryUsers;
+  std::vector<std::vector<unsigned>> memoryInputs;
+  DenseMap<const LoadInst *,const StoreInst *> reachingStores;
   std::vector<std::set<unsigned>> controls;
   std::set<unsigned> effects;
   std::map<const GlobalValue *,std::string> symbolCache;
@@ -201,13 +204,54 @@ struct Graph {
     TargetLibraryInfo library(impl);AssumptionCache assumptions(function);
     BasicAAResult basic(function.getParent()->getDataLayout(),function,library,assumptions,&dominance);
     AAResults aliases(library);aliases.addAAResult(basic);
+    // For ordinary loads, MemorySSA supplies writes that can actually reach
+    // the read. Stop at an exact, full overwrite; a preceding write cannot
+    // affect that read merely because it is reachable in the CFG. Partial,
+    // conditional and may-alias writes retain the older alternatives.
+    MemorySSA memory(function,&aliases,&dominance);
+    for(unsigned j=0;j<nodes.size();++j)if(auto *load=dyn_cast<LoadInst>(nodes[j])) {
+      if(load->isAtomic() || load->isVolatile())continue;
+      auto *access=memory.getMemoryAccess(load);if(!access)continue;
+      auto location=MemoryLocation::get(load);
+      SmallPtrSet<MemoryAccess *,32> seen;std::vector<MemoryAccess *> todo{access->getDefiningAccess()};
+      SmallPtrSet<const StoreInst *,4> sources;bool complete=true;
+      while(!todo.empty()) {
+        auto *item=todo.back();todo.pop_back();if(!seen.insert(item).second)continue;
+        if(memory.isLiveOnEntryDef(item)) {complete=false;continue;}
+        if(auto *phi=dyn_cast<MemoryPhi>(item)) {for(auto &incoming:phi->incoming_values())todo.push_back(cast<MemoryAccess>(incoming.get()));continue;}
+        auto *definition=dyn_cast<MemoryDef>(item);if(!definition)continue;
+        auto *write=definition->getMemoryInst();
+        if(isModSet(aliases.getModRefInfo(write,location))) {
+          auto id=ids.find(write);if(id!=ids.end())memoryUsers[id->second].push_back(j);
+          if(auto *store=dyn_cast<StoreInst>(write)) {
+            auto destination=MemoryLocation::get(store);
+            if(!store->isAtomic() && !store->isVolatile() && destination.Size.isPrecise() && location.Size.isPrecise() && destination.Size==location.Size &&
+                aliases.alias(destination,location)==AliasResult::MustAlias) {sources.insert(store);continue;}
+          }
+          complete=false;
+        }
+        todo.push_back(definition->getDefiningAccess());
+      }
+      if(complete && sources.size()==1)reachingStores[load]=*sources.begin();
+    }
     for(unsigned i=0;i<nodes.size();++i)if(nodes[i]->mayWriteToMemory())
       for(unsigned j=0;j<nodes.size();++j)if(observesMemory(nodes[j])) {
+        if(auto *load=dyn_cast<LoadInst>(nodes[j]))if(!load->isAtomic() && !load->isVolatile())continue;
         if(!isPotentiallyReachable(nodes[i]->getNextNode()?nodes[i]->getNextNode():nodes[i],nodes[j],nullptr,&dominance))continue;
         auto location=MemoryLocation::getOrNone(nodes[j]);
+        // Publishing a pointer can expose the pointed-to object, not only
+        // the pointer cell being written. Its destination cannot disprove
+        // a dependency on preceding object construction.
+        if(auto *store=dyn_cast<StoreInst>(nodes[j]))if(store->getValueOperand()->getType()->isPointerTy())location=std::nullopt;
         if(location && !isModSet(aliases.getModRefInfo(nodes[i],*location)))continue;
+        if(auto *call=dyn_cast<CallBase>(nodes[j])) {
+          auto *target=call->getCalledFunction();bool implicit=call->isInlineAsm() || (target && target->getIntrinsicID()==Intrinsic::read_register);
+          if(!implicit)if(auto written=MemoryLocation::getOrNone(nodes[i]);written && !isRefSet(aliases.getModRefInfo(call,*written)))continue;
+        }
         memoryUsers[i].push_back(j);
       }
+    memoryInputs.resize(nodes.size());
+    for(unsigned i=0;i<nodes.size();++i)for(auto j:memoryUsers[i])memoryInputs[j].push_back(i);
   }
   std::string local(const Value *value,const Function &owner) const {
     if(auto *argument=dyn_cast<Argument>(value))return "arg:"+std::to_string(argument->getArgNo())+":"+codeType(value->getType());
@@ -433,6 +477,64 @@ inline bool executionCanNarrow(const Instruction *instruction) {
   return target && !target->isIntrinsic() && source::protocolFamilies(target->getName()).empty();
 }
 
+// Resolve a changed read's value source only when every reaching memory path
+// ends at the same full store. Retain the existing typed read and write
+// descriptions; their exact input values must match. Unknown native writes,
+// partial writes, initial memory and recursive read-from chains stay unknown.
+inline Resolved resolveMemory(Graph &graph,unsigned index,const DenseMap<const Instruction *,std::string> &identities,
+                              bool primitives,const std::vector<bool> &affected,const std::vector<bool> &tainted,
+                              std::set<unsigned> &active,std::map<unsigned,Resolved> &cache) {
+  if(auto found=cache.find(index);found!=cache.end())return found->second;
+  if(!active.insert(index).second)return {nullptr,json::Array{"recursive_memory_dependency"},false};
+  auto result=resolve(graph,index,identities,primitives,affected);json::Array reads;
+  auto unresolved=[&](StringRef reason) {result.complete=false;auto *items=result.obligations.getAsArray();if(items)items->push_back(reason);};
+  auto implicit=[&](unsigned id) {for(auto source:graph.memoryInputs[id])if(affected[source])return true;return false;};
+  if(tainted[index]) {
+    auto *call=dyn_cast<CallBase>(graph.nodes[index]);
+    if(!(isa<StoreInst>(graph.nodes[index]) && ordinary(graph.nodes[index])) && !(call && call->getCalledFunction() && !call->getCalledFunction()->isIntrinsic()))
+      unresolved("unsupported_memory_observer");
+    if(isa<StoreInst>(graph.nodes[index]) && implicit(index))unresolved("published_memory_dependency");
+  }
+  std::set<unsigned> seen;std::vector<unsigned> todo;
+  auto inputs=[&](unsigned id) {
+    for(auto &operand:graph.nodes[id]->operands())if(auto *instruction=dyn_cast<Instruction>(operand.get()))
+      if(auto found=graph.ids.find(instruction);found!=graph.ids.end())todo.push_back(found->second);
+    for(auto controller:graph.controls[id])todo.push_back(controller);
+  };
+  inputs(index);
+  while(!todo.empty()) {
+    auto id=todo.back();todo.pop_back();if(!seen.insert(id).second)continue;
+    auto *instruction=graph.nodes[id];inputs(id);
+    if(!tainted[id])continue;
+    if(auto *load=dyn_cast<LoadInst>(instruction)) {
+      auto *store=graph.reachingStores.lookup(load);
+      if(!store) {unresolved("read_without_unique_full_store");continue;}
+      unsigned writer=graph.ids.lookup(store);
+      json::Object origin{{"read",identities.lookup(load)},{"write",identities.lookup(store)}};
+      if(affected[writer]) {
+        auto source=resolveMemory(graph,writer,identities,primitives,affected,tainted,active,cache);
+        if(!source.complete) {result.complete=false;for(auto &issue:*source.obligations.getAsArray())result.obligations.getAsArray()->push_back(issue);}
+        // Equal ranges do not make two observed input words equal. Force
+        // exact source-value comparison, even under a declared range extension.
+        if(auto *description=source.description.getAsObject())if(auto *effects=description->getArray("effect"))
+          for(auto &effect:*effects)if(auto *event=effect.getAsObject();event && event->getString("kind")=="write")(*event)["range_independent"]=false;
+        origin["source"]=std::move(source.description);
+      }
+      reads.push_back(std::move(origin));
+    } else if(isa<CallBase>(instruction) || isa<AtomicRMWInst>(instruction) || isa<AtomicCmpXchgInst>(instruction)) {
+      if(implicit(id))unresolved("opaque_memory_result");
+    }
+  }
+  if(auto *description=result.description.getAsObject())(*description)["memory_reads"]=std::move(reads);
+  active.erase(index);cache[index]=result;return result;
+}
+
+inline Resolved resolveEffect(Graph &graph,unsigned index,const DenseMap<const Instruction *,std::string> &identities,
+                              bool primitives,const std::vector<bool> &affected,const std::vector<bool> &tainted,std::map<unsigned,Resolved> &cache) {
+  if(!tainted[index])return resolve(graph,index,identities,primitives,affected);
+  std::set<unsigned> active;return resolveMemory(graph,index,identities,primitives,affected,tainted,active,cache);
+}
+
 inline json::Object identicalUnit(Module &module,StringRef name,const json::Value &extensions=nullptr) {
   auto *root=module.getFunction(name);
   if(!root)root=ebpfos::native_set::materializeNativeAlias(module,name);
@@ -475,21 +577,20 @@ inline json::Object compare(const json::Value &before,const json::Value &after,c
   if(slice.resourceLimit)return refuse("ir_matching_work_limit");
   std::map<unsigned,Resolved> original,updated;
   bool primitives=a->getBoolean("linux_primitives").value_or(false);
-  auto getOld=[&](unsigned index)->Resolved & {auto found=original.find(index);if(found==original.end())found=original.emplace(index,resolve(old,index,slice.identitiesA,primitives,slice.a)).first;return found->second;};
+  auto getOld=[&](unsigned index)->Resolved & {auto found=original.find(index);if(found==original.end())found=original.emplace(index,resolveEffect(old,index,slice.identitiesA,primitives,slice.a,slice.memoryA,original)).first;return found->second;};
   json::Array decisions;bool checkable=true,allowed=true,extended=false;unsigned affectedA=0,affectedB=0,checked=0;
   for(auto i:old.effects)if(effectAffected(old,i,slice.a,slice.seedA,slice.executionA)) {
     ++affectedA;
-    if(slice.memoryA[i]) {checkable=allowed=false;decisions.push_back(json::Object{{"side","original"},{"instruction",i},{"reason","affected_memory_dependency_unresolved"}});continue;}
     auto &effect=getOld(i);
-    if(!effect.complete) {checkable=allowed=false;decisions.push_back(json::Object{{"side","original"},{"instruction",i},{"reason","unresolved_affected_effect"},{"obligations",effect.obligations}});}
+    if(!effect.complete) {checkable=allowed=false;decisions.push_back(json::Object{{"side","original"},{"instruction",i},{"operation",old.nodes[i]->getOpcodeName()},{"reason",slice.memoryA[i]?"affected_memory_dependency_unresolved":"unresolved_affected_effect"},{"obligations",effect.obligations}});}
     if(slice.forward[i]<0 && !ordinary(old.nodes[i])) {allowed=false;decisions.push_back(json::Object{{"side","original"},{"instruction",i},{"reason","protocol_or_call_removed"}});}
   }
   for(auto j:candidate.effects)if(effectAffected(candidate,j,slice.b,slice.seedB,slice.executionB)) {
     ++affectedB;
-    if(slice.memoryB[j]) {checkable=allowed=false;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"reason","affected_memory_dependency_unresolved"}});continue;}
     if(slice.reverse[j]<0 && !ordinary(candidate.nodes[j])) {allowed=false;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"reason","protocol_or_call_added"}});continue;}
-    auto effect=resolve(candidate,j,slice.identitiesB,primitives,slice.b);
-    if(!effect.complete) {checkable=allowed=false;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"reason","unresolved_affected_effect"},{"obligations",effect.obligations}});continue;}
+    auto found=updated.find(j);if(found==updated.end())found=updated.emplace(j,resolveEffect(candidate,j,slice.identitiesB,primitives,slice.b,slice.memoryB,updated)).first;
+    auto &effect=found->second;
+    if(!effect.complete) {checkable=allowed=false;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"operation",candidate.nodes[j]->getOpcodeName()},{"reason",slice.memoryB[j]?"affected_memory_dependency_unresolved":"unresolved_affected_effect"},{"obligations",effect.obligations}});continue;}
     if(slice.executionB[j] && !executionCanNarrow(candidate.nodes[j])) {allowed=false;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"reason","protocol_or_call_execution_differs"}});continue;}
     bool covered=false;bool unresolved=false;
     for(auto i:old.effects) {

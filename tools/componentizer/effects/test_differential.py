@@ -44,10 +44,28 @@ int entry(struct state *p,unsigned x){helper(p);return 1;}
 GLOBAL='''struct state {unsigned value,other;};struct state shared;
 int entry(unsigned x){shared.value=x&7;return 1;}
 '''
+OVERWRITE='''struct state {unsigned value,other;};extern void native_unknown(unsigned);
+int entry(struct state *p,unsigned x){p->value=x&7;p->value=9;native_unknown(p->value);return 1;}
+'''
+PARTIAL=OVERWRITE.replace('p->value=9;','((unsigned char *)&p->value)[0]=9;')
+MAY_ALIAS=OVERWRITE.replace('unsigned x)','unsigned x,unsigned *q)').replace('p->value=9;','*q=9;')
+CONDITIONAL=OVERWRITE.replace('unsigned x)','unsigned x,unsigned y)').replace('p->value=9;','if(y)p->value=9;')
+PUBLISH='''struct state {unsigned value,other;};struct state shared;struct state *published;
+int entry(unsigned x){shared.value=x&7;published=&shared;return 1;}
+'''
+READ_LOCAL='''struct state {unsigned value,other;};
+int entry(struct state *p,unsigned x){char text[4]="abc";p->value=x&7;p->other=__builtin_strlen(text);return 1;}
+'''
+DIRECT_READ=OVERWRITE.replace('p->value=9;','')
+FIELD_COPY=DIRECT_READ.replace('native_unknown(p->value);','p->other=p->value;')
+CYCLE='''struct state {unsigned value,other;};
+int entry(struct state *p,unsigned x){for(unsigned i=0;i<x;i++){p->value=p->other;p->other=p->value;}return 1;}
+'''
 
 def main():
  parser=argparse.ArgumentParser(description=__doc__)
  for name in ['reader','checker','host','out']:parser.add_argument('--'+name,type=Path,required=True)
+ parser.add_argument('--before-checker',type=Path,help='compare the same captured C IR with the previous engine')
  parser.add_argument('--framework',type=Path,default=Path(__file__).resolve().parents[3],help='captured Python framework and transitive checker headers')
  args=parser.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True);commands=[];rows=[];reports={}
  def run(label,argv,data=None):
@@ -56,7 +74,7 @@ def main():
  def model(name,source):
   work=out/name;work.mkdir(exist_ok=True);(work/'source.c').write_text(source)
   run(name+'-compile',['clang-18','-O1','-g','-fno-discard-value-names','-Xclang','-disable-llvm-passes','-emit-llvm','-c',work/'source.c','-o',work/'frontend.bc'])
-  run(name+'-promote',['opt-18','-passes=sroa,mem2reg,simplifycfg',work/'frontend.bc','-o',work/'source.bc'])
+  run(name+'-promote',['opt-18','-passes=function(sroa,mem2reg,simplifycfg),inferattrs',work/'frontend.bc','-o',work/'source.bc'])
   run(name+'-model',[args.reader,'--input',work/'source.bc','--function','entry','--shared-state','--differential','--output',work/'model.json'])
   return json.loads((work/'model.json').read_text())
  cases=[
@@ -83,15 +101,36 @@ def main():
  ('phi-widening','phi',PHI.replace('else y=2','else y=3'),False),
  ('callee-original','callee',CALLEE,True),('callee-body','callee',CALLEE.replace('p->value=1','p->other=1'),False),
  ('global-original','global',GLOBAL,True),('global-source-type','global',GLOBAL.replace('struct state','struct renamed'),False),
+ ('overwrite-original','overwrite',OVERWRITE,True),
+ ('overwrite-guard','overwrite',OVERWRITE.replace('p->value=x&7;','if(x)p->value=x&7;'),True),
+ ('partial-original','partial',PARTIAL,True),
+ ('partial-guard','partial',PARTIAL.replace('p->value=x&7;','if(x)p->value=x&7;'),False),
+ ('alias-original','alias',MAY_ALIAS,True),
+ ('alias-guard','alias',MAY_ALIAS.replace('p->value=x&7;','if(x)p->value=x&7;'),False),
+ ('conditional-original','conditional',CONDITIONAL,True),
+ ('conditional-guard','conditional',CONDITIONAL.replace('p->value=x&7;','if(x)p->value=x&7;'),False),
+ ('publish-original','publish',PUBLISH,True),('publish-narrow','publish',PUBLISH.replace('x&7','x&3'),False),
+ ('local-read-original','local-read',READ_LOCAL,True),
+ ('local-read-guard','local-read',READ_LOCAL.replace('p->value=x&7;','if(x)p->value=x&7;'),True),
+ ('direct-read-original','direct-read',DIRECT_READ,True),
+ ('direct-read-narrow','direct-read',DIRECT_READ.replace('x&7','x&3'),False),
+ ('field-copy-original','field-copy',FIELD_COPY,True),
+ ('field-copy-narrow','field-copy',FIELD_COPY.replace('x&7','x&3'),False),
+ ('cycle-original','cycle',CYCLE,True),
+ ('cycle-value','cycle',CYCLE.replace('p->value=p->other;','p->value=p->other&3;'),False),
+ ('cycle-bound','cycle',CYCLE.replace('i<x;','i<=x;'),False),
  ]
  for name,family,source,allowed in cases:
   after=model(name,source);reports.setdefault(family,after);old=reports[family];payload=dict(old=old,new=after)
   actual=json.loads(run(name+'-checker',[args.checker],json.dumps(payload)))
+  before=json.loads(run(name+'-before-checker',[args.before_checker],json.dumps(payload)))if args.before_checker else None
   host=json.loads(run(name+'-host',[args.host],json.dumps(payload)))
   assert actual['allowed']==host['allowed']==allowed,(name,actual,host)
+  if name in ('direct-read-narrow','field-copy-narrow'):assert actual['checkable'],(name,actual)
   own=json.loads(run(name+'-self',[args.checker],json.dumps(dict(old=after,new=after))))
   assert own['allowed']and own['checkable'],(name,own)
-  rows.append(dict(case=name,allowed=int(allowed),checkable=int(actual['checkable']),reason=actual['reason'],affected_old=actual.get('affected_old_effects',0),affected_new=actual.get('affected_new_effects',0),passed=1,kvm_runs=0))
+  rows.append(dict(case=name,allowed=int(allowed),checkable=int(actual['checkable']),reason=actual['reason'],affected_old=actual.get('affected_old_effects',0),affected_new=actual.get('affected_new_effects',0),passed=1,kvm_runs=0,
+                   before_allowed=''if before is None else int(before['allowed']),before_checkable=''if before is None else int(before['checkable'])))
   with(out/'controls.csv').open('w')as f:
    writer=csv.DictWriter(f,fieldnames=rows[0],lineterminator='\n');writer.writeheader();writer.writerows(rows)
  # Every actual resident participates; checking only the global original

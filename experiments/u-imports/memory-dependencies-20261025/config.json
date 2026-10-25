@@ -1,0 +1,35 @@
+{
+  "raw": "results/u-memory-deps-20261025",
+  "scratch_cap_gib": 40,
+  "image_csv": "results/u-bulk-stack-effects-20261024/after-image/effects.csv",
+  "image_summary": "results/u-bulk-stack-effects-20261024/final-hint-summary.csv",
+  "image_summary_scope": "retained image inventory and 148 blocked hints; no new verifier/link census",
+  "differential_study": {
+    "effects": "results/u-memory-deps-20261025/history",
+    "before": "results/u-differential-20261025/history/pairs.csv",
+    "frozen": "results/u-memory-deps-20261025/frozen.json.gz",
+    "names": "results/u-memory-deps-20261025/frozen-names.json"
+  },
+  "suites": [
+    {
+      "name": "memory_dependencies_and_RT",
+      "path": "results/u-memory-deps-20261025/controls/controls.csv",
+      "format": "passed",
+      "expected": 64
+    }
+  ],
+  "retired": [
+    "experiments/u-imports/annotated-field-writers-20261024/build.py",
+    "experiments/u-imports/annotated-field-writers-20261024/probe.cpp",
+    "experiments/u-imports/annotated-field-writers-20261024/report.py",
+    "experiments/u-imports/annotated-field-writers-20261024/test_query.py"
+  ],
+  "reuse": [
+    {
+      "source": "experiments/u-imports/shared-effects-20261024/config.json",
+      "status": "prior private analyses merged/retired there; historical P/PP measurements retained; no additional private implementation"
+    }
+  ],
+  "rerun": "python3 tools/change_study_update.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-update-20261024T233124Z/study --effects-only --differential-effects --effects-config results/u-global-declarations-20261024/frontend/pairs.json --effects-reader results/u-memory-deps-20261025/reader.gz --effects-host results/u-memory-deps-20261025/host.gz",
+  "frozen_scope": "identical-unit source gate for every frozen linked name using retained canonical IR; compiler bodies and bindings unchanged, no new KVM census"
+}

@@ -810,7 +810,7 @@ def differential_study(record):
     """Paired source gate only; never infer execution or publication credit."""
     directory=Path(record['effects'])
     pairs=list(csv.DictReader((directory/'pairs.csv').open()))
-    rows=[];reasons=collections.Counter();obligations=collections.Counter();outcomes=collections.Counter()
+    rows=[];reasons=collections.Counter();obligations=collections.Counter();outcomes=collections.Counter();memory_operations=collections.Counter()
     for pair in pairs:
         with gzip.open(directory/(pair['index']+'-comparison.json.gz'),'rt')as stream:receipt=json.load(stream)
         tool=receipt['tool'];assert bool(int(pair['allowed']))==tool['allowed']==receipt['host']['allowed']
@@ -818,6 +818,7 @@ def differential_study(record):
         differences=tool['differences'];classes=sorted({item['reason']for item in differences})
         unresolved={issue for item in differences for issue in item.get('obligations',[])}
         reasons.update(classes);obligations.update(unresolved)
+        memory_operations.update({d.get('operation','unknown')for d in differences if d['reason']=='affected_memory_dependency_unresolved'})
         outcomes[pair['reason']]+=1
         rows.append(dict(kind='differential_source_pair',item=pair['function']+':'+pair['commit'],count=pair['allowed'],
             detail='checkable='+pair['checkable']+'; reason='+pair['reason']+'; affected='+str(tool.get('affected_old_effects',''))+'/'+str(tool.get('affected_new_effects',''))+
@@ -828,10 +829,20 @@ def differential_study(record):
     rows.extend(dict(kind='affected_refusal_class',item=key,count=value,detail='pairs; classes overlap')for key,value in sorted(reasons.items()))
     rows.extend(dict(kind='affected_resolution_class',item=key,count=value,detail='pairs; classes overlap')for key,value in sorted(obligations.items()))
     rows.extend(dict(kind='differential_source_outcome',item=key,count=value)for key,value in sorted(outcomes.items()))
+    rows.extend(dict(kind='memory_dependency_operation',item=key,count=value,detail='pairs; operations overlap')for key,value in sorted(memory_operations.items()))
     if record.get('before'):
         previous=list(csv.DictReader(Path(record['before']).open()))
-        rows.extend([dict(kind='prior_absolute_descriptions',item='complete_pairs',count=sum(p['old_complete']==p['new_complete']=='1'for p in previous),detail='different criterion: full descriptions of both versions'),
-                     dict(kind='prior_absolute_descriptions',item='allowed_pairs',count=sum(int(p['allowed'])for p in previous))])
+        if all(p['old_complete']==''for p in previous):
+            indexed={(p['commit'],p['function']):p for p in previous}
+            assert set(indexed)=={(p['commit'],p['function'])for p in pairs}
+            for item,field in [('checkable','checkable'),('allowed','allowed')]:
+                rows.append(dict(kind='prior_differential',item=item,count=sum(int(p[field])for p in previous)))
+                for direction in ['gained','lost']:
+                    names=[p['function']+':'+p['commit']for p in pairs if (int(p[field])>int(indexed[p['commit'],p['function']][field])if direction=='gained'else int(p[field])<int(indexed[p['commit'],p['function']][field]))]
+                    rows.append(dict(kind='differential_delta',item=item+'_'+direction,count=len(names),detail=';'.join(names)))
+        else:
+            rows.extend([dict(kind='prior_absolute_descriptions',item='complete_pairs',count=sum(p['old_complete']==p['new_complete']=='1'for p in previous),detail='different criterion: full descriptions of both versions'),
+                         dict(kind='prior_absolute_descriptions',item='allowed_pairs',count=sum(int(p['allowed'])for p in previous))])
     with gzip.open(record['frozen'],'rt')as stream:frozen=json.load(stream)
     with Path(record['names']).open()as stream:names=json.load(stream)
     for cohort,expected in names.items():
@@ -1113,6 +1124,10 @@ def main():
                 if suite['format'] == 'passed_source_cohort':
                     controls = [row for row in controls if row.get('function')]
                 assert all(r['passed'] == '1' and r['kvm_runs'] == '0' for r in controls)
+                for r in controls:
+                    if r.get('before_allowed') in ('0','1') and (r['before_allowed']!=r.get('allowed') or r.get('before_checkable')!=r.get('checkable')):
+                        rows.append(dict(kind='control_delta',item=r['case'],count=r['allowed'],
+                            detail='allowed='+r['before_allowed']+'->'+r['allowed']+'; checkable='+r['before_checkable']+'->'+r['checkable']))
                 if suite['format'] in ('read_bindings', 'global_storage'):
                     kind = 'read_binding_control' if suite['format'] == 'read_bindings' else 'global_storage_control'
                     for r in controls:
