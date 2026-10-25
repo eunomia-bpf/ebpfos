@@ -8,6 +8,23 @@ from tools.whole_image.rebuild_snapshot import rewrite
 from pathlib import Path
 
 class Selection(unittest.TestCase):
+    def test_matrix_report_retains_a_real_compiler_stop_without_marking_pending_entries_failed(self):
+        from tools.whole_image import regression_matrix as matrix
+        with tempfile.TemporaryDirectory()as directory:
+            root=Path(directory);out=root/'raw/matrix';out.mkdir(parents=True);source=root/'source';(source/'rows').mkdir(parents=True)
+            selection=root/'selection.json.gz';selection.write_bytes(gzip.compress(json.dumps(dict(selected=[dict(function=n)for n in ['good','bad']])).encode()))
+            for index,row in enumerate([dict(function='good',compiled=True,verification='pending',admitted=False,compiler_stage='compiled'),
+                                        dict(function='bad',compiled=False,verification='not_compiled',admitted=False,compiler_stage='types',compiler_message='unmaterialized native function address')]):
+                (source/'rows'/(str(index)+'.json.gz')).write_bytes(gzip.compress(json.dumps(row).encode()))
+            (out/'process-source.json').write_text(json.dumps(dict(cell='new-old',source_run=str(source))))
+            with patch.object(matrix,'ROOT',root):matrix.report(dict(selection=str(selection)),out,root/'report')
+            import csv
+            with(root/'report/results.csv').open()as stream:
+                rows={r['function']:r for r in csv.DictReader(stream)if r['compiler']=='new'and r['image_recipe']=='old'}
+            self.assertEqual((rows['bad']['measured'],rows['bad']['stage'],rows['bad']['linked']),('1','types','False'))
+            self.assertEqual((rows['good']['measured'],rows['good']['stage'],rows['good']['linked']),('0','entry_pending',''))
+            self.assertIn("'new-old': 'pending'",(root/'report/analysis.md').read_text())
+
     def native_selection(self,inventory,outcomes):
         with tempfile.TemporaryDirectory()as directory:
             raw=Path(directory)

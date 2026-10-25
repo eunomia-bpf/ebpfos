@@ -140,14 +140,35 @@ def report(config,out,destination):
             if not path.exists()and compiler=='new'and environment=='new'and config.get('retained_new_entries'):
                 path=Path(config['retained_new_entries']);retained=True
             rows={r['function']:r for r in map(json.loads,gzip.open(path,'rt'))}if path.exists()else{}
+            source_rows={};source=None
+            if not rows:
+                reference=cell/'source.json.gz';live=out/'process-source.json'
+                if reference.exists():source=Path(read(reference)['source_run'])
+                elif live.exists():
+                    observed=read(live)
+                    if observed.get('cell')==compiler+'-'+environment and observed.get('source_run'):source=Path(observed['source_run'])
+                if source:
+                    final=source/'per-function.jsonl.gz'
+                    if final.exists():source_rows={r['function']:r for r in map(json.loads,gzip.open(final,'rt'))}
+                    else:
+                        for partial in(source/'rows').glob('*.json.gz'):
+                            try:row=read(partial)
+                            except (EOFError,OSError,ValueError):continue
+                            source_rows[row['function']]=row
             for name in names:
                 row=rows.get(name,{})
+                if not row and name in source_rows:
+                    body=source_rows[name];failed=not body['compiled']
+                    row=dict(compiled=body['compiled'],source_admitted=body.get('admitted')if body.get('verification')not in ['pending','ready']else'',
+                        stage=body['compiler_stage']if failed else'entry_pending',reason=body.get('compiler_message','')if failed else'source compilation complete; entry result pending')
+                    if failed:row.update(linked=False,measured=True)
                 records.append(dict(function=name,compiler=compiler,image_recipe=environment,entry_framework='fresh-census',retained=int(retained),
-                    measured=int(bool(row)and row.get('stage')!='runtime_incomplete'),compiled=row.get('compiled',''),source_admitted=row.get('source_admitted',''),
+                    measured=int(row.get('measured',bool(rows.get(name))and row.get('stage')!='runtime_incomplete')),compiled=row.get('compiled',''),source_admitted=row.get('source_admitted',''),
                     entry_prepared=row.get('entry_prepared',''),linked=row.get('linked',''),
-                    stage=row.get('stage','pending'),reason=str(row.get('reason',''))[:500],raw=str(path if retained else cell)))
+                    stage=row.get('stage','pending'),reason=str(row.get('reason',''))[:500],raw=str(path if retained else source if not rows and source else cell)))
     controls=[('framework_control_entries','new','new','current-control'),
               ('old_image_control_entries','old','old','old-image-control'),
+              ('current_old_image_control_entries','old','old','current-framework-old-image'),
               ('single_import_control_entries','old','old','recipe-control')]
     for key,compiler,environment,label in controls:
         control=Path(config[key])if config.get(key)else None
@@ -172,7 +193,9 @@ def report(config,out,destination):
     control_count=sum(r['linked']is True for r in records if r['entry_framework']=='current-control')
     old_control=[r for r in records if r['entry_framework']=='old-image-control']
     recipe_control=[r for r in records if r['entry_framework']=='recipe-control']
-    control_scope=f"The current-framework control restores {control_count}/200 links with P’s 04010b690e import repair. "
+    control_scope=f"The current-framework control restores {control_count}/200 links with P’s 04010b690e import repair. "if any(r['entry_framework']=='current-control'for r in records)else''
+    old_current=[r for r in records if r['entry_framework']=='current-framework-old-image']
+    if old_current:control_scope+=f"With old-image bodies it checks {sum(r['linked']is True for r in old_current)}/{len(old_current)} links. "
     if old_control:control_scope+=f"The common-framework old-image leaf control checks {sum(r['linked']is True for r in old_control)}/{len(old_control)} links. "
     if recipe_control:control_scope+=f"A recipe control omitting the initial import checks {sum(r['linked']is True for r in recipe_control)}/{len(recipe_control)} links; all 200 body ELFs match the recorded-import replay. "
     (destination/'analysis.md').write_text(f"The 200-name compiler × image/recipe matrix has {measured}/800 cell-functions measured, checked links {counts}; new/new retains the fresh-census baseline until replayed. The historical recipe preserves source bodies, uses the linker map and imports native declarations per root before lowering. Entry support stays fixed. Historical body tools are source-rebuilt with common libbpf;25/37 match recorded bytes. Initial setup runs remain diagnostics. {control_scope}Selected-root scheduling compiles only actual callees; generated helpers stay in caller objects and unresolved calls still refuse. Verifier budgets are unchanged. Incomplete cells establish no final attribution; headline stays 1,465/20,965 (regression under attribution). Raw `{out.parent.relative_to(ROOT)}/`; [CSV](results.csv).\n")
@@ -183,6 +206,8 @@ def main():
     for flag in ['config','work','out','report']:p.add_argument('--'+flag,type=Path,required=True)
     p.add_argument('--jobs',type=int,default=8);p.add_argument('--detach',action='store_true')
     p.add_argument('--framework-control',type=Path,help='replay the same new compiler/image with this independently frozen entry kit')
+    p.add_argument('--control-source-run',type=Path,help='explicit body inputs for a framework control')
+    p.add_argument('--control-image',type=Path,help='explicit image for a framework control')
     p.add_argument('--supervise-worker',action='store_true',help=argparse.SUPPRESS)
     a=p.parse_args();a.work=a.work.resolve();a.out=a.out.resolve();a.report=a.report.resolve()
     a.work.mkdir(parents=True,exist_ok=True);a.out.mkdir(parents=True,exist_ok=True);(a.work/'tmp').mkdir(exist_ok=True)
@@ -204,14 +229,14 @@ def main():
     state=dict(work=a.work,out=a.out,pid=os.getpid(),libbpf=str(Path(config['libbpf']).resolve()))
     if a.framework_control:
         from tools.whole_image.function_selection import select
-        source=Path(config['new_source_run']).resolve()
+        source=(a.control_source_run or Path(config['new_source_run'])).resolve()
         inventory=list(csv.DictReader(gzip.open(source/'functions.tsv.gz','rt'),delimiter='\t'))
         _,closure=select(inventory,inventory,names)
         providers=a.work/'providers.txt';providers.write_text('\n'.join(r['function']for r in closure)+'\n')
         state.update(phase='same compiler/image; independently frozen framework control',source_run=str(source))
         packed(a.out/'state.json.gz',serial(state))
         rc=execute([sys.executable,ROOT/'tools/whole_image/link_entries.py','--source-run',source,
-            '--kernel-build',Path(config['images']['new']).resolve(),'--kit',a.framework_control.resolve(),
+            '--kernel-build',(a.control_image or Path(config['images']['new'])).resolve(),'--kit',a.framework_control.resolve(),
             '--work',a.work/'entries','--out',a.out/'entries','--report',a.work/'report',
             '--functions-file',functions,'--diagnostic','--providers-file',providers,'--jobs',a.jobs],
             a.out,'entries',state)
