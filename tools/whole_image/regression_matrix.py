@@ -34,21 +34,18 @@ def packed(path,value):
 
 
 def execute(argv,out,label,state):
-    argv=list(map(str,argv));packed(out/(label+'-command.json.gz'),dict(argv=argv,at=time.time()))
-    with gzip.open(out/(label+'.log.gz'),'wb')as log:
-        child=subprocess.Popen(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
-            env=dict(os.environ,PYTHONPATH=str(ROOT),TMPDIR=str(state['work']/'tmp'),
-                     EBPFOS_WK_SCRATCH_ROOT='/var/tmp/ebpfos-wk',
-                     EBPFOS_LIBBPF_ARCHIVE=state['libbpf'],EBPFOS_WK_CACHE_POLICY='terminal'))
-        state['child_pid']=child.pid;packed(state['out']/'state.json.gz',serial(state))
-        for line in child.stdout:
-            log.write(line);log.flush()
-            if line.startswith(b'run '):
-                state['source_run']=str(Path(line.decode().split()[1].rstrip(';')).resolve())
-                packed(state['out']/'state.json.gz',serial(state))
-        child.wait()
-    packed(out/(label+'-exit.json.gz'),dict(returncode=child.returncode,at=time.time()))
-    return child.returncode
+    # Use the census's existing live scratch guard and pipe recovery rather
+    # than another unbounded background subprocess implementation.
+    from tools.whole_image import link_census as guarded
+    prior=guarded.STATE;guarded.STATE=state['out']/('process-'+label+'.json')
+    observed=serial(state)
+    try:
+        code=guarded.execute(['env','EBPFOS_LIBBPF_ARCHIVE='+state['libbpf'],*map(str,argv)],out,label,observed)
+    finally:guarded.STATE=prior
+    if observed.get('source_run'):state['source_run']=str(Path(observed['source_run']).resolve())
+    state.update(child_pid=observed.get('child_pid'),scratch_allocated_bytes=observed.get('scratch_allocated_bytes'))
+    packed(state['out']/'state.json.gz',serial(state))
+    return code
 
 
 def serial(state):
@@ -210,6 +207,10 @@ def main():
                   '--bpf-cpu','v4','--jobs',a.jobs,'--load-jobs',a.jobs,'--guest-jobs','2',
                   '--batch-size','32','--retain-build']
             if native:argv+=['--native-set',native]
+            prepared=config.get('prepared_resumes',{}).get(label)
+            if prepared:argv+=['--prepared-snapshot',Path(prepared).resolve()]
+            resumed=config.get('source_resumes',{}).get(label)
+            if resumed:argv+=['--resume',Path(resumed).resolve()]
             preparation=config.get('preparation_native_sets',{}).get(environment)
             if preparation:
                 preparation=Path(preparation).resolve()
@@ -218,6 +219,7 @@ def main():
                     restored.write_bytes(gzip.decompress(preparation.read_bytes()));preparation=restored
                 argv+=['--native-preparation-set',preparation]
             state.pop('source_run',None)
+            if resumed:state['source_run']=str(Path(resumed).resolve())
             rc=execute(argv,cell,'source',state)
             if rc:
                 state.update(phase='source arm failed; raw retained',returncode=rc);packed(a.out/'state.json.gz',serial(state));report(config,a.out,a.report);return rc

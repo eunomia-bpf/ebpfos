@@ -1483,7 +1483,10 @@ def run_once(args):
     if rc: raise RuntimeError(text)
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
     if len(original) != TOTAL: raise RuntimeError(f'canonical body count {len(original)}, expected {TOTAL}')
-    if reuse_snapshot:
+    if getattr(args,'prepared_snapshot',None):
+        from tools.whole_image.function_selection import restore_prepared
+        prepared=restore_prepared(sys.modules[__name__],build,run,args.prepared_snapshot.resolve())
+    elif reuse_snapshot:
         from single_pass_benchmark import restore_prepared
         prepared = restore_prepared(build, run, snapshot, CACHE)
     else:
@@ -1581,8 +1584,14 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
         supplement_terminal_authority(sys.modules[__name__],build,run,rows.values(),jobs=args.jobs)
     load_jobs = args.load_jobs or args.jobs
     print(f'load preparation workers {load_jobs}; compiler/KVM workers {args.jobs}', flush=True)
-    assemble_all(build, run, prepared, inventory, rows, load_jobs)
-    indices = [i for i,r in rows.items() if r['verification'] == 'ready']
+    targets=None
+    if getattr(args,'functions_file',None):
+        names={row['function']for row in original}
+        targets={index for index,row in rows.items()if row['function']in names}
+        packed(run/'diagnostic-load-scope.json.gz',json.dumps(dict(root_entries=len(targets),
+            real_compiled_bodies=len(rows),scope='load selected root programs with their real retained callees; auxiliary standalone entries unmeasured')).encode())
+    assemble_all(build, run, prepared, inventory, rows, load_jobs,indices=targets)
+    indices = [i for i,r in rows.items() if r['verification'] == 'ready'and(targets is None or i in targets)]
     print(f'compiled {sum(r["compiled"] for r in rows.values())}; stock-load candidates {len(indices)}', flush=True)
     if CACHE is not None: CACHE.release_completed_phase()
     verify_all(build, run, indices, rows, args.jobs, args.batch_size,
@@ -1670,6 +1679,14 @@ def resume_loads(args):
     with gzip.open(run/'functions.tsv.gz', 'rt') as stream:
         inventory = list(csv.DictReader(stream, delimiter='\t'))
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
+    if getattr(args,'functions_file',None):
+        selection=json.loads(gzip.decompress((run/'selection.json.gz').read_bytes()))
+        names=set(args.functions_file.read_text().split())
+        if names!=set(selection['requested']):raise ValueError('resumed diagnostic changed its selected roots')
+        original=[row for row in original if row['function']in names]
+        members=set(selection['compiled_closure'])
+        inventory=[row for row in inventory if row['function']in members]
+        args.limit=len(inventory)
     rows = {}
     for record in inventory[:args.limit or None]:
         index = int(record['id'])
@@ -1895,6 +1912,7 @@ def main():
     p.add_argument('--functions-file',type=Path,help='diagnostic named roots plus real callee closure; never update the whole-image headline')
     p.add_argument('--compiler-snapshot',type=Path,help='restore retained compiler artifacts and their saved pass recipe')
     p.add_argument('--fresh-preparation',action='store_true',help='rebuild image/recipe-specific inputs with the retained compiler artifacts')
+    p.add_argument('--prepared-snapshot',type=Path,help='resume exact generated diagnostic IR after matching compiler, recipe and image/source context')
     p.add_argument('--retain-build', action='store_true', help='retain this owned compiler build for the following whole-image link phase')
     p.add_argument('--watch', action='store_true', help='rerun after tools/componentizer compiler changes')
     p.add_argument('--publish', action='store_true', help='commit and push the completed one-page report; --watch does this automatically')

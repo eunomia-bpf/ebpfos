@@ -31,5 +31,11 @@
   },
   "retained_new_entries": "results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz",
   "framework_control_entries": "results/wk-link-regression-20261025T0147/current-framework-control/entries/per-function.jsonl.gz",
-  "matrix_out": "results/wk-link-regression-20261025T0147/matrix"
+  "matrix_out": "results/wk-link-regression-20261025T0147/matrix",
+  "prepared_resumes": {
+    "old-old": "results/wk-20261025T021701Z"
+  },
+  "source_resumes": {
+    "old-old": "results/wk-20261025T032437Z"
+  }
 }

@@ -1,11 +1,32 @@
 import unittest
 from unittest.mock import patch
 import tempfile
-from tools.whole_image.function_selection import select, extraction_ranges
+import gzip,json,hashlib
+from types import SimpleNamespace
+from tools.whole_image.function_selection import select, extraction_ranges, restore_prepared
 from tools.whole_image.rebuild_snapshot import rewrite
 from pathlib import Path
 
 class Selection(unittest.TestCase):
+    def test_killed_reader_resumes_only_the_exact_compiler_recipe_and_image(self):
+        with tempfile.TemporaryDirectory()as directory:
+            root=Path(directory);prior=root/'results/wk-before';prior.mkdir(parents=True)
+            original=root/'.build/wk-whole-kernel/before/prepared/linked.bc';original.parent.mkdir(parents=True);original.write_bytes(b'generated input')
+            build=root/'next';build.mkdir();(build/'pass.so').write_bytes(b'frozen compiler')
+            digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+            metadata=dict(context=dict(image='old',native_set='frozen'),sha256=digest(original))
+            identity=dict(compiler={'pass.so':digest(build/'pass.so')},lowering_stages=[['pass',['pass'],'verify']])
+            for name,value in [('prepared-image.json.gz',metadata),('identity.json.gz',identity)]:
+                (prior/name).write_bytes(gzip.compress(json.dumps(value).encode()))
+            raw=root/'raw';raw.mkdir();cache=SimpleNamespace(context=dict(metadata['context']))
+            runner=SimpleNamespace(ROOT=root,CACHE=cache,digest=digest,stages=lambda *_:[('pass',['pass'],'verify')],packed=lambda p,d:p.write_bytes(gzip.compress(d)))
+            cache.context=dict(image='new')
+            with self.assertRaisesRegex(ValueError,'context'):restore_prepared(runner,build,raw,prior)
+            cache.context=dict(metadata['context']);(build/'pass.so').write_bytes(b'changed compiler')
+            with self.assertRaisesRegex(ValueError,'compiler'):restore_prepared(runner,build,raw,prior)
+            (build/'pass.so').write_bytes(b'frozen compiler')
+            target=restore_prepared(runner,build,raw,prior)
+            self.assertTrue(target.is_symlink());self.assertEqual(target.resolve(),original)
     def test_historical_image_borrows_explicit_library_and_existing_sdk(self):
         from tools.whole_image.link_entries import runtime_inputs
         with tempfile.TemporaryDirectory()as directory:
