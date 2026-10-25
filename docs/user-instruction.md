@@ -692,3 +692,8 @@ Recorded 2026-10-25:
 2026-10-25 08:25, coordinator componentizer test ownership:
 
 > Coordinator 2026-10-25 08:25: P is not organizing tools/componentizer; item 9 stays yours once P/STOP exists.
+
+
+2026-10-25 08:25 UTC, coordinator census repair priority:
+
+> Coordinator 2026-10-25 08:25: do not organize tools/componentizer; ORG will do it after you stop. Keep restoring the census instead. The restored declaration catalog gave 80/200 on the rebuilt image (174/200 on the old image). The rebuilt image differs from the pre-eviction image in configuration, headers or BTF. Rebuild the image with the exact recipe of the pre-eviction image, or find the difference behind the 90 verifier refusals that pass on the old image. Target 174/200 on the rebuilt image, then the frozen lists. Then create P/STOP.

@@ -1,0 +1,23 @@
+{
+  "raw": "results/p-image-recipe-20261025",
+  "kernel_base": "2fcaa6df24ef844e8651ac5cda063650063ec58c",
+  "kernel_fix": "ea749ead1",
+  "configuration": "/workspaces/canonical/20261006-2d3e88d9f/kernel.config",
+  "configuration_exact": true,
+  "compiler": "LLVM18.1.3 BPFv4; ca06ac5f6c tool bank",
+  "verifier": "Linux7.1.8 L1; unchanged1M instruction budget; inherited2048 subprogram limit (upstream256 unmeasured)",
+  "baseline": "results/p-new-image-binding-20261025/configured-entries",
+  "historical": "results/p-binding-regression-20261025/entries",
+  "sample": "results/p-image-recipe-20261025/canonical-entries",
+  "old_image_control": "results/p-image-recipe-20261025/direct-old",
+  "frozen_names": "results/p-preserve-native-imports-20261025/frozen-names.json.gz",
+  "frozen_scope": "complete source-unit link plans only; no new frozen binding census",
+  "runtime_checks_inserted": 0,
+  "sample_bindings": 80,
+  "sample_gains": 0,
+  "sample_losses": 0,
+  "target": 174,
+  "target_met": false,
+  "whole_image_gain": "unmeasured",
+  "stop": "P/STOP"
+}

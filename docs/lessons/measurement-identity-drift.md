@@ -981,3 +981,6 @@ The October25 [views organization comparison](../../experiments/org-20261025/ker
 
 
 The [October25 compiler ABI organization/CSV](../../experiments/org-20261025/compiler-abi/analysis.md) initially pairs canonical source debug locations with a rebuilt native image and finds no surviving native copies for either frozen list. That empty-plan comparison is excluded. Using the image’s configured source input retains 3,159 and 1,385 plans with zero move losses; canonical whole-source ABI output is separately byte-identical. Source/image identity remains part of the comparison.
+
+
+The [October25 canonical-configuration control/CSV](../../experiments/p-asm-files/canonical-image-recipe-20261025/analysis.md) separates image changes from the retired check policy. The matching canonical configuration still checks80/200 bindings, preserving all80 from the module-enabled image. Of90 previous refusals,73 give the exact same verifier error on the old image;14 stop at layout relocation and three at native-entry preparation. Every one of those90 historical bodies contains inserted NULL checks and a fault path, so its admission cannot isolate an image regression against a direct body. Keep those checks retired and preserve the remaining static verifier obligations rather than attributing them to configuration.
