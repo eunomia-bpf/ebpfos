@@ -1,5 +1,7 @@
 # Field-write authority was available only after verification
 
+RT’s [October25 verified differential integration](../../experiments/rt-linking/verified-differential-20261025/analysis.md) first accepts compatibility but refuses the format-2 original report as field authority before any verifier load or publication. Its test adapter consumes the shared reader’s complete report from the same original IR before load; the final table grants only function1/file/offset104/size8. All three programs then receive independent stock checks. A differential compatibility result alone supplies no field capability, and this test bridge is not production admission.
+
 The [expanded 97-function storage application](../../experiments/u-imports/storage-application-20261017/analysis.md) preserves the preceding 77 verified permission tables before comparing the 20 additional members. Reusing their older WK tables initially rediscovered 15 known admissions. The corrected matched run advances five, admits one and loses none; all prior admissions remain. Keep the actual last verified object/table pair as the baseline when applying a rule to an expanding class. The tested bulk-span extension changed only local stack declarations and was withdrawn, without claiming a field-read or coverage result.
 
 The [current source-span application](../../experiments/u-imports/field-writer-spans-20261017/analysis.md)

@@ -1,5 +1,7 @@
 # Different cohorts and recipes were compared as one compiler delta
 
+RT’s [October25 verified differential integration](../../experiments/rt-linking/verified-differential-20261025/analysis.md) initially stages the older fanout workload, which lacks `single-phase`: all source checks and verifier loads pass, then the command fails at step18. The actual independent-bindings workload binary supplies that command. Preserve the first guest separately and count only the completed rerun; a working source file does not identify an older retained executable’s interface.
+
 The October23 [entry-contract refresh/CSV](../../experiments/p-asm-files/entry-contract-refresh-20261023/analysis.md)
 finds that a function keeps its symbol name while source-extractor and image
 ordinals differ. The first image-ID filename check fails before compilation;
