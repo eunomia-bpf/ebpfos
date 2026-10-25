@@ -23,6 +23,7 @@
 #include "workload.h"
 #include "source_compatibility.h"
 #include "source_registry.h"
+#include "../../tools/componentizer/effects/field_authority.h"
 #include "native_btf.h"
 #include "../include/object_views.h"
 #include "native_policy.h"
@@ -206,7 +207,7 @@ int main(int argc,char **argv){
     }
     std::string reason;unsigned compared=0,before=policy.publications;
     error=compatibility.check(effects,reason,compared);
-    bool source_allowed=!error;
+    bool source_allowed=!error,unsupported_fields=false;
     if(verified_comparison)request.operation=2;
     for(auto &binding:*bindings){if(error)break;auto *member=binding.getAsObject();if(!member)throw std::runtime_error("invalid binding");
      auto native=string(*member,"function");
@@ -224,6 +225,26 @@ int main(int argc,char **argv){
       if(!program){error=-ENOENT;break;}
       if(!member->get("program"))bpf_program__set_type(program,BPF_PROG_TYPE_SOCKET_FILTER);
       bpf_program__set_log_buf(program,log.data(),log.size());bpf_program__set_log_level(program,1);
+      std::vector<bpf_ebpfos_field_access> fields;
+      if(member->getBoolean("component_fields").value_or(false)){
+       auto compiled=member->getString("compiled_function").value_or(native);
+       std::string owner=compiled.str();
+       std::vector<ebpfos_named_field_access> original;
+       try{original=ebpfos::effects::originalFieldAuthority(compatibility.original(native),types,function_id(native),owner.c_str());}
+       catch(const std::runtime_error &failure){error=-EOPNOTSUPP;unsupported_fields=true;result["field_authority_error"]=failure.what();break;}
+       // Keep the function name alive until the shared final-order binder
+       // has consumed the rows. No authority belongs to the loader entry.
+       error=bpf_object__prepare(object);
+       if(!error){fields.resize(original.size());unsigned count=0;
+        error=ebpfos_bind_field_authority(bpf_object__btf(object),bpf_program__func_info(program),bpf_program__func_info_cnt(program),sizeof(bpf_func_info),original.data(),original.size(),fields.data(),fields.size(),&count);
+        fields.resize(count);
+       }
+       if(!error)error=bpf_program__set_flags(program,bpf_program__flags(program)|BPF_F_EBPFOS_COMPONENT);
+       if(!error)error=bpf_program__set_ebpfos_field_accesses(program,fields.empty()?nullptr:fields.data(),fields.size());
+       std::ofstream receipt(output_path+"/fields-"+std::to_string(index)+"-"+std::to_string(request.count)+".csv");receipt<<"function,type,offset,size\n";
+       for(auto &field:fields)receipt<<field.func_info_idx<<','<<field.btf_id<<','<<field.offset<<','<<field.size<<'\n';
+       if(error)break;
+      }
       error=bpf_object__load(object);
       std::ofstream(output_path+"/verifier-"+std::to_string(index)+"-"+std::to_string(request.count)+".log")<<log.data();
       if(error){error=error<0?error:-errno;break;}
@@ -250,7 +271,7 @@ int main(int argc,char **argv){
       request.verified[request.count++]={unsigned(bpf_program__fd(program)),function_id(native),unsigned(id)};
      }
     }
-    if(error && source_allowed)reason="replacement_load_refused";
+    if(error && source_allowed)reason=unsupported_fields?"source_field_authority_unsupported":"replacement_load_refused";
     if(!error){error=policy.call(request);if(!error){
      views[name]=request.descriptor;leases.push_back(request.descriptor);
      view_code.erase(name);view_members.erase(name);composed_views.erase(name);
@@ -270,7 +291,11 @@ int main(int argc,char **argv){
      // no parent descriptor or synthetic lifetime witness is retained.
      auto code=view_code.count(name) ? view_code.at(name) : SourceLease{};
      if(code.kind.empty())code.kind="builtin";
-     for(auto &binding:*bindings)view_members[name][string(*binding.getAsObject(),"function")]=code;
+     unsigned ordinal=0;
+     for(auto &binding:*bindings){auto member_code=code;
+      if(verified_comparison){member_code.ids.clear();member_code.ids.insert(unsigned(*program_ids[ordinal].getAsInteger()));}
+      view_members[name][string(*binding.getAsObject(),"function")]=std::move(member_code);++ordinal;
+     }
     }}
     result["reason"]=reason;result["compared_versions"]=compared;result["kernel_publications"]=policy.publications-before;
     result["resident_views"]=int64_t(views.size());result["descriptor"]=request.descriptor;result["name"]=name;

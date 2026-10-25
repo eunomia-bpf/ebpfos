@@ -1,0 +1,42 @@
+{
+  "policy": "if (offset == 777 && orig == SEEK_SET) { file->f_pos = 0; return 7; }\n\tif (offset > 0 && orig == SEEK_CUR) return 0;\n\treturn file->f_pos = 0;",
+  "blocks": [
+    64,
+    4096
+  ],
+  "rounds": 4,
+  "count": 131072,
+  "verified_good": {
+    "object": "results/rt-vfs-file-views-20261024-01/input-peer.o.gz",
+    "source": "results/rt-vfs-file-views-20261024-01/input-peer-source.bc.gz",
+    "program": "__wk_load_test",
+    "compiled_function": "write_null"
+  },
+  "verified_fault": {
+    "object": "results/rt-vfs-file-views-20261024-01/input-fault.o.gz",
+    "source": "results/rt-vfs-file-views-20261024-01/input-fault-source.bc.gz",
+    "program": "__wk_load_test",
+    "compiled_function": "write_null"
+  },
+  "raw": "results/rt-verified-fields-20261024-01",
+  "kernel": "164c0658649d42a956b8f4c7eb062aaff6fc07bc",
+  "scope": "all changed component members verifier-admitted with the existing L1 source-field interface; no native policy module; protected admission remains closed",
+  "scratch_cap_gib": 40,
+  "command": "python3 -m runtime.component_composition --policy-backend verified --driver DRIVER --image-btf VMLINUX --config CONFIG --sdk SDK --kernel-source SOURCE --kernel-build BUILD --image IMAGE --libbpf LIBBPF --effects-reader READER --work WORK --out OUT",
+  "accepted_runs": [
+    "benefit-current/run",
+    "benefit-repeat/run"
+  ],
+  "report": "python3 -m runtime.measurement RAW --kind verified-fields --out OUT",
+  "prerequisites": "retained checked loop/source and EIO callback from the direct-file-fault trial; native policy/source built from configured Linux C",
+  "field_interface": "existing per-function L1 BPF_F_EBPFOS_COMPONENT declarations; direct scalar fields from original U effects; no post-verification grants",
+  "kernel_change": "extend existing non-sleepable component metadata transport to BPF_TRACE_ITER; no verifier logic or budget changes",
+  "controls": {
+    "source_consumer": 13,
+    "runtime": 29,
+    "kernel_loads": 7,
+    "body_comparisons": 3,
+    "field_writer_calls": 18500000
+  },
+  "after_permission_controls": "after-final"
+}

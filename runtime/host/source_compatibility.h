@@ -31,6 +31,10 @@ public:
   return object && object->getInteger("format")==1 && object->getBoolean("complete").value_or(false) &&
    object->getString("comparison")=="shared-state" && object->getString("function")=="$entry";
  }
+ const llvm::json::Value &original(const std::string &function)const{
+  auto found=resident.find(function);if(found==resident.end()||found->second.empty())throw std::runtime_error("missing original source effects");
+  return found->second.front().effects;
+ }
  void baseline(Member member){
   auto &entries=resident[member.function];
   if(!entries.empty()){

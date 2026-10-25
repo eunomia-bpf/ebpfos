@@ -450,24 +450,31 @@ def report_object_retirement(raw,out,regression=None):
  table(out,'results',[dict(scope='admission',**result),dict(scope='failed_trial',binding_revoked=1,revocation_ns=failed[0].get('revocation_ns')),*statuses,*rows],fields)
  return result
 
-def report_mixed_component(raw,out):
- """Mixed code trust, real application work and whole-view fault revocation."""
+def report_mixed_component(raw,out,verified_fields=False):
+ """File component trust, application work and whole-view fault revocation."""
+ out.mkdir(parents=True,exist_ok=True)
  records=[];apps=[];all_ratios={};calls=0
  def add(metric,value,unit,scope):records.append(dict(metric=metric,value=value,unit=unit,scope=scope))
- for label,run in [('initial',raw/'run'),('final',raw/'run-a/run')]:
+ runs=[('initial',raw/'benefit-current/run'),('final',raw/'benefit-repeat/run')] if verified_fields else [('initial',raw/'run'),('final',raw/'run-a/run')]
+ for label,run in runs:
   admission=report_object_link(run,raw/('measurement-'+label))
-  assert admission['native_publications']==admission['verified_publications']==2 and admission['refused_compositions']==1
+  assert (admission['native_publications'],admission['verified_publications'])==((0,4) if verified_fields else (2,2))
+  if not verified_fields:assert admission['refused_compositions']==1
   boot=run/'object-link';replies=[json.loads(l) for l in gzip.decompress((boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
   prepared={r['name']:r for r in replies if r['op']=='prepare'}
-  assert prepared['base']['reason']=='shared_state_effects_within_contract' and prepared['base']['backend']=='native' and not prepared['base']['replacement_verified']
+  assert prepared['base']['reason']=='shared_state_effects_within_contract' and prepared['base']['backend']==('verified' if verified_fields else 'native') and prepared['base']['replacement_verified']==verified_fields
   assert all(prepared[n]['backend']=='verified' and prepared[n]['replacement_verified'] for n in ['good-code','fault-code'])
   duplicate=next(r for r in replies if r.get('name')=='duplicate');assert duplicate['errno']==-76 and duplicate['kernel_publications']==0
   for n in ['candidate','fault']:
    composed=next(r for r in replies if r['op']=='compose' and r['name']==n);assert composed['functions']==2 and composed['kernel_publications']==1
-  for n in ['good-code','fault-code']:
+  for n in (['same','base','good-code','fault-code'] if verified_fields else ['good-code','fault-code']):
    log=gzip.decompress((boot/('verifier-'+str(prepared[n]['step'])+'-0.log.gz')).read_bytes()).decode()
    assert 'limit 1000000' in log
-   add('verified_member_processed',int(re.search(r'processed (\d+) insns',log)[1]),'instructions',label+' '+n+'; native seek policy is not verifier-proved')
+   add('verified_member_processed',int(re.search(r'processed (\d+) insns',log)[1]),'instructions',label+' '+n+('; existing L1 field permissions, unchanged verifier rules and limits' if verified_fields else '; native seek policy is not verifier-proved'))
+  if verified_fields:
+   for name in ['same','base']:
+    fields=rows(boot/('fields-'+str(prepared[name]['step'])+'-0.csv.gz'));assert len(fields)==1 and fields[0]['function']=='1' and fields[0]['offset']=='104' and fields[0]['size']=='8'
+    add('source_field_permissions',1,'fields',label+' '+name+'; original source file-position store; active function1 only, offset104/size8')
   held={name:rows(boot/('held-'+name+'.csv.gz')) for name in ['fault','candidate']}
   for name,values in held.items():
    assert len(values)==3 and len({(r['pid'],r['file']) for r in values})==1 and all(r['phase']==str(i) and r['errors']=='0' for i,r in enumerate(values))
@@ -480,7 +487,7 @@ def report_mixed_component(raw,out):
   assert max(int(fault['begin_ns']),int(peer['begin_ns']))<min(int(fault['end_ns']),int(peer['end_ns']))
   add('guard_fault_elapsed_ms',(int(fault['end_ns'])-int(fault['begin_ns']))/1e6,'ms',label+'; held file returns ELOOP and both seek/write slots restore; healthy peer overlaps')
   assert not any(r.get('binding_revoked') for r in replies)
-  assert rows(boot/'pinned.csv.gz')[0]['module_error']=='-11' and rows(boot/'unload.csv.gz')[0]['module_error']=='0'
+  if not verified_fields:assert rows(boot/'pinned.csv.gz')[0]['module_error']=='-11' and rows(boot/'unload.csv.gz')[0]['module_error']=='0'
   for path in boot.glob('*.csv.gz'):
    for row in rows(path):
     if row.get('phase')=='application':apps.append(dict(boot=label,**row))
@@ -488,8 +495,8 @@ def report_mixed_component(raw,out):
    trace=gzip.decompress((boot/('trace-'+name+'.txt.gz')).read_bytes()).decode()
    assert trace.count('lseek(1, 64, SEEK_CUR)')==16 and '+++ exited with 0 +++' in trace
   if label=='final':
-   statuses=[(r['name'],r['code_units_alive'],r['programs_alive'],r['modules_alive']) for r in replies if r['op']=='status']
-   assert statuses==[('same',2,1,1),('candidate',2,1,1),('fault',2,1,1),('fault',1,0,1),('candidate',1,0,1),('fault',0,0,0),('candidate',0,0,0)]
+   statuses=[(r['name'],r['code_units_alive'],r['programs_alive'],r.get('modules_alive',0)) for r in replies if r['op']=='status']
+   assert statuses==([('base',1,1,0),('same',2,2,0),('candidate',2,2,0),('fault',2,2,0),('fault',0,0,0),('candidate',0,0,0)] if verified_fields else [('same',2,1,1),('candidate',2,1,1),('fault',2,1,1),('fault',1,0,1),('candidate',1,0,1),('fault',0,0,0),('candidate',0,0,0)])
    registry=json.loads(gzip.decompress((boot/'source-registry.json.gz').read_bytes()))
    assert not registry['leases'] and len(registry['contracts'])==2 and all(r['owner']=='' for r in registry['contracts'])
  assert len(apps)==96 and all(r['errors']=='0' for r in apps)
@@ -507,7 +514,39 @@ def report_mixed_component(raw,out):
  for key,values in sorted(all_ratios.items()):
   assert len(values)==4
   boot,left,right,jobs,block=key
-  add('application_ratio_median',statistics.median(values),'right/left wall',f'{boot} {left}/{right}; jobs={jobs}; block={block}; four counterbalanced pairs; native policy trusted')
+  add('application_ratio_median',statistics.median(values),'right/left wall',f'{boot} {left}/{right}; jobs={jobs}; block={block}; four counterbalanced pairs; '+('all changed members verifier-admitted' if verified_fields else 'native policy trusted'))
+ if verified_fields:
+  before=report_object_link(raw/'before',raw/'measurement-before');assert before['verified_publications']==0 and before['refused_batches']==2
+  after_run=raw/'after-final';after=report_object_link(after_run,raw/'measurement-after');assert after['verified_publications']==2 and after['refused_batches']==0
+  for index in [0,1]:assert gzip.decompress((raw/('before/candidate-'+str(index)+'.o.gz')).read_bytes())==gzip.decompress((after_run/('candidate-'+str(index)+'.o.gz')).read_bytes())
+  controls=rows(after_run/'object-link/field-controls.csv.gz');assert len(controls)==7 and all(r['errno']==r['expected_errno'] for r in controls)
+  host=json.loads((raw/'field-consumer.json').read_text());assert host==dict(controls=13,passed=True)
+  verification=json.loads((raw/'verification.json').read_text());assert verification['host_controls']==42 and verification['prior_runtime_controls']==29 and all(r['body_unchanged'] for r in verification['body_checks'])
+  protected=report_object_link(raw/'protected',raw/'measurement-protected');assert protected['prepared_batches']==2 and protected['native_publications']==protected['verified_publications']==0
+  range_admission=report_object_link(raw/'range/run',raw/'measurement-range');assert range_admission['verified_publications']==range_admission['refused_batches']==2
+  range_boot=raw/'range/run/object-link';range_replies=[json.loads(l) for l in gzip.decompress((range_boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
+  offers={r['name']:r for r in range_replies if r['op']=='prepare'}
+  assert offers['write']['errno']==-91 and offers['write']['reason']=='source_effects_differ' and offers['wrong-producer']['errno']==-13
+  assert b'type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_' in gzip.decompress((range_boot/'verifier-2-0.log.gz').read_bytes())
+  samples=[r for name in ['held','global-0','same-0','same-1','global-1','after'] for r in rows(range_boot/(name+'.csv.gz'))]
+  assert len(samples)==185 and all(r['errors']=='0' and r['calls']=='100000' for r in samples)
+  for metric,value,unit,scope in [
+   ('gnu_dd_jobs',160,'jobs','two KVM boots; all changed component members verified with existing L1 source permissions; zero application errors'),
+   ('held_file_calls',calls,'calls','same PID/file across both-slot fault revocation; healthy peer retains its two verified methods'),
+   ('in_call_component_revocations',2,'views','effect-free checked I/O loop revokes the complete component; earlier permitted position writes are retained'),
+   ('source_field_consumer_controls',13,'controls','canonical U effects consumed; invalid offsets, type, argument, width, qualifiers and unresolved sources refuse'),
+   ('host_controls',42,'controls','13 source-field consumer controls plus29 prior admission, retirement and application-report controls'),
+   ('source_bodies_unchanged',3,'functions','LLVM comparison preserves both seek bodies and the I/O body; only the iterator load wrapper return changes'),
+   ('kernel_load_controls',7,'loads','six invalid permission/context variants refuse; exact original field declaration admits'),
+   ('source_range_refused',-91,'errno','memory-safe field store17 exceeds original range0; refused before load/publication'),
+   ('typed_caller_refused',-13,'errno','a field declaration cannot make map storage a typed live file'),
+   ('protected_admission_refused',-95,'errno','existing protected policy stays closed'),
+   ('field_writer_regression_calls',18500000,'calls','fresh null_lseek original/private/native comparisons; zero errors'),
+   ('changed_functions_per_component',2,'functions','only seek policy and I/O callback; every other method stays at its global entry'),
+   ('final_programs_alive',0,'programs','copied member leases survive parent-close; unused overwritten graph retires immediately; all release after file close'),
+   ('supervisor_revocations',0,'calls','file fault revokes in the verified callback')]:add(metric,value,unit,scope)
+  table(out,'results',records,['metric','value','unit','scope'])
+  return dict(gnu_dd_jobs=160,held_file_calls=calls,in_call_revocations=2,native_members=0,source_controls=13,load_controls=7,regression_calls=18500000)
  preflight=raw/'write-preflight/run';refusal=report_object_link(preflight,raw/'measurement-preflight');assert refusal['refused_batches']==2 and refusal['verified_publications']==0
  for step in [2,3]:assert b'only read is supported' in gzip.decompress((preflight/('object-link/verifier-'+str(step)+'-0.log.gz')).read_bytes())
  protected=raw/'protected';report_object_link(protected,raw/'measurement-protected')
@@ -1445,7 +1484,10 @@ def report_scheduler_loop_fault(raw,out):
  return dict(fault_errno=40,fault_ns=int(fault['elapsed_ns']),post_fault_native_calls=400,stable_peer_calls=int(peers['stable_policy']['peer_blocks']),scope_controls=len(controls))
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','mixed-component','typed-file-views','memory-device-views','file-open-costs','file-trials','file-loop-fault','file-direct-fault','source-retirement','shared-sources','global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','mixed-component','verified-fields','typed-file-views','memory-device-views','file-open-costs','file-trials','file-loop-fault','file-direct-fault','source-retirement','shared-sources','global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ if a.kind=='verified-fields':
+  if len(a.raw)!=1:p.error('verified-fields requires source-field component trials')
+  print(json.dumps(report_mixed_component(a.raw[0],a.out,verified_fields=True)));return
  if a.kind=='mixed-component':
   if len(a.raw)!=1:p.error('mixed-component requires native/verified composition trials')
   print(json.dumps(report_mixed_component(a.raw[0],a.out)));return

@@ -27,7 +27,7 @@ def main():
         (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=command,rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr))
         if q.returncode:raise RuntimeError(label+': '+q.stderr.decode(errors='replace')[-2000:])
         return q.stdout
-    for name in ['runtime/object_link.py','runtime/host/object_link.cpp','runtime/host/native_btf.h','runtime/host/source_compatibility.h','runtime/host/source_registry.h','tools/componentizer/effects/contract.h','runtime/host/object_views.bpf.c','runtime/include/object_views.h','runtime/host/native_policy.h','runtime/host/native_entries.bpf.c','runtime/include/native_entries.h']:
+    for name in ['runtime/object_link.py','runtime/host/object_link.cpp','runtime/host/native_btf.h','runtime/host/source_compatibility.h','runtime/host/source_registry.h','tools/componentizer/effects/contract.h','tools/componentizer/effects/field_authority.h','tools/componentizer/idioms/field_authority.c','runtime/host/object_views.bpf.c','runtime/include/object_views.h','runtime/host/native_policy.h','runtime/host/native_entries.bpf.c','runtime/include/native_entries.h']:
         (out/(name.replace('/','-')+'.gz')).write_bytes(gzip.compress((ROOT/name).read_bytes()))
     # Derive contracts in the framework, rather than trusting a caller-written
     # effects JSON. Native code and its source IR remain trusted build inputs.
@@ -72,7 +72,8 @@ def main():
     if any(command['op']=='prepare_global' for command in session):
         run('native-manager-build',['clang-18','-target','bpf','-mcpu=v3','-g','-O2',*includes,'-I/usr/include/x86_64-linux-gnu','-c',ROOT/'runtime/host/native_entries.bpf.c','-o',work/'native-manager.o'])
     libraries=shlex.split(subprocess.check_output(['llvm-config-18','--link-static','--ldflags','--system-libs','--libs','support'],text=True))
-    run('object-controller-build',['clang++-18','-static','-O2','-pthread','-std=c++17',*includes,'-I/usr/lib/llvm-18/include',ROOT/'runtime/host/object_link.cpp',args.libbpf.resolve(),*libraries,'-lelf','-lz','-lzstd','-o',work/'controller'])
+    run('field-binder-build',['clang-18','-O2',*includes,'-c',ROOT/'tools/componentizer/idioms/field_authority.c','-o',work/'field-binder.o'])
+    run('object-controller-build',['clang++-18','-static','-O2','-pthread','-std=c++17',*includes,'-I/usr/lib/llvm-18/include',ROOT/'runtime/host/object_link.cpp',work/'field-binder.o',args.libbpf.resolve(),*libraries,'-lelf','-lz','-lzstd','-o',work/'controller'])
     files={'controller':work/'controller','manager.o':work/'manager.o','session.jsonl':prepared,**contracts,**objects}
     offset=lengths[0]
     for index,length in enumerate(lengths[1:],1):

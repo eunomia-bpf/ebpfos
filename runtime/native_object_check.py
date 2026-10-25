@@ -16,6 +16,7 @@ def main():
  p.add_argument('--backend',choices=['native','verified'],default='native')
  p.add_argument('--driver',type=Path,help='shared LLVM load driver, required for verified callbacks')
  p.add_argument('--image-btf',type=Path,help='running image BTF, required for verified callbacks')
+ p.add_argument('--component-fields',action='store_true',help='submit original per-function source writes through the existing L1 component interface')
  p.add_argument('--effects-reader',type=Path,help='retained shared U source-effects executable')
  a=p.parse_args();w=a.work.resolve();out=a.out.resolve();w.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
  def run(label,argv,cwd=None):
@@ -24,14 +25,15 @@ def main():
   if q.returncode:raise RuntimeError(label+': '+q.stderr.decode(errors='replace')[-3000:])
   return q.stdout
  if a.rounds<2:p.error('at least two alternating rounds required')
- if a.backend=='verified' and (a.component!='noop' or not a.driver or not a.image_btf or a.source_retirement):p.error('verified backend requires noop, driver and image-btf; source-retirement tests native modules')
+ if a.backend=='verified' and (not a.driver or not a.image_btf or a.source_retirement or (a.component=='null' and not a.component_fields)):p.error('verified backend requires driver/image-btf; null needs component-fields; source-retirement tests native modules')
+ if a.component_fields and a.backend!='verified':p.error('component-fields requires verified callbacks')
  root='noop_llseek' if a.component=='noop' else 'null_lseek';device='/dev/urandom' if a.component=='noop' else '/dev/zero'
  unit='fs/read_write' if a.component=='noop' else 'drivers/char/mem'
  source=a.kernel_source.resolve()/(unit+'.c');recipe=a.kernel_build.resolve()/str(Path(unit).parent)/('.'+Path(unit).name+'.o.cmd')
  original=source.read_text();before='loff_t noop_llseek(struct file *file, loff_t offset, int whence)\n{\n\treturn file->f_pos;\n}' if a.component=='noop' else 'static loff_t null_lseek(struct file *file, loff_t offset, int orig)\n{\n\treturn file->f_pos = 0;\n}'
  if original.count(before)!=1:raise ValueError('Linux '+root+' definition changed')
  units=[]
- names=['same','seven','write']+([] if a.component=='noop' else ['abi'])
+ names=['same','seven','write']+(['abi'] if a.component=='null' and a.backend=='native' else [])
  for name in names:
   after=before.replace('static loff_t','loff_t')
   if name=='seven':after=after.replace('return file->f_pos;','return file->f_pos + 7;') if a.component=='noop' else after.replace('return file->f_pos = 0;','file->f_pos = 0;\n\treturn 7;')
@@ -56,11 +58,12 @@ def main():
   (out/(name.replace('/','-')+'.gz')).write_bytes(gzip.compress((ROOT/name).read_bytes()))
  commands=[dict(op='baseline',function=root,source=str(effects[0]))]
  if a.backend=='native':commands += [dict(op='exec',argv=['/bin/busybox','insmod','/rt_file_versions.ko']),dict(op='exec',argv=['/bin/busybox','cat','/proc/modules'],stdout='/output/modules-before.txt')]
- else:commands.append(dict(op='prepare',name='wrong-producer',bindings=[dict(function=root,source_function=root,source=str(effects[1]),**wrong_producer)],expect_errno=-13))
+ else:commands.append(dict(op='prepare',name='wrong-producer',bindings=[dict(function=root,source_function=root,source=str(effects[1]),**wrong_producer,**(dict(component_fields=True) if a.component_fields else {}))],expect_errno=-13))
  for index,name in enumerate(names):
   binding=dict(function=root,source_function=root,source=str(effects[index if name!='abi' else 0]))
   if a.backend=='native':binding['replacement']=versions[index]['entries'][0]['target']
   else:binding.update(versions[index])
+  if a.component_fields:binding['component_fields']=True
   commands.append(dict(op='prepare',name=name,bindings=[binding],expect_errno=-91 if name in ['write','abi'] else 0,**(dict(module='rt_file_versions') if a.backend=='native' else {})))
  if a.component=='noop':commands.append(dict(op='exec',view='seven',argv=['/native-workload','unrelated'],stdout='/output/unrelated.csv'))
  commands.append(dict(op='spawn',id='held',view='seven',argv=['/native-workload','hold'],stdout='/output/held.csv',ready=True))
