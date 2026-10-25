@@ -1,0 +1,35 @@
+{
+  "selection": "results/wk-link-regression-20261025T0147/selection.json.gz",
+  "libbpf": ".build/kernel-x86_64/tools/bpf/resolve_btfids/libbpf/libbpf.a",
+  "entry_source_archive": "results/wk-link-census-20261024T075946Z/entries/entry-tools/source.tar.gz",
+  "entry_framework_revision": "31c84eb721399bb748666536023b2fed598d32e2",
+  "images": {
+    "old": "/workspaces/canonical/wk-live-20261017/runtime358/image",
+    "new": ".build/wk-link-image/image"
+  },
+  "native_sets": {
+    "old": "/workspaces/canonical/wk-live-20261017/runtime358/selected-compiler-v2.def",
+    "new": null
+  },
+  "compilers": {
+    "old": {
+      "archive": "results/wk-link-regression-20261025T0147/rebuilt-old",
+      "source": "/var/tmp/ebpfos-wk/link-regression-20261025T0147/rebuilt-old/sources/6d05236c6479e21f4c52bbb7d2548ac6862e1adb",
+      "source_revision": "6d05236c6479e21f4c52bbb7d2548ac6862e1adb"
+    },
+    "new": {
+      "archive": "results/wk-20261024T075947Z",
+      "source": "/var/tmp/ebpfos-wk/link-regression-20261025T0147/new-source",
+      "source_revision": "7f9f7949946b6f9eb344683ae3967214a2df0eab"
+    }
+  },
+  "new_source_run": "results/wk-20261024T075947Z",
+  "rerun": "python3 -m tools.whole_image.regression_matrix --config experiments/wk-link-regression-20261025/config.json --work /var/tmp/ebpfos-wk/link-regression-20261025T0147/matrix --out results/wk-link-regression-20261025T0147/matrix --report experiments/wk-link-regression-20261025 --jobs 8 --detach",
+  "preparation_native_sets": {
+    "old": "results/wk-link-regression-20261025T0147/preparation-native.def.gz",
+    "new": null
+  },
+  "retained_new_entries": "results/wk-link-census-20261024T075946Z/entries/per-function.jsonl.gz",
+  "framework_control_entries": "results/wk-link-regression-20261025T0147/current-framework-control/entries/per-function.jsonl.gz",
+  "matrix_out": "results/wk-link-regression-20261025T0147/matrix"
+}

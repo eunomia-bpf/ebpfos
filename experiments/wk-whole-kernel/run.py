@@ -791,10 +791,14 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
             # LLVMContext keeps uniqued cloned debug metadata until destroyed.
             # Fresh readers bound that growth; reparsing costs seconds rather
             # than letting one full-image reader consume all shared memory.
-            for start in range(0, len(inventory), reader_window):
+            from tools.whole_image.function_selection import extraction_ranges
+            for start,count,selected in extraction_ranges(inventory,reader_window):
                 argv = [build/'units', '--input', prepared, '--out', work, '--shard', str(index),
-                    '--shards', str(shards), '--start', str(start), '--count', str(reader_window)]
-                if limit: argv += ['--limit', str(limit)]
+                    '--shards', str(shards)]
+                if selected:argv += ['--select',selected]
+                else:
+                    argv += ['--start',str(start),'--count',str(count)]
+                    if limit: argv += ['--limit', str(limit)]
                 logpath = work/f'extract-{index}-{start}.log'
                 with logpath.open('wb') as log:
                     p = subprocess.Popen(list(map(str, argv)), stdout=subprocess.PIPE, stderr=log, text=True)
@@ -1360,7 +1364,7 @@ def run_once(args):
     FROZEN_STAGES = None
     configure_image(args)
     snapshot = getattr(args,'compiler_snapshot',None)
-    reuse_snapshot = reuse_prepared_snapshot(snapshot, getattr(args,'compare_stock',None))
+    reuse_snapshot = reuse_prepared_snapshot(snapshot, getattr(args,'compare_stock',None) or getattr(args,'fresh_preparation',False))
     # Aged historical raw is still consumed by assembly preparation. Check
     # before allocating another run/build or spending a compiler build phase.
     if not reuse_snapshot: require_preparation_inputs()
@@ -1407,7 +1411,7 @@ def run_once(args):
     # A long build/preparation phase already owns a results directory. Give
     # it an explicitly incomplete analysis/extract before producing raw logs.
     from evidence import publish as publish_evidence
-    publish_evidence(ROOT/'results', [run])
+    if not getattr(args,'functions_file',None):publish_evidence(ROOT/'results', [run])
     if snapshot:
         from single_pass_benchmark import restore
         FROZEN_STAGES = restore(build,snapshot,getattr(args,'plugin_replacements',{}))
@@ -1535,7 +1539,14 @@ def run_once(args):
                               run/'prepared-inventory.gz', 'image/prepared-inventory')
     if rc: raise RuntimeError(text)
     inventory = list(csv.DictReader((build/'inventory/functions-0.tsv').open(), delimiter='\t'))
-    if args.limit: inventory = inventory[:args.limit]
+    if getattr(args,'functions_file',None):
+        from tools.whole_image.function_selection import select
+        requested=args.functions_file.read_text().split()
+        original,inventory=select(original,inventory,requested)
+        args.limit=len(inventory) # Diagnostic reporting; never a full-image headline.
+        packed(run/'selection.json.gz',json.dumps(dict(requested=requested,
+            roots=[r['function']for r in original],compiled_closure=[r['function']for r in inventory])).encode())
+    elif args.limit: inventory = inventory[:args.limit]
     packed(run/'functions.tsv.gz', (build/'inventory/functions-0.tsv').read_bytes())
     packed(run/'prepared-image.json.gz', json.dumps(dict(
         sha256=CACHE.file(prepared), context=CACHE.context,
@@ -1881,6 +1892,9 @@ def main():
     p.add_argument('--guest-jobs', type=int, help='concurrent four-vCPU KVM guests (default: one per four host CPUs, capped by --jobs)')
     p.add_argument('--batch-size', type=int, default=128)
     p.add_argument('--limit', type=int, default=0, help='diagnostic prefix, never a whole-image result')
+    p.add_argument('--functions-file',type=Path,help='diagnostic named roots plus real callee closure; never update the whole-image headline')
+    p.add_argument('--compiler-snapshot',type=Path,help='restore retained compiler artifacts and their saved pass recipe')
+    p.add_argument('--fresh-preparation',action='store_true',help='rebuild image/recipe-specific inputs with the retained compiler artifacts')
     p.add_argument('--retain-build', action='store_true', help='retain this owned compiler build for the following whole-image link phase')
     p.add_argument('--watch', action='store_true', help='rerun after tools/componentizer compiler changes')
     p.add_argument('--publish', action='store_true', help='commit and push the completed one-page report; --watch does this automatically')
@@ -1947,9 +1961,10 @@ def main():
                     # row. Retain that completed phase across report repairs.
                     resume_after_failure = failed_run
                 from evidence import publish
-                try: publish(ROOT/'results',[failed_run])
-                except RuntimeError as publication:
-                    print(f'analysis/CSV publication failed; raw retained: {publication}',flush=True)
+                if not getattr(args,'functions_file',None):
+                    try: publish(ROOT/'results',[failed_run])
+                    except RuntimeError as publication:
+                        print(f'analysis/CSV publication failed; raw retained: {publication}',flush=True)
             if not args.watch: raise
             print((f'waiting for required inputs; no new run created: {error}' if missing_inputs
                    else f'batch failed; diagnostics retained: {error}'), flush=True)

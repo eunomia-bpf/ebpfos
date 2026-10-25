@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Cross retained compiler snapshots with the historical and current recipes.
+
+Each cell preserves real callee bodies or declared native bindings, runs stock
+loads and checks entry publication/restoration through the shared runtime.
+Diagnostic cells never update the whole-image count.
+"""
+import argparse
+import csv
+import gzip
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import time
+
+ROOT=Path(__file__).resolve().parents[2]
+
+
+def read(path):
+    path=Path(path);data=path.read_bytes()
+    return json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
+
+
+def packed(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_bytes(gzip.compress(json.dumps(value).encode()))
+
+
+def execute(argv,out,label,state):
+    argv=list(map(str,argv));packed(out/(label+'-command.json.gz'),dict(argv=argv,at=time.time()))
+    with gzip.open(out/(label+'.log.gz'),'wb')as log:
+        child=subprocess.Popen(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
+            env=dict(os.environ,PYTHONPATH=str(ROOT),TMPDIR=str(state['work']/'tmp'),
+                     EBPFOS_WK_SCRATCH_ROOT='/var/tmp/ebpfos-wk',
+                     EBPFOS_LIBBPF_ARCHIVE=state['libbpf'],EBPFOS_WK_CACHE_POLICY='terminal'))
+        state['child_pid']=child.pid;packed(state['out']/'state.json.gz',serial(state))
+        for line in child.stdout:
+            log.write(line);log.flush()
+            if line.startswith(b'run '):
+                state['source_run']=str(Path(line.decode().split()[1].rstrip(';')).resolve())
+                packed(state['out']/'state.json.gz',serial(state))
+        child.wait()
+    packed(out/(label+'-exit.json.gz'),dict(returncode=child.returncode,at=time.time()))
+    return child.returncode
+
+
+def serial(state):
+    return {key:str(value)if isinstance(value,Path)else value for key,value in state.items()}
+
+
+def recipe(source,image,native):
+    code=('import sys,json;from pathlib import Path;sys.path.insert(0,sys.argv[1]);'
+          'import run;run.KERNEL_BUILD=Path(sys.argv[2]);'
+          'run.NATIVE_SET=Path(sys.argv[3]) if sys.argv[3] else None;'
+          'print(json.dumps(run.stages(None,None,None)))')
+    return json.loads(subprocess.check_output([sys.executable,'-c',code,
+        str(source/'experiments/wk-whole-kernel'),str(image),str(native or '')],cwd=ROOT))
+
+
+def snapshot(base,destination,source,image,native):
+    destination.mkdir(parents=True,exist_ok=True)
+    folder=destination/'compiler';folder.mkdir(exist_ok=True)
+    for path in (base/'compiler').glob('*.gz'):
+        target=folder/path.name
+        if not target.exists():target.symlink_to(path.resolve())
+    identity=read(base/'identity.json.gz')
+    identity['compiler']={p.name.removesuffix('.gz'):hashlib.sha256(gzip.decompress(p.read_bytes())).hexdigest()
+                          for p in folder.glob('*.gz')}
+    identity['lowering_stages']=recipe(source,image,native)
+    packed(destination/'identity.json.gz',identity)
+    return destination
+
+
+def framework(config,work):
+    target=work/'framework'
+    if not(target/'.complete').exists():
+        target.mkdir(exist_ok=True)
+        with tarfile.open(config['entry_source_archive'],'r:gz')as archive:
+            archive.extractall(target,filter='data')
+        # Only diagnostic selection/orchestration is overlaid; product sources
+        # remain the exact entry-framework archive consumed by the fresh census.
+        overlays=['experiments/wk-whole-kernel/run.py','tools/whole_image/function_selection.py',
+                  'tools/whole_image/scratch_space.py','tools/whole_image/cache_budget.py']
+        for name in overlays:
+            p=target/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,p)
+        for name,source in [('results',ROOT/'results'),('.build',ROOT/'.build'),
+                            ('.git',ROOT/'.git')]:
+            p=target/name
+            if not p.exists():p.symlink_to(source,target_is_directory=True)
+        # Assembly catalog data are compiler inputs, borrowed from the common
+        # repository just as by the retained runs; no canonical image/IR copies.
+        p=target/'experiments/p-asm-files'
+        if not p.exists():p.symlink_to(ROOT/'experiments/p-asm-files',target_is_directory=True)
+        p=target/'kernel';p.mkdir(exist_ok=True)
+        for name in ['include','arch','scripts']:
+            q=p/name
+            if not q.exists():q.symlink_to(ROOT/'kernel'/name,target_is_directory=True)
+        (target/'.complete').touch()
+    # Carry already-verified batch resource/selection repairs into a resumed
+    # archived framework; its product compiler/runtime sources stay frozen.
+    for name in ['experiments/wk-whole-kernel/run.py','tools/whole_image/function_selection.py',
+                 'tools/whole_image/scratch_space.py','tools/whole_image/cache_budget.py']:
+        shutil.copyfile(ROOT/name,target/name)
+    return target
+
+
+def report(config,out,destination):
+    names=[r['function']for r in read(config['selection'])['selected']]
+    records=[]
+    for compiler in ['old','new']:
+        for environment in ['old','new']:
+            cell=out/(compiler+'-'+environment);path=cell/'entries/per-function.jsonl.gz'
+            retained=False
+            if not path.exists()and compiler=='new'and environment=='new'and config.get('retained_new_entries'):
+                path=Path(config['retained_new_entries']);retained=True
+            rows={r['function']:r for r in map(json.loads,gzip.open(path,'rt'))}if path.exists()else{}
+            for name in names:
+                row=rows.get(name,{})
+                records.append(dict(function=name,compiler=compiler,image_recipe=environment,entry_framework='fresh-census',retained=int(retained),
+                    measured=int(bool(row)),compiled=row.get('compiled',''),source_admitted=row.get('source_admitted',''),
+                    entry_prepared=row.get('entry_prepared',''),linked=row.get('linked',''),
+                    stage=row.get('stage','pending'),reason=str(row.get('reason',''))[:500],raw=str(path if retained else cell)))
+    control=Path(config['framework_control_entries'])if config.get('framework_control_entries')else None
+    if control and control.exists():
+        rows={r['function']:r for r in map(json.loads,gzip.open(control,'rt'))}
+        for name in names:
+            row=rows[name]
+            records.append(dict(function=name,compiler='new',image_recipe='new',entry_framework='current-control',retained=0,
+                measured=1,compiled=row['compiled'],source_admitted=row['source_admitted'],entry_prepared=row['entry_prepared'],
+                linked=row['linked'],stage=row['stage'],reason=str(row.get('reason',''))[:500],raw=str(control)))
+    destination.mkdir(parents=True,exist_ok=True)
+    temporary=destination/('results.csv.'+str(os.getpid())+'.tmp')
+    with temporary.open('w')as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(records[0]),lineterminator='\n');writer.writeheader();writer.writerows(records)
+    temporary.replace(destination/'results.csv')
+    counts={c+'-'+e:sum(r['linked']is True for r in records if r['compiler']==c and r['image_recipe']==e and r['entry_framework']=='fresh-census')
+            for c in ['old','new']for e in ['old','new']}
+    measured=sum(r['measured']for r in records if r['entry_framework']=='fresh-census')
+    control_count=sum(r['linked']is True for r in records if r['entry_framework']=='current-control')
+    control_scope=f"The independently frozen current framework checks {control_count}/200 links on the same new compiler/image; its source archive explicitly includes RT’s pending stock-kfunc import repair. "if control and control.exists()else"The same-compiler/image framework control is running. "
+    (destination/'analysis.md').write_text(f"The 200-name lost-coverage sample crosses old/new compiler snapshots with old/new image/recipe: {measured}/800 cell-functions measured, checked links {counts}; the new/new baseline is retained from the actual fresh census until replayed. The old recipe’s native declaration and preparation lists are captured separately; the fresh recipe uses compiled callees. Real callees remain, without placeholders or raised budgets. Historical tools are source-rebuilt with common libbpf;25/37 match recorded bytes, so exact executable restoration is not claimed. {control_scope}Other entry-framework sources stay at the fresh census archive. Incomplete cells establish no final attribution. Headline stays 1,465/20,965 (regression under attribution). Raw `{out.parent.relative_to(ROOT)}/`; [CSV](results.csv).\n")
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for flag in ['config','work','out','report']:p.add_argument('--'+flag,type=Path,required=True)
+    p.add_argument('--jobs',type=int,default=8);p.add_argument('--detach',action='store_true')
+    p.add_argument('--framework-control',type=Path,help='replay the same new compiler/image with this independently frozen entry kit')
+    p.add_argument('--supervise-worker',action='store_true',help=argparse.SUPPRESS)
+    a=p.parse_args();a.work=a.work.resolve();a.out=a.out.resolve();a.report=a.report.resolve()
+    a.work.mkdir(parents=True,exist_ok=True);a.out.mkdir(parents=True,exist_ok=True);(a.work/'tmp').mkdir(exist_ok=True)
+    if a.detach:
+        argv=[sys.executable,'-m','tools.whole_image.regression_matrix',*sys.argv[1:]];argv.remove('--detach');argv.append('--supervise-worker')
+        child=subprocess.Popen(argv,cwd=ROOT,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
+                               stderr=subprocess.DEVNULL,start_new_session=True)
+        packed(a.out/'launch.json.gz',dict(pid=child.pid,argv=argv));print(json.dumps(dict(pid=child.pid)));return
+    if a.supervise_worker:
+        argv=[sys.executable,'-m','tools.whole_image.regression_matrix',*sys.argv[1:]];argv.remove('--supervise-worker')
+        with gzip.open(a.out/'supervisor.log.gz','wb')as log:
+            child=subprocess.Popen(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+            shutil.copyfileobj(child.stdout,log);child.wait()
+        packed(a.out/'exit.json.gz',dict(returncode=child.returncode,at=time.time()))
+        return child.returncode
+    config=read(a.config);common=framework(config,a.work)
+    names=[r['function']for r in read(config['selection'])['selected']];functions=a.work/'functions.txt';functions.write_text('\n'.join(names)+'\n')
+    state=dict(work=a.work,out=a.out,pid=os.getpid(),libbpf=str(Path(config['libbpf']).resolve()))
+    if a.framework_control:
+        from tools.whole_image.function_selection import select
+        source=Path(config['new_source_run']).resolve()
+        inventory=list(csv.DictReader(gzip.open(source/'functions.tsv.gz','rt'),delimiter='\t'))
+        _,closure=select(inventory,inventory,names)
+        providers=a.work/'providers.txt';providers.write_text('\n'.join(r['function']for r in closure)+'\n')
+        state.update(phase='same compiler/image; independently frozen framework control',source_run=str(source))
+        packed(a.out/'state.json.gz',serial(state))
+        rc=execute([sys.executable,ROOT/'tools/whole_image/link_entries.py','--source-run',source,
+            '--kernel-build',Path(config['images']['new']).resolve(),'--kit',a.framework_control.resolve(),
+            '--work',a.work/'entries','--out',a.out/'entries','--report',a.work/'report',
+            '--functions-file',functions,'--diagnostic','--providers-file',providers,'--jobs',a.jobs],
+            a.out,'entries',state)
+        state.update(returncode=rc,phase='framework control completed'if not rc else'framework control stopped; raw retained')
+        packed(a.out/'state.json.gz',serial(state))
+        if config.get('matrix_out'):report(config,Path(config['matrix_out']).resolve(),a.report)
+        return rc
+    for compiler,environment in [('old','old'),('new','old'),('new','new'),('old','new')]:
+        label=compiler+'-'+environment;cell=a.out/label;cell.mkdir(exist_ok=True)
+        if(cell/'entries/per-function.jsonl.gz').exists():continue
+        state.update(cell=label,phase='source compilation and stock admission');packed(a.out/'state.json.gz',serial(state))
+        image=Path(config['images'][environment]).resolve();native=config['native_sets'][environment]
+        native=Path(native).resolve()if native else None
+        toolset=config['compilers'][compiler]
+        source_root=Path(toolset['source'])
+        if not(source_root/'.complete').exists():
+            from tools.whole_image.rebuild_snapshot import source_tree
+            source_tree(toolset['source_revision'],source_root)
+        snap=snapshot(Path(toolset['archive']),a.work/'snapshots'/label,source_root,image,native)
+        prior=cell/'source.json.gz'
+        if prior.exists():source=Path(read(prior)['source_run'])
+        elif label=='new-new'and config.get('new_source_run'):
+            source=Path(config['new_source_run']).resolve();packed(prior,dict(source_run=str(source),retained=True))
+        else:
+            argv=[sys.executable,common/'experiments/wk-whole-kernel/run.py','--kernel-build',image,
+                  '--compiler-snapshot',snap,'--fresh-preparation','--functions-file',functions,
+                  '--bpf-cpu','v4','--jobs',a.jobs,'--load-jobs',a.jobs,'--guest-jobs','2',
+                  '--batch-size','32','--retain-build']
+            if native:argv+=['--native-set',native]
+            preparation=config.get('preparation_native_sets',{}).get(environment)
+            if preparation:
+                preparation=Path(preparation).resolve()
+                if preparation.suffix=='.gz':
+                    restored=a.work/('preparation-'+environment+'.def')
+                    restored.write_bytes(gzip.decompress(preparation.read_bytes()));preparation=restored
+                argv+=['--native-preparation-set',preparation]
+            state.pop('source_run',None)
+            rc=execute(argv,cell,'source',state)
+            if rc:
+                state.update(phase='source arm failed; raw retained',returncode=rc);packed(a.out/'state.json.gz',serial(state));report(config,a.out,a.report);return rc
+            source=Path(state['source_run']);packed(prior,dict(source_run=str(source),retained=False))
+        identity=read(source/'identity.json.gz');build=ROOT/'.build/wk-whole-kernel'/source.name.removeprefix('wk-')
+        # Both compiler factors use the same archived entry-framework sources.
+        from tools.whole_image.entry_tools import build as build_entries
+        kit=build_entries(a.work/label/'entry-tools',cell/'entry-tools',build,a.jobs,
+                          source_root=common,source_revision=config['entry_framework_revision'])
+        kitfile=cell/'entry-kit.json.gz';packed(kitfile,kit)
+        state['phase']='entry preparation and real KVM binding checks';packed(a.out/'state.json.gz',serial(state))
+        rc=execute([sys.executable,ROOT/'tools/whole_image/link_entries.py','--source-run',source,
+            '--kernel-build',image,'--kit',kitfile,'--work',a.work/label/'entries','--out',cell/'entries',
+            '--report',a.work/label/'report','--functions-file',functions,'--diagnostic','--all-providers',
+            '--jobs',a.jobs],cell,'entries',state)
+        report(config,a.out,a.report)
+        if rc:
+            state.update(phase='entry arm failed; raw retained',returncode=rc);packed(a.out/'state.json.gz',serial(state));return rc
+    state.update(phase='matrix completed',returncode=0);packed(a.out/'state.json.gz',serial(state));report(config,a.out,a.report)
+
+
+if __name__=='__main__':sys.exit(main())

@@ -37,6 +37,15 @@ def materialize(source,work,names=None):
         providers.append(dict(id=int(row['id']),function=row['function'],module='whole image',status='compiled',object=str(target/'compiled.o'),fields=str(source/'field-authority.tsv.gz')))
     return providers
 
+def runtime_inputs(kernel_build,compiler,framework):
+    sdk=kernel_build.parent/'source'
+    if not sdk.is_dir():sdk=ROOT/'kernel'
+    library=kernel_build/'tools/bpf/resolve_btfids/libbpf/libbpf.a'
+    if not library.is_file()and os.environ.get('EBPFOS_LIBBPF_ARCHIVE'):
+        library=Path(os.environ['EBPFOS_LIBBPF_ARCHIVE']).resolve()
+    return dict(sdk=str(sdk),libbpf=str(library),authority=str(compiler/'field_authority.o'),
+                authority_load=str(compiler/'field_authority_load.o'),source=str(framework/'experiments/rt-live'))
+
 def prepare_one(row,args,tools,providers,authority,source_btf):
     name=row['function'];index=str(row['id']);work=args.work/'prepare'/index;out=args.out/'prepare'/index;work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     provider=providers[name];original=Path(provider['object']).with_name('component-final.bc');unit=work/(index+'.bc');unit.write_bytes(original.read_bytes());manifest=work/'manifest.json.gz';packed(manifest,[dict(id=row['id'],function=name,module='whole image',status='retained',ir_sha256=hashlib.sha256(unit.read_bytes()).hexdigest())])
@@ -178,7 +187,7 @@ def finish(args,source_rows,prepared,outcomes):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for flag in ['source-run','kernel-build','work','out','report']:p.add_argument('--'+flag,type=Path,required=True)
-    p.add_argument('--jobs',type=int,default=16);p.add_argument('--kit',type=Path);p.add_argument('--source-btf',type=Path);p.add_argument('--functions-file',type=Path);p.add_argument('--diagnostic',action='store_true');p.add_argument('--workload',type=Path);p.add_argument('--workload-file',type=Path,action='append',default=[]);p.add_argument('--retry-incomplete',action='store_true',help='reuse prepared entries and completed outcomes; retry only unmeasured functions');a=p.parse_args()
+    p.add_argument('--jobs',type=int,default=16);p.add_argument('--kit',type=Path);p.add_argument('--source-btf',type=Path);p.add_argument('--functions-file',type=Path);p.add_argument('--diagnostic',action='store_true');p.add_argument('--all-providers',action='store_true',help='retain all real compiled providers while measuring selected diagnostic roots');p.add_argument('--providers-file',type=Path,help='explicit real source/compiled callee closure for diagnostic provider preparation');p.add_argument('--workload',type=Path);p.add_argument('--workload-file',type=Path,action='append',default=[]);p.add_argument('--retry-incomplete',action='store_true',help='reuse prepared entries and completed outcomes; retry only unmeasured functions');a=p.parse_args()
     a.workload_file=[path.resolve()for path in a.workload_file]
     for key,value in vars(a).items():
         if isinstance(value,Path):setattr(a,key,value.resolve())
@@ -207,7 +216,8 @@ def main():
         for row in ready:outcomes.extend(runtime_cut([row],a,'retry-'+str(time.time_ns())+'-'+str(row['id'])))
         result=finish(a,originals,prepared,outcomes)
         return 0 if not result['runtime_unmeasured']else 2
-    providers=materialize(a.source_run,a.work,{r['function']for r in originals}if a.diagnostic else None);authority=a.source_run/'field-authority.tsv.gz';authority=authority if authority.exists()else None
+    provider_names=set(a.providers_file.read_text().split())if a.providers_file else ({r['function']for r in originals}if a.diagnostic and not a.all_providers else None)
+    providers=materialize(a.source_run,a.work,provider_names);authority=a.source_run/'field-authority.tsv.gz';authority=authority if authority.exists()else None
     if not a.diagnostic and authority is None:raise RuntimeError('whole-image compiler authority output is missing')
     if authority is not None:
         target=a.work/'authority.tsv';target.write_bytes(gzip.decompress(authority.read_bytes()));authority=target
@@ -244,7 +254,7 @@ def main():
             if len(prepared)%100==0:print('entry preparations',len(prepared),'/',len(futures),flush=True)
     packed(a.out/'prepared.json.gz',prepared);ready=[r for r in prepared if r['status']=='emitted'];outcomes=[]
     if ready:
-        compiler=Path(kit['compiler_tools']);sdk=a.kernel_build.parent/'source';runtime=dict(sdk=str(sdk),libbpf=str(a.kernel_build/'tools/bpf/resolve_btfids/libbpf/libbpf.a'),authority=str(compiler/'field_authority.o'),authority_load=str(compiler/'field_authority_load.o'),source=str(a.framework/'experiments/rt-live'))
+        compiler=Path(kit['compiler_tools']);runtime=runtime_inputs(a.kernel_build,compiler,a.framework)
         (a.work/'runtime-inputs.json').write_text(json.dumps(runtime));q=command(a.out/'scheduler-build',['clang-18','-static','-O2',a.framework/'experiments/rt-live/scheduler_load.c','-o',a.work/'scheduler-load']);q.check_returncode()
         with ThreadPoolExecutor(max_workers=min(4,max(1,a.jobs//4)))as pool:
             futures=[pool.submit(runtime_cut,ready[i:i+64],a,f'{i//64:04d}')for i in range(0,len(ready),64)]
