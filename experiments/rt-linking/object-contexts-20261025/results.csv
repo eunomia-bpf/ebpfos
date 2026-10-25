@@ -1,0 +1,26 @@
+backend,group,metric,value,unit,scope
+native,private,kernel_file_calls,4096,calls,workqueue and hard timer interrupt; held and worker-opened /dev/zero files; zero mismatches
+native,private,hard_interrupts,32,interrupts,in_hardirq observed for every timer callback; both operations are non-sleeping null_lseek
+native,private,worker_is_kernel,1,boolean,PF_KTHREAD set and mm absent; distinct PID from submitting process
+native,private,held_target_is_private,1,boolean,captured callback address differs from worker-opened global callback; that exact captured target is invoked
+native,private,task_selection_cleared_requests,31,requests,same file/PID remains bound after selection cleared; fresh user files use global operations
+native,global,kernel_file_calls,4096,calls,workqueue and hard timer interrupt; held and worker-opened /dev/zero files; zero mismatches
+native,global,hard_interrupts,32,interrupts,in_hardirq observed for every timer callback; both operations are non-sleeping null_lseek
+native,global,worker_is_kernel,1,boolean,PF_KTHREAD set and mm absent; distinct PID from submitting process
+native,global,held_target_is_private,0,boolean,captured callback address differs from worker-opened global callback; that exact captured target is invoked
+native,global,task_selection_cleared_requests,31,requests,same file/PID remains bound after selection cleared; fresh user files use global operations
+native,changed-return,source_refusal,-91,errno,current reader retains operations-table callback returns; 0 to 7 is refused before publication
+native,private,final_code_units_alive,0,units,final file/view close and native module unload release code and source contracts
+verified,private,kernel_file_calls,4096,calls,workqueue and hard timer interrupt; held and worker-opened /dev/zero files; zero mismatches
+verified,private,hard_interrupts,32,interrupts,in_hardirq observed for every timer callback; both operations are non-sleeping null_lseek
+verified,private,worker_is_kernel,1,boolean,PF_KTHREAD set and mm absent; distinct PID from submitting process
+verified,private,held_target_is_private,1,boolean,captured callback address differs from worker-opened global callback; that exact captured target is invoked
+verified,private,task_selection_cleared_requests,31,requests,same file/PID remains bound after selection cleared; fresh user files use global operations
+verified,global,kernel_file_calls,4096,calls,workqueue and hard timer interrupt; held and worker-opened /dev/zero files; zero mismatches
+verified,global,hard_interrupts,32,interrupts,in_hardirq observed for every timer callback; both operations are non-sleeping null_lseek
+verified,global,worker_is_kernel,1,boolean,PF_KTHREAD set and mm absent; distinct PID from submitting process
+verified,global,held_target_is_private,0,boolean,captured callback address differs from worker-opened global callback; that exact captured target is invoked
+verified,global,task_selection_cleared_requests,31,requests,same file/PID remains bound after selection cleared; fresh user files use global operations
+verified,changed-return,source_refusal,-91,errno,current reader retains operations-table callback returns; 0 to 7 is refused before publication
+verified,private,final_code_units_alive,0,units,final file/view close and native module unload release code and source contracts
+both,scope,semantic_change_tested,0,boolean,source-equivalent versions only; callback return change refused; earlier application benefit is separate

@@ -1,0 +1,20 @@
+{
+  "raw": "results/rt-object-contexts-20261025-01",
+  "kernel": "164c0658649d42a956b8f4c7eb062aaff6fc07bc",
+  "backends": [
+    "native",
+    "verified"
+  ],
+  "accepted_runs": [
+    "native-final-ok/run",
+    "verified-final-ok/run"
+  ],
+  "command": "python3 -m runtime.object_contexts --backend BACKEND --sdk SDK --kernel-source SOURCE --kernel-build BUILD --image IMAGE --libbpf LIBBPF --effects-reader READER --work WORK --out OUT [--driver DRIVER --image-btf VMLINUX] --pahole PAHOLE",
+  "report": "python3 -m runtime.object_contexts report RAW --out OUT",
+  "effects": "fresh shared U reader; actual executable and source snapshot retained in raw",
+  "source": "full configured drivers/char/mem.c; equivalent null_lseek assignment plus zero; return7 proposal refused",
+  "observer": "existing tests/object-views module; fget real /dev/zero, schedule_work, HRTIMER_MODE_REL_HARD; calls captured file operation targets",
+  "requests_per_group": 32,
+  "calls_per_target": 32,
+  "scratch_cap_gib": 40
+}
