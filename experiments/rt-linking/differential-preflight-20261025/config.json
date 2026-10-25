@@ -1,0 +1,15 @@
+{
+  "raw": "results/rt-differential-20261025-01",
+  "tool": "uncommitted U working snapshot captured in shared-source.tar.gz; diagnostic only",
+  "derive": "source-effects --input IR --function FUNCTION --shared-state --linux-primitives [--differential] --output JSON",
+  "compare": "python3 tools/componentizer/effects/contract.py --old OLD_JSON --new NEW_JSON --output RESULT",
+  "real_fix_inputs": "results/wk-preflight-20261025T0140/zero/source-{1,0}.bc.gz; functions wk_{before,fixed}_read_zero",
+  "protocol_inputs": "results/rt-native-protocols-20261025-01/{original,seven,nine,field,lock,rcu,reference}.bc.gz; null_lseek",
+  "recipes": {
+    "normalized": "retained configured source; sroa,mem2reg,simplifycfg",
+    "optimized": "same source inputs after opt-18 -passes=default<O2>"
+  },
+  "identity": "full configured drivers/char/mem.c; same source filename and line count; read_zero return cleared -> return cleared + 0",
+  "scope": "host comparison only; no product changes, census rerun, KVM or binding",
+  "scratch_cap_gib": 40
+}
