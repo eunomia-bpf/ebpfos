@@ -1082,9 +1082,9 @@ def report_source_retirement(verified,native,controls,prior,out):
  table(out,'results',records)
  return dict(verified_contracts_retired=3,native_contracts_retired=3,native_timed_calls=timed,registry_controls=11,**fault)
 
-def report_global_file(raw,protected,out):
+def report_global_file(raw,protected,out,private_verified=False):
  """A source-checked global update must reach an unchanged object slot."""
- result=report_object_link(raw/'run',out);assert result['native_publications']==1 and result['refused_batches']==0
+ result=report_object_link(raw/'run',out);assert (result['native_publications'],result['verified_publications'])==((0,1) if private_verified else (1,0)) and result['refused_batches']==0
  boot=raw/'run/object-link'
  replies=[json.loads(line) for line in gzip.decompress((boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
  commands=[json.loads(line) for line in gzip.decompress((raw/'run/prepared-session.jsonl.gz').read_bytes()).decode().splitlines()]
@@ -1094,7 +1094,7 @@ def report_global_file(raw,protected,out):
  assert good['errno']==0 and good['reason']=='shared_state_effects_equal' and good['kernel_publications']==1
  assert not good['replacement_verified'] and good['trust']=='trusted native module'
  private=[r for r in replies if r['op']=='prepare'][0]
- assert private['reason']=='shared_state_effects_equal' and not private['replacement_verified']
+ assert private['reason']=='shared_state_effects_equal' and private['replacement_verified']==private_verified
  records=[]
  def add(metric,value,unit,scope,**extra):records.append(dict(metric=metric,value=value,unit=unit,scope=scope,**extra))
  phases=['before','prepared','linked','restored','unloaded'];held=rows(boot/'held.csv.gz')
@@ -1110,13 +1110,23 @@ def report_global_file(raw,protected,out):
  switches=[r for r in replies if r['op']=='switch_global'];assert [(r['from'],r['to'],r['errno']) for r in switches]==[(0,1,0),(1,0,0)]
  for row in switches:add('global_switch_ns',row['switch_ns'],'ns',str(row['from'])+' to '+str(row['to']))
  status=[r for r in replies if r['op']=='status'];assert [r['code_units_alive'] for r in status]==[1,0]
- assert all(r['code_kind']=='module_btf' for r in status)
+ assert all(r['code_kind']==('program' if private_verified else 'module_btf') for r in status)
  # A global module disappears while the private file and its code stay live.
  close=next(r['step'] for r in replies if r['op']=='close_global');assert next(r for r in replies if r['op']=='close_view')['step']<good['step']
  global_release=[r for r in replies if any(v['name']=='global-write' for v in r['retired_source_views'])]
  private_release=[r for r in replies if any(v['name']=='private-seek' for v in r['retired_source_views'])]
  assert len(global_release)==len(private_release)==1 and close<global_release[0]['step']<status[0]['step']<private_release[0]['step']
  for label in ['private','global']:
+  if label=='private' and private_verified:
+   command=next(r for r in commands if r['op']=='prepare')
+   assert len(command['bindings'])==1 and command['bindings'][0]['function']=='null_lseek'
+   sizes=private['program_sizes'];assert len(sizes)==1 and sizes[0]['function']=='null_lseek' and sizes[0]['jit_bytes']>0
+   fields=rows(boot/('fields-'+str(private['step'])+'-0.csv.gz'));assert len(fields)==1 and fields[0]['function']=='1' and fields[0]['offset']=='104' and fields[0]['size']=='8'
+   add('private_changed_functions',1,'functions','only the changed seek body; every other file slot retains its global entry')
+   add('private_program_jit_bytes',sizes[0]['jit_bytes'],'bytes','loaded BPF program includes its iterator load wrapper; excludes kernel allocation rounding and BTF')
+   add('private_program_translated_bytes',sizes[0]['translated_bytes'],'bytes','kernel-reported BPF instruction bytes, including iterator load wrapper')
+   add('private_file_field_permissions',len(fields),'fields','original source permits active function1 to store only file position at offset104/size8')
+   continue
   versions=json.loads(gzip.decompress((raw/label/'native-versions.json.gz').read_bytes()))['versions']
   assert len(versions)==1 and len(versions[0]['entries'])==1
   target=versions[0]['entries'][0]['target']
@@ -1129,14 +1139,14 @@ def report_global_file(raw,protected,out):
   add(label+'_module_unload_ns',unload[0]['elapsed_ns'],'ns','bounded ordinary nonblocking unload retries; attempts='+unload[0]['attempts'])
  add('added_shared_write_refused',-91,'errno','global source check; zero native journal publications')
  add('global_update_reaches_private_object',1,'observations','write_null returns EIO globally; held private null_lseek remains 7')
- add('global_module_unloaded_while_private_live',1,'unloads','private object and its independent module remain usable')
+ add('global_module_unloaded_while_private_live',1,'unloads','private object and its independent '+('verified program' if private_verified else 'module')+' remain usable')
  report_object_link(protected,out)
  refused=[json.loads(line) for line in gzip.decompress((protected/'object-link/object-session.jsonl.gz').read_bytes()).decode().splitlines()][-1]
  assert refused['op']=='prepare_global' and refused['errno']==-95 and refused['reason']=='native_global_comparison_required'
  assert refused['kernel_publications']==0 and refused['descriptor']==-1 and not refused['replacement_verified']
  add('protected_native_global_refused',-95,'errno','unverified native body cannot enter protected admission; zero publication')
  table(out,'results',records,['metric','value','unit','scope','seek_result','write_result','write_errno','elapsed_ns'])
- return dict(file_calls=2000000,source_refusals=1,global_publications=1,private_publications=1,unchanged_callee_copies=0,trust='trusted native modules; no changed-function verifier proof')
+ return dict(file_calls=2000000,source_refusals=1,global_publications=1,private_publications=1,unchanged_callee_copies=0,trust='verified private seek with existing L1 permissions; trusted native global write' if private_verified else 'trusted native modules; no changed-function verifier proof')
 
 def report_mixed_file_rollback(raw,prior,out):
  """A private guard fault preserves the global entry and a co-running view."""
@@ -1510,7 +1520,7 @@ def report_scheduler_loop_fault(raw,out):
  return dict(fault_errno=40,fault_ns=int(fault['elapsed_ns']),post_fault_native_calls=400,stable_peer_calls=int(peers['stable_policy']['peer_blocks']),scope_controls=len(controls))
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','mixed-component','verified-fields','verified-applications','typed-file-views','memory-device-views','file-open-costs','file-trials','file-loop-fault','file-direct-fault','source-retirement','shared-sources','global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');p.add_argument('--retained-controls',type=Path,help='prior verified-fields controls, identified separately in the CSV');p.add_argument('--additional-run',type=Path,action='append',default=[],help='additional complete component application/rollback runs');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','mixed-component','verified-fields','verified-applications','typed-file-views','memory-device-views','file-open-costs','file-trials','file-loop-fault','file-direct-fault','source-retirement','shared-sources','global-file','verified-global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');p.add_argument('--retained-controls',type=Path,help='prior verified-fields controls, identified separately in the CSV');p.add_argument('--additional-run',type=Path,action='append',default=[],help='additional complete component application/rollback runs');a=p.parse_args()
  if a.kind=='verified-applications':
   if len(a.raw)!=1:p.error('verified-applications requires current source-checked component trials')
   print(json.dumps(report_mixed_component(a.raw[0],a.out,verified_fields=True,application_only=True)));return
@@ -1535,6 +1545,9 @@ def main():
  if a.kind=='mixed-file-rollback':
   if len(a.raw)!=2:p.error('mixed-file-rollback requires execution and retained direct-rejection root')
   print(json.dumps(report_mixed_file_rollback(*a.raw,a.out)));return
+ if a.kind=='verified-global-file':
+  if len(a.raw)!=2:p.error('verified-global-file requires verified-private/global execution and protected-refusal sessions')
+  print(json.dumps(report_global_file(*a.raw,a.out,private_verified=True)));return
  if a.kind=='global-file':
   if len(a.raw)!=2:p.error('global-file requires object/global execution and protected-refusal sessions')
   print(json.dumps(report_global_file(*a.raw,a.out)));return

@@ -1,8 +1,8 @@
 """Source-check a real global file update beside an independent object version."""
-import argparse,gzip,json,subprocess,sys
+import argparse,gzip,json,os,subprocess,sys
 from pathlib import Path
 from runtime.pipeline import ROOT
-from runtime.source_module import build_versions,compile_units
+from runtime.source_module import build_versions,compile_units,compile_callbacks
 
 
 def main():
@@ -10,8 +10,14 @@ def main():
  for name in ['sdk','kernel-source','kernel-build','image','libbpf','effects-reader','work','out']:p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--pahole',default='pahole');p.add_argument('--resume',action='store_true')
  p.add_argument('--verified-file-versions',type=Path,help='fault and peer write_null members: source IR, object, program and compiled function; checked at load')
+ p.add_argument('--private-backend',choices=['native','verified'],default='native')
+ p.add_argument('--driver',type=Path);p.add_argument('--image-btf',type=Path)
+ p.add_argument('--protected-check',action='store_true',help='also check native global refusal in a separate protected-mode boot')
  a=p.parse_args();mixed=bool(a.verified_file_versions)
+ verified_private=a.private_backend=='verified'
+ if verified_private and (mixed or not a.driver or not a.image_btf):p.error('verified private seek requires driver/image-btf and cannot combine with verified-file-versions')
  w=a.work.resolve();out=a.out.resolve();w.mkdir(parents=True,exist_ok=a.resume);out.mkdir(parents=True,exist_ok=a.resume)
+ (w/'tmp').mkdir(exist_ok=True);os.environ['TMPDIR']=str(w/'tmp');os.environ['EBPFOS_EFFECTS_CACHE']=str(w/'effects-cache')
  for name in ['runtime/global_file_check.py','tests/file-errors/global_workload.c','runtime/include/view_channel.h']:
   (out/(name.replace('/','-')+'.gz')).write_bytes(gzip.compress((ROOT/name).read_bytes()))
  def run(label,argv,cwd=None):
@@ -29,11 +35,16 @@ def main():
  _,baseline=compile_units(build=a.kernel_build.resolve(),recipe=recipe,units=[('baseline',base),('bad',bad)],work=w,out=out,run=run)
  versions={}
  native_versions=[('global','rt_file_global','null_lseek',changed_seek)] if mixed else [('private','rt_file_private','null_lseek',changed_seek),('global','rt_file_global','write_null',changed_write)]
+ if verified_private:native_versions=[row for row in native_versions if row[0]!='private']
  for label,module,root,text in native_versions:
   directory=w/label;directory.mkdir(exist_ok=a.resume);destination=out/label;destination.mkdir(exist_ok=a.resume)
   def scoped_run(name,argv,cwd=None):return run(label+'-'+name,argv,cwd)
   built,entries,effects=build_versions(source_tree=a.kernel_source.resolve(),build=a.kernel_build.resolve(),recipe=recipe,root=root,module=module,units=[(label,text)],work=directory,out=destination,run=scoped_run,pahole=a.pahole)
   versions[label]=dict(module=module,path=built/(module+'.ko'),function=root,replacement=entries[0]['entries'][0]['target'],source_function=root,source=str(effects[0]))
+ if verified_private:
+  _,effects=compile_units(build=a.kernel_build.resolve(),recipe=recipe,units=[('private',changed_seek)],work=w,out=out,run=run)
+  private=compile_callbacks(effects=effects,root='null_lseek',driver=a.driver.resolve(),btf=a.image_btf.resolve(),work=w,out=out,run=run,entry_section='iter/task_file',native_file_input=True,native_entry_contracts=True)[0]
+  private.update(function='null_lseek',source_function='null_lseek',source=str(effects[0]),component_fields=True)
  sys.path.insert(0,str(ROOT/'experiments/rt-live'))
  from entry_build import sdk_includes
  includes=sdk_includes(a.sdk.resolve(),w,run)
@@ -58,16 +69,24 @@ def main():
    commands += [dict(op='exec',argv=['/file-global','stop-verified',name]),dict(op='join',id=name),dict(op='status',name=name,release_wait_ms=5000)]
    if name=='fault':commands.append(dict(op='status',name='peer'))
  else:
-  commands += [dict(op='prepare',name='private-seek',module=versions['private']['module'],bindings=[binding('private')]),dict(op='spawn',id='held',view='private-seek',argv=['/file-global','hold'],stdout='/output/held.csv',ready=True),dict(op='close_view',name='private-seek')]
+  prepared=dict(op='prepare',name='private-seek',backend='verified' if verified_private else 'native',bindings=[private] if verified_private else [binding('private')],**({} if verified_private else dict(module=versions['private']['module'])))
+  commands += [prepared,dict(op='spawn',id='held',view='private-seek',argv=['/file-global','hold'],stdout='/output/held.csv',ready=True),dict(op='close_view',name='private-seek')]
   commands.append(dict(op='prepare_global',name='bad-write',module=versions['global']['module'],bindings=[dict(binding('global'),source=str(baseline[1]))],expect_errno=-91))
   def phase(name,error):return dict(op='exec',argv=['/file-global','phase',name,str(error)],stdout='/output/global-'+name+'.csv')
-  commands += [phase('before',0),dict(op='prepare_global',name='global-write',module=versions['global']['module'],bindings=[binding('global')]),phase('prepared',0),dict(op='switch_global',**{'from':0,'to':1}),phase('linked',5),dict(op='switch_global',**{'from':1,'to':0}),phase('restored',0),dict(op='close_global'),dict(op='exec',argv=['/file-global','unload',versions['global']['module']],stdout='/output/global-unload.csv'),phase('unloaded',0),dict(op='status',name='private-seek'),dict(op='exec',argv=['/file-global','stop']),dict(op='join',id='held'),dict(op='exec',argv=['/file-global','unload',versions['private']['module']],stdout='/output/private-unload.csv'),dict(op='status',name='private-seek',release_wait_ms=5000)]
+  commands += [phase('before',0),dict(op='prepare_global',name='global-write',module=versions['global']['module'],bindings=[binding('global')]),phase('prepared',0),dict(op='switch_global',**{'from':0,'to':1}),phase('linked',5),dict(op='switch_global',**{'from':1,'to':0}),phase('restored',0),dict(op='close_global'),dict(op='exec',argv=['/file-global','unload',versions['global']['module']],stdout='/output/global-unload.csv'),phase('unloaded',0),dict(op='status',name='private-seek'),dict(op='exec',argv=['/file-global','stop']),dict(op='join',id='held')]
+  if not verified_private:commands.append(dict(op='exec',argv=['/file-global','unload',versions['private']['module']],stdout='/output/private-unload.csv'))
+  commands.append(dict(op='status',name='private-seek',release_wait_ms=5000))
  plan=w/'session.json';plan.write_text(json.dumps(dict(commands=commands),indent=2))
  guest_work=w/'link';attempt=0
  while guest_work.exists():attempt+=1;guest_work=w/('link-'+str(attempt))
  files=['--file','file-global='+str(w/'file-global')]
  for row in versions.values():files+=['--file',row['module']+'.ko='+str(row['path'])]
- run('object-link',[sys.executable,ROOT/'tools/rt.py','object-link','--mode','verified-comparison' if mixed else 'native-comparison','--plan',plan,'--sdk',a.sdk.resolve(),'--libbpf',a.libbpf.resolve(),'--image',a.image.resolve(),'--effects-reader',a.effects_reader.resolve(),'--work',guest_work,'--out',out/'run',*files])
+ link=[sys.executable,ROOT/'tools/rt.py','object-link','--sdk',a.sdk.resolve(),'--libbpf',a.libbpf.resolve(),'--image',a.image.resolve(),'--effects-reader',a.effects_reader.resolve()]
+ run('object-link',link+['--mode','mixed-comparison' if verified_private else 'verified-comparison' if mixed else 'native-comparison','--plan',plan,'--work',guest_work,'--out',out/'run',*files])
+ if a.protected_check:
+  protected=[dict(op='baseline',function=versions['global']['function'],source=str(baseline[0])),dict(op='exec',argv=['/bin/busybox','insmod','/'+versions['global']['module']+'.ko']),dict(op='prepare_global',name='global-write',module=versions['global']['module'],bindings=[binding('global')],expect_errno=-95)]
+  plan=w/'protected.json';plan.write_text(json.dumps(dict(commands=protected),indent=2))
+  run('protected-check',link+['--mode','protected','--plan',plan,'--work',w/'protected-link','--out',out/'protected','--file',versions['global']['module']+'.ko='+str(versions['global']['path'])])
 
 
 if __name__=='__main__':main()

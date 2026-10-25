@@ -196,7 +196,7 @@ int main(int argc,char **argv){
       }}
      if(!found)throw std::runtime_error("missing module function: "+name);return found;
     };
-    std::vector<bpf_object *> candidates;llvm::json::Array program_ids;
+    std::vector<bpf_object *> candidates;llvm::json::Array program_ids,program_sizes;
     struct LoadedObject {bpf_object *object; bpf_program *program;std::string log;};
     std::map<std::pair<std::string,std::string>,LoadedObject> loaded;
     struct CandidateCleanup {std::vector<bpf_object *> &objects;~CandidateCleanup(){for(auto *object:objects)bpf_object__close(object);}} candidate_cleanup{candidates};
@@ -265,6 +265,7 @@ int main(int argc,char **argv){
       if(request.count && request.program_type!=info.type){error=-EPROTOTYPE;break;}
       request.program_type=info.type;
       program_ids.push_back(int64_t(info.id));
+      program_sizes.push_back(llvm::json::Object{{"function",native},{"translated_bytes",int64_t(info.xlated_prog_len)},{"jit_bytes",int64_t(info.jited_prog_len)}});
       auto compiled=member->getString("compiled_function").value_or(native);
       auto id=btf__find_by_name_kind(bpf_object__btf(object),compiled.str().c_str(),BTF_KIND_FUNC);
       if(id<=0){error=-ENOENT;break;}
@@ -301,6 +302,7 @@ int main(int argc,char **argv){
     result["resident_views"]=int64_t(views.size());result["descriptor"]=request.descriptor;result["name"]=name;
     result["replacement_verified"]=verified_comparison&&!error;
     result["program_ids"]=std::move(program_ids);
+    if(!program_sizes.empty())result["program_sizes"]=std::move(program_sizes);
     }
    }else if(op=="compose"){
     auto name=string(*command,"name"),base=string(*command,"base");

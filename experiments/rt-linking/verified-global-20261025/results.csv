@@ -1,0 +1,24 @@
+metric,value,unit,scope,seek_result,write_result,write_errno,elapsed_ns
+file_calls,200000,calls,before; private,7,1,0,12886060
+file_calls,200000,calls,before; global,0,1,0,12846879
+file_calls,200000,calls,prepared; private,7,1,0,12923971
+file_calls,200000,calls,prepared; global,0,1,0,12937051
+file_calls,200000,calls,linked; private,7,-1,5,12875950
+file_calls,200000,calls,linked; global,0,-1,5,12975582
+file_calls,200000,calls,restored; private,7,1,0,12832519
+file_calls,200000,calls,restored; global,0,1,0,13159596
+file_calls,200000,calls,unloaded; private,7,1,0,12845029
+file_calls,200000,calls,unloaded; global,0,1,0,12996412
+global_switch_ns,1676725,ns,0 to 1,,,,
+global_switch_ns,27311572,ns,1 to 0,,,,
+private_changed_functions,1,functions,only the changed seek body; every other file slot retains its global entry,,,,
+private_program_jit_bytes,79,bytes,loaded BPF program includes its iterator load wrapper; excludes kernel allocation rounding and BTF,,,,
+private_program_translated_bytes,104,bytes,"kernel-reported BPF instruction bytes, including iterator load wrapper",,,,
+private_file_field_permissions,1,fields,original source permits active function1 to store only file position at offset104/size8,,,,
+global_changed_functions,1,functions,one extracted changed body; no unchanged callee or kernel text copies,,,,
+global_changed_body_bytes,12,bytes,ELF symbol extent; excludes module metadata and allocation rounding,,,,
+global_module_unload_ns,123426184,ns,bounded ordinary nonblocking unload retries; attempts=30,,,,
+added_shared_write_refused,-91,errno,global source check; zero native journal publications,,,,
+global_update_reaches_private_object,1,observations,write_null returns EIO globally; held private null_lseek remains 7,,,,
+global_module_unloaded_while_private_live,1,unloads,private object and its independent verified program remain usable,,,,
+protected_native_global_refused,-95,errno,unverified native body cannot enter protected admission; zero publication,,,,
