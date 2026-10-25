@@ -14,11 +14,26 @@ from runtime.link_units import units, transaction
 class InliningRecords(unittest.TestCase):
     def test_copied_headers_keep_one_unit_without_changing_file_strings_or_code(self):
         from runtime.test_image_support import image
+        self.check_copied_headers(lambda base, copied, original, target:
+            image.support_command(base, copied, original, 'second', target))
+
+    def test_relinker_helpers_keep_the_same_source_unit(self):
+        import importlib.util
+        path = Path(__file__).resolve().parents[1]/'tools/componentizer/native_set/relink_registered_image.py'
+        spec = importlib.util.spec_from_file_location('relinker_source_paths', path)
+        linker = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(linker)
+        self.check_copied_headers(lambda base, copied, original, target:
+            linker.configured_dependencies(['clang-18', '-O2', '-g', '-fno-pie',
+                '-c', '-o', str(target), str(original/'second.c')], base, copied))
+
+    def check_copied_headers(self, configure):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             original, copied, base = root/'original', root/'copy', root/'build'
             for tree in [original, copied, base]:
                 tree.mkdir()
+            (base/'source').symlink_to(original, target_is_directory=True)
             header = 'static inline long helper(long x) { return (x*17)^73; }\n'
             for tree in [original, copied]:
                 (tree/'helper.h').write_text(header)
@@ -28,7 +43,7 @@ class InliningRecords(unittest.TestCase):
             (copied/'second.c').write_text(source)
             (base/'.second.o.cmd').write_text('savedcmd := clang-18 -O2 -g -fno-pie -c '+
                 str(original/'second.c')+' -o '+str(base/'second.o')+'\n')
-            command = image.support_command(base, copied, original, 'second', root/'after.o')
+            command = configure(base, copied, original, root/'after.o')
             mapping = '-fdebug-prefix-map='+str(copied)+'='+str(original)
             self.assertIn(mapping, command)
             without = [arg for arg in command if arg != mapping]

@@ -1,0 +1,143 @@
+scope,mode,cohort,metric,function,value,unit,detail
+frozen_name_preparation,existing,census-3707,names,,3707,names,
+frozen_name_preparation,existing,census-3707,reserve_entries,,0,names,
+frozen_name_preparation,existing,census-3707,before_prepared,,3155,names,
+frozen_name_preparation,existing,census-3707,after_prepared,,3155,names,
+frozen_name_preparation,existing,census-3707,retained,,3155,names,
+frozen_name_preparation,existing,census-3707,blocked,,552,names,
+frozen_name_preparation,existing,census-3707,gained,,0,names,
+frozen_name_preparation,existing,census-3707,lost,,0,names,
+frozen_name_preparation,existing,census-1465,names,,1465,names,
+frozen_name_preparation,existing,census-1465,reserve_entries,,0,names,
+frozen_name_preparation,existing,census-1465,before_prepared,,1381,names,
+frozen_name_preparation,existing,census-1465,after_prepared,,1381,names,
+frozen_name_preparation,existing,census-1465,retained,,1381,names,
+frozen_name_preparation,existing,census-1465,blocked,,84,names,
+frozen_name_preparation,existing,census-1465,gained,,0,names,
+frozen_name_preparation,existing,census-1465,lost,,0,names,
+frozen_name_preparation,existing,canonical-20965,names,,20965,names,
+frozen_name_preparation,existing,canonical-20965,reserve_entries,,0,names,
+frozen_name_preparation,existing,canonical-20965,before_prepared,,14634,names,
+frozen_name_preparation,existing,canonical-20965,after_prepared,,14634,names,
+frozen_name_preparation,existing,canonical-20965,retained,,14634,names,
+frozen_name_preparation,existing,canonical-20965,blocked,,6331,names,
+frozen_name_preparation,existing,canonical-20965,gained,,0,names,
+frozen_name_preparation,existing,canonical-20965,lost,,0,names,
+frozen_name_preparation,reservation,census-3707,names,,3707,names,
+frozen_name_preparation,reservation,census-3707,reserve_entries,,1,names,
+frozen_name_preparation,reservation,census-3707,before_prepared,,3574,names,
+frozen_name_preparation,reservation,census-3707,after_prepared,,3574,names,
+frozen_name_preparation,reservation,census-3707,retained,,3574,names,
+frozen_name_preparation,reservation,census-3707,blocked,,133,names,
+frozen_name_preparation,reservation,census-3707,gained,,0,names,
+frozen_name_preparation,reservation,census-3707,lost,,0,names,
+frozen_name_preparation,reservation,census-1465,names,,1465,names,
+frozen_name_preparation,reservation,census-1465,reserve_entries,,1,names,
+frozen_name_preparation,reservation,census-1465,before_prepared,,1402,names,
+frozen_name_preparation,reservation,census-1465,after_prepared,,1402,names,
+frozen_name_preparation,reservation,census-1465,retained,,1402,names,
+frozen_name_preparation,reservation,census-1465,blocked,,63,names,
+frozen_name_preparation,reservation,census-1465,gained,,0,names,
+frozen_name_preparation,reservation,census-1465,lost,,0,names,
+frozen_name_preparation,reservation,canonical-20965,names,,20965,names,
+frozen_name_preparation,reservation,canonical-20965,reserve_entries,,1,names,
+frozen_name_preparation,reservation,canonical-20965,before_prepared,,18529,names,
+frozen_name_preparation,reservation,canonical-20965,after_prepared,,18529,names,
+frozen_name_preparation,reservation,canonical-20965,retained,,18529,names,
+frozen_name_preparation,reservation,canonical-20965,blocked,,2436,names,
+frozen_name_preparation,reservation,canonical-20965,gained,,0,names,
+frozen_name_preparation,reservation,canonical-20965,lost,,0,names,
+source_provenance,,,optimization_inline_records,,20697,records,before
+source_provenance,,,ambiguous_inline_record_locations,,284,records,before
+source_provenance,,,unresolved_inline_record_owners,,4,records,before
+source_provenance,,,inline_ranges,,157206,count,before
+source_provenance,,,unresolved_native_ranges,,0,count,before
+source_provenance,,,llvm_definitions,,118,count,before
+source_provenance,,,source_declaration_selectors,,35508,selectors,before
+source_provenance,,,selectors_with_unresolved_inline_records,,68,selectors,before
+source_provenance,,,optimization_inline_records,,20697,records,after
+source_provenance,,,ambiguous_inline_record_locations,,3,records,after
+source_provenance,,,unresolved_inline_record_owners,,2,records,after
+source_provenance,,,inline_ranges,,157206,count,after
+source_provenance,,,unresolved_native_ranges,,0,count,after
+source_provenance,,,llvm_definitions,,118,count,after
+source_provenance,,,source_declaration_selectors,,35405,selectors,after
+source_provenance,,,selectors_with_unresolved_inline_records,,9,selectors,after
+source_provenance,,,removed_selectors,,120,selectors,Canonical path replacements and duplicate declaration joins; full identities in raw source-unit-delta.json.gz
+source_provenance,,,added_selectors,,17,selectors,Canonical path replacements and duplicate declaration joins; full identities in raw source-unit-delta.json.gz
+common_source_selectors,existing,,lost_selection,source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/checksum_64.h:23:csum_fold,1,selectors,"[{""function"": ""source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/checksum_64.h:23:csum_fold"", ""reason"": ""missing_entry"", ""symbol"": ""csum_fold""}]"
+common_source_selectors,existing,,lost_selection,source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/desc.h:223:store_idt,1,selectors,"[{""function"": ""source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/desc.h:223:store_idt"", ""reason"": ""missing_entry"", ""symbol"": ""store_idt""}]"
+common_source_selectors,existing,,lost_selection,source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/fpu/xcr.h:16:xsetbv,1,selectors,"[{""function"": ""source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/fpu/xcr.h:16:xsetbv"", ""reason"": ""missing_entry"", ""symbol"": ""xsetbv""}]"
+common_source_selectors,existing,,lost_selection,source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/fsgsbase.h:56:x86_fsbase_read_cpu,1,selectors,"[{""function"": ""source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/fsgsbase.h:56:x86_fsbase_read_cpu"", ""reason"": ""missing_entry"", ""symbol"": ""x86_fsbase_read_cpu""}]"
+common_source_selectors,existing,,lost_selection,source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/fsgsbase.h:68:x86_fsbase_write_cpu,1,selectors,"[{""function"": ""source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/fsgsbase.h:68:x86_fsbase_write_cpu"", ""reason"": ""missing_entry"", ""symbol"": ""x86_fsbase_write_cpu""}]"
+common_source_selectors,existing,,lost_selection,source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/msr.h:162:native_read_pmc,1,selectors,"[{""function"": ""source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/msr.h:162:native_read_pmc"", ""reason"": ""missing_entry"", ""symbol"": ""native_read_pmc""}]"
+common_source_selectors,existing,,lost_selection,source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/mwait.h:77:__mwaitx,1,selectors,"[{""function"": ""source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/mwait.h:77:__mwaitx"", ""reason"": ""missing_entry"", ""symbol"": ""__mwaitx""}]"
+common_source_selectors,existing,,lost_selection,source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/special_insns.h:124:wbnoinvd,1,selectors,"[{""function"": ""source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/special_insns.h:124:wbnoinvd"", ""reason"": ""missing_entry"", ""symbol"": ""wbnoinvd""}]"
+common_source_selectors,reservation,,gained_selection,source:/workspaces/repository/.build/wk-link-image/source/arch/x86/include/asm/special_insns.h:15:native_read_cr0,1,selectors,"{""symbols"": [""__show_regs"", ""bpf_ebpfos_x86_read_cr0"", ""cache_disable"", ""cache_enable"", ""fpu__init_cpu"", ""native_read_cr0"", ""read_cr0""]}"
+common_source_selectors,reservation,,gained_selection,source:/workspaces/repository/.build/wk-link-image/source/include/linux/btf.h:522:btf_id_set8_contains,1,selectors,"{""symbols"": [""arithmetic_component_filter"", ""bpf_session_filter"", ""btf_kfunc_id_set_contains"", ""buffer_context_filter"", ""compare_context_filter"", ""ebpfos_kprog_component_filter"", ""ebpfos_kprog_terminal_filter"", ""ebpfos_native_destructive_call"", ""ebpfos_native_filter"", ""ebpfos_native_plain_call"", ""entry_filter"", ""fault_mov_component_filter"", ""object_view_filter"", ""rdmsr_context_filter"", ""store_component_filter"", ""task_view_filter"", ""ud2_component_filter"", ""view_filter"", ""window_context_filter"", ""wrmsr_context_filter"", ""xadd_context_filter""]}"
+current_native_kvm,,,canonical_image_functions,,20965,functions,fixed denominator; current test is a 4-entry cut
+current_native_kvm,,,native_originals_relinked,,4,functions,"intlog10, intlog2, lcm, lcm_not_zero; actual Linux source, not fixture entries"
+current_native_kvm,,,whole_image_relinkable,,,functions,unmeasured outside this executed source unit
+current_native_kvm,,,changed_source_functions,,3,functions,"intlog10, intlog2, lcm source expressions; every containing entry rebuilt automatically"
+current_native_kvm,,,translation_units_per_generation,,2,translation units,full lib/math/lcm.c and lib/math/int_log.c; separate saved compiler recipes
+current_native_kvm,,,native_build_refusals,,2,refusals,omitted translation unit and duplicate translation unit; no module or manifest published
+current_native_kvm,,,native_source_generations,,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+current_native_kvm,,,source_unit_switches,,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+current_native_kvm,,,source_modules_unloaded,,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+current_native_kvm,,,entry_bytes_checked,,480,entries,direct JMP targets and exact original restorations
+current_native_kvm,,,behavior_cases,,920,cases,independent arithmetic oracle covers all original entries and all generations
+current_native_kvm,,,benchmark_calls,,96468992,calls,volatile imported function pointers prevent const-call hoisting
+current_native_kvm,,,unit_switch_p50,,229095.0,ns,4 original Linux entries; atomic source-unit publication and restoration
+current_native_kvm,,,unit_switch_p50_without_extra_stop_machine,,129053.0,ns,same 4 Linux entries; alternating control order
+current_native_kvm,,,unit_switch_p50_with_extra_stop_machine,,263185.5,ns,same 4 Linux entries; alternating control order
+current_native_kvm,,,intlog10_call_p50_generation_0,,4.7772369384765625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog10_call_p50_generation_1,,4.44207763671875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog10_call_p50_generation_2,,4.4297943115234375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog10_call_p50_generation_3,,4.4622955322265625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog10_call_p50_generation_4,,4.44512939453125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog10_call_p50_generation_5,,4.4485626220703125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog2_call_p50_generation_0,,3.8090591430664062,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog2_call_p50_generation_1,,3.8025741577148438,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog2_call_p50_generation_2,,3.7934951782226562,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog2_call_p50_generation_3,,3.8137130737304688,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog2_call_p50_generation_4,,3.8157730102539062,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog2_call_p50_generation_5,,3.8011245727539062,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_call_p50_generation_0,,4.7760162353515625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_call_p50_generation_1,,5.126914978027344,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_call_p50_generation_2,,5.735443115234375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_call_p50_generation_3,,5.3506927490234375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_call_p50_generation_4,,5.2418060302734375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_call_p50_generation_5,,5.0812835693359375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_not_zero_call_p50_generation_0,,5.41546630859375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_not_zero_call_p50_generation_1,,5.04656982421875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_not_zero_call_p50_generation_2,,5.0804443359375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_not_zero_call_p50_generation_3,,4.989501953125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_not_zero_call_p50_generation_4,,5.1070709228515625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,lcm_not_zero_call_p50_generation_5,,5.189857482910156,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_native_kvm,,,intlog10_unmodified_native_reference,,4.1623077392578125,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+current_native_kvm,,,intlog2_unmodified_native_reference,,3.5120391845703125,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+current_native_kvm,,,lcm_unmodified_native_reference,,4.836448669433594,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+current_native_kvm,,,lcm_not_zero_unmodified_native_reference,,5.10638427734375,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+prior_20965_generated_fixture,,,retirement_attempts,,3,attempts,includes refused attempts; never hides retries; experiments/v-linking/module-scale-20261024; not real Linux coverage or rerun here
+prior_20965_generated_fixture,,,retirement_p50,,90645195,ns,native ioctl elapsed when used; RCU and stack checks included; experiments/v-linking/module-scale-20261024; not real Linux coverage or rerun here
+prior_20965_generated_fixture,,,entry_bytes_checked,,607985,entries,independently decoded JMP or exact original bytes; experiments/v-linking/module-scale-20261024; not real Linux coverage or rerun here
+prior_20965_generated_fixture,,,switch_samples_without_extra_stop_machine,,8,transactions,same 20965 entries; alternating control order; experiments/v-linking/module-scale-20261024; not real Linux coverage or rerun here
+prior_20965_generated_fixture,,,switch_p50_without_extra_stop_machine,,22377930.0,ns,kernel elapsed; includes text patch CPU synchronization; experiments/v-linking/module-scale-20261024; not real Linux coverage or rerun here
+prior_20965_generated_fixture,,,switch_p99_without_extra_stop_machine,,39821347,ns,kernel elapsed; includes text patch CPU synchronization; experiments/v-linking/module-scale-20261024; not real Linux coverage or rerun here
+prior_20965_generated_fixture,,,switch_samples_with_extra_stop_machine,,8,transactions,same 20965 entries; alternating control order; experiments/v-linking/module-scale-20261024; not real Linux coverage or rerun here
+prior_20965_generated_fixture,,,switch_p50_with_extra_stop_machine,,27951632.0,ns,kernel elapsed; includes text patch CPU synchronization; experiments/v-linking/module-scale-20261024; not real Linux coverage or rerun here
+prior_20965_generated_fixture,,,switch_p99_with_extra_stop_machine,,45676290,ns,kernel elapsed; includes text patch CPU synchronization; experiments/v-linking/module-scale-20261024; not real Linux coverage or rerun here
+prior_20965_generated_fixture,,,call_p50_generation_0,,16.66402467654424,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not real Linux coverage or rerun here
+prior_20965_generated_fixture,,,call_p50_generation_1,,22.063196380127593,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not real Linux coverage or rerun here
+prior_20965_generated_fixture,,,call_p50_generation_2,,23.4811554413606,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not real Linux coverage or rerun here
+prior_20965_generated_fixture,,,call_p50_generation_3,,21.933650950989744,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not real Linux coverage or rerun here
+prior_20965_generated_fixture,,,call_p50_generation_4,,21.78189802945385,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not real Linux coverage or rerun here
+prior_20965_generated_fixture,,,call_p50_generation_5,,22.099650272776056,ns/call,amortized batch mean; indirect caller loop included; experiments/v-linking/module-scale-20261024; not real Linux coverage or rerun here
+verified_scope,,,cumulative_executed_originals,,23,functions,unchanged distinct Linux originals; current four already counted
+verified_scope,,,canonical_image_functions,,20965,functions,frozen denominator
+verified_scope,,,protected_admissions,,0,functions,trusted native comparison only; general process-unit transitions and native fault revocation remain open
+verified_scope,,,host_controls_passed,,52,tests,"all executed; real Clang copied-header controls preserve __FILE__, text and rodata"
+verified_scope,,,non_debug_helper_ir_pairs_equal,,2,objects,actual native_set.o and native_inline.o
+verified_scope,,,machine_sections_equal,,4,sections,.text .rodata .data .init.text; actual vmlinux.o
+verified_scope,,,clean_kvm_boots,,2,boots,actual KVM native baseline and changed-source journal; controller rc=0
+verified_scope,,,extra_stop_machine_necessity_proved,,0,boolean,timing controls only; keep existing default

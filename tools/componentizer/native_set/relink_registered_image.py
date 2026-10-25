@@ -18,6 +18,20 @@ import shutil
 LINK_OBJECTS = ("init/version-timestamp.o",)
 
 
+def configured_dependencies(command, base, source):
+    """Relocate configured compiler inputs, retaining their source identity."""
+    base, source = Path(base), Path(source)
+    original_source = str((base / "source").resolve())
+    relocated = [("-I" + str(base / item[2:])
+                  if item.startswith("-I") and len(item)>2 and not Path(item[2:]).is_absolute()
+                  else item).replace(original_source, str(source)) for item in command
+                 if not item.startswith(("-Wp,-MMD,", "-Wp,-MD,", "-Wp,-MT,"))]
+    # Registration and inline-helper objects share declarations with retained
+    # Linux objects. Debug-only mapping keeps __FILE__ and generated code intact.
+    relocated.insert(1, "-fdebug-prefix-map=" + str(source) + "=" + original_source)
+    return relocated
+
+
 def retain_inlining_records(records, output, raw, *, replace=False):
     # Read first: a metadata-only relink can retain records from this folder.
     retained = [Path(record).read_bytes() for record in records]
@@ -300,11 +314,7 @@ def main():
         return shlex.split((base / path).read_text().splitlines()[0].split(":=", 1)[1].replace("$(pound)", "#"))
 
     def dependencies(command):
-        original_source = str((base / "source").resolve())
-        return [("-I" + str(base / item[2:])
-                if item.startswith("-I") and len(item)>2 and not Path(item[2:]).is_absolute()
-                else item).replace(original_source, str(source)) for item in command
-                if not item.startswith(("-Wp,-MMD,", "-Wp,-MD,", "-Wp,-MT,"))]
+        return configured_dependencies(command, base, source)
 
     if args.context_only_from:
         if not args.native_context_contracts or args.source_context_effects:

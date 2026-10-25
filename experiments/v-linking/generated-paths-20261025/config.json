@@ -1,0 +1,43 @@
+{
+  "functions": [
+    "lcm",
+    "intlog2",
+    "intlog10"
+  ],
+  "translation_units": [
+    {
+      "translation_unit": "lib/math/lcm.c",
+      "before": "return (a / gcd(a, b)) * b;",
+      "after": "return (a / gcd(a, b)) * b + {value};"
+    },
+    {
+      "translation_unit": "lib/math/int_log.c",
+      "edits": [
+        {
+          "before": "return ((msb << 24) + (logtable[logentry] << 8) + interpolation);",
+          "after": "return ((msb << 24) + (logtable[logentry] << 8) + interpolation) + {value};"
+        },
+        {
+          "before": "return (log * 646456993) >> 31;",
+          "after": "return ((log * 646456993) >> 31) + {value};"
+        }
+      ]
+    }
+  ],
+  "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rounds": 4,
+  "oracle": "math",
+  "defines": [
+    "RT_UNIT_LOGS"
+  ],
+  "build_refusals": true,
+  "driver": "shared RT build_image.py and tools/rt.py check-native-unit",
+  "raw": "results/v-generated-paths-20261025",
+  "scope": "Relinker registration and inline-helper debug source identity; unchanged native code, trusted module comparison only"
+}
