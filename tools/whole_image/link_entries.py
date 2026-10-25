@@ -46,6 +46,19 @@ def runtime_inputs(kernel_build,compiler,framework):
     return dict(sdk=str(sdk),libbpf=str(library),authority=str(compiler/'field_authority.o'),
                 authority_load=str(compiler/'field_authority_load.o'),source=str(framework/'experiments/rt-live'))
 
+def saved_preparations(out,originals):
+    """Recover completed preparations; an interrupted emitted file is retried."""
+    prepared=[]
+    for original in originals:
+        path=out/'rows'/(str(original['id'])+'.json.gz')
+        if not original['compiled']or not path.exists():continue
+        row=read(path)
+        if row['id']!=original['id']or row['function']!=original['function']:
+            raise ValueError('saved preparation names another source function: '+str(path))
+        if row['status']=='emitted'and not all(Path(row[key]).is_file()for key in ['object','fields']):continue
+        prepared.append(row)
+    return prepared
+
 def prepare_one(row,args,tools,providers,authority,source_btf):
     name=row['function'];index=str(row['id']);work=args.work/'prepare'/index;out=args.out/'prepare'/index;work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     provider=providers[name];original=Path(provider['object']).with_name('component-final.bc');unit=work/(index+'.bc');unit.write_bytes(original.read_bytes());manifest=work/'manifest.json.gz';packed(manifest,[dict(id=row['id'],function=name,module='whole image',status='retained',ir_sha256=hashlib.sha256(unit.read_bytes()).hexdigest())])
@@ -186,6 +199,7 @@ def finish(args,source_rows,prepared,outcomes):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--resume-preparation',action='store_true',help='resume the same inputs and tools from retained providers and completed rows')
     for flag in ['source-run','kernel-build','work','out','report']:p.add_argument('--'+flag,type=Path,required=True)
     p.add_argument('--jobs',type=int,default=16);p.add_argument('--kit',type=Path);p.add_argument('--source-btf',type=Path);p.add_argument('--functions-file',type=Path);p.add_argument('--diagnostic',action='store_true');p.add_argument('--all-providers',action='store_true',help='retain all real compiled providers while measuring selected diagnostic roots');p.add_argument('--providers-file',type=Path,help='explicit real source/compiled callee closure for diagnostic provider preparation');p.add_argument('--workload',type=Path);p.add_argument('--workload-file',type=Path,action='append',default=[]);p.add_argument('--retry-incomplete',action='store_true',help='reuse prepared entries and completed outcomes; retry only unmeasured functions');a=p.parse_args()
     a.workload_file=[path.resolve()for path in a.workload_file]
@@ -217,7 +231,8 @@ def main():
         result=finish(a,originals,prepared,outcomes)
         return 0 if not result['runtime_unmeasured']else 2
     provider_names=set(a.providers_file.read_text().split())if a.providers_file else ({r['function']for r in originals}if a.diagnostic and not a.all_providers else None)
-    providers=materialize(a.source_run,a.work,provider_names);authority=a.source_run/'field-authority.tsv.gz';authority=authority if authority.exists()else None
+    saved_providers=read(a.work/'providers.json.gz')if a.resume_preparation else None
+    providers=[]if saved_providers is not None else materialize(a.source_run,a.work,provider_names);authority=a.source_run/'field-authority.tsv.gz';authority=authority if authority.exists()else None
     if not a.diagnostic and authority is None:raise RuntimeError('whole-image compiler authority output is missing')
     if authority is not None:
         target=a.work/'authority.tsv';target.write_bytes(gzip.decompress(authority.read_bytes()));authority=target
@@ -238,11 +253,14 @@ def main():
         if q.returncode:provider.update(status='native',stage='instruction-bindings',reason=(q.stdout+q.stderr).decode(errors='replace')[:1000]);return
         bound.replace(unit)
     with ThreadPoolExecutor(max_workers=a.jobs)as pool:list(pool.map(align_provider,providers))
+    if saved_providers is not None:providers=saved_providers
     packed(a.work/'providers.json.gz',providers);providers={r['function']:r for r in providers};source_btf=a.source_btf or a.kernel_build/'vmlinux'
     source_btf=target_btf
-    prepared=[]
+    prepared=saved_preparations(a.out,originals)if a.resume_preparation else []
+    completed={row['id']for row in prepared}
     with ThreadPoolExecutor(max_workers=a.jobs)as pool:
-        futures={pool.submit(prepare_one,row,a,tools,providers,authority,source_btf):row for row in originals if row['compiled']}
+        futures={pool.submit(prepare_one,row,a,tools,providers,authority,source_btf):row for row in originals if row['compiled']and row['id']not in completed}
+        total=len(prepared)+len(futures)
         for future in as_completed(futures):
             row=future.result();prepared.append(row);packed(a.out/'rows'/(str(row['id'])+'.json.gz'),row)
             directory=a.work/'prepare'/str(row['id']);keep={Path(row[k])for k in ['object','fields']if k in row}
@@ -251,7 +269,7 @@ def main():
                 if artifact.name=='component-final.bc'or artifact.suffix in {'.json','.tsv','.o'}:
                     destination=a.out/'artifacts'/str(row['id'])/(str(artifact.relative_to(directory)).replace('/','__')+'.gz');destination.parent.mkdir(parents=True,exist_ok=True);destination.write_bytes(gzip.compress(artifact.read_bytes()))
                 if artifact not in keep:artifact.unlink()
-            if len(prepared)%100==0:print('entry preparations',len(prepared),'/',len(futures),flush=True)
+            if len(prepared)%100==0:print('entry preparations',len(prepared),'/',total,flush=True)
     packed(a.out/'prepared.json.gz',prepared);ready=[r for r in prepared if r['status']=='emitted'];outcomes=[]
     if ready:
         compiler=Path(kit['compiler_tools']);runtime=runtime_inputs(a.kernel_build,compiler,a.framework)

@@ -11,6 +11,8 @@ are recurrences; both original records, failures and trade-offs are retained.
 
 ## What happened
 
+The [October25 native-import replay/CSV](../../experiments/p-asm-files/preserve-native-imports-20261025/analysis.md) initially compares ELF files by `load_index` across concurrent source replays. That index is local to each replay: it compares `proc_ns_get_link` against `do_thaw_all_callback` and falsely reports 14 changed objects. Match the stable function ID and name first, then read each side's own load index. Both corrected comparisons find all 74 direct objects and permission tables byte-identical. The invalid comparison remains named as a diagnostic beside its correction; it supplies no compiler delta or admission evidence.
+
 The October 23 [scalar-memory replay](../../experiments/p-asm-files/scalar-memory-refresh-20261023/analysis.md)
 repeats the file-key collision when a retained compiler bank points to several
 files named `unit.bc.gz` in different source directories. Materializing each

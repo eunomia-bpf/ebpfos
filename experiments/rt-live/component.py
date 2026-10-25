@@ -129,14 +129,17 @@ def main():
             if not a.c_export:raise ValueError('compiled providers require C exports')
             while True:
                 ordinal=str(len(imported))
-                undefined=set(command('provider-needs'+suffix+'-'+ordinal,['llvm-nm-18','--undefined-only',library]).decode().split())
+                if not a.compiled_imports:
+                    raise ValueError('compiled provider selection requires compiled-imports to distinguish checked native calls')
+                undefined=set(command('provider-needs'+suffix+'-'+ordinal,
+                    [a.compiled_imports.resolve(),'--list-unbound',library]).decode().splitlines())
                 needed=sorted(undefined&providers.keys()-imported.keys())
                 if not needed:break
                 source=library;library=w/('provider-library'+suffix+'-'+ordinal+'.bc')
                 if not a.compiled_imports:
                     raise ValueError('needed compiled providers require compiled-imports to check argument transport')
                 checked=w/('provider-imports'+suffix+'-'+ordinal+'.bc')
-                command('provider-imports'+suffix+'-'+ordinal,[a.compiled_imports.resolve(),'--replace-native',
+                command('provider-imports'+suffix+'-'+ordinal,[a.compiled_imports.resolve(),
                     '--source-closure'if a.private_providers else '--link',source,checked,*[providers[name]['ir']for name in needed]])
                 library=checked
                 imported.update({name:providers[name]for name in needed})

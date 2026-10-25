@@ -4,6 +4,8 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [October25 checked-native preservation replay/CSV](../../experiments/p-asm-files/preserve-native-imports-20261025/analysis.md) finds component support discovery applying `--replace-native` to every undefined symbol, including the compiler's already-bound stock iterator kfuncs. The fresh census has 7,237 first refusals at the incompatible compiled `bpf_iter_num_next` provider. Ask the LLVM import reader for unbound source functions instead; preserve existing `.ksyms` calls and their stock verifier contracts. `LinkOnlyNeeded` can also resolve an excluded native declaration from an incidental provider definition, so joined imports refuse that collision. Explicit replacement keeps its original ABI checks; non-linking inspection remains unchanged. Native callees do not count as compiled source closure, and preparation advances need separate KVM load/bind/restore evidence.
+
 The [literal NULL native-ABI projection/CSVs](../../experiments/p-asm-files/native-null-formals-20261016/analysis.md)
 finds that five pointer positions cannot enter a scalar-only tail. A proved
 source literal NULL becomes a fixed native-body formal before scalar packing;

@@ -139,6 +139,15 @@ static bool directSourceCImport(Function &declaration,const Function &provider,
 
 int main(int argc,char **argv)
 {
+ if(argc==3 && StringRef(argv[1])=="--list-unbound") {
+  LLVMContext context;SMDiagnostic diagnostic;
+  auto module=parseIRFile(argv[2],diagnostic,context);
+  if(!module){diagnostic.print(argv[0],errs());return 1;}
+  for(Function &function:*module)
+   if(function.isDeclaration() && !function.use_empty() && !function.isIntrinsic() &&
+      function.getSection()!=".ksyms")outs()<<function.getName()<<'\n';
+  return 0;
+ }
  unsigned first=1;bool replaceNative=false,join=false,sourceClosure=false;
  while(first<unsigned(argc)) {
   if(StringRef(argv[first])=="--replace-native")replaceNative=true;
@@ -147,14 +156,17 @@ int main(int argc,char **argv)
   else break;
   ++first;
  }
- if(unsigned(argc)<first+3){errs()<<"usage: compiled-imports [--replace-native] [--link] [--source-closure] CALLER.bc OUTPUT.bc PROVIDER.bc ...\n";return 2;}
+ if(unsigned(argc)<first+3){errs()<<"usage: compiled-imports --list-unbound CALLER.bc | [--replace-native] [--link] [--source-closure] CALLER.bc OUTPUT.bc PROVIDER.bc ...\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;
  auto caller=parseIRFile(argv[first],diagnostic,context);
  if(!caller){diagnostic.print(argv[0],errs());return 1;}
  std::set<std::string> needed;
+ std::set<std::string> native;
  for(Function &function:*caller)
-  if(function.isDeclaration() && !function.use_empty() &&
-      (replaceNative || function.getSection()!=".ksyms"))needed.insert(function.getName().str());
+  if(function.isDeclaration() && !function.use_empty()) {
+   if(!replaceNative && function.getSection()==".ksyms")native.insert(function.getName().str());
+   else needed.insert(function.getName().str());
+  }
  std::vector<std::unique_ptr<Module>> providers;
  std::map<std::string,Function *> definitions;
  for(unsigned i=first+2;i<unsigned(argc);++i){
@@ -163,6 +175,12 @@ int main(int argc,char **argv)
   if(provider->getDataLayout()!=caller->getDataLayout() || provider->getTargetTriple()!=caller->getTargetTriple()){
    errs()<<"incompatible compiled target\n";return 1;}
   for(Function &function:*provider){
+   // LinkOnlyNeeded also resolves declarations omitted from our import plan.
+   // Never let an incidental provider definition replace an existing checked
+   // native call, including kfuncs with verifier-owned iterator/lifetime rules.
+   if(join && !function.isDeclaration() && !function.hasLocalLinkage() && native.count(function.getName().str())) {
+    errs()<<"compiled provider collides with checked native import: "<<function.getName()<<'\n';return 1;
+   }
    if(function.isDeclaration() || function.hasLocalLinkage() || !needed.count(function.getName().str()))continue;
    if(!definitions.emplace(function.getName().str(),&function).second){errs()<<"ambiguous compiled provider: "<<function.getName()<<'\n';return 1;}
   }providers.push_back(std::move(provider));
