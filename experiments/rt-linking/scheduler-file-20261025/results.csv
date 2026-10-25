@@ -1,0 +1,113 @@
+kind,run,scope,phase,pid,file,round,calls,seek_result,write_result,write_errno,errors,elapsed_ns,select_ns,voluntary,involuntary,peer_blocks,checksum,result,iterations,begin_ns,end_ns,metric,value,unit
+file_phase,2,private_file,before,64,5,,20000,7,1,0,0,,,,,,,,,7764094586,7766665375,,,
+file_phase,2,private_file,prepared,64,5,,20000,7,1,0,0,,,,,,,,,7832051005,7834589533,,,
+file_phase,2,private_file,linked,64,5,,20000,7,-1,5,0,,,,,,,,,11252284161,11255252057,,,
+file_phase,2,private_file,after-fault,64,5,,20000,7,-1,5,0,,,,,,,,,12416087789,12418646028,,,
+file_phase,2,private_file,restored,64,5,,20000,7,1,0,0,,,,,,,,,12564059727,12566608315,,,
+file_phase,2,private_file,unloaded,64,5,,20000,7,1,0,0,,,,,,,,,13048109445,13050694864,,,
+file_phase,2,global_file,before,70,3,,20000,0,1,0,0,,,,,,,,,7772262052,7774824321,,,
+file_phase,2,global_file,prepared,74,3,,20000,0,1,0,0,,,,,,,,,7840179690,7842820170,,,
+file_phase,2,global_file,linked,78,3,,20000,0,-1,5,0,,,,,,,,,11293120621,11295809812,,,
+file_phase,2,global_file,after-fault,82,3,,20000,0,-1,5,0,,,,,,,,,12423047972,12425739934,,,
+file_phase,2,global_file,restored,86,3,,20000,0,1,0,0,,,,,,,,,12570320796,12572922986,,,
+file_phase,2,global_file,unloaded,92,3,,20000,0,1,0,0,,,,,,,,,13054042638,13056703149,,,
+phase,2,same private-file process,before-native,64,,0,,,,,,835964584,16840,0,210,93261,15122989328039636366,0,400,,,,,
+phase,2,same private-file process,before-private,64,,0,,,,,,3551468,16620,0,0,0,15122989328039636366,0,400,,,,,
+phase,2,same private-file process,before-restored,64,,0,,,,,,839992790,3631,0,211,93736,15122989328039636366,0,400,,,,,
+phase,2,same private-file process,before-private,64,,1,,,,,,3549408,16580,0,0,0,15122989328039636366,0,400,,,,,
+phase,2,same private-file process,before-restored,64,,1,,,,,,844002878,3250,0,212,94088,15122989328039636366,0,400,,,,,
+phase,2,same private-file process,before-native,64,,1,,,,,,843958425,16761,0,211,94000,15122989328039636366,0,400,,,,,
+phase,2,same private-file process,linked-native,64,,0,,,,,,839992171,11070,0,210,87050,15122989328039636366,0,400,,,,,
+phase,2,same private-file process,linked-private,64,,0,,,,,,10346047,661923,0,2,276,15122989328039636366,0,400,,,,,
+phase,2,same private-file process,linked-restored,64,,0,,,,,,844218152,4430,0,211,63832,15122989328039636366,0,400,,,,,
+phase,2,same private-file process,linked-private,64,,1,,,,,,3640549,687334,0,1,0,15122989328039636366,0,400,,,,,
+phase,2,same private-file process,linked-restored,64,,1,,,,,,840356589,4340,0,211,90088,15122989328039636366,0,400,,,,,
+phase,2,same private-file process,linked-native,64,,1,,,,,,843769883,208004,0,212,93033,15122989328039636366,0,400,,,,,
+fault,2,same private-file process,loop_budget,64,,0,,,,,,267559013,0,0,0,0,0,40,1,,,,,
+phase,2,same private-file process,automatic_restored,64,,0,,,,,,843960076,0,0,211,93328,15122989328039636366,0,400,,,,,
+retirement,2,same private-file process,fault_program,64,,0,,,,,,0,0,0,0,0,0,0,1,,,,,
+peer,2,unselected CPU-bound peer,global,,,0,,,,,,0,0,0,0,908509,0,0,0,,,,,
+retirement,2,same private-file process,stable_program,64,,0,,,,,,0,0,0,0,0,0,0,4,,,,,
+program,2,"stable scheduler graph; code length includes wrapper, excludes allocation/BTF/RSS",,,,,,,,,,,,,,,,,,,,jit_bytes,53,bytes
+program,2,"stable scheduler graph; code length includes wrapper, excludes allocation/BTF/RSS",,,,,,,,,,,,,,,,,,,,translated_bytes,40,bytes
+program,2,"stable scheduler graph; code length includes wrapper, excludes allocation/BTF/RSS",,,,,,,,,,,,,,,,,,,,verified_insns,5,instructions
+program,2,"fault scheduler graph; code length includes wrapper, excludes allocation/BTF/RSS",,,,,,,,,,,,,,,,,,,,jit_bytes,140,bytes
+program,2,"fault scheduler graph; code length includes wrapper, excludes allocation/BTF/RSS",,,,,,,,,,,,,,,,,,,,translated_bytes,184,bytes
+program,2,"fault scheduler graph; code length includes wrapper, excludes allocation/BTF/RSS",,,,,,,,,,,,,,,,,,,,verified_insns,20,instructions
+global_switch,2,trusted native write update,0->1,,,,,,,,,,,,,,,,,,,elapsed_ns,1655842,ns
+global_switch,2,trusted native write update,1->0,,,,,,,,,,,,,,,,,,,elapsed_ns,127352403,ns
+summary,2,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,file_calls,480000,count
+summary,2,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,yield_calls,5201,count
+summary,2,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,guard_faults,1,count
+summary,2,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,errors,0,count
+summary,2,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,native_ns,841881027.0,ns
+summary,2,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,private_ns,3596008.5,ns
+summary,2,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,restored_ns,842179733.5,ns
+summary,2,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,native_peer_blocks,93147.0,count
+summary,2,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,private_peer_blocks,0.0,count
+summary,2,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,fault_ns,267559013,ns
+summary,2,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,file_code_after_task_fault,1,count
+summary,2,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,file_code_after_global_unload,1,count
+summary,2,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,file_code_after_join,0,count
+summary,2,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,native_over_private,234.11541630115724,ratio
+source_check,2,retained under explicit closed-syscall no-effects declaration; no full containment claim,,,,,,,,,,,,,,,,,,,,unresolved_original_scheduler_effects,8,classes
+file_phase,3,private_file,before,64,5,,20000,7,1,0,0,,,,,,,,,5116088779,5118610738,,,
+file_phase,3,private_file,prepared,64,5,,20000,7,1,0,0,,,,,,,,,5148048612,5150547031,,,
+file_phase,3,private_file,linked,64,5,,20000,7,-1,5,0,,,,,,,,,8544089551,8546614411,,,
+file_phase,3,private_file,after-fault,64,5,,20000,7,-1,5,0,,,,,,,,,9656085608,9658634967,,,
+file_phase,3,private_file,restored,64,5,,20000,7,1,0,0,,,,,,,,,9796052647,9798570006,,,
+file_phase,3,private_file,unloaded,64,5,,20000,7,1,0,0,,,,,,,,,10260050556,10262596516,,,
+file_phase,3,global_file,before,69,3,,20000,0,1,0,0,,,,,,,,,5121890002,5124444642,,,
+file_phase,3,global_file,prepared,73,3,,20000,0,1,0,0,,,,,,,,,5153904906,5156474396,,,
+file_phase,3,global_file,linked,77,3,,20000,0,-1,5,0,,,,,,,,,8551214270,8553817021,,,
+file_phase,3,global_file,after-fault,82,3,,20000,0,-1,5,0,,,,,,,,,9662096664,9664790047,,,
+file_phase,3,global_file,restored,86,3,,20000,0,1,0,0,,,,,,,,,9801097775,9803661205,,,
+file_phase,3,global_file,unloaded,93,3,,20000,0,1,0,0,,,,,,,,,10265133995,10267667184,,,
+phase,3,same private-file process,before-native,64,,0,,,,,,835967973,17810,0,209,93456,15122989328039636366,0,400,,,,,
+phase,3,same private-file process,before-private,64,,0,,,,,,3607930,15060,0,0,0,15122989328039636366,0,400,,,,,
+phase,3,same private-file process,before-restored,64,,0,,,,,,839963671,13540,0,211,93193,15122989328039636366,0,400,,,,,
+phase,3,same private-file process,before-private,64,,1,,,,,,3526568,19011,0,0,0,15122989328039636366,0,400,,,,,
+phase,3,same private-file process,before-restored,64,,1,,,,,,839993761,3190,0,210,94040,15122989328039636366,0,400,,,,,
+phase,3,same private-file process,before-native,64,,1,,,,,,843958038,17240,0,211,94468,15122989328039636366,0,400,,,,,
+phase,3,same private-file process,linked-native,64,,0,,,,,,839997912,5630,0,210,93843,15122989328039636366,0,400,,,,,
+phase,3,same private-file process,linked-private,64,,0,,,,,,3546369,17721,0,0,0,15122989328039636366,0,400,,,,,
+phase,3,same private-file process,linked-restored,64,,0,,,,,,843996199,2910,0,211,94211,15122989328039636366,0,400,,,,,
+phase,3,same private-file process,linked-private,64,,1,,,,,,3607091,18670,0,0,0,15122989328039636366,0,400,,,,,
+phase,3,same private-file process,linked-restored,64,,1,,,,,,840000271,3510,0,210,93768,15122989328039636366,0,400,,,,,
+phase,3,same private-file process,linked-native,64,,1,,,,,,839940930,18820,0,210,93265,15122989328039636366,0,400,,,,,
+fault,3,same private-file process,loop_budget,64,,0,,,,,,252130078,0,0,0,0,0,40,1,,,,,
+phase,3,same private-file process,automatic_restored,64,,0,,,,,,843801636,0,0,213,94011,15122989328039636366,0,400,,,,,
+retirement,3,same private-file process,fault_program,64,,0,,,,,,0,0,0,0,0,0,0,1,,,,,
+peer,3,unselected CPU-bound peer,global,,,0,,,,,,0,0,0,0,936006,0,0,0,,,,,
+retirement,3,same private-file process,stable_program,64,,0,,,,,,0,0,0,0,0,0,0,5,,,,,
+program,3,"stable scheduler graph; code length includes wrapper, excludes allocation/BTF/RSS",,,,,,,,,,,,,,,,,,,,jit_bytes,53,bytes
+program,3,"stable scheduler graph; code length includes wrapper, excludes allocation/BTF/RSS",,,,,,,,,,,,,,,,,,,,translated_bytes,40,bytes
+program,3,"stable scheduler graph; code length includes wrapper, excludes allocation/BTF/RSS",,,,,,,,,,,,,,,,,,,,verified_insns,5,instructions
+program,3,"fault scheduler graph; code length includes wrapper, excludes allocation/BTF/RSS",,,,,,,,,,,,,,,,,,,,jit_bytes,140,bytes
+program,3,"fault scheduler graph; code length includes wrapper, excludes allocation/BTF/RSS",,,,,,,,,,,,,,,,,,,,translated_bytes,184,bytes
+program,3,"fault scheduler graph; code length includes wrapper, excludes allocation/BTF/RSS",,,,,,,,,,,,,,,,,,,,verified_insns,20,instructions
+global_switch,3,trusted native write update,0->1,,,,,,,,,,,,,,,,,,,elapsed_ns,1412647,ns
+global_switch,3,trusted native write update,1->0,,,,,,,,,,,,,,,,,,,elapsed_ns,124761013,ns
+summary,3,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,file_calls,480000,count
+summary,3,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,yield_calls,5201,count
+summary,3,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,guard_faults,1,count
+summary,3,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,errors,0,count
+summary,3,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,native_ns,839969421.0,ns
+summary,3,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,private_ns,3576730.0,ns
+summary,3,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,restored_ns,839997016.0,ns
+summary,3,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,native_peer_blocks,93649.5,count
+summary,3,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,private_peer_blocks,0.0,count
+summary,3,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,fault_ns,252130078,ns
+summary,3,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,file_code_after_task_fault,1,count
+summary,3,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,file_code_after_global_unload,1,count
+summary,3,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,file_code_after_join,0,count
+summary,3,policy trades selected-worker latency for peer CPU; not backend overhead,,,,,,,,,,,,,,,,,,,,native_over_private,234.84283717250113,ratio
+source_check,3,retained under explicit closed-syscall no-effects declaration; no full containment claim,,,,,,,,,,,,,,,,,,,,unresolved_original_scheduler_effects,8,classes
+diagnostic,1,file-only image missing __x64_sys_sched_yield BTF FUNC; private file already published,,,,,,,,,,,,,,,,,,,,scheduler_publications,0,bindings
+image_metadata,,same IDs/names across table relink; not frozen in-place census replay,,,,,,,,,,,,,,,,,,,,retained_native_FUNC_ids,21844,records
+image_metadata,,same IDs/names across table relink; not compiler/framework cohort result,,,,,,,,,,,,,,,,,,,,lost_native_FUNC_ids,0,records
+image_metadata,,actual syscall table slot24 callable prototype; existing target bytes unchanged,,,,,,,,,,,,,,,,,,,,added_native_FUNC_ids,1,records
+program,2,"private seek graph; code length includes wrapper, excludes allocation/BTF/RSS",,,,,,,,,,,,,,,,,,,,jit_bytes,79,bytes
+program,2,"private seek graph; code length includes wrapper, excludes allocation/BTF/RSS",,,,,,,,,,,,,,,,,,,,translated_bytes,104,bytes
+program,3,"private seek graph; code length includes wrapper, excludes allocation/BTF/RSS",,,,,,,,,,,,,,,,,,,,jit_bytes,79,bytes
+program,3,"private seek graph; code length includes wrapper, excludes allocation/BTF/RSS",,,,,,,,,,,,,,,,,,,,translated_bytes,104,bytes

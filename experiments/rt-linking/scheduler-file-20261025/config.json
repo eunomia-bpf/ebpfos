@@ -1,0 +1,20 @@
+{
+  "raw": "results/rt-scheduler-file-20261025-01",
+  "kernel": "164c0658649d42a956b8f4c7eb062aaff6fc07bc",
+  "runtime_revision": "7c9f992404afc60ed338f483653d655d0d7c3e1b",
+  "workload": "tests/file-errors/scheduler_workload.cpp",
+  "plan": "plan.json.gz",
+  "accepted_runs": [
+    "run-2",
+    "run-3"
+  ],
+  "image": "shared frozen image builder with actual syscall-table IR; one callable BTF addition; see image-build and image-audit.json",
+  "source_inputs": "retained file/private/global and scheduler/checked-loop code; source effects freshly derived by retained shared reader",
+  "run": "python3 tools/rt.py object-link --mode mixed-comparison --plan PLAN --sdk SDK --libbpf LIBBPF --image IMAGE --effects-reader READER --work WORK --out OUT --file NAME=ARTIFACT",
+  "effects_extension": {
+    "format": 1,
+    "closed_syscall_no_effects": true
+  },
+  "scope": "test workload only; no compiler/framework change, frozen-census replay or in-place count gain; native global version trusted; original scheduler retains eight unresolved classes",
+  "scratch_cap_gib": 40
+}
