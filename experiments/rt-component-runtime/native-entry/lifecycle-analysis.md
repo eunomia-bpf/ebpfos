@@ -32,7 +32,7 @@ component object per compiled version, with unchanged live type layouts.
 The previous controller removed each member separately. A complete component
 registration inverse needs retained progress and one epoch for the set's
 lifecycle, so cleanup cannot leave an apparently publishable partial set.
-The new policy is product `runtime/compiled/tracing_set.c`, compiled through
+The new policy is product `runtime/link/compiled/tracing_set.c`, compiled through
 the frozen project pipeline into admitted eBPF. C++ supplies syscall transport,
 observations, workers and workload launch. No kernel, KOperation, native
 registration, verifier rule or compiler pass is changed in this step.

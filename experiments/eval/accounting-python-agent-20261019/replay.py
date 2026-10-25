@@ -10,7 +10,7 @@ import tempfile
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[3]; HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT)); from runtime.measurement import table
+sys.path.insert(0,str(ROOT)); from runtime.measure.measurement import table
 sys.path.insert(0,str(ROOT/'experiments/eval/agent-evolution-memory-20261018'))
 from archive_replay import expand_run,check_archive
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image')); from publication import submit
@@ -24,7 +24,7 @@ def main():
     normalized=[check_archive(p) for p in archives]
     with zipfile.ZipFile(raw/'readers.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.writestr('repository/runtime/__init__.py','')
-        for name in ['runtime/measurement.py','tools/eval/whole_image/publication.py',
+        for name in ['runtime/measure/measurement.py','tools/eval/whole_image/publication.py',
                      'experiments/eval/accounting-python-agent-20261019/report.py']:
             z.write(ROOT/name,'repository/'+name)
     with tempfile.TemporaryDirectory(prefix='wk-python-packed-') as folder:

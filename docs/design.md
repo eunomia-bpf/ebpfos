@@ -521,6 +521,8 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
 
 - **2026-10-25 (organization):** operator: "One guest module." The shared guest implementation is now `tools/kvm_guest.py`; the earlier code-map paths record the pre-organization layout. [Organization record](repo-layout.md#current-organization-2026-10-25).
 
+- **2026-10-25 (organization):** operator: "runtime/ grouped into link, process, native, measure and tests." Those groups are now the runtime source layout; [runtime navigation](../runtime/README.md) gives current paths. The earlier code map records the pre-organization layout.
+
 ### Not in the design
 
 - Run-time checks inserted into versions: the checked compile mode, index guards and loop budgets (retired 2026-10-25).

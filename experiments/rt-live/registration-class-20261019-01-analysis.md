@@ -19,7 +19,7 @@ The first isolated build incorrectly resolves the kernel Git revision through
 the SDK;this host setup failure isretained andthe private framework link is
 corrected. The next attempt exposes a generic product bug:the importer copies
 quoted compiler-catalog arguments into kernel C token-pasting macros. The
-actual native_set compile fails on"native_save_fl"__. runtime/imports.py now
+actual native_set compile fails on"native_save_fl"__. runtime/link/imports.py now
 serializes selected identifiers,indices andflag expressions asC tokens while
 preserving annotation string literals. Bare native definitions keep their
 spelling,andall parsed contract values areunchanged. The original failed

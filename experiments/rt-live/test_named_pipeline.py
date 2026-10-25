@@ -5,7 +5,7 @@ import sys,tempfile,json,gzip,contextlib,io
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import ondemand_run as runner
 if not hasattr(runner,"check_named"):
- from runtime import batch as runner
+ from runtime.link import batch as runner
 check_named,packed=runner.check_named,runner.packed
 with tempfile.TemporaryDirectory()as temporary:
  root=Path(temporary);commands=[dict(op='link_all'),dict(op='unlink',functions=['body']),dict(op='rollback'),dict(op='rollback')]
@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory()as temporary:
 
 # Task and global runners consume the same transaction reader. Exercise task
 # candidate index zero, synchronous child drain and exact request/reply length.
-from runtime.transactions import check_replies
+from runtime.link.transactions import check_replies
 import copy
 commands=[dict(op='link',functions=['body']),dict(op='exec'),dict(op='status'),dict(op='rollback')]
 linked=dict(errno=0,recovery_pending=False,active=['body'],bindings=[dict(function='body',candidate=0)])

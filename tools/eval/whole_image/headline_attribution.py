@@ -6,7 +6,7 @@ import csv, gzip, io, json, subprocess, sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(Path(__file__).parent))
-from runtime.measurement import table
+from runtime.measure.measurement import table
 from headline_changes import published_snapshot, recent_changes, differences, signature
 
 
@@ -48,7 +48,7 @@ def main():
     if not replay:
         (raw/'reader.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
         (raw/'headline_changes.py.gz').write_bytes(gzip.compress(Path(__file__).with_name('headline_changes.py').read_bytes(),mtime=0))
-        (raw/'measurement.py.gz').write_bytes(gzip.compress((ROOT/'runtime/measurement.py').read_bytes(),mtime=0))
+        (raw/'measurement.py.gz').write_bytes(gzip.compress((ROOT/'runtime/measure/measurement.py').read_bytes(),mtime=0))
         (out/'analysis.md').write_text('''# The headline withdrawal and subsequent gains
 
 Raw: `'''+str(raw.relative_to(ROOT))+'''/`. This reconciles actual published named ledgers, not a new KVM experiment. [Round-by-round counts](rounds.csv), [every link/witness gain and loss](changes.csv), [loss causes and responsible lanes](loss-causes.csv).

@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #ifndef RT_SQLITE_INVERSE_TRIALS_H
 #define RT_SQLITE_INVERSE_TRIALS_H
-#include "../../../runtime/include/cooperative_effects.h"
+#include "../../../runtime/link/include/cooperative_effects.h"
 static int vma_covers(void *address,size_t length)
 {
  FILE *maps=fopen("/proc/self/maps","r");if(!maps)return 0;

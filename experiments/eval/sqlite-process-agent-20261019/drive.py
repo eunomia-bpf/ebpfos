@@ -2,7 +2,7 @@
 from pathlib import Path
 import gzip,json,subprocess,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measurement import table
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import table
 STATE=ROOT/'.build/wk-whole-kernel/sqlite-process-agent-current.json'
 def main():
  s=json.loads(STATE.read_text());raw=Path(s['raw']);pilot=json.loads(gzip.decompress((raw/'counted-3-exit.json.gz').read_bytes()));assert pilot['rc']==0

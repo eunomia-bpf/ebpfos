@@ -3,7 +3,7 @@
 import argparse,json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from runtime.catalogs import component_names
+from runtime.link.catalogs import component_names
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

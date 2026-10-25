@@ -17,6 +17,6 @@
   "raw": "results/rt-global-file-20261024-01",
   "successful": "final",
   "protected_refusal": "protected",
-  "report": "python3 -m runtime.measurement RAW/final RAW/protected --kind global-file --out OUT",
+  "report": "python3 -m runtime.measure.measurement RAW/final RAW/protected --kind global-file --out OUT",
   "scratch_cap_gib": 40
 }

@@ -4,7 +4,7 @@ import gzip,importlib.util,json,statistics,sys
 from contextlib import nullcontext
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(ROOT),str(ROOT/'tools/eval/whole_image')]
-from runtime.measurement import report,rows,table,table_rows
+from runtime.measure.measurement import report,rows,table,table_rows
 from publication import locked,submit_locked
 
 def readback(raw,out,check_outputs=None,*,publish=True):

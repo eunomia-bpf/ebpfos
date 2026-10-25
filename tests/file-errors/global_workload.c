@@ -13,8 +13,8 @@
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
-#include "runtime/include/object_selection.h"
-#include "runtime/include/view_channel.h"
+#include "runtime/link/include/object_selection.h"
+#include "runtime/link/include/view_channel.h"
 
 struct request {int stop,error;char phase[32];int mixed,skip_write;unsigned calls;long seek;};
 static uint64_t now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC_RAW,&t);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}

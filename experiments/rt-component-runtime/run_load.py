@@ -58,21 +58,21 @@ def main():
   if a.owner_handover:extra.append(HERE/"owner_owner_control.h")
   if a.runtime_parking:extra += [HERE/n for n in ("reference_parking.h","reference_parking.c","reference_parking_control.h")]
   if a.runtime_handover:extra += [HERE/n for n in ("entry_set_runtime.h","entry_set_runtime.c","entry_set_runtime_control.h","reference_handover.h")]+[link/"runtime_contract.cpp"]
-  if a.data_arrivals or a.registered_storage:extra += [ROOT/'runtime/compiled'/n for n in ('storage_arrivals.h','storage_arrivals.c')]
-  if a.storage:extra += [ROOT/'runtime/compiled'/n for n in ('storage.h','storage.c')]
-  if a.arrivals:extra += [ROOT/'runtime/compiled'/n for n in ('arrival.h','arrival.c','arrival_writer.h')]
+  if a.data_arrivals or a.registered_storage:extra += [ROOT/'runtime/link/compiled'/n for n in ('storage_arrivals.h','storage_arrivals.c')]
+  if a.storage:extra += [ROOT/'runtime/link/compiled'/n for n in ('storage.h','storage.c')]
+  if a.arrivals:extra += [ROOT/'runtime/link/compiled'/n for n in ('arrival.h','arrival.c','arrival_writer.h')]
   if a.vm:extra.append(HERE/'vm_reference_entry.c')
-  if a.references:extra += [ROOT/'runtime/compiled'/n for n in ('program.h','program.c','execution.h','execution.c','execution_writer.h','drain.h','drain.c','link.c')]
-  if a.effects:extra += [ROOT/'runtime/compiled'/n for n in ('program_effects.h','program_effects.c','effects.h','effects.c','execution_effects.c')]
-  if a.layout:extra += [ROOT/'runtime/compiled'/n for n in ('program_migration.h','program_migration.c','migration.h','migration.c')]+[HERE/'layout_schema.c',HERE/'pcpu_native.c']+[ROOT/'tools/componentizer/migrate'/n for n in ('typed_migration.cpp','value_layout.h')]
-  if a.registered_entry:extra += [ROOT/'runtime/compiled'/n for n in ('registered_entry.c','registered_entry.h','registered_entry_writer.h')]
+  if a.references:extra += [ROOT/'runtime/link/compiled'/n for n in ('program.h','program.c','execution.h','execution.c','execution_writer.h','drain.h','drain.c','link.c')]
+  if a.effects:extra += [ROOT/'runtime/link/compiled'/n for n in ('program_effects.h','program_effects.c','effects.h','effects.c','execution_effects.c')]
+  if a.layout:extra += [ROOT/'runtime/link/compiled'/n for n in ('program_migration.h','program_migration.c','migration.h','migration.c')]+[HERE/'layout_schema.c',HERE/'pcpu_native.c']+[ROOT/'tools/componentizer/migrate'/n for n in ('typed_migration.cpp','value_layout.h')]
+  if a.registered_entry:extra += [ROOT/'runtime/link/compiled'/n for n in ('registered_entry.c','registered_entry.h','registered_entry_writer.h')]
   if a.registered_handoff:extra.append(HERE/'registered_handoff.h')
-  if a.registered_arrivals:extra += [ROOT/'runtime/compiled'/n for n in ('registered_arrival.c','registered_arrival.h','arrival.c','arrival.h','arrival_writer.h')]
+  if a.registered_arrivals:extra += [ROOT/'runtime/link/compiled'/n for n in ('registered_arrival.c','registered_arrival.h','arrival.c','arrival.h','arrival_writer.h')]
   if a.unsafe_registered_arrivals:extra.append(HERE/'registered_arrival_legacy.c')
   if a.unsafe_registered_entry:extra.append(HERE/'registered_entry_legacy.c')
   if a.unsafe_retention:extra.append(HERE/'program_migration_legacy.c')
   for path in [Path(__file__),HERE/'run_minmax.py',HERE/'run_pcpu.py',*[HERE/n for n in ('load_fixture.h','load_fixture.c','load_control.cpp','pcpu_load_entry.c','pcpu_types.h')],
-    ROOT/'runtime/compiled/load.c',ROOT/'runtime/compiled/load.h',ROOT/'runtime/compiled/link.h',link/'compiled_imports.cpp',link/'unit_types.h',link/'elf_prepare.cpp',link/'elf_link.cpp',ROOT/'tools/ownership/btf_model.cpp',ROOT/'tools/ownership/btf_model.h',*extra]:
+    ROOT/'runtime/link/compiled/load.c',ROOT/'runtime/link/compiled/load.h',ROOT/'runtime/link/compiled/link.h',link/'compiled_imports.cpp',link/'unit_types.h',link/'elf_prepare.cpp',link/'elf_link.cpp',ROOT/'tools/ownership/btf_model.cpp',ROOT/'tools/ownership/btf_model.h',*extra]:
    packed(out/(path.name+'.gz'),path.read_bytes())
   record=restore_compiler(a.compiler_run.resolve(),work/'compiler');packed(out/'compiler-record.json.gz',json.dumps(record,indent=2).encode())
   flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','passes','support','irreader','bitwriter','transformutils'],text=True))
@@ -154,15 +154,15 @@ def main():
    current=lower(name,work/(name+'.bc'));bound=work/(name+'-bound.bc');command(out,[work/'imports',current,bound,work/(provider+'-named.bc')],name+'-imports');emit(name,bound)
    command(out,[work/'elf-link',work/(component+'.o'),work/(provider+'.o'),work/(name+'.o')],'link-'+component);packed(out/(component+'.o.gz'),(work/(component+'.o')).read_bytes())
   units=[];native=[]
-  sources=[('load',ROOT/'runtime/compiled/load.c'),('fixture',HERE/('reference_fixture.c' if a.references else 'load_fixture.c'))]
-  if a.data_arrivals or a.registered_storage:sources += [('storage_arrivals',ROOT/'runtime/compiled/storage_arrivals.c')]
-  if a.storage:sources += [('storage',ROOT/'runtime/compiled/storage.c')]
-  if a.arrivals:sources += [('arrival',ROOT/'runtime/compiled/arrival.c')]
-  if a.references:sources += [(name,ROOT/'runtime/compiled'/(name+'.c')) for name in ('program','link','drain','execution')]
-  if a.effects:sources += [(name,ROOT/'runtime/compiled'/(name+'.c')) for name in ('program_effects','effects','execution_effects')]
-  if a.registered_arrivals:sources += [('registered_arrival',HERE/'registered_arrival_legacy.c' if a.unsafe_registered_arrivals else ROOT/'runtime/compiled/registered_arrival.c'),('arrival',ROOT/'runtime/compiled/arrival.c')]
-  if a.registered_entry:sources += [('registered_entry',HERE/'registered_entry_legacy.c' if a.unsafe_registered_entry else ROOT/'runtime/compiled/registered_entry.c')]
-  if a.layout:sources += [(name,HERE/'program_migration_legacy.c' if name=='program_migration' and a.unsafe_retention else ROOT/'runtime/compiled'/(name+'.c')) for name in ('program_migration','migration')]+[('generated',work/'generated.c')]
+  sources=[('load',ROOT/'runtime/link/compiled/load.c'),('fixture',HERE/('reference_fixture.c' if a.references else 'load_fixture.c'))]
+  if a.data_arrivals or a.registered_storage:sources += [('storage_arrivals',ROOT/'runtime/link/compiled/storage_arrivals.c')]
+  if a.storage:sources += [('storage',ROOT/'runtime/link/compiled/storage.c')]
+  if a.arrivals:sources += [('arrival',ROOT/'runtime/link/compiled/arrival.c')]
+  if a.references:sources += [(name,ROOT/'runtime/link/compiled'/(name+'.c')) for name in ('program','link','drain','execution')]
+  if a.effects:sources += [(name,ROOT/'runtime/link/compiled'/(name+'.c')) for name in ('program_effects','effects','execution_effects')]
+  if a.registered_arrivals:sources += [('registered_arrival',HERE/'registered_arrival_legacy.c' if a.unsafe_registered_arrivals else ROOT/'runtime/link/compiled/registered_arrival.c'),('arrival',ROOT/'runtime/link/compiled/arrival.c')]
+  if a.registered_entry:sources += [('registered_entry',HERE/'registered_entry_legacy.c' if a.unsafe_registered_entry else ROOT/'runtime/link/compiled/registered_entry.c')]
+  if a.layout:sources += [(name,HERE/'program_migration_legacy.c' if name=='program_migration' and a.unsafe_retention else ROOT/'runtime/link/compiled'/(name+'.c')) for name in ('program_migration','migration')]+[('generated',work/'generated.c')]
   rename=['-Drt_reference_data=native_reference_data','-Drt_reference_manager=native_reference_manager'] if a.references else ['-Drt_load_data=native_load_data','-Drt_load_manager=native_load_manager']
   if a.storage_writer_hold:sources.append(("storage_hold",HERE/"reference_storage_hold.c"));rename += ["-Drt_storage_hold=native_storage_hold"]
   if a.runtime_handover:rename+=['-Drt_runtime_hold=native_runtime_hold']

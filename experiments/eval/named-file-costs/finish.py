@@ -2,7 +2,7 @@
 from pathlib import Path
 import csv,gzip,hashlib,importlib.util,json,re,subprocess,sys,tempfile,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measurement import rows,table
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import rows,table
 state=json.loads((ROOT/'.build/wk-whole-kernel/named-file-costs-current.json').read_text());raw=Path(state['raw']);build=Path(state['build'])
 spec=importlib.util.spec_from_file_location('file_costs',HERE/'report.py');reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(reader)
 result=reader.report(raw/'with-sites',HERE)
@@ -37,7 +37,7 @@ for p in sorted(raw.glob('*.json.gz')):
 table(HERE,'host-costs',costs)
 bundle=raw/'readers.zip'
 with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED)as z:
- for p in [HERE/'report.py',ROOT/'runtime/measurement.py']:
+ for p in [HERE/'report.py',ROOT/'runtime/measure/measurement.py']:
   z.write(p,str(p.relative_to(ROOT)))
  z.writestr('runtime/__init__.py','')
 with tempfile.TemporaryDirectory()as d:

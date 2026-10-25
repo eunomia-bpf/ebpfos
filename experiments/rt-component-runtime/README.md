@@ -294,8 +294,8 @@ and two rollbacks. Multiple `--snapshot` arguments offer new/changed candidates
 from each successive snapshot through the same resident service, then unlink,
 restore, and unlink the accumulated selection. Every switch point runs a native
 differential. `--interface batch` remains only for legacy transport receipts. `experiments/rt-live/ondemand_run.py` and `component_run.py` are
-compatibility wrappers; owned KVM transport is in `runtime/pipeline.py`, batch
-orchestration in `runtime/batch.py`, and cold adapters in `runtime/host/`.
+compatibility wrappers; owned KVM transport is in `runtime/link/pipeline.py`, batch
+orchestration in `runtime/link/batch.py`, and cold adapters in `runtime/link/host/`.
 The older per-process loader uses the same `rt_function_candidate` operation.
 
 A plan names `image`, a `files` mapping of guest basenames to host artifacts,
@@ -474,7 +474,7 @@ pthread model under `runtime/` is not their implementation. The
 per-process views remain deferred.
 
 Step 2 now has an admitted publication-time contract scan in
-`runtime/compiled/link.c`, and a C++ libbpf-backed serializer using the
+`runtime/link/compiled/link.c`, and a C++ libbpf-backed serializer using the
 existing BTF model. [Analysis](link-analysis.md), [attempts](link-attempts.csv)
 and [state snapshots](link-cases.csv) record 104 final native/compiled cases
 and the corrected incomplete-registry counterexample. This is a prepared
@@ -513,7 +513,7 @@ python3 experiments/rt-component-runtime/run_direct.py --out results/rt-direct-N
 
 The next [drain inspection measurement](drain-analysis.md), with
 [key CSV](drain.csv) and [complete snapshots](drain-cases.csv), compiles
-`runtime/compiled/drain.c` through the project pipeline. It refuses old-code
+`runtime/link/compiled/drain.c` through the project pipeline. It refuses old-code
 execution holders, suspended returns, pending entries, incomplete inventories
 and changed snapshots off the ordinary call path. Separate native/compiled
 KVM guests match 69 cases, 352 snapshots and 138 original Linux min/max calls.
@@ -3186,7 +3186,7 @@ while the eager replacement intentionally overrides the deferred hint.
 The measured mixed policy fails to beat retained uniform controls, so this
 case receives no usefulness or independent-algorithm acceptance credit.
 
-Whole-workload uniform comparisons share `runtime/policy_comparison.py`.
+Whole-workload uniform comparisons share `runtime/process/policy_comparison.py`.
 It requires both clients, equal job counts, positive overlap and every
 requested chronological alternative, preserving native matched windows and
 all request tails. The earlier group fixture retains its historical column
@@ -3227,7 +3227,7 @@ invent task-view exports. The worker receives `RT_WORKLOAD_VIEW_FDS`; the parent
 retains its flags,journal and selection. These are immutable snapshot capabilities,
 not remote updates of an existing worker.
 
-Use [cooperative_views.h](../../runtime/include/cooperative_views.h) with the
+Use [cooperative_views.h](../../runtime/link/include/cooperative_views.h) with the
 same SDK/libbpf as the manager. Initialize `struct rt_cooperative_views` to zero;
 open with the task-manager ELF path,then call `rt_cooperative_begin(index)` and
 `rt_cooperative_finish(keep)` at an idle batch boundary. Keep0 rolls back,keep1
@@ -3345,7 +3345,7 @@ the same shared runner: owners retire both offers, roll back and close while
 their packaged children continue querying under different versions, then drain.
 [Evidence and limits](../rt-live/cli-retirement-20261019-01-analysis.md).
 
-The public [cooperative_effects.h](../../runtime/include/cooperative_effects.h)
+The public [cooperative_effects.h](../../runtime/link/include/cooperative_effects.h)
 adds a cold journal for trial-owned fd duplicates and fresh mappings. Supply a
 zero-initialized `rt_cooperative_effect_trial` plus an array of
 `rt_cooperative_resource` records to `rt_cooperative_effect_begin`; then create
@@ -3395,7 +3395,7 @@ owner setup and adds no ordinary component-call operation. The SQLite plan's
 run through the same `tools/rt.py run` interface.
 [Actual C/KVM evidence](../rt-live/owner-open-20261019-01-analysis.md).
 
-Whole per-process version catalogues use `runtime.catalogs.component_names` to
+Whole per-process version catalogues use `runtime.link.catalogs.component_names` to
 select every named export,including refused members,with `require_all:true`.
 The SQLite read-only/writable plan generators share this helper and require
 matching,nonempty,unambiguous membership across offered versions. They do not

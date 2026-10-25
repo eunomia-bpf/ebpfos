@@ -16,5 +16,5 @@
   "entry_regression": "results/rt-native-object-20261024-06/run",
   "verified_regression": "results/rt-native-object-20261024-08/check",
   "diagnostics": "results/rt-native-object-20261024-{01,02,03,05,07}",
-  "report": "python3 -m runtime.measurement results/rt-native-object-20261024-04/check results/rt-native-object-20261024-08/check results/rt-native-object-20261024-06/run --kind native-objects --out experiments/rt-linking/native-file-objects-20261024"
+  "report": "python3 -m runtime.measure.measurement results/rt-native-object-20261024-04/check results/rt-native-object-20261024-08/check results/rt-native-object-20261024-06/run --kind native-objects --out experiments/rt-linking/native-file-objects-20261024"
 }

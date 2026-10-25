@@ -3,7 +3,7 @@ from pathlib import Path
 import gzip,json,statistics,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(ROOT),str(ROOT/'tools/eval/whole_image')]
-from runtime.measurement import table,table_rows
+from runtime.measure.measurement import table,table_rows
 from publication import locked,submit_locked
 from price_context import summarize_prices
 STATE=ROOT/'.build/wk-whole-kernel/sqlite-scan-heavy-agent-current.json'

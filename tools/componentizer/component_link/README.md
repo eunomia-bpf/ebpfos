@@ -39,7 +39,7 @@ includes the missing-argument-description rejection and its repair.
 
 `runtime_contract.cpp` serializes the existing libbpf-backed BTF model's
 symbol, canonical callable prototype and interface type-version dictionary
-as three SHA256 fingerprints for `runtime/compiled/link.c`. Its CLI is
+as three SHA256 fingerprints for `runtime/link/compiled/link.c`. Its CLI is
 `runtime-contract BTF SYMBOL CONTRACT.bin REPORT.json [--btf-name NAME] [--storage-type TYPE]...`; words use little
 endian order. This is publication-time compatibility data, not verifier
 evidence or a signature. The complete loader still needs code references,

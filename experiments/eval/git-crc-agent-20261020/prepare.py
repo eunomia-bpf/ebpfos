@@ -11,7 +11,7 @@ def prepare(out,compiler,source_run=None,object_bytes=2048,*,candidate=None,base
  started=time.monotonic();w=Path(work)if work else out/'work';w.mkdir();source=ROOT/'results/wk-openssl-batch-20261020-03'
  tools=retained_work_members(source,{'manager.o','prepare.so','elf-link','contract','context_object','compiled_imports','export_abi'})
  for name,data in tools.items():(w/name).write_bytes(data);(w/name).chmod(0o755)
- headers=w/'snapshot/experiments/rt-component-runtime/sha-init';headers.mkdir(parents=True);runtime=w/'snapshot/runtime/compiled';runtime.mkdir(parents=True)
+ headers=w/'snapshot/experiments/rt-component-runtime/sha-init';headers.mkdir(parents=True);runtime=w/'snapshot/runtime/link/compiled';runtime.mkdir(parents=True)
  for folder,names in [(headers,['manager.h','bound.h','fixture.h']),(runtime,['load.h','link.h'])]:
   for name in names:
    data=gzip.decompress((source/(name+'.gz')).read_bytes());(folder/name).write_bytes(data);packed(out/(name+'.gz'),data)

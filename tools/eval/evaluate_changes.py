@@ -49,7 +49,7 @@ def main():
             member = pair[version]
             ir = member.get('ir')
             if 'source' in member:
-                from runtime.native_build import compiler_command
+                from runtime.native.native_build import compiler_command
                 source = Path(member['source'])
                 body = source.read_bytes()
                 if source.suffix == '.gz':body = gzip.decompress(body)

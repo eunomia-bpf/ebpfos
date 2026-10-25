@@ -3,9 +3,9 @@
 import argparse,csv,gzip,json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT))
-from runtime.named_cohort import rows,write
-from runtime.pipeline import check_plan
-from runtime.task_cohort import collect
+from runtime.link.named_cohort import rows,write
+from runtime.link.pipeline import check_plan
+from runtime.process.task_cohort import collect
 
 def read(p):return gzip.decompress(p.read_bytes())
 def obj(p):return json.loads(read(p))

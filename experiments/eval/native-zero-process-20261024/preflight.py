@@ -13,7 +13,7 @@ def main():
   reports={}
   for label in ['before','fixed']:
    unit=build/'source/drivers/char'/('wk_zero_'+label+'.c');(r/(label+'-unit.c.gz')).write_bytes(gzip.compress(unit.read_bytes()));run(label+'-compile',[*args,'-emit-llvm','-c',unit,'-o',w/(label+'.bc')],build/'image');run(label+'-effects',[w/'source-effects','--input',w/(label+'.bc'),'--function','wk_'+label+'_read_zero','--shared-state','--output',w/(label+'.json')]);reports[label]=json.loads((w/(label+'.json')).read_text());(r/(label+'-effects.json.gz')).write_bytes(gzip.compress((w/(label+'.json')).read_bytes()))
-  sys.path.insert(0,str(ROOT));from runtime.compatibility import compare
+  sys.path.insert(0,str(ROOT));from runtime.link.compatibility import compare
   result=compare(reports['before'],reports['fixed']);(r/'comparison.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()));print(json.dumps(dict(allowed=result['allowed'],reason=result['reason'],before_complete=reports['before']['complete'],fixed_complete=reports['fixed']['complete'],unresolved_before=reports['before']['unresolved'],unresolved_fixed=reports['fixed']['unresolved'])),flush=True);rc=0
  finally:(r/'runner-exit.json.gz').write_bytes(gzip.compress(json.dumps(dict(returncode=rc,elapsed_ns=time.monotonic_ns()-start)).encode()));(r/'preflight.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes()))
  return rc

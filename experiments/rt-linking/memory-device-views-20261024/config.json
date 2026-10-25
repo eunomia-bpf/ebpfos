@@ -11,8 +11,8 @@
   ],
   "source": "full Linux fs/read_write.c; noop_llseek returns file->f_pos + 7; same file-field read",
   "verification": "native module trusted; direct stock read-only load refuses; old effect-free guard regression passes",
-  "owner_controls": "python3 runtime/test_memory_owner_open.py --work WORK --out OUT",
-  "report": "python3 -m runtime.measurement RAW results/rt-file-direct-fault-20261024-01 --kind memory-device-views --out OUT",
+  "owner_controls": "python3 runtime/tests/test_memory_owner_open.py --work WORK --out OUT",
+  "report": "python3 -m runtime.measure.measurement RAW results/rt-file-direct-fault-20261024-01 --kind memory-device-views --out OUT",
   "scratch_cap_gib": 40,
   "scope": "memory_open owner opt-in; five supported operation slots; no whole-VFS or real-fix claim"
 }

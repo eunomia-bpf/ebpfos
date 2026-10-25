@@ -66,3 +66,7 @@ snapshot directories aligned with repository-relative includes, and refer to
 neighboring fixtures in their actual theme. Historical evidence strings retain
 the old source coordinates. The same record reports host navigation, include,
 root and snapshot checks; no prototype execution or KVM result follows.
+
+## Runtime source organization, 2026-10-25
+
+The [runtime move](../../experiments/org-20261025/runtime/analysis.md) caught a path collision: `runtime/compiled` names both source and a guest-output directory, and `runtime/compiled-entry-drain` occurs inside an archived prototype path. A broad directory replacement changed receipt lookup; the source-handoff control caught it before commit. Source paths now follow the move while recorded result paths and explicit historical Git lookups retain their original coordinates. Relative includes and repository-root lookups are checked with the moved controls. This is the same relocation problem, without a new compiler or admission rule.

@@ -3,8 +3,8 @@
 import argparse,csv,gzip,io,json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
-from runtime.named_cohort import write
-from runtime.batch_report import report as batch_report,diag
+from runtime.link.named_cohort import write
+from runtime.link.batch_report import report as batch_report,diag
 
 def read(path):return json.loads(gzip.decompress(path.read_bytes()))
 

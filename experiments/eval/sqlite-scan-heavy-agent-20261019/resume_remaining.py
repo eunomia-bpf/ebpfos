@@ -4,7 +4,7 @@ import gzip,json,os,subprocess,sys,time
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 STATE=ROOT/'.build/wk-whole-kernel/sqlite-scan-heavy-agent-current.json'
 sys.path[:0]=[str(ROOT),str(ROOT/'tools/eval/whole_image')]
-from runtime.measurement import table
+from runtime.measure.measurement import table
 from publication import locked,submit_locked
 
 def main():

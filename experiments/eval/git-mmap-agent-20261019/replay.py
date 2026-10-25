@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(ROOT), str(ROOT/'tools/eval/whole_image'),
                 str(ROOT/'experiments/eval/agent-evolution-memory-20261018')]
 from archive_replay import check_archive, expand_run
-from runtime.measurement import table
+from runtime.measure.measurement import table
 from publication import submit
 
 
@@ -30,7 +30,7 @@ def main():
     spec.loader.exec_module(reader)
     # Freeze precisely the readers used for this readback, not a new runtime.
     with zipfile.ZipFile(raw/'readers.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
-        for name in ['runtime/measurement.py',
+        for name in ['runtime/measure/measurement.py',
                      'experiments/eval/git-mmap-agent-20261019/report.py',
                      'experiments/eval/git-mmap-agent-20261019/run.py',
                      'experiments/eval/agent-evolution-memory-20261018/archive_replay.py']:

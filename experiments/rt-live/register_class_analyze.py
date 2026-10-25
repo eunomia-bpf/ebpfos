@@ -4,7 +4,7 @@ import argparse,csv,gzip,io,json,sys,tempfile
 from collections import Counter
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from runtime.named_cohort import collect,write
+from runtime.link.named_cohort import collect,write
 
 def read(path):return json.loads(gzip.decompress(path.read_bytes()))
 def short_reason(text):

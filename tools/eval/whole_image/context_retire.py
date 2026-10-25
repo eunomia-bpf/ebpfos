@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(Path(__file__).parent))
 sys.path.insert(0,str(ROOT/'experiments/eval/named-file-costs'))
 from retire import pushed, remove
-from runtime.measurement import table
+from runtime.measure.measurement import table
 from publication import locked, submit_locked
 
 

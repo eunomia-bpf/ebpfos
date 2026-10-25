@@ -4,8 +4,8 @@ import csv,gzip,hashlib,importlib.util,json,os,random,shlex,subprocess,sys,tarfi
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 STATE=ROOT/'.build/wk-whole-kernel/git-mmap-agent-current.json'
 sys.path[:0]=[str(ROOT),str(ROOT/'tools/eval/whole_image')]
-from runtime.measurement import table
-from runtime.measurement_build import build_measurement
+from runtime.measure.measurement import table
+from runtime.measure.measurement_build import build_measurement
 from publication import submit
 
 def main():

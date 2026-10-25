@@ -151,7 +151,7 @@ python3 experiments/rt-live/shared-groups/application_analyze.py \
   --out EXTRACT
 python3 tools/rt.py report-task \
   --run results/rt-groups-uniform-20261019-01/observed-final --out LIVE
-python3 -m unittest runtime.test_application_comparison runtime.test_task_workload
+python3 -m unittest runtime.tests.test_application_comparison runtime.tests.test_task_workload
 ```
 
 Repeat extraction with `--cost cost-repeat`. Do not sum the two reader summaries:

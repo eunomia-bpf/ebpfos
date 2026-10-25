@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,gzip,json,subprocess,sys,time
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measurement import table
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import table
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import submit
 STATE=ROOT/'.build/wk-whole-kernel/sqlite-process-agent-current.json'
 def packed(p,v):p.write_bytes(gzip.compress(json.dumps(v).encode(),mtime=0))

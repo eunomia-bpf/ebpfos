@@ -1,7 +1,7 @@
 # One transaction reader for named global and task sessions (2026-10-18)
 
 `run` now reads the actual staged request list and checks every reply through
-`runtime/transactions.py`, the same reader used by `batch`. It checks command
+`runtime/link/transactions.py`, the same reader used by `batch`. It checks command
 multiplicity, exact expected errors, logical binding history across same-name
 updates, rollback, unchanged selection after refusals, and completed child
 draining before a successful `exec` receipt. Duplicate active names/bindings

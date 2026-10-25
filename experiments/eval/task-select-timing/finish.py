@@ -3,7 +3,7 @@ from pathlib import Path
 import gzip,hashlib,importlib.util,json,subprocess,sys,tempfile,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
-from runtime.measurement import rows,table,table_rows
+from runtime.measure.measurement import rows,table,table_rows
 state=json.loads((ROOT/'.build/wk-whole-kernel/task-select-timing-current.json').read_text())
 raw=Path(state['raw']);build=Path(state['build'])
 spec=importlib.util.spec_from_file_location('files',HERE.parent/'task-file-success-costs/report.py')
@@ -41,7 +41,7 @@ old_readback=json.loads(gzip.decompress((raw/'legacy-clock-readback.json.gz').re
 checks.append(dict(check='legacy RAW-clock primary tables unchanged',observations=len(old_readback['tables']),result='byte-identical',KVM_calls=0))
 table(HERE,'controls',checks)
 with zipfile.ZipFile(raw/'readers.zip','w',zipfile.ZIP_DEFLATED)as z:
- for name in ['runtime/measurement.py','experiments/eval/task-file-success-costs/report.py']:
+ for name in ['runtime/measure/measurement.py','experiments/eval/task-file-success-costs/report.py']:
   z.write(ROOT/name,name)
  z.writestr('runtime/__init__.py','')
 primary=[p for p in HERE.glob('*.csv')if p.stem in module.PRIMARY_TABLES+['measurement-kernel-selections','measurement-kernel-selection-costs']]
@@ -58,7 +58,7 @@ table(HERE,'independent-readback',replay)
 with zipfile.ZipFile(raw/'primary/consumed-inputs.zip')as z:
  assert z.testzip()is None
  table(HERE,'inputs',[dict(member=n,bytes=len(z.read(n)),sha256=hashlib.sha256(z.read(n)).hexdigest())for n in z.namelist()if n.startswith('build/')])
-sources=['runtime/host/task_link_service.h','runtime/host/function_measure.cpp','runtime/include/task_select_timing.h','runtime/measurement.py','runtime/test_kernel_selection.py','runtime/MEASUREMENT.md','experiments/rt-live/entry_build.py','experiments/rt-live/task_views.bpf.c','experiments/eval/task-file-success-costs/workload.c','experiments/eval/task-file-success-costs/report.py']
+sources=['runtime/link/host/task_link_service.h','runtime/link/host/function_measure.cpp','runtime/link/include/task_select_timing.h','runtime/measure/measurement.py','runtime/tests/test_kernel_selection.py','runtime/MEASUREMENT.md','experiments/rt-live/entry_build.py','experiments/rt-live/task_views.bpf.c','experiments/eval/task-file-success-costs/workload.c','experiments/eval/task-file-success-costs/report.py']
 with zipfile.ZipFile(raw/'replay-inputs.zip','w',zipfile.ZIP_DEFLATED)as z:
  for p in sorted(build.rglob('*')):
   if p.is_file():z.write(p,'build/'+str(p.relative_to(build)))

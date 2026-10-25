@@ -44,9 +44,9 @@ def main():
  for name in ('bound.h','fixture.h','load.h','link.h'):
   (w/name).write_bytes(gzip.decompress((source/(name+'.gz')).read_bytes()))
  # Preserve the include tree used by manager.h and its compiled runtime contracts.
- for directory in [w/'experiments/rt-component-runtime/sha-init',w/'runtime/compiled']:directory.mkdir(parents=True)
+ for directory in [w/'experiments/rt-component-runtime/sha-init',w/'runtime/link/compiled']:directory.mkdir(parents=True)
  for name in ('manager.h','bound.h','fixture.h'):(w/'experiments/rt-component-runtime/sha-init'/name).write_bytes((w/name).read_bytes())
- for name in ('load.h','link.h'):(w/'runtime/compiled'/name).write_bytes((w/name).read_bytes())
+ for name in ('load.h','link.h'):(w/'runtime/link/compiled'/name).write_bytes((w/name).read_bytes())
  includes=['-I',w,'-I',w/'experiments/rt-component-runtime/sha-init','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include','-I',ROOT/'kernel/tools/include/uapi']
  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static',*includes,study/'control.cpp',a.kernel_build/'tools/bpf/resolve_btfids/libbpf/libbpf.a','-lelf','-lz','-lzstd','-o',w/'control'],'controller')
  files={name:w/name for name in names};files['control']=w/'control'

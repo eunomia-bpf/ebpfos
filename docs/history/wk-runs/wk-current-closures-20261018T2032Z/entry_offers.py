@@ -2,7 +2,7 @@
 from pathlib import Path
 import csv,gzip,hashlib,json,subprocess,sys,zipfile
 ROOT=Path(__file__).resolve().parents[4];OUT=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measurement import table,table_rows
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import table,table_rows
 SOURCE=ROOT/'results/wk-open-image-20261018T152115Z'
 RAW=SOURCE/'object-closure'/OUT.name/'entry-offers';RAW.mkdir(parents=True,exist_ok=True)
 BUILD=ROOT/'.build/wk-whole-kernel/wk-current-gains-entry-20261018T2041Z';BUILD.mkdir(exist_ok=True)

@@ -4,7 +4,7 @@ import gzip,importlib.util,json,sys,time,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from publication import locked,submit_locked
-from runtime.measurement import table,table_rows
+from runtime.measure.measurement import table,table_rows
 spec=importlib.util.spec_from_file_location('retirement',HERE.parent/'named-file-costs/retire.py')
 module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 state_path=ROOT/'.build/wk-whole-kernel/task-select-timing-current.json'

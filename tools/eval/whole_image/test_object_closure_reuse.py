@@ -51,7 +51,7 @@ class ClosureReuse(unittest.TestCase):
     def test_cached_then_fresh_readbacks_share_the_measured_body_schema(self):
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-        from runtime.measurement import table,table_rows
+        from runtime.measure.measurement import table,table_rows
         fresh=dict(function='fresh',closed_bodies=3,real_helpers=2,
                    result='independent LLVM replay agrees',new_compiler_calls=0,new_KVM_calls=0)
         with tempfile.TemporaryDirectory()as directory:

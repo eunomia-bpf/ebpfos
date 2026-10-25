@@ -1,0 +1,741 @@
+"""Real Clang/LLVM controls for native source entry extraction (host diagnostics)."""
+import json
+import os
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from runtime.native.native_build import compiler_command, objtool_command, complete_entries
+
+
+class NativeSource(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.tool = os.environ.get('RT_NATIVE_VERSION_EXTRACTOR')
+        if not self.tool:
+            self.skipTest('set RT_NATIVE_VERSION_EXTRACTOR to the compiled LLVM tool')
+
+    def run_command(self, *argv):
+        return subprocess.run(list(map(str, argv)), capture_output=True)
+
+    def extract(self, source, root='entry', native=None, imports=None):
+        (self.root/'input.c').write_text(source)
+        (self.root/'roots').write_text(root+'\n')
+        q = self.run_command('clang-18', '-O2', '-g', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', self.root/'input.c', '-o', self.root/'source.bc')
+        self.assertEqual(q.returncode, 0, q.stderr)
+        q = self.run_command(self.tool, 'prepare', self.root/'source.bc', self.root/'roots', 'version', self.root/'prepared.bc', self.root/'prepare.json',*([native] if native else []),*([imports] if imports else []))
+        if q.returncode:
+            return q, ''
+        q = self.run_command('opt-18', '-passes=default<O2>', self.root/'prepared.bc', '-o', self.root/'optimized.bc')
+        self.assertEqual(q.returncode, 0, q.stderr)
+        q = self.run_command(self.tool, 'extract', self.root/'optimized.bc', self.root/'roots', 'version', self.root/'extracted.bc', self.root/'extract.json')
+        if q.returncode:
+            return q, ''
+        q = self.run_command('opt-18', '-passes=globaldce,strip-dead-prototypes', '-S', self.root/'extracted.bc', '-o', self.root/'final.ll')
+        self.assertEqual(q.returncode, 0, q.stderr)
+        return q, (self.root/'final.ll').read_text()
+
+    def native_reference(self, source, roots='entry'):
+        reserver=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
+        if not reserver:self.skipTest('set RT_NATIVE_ENTRY_RESERVER to the compiled native image reservation tool')
+        (self.root/'original.c').write_text(source)
+        (self.root/'roots').write_text(roots+'\n')
+        q=self.run_command('clang-18','-O2','-g','-emit-llvm','-c',self.root/'original.c','-o',self.root/'original.bc')
+        self.assertEqual(q.returncode,0,q.stderr)
+        q=self.run_command(reserver,self.root/'original.bc',self.root/'roots',self.root/'native.bc')
+        self.assertEqual(q.returncode,0,q.stderr)
+        return self.root/'native.bc'
+
+    def import_fixture(self, alias=True, wrong=False):
+        source='static volatile int shared=7; static __attribute__((used,noinline)) int helper(int x){return shared+x;} void set_shared(int x){shared=x;} int entry(int x){return helper(x)*3;}'
+        if wrong:source+='static __attribute__((used)) int other(int x){return 99+x;}'
+        if alias:source+='extern typeof(helper) __ebpfos_native_import_helper __attribute__((alias("'+('other' if wrong else 'helper')+'")));'
+        native=self.native_reference(source,roots='helper')
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(function='helper',alias='__ebpfos_native_import_helper')])))
+        return source,native,imports
+
+    def test_native_import_uses_original_private_storage(self):
+        source,native,imports=self.import_fixture()
+        q,ir=self.extract(source.replace('helper(x)*3','helper(x)*3+1'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('@shared',ir)
+        self.assertNotIn('define internal',ir)
+        self.assertIn('@__ebpfos_native_import_helper',ir)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['native_imports_bound'],1)
+        (self.root/'main.c').write_text('int entry(int),version_0(int); void set_shared(int); int main(void){if(entry(2)!=27||version_0(2)!=28)return 1;set_shared(11);return entry(2)!=39||version_0(2)!=40;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def data_fixture(self):
+        source='static int shared=7; void set_shared(int x){shared=x;} int read_shared(void){return shared;} int entry(int x){shared+=x;return shared;} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        return source,native,imports
+
+    def test_native_data_import_keeps_original_reads_and_writes(self):
+        source,native,imports=self.data_fixture()
+        q,ir=self.extract(source.replace('shared+=x;return shared;', 'shared+=x;return shared+1;'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertIn('@__ebpfos_native_import_shared = external',ir)
+        self.assertNotIn('@shared =',ir)
+        (self.root/'main.c').write_text('int entry(int),version_0(int),read_shared(void);void set_shared(int);int main(void){if(version_0(2)!=10||read_shared()!=9)return 1;set_shared(11);if(version_0(3)!=15||read_shared()!=14)return 2;return entry(2)!=16||version_0(0)!=17;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_data_import_rejects_signedness_change(self):
+        source,native,imports=self.data_fixture()
+        q,_=self.extract(source.replace('static int shared','static unsigned int shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def boolean_fixture(self, declaration='static _Bool shared'):
+        source=declaration+'; void set_shared(int x){shared=x;} int read_shared(void){return shared;} int entry(void){shared=!shared;return shared;} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        return source,native,imports
+
+    def test_native_boolean_import_keeps_original_reads_and_writes(self):
+        source,native,imports=self.boolean_fixture()
+        q,ir=self.extract(source.replace('shared=!shared;return shared;', 'shared=!shared;return shared+4;'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertIn('@__ebpfos_native_import_shared = external',ir)
+        self.assertNotIn('@shared =',ir)
+        (self.root/'main.c').write_text('int entry(void),version_0(void),read_shared(void);void set_shared(int);int main(void){set_shared(0);if(version_0()!=5||read_shared()!=1)return 1;if(entry()!=0||read_shared()!=0)return 2;set_shared(9);return version_0()!=4||read_shared()!=0;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_boolean_import_refuses_character_storage(self):
+        source,native,imports=self.boolean_fixture()
+        q,_=self.extract(source.replace('_Bool shared','unsigned char shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_boolean_import_refuses_qualifier_change(self):
+        source,native,imports=self.boolean_fixture()
+        q,_=self.extract(source.replace('_Bool shared','volatile _Bool shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_boolean_array_and_record_keep_original_cells(self):
+        source='struct state {_Bool flag;_Bool cells[2];int count;};static struct state shared;void set_shared(int x){shared.flag=x;shared.cells[1]=!x;shared.count=7;}int read_shared(void){return shared.flag+2*shared.cells[1]+shared.count;}int entry(void){shared.flag=!shared.flag;shared.cells[1]=!shared.cells[1];return shared.flag+2*shared.cells[1]+shared.count;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        q,ir=self.extract(source.replace('return shared.flag+2*shared.cells[1]+shared.count;}extern','return shared.flag+2*shared.cells[1]+shared.count+4;}extern'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('@shared =',ir)
+        (self.root/'main.c').write_text('int entry(void),version_0(void),read_shared(void);void set_shared(int);int main(void){set_shared(0);if(version_0()!=12||read_shared()!=8)return 1;return entry()!=9||read_shared()!=9;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_data_import_rejects_alignment_change(self):
+        source,native,imports=self.data_fixture()
+        q,_=self.extract(source.replace('shared=7','shared __attribute__((aligned(32)))=7'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_data_import_rejects_another_allocation(self):
+        source,native,imports=self.data_fixture()
+        wrong=source.replace('extern typeof(shared)', 'static int other=9; extern typeof(shared)').replace('alias("shared")','alias("other")')
+        native=self.native_reference(wrong)
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_data_import_needs_exported_alias(self):
+        source,native,imports=self.data_fixture()
+        native=self.native_reference(source[:source.index(' extern typeof')])
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_data_import_rejects_volatile_change(self):
+        source,native,imports=self.data_fixture()
+        q,_=self.extract(source.replace('static int shared','static volatile int shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_data_import_rejects_another_source_file(self):
+        source,native,imports=self.data_fixture()
+        source='#line 1 "state.h"\n'+source.replace(' void set_shared','\n#line 1 "owner.c"\nvoid set_shared')
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def array_fixture(self):
+        source='static int shared[2][3]={{1,2,3},{4,5,6}}; void set_shared(int i,int x){shared[i/3][i%3]=x;} int read_shared(int i){return shared[i/3][i%3];} int entry(int x){shared[1][x]+=1;return shared[1][x];} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        return source,native,imports
+
+    def constant_fixture(self):
+        source='static const int shared[4]={1,2,3,4}; unsigned long original_address(void){return (unsigned long)shared;} unsigned long entry(int x){return (unsigned long)(shared+x);} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        return source,native,imports
+
+    def test_native_constant_import_preserves_original_address(self):
+        source,native,imports=self.constant_fixture()
+        q,ir=self.extract(source.replace('(shared+x);','(shared+x)+1;'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr);self.assertIn('@__ebpfos_native_import_shared = external',ir);self.assertNotIn('@shared =',ir)
+        (self.root/'main.c').write_text('unsigned long entry(int),version_0(int),original_address(void);int main(void){unsigned long base=original_address();for(int i=0;i<4;++i){if(entry(i)!=base+4*i||version_0(i)!=base+4*i+1)return 1;if(*(const int *)(version_0(i)-1)!=i+1)return 2;}return 0;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_constant_import_refuses_changed_initializer(self):
+        source,native,imports=self.constant_fixture()
+        q,_=self.extract(source.replace('{1,2,3,4}','{1,2,30,4}'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original initializer',q.stderr)
+
+    def test_native_constant_import_refuses_removed_const(self):
+        source,native,imports=self.constant_fixture()
+        q,_=self.extract(source.replace('static const int','static int'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_constant_record_import_compares_every_cell(self):
+        source='struct record{long count;int cells[2][2];};static const struct record shared={7,{{1,2},{3,4}}};long entry(int x){return shared.count+shared.cells[x][1];}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source);imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        q,_=self.extract(source.replace('+shared.cells[x][1];','+shared.cells[x][1]+1;'),native=native,imports=imports);self.assertEqual(q.returncode,0,q.stderr)
+        q,_=self.extract(source.replace('{3,4}','{3,5}'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original initializer',q.stderr)
+
+    def test_native_constant_record_zero_initializer_is_supported(self):
+        source='struct record{long count;int cells[2];};static const struct record shared={0};long entry(int x){return shared.count+shared.cells[x];}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source);imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        q,_=self.extract(source,native=native,imports=imports);self.assertEqual(q.returncode,0,q.stderr)
+
+    def test_native_mutable_import_keeps_live_state_despite_changed_initializer(self):
+        source,native,imports=self.data_fixture()
+        q,_=self.extract(source.replace('shared=7','shared=99'),native=native,imports=imports);self.assertEqual(q.returncode,0,q.stderr)
+        (self.root/'main.c').write_text('int version_0(int);int main(void){return version_0(0)!=7;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def enum_fixture(self):
+        source='enum mode { OFF=-1, HOLD=0, ON=1, ALSO_ON=1 }; static enum mode shared=HOLD; void set_shared(int x){shared=x;} int read_shared(void){return shared;} int entry(int x){shared=x;return shared+7;} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        return source,native,imports
+
+    def test_native_enum_import_keeps_original_reads_and_writes(self):
+        source,native,imports=self.enum_fixture()
+        q,ir=self.extract(source.replace('return shared+7;','return shared+8;'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr);self.assertIn('@__ebpfos_native_import_shared = external',ir)
+        self.assertNotIn('@shared =',ir)
+        (self.root/'main.c').write_text('int entry(int),version_0(int),read_shared(void);void set_shared(int);int main(void){if(version_0(1)!=9||read_shared()!=1)return 1;set_shared(-1);if(read_shared()!=-1)return 2;return entry(-1)!=6||version_0(0)!=8||read_shared()!=0;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_enum_import_allows_reordered_explicit_constants(self):
+        source,native,imports=self.enum_fixture()
+        q,_=self.extract(source.replace('OFF=-1, HOLD=0, ON=1, ALSO_ON=1','ALSO_ON=1, ON=1, HOLD=0, OFF=-1'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+
+    def test_native_enum_import_refuses_changed_values(self):
+        source,native,imports=self.enum_fixture()
+        q,_=self.extract(source.replace('ON=1,','ON=2,'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_enum_import_refuses_renamed_constant(self):
+        source,native,imports=self.enum_fixture()
+        q,_=self.extract(source.replace('ALSO_ON','OTHER_ON'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_enum_import_refuses_removed_constant(self):
+        source,native,imports=self.enum_fixture()
+        q,_=self.extract(source.replace(', ALSO_ON=1',''),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_enum_import_refuses_changed_tag(self):
+        source,native,imports=self.enum_fixture()
+        q,_=self.extract(source.replace('enum mode','enum different'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_enum_import_refuses_changed_width(self):
+        source,native,imports=self.enum_fixture()
+        q,_=self.extract(source.replace('enum mode {','enum __attribute__((packed)) mode {'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_enum_import_refuses_plain_integer_substitution(self):
+        source,native,imports=self.enum_fixture()
+        q,_=self.extract(source.replace('static enum mode shared','static int shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_enum_array_in_record_shares_original_storage(self):
+        source='enum mode { OFF=-1, ON=1 }; struct record { enum mode cells[2]; }; static struct record shared={{OFF,ON}}; void set_shared(int x){shared.cells[0]=x;} int read_shared(void){return shared.cells[1];} int entry(int x){shared.cells[1]=x;return shared.cells[0]+shared.cells[1]+7;} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source);imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        q,_=self.extract(source.replace('+7;','+8;'),native=native,imports=imports);self.assertEqual(q.returncode,0,q.stderr)
+        (self.root/'main.c').write_text('int entry(int),version_0(int),read_shared(void);void set_shared(int);int main(void){if(version_0(0)!=7||read_shared()!=0)return 1;set_shared(1);return version_0(-1)!=8||read_shared()!=-1||entry(1)!=9;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_wide_enum_import_checks_untruncated_constants(self):
+        source,_,imports=self.enum_fixture();source=source.replace('ALSO_ON=1','HIGH=1099511627776ULL')
+        native=self.native_reference(source)
+        q,_=self.extract(source,native=native,imports=imports);self.assertEqual(q.returncode,0,q.stderr)
+        q,_=self.extract(source.replace('1099511627776ULL','1099511627777ULL'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_array_import_keeps_original_reads_and_writes(self):
+        source,native,imports=self.array_fixture()
+        q,ir=self.extract(source.replace('return shared[1][x];','return shared[1][x]+1;'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertIn('@__ebpfos_native_import_shared = external',ir);self.assertNotIn('@shared =',ir)
+        (self.root/'main.c').write_text('int entry(int),version_0(int),read_shared(int);void set_shared(int,int);int main(void){if(version_0(0)!=6||read_shared(3)!=5)return 1;set_shared(4,40);if(version_0(1)!=42||read_shared(4)!=41)return 2;return entry(1)!=42||version_0(1)!=44;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_array_import_rejects_reshaping(self):
+        source,native,imports=self.array_fixture()
+        q,_=self.extract(source.replace('shared[2][3]={{1,2,3},{4,5,6}}','shared[3][2]={{1,2},{3,4},{5,6}}'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_array_import_rejects_signedness_change(self):
+        source,native,imports=self.array_fixture()
+        q,_=self.extract(source.replace('static int shared','static unsigned int shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_array_import_rejects_volatile_change(self):
+        source,native,imports=self.array_fixture()
+        q,_=self.extract(source.replace('static int shared','static volatile int shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_array_import_rejects_alignment_change(self):
+        source,native,imports=self.array_fixture()
+        q,_=self.extract(source.replace('shared[2][3]=','shared[2][3] __attribute__((aligned(64)))='),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_array_import_rejects_percpu_section(self):
+        source,native,imports=self.array_fixture()
+        q,_=self.extract(source.replace('shared[2][3]=','shared[2][3] __attribute__((section(".data..percpu")))='),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_array_import_keeps_read_mostly_storage(self):
+        source,_,imports=self.array_fixture()
+        source=source.replace('shared[2][3]=','shared[2][3] __attribute__((section(".data..read_mostly")))=')
+        native=self.native_reference(source)
+        q,ir=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertIn('@__ebpfos_native_import_shared = external',ir)
+
+    def test_native_array_import_rejects_changed_section(self):
+        source,native,imports=self.array_fixture()
+        q,_=self.extract(source.replace('shared[2][3]=','shared[2][3] __attribute__((section(".data..read_mostly")))='),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_array_import_keeps_pointer_elements(self):
+        source='static int *shared[2]; int entry(int x){return shared[x]!=0;} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source);imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+
+    def test_native_array_import_rejects_empty_dimension(self):
+        source='static int shared[0]; int entry(int x){return shared[x];} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source);imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def record_fixture(self,source=None):
+        source=source or 'struct inner{int low;unsigned int high;};struct record{int count;long total;struct inner limits;unsigned short bins[2];};static struct record shared={2,10,{3,4},{5,6}};void set_shared(long x){shared.total=x;}long read_shared(void){return shared.total;}long entry(int x){shared.count+=x;shared.total+=shared.count;shared.bins[1]+=x;return shared.total+shared.limits.low+shared.bins[1];}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        native=self.native_reference(source)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry')])))
+        return source,native,imports
+
+    def check_record_storage(self,source,native,imports):
+        q,ir=self.extract(source.replace('shared.bins[1];','shared.bins[1]+1;').replace('shared[1].bins[1];','shared[1].bins[1]+1;'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr);self.assertIn('@__ebpfos_native_import_shared = external',ir);self.assertNotIn('@shared =',ir)
+        (self.root/'main.c').write_text('long entry(int),version_0(int),read_shared(void);void set_shared(long);int main(void){if(version_0(1)!=24||read_shared()!=13)return 1;set_shared(100);return entry(2)!=117||version_0(0)!=123||read_shared()!=110;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_record_import_keeps_original_reads_and_writes(self):
+        self.check_record_storage(*self.record_fixture())
+
+    def test_native_record_array_import_keeps_original_storage(self):
+        source,_,_=self.record_fixture()
+        source=source.replace('shared={2,10,{3,4},{5,6}}','shared[2]={{0},{2,10,{3,4},{5,6}}}').replace('shared.','shared[1].')
+        self.check_record_storage(*self.record_fixture(source))
+
+    def test_native_record_import_rejects_renamed_field(self):
+        source,native,imports=self.record_fixture()
+        q,_=self.extract(source.replace('int low;','int renamed;').replace('.low','.renamed'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_record_import_rejects_field_signedness(self):
+        source,native,imports=self.record_fixture()
+        q,_=self.extract(source.replace('unsigned int high','int high'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_record_import_rejects_member_reordering(self):
+        source,native,imports=self.record_fixture()
+        q,_=self.extract(source.replace('int low;unsigned int high;','unsigned int high;int low;'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_record_import_rejects_packed_layout_change(self):
+        source,native,imports=self.record_fixture()
+        q,_=self.extract(source.replace('struct record{','struct __attribute__((packed)) record{'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_record_import_rejects_nested_qualifier_change(self):
+        source,native,imports=self.record_fixture()
+        q,_=self.extract(source.replace('unsigned short bins','volatile unsigned short bins'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def pointer_fixture(self,source=None):
+        return self.record_fixture(source or 'static int a=7,b=11;static int *shared=&a;void set_shared(void){shared=&b;}int entry(int x){*shared+=x;return *shared;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+
+    def test_native_pointer_import_keeps_original_cell_and_live_pointee(self):
+        source,native,imports=self.pointer_fixture()
+        q,ir=self.extract(source.replace('return *shared;','return *shared+1;'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertIn('@__ebpfos_native_import_shared = external',ir)
+        self.assertNotIn('@a =',ir);self.assertNotIn('@b =',ir)
+        (self.root/'main.c').write_text('int entry(int),version_0(int);void set_shared(void);int main(void){if(version_0(2)!=10||entry(0)!=9)return 1;set_shared();return version_0(3)!=15||entry(0)!=14;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr);self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_record_pointer_array_keeps_original_cells(self):
+        source,native,imports=self.pointer_fixture('struct cell{int value;};static struct cell a={7},b={11};struct record{struct cell *p[2];long count;};static struct record shared={{&a,&b},0};int read_shared(void){return shared.p[1]->value;}int entry(int x){shared.p[1]->value+=x;return shared.p[1]->value;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source.replace('return shared.p[1]->value;}extern','return shared.p[1]->value+1;}extern'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        (self.root/'main.c').write_text('int entry(int),version_0(int),read_shared(void);int main(void){return version_0(3)!=15||read_shared()!=14||entry(2)!=16;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr);self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_pointer_pointee_signedness_change_refuses(self):
+        source,native,imports=self.pointer_fixture()
+        q,_=self.extract(source.replace('static int a=','static unsigned int a=').replace('static int *shared','static unsigned int *shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_pointer_pointee_qualifier_change_refuses(self):
+        source,native,imports=self.pointer_fixture()
+        q,_=self.extract(source.replace('static int *shared','static volatile int *shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_pointer_record_layout_change_refuses(self):
+        source,native,imports=self.pointer_fixture('struct cell{int low,high;};static struct cell a={7,11};static struct cell *shared=&a;int entry(void){return shared->low;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source.replace('int low,high;','int high,low;'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_pointer_recursive_record_matches(self):
+        source,native,imports=self.pointer_fixture('struct cell{int value;struct cell *next;};static struct cell a={7,0};static struct cell *shared=&a;int entry(void){return shared->value;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        q,_=self.extract(source.replace('int value;','unsigned int value;'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_pointer_callback_prototype_change_refuses(self):
+        source,native,imports=self.pointer_fixture('static int callback(int x){return x+7;}static int (*shared)(int)=callback;int entry(void){return shared(1);}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        q,_=self.extract(source.replace('callback(int x)','callback(long x)').replace('(*shared)(int)','(*shared)(long)'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_pointer_cell_cannot_be_integer(self):
+        source,native,imports=self.pointer_fixture('static int *shared;int entry(void){return shared!=0;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source.replace('int *shared','unsigned long shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_constant_pointer_still_requires_initializer_binding(self):
+        source,native,imports=self.pointer_fixture('static int a=7;static int *const shared=&a;int entry(void){return *shared;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original initializer',q.stderr)
+
+    def test_native_record_import_rejects_union_field(self):
+        source,native,imports=self.record_fixture('struct record{union{int a,b;}value;};static struct record shared;int entry(void){return shared.value.a;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_record_import_rejects_bitfields(self):
+        source,native,imports=self.record_fixture('struct record{unsigned a:3;};static struct record shared;int entry(void){return shared.a;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_import_without_exported_alias_refuses(self):
+        source,native,imports=self.import_fixture(alias=False)
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'native import needs',q.stderr)
+
+    def test_native_import_alias_cannot_bind_another_function(self):
+        source,native,imports=self.import_fixture(wrong=True)
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'native import needs',q.stderr)
+
+    def test_native_import_does_not_allow_private_data_copies(self):
+        source,native,imports=self.import_fixture()
+        q,_=self.extract(source.replace('helper(x)*3','helper(x)*3+shared'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'private mutable storage',q.stderr)
+
+    def test_changed_function_cannot_be_imported(self):
+        source,native,imports=self.import_fixture()
+        q,_=self.extract(source,root='helper',native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'both changed and imported',q.stderr)
+
+    def test_static_parameters_follow_the_prepared_native_source_abi(self):
+        source='static __attribute__((used,noinline)) int entry(int a,int b){return a*17+b;}'
+        native=self.native_reference(source)
+        q,ir=self.extract(source.replace('a*17+b','a*17+b+1'),native=native)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('define internal',ir)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['private_native_source_abis'],1)
+        (self.root/'main.c').write_text('int version_0(int,int); int main(void){return version_0(2,3)!=38;}')
+        q=self.run_command('clang-18',self.root/'main.c',self.root/'final.ll','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_unused_callback_parameter_keeps_its_original_register(self):
+        source='static int entry(int *value,void *unused){return *value;} int (*volatile callback)(int *,void *)=entry;'
+        native=self.native_reference(source)
+        q,ir=self.extract(source.replace('return *value;','return *value+1;'),native=native)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['private_native_source_abis'],1)
+        (self.root/'main.c').write_text('int version_0(int *,void *);extern int(*volatile callback)(int *,void *);int main(void){int x=41;return callback(&x,(void *)1)!=41||version_0(&x,(void *)1)!=42;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_static_native_abi_requires_the_actual_reservation(self):
+        source='static __attribute__((used,noinline)) int entry(int a,int b){return a*17+b;}'
+        self.native_reference(source)
+        q,_=self.extract(source,native=self.root/'original.bc')
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'external, fixed C ABI',q.stderr)
+
+    def test_static_native_formal_bindings_can_follow_stack_allocations(self):
+        source='static __attribute__((used,noinline)) int entry(int a,int b){volatile int slot[2];slot[0]=a;slot[1]=b;return slot[0]*17+slot[1];}'
+        native=self.native_reference(source)
+        q,_=self.extract(source,native=native)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['private_native_source_abis'],1)
+
+    def test_static_native_fastcc_is_not_called_as_c(self):
+        source='static __attribute__((used,noinline)) int entry(int a,int b){return a*17+b;}'
+        native=self.native_reference(source)
+        q=self.run_command('llvm-dis-18',native,'-o','-');self.assertEqual(q.returncode,0,q.stderr)
+        (self.root/'wrong.ll').write_bytes(q.stdout.replace(b'define internal ',b'define internal fastcc ',1))
+        q,_=self.extract(source,native=self.root/'wrong.ll')
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'external, fixed C ABI',q.stderr)
+
+    def test_static_native_source_argument_order_must_be_retained(self):
+        source='static __attribute__((used,noinline)) int entry(int a,int b){return a*17+b;}'
+        native=self.native_reference(source)
+        q=self.run_command('llvm-dis-18',native,'-o','-');self.assertEqual(q.returncode,0,q.stderr)
+        text=q.stdout.decode().replace('metadata i32 %0,','metadata i32 %swap,').replace('metadata i32 %1,','metadata i32 %0,').replace('metadata i32 %swap,','metadata i32 %1,')
+        self.assertNotEqual(text,q.stdout.decode())
+        (self.root/'wrong.ll').write_text(text)
+        q,_=self.extract(source,native=self.root/'wrong.ll')
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'external, fixed C ABI',q.stderr)
+
+    def test_static_native_return_extension_must_match(self):
+        source='static __attribute__((used,noinline)) signed char entry(signed char a){return a;}'
+        native=self.native_reference(source)
+        q,_=self.extract(source.replace('signed char entry','unsigned char entry'),native=native)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'external, fixed C ABI',q.stderr)
+
+    def test_static_native_pointer_is_not_a_by_value_argument(self):
+        source='static __attribute__((used,noinline)) int entry(void *a,int b){return *(int *)a+b;}'
+        native=self.native_reference(source)
+        q,_=self.extract('struct big {long v[4];}; static __attribute__((used,noinline)) int entry(struct big a,int b){return a.v[0]+b;}',native=native)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'external, fixed C ABI',q.stderr)
+
+    def test_existing_storage_and_callee_are_imports(self):
+        q, ir = self.extract('int shared=7; __attribute__((noinline)) int helper(int x){return x+1;} int entry(int x){return helper(x)+shared;}')
+        self.assertEqual(q.returncode, 0, q.stderr)
+        self.assertIn('@shared = external', ir)
+        self.assertIn('declare', ir)
+        self.assertIn('@helper(', ir)
+        self.assertNotIn('define dso_local i32 @helper', ir)
+        self.assertIn('@version_0(', ir)
+
+    def test_multi_unit_calls_follow_the_selected_generation(self):
+        # The header edit reaches two separately compiled translation units.
+        # Different target defines and private constants stay in their units;
+        # a call to another selected root must not reach the old image body.
+        (self.root/'changed.h').write_text('static inline int local(int x){return x+3;}\n')
+        sources = [
+            '#include "changed.h"\nextern int helper(int); extern int unchanged(int); extern int shared; int entry(int x){return local(x)+helper(x)+unchanged(x)+shared;}\n',
+            '#include "changed.h"\nint helper(int x){return local(x)*FACTOR;}\n']
+        (self.root/'roots').write_text('entry\nhelper\n')
+        receipts, objects = [], []
+        for part, source in enumerate(sources):
+            base = self.root/str(part)
+            base.with_suffix('.c').write_text(source)
+            q = self.run_command('clang-18', '-O2', '-g', '-DFACTOR='+str(part+1), '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', base.with_suffix('.c'), '-o', base.with_suffix('.bc'))
+            self.assertEqual(q.returncode, 0, q.stderr)
+            q = self.run_command(self.tool, 'prepare-part', base.with_suffix('.bc'), self.root/'roots', 'version', base.with_suffix('.prepared.bc'), base.with_suffix('.prepare.json'))
+            self.assertEqual(q.returncode, 0, q.stderr)
+            q = self.run_command('opt-18', '-passes=default<O2>', base.with_suffix('.prepared.bc'), '-o', base.with_suffix('.optimized.bc'))
+            self.assertEqual(q.returncode, 0, q.stderr)
+            q = self.run_command(self.tool, 'extract-part', base.with_suffix('.optimized.bc'), self.root/'roots', 'version', base.with_suffix('.extracted.bc'), base.with_suffix('.json'))
+            self.assertEqual(q.returncode, 0, q.stderr)
+            receipts.append(json.loads(base.with_suffix('.json').read_text()))
+            q = self.run_command('opt-18', '-passes=globaldce,strip-dead-prototypes', base.with_suffix('.extracted.bc'), '-o', base.with_suffix('.final.bc'))
+            self.assertEqual(q.returncode, 0, q.stderr)
+            q = self.run_command('clang-18', '-c', base.with_suffix('.final.bc'), '-o', base.with_suffix('.o'))
+            self.assertEqual(q.returncode, 0, q.stderr)
+            objects.append(base.with_suffix('.o'))
+        entries = complete_entries(receipts, ['entry','helper'])
+        self.assertEqual([r['target'] for r in entries], ['version_0','version_1'])
+        with self.assertRaisesRegex(ValueError, 'incomplete native generation'):
+            complete_entries(receipts[:1], ['entry','helper'])
+        with self.assertRaisesRegex(ValueError, 'duplicate source definition'):
+            complete_entries(receipts+receipts, ['entry','helper'])
+        (self.root/'main.c').write_text('int shared=5; int unchanged(int x){return x+15;} int helper(int x){return 1000;} int version_0(int); int version_1(int); int main(void){return version_0(2)!=37 || version_1(2)!=10;}\n')
+        q = self.run_command('clang-18', self.root/'main.c', *objects, '-o', self.root/'check')
+        self.assertEqual(q.returncode, 0, q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode, 0)
+
+    def test_private_mutable_storage_refused(self):
+        q, _ = self.extract('static volatile int shared=7; int entry(int x){return x+shared;}')
+        self.assertNotEqual(q.returncode, 0)
+        self.assertIn(b'private mutable storage', q.stderr)
+
+    def test_private_entry_refused(self):
+        q, _ = self.extract('static __attribute__((used)) int entry(int x){return x+1;}')
+        self.assertNotEqual(q.returncode, 0)
+        self.assertIn(b'external, fixed C ABI', q.stderr)
+
+    def test_private_no_argument_entry_keeps_the_source_return_type(self):
+        q, ir = self.extract('enum kind { FIRST=32, SECOND=64 }; static __attribute__((used)) enum kind entry(void){return SECOND+1;}')
+        self.assertEqual(q.returncode, 0, q.stderr)
+        self.assertRegex(ir, r'define dso_local (?:noundef )?i32 @version_0\(\)')
+        self.assertNotIn('define internal', ir)
+        self.assertIn('ret i32 65', ir)
+
+    def test_private_pointer_result_still_refuses(self):
+        q, _ = self.extract('static __attribute__((used)) const char *entry(void){return "kept";}')
+        self.assertNotEqual(q.returncode, 0)
+        self.assertIn(b'external, fixed C ABI', q.stderr)
+
+    def test_private_wide_result_still_refuses(self):
+        q, _ = self.extract('static __attribute__((used)) __int128 entry(void){return 17;}')
+        self.assertNotEqual(q.returncode, 0)
+        self.assertIn(b'external, fixed C ABI', q.stderr)
+
+    def test_unused_source_parameter_does_not_become_a_no_argument_entry(self):
+        q, _ = self.extract('static __attribute__((used)) int entry(int unused){return 17;}')
+        self.assertNotEqual(q.returncode, 0)
+        self.assertIn(b'external, fixed C ABI', q.stderr)
+
+    def test_missing_entry_refused(self):
+        q, _ = self.extract('int other(int x){return x+1;}')
+        self.assertNotEqual(q.returncode, 0)
+        self.assertIn(b'missing source definition', q.stderr)
+
+    def test_literal_storage_is_kept(self):
+        q, ir = self.extract('const char *entry(int x){return x?"one":"two";}')
+        self.assertEqual(q.returncode, 0, q.stderr)
+        self.assertIn('c"one', ir)
+        self.assertIn('c"two', ir)
+
+    def test_module_assembly_code_refused(self):
+        q, _ = self.extract('asm(".text; .globl hidden; hidden: ret"); int entry(int x){return x+1;}')
+        self.assertNotEqual(q.returncode, 0)
+        self.assertIn(b'module assembly needs retained code/storage', q.stderr)
+
+    def test_unreferenced_static_call_text_is_not_repeated(self):
+        q, ir = self.extract(r'asm(".pushsection .static_call.text,\"ax\"; hidden: ret; .popsection"); int entry(int x){return x+1;}')
+        self.assertEqual(q.returncode, 0, q.stderr)
+        self.assertNotIn('module asm', ir)
+
+    def test_referenced_static_call_text_still_refuses(self):
+        q, _ = self.extract(r'asm(".pushsection .static_call.text,\"ax\"; hidden: ret; .popsection"); extern int hidden(int); int entry(int x){return hidden(x);}')
+        self.assertNotEqual(q.returncode, 0)
+        self.assertIn(b'static-call trampoline', q.stderr)
+
+    def test_body_asm_does_not_hide_a_static_call_reference(self):
+        q, _ = self.extract(r'asm(".pushsection .static_call.text,\"ax\"; hidden: ret; .popsection"); int entry(int x){asm volatile("call hidden");return x;}')
+        self.assertNotEqual(q.returncode, 0)
+        self.assertIn(b'needs retained code/storage', q.stderr)
+
+    def tracepoint_fixture(self,body):
+        return r'int point __attribute__((section("__tracepoints")))=9; asm(".pushsection __tracepoints_ptrs,\"a\"; .long point - .; .popsection"); '+body
+
+    def test_unreferenced_tracepoint_registration_is_not_repeated(self):
+        q,ir=self.extract(self.tracepoint_fixture('int entry(int x){return x+1;}'))
+        self.assertEqual(q.returncode,0,q.stderr);self.assertNotIn('@point',ir);self.assertNotIn('module asm',ir)
+        self.assertEqual(json.loads((self.root/'extract.json').read_text())['source_translation_unit_tracepoint_records'],1)
+
+    def test_tracepoint_registration_used_by_selected_body_refuses(self):
+        q,_=self.extract(self.tracepoint_fixture('int entry(int x){return x+point;}'))
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'retained code/storage',q.stderr)
+
+    def test_tracepoint_collection_boundary_cannot_be_dropped(self):
+        q,_=self.extract(self.tracepoint_fixture('extern int __start___tracepoints_ptrs[]; int entry(int x){return x+__start___tracepoints_ptrs[0];}'))
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'retained code/storage',q.stderr)
+
+    def test_tracepoint_body_assembly_cannot_be_dropped(self):
+        q,_=self.extract(self.tracepoint_fixture('int entry(int x){asm volatile("nop");return x;}'))
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'retained code/storage',q.stderr)
+
+    def test_malformed_tracepoint_record_refuses(self):
+        q,_=self.extract(self.tracepoint_fixture('int entry(int x){return x+1;}').replace('point - .','point - . + 1'))
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'retained code/storage',q.stderr)
+
+    def test_empty_compiler_barrier_cannot_reference_static_call_text(self):
+        q, ir = self.extract(r'asm(".pushsection .static_call.text,\"ax\"; hidden: ret; .popsection"); int entry(int x){asm volatile("":::"memory");return x;}')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('module asm',ir)
+        self.assertIn('asm sideeffect ""',ir)
+
+    def test_module_export_record_can_be_removed(self):
+        q, ir = self.extract(r'asm(".section \".export_symbol\",\"a\"; .quad entry; .previous"); int entry(int x){return x+1;}')
+        self.assertEqual(q.returncode, 0, q.stderr)
+        self.assertNotIn('module asm', ir)
+
+    def test_unreferenced_boot_initcall_is_not_repeated(self):
+        q, ir = self.extract(r'''
+__attribute__((section(".init.text"),used)) int boot(void){return 0;}
+asm(".section .initcall5.init,\"a\"; init_record: .long boot - .; .previous");
+int entry(int x){return x+1;}
+''')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('module asm',ir)
+        self.assertNotIn('define dso_local i32 @boot',ir)
+
+    def test_initcall_record_referenced_by_selected_code_refuses(self):
+        q, _ = self.extract(r'''
+__attribute__((section(".init.text"),used)) int boot(void){return 0;}
+asm(".section .initcall5.init,\"a\"; init_record: .long boot - .; .previous");
+extern volatile int init_record;
+int entry(int x){return x+init_record;}
+''')
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'uses its initcall record',q.stderr)
+
+    def test_arbitrary_storage_cannot_masquerade_as_boot_record(self):
+        q, _ = self.extract(r'asm(".section .initcall5.init,\"a\"; init_record: .long 17; .previous"); int entry(int x){return x+1;}')
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'needs retained code/storage',q.stderr)
+
+    def test_boot_record_cannot_hide_selected_function_dependency(self):
+        q, _ = self.extract(r'''
+__attribute__((section(".init.text"),used,noinline)) int boot(int x){return x+1;}
+asm(".section .initcall5.init,\"a\"; init_record: .long boot - .; .previous");
+int entry(int x){return boot(x);}
+''')
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'needs retained code/storage',q.stderr)
+
+    def test_recipe_stops_before_objtool(self):
+        recipe = self.root/'cmd'
+        recipe.write_text('savedcmd_x.o := clang-18 -Ipath -DVALUE=\'"a b"\' -Wp,-MMD,x.d -pg -c -o x.o /source/x.c ; ./objtool --orc x.o\n')
+        self.assertEqual(compiler_command(recipe), ['clang-18', '-Ipath', '-DVALUE="a b"'])
+
+    def test_delayed_objtool_requires_saved_final_link_recipe(self):
+        recipe = self.root/'cmd'
+        recipe.write_text('savedcmd_x.o := clang-18 -flto -c -o x.o /source/x.c\n')
+        with self.assertRaisesRegex(ValueError, 'saved objtool'):
+            objtool_command(recipe, 'version.o', self.root)
+        (self.root/'.vmlinux.o.cmd').write_text('savedcmd_vmlinux.o := ld.lld-18 -r -o vmlinux.o x.o ; ./tools/objtool/objtool --orc --ibt --link vmlinux.o\n')
+        self.assertIsNone(objtool_command(recipe, 'version.o', self.root))
+        # An ordinary early invocation must still run on the supplied object.
+        recipe.write_text('savedcmd_x.o := clang-18 -c -o x.o /source/x.c ; ./objtool --orc x.o\n')
+        self.assertEqual(objtool_command(recipe, 'version.o', self.root),
+                         ['./objtool', '--orc', '--module', 'version.o'])
+
+
+if __name__ == '__main__':
+    unittest.main()

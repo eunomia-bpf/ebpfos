@@ -5,7 +5,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[3]; HERE=Path(__file__).resolve().parent
 MAIN=ROOT/'experiments/eval/usefulness-main'
-sys.path.insert(0,str(ROOT)); from runtime.measurement import table,table_rows
+sys.path.insert(0,str(ROOT)); from runtime.measure.measurement import table,table_rows
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from publication import locked,submit_locked
 from owned_rows import publish

@@ -11,7 +11,7 @@ actual registered target, loaded descriptors and BTF-generated migration.
 
 ## Product boundary operation
 
-[registered_entry.c](../../runtime/compiled/registered_entry.c) adds
+[registered_entry.c](../../runtime/link/compiled/registered_entry.c) adds
 `ebpfos_execution_begin_registered`. At a scheduling/entry boundary it claims
 the existing inventory writer, rechecks closed admission, selects the current
 registration cell, checks its owner/incarnation against the published binding,

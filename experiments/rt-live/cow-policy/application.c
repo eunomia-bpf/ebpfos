@@ -14,7 +14,7 @@
 #include <time.h>
 #include <unistd.h>
 #include <openssl/sha.h>
-#include "../../../runtime/include/cooperative_views.h"
+#include "../../../runtime/link/include/cooperative_views.h"
 #define SIZE (16UL<<20)
 #define PAGES (SIZE/4096)
 #define MAXJOBS 512

@@ -3,8 +3,8 @@
 import argparse,csv,gzip,json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from runtime.task_cohort import collect
-from runtime.named_cohort import write
+from runtime.process.task_cohort import collect
+from runtime.link.named_cohort import write
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)

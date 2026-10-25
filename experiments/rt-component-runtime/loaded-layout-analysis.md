@@ -10,7 +10,7 @@ object; live BusyBox-path replacement remains zero.
 
 ## Runtime and typed storage
 
-[`program_migration.c`](../../runtime/compiled/program_migration.c) takes a
+[`program_migration.c`](../../runtime/link/compiled/program_migration.c) takes a
 prepared loaded registration, its selected handle and its actual effect journal.
 The existing migration begin checks closed entry, complete fresh drain and
 prepared typed selection while reserving the inventory writer. Successful begin

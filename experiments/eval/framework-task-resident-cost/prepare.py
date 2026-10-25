@@ -16,7 +16,7 @@ with zipfile.ZipFile(old)as z:
   data=z.read('build/'+name);(build/name).write_bytes(data)
   if name in ['function-link','workload']:(build/name).chmod(0o755)
   intake.append(dict(member='build/'+name,bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),archive=str(old.relative_to(ROOT))))
-sys.path.insert(0,str(ROOT));from runtime.measurement_build import build_measurement
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement_build import build_measurement
 client=build_measurement(build,raw/'build')
 plan=dict(scope='task',resident_reuse=True,native_peer=True,functions=['__x64_sys_dup3'],clock='CLOCK_MONOTONIC_RAW',rounds=12,samples=4,warmups=1,workloads=[dict(name=n,argv=['/workload',n,'@OUTPUT@'])for n in ['tar','pairs']])
 (build/'plan.json').write_text(json.dumps(plan,indent=2)+'\n');(HERE/'plan.json').write_bytes((build/'plan.json').read_bytes())

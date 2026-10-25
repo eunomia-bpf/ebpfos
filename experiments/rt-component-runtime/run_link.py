@@ -44,7 +44,7 @@ def main():
             for suffix in ('.bin', '.json'):
                 packed(out / (label + suffix + '.gz'), (work / (label + suffix)).read_bytes())
         common = ['clang-18', '-O2', '-g', '-fno-vectorize', '-fno-slp-vectorize', '-fshort-wchar']
-        runtime = ROOT / 'runtime/compiled/link.c'
+        runtime = ROOT / 'runtime/link/compiled/link.c'
         for name, source in [('runtime', runtime), ('fixture', HERE / 'link_fixture.c')]:
             command(out, [*common, '-emit-llvm', '-c', source, '-o', work / (name + '.bc')], name)
         command(out, ['llvm-link-18', work / 'runtime.bc', work / 'fixture.bc',

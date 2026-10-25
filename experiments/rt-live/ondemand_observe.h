@@ -1,2 +1,2 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
-#include "../../runtime/host/entry_observer.h"
+#include "../../runtime/link/host/entry_observer.h"

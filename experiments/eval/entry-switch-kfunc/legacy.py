@@ -4,7 +4,7 @@ import csv,gzip,importlib.util,json,sys,tempfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(HERE.parent/'agent-evolution-memory-20261018'))
 from archive_replay import expand_run
-from runtime.measurement import report,table
+from runtime.measure.measurement import report,table
 
 def main():
  s=json.loads((ROOT/'.build/wk-whole-kernel/entry-switch-kfunc-current.json').read_text());raw,work=Path(s['raw']),Path(s['build'])

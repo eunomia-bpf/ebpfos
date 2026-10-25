@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #ifndef RT_LOAD_FIXTURE_H
 #define RT_LOAD_FIXTURE_H
-#include "../../runtime/compiled/load.h"
+#include "../../runtime/link/compiled/load.h"
 #include <linux/bpf.h>
 /* Test transport capacity; oversized preparation refuses, never truncates.
  * The product load API imposes no corresponding size limit. */

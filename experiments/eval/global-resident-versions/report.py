@@ -3,8 +3,8 @@ from pathlib import Path
 import argparse,csv,gzip,io,json,statistics,sys,tempfile,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
-from runtime.measurement import report as common_report,rows,table,table_rows
-from runtime.transactions import check_replies
+from runtime.measure.measurement import report as common_report,rows,table,table_rows
+from runtime.link.transactions import check_replies
 
 def report(raw,out):
  out.mkdir(parents=True,exist_ok=True);cohorts=[]

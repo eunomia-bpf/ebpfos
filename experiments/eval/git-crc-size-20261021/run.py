@@ -22,9 +22,9 @@ def main():
   (out/'source-context.json.gz').write_bytes((a.source_run/'context.json.gz').read_bytes())
   for name in ['api.h','manager.h','bound.h','fixture.h','load.h','link.h']:(w/name).write_bytes(gzip.decompress((a.source_run/(name+'.gz')).read_bytes()))
   for name,target in [('control.cpp','resident-control.cpp'),('support.h','support.h')]:(w/target).write_bytes(gzip.decompress((a.resident_run/(name+'.gz')).read_bytes()))
-  for directory in [w/'experiments/rt-component-runtime/sha-init',w/'runtime/compiled']:directory.mkdir(parents=True)
+  for directory in [w/'experiments/rt-component-runtime/sha-init',w/'runtime/link/compiled']:directory.mkdir(parents=True)
   for name in ['manager.h','bound.h','fixture.h']:(w/'experiments/rt-component-runtime/sha-init'/name).write_bytes((w/name).read_bytes())
-  for name in ['load.h','link.h']:(w/'runtime/compiled'/name).write_bytes((w/name).read_bytes())
+  for name in ['load.h','link.h']:(w/'runtime/link/compiled'/name).write_bytes((w/name).read_bytes())
   listing=git('source-list',['git','-C',ROOT/'kernel','ls-tree','-r','-l',revision]).decode();eligible=[]
   for line in listing.splitlines():
    metadata,path=line.split('\t',1);parts=metadata.split()

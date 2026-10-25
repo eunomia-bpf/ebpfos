@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #ifndef RT_SQLITE_EFFECT_TRIALS_H
 #define RT_SQLITE_EFFECT_TRIALS_H
-#include "../../../runtime/include/cooperative_effects.h"
+#include "../../../runtime/link/include/cooperative_effects.h"
 /* Workload checks, not a loader. Native uses ordinary Linux resource cleanup;
  * the compiled arm uses the public resource journal and existing view API. */
 static int resource_trial(unsigned group,unsigned round,int fd,void *retained,

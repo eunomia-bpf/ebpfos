@@ -2,7 +2,7 @@
   "raw": "results/p-change-records-20261024",
   "benchmark": "experiments/wk-change-study/results.csv",
   "classification": "results/p-change-strings-20261024/remaining/classification.json.gz",
-  "tool": "python3 -m runtime.native_abi --classification CLASSIFICATION --objects RECEIPTS --function-probe PROBE",
+  "tool": "python3 -m runtime.native.native_abi --classification CLASSIFICATION --objects RECEIPTS --function-probe PROBE",
   "abi_class": "record_or_other_abi",
   "source_manifest": "results/p-change-prototypes-20261024/fresh-source-manifest.json.gz",
   "native_registry": "results/p-change-records-20261024/full-export/native-set.def",

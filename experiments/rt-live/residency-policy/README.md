@@ -37,5 +37,5 @@ Uniform demand/eager, mixed, reverse and native-restored phases stay in the plan
 python3 experiments/rt-live/residency-policy/analyze.py \
   --raw results/rt-residency-policy-20261019-01 \
   --out experiments/rt-live/residency-policy-20261019-01-data/application
-python3 -m unittest runtime.test_application_comparison
+python3 -m unittest runtime.tests.test_application_comparison
 ```

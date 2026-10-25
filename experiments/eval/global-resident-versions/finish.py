@@ -3,7 +3,7 @@ from pathlib import Path
 import gzip,hashlib,json,subprocess,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(HERE))
-from runtime.measurement import table
+from runtime.measure.measurement import table
 from report import report
 from replay import check
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
@@ -11,7 +11,7 @@ sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import lo
 def main():
  state_path=ROOT/'.build/wk-whole-kernel/global-resident-current.json';s=json.loads(state_path.read_text());raw,work=Path(s['raw']),Path(s['build'])
  result=report(raw,HERE)
- for label,args in [('host-controls',[sys.executable,'-m','unittest','runtime.test_resident_versions','runtime.test_kernel_switch','runtime.test_kernel_selection','runtime.test_kernel_trace','runtime.test_complete_selection','runtime.test_empty_history','runtime.test_source_handoff']),('protocol-controls',[sys.executable,'experiments/rt-live/test_named_pipeline.py'])]:
+ for label,args in [('host-controls',[sys.executable,'-m','unittest','runtime.tests.test_resident_versions','runtime.tests.test_kernel_switch','runtime.tests.test_kernel_selection','runtime.tests.test_kernel_trace','runtime.tests.test_complete_selection','runtime.tests.test_empty_history','runtime.tests.test_source_handoff']),('protocol-controls',[sys.executable,'experiments/rt-live/test_named_pipeline.py'])]:
   p=subprocess.run(args,cwd=ROOT,capture_output=True);(raw/(label+'.log.gz')).write_bytes(gzip.compress(p.stdout+p.stderr,mtime=0));p.check_returncode()
  # No target or compiled-manager code changes accompany the new host selector.
  previous=ROOT/'results/wk-entry-switch-kfunc-20261019T023516Z/consumed-inputs.zip'
@@ -24,7 +24,7 @@ def main():
  assert code[0]==code[1]
  table(HERE,'controls',[dict(check='shared timing/transaction/cohort controls',observations=41,result='pass',KVM_calls=0),dict(check='named global/task transcript controls',observations=22,result='pass',KVM_calls=0),dict(check='actual original/proposal objects andauthority unchanged',observations=4,result='byte-identical',KVM_calls=0),dict(check='untimed compiled manager syscall instructions unchanged',observations=len(code[0]),result='byte-identical',KVM_calls=0)])
  with zipfile.ZipFile(raw/'readers.zip','w',zipfile.ZIP_DEFLATED)as z:
-  for name in ['runtime/measurement.py','runtime/kernel_switch.py','runtime/transactions.py','experiments/eval/global-resident-versions/report.py']:z.write(ROOT/name,'repository/'+name)
+  for name in ['runtime/measure/measurement.py','runtime/link/kernel_switch.py','runtime/link/transactions.py','experiments/eval/global-resident-versions/report.py']:z.write(ROOT/name,'repository/'+name)
  replayed=check(raw,HERE);table(HERE,'independent-readback',replayed)
  with zipfile.ZipFile(raw/'derived-build.zip','w',zipfile.ZIP_DEFLATED)as z:
   for p in work.rglob('*'):
@@ -62,7 +62,7 @@ Every primary table replays byte-identically from the eight original packed gues
   lesson=ROOT/'docs/lessons/performance-attribution.md';lesson.write_text(lesson.read_text()+'\nThe [October19 retained global-version study](../../experiments/eval/global-resident-versions/analysis.md) finds that the old service ignored explicit candidate numbers: a real request for1 kept2 while reporting success. Compare acknowledged bindings with the requested version, not only active names or transition history. The shared global service and transaction reader now enforce that request; actual malformed/unknown requests retain the prior binding and rollback passes. Actual target loads10→2 and warm API37.328→1.421ms distinguish retained selection from catalog re-offer; unchanged manager bytes and actual loaded-body receipts keep this separate from ordinary-call cost. Application gain37.366% in the retained boot does not causally explain its difference from36.781% in another placed-code boot. Raw: `results/wk-global-resident-20261019T030441Z/`.\n')
   status=ROOT/'experiments/wk-whole-kernel/STATUS.md';status.write_text(status.read_text().replace('**Broader PoC8 unaccepted**:','[Retained global selection](../eval/global-resident-versions/analysis.md):8KVM/600 jobs;warm API37.33→1.42ms,actual target loads10→2;37.366% application gain,0new names/proposals. **Broader PoC8 unaccepted**:'))
   paths=[HERE/'analysis.md',*HERE.glob('*.py'),*HERE.glob('*.csv'),*HERE.glob('*.json'),lesson,status]
-  paths += [ROOT/name for name in ['runtime/host/function_link_service.h','runtime/host/function_measure.cpp','runtime/measurement.py','runtime/transactions.py','runtime/test_resident_versions.py','runtime/MEASUREMENT.md']]
+  paths += [ROOT/name for name in ['runtime/link/host/function_link_service.h','runtime/link/host/function_measure.cpp','runtime/measure/measurement.py','runtime/link/transactions.py','runtime/tests/test_resident_versions.py','runtime/MEASUREMENT.md']]
   submit_locked(ROOT,phase,[str(p.relative_to(ROOT))for p in paths],note='WK implements minimal generic retained-version selection in the shared global service andactual requested-version readback,no waiting for another lane.8 KVM/600 real crypto jobs;old ignored selector reproduced/rejected,new14 request controls pass;warm API37.328→1.421ms,target loads10→2,application gain37.366%.0 new names/proposals;no kernel/verifier/budget orordinary-call change.41 host+22 transcript controls andpacked-output replay pass.')
  s['phase']='eight KVM/600 jobs andselector controls pass;primary replay checked;publication queued';state_path.write_text(json.dumps(s));print(json.dumps(dict(**result,primary_tables=len(replayed))),flush=True)
 

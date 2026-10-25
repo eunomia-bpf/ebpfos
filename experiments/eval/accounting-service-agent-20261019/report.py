@@ -3,7 +3,7 @@ from pathlib import Path
 from collections import Counter
 import argparse,gzip,json,statistics,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).parent))
-from runtime.measurement import report as common_report,rows,table,table_rows
+from runtime.measure.measurement import report as common_report,rows,table,table_rows
 from run import checks
 
 def report(raw,out):

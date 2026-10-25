@@ -3,7 +3,7 @@
 import argparse,csv,gzip,json,random,re,statistics,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from runtime.pipeline import check_plan
+from runtime.link.pipeline import check_plan
 here=Path(__file__).resolve().parent
 p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,default=Path('results/rt-group-query-common-compiler-20261022-01'));p.add_argument('--out',type=Path,default=here/'results.csv');p.add_argument('--runs',nargs='+',default=['receipt','priced-1','priced-2']);p.add_argument('--phase-prefix',default='matched-');a=p.parse_args();r=a.raw
 columns=['kind','run','arm','group','policy','version','metric','value','low','high','detail'];rows=[]

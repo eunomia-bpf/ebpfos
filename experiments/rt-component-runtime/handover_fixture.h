@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #ifndef RT_HANDOVER_FIXTURE_H
 #define RT_HANDOVER_FIXTURE_H
-#include "../../runtime/compiled/execution.h"
+#include "../../runtime/link/compiled/execution.h"
 struct rt_handover_request { unsigned int operation, slot, seed, pad; ebpfos_u64 incarnation; };
 struct rt_handover_provider { struct ebpfos_link_contract contract; ebpfos_u64 version; };
 struct rt_handover_data {

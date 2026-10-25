@@ -34,7 +34,7 @@ The analysis, CSV, config and patch files stay in place. The catalog marks these
 ## Shared code that replaces per-study scripts
 
 - **Guests:** `tools/kvm_guest.py`.
-- **Pipeline stages:** `runtime/pipeline.py`.
+- **Pipeline stages:** `runtime/link/pipeline.py`.
 - **Linking stages:** `tools/rt.py`.
 - **Effects analysis:** `tools/componentizer/effects` (owner U). It replaces the field-write analyses in `experiments/p-asm-files` (record and address-copy writers), `experiments/pp-process-versions` (field and effect reports), `experiments/u-imports` (field writers) and `experiments/rt-linking` (source effects).
 - **Kept for now:** 370 studies whose code other code still references (`kept_referenced=1` in the catalog). They are candidates for moving into `tools/`.

@@ -1,7 +1,7 @@
 """Resident switching must preserve the actual preflight candidate binding."""
 import csv,gzip,io,json,tempfile,unittest,zipfile
 from pathlib import Path
-from runtime.measurement import report
+from runtime.measure.measurement import report
 
 class ResidentMeasurement(unittest.TestCase):
  def setUp(self):

@@ -21,7 +21,7 @@ publication, a generated layout migration, checked journal reversal and actual
 descriptor closure. This step exercises concurrent acceptance against those
 existing product operations; it does not add a new allocator implementation.
 
-Product `runtime/compiled/arrival.c` already returns a scalar to each caller and
+Product `runtime/link/compiled/arrival.c` already returns a scalar to each caller and
 serializes acceptance and claims with the execution inventory's atomic writer.
 The command entry in `entry_set_fixture.c` previously put that result in one
 shared data field. That transport was sufficient for its single controlling

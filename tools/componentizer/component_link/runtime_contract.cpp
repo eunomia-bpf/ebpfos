@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Serialize the existing BTF model's link contract for the compiled runtime.
 #include "../../ownership/btf_model.h"
-#include "../../../runtime/compiled/link.h"
+#include "../../../runtime/link/compiled/link.h"
 #include "llvm/Support/Endian.h"
 #include "llvm/Support/raw_ostream.h"
 #include <bpf/libbpf.h>

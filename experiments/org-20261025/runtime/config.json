@@ -1,0 +1,22 @@
+{
+  "raw": "results/org-20261025/runtime",
+  "moves": 217,
+  "groups": [
+    "link",
+    "process",
+    "native",
+    "measure",
+    "tests"
+  ],
+  "image": ".build/wk-link-image/image/arch/x86/boot/bzImage",
+  "tools": {
+    "link_units_reader": "/var/tmp/ebpfos-org/tools/link-units-reader",
+    "entry_reserver": "/var/tmp/ebpfos-org/tools/reserver",
+    "version_extractor": "/var/tmp/ebpfos-org/tools/native-version"
+  },
+  "cohorts": [
+    "census-3707",
+    "census-1465"
+  ],
+  "scope": "runtime paths and existing controls; frozen link-unit preparation only"
+}

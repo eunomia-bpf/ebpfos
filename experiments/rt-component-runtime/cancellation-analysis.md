@@ -24,7 +24,7 @@ replacement claim. The combined publication path already reversed this failure;
 the observed gap is its public cancellation path after a separately returned
 ledger failure.
 
-`runtime/compiled/migration.c` now takes the transaction's ledger and migration
+`runtime/link/compiled/migration.c` now takes the transaction's ledger and migration
 domain in abort. Under the still-reserved writer it validates and reverses the
 applied ledger prefix. Only successful reversal, or an already reversed ledger,
 permits the cursor to become aborted and the writer to be released. No source

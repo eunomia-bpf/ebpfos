@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT))
-from runtime.compatibility import compare
+from runtime.link.compatibility import compare
 BODY='''get_file(file);
  rcu_read_lock();
  spin_lock(&file->f_lock);

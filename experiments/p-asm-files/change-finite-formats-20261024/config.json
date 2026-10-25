@@ -1,7 +1,7 @@
 {
   "raw": "results/p-change-finite-formats-20261024",
   "benchmark": "experiments/wk-change-study/results.csv",
-  "tool": "python3 -m runtime.native_variadic inventory/export --classification CLASSIFICATION",
+  "tool": "python3 -m runtime.native.native_variadic inventory/export --classification CLASSIFICATION",
   "scope": "100 fixes;156 source cuts;same final types.so and image in both arms",
   "source_manifest": "results/p-change-prototypes-20261024/fresh-source-manifest.json.gz",
   "native_registry": "results/p-change-finite-formats-20261024/export/native-set.def",

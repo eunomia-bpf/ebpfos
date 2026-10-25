@@ -2,9 +2,9 @@
 import argparse,csv,gzip,hashlib,io,json,math,statistics,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from runtime.pipeline import check_plan
-from runtime.task_cohort import collect
-from runtime.named_cohort import write
+from runtime.link.pipeline import check_plan
+from runtime.process.task_cohort import collect
+from runtime.link.named_cohort import write
 
 def packed(path):return json.loads(gzip.decompress(path.read_bytes()))
 def table(path):return list(csv.DictReader(io.StringIO(gzip.decompress(path.read_bytes()).decode())))

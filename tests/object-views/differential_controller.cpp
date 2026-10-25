@@ -2,7 +2,7 @@
 // Test the captured differential consumer with original-source load authority.
 // The shared reader produces both reports from the same original IR. This
 // adapter adds no field analysis and is not the production admission path.
-#include "../../runtime/host/source_compatibility.h"
+#include "../../runtime/link/host/source_compatibility.h"
 #include "../../tools/componentizer/effects/field_authority.h"
 
 namespace ebpfos::effects {
@@ -23,5 +23,5 @@ inline std::vector<ebpfos_named_field_access> testOriginalFieldAuthority(
 // Use the existing controller for source checks, verification and publication.
 // Only its original-report transport is replaced in this test executable.
 #define originalFieldAuthority testOriginalFieldAuthority
-#include "../../runtime/host/object_link.cpp"
+#include "../../runtime/link/host/object_link.cpp"
 #undef originalFieldAuthority

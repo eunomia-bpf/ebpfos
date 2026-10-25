@@ -93,7 +93,7 @@ Already-lowered instruction descriptors must still name their actual execution-i
 primitive; stale numeric bindings refuse. An optimized second compilation supplies
 the candidate version.
 
-`runtime/compiled/native_function.c` dispatches the same bind/update/remove
+`runtime/link/compiled/native_function.c` dispatches the same bind/update/remove
 requests for every entry. The manager in this directory is C compiled by the
 project pipeline into verified eBPF. Preparation owns both program descriptors;
 `ebpfos_program_batch_take` transfers them to live-code ownership before

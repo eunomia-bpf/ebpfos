@@ -11,7 +11,7 @@
   "successful": "current",
   "native_regression": "native-regression",
   "retained_compiler_inputs": "fault.o.gz,peer.o.gz,fault-source.bc.gz,peer-source.bc.gz,versions.json.gz",
-  "report": "python3 -m runtime.measurement RAW/current results/rt-file-direct-fault-20261024-01 --kind mixed-file-rollback --out OUT",
+  "report": "python3 -m runtime.measure.measurement RAW/current results/rt-file-direct-fault-20261024-01 --kind mixed-file-rollback --out OUT",
   "scratch_cap_gib": 40,
   "scope": "single session; effect-free private guard fault only; native global code trusted"
 }

@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 import csv,gzip,hashlib,json,shutil,subprocess,sys,time
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
-from runtime.measurement import table
+from runtime.measure.measurement import table
 
 def retained_image():
  retained=ROOT/'experiments/p-asm-files/context-transfer-20261018/retained.csv'

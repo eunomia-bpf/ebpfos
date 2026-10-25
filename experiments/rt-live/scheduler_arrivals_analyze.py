@@ -3,8 +3,8 @@
 import argparse,csv,gzip,json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from runtime.batch_report import report
-from runtime.named_cohort import rows,write
+from runtime.link.batch_report import report
+from runtime.link.named_cohort import rows,write
 
 def read(path):return json.loads(gzip.decompress(path.read_bytes()))
 def table(path):return list(csv.DictReader(gzip.decompress(path.read_bytes()).decode().splitlines()))

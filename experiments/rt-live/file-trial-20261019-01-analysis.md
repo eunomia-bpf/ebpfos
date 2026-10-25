@@ -158,7 +158,7 @@ python3 experiments/rt-live/file_trial_analyze.py \
   --out experiments/rt-live/file-trial-20261019-01-data/application
 python3 tools/rt.py report-task \
   --run results/rt-file-trial-20261019-01/observed-history --out LIVE
-python3 -m unittest runtime.test_failure_rollback runtime.test_task_workload
+python3 -m unittest runtime.tests.test_failure_rollback runtime.tests.test_task_workload
 ```
 
 Strong usefulness over adaptive uniform remains failed for the closed getgroups

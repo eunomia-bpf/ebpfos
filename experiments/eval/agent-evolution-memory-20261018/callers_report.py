@@ -3,8 +3,8 @@ from pathlib import Path
 import gzip,json,re,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
-from runtime.measurement import rows,table
-from runtime.named_cohort import collect_session
+from runtime.measure.measurement import rows,table
+from runtime.link.named_cohort import collect_session
 
 def main():
  if len(sys.argv)==4:raw,work,out=map(Path,sys.argv[1:])

@@ -12,4 +12,4 @@ Raw: `results/p-named-pipeline-20261018/`; real four-vCPU KVM, same retained ima
 
 After pushed `5b0d1d4db`, retire raw and duplicate/rebuildable scratch: 1630208 allocated path bytes (not net free-space gain). Actual controller/manager, observer and all 63 candidate object/authority pairs retain in the one P root. [Retirement](retirement.csv).
 
-RT’s concurrent move to `runtime.batch` removes reader helpers from the old compatibility shim; the host controls initially raised ImportError. They now follow the shared module and all seven pass again; no guest input or execution claim changes.
+RT’s concurrent move to `runtime.link.batch` removes reader helpers from the old compatibility shim; the host controls initially raised ImportError. They now follow the shared module and all seven pass again; no guest input or execution claim changes.

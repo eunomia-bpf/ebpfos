@@ -1,6 +1,6 @@
 # Original-source lists on the common runtime pipeline
 
-`python3 tools/rt.py source` (also `python3 -m runtime.source`) lowers an
+`python3 tools/rt.py source` (also `python3 -m runtime.link.source`) lowers an
 explicit list of original LLVM units, verifies them, offers every complete-load
 admission to the common entry compiler, and runs the emitted entries through
 RT's named link service. It shares the existing compiler passes, writer-table
@@ -69,7 +69,7 @@ matching source admission. The complete named catalog retains compiler and
 verifier stops as non-emitted refusals instead of dropping those names.
 The final summary's `runtime.linked_here` comes from checked acknowledgements;
 it is a scoped peak active count,not a new-name or whole-image headline.
-The runtime inputs have the same schema as `runtime.batch`: `sdk`, `libbpf`,
+The runtime inputs have the same schema as `runtime.link.batch`: `sdk`, `libbpf`,
 `authority`, `authority_load` and `source`. Named command files use the existing
 RT service schema; `--commands` passes one through unchanged. Without one, the
 shared runner links the prepared set, unlinks it and exercises both rollback
@@ -92,7 +92,7 @@ not imply an atomic multi-function switch or reversal of workload data effects.
 
 `--workload` selects a workload script and repeated `--workload-file` arguments
 install its application files by basename, using the shared batch interface.
-For example, [host/map_workload.cpp](host/map_workload.cpp) exercises ordinary
+For example, [host/map_workload.cpp](link/host/map_workload.cpp) exercises ordinary
 map allocation, update, lookup and deferred freeing without selecting or
 calling kernel functions itself. Its pacing delay is not a quiescence proof.
 

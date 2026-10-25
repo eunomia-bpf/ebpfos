@@ -12,7 +12,7 @@ def main():
  p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/wk-typed-store-20261014T092314Z/image')
  a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir()
  try:
-  for path in [*HERE.glob('*.c'),*HERE.glob('*.h'),*HERE.glob('*.cpp'),Path(__file__),HERE.parent/'time_transport.h',ROOT/'runtime/compiled/load.c',ROOT/'runtime/compiled/load.h',ROOT/'tools/componentizer/component_link/compiled_imports.cpp',ROOT/'tools/componentizer/component_link/test_unused_pointer_imports.py']:
+  for path in [*HERE.glob('*.c'),*HERE.glob('*.h'),*HERE.glob('*.cpp'),Path(__file__),HERE.parent/'time_transport.h',ROOT/'runtime/link/compiled/load.c',ROOT/'runtime/link/compiled/load.h',ROOT/'tools/componentizer/component_link/compiled_imports.cpp',ROOT/'tools/componentizer/component_link/test_unused_pointer_imports.py']:
    packed(out/(path.name+'.gz'),path.read_bytes())
   record=restore_compiler(ROOT/'results/rt-busybox-rseq-entry-20261014-06',work/'compiler');packed(out/'compiler-record.json.gz',json.dumps(record,indent=2).encode())
   rr=restore_compiler(ROOT/'results/rt-busybox-rseq-entry-20261014-06',work/'runtime-compiler',namespace='runtime-compiler');packed(out/'runtime-compiler-record.json.gz',json.dumps(rr,indent=2).encode())
@@ -61,7 +61,7 @@ def main():
   command(out,['llvm-link-18',provider,work/'lowered-bound.bc','-o',work/'closure.bc'],'source-closure')
   emit('component',work/'closure.bc')
   native=[];units=[]
-  for name,path in [('load',ROOT/'runtime/compiled/load.c'),('manager',HERE/'manager.c')]:
+  for name,path in [('load',ROOT/'runtime/link/compiled/load.c'),('manager',HERE/'manager.c')]:
    command(out,[*common,'-emit-llvm','-c',path,'-o',work/(name+'.bc')],name+'-source');units.append(work/(name+'.bc'))
    target=work/(name+'-native.o');command(out,[*common,'-DEBPFOS_LOAD_NATIVE_ORACLE','-Drt_rseq_manager=native_rseq_manager','-Drt_rseq_manager_state=native_rseq_manager_state','-c',path,'-o',target],name+'-native');native.append(target)
   command(out,['llvm-link-18',*units,'-o',work/'manager-input.bc'],'manager-link');emit('manager',lower('manager',work/'manager-input.bc',runtime=True))

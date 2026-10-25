@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #include "reference_fixture.h"
 #ifdef RT_REFERENCE_EFFECTS
-#include "../../runtime/compiled/execution_writer.h"
+#include "../../runtime/link/compiled/execution_writer.h"
 #endif
 #define SEC(s) __attribute__((section(s),used))
 #ifdef RT_VM_MANAGER_HANDOVER

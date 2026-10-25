@@ -7,7 +7,7 @@ spec=importlib.util.spec_from_file_location('retirement_helpers',ROOT/'experimen
 sys.path.insert(0,str(ROOT/'experiments/eval/agent-evolution-memory-20261018'))
 from archive_replay import check_archive
 from replay import check
-from runtime.measurement import table,table_rows
+from runtime.measure.measurement import table,table_rows
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 
 def main():

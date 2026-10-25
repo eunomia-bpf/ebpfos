@@ -319,7 +319,7 @@ class Study:
         return subprocess.check_output(['git', '-C', self.history, *args], env=self.environment)
 
     def discover(self):
-        from runtime.source_names import source_manifest
+        from runtime.link.source_names import source_manifest
         canonical = Path(self.config['source_names'])
         with gzip.open(canonical, 'rt') as stream:
             names = sorted({line.strip().split('\t')[1] for line in stream if '\t' in line})
@@ -412,7 +412,7 @@ class Study:
             '/usr/lib/llvm-18/lib/libclang-cpp.so.18.1', '-Wl,-z,defs', '-o', self.tools / 'function-spans.so'])
 
     def frontend(self, candidate):
-        from runtime.native_build import compiler_command
+        from runtime.native.native_build import compiler_command
         commit = candidate['commit']
         replay = self.replay(candidate)
         result = dict(candidate, functions=[], footprint_complete=not candidate['header_changes'],
@@ -463,7 +463,7 @@ class Study:
                         env={k:v for k,v in self.environment.items() if k not in ('EBPFOS_NATIVE_SET','EBPFOS_SOURCE_ROOTS')})
                     if promoted.returncode:built = promoted
                 recipe = directory / (version + '.cmd')
-                from runtime.native_build import recipe_commands
+                from runtime.native.native_build import recipe_commands
                 original = self.build / member['recipe']
                 argv = recipe_commands(original)[0]
                 argv = argv[:-1] + ['-ivfsoverlay', str(replay[version+'_overlay'])] + argv[-1:]

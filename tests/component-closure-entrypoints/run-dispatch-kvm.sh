@@ -44,11 +44,11 @@ cc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 if [ "$mode" = api ]; then
 	cc -O2 -static -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ \
 		-DRUNTIME_API -DDISPATCH_CALL_BTF_ID="$call_id" \
-		-I"$root/cmd" -I"$root/runtime/include" \
+		-I"$root/cmd" -I"$root/runtime/link/include" \
 		-I"$root/kernel/include/uapi" \
 		"$tests/runner-dispatch.c" "$root/cmd/ebpfos-elf.c" \
-		"$root/runtime/ebpfos_runtime.c" \
-		"$root/runtime/ebpfos_control.c" -o "$work/runner"
+		"$root/runtime/link/ebpfos_runtime.c" \
+		"$root/runtime/link/ebpfos_control.c" -o "$work/runner"
 else
 	cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 		-DDISPATCH_CALL_BTF_ID="$call_id" \
@@ -56,8 +56,8 @@ else
 		"$tests/runner-dispatch.c" "$root/cmd/ebpfos-elf.c" \
 		-o "$work/runner"
 	cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-		-I"$root/runtime/include" -I"$root/kernel/include/uapi" \
-		"$root/cmd/ebpfosctl.c" "$root/runtime/ebpfos_control.c" \
+		-I"$root/runtime/link/include" -I"$root/kernel/include/uapi" \
+		"$root/cmd/ebpfosctl.c" "$root/runtime/link/ebpfos_control.c" \
 		-o "$work/ebpfosctl"
 fi
 

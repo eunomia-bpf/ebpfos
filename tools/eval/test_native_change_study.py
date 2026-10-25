@@ -57,7 +57,7 @@ class NativeStudyTest(unittest.TestCase):
             self.assertNotIn(str(source).encode(), result.stdout.split(b'private unnamed_addr constant')[1])
 
     def test_native_replay_uses_changed_headers_with_the_saved_recipe(self):
-        from runtime.native_build import compiler_command
+        from runtime.native.native_build import compiler_command
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             (root/'value.h').write_text('#define VALUE 1\n')

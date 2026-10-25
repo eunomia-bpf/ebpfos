@@ -60,7 +60,7 @@ source/layout comparisons and the default regression complete separately.
 
 That repair also exposes a normal-exit race: polling only while QEMU is alive
 can miss the marker it wrote immediately before exiting. The
-[collection-tail host control](../../tools/test_guest_consumers.py) reproduces
+[collection-tail host control](../../runtime/tests/test_guest_consumers.py) reproduces
 three false failures and one false completion status in the actual consumer
 logic. Read the final serial after cleanup, retain the original successful
 status/CPU/output checks, and distinguish observed completion from actual host

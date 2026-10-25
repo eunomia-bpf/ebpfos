@@ -2,28 +2,28 @@
 #ifndef RT_REFERENCE_FIXTURE_H
 #define RT_REFERENCE_FIXTURE_H
 #include "load_fixture.h"
-#include "../../runtime/compiled/program.h"
+#include "../../runtime/link/compiled/program.h"
 #include "reference_call.h"
 #ifdef RT_REGISTERED_ARRIVALS
-#include "../../runtime/compiled/registered_arrival.h"
+#include "../../runtime/link/compiled/registered_arrival.h"
 #endif
 #ifdef RT_REGISTERED_ENTRY
-#include "../../runtime/compiled/registered_entry.h"
+#include "../../runtime/link/compiled/registered_entry.h"
 #endif
 #ifdef RT_REFERENCE_STORAGE
-#include "../../runtime/compiled/storage.h"
+#include "../../runtime/link/compiled/storage.h"
 #endif
 #if defined(RT_REFERENCE_DATA_ARRIVALS) || defined(RT_REGISTERED_STORAGE)
-#include "../../runtime/compiled/storage_arrivals.h"
+#include "../../runtime/link/compiled/storage_arrivals.h"
 #endif
 #if defined(RT_REFERENCE_ARRIVALS) || defined(RT_REGISTERED_ARRIVALS)
-#include "../../runtime/compiled/arrival.h"
+#include "../../runtime/link/compiled/arrival.h"
 #endif
 #ifdef RT_REFERENCE_EFFECTS
-#include "../../runtime/compiled/program_effects.h"
+#include "../../runtime/link/compiled/program_effects.h"
 #endif
 #ifdef RT_REFERENCE_LAYOUT
-#include "../../runtime/compiled/program_migration.h"
+#include "../../runtime/link/compiled/program_migration.h"
 #endif
 struct rt_reference_data {
  struct rt_load_data load;

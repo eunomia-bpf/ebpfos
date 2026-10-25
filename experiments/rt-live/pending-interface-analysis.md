@@ -8,7 +8,7 @@ on that map; the client writes and dispatches before attempting its unreadable
 reply lookup. Candidate verification/composition still use the healthy manager.
 The optional temporary manager closes after the command; the caller's existing
 journal independently retains both selection leases. No errno is fabricated.
-[Command](../rt-component-runtime/README.md), [transport](../../runtime/host/selection_transport.h).
+[Command](../rt-component-runtime/README.md), [transport](../../runtime/link/host/selection_transport.h).
 
 Replies explicitly mark `selection_known:false` while recovery is pending.
 Their `active`/`bindings` are then the last acknowledged logical selection, not

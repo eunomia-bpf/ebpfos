@@ -38,12 +38,12 @@ def main():
     try:
         inputs=[Path(__file__),HERE/'run_minmax.py',*[HERE/name for name in ('layout_types.h','layout_fixture.h','layout_schema.c',
           'layout_segment.c','layout_storage.c','layout_fixture.c','layout_control.cpp','layout_native_prefix.c','layout_relayout_refusals.c','minmax_fixture.h')],
-          *[ROOT/f'runtime/compiled/{name}.{suffix}' for name in units if name!='execution_effects' for suffix in ('c','h')],
-          ROOT/'runtime/compiled/execution_effects.c',ROOT/'runtime/compiled/execution_writer.h',
+          *[ROOT/f'runtime/link/compiled/{name}.{suffix}' for name in units if name!='execution_effects' for suffix in ('c','h')],
+          ROOT/'runtime/link/compiled/execution_effects.c',ROOT/'runtime/link/compiled/execution_writer.h',
           *[link/name for name in ('version_object.cpp','elf_prepare.cpp','elf_link.cpp','runtime_contract.cpp','loaded_exports.cpp','loaded_exports.h')],
           migrate/'append_layout.cpp',migrate/'typed_migration.cpp',migrate/'value_relayout.cpp',migrate/'value_layout.h',ROOT/'tools/ownership/btf_model.cpp',
           ROOT/'tools/ownership/btf_model.h',ROOT/'tools/componentizer/debug_linkage.h']
-        if args.runtime_handover:inputs += [HERE/n for n in ('handover_fixture.h','handover_fixture.c','handover_driver.c','handover_control.cpp')]+[ROOT/'runtime/compiled/migration.c',ROOT/'runtime/compiled/migration.h']
+        if args.runtime_handover:inputs += [HERE/n for n in ('handover_fixture.h','handover_fixture.c','handover_driver.c','handover_control.cpp')]+[ROOT/'runtime/link/compiled/migration.c',ROOT/'runtime/link/compiled/migration.h']
         if args.runtime_handover or args.global_import_controls:inputs += [HERE/'test_global_imports.py',HERE/'global_import_fixture.c']
         for path in inputs:packed(out/(path.name+'.gz'),path.read_bytes())
         record=restore_compiler(args.compiler_run,work/'compiler');packed(out/'compiler-record.json.gz',json.dumps(record,indent=2).encode())
@@ -105,7 +105,7 @@ def main():
             lowered=lower(name,current);command(out,[work/'version-object',lowered,work/(name+'-named.bc'),name+'_'],name+'-names');emit(name,work/(name+'-named.bc'))
         bitcode=[];native=[]
         for name in units:
-            path=ROOT/f'runtime/compiled/{name}.c';command(out,[*common,'-emit-llvm','-c',path,'-o',work/(name+'.bc')],name+'-source');bitcode.append(work/(name+'.bc'))
+            path=ROOT/f'runtime/link/compiled/{name}.c';command(out,[*common,'-emit-llvm','-c',path,'-o',work/(name+'.bc')],name+'-source');bitcode.append(work/(name+'.bc'))
             command(out,[*common,'-c',path,'-o',work/(name+'-native.o')],name+'-native');native.append(work/(name+'-native.o'))
         native_flags=['-DRT_LAYOUT_NATIVE','-Drt_layout_control_data=native_layout_control_data','-Drt_layout_old=native_layout_old',
                       '-Drt_layout_new=native_layout_new','-Drt_layout_worker=native_layout_worker','-Drt_layout_manager=native_layout_manager','-Drt_layout_hold=native_layout_hold']
@@ -127,7 +127,7 @@ def main():
             command(out,[*common,*native_flags,'-c',HERE/'handover_fixture.c','-o',work/'handover-native.o'],'handover-native');native.append(work/'handover-native.o')
             for version in (1,2):
                 name='rt'+str(version);members=[];native_members=[]
-                for unit,path in (('migration',ROOT/'runtime/compiled/migration.c'),('driver',HERE/'handover_driver.c'),('generated',work/'generated.c')):
+                for unit,path in (('migration',ROOT/'runtime/link/compiled/migration.c'),('driver',HERE/'handover_driver.c'),('generated',work/'generated.c')):
                     target=work/(name+'-'+unit+'.bc');native_target=work/(name+'-'+unit+'-native.bc')
                     command(out,[*common,f'-DRT_RUNTIME_VERSION={version}','-emit-llvm','-c',path,'-o',target],name+'-'+unit+'-source');members.append(target)
                     command(out,[*common,f'-DRT_RUNTIME_VERSION={version}',*native_flags,'-emit-llvm','-c',path,'-o',native_target],name+'-'+unit+'-native-source');native_members.append(native_target)

@@ -7,7 +7,7 @@ STATE=ROOT/'.build/wk-whole-kernel/agent-applications-current.json'
 def main():
  state=json.loads(STATE.read_text());raw,work=Path(state['raw']),Path(state['build'])
  files={r['name']:work/r['name']for r in csv.DictReader((HERE/'inputs.csv').open())}
- spec=importlib.util.spec_from_file_location('transfer_frozen_transport',work/'source/runtime/pipeline.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+ spec=importlib.util.spec_from_file_location('transfer_frozen_transport',work/'source/runtime/link/pipeline.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
  (raw/'repeat.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
  launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\n/function-measure /function-link /catalog-v0.json /manager.o /output resident /plan.json > /output/client.log 2>&1\necho $? > /output/controller.rc\n'
  image=Path('/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage')

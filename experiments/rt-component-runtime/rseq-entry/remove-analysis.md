@@ -44,7 +44,7 @@ native body while registered. No native-body instruction counter is claimed.
 
 ## Compiled policy and generic L1 operation
 
-`runtime/compiled/load.c` calls existing `BPF_LINK_DETACH` through the existing
+`runtime/link/compiled/load.c` calls existing `BPF_LINK_DETACH` through the existing
 privileged syscall-program helper. L1 adds that helper command and a generic
 synchronous detach operation for native, non-sleepable tracing links. It
 rejects sleepable, session, extension, BPF-target and other link operations;
@@ -70,7 +70,7 @@ The API does not resurrect a registration, even if an external descriptor
 keeps the link object alive. Native/BPF source execution after removal is
 measured separately from registration/reference ownership.
 
-`runtime/compiled/tracing.c` records REMOVING while waiting. A refusal restores
+`runtime/link/compiled/tracing.c` records REMOVING while waiting. A refusal restores
 BOUND. Successful detach records DETACHED before descriptor close; close failure
 retains that state and descriptor for cleanup retry, rather than claiming a
 live registration was restored. Successful close clears descriptors and leaves

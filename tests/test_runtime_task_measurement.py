@@ -1,7 +1,7 @@
 """Join actual service descendants; reject native peer hits and lost counts."""
 import csv,gzip,io,json,tempfile,unittest
 from pathlib import Path
-from runtime.measurement import checked_task_measurement_boot
+from runtime.measure.measurement import checked_task_measurement_boot
 class TaskMeasurement(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)/'counted';self.root.mkdir()

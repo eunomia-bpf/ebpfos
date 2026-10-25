@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'experiments/eval/named-file-costs'))
 from retire import remove,pushed
 sys.path.insert(0,str(HERE));from replay import check
-from runtime.measurement import table
+from runtime.measure.measurement import table
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 
 def main():

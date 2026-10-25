@@ -4,7 +4,7 @@ import argparse,gzip,json,os,shutil,subprocess,sys,time,zipfile
 ROOT=Path(__file__).resolve().parents[4];HERE=Path(__file__).resolve().parent
 RAW=ROOT/'results/wk-open-image-20261018T032107Z'
 BUILD=ROOT/'.build/wk-whole-kernel/wk-open-image-20261018T032107Z'
-sys.path.insert(0,str(ROOT));from runtime.measurement import table,table_rows
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import table,table_rows
 
 def allocated(path):
  files=[path]if path.is_file()else[p for p in path.rglob('*')if p.is_file()and not p.is_symlink()]

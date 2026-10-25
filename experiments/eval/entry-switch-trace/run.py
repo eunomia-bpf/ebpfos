@@ -4,8 +4,8 @@ from datetime import datetime,timezone
 import gzip,hashlib,json,subprocess,sys,time,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
-from runtime.pipeline import guest
-from runtime.measurement import table
+from runtime.link.pipeline import guest
+from runtime.measure.measurement import table
 
 def main():
  stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ');raw=ROOT/'results'/('wk-entry-switch-trace-'+stamp);work=ROOT/'.build/wk-whole-kernel'/raw.name
@@ -36,7 +36,7 @@ def main():
  (raw/'client-build.json.gz').write_bytes(gzip.compress(json.dumps(dict(argv=argv,rc=result.returncode)).encode()+b'\n'+result.stdout+result.stderr,mtime=0));result.check_returncode()
  with zipfile.ZipFile(raw/'consumed-inputs.zip','w',zipfile.ZIP_DEFLATED) as z:
   for name,p in files.items():z.write(p,'build/'+name)
-  for p in [Path(__file__),ROOT/'runtime/pipeline.py',ROOT/'runtime/measurement.py',ROOT/'tools/kvm_guest.py']:z.write(p,'source/'+str(p.relative_to(ROOT)))
+  for p in [Path(__file__),ROOT/'runtime/link/pipeline.py',ROOT/'runtime/measure/measurement.py',ROOT/'tools/kvm_guest.py']:z.write(p,'source/'+str(p.relative_to(ROOT)))
  table(HERE,'inputs',[dict(name=n,bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for n,p in files.items()])
  image=Path('/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage')
  # First traced pilot; only cold functions are instrumented. Retain refusals.

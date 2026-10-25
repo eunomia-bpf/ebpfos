@@ -1,7 +1,7 @@
 {
   "raw": "results/p-change-declarations-20261024",
   "benchmark": "experiments/wk-change-study/results.csv",
-  "tool": "python3 -m runtime.native_abi --binding-class checked_native_declaration_not_selected --classification CLASSIFICATION --objects RECEIPTS --function-probe PROBE",
+  "tool": "python3 -m runtime.native.native_abi --binding-class checked_native_declaration_not_selected --classification CLASSIFICATION --objects RECEIPTS --function-probe PROBE",
   "source_manifest": "results/p-change-prototypes-20261024/fresh-source-manifest.json.gz",
   "native_registry": "results/p-change-declarations-20261024/class-export/native-set.def",
   "image_sha256": "4626283584fb1597a1f2455c635936821c580d465b0d0498d06194e850df2ddd",

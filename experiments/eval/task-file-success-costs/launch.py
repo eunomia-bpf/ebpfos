@@ -16,6 +16,6 @@ assert hashlib.sha256(image.read_bytes()).hexdigest()=='3d95e1249585bbca18e57c96
 session=dict(image=str(image),files={p.name:str(p)for p in build.iterdir()if p.is_file()},controller='function-link',manager='task-manager.o',catalog='catalog.json',measurement='plan.json',count_environment=dict(RT_LINK_COUNT_PLAN='/sample-plan.json',RT_LINK_COUNT_OBJECT='/observer.o'),memory_mib=2048,timeout_seconds=600)
 (HERE/'session.json').write_text(json.dumps(session,indent=2)+'\n')
 state.update(phase='four KVM arms pending',image=str(image));STATE.write_text(json.dumps(state))
-sys.path.insert(0,str(ROOT));from runtime.measure import run_plan
+sys.path.insert(0,str(ROOT));from runtime.measure.measure import run_plan
 run_plan(session,HERE,build,raw/'task-manager')
 state['phase']='four KVM arms complete; extraction pending';STATE.write_text(json.dumps(state))

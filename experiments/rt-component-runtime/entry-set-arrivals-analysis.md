@@ -18,7 +18,7 @@ closure. This continues the [complete-entry layout step](entry-set-layout-analys
 it adds no native/eBPF routing bridge, compiler rule, native-set entry,
 KOperation, kernel or verifier change, or whole-image run.
 
-Product C [arrival.c](../../runtime/compiled/arrival.c) is unchanged. The new
+Product C [arrival.c](../../runtime/link/compiled/arrival.c) is unchanged. The new
 fixture mode compiles it together with the complete-entry loading, execution,
 drain, typed selection, journal and migration runtime through the project's
 retained LLVM pipeline. The compiled manager uses stock program-load/close

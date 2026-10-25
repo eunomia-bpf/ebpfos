@@ -3,7 +3,7 @@
 import argparse,gzip,hashlib,json,sys,tempfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from runtime.named_cohort import collect,rows,write
+from runtime.link.named_cohort import collect,rows,write
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

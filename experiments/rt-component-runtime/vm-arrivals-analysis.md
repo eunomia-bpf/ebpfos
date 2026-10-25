@@ -9,7 +9,7 @@ This extends [accounting publication](vm-analysis.md) and its
 [export ledger](vm-effects-analysis.md), addressing the frozen obligation to
 conserve accepted arrivals through publication and rollback.
 
-Product C in `runtime/compiled/arrival.c` uses the existing inventory writer
+Product C in `runtime/link/compiled/arrival.c` uses the existing inventory writer
 for acceptance, claim and completion. An occupied record refuses before
 changing its operation or argument values. Acceptance stores both scalar
 arguments and a unique positive writer token; claiming records a distinct

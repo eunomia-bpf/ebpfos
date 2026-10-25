@@ -12,5 +12,5 @@
   "repeats": 2,
   "mode": "native-comparison",
   "raw": "results/rt-file-errors-20261024-{01,02,03}",
-  "report": "python3 -m runtime.measurement --kind file-trials results/rt-file-errors-20261024-02/check results/rt-file-errors-20261024-03/check --out EXTRACT"
+  "report": "python3 -m runtime.measure.measurement --kind file-trials results/rt-file-errors-20261024-02/check results/rt-file-errors-20261024-03/check --out EXTRACT"
 }

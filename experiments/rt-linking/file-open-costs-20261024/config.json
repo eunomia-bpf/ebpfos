@@ -5,7 +5,7 @@
   "kernel_after": "5fa287b1f42bc998fbcc11ccb0652ce59f07dfce",
   "raw": "results/rt-file-open-costs-20261024-01",
   "zero_source_preflight": "results/rt-zero-effects-20261024-01; WK retained before/fixed C units; frozen shared U working-tree reader",
-  "report": "python3 -m runtime.measurement RAW/native RAW/optimized ZERO_RAW RAW/mixed results/rt-file-direct-fault-20261024-01 --kind file-open-costs --out OUT",
+  "report": "python3 -m runtime.measure.measurement RAW/native RAW/optimized ZERO_RAW RAW/mixed results/rt-file-direct-fault-20261024-01 --kind file-open-costs --out OUT",
   "calls_per_open": [
     1,
     16,

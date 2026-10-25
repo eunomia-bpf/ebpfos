@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* Diagnostic reproduction of the former release-before-retention wrapper. */
-#include "../../runtime/compiled/program_migration.h"
+#include "../../runtime/link/compiled/program_migration.h"
 #include <linux/errno.h>
 long long ebpfos_program_migration_begin(struct ebpfos_program_effect_domain *execution,const struct ebpfos_drain_scan *drain,
  struct ebpfos_program_migration *migration,struct ebpfos_program_registration *registration)

@@ -2,8 +2,8 @@
 from pathlib import Path
 import gzip,json,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measure import run_plan
-from runtime.measurement import rows
+sys.path.insert(0,str(ROOT));from runtime.measure.measure import run_plan
+from runtime.measure.measurement import rows
 
 def main():
  state_path=ROOT/'.build/wk-whole-kernel/accounting-bulk-current.json';state=json.loads(state_path.read_text());work,raw=Path(state['build']),Path(state['raw'])

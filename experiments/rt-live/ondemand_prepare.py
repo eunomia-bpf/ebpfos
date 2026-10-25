@@ -4,7 +4,7 @@ import argparse,csv,gzip,hashlib,io,json,os,re,subprocess,sys
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor,as_completed
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from runtime.source_completion import native_text_tool, toolkit_tool
+from runtime.link.source_completion import native_text_tool, toolkit_tool
 
 def completed_preparations(pending,work,discard=False):
  # Multiple implementations may have the same native function name.

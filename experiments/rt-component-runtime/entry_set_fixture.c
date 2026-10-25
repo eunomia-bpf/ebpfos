@@ -5,7 +5,7 @@
 #include "pcpu_percpu_storage.h"
 #endif
 #ifdef RT_SET_EFFECTS
-#include "../../runtime/compiled/execution_writer.h"
+#include "../../runtime/link/compiled/execution_writer.h"
 #endif
 #ifdef RT_REFERENCE_HANDOVER
 #include "entry_set_runtime.h"

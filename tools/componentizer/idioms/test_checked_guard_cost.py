@@ -51,7 +51,7 @@ def main():
             '-I'+str(ROOT/'kernel/tools/include'),fixture/'measure_checked_guards.c',
             a.libbpf,'-lelf','-lz','-lzstd','-o',loader]);files['loader']=loader
         sys.path.insert(0,str(ROOT))
-        from runtime.pipeline import guest
+        from runtime.link.pipeline import guest
         guest(a.work/'guest',a.out/'kvm',a.image.resolve(),files,
             '/loader --array-control /unsafe.o /checked.o > /output/controls.csv 2> /output/loader.log\necho $? > /output/rc\n',
             'array-control',memory_mib=2048,timeout_seconds=180,retire_staging=True)
@@ -98,7 +98,7 @@ def main():
         '-I'+str(ROOT/'kernel/tools/include'),fixture/'measure_checked_guards.c',
         a.libbpf.resolve(),'-lelf','-lz','-lzstd','-o',loader])
     files['loader']=loader
-    sys.path.insert(0,str(ROOT));from runtime.pipeline import guest
+    sys.path.insert(0,str(ROOT));from runtime.link.pipeline import guest
     guest(a.work/'guest',a.out/'kvm',a.image.resolve(),files,
         '/bin/busybox timeout 120 /loader /bounded.o /checked.o /loop-terminal.o /loop-exception.o /null-checked.o /unsafe-index.o /unsafe-null.o > /output/samples.csv 2> /output/loader.log\necho $? > /output/rc\n',
         'guard-cost',memory_mib=2048,timeout_seconds=180,retire_staging=True)

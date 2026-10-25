@@ -10,7 +10,7 @@ descriptor has been reused by a different program.
 
 ## Product policy
 
-[Program ownership in C](../../runtime/compiled/program.c) builds on the
+[Program ownership in C](../../runtime/link/compiled/program.c) builds on the
 [previous compiled loader](load-analysis.md), existing typed selection and
 execution/drain code. A serialized cold owner allocates a distinct 64-bit
 handle for each successful load. The reference retains the descriptor and

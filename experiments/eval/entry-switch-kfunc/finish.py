@@ -5,18 +5,18 @@ ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(HERE))
 from report import report
 from replay import check
-from runtime.measurement import table,table_rows
+from runtime.measure.measurement import table,table_rows
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from publication import locked,submit_locked
 
 def main():
  state_path=ROOT/'.build/wk-whole-kernel/entry-switch-kfunc-current.json';s=json.loads(state_path.read_text());raw,work=Path(s['raw']),Path(s['build'])
  result=report(raw,HERE)
- names=['runtime.test_kernel_switch','runtime.test_kernel_selection','runtime.test_kernel_trace','runtime.test_batch_empty_selection','runtime.test_batch_report','runtime.test_source_handoff']
+ names=['runtime.tests.test_kernel_switch','runtime.tests.test_kernel_selection','runtime.tests.test_kernel_trace','runtime.tests.test_batch_empty_selection','runtime.tests.test_batch_report','runtime.tests.test_source_handoff']
  p=subprocess.run([sys.executable,'-m','unittest',*names],cwd=ROOT,capture_output=True);(raw/'shared-controls.log.gz').write_bytes(gzip.compress(p.stdout+p.stderr,mtime=0));p.check_returncode()
  controls=table_rows(HERE,'controls');controls.append(dict(check='shared timing/cohort/handoff controls',bytes=0,result='42 pass',KVM_calls=0));table(HERE,'controls',controls)
  with zipfile.ZipFile(raw/'reader-inputs.zip','w',zipfile.ZIP_DEFLATED)as z:
-  for n in ['runtime/measurement.py','runtime/kernel_switch.py','experiments/eval/entry-switch-kfunc/report.py']:
+  for n in ['runtime/measure/measurement.py','runtime/link/kernel_switch.py','experiments/eval/entry-switch-kfunc/report.py']:
    z.write(ROOT/n,'repository/'+n)
  replayed=check(raw,HERE);table(HERE,'independent-readback',replayed)
  # Actual compiled controller/manager/source are already compressed in consumed
@@ -61,7 +61,7 @@ The archived reader reproduces all **16 primary CSVs byte-identically** from ori
   lesson=ROOT/'docs/lessons/performance-attribution.md'
   lesson.write_text(lesson.read_text()+'\nThe [October19 cold kfunc follow-up/CSVs](../../experiments/eval/entry-switch-kfunc/analysis.md) keeps publication(1.37–1.69ms),restoration(83.38–109.24ms),native no-op(240/430ns) andAPI walls separate. Forty command-associated spans plus2 shutdown no-ops come from actual optional manager clocks;no clock-control subtraction. Restore/native-noop API mixtures cannot stand infor an all-restore population. The kfunc includes drains anddescheduling;neither it norAPIwall is a global pause. Do not subtract prior boots\' stopper medians to fabricate a drain price. A separate untimed arm still gains35.668% on600 total real-library jobs;this adds0 links oragent decisions. Raw: `results/wk-entry-switch-kfunc-20261019T023516Z/`.\n')
   paths=[HERE/'analysis.md',*HERE.glob('*.py'),*HERE.glob('*.csv'),HERE/'plan.json',status,lesson]
-  paths += [ROOT/n for n in ['runtime/include/function_switch_timing.h','runtime/kernel_switch.py','runtime/test_kernel_switch.py','runtime/host/function_link_service.h','runtime/measurement.py','runtime/MEASUREMENT.md','experiments/rt-live/function_entries.bpf.c','experiments/rt-live/entry_build.py']]
+  paths += [ROOT/n for n in ['runtime/link/include/function_switch_timing.h','runtime/link/kernel_switch.py','runtime/tests/test_kernel_switch.py','runtime/link/host/function_link_service.h','runtime/measure/measurement.py','runtime/MEASUREMENT.md','experiments/rt-live/function_entries.bpf.c','experiments/rt-live/entry_build.py']]
   submit_locked(ROOT,phase,[str(p.relative_to(ROOT))for p in paths],note='WK cold switch kfunc measurement:6 actual KVM/600 real crypto jobs,35.668% probe-free application gain;42 fresh kernel spans separate publication/restoration/native no-op;0 new links oragent decision. Shared optional cold observation,default1216-byte syscall unchanged;42 host controls andpacked-output replay pass. No kernel/verifier orbudget change;broader PoC8 remains unaccepted.')
  s.update(phase='six KVM/600 jobs and42 cold spans checked;compressed primary replay passed;publication queued');state_path.write_text(json.dumps(s));print(json.dumps(dict(**result,primary_tables=len(replayed))),flush=True)
 

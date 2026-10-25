@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
-from runtime.measurement import table, table_rows
+from runtime.measure.measurement import table, table_rows
 from archive_replay import check_archive, expand_run
 
 
@@ -44,7 +44,7 @@ def finish(packed_only=False):
                                      regular_members=len(regular), symlink_records=len(links),
                                      actual_build_byte_readbacks=len(regular), canonical_copies=0)])
         with zipfile.ZipFile(raw / 'matched-v2/consumed-inputs.zip') as z:
-            common = z.read('source/runtime/measurement.py')
+            common = z.read('source/runtime/measure/measurement.py')
         (raw / 'common-reader-source.py.gz').write_bytes(gzip.compress(common, mtime=0))
         (raw / 'cost-reader-source.py.gz').write_bytes(gzip.compress((HERE / 'accounting_cost_report.py').read_bytes(), mtime=0))
     checks = []
@@ -53,7 +53,7 @@ def finish(packed_only=False):
         source = work / 'source'
         (source / 'runtime').mkdir(parents=True)
         (source / 'runtime/__init__.py').write_text('')
-        (source / 'runtime/measurement.py').write_bytes(gzip.decompress((raw / 'common-reader-source.py.gz').read_bytes()))
+        (source / 'runtime/measure/measurement.py').write_bytes(gzip.decompress((raw / 'common-reader-source.py.gz').read_bytes()))
         reader = source / 'experiments/eval/agent-evolution-memory-20261018/accounting_cost_report.py'
         reader.parent.mkdir(parents=True)
         reader.write_bytes(gzip.decompress((raw / 'cost-reader-source.py.gz').read_bytes()))

@@ -4,7 +4,7 @@
   "pairs": "results/u-local-effects-20261024/history/retained-config.json",
   "reader": "tools/componentizer/effects/build.sh",
   "preflight": "python3 tools/rt.py compatibility --plan PLAN --reader READER --out OUT --shared-state --linux-primitives",
-  "tests": "python3 runtime/test_compatibility_batch.py --reader READER --out OUT",
+  "tests": "python3 runtime/tests/test_compatibility_batch.py --reader READER --out OUT",
   "raw": "results/rt-stable-batches-20261024-01",
   "scratch": "/var/tmp/rt-stable-batches-20261024",
   "scratch_cap_gib": 40,

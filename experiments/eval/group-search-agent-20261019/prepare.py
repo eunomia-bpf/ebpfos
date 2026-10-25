@@ -13,8 +13,8 @@ import math
 ROOT=Path(__file__).resolve().parents[3]; HERE=Path(__file__).resolve().parent
 STATE=ROOT/'.build/wk-whole-kernel/group-search-agent-current.json'
 sys.path.insert(0,str(ROOT))
-from runtime.measurement import table
-from runtime.measurement_build import build_measurement,build_count_observer
+from runtime.measure.measurement import table
+from runtime.measure.measurement_build import build_measurement,build_count_observer
 sys.path.insert(0,str(ROOT/'experiments/rt-live'))
 from entry_build import build
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))

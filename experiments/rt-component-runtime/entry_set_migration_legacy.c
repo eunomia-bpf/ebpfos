@@ -1,6 +1,6 @@
 /* Diagnostic historical journal retention after command release. */
 /* SPDX-License-Identifier: GPL-2.0-only */
-#include "../../runtime/compiled/entry_set_migration.h"
+#include "../../runtime/link/compiled/entry_set_migration.h"
 #include <linux/errno.h>
 long long ebpfos_entry_set_migration_begin(struct ebpfos_program_effect_domain *execution,const struct ebpfos_drain_scan *drain,
  struct ebpfos_entry_set_migration *migration,struct ebpfos_entry_set_registration *registration)

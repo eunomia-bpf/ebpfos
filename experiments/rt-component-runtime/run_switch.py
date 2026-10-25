@@ -28,9 +28,9 @@ def main():
     try:
         for path in [Path(__file__),HERE/'run_minmax.py',HERE/'switch_fixture.h',HERE/'switch_fixture.c',
                      HERE/'switch_segment.c',HERE/'switch_bench.c',HERE/'switch_control.cpp',HERE/'minmax_fixture.h',
-                     *[ROOT/f'runtime/compiled/{unit}.{suffix}' for unit in ('execution','drain','link') for suffix in ('c','h')],
-                     ROOT/'runtime/compiled/execution_writer.h',
-                     *([ROOT/'runtime/compiled/effects.h',ROOT/'runtime/compiled/effects.c',ROOT/'runtime/compiled/execution_effects.c'] if args.effects else []),
+                     *[ROOT/f'runtime/link/compiled/{unit}.{suffix}' for unit in ('execution','drain','link') for suffix in ('c','h')],
+                     ROOT/'runtime/link/compiled/execution_writer.h',
+                     *([ROOT/'runtime/link/compiled/effects.h',ROOT/'runtime/link/compiled/effects.c',ROOT/'runtime/link/compiled/execution_effects.c'] if args.effects else []),
                      *[tools/name for name in ('elf_prepare.cpp','elf_link.cpp','version_object.cpp','runtime_contract.cpp','loaded_exports.cpp','loaded_exports.h')]]:
             packed(out/(path.name+'.gz'),path.read_bytes())
         record=restore_compiler(args.compiler_run,work/'compiler')
@@ -81,7 +81,7 @@ def main():
             emit(unit,work/(unit+'-names.bc'))
         units=[];native=[]
         for name in ('execution','drain','link')+ (('effects','execution_effects') if args.effects else ()):
-            path=ROOT/f'runtime/compiled/{name}.c'
+            path=ROOT/f'runtime/link/compiled/{name}.c'
             command(out,[*common,'-emit-llvm','-c',path,'-o',work/(name+'.bc')],name+'-source');units.append(work/(name+'.bc'))
             command(out,[*common,'-c',path,'-o',work/(name+'-native.o')],name+'-native');native.append(work/(name+'-native.o'))
         command(out,[*common,'-emit-llvm','-c',HERE/'switch_fixture.c','-o',work/'fixture.bc'],'fixture-source');units.append(work/'fixture.bc')

@@ -6,8 +6,8 @@ kernel_out=${1:?kernel output directory required}
 result=${2:?result directory required}
 mkdir -p "$result/root/bin" "$result/root/dev"
 cc -std=c11 -O2 -static -Wall -Wextra -Werror -pthread \
-	-I"$root/runtime/include" "$root/tests/component-runtime/test-control.c" \
-	"$root/runtime/ebpfos_runtime.c" -o "$result/root/bin/test-control"
+	-I"$root/runtime/link/include" "$root/tests/component-runtime/test-control.c" \
+	"$root/runtime/link/ebpfos_runtime.c" -o "$result/root/bin/test-control"
 cc -O2 -static -Wall -Wextra -Werror \
 	"$root/tests/component-call-execution/guest-debug-exit.c" \
 	-o "$result/root/bin/guest-debug-exit"

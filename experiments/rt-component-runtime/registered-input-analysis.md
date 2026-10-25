@@ -10,7 +10,7 @@ generated 32-to-40-byte migration, rollback and post-drain source state.
 
 ## Product operation and the separate-ticket control
 
-[registered_arrival.c](../../runtime/compiled/registered_arrival.c) adds
+[registered_arrival.c](../../runtime/link/compiled/registered_arrival.c) adds
 `ebpfos_arrival_begin_registered`. It receives the existing program-effect
 domain, execution slot, registry, accepted-input record and a private caller
 descriptor: five BPF arguments. The descriptor retains the acceptance saved at
@@ -23,7 +23,7 @@ reserves pending execution. It stores the input claimant and selected target/
 registration before releasing exclusion. The positive return is both claimant
 and execution ticket. Refusal preserves input, execution and selection output.
 The shared current-registration selector now lives in
-[registered_entry_writer.h](../../runtime/compiled/registered_entry_writer.h);
+[registered_entry_writer.h](../../runtime/link/compiled/registered_entry_writer.h);
 the existing registered-entry API uses that same rule.
 
 A caller carries the positive ticket and private selected metadata through actual

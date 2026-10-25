@@ -3,7 +3,7 @@
 import argparse,csv,gzip,json,collections,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
-from runtime.named_cohort import collect,checked_tables
+from runtime.link.named_cohort import collect,checked_tables
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)

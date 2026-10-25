@@ -1,6 +1,6 @@
 # Measure work through the named link interface
 
-`runtime/host/function_measure.cpp` is a client of the resident command interface. It owns
+`runtime/link/host/function_measure.cpp` is a client of the resident command interface. It owns
 no linker, verifier, entry adapter or policy. Use the same controller, manager,
 ready catalog and running image as named linking.
 
@@ -9,7 +9,7 @@ Build the client through the shared builder:
 ```python
 from pathlib import Path
 import sys
-from runtime.measurement_build import build_measurement
+from runtime.measure.measurement_build import build_measurement
 build_measurement(Path("BUILD"), Path("RECEIPTS"))
 ```
 
@@ -94,7 +94,7 @@ extracts paired application and command-cost tables. Workload-specific
 differential checks remain in the workload reader.
 
 Long extracts are numbered `NAME-01.csv`, `NAME-02.csv`, and so on, each at
-most 1 MB. Small extracts keep `NAME.csv`. `runtime.measurement.table_rows`
+most 1 MB. Small extracts keep `NAME.csv`. `runtime.measure.measurement.table_rows`
 reads either representation in row order; the compressed raw retains all rows.
 
 [First real KVM use and bounded costs](../experiments/eval/named-measure/analysis.md):
@@ -273,7 +273,7 @@ start at one; task candidate numbers may start at zero. Always use the numbers
 returned by that service's preflight, rather than carrying them across sessions.
 
 Stock function-graph event readback is available through
-`runtime.kernel_trace.report_switch_trace(boot, events, cpus)`. The caller
+`runtime.link.kernel_trace.report_switch_trace(boot, events, cpus)`. The caller
 supplies public-libtraceevent-decoded per-CPU rows with `cpu`, `event_ns`,
 `event` (entry/return), `pid`, `function_ip` and `depth`, plus the actual guest
 formats, symbols, trace clock, loss counters and command table. The cold

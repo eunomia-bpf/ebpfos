@@ -33,7 +33,7 @@ native LTO units in place; `--source-group` can instead use the small retained
 native bodies throughout. `build_image.py` rebuilds four generic tracing
 objects and relinks the existing native thin archive; it does not run an eBPF
 whole-image batch. The C++ controller is syscall transport and observation;
-publication/recovery policy is `runtime/compiled/tracing_set.c`.
+publication/recovery policy is `runtime/link/compiled/tracing_set.c`.
 
 [Complete registration removal/reactivation](lifecycle-README.md) adds a
 compiled inverse cursor, per-set lifecycle epochs and partial-bind reversal

@@ -9,7 +9,7 @@ There are sixteen successful forward/reverse publications and no observed
 mixed version, state difference or lost call. [Results](switch-results.csv),
 [attempts](switch-attempts.csv).
 
-New product C `runtime/compiled/extension.c` combines the existing execution
+New product C `runtime/link/compiled/extension.c` combines the existing execution
 inventory, closed admission and complete zero-drain check with the real direct
 BPF binding. It holds the inventory writer across kernel patching and entry
 publication. A failed patch preserves the selected graph and closed admission.

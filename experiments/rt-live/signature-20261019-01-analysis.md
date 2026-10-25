@@ -154,11 +154,11 @@ are excluded. Two RT build roots remain below3GiB.
 ## Shared headline refresh and completed-output retirement
 
 KVM result **b27d36992** is pushed. The resident WK headline had remained3,544
-because its cached older runtime.named_cohort reader still used Python's128KiB
+because its cached older runtime.link.named_cohort reader still used Python's128KiB
 CSV field limit. Its actual traceback is retained in completed.tar.gz;the current
 shared reader already supports complete command fields below the existing1MB
 CSV table bound. RT makes the minimal generic reader fix directly:the watcher
-now reloads when runtime/named_cohort.py changes,as it already does for its own
+now reloads when runtime/link/named_cohort.py changes,as it already does for its own
 source. Five existing shared-cohort controls pass,including large actual-table
 fields andfalse receipt negatives. No function acceptance rule changes.
 

@@ -106,7 +106,7 @@ def llvm_view(path,name):
 def measure(source,out,scratch,jobs):
     root=Path(__file__).resolve().parents[3]
     source,out,scratch=(Path(p).resolve()for p in (source,out,scratch))
-    sys.path.insert(0,str(root));from runtime.measurement import table
+    sys.path.insert(0,str(root));from runtime.measure.measurement import table
     out.mkdir(parents=True,exist_ok=True);scratch.mkdir(parents=True,exist_ok=True)
     raw=source/'call-free-closure';raw.mkdir(exist_ok=True)
     original=Path('/workspaces/canonical/20261006-2d3e88d9f/inventory/functions.tsv')

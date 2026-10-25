@@ -3,9 +3,9 @@
 import argparse,gzip,json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from runtime.pipeline import check_plan
-from runtime.task_cohort import collect
-from runtime.named_cohort import rows,write
+from runtime.link.pipeline import check_plan
+from runtime.process.task_cohort import collect
+from runtime.link.named_cohort import rows,write
 from mutable_analyze import read,table
 
 def main():

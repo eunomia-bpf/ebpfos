@@ -3,7 +3,7 @@
 #include <bpf/bpf_helpers.h>
 #include "task_views.h"
 #ifdef RT_MEASURE_TASK_SELECT
-#include "../../runtime/include/task_select_timing.h"
+#include "../../runtime/link/include/task_select_timing.h"
 struct {__uint(type,BPF_MAP_TYPE_ARRAY);__uint(max_entries,1);
  __type(key,__u32);__type(value,struct rt_task_select_timing);} task_sel_times SEC(".maps");
 #endif

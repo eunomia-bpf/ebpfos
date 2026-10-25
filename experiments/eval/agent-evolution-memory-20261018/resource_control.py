@@ -2,7 +2,7 @@
 from pathlib import Path
 import gzip,hashlib,json,subprocess,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measurement import table
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import table
 def main():
  state=json.loads((ROOT/'.build/wk-whole-kernel/agent-evolution-memory-current.json').read_text());parent=Path(state['build']);raw=Path(state['raw'])/'resource-control';build=parent/'resource-control';out=HERE/'resource-control'
  assert not raw.exists(),'retain actual resource-control attempts';raw.mkdir();build.mkdir();out.mkdir(exist_ok=True)
@@ -16,7 +16,7 @@ def main():
  for key,value in[('--manifest',build/'manifest.json.gz'),('--units',build),('--work',build/'prepared'),('--out',raw/'prepared')]:args[args.index(key)+1]=str(value)
  command('prepare',args);ready=json.loads((build/'prepared/functions.json').read_text());assert len(ready)==1 and ready[0]['status']=='emitted',ready
  command('client',['clang-18','-static','-O2','-Wall','-Wextra',HERE/'vma_resource.c','-o',build/'resource-client'])
- # Host artifact paths are resolved and staged by runtime.catalogs itself.
+ # Host artifact paths are resolved and staged by runtime.link.catalogs itself.
  original=json.loads((parent/'catalog-v0.json').read_text());good=json.loads((parent/'round2/catalog-v1.json').read_text())
  for row,base in[(original[0],parent),(good[0],parent/'round2')]:
   for k in ['object','fields']:row[k]=str(base/row[k].lstrip('/'))
@@ -27,7 +27,7 @@ def main():
  commands.extend([dict(op='exec',argv=['/resource-client','/output/resource-3.csv'],stdout='/output/workload-3.txt'),dict(op='status')]);(build/'commands.jsonl').write_text(''.join(json.dumps(c)+'\n'for c in commands))
  plan=dict(image='/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage',files={'function-link':str(parent/'runtime/controller'),'manager.o':str(parent/'runtime/function_entries.bpf.o'),'observer.o':str(parent/'observer.o'),'sample-plan.json':str(parent/'sample-plan.json'),'resource-client':str(build/'resource-client')},controller='function-link',manager='manager.o',sessions=[dict(scope='global',catalog=str(build/'original.json'),commands=str(build/'commands.jsonl'),environment='RT_LINK_COUNT_PLAN=/sample-plan.json RT_LINK_COUNT_OBJECT=/observer.o')],native='/resource-client /output/native-resource.csv > /output/native.txt',compare=[dict(native='native.txt',compiled='workload-'+str(i)+'.txt')for i in[0,1,3]],memory_mib=2048,timeout_seconds=600)
  (out/'plan.json').write_text(json.dumps(plan,indent=2)+'\n');(raw/'resource-control.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
- from runtime.pipeline import run_plan
+ from runtime.link.pipeline import run_plan
  run_plan(['--plan',str(out/'plan.json'),'--work',str(build/'guests'),'--out',str(raw/'pair'),'--guest-jobs','1'])
  print('resource pair completed',flush=True)
 if __name__=='__main__':main()

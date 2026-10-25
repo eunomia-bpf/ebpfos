@@ -3,8 +3,8 @@
 import argparse,csv,gzip,json,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
-from runtime.pipeline import check_plan
-from runtime.batch import check_named
+from runtime.link.pipeline import check_plan
+from runtime.link.batch import check_named
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)

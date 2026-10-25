@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,gzip,hashlib,json,statistics,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT))
-from runtime.measurement import report as common_report,rows,table,table_rows
+from runtime.measure.measurement import report as common_report,rows,table,table_rows
 
 def report(raw,out):
  out.mkdir(parents=True,exist_ok=True);result=common_report(raw,out)

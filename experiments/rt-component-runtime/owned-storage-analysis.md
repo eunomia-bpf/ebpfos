@@ -35,7 +35,7 @@ Native control/workload return zero. Both guests collect all 304 source calls.
 The runner correctly reports the failed compiled controller; the counterexample
 is not promoted to a successful differential.
 
-New product C [`storage.c`](../../runtime/compiled/storage.c) acquires a live
+New product C [`storage.c`](../../runtime/link/compiled/storage.c) acquires a live
 prepared map through the existing stock `sys_bpf` helper's
 `BPF_MAP_GET_FD_BY_ID`, and releases its descriptor through the existing close
 primitive. Both helpers were already available on this L1. One serialized data

@@ -40,7 +40,7 @@ join's top three remaining scheduler classes are89 native pointee contracts,
 
 The shared frontend now retains every requested C definition before source
 optimization, together with the already retained native call boundaries.
-`runtime/source.py` passes one named list per configured translation unit to
+`runtime/link/source.py` passes one named list per configured translation unit to
 the existing C++ source-boundary pass. The pass removes forced inlining,
 retains the complete declared ABI and adds a compiler-retention reference.
 It creates no import, annotation, write authority, runtime registration or

@@ -1,7 +1,7 @@
 """Reject misleading candidate/decision receipts in the shared reader."""
 import csv,gzip,io,json,tempfile,unittest,zipfile
 from pathlib import Path
-from runtime.measurement import report
+from runtime.measure.measurement import report
 class Versions(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name);self.raw=self.root/'raw';self.raw.mkdir();self.boot=self.raw/'kvm/priced';self.boot.mkdir(parents=True)

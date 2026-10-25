@@ -10,7 +10,7 @@ def prepare(out,source,requested):
  w=out/'work';w.mkdir();names={'base-prepared.bc','base.bc','native-source.o','candidate-native.o','unchanged.o','proposal.o','manager.o','required.bin','candidate.bin','prepare.so','elf-link','context_object','compiled_imports'}
  for name,data in retained_work_members(source,names).items():(w/name).write_bytes(data);(w/name).chmod(0o755)
  for name in ['api.h','component.cpp']:(w/name).write_bytes(gzip.decompress((source/(name+'.gz')).read_bytes()))
- headers=w/'snapshot/experiments/rt-component-runtime/sha-init';headers.mkdir(parents=True);runtime=w/'snapshot/runtime/compiled';runtime.mkdir(parents=True)
+ headers=w/'snapshot/experiments/rt-component-runtime/sha-init';headers.mkdir(parents=True);runtime=w/'snapshot/runtime/link/compiled';runtime.mkdir(parents=True)
  for folder,names in [(headers,['manager.h','bound.h','fixture.h']),(runtime,['load.h','link.h'])]:
   for name in names:(folder/name).write_bytes(gzip.decompress((source/(name+'.gz')).read_bytes()))
  for name in ['measure.h','driver.cpp','control.cpp']:(w/name).write_bytes((HERE/name).read_bytes())

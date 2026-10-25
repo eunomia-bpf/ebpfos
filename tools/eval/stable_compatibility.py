@@ -14,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from runtime.compatibility_batch import SourceBatches
+from runtime.link.compatibility_batch import SourceBatches
 
 
 def set_whole_fix(row, verdict, raw):

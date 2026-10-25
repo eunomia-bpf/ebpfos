@@ -6,5 +6,5 @@
   "raw": "results/rt-file-recovery-20261024-01",
   "scratch": "/var/tmp/rt-recovery-20261024-1030",
   "cap_gib": 40,
-  "report": "python3 -m runtime.measurement --kind file-trials results/rt-file-recovery-20261024-01/trials results/rt-file-recovery-20261024-01/native --out EXTRACT"
+  "report": "python3 -m runtime.measure.measurement --kind file-trials results/rt-file-recovery-20261024-01/trials results/rt-file-recovery-20261024-01/native --out EXTRACT"
 }

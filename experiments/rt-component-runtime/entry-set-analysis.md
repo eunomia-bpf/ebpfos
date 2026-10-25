@@ -19,7 +19,7 @@ subprogram. The original Linux body, BTF prototype, full 1,216-byte `mm_struct`
 layout and field writes are unchanged. This is an explicitly supplied entry
 list, rather than an automatically discovered Linux operations table.
 
-Product C [entry_set.c](../../runtime/compiled/entry_set.c) extends the existing
+Product C [entry_set.c](../../runtime/link/compiled/entry_set.c) extends the existing
 loader, typed linker and execution inventory. Begin reserves one version handle
 and the complete entry count. Each successful stock `BPF_PROG_LOAD` retains its
 own program reference, version handle and ordinal. Failure stops preparation;

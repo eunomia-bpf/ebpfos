@@ -12,7 +12,7 @@ def main():
  p.add_argument('--source-run',type=Path,default=ROOT/'results/rt-busybox-rseq-entry-20261014-06')
  a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir()
  try:
-  paths=[Path(__file__),HERE/'switch_entry.c',HERE/'switch_control.cpp',HERE/'switch_manager.c',HERE/'switch_manager.h',HERE/'switch_observer.c',HERE/'manager.h',HERE.parent/'time_transport.h',ROOT/'runtime/compiled/load.c',ROOT/'runtime/compiled/load.h',ROOT/'runtime/compiled/tracing.c',ROOT/'runtime/compiled/tracing.h']
+  paths=[Path(__file__),HERE/'switch_entry.c',HERE/'switch_control.cpp',HERE/'switch_manager.c',HERE/'switch_manager.h',HERE/'switch_observer.c',HERE/'manager.h',HERE.parent/'time_transport.h',ROOT/'runtime/link/compiled/load.c',ROOT/'runtime/link/compiled/load.h',ROOT/'runtime/link/compiled/tracing.c',ROOT/'runtime/link/compiled/tracing.h']
   for path in paths:packed(out/(path.name+'.gz'),path.read_bytes())
   record=restore_compiler(a.source_run,work/'compiler');packed(out/'compiler-record.json.gz',json.dumps(record,indent=2).encode())
   rr=json.loads(gzip.decompress((a.source_run/'runtime-compiler-record.json.gz').read_bytes()))
@@ -41,7 +41,7 @@ def main():
    command(out,[*common,f'-DRT_RSEQ_VARIANT={v}',f'-DRT_RSEQ_SOURCE={symbol}','-emit-llvm','-c',HERE/'switch_entry.c','-o',work/f'entry{v}.bc'],f'entry{v}-source');command(out,[work/'imports',work/f'entry{v}.bc',work/f'bound{v}.bc',source],f'entry{v}-source-imports')
    provider=lower(f'provider{v}',source);entry=lower(f'entry{v}',work/f'bound{v}.bc');command(out,[work/'imports',entry,work/f'lowered-bound{v}.bc',provider],f'entry{v}-physical-imports');command(out,['llvm-link-18',provider,work/f'lowered-bound{v}.bc','-o',work/f'closure{v}.bc'],f'closure{v}-link');command(out,[work/'context',work/f'closure{v}.bc',work/f'private{v}.bc','--scalar-computations','rt_rseq_entry',symbol],f'context{v}');command(out,['opt-18','-load-pass-plugin='+str(work/'compiler/subprograms.so'),'-passes=globaldce,ebpfos-component-subprograms,verify',work/f'private{v}.bc','-o',work/f'context{v}.bc'],f'context-subprograms{v}');emit(f'component{v}',work/f'context{v}.bc')
   native=[];units=[]
-  for name,path in [('load',ROOT/'runtime/compiled/load.c'),('tracing',ROOT/'runtime/compiled/tracing.c'),('manager',HERE/'switch_manager.c')]:
+  for name,path in [('load',ROOT/'runtime/link/compiled/load.c'),('tracing',ROOT/'runtime/link/compiled/tracing.c'),('manager',HERE/'switch_manager.c')]:
    command(out,[*common,'-emit-llvm','-c',path,'-o',work/(name+'.bc')],name+'-source');units.append(work/(name+'.bc'));target=work/(name+'-native.o');command(out,[*common,'-DEBPFOS_LOAD_NATIVE_ORACLE','-Drt_rseq_switch_manager=native_rseq_switch_manager','-Drt_rseq_manager_state=native_rseq_manager_state','-Drt_rseq_binding=native_rseq_binding','-c',path,'-o',target],name+'-native');native.append(target)
   command(out,['llvm-link-18',*units,'-o',work/'manager-input.bc'],'manager-link');emit('manager',lower('manager',work/'manager-input.bc',runtime=True))
   command(out,['clang-18','-target','bpf','-mcpu=v3','-O2','-g','-I',work,'-c',HERE/'switch_observer.c','-o',work/'observer.o'],'observer-build');packed(out/'observer.o.gz',(work/'observer.o').read_bytes())

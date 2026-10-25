@@ -4,7 +4,7 @@ import argparse, gzip, json, statistics, sys, zipfile
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from runtime.measurement import report, rows, table, table_rows
+from runtime.measure.measurement import report, rows, table, table_rows
 
 
 def extract(raw, out):

@@ -98,7 +98,7 @@ def runtime_cut(rows,args,label,depth=0):
     for path in getattr(args,'workload_file',[]):argv+=['--workload-file',path]
     q=command(out/'runtime',argv,timeout=240)
     if not q.returncode:
-        from runtime.batch_report import report
+        from runtime.link.batch_report import report
         try:
             report(manifest,catalog,out/'runtime',out/'readback',baseline,workload_format='bytes')
             with(out/'readback/outcomes.csv').open()as stream:outcomes=list(csv.DictReader(stream))

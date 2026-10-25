@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT))
-from runtime.compatibility import compare
+from runtime.link.compatibility import compare
 SOURCE='''struct state { unsigned long value; union { unsigned long left, right; } u; unsigned long *next; };
 unsigned long entry(struct state *s, unsigned long x) { s->value = x; return 1; }
 '''

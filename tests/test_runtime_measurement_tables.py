@@ -1,6 +1,6 @@
 import tempfile,unittest
 from pathlib import Path
-from runtime.measurement import table,table_rows
+from runtime.measure.measurement import table,table_rows
 
 class MeasurementTables(unittest.TestCase):
  def test_small_extract_keeps_the_existing_bytes(self):

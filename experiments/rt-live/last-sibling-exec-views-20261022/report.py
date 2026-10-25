@@ -4,7 +4,7 @@ import argparse,csv,gzip,json,re,sys
 from collections import defaultdict,Counter
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from runtime.pipeline import check_plan
+from runtime.link.pipeline import check_plan
 p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,default=Path('results/rt-last-sibling-exec-views-20261022-01'));p.add_argument('--out',type=Path,default=Path(__file__).with_name('results.csv'));a=p.parse_args();r=a.raw;rows=[]
 def read(n):return gzip.decompress((r/n).read_bytes()).decode(errors='replace')
 def value(n):return json.loads(read(n))

@@ -12,13 +12,13 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `rt-loaded-layout-20261012-01/program_migration-source.log.gz`: /workspaces/repository/runtime/compiled/program_migration.c:6:65: error: use of undeclared identifier 'EINVAL'
-- `rt-loaded-layout-20261012-01/program_migration-source.log.gz`: /workspaces/repository/runtime/compiled/program_migration.c:7:103: error: use of undeclared identifier 'EINVAL'
+- `rt-loaded-layout-20261012-01/program_migration-source.log.gz`: /workspaces/repository/runtime/link/compiled/program_migration.c:6:65: error: use of undeclared identifier 'EINVAL'
+- `rt-loaded-layout-20261012-01/program_migration-source.log.gz`: /workspaces/repository/runtime/link/compiled/program_migration.c:7:103: error: use of undeclared identifier 'EINVAL'
 - `rt-loaded-layout-20261012-01/entry1-assembly-requirements.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-loaded-layout-20261012-01/work/compiler/assembly.so", "-passes=p-x86-require-lowered,verify", "/workspaces/repository/results/rt-loaded-layout-20261012-01/work/entry1-types.bc", "-o", "/workspaces/repository/results/rt-loaded-layout-20261012-01/work/entry1-assembly-requirements.bc"], "rc": 0}
 - `rt-loaded-layout-20261012-01/entry1-refine.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-loaded-layout-20261012-01/work/compiler/induction.so", "-load-pass-plugin=/workspaces/repository/results/rt-loaded-layout-20261012-01/work/compiler/loop-counts.so", "-load-pass-plugin=/workspaces/repository/results/rt-loaded-layout-20261012-01/work/compiler/scaled.so", "-load-pass-plugin=/workspaces/repository/results/rt-loaded-layout-20261012-01/work/compiler/rounded.so", "-load-pass-plugin=/workspaces/repository/results/rt-loaded-layout-20261012-01/work/compiler/identities.so", "-load-pass-plugin=/workspaces/repository/results/rt-loaded-layout-20261012-01/wor
 - `rt-loaded-layout-20261012-01/entry2-ir.log.gz`: !637 = !DIEnumerator(name: "TCX_PASS", value: 0)
-- `rt-loaded-layout-20261012-01/failure.log.gz`: /workspaces/repository/runtime/compiled/program_migration.c:32:55: error: use of undeclared identifier 'EINVAL'
-- `rt-loaded-layout-20261012-01/failure.log.gz`: /workspaces/repository/runtime/compiled/program_migration.c:41:55: error: use of undeclared identifier 'EINVAL'
+- `rt-loaded-layout-20261012-01/failure.log.gz`: /workspaces/repository/runtime/link/compiled/program_migration.c:32:55: error: use of undeclared identifier 'EINVAL'
+- `rt-loaded-layout-20261012-01/failure.log.gz`: /workspaces/repository/runtime/link/compiled/program_migration.c:41:55: error: use of undeclared identifier 'EINVAL'
 - `rt-loaded-layout-20261012-01/entry1-prepare.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-loaded-layout-20261012-01/work/prepare.so", "-passes=ebpfos-component-elf,verify", "/workspaces/repository/results/rt-loaded-layout-20261012-01/work/entry1-bound.bc", "-o", "/workspaces/repository/results/rt-loaded-layout-20261012-01/work/entry1-prepared.bc"], "rc": 0}
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

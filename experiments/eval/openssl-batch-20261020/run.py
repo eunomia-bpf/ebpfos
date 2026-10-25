@@ -48,7 +48,7 @@ def main():
  snap=w/'snapshot';headers=snap/'experiments/rt-component-runtime/sha-init';headers.mkdir(parents=True)
  for n in ('bound.h','fixture.h','manager.h'):
   data=gzip.decompress((bound/(n+'.gz')).read_bytes());(headers/n).write_bytes(data);packed(out/(n+'.gz'),data)
- runtime=snap/'runtime/compiled';runtime.mkdir(parents=True)
+ runtime=snap/'runtime/link/compiled';runtime.mkdir(parents=True)
  for n in ('load.h','link.h'):
   data=gzip.decompress((bound/(n+'.gz')).read_bytes());(runtime/n).write_bytes(data);packed(out/(n+'.gz'),data)
  names={'manager.o','prepare.so','elf-link','contract','context_object','compiled_imports','export_abi'}

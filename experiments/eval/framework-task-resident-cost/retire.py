@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,csv,gzip,json,shutil,subprocess,sys,time,zipfile
 from retain import ROOT,HERE,STATE,replay
-sys.path.insert(0,str(ROOT));from runtime.measurement import table,table_rows
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import table,table_rows
 OLD=ROOT/'results/wk-framework-task-crypto-20261018T113312Z'
 OLD_REPORT=ROOT/'experiments/eval/framework-task-crypto'
 

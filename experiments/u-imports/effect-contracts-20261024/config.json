@@ -30,11 +30,11 @@
   ],
   "reuse": [
     {
-      "source": "runtime/compatibility.py",
+      "source": "runtime/link/compatibility.py",
       "status": "private comparison retired; delegates to shared C++ contract.h"
     },
     {
-      "source": "runtime/host/source_compatibility.h",
+      "source": "runtime/link/host/source_compatibility.h",
       "status": "all resident-version preflights use the same shared comparison"
     },
     {

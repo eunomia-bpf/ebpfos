@@ -3,7 +3,7 @@
 import argparse,csv,gzip,json,re,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from runtime.batch import check_named
+from runtime.link.batch import check_named
 
 def read(path):return gzip.decompress(path.read_bytes())
 def report(raw,state_raw,destination):

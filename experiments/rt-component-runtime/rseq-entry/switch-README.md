@@ -15,7 +15,7 @@ subprogram call, independently checked by the verifier. The existing tracing
 interface suppresses the native body for this checked nonzero return domain;
 this is not a general replacement interface for successful or void entries.
 
-`runtime/compiled/tracing.c` owns the publication journal. Existing
+`runtime/link/compiled/tracing.c` owns the publication journal. Existing
 `BPF_LINK_UPDATE` gains a generic synchronous operation for non-sleepable
 native tracing links in L1. The operation reuses the existing trampoline
 builder and retirement machinery. It changes neither verifier semantics nor

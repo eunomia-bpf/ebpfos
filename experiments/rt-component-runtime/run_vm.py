@@ -14,7 +14,7 @@ def main():
  p.add_argument('--dispatch',choices=('counterexample','fixed'),help='Bind queued entries to their original accepted operation')
  a=p.parse_args();a.arrivals |= bool(a.dispatch);a.effects |= a.arrivals;out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir();link=ROOT/'tools/componentizer/component_link'
  for path in [Path(__file__),HERE/'run_minmax.py',*[HERE/n for n in ('vm_fixture.h','vm_fixture.c','vm_storage.c','vm_segment.c','vm_control.cpp','test_vm_imports.py')],
-              *[ROOT/f'runtime/compiled/{n}.{s}' for n in ('execution','drain','link','effects','arrival') for s in ('c','h')],ROOT/'runtime/compiled/execution_effects.c',ROOT/'runtime/compiled/execution_writer.h',
+              *[ROOT/f'runtime/link/compiled/{n}.{s}' for n in ('execution','drain','link','effects','arrival') for s in ('c','h')],ROOT/'runtime/link/compiled/execution_effects.c',ROOT/'runtime/link/compiled/execution_writer.h',
               *[link/n for n in ('elf_prepare.cpp','elf_link.cpp','version_object.cpp','runtime_contract.cpp','compiled_imports.cpp','unit_types.h')],ROOT/'tools/ownership/btf_model.cpp',ROOT/'tools/ownership/btf_model.h']:
   packed(out/(path.name+'.gz'),path.read_bytes())
  record=restore_compiler(a.compiler_run,work/'compiler');packed(out/'compiler-record.json.gz',json.dumps(record,indent=2).encode())
@@ -60,7 +60,7 @@ def main():
  rename=['-DRT_VM_NATIVE','-Drt_vm_data=native_vm_data','-Drt_vm_worker=native_vm_worker','-Drt_vm_manager=native_vm_manager','-Drt_vm_hold=native_vm_hold']
  runtime=['execution','drain','link']+(['effects','execution_effects'] if a.effects else [])
  if a.arrivals:runtime+=['arrival']
- for name,path in [(n,ROOT/f'runtime/compiled/{n}.c') for n in runtime]+[('fixture',HERE/'vm_fixture.c')]:
+ for name,path in [(n,ROOT/f'runtime/link/compiled/{n}.c') for n in runtime]+[('fixture',HERE/'vm_fixture.c')]:
   target=work/(name+'.bc');command(out,[*common,'-emit-llvm','-c',path,'-o',target],name+'-source');units.append(target)
   command(out,[*common,*rename,'-c',path,'-o',work/(name+'-native.o')],name+'-native');native.append(work/(name+'-native.o'))
  for name,path,macros in [('storage',HERE/'vm_storage.c',[])]+[(f'segment-v{i}',HERE/'vm_segment.c',[f'-DRT_VM_SOURCE=v{i}_vm_stat_account',f'-DRT_VM_SEGMENT=rt_vm_segment_v{i}',f'-DRT_VM_VERSION={i}']) for i in (1,2)]:

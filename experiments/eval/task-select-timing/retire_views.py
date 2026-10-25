@@ -8,7 +8,7 @@ sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/'experiments/eval/named-file-costs'))
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from retire import pushed, remove
-from runtime.measurement import table
+from runtime.measure.measurement import table
 from publication import locked, submit_locked
 
 

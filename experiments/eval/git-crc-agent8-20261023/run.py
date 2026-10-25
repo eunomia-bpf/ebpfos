@@ -24,7 +24,7 @@ def main():
   for n,v in data.items():(w/n).write_bytes(v)
   (out/'source-context.json.gz').write_bytes((a.source_run/'context.json.gz').read_bytes());(w/'support.h').write_bytes(gzip.decompress((a.prior_priced_run/'support.h.gz').read_bytes()));(out/'support.h.gz').write_bytes((a.prior_priced_run/'support.h.gz').read_bytes())
   for n in ['api.h','manager.h','bound.h','fixture.h','load.h','link.h']:(w/n).write_bytes(gzip.decompress((a.source_run/(n+'.gz')).read_bytes()))
-  for folder,names in [('experiments/rt-component-runtime/sha-init',['manager.h','bound.h','fixture.h']),('runtime/compiled',['load.h','link.h'])]:
+  for folder,names in [('experiments/rt-component-runtime/sha-init',['manager.h','bound.h','fixture.h']),('runtime/link/compiled',['load.h','link.h'])]:
    d=w/folder;d.mkdir(parents=True)
    for n in names:(d/n).write_bytes((w/n).read_bytes())
   inputs=retained_work_members(a.heldout_run,{label+s for label in ['calibration','heldout']for s in ['.pack','.expected.idx','.expected.hash']})

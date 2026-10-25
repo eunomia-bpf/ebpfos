@@ -142,7 +142,7 @@ def main():
             files[mode+'.o']=obj
             option=' --expect-terminal-refusal'if a.expect_terminal_refusal else ''
             launch+='/loader /'+mode+'.o'+option+' > /output/'+mode+'.stdout 2> /output/'+mode+'.stderr\necho $? > /output/'+mode+'.rc\n'
-        sys.path.insert(0,str(ROOT));from runtime.pipeline import guest
+        sys.path.insert(0,str(ROOT));from runtime.link.pipeline import guest
         guest(a.work/'kvm',a.out/'kvm',a.image.resolve(),files,launch,'checks',
               memory_mib=2048,timeout_seconds=180,retire_staging=True)
         logs=a.out/'kvm/checks'

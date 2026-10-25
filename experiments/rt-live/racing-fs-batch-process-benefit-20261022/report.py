@@ -3,7 +3,7 @@
 import argparse,csv,gzip,importlib.util,json,re,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from runtime.pipeline import check_plan
+from runtime.link.pipeline import check_plan
 here=Path(__file__).resolve().parent
 p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,default=Path('results/rt-racing-fs-batch-process-benefit-20261022-01/retry'));p.add_argument('--initial',type=Path,default=Path('results/rt-racing-fs-batch-process-benefit-20261022-01'));p.add_argument('--out',type=Path,default=here/'results.csv');a=p.parse_args();r=a.raw
 

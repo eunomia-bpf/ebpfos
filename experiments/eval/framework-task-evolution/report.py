@@ -2,7 +2,7 @@
 from pathlib import Path
 import csv,gzip,hashlib,json,re,statistics,sys,zipfile
 R=Path(__file__).resolve().parents[3];sys.path.insert(0,str(R))
-from runtime.measurement import report as common,rows,table
+from runtime.measure.measurement import report as common,rows,table
 H=Path(__file__).resolve().parent;TARGET='__x64_sys_mmap'
 def report(raw,out):
  result=common(raw,out);assert result['boots']==4

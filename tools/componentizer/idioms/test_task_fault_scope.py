@@ -58,7 +58,7 @@ def main():
  switched_text=ir(loops('switch-checked',switched));assert ('call i32 @bpf_ebpfos_task_view_revoke' in body(switched_text,'entry'))==a.callback;passed('fault-domain-switch-clears-previous-mode')
  if a.file:assert '@bpf_ebpfos_file_view_revoke' not in switched_text
  if a.linux_source:
-  from runtime.native_build import compiler_command
+  from runtime.native.native_build import compiler_command
   original=(a.linux_source/'drivers/char/mem.c').read_text()
   before='static ssize_t write_null(struct file *file, const char __user *buf,\n\t\t\t  size_t count, loff_t *ppos)\n{\n\treturn count;\n}'
   seek='static loff_t null_lseek(struct file *file, loff_t offset, int orig)\n{\n\treturn file->f_pos = 0;\n}'

@@ -88,7 +88,7 @@ def audit_bodies(obj,source,load,verifier):
 
 
 def measure(source,out):
-    root=Path(__file__).resolve().parents[3];sys.path.insert(0,str(root));from runtime.measurement import table
+    root=Path(__file__).resolve().parents[3];sys.path.insert(0,str(root));from runtime.measure.measurement import table
     source=source.resolve();out.mkdir(parents=True,exist_ok=True);raw=source/'helper-closure';raw.mkdir(exist_ok=True)
     prior=json.loads(gzip.decompress((source/'call-free-closure/proofs.json.gz').read_bytes()))
     selected=[p for p in prior if p.get('shape')and p['shape']['call_instructions']and not p['shape']['exception_bytes']]

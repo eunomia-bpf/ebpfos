@@ -34,11 +34,11 @@ cc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 "$work/package-fixture" "$work/package-b" provider provider-v2
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -pthread \
 	-D__EXPORTED_HEADERS__ -DCALL_BTF_ID="$call_id" \
-	-I"$root/cmd" -I"$root/runtime/include" \
+	-I"$root/cmd" -I"$root/runtime/link/include" \
 	-I"$root/kernel/include/uapi" \
 	"$root/tests/component-runtime-replace/runner.c" \
-	"$root/cmd/ebpfos-elf.c" "$root/runtime/ebpfos_runtime.c" \
-	"$root/runtime/ebpfos_control.c" \
+	"$root/cmd/ebpfos-elf.c" "$root/runtime/link/ebpfos_runtime.c" \
+	"$root/runtime/link/ebpfos_control.c" \
 	-o "$work/root/bin/runner"
 cc -O2 -static -Wall -Wextra -Werror \
 	"$root/tests/component-call-execution/guest-debug-exit.c" \

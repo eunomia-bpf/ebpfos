@@ -3,8 +3,8 @@ from pathlib import Path
 import argparse,csv,gzip,hashlib,io,json,statistics,subprocess,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
-from runtime.measurement import table,rows,report as common_report
-from runtime.kernel_trace import report_switch_trace
+from runtime.measure.measurement import table,rows,report as common_report
+from runtime.link.kernel_trace import report_switch_trace
 
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--raw',type=Path);parser.add_argument('--work',type=Path);parser.add_argument('--out',type=Path,default=HERE);parser.add_argument('--identity');args=parser.parse_args()
@@ -87,6 +87,6 @@ def main():
  for p in out.glob('*.csv'):
   assert p.stat().st_size<=1_000_000
   if args.raw is None:(raw/(p.name+'.gz')).write_bytes(gzip.compress(p.read_bytes(),mtime=0))
- if args.raw is None:(raw/'reader-source.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0));(raw/'kernel-reader-source.py.gz').write_bytes(gzip.compress((ROOT/'runtime/kernel_trace.py').read_bytes(),mtime=0))
+ if args.raw is None:(raw/'reader-source.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0));(raw/'kernel-reader-source.py.gz').write_bytes(gzip.compress((ROOT/'runtime/link/kernel_trace.py').read_bytes(),mtime=0))
  print(json.dumps(dict(crypto_jobs=len(cases),trace_costs=summary,common=common)),flush=True)
 if __name__=='__main__':main()

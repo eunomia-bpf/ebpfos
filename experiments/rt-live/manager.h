@@ -4,8 +4,8 @@
 /* Generated once from the cohort's ELF sizes, never a hand-written function
  * configuration. All candidates use this same prepared-buffer layout. */
 #include "live_limits.h"
-#include "../../runtime/compiled/native_function.h"
-#include "../../runtime/compiled/program_batch.h"
+#include "../../runtime/link/compiled/native_function.h"
+#include "../../runtime/link/compiled/program_batch.h"
 enum { LIVE_LOAD=3,LIVE_RELEASE=4,LIVE_TAKE=5,LIVE_CLOSE=6 };
 struct live_prepared {
  struct ebpfos_program_description description;

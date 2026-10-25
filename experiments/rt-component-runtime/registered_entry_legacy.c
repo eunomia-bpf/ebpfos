@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* Diagnostic of sampling a registration before bound execution reservation. */
-#include "../../runtime/compiled/registered_entry.h"
+#include "../../runtime/link/compiled/registered_entry.h"
 #include <linux/errno.h>
 long long ebpfos_execution_begin_registered(struct ebpfos_execution_inventory *inventory,
  struct ebpfos_execution_slot *execution,struct ebpfos_entry_binding *binding,

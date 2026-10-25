@@ -12,7 +12,7 @@ union. No per-call median/tail is measured.
 [Every function](memory-component-20261019-01-data/live/functions.csv),
 [component/headline](memory-component-20261019-01-data/headline.csv).
 
-The shared `runtime.catalogs.component_names` helper derives the complete
+The shared `runtime.link.catalogs.component_names` helper derives the complete
 function list from the offered catalogues,including refused rows. Versions
 must have the same nonempty,unambiguous member set. SQLite's read-only and
 writable workload planners use this helper rather than separate name readers.

@@ -7,7 +7,7 @@ allocations on failure. Borrowed handoff descriptors remain open; their
 original flags are retained/restored. Aliased slots are captured before any
 flag mutation. Success keeps the existing ownership/CLOEXEC behavior and native
 initial selection. Ordinary component calls receive no added instructions.
-[Public API](../../runtime/include/cooperative_views.h).
+[Public API](../../runtime/link/include/cooperative_views.h).
 
 The actual pre-fix C executable reproduces **11 failed checks out of16**: a
 trailing empty slot leaves allocated state and changes an inherited fd's flags;

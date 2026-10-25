@@ -1,10 +1,10 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #ifndef RT_SWITCH_FIXTURE_H
 #define RT_SWITCH_FIXTURE_H
-#include "../../runtime/compiled/execution.h"
+#include "../../runtime/link/compiled/execution.h"
 #include "minmax_fixture.h"
 #ifdef RT_SWITCH_EFFECTS
-#include "../../runtime/compiled/effects.h"
+#include "../../runtime/link/compiled/effects.h"
 #endif
 #define RT_SWITCH_SLOTS 3
 struct rt_switch_request { unsigned int operation, slot, seed, pad; ebpfos_u64 version, incarnation; };

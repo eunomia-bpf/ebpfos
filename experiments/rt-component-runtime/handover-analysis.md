@@ -8,7 +8,7 @@ or cancels. New entries after publication use the replacement runtime.
 
 ## Target and preparation
 
-The target is the already admitted `runtime/compiled/migration.c` component:
+The target is the already admitted `runtime/link/compiled/migration.c` component:
 begin, advance, abort and publish, together with their inlined helpers,
 BTF-generated min/max migrators and the caller driving those operations. It owns
 live migration progress and a retained registration journal and is reached

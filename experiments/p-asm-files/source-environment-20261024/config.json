@@ -5,6 +5,6 @@
   "compiler": "LLVM 18.1.3 BPFv3",
   "native_image": "retained L1-enabled Linux 7.1.8",
   "raw": "results/p-typed-index-20261024",
-  "command_entry": "python3 -m runtime.source",
+  "command_entry": "python3 -m runtime.link.source",
   "asm_features": null
 }

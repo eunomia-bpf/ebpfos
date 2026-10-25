@@ -1,6 +1,6 @@
 """Reject relabeling, reloading, or reversing retained version measurements."""
 import copy,unittest
-from runtime.measurement import checked_resident_versions
+from runtime.measure.measurement import checked_resident_versions
 
 class ResidentVersions(unittest.TestCase):
  def setUp(self):

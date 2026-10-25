@@ -36,7 +36,7 @@ def main():
   run(name+'-compile',['clang-18',*command,'-O1','-g','-fno-discard-value-names','-emit-llvm','-c',path,'-o',w/(name+'.bc')],kernel/'build')
   run(name+'-effects',[reader,'--input',w/(name+'.bc'),'--function',names[name],'--shared-state','--output',w/(name+'.json')])
   report=json.loads((w/(name+'.json')).read_text());(r/(name+'.json.gz')).write_bytes(gzip.compress((w/(name+'.json')).read_bytes()))
-  from runtime.compatibility import compare
+  from runtime.link.compatibility import compare
   reference='noop-baseline' if name.startswith('noop-') else 'baseline'
   old=json.loads((w/(reference+'.json')).read_text());result=compare(old,report);expected=name in ['baseline','return-seven','return-nine','noop-baseline','noop-good'];assert result['allowed']==expected,(name,result)
   rows.append([name,int(report['complete']),int(result['allowed']),result['reason'],';'.join(report['unresolved'])])

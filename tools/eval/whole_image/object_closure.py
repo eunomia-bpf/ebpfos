@@ -73,7 +73,7 @@ def audit_classes(records):
 def measure(source,out,jobs=4,raw_subdir=None,reuse_from=()):
     root=Path(__file__).resolve().parents[3]
     sys.path.insert(0,str(root))
-    from runtime.measurement import table
+    from runtime.measure.measurement import table
     source=source.resolve();out.mkdir(parents=True,exist_ok=True)
     raw=source/'object-closure'/(out.name if raw_subdir is None else raw_subdir)
     raw.mkdir(parents=True,exist_ok=True)

@@ -17,7 +17,7 @@
 #include <sys/utsname.h>
 #include <sys/wait.h>
 #include <unistd.h>
-#include "../../../runtime/include/cooperative_views.h"
+#include "../../../runtime/link/include/cooperative_views.h"
 struct shared {pthread_barrier_t gate;unsigned personality;dev_t device;ino_t inode;_Atomic unsigned ready[2],stop,failure;_Atomic uint64_t iterations[2];uint64_t begin_ns[2];};
 #define PROGRESS "/rt-task-state-progress"
 static uint64_t now(void){struct timespec t;if(clock_gettime(CLOCK_MONOTONIC,&t))_exit(2);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}

@@ -4,5 +4,5 @@
   "policy": "preempt_sync: PREEMPT_WAKEUP_RESCHED to PREEMPT_WAKEUP_PICK",
   "native_control": "retained rt_file_versions module and 96ae9e877 kernel image",
   "raw": "results/rt-scheduler-enums-20261024-01",
-  "report": "python3 -m runtime.measurement --kind scheduler-enums results/rt-scheduler-enums-20261024-01 --out EXTRACT"
+  "report": "python3 -m runtime.measure.measurement --kind scheduler-enums results/rt-scheduler-enums-20261024-01 --out EXTRACT"
 }

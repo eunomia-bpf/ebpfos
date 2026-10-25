@@ -1,8 +1,8 @@
-"""Compatibility arm entry point; named measurement lives in runtime.measure."""
+"""Compatibility arm entry point; named measurement lives in runtime.measure.measure."""
 from pathlib import Path
 import argparse,json,sys
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT))
-from runtime.measure import run_plan,ARMS
+from runtime.measure.measure import run_plan,ARMS
 STATE=ROOT/'.build/wk-whole-kernel/named-measure-current.json'
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('arm',choices=ARMS);a=p.parse_args()

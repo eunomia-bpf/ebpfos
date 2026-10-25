@@ -29,7 +29,7 @@ Fail one real prerequisite at a time and confirm the wrapper identifies it befor
 [Undiagnosed initramfs preparation failure](undiagnosed-initramfs-preparation-failure.md), [QMP transport failure](qmp-transport-failure-masked-guest-outcome.md), [guest versus QEMU outcomes](qemu-exit-ignored-after-success-markers.md).
 
 2026-10-19 native-default control recurrence: a direct diagnostic call to
-`runtime.pipeline.guest` omits the standard product bootstrap
+`runtime.link.pipeline.guest` omits the standard product bootstrap
 `mkdir -p /tmp`. Both SQLite harness binaries return6 before worker readiness
 after all preceding mapping controls pass. The saved staging lacks `/tmp`,
 where their generated SQL scripts are opened. The [failed boot, corrected

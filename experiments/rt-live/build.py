@@ -25,7 +25,7 @@ def main():
  else:
   record=restore_compiler(a.compiler_run,w/'runtime-compiler',namespace='runtime-compiler');saved.write_bytes(gzip.compress(json.dumps(record).encode()))
  units=[]
- for path in [ROOT/'runtime/compiled'/(n+'.c') for n in ['load','tracing','program_batch','native_function']]+[HERE/('batch_manager.c' if a.batch else 'manager.c')]:
+ for path in [ROOT/'runtime/link/compiled'/(n+'.c') for n in ['load','tracing','program_batch','native_function']]+[HERE/('batch_manager.c' if a.batch else 'manager.c')]:
   unit=w/(path.stem+'.bc');command(out,['clang-18','-target','x86_64-unknown-linux-gnu','-O2','-g','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-include',w/'live_limits.h',*includes,'-emit-llvm','-c',path,'-o',unit],path.stem+'-source');units.append(unit)
  command(out,['llvm-link-18',*units,'-o',w/'manager-input.bc'],'manager-link');current=w/'manager-input.bc'
  env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.btf.resolve()),EBPFOS_STATIC_CALL_BTF=str(a.btf.resolve()),EBPFOS_ASM_FILES_FEATURES=str(a.features.resolve()),P_X86_TABLE=str(a.asm_table.resolve()))

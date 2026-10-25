@@ -1,6 +1,6 @@
 // Global native source-version fixture; publication uses the common runtime.
 #define main rt_native_framework_main
-#include "../../../runtime/host/native_link.cpp"
+#include "../../../runtime/link/host/native_link.cpp"
 #undef main
 #include <sys/stat.h>
 #include <sys/resource.h>

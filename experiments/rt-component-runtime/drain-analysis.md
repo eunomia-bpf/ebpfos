@@ -1,6 +1,6 @@
 # Compiled inspection of execution holders before publication
 
-`runtime/compiled/drain.c` is a cold runtime operation, compiled through the
+`runtime/link/compiled/drain.c` is a cold runtime operation, compiled through the
 project's LLVM passes and admitted together with the unchanged Linux min/max
 closure. It inspects one execution record per bounded step. An executing
 segment, saved return or pending entry for the retiring code version blocks

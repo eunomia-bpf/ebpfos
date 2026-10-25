@@ -18,12 +18,12 @@ def archive(raw,build):
     add('build/'+str(p.relative_to(build)),p.read_bytes())
   for p in sorted(HERE.iterdir()):
    if p.suffix in ['.py','.c','.csv','.md','.json']:add('repository/'+str(p.relative_to(ROOT)),p.read_bytes())
-  for relative in ['runtime/measurement.py','runtime/measurement_build.py','runtime/measure.py','runtime/host/function_measure.cpp','runtime/pipeline.py','tools/kvm_guest.py','tests/test_runtime_measurement_versions.py']:
+  for relative in ['runtime/measure/measurement.py','runtime/measure/measurement_build.py','runtime/measure/measure.py','runtime/link/host/function_measure.cpp','runtime/link/pipeline.py','tools/kvm_guest.py','tests/test_runtime_measurement_versions.py']:
    p=ROOT/relative;add('repository/'+relative,p.read_bytes())
   # Cold-controller source context at its recorded build revision. The actual
   # executable and retained SDK are primary inputs; no rebuild is claimed.
   revision=json.loads(STATE.read_text())['revision']
-  paths=subprocess.check_output(['git','ls-tree','-r','--name-only',revision,'--','runtime/host','experiments/rt-live','tools/componentizer/idioms'],cwd=ROOT,text=True).splitlines()
+  paths=subprocess.check_output(['git','ls-tree','-r','--name-only',revision,'--','runtime/host','runtime/link/host','experiments/rt-live','tools/componentizer/idioms'],cwd=ROOT,text=True).splitlines()
   for relative in paths:
    if Path(relative).suffix not in ['.h','.cpp','.c','.py']:continue
    add('controller-source/'+relative,subprocess.check_output(['git','show',revision+':'+relative],cwd=ROOT))

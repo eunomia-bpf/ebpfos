@@ -18,7 +18,7 @@ forward and checked reverse migration again. Each independently loaded object
 contains its typed entry, original Linux member and diagnostic wait callback.
 The two component objects are byte-identical to the previous layout run.
 
-This step compiles the existing product [`arrival.c`](../../runtime/compiled/arrival.c)
+This step compiles the existing product [`arrival.c`](../../runtime/link/compiled/arrival.c)
 into the C manager alongside loading, quiescence, effects and migration. Two
 stable operation records retain the operation number, two scalar free-area
 arguments, acceptance and claimant. They contain no old object pointer or

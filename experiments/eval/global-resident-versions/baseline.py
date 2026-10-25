@@ -2,7 +2,7 @@
 from pathlib import Path
 import gzip,json,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.pipeline import guest
+sys.path.insert(0,str(ROOT));from runtime.link.pipeline import guest
 
 def main():
  s=json.loads((ROOT/'.build/wk-whole-kernel/global-resident-current.json').read_text());raw,work=Path(s['raw']),Path(s['build']);files={}

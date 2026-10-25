@@ -2,14 +2,14 @@
 from pathlib import Path
 import csv,gzip,hashlib,json,os,shutil,stat,subprocess,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measurement import table,table_rows
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import table,table_rows
 def main():
  state=json.loads((ROOT/'.build/wk-whole-kernel/agent-evolution-memory-current.json').read_text());raw=Path(state['raw']);build=Path(state['build']);checks=[]
  workspace=build/'reader-workspace';(workspace/'runtime').mkdir(parents=True,exist_ok=True);(workspace/'runtime/__init__.py').write_text('')
  functional=workspace/'experiments/eval/framework-evolution/report.py';functional.parent.mkdir(parents=True,exist_ok=True)
  for name in ['', 'round2']:
   source=raw/name;out=HERE/name;target=build/('readback-'+(name or'round1'));target.mkdir(exist_ok=True)
-  functional.write_bytes(gzip.decompress((source/'functional-reader-source.py.gz').read_bytes()));(workspace/'runtime/measurement.py').write_bytes(gzip.decompress((source/'common-reader-source.py.gz').read_bytes()))
+  functional.write_bytes(gzip.decompress((source/'functional-reader-source.py.gz').read_bytes()));(workspace/'runtime/measure/measurement.py').write_bytes(gzip.decompress((source/'common-reader-source.py.gz').read_bytes()))
   code='import sys,importlib.util;from pathlib import Path;sys.path.insert(0,sys.argv[1]);s=importlib.util.spec_from_file_location("archived_reader",sys.argv[2]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);m.report(Path(sys.argv[3]),Path(sys.argv[4]))'
   p=subprocess.run([sys.executable,'-c',code,str(workspace),str(functional),str(source),str(target)],capture_output=True)
   (source/'independent-readback.json.gz').write_bytes(gzip.compress(json.dumps(dict(rc=p.returncode,compiler_calls=0,KVM_calls=0)).encode()+b'\n'+p.stdout+p.stderr,mtime=0));assert p.returncode==0,p.stderr.decode()

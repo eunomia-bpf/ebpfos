@@ -9,8 +9,8 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include "commands.h"
-#include "runtime/include/object_selection.h"
-#include "runtime/include/view_channel.h"
+#include "runtime/link/include/object_selection.h"
+#include "runtime/link/include/view_channel.h"
 struct request {unsigned count; int stop;};
 static int channels(int create,int *input,int *output)
 {

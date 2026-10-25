@@ -9,7 +9,7 @@
   "snapshot": "candidate-source.tar.gz",
   "identities": "identities.json",
   "frozen": "V exact census-3707 and census-1465 lists; canonical linked IR d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea; unchanged-source gate, not new compiler/KVM census",
-  "guest": "runtime.pipeline.guest/tools.kvm_guest; production controller without adapter",
+  "guest": "runtime.link.pipeline.guest/tools.kvm_guest; production controller without adapter",
   "kernel": "164c0658649d42a956b8f4c7eb062aaff6fc07bc",
   "diagnostics": [
     "retirement-bad-reader: compressed ELF passed as executable, resumed with executable",

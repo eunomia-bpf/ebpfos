@@ -15,6 +15,6 @@
   "scope": "effect-free write_null only; ELOOP return and supervisor object-view revocation after failed application",
   "raw": "results/rt-file-loop-fault-20261024-01",
   "scratch_cap_gib": 40,
-  "report": "python3 -m runtime.measurement TRIALS DIRECT BINDING CALLBACK_CONTROLS --kind file-loop-fault --out OUT",
+  "report": "python3 -m runtime.measure.measurement TRIALS DIRECT BINDING CALLBACK_CONTROLS --kind file-loop-fault --out OUT",
   "protected": false
 }

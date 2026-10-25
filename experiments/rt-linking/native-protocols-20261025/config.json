@@ -13,10 +13,10 @@
     "reference": "get_file(file); file->f_pos = 0; fput(file); return 7;"
   },
   "io": "write_null returns -EIO; compatible first member of refused batch",
-  "build": "runtime.source_module.build_versions; module rt_file_versions; two exported roots per source version",
+  "build": "runtime.link.source_module.build_versions; module rt_file_versions; two exported roots per source version",
   "run": "python3 tools/rt.py object-link --mode native-comparison --plan PLAN --sdk SDK --libbpf LIBBPF --image IMAGE --effects-reader READER --work WORK --out OUT --file native-workload=WORKLOAD --file rt_file_versions.ko=MODULE",
   "plan": "results/rt-native-protocols-20261025-01/plan.json.gz",
   "workload": "tests/object-views/native_workload.c",
-  "extract": "runtime.measurement.report_object_link plus raw native workload CSVs",
+  "extract": "runtime.measure.measurement.report_object_link plus raw native workload CSVs",
   "scratch_cap_gib": 40
 }

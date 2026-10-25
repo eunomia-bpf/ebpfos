@@ -223,7 +223,7 @@ def checked_cohort(path):
     """Common runtime collector schema: full activation, checked bytes and rollback."""
     if (path/'named-commands.csv').exists():
         sys.path.insert(0,str(ROOT))
-        from runtime.named_cohort import checked_tables
+        from runtime.link.named_cohort import checked_tables
         return checked_tables(path)
     functions=rows(path/'functions.csv');names={r['function']for r in functions if r['linked']in TRUE}
     assert len(names)==len(functions)>0
@@ -972,8 +972,8 @@ def refresh(commit=False):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--watch',action='store_true');p.add_argument('--commit',action='store_true');a=p.parse_args()
     readers=[Path(__file__),Path(__file__).with_name('headline_changes.py'),
-             ROOT/'runtime/named_cohort.py',ROOT/'runtime/task_cohort.py',
-             ROOT/'runtime/transactions.py',Path(__file__).with_name('headline_attribution.py')]
+             ROOT/'runtime/link/named_cohort.py',ROOT/'runtime/process/task_cohort.py',
+             ROOT/'runtime/link/transactions.py',Path(__file__).with_name('headline_attribution.py')]
     def reader_version():return tuple((p.stat().st_mtime_ns,p.stat().st_size)for p in readers)
     loaded=reader_version()
     while True:

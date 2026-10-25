@@ -1,12 +1,12 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #ifndef RT_VM_FIXTURE_H
 #define RT_VM_FIXTURE_H
-#include "../../runtime/compiled/execution.h"
+#include "../../runtime/link/compiled/execution.h"
 #ifdef RT_VM_EFFECTS
-#include "../../runtime/compiled/effects.h"
+#include "../../runtime/link/compiled/effects.h"
 #endif
 #ifdef RT_VM_ARRIVALS
-#include "../../runtime/compiled/arrival.h"
+#include "../../runtime/link/compiled/arrival.h"
 #define RT_VM_ARRIVAL_SLOTS 3
 #endif
 #define RT_VM_SLOTS 3

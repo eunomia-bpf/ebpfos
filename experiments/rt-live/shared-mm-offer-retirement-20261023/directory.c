@@ -22,7 +22,7 @@
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
-#include "../../../runtime/include/cooperative_views.h"
+#include "../../../runtime/link/include/cooperative_views.h"
 extern char **environ;
 #define REQUIRE(x) do { if(!(x)) { fprintf(stderr,"directory line=%d errno=%d\n",__LINE__,errno); _exit(2); } } while(0)
 #define EXPECT(x) do { ++checks; REQUIRE(x); } while(0)

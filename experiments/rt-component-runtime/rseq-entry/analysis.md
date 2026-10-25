@@ -12,7 +12,7 @@ startup entries. All192 explicit results across before/installed/removed
 windows and all16 BusyBox copy/compare outputs match; both guests report zero
 failures. [Extracted counts](phases.csv), [cases](cases.csv), [verdict](verdict.csv).
 
-The product change to `runtime/compiled/load.c` supplies stock PROG_LOAD's
+The product change to `runtime/link/compiled/load.c` supplies stock PROG_LOAD's
 expected attachment type, BTF target ID and target descriptor without changing
 the old descriptor structure or its callers. A separate cold registration API
 creates the stock tracing link; closing that link is its inverse. In the

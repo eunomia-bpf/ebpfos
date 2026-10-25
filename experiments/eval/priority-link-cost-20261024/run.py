@@ -17,7 +17,7 @@ try:
  for name in ['manager.o','task-manager.o']:
   data=(Path('/var/tmp/wk-stable-tty-process-20261024-01')/name).read_bytes();(w/name).write_bytes(data);(r/(name+'.gz')).write_bytes(gzip.compress(data))
  if a.observer:
-  sys.path.insert(0,str(ROOT));from runtime.measurement_build import build_count_observer
+  sys.path.insert(0,str(ROOT));from runtime.measure.measurement_build import build_count_observer
   build_count_observer(w,r,Path('/var/tmp/wk-livepatch-tty-20261024-01/source'),generated_headers=Path('/var/tmp/wk-livepatch-tty-20261024-01/image/tools/bpf/resolve_btfids/libbpf/include'))
  commands=[dict(op='link',functions=names,require_all=True),dict(op='spawn',argv=['/probe','0',str(a.rounds),str(a.iterations)],ready=True,stdout='/output/selected.csv'),dict(op='unlink',functions=names,require_all=True),dict(op='exec',argv=['/probe','1',str(a.rounds),str(a.iterations)],stdout='/output/peer.csv'),dict(op='join'),dict(op='status',lifetimes=True),dict(op='commit'),dict(op='retire',functions=names),dict(op='status',lifetimes=True,lifetime_wait_ms=5000)]
  path=w/'commands.jsonl';path.write_text(''.join(json.dumps(x)+'\n'for x in commands));files={'controller':'/var/tmp/rt-shared-mm-offer-retirement-20261023-01/controller','manager.o':str(w/'manager.o'),'task-manager.o':str(w/'task-manager.o'),'probe':str(w/'probe')};session=dict(scope='task',catalog=str(catalog),commands=str(path))

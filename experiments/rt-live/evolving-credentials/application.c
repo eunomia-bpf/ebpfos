@@ -3,7 +3,7 @@
 #define main reference_application_main
 #include "../shared-groups/application.c"
 #undef main
-#include "../../../runtime/include/cooperative_views.h"
+#include "../../../runtime/link/include/cooperative_views.h"
 struct answer { unsigned count, allowed; };
 static unsigned phase_count(unsigned phase,unsigned group)
 {return phase==2||phase==3?(group?17:0):4097;}

@@ -26,7 +26,7 @@ counterexample, not a successful switch.
 
 ## Product change
 
-`runtime/compiled/migration.c` takes an immutable preparation containing the
+`runtime/link/compiled/migration.c` takes an immutable preparation containing the
 completed typed selection, prepared journal and object count. Begin claims the
 same writer used by entry admission and registration publication, verifies the
 fresh closed drain, and copies that preparation into its own domain. It also

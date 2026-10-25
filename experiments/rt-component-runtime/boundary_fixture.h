@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #ifndef RT_BOUNDARY_FIXTURE_H
 #define RT_BOUNDARY_FIXTURE_H
-#include "../../runtime/compiled/execution.h"
+#include "../../runtime/link/compiled/execution.h"
 #include "minmax_fixture.h"
 #define RT_BOUNDARY_SLOTS 3
 struct rt_boundary_request {

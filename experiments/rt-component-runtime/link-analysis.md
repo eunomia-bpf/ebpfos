@@ -1,6 +1,6 @@
 # Compiled runtime link preparation
 
-`runtime/compiled/link.c` implements publication-time symbol resolution.
+`runtime/link/compiled/link.c` implements publication-time symbol resolution.
 One manager owns a scan over an immutable export registry. Begin records
 the required symbol, canonical BTF callable prototype, interface layout
 versions and number of exports. Each step consumes one export. A foreign

@@ -4,7 +4,7 @@ from collections import Counter
 import csv,gzip,json,re,subprocess,sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
-from runtime.measurement import table
+from runtime.measure.measurement import table
 
 def main():
  if len(sys.argv)==3:raw,out=map(Path,sys.argv[1:]);state=None

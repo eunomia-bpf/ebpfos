@@ -20,7 +20,7 @@ private runtime registrations; this does not replace Linux's live exec route.
 The previous arrival record carries two 64-bit scalar arguments. Exec-limit
 work needs `p`, `rlim_stack.rlim_cur`, `argc` and `envc`: two 64-bit scalars
 and two signed 32-bit counts. A new generic compiled C
-[`arrival_triplet`](../../runtime/compiled/arrival_triplet.h) record adds one
+[`arrival_triplet`](../../runtime/link/compiled/arrival_triplet.h) record adds one
 64-bit argument after the existing record. Its size is 56 bytes; the existing
 48-byte record and its interfaces remain unchanged. The third word retains
 both counts' original signed representations. The operation number remains

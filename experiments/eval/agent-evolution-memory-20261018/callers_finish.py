@@ -3,7 +3,7 @@ from pathlib import Path
 import gzip,hashlib,json,os,stat,subprocess,sys,tempfile,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
-from runtime.measurement import table
+from runtime.measure.measurement import table
 
 def main():
  state=json.loads((ROOT/'.build/wk-whole-kernel/memory-callers-current.json').read_text());raw=Path(state['raw']);work=Path(state['build']);out=HERE/'callers'

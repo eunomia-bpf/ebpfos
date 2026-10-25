@@ -1,6 +1,6 @@
 # Producing drain records at actual compiled task entries
 
-The next runtime part is `runtime/compiled/execution.c`. It produces the
+The next runtime part is `runtime/link/compiled/execution.c`. It produces the
 execution records consumed by the admitted drain scanner. Creation marks a
 pending segment with its code version and a fresh incarnation; activation
 marks it executing. Completion clears the holder/version after the source

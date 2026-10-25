@@ -48,13 +48,13 @@ with zipfile.ZipFile(ROOT/'results/wk-framework-task-resident-evolution-20261018
  for name in ['field_authority.o','field_authority_load.o','libbpf.a']:(sdk/name).write_bytes(z.read('build/sdk/'+name))
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'experiments/rt-live'))
 from entry_build import build as build_runtime
-from runtime.measurement_build import build_measurement,build_count_observer
+from runtime.measure.measurement_build import build_measurement,build_count_observer
 selection=build/'selection.json';selection.write_text(json.dumps(records))
 build_runtime(selection,ROOT/'kernel',sdk/'libbpf.a',sdk/'field_authority.o',sdk/'field_authority_load.o',build/'runtime',raw/'runtime-build',source=sources/'experiments/rt-live',independent=True)
 for src,dest in [('controller','function-link'),('function_entries.bpf.o','manager.o')]:
  data=(build/'runtime'/src).read_bytes();(build/dest).write_bytes(data)
 (build/'function-link').chmod(0o755)
-build_measurement(build,raw/'client-build',source=sources/'runtime/host');build_count_observer(build,raw/'observer-build',ROOT/'kernel',source=sources/'experiments/rt-live')
+build_measurement(build,raw/'client-build',source=sources/'runtime/link/host');build_count_observer(build,raw/'observer-build',ROOT/'kernel',source=sources/'experiments/rt-live')
 command('workload-build',['clang-18','-static','-O2','-Wall','-Wextra',HERE/'workload.c','-o',build/'workload'])
 (build/'sample-plan.json').write_text(json.dumps([dict(function=name,slot=i,result_bits=64,scalar_differential=False)for i,name in enumerate(names)]))
 plan=dict(functions=names,clock='CLOCK_MONOTONIC_RAW',rounds=4,samples=4,warmups=1,workloads=[dict(name=n,argv=['/workload',n,'@OUTPUT@'])for n in names+['dd']])

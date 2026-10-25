@@ -1,7 +1,7 @@
 import json,tempfile,unittest
 from pathlib import Path
-from runtime.named_cohort import write
-from runtime.task_cohort import checked_tables
+from runtime.link.named_cohort import write
+from runtime.process.task_cohort import checked_tables
 
 class TaskReceipts(unittest.TestCase):
  def fixture(self,path):
@@ -18,7 +18,7 @@ class TaskReceipts(unittest.TestCase):
  def test_selected_child_entry_and_restored_native_child(self):
   with tempfile.TemporaryDirectory()as tmp:
    path=Path(tmp);self.fixture(path);_,metrics=checked_tables(path)
-   from runtime.named_cohort import checked_tables as common
+   from runtime.link.named_cohort import checked_tables as common
    self.assertEqual(common(path)[1],metrics)
    self.assertEqual(metrics['positive_compiled_calls'],5);self.assertEqual(metrics['native_workload_processes'],1)
  def test_native_child_hit_is_not_selection_evidence(self):

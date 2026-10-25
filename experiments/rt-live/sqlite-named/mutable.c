@@ -7,7 +7,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <signal.h>
-#include "../../../runtime/include/cooperative_views.h"
+#include "../../../runtime/link/include/cooperative_views.h"
 #include "cli_process.h"
 #include "effect_trials.h"
 #include "inverse_trials.h"

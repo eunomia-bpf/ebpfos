@@ -9,8 +9,8 @@
     "kvm": "kvm-effects-reader.gz (retained U reader)",
     "host": "host-effects-reader.gz (frozen current U source; uncommitted changes retained)"
   },
-  "controls": "python3 runtime/test_source_retirement.py --reader READER --work WORK --out OUT",
-  "report": "python3 -m runtime.measurement RAW/verified RAW/native RAW/controls-current PRIOR --kind source-retirement --out OUT",
+  "controls": "python3 runtime/tests/test_source_retirement.py --reader READER --work WORK --out OUT",
+  "report": "python3 -m runtime.measure.measurement RAW/verified RAW/native RAW/controls-current PRIOR --kind source-retirement --out OUT",
   "scratch_cap_gib": 40,
   "scope": "session registry; code lease disappearance; core native contracts remain conservative"
 }

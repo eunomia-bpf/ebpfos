@@ -8,7 +8,7 @@
 #include <sys/syscall.h>
 #include <unistd.h>
 #include "commands.h"
-#include "runtime/include/object_selection.h"
+#include "runtime/link/include/object_selection.h"
 int main(int argc, char **argv)
 {
  if (argc == 3 && !strcmp(argv[1], "unload")) {

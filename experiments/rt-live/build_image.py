@@ -85,13 +85,13 @@ def main():
  if a.refresh_kernel and (not a.resume or not a.kernel_revision):p.error('--refresh-kernel requires --resume and an explicit --kernel-revision')
  if a.refresh_unit and not a.refresh_kernel:p.error('--refresh-unit requires --refresh-kernel')
  if a.entry_units:
-  from runtime.link_units import selection,write
+  from runtime.link.link_units import selection,write
   entry_plan=selection(a.entry_units,a.entry_functions,reserve_entries=True)
   write(o/'entry-unit-request.json.gz',entry_plan)
   a.entry_functions=w/'entry-unit-functions'
   a.entry_functions.write_text(''.join(name+'\n' for name in entry_plan['symbols']))
  if a.native_import_plan:
-  from runtime.native_imports import write_plan_requests
+  from runtime.native.native_imports import write_plan_requests
   planned=w/'planned-native-imports';planned.mkdir(exist_ok=a.resume)
   write_plan_requests(json.loads(a.native_import_plan.read_text()),planned)
   a.native_import_functions=planned/'functions.txt'
@@ -113,7 +113,7 @@ def main():
  native=a.native_set.resolve()
  if a.import_refusals or a.import_objects:
   if not a.native_catalog or not a.import_image:p.error('--import-refusals/--import-objects requires --native-catalog and --import-image')
-  from runtime.imports import prepare_imports
+  from runtime.link.imports import prepare_imports
   native=prepare_imports(native,a.native_catalog,a.import_refusals,a.import_image,o/'imports',a.import_objects,a.import_context_reports)
  elif a.native_catalog or a.import_image or a.import_context_reports:p.error('--native-catalog, --import-image and --import-context-reports require --import-refusals or --import-objects')
  if a.needed_native_set:
@@ -184,7 +184,7 @@ def main():
  objects.update(support_units)
  entry_rows=[]
  if a.entry_functions or a.entry_report:
-  from runtime.native_entries import reservation_sources,source_member
+  from runtime.native.native_entries import reservation_sources,source_member
   entry_rows=reservation_sources(a.entry_functions,base,ROOT/'kernel',a.entry_report)
   objects.update(str(source_member(row).with_suffix(''))for row in entry_rows if not row.get('source_error'))
   (o/'native-entry-intake.json.gz').write_bytes(gzip.compress(json.dumps(entry_rows).encode()))
@@ -212,7 +212,7 @@ def main():
   round_number+=1
  (o/'native-dependencies.json.gz').write_bytes(gzip.compress(json.dumps(dict(changed_headers=sorted(changed),objects=dependencies),indent=2).encode()))
  if a.native_import_functions:
-  from runtime.native_imports import prepare_sources
+  from runtime.native.native_imports import prepare_sources
   import_manifest=prepare_sources(a.native_import_functions,entry_rows,base,source,w/'native-imports',o,
       ROOT/'tools/componentizer/native_set/native_imports.cpp',run,data_imports=a.native_import_data,public_exports=a.native_exports)
   imported={row['function']:row['alias'] for row in json.loads(import_manifest.read_text())['imports'] if 'function' in row}
@@ -223,7 +223,7 @@ def main():
  replacements=[];extras=[path.resolve() for path in a.native_object];builds=[];compilation_records=[]
  source_entries={}
  if entry_rows:
-  from runtime.native_entries import source_entry_tool,compile_source_entries
+  from runtime.native.native_entries import source_entry_tool,compile_source_entries
   for row in entry_rows:
    if not row.get('source_error'):
     stem=str(source_member(row).with_suffix(''))
@@ -244,7 +244,7 @@ def main():
   compilation_records.append(record)
   if not record.is_file():completed=False
   if completed and stem not in source_entries:
-   from runtime.inlining_records import clang_command
+   from runtime.link.inlining_records import clang_command
    completed=json.loads(gzip.decompress(log.read_bytes()).split(b'\n',1)[0])['argv']==list(map(str,clang_command(args,record)))
   # Re-derive source entry ABIs on resume; an older optimized object may have
   # already lost a formal, even though its entry-padding build succeeded.
@@ -258,7 +258,7 @@ def main():
    record=w/'inlining'/(stem+'.yaml')
    if stem in source_entries:
     return compile_source_entries(args,source_entries[stem],abi_tool,w/'source-entry-abi'/stem,label,run,base,inlining=record)
-   from runtime.inlining_records import clang_command
+   from runtime.link.inlining_records import clang_command
    return run(label,clang_command(args,record),cwd=base)
   futures=[pool.submit(compile_native,stem,label,args) for stem,label,args in builds]
   for future in futures:future.result()
@@ -276,26 +276,26 @@ def main():
  helper=tool_root/'componentizer/native_set'
  if a.variadic_profiles:
   if not a.variadic_catalog:p.error('--variadic-profiles requires --variadic-catalog')
-  from runtime.native_variadic import export_interfaces
+  from runtime.native.native_variadic import export_interfaces
   native,replacements=export_interfaces(profiles=a.variadic_profiles,registry=native,
       catalog=a.variadic_catalog,base=base,source=source,work=w/'variadic',out=o,
       helper=helper,replacements=replacements,run=run)
  elif a.variadic_catalog:p.error('--variadic-catalog requires --variadic-profiles')
  if a.abi_catalog:
-  from runtime.native_abi import export_interfaces
+  from runtime.native.native_abi import export_interfaces
   native,replacements=export_interfaces(catalog=a.abi_catalog.resolve(),registry=native,
       base=base,source=source,work=w/'native-abi',out=o,helper=helper,
       replacements=replacements,run=run)
  if a.scalar_import_objects:
   if not a.scalar_import_image:p.error('--scalar-import-objects requires --scalar-import-image')
-  from runtime.native_abi import export_scalar_imports
+  from runtime.native.native_abi import export_scalar_imports
   native,replacements=export_scalar_imports(receipts=a.scalar_import_objects,registry=native,
       image=a.scalar_import_image.resolve(),base=base,source=source,work=w/'scalar-imports',out=o,
       helper=helper,replacements=replacements,run=run)
  elif a.scalar_import_image:p.error('--scalar-import-image requires --scalar-import-objects')
  link_archive=order_archive=archive
  if a.entry_functions or a.entry_report:
-  from runtime.native_entries import reserve_archive
+  from runtime.native.native_entries import reserve_archive
   link_archive,order_archive,replacements=reserve_archive(rows=entry_rows,base=base,
       archive=archive,replacements=replacements,work=w/'entry-reservations',out=o,
       helper=helper,run=run)

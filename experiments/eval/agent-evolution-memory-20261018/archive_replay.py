@@ -2,7 +2,7 @@
 from pathlib import Path,PurePosixPath
 import gzip,hashlib,json,shutil,stat,subprocess,sys,tarfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measurement import table,table_rows
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import table,table_rows
 def export_rows(archive):
  with tarfile.open(archive,'r:gz')as t:
   for member in t:
@@ -37,7 +37,7 @@ def main():
  try:
   for name in ['', 'round2']:
    source=raw/name;out=HERE/name;mirror=expand_run(source,work/('receipts-'+(name or'round1')));result=work/('tables-'+(name or'round1'));result.mkdir()
-   workspace=work/'source';(workspace/'runtime').mkdir(parents=True,exist_ok=True);(workspace/'runtime/__init__.py').write_text('');(workspace/'runtime/measurement.py').write_bytes(gzip.decompress((source/'common-reader-source.py.gz').read_bytes()))
+   workspace=work/'source';(workspace/'runtime').mkdir(parents=True,exist_ok=True);(workspace/'runtime/__init__.py').write_text('');(workspace/'runtime/measure/measurement.py').write_bytes(gzip.decompress((source/'common-reader-source.py.gz').read_bytes()))
    functional=workspace/'experiments/eval/framework-evolution/report.py';functional.parent.mkdir(parents=True,exist_ok=True);functional.write_bytes(gzip.decompress((source/'functional-reader-source.py.gz').read_bytes()))
    code='import sys,importlib.util;from pathlib import Path;sys.path.insert(0,sys.argv[1]);s=importlib.util.spec_from_file_location("packed_reader",sys.argv[2]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);m.report(Path(sys.argv[3]),Path(sys.argv[4]))'
    p=subprocess.run([sys.executable,'-c',code,str(workspace),str(functional),str(mirror),str(result)],capture_output=True);assert p.returncode==0,p.stderr.decode()

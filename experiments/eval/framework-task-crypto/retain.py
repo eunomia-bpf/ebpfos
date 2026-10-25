@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,csv,gzip,json,subprocess,sys,tempfile,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 STATE=ROOT/'.build/wk-whole-kernel/framework-task-crypto-current.json'
-sys.path.insert(0,str(ROOT));from runtime.measurement import table
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import table
 
 def archive(raw,build):
  with zipfile.ZipFile(raw/'replay-inputs.zip','w',zipfile.ZIP_DEFLATED,compresslevel=3)as z:
@@ -12,7 +12,7 @@ def archive(raw,build):
     z.write(p,'build/'+str(p.relative_to(build)))
   for p in sorted(HERE.iterdir()):
    if p.suffix in ['.py','.csv','.md','.json']:z.write(p,'repository/'+str(p.relative_to(ROOT)))
-  for name in ['runtime/measurement.py','runtime/measure.py','runtime/measurement_build.py','runtime/host/function_measure.cpp','runtime/host/entry_observer.h','tests/test_runtime_measurement_tables.py']:
+  for name in ['runtime/measure/measurement.py','runtime/measure/measure.py','runtime/measure/measurement_build.py','runtime/link/host/function_measure.cpp','runtime/link/host/entry_observer.h','tests/test_runtime_measurement_tables.py']:
    z.write(ROOT/name,'repository/'+name)
   for p in sorted(raw.rglob('*')):
    if p.is_file()and p.name!='replay-inputs.zip':z.write(p,'raw/'+str(p.relative_to(raw)))

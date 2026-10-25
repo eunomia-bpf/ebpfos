@@ -7,7 +7,7 @@ from retire import remove,pushed
 sys.path.insert(0,str(ROOT/'experiments/eval/agent-evolution-memory-20261018'))
 from archive_replay import check_archive
 sys.path.insert(0,str(HERE));from replay import check
-from runtime.measurement import table
+from runtime.measure.measurement import table
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from publication import locked,submit_locked
 

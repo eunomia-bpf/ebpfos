@@ -17,7 +17,7 @@
     "compiler-inputs.tar.gz"
   ],
   "scope": "effect-free callback only; native file argument revokes object view before ELOOP; no supervisor action",
-  "report": "python3 -m runtime.measurement RAW/trials-resolved RAW/direct RAW --kind file-direct-fault --out OUT",
+  "report": "python3 -m runtime.measure.measurement RAW/trials-resolved RAW/direct RAW --kind file-direct-fault --out OUT",
   "scratch_cap_gib": 40,
   "protected": false
 }

@@ -39,7 +39,7 @@ return controls pass. No pointer fact or verifier limit is weakened.
 Raw execution is `results/rt-busybox-exec-20261014-03/`. Each native/compiled
 guest uses KVM, four vCPUs and1 GiB, run separately. Source program loading,
 publication, rollback and registration inverses execute in the existing
-`runtime/compiled/load.c`, `tracing.c` and `tracing_set.c`, lowered by the
+`runtime/link/compiled/load.c`, `tracing.c` and `tracing_set.c`, lowered by the
 runtime compiler. Their policy and journal algorithms do not change for this
 group. C++/libbpf still prepares ELF/BTF/maps and source field tables, and
 supplies observations/syscall transport. Complete preparation after handoff

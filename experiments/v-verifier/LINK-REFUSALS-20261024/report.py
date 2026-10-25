@@ -3,7 +3,7 @@
 import argparse,csv,gzip,io,json,math,statistics,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from runtime.named_cohort import checked_tables
+from runtime.link.named_cohort import checked_tables
 p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();raw=a.raw;out=a.out;out.mkdir(parents=True,exist_ok=True)
 def read(path):return json.loads(gzip.decompress(path.read_bytes()))
 def rows(path):

@@ -16,17 +16,17 @@ def main():
  a=p.parse_args();a.effects|=a.layout or a.detach_window;a.switch|=a.effects;out=a.out.resolve();out.mkdir();w=out/'work';w.mkdir()
  if a.legacy_close and not a.detach_window:p.error('--legacy-close is only the controlled inverse-window counterexample')
  for n in ('run_bound.py','bound.c','caller.c','bound.h','bound_control.cpp','fixture.h','manager.c','manager.h'):packed(out/(n+'.gz'),(HERE/n).read_bytes())
- for n in ('load.c','load.h','link.c','link.h'):packed(out/(n+'.gz'),(ROOT/'runtime/compiled'/n).read_bytes())
+ for n in ('load.c','load.h','link.c','link.h'):packed(out/(n+'.gz'),(ROOT/'runtime/link/compiled'/n).read_bytes())
  if a.switch:
   packed(out/'switch_control.h.gz',(HERE/'switch_control.h').read_bytes())
   for n in ('program','extension','execution','execution_writer','drain','effects'):
    for suffix in ('.c','.h'):
-    path=ROOT/'runtime/compiled'/(n+suffix)
+    path=ROOT/'runtime/link/compiled'/(n+suffix)
     if path.exists():packed(out/(path.name+'.gz'),path.read_bytes())
  if a.layout:
   for n in ('layout_types.h','layout_schema.c','layout_storage.c','layout_component.c','layout_control.h'):packed(out/(n+'.gz'),(HERE/n).read_bytes())
   for n in ('migration','extension_layout'):
-   for suffix in ('.c','.h'):packed(out/(n+suffix+'.gz'),(ROOT/'runtime/compiled'/(n+suffix)).read_bytes())
+   for suffix in ('.c','.h'):packed(out/(n+suffix+'.gz'),(ROOT/'runtime/link/compiled'/(n+suffix)).read_bytes())
   for n in ('append_layout.cpp','typed_migration.cpp','value_relayout.cpp','layout_metadata.h','value_layout.h'):packed(out/(n+'.gz'),(ROOT/'tools/componentizer/migrate'/n).read_bytes())
  if a.detach_window:packed(out/'detach_control.h.gz',(HERE/'detach_control.h').read_bytes())
  context=json.loads(gzip.decompress((a.source_run/'context.json.gz').read_bytes()));stages=context['stages']
@@ -56,7 +56,7 @@ def main():
  if a.legacy_close:
   legacy=ROOT/'results/rt-sha-effects-20261020-03/extension.c.gz'
   (w/'legacy-extension.c').write_bytes(gzip.decompress(legacy.read_bytes()));(out/'extension.c.gz').write_bytes(legacy.read_bytes())
-  common+=['-I',ROOT/'runtime/compiled']
+  common+=['-I',ROOT/'runtime/link/compiled']
  if a.layout:
   common.append('-DRT_SHA_LAYOUT')
   for name in ('append_layout','typed_migration'):
@@ -98,7 +98,7 @@ def main():
  if a.layout and (w/'required.bin').read_bytes()[32:64]!=(w/'candidate.bin').read_bytes()[32:64]:raise RuntimeError('layout update changes callable prototype')
  native=[];units=[]
  native_layout=['-Drt_sha256_owned=native_sha256_owned','-Drt_sha_new_owned=native_sha_new_owned','-Drt_sha224_owned=native_sha224_owned','-Drt_sha_counters=native_sha_counters'] if a.layout else []
- for name,path in [(n,ROOT/'runtime/compiled'/(n+'.c')) for n in ('load','link',*(('program','extension','execution','drain','effects') if a.switch else ()),*(('migration','extension_layout') if a.layout else ()))]+[('manager',HERE/'manager.c')]+([('generated',w/'generated.c'),('layout-storage',HERE/'layout_storage.c')] if a.layout else []):
+ for name,path in [(n,ROOT/'runtime/link/compiled'/(n+'.c')) for n in ('load','link',*(('program','extension','execution','drain','effects') if a.switch else ()),*(('migration','extension_layout') if a.layout else ()))]+[('manager',HERE/'manager.c')]+([('generated',w/'generated.c'),('layout-storage',HERE/'layout_storage.c')] if a.layout else []):
   if a.legacy_close and name=='extension':path=w/'legacy-extension.c'
   command(out,[*common,'-emit-llvm','-c',path,'-o',w/(name+'.bc')],name+'-source');units.append(w/(name+'.bc'))
   command(out,[*common,*native_layout,'-DEBPFOS_LOAD_NATIVE_ORACLE','-Drt_sha_manager=native_sha_manager','-Drt_sha_manager_state=native_sha_manager_state','-Drt_sha_inverse_hold=native_sha_inverse_hold','-c',path,'-o',w/(name+'-native.o')],name+'-native');native.append(w/(name+'-native.o'))

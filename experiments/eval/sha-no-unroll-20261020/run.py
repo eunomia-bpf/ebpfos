@@ -28,7 +28,7 @@ def main():
  names={'proposal.bc','optimize','context_object','prepare.so','contract','base.o','unchanged.o','manager.o','required.bin','candidate.bin','wksha.so'}
  for name,data in retained_work_members(a.source_run,names).items():(w/name).write_bytes(data);(w/name).chmod(0o755)
  for name in ['api.h','manager.h','load.h','link.h']:(w/name).write_bytes(gzip.decompress((a.source_run/(name+'.gz')).read_bytes()))
- headers=w/'experiments/rt-component-runtime/sha-init';headers.mkdir(parents=True);runtime=w/'runtime/compiled';runtime.mkdir(parents=True)
+ headers=w/'experiments/rt-component-runtime/sha-init';headers.mkdir(parents=True);runtime=w/'runtime/link/compiled';runtime.mkdir(parents=True)
  (headers/'manager.h').write_bytes((w/'manager.h').read_bytes())
  for name in ['load.h','link.h']:(runtime/name).write_bytes((w/name).read_bytes())
  a.compiler,context,census=freeze_compiler(a.compiler,w);context['agent_optimization']='inline private helpers'if a.owned_inline else ('owned specialization'if a.owned_specialize else a.optimization);context['probe_repeats']=a.repeats;packed(out/'context.json.gz',json.dumps(context).encode())

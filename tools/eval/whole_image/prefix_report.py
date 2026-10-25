@@ -4,7 +4,7 @@ from collections import Counter
 import gzip,json,sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).parent))
-from runtime.measurement import table,table_rows
+from runtime.measure.measurement import table,table_rows
 from checkpoint_delta import compare,first_stop
 from object_closure import prior_proofs
 from report import owner

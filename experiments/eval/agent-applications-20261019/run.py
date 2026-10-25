@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import gzip, hashlib, importlib.util, json, subprocess, sys, time, zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
-from runtime.measurement import rows,table
+from runtime.measure.measurement import rows,table
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from publication import locked,submit_locked
 STATE=ROOT/'.build/wk-whole-kernel/agent-applications-current.json'
@@ -33,7 +33,7 @@ def main():
     if n.startswith('source/runtime/')and Path(n).suffix in {'.py','.h','.cpp','.c'}:
      p=work/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(n))
   # Archive exact consumed transport/readers alongside the original snapshot.
-  for n in ['runtime/pipeline.py','runtime/measurement.py','runtime/kernel_switch.py','runtime/transactions.py']:
+  for n in ['runtime/link/pipeline.py','runtime/measure/measurement.py','runtime/link/kernel_switch.py','runtime/link/transactions.py']:
    p=work/'source'/n
    if not p.exists():p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes((ROOT/n).read_bytes())
  helper=work/'source/tools/kvm_guest.py'
@@ -62,7 +62,7 @@ def main():
   for p in [Path(__file__),HERE/'client.c']:z.write(p,'source/'+str(p.relative_to(ROOT)))
  with locked(ROOT)as phase:
   submit_locked(ROOT,phase,[str(p.relative_to(ROOT))for p in HERE.iterdir()if p.is_file()],note='WK transfers the kept cap64 memory policy tothree additional real library clients,each unlocked/default-locked,withfixed native/unchanged/count/priced controls. Preparation only;0 new proposal orlinked names. Uses one small second build tree;canonical inputs borrowed.')
- spec=importlib.util.spec_from_file_location('transfer_frozen_transport',work/'source/runtime/pipeline.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+ spec=importlib.util.spec_from_file_location('transfer_frozen_transport',work/'source/runtime/link/pipeline.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
  image=Path('/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage')
  for label,mode,counted in [('counted','resident',True),('native-before','native',False),('priced','resident',False),('native-after','native',False)]:
   target=raw/'kvm'/label

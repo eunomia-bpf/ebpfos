@@ -7,7 +7,7 @@
   "native": "native-current",
   "verified_regression": "mixed-current",
   "controls": "controls-final; 11 original + 7 shared registry controls",
-  "report": "python3 -m runtime.measurement RAW RAW/controls-final results/rt-file-direct-fault-20261024-01 --kind shared-sources --out OUT",
+  "report": "python3 -m runtime.measure.measurement RAW RAW/controls-final results/rt-file-direct-fault-20261024-01 --kind shared-sources --out OUT",
   "scratch_cap_gib": 40,
   "scope": "trusted object-linker controllers in one runtime mount namespace; unchanged source-effects checker"
 }

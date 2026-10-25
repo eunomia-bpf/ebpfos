@@ -1,10 +1,10 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #ifndef RT_ENTRY_SET_RUNTIME_H
 #define RT_ENTRY_SET_RUNTIME_H
-#include "../../runtime/compiled/program.h"
+#include "../../runtime/link/compiled/program.h"
 #ifdef RT_OWNER_EFFECTS
-#include "../../runtime/compiled/program_effects.h"
-#include "../../runtime/compiled/registered_entry.h"
+#include "../../runtime/link/compiled/program_effects.h"
+#include "../../runtime/link/compiled/registered_entry.h"
 /* Preserve the test transport's reference view of the owned registration. */
 struct rt_runtime_registration {
  union {
@@ -14,12 +14,12 @@ struct rt_runtime_registration {
 };
 #endif
 #ifdef RT_OWNER_MIGRATION
-#include "../../runtime/compiled/program_migration.h"
+#include "../../runtime/link/compiled/program_migration.h"
 #endif
 #ifdef RT_OWNER_ARRIVALS
-#include "../../runtime/compiled/registered_arrival.h"
+#include "../../runtime/link/compiled/registered_arrival.h"
 #ifdef RT_OWNER_ARRIVAL_TRIPLET
-#include "../../runtime/compiled/arrival_triplet.h"
+#include "../../runtime/link/compiled/arrival_triplet.h"
 #endif
 #endif
 #define RT_RUNTIME_INSTRUCTIONS 8192

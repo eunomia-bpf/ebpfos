@@ -17,7 +17,7 @@
 #include <sys/syscall.h>
 #include <sys/wait.h>
 #include <unistd.h>
-#include "../../../runtime/include/cooperative_views.h"
+#include "../../../runtime/link/include/cooperative_views.h"
 #define REQUIRE(x) do { if(!(x)){fprintf(stderr,"selection line=%d errno=%d\n",__LINE__,errno);_exit(2);} } while(0)
 #define EXPECT(x) do { ++v->checks;REQUIRE(x); } while(0)
 struct sample { pid_t pid,tid,pgrp,parent,peer_tid;unsigned group,rounds,checks,group_queries,personality_calls,umask_calls; };

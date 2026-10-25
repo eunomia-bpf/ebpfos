@@ -19,7 +19,7 @@ completed report has 55/1,012 BusyBox-path functions admitted with closure; it
 does not establish live replacement or admit the complete allocator caller
 path. No live native/eBPF routing bridge is added.
 
-New product C [entry_set_migration.c](../../runtime/compiled/entry_set_migration.c)
+New product C [entry_set_migration.c](../../runtime/link/compiled/entry_set_migration.c)
 uses the existing migration writer and generated-copy protocol. Begin requires
 a complete ready set, matching typed selection and the actual registration's
 journal. It captures that journal under a closed, completely drained inventory

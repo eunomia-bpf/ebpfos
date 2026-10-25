@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,gzip,importlib.util,io,json,sys,tarfile
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).parent))
 from publication import git,locked,submit_locked
-from runtime.measurement import table
+from runtime.measure.measurement import table
 spec=importlib.util.spec_from_file_location('retirement_helpers',ROOT/'experiments/eval/named-file-costs/retire.py');helpers=importlib.util.module_from_spec(spec);spec.loader.exec_module(helpers)
 
 def pushed_extracts(root,out):

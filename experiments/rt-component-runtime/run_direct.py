@@ -25,7 +25,7 @@ def main():
     work = out/'work'; work.mkdir()
     tools = ROOT/'tools/componentizer/component_link'
     try:
-        runtime_source = ROOT/'runtime/compiled/link.c'
+        runtime_source = ROOT/'runtime/link/compiled/link.c'
         for path in [Path(__file__), HERE/'direct_entries.c', HERE/'loaded_control.cpp',
                      HERE/'minmax_fixture.h', HERE/'link_fixture.c', HERE/'link_fixture.h',
                      runtime_source, runtime_source.with_suffix('.h'), tools/'elf_prepare.cpp',

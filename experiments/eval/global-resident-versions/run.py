@@ -5,9 +5,9 @@ import gzip,json,subprocess,sys,time,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'experiments/rt-live'))
 from entry_build import build
-from runtime.measurement import table
-from runtime.measurement_build import build_measurement
-from runtime.pipeline import guest
+from runtime.measure.measurement import table
+from runtime.measure.measurement_build import build_measurement
+from runtime.link.pipeline import guest
 sys.path.insert(0,str(HERE.parent/'entry-switch-trace'));from run import run as run_boot
 
 def main():
@@ -31,7 +31,7 @@ def main():
   for name in ['field_authority.o','field_authority_load.o']:(work/name).write_bytes(z.read(name))
  built=work/'runtime';begin=time.monotonic_ns()
  build(work/'catalog-v0.json',ROOT/'kernel',Path('/workspaces/canonical/wk-live-20261017/runtime358/image/tools/bpf/resolve_btfids/libbpf/libbpf.a'),work/'field_authority.o',work/'field_authority_load.o',built,raw/'runtime-build',source=source/'experiments/rt-live',independent=True)
- files['function-link']=built/'controller';files['manager.o']=built/'function_entries.bpf.o';files['function-measure']=build_measurement(work/'measurement',raw/'measurement-build',source/'runtime/host')
+ files['function-link']=built/'controller';files['manager.o']=built/'function_entries.bpf.o';files['function-measure']=build_measurement(work/'measurement',raw/'measurement-build',source/'runtime/link/host')
  table(HERE,'preparation',[dict(stage='shared controller/manager/measurement builds',elapsed_ns=time.monotonic_ns()-begin,clock='CLOCK_MONOTONIC',scope='host build wall;not a new policy proposal orcomplete agent-round cost')])
  original=json.loads((work/'plan.json').read_text());assert not original.get('evolution')
  for mode in ['offer','resident']:

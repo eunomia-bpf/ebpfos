@@ -12,8 +12,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from runtime.measurement import table
-from runtime.measurement_build import build_measurement
+from runtime.measure.measurement import table
+from runtime.measure.measurement_build import build_measurement
 sys.path.insert(0, str(ROOT / 'tools/eval/whole_image'))
 from publication import submit
 

@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* Diagnostic of separately claiming an input and reserving its registered entry. */
-#include "../../runtime/compiled/registered_arrival.h"
+#include "../../runtime/link/compiled/registered_arrival.h"
 #include <linux/errno.h>
 long long ebpfos_arrival_begin_registered(struct ebpfos_program_effect_domain *domain,
  struct ebpfos_execution_slot *execution,const struct ebpfos_effect_registry *registry,

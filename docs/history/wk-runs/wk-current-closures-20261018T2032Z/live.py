@@ -4,9 +4,9 @@ import csv,gzip,hashlib,json,subprocess,sys,zipfile
 ROOT=Path(__file__).resolve().parents[4];OUT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'experiments/rt-live'))
 from entry_build import build
-from runtime.measurement_build import build_count_observer
-from runtime.pipeline import run_plan
-from runtime.measurement import table
+from runtime.measure.measurement_build import build_count_observer
+from runtime.link.pipeline import run_plan
+from runtime.measure.measurement import table
 BUILD=ROOT/'.build/wk-whole-kernel/wk-current-gains-entry-20261018T2041Z'
 RAW=ROOT/'results/wk-open-image-20261018T152115Z/object-closure'/OUT.name/'entry-offers'
 prepared=json.loads((BUILD/'prepared/functions.json').read_text())
@@ -59,7 +59,7 @@ with zipfile.ZipFile(RAW/'runtime-inputs.zip','w',zipfile.ZIP_DEFLATED)as z:
  z.write(sites,'build/ready.json');z.write(request,'build/commands.jsonl');z.write(session,'build/live-plan.json')
  for r in ready:
   for key in ['object','fields']:z.write(r[key],'components/'+r['function']+'/'+key)
- for p in list((ROOT/'runtime/host').glob('*'))+list((ROOT/'experiments/rt-live').glob('*.h'))+[ROOT/'experiments/rt-live/function_entries.bpf.c',ROOT/'experiments/rt-live/entry_build.py',ROOT/'runtime/pipeline.py',ROOT/'runtime/catalogs.py',ROOT/'runtime/transactions.py']:
+ for p in list((ROOT/'runtime/link/host').glob('*'))+list((ROOT/'experiments/rt-live').glob('*.h'))+[ROOT/'experiments/rt-live/function_entries.bpf.c',ROOT/'experiments/rt-live/entry_build.py',ROOT/'runtime/link/pipeline.py',ROOT/'runtime/link/catalogs.py',ROOT/'runtime/link/transactions.py']:
   if p.is_file():z.write(p,'source/'+str(p.relative_to(ROOT)))
  z.write(__file__,'source/live.py')
 (RAW/'live.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))

@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,csv,gzip,hashlib,json,os,subprocess,sys,time,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 SOURCE=HERE
-sys.path.insert(0,str(ROOT));from runtime.measurement import table
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import table
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import submit
 STATE=ROOT/'.build/wk-whole-kernel/sqlite-process-agent-current.json'
 def packed(p,v):p.write_bytes(gzip.compress(json.dumps(v).encode(),mtime=0))
@@ -47,7 +47,7 @@ def main():
  # Current committed common API headers are a harness dependency,not an old
  # controller source identity. The ordinary manager shape check stays active.
  revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
- for name in ['runtime/include/cooperative_views.h','runtime/include/view_channel.h','experiments/rt-live/task_view_trial.h','experiments/rt-live/task_views_client.h','experiments/rt-live/task_views.h','experiments/rt-live/function_views.h']:
+ for name in ['runtime/link/include/cooperative_views.h','runtime/link/include/view_channel.h','experiments/rt-live/task_view_trial.h','experiments/rt-live/task_views_client.h','experiments/rt-live/task_views.h','experiments/rt-live/function_views.h']:
   p=source/name;p.parent.mkdir(parents=True,exist_ok=True);data=subprocess.check_output(['git','show',revision+':'+name],cwd=ROOT);p.write_bytes(data);consumed.append(dict(role='committed common API header',archive=revision,member=name,path=str(p),bytes=len(data),sha256=hashlib.sha256(data).hexdigest()))
  # ELF linkage is ordinary host tooling;every candidate is still loaded and
  # checked by the public runtime in each compiled KVM arm.

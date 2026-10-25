@@ -4,8 +4,8 @@ from collections import Counter
 import gzip,hashlib,json,shutil,sys,time,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(HERE))
-from runtime.measurement import rows,table,table_rows
-from runtime.measurement_build import build_measurement
+from runtime.measure.measurement import rows,table,table_rows
+from runtime.measure.measurement_build import build_measurement
 from run import checks
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 
@@ -40,6 +40,6 @@ def main():
  table(HERE,'controls',[dict(suite='all shared measurement suites includingPID-reuse interval controls',tests=40,passed=40,scope='host diagnostics;new job-interval KVM protocol pending')])
  table(HERE,'progress',[dict(stage='PID-only counted control refused;job-interval cohort prepared',actual_KVM_attempts=2,eligible_KVM_boots=0,zero_KVM_staging_refusals=1,keeps=0,new_linked_names=0)])
  state['phase']='PID-only control retained/charged;job-interval cohort prepared';state_path.write_text(json.dumps(state))
- with locked(ROOT)as phase:submit_locked(ROOT,phase,[str(p.relative_to(ROOT))for p in HERE.iterdir()if p.is_file()]+['runtime/host/function_measure.cpp','runtime/host/job_counts.h','runtime/measurement.py','runtime/measure.py','tests/test_runtime_task_measurement.py'],note='WK complete compact control has77 PID reuses;retain bounded functional results butrefuse lifetime attribution/pricing andcharge614.135s hostwall. Build minimalgeneric job-interval telemetry inshared measurement client;no RT lane wait,observer/kernel/limits unchanged. Forty host controls pass;actual new-protocol KVM pending.')
+ with locked(ROOT)as phase:submit_locked(ROOT,phase,[str(p.relative_to(ROOT))for p in HERE.iterdir()if p.is_file()]+['runtime/link/host/function_measure.cpp','runtime/link/host/job_counts.h','runtime/measure/measurement.py','runtime/measure/measure.py','tests/test_runtime_task_measurement.py'],note='WK complete compact control has77 PID reuses;retain bounded functional results butrefuse lifetime attribution/pricing andcharge614.135s hostwall. Build minimalgeneric job-interval telemetry inshared measurement client;no RT lane wait,observer/kernel/limits unchanged. Forty host controls pass;actual new-protocol KVM pending.')
  print(json.dumps(dict(charged_ns=cost,functional_processes=len(functional),reused=sum(v>1 for v in pids.values()))),flush=True)
 if __name__=='__main__':main()

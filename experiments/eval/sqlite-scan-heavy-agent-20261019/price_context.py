@@ -4,7 +4,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
-from runtime.measurement import table,table_rows
+from runtime.measure.measurement import table,table_rows
 
 
 def summarize_prices(directory,prices):

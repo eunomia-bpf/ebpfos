@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT/'experiments/rt-live'))
-from runtime.pipeline import guest, packed
+from runtime.link.pipeline import guest, packed
 from entry_build import sdk_includes
 
 
@@ -109,7 +109,7 @@ def main():
         sources.add(HERE/'scale_argument_roles.cpp')
         packed(a.out/'argument-role-tool.gz', a.argument_role_tool.read_bytes())
     if a.domain == 'task': sources.add(HERE/'scale_task_calls.cpp')
-    sources.update([ROOT/'runtime/pipeline.py', ROOT/'tools/kvm_guest.py', files['workload'], ROOT/'experiments/rt-live/scheduler_load.c'])
+    sources.update([ROOT/'runtime/link/pipeline.py', ROOT/'tools/kvm_guest.py', files['workload'], ROOT/'experiments/rt-live/scheduler_load.c'])
     sources.update(source for _, source in clients)
     with tarfile.open(a.out/'source.tar.gz', 'w:gz') as archive:
         for source in sorted(sources): archive.add(source, arcname=source.relative_to(ROOT), recursive=False)

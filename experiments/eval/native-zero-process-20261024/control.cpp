@@ -1,6 +1,6 @@
 // A bounded selector among two supplied upstream versions, not patch synthesis.
 #define main rt_native_framework_main
-#include "../../../runtime/host/native_link.cpp"
+#include "../../../runtime/link/host/native_link.cpp"
 #undef main
 #include "probe.h"
 static unsigned repeats=16,cases=64;

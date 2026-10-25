@@ -2,7 +2,7 @@
 from pathlib import Path
 import gzip,hashlib,importlib.util,json,sys,time
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measurement import table,table_rows
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import table,table_rows
 def main():
  out=Path(sys.argv[1]).resolve()if len(sys.argv)>1 else HERE
  state=json.loads((ROOT/'.build/wk-whole-kernel/agent-evolution-memory-current.json').read_text());raw=Path(state['raw'])
@@ -31,6 +31,6 @@ def main():
  text+='Real compiled callee bodies remain ineach object;no placeholder isused. Concise successful loader logs do not independently name the root as universally safe for its prototype:complete-object admission isreported separately in[per-subprogram attribution](per-subprogram.csv) and[explicit own-body/closure verdicts](body-verdicts.csv). Source equivalence andall-eBPF closure remain unproved. Exact image aa8331b8475b57d0676b27329adc333513a81245f5b35337f5c82a2bd6f7ad83,4vCPU/2048MiB,TSC before/after;unchanged1M instruction budget andinherited2048-subprogram limit versus upstream256. Frozen95c4 source plugins andthe shared entry compiler/controller load the source-derived original andreal policy body.\n\n'
  text+='[Command costs](measurement-command-costs.csv) are complete offer/verify/materialize/link orrestore API walls,not isolated switching pause orordinary function-call cost. Application,command andcharged duration clocks are CLOCK_MONOTONIC_RAW. [Round andpreparation costs](round-costs.csv) retain manual inspection andthe complete observed study wall separately from the decision’s known lower bound;historical framework/image/compiler construction andguest transport are excluded fromthat bound. No overall experiment-net-profit claim follows from a keep decision.\n\n'
  text+='Global native-entry activation changes this hook-free component in place through the shared service. This isnot arbitrary per-process inner-helper selection orshared-state compatibility acceptance. The component itself reads fields andchanges a merge-policy result;restoring code doesnot prove generic rollback of kernel state. Whole-image union gains0 names because this function wasalready linked. The broader matched binding-cost/pause andper-process PoC obligations remain open. Canonical inputs areborrowed;consumed derived objects/runtime/client inputs remain compressed in consumed-inputs.zip.\n'
- p.write_text(initial+text);(raw/'reader-source.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0));(raw/'functional-reader-source.py.gz').write_bytes(gzip.compress((ROOT/'experiments/eval/framework-evolution/report.py').read_bytes(),mtime=0));(raw/'common-reader-source.py.gz').write_bytes(gzip.compress((ROOT/'runtime/measurement.py').read_bytes(),mtime=0))
+ p.write_text(initial+text);(raw/'reader-source.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0));(raw/'functional-reader-source.py.gz').write_bytes(gzip.compress((ROOT/'experiments/eval/framework-evolution/report.py').read_bytes(),mtime=0));(raw/'common-reader-source.py.gz').write_bytes(gzip.compress((ROOT/'runtime/measure/measurement.py').read_bytes(),mtime=0))
  print(json.dumps(dict(raw=str(raw),result=result,priced_decision=priced)),flush=True)
 if __name__=='__main__':main()

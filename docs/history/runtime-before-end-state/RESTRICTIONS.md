@@ -26,7 +26,7 @@ no longer an admission or verifier restriction.
 | Matching input version on root publication | Former `ebpfos/executor_root.c` check | **Removed — none.** The fixed-size ioctl reads the bounded role bundle and its active fields; the version slot does not select a layout. |
 | Test-only publish failure flag and orphaned KUnit suite | Former `ebpfos/executor_root.c` code | **Removed — none.** The suite had no Kconfig option; fault injection belongs in user-run admission/migration tests. Publish flags are ignored. |
 | Nonzero role and method keys | Former root call and native route checks | **Removed — none.** Zero is an ordinary role or method key; the handle, role bundle and typed frame still determine dispatch. |
-| Nonzero userspace contract ID | Former `runtime/ebpfos_runtime.c` registration check | **Removed — none.** The registry treats contract IDs as opaque keys; zero has no sentinel role. |
+| Nonzero userspace contract ID | Former `runtime/link/ebpfos_runtime.c` registration check | **Removed — none.** The registry treats contract IDs as opaque keys; zero has no sentinel role. |
 | Component `BPF_PROG_TEST_RUN` refusal | Former `bpf/syscall.c` branch | **Removed — none.** Privileged diagnostic runs use the stock path. |
 | Component `BPF_PSEUDO_BTF_ID` and used-BTF refusal | Former `bpf/verifier.c` branches | **Removed — none.** Stock BTF/verifier checks apply. |
 | Policy capability/effect ceilings, authority monotonicity and KOperation semantic identity | Former admission, root and verifier checks | **Removed — none.** Root chooses providers; registered L1 kfuncs bound their effect surface. |

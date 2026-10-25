@@ -1,7 +1,7 @@
 # Closing compiled entries while existing Linux calls drain
 
 The next product runtime part couples admission closure to execution-record
-production in `runtime/compiled/execution.c`. `begin_bound` selects the binding's
+production in `runtime/link/compiled/execution.c`. `begin_bound` selects the binding's
 code version and reserves a pending segment under the same inventory writer.
 `close` uses that writer to exclude subsequent entries. Existing segments can
 still activate, suspend, resume or complete while admission is closed. The

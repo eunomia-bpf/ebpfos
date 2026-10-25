@@ -1,8 +1,8 @@
 {
   "raw": "results/rt-table-memory-20261025-01",
   "kernel": "164c0658649d42a956b8f4c7eb062aaff6fc07bc",
-  "command": "python3 -m runtime.object_contexts --backend verified --measure-tables --sdk SDK --kernel-source SOURCE --kernel-build BUILD --image IMAGE --libbpf LIBBPF --effects-reader READER --driver DRIVER --image-btf VMLINUX --pahole PAHOLE --work WORK --out OUT",
-  "report": "python3 -m runtime.object_contexts report-tables RAW --out OUT",
+  "command": "python3 -m runtime.process.object_contexts --backend verified --measure-tables --sdk SDK --kernel-source SOURCE --kernel-build BUILD --image IMAGE --libbpf LIBBPF --effects-reader READER --driver DRIVER --image-btf VMLINUX --pahole PAHOLE --work WORK --out OUT",
+  "report": "python3 -m runtime.process.object_contexts report-tables RAW --out OUT",
   "accepted_runs": [
     "run",
     "repeat/run"

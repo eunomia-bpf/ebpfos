@@ -42,7 +42,7 @@ additional host diagnostics cover valid/invalid callers and native-host
 values for tail addition and reordered fields; they supply no KVM execution
 credit. Raw: `results/rt-sha-layout-host-20261020/`.
 
-Product C `runtime/compiled/extension_layout.c` combines the existing
+Product C `runtime/link/compiled/extension_layout.c` combines the existing
 migration cursor with real BPF link publication. Begin reserves the closed,
 completely drained inventory writer and marks the candidate unavailable for
 release. Generated copies run under token-bound copy ownership into disjoint

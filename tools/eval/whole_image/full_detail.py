@@ -6,7 +6,7 @@ import csv, gzip, io, json, sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).parent))
-from runtime.measurement import table
+from runtime.measure.measurement import table
 from checkpoint_delta import first_stop
 from call_free_closure import complete_loaded
 from report import owner

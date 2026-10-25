@@ -3,7 +3,7 @@
 import argparse,csv,gzip,json,re,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from runtime.pipeline import check_plan
+from runtime.link.pipeline import check_plan
 here=Path(__file__).resolve().parent
 p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,default=Path('results/rt-null-io-state-batch-process-20261022-01'));p.add_argument('--out',type=Path,default=here/'results.csv');a=p.parse_args();r=a.raw;raw=r/'version-retry'
 columns=['kind','arm','group','function','version','metric','value','low','high','detail'];rows=[]

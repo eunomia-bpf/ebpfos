@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #ifndef RT_LAYOUT_FIXTURE_H
 #define RT_LAYOUT_FIXTURE_H
-#include "../../runtime/compiled/migration.h"
+#include "../../runtime/link/compiled/migration.h"
 #ifdef RT_LAYOUT_ARRIVALS
-#include "../../runtime/compiled/arrival.h"
+#include "../../runtime/link/compiled/arrival.h"
 #endif
 /* Stable handover storage has no owned source-layout or by-value container. */
 struct rt_layout_request { unsigned int operation, slot, seed, method;

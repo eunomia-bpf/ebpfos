@@ -42,7 +42,7 @@ def labeled_source(data, logical):
 
 
 def overlay_recipe(recipe, overlay, destination):
-    from runtime.native_build import recipe_commands
+    from runtime.native.native_build import recipe_commands
     commands = recipe_commands(recipe)
     commands[0][-1:-1] = ['-ivfsoverlay', str(overlay)]
     destination.write_text('cmd_native := '+' ; '.join(shlex.join(command) for command in commands)+'\n')
@@ -124,7 +124,7 @@ def main():
     snapshot = work/'snapshot'; compiler = work/'native-version'
     if not args.resume:
         revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-        archive = subprocess.check_output(['git', 'archive', revision, 'tools/componentizer', 'runtime/native_build.py'], cwd=ROOT)
+        archive = subprocess.check_output(['git', 'archive', revision, 'tools/componentizer', 'runtime/native/native_build.py'], cwd=ROOT)
         (out/'compiler-source.tar.gz').write_bytes(gzip.compress(archive))
         snapshot.mkdir()
         with tarfile.open(fileobj=io.BytesIO(archive)) as source: source.extractall(snapshot, filter='data')
@@ -159,7 +159,7 @@ def main():
         (unit/'roots').write_text(row['function']['function']+'\n')
         recipe = unit/'changed.cmd'
         overlay_recipe(build/row['function']['recipe'], replay['new_overlay'], recipe)
-        argv = [sys.executable, snapshot/'runtime/native_build.py', '--build', build, '--source-tree', build.parent/'source',
+        argv = [sys.executable, snapshot/'runtime/native/native_build.py', '--build', build, '--source-tree', build.parent/'source',
                 '--recipe', recipe, '--extractor', compiler, '--out', module,
                 '--roots', unit/'roots', '--source', unit/'changed.c', '--module', 'wk_stable_version',
                 '--pahole', config.get('pahole', str(build.parent/'pahole/build/pahole'))]
@@ -190,7 +190,7 @@ def main():
     with tarfile.open(out/'source-replay.tar.gz', 'w:gz') as archive:archive.add(work/'source-replay', arcname='source-replay')
     results.sort(key=lambda row:(row['commit'], row['function']))
     if args.through == 'load':
-        from runtime.pipeline import guest
+        from runtime.link.pipeline import guest
         files = {}; commands = ['echo index,load_rc,unload_rc > /output/modules.csv']
         modules = [row for row in results if row['built']]
         for index, row in enumerate(modules):

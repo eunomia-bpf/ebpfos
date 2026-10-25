@@ -11,13 +11,13 @@ from collections import Counter
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from runtime.measurement import table
-from runtime.pipeline import check_plan
+from runtime.measure.measurement import table
+from runtime.link.pipeline import check_plan
 
 def read(path):return json.loads(gzip.decompress(path.read_bytes()))
 def rows(path):return list(csv.DictReader(io.StringIO(gzip.decompress(path.read_bytes()).decode())))
 def uniform_comparisons(processes,overlap,run,policies):
-    from runtime.policy_comparison import uniform_comparisons as compare
+    from runtime.process.policy_comparison import uniform_comparisons as compare
     rows=compare(processes,overlap,run,policies)
     for row in rows:
         row['inventory_requests']=row.pop('client0_requests')

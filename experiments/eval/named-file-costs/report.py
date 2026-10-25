@@ -3,7 +3,7 @@ from pathlib import Path
 import gzip,json,re,statistics,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
-from runtime.measurement import report as common_report,rows,table
+from runtime.measure.measurement import report as common_report,rows,table
 NAMES=['read_null','write_full','write_null']
 PRIMARY_TABLES=['measurement-runs','measurement-phases','measurement-jobs',
  'measurement-commands','measurement-contrasts','measurement-command-costs',

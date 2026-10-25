@@ -1,7 +1,7 @@
 {
   "raw": "results/p-change-sized-format-20261024",
   "benchmark": "experiments/wk-change-study/results.csv",
-  "export_tool": "python3 -m runtime.native_variadic export --classification CLASSIFICATION",
+  "export_tool": "python3 -m runtime.native.native_variadic export --classification CLASSIFICATION",
   "source_manifest": "results/p-change-prototypes-20261024/fresh-source-manifest.json.gz",
   "native_registry": "results/p-change-sized-format-20261024/export/native-set.def",
   "matched_before": "results/p-change-sized-format-20261024/before-prototypes/replay",

@@ -16,7 +16,7 @@ full 1,216-byte `mm_struct` independently of its code. Its original Linux
 can leave unread scalar requests in stable runtime records. A zero code drain
 does not make those requests cease to need their data object.
 
-New product C [`storage_arrivals.c`](../../runtime/compiled/storage_arrivals.c)
+New product C [`storage_arrivals.c`](../../runtime/link/compiled/storage_arrivals.c)
 provides a complete data-user scan: all execution holders, regardless of version,
 plus every associated accepted-operation record. Waiting and claimed records
 block destruction; empty and completed records do not. Unknown states and

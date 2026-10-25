@@ -21,7 +21,7 @@ No explicit invocation was recovered from the selected text; the existing analys
 Observed results (source statements, including failed attempts):
 
 - `p-prototype-guests-20261012/orphaned-kvm-guests.md.gz`: marker amplify this failure. A timeout subprocess alone is insufficient:
-- `p-prototype-guests-20261012/initial-test-extraction.log.gz`: python3 tools/test_guest_consumers.py: Ran 3 tests; FAILED (errors=1).
+- `p-prototype-guests-20261012/initial-test-extraction.log.gz`: python3 runtime/tests/test_guest_consumers.py: Ran 3 tests; FAILED (errors=1).
 - `p-prototype-guests-20261012/orphaned-kvm-guests.md.gz`: # A controller timeout did not own its KVM guest
 - `p-prototype-guests-20261012/orphaned-kvm-guests.md.gz`: `PR_SET_PDEATHSIG(SIGKILL)` separately in the timeout supervisor and QEMU,
 - `p-prototype-guests-20261012/initial-test-extraction.log.gz`: Native family control selected outer TemporaryDirectory block, causing SyntaxError: 'return' outside function at rep-movs-fault-side/run.py:76. This was test extraction, not changed controller source.

@@ -9,7 +9,7 @@ equal returns and complete owned-state histories. A layout mismatch refuses
 selection and publication before any source call changes version.
 [Counts](bound-results.csv), [all attempts](bound-attempts.csv).
 
-`runtime/compiled/load.c` adds `ebpfos_program_attach_extension`, using the
+`runtime/link/compiled/load.c` adds `ebpfos_program_attach_extension`, using the
 existing BPF_LINK_CREATE API for BPF-to-BPF function replacement. The stock
 loader checks the candidate against the actual target program and BTF ID;
 compiled `link.c` checks publication compatibility. The C++ driver prepares

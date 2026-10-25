@@ -11,6 +11,6 @@
     "10de02582"
   ],
   "raw": "results/rt-file-verified-20261024-01",
-  "report": "python3 -m runtime.measurement results/rt-file-verified-20261024-01 --kind file-source-trials --out EXTRACT",
+  "report": "python3 -m runtime.measure.measurement results/rt-file-verified-20261024-01 --kind file-source-trials --out EXTRACT",
   "scratch_cap_gib": 40
 }

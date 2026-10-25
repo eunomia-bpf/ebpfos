@@ -11,8 +11,8 @@
 #include <sys/syscall.h>
 #include <time.h>
 #include <unistd.h>
-#include "runtime/include/object_selection.h"
-#include "runtime/include/view_channel.h"
+#include "runtime/link/include/object_selection.h"
+#include "runtime/link/include/view_channel.h"
 static uint64_t now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC_RAW,&t);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
 static int channel(const char *tag,const char *direction,int create){char path[128];snprintf(path,sizeof(path),"/tmp/component-%s-%s",tag,direction);if(create&&mkfifo(path,0600))return -1;return open(path,O_RDWR|O_CLOEXEC);}
 static const char *active="/tmp/component-fault-active",*peer_ready="/tmp/component-peer-ready";

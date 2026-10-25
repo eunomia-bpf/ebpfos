@@ -25,7 +25,7 @@ KVM source-admission guests, making eight total boots. All compilation,
 verification, entry preparation, named switching, native-output capture and
 execution use `tools/rt.py source/run/report-task`. `residency-policy/plan.py`
 is command data only. The equal-volume comparison reader is now shared in
-`runtime/policy_comparison.py`; the earlier group-service reader keeps a thin
+`runtime/process/policy_comparison.py`; the earlier group-service reader keeps a thin
 column-name compatibility wrapper. Its six actual-data controls and36 existing
 runtime/process controls pass,42 total host tests. No whole-image batch,
 kernel change, new registration/KOperation, verifier budget/semantic change,

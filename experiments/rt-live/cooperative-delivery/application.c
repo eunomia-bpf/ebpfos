@@ -3,7 +3,7 @@
 #define main reference_application_main
 #include "../shared-groups/application.c"
 #undef main
-#include "../../../runtime/include/cooperative_views.h"
+#include "../../../runtime/link/include/cooperative_views.h"
 struct answer { unsigned count, allowed; };
 static uint64_t digest_ids(const void *data,unsigned count)
 {

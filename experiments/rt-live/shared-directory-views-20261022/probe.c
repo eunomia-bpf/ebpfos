@@ -18,7 +18,7 @@
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
-#include "../../../runtime/include/cooperative_views.h"
+#include "../../../runtime/link/include/cooperative_views.h"
 #define PROGRESS "/rt-directory-progress"
 struct shared {pthread_barrier_t gate;unsigned personality;pid_t parent;dev_t device;ino_t inode;off_t saved,end;unsigned done;_Atomic unsigned ready[2],stop,failure;_Atomic uint64_t iterations[2];uint64_t begin_ns[2];};
 struct entry {uint64_t inode;int64_t offset;unsigned short reclen;unsigned char type;char name[];};

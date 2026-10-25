@@ -29,8 +29,8 @@ def main():
     control=HERE/('admission_control.cpp' if args.admission else 'boundary_control.cpp')
     try:
         for path in [Path(__file__), HERE/'run_minmax.py',HERE/'boundary_fixture.h',HERE/'boundary_fixture.c',control,
-                     HERE/'minmax_fixture.h',ROOT/'runtime/compiled/execution.c',ROOT/'runtime/compiled/execution.h',ROOT/'runtime/compiled/execution_writer.h',
-                     ROOT/'runtime/compiled/drain.c',ROOT/'runtime/compiled/drain.h',ROOT/'runtime/compiled/link.h',
+                     HERE/'minmax_fixture.h',ROOT/'runtime/link/compiled/execution.c',ROOT/'runtime/link/compiled/execution.h',ROOT/'runtime/link/compiled/execution_writer.h',
+                     ROOT/'runtime/link/compiled/drain.c',ROOT/'runtime/link/compiled/drain.h',ROOT/'runtime/link/compiled/link.h',
                      tools/'elf_prepare.cpp',tools/'elf_link.cpp',tools/'loaded_exports.h',tools/'loaded_exports.cpp']:
             packed(out/(path.name+'.gz'),path.read_bytes())
         compiler=work/'compiler';record=restore_compiler(args.compiler_run,compiler)
@@ -40,7 +40,7 @@ def main():
         source=work/'source.bc';source.write_bytes(gzip.decompress((args.source_run/'source.bc.gz').read_bytes()))
         packed(out/'source.bc.gz',source.read_bytes())
         for unit in ('execution','drain'):
-            command(out,[*common,'-emit-llvm','-c',ROOT/f'runtime/compiled/{unit}.c','-o',work/(unit+'.bc')],unit+'-source')
+            command(out,[*common,'-emit-llvm','-c',ROOT/f'runtime/link/compiled/{unit}.c','-o',work/(unit+'.bc')],unit+'-source')
         command(out,['llvm-link-18',source,work/'execution.bc',work/'drain.bc','-o',work/'linked.bc'],'link-provider')
         command(out,['opt-18','-passes=internalize,globaldce,verify',
                      '-internalize-public-api-list=minmax_running_min,ebpfos_execution_begin,ebpfos_execution_change,ebpfos_execution_snapshot,ebpfos_execution_begin_bound,ebpfos_execution_close,ebpfos_execution_reopen,ebpfos_drain_begin,ebpfos_drain_consider,ebpfos_drain_finish',
@@ -71,7 +71,7 @@ def main():
         command(out,['llvm-objdump-18','-dr',work/'boundary.o'],'boundary-disassembly')
         command(out,['clang-18','-O2','-c',source,'-o',work/'native-source.o'],'native-linux-source')
         for unit in ('execution','drain'):
-            command(out,[*common,'-c',ROOT/f'runtime/compiled/{unit}.c','-o',work/('native-'+unit+'.o')],'native-'+unit)
+            command(out,[*common,'-c',ROOT/f'runtime/link/compiled/{unit}.c','-o',work/('native-'+unit+'.o')],'native-'+unit)
         command(out,[*common,*fixture_flags,'-DRT_BOUNDARY_NATIVE','-Drt_boundary_data=native_boundary_data',
                      '-Drt_boundary_worker=native_boundary_worker','-Drt_boundary_control=native_boundary_control',
                      '-c',HERE/'boundary_fixture.c','-o',work/'native-fixture.o'],'native-fixture')

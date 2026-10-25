@@ -29,11 +29,11 @@ if not resume:
    path=build/dest;path.write_bytes(z.read(name));path.chmod(0o755 if '.'not in dest else 0o644)
  # Capture a complete committed cold-controller tree,then overlay this step's
  # observer change. Foreign task-service work is not consumed or committed.
- source=build/'source';paths=subprocess.check_output(['git','ls-tree','-r','--name-only',revision,'--','runtime/host','experiments/rt-live','tools/componentizer/idioms'],cwd=R,text=True).splitlines()
+ source=build/'source';paths=subprocess.check_output(['git','ls-tree','-r','--name-only',revision,'--','runtime/host','runtime/link/host','experiments/rt-live','tools/componentizer/idioms'],cwd=R,text=True).splitlines()
  for relative in paths:
   if Path(relative).suffix not in ['.h','.cpp','.c','.py']:continue
   p=source/relative;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(subprocess.check_output(['git','show',revision+':'+relative],cwd=R))
- for relative in ['runtime/host/entry_observer.h','runtime/host/function_measure.cpp','experiments/rt-live/ondemand_observe.h','experiments/rt-live/function_entries_observe.h','experiments/rt-live/entry_counts.bpf.c']:
+ for relative in ['runtime/link/host/entry_observer.h','runtime/link/host/function_measure.cpp','experiments/rt-live/ondemand_observe.h','experiments/rt-live/function_entries_observe.h','experiments/rt-live/entry_counts.bpf.c']:
   p=source/relative;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes((R/relative).read_bytes())
  source_unit=R/'results/rt-catalog8459-20261016-01/artifacts/__x64_sys_mmap/component-final.bc';source_image=R/'results/rt-catalog8459-20261016-01/execution-image/vmlinux'
  command('source-relocate',[build/'image-link',source_unit,source_image,image.with_name('vmlinux'),build/'original-linked.bc'])
@@ -46,7 +46,7 @@ if not resume:
  sdk=build/'sdk';command('named-runtime-build',[sys.executable,'tools/rt.py','build','--sites',build/'catalog-v0.json','--sdk',sdk/'kernel-source','--libbpf',sdk/'libbpf/libbpf.a','--authority',sdk/'tools/field_authority.o','--authority-load',sdk/'tools/field_authority_load.o','--work',build/'runtime','--out',raw/'build','--source',source/'experiments/rt-live','--independent'])
  command('measurement-build',[sys.executable,'tools/rt.py','measure','build','--work',build/'measure','--out',raw/'build'])
  includes=['-I'+str(sdk/'kernel-source'/d)for d in ['include/uapi','tools/include','tools/lib']]
- sys.path.insert(0,str(R));from runtime.measurement_build import build_count_observer
+ sys.path.insert(0,str(R));from runtime.measure.measurement_build import build_count_observer
  build_count_observer(build,raw/'build',sdk/'kernel-source',source/'experiments/rt-live')
  for n in ['libsqlite3.so.0','libc.so.6','libm.so.6','ld-linux-x86-64.so.2']:(build/n).write_bytes((Path('/usr/lib/x86_64-linux-gnu')/n).read_bytes())
 with zipfile.ZipFile(R/'results/rt-policy-conflict-20261017-01/sqlite-amalgamation-3450100.zip')as z:

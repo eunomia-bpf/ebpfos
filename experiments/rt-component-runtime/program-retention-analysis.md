@@ -26,7 +26,7 @@ controllers return the expected diagnostic status 12, and the stopped BusyBox
 workloads return 143. Each has already completed two original source calls.
 [Five complete records](program-retention-counterexample.csv) retain the sequence.
 
-Product [program_migration.c](../../runtime/compiled/program_migration.c) now uses
+Product [program_migration.c](../../runtime/link/compiled/program_migration.c) now uses
 the existing prepare/complete interface. A successful prepare retains the
 aborting or publishing command and the inventory writer through the actual
 registration-journal and reference-state stores. Complete then publishes the

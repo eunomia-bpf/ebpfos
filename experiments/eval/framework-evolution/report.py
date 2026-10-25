@@ -3,7 +3,7 @@ from pathlib import Path
 import csv,gzip,json,re,statistics,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
-from runtime.measurement import report as common,rows,table
+from runtime.measure.measurement import report as common,rows,table
 HERE=Path(__file__).resolve().parent
 TARGET='is_mergeable_anon_vma'
 def report(raw,out):

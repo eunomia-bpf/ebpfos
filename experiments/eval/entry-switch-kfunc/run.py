@@ -5,8 +5,8 @@ import gzip,hashlib,json,shutil,subprocess,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'experiments/rt-live'))
 from entry_build import build
-from runtime.measurement import table
-from runtime.measurement_build import build_measurement
+from runtime.measure.measurement import table
+from runtime.measure.measurement_build import build_measurement
 sys.path.insert(0,str(HERE.parent/'entry-switch-trace'));from run import run as run_boot
 
 def main():
@@ -29,7 +29,7 @@ def main():
    if Path(n).suffix not in {'.c','.h','.cpp','.py'}:continue
    p=source/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes((ROOT/n).read_bytes())
  # Include this verified step's new, not-yet-published headers/readers.
- for n in ['runtime/include/function_switch_timing.h','runtime/kernel_switch.py','runtime/test_kernel_switch.py']:
+ for n in ['runtime/link/include/function_switch_timing.h','runtime/link/kernel_switch.py','runtime/tests/test_kernel_switch.py']:
   p=source/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes((ROOT/n).read_bytes())
  files={}
  with zipfile.ZipFile(ROOT/'results/wk-entry-switch-trace-20261019T020607Z/consumed-inputs.zip')as z:
@@ -44,7 +44,7 @@ def main():
  built=work/'runtime-build'
  build(work/'catalog-v0.json',sdk,lib,work/'field_authority.o',work/'field_authority_load.o',built,raw/'runtime-build',source=source/'experiments/rt-live',independent=True,measure_function_switch=True)
  files['function-link']=built/'controller';files['manager.o']=built/'function_entries.bpf.o'
- files['function-measure']=build_measurement(work/'measurement',raw/'measurement-build',source/'runtime/host')
+ files['function-measure']=build_measurement(work/'measurement',raw/'measurement-build',source/'runtime/link/host')
  # Untimed manager consumes the identical protocol/candidates in priced arms.
  recipe=json.loads(gzip.decompress((raw/'runtime-build/function_entries.log.gz').read_bytes()).split(b'\n',1)[0])['argv'];recipe.remove('-DRT_MEASURE_FUNCTION_SWITCH');recipe[recipe.index('-o')+1]=str(work/'untimed-manager.o')
  p=subprocess.run(recipe,capture_output=True);(raw/'untimed-manager-build.log.gz').write_bytes(gzip.compress(json.dumps(recipe).encode()+b'\n'+p.stdout+p.stderr,mtime=0));p.check_returncode()

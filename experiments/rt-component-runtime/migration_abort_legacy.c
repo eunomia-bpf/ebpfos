@@ -1,7 +1,7 @@
 /* Diagnostic old command protocol, with a hold after validation. */
 /* SPDX-License-Identifier: GPL-2.0-only */
-#include "../../runtime/compiled/migration.h"
-#include "../../runtime/compiled/execution_writer.h"
+#include "../../runtime/link/compiled/migration.h"
+#include "../../runtime/link/compiled/execution_writer.h"
 static int selection_ready(const struct ebpfos_link_scan *selection)
 {
  if (selection->error) return selection->error;

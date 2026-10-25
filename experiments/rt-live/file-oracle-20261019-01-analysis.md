@@ -141,7 +141,7 @@ python3 experiments/rt-live/file_trial_analyze.py \
   --out experiments/rt-live/file-oracle-20261019-01-data/application
 python3 tools/rt.py report-task \
   --run results/rt-file-oracle-20261019-01/mismatch --out LIVE
-python3 -m unittest runtime.test_native_oracle runtime.test_task_workload runtime.test_failure_rollback
+python3 -m unittest runtime.tests.test_native_oracle runtime.tests.test_task_workload runtime.tests.test_failure_rollback
 ```
 
 

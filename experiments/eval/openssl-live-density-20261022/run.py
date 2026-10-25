@@ -23,7 +23,7 @@ def main():
   for name in ['api.h','manager.h','bound.h','fixture.h','load.h','link.h','compiler-record.json','native-no-fentry.json']:
    data=(a.source_run/(name+'.gz')).read_bytes();(out/('source-'+name+'.gz')).write_bytes(data)
    if name.endswith('.h'):(work/name).write_bytes(gzip.decompress(data))
-  for folder,names2 in [('experiments/rt-component-runtime/sha-init',['manager.h','bound.h','fixture.h']),('runtime/compiled',['load.h','link.h'])]:
+  for folder,names2 in [('experiments/rt-component-runtime/sha-init',['manager.h','bound.h','fixture.h']),('runtime/link/compiled',['load.h','link.h'])]:
    dest=work/folder;dest.mkdir(parents=True)
    for name in names2:(dest/name).write_bytes((work/name).read_bytes())
   (work/'stream-control.cpp').write_bytes(gzip.decompress((a.application_run/'stream-control.cpp.gz').read_bytes()));(out/'stream-control.cpp.gz').write_bytes(gzip.compress((work/'stream-control.cpp').read_bytes()))

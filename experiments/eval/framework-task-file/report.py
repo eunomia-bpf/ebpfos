@@ -2,7 +2,7 @@
 from pathlib import Path
 import gzip, hashlib, json, re, statistics, sys, zipfile
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT))
-from runtime.measurement import report as common, rows, table, table_rows
+from runtime.measure.measurement import report as common, rows, table, table_rows
 HERE=Path(__file__).resolve().parent;TARGET='__x64_sys_dup3'
 
 def report(raw,out):

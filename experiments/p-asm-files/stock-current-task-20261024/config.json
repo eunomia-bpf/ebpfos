@@ -5,6 +5,6 @@
   "helper_reference": "kernel/trace/bpf_trace.o:bpf_get_current_task_btf",
   "cohort": "21 saved segmented entry failures;9 configured original C functions",
   "mode": "auto",
-  "entrypoint": "runtime.pipeline / tools/rt.py source",
+  "entrypoint": "runtime.link.pipeline / tools/rt.py source",
   "scratch": "/var/tmp/ebpfos-p/current-task-20261024"
 }

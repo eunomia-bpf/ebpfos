@@ -3,7 +3,7 @@
 import argparse,csv,gzip,json,re,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from runtime.pipeline import check_plan
+from runtime.link.pipeline import check_plan
 here=Path(__file__).resolve().parent
 p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,default=Path('results/rt-shared-mm-offer-retirement-20261023-01'));p.add_argument('--out',type=Path,default=here/'results.csv');p.add_argument('--runs',default='frozen-retire,frozen-keep,write-only-retire,write-only-keep');a=p.parse_args();r=a.raw;runs=a.runs.split(',');assert runs and set(runs)<={'frozen-retire','frozen-keep','write-only-retire','write-only-keep'}
 columns=['kind','run','arm','group','function','version','metric','value','low','high','detail'];rows=[]

@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime,timezone
 import gzip,hashlib,importlib.util,json,subprocess,sys,time,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measurement import rows,table
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import rows,table
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 STATE=ROOT/'.build/wk-whole-kernel/mprotect-cost-current.json'
 
@@ -41,7 +41,7 @@ def main():
    if p.is_file():z.write(p,str(p.relative_to(work)))
   for p in [Path(__file__),HERE/'calls.c']:z.write(p,'source/'+str(p.relative_to(ROOT)))
  with locked(ROOT)as phase:submit_locked(ROOT,phase,[str(p.relative_to(ROOT))for p in HERE.iterdir()if p.is_file()],note='WK measures ordinary mprotect syscall-path cost withthe actual linked memory predicate,locked/unlocked andnoop controls. Reuses exact verified source bodies/service;no new proposal/linked name,verifier/image/budget change. Preparation only;real KVM readback pending.')
- spec=importlib.util.spec_from_file_location('mprotect_frozen_transport',work/'source/runtime/pipeline.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+ spec=importlib.util.spec_from_file_location('mprotect_frozen_transport',work/'source/runtime/link/pipeline.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
  image=Path('/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage')
  for label,mode,counted in [('counted','resident',True),('native-before','native',False),('priced','resident',False),('native-after','native',False),('priced-2','resident',False),('priced-3','resident',False)]:
   target=raw/'kvm'/label

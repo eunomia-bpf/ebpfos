@@ -5,8 +5,8 @@ import gzip,json,subprocess,sys,time,zipfile
 ROOT=Path(__file__).resolve().parents[3]
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
-from runtime.measure import run_plan
-from runtime.measurement import rows
+from runtime.measure.measure import run_plan
+from runtime.measure.measurement import rows
 
 
 def main():

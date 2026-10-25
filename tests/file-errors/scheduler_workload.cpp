@@ -7,12 +7,12 @@
 #pragma clang diagnostic ignored "-Wunused-parameter"
 #pragma clang diagnostic ignored "-Wunused-function"
 #define main rt_object_reference_main
-#include "../../runtime/host/object_link.cpp"
+#include "../../runtime/link/host/object_link.cpp"
 #undef main
 #define main rt_scheduler_reference_main
-#include "../../runtime/host/scheduler_policy.cpp"
+#include "../../runtime/link/host/scheduler_policy.cpp"
 #undef main
-#include "../../runtime/include/view_channel.h"
+#include "../../runtime/link/include/view_channel.h"
 #include <poll.h>
 #include <sys/stat.h>
 #pragma clang diagnostic pop

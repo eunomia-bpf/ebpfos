@@ -68,7 +68,7 @@ def main():
             workload='wait4 CPU and wall include fork/exec, user lock, two ioctls and checks; exclude separately recorded patch load/disable/unload',
             process_scope='global livepatch baseline only; per-process framework TTY link still refused',
             image=str(build/'image/arch/x86/boot/bzImage')))
-        sys.path.insert(0,str(ROOT));from runtime.pipeline import guest
+        sys.path.insert(0,str(ROOT));from runtime.link.pipeline import guest
         guest(w,r,build/'image/arch/x86/boot/bzImage',files,launch,'livepatch',memory_mib=4096,timeout_seconds=240,retire_staging=True)
         rc=int(gzip.decompress((r/'livepatch/launch.rc.gz').read_bytes()).strip())
     finally:

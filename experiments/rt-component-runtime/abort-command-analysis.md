@@ -19,7 +19,7 @@ runtime recovery, not a replacement allocator algorithm.
 
 The transaction's odd inventory generation reserves admission and holder
 membership throughout copying. It does not by itself distinguish two commands
-that have both validated that generation. `runtime/compiled/migration.c` now
+that have both validated that generation. `runtime/link/compiled/migration.c` now
 atomically changes the existing cursor phase from copying to aborting or
 publishing, then checks the command's retained token, inventory generation,
 retiring version and closed binding. Taking the phase before checking the token

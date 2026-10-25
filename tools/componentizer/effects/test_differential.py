@@ -200,7 +200,7 @@ def main():
   assert not result['allowed'] and not host['allowed'],(label,result,host)
   rows.append(dict(case=label,allowed=0,checkable=int(result['checkable']),reason=result['reason'],affected_old='',affected_new='',passed=1,kvm_runs=0))
  sys.path.insert(0,str(args.framework.resolve()))
- from runtime.compatibility_batch import SourceBatches
+ from runtime.link.compatibility_batch import SourceBatches
  def source(case):return dict(ir=str(out/case/'source.bc'),function='entry')
  for label,olds,new,missing,expected in [('batch-narrow',['identical'],'narrow',False,True),
                                        ('batch-resident',['identical','narrow'],'identical',False,False),

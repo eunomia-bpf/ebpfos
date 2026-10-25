@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #ifndef RT_DRAIN_FIXTURE_H
 #define RT_DRAIN_FIXTURE_H
-#include "../../runtime/compiled/drain.h"
+#include "../../runtime/link/compiled/drain.h"
 #include "minmax_fixture.h"
 struct rt_drain_request {
  unsigned int operation, window, time, measurement;

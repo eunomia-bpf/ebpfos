@@ -1,0 +1,15 @@
+metric,value,scope
+runtime_tests,571,zero failures; 43 skipped
+runtime_skips,43,fixture-dependent controls
+integration_tests,48,all pass
+native_baseline_tests,37,all pass with retained-tool executables built
+c_runtime_host,100000,mixed=0
+c_runtime_kvm,100000,command rc=0; mixed=0
+kvm_attempts,5,four accepted; one retained legacy launcher failure
+legacy_debug_exit_unavailable,1,ENOSYS in guest; legacy launcher timed out
+census-3707_names,3707,3156 prepared; 551 blocked; 0 lost
+census-1465_names,1465,1381 prepared; 84 blocked; 0 lost
+moved_files,217,source/test paths only
+kvm_poweroff,0,expected exit; survivors=0
+kvm_timeout,124,expected exit; survivors=0
+kvm_controller-death,-9,expected exit; survivors=0

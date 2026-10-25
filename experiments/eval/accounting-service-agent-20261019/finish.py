@@ -3,7 +3,7 @@ from pathlib import Path
 import gzip,json,sys,tempfile,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(HERE))
-from runtime.measurement import table,table_rows
+from runtime.measure.measurement import table,table_rows
 from replay import invoke,check
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 

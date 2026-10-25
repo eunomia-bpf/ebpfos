@@ -1,7 +1,7 @@
 """Real native subprocesses check the shared job tag and independent peer argv."""
 import csv,json,os,subprocess,sys,tempfile,unittest
 from pathlib import Path
-from runtime.measurement_build import build_measurement
+from runtime.measure.measurement_build import build_measurement
 class MeasurementPeers(unittest.TestCase):
  @classmethod
  def setUpClass(cls):

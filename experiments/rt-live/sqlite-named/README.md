@@ -141,7 +141,7 @@ price this writable workload, and native SQLite/Linux still own the writers.
 [Evidence and limits](../mutable-cli-20261019-01-analysis.md).
 
 Add `--effect-trials` to `mutable_plan.py` to use the public
-[cooperative resource journal](../../../runtime/include/cooperative_effects.h)
+[cooperative resource journal](../../../runtime/link/include/cooperative_effects.h)
 at each owner boundary. The plan still uses `tools/rt.py run`; combine it with
 `--crash-writer` for the retained writer-failure workload. Each trial duplicates
 the backing fd and creates two shared aliases. Abort releases those private

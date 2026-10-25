@@ -11,7 +11,7 @@ from read_helper_closure import replay_bodies
 from checkpoint_delta import compare,first_stop
 from report import failure_clusters,page_clusters
 from scheduler_kinds import kind,KINDS
-from runtime.measurement import table
+from runtime.measure.measurement import table
 SOURCE=ROOT/'results/wk-open-image-20261018T152115Z';OLD=ROOT/'results/wk-open-image-20261018T032107Z'
 RAW=SOURCE/'object-closure'/OUT.name
 snapshot=json.loads(gzip.decompress((RAW/'input-snapshot.json.gz').read_bytes()))

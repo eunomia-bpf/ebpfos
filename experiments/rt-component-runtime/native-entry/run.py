@@ -31,7 +31,7 @@ def main():
  if a.busybox_load:members+=['__accumulate_pelt_segments']
  if a.busybox_merge:members+=['can_vma_merge_left','can_vma_merge_right']
  try:
-  paths=[Path(__file__),HERE/'entries.c',HERE/'manager.h',HERE/'manager.c',HERE/'control.cpp',HERE/'entry_types.cpp',HERE.parent/'time_transport.h']+[ROOT/'runtime/compiled'/(n+s) for n in ['load','tracing','tracing_set'] for s in ['.h','.c']]
+  paths=[Path(__file__),HERE/'entries.c',HERE/'manager.h',HERE/'manager.c',HERE/'control.cpp',HERE/'entry_types.cpp',HERE.parent/'time_transport.h']+[ROOT/'runtime/link/compiled'/(n+s) for n in ['load','tracing','tracing_set'] for s in ['.h','.c']]
   if a.busybox_load:paths.append(HERE/'pelt_samples.h')
   if a.busybox_merge:paths.append(HERE/'merge_entries.c')
   if a.busybox_multi:paths += [HERE/'multi_control.h',HERE/'build_secondary.py']
@@ -52,7 +52,7 @@ def main():
   if a.busybox_random:paths += [HERE/n for n in ['random_entries.c','random_samples.h','random_words.c','random_control.h','build_random.py','random-native.def']]
   if a.busybox_stepped:paths.append(HERE/'stepped_control.h')
   if a.busybox_recovery:paths.append(HERE/'recovery_control.h')
-  if a.busybox_prepare or a.busybox_random or a.busybox_owner or a.busybox_pending:paths += [ROOT/'runtime/compiled/program_batch.h',ROOT/'runtime/compiled/program_batch.c']
+  if a.busybox_prepare or a.busybox_random or a.busybox_owner or a.busybox_pending:paths += [ROOT/'runtime/link/compiled/program_batch.h',ROOT/'runtime/link/compiled/program_batch.c']
   for path in paths:packed(out/(path.name+'.gz'),path.read_bytes())
   old=ROOT/'results/rt-rseq-remove-20261014-02';record=restore_compiler(old,work/'compiler');rr=restore_compiler(old,work/'runtime-compiler',namespace='runtime-compiler')
   for name,data in [('compiler-record.json',record),('runtime-compiler-record.json',rr)]:packed(out/(name+'.gz'),json.dumps(data,indent=2).encode())
@@ -170,7 +170,7 @@ def main():
    from build_owner import build_owner
    build_owner(out,work,a.kernel_build,common[:-len(feature)],env,lower,emit)
   units=[]
-  for name,path in [(n,ROOT/'runtime/compiled'/(n+'.c')) for n in ['load','tracing','tracing_set',*(['program_batch'] if a.busybox_prepare or a.busybox_random or a.busybox_owner or a.busybox_pending else [])]]+[('manager',HERE/'manager.c')]:
+  for name,path in [(n,ROOT/'runtime/link/compiled'/(n+'.c')) for n in ['load','tracing','tracing_set',*(['program_batch'] if a.busybox_prepare or a.busybox_random or a.busybox_owner or a.busybox_pending else [])]]+[('manager',HERE/'manager.c')]:
    command(out,[*common,'-emit-llvm','-c',path,'-o',work/(name+'.bc')],name+'-source');units.append(work/(name+'.bc'))
   command(out,['llvm-link-18',*units,'-o',work/'manager-input.bc'],'manager-link');emit('manager',lower('manager',work/'manager-input.bc',True))
   library=a.kernel_build/'tools/bpf/resolve_btfids/libbpf/libbpf.a';includes=['-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include','-I',ROOT/'kernel/tools/include/uapi',*feature]

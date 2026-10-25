@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime,timezone
 import gzip,hashlib,json,subprocess,sys,time
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measurement import table,table_rows
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import table,table_rows
 def now():return time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)
 def main():
  state=json.loads((ROOT/'.build/wk-whole-kernel/agent-evolution-memory-current.json').read_text());parent=Path(state['build']);source=Path(state['raw']);raw=source/'round2';build=parent/'round2';out=HERE/'round2'

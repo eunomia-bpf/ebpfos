@@ -2,8 +2,8 @@
 from pathlib import Path
 import gzip,json,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measurement import rows,table
-from runtime.transactions import check_replies
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import rows,table
+from runtime.link.transactions import check_replies
 def main():
  state=json.loads((ROOT/'.build/wk-whole-kernel/agent-evolution-memory-current.json').read_text());raw=Path(state['raw'])/'resource-control/pair';out=HERE/'resource-control';data=[]
  for arm,name,file in [('native','native','native-resource.csv'),('compiled','original','resource-0.csv'),('compiled','guarded64','resource-1.csv'),('compiled','unbounded','resource-2.csv'),('compiled','native-restored','resource-3.csv')]:

@@ -2,13 +2,13 @@
 from pathlib import Path
 import csv,gzip,hashlib,importlib.util,json,subprocess,sys,tempfile,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measurement import table
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import table
 state=json.loads((ROOT/'.build/wk-whole-kernel/task-file-success-costs-current.json').read_text());raw=Path(state['raw']);build=Path(state['build'])
 spec=importlib.util.spec_from_file_location('successful_files',HERE/'report.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 result=module.report(raw/'task-manager',HERE)
 primary={stem+'.csv':hashlib.sha256((HERE/(stem+'.csv')).read_bytes()).hexdigest()for stem in module.PRIMARY_TABLES}
 with zipfile.ZipFile(raw/'readers.zip','w',zipfile.ZIP_DEFLATED)as z:
- for path in [HERE/'report.py',ROOT/'runtime/measurement.py']:z.write(path,str(path.relative_to(ROOT)))
+ for path in [HERE/'report.py',ROOT/'runtime/measure/measurement.py']:z.write(path,str(path.relative_to(ROOT)))
  z.writestr('runtime/__init__.py','')
 with tempfile.TemporaryDirectory()as d:
  view=Path(d)

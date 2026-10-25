@@ -33,7 +33,7 @@ def exception_names(obj):
 
 
 def measure(source,audit,out):
-    root=Path(__file__).resolve().parents[3];sys.path.insert(0,str(root));from runtime.measurement import table,table_rows
+    root=Path(__file__).resolve().parents[3];sys.path.insert(0,str(root));from runtime.measure.measurement import table,table_rows
     raw=source/'object-closure/cause-split/events';raw.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     selected=[r for r in table_rows(audit,'functions')if r['status']=='exception-entry dependency retained']
     inputs={}

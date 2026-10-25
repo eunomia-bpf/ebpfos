@@ -62,9 +62,9 @@ with zipfile.ZipFile('results/rt-owner-alias-20261019-01/inputs.zip') as archive
         catalogs[label] = path
 
 source = Path('experiments/rt-live/sqlite-named/application.c')
-for path in [source, Path('runtime/include/policy_selection.h')]:
+for path in [source, Path('runtime/link/include/policy_selection.h')]:
     (r / (path.name + '.gz')).write_bytes(gzip.compress(path.read_bytes()))
-run('selector-controls', ['python3', '-m', 'unittest', 'runtime.test_policy_selection'])
+run('selector-controls', ['python3', '-m', 'unittest', 'runtime.tests.test_policy_selection'])
 run('compiler-identity', ['clang-18', '--version'])
 run('application-build', ['clang-18', '-O2', '-g', '-I' + str(inputs / 'build-inputs'),
     '-I' + str(inputs / 'build-inputs/sdk/include/uapi'),

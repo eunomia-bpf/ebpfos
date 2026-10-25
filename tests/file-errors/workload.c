@@ -17,8 +17,8 @@
 #define __user
 #endif
 #include <linux/capability.h>
-#include "runtime/include/object_selection.h"
-#include "runtime/include/view_channel.h"
+#include "runtime/link/include/object_selection.h"
+#include "runtime/link/include/view_channel.h"
 
 struct request { int operation,error,producer;char tag[80]; };
 struct reply { long result;int error; };

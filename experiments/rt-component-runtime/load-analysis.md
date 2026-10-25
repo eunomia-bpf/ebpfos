@@ -16,7 +16,7 @@ WK admitted the original allocator hint function with its complete closure,
 and actual BusyBox allocation paths reach it. This loading test uses its
 original 32-byte owned record; it does not repeat the 32→40-byte migration.
 
-[Product C](../../runtime/compiled/load.c) constructs ordinary `BPF_PROG_LOAD`
+[Product C](../../runtime/link/compiled/load.c) constructs ordinary `BPF_PROG_LOAD`
 attributes and invokes stock helper `bpf_sys_bpf` (166). Its close operation
 uses stock `bpf_sys_close` (168). Both are compiled through the existing project
 pipeline into the admitted syscall loader. No new KOperation, native-set

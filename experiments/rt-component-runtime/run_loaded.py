@@ -63,7 +63,7 @@ def main():
         command(out, ['opt-18', '-passes=internalize,globaldce,verify',
                       '-internalize-public-api-list='+','.join(symbols)+',rt_min_entry,rt_max_entry,rt_entries_license',
                       work / 'component-linked.bc', '-o', work / 'component-source.bc'], 'component-members')
-        runtime_source = ROOT / 'runtime/compiled/link.c'
+        runtime_source = ROOT / 'runtime/link/compiled/link.c'
         command(out, [*common, '-emit-llvm', '-c', runtime_source, '-o', work / 'link.bc'], 'runtime-source')
         command(out, [*common, '-emit-llvm', '-c', HERE / 'link_fixture.c', '-o', work / 'link-entry.bc'], 'runtime-entry')
         command(out, ['llvm-link-18', work / 'link.bc', work / 'link-entry.bc',

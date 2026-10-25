@@ -3,7 +3,7 @@ from pathlib import Path
 import gzip,hashlib,json,subprocess,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(HERE))
-from runtime.measurement import table,table_rows
+from runtime.measure.measurement import table,table_rows
 from report import report
 from replay import check
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
@@ -14,7 +14,7 @@ def main():
  raw,work=Path(state['raw']),Path(state['build']);result=report(raw,HERE)
  with zipfile.ZipFile(raw/'readers.zip','w',zipfile.ZIP_DEFLATED)as z:
   z.writestr('repository/runtime/__init__.py','')
-  for n in ['runtime/measurement.py','runtime/kernel_switch.py','runtime/transactions.py','experiments/eval/agent-applications-20261019/report.py']:
+  for n in ['runtime/measure/measurement.py','runtime/link/kernel_switch.py','runtime/link/transactions.py','experiments/eval/agent-applications-20261019/report.py']:
    z.write(ROOT/n,'repository/'+n)
  checks=check(raw,HERE);table(HERE,'packed-replay',checks)
  (raw/'host-preparation-failures.log.gz').write_bytes(gzip.compress((ROOT/'.build/wk-whole-kernel/agent-applications.log').read_bytes(),mtime=0))

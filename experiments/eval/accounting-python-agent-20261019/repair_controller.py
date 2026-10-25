@@ -9,7 +9,7 @@ import sys
 import time
 
 ROOT=Path(__file__).resolve().parents[3]; HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT)); from runtime.measurement import rows,table
+sys.path.insert(0,str(ROOT)); from runtime.measure.measurement import rows,table
 sys.path.insert(0,str(ROOT/'experiments/rt-live')); from entry_build import build
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image')); from publication import submit
 
@@ -19,7 +19,7 @@ def rebuild_controller(work, raw):
     base=ROOT/'.build/rt-distinct-components-image-20261018-01/groups-demo'
     source=work/'controller-framework'
     shutil.copytree(base/'framework',source,symlinks=True)
-    (source/'runtime/host/entry_observer.h').write_bytes((ROOT/'runtime/host/entry_observer.h').read_bytes())
+    (source/'runtime/link/host/entry_observer.h').write_bytes((ROOT/'runtime/link/host/entry_observer.h').read_bytes())
     inputs=json.loads((base/'inputs.json').read_text()); sdk=Path(inputs['sdk'])
     includes=['-I'+str(sdk/d) for d in ['include/uapi','tools/include','tools/lib']]
     controller=work/'current-counter-controller'; controller.mkdir()

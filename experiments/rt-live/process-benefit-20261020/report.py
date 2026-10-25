@@ -3,8 +3,8 @@
 import argparse,csv,gzip,json,random,statistics,sys,tempfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from runtime.pipeline import check_plan
-from runtime.task_cohort import collect
+from runtime.link.pipeline import check_plan
+from runtime.process.task_cohort import collect
 
 def table(root,arm,name):
  return list(csv.DictReader(gzip.decompress((root/arm/(name+'.gz')).read_bytes()).decode().splitlines()))

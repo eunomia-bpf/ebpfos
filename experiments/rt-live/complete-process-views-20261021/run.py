@@ -12,7 +12,7 @@ def run(label,argv):
  (r/(label+'-command.json.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=argv,rc=q.returncode,stdout=q.stdout,stderr=q.stderr)).encode()))
  print(label,q.returncode,q.stdout[-200:],q.stderr[-400:],flush=True);q.check_returncode()
 if a.host_checks_only:
- run('host-tests',['python3','-m','unittest','runtime.test_workload_ownership','runtime.test_task_workload','runtime.test_complete_selection','runtime.test_cooperative_views','-v'])
+ run('host-tests',['python3','-m','unittest','runtime.tests.test_workload_ownership','runtime.tests.test_task_workload','runtime.tests.test_complete_selection','runtime.tests.test_cooperative_views','-v'])
  before=here.parent/'pipe-pinned-pages-views-20261021/results.csv';after=w/'retained-pinned-report.csv'
  run('pinned-helper-retained',['python3',here.parent/'pipe-pinned-pages-views-20261021/report.py','--out',after])
  receipt=r/'pinned-helper-retained-command.json.gz';values=json.loads(gzip.decompress(receipt.read_bytes()));values['equal']=before.read_bytes()==after.read_bytes();receipt.write_bytes(gzip.compress(json.dumps(values).encode()));assert values['equal'];raise SystemExit(0)

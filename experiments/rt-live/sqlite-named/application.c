@@ -13,13 +13,13 @@
 #include <time.h>
 #include <pthread.h>
 #include <sqlite3.h>
-#include "../../../runtime/include/cooperative_views.h"
+#include "../../../runtime/link/include/cooperative_views.h"
 #include "cli_process.h"
 #include "open_retry.h"
 #include "memory_unmap.h"
 #include "transfer_alias.h"
 #include "owner_alias.h"
-#include "../../../runtime/include/policy_selection.h"
+#include "../../../runtime/link/include/policy_selection.h"
 
 #define ROWS 16384U
 static const char *cells[]={"native","unchanged","eager","per-process","reverse"};

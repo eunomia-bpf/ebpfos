@@ -2,8 +2,8 @@
 from pathlib import Path
 import csv,gzip,hashlib,json,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measure import run_plan
-from runtime.measurement import rows,table
+sys.path.insert(0,str(ROOT));from runtime.measure.measure import run_plan
+from runtime.measure.measurement import rows,table
 
 def checks(boot):
  result=[];reference={};expected=1469598103934665603

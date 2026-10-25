@@ -3,7 +3,7 @@
 from pathlib import Path
 import sys, subprocess, json, gzip
 sys.path.insert(0, str(Path('.').resolve()))
-from runtime.batch import build_runtime
+from runtime.link.batch import build_runtime
 import argparse
 parser = argparse.ArgumentParser()
 parser.add_argument('--work', type=Path, required=True)

@@ -3,8 +3,8 @@
 import argparse,ast,csv,gzip,json,hashlib,shutil,subprocess,tempfile,sys,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
-from runtime import pipeline
-from runtime.transactions import check_replies
+from runtime.link import pipeline
+from runtime.link.transactions import check_replies
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)

@@ -81,7 +81,7 @@ def main():
   prepared.append(rows[0]);catalog=[dict(rows[0],object='/v'+str(v)+'.o',fields='/fields-v'+str(v)+'.tsv')]
   (build/f'v{v}.o').write_bytes(Path(rows[0]['object']).read_bytes());(build/f'fields-v{v}.tsv').write_bytes(Path(rows[0]['fields']).read_bytes());(build/f'catalog-v{v}.json').write_text(json.dumps(catalog))
  command('client',['clang-18','-O2','-Wall','-Wextra','-I'+str(build/'sodium/usr/include'),ROOT/'experiments/eval/crypto-agent-loop/client.c',build/'sodium/usr/lib/x86_64-linux-gnu/libsodium.so.23','-Wl,-rpath,/','-o',build/'crypto-client'])
- sys.path.insert(0,str(ROOT));from runtime.measurement_build import build_measurement
+ sys.path.insert(0,str(ROOT));from runtime.measure.measurement_build import build_measurement
  mark=now();measure=build_measurement(build/'measure',raw/'build');costs.append(dict(stage='shared-measurement-client',elapsed_ns=now()-mark,clock='CLOCK_MONOTONIC_RAW'))
  (build/'sample-plan.json').write_text(json.dumps([dict(function='is_mergeable_anon_vma',slot=0,result_bits=0,scalar_differential=False)]))
  plan=dict(functions=['is_mergeable_anon_vma'],clock='CLOCK_MONOTONIC_RAW',rounds=4,samples=12,warmups=1,reverse_rounds=True,phases=[dict(name='native'),dict(name='original',catalog='/catalog-v0.json'),dict(name='native'),dict(name='proposal',catalog='/catalog-v1.json'),dict(name='native')],workloads=[dict(name='crypto',argv=['/ld-linux-x86-64.so.2','--library-path','/','/crypto-client','@OUTPUT@','unlocked'])],evolution=dict(proposal='proposal',reference='original',workload='crypto',future_jobs=5000,minimum_gain=.05,minimum_win_fraction=.75,known_cost_file='/known-cost.ns'))

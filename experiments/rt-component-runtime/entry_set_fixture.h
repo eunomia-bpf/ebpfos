@@ -1,16 +1,16 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #ifndef RT_ENTRY_SET_FIXTURE_H
 #define RT_ENTRY_SET_FIXTURE_H
-#include "../../runtime/compiled/entry_set.h"
+#include "../../runtime/link/compiled/entry_set.h"
 #ifdef RT_SET_EFFECTS
-#include "../../runtime/compiled/entry_set_effects.h"
+#include "../../runtime/link/compiled/entry_set_effects.h"
 #ifdef RT_REFERENCE_LAYOUT
-#include "../../runtime/compiled/entry_set_migration.h"
+#include "../../runtime/link/compiled/entry_set_migration.h"
 #include "pcpu_types.h"
 #endif
 #endif
 #ifdef RT_REFERENCE_ARRIVALS
-#include "../../runtime/compiled/arrival.h"
+#include "../../runtime/link/compiled/arrival.h"
 #endif
 #ifdef RT_REFERENCE_CONCURRENT
 #define RT_SET_ACTORS 3

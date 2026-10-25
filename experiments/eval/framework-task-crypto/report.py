@@ -2,7 +2,7 @@
 from pathlib import Path
 import gzip,hashlib,json,re,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT))
-from runtime.measurement import rows,table
+from runtime.measure.measurement import rows,table
 HERE=Path(__file__).resolve().parent;TARGET='is_mergeable_anon_vma'
 
 def report(raw,out):

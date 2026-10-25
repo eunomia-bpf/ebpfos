@@ -19,9 +19,9 @@ def main():
   (out/'source-context.json.gz').write_bytes((source/'context.json.gz').read_bytes())
   for name in ['api.h','manager.h','bound.h','fixture.h','load.h','link.h']:(w/name).write_bytes(gzip.decompress((source/(name+'.gz')).read_bytes()))
   for name,target in [('control.cpp','resident-control.cpp'),('support.h','support.h')]:(w/target).write_bytes(gzip.decompress((resident/(name+'.gz')).read_bytes()))
-  for directory in [w/'experiments/rt-component-runtime/sha-init',w/'runtime/compiled']:directory.mkdir(parents=True)
+  for directory in [w/'experiments/rt-component-runtime/sha-init',w/'runtime/link/compiled']:directory.mkdir(parents=True)
   for name in ['manager.h','bound.h','fixture.h']:(w/'experiments/rt-component-runtime/sha-init'/name).write_bytes((w/name).read_bytes())
-  for name in ['load.h','link.h']:(w/'runtime/compiled'/name).write_bytes((w/name).read_bytes())
+  for name in ['load.h','link.h']:(w/'runtime/link/compiled'/name).write_bytes((w/name).read_bytes())
   pack_fixtures={}
   for pack,origin,slot in [('uniform',fixtures,'uniform'),('source',fixtures,'source'),('delta',a.delta_fixtures.resolve(),'uniform')]:
    pack_fixtures[pack]=json.loads(gzip.decompress((origin/('fixture-'+slot+'.json.gz')).read_bytes()));wanted={f'work/{slot}/{name}'for name in ['input.pack','expected.idx','expected.hash']};found=set()

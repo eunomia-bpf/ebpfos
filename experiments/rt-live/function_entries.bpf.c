@@ -4,7 +4,7 @@
 #include <bpf/bpf_helpers.h>
 #include "function_entries.h"
 #ifdef RT_MEASURE_FUNCTION_SWITCH
-#include "../../runtime/include/function_switch_timing.h"
+#include "../../runtime/link/include/function_switch_timing.h"
 struct {__uint(type,BPF_MAP_TYPE_ARRAY);__uint(max_entries,1);
  __type(key,__u32);__type(value,struct rt_function_switch_timing);} entry_sw_times SEC(".maps");
 #endif

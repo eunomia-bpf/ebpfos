@@ -1,8 +1,21 @@
 # Component runtime algorithms
 
+The current source groups follow the staged code map in [the design](../docs/design.md#current-staged-plan-supplement-2026-10-25).
+
+| Directory | Code |
+|---|---|
+| `link/` | Pipeline, admission, compatibility, source preparation, link units and transactions; shared host controllers, headers and compiled runtime support. |
+| `process/` | Task and object bindings, file trials and scheduler-policy controls. |
+| `native/` | Native source builds, ABI/import handling, entry preparation and journal controls. |
+| `measure/` | Workload measurement, timing and result readers. |
+| `tests/` | Runtime and guest controls and test support. |
+
+Guest transport is shared in [tools/kvm_guest.py](../tools/kvm_guest.py), and the command remains `python3 tools/rt.py`.
+
+
 The shared entry point is `python3 tools/rt.py`: [source compilation andnamed linking](SOURCE.md), then [matched workload measurement](MEASUREMENT.md). Measurement uses the same public named controller andprepared objects;the client,builder,reader andfixed four-arm runner live here. The sections below retain the separately scoped compiled-runtime algorithms andtheir evidence.
 
-`compiled/link.c` is the first product runtime policy compiled by the
+`link/compiled/link.c` is the first product runtime policy compiled by the
 project's LLVM pipeline into admitted eBPF. It scans publication-time export
 metadata by symbol, BTF prototype and interface layout versions, refuses
 incomplete scans, missing/ambiguous exports and incompatible layouts, and
@@ -21,7 +34,7 @@ closures use direct BPF calls and pass the separate-native KVM differential.
 This advances bootstrap preparation; it supplies no independently loaded
 JIT call target, after-handoff compiled loader or concurrent update.
 
-`compiled/drain.c` is the next admitted cold runtime part. It examines
+`link/compiled/drain.c` is the next admitted cold runtime part. It examines
 execution-holder records one at a time, retaining suspended returns and
 pending entries as blockers independently of CPU idleness. Incomplete or
 changed inventories refuse. [KVM analysis/CSVs](../experiments/rt-component-runtime/drain-analysis.md)
@@ -30,7 +43,7 @@ scheduling code must still produce the complete records and exclude their
 mutation through publication; the scan does not grant publication or supply
 that missing compiled integration. Ordinary component calls do not use it.
 
-`compiled/execution.c` produces those records at segment boundaries and
+`link/compiled/execution.c` produces those records at segment boundaries and
 retains a unique incarnation until completion. Odd inventory generations
 expose a writer in progress; ordered completion publishes its record stores.
 Scalar return values avoid output-pointer aliases with that writer state.
@@ -61,7 +74,7 @@ and complete inventory membership. This supplies entry-graph publication,
 with independent instruction patches, after-handoff loading, full-context
 integration and old-text retirement still open.
 
-`compiled/effects.c` journals stable export-registration cells with ordered
+`link/compiled/effects.c` journals stable export-registration cells with ordered
 abort inverses and per-version ownership. `execution_effects.c` applies,
 reverses, publishes and unregisters them under the entry inventory writer
 after a fresh closed drain. Abort preserves completed source work; removal
@@ -72,7 +85,7 @@ removal. This covers runtime export publication; source callback/timer/work
 register/unregister idioms and code reclamation remain open. Targets require
 owner-supplied admitted executable references and complete typed target sets.
 
-`compiled/migration.c` reserves the same closed, drained inventory writer
+`link/compiled/migration.c` reserves the same closed, drained inventory writer
 through an object migration cursor, refuses incomplete publication, and uses
 the export journal for joint code/type publication or rollback. Begin returns
 a scalar token; active source state is never restored from an old snapshot.
@@ -101,7 +114,7 @@ joint publication. A separate native reference runs the unmodified Linux
 algorithm. Both migration/reversal and cancellation match; reference rebasing
 and arbitrary layout-user discovery remain outside this private domain.
 
-`ebpfos_runtime.c` and `include/ebpfos_runtime.h` retain a host model of
+`ebpfos_runtime.c` and `link/include/ebpfos_runtime.h` retain a host model of
 component admission, epoch publication, state migration and rollback.
 `ebpfos_control.c` is the generic control ioctl adapter. These are reference
 implementations; the end-state runtime must itself compile to verified eBPF
@@ -181,7 +194,7 @@ can then publish again with a fresh registration identity while their compatible
 owned data stays intact. Partial entry publication reverses to the absent state.
 This does not discover object/reference holders or migrate an incompatible layout.
 
-`compiled/arrival.c` retains a not-yet-entered operation's two scalar argument
+`link/compiled/arrival.c` retains a not-yet-entered operation's two scalar argument
 values in stable owner-supplied storage. Acceptance, claim and completion share
 the publication inventory writer. Occupied records refuse replacement; each
 acceptance and claimant has a distinct writer token, so delayed completion
@@ -206,7 +219,7 @@ both KVM guests, then verify seven stale refusals and the default arrival
 regression. Code/context/storage association remains the entry owner's duty;
 this is not general scheduler or executable-reference integration.
 
-`compiled/load.c` submits a prepared component image to the stock
+`link/compiled/load.c` submits a prepared component image to the stock
 `bpf_sys_bpf` helper and closes owned descriptors through `bpf_sys_close`.
 The caller retains the instruction/function buffers and BTF reference through
 load, supplies effective flags, and owns any optional userspace verifier-log
@@ -219,7 +232,7 @@ This primitive does not drain users or publish code. Complete ELF/BTF
 preparation after handoff, concurrent publication with executable references,
 cross-program direct calls and live BusyBox routing remain open.
 
-`compiled/program.c` retains each loaded descriptor under a distinct load handle.
+`link/compiled/program.c` retains each loaded descriptor under a distinct load handle.
 Only that prepared reference can be published through the execution writer.
 Detached published references require a complete fresh zero scan of their own
 handle before descriptor release; a current bound reference refuses release.
@@ -234,7 +247,7 @@ removal. These operations add no instrumentation to ordinary source calls.
 Physical reclamation, complete discovery, independent direct-call patching,
 layout-migration integration and live BusyBox routing remain open.
 
-`compiled/program_effects.c` couples a loaded reference to its registration
+`link/compiled/program_effects.c` couples a loaded reference to its registration
 journal. Publication checks the selected loaded handle and applies its effects
 under the existing quiescence writer; partial failure reverses them and retains
 the prepared descriptor. Detached retirement removes only that publication's
@@ -253,7 +266,7 @@ separate KVM guests. These two runtime exports describe directly linked private
 source call sites; the selected Linux helper registers no callbacks, timers or
 work. General source registration discovery and live Linux routing remain open.
 
-`compiled/program_migration.c` couples independently loaded registrations to
+`link/compiled/program_migration.c` couples independently loaded registrations to
 the existing migration writer. Begin takes the candidate's actual journal,
 checks its selected load handle and pins its reference in the migrating state.
 Generated copying and advance occur while the closed, drained writer is reserved.
@@ -281,7 +294,7 @@ new exports. This remains one private object under BusyBox workload, with live
 kernel entries and complete caller/context closure still open.
 
 [Accepted inputs across independently loaded layouts/CSVs](../experiments/rt-component-runtime/loaded-arrivals-analysis.md)
-now exercise `compiled/arrival.c` with the actual load/reference/migration
+now exercise `link/compiled/arrival.c` with the actual load/reference/migration
 manager. Stable scalar operation records survive loading, closed entry,
 cancelled copying and publication rollback. Saved acceptance claims the exact
 input and its bound execution segment under one writer; saved claimant permits
@@ -291,7 +304,7 @@ stale-command refusal after record reuse and retirement with a new accepted
 entry pending. The preceding layout mode passes. This extends private component
 execution; source continuations and live caller/context integration remain open.
 
-`compiled/storage.c` retains a prepared map independently of component code.
+`link/compiled/storage.c` retains a prepared map independently of component code.
 The serialized data owner acquires its descriptor through the existing stock
 map-ID helper while a producer reference remains, and ends that lifetime
 explicitly. Code removal leaves data owned. Failed acquisition preserves the
@@ -308,7 +321,7 @@ preserves completed data. Explicit final data release eventually removes the
 map ID. The previous accounting mode passes; real caller/context closure and
 live BusyBox binding remain open.
 
-`compiled/storage_arrivals.c` checks object destruction against both execution
+`link/compiled/storage_arrivals.c` checks object destruction against both execution
 holders and associated accepted operations. Its streaming scan counts waiting
 or claimed input even with no active frame. Removal requires absent/closed
 entries, a complete fresh zero scan and the saved storage ownership handle.
@@ -324,7 +337,7 @@ retains data after source code and frames are gone. Stale scans, stale ownership
 and post-destruction input refuse. Both preceding modes pass. Data inspection is
 management work; ordinary Linux calls remain unchanged, with live integration open.
 
-`compiled/entry_set.c` owns all programs of a component's supplied entry list.
+`link/compiled/entry_set.c` owns all programs of a component's supplied entry list.
 Failed or incomplete preparation cannot publish; earlier successful loads stay
 owned for rollback. One typed, drained publication binds the complete ready
 version, and fresh inspection makes an old version unreachable before its
@@ -336,7 +349,7 @@ including real second-entry rejection and actual held old calls. Source calls
 remain direct. Complete entry/caller discovery, effect/layout integration and
 live BusyBox binding remain open; the preceding data-lifetime mode passes.
 
-`compiled/entry_set_effects.c` retains a complete loaded set with its actual
+`link/compiled/entry_set_effects.c` retains a complete loaded set with its actual
 registration journal. Typed publication applies all entry targets under the
 existing shared writer and reverses partial failure. Retirement removes that
 journal before making any member closable; inverse refusal preserves every
@@ -349,7 +362,7 @@ The no-registration retirement control leaves two stale exports after closing
 their references. The preceding loading mode passes. These are supplied runtime
 exports; source registration/producer discovery and live BusyBox binding stay open.
 
-`compiled/entry_set_migration.c` reserves the existing migration writer for a
+`link/compiled/entry_set_migration.c` reserves the existing migration writer for a
 complete ready set and its actual journal. Every member stays retained until
 generated copying and publication finish or the actual transaction aborts.
 Tokens and selected set reject delayed or wrong-set commands; completed journals
@@ -361,7 +374,7 @@ The prior accounting mode passes. Discovery, alias rebasing, source registration
 idioms and live BusyBox binding remain open; ordinary Linux calls are unchanged.
 
 [Complete-entry input conservation/CSVs](../experiments/rt-component-runtime/entry-set-arrivals-analysis.md)
-now combines unchanged `compiled/arrival.c` with actual complete-entry loading,
+now combines unchanged `link/compiled/arrival.c` with actual complete-entry loading,
 registration journals and generated 32/40-byte migration. Bound claims reserve
 the exact accepted scalar input and its execution segment under the same writer
 as publication. Separate native/eBPF KVM matches 152 accepted/completed inputs,
@@ -540,7 +553,7 @@ A retained duplicate descriptor cannot update a detached link into activity.
 The KVM differential establishes this runtime registration inverse, not source
 timer/work effect closure, full BusyBox group routing or physical code freeing.
 
-`compiled/tracing_set.c` journals code-only publication of a set of real native
+`link/compiled/tracing_set.c` journals code-only publication of a set of real native
 entry registrations. It retains old descriptors, reverses a refused prefix in
 reverse order and blocks new publication during incomplete recovery. Shared
 layouts and each root's immutable direct-call graph must remain compatible;
@@ -644,8 +657,8 @@ The [tracefs callback measurement](../experiments/rt-component-runtime/native-en
 
 The [SHA component runtime sequence](../experiments/rt-component-runtime/sha-init/README.md)
 uses two closure-complete exported Linux initializers without native callees.
-`compiled/extension.c` joins actual BPF-to-BPF binding with the execution
-inventory and export ledger. `compiled/extension_layout.c` reserves that writer
+`link/compiled/extension.c` joins actual BPF-to-BPF binding with the execution
+inventory and export ledger. `link/compiled/extension_layout.c` reserves that writer
 across generated object copies, direct-code patching, export publication and
 failure inverses. The new graph opens only after all three agree. The owner
 supplies complete objects/users and disjoint inactive destinations. Inverse

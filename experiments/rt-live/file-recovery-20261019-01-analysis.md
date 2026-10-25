@@ -150,7 +150,7 @@ then use `tools/rt.py run`. Re-extract with:
 python3 experiments/rt-live/file_trial_analyze.py \
   --raw results/rt-file-recovery-20261019-01 --runs frozen write-only \
   --out experiments/rt-live/file-recovery-20261019-01-data/application
-python3 -m unittest runtime.test_failure_rollback runtime.test_native_oracle runtime.test_task_workload
+python3 -m unittest runtime.tests.test_failure_rollback runtime.tests.test_native_oracle runtime.tests.test_task_workload
 ```
 
 

@@ -18,7 +18,7 @@
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <unistd.h>
-#include "../../../runtime/include/cooperative_views.h"
+#include "../../../runtime/link/include/cooperative_views.h"
 #define REQUIRE(x) do { if(!(x)){fprintf(stderr,"selection line=%d errno=%d\n",__LINE__,errno);_exit(2);} } while(0)
 #define EXPECT(x) do { ++v->checks;REQUIRE(x); } while(0)
 enum { ROUNDS=64, PHASES=3, CAPACITY=20 };

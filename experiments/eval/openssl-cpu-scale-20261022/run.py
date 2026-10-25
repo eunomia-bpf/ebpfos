@@ -21,9 +21,9 @@ def main():
    data=(source/(name+'.gz')).read_bytes();(out/('source-'+name+'.gz')).write_bytes(data)
    if name.endswith('.h'):(w/name).write_bytes(gzip.decompress(data))
   (w/'stream-control.cpp').write_bytes((HERE.parent/'openssl-stream-20261020/control.cpp').read_bytes());(out/'stream-control.cpp.gz').write_bytes(gzip.compress((w/'stream-control.cpp').read_bytes()))
-  for d in [w/'experiments/rt-component-runtime/sha-init',w/'runtime/compiled']:d.mkdir(parents=True)
+  for d in [w/'experiments/rt-component-runtime/sha-init',w/'runtime/link/compiled']:d.mkdir(parents=True)
   for name in ['manager.h','bound.h','fixture.h']:(w/'experiments/rt-component-runtime/sha-init'/name).write_bytes((w/name).read_bytes())
-  for name in ['load.h','link.h']:(w/'runtime/compiled'/name).write_bytes((w/name).read_bytes())
+  for name in ['load.h','link.h']:(w/'runtime/link/compiled'/name).write_bytes((w/name).read_bytes())
   relocations=command(out,['llvm-readelf-18','--relocs',w/'wksha.so'],'native-provider-relocations')
   if b'__fentry__'in relocations:raise RuntimeError('native provider retains inherited profiling')
   includes=['-I',w,'-I',w/'experiments/rt-component-runtime/sha-init','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include','-I',ROOT/'kernel/tools/include/uapi']

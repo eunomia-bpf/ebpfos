@@ -9,7 +9,7 @@
 #include <sys/mman.h>
 #include <sys/wait.h>
 #include <time.h>
-#include "../../../runtime/include/cooperative_views.h"
+#include "../../../runtime/link/include/cooperative_views.h"
 
 #define REQUIRE(x) do { if (!(x)) { fprintf(stderr, "dual priority line=%d errno=%d\n", __LINE__, errno); _exit(2); } } while (0)
 struct paired {

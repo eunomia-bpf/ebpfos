@@ -8,8 +8,8 @@ plan=json.loads((build/'plan.json').read_text());plan.update(rounds=1,samples=1,
 session=json.loads((HERE/'session.json').read_text());session.update(manager='manager.o',task_manager='task-manager.o',measurement='repair-plan.json')
 session['files'].pop('plan.json');session['files']['repair-plan.json']=str(build/'repair-plan.json')
 (raw/'manager-repair-session.json.gz').write_bytes(gzip.compress(json.dumps(session).encode(),mtime=0))
-sys.path.insert(0,str(ROOT));from runtime.measure import run_plan
-from runtime.measurement import rows,checked_task_measurement_boot,table
+sys.path.insert(0,str(ROOT));from runtime.measure.measure import run_plan
+from runtime.measure.measurement import rows,checked_task_measurement_boot,table
 if not(raw/'manager-repair/kvm/counted/controller.rc.gz').exists():
  run_plan(session,HERE,build,raw/'manager-repair',arm='counted')
 boot=raw/'manager-repair/kvm/counted';receipt=checked_task_measurement_boot(boot,plan)
@@ -25,5 +25,5 @@ for job in rows(boot/'measurement-jobs.csv.gz'):
   r=rows(boot/('job-'+job['job']+suffix+'-file-success.csv.gz'))[0]
   assert r['errors']=='0'and r['controls']=='12'
   checks.append(r)
-table(HERE,'manager-domain-repair',[dict(KVM_boots=1,selected_jobs=6,peer_jobs=6,compiled_calls=8601,peer_compiled_calls=0,controls=sum(int(r['controls'])for r in checks),bytes_checked=sum(int(r['bytes_checked'])for r in checks),selected_manager='task-manager.o',global_manager_offered='manager.o',measurement_source_SHA256=hashlib.sha256((ROOT/'runtime/measure.py').read_bytes()).hexdigest(),host_tests=7,scope='diagnostic common-frontend repair; outside primary cost cohort; all six real bodies unchanged')])
+table(HERE,'manager-domain-repair',[dict(KVM_boots=1,selected_jobs=6,peer_jobs=6,compiled_calls=8601,peer_compiled_calls=0,controls=sum(int(r['controls'])for r in checks),bytes_checked=sum(int(r['bytes_checked'])for r in checks),selected_manager='task-manager.o',global_manager_offered='manager.o',measurement_source_SHA256=hashlib.sha256((ROOT/'runtime/measure/measure.py').read_bytes()).hexdigest(),host_tests=7,scope='diagnostic common-frontend repair; outside primary cost cohort; all six real bodies unchanged')])
 print('standard two-manager task plan passed;8601 compiled calls,0peer hits',flush=True)

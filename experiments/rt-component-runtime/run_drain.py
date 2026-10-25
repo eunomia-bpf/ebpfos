@@ -24,11 +24,11 @@ def main():
     args = parser.parse_args()
     out = args.out.resolve(); out.mkdir()
     work = out/'work'; work.mkdir()
-    runtime = ROOT/'runtime/compiled/drain.c'
+    runtime = ROOT/'runtime/link/compiled/drain.c'
     try:
         for path in [Path(__file__), HERE/'drain_control.cpp', HERE/'drain_fixture.c',
                      HERE/'drain_fixture.h', HERE/'minmax_fixture.h', runtime, runtime.with_suffix('.h'),
-                     ROOT/'runtime/compiled/link.h']:
+                     ROOT/'runtime/link/compiled/link.h']:
             packed(out/(path.name+'.gz'), path.read_bytes())
         compiler = work/'compiler'
         record = restore_compiler(args.compiler_run, compiler)

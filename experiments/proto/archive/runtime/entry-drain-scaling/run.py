@@ -22,7 +22,7 @@ def main():
    content=(HERE/name).read_bytes();packed(out/(name+'.gz'),content);(source/name).write_bytes(content)
   snapshots={}
   for name in ('execution.c','execution.h','execution_writer.h','drain.c','drain.h','link.h'):
-   content=(ROOT/'runtime/compiled'/name).read_bytes();snapshots[name]=hashlib.sha256(content).hexdigest()
+   content=(ROOT/'runtime/link/compiled'/name).read_bytes();snapshots[name]=hashlib.sha256(content).hexdigest()
    packed(out/(name+'.gz'),content);(source/name).write_bytes(content)
   command(out,['clang-18','--version'],'compiler-version')
   common=['clang-18','-O2','-g','-fno-inline-functions','-I',source,'-I/usr/include/x86_64-linux-gnu']

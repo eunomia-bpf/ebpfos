@@ -3,7 +3,7 @@ from pathlib import Path
 import gzip,json,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(HERE))
-from runtime.measurement import table,table_rows
+from runtime.measure.measurement import table,table_rows
 from replay import check
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 
@@ -14,7 +14,7 @@ def main():
  (raw/'report-result.json.gz').write_bytes(gzip.compress(json.dumps(result).encode(),mtime=0))
  with zipfile.ZipFile(raw/'readers.zip','w',zipfile.ZIP_DEFLATED)as z:
   z.writestr('repository/runtime/__init__.py','')
-  for name in ['runtime/measurement.py','runtime/kernel_switch.py','runtime/transactions.py','experiments/eval/accounting-bulk-agent-20261019/report.py']:z.write(ROOT/name,'repository/'+name)
+  for name in ['runtime/measure/measurement.py','runtime/link/kernel_switch.py','runtime/link/transactions.py','experiments/eval/accounting-bulk-agent-20261019/report.py']:z.write(ROOT/name,'repository/'+name)
  checks=check(raw,HERE);table(HERE,'packed-replay',checks)
  with zipfile.ZipFile(raw/'derived-build.zip','w',zipfile.ZIP_DEFLATED)as z:
   for p in work.rglob('*'):

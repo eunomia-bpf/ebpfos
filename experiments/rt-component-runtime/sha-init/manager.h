@@ -1,11 +1,11 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #ifndef RT_SHA_MANAGER_H
 #define RT_SHA_MANAGER_H
-#include "../../../runtime/compiled/load.h"
+#include "../../../runtime/link/compiled/load.h"
 #ifdef RT_SHA_SWITCH
-#include "../../../runtime/compiled/extension.h"
+#include "../../../runtime/link/compiled/extension.h"
 #ifdef RT_SHA_LAYOUT
-#include "../../../runtime/compiled/extension_layout.h"
+#include "../../../runtime/link/compiled/extension_layout.h"
 #include "layout_types.h"
 #endif
 #endif

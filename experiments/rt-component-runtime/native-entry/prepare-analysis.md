@@ -8,7 +8,7 @@ even when its descriptor number is reused. Separate native and compiled KVM
 runs pass 161 checks; a fresh run of the preceding eleven-entry mode passes 138.
 The replaceable set remains eleven entries. No new BusyBox function is claimed.
 
-The product change is [program_batch.c](../../../runtime/compiled/program_batch.c)
+The product change is [program_batch.c](../../../runtime/link/compiled/program_batch.c)
 and its header. The existing compiler translates this C through the retained
 runtime pipeline into verified eBPF. The C++ fixture prepares objects, supplies
 buffers, invokes the compiled manager and checks results. It does not perform

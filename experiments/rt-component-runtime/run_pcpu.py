@@ -44,8 +44,8 @@ def main():
  try:
   inputs=[Path(__file__),HERE/'run_minmax.py',*[HERE/n for n in ('pcpu_types.h','pcpu_segment.c','pcpu_native.c',
    'layout_fixture.h','layout_fixture.c','layout_control.cpp','layout_storage.c','layout_schema.c')],
-   *[ROOT/f'runtime/compiled/{n}.{s}' for n in units if n!='execution_effects' for s in ('c','h')],
-   ROOT/'runtime/compiled/execution_effects.c',ROOT/'runtime/compiled/execution_writer.h',
+   *[ROOT/f'runtime/link/compiled/{n}.{s}' for n in units if n!='execution_effects' for s in ('c','h')],
+   ROOT/'runtime/link/compiled/execution_effects.c',ROOT/'runtime/link/compiled/execution_writer.h',
    *[link/n for n in ('export_abi.cpp','test_export_abi.py','version_object.cpp','compiled_imports.cpp','unit_types.h','elf_prepare.cpp','elf_link.cpp',
      'runtime_contract.cpp','loaded_exports.cpp','loaded_exports.h')],migrate/'append_layout.cpp',migrate/'typed_migration.cpp',
    ROOT/'tools/ownership/btf_model.cpp',ROOT/'tools/ownership/btf_model.h',ROOT/'tools/componentizer/debug_linkage.h']
@@ -93,7 +93,7 @@ def main():
   bitcode=[]
   rename=['-DRT_LAYOUT_NATIVE','-Drt_layout_control_data=native_layout_control_data','-Drt_layout_old=native_layout_old',
    '-Drt_layout_new=native_layout_new','-Drt_layout_worker=native_layout_worker','-Drt_layout_manager=native_layout_manager','-Drt_layout_hold=native_layout_hold']
-  sources=[(n,ROOT/f'runtime/compiled/{n}.c',[]) for n in units]+[(n,HERE/f'layout_{n}.c',[]) for n in ('fixture','storage')]+[('generated',work/'generated.c',[])]
+  sources=[(n,ROOT/f'runtime/link/compiled/{n}.c',[]) for n in units]+[(n,HERE/f'layout_{n}.c',[]) for n in ('fixture','storage')]+[('generated',work/'generated.c',[])]
   sources += [(f'v{v}-{m}',HERE/'pcpu_segment.c',[f'-DRT_LAYOUT_VERSION={v}',f'-DRT_LAYOUT_SEGMENT=rt_layout_segment_v{v}_{m}',f'-DRT_LAYOUT_SOURCE=v{v}_pcpu_block_update']) for v in (1,2) for m in ('min','max')]
   for name,path,extra in sources:
    command(out,[*common,*extra,'-emit-llvm','-c',path,'-o',work/(name+'.bc')],name+'-source');bitcode.append(work/(name+'.bc'))

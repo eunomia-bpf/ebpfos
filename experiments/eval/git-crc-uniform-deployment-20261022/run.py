@@ -19,7 +19,7 @@ def main():
   for name,value in data.items():(w/name).write_bytes(value)
   (out/'source-context.json.gz').write_bytes((a.source_run/'context.json.gz').read_bytes());(w/'support.h').write_bytes(gzip.decompress((a.prior_priced_run/'support.h.gz').read_bytes()));(out/'support.h.gz').write_bytes((a.prior_priced_run/'support.h.gz').read_bytes());(out/'prior-control.cpp.gz').write_bytes((a.prior_priced_run/'control.cpp.gz').read_bytes());(w/'control.cpp').write_bytes((HERE/'control.cpp').read_bytes())
   for name in ['api.h','manager.h','bound.h','fixture.h','load.h','link.h']:(w/name).write_bytes(gzip.decompress((a.source_run/(name+'.gz')).read_bytes()))
-  for folder,names_in in [('experiments/rt-component-runtime/sha-init',['manager.h','bound.h','fixture.h']),('runtime/compiled',['load.h','link.h'])]:
+  for folder,names_in in [('experiments/rt-component-runtime/sha-init',['manager.h','bound.h','fixture.h']),('runtime/link/compiled',['load.h','link.h'])]:
    dest=w/folder;dest.mkdir(parents=True)
    for name in names_in:(dest/name).write_bytes((w/name).read_bytes())
   fixtures={};metadata=record(a.fixtures/'pack-fixtures.json.gz')['uniform'];selected=retained_work_members(a.fixtures,{'uniform.pack','uniform.expected.idx','uniform.expected.hash'})

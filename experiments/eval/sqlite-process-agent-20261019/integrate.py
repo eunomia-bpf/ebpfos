@@ -2,7 +2,7 @@
 from pathlib import Path
 import csv,json,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent;MAIN=ROOT/'experiments/eval/usefulness-main'
-sys.path.insert(0,str(ROOT));from runtime.measurement import table,table_rows
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import table,table_rows
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 def main():
  decisions=[r for r in table_rows(HERE,'decisions')if r['run'].startswith('priced')and r['arm']=='compiled'];pop=table_rows(HERE,'application-contrasts');rows=[]

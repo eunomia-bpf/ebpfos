@@ -10,7 +10,7 @@
   ],
   "original_authority": "same baseline.bc through the shared reader in full and differential modes; existing originalFieldAuthority consumes the complete original report before load",
   "changed_code": "freshly compiled guarded null_lseek 7/9; retained checked effect-free write loop re-admitted by stock verifier",
-  "guest": "runtime.pipeline.guest; mixed-comparison; same image and all original field permissions; no kernel or verifier change",
+  "guest": "runtime.link.pipeline.guest; mixed-comparison; same image and all original field permissions; no kernel or verifier change",
   "scope": "test adapter only; no compiler/framework transport adoption or new frozen 3707/1465 replay; no stateful-fault claim",
   "scratch_cap_gib": 40
 }

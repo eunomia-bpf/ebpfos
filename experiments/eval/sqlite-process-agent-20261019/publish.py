@@ -2,7 +2,7 @@
 from pathlib import Path
 import difflib,json,subprocess,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measurement import table
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import table
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from owned_rows import publish,replace_row
 from publication import locked
 def patch_lesson(name,paragraph):

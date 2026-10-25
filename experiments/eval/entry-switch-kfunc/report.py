@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,csv,gzip,hashlib,json,statistics,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
-from runtime.measurement import rows,report as common_report,table,table_rows
+from runtime.measure.measurement import rows,report as common_report,table,table_rows
 
 def report(raw,out,identity=None):
  out.mkdir(parents=True,exist_ok=True)

@@ -73,8 +73,8 @@ change, instruction-budget change or whole-image batch is added.
 cyclic parent counterfactuals. The two retained root-only cohorts still report
 exactly512 calls each. The existing request-map ELF layout control also runs;
 its retired input was restored from its exact prior ZIP solely for that test.
-[Common ancestry code](../../runtime/task_cohort.py),
-[controls](../../runtime/test_descendant_observations.py).
+[Common ancestry code](../../runtime/process/task_cohort.py),
+[controls](../../runtime/tests/test_descendant_observations.py).
 
 ## Workload and checked sharing
 

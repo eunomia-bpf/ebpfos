@@ -3,7 +3,7 @@
 import argparse,gzip,hashlib,json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from runtime.named_cohort import write
+from runtime.link.named_cohort import write
 
 def read(path):return json.loads(gzip.decompress(path.read_bytes()))
 def main():

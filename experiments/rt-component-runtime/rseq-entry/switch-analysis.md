@@ -31,7 +31,7 @@ from that checked domain and attachment semantics, not measured inside the
 native body. Successful/zero-returning and void functions need another complete
 entry interface. Other Linux source functions remain native in this fixture.
 
-The compiled publication policy is `runtime/compiled/tracing.c`, using
+The compiled publication policy is `runtime/link/compiled/tracing.c`, using
 `load.c` for actual load/attach/update calls through the existing privileged
 syscall-program helper. Its single cold owner retains the link and program
 FDs. The journal distinguishes the last quiesced epoch from the pending new

@@ -3,7 +3,7 @@
   "kernel": "164c0658649d42a956b8f4c7eb062aaff6fc07bc",
   "source_snapshot": "shared-source.tar.gz plus stable source-files.json.gz; captured U effects and RT consumer working changes, not adopted",
   "models": "same configured full Linux mem.c units; retained full reader versus captured differential reader",
-  "guest": "runtime.pipeline.guest with identical compiled runtime/host/object_link.cpp, workload, module and image; native-comparison",
+  "guest": "runtime.link.pipeline.guest with identical compiled runtime/link/host/object_link.cpp, workload, module and image; native-comparison",
   "sessions": [
     "full.jsonl.gz",
     "diff.jsonl.gz"

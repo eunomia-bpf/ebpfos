@@ -3,8 +3,8 @@
 import argparse,csv,gzip,json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from runtime.task_cohort import collect
-from runtime.named_cohort import write
+from runtime.process.task_cohort import collect
+from runtime.link.named_cohort import write
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
@@ -32,7 +32,7 @@ def main():
    summaries.append(dict(arm=arm,phase=phase,requests=int(x['requests'])+int(y['requests']),overlap_ns=overlap,different_algorithms=arm=='compiled'and phase in [1,2,3,5]))
  write(a.out/'workers.csv',all_rows);write(a.out/'overlap.csv',summaries)
  for group in range(2):
-  from runtime.named_cohort import rows
+  from runtime.link.named_cohort import rows
   commands=[r for r in rows(a.out/'live/named-commands.csv')if int(r['session'])==group]
   requests=[json.loads(r['request'])for r in commands];replies=[json.loads(r['reply'])for r in commands]
   spawn=next(i for i,r in enumerate(requests)if r['op']=='spawn')

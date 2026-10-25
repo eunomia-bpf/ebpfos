@@ -38,7 +38,7 @@ def main():
    add(app,r['run'],r['conservative_gain_percent'],r['conservative_five_percent_wins'],r['samples'],r['keep'],r['future_pairs'],'pairs',r['charged_seconds'],r['projected_credit_seconds'],name,'two actual CLI jobs/pair;matched faster native/unchanged/eager reference;fixed32 blocks;interrupted copies excluded')
  HERE.mkdir(exist_ok=True)
  sys.path[:0]=[str(ROOT),str(ROOT/'tools/eval/whole_image')]
- from runtime.measurement import table
+ from runtime.measure.measurement import table
  from publication import locked,submit_locked
  with locked(ROOT)as phase:
   table(HERE,'decisions',rows)

@@ -5,7 +5,7 @@ import gzip,hashlib,json,subprocess,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
-from runtime.measurement import table
+from runtime.measure.measurement import table
 from publication import locked,submit_locked
 
 

@@ -13,7 +13,7 @@ descriptors close. Live BusyBox replacement remains zero.
 The [previous complete-entry loader](entry-set-analysis.md) requires its caller
 to remove external registrations before retirement. The existing per-program
 journal interface cannot own a version containing several program references.
-New product C [entry_set_effects.c](../../runtime/compiled/entry_set_effects.c)
+New product C [entry_set_effects.c](../../runtime/link/compiled/entry_set_effects.c)
 retains one complete set and its actual journal as one registration. Both
 registered targets name distinct admitted program members under the component
 version; they share one publication incarnation. Preparation still uses the

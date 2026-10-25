@@ -77,7 +77,7 @@ sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).parent))
 from object_closure import published_rows
 from report import owner
 from scheduler_kinds import KINDS,kind
-from runtime.measurement import table
+from runtime.measure.measurement import table
 from publication import locked,submit_locked
 
 

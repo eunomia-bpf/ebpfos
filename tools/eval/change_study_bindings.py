@@ -17,7 +17,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from runtime.imports import records,REGISTRATIONS,ordinary_call_abi,prepare_imports,call_abi_detail
+from runtime.link.imports import records,REGISTRATIONS,ordinary_call_abi,prepare_imports,call_abi_detail
 
 
 def read(path):
@@ -71,7 +71,7 @@ def retained_manifest(prior):
             if not source.is_file():raise ValueError('missing retained fixed TU: '+str(source))
             item['source']=str(source.resolve())
             # This is retained IR, so image-local bindings must be relocated.
-            # source_c means a freshly compiled C input to runtime.source.
+            # source_c means a freshly compiled C input to runtime.link.source.
             item['captured_source_c']=row.get('source_c','')
         manifest.append(item)
     return manifest
@@ -226,7 +226,7 @@ def main():
     if not a.verify:return
     if not all([a.image_build,a.native_set,a.compiler_tools,a.runtime_tools]):p.error('verification needs image-build,native-set,compiler-tools,runtime-tools')
     if a.source_manifest:
-        from runtime.source_names import resolve_source_manifest
+        from runtime.link.source_names import resolve_source_manifest
         sources=resolve_source_manifest(read(a.source_manifest),a.source_manifest.parent)
     else:sources=retained_manifest(a.prior)
     manifest=a.work/'manifest.json.gz';packed(manifest,sources)

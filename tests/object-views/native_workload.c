@@ -10,7 +10,7 @@
 #include <sys/syscall.h>
 #include <time.h>
 #include <unistd.h>
-#include "runtime/include/object_selection.h"
+#include "runtime/link/include/object_selection.h"
 #ifndef RT_OBJECT_MANAGER_PATH
 #define RT_OBJECT_MANAGER_PATH "/manager.o"
 #endif

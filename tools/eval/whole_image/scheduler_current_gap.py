@@ -3,7 +3,7 @@ from pathlib import Path
 from collections import Counter,defaultdict
 import csv,gzip,io,json,sys
 ROOT=Path(__file__).resolve().parents[3];sys.path[:0]=[str(ROOT),str(Path(__file__).parent)]
-from runtime.measurement import table,table_rows
+from runtime.measure.measurement import table,table_rows
 from publication import locked,submit_locked
 
 def main():

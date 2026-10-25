@@ -2,7 +2,7 @@
 from pathlib import Path
 import csv,io,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));from runtime.measurement import table
+sys.path.insert(0,str(ROOT));from runtime.measure.measurement import table
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 def main():
  data=ROOT/'experiments/rt-live/sqlite-cli-20261019-01-data';rows=list(csv.DictReader((data/'comparisons.csv').open()));intake=[]

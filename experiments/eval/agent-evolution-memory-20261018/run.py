@@ -3,8 +3,8 @@ from pathlib import Path
 import csv,gzip,json,sys
 from collections import Counter,defaultdict
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT))
-from runtime.measure import run_plan
-from runtime.measurement import rows,table
+from runtime.measure.measure import run_plan
+from runtime.measure.measurement import rows,table
 HERE=Path(__file__).resolve().parent
 def engagement(raw,out):
  boot=raw/'kvm/counted';hits=Counter()

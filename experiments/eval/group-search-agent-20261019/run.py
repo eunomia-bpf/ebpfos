@@ -7,8 +7,8 @@ import time
 
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
-from runtime.measure import run_plan
-from runtime.measurement import rows,table
+from runtime.measure.measure import run_plan
+from runtime.measure.measurement import rows,table
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from publication import submit
 STATE=ROOT/'.build/wk-whole-kernel/group-search-agent-current.json'

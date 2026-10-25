@@ -11,7 +11,7 @@ replacement remains zero.
 
 ## Runtime behavior
 
-[`program_effects.c`](../../runtime/compiled/program_effects.c) groups the
+[`program_effects.c`](../../runtime/link/compiled/program_effects.c) groups the
 execution inventory and entry binding into a publication domain, and retains
 the loaded reference alongside its registration journal. Publication requires
 the typed selection and journal to name that loaded handle. Under the existing

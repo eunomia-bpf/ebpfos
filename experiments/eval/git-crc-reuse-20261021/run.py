@@ -18,9 +18,9 @@ def main():
   (out/'source-context.json.gz').write_bytes((source/'context.json.gz').read_bytes())
   for name,data in restored.items():(w/name).write_bytes(data)
   for name in ['api.h','manager.h','bound.h','fixture.h','load.h','link.h']:(w/name).write_bytes(gzip.decompress((source/(name+'.gz')).read_bytes()))
-  for directory in [w/'experiments/rt-component-runtime/sha-init',w/'runtime/compiled']:directory.mkdir(parents=True)
+  for directory in [w/'experiments/rt-component-runtime/sha-init',w/'runtime/link/compiled']:directory.mkdir(parents=True)
   for name in ['manager.h','bound.h','fixture.h']:(w/'experiments/rt-component-runtime/sha-init'/name).write_bytes((w/name).read_bytes())
-  for name in ['load.h','link.h']:(w/'runtime/compiled'/name).write_bytes((w/name).read_bytes())
+  for name in ['load.h','link.h']:(w/'runtime/link/compiled'/name).write_bytes((w/name).read_bytes())
   for case in plan['cases']:(w/case).mkdir();(out/('fixture-'+case+'.json.gz')).write_bytes((fixtures/('fixture-'+case+'.json.gz')).read_bytes())
   wanted={f'work/{case}/{name}'for case in plan['cases']for name in ['input.pack','expected.idx','expected.hash']};found=set()
   with tarfile.open(fixtures/'work.tar.gz','r|gz')as archive:

@@ -149,9 +149,9 @@ static bool exists(const std::string &path){return !path.empty()&&!access(path.c
 static void marker(const char *path,unsigned value){
  std::string temporary=std::string(path)+".tmp";{std::ofstream out(temporary);out<<value<<'\n';}rename(temporary.c_str(),path);
 }
-#include "../../runtime/host/function_candidate.h"
+#include "../../runtime/link/host/function_candidate.h"
 #include "function_link_service.h"
-#include "../../runtime/host/task_link_service.h"
+#include "../../runtime/link/host/task_link_service.h"
 int main(int argc,char **argv){
  if(argc>=5&&!strcmp(argv[3],"commands")){
   if(argc>6&&!strcmp(argv[6],"task"))return rt_task_link_service(argv[1],argv[2],argv[4],argv[5]);

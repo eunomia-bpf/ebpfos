@@ -3,8 +3,8 @@
 import argparse,csv,gzip,io,json,math,statistics,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from runtime.pipeline import check_plan
-from runtime.measurement import table
+from runtime.link.pipeline import check_plan
+from runtime.measure.measurement import table
 def rows(path):return list(csv.DictReader(io.StringIO(gzip.decompress(path.read_bytes()).decode())))
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
