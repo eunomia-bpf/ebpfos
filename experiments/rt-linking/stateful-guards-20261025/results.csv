@@ -1,0 +1,76 @@
+case,stage,outcome,value,scope
+file-checked-file-revokes-before-return,compiler control,allowed,1,host diagnostic; no stateful code executed
+file-unchanged-provider-body,compiler control,allowed,1,host diagnostic; no stateful code executed
+file-idempotent-backedge-check,compiler control,allowed,1,host diagnostic; no stateful code executed
+file-source-bound-needs-no-failure-operation,compiler control,allowed,1,host diagnostic; no stateful code executed
+file-default-exception-path-unchanged,compiler control,allowed,1,host diagnostic; no stateful code executed
+file-normal-scope-clears-task-fault-mode,compiler control,allowed,1,host diagnostic; no stateful code executed
+file-read,compiler control,refused,0,host diagnostic; no stateful code executed
+file-write,compiler control,refused,0,host diagnostic; no stateful code executed
+file-atomic,compiler control,refused,0,host diagnostic; no stateful code executed
+file-call,compiler control,refused,0,host diagnostic; no stateful code executed
+file-void,compiler control,refused,0,host diagnostic; no stateful code executed
+file-pointer-result,compiler control,refused,0,host diagnostic; no stateful code executed
+file-empty-name,compiler control,refused,0,host diagnostic; no stateful code executed
+file-missing-name,compiler control,refused,0,host diagnostic; no stateful code executed
+file-actual-revoke-prototype-required,compiler control,refused,0,host diagnostic; no stateful code executed
+file-fault-domain-switch-clears-previous-mode,compiler control,allowed,1,host diagnostic; no stateful code executed
+file-linux-effect-free,compiler control,allowed,1,host diagnostic; no stateful code executed
+file-linux-field-write,compiler control,refused,0,host diagnostic; no stateful code executed
+file-linux-lock,compiler control,refused,0,host diagnostic; no stateful code executed
+file-linux-rcu,compiler control,refused,0,host diagnostic; no stateful code executed
+file-linux-reference,compiler control,refused,0,host diagnostic; no stateful code executed
+task-checked-exit-returns-after-revoke,compiler control,allowed,1,host diagnostic; no stateful code executed
+task-unchanged-provider-body,compiler control,allowed,1,host diagnostic; no stateful code executed
+task-idempotent-backedge-check,compiler control,allowed,1,host diagnostic; no stateful code executed
+task-source-bound-needs-no-failure-operation,compiler control,allowed,1,host diagnostic; no stateful code executed
+task-default-exception-path-unchanged,compiler control,allowed,1,host diagnostic; no stateful code executed
+task-normal-scope-clears-task-fault-mode,compiler control,allowed,1,host diagnostic; no stateful code executed
+task-read,compiler control,refused,0,host diagnostic; no stateful code executed
+task-write,compiler control,refused,0,host diagnostic; no stateful code executed
+task-atomic,compiler control,refused,0,host diagnostic; no stateful code executed
+task-call,compiler control,refused,0,host diagnostic; no stateful code executed
+task-void,compiler control,refused,0,host diagnostic; no stateful code executed
+task-pointer-result,compiler control,refused,0,host diagnostic; no stateful code executed
+task-empty-name,compiler control,refused,0,host diagnostic; no stateful code executed
+task-missing-name,compiler control,refused,0,host diagnostic; no stateful code executed
+task-actual-revoke-prototype-required,compiler control,refused,0,host diagnostic; no stateful code executed
+task-fault-domain-switch-clears-previous-mode,compiler control,allowed,1,host diagnostic; no stateful code executed
+callback-checked-callback-returns-error,compiler control,allowed,1,host diagnostic; no stateful code executed
+callback-unchanged-provider-body,compiler control,allowed,1,host diagnostic; no stateful code executed
+callback-idempotent-backedge-check,compiler control,allowed,1,host diagnostic; no stateful code executed
+callback-source-bound-needs-no-failure-operation,compiler control,allowed,1,host diagnostic; no stateful code executed
+callback-default-exception-path-unchanged,compiler control,allowed,1,host diagnostic; no stateful code executed
+callback-normal-scope-clears-task-fault-mode,compiler control,allowed,1,host diagnostic; no stateful code executed
+callback-read,compiler control,refused,0,host diagnostic; no stateful code executed
+callback-write,compiler control,refused,0,host diagnostic; no stateful code executed
+callback-atomic,compiler control,refused,0,host diagnostic; no stateful code executed
+callback-call,compiler control,refused,0,host diagnostic; no stateful code executed
+callback-void,compiler control,refused,0,host diagnostic; no stateful code executed
+callback-pointer-result,compiler control,refused,0,host diagnostic; no stateful code executed
+callback-empty-name,compiler control,refused,0,host diagnostic; no stateful code executed
+callback-missing-name,compiler control,refused,0,host diagnostic; no stateful code executed
+callback-callback-needs-no-task-revoke,compiler control,allowed,1,host diagnostic; no stateful code executed
+callback-fault-domain-switch-clears-previous-mode,compiler control,allowed,1,host diagnostic; no stateful code executed
+runtime-controls,host test,passed,29,"runtime.test_object_admission, runtime.test_object_retirement, runtime.test_file_evolution"
+direct,KVM preparation,source_effects_differ,-91,diagnostic: optimized versus normalized source attributes; not a verifier rejection
+direct-normalized,KVM preparation,replacement_load_refused,-22,diagnostic: typed-file caller authority refused before infinite-loop analysis
+direct-raw,KVM preparation,replacement_load_refused,-22,"stock verifier: infinite loop detected; effect-free load-only arguments, no execution claim"
+native-entry-contract,host code generation,refused,1,diagnostic: complete source layout does not match extra entry contract; current guarded file-callback path uses its typed revoke contract
+null_lseek-store,shared source reader,write events equal,1,"same f_pos offset104, size8, value0; full compatibility still refuses changed control flow"
+null_lseek-CFG,shared contract check,source_effects_differ,0,both source reports complete; branch/loop differs from original return; no extension declared
+candidate-phase-0,KVM file calls,zero errors,1,same PID/open file; seek_before=7 write_errno=0 seek_after=7 recovered_write=0
+candidate-phase-1,KVM file calls,zero errors,900092,same PID/open file; seek_before=7 write_errno=5 seek_after=7 recovered_write=-1
+candidate-phase-2,KVM file calls,zero errors,4,same PID/open file; seek_before=7 write_errno=5 seek_after=7 recovered_write=-1
+fault-phase-0,KVM file calls,zero errors,1,same PID/open file; seek_before=7 write_errno=0 seek_after=7 recovered_write=0
+fault-phase-1,KVM file calls,zero errors,4,same PID/open file; seek_before=7 write_errno=40 seek_after=0 recovered_write=1
+fault-phase-2,KVM file calls,zero errors,4,same PID/open file; seek_before=0 write_errno=0 seek_after=0 recovered_write=1
+peer-overlap,KVM held-file intervals,overlapped,246262287,nanoseconds; peer retained private seek7/EIO while fault file revoked to native
+candidate-27,KVM code lifetime,programs alive,2,composed code remains until final file close
+fault-28,KVM code lifetime,programs alive,2,composed code remains until final file close
+fault-32,KVM code lifetime,programs alive,0,composed code remains until final file close
+candidate-33,KVM code lifetime,programs alive,0,composed code remains until final file close
+source-leases,KVM retirement,empty,0,only global source contracts remain
+compiler-framework-production-changes,change scope,none,0,only a test extension and reports; no production compiler/runtime modification
+frozen-3707,no-loss rule,not rerun,,test-only change; no new compiler/framework behavior or census count claimed
+frozen-1465,no-loss rule,not rerun,,test-only change; no new compiler/framework behavior or census count claimed

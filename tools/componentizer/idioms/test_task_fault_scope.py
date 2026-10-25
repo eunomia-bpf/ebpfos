@@ -8,10 +8,13 @@ def main():
  for name in ['scope','loops','image','work','out']:p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--callback',action='store_true',help='effect-free callback return; supervisor owns object revocation')
  p.add_argument('--file',action='store_true',help='typed live-file argument; revoke before returning')
+ p.add_argument('--linux-source',type=Path,help='also check full configured memory-device source')
+ p.add_argument('--linux-build',type=Path,help='kernel build for the memory-device compiler recipe')
  a=p.parse_args();w=a.work.resolve();out=a.out.resolve();w.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
+ if bool(a.linux_source)!=bool(a.linux_build) or (a.linux_source and not a.file):p.error('Linux source/build checks require both paths and --file')
  resource.setrlimit(resource.RLIMIT_CORE,(0,0));env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.image.resolve()));commands=[];rows=[]
- def run(name,argv,allowed=True):
-  argv=list(map(str,argv));q=subprocess.run(argv,env=env,capture_output=True,text=True);commands.append(dict(name=name,argv=argv,rc=q.returncode,stdout=q.stdout,stderr=q.stderr));(out/'commands.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()));assert (q.returncode==0)==allowed,(name,q.stderr);return q.stdout
+ def run(name,argv,allowed=True,cwd=None):
+  argv=list(map(str,argv));q=subprocess.run(argv,cwd=cwd,env=env,capture_output=True,text=True);commands.append(dict(name=name,argv=argv,cwd=str(cwd) if cwd else None,rc=q.returncode,stdout=q.stdout,stderr=q.stderr));(out/'commands.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()));assert (q.returncode==0)==allowed,(name,q.stderr);return q.stdout
  def source(name,text):
   c=w/(name+'.c');c.write_text(text);bc=w/(name+'.bc');run(name+'-compile',['clang-18','-O1','-fno-unroll-loops','-g','-emit-llvm','-c',c,'-o',bc]);return bc
  def scope(name,src,root='entry',allowed=True,normal=False):
@@ -54,6 +57,35 @@ def main():
  switched=w/'switched.bc';run('switch-domain',['opt-18','-load-pass-plugin='+str(a.scope.resolve()),'-passes='+opposite+',verify',scoped,'-o',switched])
  switched_text=ir(loops('switch-checked',switched));assert ('call i32 @bpf_ebpfos_task_view_revoke' in body(switched_text,'entry'))==a.callback;passed('fault-domain-switch-clears-previous-mode')
  if a.file:assert '@bpf_ebpfos_file_view_revoke' not in switched_text
+ if a.linux_source:
+  from runtime.native_build import compiler_command
+  original=(a.linux_source/'drivers/char/mem.c').read_text()
+  before='static ssize_t write_null(struct file *file, const char __user *buf,\n\t\t\t  size_t count, loff_t *ppos)\n{\n\treturn count;\n}'
+  seek='static loff_t null_lseek(struct file *file, loff_t offset, int orig)\n{\n\treturn file->f_pos = 0;\n}'
+  assert original.count(before)==1,'Linux write_null definition changed'
+  assert original.count(seek)==1,'Linux null_lseek definition changed'
+  recipe=a.linux_build.resolve()/'drivers/char/.mem.o.cmd'
+  for name,prefix,allowed in [('effect-free','',True),('field-write','file->f_pos = 0;',False),('lock','spin_lock(&file->f_lock);',False),('rcu','rcu_read_lock();',False),('reference','get_file(file);',False)]:
+   label='linux-'+name;c=w/(label+'.c');frontend=w/(label+'.frontend.bc');effects=w/(label+'.bc');selected=w/(label+'.root.bc');optimized=w/(label+'.optimized.bc')
+   root='null_lseek' if name=='field-write' else 'write_null'
+   definition=seek if root=='null_lseek' else before
+   entry=definition.removeprefix('static ').replace('return file->f_pos = 0;' if root=='null_lseek' else 'return count;',prefix+'\n\tfor (;;) {}')
+   c.write_text(original.replace(definition,entry))
+   # Use the kernel's configured recipe and optimize the actual changed body,
+   # so dead local slots do not masquerade as shared-state effects.
+   argv=[*compiler_command(recipe),'-fno-discard-value-names','-Xclang','-disable-llvm-passes','-emit-llvm','-c',c,'-o',frontend]
+   run(label+'-compile',argv,cwd=a.linux_build.resolve())
+   run(label+'-source-locals',['opt-18','-passes=sroa,mem2reg,simplifycfg',frontend,'-o',effects])
+   run(label+'-extract',['llvm-extract-18','--func='+root,effects,'-o',selected])
+   run(label+'-optimize',['opt-18','-passes=default<O2>',selected,'-o',optimized])
+   text=ir(optimized);b=body(text,root)
+   if not allowed:assert any(word in b for word in ['store ','atomicrmw ','cmpxchg ','call ','asm ']),(label,b)
+   result=scope(label+'-scope',optimized,root,allowed=allowed)
+   if allowed:
+    checked=ir(loops(label+'-guarded',result))
+    assert 'call i32 @bpf_ebpfos_file_view_revoke' in body(checked,root)
+   else:assert 'task fault scope cannot abandon source memory or call effects' in commands[-1]['stderr']
+   passed(label,allowed)
  for path in w.iterdir():
   if path.suffix in ['.bc','.c','.ll']:(out/(path.name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
  with (out/'results.csv').open('w') as stream:

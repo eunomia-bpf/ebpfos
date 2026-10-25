@@ -1,0 +1,10 @@
+{
+  "raw": "results/rt-stateful-20261025-01",
+  "kernel": "164c0658649d42a956b8f4c7eb062aaff6fc07bc",
+  "controls": "python3 -m tools.componentizer.idioms.test_task_fault_scope --file --linux-source SOURCE --linux-build BUILD --scope SCOPE --loops LOOPS --image VMLINUX --work WORK --out OUT",
+  "file_trial": "python3 -m runtime.component_composition --policy-backend verified --config CONFIG --sdk SDK --kernel-source SOURCE --kernel-build BUILD --image IMAGE --libbpf LIBBPF --effects-reader READER --driver DRIVER --image-btf VMLINUX --work WORK --out OUT",
+  "trial_config": "results/rt-stateful-20261025-01/component-final/config.json.gz",
+  "direct_plan": "results/rt-stateful-20261025-01/direct-raw/input-plan.json.gz",
+  "scope": "test-only; host stateful refusals plus actual effect-free KVM recovery; no protected/stateful admission",
+  "scratch_cap_gib": 40
+}
