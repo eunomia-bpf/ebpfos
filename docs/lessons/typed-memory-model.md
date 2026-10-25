@@ -305,7 +305,7 @@ inserted source checks justified by this evidence.
 
 ## Decision and rule location
 
-[Implementation lane rules and U memory-model task](../implementation.md) require the half-page rule and stock control; [design function/type authority](../design.md) remains the required property.
+[Implementation lane rules and U memory-model task](../history/2026-10-25-implementation-before-organization.md) require the half-page rule and stock control; [design function/type authority](../design.md) remains the required property.
 
 The operator's [decision and required control](../idioms/memory-model.md) now select option (b); [Design P3 and Verification](../design.md) and [AGENTS.md](../../AGENTS.md) contain the single approved exception. The unsafe destination-only candidate remains removed. Other verifier analyses, budgets and private engines remain outside authorization. The decisive matrix must independently validate real global contracts and reject wrong values, incompatible pointees, unrelated authority and expired references before landing or rollout; successful valid execution and WK coverage remain separate evidence.
 

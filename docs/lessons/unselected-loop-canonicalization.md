@@ -18,7 +18,7 @@ Normalizing all loops simplifies upstream pass assumptions but can disturb downs
 
 ## Decision and rule location
 
-The finite-effect pass owns selective canonicalization; [design Compilation](../design.md) requires faithful generic lowering and [implementation lane rules](../implementation.md) require regression repair before new rules.
+The finite-effect pass owns selective canonicalization; [design Compilation](../design.md) requires faithful generic lowering and [implementation lane rules](../history/2026-10-25-implementation-before-organization.md) require regression repair before new rules.
 
 ## Notice it early
 

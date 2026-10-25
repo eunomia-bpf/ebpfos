@@ -22,7 +22,7 @@ Permitting acquisition in every phase would hide the missing transition while vi
 
 The missing model path and label were repaired. [Design P5/P7 and Measurement](../design.md) owns replacement and independent progress; [AGENTS.md Safety invariant](../../AGENTS.md) forbids promoting bounded checks to proofs. General composition, liveness and real compiled continuity remain open.
 
-The old formal/admission implementation was removed on October 1. [Design Safety](../design.md) owns source restoration and safe switching now; [Implementation Current phase](../implementation.md) places closure-complete stock admission before expanded formal work. [Switching proof scope](switching-proof-scope.md) keeps finite checks separate from the desired general proof. [Whole retained formal README](https://github.com/eunomia-bpf/ebpfos/blob/d0e2cb92930e5fc6aa5932ef43275afa9f5ab17a/formal/README.md#rollback-continuity-correction-2026-09-08).
+The old formal/admission implementation was removed on October 1. [Design Safety](../design.md) owns source restoration and safe switching now; [Implementation Current phase](../history/2026-10-25-implementation-before-organization.md) places closure-complete stock admission before expanded formal work. [Switching proof scope](switching-proof-scope.md) keeps finite checks separate from the desired general proof. [Whole retained formal README](https://github.com/eunomia-bpf/ebpfos/blob/d0e2cb92930e5fc6aa5932ef43275afa9f5ab17a/formal/README.md#rollback-continuity-correction-2026-09-08).
 
 ## Notice it early
 

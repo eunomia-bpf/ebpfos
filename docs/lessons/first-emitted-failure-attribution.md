@@ -69,7 +69,7 @@ The relabelled rows establish no speedup or new admission.
 ## Decision and rule location
 
 [WK compiler_cause](../../tools/eval/whole_image/report.py)
-now preserves the first emitted assembly site. [Implementation lane rules](../implementation.md)
+now preserves the first emitted assembly site. [Implementation lane rules](../history/2026-10-25-implementation-before-organization.md)
 owns cause-ranked work and WK's full batch; no new compiler rule or safety
 gate is added by the diagnostic correction.
 

@@ -25,7 +25,7 @@ An explicit selection list preserves the original function and limits diagnostic
 
 ## Decision and rule location
 
-`batch_units --select` owns selected extraction. [Implementation lane rules](../implementation.md) owns scoped quick checks and the single WK whole-image run. No new product gate or compilation rule was added.
+`batch_units --select` owns selected extraction. [Implementation lane rules](../history/2026-10-25-implementation-before-organization.md) owns scoped quick checks and the single WK whole-image run. No new product gate or compilation rule was added.
 
 ## Notice it early
 

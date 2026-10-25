@@ -18,7 +18,7 @@ Separate specialists can provide useful reviews but introduce handoffs between s
 
 ## Decision and rule location
 
-[Implementation lane rules](../implementation.md) assigns one owner for design and code. [AGENTS.md Git workflow and roles](../../AGENTS.md) permits any needed file changes and coordination through committed files.
+[Implementation lane rules](../history/2026-10-25-implementation-before-organization.md) assigns one owner for design and code. [AGENTS.md Git workflow and roles](../../AGENTS.md) permits any needed file changes and coordination through committed files.
 
 ## Notice it early
 

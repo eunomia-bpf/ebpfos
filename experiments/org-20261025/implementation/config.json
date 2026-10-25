@@ -1,0 +1,10 @@
+{
+  "source_revision": "4bfe56ea0758e94d4fe865ea6f7c65dec078b4e2",
+  "raw": "results/org-20261025/implementation",
+  "source": "docs/implementation.md",
+  "history": "docs/history/2026-10-25-implementation-before-organization.md",
+  "design": "docs/design.md#current-staged-plan-supplement-2026-10-25",
+  "stop_marker": "P/STOP",
+  "stop_marker_exists": false,
+  "scope": "documentation organization; frozen link-unit preparation only"
+}

@@ -39,7 +39,7 @@ Giving complete record readers precedence preserves Linux's memcpy, addresses, e
 
 ## Decision and rule location
 
-`recordRepresentationReader` now takes precedence both before preparation mutates copies and before later address selection in the [argument pass](../../tools/componentizer/idioms/address_value_arguments.h), committed in `9d4e5e8a`. The original-body regression lives in [tests/record-copy-regression](../../tests/record-copy-regression/README.md); the implementation's [batch work](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster) remains responsible for measuring regressions and gains.
+`recordRepresentationReader` now takes precedence both before preparation mutates copies and before later address selection in the [argument pass](../../tools/componentizer/idioms/address_value_arguments.h), committed in `9d4e5e8a`. The original-body regression lives in [tests/record-copy-regression](../../tests/record-copy-regression/README.md); the implementation's [batch work](../history/2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster) remains responsible for measuring regressions and gains.
 
 ## Notice it early
 

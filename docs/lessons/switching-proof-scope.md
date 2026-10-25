@@ -26,7 +26,7 @@ Finite models are low-cost ways to find counterexamples but cover only their sta
 
 ## Decision and rule location
 
-[Implementation Current phase](../implementation.md) defers model expansion; [AGENTS.md](../../AGENTS.md) forbids turning bounded checks into proof claims. [Design What is proven](../design.md) states the intended proof categories.
+[Implementation Current phase](../history/2026-10-25-implementation-before-organization.md) defers model expansion; [AGENTS.md](../../AGENTS.md) forbids turning bounded checks into proof claims. [Design What is proven](../design.md) states the intended proof categories.
 
 ## Notice it early
 

@@ -4,7 +4,7 @@ This is a retained report snapshot. Current whole-image admission is tracked by 
 
 ## Recorded result
 
-> P10/VIEWS work is deferred under the [current phase](../../docs/implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster); this census is frozen.
+> P10/VIEWS work is deferred under the [current phase](../../docs/history/2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster); this census is frozen.
 
 **Read-only candidates, not an ownership proof.** Original Linux `2d3e88d9f`, LLVM18.1.3, saved canonical linked IR/raw BTF. No type is certified to have only view-private instances. There is no admission, runtime view or KVM gain. [P10 milestone](MILESTONE.md#per-process-part-of-the-first-milestone).
 

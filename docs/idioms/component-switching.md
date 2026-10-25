@@ -3,7 +3,7 @@
 **Deferred until the common core is admitted.** This is the complete current
 obligation list, consolidating switching preservation and wait handover.
 It specifies work still needed; no complete switching closure or concurrent
-KVM switch is established. [Phase](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster),
+KVM switch is established. [Phase](../history/2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster),
 [architecture](../design.md). All runtime code and dependencies are compiled
 eBPF; only single-instruction KOperations are exceptions. Native Linux is the
 separate differential oracle.

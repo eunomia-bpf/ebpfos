@@ -648,3 +648,27 @@ Recorded 2026-10-25:
 2026-10-25, coordinator regression rollback scope:
 
 > Revert rule (2026-10-25): no wholesale revert to the 10-19 tree, because that would also drop the linking work, the 99 gains and the newer compiler. If P's binding restoration does not bring the frozen 3,707 list back to at least 3,600 on the 200-name sample and then in the next census, revert exactly the commits named by WK's bisect.
+
+
+2026-10-25, ORG sequential organization request:
+
+> You work in /workspaces/repository (eBPFOS: a compiler from unmodified Linux source to verified eBPF, and a runtime that links verified functions in place on demand, with per-process versions). Read docs/user-instruction.md (latest entries) and docs/acceptance-pocs.md first. Re-check git status, stage explicit paths, commit and push each verified step. Never wait for another lane. Plain compiler and OS terms.
+>
+> Continue your lane task. ORG: one sequential organization pass of the repository, following AGENTS.md and the "Current staged plan" section of docs/design.md (code map and tools layout). Do one area per commit, in this order (P is still working in tools/componentizer, so leave that area to the end):
+> 1. Evaluation tools into tools/eval.
+> 2. One guest module.
+> 3. runtime/ grouped into link, process, native, measure and tests.
+> 4. docs/implementation.md trimmed to the current phase, with its history moved to docs/history.
+> 5. tools/componentizer tests into tests/, only after P has stopped (P/STOP exists).
+> Change no behaviour. After each move, run the moved tests and the frozen in-place name lists, then update every reference in the same commit. Report one paragraph per area.
+> 6. Rewrite the "Current phase" of docs/implementation.md as this ordered list, keeping the design as the source:
+>    a. this organization pass;
+>    b. dyn link completion:
+>       - whole-image relinkability (F1) and bindability (F2) measurements;
+>       - per-object binding for more operations tables (inode, socket, scheduler class);
+>       - the layout-change epoch with migration (design.md, Components, data and versions);
+>       - per-task transition for changed units;
+>       - one library and one command as the user interface;
+>       - evaluation of switch time and per-call cost against livepatch and a trampoline baseline, and of per-process benefit on real workloads;
+>    c. the whole-image failure table ranked by class for the verified tier, with one generic rule per class (AGENTS.md);
+>    d. the census restored to at least 3,707.

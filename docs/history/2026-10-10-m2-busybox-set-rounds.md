@@ -8269,7 +8269,7 @@ failures. Removed product-path Python generators: **0/82**.
 <a id="views-pipe-kernel-views-source-reachability-and-bindings"></a>
 # Pipe kernel views: source reachability and bindings
 
-> P10/VIEWS work is deferred under the [current phase](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster); this census is frozen.
+> P10/VIEWS work is deferred under the [current phase](2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster); this census is frozen.
 
 **Read-only candidates, not an ownership proof.** Original Linux `2d3e88d9f`, LLVM18.1.3, saved canonical linked IR/raw BTF. No type is certified to have only view-private instances. There is no admission, runtime view or KVM gain. [P10 milestone](#milestone-per-process-part-of-the-first-milestone).
 
@@ -10892,7 +10892,7 @@ Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261009T1
 [Historical fixture results](m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md) is frozen. [Switching](../idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
-[current phase](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
+[current phase](2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
 
 
 ## M2 reports before completed-batch label clarification
@@ -11011,7 +11011,7 @@ Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261009T2
 [historical fixture results](m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md) is frozen. [Switching](../idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
-[current phase](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
+[current phase](2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
 
 [Completed-batch label preservation and saved-renderer checks](../../results/docs-cleanup-m2-completed-labels-20261010.tar.gz). The report renderer derives the completed batch label from its input path.
 
@@ -11078,7 +11078,7 @@ Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261009T2
 [historical fixture results](m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md) is frozen. [Switching](../idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
-[current phase](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
+[current phase](2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
 
 [Wording preservation and saved-join rendering checks](../../results/docs-cleanup-m2-partial-stock-20261010.tar.gz).
 
@@ -11196,7 +11196,7 @@ Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261009T2
 [historical fixture results](m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md) is frozen. [Switching](../idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
-[current phase](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
+[current phase](2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
 
 
 ## CORE before completed WK 035509 join
@@ -11315,7 +11315,7 @@ Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261010T0
 [historical fixture results](m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md) is frozen. [Switching](../idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
-[current phase](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
+[current phase](2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
 
 [Counts CSV](../../experiments/m2-busybox-set/STATUS-001808-counts.csv); [changed functions CSV](../../experiments/m2-busybox-set/STATUS-001808-changes.csv).
 
@@ -11434,7 +11434,7 @@ Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261010T0
 [historical fixture results](../../docs/history/m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](IDIOMS.md) is frozen. [Switching](../../docs/idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
-[current phase](../../docs/implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
+[current phase](2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
 
 [Counts CSV](STATUS-035509-counts.csv); [changed functions CSV](STATUS-035509-changes.csv).
 
@@ -11579,7 +11579,7 @@ Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261010T0
 [historical fixture results](m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md) is frozen. [Switching](../idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
-[current phase](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
+[current phase](2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
 
 [Counts CSV](../../experiments/m2-busybox-set/STATUS-073245-counts.csv); [changed functions CSV](../../experiments/m2-busybox-set/STATUS-073245-changes.csv).
 
@@ -11780,7 +11780,7 @@ Raw WK rows/graph/KVM logs: `results/wk-20261010T110731Z`; [WK analysis/CSV](wk-
 [historical fixture results](m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md) is frozen. [Switching](../idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
-[current phase](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
+[current phase](2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
 
 [Counts CSV](../../experiments/m2-busybox-set/STATUS-110731-counts.csv); [changed functions CSV](../../experiments/m2-busybox-set/STATUS-110731-changes.csv).
 
@@ -12058,7 +12058,7 @@ Raw WK rows/graph/KVM logs: `results/wk-20261010T132432Z`; [WK analysis/CSV](wk-
 [historical fixture results](m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md) is frozen. [Switching](../idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
-[current phase](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
+[current phase](2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
 
 [Counts CSV](../../experiments/m2-busybox-set/STATUS-132432-counts.csv); [changed functions CSV](../../experiments/m2-busybox-set/STATUS-132432-changes.csv).
 
@@ -12725,7 +12725,7 @@ Main normalized barriers: dependency not compiled 9490; typed CPU/context storag
 
 ## M2 publication and DO handoff — 2026-10-11 00:41 UTC
 
-The [implementation plan](../implementation.md#lanes) merges M2 into DA and
+The [implementation plan](2026-10-25-implementation-before-organization.md#lanes) merges M2 into DA and
 moves documentation/data work to DO on local contributor. This closes M2's pending
 publications; future newly aged runs and retained extraction holds belong to DO.
 

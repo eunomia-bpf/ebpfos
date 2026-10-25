@@ -16,7 +16,7 @@ Working on views immediately exposes shared-object and interleaving questions, b
 
 ## Decision and rule location
 
-[Implementation Current phase](../implementation.md) defers per-process views until core admission; [design P10](../design.md) remains the specification.
+[Implementation Current phase](../history/2026-10-25-implementation-before-organization.md) defers per-process views until core admission; [design P10](../design.md) remains the specification.
 
 ## Notice it early
 

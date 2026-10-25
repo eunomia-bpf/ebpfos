@@ -1,0 +1,9 @@
+metric,before,after,scope
+todo_lines,1291,42,current phase only
+todo_bytes,268238,3946,original goal/headline preserved
+history_links,409,409,same resolved targets
+checked_markdown_links,1589,1589,new missing targets=0
+foreign_work_preserved,1,1,working history retains unstaged source edits
+census-3707,3707,3707,3156 prepared; 551 blocked; 0 lost
+census-1465,1465,1465,1381 prepared; 84 blocked; 0 lost
+stop_marker_exists,0,0,P/STOP absent; compiler test move pending

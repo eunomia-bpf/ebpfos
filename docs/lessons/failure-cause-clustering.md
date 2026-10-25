@@ -277,7 +277,7 @@ Crossed sets support exploratory breakdowns but explode category count and obscu
 
 ## Decision and rule location
 
-[Implementation Current phase](../implementation.md) ranks largest clusters; [WK report protocol](../history/2026-10-10-wk-whole-kernel-rounds.md) defines normalized causes.
+[Implementation Current phase](../history/2026-10-25-implementation-before-organization.md) ranks largest clusters; [WK report protocol](../history/2026-10-10-wk-whole-kernel-rounds.md) defines normalized causes.
 
 ## Notice it early
 

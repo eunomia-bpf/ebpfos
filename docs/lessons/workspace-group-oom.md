@@ -38,7 +38,7 @@ Increasing all guests’ memory can move pressure to the host and does not solve
 
 ## Decision and rule location
 
-[Implementation lane rules](../implementation.md) reserves full runs to WK; [AGENTS.md](../../AGENTS.md) requires honest raw failures. The external kubelet setting remains infrastructure evidence, not a repository rule.
+[Implementation lane rules](../history/2026-10-25-implementation-before-organization.md) reserves full runs to WK; [AGENTS.md](../../AGENTS.md) requires honest raw failures. The external kubelet setting remains infrastructure evidence, not a repository rule.
 
 ## Notice it early
 

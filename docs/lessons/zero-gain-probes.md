@@ -362,7 +362,7 @@ Typed native imports avoided private snapshots and repaired one historical linke
 
 ## Decision and rule location
 
-[Implementation lane rules](../implementation.md) follows the coordinator's October 15 progress criterion: derive the affected group from WK rows, then land a sound rule when the scoped check shows no losses and advances functions past that class. Report "advanced N, admitted M, lost 0" even when M is zero; a later instruction or different first cause is measurable progress. [Design Measurement](../design.md) still requires honest compiler/verifier identities and appropriate fidelity evidence.
+[Implementation lane rules](../history/2026-10-25-implementation-before-organization.md) follows the coordinator's October 15 progress criterion: derive the affected group from WK rows, then land a sound rule when the scoped check shows no losses and advances functions past that class. Report "advanced N, admitted M, lost 0" even when M is zero; a later instruction or different first cause is measurable progress. [Design Measurement](../design.md) still requires honest compiler/verifier identities and appropriate fidelity evidence.
 
 ## Notice it early
 

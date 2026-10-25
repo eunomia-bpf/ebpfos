@@ -4,7 +4,7 @@ Owner lanes running their own image-wide batches multiply the memory and disk co
 
 ## What happened
 
-The starting lessons name V/P [574e3516](https://github.com/eunomia-bpf/ebpfos/commit/574e3516) and U [92b72088](https://github.com/eunomia-bpf/ebpfos/commit/92b72088) as competing full-run evidence associated with OOM kills. [Implementation lane rules](../implementation.md) now reserve full runs to WK. The [WK archive](../history/2026-10-10-wk-whole-kernel-rounds.md) describes bounded LLVM readers, four-vCPU/4-GiB guests and sequential watcher benchmarks. The OOM attribution is inherited from the original index; this lane has not reproduced the kill.
+The starting lessons name V/P [574e3516](https://github.com/eunomia-bpf/ebpfos/commit/574e3516) and U [92b72088](https://github.com/eunomia-bpf/ebpfos/commit/92b72088) as competing full-run evidence associated with OOM kills. [Implementation lane rules](../history/2026-10-25-implementation-before-organization.md) now reserve full runs to WK. The [WK archive](../history/2026-10-10-wk-whole-kernel-rounds.md) describes bounded LLVM readers, four-vCPU/4-GiB guests and sequential watcher benchmarks. The OOM attribution is inherited from the original index; this lane has not reproduced the kill.
 
 ## Root cause
 
@@ -16,7 +16,7 @@ Independent full batches simplify local experiments but increase peak RAM, guest
 
 ## Decision and rule location
 
-[Implementation Current phase](../implementation.md) says WK is the only full run. Focused checks cover only touched functions; [AGENTS.md](../../AGENTS.md) still requires genuine execution evidence for execution claims.
+[Implementation Current phase](../history/2026-10-25-implementation-before-organization.md) says WK is the only full run. Focused checks cover only touched functions; [AGENTS.md](../../AGENTS.md) still requires genuine execution evidence for execution claims.
 
 ## Notice it early
 
