@@ -106,6 +106,52 @@ def qualified_pointer_migration(record):
     return rows
 
 
+def audit_flexible_fields(before, after):
+    """Audit retained source IR; keep old views and all ordinary effects."""
+    assert without_range_proofs(before['definitions'])==without_range_proofs(after['definitions']), 'source graph changed'
+    for name,body in before['definitions'].items():
+        for old,new in zip(body['blocks'],after['definitions'][name]['blocks']):
+            for a,b in zip(old['events'],new['events']):
+                if a.get('kind')=='write':
+                    assert not b.get('range_independent') or a.get('range_independent'), 'new numeric proof'
+                    if a.get('range_independent') and not b.get('range_independent'):
+                        assert b.get('overlapping')is True, 'unrelated numeric proof removed'
+    assert set(before['unresolved'])-set(after['unresolved']) <= {
+        'unresolved_shared_memory_base','memory_without_source_storage','unresolved_shared_byte_extent'}, 'unrelated refusal removed'
+    for key,value in before.items():
+        if key in ('definitions','unresolved','complete'):continue
+        assert key in after,('source metadata removed',key)
+        if isinstance(value,dict):
+            for name,item in value.items():assert after[key].get(name)==item,('source view lost',key,name)
+        else:assert value==after[key],('source header changed',key)
+    assert not before['complete'] or after['complete'],'completeness regression'
+
+
+def flexible_field_migration(record):
+    rows=memory_classification(record);counts=collections.Counter()
+    pairs=list(csv.DictReader(Path(record['pairs']).open()))
+    for pair in pairs:
+        complete={side:[] for side in ('before','after')}
+        for version in ('old','new'):
+            effects=[]
+            for side in ('before','after'):
+                with opened(Path(record[side])/(pair['index']+'-'+version+'-effects.json'))as stream:effect=json.load(stream)
+                effects.append(effect);complete[side].append(effect['complete'])
+            before,after=effects;audit_flexible_fields(before,after);counts['source_reports_audited']+=1
+            declarations=after.get('source_flexible_arrays',{})
+            counts['flexible_array_declarations']+=len(declarations)
+            for declaration in declarations.values():assert declaration['extent_proved']is False
+            counts['new_complete_reports']+=not before['complete'] and after['complete']
+            for name,body in before['definitions'].items():
+                for old,new in zip(body['blocks'],after['definitions'][name]['blocks']):
+                    for a,b in zip(old['events'],new['events']):
+                        counts['numeric_proofs_disabled_for_pointer_storage']+=bool(a.get('range_independent')and not b.get('range_independent'))
+        for side,values in complete.items():counts[side+'_complete_pairs']+=all(values)
+    rows.extend(dict(kind='flexible_field_migration',item=key,count=value,
+                     detail='observations across paired reports; no allocation/index/loop fact')for key,value in sorted(counts.items()))
+    return rows
+
+
 def function_address_migration(record):
     rows=memory_classification(dict(record,diagnostics='memory'))
     counts=collections.Counter();pairs=list(csv.DictReader(Path(record['pairs']).open()))
@@ -370,6 +416,13 @@ def memory_classification(record):
                                 str(len({commit for commit, function in owners[key]}))+
                                 '; access observations across both source versions, not unique image instructions')
                     for key, count in sorted(sites.items(), key=lambda item: (-item[1], item[0])))
+        if diagnostic=='memory':
+            groups=collections.defaultdict(set)
+            for key,affected in owners.items():groups[key.split(':',1)[1]].update(affected)
+            rows.extend(dict(kind='memory_base_group_'+side,item=key,count=len(affected),
+                             detail='affected_fixes='+str(len({commit for commit,function in affected}))+
+                                    '; union of entry/callee observations across both source versions')
+                        for key,affected in sorted(groups.items(),key=lambda item:(-len(item[1]),item[0])))
         rows.extend(dict(kind=(diagnostic or 'source_effects')+'_classification_summary', item=side+':'+name, count=count)
                     for name, count in [('pairs', len(pairs)), ('complete_pairs', complete), ('allowed_pairs', allowed)])
     return rows
@@ -780,6 +833,8 @@ def main():
         rows.extend(function_address_migration(config['function_address_migration']))
     if config.get('qualified_pointer_migration'):
         rows.extend(qualified_pointer_migration(config['qualified_pointer_migration']))
+    if config.get('flexible_field_migration'):
+        rows.extend(flexible_field_migration(config['flexible_field_migration']))
     if config.get('address_classification'):
         rows.extend(address_classification(config['address_classification']))
     if config.get('array_inventory'):

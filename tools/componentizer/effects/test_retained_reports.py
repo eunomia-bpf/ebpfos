@@ -10,7 +10,7 @@ import subprocess
 import sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
-from tools.componentizer.effects.report import audit_function_addresses, audit_qualified_pointers
+from tools.componentizer.effects.report import audit_function_addresses, audit_qualified_pointers, audit_flexible_fields
 from tools.componentizer.effects.contract import compare
 
 
@@ -18,7 +18,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('config','reader','before-reader','host','full-host','out'):
         parser.add_argument('--'+name,type=Path,required=True)
-    parser.add_argument('--migration',choices=['function-addresses','qualified-pointers'],default='function-addresses')
+    parser.add_argument('--migration',choices=['function-addresses','qualified-pointers','flexible-fields'],default='function-addresses')
     args=parser.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
     commands,rows=[],[]
     def run(label,argv,data=None):
@@ -28,6 +28,8 @@ def main():
         p.check_returncode();return p.stdout
     for index,query in enumerate(json.loads(args.config.read_text())):
         work=out/str(index);work.mkdir(exist_ok=True);source=Path(query['input']);data=source.read_bytes()
+        if source.suffix=='.gz':data=gzip.decompress(data)
+        source=work/'input.bc';source.write_bytes(data)
         (work/'input.bc.gz').write_bytes(gzip.compress(data))
         effects={}
         for side,reader in [('before',args.before_reader),('after',args.reader)]:
@@ -35,9 +37,11 @@ def main():
             run(str(index)+'-'+side,[reader.resolve(),'--input',source,'--function',query['function'],*query['flags'],'--output',target])
             effects[side]=json.loads(target.read_text())
         before,after=effects['before'],effects['after']
-        if args.migration=='qualified-pointers':audit_qualified_pointers(before,after)
+        if args.migration=='flexible-fields':audit_flexible_fields(before,after)
+        elif args.migration=='qualified-pointers':audit_qualified_pointers(before,after)
         else:audit_function_addresses(before,after)
-        unrelated = not after.get('source_type_qualifiers') if args.migration=='qualified-pointers' else 'address_taken_function'not in before['unresolved']
+        if args.migration=='flexible-fields':unrelated=not after.get('source_flexible_arrays') and before['definitions']==after['definitions']
+        else:unrelated = not after.get('source_type_qualifiers') if args.migration=='qualified-pointers' else 'address_taken_function'not in before['unresolved']
         if unrelated:
             assert before==after,(index,'unrelated report changed')
         host=args.host if '--shared-state'in query['flags']else args.full_host

@@ -239,6 +239,34 @@ static bool touchesUnion(DIType *type, int64_t offset, uint64_t bits,
   return result;
 }
 
+static bool touchesPointerStorage(DIType *type, uint64_t offset, uint64_t bits,
+                                  SmallPtrSetImpl<DIType *> &active) {
+  type=storageType(type);
+  if (!type || !bits || offset>=type->getSizeInBits() || !active.insert(type).second) return false;
+  bits=std::min(bits,type->getSizeInBits()-offset);
+  bool result=type->getTag()==dwarf::DW_TAG_pointer_type;
+  if (auto *record=dyn_cast<DICompositeType>(type)) {
+    if (record->getTag()==dwarf::DW_TAG_array_type) {
+      auto *element=storageType(record->getBaseType());
+      uint64_t size=element ? element->getSizeInBits() : 0;
+      while (size && bits && !result) {
+        uint64_t part=std::min(bits,size-offset%size);
+        result=touchesPointerStorage(element,offset%size,part,active);offset+=part;bits-=part;
+      }
+    } else for (auto *node:record->getElements()) {
+      auto *member=dyn_cast<DIDerivedType>(node);
+      if (!member || member->getTag()!=dwarf::DW_TAG_member) continue;
+      auto *field=storageType(member->getBaseType());
+      uint64_t start=member->getOffsetInBits(),size=member->getSizeInBits();
+      if (!size && field) size=field->getSizeInBits();
+      if (start>type->getSizeInBits() || size>type->getSizeInBits()-start) {result=true;break;}
+      uint64_t begin=std::max(offset,start),end=std::min(offset+bits,start+size);
+      if (begin<end) result|=touchesPointerStorage(field,begin-start,end-begin,active);
+    }
+  }
+  active.erase(type);return result;
+}
+
 struct Reader {
   Module &module;
   std::set<std::string> errors;
@@ -259,6 +287,9 @@ struct Reader {
   SmallPtrSet<DIType *,32> inspectedQualifierTypes;
   std::set<std::pair<std::string,DIType *>> qualifierQueries;
   std::map<std::string,bool> qualifierPresence;
+  SmallPtrSet<DIType *,32> flexibleArrays;
+  SmallPtrSet<const Value *,32> flexibleValues;
+  std::map<std::string,json::Object> flexibleDeclarations;
   std::set<Function *> addressedFunctions;
   SmallPtrSet<const StoreInst *, 32> overlappingWrites;
   json::Array missingMemory;
@@ -554,12 +585,78 @@ struct Reader {
       uint64_t start = member->getOffsetInBits(), size = member->getSizeInBits();
       if (!size && storage) size = storage->getSizeInBits();
       if (start > record->getSizeInBits() || size > record->getSizeInBits()-start) return nullptr;
+      if (!width && start==offset && flexibleMember(*record,*member)) {
+        ++overlaps;result=member->getBaseType();continue;
+      }
       if (start >= offset+width || start+size <= offset) continue;
       ++overlaps;
       if (start == offset && size == width && !member->isBitField() && member->getAnnotations().empty())
         result = member->getBaseType();
     }
     return overlaps == 1 ? result : nullptr;
+  }
+
+  // A trailing, source-declared C flexible/GNU zero-length array identifies
+  // its elements without supplying an allocation extent or an index bound.
+  // Unknown globals, interior zero-length arrays and variable bounds do not.
+  bool flexibleMember(DICompositeType &owner, DIDerivedType &member) {
+    auto *array=dyn_cast_or_null<DICompositeType>(storageType(member.getBaseType()));
+    if (owner.getTag()!=dwarf::DW_TAG_structure_type || !owner.getSizeInBits() ||
+        owner.getElements().empty() || owner.getElements()[owner.getElements().size()-1]!=&member ||
+        member.getName().empty() || member.getSizeInBits() || member.isBitField() ||
+        !member.getAnnotations().empty() || !array || array->getTag()!=dwarf::DW_TAG_array_type ||
+        array->getSizeInBits() || array->getElements().size()!=1 || !array->getAnnotations().empty() ||
+        array->getRawDataLocation() || array->getRawAssociated() || array->getRawAllocated() || array->getRawRank()) return false;
+    auto *range=dyn_cast<DISubrange>(array->getElements()[0]);
+    auto *count=range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
+    auto lower=range ? range->getLowerBound() : DISubrange::BoundType();
+    auto *start=lower.dyn_cast<ConstantInt *>();
+    auto *element=storageType(array->getBaseType());
+    if (!count || (!count->isZero() && !count->isMinusOne()) ||
+        (lower && (!start || !start->isZero())) || range->getStride() || range->getRawUpperBound() ||
+        !element || !element->getSizeInBits() || element->isForwardDecl()) return false;
+    for (auto *node:owner.getElements()) {
+      if (node==&member) break;
+      auto *prior=dyn_cast<DIDerivedType>(node);
+      auto *storage=prior ? storageType(prior->getBaseType()) : nullptr;
+      uint64_t bits=prior ? prior->getSizeInBits() : 0;
+      if (!bits && storage) bits=storage->getSizeInBits();
+      if (!prior || prior->getTag()!=dwarf::DW_TAG_member || prior->getOffsetInBits()>member.getOffsetInBits() ||
+          bits>member.getOffsetInBits()-prior->getOffsetInBits()) return false;
+    }
+    flexibleArrays.insert(array);
+    auto source=storageLayout(&owner);
+    json::Array details;SmallPtrSet<DIType *,16> active;overlapTypes(&owner,"",details,active);
+    std::string scope=memorySite->getFunction()->getName()==Root ? "$entry" : memorySite->getFunction()->getName().str();
+    auto key=scope+":"+source+":"+member.getName().str()+":"+std::to_string(member.getOffsetInBits());
+    json::Object declaration{{"owner",source},{"member",member.getName()},
+        {"offset_bits",member.getOffsetInBits()},{"array",storageLayout(member.getBaseType())},
+        {"element",storageLayout(array->getBaseType())},{"element_bits",element->getSizeInBits()},
+        {"extent_proved",false},{"details",std::move(details)}};
+    auto prior=flexibleDeclarations.find(key);
+    if (prior!=flexibleDeclarations.end() && json::Value(json::Object(prior->second))!=json::Value(json::Object(declaration)))
+      unknown("ambiguous_flexible_array_declaration");
+    flexibleDeclarations[key]=std::move(declaration);
+    return true;
+  }
+
+  bool hasFlexibleIndex(const Value *pointer) {
+    while (auto *gep=dyn_cast<GEPOperator>(pointer)) {
+      Type *type=gep->getSourceElementType();bool first=true;
+      for (auto &index:gep->indices()) {
+        if (first) {first=false;continue;}
+        if (auto *array=dyn_cast<ArrayType>(type)) {
+          if (!array->getNumElements()) return true;
+          type=array->getElementType();
+        } else if (auto *record=dyn_cast<StructType>(type)) {
+          auto *number=dyn_cast<ConstantInt>(index);
+          if (!number || number->getValue().getActiveBits()>32 || number->getZExtValue()>=record->getNumElements()) return false;
+          type=record->getElementType(number->getZExtValue());
+        } else break;
+      }
+      pointer=gep->getPointerOperand();
+    }
+    return false;
   }
 
   // A declaration cannot supply storage for an integer-derived address,
@@ -683,6 +780,7 @@ struct Reader {
         current = sourceAddress(root, active);
       }
       unsigned dimension = 0;
+      bool flexible=flexibleValues.count(root);
       bool valid = true;
       for (const auto *part : reverse(path)) {
         Type *physical = part->getSourceElementType();
@@ -710,9 +808,20 @@ struct Reader {
             if (!element->isSized() || module.getDataLayout().getTypeAllocSizeInBits(element).isScalable()) { valid = false;break; }
             current = sourceMember(current, module.getDataLayout().getStructLayout(record)->getElementOffsetInBits(number),
                 module.getDataLayout().getTypeAllocSizeInBits(element).getFixedValue());
+            flexible |= flexibleArrays.count(storageType(current));
             physical = element;
           } else if (auto *array = dyn_cast<ArrayType>(physical)) {
             auto *source = dyn_cast<DICompositeType>(storage);
+            if (source && !array->getNumElements() && flexibleArrays.count(source) && !dimension) {
+              auto *element=storageType(source->getBaseType());
+              if (!element || !array->getElementType()->isSized() ||
+                  module.getDataLayout().getTypeAllocSizeInBits(array->getElementType()).isScalable() ||
+                  element->getSizeInBits()!=module.getDataLayout().getTypeAllocSizeInBits(array->getElementType()).getFixedValue()) {
+                valid=false;break;
+              }
+              if (auto *number=dyn_cast<ConstantInt>(index);number && number->isNegative()) {valid=false;break;}
+              current=source->getBaseType();physical=array->getElementType();continue;
+            }
             SmallVector<uint64_t, 4> dimensions;
             if (!source || source->getTag() != dwarf::DW_TAG_array_type || !arrayShape(*source, dimensions) ||
                 dimension >= dimensions.size() || dimensions[dimension] != array->getNumElements()) { valid = false;break; }
@@ -728,9 +837,25 @@ struct Reader {
         // Preserve every previously recorded complete intermediate view.
         // Partial multidimensional views carry dimensions without inventing
         // a new source type; the final cell still needs a complete layout.
-        if (!dimension && part != pointer) bindSourceStorage(part, current);
+        if (!dimension && part != pointer) {
+          bindSourceStorage(part, current);
+          if (flexible) flexibleValues.insert(part);
+        }
       }
-      if (valid && !dimension) result = current;
+      if (valid && !dimension) {
+        result=current;
+        if (flexible) {
+          // Keep an existing explicit record view over a byte tail (e.g.
+          // ring-buffer event headers), and compatible typedef views. The
+          // declaration supplies a type, never an allocation-length proof.
+          auto *declared=declaredPointer(pointer);auto *storage=storageType(current);
+          auto *byte=dyn_cast_or_null<DIBasicType>(storage);
+          bool character=byte && byte->getSizeInBits()==8 &&
+              (byte->getEncoding()==dwarf::DW_ATE_signed_char || byte->getEncoding()==dwarf::DW_ATE_unsigned_char);
+          if (declared && (character || storageType(declared)==storage)) result=declared;
+          flexibleValues.insert(pointer);
+        }
+      }
       else if (current || invalidSourceAddresses.count(root)) mayDeclare = false;
     }
     if (!result && mayDeclare) result = declaredPointer(pointer);
@@ -915,6 +1040,25 @@ struct Reader {
       unresolvedMemory(pointer, pointer, bytes);return;
     }
     if (!SharedState) return;
+    DIType *flexibleView=nullptr;const Value *flexibleBase=nullptr;int64_t flexibleOffset=displacement;
+    if (hasFlexibleIndex(pointer)) {
+      const Value *candidate=pointer;int64_t relative=displacement;
+      for (;;) {
+        SmallPtrSet<const Value *,32> active;
+        auto *view=sourceAddress(candidate,active);auto *storage=storageType(view);
+        if (view && flexibleValues.count(candidate) && storage && relative>=0 &&
+            uint64_t(relative)<=storage->getSizeInBits()/8 && bytes<=storage->getSizeInBits()/8-uint64_t(relative)) {
+          flexibleView=view;flexibleBase=candidate;flexibleOffset=relative;break;
+        }
+        auto *part=dyn_cast<GEPOperator>(candidate);
+        if (!part) break;
+        APInt delta(module.getDataLayout().getIndexSizeInBits(part->getPointerAddressSpace()),0);
+        if (!part->accumulateConstantOffset(module.getDataLayout(),delta) || !delta.isSignedIntN(64)) break;
+        int64_t change=delta.getSExtValue();
+        if ((change>0 && relative>INT64_MAX-change) || (change<0 && relative<INT64_MIN-change)) break;
+        relative+=change;candidate=part->getPointerOperand();
+      }
+    }
     int64_t offset = 0;
     const Value *base = GetPointerBaseWithConstantOffset(pointer, offset, module.getDataLayout());
     if ((displacement > 0 && offset > INT64_MAX-displacement) ||
@@ -971,6 +1115,16 @@ struct Reader {
       auto inserted = declaredStorage.emplace(function+":"+value(base), description);
       if (!inserted.second && inserted.first->second != description) unknown("ambiguous_source_pointer_layout");
     }
+    // A constant index can fold all the way back to the fixed header. Use
+    // a complete source view for its footprint, without inventing a tail
+    // allocation length. An unknown extent still cannot cover a byte span.
+    if (flexibleView && bounded) {
+      auto *storage=storageType(type);
+      if (storage && (offset<0 || uint64_t(offset)>storage->getSizeInBits()/8 ||
+          bytes>storage->getSizeInBits()/8-uint64_t(offset))) {
+        base=flexibleBase;offset=flexibleOffset;type=flexibleView;
+      }
+    }
     // Typedef/qualifier nodes often have no size of their own. Keep their
     // full identity in the contract layout, but use the represented storage
     // type for byte extents and overlapping-union checks.
@@ -1003,6 +1157,17 @@ struct Reader {
             {"source_tag",unsigned(type->getTag())},{"source_name",type->getName()},
             {"source_bits",type->getSizeInBits()},{"negative",offset<0},{"described",described}});
       }
+    }
+    // Integer/byte casts can write a pointer's representation without a
+    // union. Numeric containment cannot justify retargeting that reference.
+    if (auto *store=dyn_cast<StoreInst>(memorySite); store && store->getValueOperand()->getType()->isIntegerTy() &&
+        offset>=0 && uint64_t(offset)<=uint64_t(INT64_MAX/8) && bytes<=uint64_t(INT64_MAX/8)) {
+      SmallPtrSet<DIType *,16> pointers;
+      bool pointerBits=touchesPointerStorage(type,uint64_t(offset)*8,bytes*8,pointers);
+      if (flexibleView && flexibleOffset>=0) {
+        pointers.clear();pointerBits|=touchesPointerStorage(flexibleView,uint64_t(flexibleOffset)*8,bytes*8,pointers);
+      }
+      if (pointerBits) overlappingWrites.insert(store);
     }
   }
 
@@ -1047,7 +1212,7 @@ struct Reader {
       unknown("unresolved_shared_byte_extent");return json::Object{{"kind", "unresolved_byte_operation"}};
     }
     uint64_t bytes = length->getZExtValue();
-    memoryBytes(operation.getDest(), bytes, true);
+    memoryBytes(operation.getRawDest(), bytes, true);
     json::Object event{{"kind", "byte_operation"},
         {"operation", operation.getCalledFunction()->getName()},
         {"destination", value(operation.getDest())}, {"bytes", std::to_string(bytes)},
@@ -1057,7 +1222,7 @@ struct Reader {
         {"calling_convention", unsigned(operation.getCallingConv())},
         {"attributes", attributes(operation.getAttributes())}};
     if (auto *copy = dyn_cast<MemTransferInst>(&operation)) {
-      memoryBytes(copy->getSource(), bytes, true);
+      memoryBytes(copy->getRawSource(), bytes, true);
       event["source"] = value(copy->getSource());
       event["source_alignment"] = copy->getSourceAlign() ? copy->getSourceAlign()->value() : 0;
     } else if (auto *fill = dyn_cast<MemSetInst>(&operation)) {
@@ -1837,6 +2002,11 @@ struct Reader {
       json::Object declarations;
       for (auto &entry : qualifiedStorage) declarations[entry.first] = std::move(entry.second);
       result["source_type_qualifiers"] = std::move(declarations);
+    }
+    if (!flexibleDeclarations.empty()) {
+      json::Object declarations;
+      for (auto &entry:flexibleDeclarations) declarations[entry.first]=std::move(entry.second);
+      result["source_flexible_arrays"]=std::move(declarations);
     }
     return result;
   }
