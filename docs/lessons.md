@@ -115,6 +115,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [Copied source declarations](lessons/copied-source-declarations.md) — Copied SDK paths can split one inline unit; debug-prefix mapping retains source identity without changing runtime file strings.
+
 - [Clang treated bitcode .o as a linker input](lessons/clang-bitcode-input-suffix.md) — Compile retained ThinLTO members with an explicit IR input kind; a zero driver exit can accompany an unused input and no output.
 
 - [An entry patch had no caller left to observe it](lessons/native-entry-caller-was-folded.md) — LLVM folded a noinline constant-return callee in its native caller; entry-switch success did not establish that call.

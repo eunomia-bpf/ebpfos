@@ -41,6 +41,10 @@ def support_command(base,source,original_source,stem,target):
     args[i]=arg.replace('kernel/ebpfos/native_set',stem).replace('native_set',Path(stem).name)
  args[args.index('-o')+1]=str(target)
  if not retained:args[-1]=str(source/(stem+'.c'))
+ # A copied SDK is still the same logical Linux source tree. Keep its debug
+ # declarations and optimization records joined to unrecompiled objects.
+ # Unlike a file-prefix map, this leaves C's __FILE__ strings unchanged.
+ args.append('-fdebug-prefix-map='+str(source)+'='+str(original_source))
  return args
 
 def main():
@@ -239,6 +243,9 @@ def main():
   record=w/'inlining'/(stem+'.yaml')
   compilation_records.append(record)
   if not record.is_file():completed=False
+  if completed and stem not in source_entries:
+   from runtime.inlining_records import clang_command
+   completed=json.loads(gzip.decompress(log.read_bytes()).split(b'\n',1)[0])['argv']==list(map(str,clang_command(args,record)))
   # Re-derive source entry ABIs on resume; an older optimized object may have
   # already lost a formal, even though its entry-padding build succeeded.
   if stem in source_entries:completed=False

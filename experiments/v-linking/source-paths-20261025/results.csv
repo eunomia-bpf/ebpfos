@@ -1,0 +1,134 @@
+scope,mode,cohort,metric,function,value,unit,detail
+source_path_repair,existing,census-3707,names,,3707,names,
+source_path_repair,existing,census-3707,reserve_entries,,0,names,
+source_path_repair,existing,census-3707,before_prepared,,3155,names,
+source_path_repair,existing,census-3707,after_prepared,,3155,names,
+source_path_repair,existing,census-3707,retained,,3155,names,
+source_path_repair,existing,census-3707,blocked,,552,names,
+source_path_repair,existing,census-3707,gained,,0,names,
+source_path_repair,existing,census-3707,lost,,0,names,
+source_path_repair,existing,census-1465,names,,1465,names,
+source_path_repair,existing,census-1465,reserve_entries,,0,names,
+source_path_repair,existing,census-1465,before_prepared,,1381,names,
+source_path_repair,existing,census-1465,after_prepared,,1381,names,
+source_path_repair,existing,census-1465,retained,,1381,names,
+source_path_repair,existing,census-1465,blocked,,84,names,
+source_path_repair,existing,census-1465,gained,,0,names,
+source_path_repair,existing,census-1465,lost,,0,names,
+source_path_repair,existing,canonical-20965,names,,20965,names,
+source_path_repair,existing,canonical-20965,reserve_entries,,0,names,
+source_path_repair,existing,canonical-20965,before_prepared,,14633,names,
+source_path_repair,existing,canonical-20965,after_prepared,,14634,names,
+source_path_repair,existing,canonical-20965,retained,,14633,names,
+source_path_repair,existing,canonical-20965,blocked,,6331,names,
+source_path_repair,existing,canonical-20965,gained,,1,names,
+source_path_repair,existing,canonical-20965,lost,,0,names,
+source_path_repair,reservation,census-3707,names,,3707,names,
+source_path_repair,reservation,census-3707,reserve_entries,,1,names,
+source_path_repair,reservation,census-3707,before_prepared,,3568,names,
+source_path_repair,reservation,census-3707,after_prepared,,3574,names,
+source_path_repair,reservation,census-3707,retained,,3568,names,
+source_path_repair,reservation,census-3707,blocked,,133,names,
+source_path_repair,reservation,census-3707,gained,,6,names,
+source_path_repair,reservation,census-3707,lost,,0,names,
+source_path_repair,reservation,census-1465,names,,1465,names,
+source_path_repair,reservation,census-1465,reserve_entries,,1,names,
+source_path_repair,reservation,census-1465,before_prepared,,1402,names,
+source_path_repair,reservation,census-1465,after_prepared,,1402,names,
+source_path_repair,reservation,census-1465,retained,,1402,names,
+source_path_repair,reservation,census-1465,blocked,,63,names,
+source_path_repair,reservation,census-1465,gained,,0,names,
+source_path_repair,reservation,census-1465,lost,,0,names,
+source_path_repair,reservation,canonical-20965,names,,20965,names,
+source_path_repair,reservation,canonical-20965,reserve_entries,,1,names,
+source_path_repair,reservation,canonical-20965,before_prepared,,18512,names,
+source_path_repair,reservation,canonical-20965,after_prepared,,18529,names,
+source_path_repair,reservation,canonical-20965,retained,,18512,names,
+source_path_repair,reservation,canonical-20965,blocked,,2436,names,
+source_path_repair,reservation,canonical-20965,gained,,17,names,
+source_path_repair,reservation,canonical-20965,lost,,0,names,
+current_kvm,,,canonical_image_functions,,20965,functions,fixed denominator; current test is a 4-entry cut
+current_kvm,,,native_originals_relinked,,4,functions,"intlog10, intlog2, lcm, lcm_not_zero; actual Linux source, not fixture entries"
+current_kvm,,,whole_image_relinkable,,,functions,unmeasured outside this executed source unit
+current_kvm,,,changed_source_functions,,3,functions,"intlog10, intlog2, lcm source expressions; every containing entry rebuilt automatically"
+current_kvm,,,translation_units_per_generation,,2,translation units,full lib/math/lcm.c and lib/math/int_log.c; separate saved compiler recipes
+current_kvm,,,native_build_refusals,,2,refusals,omitted translation unit and duplicate translation unit; no module or manifest published
+current_kvm,,,native_source_generations,,5,generations,source changes compiled by saved Kbuild recipe; trusted ordinary modules
+current_kvm,,,source_unit_switches,,119,transactions,"includes publication, rollback and paired stop-machine controls; all restored"
+current_kvm,,,source_modules_unloaded,,4,modules,only after journal retirement; RCU-tasks plus reliable stack checks
+current_kvm,,,entry_bytes_checked,,480,entries,direct JMP targets and exact original restorations
+current_kvm,,,behavior_cases,,920,cases,independent arithmetic oracle covers all original entries and all generations
+current_kvm,,,benchmark_calls,,96468992,calls,volatile imported function pointers prevent const-call hoisting
+current_kvm,,,unit_switch_p50,,228495.0,ns,4 original Linux entries; atomic source-unit publication and restoration
+current_kvm,,,unit_switch_p50_without_extra_stop_machine,,127688.0,ns,same 4 Linux entries; alternating control order
+current_kvm,,,unit_switch_p50_with_extra_stop_machine,,260426.0,ns,same 4 Linux entries; alternating control order
+current_kvm,,,intlog10_call_p50_generation_0,,4.7845001220703125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog10_call_p50_generation_1,,4.4751129150390625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog10_call_p50_generation_2,,4.460319519042969,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog10_call_p50_generation_3,,4.571868896484375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog10_call_p50_generation_4,,4.5186920166015625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog10_call_p50_generation_5,,4.5507354736328125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog2_call_p50_generation_0,,3.8256149291992188,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog2_call_p50_generation_1,,3.852935791015625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog2_call_p50_generation_2,,3.8328704833984375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog2_call_p50_generation_3,,3.890472412109375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog2_call_p50_generation_4,,3.891082763671875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog2_call_p50_generation_5,,3.8723907470703125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_call_p50_generation_0,,4.795265197753906,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_call_p50_generation_1,,5.111053466796875,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_call_p50_generation_2,,5.686920166015625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_call_p50_generation_3,,5.036201477050781,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_call_p50_generation_4,,5.2583770751953125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_call_p50_generation_5,,5.16253662109375,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_not_zero_call_p50_generation_0,,5.43804931640625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_not_zero_call_p50_generation_1,,5.104560852050781,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_not_zero_call_p50_generation_2,,5.0954742431640625,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_not_zero_call_p50_generation_3,,5.105934143066406,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_not_zero_call_p50_generation_4,,5.180473327636719,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,lcm_not_zero_call_p50_generation_5,,5.1759796142578125,ns/call,median native batch mean; probe indirect call and loop included; generation zero has reserved entry space
+current_kvm,,,intlog10_unmodified_native_reference,,4.0789794921875,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+current_kvm,,,intlog2_unmodified_native_reference,,3.4968490600585938,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+current_kvm,,,lcm_unmodified_native_reference,,4.712005615234375,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+current_kvm,,,lcm_not_zero_unmodified_native_reference,,5.00537109375,ns/call,separate original-source boot before entry reservation; same native probe; not isolated branch cost
+reader,,,before_ambiguous_inline_record_locations,,426,records,same native code; debug source identities canonicalized
+reader,,,before_unresolved_inline_record_owners,,15,records,same native code; debug source identities canonicalized
+reader,,,before_optimization_inline_records,,20697,records,same native code; debug source identities canonicalized
+reader,,,after_ambiguous_inline_record_locations,,284,records,same native code; debug source identities canonicalized
+reader,,,after_unresolved_inline_record_owners,,4,records,same native code; debug source identities canonicalized
+reader,,,after_optimization_inline_records,,20697,records,same native code; debug source identities canonicalized
+code_identity,,,.text_identical,,1,boolean,904b80ff09ee83d7a5ca5eda9e61d7433cb90f3d19aacbd6a7c90e94e10eaa8c
+code_identity,,,.rodata_identical,,1,boolean,531c68428a7907b6c31bbe7f8a6d21294cec389fb1ffc623fdbdbe5627bd9b4f
+code_identity,,,.data_identical,,1,boolean,0cc8effcadb40296198c1d585d278f129dcbf2e6e0da5f8e00c09b7e08d9806f
+code_identity,,,.init.text_identical,,1,boolean,60461619c8219f2d9e64b0dc629618f1f4b1cdbd5e39b9fa45465b62be61d36b
+validation,,,non_debug_ir_pairs_identical,,38,objects,actual prior objects versus rebuilt objects after removing debug information
+validation,,,host_controls_passed,,51,controls,"includes two-copy header unit, preserved __FILE__, identical host text/rodata"
+validation,,,executed_native_originals,,23,functions,cumulative actual changed-source KVM evidence; four current entries previously counted
+validation,,,protected_admissions,,0,functions,native module comparison; general process-unit transitions/fault revocation remain open
+validation,,,guest_boots,,2,boots,original native baseline and mapped-source five-generation journal run
+prior_large_kvm,,,large_transaction_entries,,20965,entries,prior generated-entry fixture; not executed-original coverage
+prior_large_kvm,,,switch_without_extra_stop_machine,,22377930,ns,prior large generated-entry KVM fixture
+prior_large_kvm,,,switch_with_extra_stop_machine,,27951632,ns,prior large generated-entry KVM fixture; necessity unproved; default retained
+prior_large_kvm,,,retirement,,90645195,ns,prior large generated-entry KVM fixture; RCU-tasks and reliable stack audit
+recovered_name,reservation,census-3707,gained,__migrate_enable,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,census-3707,gained,bpf_disable_instrumentation,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,census-3707,gained,bpf_enable_instrumentation,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,census-3707,gained,ktime_get_boottime,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,census-3707,gained,ktime_get_boottime_ns,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,census-3707,gained,pfnmap_untrack,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,__migrate_enable,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,bpf_disable_instrumentation,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,bpf_dispatcher_nop_func,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,bpf_enable_instrumentation,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,check_and_init_map_value,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,copy_from_bpfptr,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,copy_map_value,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,jhash,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,kref_put,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,ktime_get_boottime,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,ktime_get_boottime_ns,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,license_is_gpl_compatible,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,pfnmap_track_ctx_release,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,pfnmap_untrack,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,put_task_struct,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,refcount_inc_not_zero,1,name,debug source root now joins original and copied declarations
+recovered_name,reservation,canonical-20965,gained,xa_insert,1,name,debug source root now joins original and copied declarations
