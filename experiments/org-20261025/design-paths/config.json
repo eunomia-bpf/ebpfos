@@ -1,0 +1,25 @@
+{
+  "original_design_unchanged": true,
+  "original_design_sha256": "f3fb2583c178da4e41008efc241c92fd8d56d0188a1f4cb55d9d6c838cbd8785",
+  "current_paths_checked": [
+    "kernel/kernel/ebpfos/views.c",
+    "runtime/link",
+    "runtime/process",
+    "runtime/native",
+    "runtime/measure",
+    "runtime/tests",
+    "runtime/link/host",
+    "runtime/link/compatibility.py",
+    "runtime/link/source_checks.py",
+    "runtime/link/link_units.py",
+    "tools/eval/whole_image",
+    "tools/eval/binding_domains.py",
+    "tools/eval/evaluate_changes.py",
+    "tools/eval/native_change_study.py",
+    "tools/eval/stable_compatibility.py",
+    "tools/kvm_guest.py"
+  ],
+  "scope": "documentation paths; no new KVM",
+  "parent_source": "8a5766c18a227630fbd3d6b8fe8831f9c3680a6a",
+  "design_sha256": "61e3c16225edda7be710f83cdd1bf6d3ac43f8945e66fa331e424c16b64ca51d"
+}

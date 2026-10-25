@@ -428,8 +428,8 @@ interrupts, softirqs, kernel threads ──► the global binding
   Old code is retired only after a stack check shows that no frame can still be inside it.
 - **Link units.** A function that exists only inlined in the image is switched together with the callers it was inlined into. Units are computed from LLVM source declarations and the final ELF inline ranges.
 - **Per-process and per-object bindings.**
-  - `task_views.c`: a task selects its syscall versions at its own syscall boundary, and fork inherits the selection.
-  - `function_views.c` and `file_views.c`: an object resolves its operations once at creation. Asynchronous work on the object follows the object's version.
+  - `kernel/kernel/ebpfos/views.c`: a task selects its syscall versions at its own syscall boundary, and fork inherits the selection.
+  - `kernel/kernel/ebpfos/views.c`: an object resolves its operations once at creation. Asynchronous work on the object follows the object's version.
   - Interrupts and kernel threads keep the global binding.
   - A per-process version contains only the changed functions; every other call goes through the global entry, so a global fix reaches every process.
 - **Native boundary.** A compiled function calls functions outside itself directly at their existing kernel symbol or stock kfunc. The call is prototype-checked at link time and never re-provided by a compiled copy.
@@ -442,9 +442,9 @@ interrupts, softirqs, kernel threads ──► the global binding
 | BTF prototype and ABI of every binding | all versions | `function_entries.c` (`entry_export`), `tools/rt.py` |
 | Execution context (sleepable, IRQ, RCU) | all versions | journal preparation |
 | Stock verifier, with field invariants proved at every write site | eBPF versions | kernel verifier |
-| Differential contract: effects that depend on the change stay within the original's effects | changed versions | `tools/componentizer/effects`, `runtime/compatibility.py` |
-| Co-running compatibility of shared state | per-process and per-object versions | `runtime/source_checks.py`, `tools/rt.py object-link` |
-| Link-unit completeness | inlined functions | `runtime/link_units.py` |
+| Differential contract: effects that depend on the change stay within the original's effects | changed versions | `tools/componentizer/effects`, `runtime/link/compatibility.py` |
+| Co-running compatibility of shared state | per-process and per-object versions | `runtime/link/source_checks.py`, `tools/rt.py object-link` |
+| Link-unit completeness | inlined functions | `runtime/link/link_units.py` |
 
 A version that fails a check is not linked. Nothing is inserted into a version to make it pass.
 
@@ -464,15 +464,15 @@ A version that fails a check is not linked. Nothing is inserted into a version t
 | Area | Location | Owner | State |
 |---|---|---|---|
 | Journals, generations, retirement | `kernel/kernel/ebpfos/function_entries.c` | RT, V | current |
-| Per-process and per-object views | `task_views.c`, `function_views.c`, `file_views.c` | RT | current; merge into one views module |
-| Handle runtime (executor roots, bundles, epochs) | `executor_root.c`, `component_graph.c`, `core.c`, `step_scope.c` | RT | superseded by journals; retire what current paths do not use |
+| Per-process and per-object views | `kernel/kernel/ebpfos/views.c` | RT | current; merge into one views module |
+| Handle runtime (executor roots, bundles, epochs) | `executor_root.c`, `component_graph.c`, `core.c` | RT | superseded by journals; retire what current paths do not use |
 | Program admission (map leases, sealing) | `admission.c` | RT | shared by views and KOperations; keep |
 | KOperations | `koperation.c`, `fault_*`, `percpu_*`, `locked_*`, `buffer_*`, `rdmsr.c`, `wrmsr.c`, `sfence.c`, `user_access_window.c`, `irq_restore_if.c`, `invalid_opcode.c`, `pointer_tag.c` | P | current |
 | Native boundary | `checked_dispatch.c`, `native_set.c`, `native_inline.c` | P | current |
 | Compiler | `tools/componentizer` | P; `effects/` U | current |
-| Linker CLI and host runtime | `tools/rt.py`, `runtime/` (217 flat files), `runtime/host` | RT, V | group into `runtime/link`, `runtime/process`, `runtime/native` and `runtime/measure` |
-| Census and evaluation | `tools/whole_image`, `tools/change_study*.py`, `experiments/wk-whole-kernel/*.py` | WK | move into `tools/eval` |
-| Guests | `tools/kvm_guest.py`, `runtime/guest*.py` | WK | merge into one |
+| Linker CLI and host runtime | `tools/rt.py`, `runtime/{link,process,native,measure,tests}`, `runtime/link/host` | RT, V | group into `runtime/link`, `runtime/process`, `runtime/native` and `runtime/measure` |
+| Census and evaluation | `tools/eval/whole_image`, `tools/eval/binding_domains.py`, `tools/eval/change_study*.py`, `tools/eval/whole_image/*.py` | WK | move into `tools/eval` |
+| Guests | `tools/kvm_guest.py` | WK | merge into one |
 
 Every code move runs the frozen in-place lists (the 3,707 and 1,465 names) and loses nothing.
 
@@ -506,9 +506,9 @@ Scale is a design constraint (P9).
 | Area | Location | Target |
 |---|---|---|
 | Compiler | `tools/componentizer` (2,022 files; 77 at the root, 54 of them tests) | tests move under `tests/`; root passes move into subdirectories by stage (BTF, ABI, link) |
-| Census, change study, evaluation | `tools/whole_image`, `tools/change_study*.py`, `tools/evaluate_changes.py`, `tools/native_change_study.py`, `tools/stable_compatibility.py`, `experiments/wk-whole-kernel/*.py` | `tools/eval` |
-| Linker command and host runtime | `tools/rt.py`, `runtime/` (217 flat files) | `runtime/{link,process,native,measure,tests}` |
-| Guests | `tools/kvm_guest.py`, `runtime/guest.py`, `runtime/guest_pool.py` | one guest module |
+| Census, change study, evaluation | `tools/eval/whole_image`, `tools/eval/binding_domains.py`, `tools/eval/change_study*.py`, `tools/eval/evaluate_changes.py`, `tools/eval/native_change_study.py`, `tools/eval/stable_compatibility.py`, `tools/eval/whole_image/*.py` | `tools/eval` |
+| Linker command and host runtime | `tools/rt.py`, `runtime/{link,process,native,measure,tests}` | `runtime/{link,process,native,measure,tests}` |
+| Guests | `tools/kvm_guest.py` | one guest module |
 | User interface | scripts and experiment directories | one library and one command (link, unlink, select for a process or object, status) over the existing kernel interface (journal descriptors, per-task and per-object views); experiments call the library, and no new kernel mechanism is needed for this |
 
 ### Design changes
@@ -523,6 +523,8 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
 
 - **2026-10-25 (organization):** operator: "runtime/ grouped into link, process, native, measure and tests." Those groups are now the runtime source layout; [runtime navigation](../runtime/README.md) gives current paths. The earlier code map records the pre-organization layout.
 
+- **2026-10-25 (organization paths):** operator: "Update the paths in the code map and tools layout of the design supplement to the organized state (paths only)." The supplement now names the organized evaluation, guest, runtime and views paths; the design and delivery order are unchanged.
+
 ### Not in the design
 
 - Run-time checks inserted into versions: the checked compile mode, index guards and loop budgets (retired 2026-10-25).
@@ -530,4 +532,3 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
 - Per-process private copies of whole callee graphs.
 - A per-call invocation path (executor root, handle table) for replaced functions.
 - Switching a whole module at once under stop-machine.
-
