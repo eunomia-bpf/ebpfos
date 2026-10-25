@@ -1,0 +1,28 @@
+{
+  "raw": "results/rt-binding-domains-20261025-01",
+  "canonical": "/workspaces/canonical/20261006-2d3e88d9f",
+  "inputs": "linked-ir.bc + inventory/functions.tsv + vmlinux; exact hashes in raw summary.json",
+  "functions": 20965,
+  "command": "python3 tools/binding_domains.py --ir CANONICAL/linked-ir.bc --inventory CANONICAL/inventory/functions.tsv --image CANONICAL/vmlinux --work /var/tmp/rt-binding-domains-20261025/full --out RAW --csv results.csv",
+  "context_bits": {
+    "syscall": 1,
+    "ops": 2,
+    "interrupt": 4,
+    "worker": 8,
+    "timer": 16,
+    "other": 32
+  },
+  "entry_bits": {
+    "actual_syscall_table_target": 1,
+    "recognized_object_operations_method": 2
+  },
+  "columns": "six context flags = recovered calls/field targets; possible = signature-expanded mask; approximate = reached through a signature-only edge; unbound = expanded global/unknown bypass; per_process = exclusive structural candidate; global_path = recovered global bypass; entry = direct binding-point mask",
+  "binding_rule": "A syscall-table or recognized object-table edge cuts global reach; direct calls to the same method do not. Whole-function exclusivity requires no bypass; a table target may still support a scoped version while other callers remain global. Interior helpers require caller/linking support not demonstrated here.",
+  "unknowns": "Boot, unclassified addresses and disconnected entries are global/unknown. Unknown field stores add escaped-function signature candidates. This is not points-to, object-ownership, dynamic-call or binding-admission evidence.",
+  "object_tables": "file_operations,inode_operations,dentry_operations,super_operations,address_space_operations,vm_operations_struct,seq_operations,pipe_buf_operations,proto_ops,net_device_ops,ethtool_ops; owner fields in graph.json.gz",
+  "scope": "canonical configuration; CONFIG_MODULES disabled; static measurement only; no compiler/runtime behavior changed",
+  "corrections": "initial expanded context labels separated from recovered paths; 91 unused syscall wrappers withdrawn as roots; syscall-array loads recognized as binding cuts; previous diagnostic summaries retained",
+  "frozen": "3707 and1465 V exact lists:zero missing rows,not an admission replay",
+  "kvm_runs": 0,
+  "scratch_cap_gib": 40
+}
