@@ -682,3 +682,8 @@ Recorded 2026-10-25:
 > 8. Update the paths in the code map and tools layout of the design supplement to the organized state (paths only).
 > 9. Do the componentizer tests once P/STOP exists.
 > When everything is done, write a final paragraph and create ORG/STOP.
+
+
+2026-10-25 06:25 UTC, coordinator rebuilt-image regression repair:
+
+> Coordinator 2026-10-25 06:25: WK matrix: old compiler/old image 174/200, new compiler/old image 157/200, new/new 0/200. Your repair gives 177/200 on the old image. The remaining loss is the new image or recipe. After your old-image check, find what in the rebuilt image blocks linking (configuration, BTF, entry reservation, recipe), restore it and verify on the 200-name sample with the new image. Then stop. ORG is now organizing tools/eval, guests, runtime and docs; it will not touch tools/componentizer until you stop.
