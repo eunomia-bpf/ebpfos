@@ -8,6 +8,33 @@ from tools.whole_image.rebuild_snapshot import rewrite
 from pathlib import Path
 
 class Selection(unittest.TestCase):
+    def test_matrix_continuation_launches_a_fresh_census_once_and_keeps_its_receipt(self):
+        from tools.whole_image import regression_matrix as matrix
+        import subprocess
+        with tempfile.TemporaryDirectory()as directory:
+            out=Path(directory);config=dict(images=dict(new=str(out/'current image')))
+            completed=subprocess.CompletedProcess([],0,'{"supervisor_pid":777,"state":"current"}\n','')
+            with patch.object(matrix.subprocess,'run',return_value=completed)as launch:
+                receipt=matrix.start_census(config,out,8)
+                self.assertEqual(matrix.start_census(config,out,8),receipt)
+            launch.assert_called_once();argv=launch.call_args.args[0]
+            self.assertIn('tools.whole_image.link_census',argv)
+            self.assertNotIn('--resume',argv);self.assertNotIn('--compiler-snapshot',argv)
+            self.assertEqual(argv[argv.index('--interval-seconds')+1],'43200')
+
+    def test_controlled_attribution_keeps_missing_baselines_and_pending_cells_explicit(self):
+        from tools.whole_image.regression_matrix import attribute
+        def cells(oldold,newold,oldnew,newnew):
+            return {key:dict(measured=True,linked=value)for key,value in zip(['old-old','new-old','old-new','new-new'],[oldold,newold,oldnew,newnew])}
+        self.assertEqual(attribute({}),'pending')
+        self.assertEqual(attribute(cells(True,True,False,False)),'image/recipe')
+        self.assertEqual(attribute(cells(True,False,True,False)),'compiler snapshot')
+        self.assertEqual(attribute(cells(True,False,False,False)),'both factors independently')
+        self.assertEqual(attribute(cells(True,True,True,False)),'compiler and environment interaction')
+        self.assertEqual(attribute(cells(False,False,False,False)),'old baseline not reproduced')
+        self.assertEqual(attribute({},dict(linked=True)),'framework restored')
+        self.assertEqual(attribute(cells(True,True,True,True),dict(linked=True)),'admitted on replay')
+
     def test_matrix_report_retains_a_real_compiler_stop_without_marking_pending_entries_failed(self):
         from tools.whole_image import regression_matrix as matrix
         with tempfile.TemporaryDirectory()as directory:

@@ -93,6 +93,15 @@ def entry_compiler(config,work,out):
     return destination
 
 
+def retire_providers(work,out):
+    """These are decoded copies of retained source outputs, never raw evidence."""
+    providers=Path(work)/'entries/providers'
+    if providers.exists():
+        shutil.rmtree(providers)
+        packed(Path(out)/'provider-retirement.json.gz',dict(at=time.time(),path=str(providers),
+            scope='regenerable provider IR/objects only; compressed source and execution evidence retained'))
+
+
 def framework(config,work):
     target=work/'framework'
     if not(target/'.complete').exists():
@@ -127,6 +136,20 @@ def framework(config,work):
         writer=target/'experiments/wk-busybox-open/scoped.py';writer.parent.mkdir(exist_ok=True)
         writer.write_bytes(gzip.decompress(Path(config['historical_boundary_writer']).read_bytes()))
     return target
+
+
+def attribute(cells,framework=None):
+    """Name controlled factors, leaving an unreproduced baseline explicit."""
+    if cells.get('new-new',{}).get('measured')and cells['new-new'].get('linked'):return'admitted on replay'
+    if framework and framework.get('linked'):return'framework restored'
+    if len(cells)!=4 or not all(r['measured']for r in cells.values()):return'pending'
+    values={key:bool(row['linked'])for key,row in cells.items()}
+    if values['new-new']:return'admitted on replay'
+    if not values['old-old']:return'old baseline not reproduced'
+    if values['new-old']and not values['old-new']:return'image/recipe'
+    if values['old-new']and not values['new-old']:return'compiler snapshot'
+    if not values['old-new']and not values['new-old']:return'both factors independently'
+    return'compiler and environment interaction'
 
 
 def report(config,out,destination):
@@ -179,6 +202,12 @@ def report(config,out,destination):
             records.append(dict(function=name,compiler=compiler,image_recipe=environment,entry_framework=label,retained=0,
                 measured=1,compiled=row['compiled'],source_admitted=row['source_admitted'],entry_prepared=row['entry_prepared'],
                 linked=row['linked'],stage=row['stage'],reason=str(row.get('reason',''))[:500],raw=str(control)))
+    causes={}
+    for name in names:
+        cells={r['compiler']+'-'+r['image_recipe']:r for r in records if r['function']==name and r['entry_framework']=='fresh-census'}
+        repair=next((r for r in records if r['function']==name and r['entry_framework']=='current-control'and r['linked']),None)
+        causes[name]=attribute(cells,repair)
+    for row in records:row['attribution']=causes[row['function']]
     destination.mkdir(parents=True,exist_ok=True)
     temporary=destination/('results.csv.'+str(os.getpid())+'.tmp')
     with temporary.open('w')as stream:
@@ -198,13 +227,28 @@ def report(config,out,destination):
     if old_current:control_scope+=f"With old-image bodies it checks {sum(r['linked']is True for r in old_current)}/{len(old_current)} links. "
     if old_control:control_scope+=f"The common-framework old-image leaf control checks {sum(r['linked']is True for r in old_control)}/{len(old_control)} links. "
     if recipe_control:control_scope+=f"A recipe control omitting the initial import checks {sum(r['linked']is True for r in recipe_control)}/{len(recipe_control)} links; all 200 body ELFs match the recorded-import replay. "
-    (destination/'analysis.md').write_text(f"The 200-name compiler × image/recipe matrix has {measured}/800 cell-functions measured, checked links {counts}; new/new retains the fresh-census baseline until replayed. The historical recipe preserves source bodies, uses the linker map and imports native declarations per root before lowering. Entry support stays fixed. Historical body tools are source-rebuilt with common libbpf;25/37 match recorded bytes. Initial setup runs remain diagnostics. {control_scope}Selected-root scheduling compiles only actual callees; generated helpers stay in caller objects and unresolved calls still refuse. Verifier budgets are unchanged. Incomplete cells establish no final attribution; headline stays 1,465/20,965 (regression under attribution). Raw `{out.parent.relative_to(ROOT)}/`; [CSV](results.csv).\n")
+    from collections import Counter
+    attributed=dict(Counter(causes.values()))
+    (destination/'analysis.md').write_text(f"The 200-name compiler × image/recipe matrix has {measured}/800 cell-functions measured, checked links {counts}; new/new retains the fresh-census baseline until replayed. Factor attribution: {attributed}. The historical recipe preserves source bodies, uses the linker map and imports native declarations per root before lowering. Entry support stays fixed. Historical body tools are source-rebuilt with common libbpf;25/37 match recorded bytes. Initial setup runs remain diagnostics. {control_scope}Selected-root scheduling retains actual callees and caller-local helpers; unresolved calls still refuse. Budgets are unchanged. Pending or unreproduced baselines establish no final cause; headline stays 1,465/20,965 (regression under attribution). Raw `{out.parent.relative_to(ROOT)}/`; [CSV](results.csv).\n")
+    return dict(measured=measured,attribution=attributed)
+
+
+def start_census(config,out,jobs):
+    """The existing owner lock prevents a second full-census supervisor."""
+    receipt=out/'next-census.json.gz'
+    if receipt.exists():return read(receipt)
+    argv=[sys.executable,'-m','tools.whole_image.link_census','--kernel-build',str(Path(config['images']['new']).resolve()),
+          '--jobs',str(jobs),'--guest-jobs','2','--interval-seconds','43200','--detach']
+    result=subprocess.run(argv,cwd=ROOT,capture_output=True,text=True);result.check_returncode()
+    value=dict(argv=argv,launch=json.loads(result.stdout),at=time.time(),scope='fresh current compiler after the completed controlled matrix; headline changes only after verified full results')
+    packed(receipt,value);return value
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for flag in ['config','work','out','report']:p.add_argument('--'+flag,type=Path,required=True)
     p.add_argument('--jobs',type=int,default=8);p.add_argument('--detach',action='store_true')
+    p.add_argument('--follow-current',action='store_true',help='wait for the running matrix, report controlled factors, then start the current-compiler census')
     p.add_argument('--framework-control',type=Path,help='replay the same new compiler/image with this independently frozen entry kit')
     p.add_argument('--control-source-run',type=Path,help='explicit body inputs for a framework control')
     p.add_argument('--control-image',type=Path,help='explicit image for a framework control')
@@ -212,19 +256,32 @@ def main():
     a=p.parse_args();a.work=a.work.resolve();a.out=a.out.resolve();a.report=a.report.resolve()
     a.work.mkdir(parents=True,exist_ok=True);a.out.mkdir(parents=True,exist_ok=True);(a.work/'tmp').mkdir(exist_ok=True)
     os.environ['TMPDIR']=str(a.work/'tmp')
+    supervisor_prefix='follow-'if a.follow_current else''
     if a.detach:
+        previous=a.out/(supervisor_prefix+'exit.json.gz')
+        if previous.exists():previous.rename(a.out/(supervisor_prefix+'exit-prior-'+str(time.time_ns())+'.json.gz'))
         argv=[sys.executable,'-m','tools.whole_image.regression_matrix',*sys.argv[1:]];argv.remove('--detach');argv.append('--supervise-worker')
         child=subprocess.Popen(argv,cwd=ROOT,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
                                stderr=subprocess.DEVNULL,start_new_session=True)
-        packed(a.out/'launch.json.gz',dict(pid=child.pid,argv=argv));print(json.dumps(dict(pid=child.pid)));return
+        packed(a.out/(supervisor_prefix+'launch.json.gz'),dict(pid=child.pid,argv=argv));print(json.dumps(dict(pid=child.pid)));return
     if a.supervise_worker:
         argv=[sys.executable,'-m','tools.whole_image.regression_matrix',*sys.argv[1:]];argv.remove('--supervise-worker')
-        with gzip.open(a.out/'supervisor.log.gz','wb')as log:
+        with gzip.open(a.out/(supervisor_prefix+'supervisor.log.gz'),'wb')as log:
             child=subprocess.Popen(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
             shutil.copyfileobj(child.stdout,log);child.wait()
-        packed(a.out/'exit.json.gz',dict(returncode=child.returncode,at=time.time()))
+        packed(a.out/(supervisor_prefix+'exit.json.gz'),dict(returncode=child.returncode,at=time.time()))
         return child.returncode
-    config=read(a.config);common=framework(config,a.work)
+    config=read(a.config)
+    if a.follow_current:
+        while True:
+            state=read(a.out/'state.json.gz')
+            if state.get('phase')=='matrix completed':
+                if report(config,a.out,a.report)['measured']!=800:raise RuntimeError('matrix has unmeasured outcomes; retain them before starting the census')
+                value=start_census(config,a.out,a.jobs);print(json.dumps(value),flush=True);return 0
+            if(a.out/'exit.json.gz').exists()and read(a.out/'exit.json.gz')['returncode']:
+                raise RuntimeError('matrix stopped; retain its failure before a full census')
+            time.sleep(20)
+    common=framework(config,a.work)
     names=[r['function']for r in read(config['selection'])['selected']];functions=a.work/'functions.txt';functions.write_text('\n'.join(names)+'\n')
     state=dict(work=a.work,out=a.out,pid=os.getpid(),libbpf=str(Path(config['libbpf']).resolve()))
     if a.framework_control:
@@ -304,7 +361,11 @@ def main():
         report(config,a.out,a.report)
         if rc:
             state.update(phase='entry arm failed; raw retained',returncode=rc);packed(a.out/'state.json.gz',serial(state));return rc
+        retire_providers(a.work/label,cell)
     state.update(phase='matrix completed',returncode=0);packed(a.out/'state.json.gz',serial(state));report(config,a.out,a.report)
+    if config.get('then_census'):
+        if report(config,a.out,a.report)['measured']!=800:raise RuntimeError('matrix has unmeasured outcomes; retain them before starting the census')
+        print(json.dumps(start_census(config,a.out,a.jobs)),flush=True)
 
 
 if __name__=='__main__':sys.exit(main())
