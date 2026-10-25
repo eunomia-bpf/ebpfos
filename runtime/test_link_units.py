@@ -62,6 +62,114 @@ const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));
     def test_nested_inline_copy_is_a_unit(self):
         self.assertEqual(self.by_name['middle']['symbols'], ['first'])
 
+    def record_fixture(self, directory, *, thin=False, strip_debug=False, noinline=False, alwaysinline=False):
+        root=Path(directory)
+        attribute='__attribute__((always_inline)) ' if alwaysinline else '__attribute__((noinline)) ' if noinline else ''
+        (root/'callee.c').write_text('static _Bool ready;void set_ready(int x){ready=x;} '+attribute+'_Bool helper(void){return ready;}\n')
+        (root/'middle.c').write_text('extern _Bool helper(void);_Bool middle(void){return !helper();}\n')
+        (root/'caller.c').write_text('extern _Bool helper(void),middle(void);void set_ready(int);__attribute__((noinline))long first(long x){return middle()?x+1:-19;}__attribute__((noinline))long second(long x){return helper()?x+3:-17;}int main(int n,char **v){set_ready(n);return first(n)+second(n);}const void *__start_mcount_loc[] __attribute__((section(".sites"),used))={helper,middle,first,second,main};const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));\n')
+        lto='-flto=thin' if thin else '-flto'
+        for stem in ['callee','middle','caller']:
+            subprocess.run(['clang-18','-g','-Os',lto,'-fno-pie','-c',root/(stem+'.c'),'-o',root/(stem+'.o')],check=True,capture_output=True)
+        subprocess.run(['clang-18','-g','-Os',lto,'-fno-pie','-no-pie','-fuse-ld=lld-18',root/'callee.o',root/'middle.o',root/'caller.o','-Wl,--opt-remarks-filename,'+str(root/'inline.yaml'),'-Wl,--opt-remarks-format,yaml','-Wl,--opt-remarks-passes,(inline|always-inline)','-o',root/'image'],check=True,capture_output=True)
+        for stem in ['callee','middle','caller']:
+            subprocess.run(['clang-18','-g','-O2','-emit-llvm','-Xclang','-disable-llvm-passes','-c',root/(stem+'.c'),'-o',root/(stem+'.bc')],check=True,capture_output=True)
+        subprocess.run(['llvm-link-18',root/'callee.bc',root/'middle.bc',root/'caller.bc','-o',root/'source.bc'],check=True,capture_output=True)
+        (root/'callee.bc').write_bytes((root/'source.bc').read_bytes())
+        if strip_debug:
+            subprocess.run(['llvm-objcopy-18','--remove-section=.debug_info',root/'image'],check=True,capture_output=True)
+        return root,sorted(root.glob('*.yaml'))
+
+    def test_inlining_records_restore_erased_inline_scopes_and_nested_callers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root,records=self.record_fixture(directory,strip_debug=True)
+            old=json.loads(subprocess.check_output([self.reader,root/'callee.bc',root/'image']))
+            new=json.loads(subprocess.check_output([self.reader,root/'callee.bc',root/'image',*records]))
+            before,=[r for r in units(old) if r['function']=='helper']
+            after,=[r for r in units(new) if r['function']=='helper']
+            self.assertEqual(before['symbols'],['helper'])
+            self.assertEqual(after['symbols'],['first','helper','middle','second'])
+            self.assertEqual(after['status'],'prepared')
+            self.assertGreater(new['optimization_inline_records'],0)
+            duplicated=json.loads(subprocess.check_output([self.reader,root/'callee.bc',root/'image',*records,*records]))
+            self.assertEqual(transaction(units(duplicated),['helper'])['symbols'],after['symbols'])
+
+    def test_thin_lto_records_include_all_backend_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root,records=self.record_fixture(directory,thin=True,strip_debug=True)
+            self.assertGreater(len(records),1)
+            result=json.loads(subprocess.check_output([self.reader,root/'callee.bc',root/'image',*records]))
+            self.assertEqual(transaction(units(result),['helper'])['symbols'],['first','helper','middle','second'])
+
+    def test_missed_inlining_records_do_not_turn_calls_into_copies(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root,records=self.record_fixture(directory,noinline=True,strip_debug=True)
+            self.assertTrue(any('!Missed' in p.read_text() for p in records))
+            result=json.loads(subprocess.check_output([self.reader,root/'callee.bc',root/'image',*records]))
+            self.assertEqual(transaction(units(result),['helper'])['symbols'],['helper'])
+
+    def test_always_inline_passed_records_restore_callers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root,records=self.record_fixture(directory,alwaysinline=True,strip_debug=True)
+            self.assertTrue(any('AlwaysInline' in p.read_text() for p in records))
+            result=json.loads(subprocess.check_output([self.reader,root/'callee.bc',root/'image',*records]))
+            self.assertEqual(transaction(units(result),['helper'])['symbols'],['first','helper','middle','second'])
+
+    def test_inlined_private_definition_cannot_bind_another_files_static_name(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            (root/'a.c').write_text('static __attribute__((always_inline)) inline int helper(int x){return x*3+7;}__attribute__((noinline)) int first(int x){return helper(x)+1;}\n')
+            (root/'b.c').write_text('static __attribute__((used,noinline)) int helper(int x){return x+100;}int second(int x){return helper(x);}\n')
+            (root/'main.c').write_text('int first(int),second(int);int main(int n,char **v){return first(n)+second(n);}\n')
+            for stem in ['a','b','main']:
+                subprocess.run(['clang-18','-g','-O2','-fno-pie','-fsave-optimization-record','-foptimization-record-file='+str(root/(stem+'.yaml')),'-c',root/(stem+'.c'),'-o',root/(stem+'.o')],check=True,capture_output=True)
+            subprocess.run(['clang-18','-fno-pie','-no-pie',root/'a.o',root/'b.o',root/'main.o','-o',root/'image'],check=True,capture_output=True)
+            subprocess.run(['clang-18','-g','-O2','-emit-llvm','-Xclang','-disable-llvm-passes','-c',root/'a.c','-o',root/'source.bc'],check=True,capture_output=True)
+            result=json.loads(subprocess.check_output([self.reader,root/'source.bc',root/'image']))
+            helper,=[r for r in result['functions'] if r['function']=='helper']
+            self.assertEqual(helper['native_definitions'],[])
+            self.assertNotIn('helper',helper['native_copies'])
+            restored=json.loads(subprocess.check_output([self.reader,root/'source.bc',root/'image',root/'a.yaml']))
+            helper,=[r for r in restored['functions'] if r['function']=='helper']
+            self.assertEqual(helper['native_definitions'],[])
+            self.assertEqual(helper['native_copies'],['first'])
+
+    def test_inlining_record_with_unresolved_native_owner_refuses_entire_unit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root,records=self.record_fixture(directory,strip_debug=True)
+            subprocess.run(['llvm-objcopy-18','--strip-symbol=first',root/'image'],check=True,capture_output=True)
+            result=json.loads(subprocess.check_output([self.reader,root/'callee.bc',root/'image',*records]))
+            plan=transaction(units(result),['helper'])
+            self.assertEqual(plan['symbols'],[])
+            self.assertIn('unresolved_inline_record',{r['reason'] for r in plan['refusals']})
+
+    def test_bad_inlining_record_refuses_before_inventory_publication(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root,records=self.record_fixture(directory)
+            bad=root/'bad.yaml';bad.write_text('--- !Passed\nPass: inline\nName: Inlined\nFunction: first\nArgs: []\n...\n')
+            result=subprocess.run([self.reader,root/'callee.bc',root/'image',bad],capture_output=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn(b'lacks caller/callee',result.stderr)
+            self.assertEqual(result.stdout,b'')
+
+    def test_shared_command_discovers_record_directory(self):
+        from runtime.link_units import main,read
+        import importlib.util,shutil
+        path=Path(__file__).resolve().parents[1]/'tools/componentizer/native_set/relink_registered_image.py'
+        spec=importlib.util.spec_from_file_location('inline_record_retention',path)
+        linker=importlib.util.module_from_spec(spec);spec.loader.exec_module(linker)
+        with tempfile.TemporaryDirectory() as directory:
+            root,records=self.record_fixture(directory,strip_debug=True)
+            image=root/'metadata-image';image.mkdir();(image/'inlining').mkdir()
+            (image/'inlining/stale.yaml').write_text('stale from an older object')
+            raw=root/'raw';raw.mkdir()
+            linker.retain_inlining_records(records,image,raw,replace=True)
+            self.assertFalse((image/'inlining/stale.yaml').exists())
+            shutil.copyfile(root/'image',image/'image')
+            (root/'changed').write_text('helper\n')
+            main(['--reader',str(self.reader),'--source',str(root/'callee.bc'),'--image',str(image/'image'),'--functions',str(root/'changed'),'--out',str(root/'out')])
+            self.assertEqual(read(root/'out/transaction.json.gz')['symbols'],['first','helper','middle','second'])
+
     def test_directional_units_do_not_merge_other_helper_callers(self):
         self.assertEqual(transaction(self.prepared, ['first'])['symbols'], ['first'])
         self.assertEqual(transaction(self.prepared, ['middle', 'other'])['symbols'], ['first', 'other'])

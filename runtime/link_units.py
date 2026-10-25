@@ -43,6 +43,8 @@ def units(inventory):
             failures.append(dict(symbol=name, reason='missing_native_range_accounting'))
         elif function['unresolved_native_ranges']:
             failures.append(dict(symbol=name, reason='unresolved_native_range'))
+        if function.get('unresolved_inline_records', 0):
+            failures.append(dict(symbol=name, reason='unresolved_inline_record'))
         for symbol in copies:
             candidates = entries[symbol]
             if len(candidates) != 1:
@@ -130,9 +132,16 @@ def main(arguments=None):
     parser.add_argument('--image', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--functions', type=Path)
+    parser.add_argument('--inlining-record', type=Path, action='append', default=[],
+                        help='LLVM YAML inlining records from this image link')
     args = parser.parse_args(arguments)
     args.out.mkdir(parents=True, exist_ok=True)
     command = [str(p.resolve()) for p in [args.reader, args.source, args.image]]
+    records = args.inlining_record
+    record_directory = args.image.resolve().parent/'inlining'
+    if not records and record_directory.is_dir():
+        records = sorted(record_directory.glob('*.yaml'))
+    command.extend(str(p.resolve()) for p in records)
     (args.out/'command.json').write_text(json.dumps(command)+'\n')
     process = subprocess.run(command, capture_output=True)
     (args.out/'reader.log').write_bytes(process.stderr)
@@ -165,6 +174,8 @@ def main(arguments=None):
             writer.writerow(['blocked_members_' + name, count])
         for name in ['inline_ranges', 'unresolved_native_ranges', 'ir_instructions_without_location']:
             writer.writerow([name, inventory[name]])
+        for name in ['optimization_inline_records', 'ambiguous_inline_record_locations', 'unresolved_inline_record_owners']:
+            writer.writerow([name, inventory.get(name, 0)])
     print(json.dumps(dict(functions=len(prepared), source_units=dict(counts),
                           scope='preparation only; no execution or relinkability claim')))
 

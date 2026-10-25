@@ -14,6 +14,8 @@
 #include <llvm/Support/Path.h>
 #include <llvm/Support/SourceMgr.h>
 #include <llvm/Support/raw_ostream.h>
+#include <llvm/Remarks/RemarkParser.h>
+#include <llvm/Remarks/Remark.h>
 #include <functional>
 #include <map>
 #include <set>
@@ -55,7 +57,7 @@ static json::Array strings(const std::set<std::string> &values) {
 }
 struct Native {std::string name,section;uint64_t address,size;};
 int main(int argc,char **argv) {
- if(argc!=3){errs()<<"usage: link-units SOURCE.bc VMLINUX\n";return 2;}
+ if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...]\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[1],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
@@ -146,10 +148,20 @@ int main(int argc,char **argv) {
  for(auto &unit:dwarf->compile_units())visit(unit->getUnitDIE(false),{},false);
  // LLVM identities join declarations, never guessed numeric symbol suffixes.
  // Include IR provenance as well: later native optimization may elide ranges.
+ std::set<std::string> locatedDefinitions;
+ for(auto &[key,owners]:definitions)locatedDefinitions.insert(owners.begin(),owners.end());
  std::map<std::string,Source> roots;
  for(auto &f:*module)if(!f.isDeclaration()){
   roots[f.getName().str()]=source(f.getSubprogram());
   if(symbols.count(f.getName().str())){
+   if(f.hasLocalLinkage()&&!definitions[roots[f.getName().str()]].count(f.getName().str())){
+    // Another source file may retain the same static name after this
+    // definition was inlined away. A spelling alone cannot bind its body.
+    if(!locatedDefinitions.count(f.getName().str())){
+     ++unresolved[roots[f.getName().str()]];++unresolvedRanges;
+    }
+    continue;
+   }
    copies[roots[f.getName().str()]].insert(f.getName().str());
    definitions[roots[f.getName().str()]].insert(f.getName().str());
   }
@@ -169,6 +181,120 @@ int main(int argc,char **argv) {
    }
   }
  }
+ // Inlining records precede later optimization that can erase an inline
+ // scope from DWARF altogether (observed for tracefs_initialized). Keep
+ // actual inliner edges as well as final surviving ranges. Records do not
+ // bind native symbols by spelling: IR and DWARF supply their owners. Paths may be
+ // relative to the original compilation directory; a unique path suffix
+ // joins them without guessing LLVM's promoted numeric symbol suffixes.
+ std::set<Source> declarations;
+ std::map<Source,uint64_t> recordUnresolved;
+ for(auto &[key,owners]:copies)if(known(key))declarations.insert(key);
+ for(auto &[name,key]:roots)if(known(key))declarations.insert(key);
+ auto compatible=[](StringRef full,StringRef recorded){
+  return full==recorded || (!sys::path::is_absolute(recorded)&&
+   full.ends_with(("/"+recorded).str()));
+ };
+ std::map<std::string,std::set<Source>> namedDeclarations;
+ for(auto &key:declarations)namedDeclarations[std::get<2>(key)].insert(key);
+ for(auto &[name,key]:roots)if(known(key))namedDeclarations[name].insert(key);
+ for(auto &[key,owners]:definitions)if(known(key))
+  for(auto &name:owners)namedDeclarations[name].insert(key);
+ uint64_t inlineRecords=0,ambiguousRecords=0;
+ auto recordSource=[&](const remarks::Argument &argument)->Source {
+  std::set<Source> candidates;
+  std::string file=argument.Loc?path("",argument.Loc->SourceFilePath):"";
+  unsigned line=argument.Loc?argument.Loc->SourceLine:0;
+  for(auto &key:namedDeclarations[argument.Val.str()])
+   if(file.empty()||compatible(std::get<0>(key),file))candidates.insert(key);
+  std::set<Source> exactNames;
+  for(auto &key:candidates)if(std::get<2>(key)==argument.Val)exactNames.insert(key);
+  if(!exactNames.empty())candidates=std::move(exactNames);
+  if(candidates.empty()&&argument.Loc){
+   // Remarks locate the opening scope, while DWARF names the declaration.
+   // The source IR supplies this exact correspondence for promoted names.
+   for(auto &f:*module)if(!f.isDeclaration()&&f.getSubprogram()&&
+      compatible(std::get<0>(source(f.getSubprogram())),file)&&
+      f.getSubprogram()->getScopeLine()==line)candidates.insert(source(f.getSubprogram()));
+  }
+  if(candidates.size()==1)return *candidates.begin();
+  if(candidates.size()>1){
+   ++ambiguousRecords;
+   for(auto &key:candidates)++recordUnresolved[key];
+  }
+  Source result{file,line,argument.Val.str()};
+  if(known(result))namedDeclarations[argument.Val.str()].insert(result);
+  return result;
+ };
+ std::map<Source,std::set<Source>> inlinedInto;
+ std::set<Source> recordNodes;
+ for(int index=3;index<argc;++index){
+  auto buffer=MemoryBuffer::getFile(argv[index]);
+  if(!buffer){errs()<<"cannot read inlining records: "<<argv[index]<<'\n';return 1;}
+  if((*buffer)->getBuffer().empty())continue; // Valid empty ThinLTO backend.
+  auto parser=remarks::createRemarkParser(remarks::Format::YAML,(*buffer)->getBuffer());
+  if(!parser){errs()<<toString(parser.takeError())<<'\n';return 1;}
+  while(true){
+   auto next=(*parser)->next();
+   if(!next){
+    auto error=next.takeError();
+    if(error.isA<remarks::EndOfFileError>()){consumeError(std::move(error));break;}
+    errs()<<toString(std::move(error))<<'\n';return 1;
+   }
+   auto &remark=**next;
+   if(remark.RemarkType!=remarks::Type::Passed ||
+      (remark.RemarkName!="Inlined"&&remark.RemarkName!="AlwaysInline"))continue;
+   const remarks::Argument *callee=nullptr,*caller=nullptr;
+   for(auto &argument:remark.Args){
+    if(argument.Key=="Callee")callee=&argument;
+    if(argument.Key=="Caller")caller=&argument;
+   }
+   if(!callee||!caller||callee->Val.empty()||caller->Val.empty()){
+    errs()<<"inlining record lacks caller/callee\n";return 1;
+   }
+   Source child=recordSource(*callee),parent=recordSource(*caller);
+   inlinedInto[child].insert(parent);++inlineRecords;
+   recordNodes.insert(child);recordNodes.insert(parent);
+  }
+ }
+ // A caller can itself have been inlined. Resolve the complete graph before
+ // publishing any additions, so counts do not depend on traversal order.
+ std::map<Source,std::set<std::string>> additions;
+ std::map<Source,uint64_t> unknownAdditions,recordUnknownAdditions;
+ for(auto &key:recordNodes){
+  std::set<Source> visited;std::vector<Source> pending{key};
+  while(!pending.empty()){
+   Source current=std::move(pending.back());pending.pop_back();
+   if(!visited.insert(current).second)continue;
+   additions[key].insert(copies[current].begin(),copies[current].end());
+   if(current!=key){
+    unknownAdditions[key]+=unresolved[current];
+   }
+   auto i=inlinedInto.find(current);
+   if(i!=inlinedInto.end())pending.insert(pending.end(),i->second.begin(),i->second.end());
+  }
+ }
+ // Without a surviving owner or a recorded path to one, erased debug and
+ // symbol information is indistinguishable from a deleted caller. Refuse
+ // that source unit rather than publishing a known prefix of its copies.
+ uint64_t unresolvedRecordOwners=0;
+ for(auto &key:recordNodes)if(copies[key].empty()&&additions[key].empty()){
+  ++recordUnresolved[key];++unresolvedRecordOwners;
+ }
+ recordUnknownAdditions.clear();
+ for(auto &key:recordNodes){
+  std::set<Source> visited;std::vector<Source> pending{key};
+  while(!pending.empty()){
+   auto current=std::move(pending.back());pending.pop_back();
+   if(!visited.insert(current).second)continue;
+   if(current!=key)recordUnknownAdditions[key]+=recordUnresolved[current];
+   auto i=inlinedInto.find(current);
+   if(i!=inlinedInto.end())pending.insert(pending.end(),i->second.begin(),i->second.end());
+  }
+ }
+ for(auto &[key,owners]:additions)copies[key].insert(owners.begin(),owners.end());
+ for(auto &[key,count]:unknownAdditions)unresolved[key]+=count;
+ for(auto &[key,count]:recordUnknownAdditions)recordUnresolved[key]+=count;
  json::Array entries;
  for(auto &n:natives){
   std::string kind="missing_entry";uint64_t site=0;
@@ -186,6 +312,7 @@ int main(int argc,char **argv) {
    {"line",std::get<1>(key)},{"source_name",std::get<2>(key)},
    {"origin","llvm_definition"},
    {"unresolved_native_ranges",int64_t(unresolved[key])},
+   {"unresolved_inline_records",int64_t(recordUnresolved[key])},
    {"native_definitions",strings(definitions[key])},{"native_copies",strings(copies[key])}});
  }
  // Optimized IR has already erased many always-inline/static definitions.
@@ -199,12 +326,16 @@ int main(int argc,char **argv) {
    {"line",std::get<1>(key)},{"source_name",std::get<2>(key)},
    {"origin",definitions[key].empty()?"dwarf_inline":"dwarf_definition"},
    {"unresolved_native_ranges",int64_t(unresolved[key])},
+   {"unresolved_inline_records",int64_t(recordUnresolved[key])},
    {"native_definitions",strings(definitions[key])},{"native_copies",strings(owners)}});
  }
  outs()<<formatv("{0:2}\n",json::Value(json::Object{{"schema",3},
   {"llvm_definitions",int64_t(roots.size())},
   {"functions",std::move(functions)},{"entries",std::move(entries)},
   {"inline_ranges",int64_t(inlineDies)},{"unresolved_native_ranges",int64_t(unresolvedRanges)},
+  {"optimization_inline_records",int64_t(inlineRecords)},
+  {"ambiguous_inline_record_locations",int64_t(ambiguousRecords)},
+  {"unresolved_inline_record_owners",int64_t(unresolvedRecordOwners)},
   {"ir_instructions_without_location",int64_t(missingLocations)},
   {"scope","Source-derived preparation inventory; observed provenance is not a complete live-frame or source-dependency proof."}}));
 }

@@ -309,7 +309,10 @@ def main():
   (o/'table-entry-types.json.gz').write_bytes(gzip.compress(report.read_bytes()))
   (o/'table-entry-types.btf.gz').write_bytes(gzip.compress(completed.read_bytes()))
   final_output=w/'table-image'
-  run('table-relink',['python3',helper/'relink_registered_image.py','--base',base,'--source',source,'--machine-object',image_output/'vmlinux.o','--native-set',native,'--typed-globals','--btf-source',completed,'--output',final_output,'--raw',o/'table-image'])
+  table_command=['python3',helper/'relink_registered_image.py','--base',base,'--source',source,'--machine-object',image_output/'vmlinux.o','--native-set',native,'--typed-globals','--btf-source',completed,'--output',final_output,'--raw',o/'table-image']
+  for record in sorted((image_output/'inlining').glob('*.yaml')):
+   table_command+=['--inlining-record',record]
+  run('table-relink',table_command)
   image_output=final_output
  image=image_output/'arch/x86/boot/bzImage'
  (o/'ready.json.gz').write_bytes(gzip.compress(json.dumps(dict(image=str(image),sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode()))

@@ -18,6 +18,20 @@ import shutil
 LINK_OBJECTS = ("init/version-timestamp.o",)
 
 
+def retain_inlining_records(records, output, raw, *, replace=False):
+    # Read first: a metadata-only relink can retain records from this folder.
+    retained = [Path(record).read_bytes() for record in records]
+    directory = Path(output)/'inlining'
+    directory.mkdir(exist_ok=True)
+    if replace:
+        for record in directory.glob('*.yaml'):
+            record.unlink()
+    for index, contents in enumerate(retained):
+        (directory/('retained-'+str(index)+'.yaml')).write_bytes(contents)
+    for record in directory.glob('*.yaml'):
+        (Path(raw)/(record.name+'.gz')).write_bytes(gzip.compress(record.read_bytes()))
+
+
 def configured_objtool_command(base, obj):
     """Keep the actual configured unwind, IBT and validation options."""
     recipe = Path(base)/'.vmlinux.o.cmd'
@@ -210,6 +224,8 @@ def main():
                         help="Describe non-struct VAR storage as a typed field at offset zero (default; --no-typed-globals reproduces legacy images)")
     parser.add_argument("--machine-object", type=Path,
                         help="Relink an unchanged aggregate machine object instead of rebuilding registrations")
+    parser.add_argument("--inlining-record", type=Path, action="append", default=[],
+                        help="Retain compiler inlining records with an unchanged machine object")
     parser.add_argument("--btf-source", type=Path,
                         help="Its linked image BTF; append storage views without renumbering existing IDs")
     parser.add_argument("--interface-btf", type=Path,
@@ -440,11 +456,18 @@ def main():
             with gzip.open(raw / "retained-initcalls.json.gz", "wt") as stream:
                 json.dump(audit, stream, indent=2)
         (output / ".tmp_initcalls.lds").write_bytes(initcalls)
+        inlining = output / "inlining"
+        inlining.mkdir(exist_ok=True)
+        for record in inlining.glob('*.yaml'):
+            record.unlink()
         run("lto-link", ["ld.lld-18", "--threads=1", "-m", "elf_x86_64", "-mllvm",
                          "-import-instr-limit=5", "-z", "noexecstack", "-r", "-o", "vmlinux.o",
                          "-T", ".tmp_initcalls.lds", "--whole-archive", "vmlinux.a", "--no-whole-archive",
-                         "--start-group", "--end-group"])
+                         "--start-group", "--end-group", "--opt-remarks-filename",
+                         inlining / "inline.yaml", "--opt-remarks-format", "yaml",
+                         "--opt-remarks-passes", "(inline|always-inline)"])
         run("objtool", configured_objtool_command(base, "vmlinux.o"))
+    retain_inlining_records(args.inlining_record, output, raw, replace=bool(args.machine_object))
     flags = {}
     for mode, path in (("c", "kernel/ebpfos/.native_set.o.cmd"), ("asm", "arch/x86/kernel/.head_64.o.cmd")):
         command = dependencies(saved(path))
