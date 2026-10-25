@@ -1,0 +1,19 @@
+{
+  "raw": "results/rt-contained-views-20261025-01",
+  "kernel": "164c0658649d42a956b8f4c7eb062aaff6fc07bc",
+  "source_snapshot": "shared-source.tar.gz plus stable source-files.json.gz; captured U effects and RT consumer working changes, not adopted",
+  "models": "same configured full Linux mem.c units; retained full reader versus captured differential reader",
+  "guest": "runtime.pipeline.guest with identical compiled runtime/host/object_link.cpp, workload, module and image; native-comparison",
+  "sessions": [
+    "full.jsonl.gz",
+    "diff.jsonl.gz"
+  ],
+  "workload": "tests/object-views/native_workload.c optional offsets mode; selected files opened before view descriptors close",
+  "source_guards": {
+    "guard_a": "if offset != 777 write original f_pos=0; return 7",
+    "guard_b": "if offset != 888 write original f_pos=0; return 9"
+  },
+  "effects_extension": null,
+  "scope": "test workload and evidence only; source-contained native versions trusted like modules; no compiler/framework adoption or frozen 3707/1465 census replay",
+  "scratch_cap_gib": 40
+}

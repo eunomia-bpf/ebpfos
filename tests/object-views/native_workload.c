@@ -60,20 +60,26 @@ int main(int argc,char **argv)
   }
   return rt_object_view_select(RT_OBJECT_MANAGER_PATH,-1)?7:0;
  }
- int hold=!strcmp(argv[1],"hold");long expected=hold?7:strtol(argv[1],NULL,10);
+ int hold=!strcmp(argv[1],"hold")||!strcmp(argv[1],"hold-nine");
+ int offsets=argc>2&&!strcmp(argv[2],"offsets");long expected=hold?(!strcmp(argv[1],"hold-nine")?9:7):strtol(argv[1],NULL,10);
  int fd=open(RT_OBJECT_PATH,O_RDONLY);if(fd<0)return 6;
  if(rt_object_view_select(RT_OBJECT_MANAGER_PATH,-1))return 7;
- cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(hold?2:1,&cpus);if(sched_setaffinity(0,sizeof(cpus),&cpus))return 8;
+ cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(hold?(expected==7?2:1):offsets?3:1,&cpus);if(sched_setaffinity(0,sizeof(cpus),&cpus))return 8;
  if(hold){const char *ready=getenv("RT_WORKLOAD_READY_FD");if(!ready)return 9;int channel=atoi(ready);int64_t pid=getpid();if(write(channel,&pid,sizeof(pid))!=sizeof(pid))return 10;close(channel);}
- puts("version,sample,calls,begin_ns,end_ns,errors");
+ if(offsets&&hold){unsigned attempt;for(attempt=0;attempt<30000&&access("/output/run-native",F_OK);++attempt)usleep(1000);if(attempt==30000)return 18;}
+ puts(offsets?"version,sample,calls,begin_ns,end_ns,errors,zero_offsets,777_offsets,888_offsets":"version,sample,calls,begin_ns,end_ns,errors");
  unsigned samples=hold?80:21,calls=100000;
  for(unsigned sample=0;sample<samples;++sample){
-  unsigned errors=0;uint64_t begin=now();
-  for(unsigned i=0;i<calls;++i)errors+=lseek(fd,0,SEEK_SET)!=expected;
-  uint64_t end=now();printf("%ld,%u,%u,%llu,%llu,%u\n",expected,sample,calls,(unsigned long long)begin,(unsigned long long)end,errors);
+  unsigned errors=0,used[3]={0};const long positions[3]={0,777,888};uint64_t begin=now();
+  if(offsets){for(unsigned i=0;i<calls;++i){unsigned index=i%3;++used[index];errors+=lseek(fd,positions[index],SEEK_SET)!=expected;}}
+  else for(unsigned i=0;i<calls;++i)errors+=lseek(fd,0,SEEK_SET)!=expected;
+  uint64_t end=now();printf("%ld,%u,%u,%llu,%llu,%u",expected,sample,calls,(unsigned long long)begin,(unsigned long long)end,errors);
+  if(offsets)printf(",%u,%u,%u",used[0],used[1],used[2]);putchar('\n');
   if(errors)return 11;
  }
  fflush(stdout);
  if(hold){unsigned attempt;for(attempt=0;attempt<30000&&access("/output/release-native",F_OK);++attempt)usleep(1000);if(attempt==30000)return 12;}
- long final=lseek(fd,0,SEEK_SET);close(fd);return final!=expected;
+ uint64_t begin=now();long final=lseek(fd,0,SEEK_SET);uint64_t end=now();close(fd);
+ if(offsets)printf("%ld,%u,1,%llu,%llu,%u,1,0,0\n",expected,samples,(unsigned long long)begin,(unsigned long long)end,(unsigned)(final!=expected));
+ return final!=expected;
 }
