@@ -1,4 +1,5 @@
 """Python entry point to the same C++ comparison used by RT's host linker."""
+import functools
 import hashlib
 import json
 import os
@@ -9,12 +10,25 @@ import subprocess
 HERE = Path(__file__).resolve().parent
 
 
-def checker():
+@functools.cache
+def compiler_dependencies():
     flags = shlex.split(subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
                                                 '--system-libs', '--libs', 'support'], text=True))
     libraries = shlex.split(subprocess.check_output(['llvm-config-18', '--link-shared', '--libfiles', 'support'], text=True))
+    # The shared checker now includes the IR matcher and source resolver.
+    # Ask the compiler for their transitive headers; a contract.h-only key
+    # would silently reuse stale field or dependence analysis.
+    dependencies = subprocess.check_output(['clang++-18', '-MM', '-MT', 'checker',
+        str(HERE / 'contract.cpp'), *flags, '-std=c++17'], stderr=subprocess.DEVNULL, text=True)
+    sources = shlex.split(dependencies.replace('\\\n', ' ').split(':', 1)[1])
+    return flags,libraries,sources
+
+
+@functools.cache
+def checker():
+    flags,libraries,sources=compiler_dependencies()
     key = hashlib.sha256()
-    for path in [HERE / 'contract.cpp', HERE / 'contract.h', *map(Path, libraries)]:
+    for path in [*map(Path, sources), *map(Path, libraries)]:
         with path.open('rb') as stream:
             for block in iter(lambda: stream.read(1 << 20), b''):
                 key.update(block)

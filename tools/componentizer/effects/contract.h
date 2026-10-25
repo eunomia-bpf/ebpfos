@@ -10,6 +10,9 @@
 #include <vector>
 
 namespace ebpfos::effects {
+namespace differential {
+inline llvm::json::Object compare(const llvm::json::Value &,const llvm::json::Value &,const llvm::json::Value &);
+}
 struct WriteRange {unsigned bits;uint64_t minimum,maximum;};
 inline bool range(const llvm::json::Value *value,WriteRange &out) {
   auto *object=value ? value->getAsObject() : nullptr;if(!object)return false;
@@ -230,6 +233,8 @@ inline llvm::json::Object compare(const llvm::json::Value &old,const llvm::json:
   using namespace llvm;
   auto *a=old.getAsObject();auto *b=candidate.getAsObject();
   auto refuse=[](StringRef reason){return json::Object{{"allowed",false},{"reason",reason},{"differences",json::Array{}}};};
+  if((a && a->getInteger("format")==2) || (b && b->getInteger("format")==2))
+    return differential::compare(old,candidate,extensions);
   if(!a || !b || a->getInteger("format")!=1 || b->getInteger("format")!=1)return refuse("unsupported_effect_format");
   if(!a->getBoolean("complete").value_or(false) || !b->getBoolean("complete").value_or(false)) {
     auto result=refuse("unresolved_source_effects");
@@ -257,3 +262,5 @@ inline llvm::json::Object compare(const llvm::json::Value &old,const llvm::json:
       {"guarded_update",guarded}};
 }
 } // namespace ebpfos::effects
+
+#include "differential.h"

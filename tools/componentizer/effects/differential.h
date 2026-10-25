@@ -1,0 +1,511 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+// Paired source IR, forward dependence slicing, and the existing source resolver.
+#include "source_effects_core.h"
+#include "protocol_uses.h"
+#include "llvm/Analysis/PostDominators.h"
+#include "llvm/Analysis/CaptureTracking.h"
+#include "llvm/Support/Base64.h"
+#include "llvm/Support/SHA256.h"
+#include "llvm/ADT/StringExtras.h"
+#include <deque>
+#include <numeric>
+#include <unordered_map>
+
+namespace ebpfos::effects::differential {
+using namespace llvm;
+using source::codeType;
+inline bool ignored(const Instruction &instruction) {
+  if (isa<DbgInfoIntrinsic>(instruction))return true;
+  auto *call=dyn_cast<IntrinsicInst>(&instruction);
+  return call && (call->getIntrinsicID()==Intrinsic::lifetime_start || call->getIntrinsicID()==Intrinsic::lifetime_end);
+}
+inline std::string string(const json::Value &value) {
+  std::string result;raw_string_ostream out(result);out<<value;return result;
+}
+inline std::string shape(const Instruction &instruction) {
+  Instruction *copy=instruction.clone();copy->setName("");
+  SmallVector<std::pair<unsigned,MDNode *>,8> metadata;copy->getAllMetadata(metadata);
+  for(auto &entry:metadata)copy->setMetadata(entry.first,nullptr);
+  BasicBlock *block=BasicBlock::Create(instruction.getContext(),"block");
+  for(unsigned i=0;i<copy->getNumOperands();++i) {
+    auto *type=copy->getOperand(i)->getType();
+    if(type->isLabelTy())copy->setOperand(i,block);
+    else if(type->isMetadataTy())copy->setOperand(i,MetadataAsValue::get(instruction.getContext(),MDNode::get(instruction.getContext(),{})));
+    else if(type->isTokenTy())copy->setOperand(i,ConstantTokenNone::get(instruction.getContext()));
+    else copy->setOperand(i,UndefValue::get(type));
+  }
+  std::string result;raw_string_ostream out(result);copy->print(out);
+  if(auto *gep=dyn_cast<GEPOperator>(&instruction))out<<";source="<<codeType(gep->getSourceElementType());
+  source::Reader reader(*const_cast<Module *>(instruction.getModule()));
+  SmallVector<StringRef,32> metadataNames;instruction.getContext().getMDKindNames(metadataNames);
+  for(auto &entry:metadata)if(entry.first!=LLVMContext::MD_dbg && entry.first!=instruction.getContext().getMDKindID("srcloc")) {
+    SmallVector<const Metadata *,8> active;
+    out<<";metadata="<<metadataNames[entry.first]<<":"<<reader.primitiveMetadata(entry.second,active);
+  }
+  if(auto *call=dyn_cast<CallBase>(&instruction)){out<<";attributes=";call->getAttributes().print(out);}
+  copy->deleteValue();block->deleteValue();return result;
+}
+inline json::Object interface(Function &function) {
+  source::Reader reader(*function.getParent(),{function.getName().str(),true,false,{},{},{},{}});
+  json::Array types,details;
+  if(auto *debug=function.getSubprogram();debug && debug->getType()) {
+    for(DIType *type:debug->getType()->getTypeArray()) {
+      SmallPtrSet<DIType *,16> active;types.push_back(source::sharedType(type,active));
+      active.clear();reader.overlapTypes(type,"",details,active,false,false);
+    }
+  }
+  std::string attributes;raw_string_ostream out(attributes);function.getAttributes().print(out);
+  json::Object extras{{"linkage",unsigned(function.getLinkage())},{"visibility",unsigned(function.getVisibility())},
+    {"section",function.getSection()},{"alignment",function.getAlign().valueOrOne().value()},
+    {"unnamed_address",unsigned(function.getUnnamedAddr())},{"dso_local",function.isDSOLocal()}};
+  if(function.hasPersonalityFn())extras["personality"]=source::codeConstant(function.getPersonalityFn());
+  if(function.hasPrefixData())extras["prefix"]=source::codeConstant(function.getPrefixData());
+  if(function.hasPrologueData())extras["prologue"]=source::codeConstant(function.getPrologueData());
+  SmallVector<std::pair<unsigned,MDNode *>,8> attachments;function.getAllMetadata(attachments);
+  SmallVector<StringRef,32> metadataNames;function.getContext().getMDKindNames(metadataNames);
+  for(auto &attachment:attachments)if(attachment.first!=LLVMContext::MD_dbg) {
+    SmallVector<const Metadata *,8> active;extras["metadata:"+metadataNames[attachment.first].str()]=reader.primitiveMetadata(attachment.second,active);
+  }
+  if(auto *debug=function.getSubprogram();debug && debug->getRawAnnotations()) {
+    SmallVector<const Metadata *,8> active;extras["source_annotations"]=reader.primitiveMetadata(debug->getRawAnnotations(),active);
+  }
+  return json::Object{{"type",codeType(function.getFunctionType())},{"source",std::move(types)},{"extras",std::move(extras)},
+    {"source_details",std::move(details)},{"attributes",attributes},{"convention",unsigned(function.getCallingConv())},
+    {"address_space",function.getAddressSpace()}};
+}
+
+inline bool observesMemory(const Instruction *instruction) {
+  if(instruction->mayReadFromMemory() || isa<FenceInst>(instruction))return true;
+  if(auto *call=dyn_cast<CallBase>(instruction)) {
+    if(call->isInlineAsm())return true;
+    if(auto *target=call->getCalledFunction();target && target->getIntrinsicID()==Intrinsic::read_register)return true;
+  }
+  if(auto *store=dyn_cast<StoreInst>(instruction)) {
+    if(store->isAtomic() || store->isVolatile() || store->getValueOperand()->getType()->isPointerTy())return true;
+    SmallPtrSet<const Value *,32> seen;std::vector<const Value *> todo{store->getValueOperand()};
+    while(!todo.empty()) {
+      auto *value=todo.back();todo.pop_back();if(!seen.insert(value).second)continue;
+      if(auto *operation=dyn_cast<Operator>(value)) {
+        if(operation->getOpcode()==Instruction::PtrToInt)return true;
+        for(auto &operand:operation->operands())todo.push_back(operand);
+      }
+    }
+  }
+  if(auto *returned=dyn_cast<ReturnInst>(instruction))if(auto *value=returned->getReturnValue())return !value->getType()->isIntegerTy();
+  return false;
+}
+inline bool undefined(const Value *value,SmallPtrSetImpl<const Value *> &seen) {
+  if(!seen.insert(value).second)return false;
+  if(isa<UndefValue>(value) || isa<PoisonValue>(value))return true;
+  if(auto *instruction=dyn_cast<Instruction>(value))for(auto &operand:instruction->operands())if(undefined(operand,seen))return true;
+  return false;
+}
+
+struct Graph {
+  Function &function;
+  std::vector<const Instruction *> nodes;
+  DenseMap<const Instruction *,unsigned> ids;
+  DenseMap<const BasicBlock *,unsigned> blocks;
+  std::vector<std::string> shapes;
+  std::vector<std::vector<unsigned>> users,controlUsers,memoryUsers;
+  std::vector<std::set<unsigned>> controls;
+  std::set<unsigned> effects;
+  std::map<const GlobalValue *,std::string> symbolCache;
+  bool addressEscapes() {
+    std::set<const Value *> seen;std::vector<const Value *> todo{&function};
+    while(!todo.empty()) {
+      auto *value=todo.back();todo.pop_back();if(!seen.insert(value).second)continue;
+      if(auto *target=dyn_cast<Function>(value)) {
+        for(auto &instruction:instructions(target))if(!ignored(instruction))for(auto &operand:instruction.operands()) {
+          auto *call=dyn_cast<CallBase>(&instruction);bool direct=call && &operand==&call->getCalledOperandUse() && call->getCalledFunction();
+          if(operand.get()==&function && !direct)return true;
+          if(isa<Constant>(operand))todo.push_back(operand);
+        }
+      } else if(auto *global=dyn_cast<GlobalVariable>(value)) {if(global->hasInitializer())todo.push_back(global->getInitializer());}
+      else if(auto *constant=dyn_cast<Constant>(value))for(auto &operand:constant->operands()) {
+        if(operand.get()==&function)return true;
+        todo.push_back(operand);
+      }
+    }
+    return false;
+  }
+  explicit Graph(Function &function):function(function) {
+    bool escaped=addressEscapes();
+    DenseMap<const AllocaInst *,bool> privateAllocations;
+    auto privateMemory=[&](const Value *pointer) {
+      auto *allocation=dyn_cast<AllocaInst>(getUnderlyingObject(pointer));if(!allocation)return false;
+      auto found=privateAllocations.find(allocation);
+      if(found==privateAllocations.end())found=privateAllocations.try_emplace(allocation,!PointerMayBeCaptured(allocation,true,true)).first;
+      return found->second;
+    };
+    unsigned n=0;for(auto &block:function)blocks[&block]=n++;
+    for(auto &instruction:instructions(function))if(!ignored(instruction)) {
+      ids[&instruction]=nodes.size();nodes.push_back(&instruction);shapes.push_back(shape(instruction));
+    }
+    users.resize(nodes.size());controlUsers.resize(nodes.size());memoryUsers.resize(nodes.size());controls.resize(nodes.size());
+    auto add=[&](const Instruction *from,unsigned to,bool control=false) {
+      auto found=ids.find(from);if(found==ids.end())return;
+      (control?controlUsers:users)[found->second].push_back(to);
+      if(control)controls[to].insert(found->second);
+    };
+    PostDominatorTree post(function);
+    for(unsigned i=0;i<nodes.size();++i) {
+      auto &instruction=*nodes[i];
+      for(auto &operand:instruction.operands())if(auto *input=dyn_cast<Instruction>(operand.get()))add(input,i);
+      if(auto *phi=dyn_cast<PHINode>(&instruction))for(auto *predecessor:phi->blocks())add(predecessor->getTerminator(),i);
+      bool effect=instruction.mayWriteToMemory() || isa<FenceInst>(instruction);
+      if(auto *load=dyn_cast<LoadInst>(&instruction))effect|=load->isVolatile() || load->isAtomic();
+      if(auto *call=dyn_cast<CallBase>(&instruction)) {
+        auto *target=call->getCalledFunction();
+        effect|=!target || !target->isIntrinsic() || call->mayHaveSideEffects() || call->mayReadOrWriteMemory();
+      }
+      if(auto *returned=dyn_cast<ReturnInst>(&instruction))if(auto *value=returned->getReturnValue())
+        {SmallPtrSet<const Value *,32> seen;effect|=escaped || !value->getType()->isIntegerTy() || undefined(value,seen);}
+      // Private, non-escaping stack construction is not a shared-state
+      // effect. Its writes still participate in memory dependence below.
+      if(auto *store=dyn_cast<StoreInst>(&instruction))if(privateMemory(store->getPointerOperand()))effect=false;
+      if(auto *load=dyn_cast<LoadInst>(&instruction))if(privateMemory(load->getPointerOperand()))effect=false;
+      if(auto *memory=dyn_cast<MemIntrinsic>(&instruction))if(privateMemory(memory->getRawDest()))effect=false;
+      if(effect)effects.insert(i);
+    }
+    for(auto &block:function) {
+      auto *terminator=block.getTerminator();
+      if(terminator->getNumSuccessors()<2)continue;
+      auto *node=post.getNode(&block);auto *end=node?node->getIDom():nullptr;
+      for(auto *successor:successors(&block)) {
+        auto *runner=post.getNode(successor);std::set<const DomTreeNodeBase<BasicBlock> *> seen;
+        while(runner && runner!=end && seen.insert(runner).second) {
+          if(auto *controlled=runner->getBlock())for(auto &instruction:*controlled)
+            if(auto id=ids.find(&instruction);id!=ids.end())add(terminator,id->second,true);
+          runner=runner->getIDom();
+        }
+      }
+    }
+    // Native register/frame assembly can observe a frame change without an
+    // explicit pointer operand. Do not classify that assembly as unaffected.
+    for(unsigned i=0;i<nodes.size();++i)if(isa<AllocaInst>(nodes[i]))
+      for(unsigned j=0;j<nodes.size();++j)if(auto *call=dyn_cast<CallBase>(nodes[j])) {
+        auto *target=call->getCalledFunction();
+        bool frame=call->isInlineAsm();
+        if(target && target->isIntrinsic())switch(target->getIntrinsicID()) {
+          case Intrinsic::read_register:case Intrinsic::frameaddress:case Intrinsic::returnaddress:
+          case Intrinsic::stacksave:case Intrinsic::stackrestore:frame=true;break;
+          default:break;
+        }
+        if(frame)memoryUsers[i].push_back(j);
+      }
+    // A changed write can affect subsequent reads and calls even without an
+    // SSA edge. BasicAA removes only proved non-aliasing memory dependencies.
+    DominatorTree dominance(function);TargetLibraryInfoImpl impl(Triple(function.getParent()->getTargetTriple()));
+    TargetLibraryInfo library(impl);AssumptionCache assumptions(function);
+    BasicAAResult basic(function.getParent()->getDataLayout(),function,library,assumptions,&dominance);
+    AAResults aliases(library);aliases.addAAResult(basic);
+    for(unsigned i=0;i<nodes.size();++i)if(nodes[i]->mayWriteToMemory())
+      for(unsigned j=0;j<nodes.size();++j)if(observesMemory(nodes[j])) {
+        if(!isPotentiallyReachable(nodes[i]->getNextNode()?nodes[i]->getNextNode():nodes[i],nodes[j],nullptr,&dominance))continue;
+        auto location=MemoryLocation::getOrNone(nodes[j]);
+        if(location && !isModSet(aliases.getModRefInfo(nodes[i],*location)))continue;
+        memoryUsers[i].push_back(j);
+      }
+  }
+  std::string local(const Value *value,const Function &owner) const {
+    if(auto *argument=dyn_cast<Argument>(value))return "arg:"+std::to_string(argument->getArgNo())+":"+codeType(value->getType());
+    if(auto *instruction=dyn_cast<Instruction>(value)) {
+      unsigned id=0;for(auto &item:instructions(owner))if(!ignored(item)) {if(&item==instruction)break;++id;}
+      return "node:"+std::to_string(id);
+    }
+    if(auto *block=dyn_cast<BasicBlock>(value)) {
+      unsigned id=0;for(auto &item:owner) {if(&item==block)break;++id;}return "block:"+std::to_string(id);
+    }
+    if(auto *constant=dyn_cast<Constant>(value))return source::codeConstant(constant);
+    std::string result;raw_string_ostream out(result);value->printAsOperand(out,true);return result;
+  }
+  std::string symbol(const GlobalValue *root) {
+    if(auto found=symbolCache.find(root);found!=symbolCache.end())return found->second;
+    std::set<const GlobalValue *> seen;std::vector<const Value *> pending{root};
+    std::map<std::string,std::string> records;
+    while(!pending.empty()) {
+      auto *value=pending.back();pending.pop_back();
+      auto *global=dyn_cast<GlobalValue>(value);
+      if(!global) {if(auto *constant=dyn_cast<Constant>(value))for(auto &operand:constant->operands())pending.push_back(operand);continue;}
+      if(!seen.insert(global).second)continue;
+      std::string record;raw_string_ostream out(record);
+      if(auto *target=dyn_cast<Function>(global)) {
+        if(target->isIntrinsic()) {out<<codeType(target->getFunctionType());}
+        else {
+          out<<interface(*const_cast<Function *>(target));
+          for(auto &instruction:instructions(target))if(!ignored(instruction)) {
+            out<<shape(instruction)<<":";
+            for(auto &operand:instruction.operands()) {out<<local(operand,*target)<<";";if(isa<Constant>(operand))pending.push_back(operand);}
+          }
+        }
+      } else if(auto *storage=dyn_cast<GlobalVariable>(global)) {
+        out<<codeType(storage->getValueType())<<":"<<storage->isConstant()<<":"<<unsigned(storage->getLinkage())<<":"<<storage->getAddressSpace()<<":"<<unsigned(storage->getThreadLocalMode())<<":"
+          <<storage->getAlign().valueOrOne().value()<<":"<<storage->getSection()<<":"<<unsigned(storage->getVisibility());
+        if(storage->hasInitializer()) {out<<source::codeConstant(storage->getInitializer());pending.push_back(storage->getInitializer());}
+        // Source storage can change while its physical IR layout stays the
+        // same (field names, pointer tags or overlapping views). Such a
+        // reference is changed and must reach the existing field resolver.
+        source::Reader reader(*const_cast<Module *>(storage->getParent()));
+        SmallVector<DIGlobalVariableExpression *,4> declarations;storage->getDebugInfo(declarations);
+        for(auto *declaration:declarations) {
+          auto *type=declaration->getVariable()->getType();SmallPtrSet<DIType *,16> active;json::Array details;
+          out<<source::sharedType(type,active);active.clear();reader.overlapTypes(type,"",details,active,false,false);out<<json::Value(std::move(details));
+        }
+      } else if(auto *alias=dyn_cast<GlobalAlias>(global)) {
+        out<<"alias:"<<codeType(alias->getValueType())<<":"<<source::codeConstant(alias->getAliasee());pending.push_back(alias->getAliasee());
+      } else if(auto *indirect=dyn_cast<GlobalIFunc>(global)) {
+        out<<"ifunc:"<<codeType(indirect->getValueType())<<":"<<source::codeConstant(indirect->getResolver());pending.push_back(indirect->getResolver());
+      } else {out<<"unresolved_symbol:"<<global->getName();}
+      records[global->getName().str()]=std::move(record);
+    }
+    SHA256 digest;digest.update(function.getParent()->getModuleInlineAsm());
+    for(auto &entry:records) {digest.update(entry.first);digest.update(entry.second);}
+    auto bytes=digest.final();return symbolCache[root]=toHex(bytes,true);
+  }
+  std::string constant(const Value *value) {
+    std::string result=local(value,function);std::vector<const Value *> todo{value};std::set<const Value *> seen;
+    while(!todo.empty()) {
+      auto *item=todo.back();todo.pop_back();if(!seen.insert(item).second)continue;
+      if(auto *global=dyn_cast<GlobalValue>(item))result+=";source="+symbol(global);
+      else if(auto *constant=dyn_cast<Constant>(item))for(auto &operand:constant->operands())todo.push_back(operand);
+    }
+    return result;
+  }
+};
+
+struct Slice {
+  Graph &old,&candidate;
+  std::vector<int> forward,reverse;
+  std::vector<bool> a,b,executionA,executionB,memoryA,memoryB,seedA,seedB;
+  DenseMap<const BasicBlock *,const BasicBlock *> blockMap;
+  DenseMap<const Instruction *,std::string> identitiesA,identitiesB;
+  bool resourceLimit=false;
+  Slice(Graph &old,Graph &candidate):old(old),candidate(candidate),forward(old.nodes.size(),-1),reverse(candidate.nodes.size(),-1),
+    a(old.nodes.size()),b(candidate.nodes.size()),executionA(a.size()),executionB(b.size()),memoryA(a.size()),memoryB(b.size()) {
+    size_t n=a.size(),m=b.size();
+    // A compiler work limit refuses analysis; it never bounds execution.
+    if((n+1)>16000000/(m+1)) {resourceLimit=true;return;}
+    std::unordered_map<std::string,unsigned> operations;
+    auto intern=[&](const std::string &operation) {return operations.emplace(operation,operations.size()).first->second;};
+    std::vector<unsigned> keysA,keysB;for(auto &operation:old.shapes)keysA.push_back(intern(operation));
+    for(auto &operation:candidate.shapes)keysB.push_back(intern(operation));
+    std::vector<unsigned> table((n+1)*(m+1));
+    for(size_t i=n;i-->0;)for(size_t j=m;j-->0;)
+      table[i*(m+1)+j]=keysA[i]==keysB[j]?1+table[(i+1)*(m+1)+j+1]:
+        std::max(table[(i+1)*(m+1)+j],table[i*(m+1)+j+1]);
+    size_t i=0,j=0;
+    while(i<n && j<m) {
+      if(keysA[i]==keysB[j]) {forward[i]=j;reverse[j]=i;++i;++j;}
+      else if(table[(i+1)*(m+1)+j]>=table[i*(m+1)+j+1])++i;else ++j;
+    }
+    for(i=0;i<n;++i) {
+      identitiesA[old.nodes[i]]="old:"+std::to_string(i);
+      if(forward[i]<0)continue;
+      auto *before=old.nodes[i]->getParent(),*after=candidate.nodes[forward[i]]->getParent();
+      auto found=blockMap.find(before);if(found==blockMap.end())blockMap[before]=after;else if(found->second!=after)found->second=nullptr;
+    }
+    for(j=0;j<m;++j)identitiesB[candidate.nodes[j]]=reverse[j]<0?"new:"+std::to_string(j):"old:"+std::to_string(reverse[j]);
+    for(i=0;i<n;++i) {
+      int matched=forward[i];
+      if(matched<0) {a[i]=true;continue;}
+      auto *left=old.nodes[i],*right=candidate.nodes[matched];bool same=left->getNumOperands()==right->getNumOperands();
+      if(same)for(unsigned k=0;k<left->getNumOperands();++k)if(!sameOperand(left->getOperand(k),right->getOperand(k))) {same=false;break;}
+      if(!same)a[i]=b[matched]=true;
+    }
+    for(j=0;j<m;++j)if(reverse[j]<0)b[j]=true;
+    // Control dependence can change even when an instruction itself matches.
+    for(i=0;i<n;++i)if(forward[i]>=0) {
+      std::set<unsigned> mapped;bool valid=true;
+      for(auto controller:old.controls[i]) {if(forward[controller]<0)valid=false;else mapped.insert(forward[controller]);}
+      if(!valid || mapped!=candidate.controls[forward[i]]) {a[i]=b[forward[i]]=true;executionA[i]=executionB[forward[i]]=true;}
+    }
+    seedA=a;seedB=b;
+    bool changed=true;
+    while(changed) {
+      changed=false;
+      auto mark=[&](std::vector<bool> &set,unsigned index) {if(!set[index]) {set[index]=true;changed=true;}};
+      for(i=0;i<n;++i)if(a[i]) {
+        if(forward[i]>=0) {mark(b,forward[i]);if(memoryA[i] && !memoryB[forward[i]]) {memoryB[forward[i]]=true;changed=true;}}
+        for(auto user:old.users[i]) {mark(a,user);if(memoryA[i] && !memoryA[user]) {memoryA[user]=true;changed=true;}}
+        for(auto user:old.memoryUsers[i]) {if(!memoryA[user]) {memoryA[user]=true;changed=true;}mark(a,user);}
+        for(auto user:old.controlUsers[i]) {executionA[user]=true;if(memoryA[i] && !memoryA[user]) {memoryA[user]=true;changed=true;}mark(a,user);}
+      }
+      for(j=0;j<m;++j)if(b[j]) {
+        if(reverse[j]>=0) {mark(a,reverse[j]);if(memoryB[j] && !memoryA[reverse[j]]) {memoryA[reverse[j]]=true;changed=true;}}
+        for(auto user:candidate.users[j]) {mark(b,user);if(memoryB[j] && !memoryB[user]) {memoryB[user]=true;changed=true;}}
+        for(auto user:candidate.memoryUsers[j]) {if(!memoryB[user]) {memoryB[user]=true;changed=true;}mark(b,user);}
+        for(auto user:candidate.controlUsers[j]) {executionB[user]=true;if(memoryB[j] && !memoryB[user]) {memoryB[user]=true;changed=true;}mark(b,user);}
+      }
+    }
+  }
+  bool sameOperand(const Value *left,const Value *right) {
+    if(codeType(left->getType())!=codeType(right->getType()))return false;
+    if(auto *instruction=dyn_cast<Instruction>(left)) {
+      auto *other=dyn_cast<Instruction>(right);return other && forward[old.ids.lookup(instruction)]==int(candidate.ids.lookup(other));
+    }
+    if(auto *block=dyn_cast<BasicBlock>(left))return blockMap.lookup(block)==right;
+    if(auto *argument=dyn_cast<Argument>(left)) {auto *other=dyn_cast<Argument>(right);return other && argument->getArgNo()==other->getArgNo();}
+    return old.constant(left)==candidate.constant(right);
+  }
+};
+
+inline bool effectAffected(Graph &graph,unsigned index,const std::vector<bool> &affected,
+                           const std::vector<bool> &seed,const std::vector<bool> &execution) {
+  if(!affected[index])return false;
+  // A call's internal reads may affect its result, which remains tainted.
+  // The call effect itself changes only with its target, arguments or
+  // execution. An unchanged direct native call needs no internal description.
+  if(isa<CallBase>(graph.nodes[index]) && !seed[index] && !execution[index]) {
+    for(auto &operand:graph.nodes[index]->operands())if(auto *value=dyn_cast<Instruction>(operand.get()))
+      if(affected[graph.ids.lookup(value)])return true;
+    return false;
+  }
+  return true;
+}
+
+struct Resolved {
+  json::Value description=nullptr;
+  json::Value obligations=nullptr;
+  bool complete=false;
+};
+inline Resolved resolve(Graph &graph,unsigned index,const DenseMap<const Instruction *,std::string> &identities,bool primitives,const std::vector<bool> &affected) {
+  source::Reader reader(*graph.function.getParent(),{graph.function.getName().str(),true,primitives,{},{},{},{}});
+  SmallPtrSet<const Instruction *,32> selected;selected.insert(graph.nodes[index]);
+  reader.callContracts=true;
+  SmallPtrSet<const Value *,32> seen;std::vector<const Value *> pending;
+  for(auto &operand:graph.nodes[index]->operands())pending.push_back(operand);
+  while(!pending.empty()) {
+    auto *value=pending.back();pending.pop_back();if(!seen.insert(value).second)continue;
+    if(auto *instruction=dyn_cast<Instruction>(value)) {
+      if(isa<LoadInst>(instruction) || isa<PHINode>(instruction) ||
+          (isa<CallBase>(instruction) && affected[graph.ids.lookup(instruction)]))selected.insert(instruction);
+      if(isa<PHINode>(instruction) || isa<BranchInst>(instruction))
+        for(auto controller:graph.controls[graph.ids.lookup(instruction)]) {
+          selected.insert(graph.nodes[controller]);for(auto &operand:graph.nodes[controller]->operands())pending.push_back(operand);
+        }
+      if(auto *phi=dyn_cast<PHINode>(instruction))for(auto *block:phi->blocks()) {
+        auto *terminator=block->getTerminator();selected.insert(terminator);
+        for(auto &operand:terminator->operands())pending.push_back(operand);
+      }
+      for(auto &operand:instruction->operands())pending.push_back(operand);
+    }
+  }
+  reader.selectedFunction=&graph.function;reader.selectedInstructions=&selected;reader.canonicalIdentities=&identities;
+  auto report=reader.report(graph.function);bool complete=report.getBoolean("complete").value_or(false);
+  auto *definitions=report.getObject("definitions");auto *entry=definitions?definitions->getObject("$entry"):nullptr;
+  json::Array events;
+  if(entry)if(auto *blocks=entry->getArray("blocks"))for(auto &block:*blocks)
+    if(auto *items=block.getAsObject()->getArray("events"))for(auto &event:*items) {
+      if(auto *record=event.getAsObject();record && record->getString("kind")=="call")if(auto callee=record->getString("callee"))
+        if(auto *target=graph.function.getParent()->getFunction(*callee))(*record)["callee_source"]=graph.symbol(target);
+      events.push_back(event);
+    }
+  // CFG/matching is checked by the dependence slice. Bindings and the actual
+  // resolved instruction retain the existing source comparison unchanged.
+  if(entry)entry->erase("blocks");
+  report.erase("complete");auto *unresolved=report.get("unresolved");json::Value obligations=unresolved?*unresolved:json::Value(json::Array{});report.erase("unresolved");
+  json::Array context;
+  DominatorTree dominance(graph.function);
+  for(auto other:graph.effects) {
+    if(other==index)continue;
+    auto *instruction=graph.nodes[other];
+    bool protocol=isa<FenceInst>(instruction) || isa<AtomicRMWInst>(instruction) || isa<AtomicCmpXchgInst>(instruction);
+    if(auto *call=dyn_cast<CallBase>(instruction))protocol=true;
+    if(auto *load=dyn_cast<LoadInst>(instruction))protocol|=load->isAtomic() || load->isVolatile();
+    if(auto *store=dyn_cast<StoreInst>(instruction))protocol|=store->isAtomic() || store->isVolatile();
+    if(!protocol || !isPotentiallyReachable(instruction,graph.nodes[index],nullptr,&dominance))continue;
+    context.push_back(json::Object{{"operation",identities.lookup(instruction)},
+      {"may_follow",isPotentiallyReachable(graph.nodes[index],instruction,nullptr,&dominance)}});
+  }
+  return {json::Object{{"effect",std::move(events)},{"source",std::move(report)},{"context",std::move(context)}},std::move(obligations),complete};
+}
+inline bool ordinary(const Instruction *instruction) {
+  if(auto *store=dyn_cast<StoreInst>(instruction))return !store->isAtomic() && !store->isVolatile() && store->getValueOperand()->getType()->isIntegerTy();
+  if(auto *memory=dyn_cast<MemIntrinsic>(instruction))return !memory->isVolatile();
+  return false;
+}
+
+inline bool executionCanNarrow(const Instruction *instruction) {
+  if(ordinary(instruction))return true;
+  auto *call=dyn_cast<CallBase>(instruction);auto *target=call?call->getCalledFunction():nullptr;
+  return target && !target->isIntrinsic() && source::protocolFamilies(target->getName()).empty();
+}
+
+inline json::Object identicalUnit(Module &module,StringRef name,const json::Value &extensions=nullptr) {
+  auto *root=module.getFunction(name);
+  if(!root)root=ebpfos::native_set::materializeNativeAlias(module,name);
+  if(!root || root->isDeclaration())return json::Object{{"allowed",false},{"checkable",false},
+    {"reason","source_definition_unavailable"},{"differences",json::Array{}}};
+  ContractComparison declarations;
+  if(!declarations.declarations(extensions))return json::Object{{"allowed",false},{"checkable",false},
+    {"reason","invalid_effect_extension"},{"differences",json::Array{}}};
+  return json::Object{{"allowed",true},{"checkable",true},{"reason","differential_effects_within_contract"},
+    {"differences",json::Array{}},{"identical_ir",true},{"affected_old_effects",0},{"affected_new_effects",0}};
+}
+
+inline json::Object compare(const json::Value &before,const json::Value &after,const json::Value &extensions) {
+  auto refuse=[](StringRef reason,bool checkable=false) {return json::Object{{"allowed",false},{"checkable",checkable},{"reason",reason},{"differences",json::Array{}}};};
+  auto *a=before.getAsObject(),*b=after.getAsObject();
+  if(!a || !b || a->getInteger("format")!=2 || b->getInteger("format")!=2 ||
+      a->getString("comparison")!="differential-shared-state" || b->getString("comparison")!="differential-shared-state")return refuse("unsupported_effect_format");
+  auto irA=a->getString("ir"),irB=b->getString("ir"),nameA=a->getString("function"),nameB=b->getString("function");
+  if(!irA || !irB || !nameA || !nameB || a->getBoolean("linux_primitives")!=b->getBoolean("linux_primitives"))return refuse("source_interface_differs");
+  std::vector<char> bytesA,bytesB;
+  if(auto error=decodeBase64(*irA,bytesA)) {consumeError(std::move(error));return refuse("invalid_source_ir");}
+  if(auto error=decodeBase64(*irB,bytesB)) {consumeError(std::move(error));return refuse("invalid_source_ir");}
+  if(bytesA.empty() || bytesB.empty())return refuse("invalid_source_ir");
+  LLVMContext contextA,contextB;SMDiagnostic diagnostic;
+  auto bufferA=MemoryBuffer::getMemBufferCopy(StringRef(bytesA.data(),bytesA.size()),"original");
+  auto bufferB=MemoryBuffer::getMemBufferCopy(StringRef(bytesB.data(),bytesB.size()),"candidate");
+  auto moduleA=parseIR(bufferA->getMemBufferRef(),diagnostic,contextA);
+  if(moduleA && *irA==*irB && *nameA==*nameB) {
+    return identicalUnit(*moduleA,*nameA,extensions);
+  }
+  auto moduleB=parseIR(bufferB->getMemBufferRef(),diagnostic,contextB);
+  if(!moduleA || !moduleB)return refuse("invalid_source_ir");
+  auto *functionA=moduleA->getFunction(*nameA),*functionB=moduleB->getFunction(*nameB);
+  if(!functionA || !functionB || functionA->isDeclaration() || functionB->isDeclaration())return refuse("source_definition_unavailable");
+  if(moduleA->getTargetTriple()!=moduleB->getTargetTriple() || moduleA->getDataLayoutStr()!=moduleB->getDataLayoutStr() ||
+      json::Value(interface(*functionA))!=json::Value(interface(*functionB)))return refuse("source_interface_differs",true);
+  ContractComparison declarations;
+  if(!declarations.declarations(extensions))return refuse("invalid_effect_extension");
+  Graph old(*functionA),candidate(*functionB);Slice slice(old,candidate);
+  if(slice.resourceLimit)return refuse("ir_matching_work_limit");
+  std::map<unsigned,Resolved> original,updated;
+  bool primitives=a->getBoolean("linux_primitives").value_or(false);
+  auto getOld=[&](unsigned index)->Resolved & {auto found=original.find(index);if(found==original.end())found=original.emplace(index,resolve(old,index,slice.identitiesA,primitives,slice.a)).first;return found->second;};
+  json::Array decisions;bool checkable=true,allowed=true,extended=false;unsigned affectedA=0,affectedB=0,checked=0;
+  for(auto i:old.effects)if(effectAffected(old,i,slice.a,slice.seedA,slice.executionA)) {
+    ++affectedA;
+    if(slice.memoryA[i]) {checkable=allowed=false;decisions.push_back(json::Object{{"side","original"},{"instruction",i},{"reason","affected_memory_dependency_unresolved"}});continue;}
+    auto &effect=getOld(i);
+    if(!effect.complete) {checkable=allowed=false;decisions.push_back(json::Object{{"side","original"},{"instruction",i},{"reason","unresolved_affected_effect"},{"obligations",effect.obligations}});}
+    if(slice.forward[i]<0 && !ordinary(old.nodes[i])) {allowed=false;decisions.push_back(json::Object{{"side","original"},{"instruction",i},{"reason","protocol_or_call_removed"}});}
+  }
+  for(auto j:candidate.effects)if(effectAffected(candidate,j,slice.b,slice.seedB,slice.executionB)) {
+    ++affectedB;
+    if(slice.memoryB[j]) {checkable=allowed=false;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"reason","affected_memory_dependency_unresolved"}});continue;}
+    if(slice.reverse[j]<0 && !ordinary(candidate.nodes[j])) {allowed=false;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"reason","protocol_or_call_added"}});continue;}
+    auto effect=resolve(candidate,j,slice.identitiesB,primitives,slice.b);
+    if(!effect.complete) {checkable=allowed=false;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"reason","unresolved_affected_effect"},{"obligations",effect.obligations}});continue;}
+    if(slice.executionB[j] && !executionCanNarrow(candidate.nodes[j])) {allowed=false;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"reason","protocol_or_call_execution_differs"}});continue;}
+    bool covered=false;bool unresolved=false;
+    for(auto i:old.effects) {
+      if(old.shapes[i]!=candidate.shapes[j])continue;
+      if(!ordinary(candidate.nodes[j]) && int(i)!=slice.reverse[j])continue;
+      auto &previous=getOld(i);if(!previous.complete) {unresolved=true;continue;}
+      ContractComparison comparison;comparison.shared=true;comparison.extensions=declarations.extensions;
+      comparison.compare(previous.description,effect.description,"/instructions/"+std::to_string(i));
+      if(comparison.differences.empty()) {covered=true;extended|=comparison.extended;checked+=comparison.checked;break;}
+    }
+    if(!covered) {allowed=false;checkable&=!unresolved;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"reason",unresolved?"original_coverage_unresolved":"affected_effect_not_covered"}});}
+  }
+  return json::Object{{"allowed",allowed},{"checkable",checkable},{"reason",allowed?"differential_effects_within_contract":checkable?"affected_effects_differ":"unresolved_affected_effects"},
+    {"differences",std::move(decisions)},{"extension_used",allowed && extended},{"checked_write_ranges",checked},{"changed_or_dependent_old",int64_t(std::count(slice.a.begin(),slice.a.end(),true))},
+    {"changed_or_dependent_new",int64_t(std::count(slice.b.begin(),slice.b.end(),true))},
+    {"affected_old_effects",affectedA},{"affected_new_effects",affectedB},
+    {"unaffected_old_effects",int64_t(old.effects.size()-affectedA)},{"unaffected_new_effects",int64_t(candidate.effects.size()-affectedB)}};
+}
+} // namespace ebpfos::effects::differential

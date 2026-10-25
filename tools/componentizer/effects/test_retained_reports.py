@@ -18,6 +18,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('config','reader','before-reader','host','full-host','out'):
         parser.add_argument('--'+name,type=Path,required=True)
+    parser.add_argument('--checker',type=Path,help='frozen shared checker; avoid rebuilding against unrelated checkout edits')
     parser.add_argument('--migration',choices=['function-addresses','qualified-pointers','flexible-fields','scalar-bytes'],default='function-addresses')
     args=parser.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
     commands,rows=[],[]
@@ -48,7 +49,9 @@ def main():
             assert before==after,(index,'unrelated report changed')
         host=args.host if '--shared-state'in query['flags']else args.full_host
         actual=json.loads(run(str(index)+'-host',[host.resolve()],json.dumps(dict(old=after,new=after))))
-        own=compare(after,after);assert own['allowed']==actual['allowed']==after['complete'],index
+        own=(json.loads(run(str(index)+'-checker',[args.checker.resolve()],json.dumps(dict(old=after,new=after))))
+             if args.checker else compare(after,after))
+        assert own['allowed']==actual['allowed']==after['complete'],index
         rows.append(dict(case=str(index)+':'+query['suite'],passed=1,identical=int(before==after),
                          complete=int(after['complete']),input_sha256=hashlib.sha256(data).hexdigest(),kvm_runs=0))
         with (out/'controls.csv').open('w')as stream:

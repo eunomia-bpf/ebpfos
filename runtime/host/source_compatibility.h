@@ -72,20 +72,25 @@ public:
    if(!functions.insert(member.function).second){reason="duplicate_function";return -EINVAL;}
    auto found=resident.find(member.function);
    if(found==resident.end()){reason="missing_global_source";return -ENOENT;}
-   if(!complete(member.effects)){reason="unresolved_source_effects";return -EOPNOTSUPP;}
+   auto *candidate=member.effects.getAsObject();
+   bool differential=candidate && candidate->getInteger("format")==2;
+   // A differential unit is resolved against each actual resident below.
+   // Individual completeness is deliberately not its admission condition.
+   if(!differential && !complete(member.effects)){reason="unresolved_source_effects";return -EOPNOTSUPP;}
    for(auto &entry:found->second){
     auto &old=entry.effects;
     ++compared;
     bool removal=false;
     if(auto *extension=member.extensions.getAsObject())removal=extension->getBoolean("closed_syscall_no_effects").value_or(false);
-    if(!(removal && domain==Domain::ClosedSyscall) && !complete(old)){reason="unresolved_running_source";return -EOPNOTSUPP;}
+    if(!differential && !(removal && domain==Domain::ClosedSyscall) && !complete(old)){reason="unresolved_running_source";return -EOPNOTSUPP;}
     auto comparison=removal && domain==Domain::ClosedSyscall ?
       ebpfos::effects::closedSyscallNoEffects(old,member.effects,member.extensions) :
       ebpfos::effects::compare(old,member.effects,member.extensions);
     if(!comparison.getBoolean("allowed").value_or(false)){
      reason=comparison.getString("reason").value_or("source_effects_differ").str();return -EPROTOTYPE;
     }
-    narrowed|=comparison.getString("reason")=="source_effects_within_contract";
+    narrowed|=comparison.getString("reason")=="source_effects_within_contract" ||
+      (differential && (comparison.getInteger("affected_old_effects").value_or(0)>0 || comparison.getInteger("affected_new_effects").value_or(0)>0));
     extended|=comparison.getBoolean("extension_used").value_or(false);
    }
   }

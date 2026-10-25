@@ -805,6 +805,44 @@ def retained_hint_migration(before, after):
     return result
 
 
+
+def differential_study(record):
+    """Paired source gate only; never infer execution or publication credit."""
+    directory=Path(record['effects'])
+    pairs=list(csv.DictReader((directory/'pairs.csv').open()))
+    rows=[];reasons=collections.Counter();obligations=collections.Counter();outcomes=collections.Counter()
+    for pair in pairs:
+        with gzip.open(directory/(pair['index']+'-comparison.json.gz'),'rt')as stream:receipt=json.load(stream)
+        tool=receipt['tool'];assert bool(int(pair['allowed']))==tool['allowed']==receipt['host']['allowed']
+        assert bool(int(pair['checkable']))==tool['checkable']
+        differences=tool['differences'];classes=sorted({item['reason']for item in differences})
+        unresolved={issue for item in differences for issue in item.get('obligations',[])}
+        reasons.update(classes);obligations.update(unresolved)
+        outcomes[pair['reason']]+=1
+        rows.append(dict(kind='differential_source_pair',item=pair['function']+':'+pair['commit'],count=pair['allowed'],
+            detail='checkable='+pair['checkable']+'; reason='+pair['reason']+'; affected='+str(tool.get('affected_old_effects',''))+'/'+str(tool.get('affected_new_effects',''))+
+                   '; refusal_classes='+','.join(classes)+'; unresolved='+','.join(sorted(unresolved))))
+    for key,value in dict(pairs=len(pairs),checkable=sum(int(p['checkable'])for p in pairs),allowed=sum(int(p['allowed'])for p in pairs),
+                          refused=sum(not int(p['allowed'])for p in pairs),unresolved=sum(not int(p['checkable'])for p in pairs)).items():
+        rows.append(dict(kind='differential_source_totals',item=key,count=value,detail='pair checkability; individual absolute descriptions are not required'))
+    rows.extend(dict(kind='affected_refusal_class',item=key,count=value,detail='pairs; classes overlap')for key,value in sorted(reasons.items()))
+    rows.extend(dict(kind='affected_resolution_class',item=key,count=value,detail='pairs; classes overlap')for key,value in sorted(obligations.items()))
+    rows.extend(dict(kind='differential_source_outcome',item=key,count=value)for key,value in sorted(outcomes.items()))
+    if record.get('before'):
+        previous=list(csv.DictReader(Path(record['before']).open()))
+        rows.extend([dict(kind='prior_absolute_descriptions',item='complete_pairs',count=sum(p['old_complete']==p['new_complete']=='1'for p in previous),detail='different criterion: full descriptions of both versions'),
+                     dict(kind='prior_absolute_descriptions',item='allowed_pairs',count=sum(int(p['allowed'])for p in previous))])
+    with gzip.open(record['frozen'],'rt')as stream:frozen=json.load(stream)
+    with Path(record['names']).open()as stream:names=json.load(stream)
+    for cohort,expected in names.items():
+        actual=[r for r in frozen if r['set']==cohort]
+        assert sorted(r['function']for r in actual)==sorted(expected)
+        losses=[r['function']for r in actual if not r['allowed']]
+        assert not losses,losses
+        rows.append(dict(kind='frozen_source_gate',item=cohort,count=len(actual),detail='losses=0; unchanged source IR, same checker fast path; no compiler or KVM census rerun'))
+    return rows
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--config', type=Path, required=True)
@@ -818,6 +856,8 @@ def main():
         if config.get('image_summary_scope'):
             rows.append(dict(kind='scope', item='image_summary_source', count=1, detail=config['image_summary_scope']))
     unchanged = 0
+    if config.get('differential_study'):
+        rows.extend(differential_study(config['differential_study']))
     if config.get('protocol_migration'):
         record = config['protocol_migration']
         rows.extend(protocol_migration(Path(record['old']), Path(record['new'])))

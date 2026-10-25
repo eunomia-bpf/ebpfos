@@ -18,10 +18,10 @@ from runtime.compatibility import compare
 
 
 class SourceBatches:
-    def __init__(self, reader, out, *, shared=True, linux_primitives=True):
+    def __init__(self, reader, out, *, shared=True, linux_primitives=True, differential=True):
         self.reader, self.out = Path(reader).resolve(), Path(out).resolve()
         self.out.mkdir(parents=True, exist_ok=False)
-        self.shared, self.linux_primitives = shared, linux_primitives
+        self.shared, self.linux_primitives, self.differential = shared, linux_primitives, differential
         self.sources, self.captured_sources, self.commands = {}, {}, []
 
     def derive(self, source, base):
@@ -43,6 +43,7 @@ class SourceBatches:
                        '--output', str(destination)]
             if self.shared:
                 command.append('--shared-state')
+                if self.differential:command.append('--differential')
             if self.linux_primitives:
                 command.append('--linux-primitives')
             try:

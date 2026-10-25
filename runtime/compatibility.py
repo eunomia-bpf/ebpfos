@@ -2,7 +2,7 @@
 
 This stage checks a conservative source effect description. It neither loads
 code nor establishes the complete shared-state invariant of an algorithm.
-Unknown effects refuse even when both descriptions contain the same unknown.
+Shared-state checks match source IR and resolve only change-dependent effects.
 """
 import argparse
 import csv
@@ -21,6 +21,7 @@ def compare(old, new, extensions=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--complete-effects', action='store_true', help='legacy complete effect descriptions for retained controls')
     parser.add_argument('--shared-state', action='store_true',
                         help='compare storage effects and helper returns while allowing integer entry return changes')
     parser.add_argument('--linux-primitives', action='store_true',
@@ -43,7 +44,7 @@ def main():
             parser.error('--plan supplies its functions, sources and extensions')
         from runtime.compatibility_batch import SourceBatches
         batches = SourceBatches(args.reader, args.out, shared=args.shared_state,
-                                linux_primitives=args.linux_primitives)
+                                linux_primitives=args.linux_primitives, differential=not args.complete_effects)
         data = args.plan.read_bytes()
         if args.plan.suffix == '.gz':
             data = gzip.decompress(data)
@@ -66,7 +67,9 @@ def main():
             destination = out/f'{index}-{label}.json'
             command = [str(args.reader.resolve()), '--input', str(source.resolve()),
                        '--function', name, '--output', str(destination)]
-            if args.shared_state:command.append('--shared-state')
+            if args.shared_state:
+                command.append('--shared-state')
+                if not args.complete_effects:command.append('--differential')
             if args.linux_primitives:command.append('--linux-primitives')
             result = subprocess.run(command, capture_output=True, text=True)
             commands.append(dict(argv=command, rc=result.returncode,
@@ -86,7 +89,7 @@ def main():
     # or code loading occurs in this preflight, including on a partial match.
     allowed = all(row['allowed'] for row in outcomes)
     success = ('source_effects_extended' if any(r.get('extension_used') for r in outcomes) else
-               'source_effects_within_contract' if any(r['reason'] == 'source_effects_within_contract' for r in outcomes)
+               'source_effects_within_contract' if any(r['reason'] in ('source_effects_within_contract','differential_effects_within_contract') for r in outcomes)
                else 'source_effects_equal')
     receipt = dict(allowed=allowed, reason=success if allowed else 'batch_refused',
                    functions=outcomes, compared_versions=len(args.old),

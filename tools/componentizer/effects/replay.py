@@ -23,11 +23,15 @@ def main():
     for name in ('config', 'reader', 'host', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--reference', type=Path, help='prior INDEX-comparison.json.gz reports')
+    parser.add_argument('--differential', action='store_true', help='match IR and resolve only affected effects')
+    parser.add_argument('--checker', type=Path, help='frozen shared C++ checker')
     parser.add_argument('--memory-diagnostics', action='store_true', help='retain unresolved source memory accesses')
     parser.add_argument('--assembly-diagnostics', action='store_true', help='retain source inline assembly sites')
     parser.add_argument('--address-diagnostics', action='store_true', help='retain source pointer/integer conversions')
     parser.add_argument('--union-diagnostics', action='store_true', help='retain source union and negative-offset accesses')
     args = parser.parse_args()
+    if args.differential and any([args.memory_diagnostics,args.assembly_diagnostics,args.address_diagnostics,args.union_diagnostics]):
+        parser.error('differential comparisons retain their own affected-effect diagnostics')
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     config = json.loads(args.config.read_text())
@@ -42,6 +46,10 @@ def main():
         (out / 'commands.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()))
         result.check_returncode()
         return result.stdout
+
+    def check(old,new):
+        if args.checker:return json.loads(run('shared-checker',[args.checker.resolve()],json.dumps(dict(old=old,new=new))))
+        return compare(old,new)
 
     for index, pair in enumerate(config['pairs']):
         effects, hashes, declarations = {}, {}, {}
@@ -78,6 +86,7 @@ def main():
             unions = out / (str(index) + '-' + version + '-union.json')
             run(str(index) + '-' + version, [args.reader.resolve(), '--input', captured,
                 '--function', pair['function'], '--shared-state', '--linux-primitives', '--output', path,
+                *(['--differential'] if args.differential else []),
                 *(['--memory-diagnostics', diagnostics] if args.memory_diagnostics else []),
                 *(['--assembly-diagnostics', assembly] if args.assembly_diagnostics else []),
                 *(['--address-diagnostics', addresses] if args.address_diagnostics else []),
@@ -100,15 +109,15 @@ def main():
                 unions.unlink()
         retained_pairs.append(retained_pair)
         (out / 'retained-config.json').write_text(json.dumps(dict(pairs=retained_pairs), indent=2) + '\n')
-        result = compare(effects['old'], effects['new'])
+        result = check(effects['old'], effects['new'])
         host = json.loads(run(str(index) + '-host', [args.host.resolve()], json.dumps(effects)))
         assert result['allowed'] == host['allowed'], (index, result, host)
         selves = {}
         for version, effect in effects.items():
-            own = compare(effect, effect)
+            own = check(effect, effect)
             actual = json.loads(run(str(index) + '-' + version + '-self-host', [args.host.resolve()],
                                    json.dumps(dict(old=effect, new=effect))))
-            assert own['allowed'] == actual['allowed'] == effect['complete'], (index, version, own, actual)
+            assert own['allowed'] == actual['allowed'] == (True if args.differential else effect['complete']), (index, version, own, actual)
             selves[version] = int(own['allowed'])
         reference = None
         if args.reference:
@@ -119,7 +128,9 @@ def main():
         (out / (str(index) + '-comparison.json.gz')).write_bytes(gzip.compress(json.dumps(record).encode()))
         rows.append(dict(index=index, commit=pair['commit'], function=pair['function'],
                          allowed=int(result['allowed']), reason=result['reason'],
-                         old_complete=int(effects['old']['complete']), new_complete=int(effects['new']['complete']),
+                         old_complete='' if args.differential else int(effects['old']['complete']),
+                         new_complete='' if args.differential else int(effects['new']['complete']),
+                         checkable=int(result.get('checkable',effects['old'].get('complete',False) and effects['new'].get('complete',False))),
                          self_old=selves['old'], self_new=selves['new'],
                          reference_allowed='' if reference is None else int(reference['allowed']),
                          reference_reason='' if reference is None else reference['reason'], kvm_runs=0))
@@ -128,7 +139,8 @@ def main():
             writer.writeheader()
             writer.writerows(rows)
     print(json.dumps(dict(pairs=len(rows), accepted=sum(row['allowed'] for row in rows),
-                          complete_pairs=sum(row['old_complete'] and row['new_complete'] for row in rows), kvm_runs=0)))
+                          checkable_pairs=sum(row['checkable'] for row in rows),
+                          complete_pairs=None if args.differential else sum(row['old_complete'] and row['new_complete'] for row in rows), kvm_runs=0)))
 
 
 if __name__ == '__main__':

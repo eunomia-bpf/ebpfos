@@ -103,7 +103,7 @@ def study_analysis(rows, report, raw):
         f"{reached} fixes reach verification, {binding} contain binding failures ({overlap} overlap), "
         f"and {len(early)} reach neither stage ({detail}). "
         f"Function admissions are {totals('direct_admitted')} direct plus {totals('checks_admitted')} with checks. "
-        f"Effects complete {totals('effects_replay_complete')}/{totals('effects_replay_tested')} pairs "
+        f"Effects checkable {totals('effects_replay_complete')}/{totals('effects_replay_tested')} pairs "
         f"and accept {totals('effects_replay_allowed')}. "
         "Admission does not establish changed-body execution, process-scoped publication or measured benefit; those remain separate trials. "
         "Guest subprogram cap 2,048; upstream 256 untested. "
@@ -175,7 +175,9 @@ class Study:
             raise ValueError('effects replay is missing compiled source pairs')
         with (self.args.report / 'results.csv').open() as stream:
             table = list(csv.DictReader(stream))
+        differential_replay=any(value['row'].get('old_complete')==''for value in joined.values())
         for row in table:
+            if differential_replay:row.setdefault('effects_legacy_absolute_complete',row.get('effects_complete',0))
             members = [value for key, value in joined.items() if key[0] == row['commit']]
             counts = dict(tested=len(members), complete=0, allowed=0, unresolved=0,
                           both_direct=0, both_checks=0)
@@ -183,14 +185,25 @@ class Study:
             for value in members:
                 result, original = value['row'], value['original']
                 allowed = bool(int(result['allowed']))
-                counts['complete'] += int(result['old_complete']) and int(result['new_complete'])
+                differential = result.get('old_complete') == '' and 'checkable' in result
+                checkable = bool(int(result['checkable'])) if differential else bool(int(result['old_complete']) and int(result['new_complete']))
+                if differential and checkable != bool(value['comparison']['tool'].get('checkable')):
+                    raise ValueError('differential CSV disagrees with comparison: ' + str(result['index']))
+                counts['complete'] += checkable
                 counts['allowed'] += allowed
-                counts['unresolved'] += result['reason'] == 'unresolved_source_effects'
+                counts['unresolved'] += not checkable if differential else result['reason'] == 'unresolved_source_effects'
                 direct = bool(original['direct'].get('verdict', {}).get('admitted'))
                 checked = bool(original['checked'].get('verdict', {}).get('admitted'))
                 counts['both_direct'] += allowed and direct
                 counts['both_checks'] += allowed and (direct or checked)
                 reasons[result['reason']] = reasons.get(result['reason'], 0) + 1
+            differential = any(value['row'].get('old_complete') == '' for value in members)
+            if differential:
+                # 'complete' remains a numeric compatibility alias for old
+                # readers of this table; new reports name pair checkability.
+                row.setdefault('effects_legacy_absolute_complete',row.get('effects_complete',0))
+            row.update(effects_analysis='differential' if differential_replay else 'complete',
+                       effects_replay_checkable=counts['complete'])
             row.update(**{'effects_replay_' + name: value for name, value in counts.items()},
                        effects_replay_reasons=json.dumps(reasons, separators=(',', ':')),
                        effects_replay_raw=str(replay.relative_to(ROOT)) if replay.is_relative_to(ROOT) else str(replay))
@@ -205,7 +218,7 @@ class Study:
         analysis = self.args.report / 'analysis.md'
         text = analysis.read_text()
         sentence = (f"U's later effects replay uses the same {totals['tested']} source pairs: "
-                    f"{totals['complete']} complete, {totals['unresolved']} unknown, {totals['allowed']} accepted "
+                    f"{totals['complete']} checkable, {totals['unresolved']} unknown, {totals['allowed']} accepted "
                     f"and {totals['both_checks']} passing both gates; no guest for that effects replay. "
                     f"Effects raw `{replay.relative_to(ROOT) if replay.is_relative_to(ROOT) else replay}/`; "
                     f"join `{self.out.relative_to(ROOT) if self.out.is_relative_to(ROOT) else self.out}/`. ")
@@ -285,7 +298,7 @@ class Study:
                  'effects_replay_complete', 'effects_replay_allowed', 'effects_replay_tested',
                  'effects_complete', 'effects_allowed']}
         replayed = sum(row['patch_application'] != 'refused' for row in rows)
-        effects = (f"Last U replay completes {sums['effects_replay_complete']}/{sums['effects_replay_tested']} source pairs and accepts {sums['effects_replay_allowed']}"
+        effects = (f"Last U replay checks {sums['effects_replay_complete']}/{sums['effects_replay_tested']} source pairs and accepts {sums['effects_replay_allowed']}"
                    if sums['effects_replay_tested'] else
                    f"Source effects complete {sums['effects_complete']} pairs and accept {sums['effects_allowed']}")
         (self.args.report/'analysis.md').write_text(

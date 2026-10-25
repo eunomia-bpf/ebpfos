@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Actual C/LLVM controls for change-dependent effects and RT co-running checks."""
+import argparse
+import csv
+import gzip
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+BASE='''struct state {unsigned value,other;};
+int entry(struct state *p,unsigned x,void (*opaque)(void)) {
+ opaque();p->value=x&7;return 1;}
+'''
+CALL='''extern void native_unknown(unsigned);
+int entry(unsigned x){native_unknown(x);return 1;}
+'''
+MEMORY='''struct state {unsigned value,other;};
+int entry(struct state *p,unsigned x,void (*opaque)(unsigned)) {
+ p->value=x&7;opaque(p->value);return 1;}
+'''
+ATOMIC='''struct state {unsigned value,other;};
+int entry(struct state *p,unsigned x){__atomic_fetch_add(&p->value,1,5);return 1;}
+'''
+LOOP='''struct state {unsigned value,other;};
+int entry(struct state *p,unsigned n){for(unsigned j=0;j<n;j++)__atomic_fetch_add(&p->value,1,5);return 1;}
+'''
+ASM='''int entry(unsigned x){asm volatile("pause":::"memory");return 1;}
+'''
+ESCAPE='''struct ops {int(*callback)(unsigned);};
+struct ops *shared;
+int entry(unsigned x){shared->callback=entry;return 1;}
+'''
+READ='''struct state {unsigned value,other;};
+int entry(struct state *p,unsigned x){p->value=p->other&7;return 1;}
+'''
+PHI='''struct state {unsigned value,other;};
+int entry(struct state *p,unsigned x){unsigned y;if(x)y=1;else y=2;p->value=y;return 1;}
+'''
+CALLEE='''struct state {unsigned value,other;};
+__attribute__((noinline)) void helper(struct state *p){p->value=1;}
+int entry(struct state *p,unsigned x){helper(p);return 1;}
+'''
+GLOBAL='''struct state {unsigned value,other;};struct state shared;
+int entry(unsigned x){shared.value=x&7;return 1;}
+'''
+
+def main():
+ parser=argparse.ArgumentParser(description=__doc__)
+ for name in ['reader','checker','host','out']:parser.add_argument('--'+name,type=Path,required=True)
+ parser.add_argument('--framework',type=Path,default=Path(__file__).resolve().parents[3],help='captured Python framework and transitive checker headers')
+ args=parser.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True);commands=[];rows=[];reports={}
+ def run(label,argv,data=None):
+  argv=list(map(str,argv));p=subprocess.run(argv,input=data,capture_output=True,text=True)
+  commands.append(dict(label=label,argv=argv,rc=p.returncode,stdout=p.stdout,stderr=p.stderr));(out/'commands.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()));p.check_returncode();return p.stdout
+ def model(name,source):
+  work=out/name;work.mkdir(exist_ok=True);(work/'source.c').write_text(source)
+  run(name+'-compile',['clang-18','-O1','-g','-fno-discard-value-names','-Xclang','-disable-llvm-passes','-emit-llvm','-c',work/'source.c','-o',work/'frontend.bc'])
+  run(name+'-promote',['opt-18','-passes=sroa,mem2reg,simplifycfg',work/'frontend.bc','-o',work/'source.bc'])
+  run(name+'-model',[args.reader,'--input',work/'source.bc','--function','entry','--shared-state','--differential','--output',work/'model.json'])
+  return json.loads((work/'model.json').read_text())
+ cases=[
+ ('identical','base',BASE,True),('return-only','base',BASE.replace('return 1;','return 9;'),True),
+ ('narrow','base',BASE.replace('x&7','x&3'),True),('wide','base',BASE.replace('x&7','x&15'),False),
+ ('other-field','base',BASE.replace('p->value=','p->other='),False),
+ ('opaque-added','base',BASE.replace('opaque();','opaque();opaque();'),False),
+ ('opaque-removed','base',BASE.replace('opaque();',''),False),
+ ('guarded-ordinary','base',BASE.replace('p->value=x&7;','if(x)p->value=x&7;'),True),
+ ('memory-original','memory',MEMORY,True),('memory-dependent','memory',MEMORY.replace('x&7','x&3'),False),
+ ('call-original','call',CALL,True),('call-return','call',CALL.replace('return 1;','return 9;'),True),
+ ('call-guard','call',CALL.replace('native_unknown(x);','if(x)native_unknown(x);'),True),
+ ('call-argument','call',CALL.replace('native_unknown(x);','native_unknown(x+1);'),False),
+ ('asm-original','asm',ASM,True),('asm-return','asm',ASM.replace('return 1;','return 9;'),True),
+ ('asm-location','asm','\n/* moved */\n'+ASM,True),
+ ('asm-changed','asm',ASM.replace('pause','mfence'),False),
+ ('atomic-original','atomic',ATOMIC,True),('atomic-value','atomic',ATOMIC.replace('value,1,5','value,2,5'),False),
+ ('atomic-added','atomic',ATOMIC.replace('return 1;','__atomic_fetch_add(&p->value,1,5);return 1;'),False),
+ ('loop-original','loop',LOOP,True),('loop-bound','loop',LOOP.replace('j<n;','j<=n;'),False),
+ ('escaped-original','escaped',ESCAPE,True),('escaped-return','escaped',ESCAPE.replace('return 1;','return 9;'),False),
+ ('read-original','read',READ,True),('read-field','read',READ.replace('p->other&7','p->value&7'),False),
+ ('read-narrow','read',READ.replace('&7','&3'),False),
+ ('phi-original','phi',PHI,True),('phi-condition','phi',PHI.replace('if(x)','if(x==3)'),True),
+ ('phi-widening','phi',PHI.replace('else y=2','else y=3'),False),
+ ('callee-original','callee',CALLEE,True),('callee-body','callee',CALLEE.replace('p->value=1','p->other=1'),False),
+ ('global-original','global',GLOBAL,True),('global-source-type','global',GLOBAL.replace('struct state','struct renamed'),False),
+ ]
+ for name,family,source,allowed in cases:
+  after=model(name,source);reports.setdefault(family,after);old=reports[family];payload=dict(old=old,new=after)
+  actual=json.loads(run(name+'-checker',[args.checker],json.dumps(payload)))
+  host=json.loads(run(name+'-host',[args.host],json.dumps(payload)))
+  assert actual['allowed']==host['allowed']==allowed,(name,actual,host)
+  own=json.loads(run(name+'-self',[args.checker],json.dumps(dict(old=after,new=after))))
+  assert own['allowed']and own['checkable'],(name,own)
+  rows.append(dict(case=name,allowed=int(allowed),checkable=int(actual['checkable']),reason=actual['reason'],affected_old=actual.get('affected_old_effects',0),affected_new=actual.get('affected_new_effects',0),passed=1,kvm_runs=0))
+  with(out/'controls.csv').open('w')as f:
+   writer=csv.DictWriter(f,fieldnames=rows[0],lineterminator='\n');writer.writeheader();writer.writerows(rows)
+ # Every actual resident participates; checking only the global original
+ # would wrongly allow a widening relative to the narrower resident.
+ base=reports['base'];narrow=json.loads((out/'narrow/model.json').read_text())
+ result=json.loads(run('co-running-widening',[args.host],json.dumps(dict(old=base,new=base,resident=[narrow]))))
+ assert not result['allowed'] and result['compared']==2,result
+ rows.append(dict(case='co-running-widening',allowed=0,checkable=1,reason=result['reason'],affected_old='',affected_new='',passed=1,kvm_runs=0))
+ result=json.loads(run('co-running-narrowing',[args.host],json.dumps(dict(old=base,new=narrow,resident=[base]))))
+ assert result['allowed'] and result['compared']==2,result
+ rows.append(dict(case='co-running-narrowing',allowed=1,checkable=1,reason=result['reason'],affected_old='',affected_new='',passed=1,kvm_runs=0))
+ extension=dict(format=1,write_ranges=[dict(path='/instructions/3/effect/0',bits=32,minimum='0',maximum='15')])
+ for label,case,expected in [('declared-range','wide',True),('range-cannot-change-field','other-field',False)]:
+  candidate=json.loads((out/case/'model.json').read_text())
+  payload=json.dumps(dict(old=base,new=candidate,extensions=extension))
+  result=json.loads(run(label+'-checker',[args.checker],payload));host=json.loads(run(label+'-host',[args.host],payload))
+  assert result['allowed']==host['allowed']==expected,(label,result,host)
+  if expected:assert result['extension_used'],result
+  rows.append(dict(case=label,allowed=int(expected),checkable=int(result['checkable']),reason=result['reason'],affected_old='',affected_new='',passed=1,kvm_runs=0))
+ for label,new in [('missing-source',dict(base,ir='')),('missing-function',dict(base,function='missing')),
+                   ('mixed-format',dict(format=1,complete=True,comparison='shared-state',function='$entry'))]:
+  payload=json.dumps(dict(old=base,new=new))
+  result=json.loads(run(label+'-checker',[args.checker],payload));host=json.loads(run(label+'-host',[args.host],payload))
+  assert not result['allowed'] and not host['allowed'],(label,result,host)
+  rows.append(dict(case=label,allowed=0,checkable=int(result['checkable']),reason=result['reason'],affected_old='',affected_new='',passed=1,kvm_runs=0))
+ sys.path.insert(0,str(args.framework.resolve()))
+ from runtime.compatibility_batch import SourceBatches
+ def source(case):return dict(ir=str(out/case/'source.bc'),function='entry')
+ for label,olds,new,missing,expected in [('batch-narrow',['identical'],'narrow',False,True),
+                                       ('batch-resident',['identical','narrow'],'identical',False,False),
+                                       ('batch-missing',['identical'],'narrow',True,False)]:
+  batch=SourceBatches(args.reader,out/label)
+  plan=dict(format=1,functions=['entry','missing']if missing else ['entry'],members=[dict(function='entry',old=[source(case)for case in olds],new=source(new))])
+  receipt=batch.check(plan);assert receipt['allowed']==expected,(label,receipt)
+  rows.append(dict(case=label,allowed=int(expected),checkable='',reason=receipt['reason'],affected_old='',affected_new='',passed=1,kvm_runs=0))
+ with(out/'controls.csv').open('w')as f:
+  writer=csv.DictWriter(f,fieldnames=rows[0],lineterminator='\n');writer.writeheader();writer.writerows(rows)
+ print(json.dumps(dict(controls=len(rows),kvm_runs=0)))
+if __name__=='__main__':main()

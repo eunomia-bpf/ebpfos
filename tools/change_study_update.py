@@ -112,13 +112,17 @@ def replay_effects(a,work,out,report):
         reader_source=str(a.effects_reader.resolve()),host_source=str(a.effects_host.resolve()),kvm_runs=0,**identities))
     framework=work/'source'
     with tarfile.open(out/'effects-orchestration.tar.gz','w:gz')as archive:
-        for name in ['replay.py','contract.py','contract.cpp','contract.h']:
-            relative=Path('tools/componentizer/effects')/name;target=framework/relative
-            target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/relative,target);archive.add(target,arcname=str(relative))
+        from tools.componentizer.effects.contract import compiler_dependencies
+        local={Path(name).resolve().relative_to(ROOT)for name in compiler_dependencies()[2]if Path(name).resolve().is_relative_to(ROOT)}
+        local.update(Path('tools/componentizer/effects')/name for name in ['replay.py','contract.py'])
+        for relative in sorted(local):
+            target=framework/relative;target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(ROOT/relative,target);archive.add(target,arcname=str(relative))
         for relative in ['tools/__init__.py','tools/componentizer/__init__.py','tools/componentizer/effects/__init__.py']:
             target=framework/relative;target.write_bytes(b'');archive.add(target,arcname=relative)
     replay=work/'replay'
-    argv=[sys.executable,framework/'tools/componentizer/effects/replay.py','--config',config,'--reader',work/'reader','--host',work/'host','--out',replay,'--memory-diagnostics']
+    argv=[sys.executable,framework/'tools/componentizer/effects/replay.py','--config',config,'--reader',work/'reader','--host',work/'host','--out',replay,
+        *(['--differential']if getattr(a,'differential_effects',False)else ['--memory-diagnostics'])]
     with gzip.open(out/'progress.log.gz','wb')as log:
         process=subprocess.Popen(list(map(str,argv)),cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         shutil.copyfileobj(process.stdout,log);process.wait()
@@ -135,17 +139,18 @@ def replay_effects(a,work,out,report):
     study.import_effects()
     rows=list(csv.DictReader((private/'results.csv').open()));previous={r['commit']:r for r in csv.DictReader(io.StringIO(before.decode()))}
     for row in rows:
+        row['effects_checkable']=row.get('effects_replay_checkable',row['effects_replay_complete'])
         for field in ['complete','allowed','unresolved']:
             row['effects_'+field]=row['effects_replay_'+field]
         for field in ['both_direct','both_checks']:row[field]=row['effects_replay_'+field]
-        row['effects_revision']='reader-sha256:'+identities['reader_sha256']
+        row['effects_revision']='reader-sha256:'+identities['reader_sha256']+';host-sha256:'+identities['host_sha256']
         row['delta_effects_complete']=int(row['effects_complete'])-int(previous[row['commit']]['effects_complete'])
         row['delta_effects_allowed']=int(row['effects_allowed'])-int(previous[row['commit']]['effects_allowed'])
     output=io.StringIO();writer=csv.DictWriter(output,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
     (out/'after.csv.gz').write_bytes(gzip.compress(output.getvalue().encode()))
     totals={key:sum(int(row.get(key)or 0)for row in rows)for key in ['effects_replay_tested','effects_complete','effects_allowed','delta_effects_complete','delta_effects_allowed','compiled','direct_admitted','checks_admitted','verifier_reached','binding_failed','unreached_without_binding']}
     note=(f"U's retained effects reader rechecks all {totals['effects_replay_tested']} exact source pairs in the current 100-fix benchmark: "
-        f"{totals['effects_complete']} complete ({totals['delta_effects_complete']:+d}), {totals['effects_allowed']} accepted ({totals['delta_effects_allowed']:+d}). "
+        f"{totals['effects_complete']} checkable ({totals['delta_effects_complete']:+d}), {totals['effects_allowed']} accepted ({totals['delta_effects_allowed']:+d}). "
         f"Compiler and verifier results are preserved: {totals['compiled']} BPF emissions, {totals['direct_admitted']} direct and {totals['checks_admitted']} checked function admissions; "
         f"{totals['verifier_reached']} fixes reach the verifier, {totals['binding_failed']} have binding failures and {totals['unreached_without_binding']} have neither flag. "
         "This source-effects replay runs no guest and publishes no changed body; its reader and host binaries and exact IR are retained. "
@@ -336,6 +341,7 @@ def main():
     p.add_argument('--jobs', type=int, default=os.cpu_count())
     p.add_argument('--collect-only',action='store_true',help='rebuild the one CSV from completed compressed replay output')
     p.add_argument('--refresh-footprints',action='store_true',help='allow newly discovered image functions; never remove old targets')
+    p.add_argument('--differential-effects',action='store_true',help='slice changed source IR and resolve only affected effects')
     p.add_argument('--effects-only',action='store_true',help='recheck exact retained source IR with U tools; preserve compilation and KVM results')
     p.add_argument('--effects-reader',type=Path)
     p.add_argument('--effects-config',type=Path,help='source pairs with retained declaration metadata and code/data comparison records')

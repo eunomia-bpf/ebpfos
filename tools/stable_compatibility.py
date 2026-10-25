@@ -38,11 +38,13 @@ def refresh_whole_fixes(rows, pairs, raw):
         names=list(filter(None,row['functions'].split(';')))
         members=[indexed.get((row['commit'],name))for name in names]
         present=[pair for pair in members if pair is not None]
-        complete=bool(names)and len(present)==len(names)and all(
-            int(pair['old_complete'])and int(pair['new_complete'])for pair in present)
+        def checkable(pair):
+            if pair.get('old_complete')=='':return bool(int(pair['checkable']))
+            return bool(int(pair['old_complete'])and int(pair['new_complete']))
+        complete=bool(names)and len(present)==len(names)and all(checkable(pair)for pair in present)
         verdict=dict(required_functions=len(names),source_pairs=len(present),missing_pairs=len(names)-len(present),
-            unresolved_functions=sum(pair['reason']=='unresolved_source_effects'for pair in present),
-            incompatible_functions=sum(pair['reason']=='source_effects_differ'for pair in present),
+            unresolved_functions=sum(not checkable(pair)for pair in present),
+            incompatible_functions=sum(checkable(pair)and not int(pair['allowed'])for pair in present),
             complete=int(complete),batch_allowed=int(complete and all(int(pair['allowed'])for pair in present)),
             empty_function_list=int(not names))
         set_whole_fix(row,verdict,raw)
@@ -100,10 +102,10 @@ def main():
         plan = dict(format=1, functions=names, members=list(members.values()))
         receipt = batches.check(plan, base=args.pairs.resolve().parent, label=row['commit'])
         missing = sum(r['reason']=='source_pair_unavailable' for r in receipt['functions'])
-        unknown = sum(r['reason']=='unresolved_source_effects' for r in receipt['functions'])
-        differing = sum(r['reason']=='source_effects_differ' for r in receipt['functions'])
+        unknown = sum(not r.get('checkable',r['reason'] not in ('unresolved_source_effects','source_reader_failed','source_pair_unavailable')) for r in receipt['functions'])
+        differing = sum(r.get('checkable',False) and not r['allowed'] for r in receipt['functions'])
         complete = bool(names) and not missing and all(
-            r['co_running'] and r['reason'] not in ('unresolved_source_effects', 'source_reader_failed')
+            r['co_running'] and r.get('checkable',r['reason'] not in ('unresolved_source_effects', 'source_reader_failed'))
             for r in receipt['functions'])
         rows.append(dict(commit=row['commit'], required_functions=len(names), source_pairs=len(members),
             missing_pairs=missing, unresolved_functions=unknown, incompatible_functions=differing,
