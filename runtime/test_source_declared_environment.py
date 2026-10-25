@@ -11,7 +11,7 @@ class DeclaredSourceEnvironmentTests(unittest.TestCase):
     def test_declared_set_environment_and_early_stage_use_the_shared_compiler(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
-            args=SimpleNamespace(compiler_source=Path(__file__).resolve().parents[1]/'experiments/wk-whole-kernel',
+            args=SimpleNamespace(compiler_source=Path(__file__).resolve().parents[1]/'tools/eval/whole_image',
                 btf=root/'vmlinux',image=root/'bzImage',compiler_tools=root/'tools',
                 bpf_cpu='v4',native_set=root/'selected.def',callsite_types=None,
                 native_units=None,native_inline_ir=None)
@@ -44,7 +44,7 @@ class DeclaredSourceEnvironmentTests(unittest.TestCase):
     def test_explicit_source_btf_and_feature_inputs_do_not_fall_back(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
-            args=SimpleNamespace(compiler_source=Path(__file__).resolve().parents[1]/'experiments/wk-whole-kernel',
+            args=SimpleNamespace(compiler_source=Path(__file__).resolve().parents[1]/'tools/eval/whole_image',
                 btf=root/'target',source_btf=root/'source-types',image=root/'bzImage',compiler_tools=root/'tools',
                 asm_features=root/'missing-explicit-features',bpf_cpu='v4',native_set=root/'selected.def',
                 callsite_types=None,native_units=None,native_inline_ir=None)

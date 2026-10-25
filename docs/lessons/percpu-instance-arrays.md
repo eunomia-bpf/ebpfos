@@ -12,7 +12,7 @@ Inference: allocating convenient bounded instances answered the verifier’s loc
 
 The 2026-10-10 WK compilation audit exposes the cost of retiring that representation: 58 GS-related compilation losses, eight previously admitted and five previously closure-complete bodies. A scoped replay on those eight bodies recreates `__ebpfos_percpu_*` arrays with the old preparation and emits BPF; current preparation retains GS and fails compilation. The old arrays were not executed in this check. Replaying preparation on a selected unit also changes global eligibility, so it is a diagnostic rather than a reconstruction of the earlier whole-image run. Evidence: `results/p-regression-routing-20261010.tar.gz` (`summary.json`, `comparison.json`, source units and assembly IR).
 
-The MC diagnostic identified the segmented opcode correctly, but WK assigned the missing typed-storage contract to P merely because it was reported as assembly. [WK routing](../../experiments/wk-whole-kernel/report.py) now assigns that contract to U, its owner in the implementation plan. This repairs ownership reporting; it restores no admission and does not justify reinstating the arrays.
+The MC diagnostic identified the segmented opcode correctly, but WK assigned the missing typed-storage contract to P merely because it was reported as assembly. [WK routing](../../tools/eval/whole_image/report.py) now assigns that contract to U, its owner in the implementation plan. This repairs ownership reporting; it restores no admission and does not justify reinstating the arrays.
 
 The [October16 SCH product replay](../../experiments/sch-file-link/percpu-array-20261016/analysis.md)
 keeps the original area and CPU selection instead: a checked scalar array

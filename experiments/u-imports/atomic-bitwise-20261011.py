@@ -53,8 +53,8 @@ def main():
     packed(RAW/'sources/invalid.cpp.gz',(BUILD/'invalid.cpp').read_bytes())
     packed(RAW/'host.json.gz',(BUILD/'host.json').read_bytes())
     packed(RAW/'canonical-unit.bc.gz',(BUILD/'retries/1841.bc').read_bytes())
-    sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
-    wk=import_file('u_bitwise_wk',ROOT/'experiments/wk-whole-kernel/run.py')
+    sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
+    wk=import_file('u_bitwise_wk',ROOT/'tools/eval/whole_image/run.py')
     wk.KERNEL_BUILD=ROOT/'.build/u-percpu-symbols/kernel'
     for arm, tools in [('old', ROOT/'.build/u-percpu-area-effects/tools'), ('new', BUILD/'tools')]:
         stage, diagnostic, obj=wk.lower(tools, BUILD/'retries/1841.bc', BUILD/('release-'+arm), RAW/'lower'/arm)

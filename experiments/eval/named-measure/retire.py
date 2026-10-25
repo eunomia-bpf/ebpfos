@@ -65,6 +65,6 @@ def main():
  amount=sum(int(r['allocated_regular_file_bytes'])for r in rows)
  p=HERE/'analysis.md';p.write_text(p.read_text()+f'\nAfter analysis and all CSVs were pushed,[retirement](retirement.csv) removes{amount:,} allocated regular-file bytes of this closed measurement build and the older reserved-entry raw payload (not net freed space). Eighteen primary tables replay byte-identically after deletion. Latest full scoped payloads arecost-aware memory andnamed measurement;older scoped raw remains ZIP-only. The active census andcanonical inputs areuntouched.\n')
  s['phase']='result pushed; selected build/older raw retired; cleanup receipt queued';STATE.write_text(json.dumps(s))
- sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import submit
+ sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import submit
  submit(ROOT,[str(p.relative_to(ROOT))for p in [HERE/'analysis.md',HERE/'retirement.csv',HERE/'post-retirement.csv']]);print('Retired',amount,'allocated bytes; cleanup receipt queued',flush=True)
 if __name__=='__main__':main()

@@ -3,7 +3,7 @@
   "benchmark": "experiments/wk-change-study/results.csv",
   "prior": "results/wk-change-study-20261024",
   "binding_inputs": "results/p-change-bindings-20261024/study/replay",
-  "tool": "tools/change_study_bindings.py",
+  "tool": "tools/eval/change_study_bindings.py",
   "registrar": "tools/componentizer/native_set/register_boundary.cpp",
   "compiler": "retained LLVM18.1.3 ELF;-mcpu=v4;compiler-tools.tar.gz",
   "image_sha256": "7f3a5fd57b1378721231aa6efa796e0be29a0c5ffdef9193342bc15bdd8ac4e0",

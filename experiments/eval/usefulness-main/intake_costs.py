@@ -70,7 +70,7 @@ The published current cohort has **{current['input_matched']}/{current['requeste
 Observed body spans exclude the entry binding jump and include tracing disturbance; ordinary workload ratios include complete application/kernel work. Joins match scalar inputs and pointer NULL state, not all mutable object contents or allocation histories. These are descriptive prices,not a causal compiler tax,isolated binding cost or application optimization. They do not replace the memory/accounting matched loop costs or the agent keep/rollback decisions. RQ2 remains incomplete.
 
 <!-- END WK BROAD COST INTAKE -->'''
-    sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+    sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
     from publication import locked,submit_locked
     with locked(ROOT)as phase:
         target=HERE/'RESULTS.md';old=target.read_text()

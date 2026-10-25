@@ -62,7 +62,7 @@ def prepare(selection):
 
 def finish_preparation(s):
  w=Path(s['build']);raw=Path(s['raw']);rows=json.loads(gzip.decompress((raw/'selection.json.gz').read_bytes()))
- path='experiments/wk-whole-kernel/pipeline.py';dest=w/'source'/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(subprocess.check_output(['git','show',s['runtime_revision']+':'+path],cwd=ROOT))
+ path='tools/eval/whole_image/pipeline.py';dest=w/'source'/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(subprocess.check_output(['git','show',s['runtime_revision']+':'+path],cwd=ROOT))
  sys.path.insert(0,str(w/'source/experiments/rt-live'));from ondemand_intake import intake_offers
  intake_offers([w/'offers.csv'],IMAGE/'vmlinux',w/'intake')
  attempt=0;prepare_work=w/'prepare'

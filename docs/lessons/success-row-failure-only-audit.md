@@ -18,7 +18,7 @@ Adding dummy failure fields would conceal outcome meaning. Counting the audit cr
 
 ## Decision and rule location
 
-The retained checkpoint's `audit-review.py.gz` owns the corrected diagnostic audit; [WK reporting](../../experiments/wk-whole-kernel/report.py) owns failure normalization. [Design Measurement](../design.md) and [Implementation Headline](../implementation.md) own actual verdict and cohort scope. No new product gate follows.
+The retained checkpoint's `audit-review.py.gz` owns the corrected diagnostic audit; [WK reporting](../../tools/eval/whole_image/report.py) owns failure normalization. [Design Measurement](../design.md) and [Implementation Headline](../implementation.md) own actual verdict and cohort scope. No new product gate follows.
 
 ## Notice it early
 

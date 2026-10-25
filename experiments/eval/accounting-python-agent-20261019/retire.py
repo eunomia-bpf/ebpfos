@@ -7,7 +7,7 @@ import time
 
 ROOT=Path(__file__).resolve().parents[3]; HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT)); from runtime.measurement import table,table_rows
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from retire_eval_raw import pushed_extracts,helpers
 from publication import locked,submit_locked
 

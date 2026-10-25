@@ -42,7 +42,7 @@
       "status": "prior private analyses merged/retired there; historical P/PP measurements retained; no additional private implementation"
     }
   ],
-  "rerun": "python3 tools/change_study_update.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-update-20261024T233124Z/study --effects-only --differential-effects --effects-config results/u-global-declarations-20261024/frontend/pairs.json --effects-reader results/u-source-memory-20261025/reader.gz --effects-host results/u-source-memory-20261025/host.gz",
+  "rerun": "python3 tools/eval/change_study_update.py --config experiments/wk-change-study/config.json --retained-run results/wk-change-update-20261024T233124Z/study --effects-only --differential-effects --effects-config results/u-global-declarations-20261024/frontend/pairs.json --effects-reader results/u-source-memory-20261025/reader.gz --effects-host results/u-source-memory-20261025/host.gz",
   "frozen_scope": "identical-unit source gate for every frozen linked name using retained canonical IR; compiler bodies and bindings unchanged, no new KVM census",
   "organization": "source-memory queries moved unchanged into tools/componentizer/effects/source_memory.h; paired IR comparison stays in differential.h"
 }

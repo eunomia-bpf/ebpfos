@@ -22,7 +22,7 @@ The distinct 2026-10-10 [write-site publication trap](field-binding-write-site-p
 
 ## Root cause
 
-The preparation cache contract described only IR output, while the review needed additional compiler output from that exact invocation. Adding output filenames alone would not change the old recipe. The [repair](https://github.com/eunomia-bpf/ebpfos/blob/aab7fbff/experiments/wk-whole-kernel/run.py) includes normalized report settings as well as the output bytes.
+The preparation cache contract described only IR output, while the review needed additional compiler output from that exact invocation. Adding output filenames alone would not change the old recipe. The [repair](https://github.com/eunomia-bpf/ebpfos/blob/aab7fbff/tools/eval/whole_image/run.py) includes normalized report settings as well as the output bytes.
 
 ## Options and trade-offs
 
@@ -30,7 +30,7 @@ Retaining only IR is smaller but leaves source-target attribution incomplete. Re
 
 ## Decision and rule location
 
-[WK preparation](../../experiments/wk-whole-kernel/run.py) owns its output/report recipe, and [cache controls](../../experiments/wk-whole-kernel/test_cache.py) cover old-record invalidation and restored reports. [Design Measurement](../design.md) owns the link between compiler output and measured verdict; no product target authority or identity gate was added.
+[WK preparation](../../tools/eval/whole_image/run.py) owns its output/report recipe, and [cache controls](../../tools/eval/whole_image/test_cache.py) cover old-record invalidation and restored reports. [Design Measurement](../design.md) owns the link between compiler output and measured verdict; no product target authority or identity gate was added.
 
 ## Notice it early
 

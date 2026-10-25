@@ -63,7 +63,7 @@ for x in json.loads((RAW/'installed-integration.json').read_text()):
     assert x['linked_bitcode_identical'];add('installed_compiler',x['fixture'],after=True,evidence='installed-integration.json')
 add('excluded_host_orchestration','prepare_before_linker_ready',after='failed',detail='Preparation retried after build completion; no KVM credit',evidence='prepare-before-linker-ready.log')
 add('excluded_host_orchestration','stale_fixture_names',after='failed',detail='Before-fixture preparation now reads actual execution names; no KVM credit',evidence='prepare-before-stale-names.log')
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from native_dependencies import ebpf_callees
 state=json.loads((RAW/'after-image-state.json').read_text())
 graph={x['function']:x for x in csv.DictReader((ROOT/'results/p-entry-contracts-20261020/functions.tsv').open(),delimiter='\t')}

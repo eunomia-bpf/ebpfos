@@ -12,7 +12,7 @@ The [October 10 deferred-member control and CSV](../history/wk-runs/wk-20261010T
 
 ## Root cause
 
-The old per-root walk revisited common recursive members on preparation-cache hits. Sharing one immutable transitive closure for each mutually reachable group removes that repeated work. Inference: the large shared group explains much of the measured reduction; the diagnostic does not isolate every contributing group. All source members, unavailable dependencies and indirect edges remain relevant even when a compiled object is already available. The [implementation](https://github.com/eunomia-bpf/ebpfos/blob/7f9546e6/experiments/wk-whole-kernel/reachability.py) computes graph results, not a proof or verdict cache.
+The old per-root walk revisited common recursive members on preparation-cache hits. Sharing one immutable transitive closure for each mutually reachable group removes that repeated work. Inference: the large shared group explains much of the measured reduction; the diagnostic does not isolate every contributing group. All source members, unavailable dependencies and indirect edges remain relevant even when a compiled object is already available. The [implementation](https://github.com/eunomia-bpf/ebpfos/blob/7f9546e6/tools/eval/whole_image/reachability.py) computes graph results, not a proof or verdict cache.
 
 ## Options and trade-offs
 
@@ -33,9 +33,9 @@ controls; full changed-rule latency and runtime performance remain unmeasured.
 
 ## Decision and rule location
 
-[WK reachability](../../experiments/wk-whole-kernel/reachability.py) and its [tests](../../experiments/wk-whole-kernel/test_reachability.py) own this host optimization. [WK preparation](../../experiments/wk-whole-kernel/README.md) uses the same resulting source sets; compilation, ELF inspection, verdict keys and stock attribution remain separate. The already-running baseline retains its loaded orchestration; the queued replay adopts the change after workers join, as the [dated analysis](../history/wk-runs/wk-20261010T035509Z-graph-reuse.md) records.
+[WK reachability](../../tools/eval/whole_image/reachability.py) and its [tests](../../tools/eval/whole_image/test_reachability.py) own this host optimization. [WK preparation](../../experiments/wk-whole-kernel/README.md) uses the same resulting source sets; compilation, ELF inspection, verdict keys and stock attribution remain separate. The already-running baseline retains its loaded orchestration; the queued replay adopts the change after workers join, as the [dated analysis](../history/wk-runs/wk-20261010T035509Z-graph-reuse.md) records.
 
-[WK `assemble_all`](../../experiments/wk-whole-kernel/run.py) owns the later
+[WK `assemble_all`](../../tools/eval/whole_image/run.py) owns the later
 member-file placement. Its dated control records selected elapsed time
 separately from selection, independent audit and publication, and retains the
 first failed gzip-container comparison. Decoded ELF equality, not freshly

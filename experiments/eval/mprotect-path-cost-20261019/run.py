@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 import gzip,hashlib,importlib.util,json,subprocess,sys,time,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));from runtime.measurement import rows,table
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import locked,submit_locked
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 STATE=ROOT/'.build/wk-whole-kernel/mprotect-cost-current.json'
 
 def packed(path,value):

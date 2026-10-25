@@ -19,7 +19,7 @@ No explicit invocation was recovered from the selected text; the existing analys
 Observed results (source statements, including failed attempts):
 
 - `v-buffer-stos-20261012/wk-scoped-controller.log.gz`: hub scoped result {"scope_names": ["_copy_from_user", "copy_from_kernel_nofault"], "revision": "f7b211e648a89058110b702bb01a2d7bd5f5f75b", "parent": "results/wk-20261012T082200Z", "rows": [{"function": "_copy_from_user", "compiled": true, "own_body_verdict": "rejected", "reason": "pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first", "owner": "P", "measurement": {"id": 15345, "function": "_copy_from_user", "compiled": true, "compiler_stage": "compiled", "compiler_message": "", "instructions": 37, "admitted": false, "verification": "verifier_failure", "shared_state_external": true, "input_ir_hash":
-- `v-buffer-stos-20261012/wk-scoped-controller.log.gz`: ImportError: cannot import name 'retire_published_payload' from 'retention' (/workspaces/repository/.build/wk-hub-checks/20261012T100549790333Z/sources/f7b211e648a89058110b702bb01a2d7bd5f5f75b/experiments/wk-whole-kernel/retention.py)
+- `v-buffer-stos-20261012/wk-scoped-controller.log.gz`: ImportError: cannot import name 'retire_published_payload' from 'retention' (/workspaces/repository/.build/wk-hub-checks/20261012T100549790333Z/sources/f7b211e648a89058110b702bb01a2d7bd5f5f75b/tools/eval/whole_image/retention.py)
 - `v-buffer-stos-20261012/wk-scoped-controller.log.gz`: stock verdict cache: 0 reused; 5 need KVM
 - `v-buffer-stos-20261012/wk-scoped-controller.log.gz`: KVM batch complete; admitted 2
 

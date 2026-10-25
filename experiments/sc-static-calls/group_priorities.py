@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'experiments/m2-busybox-set'))
-sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
+sys.path.insert(0, str(ROOT / 'tools/eval/whole_image'))
 from core import reachability
 from native_dependencies import ebpf_callees
 

@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from module_readiness import table_parts
 from publication import submit
 from report import enrich_compiler_failures,owner

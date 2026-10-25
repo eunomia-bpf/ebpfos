@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import argparse,gzip,json,re,shutil,sys,tarfile
 from pathlib import Path
-ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file());sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file());sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 import run as wk
 HERE=Path(__file__).resolve().parent
 def main():

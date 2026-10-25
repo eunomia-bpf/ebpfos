@@ -4,7 +4,7 @@ import argparse,gzip,json,re,subprocess,sys,tarfile,zipfile
 from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args()
 raw=a.out.resolve();root=next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file());work=raw/'work/controls';work.mkdir(exist_ok=True)
-sys.path.insert(0,str(root/'experiments/wk-whole-kernel'));import run as wk
+sys.path.insert(0,str(root/'tools/eval/whole_image'));import run as wk
 identity=json.load(gzip.open(raw/'identity.json.gz','rt'));wk.KERNEL_BUILD=Path(identity['frozen']['kernel_build']);env=wk.environment()
 with zipfile.ZipFile(Path(identity['baseline'])/'module-sources.zip') as z:
  source=subprocess.check_output(['llvm-dis-18','-o','-'],input=gzip.decompress(z.read('units/4331.bc.gz'))).decode()

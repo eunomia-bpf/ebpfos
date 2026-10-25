@@ -3,7 +3,7 @@ from pathlib import Path
 import difflib,json,subprocess,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));from runtime.measurement import table
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from owned_rows import publish,replace_row
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from owned_rows import publish,replace_row
 from publication import locked
 def patch_lesson(name,paragraph):
  base=subprocess.check_output(['git','show','HEAD:'+name],cwd=ROOT).decode()
@@ -35,7 +35,7 @@ def main():
   row[6]=' [Main usefulness/costs](../experiments/eval/usefulness-main/RESULTS.md),[deployment](../experiments/eval/sqlite-process-agent-20261019/analysis.md),[RT packaged result](../experiments/rt-live/sqlite-cli-20261019-01-analysis.md). Shared immutable database/native mapping backend;no new source target/name. All failed pilots charged;application/ordinary/API costs separate. Private inner-helper task selection,independent mutable algorithms andisolated binding/pause remain open. '
   owned(path,'| 8 |','|'.join(row))
  paths=[str(p.relative_to(ROOT))for p in HERE.rglob('*')if p.is_file()and'__pycache__'not in p.parts]
- paths+=['experiments/wk-whole-kernel/owned_rows.py','experiments/wk-whole-kernel/test_owned_rows.py','experiments/eval/usefulness-main/integrate_rt_sqlite.py']
+ paths+=['tools/eval/whole_image/owned_rows.py','tools/eval/whole_image/test_owned_rows.py','experiments/eval/usefulness-main/integrate_rt_sqlite.py']
  commit=publish(ROOT,paths,edits,'WK starts the complete per-process packaged-CLI deployment loop using the common runtime andreal source-derived mmap graphs;corrected counted pilot passes52CLIjobs/2808queries/5120ordinarycycles. Two refused pilot pairs receive0 application credit;allknown current setup/pilot walls charged before3fixed32block/10000future-pair prices. RTpublished packaged per-process positive intaken separately,not an agentkeep. Minimal generic publisher coalescing removes observed census/headline publication delay;8actual localGitcontrols preserveforeignhunks/refusestalequeue. Canonical IR/BTF/images notcopied;one retired distinct3MB derivedimage restored once. No kernel/verifier/budget change;0newnames.',pending_whole_files=('experiments/wk-whole-kernel/STATUS.md',),patch_edits=patches,coalesce_pending=True)
  print(commit,flush=True)
 if __name__=='__main__':main()

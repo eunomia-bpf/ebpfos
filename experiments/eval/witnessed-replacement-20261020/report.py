@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
+sys.path.insert(0, str(ROOT / 'tools/eval/whole_image'))
 from verifier_diagnostics import verifier_failure, classify
 
 

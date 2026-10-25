@@ -60,7 +60,7 @@ def retire(raw,build,watch):
  amount=sum(int(r['allocated_regular_file_bytes'])for r in plan)
  p=HERE/'analysis.md';p.write_text(p.read_text()+f'\nAfter analysis and all CSVs were pushed,the [retirement](retirement.csv) removes{amount:,} allocated regular-file bytes of this owned build and the older atomic raw payload (not net filesystem space freed). The atomic raw is now ZIP-only;the latest reserved-entry and cost-aware scoped raw payloads remain. All35 tables replay byte-identically after removal. Canonical inputs and the active census are untouched.\n')
  s=json.loads(STATE.read_text());s.update(phase='result pushed; own build/older raw retired; cleanup receipt queued');STATE.write_text(json.dumps(s))
- sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+ sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
  from publication import submit
  submit(ROOT,[str(p.relative_to(ROOT))for p in [HERE/'analysis.md',HERE/'retirement.csv',HERE/'independent-readback.csv']])
  print('Retired',amount,'allocated bytes; cleanup receipt queued',flush=True)

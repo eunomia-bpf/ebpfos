@@ -9,7 +9,7 @@ RT's older matching-image selection joins75 emitted adapters,44 native-instructi
 Extract through the existing interface:
 
 ```sh
-python3 experiments/wk-whole-kernel/admitted_sources.py \
+python3 tools/eval/whole_image/admitted_sources.py \
   results/wk-sched-compiler-refresh-20261015T113914Z/sched \
   --extract .build/wk-whole-kernel/runtime-inputs/scheduler-113914Z
 ```

@@ -30,7 +30,7 @@ these named-verdict pages; saved summary/ranks remain in the original extract.
 The debug-name companion reads the complete headerless table, including its
 first record. The [producer](../../../tools/componentizer/whole_kernel/batch_driver.cpp)
 prints LLVM function name then `DISubprogram` name, falling back to the LLVM
-name; [WK caller](../../../experiments/wk-whole-kernel/run.py) saves that
+name; [WK caller](../../../tools/eval/whole_image/run.py) saves that
 `--source-names` output. Names are measurements, not new callable bindings.
 All companion pages are linked in this run's [index entry](INDEX.md).
 

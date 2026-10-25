@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,csv,gzip,json,os,shutil,stat,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from publication import git,submit,locked,submit_locked
 
 def references(directory):

@@ -12,7 +12,7 @@ Observed results (source statements, including failed attempts):
 - `v-native-address-observations-20261015/verdicts.json.gz`: [1].subprogram_verdicts[0].verdict=rejected
 - `v-native-address-observations-20261015/archive-files.json.gz`: runner-source/experiments/wk-whole-kernel/STATUS.md.bytes=7726
 - `v-native-address-observations-20261015/archive-files.json.gz`: runner-source/experiments/wk-whole-kernel/STATUS.md.sha256=8f64444edeb7240f00ee60f8e7fe6da09b67333472183a7dcd86e23055615bca
-- `v-native-address-observations-20261015/archive-files.json.gz`: runner-source/experiments/wk-whole-kernel/single_pass_benchmark.py.bytes=10389
+- `v-native-address-observations-20261015/archive-files.json.gz`: runner-source/tools/eval/whole_image/single_pass_benchmark.py.bytes=10389
 - `v-native-address-observations-20261015/summary.json.gz`: programs[36].newly_admitted=0
 - `v-native-address-observations-20261015/summary.json.gz`: programs[37].newly_admitted=0
 - `v-native-address-observations-20261015/summary.json.gz`: programs[38].newly_admitted=0

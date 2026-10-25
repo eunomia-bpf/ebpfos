@@ -54,7 +54,7 @@ add('native_bpf_cases',after=count,detail='Original zlib_adler32; native runs se
 add('differential_scope',detail='Non-NULL buffers; lengths 0..32,767, chunk and unroll boundaries, varied 64-bit seeds, byte fills and twelve independently varied byte positions. Finite tests, no unbounded differential proof.')
 for x in json.loads((RAW/'installed-integration.json').read_text()):
     assert x['linked_bitcode_identical'];add('installed_linker',x['fixture'],after=True,evidence='installed-integration.json')
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from native_dependencies import ebpf_callees
 state=json.loads((RAW/'after-image-state.json').read_text())
 graph={x['function']:x for x in csv.DictReader((ROOT/'results/p-entry-contracts-20261020/functions.tsv').open(),delimiter='\t')}

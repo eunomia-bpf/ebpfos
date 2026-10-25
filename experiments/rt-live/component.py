@@ -8,7 +8,7 @@ are retained typed source units from WK; there is no symbol-specific setup.
 import argparse,csv,gzip,hashlib,io,json,os,subprocess
 from pathlib import Path
 import sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"wk-whole-kernel"))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"tools/eval/whole_image"))
 from pipeline import codegen_flags
 
 

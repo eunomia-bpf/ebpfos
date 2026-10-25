@@ -27,7 +27,7 @@ cover the failure boundary; they establish no new-image admission or speedup.
 
 ## Decision and rule location
 
-[run.py](../../experiments/wk-whole-kernel/run.py) selects the image before
+[run.py](../../tools/eval/whole_image/run.py) selects the image before
 hashing. [AGENTS.md](../../AGENTS.md) owns honest execution evidence and
 [Design P9](../design.md) owns input-addressed incremental reuse.
 

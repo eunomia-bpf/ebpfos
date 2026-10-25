@@ -183,7 +183,7 @@ addressable. Canonical ten-root objects/IR/fields are retained outside the build
 tree. Raw expanded duplicates and completed owned builds retire only after this
 analysis and CSVs are pushed.
 
-The canonical [WK named-union reader](../wk-whole-kernel/linked_coverage.py) now
+The canonical [WK named-union reader](../../tools/eval/whole_image/linked_coverage.py) now
 consumes the generic sleeping-task receipts directly, checking actual PID/export
 calls, publication targets, native oracles and observer-free retirement stages.
 The complete receipts accept ten exports; five host-only receipt mutations

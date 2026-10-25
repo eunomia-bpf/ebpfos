@@ -13,8 +13,8 @@ flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldfl
 run('field-tool-build',['clang++-18',R/'tools/componentizer/idioms/field_write_table.cpp','-I'+str(R/'kernel/tools/lib'),'-I'+str(R/'kernel/tools/include'),*flags,'-std=c++17','-O2','-l:libbpf.so.1','-lelf','-lz','-lzstd','-o',B/'field-tool'])
 run('host-fields',['python3',R/'tools/componentizer/idioms/test_field_write_table.py','--tool',B/'field-tool','--out',B/'host-fields'])
 run('host-pointers',['python3',R/'tools/componentizer/idioms/test_pointer_field_facts.py','--tool',B/'field-tool','--out',B/'host-pointers'])
-sys.path.insert(0,str(R/'experiments/wk-whole-kernel'))
-s=importlib.util.spec_from_file_location('wk',R/'experiments/wk-whole-kernel/run.py'); w=importlib.util.module_from_spec(s);sys.modules[s.name]=w;s.loader.exec_module(w);w.KERNEL_BUILD=K
+sys.path.insert(0,str(R/'tools/eval/whole_image'))
+s=importlib.util.spec_from_file_location('wk',R/'tools/eval/whole_image/run.py'); w=importlib.util.module_from_spec(s);sys.modules[s.name]=w;s.loader.exec_module(w);w.KERNEL_BUILD=K
 W=B/'srcu';W.mkdir(exist_ok=True)
 stage,diagnostic,obj=w.lower(T,R/'.build/u-cpu-bindings-next/selected/54.bc',W,RAW/'compile')
 assert stage=='compiled',(stage,diagnostic)

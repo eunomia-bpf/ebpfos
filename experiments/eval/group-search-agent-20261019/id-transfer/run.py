@@ -4,7 +4,7 @@ import gzip,json,sys,time
 ROOT=Path(__file__).resolve().parents[4];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));from runtime.measure import run_plan
 from runtime.measurement import rows,table
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import submit
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import submit
 STATE=ROOT/'.build/wk-whole-kernel/accounting-gnu-id-current.json'
 EXPECTED=(' '.join(map(str,range(4097)))+'\n').encode()
 

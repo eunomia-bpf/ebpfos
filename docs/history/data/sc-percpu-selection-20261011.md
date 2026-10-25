@@ -8,7 +8,7 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `sc-percpu-selection-20261011/status.txt`: M experiments/wk-whole-kernel/single_pass_benchmark.py
+- `sc-percpu-selection-20261011/status.txt`: M tools/eval/whole_image/single_pass_benchmark.py
 - `sc-percpu-selection-20261011/source-manifest.json`: tools/componentizer/migrate/build-version-pass.sh=b5c41b4a60789cdb3558e4e18d158ac7ecfc1bfc51ce6a3e27a03bd01b2f83f2
 - `sc-percpu-selection-20261011/source-manifest.json`: tools/componentizer/migrate/test_version_pass.py=23b4c088408df89eff4d6642ac1400ebd5e2664edbb0cb3ec4293636025a40ad
 - `sc-percpu-selection-20261011/source-manifest.json`: tools/componentizer/idioms/constant-loop-counts-fixture.c=c6d78cf27a3031f241e3db6a7dd344383fddfcb20a9f19389ce85c1d2b1d1dc3

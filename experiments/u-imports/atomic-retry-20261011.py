@@ -118,8 +118,8 @@ def main():
     run('host', ['python3', ROOT/'tools/componentizer/idioms/test_atomic_retry_updates.py',
                 '--plugin', BUILD/'new/memory.so', '--data', BUILD/'host.json'])
     packed(RAW/'host.json.gz', (BUILD/'host.json').read_bytes())
-    sys.path.insert(0, str(ROOT/'experiments/wk-whole-kernel'))
-    spec = importlib.util.spec_from_file_location('u_atomic_wk', ROOT/'experiments/wk-whole-kernel/run.py')
+    sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
+    spec = importlib.util.spec_from_file_location('u_atomic_wk', ROOT/'tools/eval/whole_image/run.py')
     wk = importlib.util.module_from_spec(spec); sys.modules[spec.name] = wk; spec.loader.exec_module(wk)
     wk.KERNEL_BUILD = ROOT/'.build/wk-typed-store-094d11884/image'
     libs = [CANONICAL/'libbpf-current-cc0b.a', '-lelf', '-lz', '-lzstd']
@@ -197,8 +197,8 @@ def resume_guests():
     # The failed init reached no loader. Reuse the already compiled bytes,
     # retain the panic console, and give the corrected transport a new name.
     packed(RAW/'sources/atomic-retry-20261011-fixed.py.gz', Path(__file__).read_bytes())
-    sys.path.insert(0, str(ROOT/'experiments/wk-whole-kernel'))
-    spec = importlib.util.spec_from_file_location('u_atomic_wk', ROOT/'experiments/wk-whole-kernel/run.py')
+    sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
+    spec = importlib.util.spec_from_file_location('u_atomic_wk', ROOT/'tools/eval/whole_image/run.py')
     wk = importlib.util.module_from_spec(spec); sys.modules[spec.name] = wk; spec.loader.exec_module(wk)
     rows = [dict(function=name, arm=arm, object=2*index+(arm=='new'),
                  body_instructions=wk.instruction_count(BUILD/f'{2*index+(arm=="new")}.o', name))

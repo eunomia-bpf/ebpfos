@@ -3,7 +3,7 @@
 import argparse,gzip,importlib.util,json,shlex,subprocess,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 import run as wk
 p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);a=p.parse_args();raw=a.raw.resolve();work=raw/'work';arm=raw/'negative';(arm/'load-objects').mkdir(parents=True,exist_ok=True)
 identity=json.load(gzip.open(raw/'identity.json.gz','rt'));wk.KERNEL_BUILD=Path(identity['frozen']['kernel_build']);wk.BPF_CPU='v4'

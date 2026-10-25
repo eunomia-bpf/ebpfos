@@ -54,7 +54,7 @@ elif sys.argv[1]=='replay':
   with zipfile.ZipFile(raw/'replay-inputs.zip')as z:z.extractall(tmp)
   # Load the archived wrapper plus its archived shared reporter. Only the
   # committed CSV/canonical inventory locations resolve to the real repo.
-  p=tmp/'repository/experiments/wk-whole-kernel/entry-reserved-source/report.py';spec=importlib.util.spec_from_file_location('wave_replay',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.report.ROOT=R
+  p=tmp/'repository/tools/eval/whole_image/entry-reserved-source/report.py';spec=importlib.util.spec_from_file_location('wave_replay',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.report.ROOT=R
   result=m.report.report(entry,tmp/'diagnostic-tables');pack(raw/'independent-diagnostic-replay.json.gz',result)
   for p in sorted((tmp/'diagnostic-tables').glob('*.csv')):
    assert p.read_bytes()==(H/p.name).read_bytes(),p.name

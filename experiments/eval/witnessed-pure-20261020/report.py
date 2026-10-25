@@ -55,7 +55,7 @@ def report(raw,prior_runs=(),import_check=None,report_dir=None):
    original=next(row for row in manifest if row['id']==result['id'])
    message=original['reason'];error_class='';instruction=''
    if result['status']=='load_failure':
-    sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+    sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
     from verifier_diagnostics import verifier_failure,classify
     log=gzip.decompress((raw/f'compiled-{repeat}'/(result['id']+'-verifier.log.gz')).read_bytes()).decode(errors='replace')
     message,instruction=verifier_failure(log);error_class=classify(message)

@@ -1,6 +1,6 @@
 from pathlib import Path
 import csv,json,sys,collections
-r=Path('/workspaces/repository');raw=r/'results/p-scalar-memory-refresh-20261023';w=raw.resolve().parent;sys.path.insert(0,str(r/'experiments/wk-whole-kernel'));import run
+r=Path('/workspaces/repository');raw=r/'results/p-scalar-memory-refresh-20261023';w=raw.resolve().parent;sys.path.insert(0,str(r/'tools/eval/whole_image'));import run
 from native_dependencies import ebpf_callees,available_compiled_members
 run.CACHE=None;run.KERNEL_BUILD=None;run.BPF_CPU='v3';run.NATIVE_SET=None;run.NATIVE_UNITS=None
 updates={x['function']:x for x in json.load(open(r/'results/p-loop-state-refresh-20261023/retained-image-state.json'))};state=[updates.get(x['function'],x)for x in json.load(open(r/'results/p-entry-contracts-20261020/image-inventory.json'))];s={x['function']:x for x in state};ids={n:int(x['id'])for n,x in s.items()};byid={int(x['id']):x for x in state};inventory=list(csv.DictReader(open(r/'results/p-entry-contracts-20261020/functions.tsv'),delimiter='\t'));g={x['function']:x for x in inventory};bank={int(x.split('\t')[0]):Path(x.split('\t')[1])for x in(raw/'bank.tsv').read_text().splitlines()};summary=json.load(open(raw/"paired-compile-summary.json"));changed=set(json.load(open(raw/'scope.json'))['changed'])

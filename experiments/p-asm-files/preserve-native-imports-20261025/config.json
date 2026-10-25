@@ -29,7 +29,7 @@
     "btf": "results/p-change-entry-values-20261025/vmlinux.gz",
     "native_set": "results/p-change-entry-values-20261025/native-set.def"
   },
-  "resume_tool": "tools/whole_image/link_entries.py --resume-preparation",
+  "resume_tool": "tools/eval/whole_image/link_entries.py --resume-preparation",
   "compiler_workers": 8,
   "known_linked_before": 1465,
   "known_linked_after": 1477,

@@ -3,7 +3,7 @@
 import argparse,collections,csv,gzip,io,json,re,struct,sys,tarfile
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from subprograms import verdicts
 from verifier_diagnostics import verifier_failure
 p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);a=p.parse_args();raw=a.raw.resolve()

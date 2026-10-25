@@ -24,7 +24,7 @@ Keeping gzip avoids another helper and retains older frozen snapshots, with the 
 
 ## Decision and rule location
 
-The [C++ codec](../../tools/componentizer/whole_kernel/result_codec.cpp), [runner](../../experiments/wk-whole-kernel/run.py) and [host controls](../../experiments/wk-whole-kernel/test_result_codec.py) own completed-record transport. The active run remains frozen; the next ordinary snapshot adopts the helper, whose production build matches the measured bytes. [Design P9](../design.md) owns feedback latency; [AGENTS.md](../../AGENTS.md) owns execution claims and evidence retention. This codec changes neither compiler IR, BPF bodies nor verifier semantics/limits.
+The [C++ codec](../../tools/componentizer/whole_kernel/result_codec.cpp), [runner](../../tools/eval/whole_image/run.py) and [host controls](../../tools/eval/whole_image/test_result_codec.py) own completed-record transport. The active run remains frozen; the next ordinary snapshot adopts the helper, whose production build matches the measured bytes. [Design P9](../design.md) owns feedback latency; [AGENTS.md](../../AGENTS.md) owns execution claims and evidence retention. This codec changes neither compiler IR, BPF bodies nor verifier semantics/limits.
 
 ## Notice it early
 

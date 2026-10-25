@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
 BASE=ROOT/'results/wk-sched-compiler-refresh-20261016T032528Z/sched'
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 import run as wk
 from cache import Cache
 def read(p):return json.loads(gzip.decompress(p.read_bytes()))

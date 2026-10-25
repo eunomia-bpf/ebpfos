@@ -15,7 +15,7 @@ import threading
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 import run as runner
 from cache import Cache
 from native_dependencies import available_compiled_members

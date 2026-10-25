@@ -23,7 +23,7 @@ def prepare(s,w,raw):
  s['entry_source_pin']=pin;STATE.write_text(json.dumps(s))
  # Only committed runtime sources enter this scoped run. The compiler tools
  # are the retained published RT tool suite, borrowed in place.
- paths=subprocess.check_output(['git','ls-tree','-r','--name-only',pin,'--','experiments/rt-live','experiments/wk-whole-kernel/pipeline.py','tools/kvm_guest.py','tools/componentizer/idioms/field_authority.h'],text=True).splitlines()
+ paths=subprocess.check_output(['git','ls-tree','-r','--name-only',pin,'--','experiments/rt-live','tools/eval/whole_image/pipeline.py','tools/kvm_guest.py','tools/componentizer/idioms/field_authority.h'],text=True).splitlines()
  for path in paths:
   if Path(path).suffix not in ['.py','.cpp','.h','.c','.sh']:continue
   p=w/'source'/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(subprocess.check_output(['git','show',pin+':'+path]))
@@ -55,7 +55,7 @@ def retry_source(s,w,raw):
   (raw/name).rename(old/name)
  (w/'prepared').rename(w/'prepared-host-attempt-0')
  packed(old/'entry-preparation.csv.gz',(HERE/'entry-preparation.csv').read_bytes())
- path='experiments/wk-whole-kernel/pipeline.py';p=w/'source'/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(subprocess.check_output(['git','show',s['entry_source_pin']+':'+path]))
+ path='tools/eval/whole_image/pipeline.py';p=w/'source'/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(subprocess.check_output(['git','show',s['entry_source_pin']+':'+path]))
  cmd=json.loads(gzip.decompress((old/'prepare-command.json.gz').read_bytes()));packed(raw/'prepare-command.json.gz',cmd);command(raw,'prepare-result',cmd);summarize(s,w)
 
 def retry_driver(s,w,raw):

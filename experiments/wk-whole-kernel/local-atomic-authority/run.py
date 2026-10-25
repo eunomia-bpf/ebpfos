@@ -68,7 +68,7 @@ def prepare():
  state['phase']='paired source-derived authority tables ready; KVM pending';STATE.write_text(json.dumps(state));print(json.dumps(state))
 
 def verify():
- state=json.loads(STATE.read_text());raw=Path(state['raw']);sys.path.insert(0,str(FROZEN/'experiments/wk-whole-kernel'));import run as runner
+ state=json.loads(STATE.read_text());raw=Path(state['raw']);sys.path.insert(0,str(FROZEN/'tools/eval/whole_image'));import run as runner
  from cache import Cache
  identity=unpack(CURRENT/'identity.json.gz');runner.KERNEL_BUILD=Path(identity['kernel_build']);runner.BPF_CPU='v4';runner.CACHE=Cache(ROOT/'results/wk-cache',raw);runner.CACHE.context=identity['input']
  metadata=list(csv.DictReader((HERE/'host-controls.csv').open()))

@@ -1,7 +1,7 @@
 {
   "raw": "results/p-change-closure-20261024",
   "benchmark": "experiments/wk-change-study/results.csv",
-  "tool": "python3 tools/change_study_bindings.py --retain-unbound-callees",
+  "tool": "python3 tools/eval/change_study_bindings.py --retain-unbound-callees",
   "extractor": "units --native-symbols IMAGE_CODE_SYMBOLS",
   "source_manifest": "results/p-change-prototypes-20261024/fresh-source-manifest.json.gz",
   "native_registry": "results/p-change-records-20261024/full-export/native-set.def",

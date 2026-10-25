@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / 'experiments/eval/named-file-costs'))
 from runtime.measurement import table, table_rows
 from retire import remove
 from archive_replay import check_archive
-sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
+sys.path.insert(0, str(ROOT / 'tools/eval/whole_image'))
 from publication import git, locked, submit_locked
 
 

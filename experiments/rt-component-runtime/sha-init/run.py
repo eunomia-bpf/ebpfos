@@ -17,8 +17,8 @@ def main():
  for name in ('fixture.c','fixture.h','control.cpp','run.py'):packed(out/(name+'.gz'),(HERE/name).read_bytes())
  # The ordinary project recipe for compiled code without native bindings.
  # No whole-image compiler controller or admission batch is started.
- sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
- spec=importlib.util.spec_from_file_location('rt_sha_recipe',ROOT/'experiments/wk-whole-kernel/run.py')
+ sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
+ spec=importlib.util.spec_from_file_location('rt_sha_recipe',ROOT/'tools/eval/whole_image/run.py')
  recipe=importlib.util.module_from_spec(spec);spec.loader.exec_module(recipe)
  stages=recipe.stages(a.compiler,None,None)
  flags=shlex.split(command(out,['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','passes','irreader','bitwriter','transformutils'],'llvm-flags').decode())

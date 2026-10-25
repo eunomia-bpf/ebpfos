@@ -51,7 +51,7 @@ integration preserve raw triplets and named attribution without new loads.
 
 ## Decision and rule location
 
-[Cache archive writing](../../experiments/wk-whole-kernel/cache.py) owns this
+[Cache archive writing](../../tools/eval/whole_image/cache.py) owns this
 host packaging. [Design P9](../design.md) owns unchanged-result reuse;
 [AGENTS.md](../../AGENTS.md) owns honest evidence. No compiler/verdict key,
 body/prototype, verifier rule/limit or acceptance interpretation changes.
@@ -122,7 +122,7 @@ completed boundary, so no whole-rerun speedup or admission is claimed. Raw:
 
 #### Root cause
 
-The [cache](../../experiments/wk-whole-kernel/cache.py) stored level-1 gzip
+The [cache](../../tools/eval/whole_image/cache.py) stored level-1 gzip
 blobs, but the previous terminal restore requested decoded bytes and called
 the runner's level-6 packing path. The change returns the original compressed
 bytes only after the same decompression and content-hash check, then writes
@@ -146,8 +146,8 @@ to this offline experiment operation.
 #### Decision and rule location
 
 `read_packed_blob` in the linked cache and terminal restore callers
-[compile_results.py](../../experiments/wk-whole-kernel/compile_results.py) and
-[preparation_results.py](../../experiments/wk-whole-kernel/preparation_results.py)
+[compile_results.py](../../tools/eval/whole_image/compile_results.py) and
+[preparation_results.py](../../tools/eval/whole_image/preparation_results.py)
 own the change. Missing/damaged output falls back to the ordinary producer.
 The active watcher remains frozen; the next snapshot adopts it. The measured
 35.10-minute changed-plugin replay is separate and unchanged by this control.

@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'experiments/eval/named-file-costs'))
 from runtime.measurement import table,table_rows
 from retire import pushed,remove
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from publication import git,locked,submit_locked
 def ready():
  sentinel=HERE/'study-summary.csv'

@@ -4,7 +4,7 @@ from pathlib import Path
 import csv,gzip,json,sys
 from collections import Counter,defaultdict
 ROOT=Path(__file__).resolve().parents[4]
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));import hint_triage as t
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));import hint_triage as t
 raw=ROOT/'results/wk-null-adapter-repair-20261018T043943Z'
 current=ROOT/'docs/history/wk-runs/wk-open-image-20261018T032107Z-hint-triage';out=Path(__file__).resolve().parent
 old={r['function']:r for p in sorted((raw/'before-hint-triage').glob('functions-*.csv.gz'))for r in csv.DictReader(gzip.open(p,'rt'))}

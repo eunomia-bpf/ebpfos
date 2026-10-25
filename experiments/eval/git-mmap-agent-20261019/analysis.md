@@ -8,7 +8,7 @@ Actual host preparation stop: `RuntimeError('codegen-0: unsupported codegen argu
 
 Actual host preparation stop: `RuntimeError('codegen-0: unsupported codegen argument: --output=/workspaces/repository/.build/wk-whole-kernel/wk-git-mmap-agent-20261019T193030Z/v0.o\n')`. No admission/application/keep credit.
 
-Actual attempt stop: `ImportError("cannot import name 'readback' from 'report' (/workspaces/repository/experiments/wk-whole-kernel/report.py)")`. No failed/unexecuted suffix result credited.
+Actual attempt stop: `ImportError("cannot import name 'readback' from 'report' (/workspaces/repository/tools/eval/whole_image/report.py)")`. No failed/unexecuted suffix result credited.
 <!-- ACTUAL GIT -->
 Actual KVM boots:6;probe-free prices:3/3. [Application prices](application-summary.csv),[all Git outputs](functional.csv),[real body loads](loads.csv),[ordinary loops/PTEs](ordinary.csv),[actual future choices](future.csv),[task entry counts](preflight/measurement-task-engagement.csv),[Git mmap arguments](Git-mapping-traces.csv).
 

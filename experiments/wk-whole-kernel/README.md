@@ -7,7 +7,7 @@ Current whole-image admission and the sole controller's active snapshot are trac
 Run from the repository:
 
 ```sh
-python3 experiments/wk-whole-kernel/run.py --jobs 16 --load-jobs 8 --guest-jobs 4 --batch-size 32 --watch
+python3 tools/eval/whole_image/run.py --jobs 16 --load-jobs 8 --guest-jobs 4 --batch-size 32 --watch
 ```
 
 This is the compiled-callee path on the canonical image. It uses no
@@ -176,7 +176,7 @@ including other L1 additions; all-eBPF boot/BusyBox remains untested.
 The paired invocation, with an already audited stock arm, is:
 
 ```sh
-python3 experiments/wk-whole-kernel/run.py --kernel-build L1_BUILD \
+python3 tools/eval/whole_image/run.py --kernel-build L1_BUILD \
   --compare-stock results/wk-STOCK_UTC --jobs 16 --load-jobs 6 --watch
 ```
 

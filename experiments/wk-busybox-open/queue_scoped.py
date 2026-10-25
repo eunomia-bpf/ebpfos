@@ -11,7 +11,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
+sys.path.insert(0, str(ROOT / 'tools/eval/whole_image'))
 from publication import published, submit
 
 

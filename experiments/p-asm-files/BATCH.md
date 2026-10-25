@@ -559,7 +559,7 @@ For **WK's next run**, not run by P:
 
 ```sh
 EBPFOS_LIBBPF_ARCHIVE="$PWD/.build/p-canonical-kops-20261010/host-libbpf/libbpf.a" \
-  python3 experiments/wk-whole-kernel/run.py \
+  python3 tools/eval/whole_image/run.py \
   --kernel-build "$PWD/.build/p-canonical-kops-20261010"
 ```
 

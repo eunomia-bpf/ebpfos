@@ -2,7 +2,7 @@
 """Compile one complete source module; never select an admitted subset."""
 import argparse,csv,gzip,json,os,subprocess,sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"wk-whole-kernel"))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"tools/eval/whole_image"))
 from pipeline import codegen_flags
 
 def read(path):

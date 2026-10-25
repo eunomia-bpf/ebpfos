@@ -9,7 +9,7 @@ Of these133 names,130 were in RT’s older selected cohort; the three additional
 Use the existing compressed runtime source archive:
 
 ```sh
-python3 experiments/wk-whole-kernel/admitted_sources.py \
+python3 tools/eval/whole_image/admitted_sources.py \
   results/wk-sched-compiler-refresh-20261015T084851Z/sched \
   --extract .build/wk-whole-kernel/runtime-inputs/scheduler-084851Z
 ```

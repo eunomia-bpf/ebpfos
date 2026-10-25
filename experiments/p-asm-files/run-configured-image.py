@@ -188,7 +188,7 @@ def main():
                     snapshot/'experiments/wk-whole-kernel',
                     ignore=shutil.ignore_patterns('__pycache__'))
     (snapshot/'kernel').symlink_to(ROOT/'kernel', target_is_directory=True)
-    sys.path.insert(0, str(snapshot/'experiments/wk-whole-kernel'))
+    sys.path.insert(0, str(snapshot/'tools/eval/whole_image'))
     wk = importlib.import_module('run')
     wk.ROOT = ROOT; wk.TOOLS = snapshot/'tools/componentizer'
     wk.configure_image(args)

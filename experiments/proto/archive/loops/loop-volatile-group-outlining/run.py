@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file())
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location(
-    'wk_prototype_helpers', ROOT / 'experiments/wk-whole-kernel/run.py')
+    'wk_prototype_helpers', ROOT / 'tools/eval/whole_image/run.py')
 wk = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(wk)
 from audit import audit, code_bytes

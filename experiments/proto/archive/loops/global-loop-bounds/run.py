@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file())
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
+sys.path.insert(0, str(ROOT / 'tools/eval/whole_image'))
 import run as wk
 CASES = ['global_caller_mask', 'static_caller_mask', 'global_caller_constant',
          'static_caller_constant', 'global_source_guard', 'global_source_mask']

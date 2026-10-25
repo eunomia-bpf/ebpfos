@@ -20,7 +20,7 @@ Raw `results/wk-20261010T162136Z/extraction-window-control/` retains the sources
 
 ## Root cause
 
-[batch_units.cpp](../../tools/componentizer/whole_kernel/batch_units.cpp) checks the global inventory index against `Start`/`Count` before `index % Shards`. [run.py](../../experiments/wk-whole-kernel/run.py) restarted each shard after only 512 global entries. That bounded each sixteen-shard reader to about 32 clones while repeating the same image/metadata setup. The selected per-reader work was smaller than the launcher's global range; it was not a 512-body context.
+[batch_units.cpp](../../tools/componentizer/whole_kernel/batch_units.cpp) checks the global inventory index against `Start`/`Count` before `index % Shards`. [run.py](../../tools/eval/whole_image/run.py) restarted each shard after only 512 global entries. That bounded each sixteen-shard reader to about 32 clones while repeating the same image/metadata setup. The selected per-reader work was smaller than the launcher's global range; it was not a 512-body context.
 
 ## Options and trade-offs
 

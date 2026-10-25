@@ -2,7 +2,7 @@
 from pathlib import Path
 import concurrent.futures,gzip,hashlib,json,os,resource,subprocess,sys
 ROOT=Path('/workspaces/repository');B=ROOT/'.build/u-static-native-storage-20261014';R=ROOT/'results/u-static-native-storage-20261014';IMAGE=ROOT/'.build/p-native-next-layer-bulk-20261014/image'
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from verdict_protocol import btf_strings
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from verdict_protocol import btf_strings
 resource.setrlimit(resource.RLIMIT_CORE,(0,0))
 rows=json.loads((B/'rows.json').read_text());prefixes=json.loads((B/'prefixes.json').read_text());assert len(rows)==137
 original=gzip.decompress((ROOT/'results/wk-busybox-open-scope-20261014T200028Z/field-authority.tsv.gz').read_bytes())

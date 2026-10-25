@@ -15,7 +15,7 @@ from runtime.source_module import compile_callbacks
 
 
 def summarize(directory, mode, function):
-    sys.path.insert(0, str(ROOT/'experiments/wk-whole-kernel'))
+    sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
     from verifier_diagnostics import verifier_failure, classify
     from subprograms import SUCCESS, source_name
     logs = sorted((directory/'object-link').glob('verifier-*.log.gz'))

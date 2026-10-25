@@ -2,7 +2,7 @@
 from pathlib import Path
 import gzip,json,subprocess,sys,hashlib
 ROOT=Path('/workspaces/repository');B=ROOT/'.build/u-source-write-completion-20261014';R=ROOT/'results/u-source-write-completion-20261014';C=ROOT/'results/wk-cache';I=ROOT/'.build/p-native-next-layer-bulk-20261014/image'
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from verdict_protocol import btf_strings
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from verdict_protocol import btf_strings
 prefixes=json.load(gzip.open(R/'prefixes.json.gz','rt'));header=b'function\tbtf_id\toffset\tsize\n';checked=[]
 for x in json.loads((B/'pairs.json').read_text()):
  id=x['id'];d=B/str(id);h=prefixes[str(id)]['blob'];data=gzip.decompress((C/'blobs'/h[:2]/(h+'.gz')).read_bytes());assert hashlib.sha256(data).hexdigest()==h;(d/'readback.bc').write_bytes(data);del data

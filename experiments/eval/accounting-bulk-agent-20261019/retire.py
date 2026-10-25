@@ -8,7 +8,7 @@ sys.path.insert(0,str(ROOT/'experiments/eval/agent-evolution-memory-20261018'))
 from archive_replay import check_archive
 from replay import check
 from runtime.measurement import table,table_rows
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import locked,submit_locked
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 
 def main():
  state_path=ROOT/'.build/wk-whole-kernel/accounting-bulk-current.json';state=json.loads(state_path.read_text())

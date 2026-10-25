@@ -72,7 +72,7 @@ def recover_run(run):
     checkpoint = f'compiled {sum(r["compiled"] for r in rows.values())}; stock-load candidates {len(candidates)}'
     if header not in lines or checkpoint not in lines:
         raise ValueError('no completed load-preparation checkpoint for this run')
-    spec = importlib.util.spec_from_file_location('wk_saved_verdicts', ROOT/'experiments/wk-whole-kernel/run.py')
+    spec = importlib.util.spec_from_file_location('wk_saved_verdicts', ROOT/'tools/eval/whole_image/run.py')
     wk = importlib.util.module_from_spec(spec); spec.loader.exec_module(wk)
     collected = {}; repairs = []; errors = []
     folders = [run/'kvm', *run.glob('interrupted-kvm-*')]

@@ -17,7 +17,7 @@ PAIRS = [('n32','o32'),('n36','o36')]
 STYLES = ['inline']
 DISPATCHES = ['guard']
 NAMES = [shape+'_'+dispatch+'_'+style for shape in SHAPES for style in STYLES for dispatch in DISPATCHES]
-spec = importlib.util.spec_from_file_location('wk_loop_transport', ROOT/'experiments/wk-whole-kernel/run.py')
+spec = importlib.util.spec_from_file_location('wk_loop_transport', ROOT/'tools/eval/whole_image/run.py')
 wk = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(wk)
 

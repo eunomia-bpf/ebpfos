@@ -21,7 +21,7 @@ for key in json.load(gzip.open(C/'manifests'/(W.name+'.json.gz'),'rt'))['records
 assert set(prefixes)==selected,(selected-set(prefixes))
 audit={x['id']:x['object_sha256']for x in json.load(gzip.open(W/'physical-object-audit.json.gz','rt'))['objects']if x['id']in selected}
 import sys
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from verdict_protocol import btf_strings
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from verdict_protocol import btf_strings
 full=gzip.decompress((W/'field-authority.tsv.gz').read_bytes());header=b'function\tbtf_id\toffset\tsize\n';records=[]
 for row in rows:
  id=row['id'];d=B/str(id);d.mkdir(exist_ok=True)

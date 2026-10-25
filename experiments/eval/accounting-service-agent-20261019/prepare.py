@@ -4,7 +4,7 @@ import gzip,hashlib,json,subprocess,sys,time
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));from runtime.measurement import table
 from runtime.measurement_build import build_measurement
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import locked,submit_locked
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 
 def main():
  state_path=ROOT/'.build/wk-whole-kernel/accounting-service-current.json';assert not state_path.exists(),'retain first actual attempt'

@@ -10,7 +10,7 @@ class ExplicitSourceBTF(unittest.TestCase):
    root=Path(directory);chosen=root/'selected-types.elf';chosen.write_bytes(b'selected type table')
    (root/'vmlinux').write_bytes(b'neighbour with different operation IDs')
    native=root/'native.def';native.write_text('')
-   args=SimpleNamespace(compiler_source=source.ROOT/'experiments/wk-whole-kernel',btf=chosen,
+   args=SimpleNamespace(compiler_source=source.ROOT/'tools/eval/whole_image',btf=chosen,
        compiler_tools=root/'compiler-tools',bpf_cpu=None,native_set=native,native_registry=None,native_units=None,
        callsite_types=None,image=root/'boot-image',native_inline_ir=None,native_build=None)
    compiler=source.configure(args)

@@ -1,0 +1,10 @@
+{
+  "raw": "results/org-20261025/eval",
+  "before_inventory": "results/v-prandom-source-20261025/after-inventory.json.gz",
+  "after_inventory": "same retained inventory",
+  "cohorts": [
+    "results/v-prandom-source-20261025/census-3707.txt",
+    "results/v-prandom-source-20261025/census-1465.txt"
+  ],
+  "scope": "path-only organization; existing link-unit comparison on all names; no compiler or KVM census"
+}

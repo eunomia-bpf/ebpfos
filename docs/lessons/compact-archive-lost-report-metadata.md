@@ -30,7 +30,7 @@ Keeping all raw protects recoverability at substantial shared-disk cost. Retaini
 
 ## Decision and rule location
 
-[WK retention](../../experiments/wk-whole-kernel/retention.py) owns the compact metadata list, and [WK evidence](../../experiments/wk-whole-kernel/evidence.py) reads live or archived inputs. [AGENTS.md Execution evidence](../../AGENTS.md) owns publication before deletion. Published incomplete observations remain explicitly incomplete after archival.
+[WK retention](../../tools/eval/whole_image/retention.py) owns the compact metadata list, and [WK evidence](../../tools/eval/whole_image/evidence.py) reads live or archived inputs. [AGENTS.md Execution evidence](../../AGENTS.md) owns publication before deletion. Published incomplete observations remain explicitly incomplete after archival.
 
 ## Notice it early
 

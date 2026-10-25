@@ -3,8 +3,8 @@
 import argparse,csv,gzip,importlib.util,json,re,tarfile,sys
 from pathlib import Path
 ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file());HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
-spec=importlib.util.spec_from_file_location('wk_transport',ROOT/'experiments/wk-whole-kernel/run.py')
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
+spec=importlib.util.spec_from_file_location('wk_transport',ROOT/'tools/eval/whole_image/run.py')
 wk=importlib.util.module_from_spec(spec);spec.loader.exec_module(wk)
 
 def extract(out,dest):

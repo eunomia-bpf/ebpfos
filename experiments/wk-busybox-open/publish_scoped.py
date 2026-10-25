@@ -13,7 +13,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
+sys.path.insert(0, str(ROOT / 'tools/eval/whole_image'))
 from busybox_coverage import measure, trace_names
 from publication import digest, published, submit
 from scheduler_kinds import KINDS, kind as scheduler_kind
@@ -640,7 +640,7 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
         selected.append(str((output/'scheduler-admission-kinds.csv').relative_to(ROOT)))
     evidence = {name: digest((ROOT / name).read_bytes()) for name in selected}
     selected += ['experiments/wk-busybox-open/publish_scoped.py',
-                 'experiments/wk-whole-kernel/hub_board.py', 'experiments/wk-whole-kernel/STATUS.md']
+                 'tools/eval/whole_image/hub_board.py', 'experiments/wk-whole-kernel/STATUS.md']
     if publish_git:
         print('pushed' if submit(ROOT, selected) else 'queued for WK publication phase', flush=True)
         print(json.dumps(counts, sort_keys=True), flush=True)

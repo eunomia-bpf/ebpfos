@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(HERE))
 from runtime.measurement import table,table_rows
 from replay import invoke,check
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import locked,submit_locked
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 
 def main():
  state_path=ROOT/'.build/wk-whole-kernel/accounting-service-current.json';state=json.loads(state_path.read_text());raw,work=Path(state['raw']),Path(state['build']);old={p.name for p in HERE.glob('*.csv')}

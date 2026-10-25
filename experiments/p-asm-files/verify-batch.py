@@ -22,9 +22,9 @@ args = parser.parse_args()
 args.build = args.build.resolve(); args.out = args.out.resolve()
 if args.wk_build: args.wk_build = args.wk_build.resolve()
 args.build.mkdir(parents=True, exist_ok=True); args.out.mkdir(parents=True, exist_ok=True)
-spec = importlib.util.spec_from_file_location('wk_batch', ROOT/'experiments/wk-whole-kernel/run.py')
+spec = importlib.util.spec_from_file_location('wk_batch', ROOT/'tools/eval/whole_image/run.py')
 # WK imports its sibling verdict module when the KVM batch completes.
-sys.path.insert(0, str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
 wk = importlib.util.module_from_spec(spec); spec.loader.exec_module(wk)
 
 # Reuse the actual WK binaries; isolated temporary outputs cannot race its run.

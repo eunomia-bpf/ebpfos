@@ -17,7 +17,7 @@ def command(raw,label,argv):
 
 def prepare(s,w,raw):
  w.mkdir();raw.mkdir(exist_ok=True);pin=s['runtime_source_pin'];s['entry_source_pin']=pin
- paths=subprocess.check_output(['git','ls-tree','-r','--name-only',pin,'--','experiments/rt-live','experiments/wk-whole-kernel/pipeline.py','tools/kvm_guest.py','tools/componentizer/idioms/field_authority.h'],text=True).splitlines()
+ paths=subprocess.check_output(['git','ls-tree','-r','--name-only',pin,'--','experiments/rt-live','tools/eval/whole_image/pipeline.py','tools/kvm_guest.py','tools/componentizer/idioms/field_authority.h'],text=True).splitlines()
  for path in paths:
   if Path(path).suffix not in ['.py','.cpp','.h','.c','.sh']:continue
   p=w/'source'/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(subprocess.check_output(['git','show',pin+':'+path]))

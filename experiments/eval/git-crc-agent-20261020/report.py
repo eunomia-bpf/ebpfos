@@ -6,7 +6,7 @@ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 def table(p):
  with gzip.open(p,'rt')as stream:return list(csv.DictReader(stream))
 def diagnostics(path,boot):
- sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from verifier_diagnostics import verifier_failure,classify
+ sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from verifier_diagnostics import verifier_failure,classify
  result=[]
  for log in sorted(path.glob('*verifier.log.gz')):
   text=gzip.decompress(log.read_bytes()).decode(errors='replace')

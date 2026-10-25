@@ -20,8 +20,8 @@ def write(label,rows):
   w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
 def main():
  RAW.mkdir(exist_ok=True)
- sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
- spec=importlib.util.spec_from_file_location('registration_wk',ROOT/'experiments/wk-whole-kernel/run.py')
+ sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
+ spec=importlib.util.spec_from_file_location('registration_wk',ROOT/'tools/eval/whole_image/run.py')
  wk=importlib.util.module_from_spec(spec);sys.modules[spec.name]=wk;spec.loader.exec_module(wk)
  wk.KERNEL_BUILD=KERNEL
  identity=json.loads(gzip.decompress((WK/'identity.json.gz').read_bytes()))

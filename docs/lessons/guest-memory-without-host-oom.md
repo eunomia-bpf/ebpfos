@@ -18,7 +18,7 @@ The guest explicitly reported a memory deadlock; that failure belongs to the gue
 
 The existing batch collector retains incomplete serials and retries only loads lacking complete raw records, using individual-load guests on its second attempt. Completed groups remain reusable. Individual retries reduce loader overlap but cost more guest boots; their outcome still needs measurement. Increasing every guest's RAM would consume more shared host memory without identifying this failure's allocation. Stock verifier semantics and proof budgets remain unchanged.
 
-Reducing loader concurrency preserves source semantics and stock checks but can lengthen a batch. Treating a zero QEMU exit or unchanged host counter as success is cheap but would invent admission for missing records. The design requires complete measurements rather than that shortcut. [Batch collector](../../experiments/wk-whole-kernel/run.py), [design](../design.md).
+Reducing loader concurrency preserves source semantics and stock checks but can lengthen a batch. Treating a zero QEMU exit or unchanged host counter as success is cheap but would invent admission for missing records. The design requires complete measurements rather than that shortcut. [Batch collector](../../tools/eval/whole_image/run.py), [design](../design.md).
 
 ## Decision and rule location
 

@@ -18,7 +18,7 @@ Hashing every repository file catches these inputs but can rebuild on unrelated 
 
 ## Decision and rule location
 
-[WK source_key](../../experiments/wk-whole-kernel/run.py) now watches the ownership implementation/header used by its build. [Design Measurement](../design.md) owns content-based compiler and admission reuse; [AGENTS.md](../../AGENTS.md) requires honest frozen-run identities. This repairs the observed omission without adding a runtime identity gate.
+[WK source_key](../../tools/eval/whole_image/run.py) now watches the ownership implementation/header used by its build. [Design Measurement](../design.md) owns content-based compiler and admission reuse; [AGENTS.md](../../AGENTS.md) requires honest frozen-run identities. This repairs the observed omission without adding a runtime identity gate.
 
 ## Notice it early
 

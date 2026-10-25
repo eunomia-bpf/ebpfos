@@ -51,10 +51,10 @@ boundary preserves [design P9 and Measurement](../design.md).
 
 ## Decision and rule location
 
-[single_pass_benchmark.py](../../experiments/wk-whole-kernel/single_pass_benchmark.py)
+[single_pass_benchmark.py](../../tools/eval/whole_image/single_pass_benchmark.py)
 reloads `cache` before `run` after baseline completion, with no live workers.
 The regression is `test_cli_reload_refreshes_cache_policy_before_new_runner`
-in [test_cache.py](../../experiments/wk-whole-kernel/test_cache.py).
+in [test_cache.py](../../tools/eval/whole_image/test_cache.py).
 [AGENTS.md](../../AGENTS.md) owns honest operation and execution evidence;
 the linked analysis distinguishes the host control from the active replay.
 

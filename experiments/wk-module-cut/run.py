@@ -16,7 +16,7 @@ import time
 
 ROOT=Path(__file__).resolve().parents[2]
 MODULES=[('sched','kernel/sched'),('vfs','fs/*.c')]
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 sys.path.insert(1,str(ROOT/'experiments/wk-module-cut'))
 from publication import submit
 from module_readiness import table_parts
@@ -336,7 +336,7 @@ def publish(args,completed):
     if regression_summary is not None:
         lines += ['', '[Original145 regressions on this scheduler cut](busybox-145-scheduler.md) retain the original owners/commit evidence beside current per-subprogram stops. This module measurement does not replace the complete BusyBox comparison.']
     if source_inputs:
-        lines += ['', '[Runtime source availability](runtime-source-inputs.csv) and the labelled `*-admitted-sources-01.csv` parts record every own-admitted typed input, including explicit missing sources. Each raw arm retains available final runtime inputs in `admitted-sources.zip`; generated unit/load-object directories can retire after this analysis and CSV push. Extract with `python3 experiments/wk-whole-kernel/admitted_sources.py RAW_ARM --extract RT_INPUTS`; the resulting artifact manifest works with RT’s existing `--units`/`--unit-manifest`. These are derived typed source artifacts, not copied canonical IR or new admission/execution.']
+        lines += ['', '[Runtime source availability](runtime-source-inputs.csv) and the labelled `*-admitted-sources-01.csv` parts record every own-admitted typed input, including explicit missing sources. Each raw arm retains available final runtime inputs in `admitted-sources.zip`; generated unit/load-object directories can retire after this analysis and CSV push. Extract with `python3 tools/eval/whole_image/admitted_sources.py RAW_ARM --extract RT_INPUTS`; the resulting artifact manifest works with RT’s existing `--units`/`--unit-manifest`. These are derived typed source artifacts, not copied canonical IR or new admission/execution.']
     if (out/'whole-module-inputs.md').is_file():
         lines += ['', '[Module source inventory and on-demand link inputs](whole-module-inputs.md): '
                   'retain every original, including uncompiled and unverified bodies, before retirement. '

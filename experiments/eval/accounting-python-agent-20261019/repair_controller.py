@@ -11,7 +11,7 @@ import time
 ROOT=Path(__file__).resolve().parents[3]; HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT)); from runtime.measurement import rows,table
 sys.path.insert(0,str(ROOT/'experiments/rt-live')); from entry_build import build
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel')); from publication import submit
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image')); from publication import submit
 
 
 def rebuild_controller(work, raw):

@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,csv,gzip,json,sys,traceback
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path[:0]=[str(ROOT),str(ROOT/'experiments/wk-whole-kernel')]
+sys.path[:0]=[str(ROOT),str(ROOT/'tools/eval/whole_image')]
 from object_closure import measure,prior_proofs,published_rows
 from publication import locked,submit_locked
 from runtime.measurement import table

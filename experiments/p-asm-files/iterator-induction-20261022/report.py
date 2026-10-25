@@ -33,7 +33,7 @@ for name in sorted(paired['before']):
     a,b = paired['before'][name],paired['after'][name]
     add('paired_root',name,verdict(a),verdict(b),
         b.get('load_verifier_message') or b.get('verifier_message') or '', 'after/verdicts.json')
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from native_dependencies import ebpf_callees
 graph={x['function']:x for x in csv.DictReader((ROOT/'results/p-entry-contracts-20261020/functions.tsv').open(),delimiter='\t')}
 state=json.loads((RAW/'after-image-state.json').read_text())

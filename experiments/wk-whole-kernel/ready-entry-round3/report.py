@@ -4,7 +4,7 @@ from pathlib import Path
 from collections import Counter
 import argparse,csv,gzip,io,json,re,sys
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from verifier_diagnostics import verifier_failure,classify
 from report import cause as normalized_cause
 def rows(path):

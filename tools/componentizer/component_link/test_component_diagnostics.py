@@ -5,7 +5,7 @@ import subprocess
 import sys
 import tempfile
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'experiments/wk-whole-kernel'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools/eval/whole_image'))
 from verifier_diagnostics import message
 
 

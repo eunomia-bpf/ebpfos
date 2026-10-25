@@ -3,7 +3,7 @@ from pathlib import Path
 import csv,difflib,json,statistics,sys
 ROOT=Path(__file__).resolve().parents[4];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));from runtime.measurement import table,table_rows
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import locked,submit_locked
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 from owned_rows import replace_row,publish
 
 

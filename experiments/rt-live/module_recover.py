@@ -3,7 +3,7 @@
 import argparse,collections,gzip,hashlib,json,sys,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from cache import Cache,gc_guard
 
 def recover(run,cache_root,out):

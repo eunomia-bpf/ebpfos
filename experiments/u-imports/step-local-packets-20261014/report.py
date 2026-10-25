@@ -1,6 +1,6 @@
 import gzip,json,re,csv,sys,hashlib,shutil
 from pathlib import Path
-ROOT=Path('/workspaces/repository');B=ROOT/'.build/u-step-packets-20261014';R=ROOT/'results/u-step-packets-20261014';OUT=ROOT/'experiments/u-imports/step-local-packets-20261014';sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+ROOT=Path('/workspaces/repository');B=ROOT/'.build/u-step-packets-20261014';R=ROOT/'results/u-step-packets-20261014';OUT=ROOT/'experiments/u-imports/step-local-packets-20261014';sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from subprograms import verdicts
 from run import verifier_failure
 remaining={'hash','htab_map_hash','btf_ctx_arg_idx','trace_probe_compare_arg_type','trace_probe_match_command_args'};rows=[]

@@ -3,7 +3,7 @@ import argparse,collections,csv,gzip,importlib.util,json,re
 from pathlib import Path
 from runtime.named_cohort import collect,rows,write
 ROOT=Path(__file__).resolve().parents[1]
-spec=importlib.util.spec_from_file_location('rt_verifier_diagnostics',ROOT/'experiments/wk-whole-kernel/verifier_diagnostics.py')
+spec=importlib.util.spec_from_file_location('rt_verifier_diagnostics',ROOT/'tools/eval/whole_image/verifier_diagnostics.py')
 diag=importlib.util.module_from_spec(spec);spec.loader.exec_module(diag)
 
 def read(path):

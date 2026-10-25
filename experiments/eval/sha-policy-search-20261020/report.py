@@ -5,7 +5,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 def report(raw):
  plan=json.load(gzip.open(raw/'plan.json.gz','rt'));receipts=json.load(gzip.open(raw/'orchestration.json.gz','rt'));rows=[];prices=[];boots=0;digests=0;object_groups={}
- sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from verifier_diagnostics import verifier_failure,classify
+ sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from verifier_diagnostics import verifier_failure,classify
  for receipt in receipts:
   level=receipt['policy'];run=raw/level;source=str(run.relative_to(ROOT))
   rows.append(dict(kind='attempt',policy=level,value=receipt['returncode'],seconds=receipt['seconds'],raw=source))

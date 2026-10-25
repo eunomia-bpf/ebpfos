@@ -17,7 +17,7 @@ from runtime.measurement import table
 from runtime.measurement_build import build_measurement,build_count_observer
 sys.path.insert(0,str(ROOT/'experiments/rt-live'))
 from entry_build import build
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from publication import submit
 
 

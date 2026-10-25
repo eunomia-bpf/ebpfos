@@ -25,7 +25,7 @@ def main():
     args = argparse.Namespace(**{k: v.resolve() for k, v in vars(args).items()})
     args.build.mkdir(parents=True, exist_ok=True)
     args.out.mkdir(parents=True, exist_ok=True)
-    sys.path.insert(0, str(ROOT/'experiments/wk-whole-kernel'))
+    sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
     import run as wk
     wk.KERNEL_BUILD = args.admission_build
     commands = []

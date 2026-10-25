@@ -6,7 +6,7 @@ sys.path.insert(0,str(ROOT));sys.path.insert(0,str(HERE))
 from runtime.measurement import table
 from report import report
 from replay import check
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import locked,submit_locked
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 
 def main():
  state_path=ROOT/'.build/wk-whole-kernel/global-resident-current.json';s=json.loads(state_path.read_text());raw,work=Path(s['raw']),Path(s['build'])

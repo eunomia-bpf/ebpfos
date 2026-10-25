@@ -19,7 +19,7 @@ def command(label,args,env=None):
     result.check_returncode();return result.stdout.decode()
 def sources():return list(csv.DictReader((BUILD/'source/functions-0.tsv').open(),delimiter='\t'))
 def prepare():
-    frozen=ROOT/'.build/u-cpu-pointer-stores/snapshot/experiments/wk-whole-kernel';sys.path.insert(0,str(frozen));wk=module('relative_wk',frozen/'run.py');wk.KERNEL_BUILD=KERNEL
+    frozen=ROOT/'.build/u-cpu-pointer-stores/snapshot/tools/eval/whole_image';sys.path.insert(0,str(frozen));wk=module('relative_wk',frozen/'run.py');wk.KERNEL_BUILD=KERNEL
     env=os.environ.copy();env['EBPFOS_TYPE_BTF']=str(KERNEL/'vmlinux')
     for row in sources():
         name=row['function'];source=BUILD/'source'/(row['id']+'.bc');out=BUILD/name;out.mkdir(exist_ok=True)

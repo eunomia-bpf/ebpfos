@@ -9,7 +9,7 @@ RT’s current matching-image source join has85 emitted adapters,45 native-instr
 Extract derived source inputs with the existing interface:
 
 ```sh
-python3 experiments/wk-whole-kernel/admitted_sources.py \
+python3 tools/eval/whole_image/admitted_sources.py \
   results/wk-sched-compiler-refresh-20261015T103846Z/sched \
   --extract .build/wk-whole-kernel/runtime-inputs/scheduler-103846Z
 ```

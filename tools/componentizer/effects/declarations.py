@@ -15,8 +15,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from tools.change_study import Study, read, packed
-from tools.whole_image.scratch_space import allocated, CAP_BYTES
+from tools.eval.change_study import Study, read, packed
+from tools.eval.whole_image.scratch_space import allocated, CAP_BYTES
 
 
 def compare_code(before, after, work, reader):

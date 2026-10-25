@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT));sys.path.insert(0,str(HERE))
 from runtime.measurement import rows,table,table_rows
 from runtime.measurement_build import build_measurement
 from run import checks
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import locked,submit_locked
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 
 def main():
  state_path=ROOT/'.build/wk-whole-kernel/accounting-service-current.json';state=json.loads(state_path.read_text());raw,work=Path(state['raw']),Path(state['build']);pilot=raw/'pid-reuse-control';assert not pilot.exists();begin=time.monotonic_ns()

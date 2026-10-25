@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from runtime.measurement import report, rows, table, table_rows
-sys.path.insert(0, str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
 from publication import locked, submit_locked
 
 

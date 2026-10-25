@@ -56,7 +56,7 @@ for row in json.loads((RAW / 'installed-integration.json').read_text()):
 for kind, names in json.loads((RAW / 'evidence-delta.json').read_text()).items():
     for name in names:
         add(kind, name, evidence='evidence-delta.json')
-sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
+sys.path.insert(0, str(ROOT / 'tools/eval/whole_image'))
 from native_dependencies import ebpf_callees
 state = json.loads((RAW / 'after-image-state.json').read_text())
 graph = {x['function']: x for x in csv.DictReader((ROOT / 'results/p-entry-contracts-20261020/functions.tsv').open(), delimiter='\t')}

@@ -21,7 +21,7 @@ def report(raw):
    receipts=list(directory.glob('probe*/control.rc.gz'));boots+=len(receipts)
    if any(gzip.decompress(path.read_bytes()).strip()!=b'0'for path in receipts):
     import sys
-    sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from verifier_diagnostics import verifier_failure,classify
+    sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from verifier_diagnostics import verifier_failure,classify
     for receipt in receipts:
      if gzip.decompress(receipt.read_bytes()).strip()==b'0':continue
      log=receipt.parent/'proposal-verifier.log.gz';message,instruction=verifier_failure(gzip.decompress(log.read_bytes()).decode(errors='replace'))if log.exists()else('missing verifier diagnostic',None)
@@ -40,7 +40,7 @@ def report(raw):
  direct=raw/'direct/direct-admission';direct_boots=0
  if(direct/'admission.csv.gz').exists():
   import sys
-  sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from verifier_diagnostics import verifier_failure,classify
+  sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from verifier_diagnostics import verifier_failure,classify
   if gzip.decompress((direct/'control.rc.gz').read_bytes()).strip()!=b'0':raise ValueError('direct loader diagnostic failed')
   direct_boots=1
   for item in table(direct/'admission.csv.gz'):

@@ -80,7 +80,7 @@ add('null_arithmetic_audit','roots_read',after=len(json.loads((ROOT/'results/p-g
 add('null_arithmetic_audit','sink_candidates',after=len(guards),detail='Read-only C++ audit; no product sinking change',evidence='results/p-guarded-addresses-20261022/census.tsv')
 for line in guards:
     if line.split('\t')[-1]!='0':add('source_nonnull_sink_candidate',detail=line,evidence='results/p-guarded-addresses-20261022/census.tsv')
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from native_dependencies import ebpf_callees
 state=json.loads((RAW/'after-image-state.json').read_text())
 graph={x['function']:x for x in csv.DictReader((ROOT/'results/p-entry-contracts-20261020/functions.tsv').open(),delimiter='\t')}

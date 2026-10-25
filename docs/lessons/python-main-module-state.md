@@ -4,7 +4,7 @@ A Python entrypoint running as __main__ and a helper importing its file by modul
 
 ## What happened
 
-On 2026-10-10 [0c524a8f](https://github.com/eunomia-bpf/ebpfos/commit/0c524a8f) found that WK’s timing helper imported a second `run` module with `CACHE = None`. It returned without consuming the queued single-pass marker. The repair passes the active module and resolves the existing watcher’s one-argument call to the matching `__main__`, retaining the in-flight compiler snapshot. Evidence: `results/wk-20261010T001808Z/benchmark-entrypoint-control.json.gz` and `test_cli_benchmark_uses_live_main_cache_instead_of_second_import` in [test_cache.py](../../experiments/wk-whole-kernel/test_cache.py).
+On 2026-10-10 [0c524a8f](https://github.com/eunomia-bpf/ebpfos/commit/0c524a8f) found that WK’s timing helper imported a second `run` module with `CACHE = None`. It returned without consuming the queued single-pass marker. The repair passes the active module and resolves the existing watcher’s one-argument call to the matching `__main__`, retaining the in-flight compiler snapshot. Evidence: `results/wk-20261010T001808Z/benchmark-entrypoint-control.json.gz` and `test_cli_benchmark_uses_live_main_cache_instead_of_second_import` in [test_cache.py](../../tools/eval/whole_image/test_cache.py).
 
 This was a Python orchestration control. It establishes neither KVM admission nor completed whole-image timing; this lane did not rerun it.
 

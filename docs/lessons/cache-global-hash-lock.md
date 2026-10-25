@@ -4,7 +4,7 @@ Content-addressed reuse still incurs filesystem and hashing work. A lock protect
 
 ## What happened
 
-Commit [14917cb4](https://github.com/eunomia-bpf/ebpfos/commit/14917cb4) records the October 10 repair and host control. The [WK cache implementation](../../experiments/wk-whole-kernel/cache.py) owns it.
+Commit [14917cb4](https://github.com/eunomia-bpf/ebpfos/commit/14917cb4) records the October 10 repair and host control. The [WK cache implementation](../../tools/eval/whole_image/cache.py) owns it.
 
 During WK's first single-plugin whole-image replay on 2026-10-10, `Cache.file` held the shared `RLock` while reading an input and computing its SHA256. Independent workers therefore could not hash different units concurrently. A controlled regression pauses the first actual file read until a second independent read starts: the retained implementation fails that control, while the repaired implementation passes and returns both expected content hashes. Subsequent lookups reuse those hashes without rereading either file.
 

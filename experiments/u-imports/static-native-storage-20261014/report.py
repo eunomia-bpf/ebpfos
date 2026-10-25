@@ -3,7 +3,7 @@ from pathlib import Path
 import collections,csv,gzip,hashlib,json,re,struct,sys
 ROOT=Path('/workspaces/repository');HERE=Path(__file__).resolve().parent
 B=ROOT/'.build/u-static-native-storage-20261014';R=ROOT/'results/u-static-native-storage-20261014'
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from subprograms import own_verdict
 from verifier_diagnostics import verifier_failure,classify
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()

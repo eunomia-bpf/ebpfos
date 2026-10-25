@@ -70,7 +70,7 @@ def retire(watch):
   row['removed']=True
  table(HERE,'retirement',records)
  amount=sum(int(r['allocated_regular_file_bytes'])for r in records)
- sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import locked,submit_locked
+ sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
  with locked(ROOT)as lock:
   p=HERE/'analysis.md';p.write_text(p.read_text()+f'\nAfter pushed final analysis and per-function CSV readback, [retirement](retirement.csv) removes {amount:,} allocated regular-file path bytes of this completed build, load objects and intermediate load units. This is not a net shared-disk reclamation claim. Exact small tools, source and metadata remain in the CRC-checked archive; the load-object directories were already empty after CAS-backed processing. Five omitted bitcode intermediates, including four large full-image lowering copies, are rebuildable from the committed compiler pin and borrowed canonical inputs. Final per-function units, objects, write authority and raw verifier receipts remain. Canonical IR, BTF and images are untouched.\n')
   status=ROOT/'experiments/wk-whole-kernel/STATUS.md';lines=status.read_text().splitlines()

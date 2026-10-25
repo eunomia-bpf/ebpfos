@@ -51,7 +51,7 @@ The existing source archive materializes only the 135 selected derived units:
 ```sh
 run=results/proto-sched-body-cost-rerun
 mkdir -p "$run/work"
-python3 experiments/wk-whole-kernel/admitted_sources.py \
+python3 tools/eval/whole_image/admitted_sources.py \
   results/wk-sched-compiler-refresh-20261015T074803Z/sched \
   --extract "$run/work/units"
 python3 experiments/proto/archive/performance/sched-body-cost/run.py --out "$run" --stage build

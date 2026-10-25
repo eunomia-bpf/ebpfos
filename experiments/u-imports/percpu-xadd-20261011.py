@@ -16,8 +16,8 @@ def table(kind,rows):
   w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
 def compile():
  RAW.mkdir(exist_ok=True)
- sys.path.insert(0,str(R/'experiments/wk-whole-kernel'))
- s=importlib.util.spec_from_file_location('wk',R/'experiments/wk-whole-kernel/run.py');w=importlib.util.module_from_spec(s);sys.modules[s.name]=w;s.loader.exec_module(w);w.KERNEL_BUILD=K
+ sys.path.insert(0,str(R/'tools/eval/whole_image'))
+ s=importlib.util.spec_from_file_location('wk',R/'tools/eval/whole_image/run.py');w=importlib.util.module_from_spec(s);sys.modules[s.name]=w;s.loader.exec_module(w);w.KERNEL_BUILD=K
  run('source',['clang-18','-O2','-g','-DXADD_CONTROL','-emit-llvm','-c',R/'tests/typed-kernel-memory/percpu_store_source.c','-o',B/'source.bc'])
  rows=[]
  selected=list(csv.DictReader((B/'selected/functions-0.tsv').open(),delimiter='\t'))

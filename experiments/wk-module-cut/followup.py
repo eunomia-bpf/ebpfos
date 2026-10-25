@@ -11,7 +11,7 @@ import sys
 import time
 
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 sys.path.insert(1,str(ROOT/'experiments/wk-module-cut'))
 from publication import digest,published,submit
 CANONICAL_ROOT=Path('/workspaces/canonical')
@@ -24,9 +24,9 @@ def packed(path,value):
 def coalesced_revision(requested):
     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     paths=subprocess.check_output(['git','diff','--name-only',requested,head],cwd=ROOT,text=True).splitlines()
-    recipes={'experiments/wk-whole-kernel/run.py','experiments/wk-whole-kernel/pipeline.py',
-             'experiments/wk-whole-kernel/hub_sources.py','experiments/wk-busybox-open/scoped.py',
-             'experiments/wk-whole-kernel/terminal_authority.py'}
+    recipes={'tools/eval/whole_image/run.py','tools/eval/whole_image/pipeline.py',
+             'tools/eval/whole_image/hub_sources.py','experiments/wk-busybox-open/scoped.py',
+             'tools/eval/whole_image/terminal_authority.py'}
     changed=any(path in recipes or (path.startswith(('tools/componentizer/','tools/ownership/'))
         and Path(path).suffix in {'.c','.cpp','.h','.inc','.def','.py'}
         and not Path(path).name.startswith('test_')) for path in paths)

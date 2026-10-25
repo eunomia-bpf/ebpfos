@@ -9,7 +9,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
 sys.path.insert(1, str(Path(__file__).resolve().parent))
 from scheduler_kinds import changes, counts
 from publication import submit

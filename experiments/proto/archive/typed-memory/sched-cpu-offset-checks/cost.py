@@ -8,7 +8,7 @@ identity=json.load(gzip.open(raw/'identity.json.gz','rt'));image=Path(identity['
 def command(label,args):
  args=list(map(str,args));r=subprocess.run(args,env=env,capture_output=True);dest=raw/'cost'/(label+'.gz');dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(gzip.compress(json.dumps(dict(argv=args,rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr,mtime=0));r.check_returncode();return r.stdout
 if a.stage=='build':
- sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from hub_sources import snapshot
+ sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from hub_sources import snapshot
  frozen=snapshot(ROOT,identity['frozen']['git'],store=raw/'work/sources').root;sdk=ROOT/'.build/rt-scheduler-frontier-20261015-07'
  includes=['-I'+str(frozen),'-I'+str(sdk/'libbpf-include'),'-I'+str(ROOT/'kernel/tools/lib'),'-I'+str(ROOT/'kernel/tools/include'),'-I'+str(ROOT/'kernel/tools/include/uapi')]
  flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','irreader','bitwriter','linker','transformutils','analysis','object'],text=True))

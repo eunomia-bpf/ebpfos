@@ -11,7 +11,7 @@ from pathlib import Path
 from extract import extract
 ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file());HERE=Path(__file__).resolve().parent
 SHAPES=['once1','twice1','full1','full4','full16','full40'];QUANTA=[1,1,1,4,16,40];STEPS=[1,2,255,64,16,7]
-spec=importlib.util.spec_from_file_location('wk_transport',ROOT/'experiments/wk-whole-kernel/run.py')
+spec=importlib.util.spec_from_file_location('wk_transport',ROOT/'tools/eval/whole_image/run.py')
 wk=importlib.util.module_from_spec(spec);spec.loader.exec_module(wk)
 
 def main():

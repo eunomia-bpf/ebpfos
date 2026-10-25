@@ -22,8 +22,8 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `proto-migration-access-descendant-20261011-02/prepublication-status.log.gz`: M experiments/wk-whole-kernel/compile_results.py
-- `proto-migration-access-descendant-20261011-02/prepublication-status.log.gz`: M experiments/wk-whole-kernel/test_compile_results.py
+- `proto-migration-access-descendant-20261011-02/prepublication-status.log.gz`: M tools/eval/whole_image/compile_results.py
+- `proto-migration-access-descendant-20261011-02/prepublication-status.log.gz`: M tools/eval/whole_image/test_compile_results.py
 - `proto-migration-access-descendant-20261011-02/commit.log.gz`: create mode 100644 experiments/proto/archive/runtime/migration-access-descendant/summary.csv
 - `proto-migration-access-descendant-20261011-02/native/events.csv.gz`: numeric.count_release_previous.min=0.0
 - `proto-migration-access-descendant-20261011-02/native/events.csv.gz`: numeric.count_release_previous.max=6.0

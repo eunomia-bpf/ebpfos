@@ -81,7 +81,7 @@ Leaving summaries uncommitted is less work but does not preserve the required re
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) owns the publication-before-deletion rule. [WK retention](../../experiments/wk-whole-kernel/retention.py) invokes the existing analysis/CSV publisher before removing payloads. The repair adds no product admission policy.
+[AGENTS.md Execution evidence](../../AGENTS.md) owns the publication-before-deletion rule. [WK retention](../../tools/eval/whole_image/retention.py) invokes the existing analysis/CSV publisher before removing payloads. The repair adds no product admission policy.
 
 ## Notice it early
 

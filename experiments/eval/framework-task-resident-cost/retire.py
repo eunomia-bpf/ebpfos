@@ -51,7 +51,7 @@ def main():
   r['removed']=True
  table(HERE,'retirement',records);replay(raw)
  amount=sum(int(r['allocated_regular_file_bytes'])for r in records)
- sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import locked,submit_locked
+ sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
  with locked(ROOT)as lock:
   p=HERE/'analysis.md';p.write_text(p.read_text()+f'\nAfter pushed analysis and CSV readback, [retirement](retirement.csv) removes {amount:,} allocated regular-file bytes of this owned build and older framework-task-crypto raw. All primary tables replay after deletion. Latest two full scoped payloads are framework-task-file and framework-task-resident-cost; older payloads remain ZIP-only. Canonical inputs and the active census remain untouched.\n')
   status=ROOT/'experiments/wk-whole-kernel/STATUS.md';lines=status.read_text().splitlines()

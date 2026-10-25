@@ -66,5 +66,5 @@ Raw launch receipt: `results/wk-closed-restart-20261020/full-watch-launch.json.g
 Rerun:
 
 ```sh
-python3 experiments/wk-whole-kernel/run.py --jobs 16 --load-jobs 8 --guest-jobs 4 --batch-size 32 --watch
+python3 tools/eval/whole_image/run.py --jobs 16 --load-jobs 8 --guest-jobs 4 --batch-size 32 --watch
 ```

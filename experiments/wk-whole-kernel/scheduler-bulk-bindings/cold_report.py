@@ -4,7 +4,7 @@ from pathlib import Path
 from collections import Counter
 import argparse,csv,gzip,io,json,re,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from subprograms import source_name
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from subprograms import source_name
 
 def rows(p):return list(csv.DictReader(io.StringIO(gzip.decompress(p.read_bytes()).decode())))
 def write(out,name,data):

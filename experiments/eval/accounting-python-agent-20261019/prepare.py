@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from runtime.measurement import table
 from runtime.measurement_build import build_measurement
-sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
+sys.path.insert(0, str(ROOT / 'tools/eval/whole_image'))
 from publication import submit
 
 STATE = ROOT / '.build/wk-whole-kernel/accounting-python-current.json'

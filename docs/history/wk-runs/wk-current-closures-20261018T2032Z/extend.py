@@ -3,7 +3,7 @@ from pathlib import Path
 from collections import Counter
 import csv,gzip,hashlib,json,re,sys
 ROOT=Path(__file__).resolve().parents[4];OUT=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from object_closure import prior_proofs
 from cache import Cache,verdict_key
 from call_free_closure import elf_root,complete_loaded
@@ -91,6 +91,6 @@ table(OUT,'matched-closures',[dict(current_prefix_originals=len(rows),previous_f
 table(OUT,'scheduler-closure-kinds',[dict(kind=k,closures=sum(name in scheduler and kind(name)==k for name in closed))for k in KINDS])
 (RAW/'comparison.json.gz').write_bytes(gzip.compress(json.dumps(dict(publication=snapshot['publication'],summary=summary,functions=joined,advances=advances,loaded_capsule_readback=readback)).encode(),mtime=0))
 (RAW/'extend.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
-(RAW/'checkpoint_delta.py.gz').write_bytes(gzip.compress((ROOT/'experiments/wk-whole-kernel/checkpoint_delta.py').read_bytes(),mtime=0))
-(RAW/'report.py.gz').write_bytes(gzip.compress((ROOT/'experiments/wk-whole-kernel/report.py').read_bytes(),mtime=0))
+(RAW/'checkpoint_delta.py.gz').write_bytes(gzip.compress((ROOT/'tools/eval/whole_image/checkpoint_delta.py').read_bytes(),mtime=0))
+(RAW/'report.py.gz').write_bytes(gzip.compress((ROOT/'tools/eval/whole_image/report.py').read_bytes(),mtime=0))
 print(json.dumps(dict(summary=summary,positive_capsules=len(readback),modes=Counter(r['mode']for r in readback),real_helpers=sum(r['real_helpers']for r in readback),own_admitted_load_refusals=len(load_only))),flush=True)

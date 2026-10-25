@@ -13,7 +13,7 @@ ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_
 HERE = Path(__file__).resolve().parent
 STYLES = ['inline', 'shared']
 DISPATCHES = ['table', 'tree']
-spec = importlib.util.spec_from_file_location('wk_native_transport', ROOT / 'experiments/wk-whole-kernel/run.py')
+spec = importlib.util.spec_from_file_location('wk_native_transport', ROOT / 'tools/eval/whole_image/run.py')
 wk = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(wk)
 

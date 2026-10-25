@@ -7,7 +7,7 @@ Join to RT's latest matching-image round:85 adapters emitted;43 stop at native i
 Extract the existing compressed inputs through RT's established interface:
 
 ```sh
-python3 experiments/wk-whole-kernel/admitted_sources.py \
+python3 tools/eval/whole_image/admitted_sources.py \
   results/wk-sched-compiler-refresh-20261015T093420Z/sched \
   --extract .build/wk-whole-kernel/runtime-inputs/scheduler-093420Z
 ```

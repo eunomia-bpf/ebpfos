@@ -23,7 +23,7 @@ import threading
 import traceback
 
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from hub_sources import snapshot, build_all
 from publication import submit
 
@@ -92,7 +92,7 @@ def restore_compiled_checkpoint(data, identity, inventory, roots, raw):
 
 def resume_preparation_runner(runner, path=None):
     """Refresh host scratch handling only; retain every frozen compiler tool."""
-    path=Path(path) if path else ROOT/'experiments/wk-whole-kernel/run.py'
+    path=Path(path) if path else ROOT/'tools/eval/whole_image/run.py'
     source=path.read_bytes();tree=ast.parse(source,filename=str(path))
     node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='assemble_all')
     exec(compile(ast.Module(body=[node],type_ignores=[]),str(path),'exec'),runner.__dict__)

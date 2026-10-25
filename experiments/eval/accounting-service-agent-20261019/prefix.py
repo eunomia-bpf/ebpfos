@@ -3,7 +3,7 @@ from pathlib import Path
 import json,subprocess,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent;MAIN=ROOT/'experiments/eval/usefulness-main'
 sys.path.insert(0,str(ROOT));from runtime.measurement import table,table_rows
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import locked,submit_locked,save
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked,save
 
 def main():
  p=table_rows(HERE,'progress')[0];assert p['eligible_KVM_boots']=='3'

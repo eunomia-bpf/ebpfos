@@ -1,5 +1,5 @@
 {
-  "command": "python3 tools/stable_compatibility.py",
+  "command": "python3 tools/eval/stable_compatibility.py",
   "study": "experiments/wk-change-study/results.csv",
   "pairs": "results/u-local-effects-20261024/history/retained-config.json",
   "reader": "tools/componentizer/effects/build.sh",

@@ -1,0 +1,25 @@
+# Evaluation tools
+
+`whole_image/run.py` compiles the whole image and orchestrates stock-verifier
+admission. `whole_image/link_census.py` schedules compilation and checks in-place
+bindings through the shared runtime. Reports and small extracts remain under
+`experiments/wk-whole-kernel/`; raw evidence remains under `results/`.
+
+The change study uses `change_study.py`, `change_study_bindings.py` and
+`change_study_update.py`. `evaluate_changes.py`, `native_change_study.py` and
+`stable_compatibility.py` provide the existing evaluation commands.
+
+Run commands from the repository root, for example:
+
+```sh
+python3 tools/eval/whole_image/run.py --help
+python3 -m tools.eval.whole_image.link_census --help
+python3 tools/eval/change_study.py --help
+python3 -m unittest discover -s tools/eval -p 'test_*.py'
+python3 -m unittest discover -s tools/eval/whole_image -p 'test_*.py'
+```
+
+The organization [report](../../experiments/org-20261025/eval/analysis.md)
+retains the pre-existing failures and the comparison with the original suites.
+Historical snapshots retain their recorded compiler and data; replay resolves
+the snapshot's source layout without replacing its compiler.

@@ -5,7 +5,7 @@ from collections import Counter
 from copy import deepcopy
 import argparse,csv,gzip,io,json,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from scheduler_kinds import kind
 from module_readiness import table_parts
 

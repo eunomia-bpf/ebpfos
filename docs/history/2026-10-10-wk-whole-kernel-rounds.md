@@ -12,7 +12,7 @@ Archived on 2026-10-10. These are historical snapshots; current work follows [th
 Run from the repository:
 
 ```sh
-python3 experiments/wk-whole-kernel/run.py --watch
+python3 tools/eval/whole_image/run.py --watch
 ```
 
 The default uses every CPU: `--jobs N` sets the number of C++ readers,
@@ -188,7 +188,7 @@ transport failure never becomes a function rejection or a cached verdict.
 Batch regression checks:
 
 ```sh
-python3 experiments/wk-whole-kernel/test_batch.py --units PATH_TO_BUILT_UNITS
+python3 tools/eval/whole_image/test_batch.py --units PATH_TO_BUILT_UNITS
 ```
 
 They cover loss of alias edges, extraction of the wrong body, retained source
@@ -246,7 +246,7 @@ evidence and does not execute programs or establish source equivalence.
 To repeat that check on a retained full run:
 
 ```sh
-python3 experiments/wk-whole-kernel/audit.py results/wk-<UTC>
+python3 tools/eval/whole_image/audit.py results/wk-<UTC>
 ```
 
 
@@ -297,7 +297,7 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261009T212020Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores). P9 cache committed (62 tests); population active `wk-20261010T001808Z`, watcher PID 1857242. Whole-image single-rule timing queued; minutes target unmeasured. Two-function KVM control: cold 1.864s, warm 0.009s.
+Rerun: `python3 tools/eval/whole_image/run.py --watch` (all cores). P9 cache committed (62 tests); population active `wk-20261010T001808Z`, watcher PID 1857242. Whole-image single-rule timing queued; minutes target unmeasured. Two-function KVM control: cold 1.864s, warm 0.009s.
 
 
 ## Active compile-only report before condensation
@@ -591,7 +591,7 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261010T001808Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores). Single-pass loop-rule timing queued after initial cache population.
+Rerun: `python3 tools/eval/whole_image/run.py --watch` (all cores). Single-pass loop-rule timing queued after initial cache population.
 
 
 ## Cache progress report before condensation

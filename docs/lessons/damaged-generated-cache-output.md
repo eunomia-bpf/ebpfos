@@ -50,7 +50,7 @@ Accepting empty output would change the compilation input and potentially concea
 
 ## Decision and rule location
 
-[WK cache command-output recovery](../../experiments/wk-whole-kernel/cache.py) owns invalid-byte retention and producer recomputation. [Design P9](../design.md) owns content reuse, and [AGENTS.md](../../AGENTS.md) owns honest raw failures. This does not establish arbitrary canonical-source recovery or add a product identity gate.
+[WK cache command-output recovery](../../tools/eval/whole_image/cache.py) owns invalid-byte retention and producer recomputation. [Design P9](../design.md) owns content reuse, and [AGENTS.md](../../AGENTS.md) owns honest raw failures. This does not establish arbitrary canonical-source recovery or add a product identity gate.
 
 ## Notice it early
 

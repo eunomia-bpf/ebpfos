@@ -41,7 +41,7 @@ Blindly making every restored output executable would impose a property absent f
 
 ## Decision and rule location
 
-[WK cache outputs](../../experiments/wk-whole-kernel/cache.py) own mode recording/restoration, covered by [cache regressions](../../experiments/wk-whole-kernel/test_cache.py). [Design P9](../design.md) and [AGENTS.md](../../AGENTS.md) own incremental work and honest scope. No product permissions or verifier rule changed.
+[WK cache outputs](../../tools/eval/whole_image/cache.py) own mode recording/restoration, covered by [cache regressions](../../tools/eval/whole_image/test_cache.py). [Design P9](../design.md) and [AGENTS.md](../../AGENTS.md) own incremental work and honest scope. No product permissions or verifier rule changed.
 
 ## Notice it early
 

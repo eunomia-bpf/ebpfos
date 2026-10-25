@@ -7,7 +7,7 @@ Own-body admission gains nine implementation functions and loses `__pick_last_en
 RT's older matching selection joins75 emitted adapters,43 native-instruction stops,3 source-prototype stops,0 physical-pointer stops and77 unselected names. Only1 of RT's two executing scheduler functions is admitted in this cut. `__accumulate_pelt_segments` still has a linked-storage preparation failure on this image. Actual RT execution remains2 scheduler/13 BusyBox on its separately measured image; no new original-entry replacement is claimed. [Execution/cost scopes](analysis.md), [full-object frontier](rt-publication-progress.md).
 
 ```sh
-python3 experiments/wk-whole-kernel/admitted_sources.py \
+python3 tools/eval/whole_image/admitted_sources.py \
   results/wk-sched-compiler-refresh-20261015T123955Z/sched \
   --extract .build/wk-whole-kernel/runtime-inputs/scheduler-123955Z
 ```

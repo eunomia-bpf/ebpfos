@@ -5,7 +5,7 @@ import argparse,csv,gzip,io,json,statistics,subprocess,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));from runtime.measurement import table
 from runtime.pipeline import check_plan
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import locked,submit_locked
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 STATE=ROOT/'.build/wk-whole-kernel/sqlite-process-agent-current.json'
 def read(root,arm,name):return list(csv.DictReader(io.StringIO(gzip.decompress((root/arm/(name+'.csv.gz')).read_bytes()).decode())))
 def upper(v):return sorted(v)[len(v)//2]

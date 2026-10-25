@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file())
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
+sys.path.insert(0, str(ROOT / 'tools/eval/whole_image'))
 import run as wk
 NAMES = ['inline_cold', 'outlined_cold']
 

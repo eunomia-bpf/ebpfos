@@ -9,7 +9,7 @@ def packed(path,value):path.write_bytes(gzip.compress(json.dumps(value).encode()
 def prepare():
  pin=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
  names=[r['function']for r in csv.DictReader((ROOT/'experiments/wk-module-cut/large-members.csv').open())if r['module']=='kernel/sched'];assert len(set(names))==827
- sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from kernel_comparison import configuration_delta
+ sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from kernel_comparison import configuration_delta
  assert not configuration_delta(Path('/workspaces/canonical/20261006-2d3e88d9f/kernel.config'),IMAGE/'.config')
  name='wk-scheduler-bulk-bindings-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ');raw=ROOT/'results'/name;w=ROOT/'.build'/name;raw.mkdir();w.mkdir()
  # Existing C++ definition reader captures this exact final compiler table.

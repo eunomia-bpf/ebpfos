@@ -56,7 +56,7 @@ retains the reproduced startup failure; no caller admission follows.
 
 ## Root cause
 
-The runner prepended `experiments/wk-whole-kernel/` to `sys.path` to import
+The runner prepended `tools/eval/whole_image/` to `sys.path` to import
 its transport helpers, then imported `audit` by name. That selected WK's
 `audit.py`, which expects WK's report layout, instead of the prototype's
 local `audit.py`. Byte compilation did not detect the runtime lookup error.

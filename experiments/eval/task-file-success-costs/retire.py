@@ -4,7 +4,7 @@ import argparse,csv,gzip,hashlib,importlib.util,json,subprocess,sys,tempfile,tim
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location('existing_retirement',HERE.parent/'named-file-costs/retire.py')
 previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous)
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from publication import submit,locked,submit_locked
 
 def retire():

@@ -3,7 +3,7 @@ from pathlib import Path
 import gzip, json, subprocess, os, sys, hashlib
 ROOT=Path('/workspaces/repository');B=ROOT/'.build/u-boundary-nullability-20261014';R=ROOT/'results/u-boundary-nullability-20261014'
 P=ROOT/'.build/wk-busybox-open-scope-20261014T144219Z';IMAGE=ROOT/'.build/p-native-unused-bulk-20261014/image'
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from verdict_protocol import btf_strings
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from verdict_protocol import btf_strings
 rows=json.loads((B/'rows.json').read_text());recipes=json.load(gzip.open(R/'prefixes.json.gz','rt'));assert len(rows)==20
 env={k:v for k,v in os.environ.items() if k not in ['EBPFOS_NATIVE_SET','EBPFOS_NATIVE_INLINE_IR']};env['EBPFOS_TYPE_BTF']=str(IMAGE/'vmlinux')
 def run(i,label,args):

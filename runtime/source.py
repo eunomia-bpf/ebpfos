@@ -407,7 +407,7 @@ def main():
                         help='retained configured Linux build with vmlinux.a and Kbuild .cmd recipes')
     for name in ['compiler-tools','runtime-tools','btf','image','native-set','work','out']:
         parser.add_argument('--'+name,type=Path,required=True)
-    parser.add_argument('--compiler-source',type=Path,default=ROOT/'experiments/wk-whole-kernel')
+    parser.add_argument('--compiler-source',type=Path,default=ROOT/'tools/eval/whole_image')
     parser.add_argument('--native-registry',type=Path,
                         help='full matching-image registrations; permit checked original ABIs for fresh source calls')
     parser.add_argument('--runtime-source',type=Path,default=RT)

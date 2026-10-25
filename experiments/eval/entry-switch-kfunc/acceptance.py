@@ -2,7 +2,7 @@
 from pathlib import Path
 import datetime,subprocess,sys,time
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from publication import locked,submit_locked
 DEADLINE=datetime.datetime(2026,10,19,3,26,tzinfo=datetime.timezone.utc).timestamp()
 PREFIX='| 8 | Matched cost and usefulness / agent evolution | WK |'

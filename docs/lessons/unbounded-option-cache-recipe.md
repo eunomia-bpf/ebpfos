@@ -18,7 +18,7 @@ Reusing the exact recorded CLI representation avoids this observed miss with lit
 
 ## Decision and rule location
 
-The retained control uses the active batch's actual recipe. [WK orchestration](../../experiments/wk-whole-kernel/run.py) owns options/cache operations; [Design Measurement](../design.md) owns phase scope. [AGENTS.md](../../AGENTS.md) still forbids a private runtime code cache; this is offline experiment reuse without a new product provenance gate.
+The retained control uses the active batch's actual recipe. [WK orchestration](../../tools/eval/whole_image/run.py) owns options/cache operations; [Design Measurement](../design.md) owns phase scope. [AGENTS.md](../../AGENTS.md) still forbids a private runtime code cache; this is offline experiment reuse without a new product provenance gate.
 
 ## Notice it early
 

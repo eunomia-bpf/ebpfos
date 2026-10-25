@@ -11,7 +11,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(ROOT), str(ROOT/'experiments/wk-whole-kernel'),
+sys.path[:0] = [str(ROOT), str(ROOT/'tools/eval/whole_image'),
                 str(ROOT/'experiments/eval/agent-evolution-memory-20261018')]
 from archive_replay import check_archive, expand_run
 from runtime.measurement import table

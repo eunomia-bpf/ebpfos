@@ -4,7 +4,7 @@ import argparse,gzip,hashlib,importlib.util,json,shlex,struct,subprocess,sys,zip
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
 BASE=ROOT/'results/wk-sched-compiler-refresh-20261016T062409Z/sched'
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 from cache import Cache
 from hub_sources import snapshot
 import run as wk

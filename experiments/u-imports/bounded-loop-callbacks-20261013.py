@@ -117,7 +117,7 @@ def prepare():
                 '--load-table', target / (arm + '.fields'), '--report', target / (arm + '.sites')], env)
         # Run the wired refinement recipe too. Other passes retain WK's frozen
         # implementations; only the new named pass comes from the extra plugin.
-        sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
+        sys.path.insert(0, str(ROOT / 'tools/eval/whole_image'))
         from pipeline import optimizer_stages
         _, plugins, passes = optimizer_stages()[-1]
         wired = target / 'wired.bc'

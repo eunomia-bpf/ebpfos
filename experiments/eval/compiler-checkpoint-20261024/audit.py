@@ -13,7 +13,7 @@ def audit(run,report=None):
   for line in f:
    x=json.loads(line);original[x['function']]=x
  canonical={line.split('\t')[0]for line in gzip.decompress((source/'source-names.gz').read_bytes()).decode().splitlines()if line and not line.startswith('{')};inventory=list(csv.DictReader(gzip.open(source/'functions.tsv.gz','rt'),delimiter='\t'));assert len(canonical)==20965
- code=gzip.decompress((run/'classifier.py.gz').read_bytes());sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));ns={'__file__':str(ROOT/'experiments/wk-whole-kernel/report.py'),'__name__':'wk_checkpoint_audit_classifier'};exec(compile(code,ns['__file__'],'exec'),ns)
+ code=gzip.decompress((run/'classifier.py.gz').read_bytes());sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));ns={'__file__':str(ROOT/'tools/eval/whole_image/report.py'),'__name__':'wk_checkpoint_audit_classifier'};exec(compile(code,ns['__file__'],'exec'),ns)
  cohorts=[];groups=defaultdict(list);seen=set();compiled=old_compiled=gained=lost=helper=0
  for x in saved:
   new=x['new'];name=new['function'];assert name not in seen;seen.add(name);assert x['canonical']==(name in canonical)

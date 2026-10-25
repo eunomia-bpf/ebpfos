@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
 BASE=ROOT/'results/proto-sched-explicit-checks-20261016-01';PARENT=ROOT/'results/proto-sched-global-word-checks-20261016-01';PRIOR=HERE / '../sched-explicit-checks'
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 import run as wk
 from hub_sources import snapshot
 p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--stage',choices=['build','shape','prepare','load'],required=True);p.add_argument('--jobs',type=int,default=4);a=p.parse_args();out=a.out.resolve();w=out/'work';w.mkdir(parents=True,exist_ok=True)

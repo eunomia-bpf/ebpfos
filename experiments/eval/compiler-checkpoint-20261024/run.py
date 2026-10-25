@@ -8,7 +8,7 @@ def record(p):return json.loads(gzip.decompress(p.read_bytes()))
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--run',type=Path,default=ROOT/'results/wk-20261024T020345Z');p.add_argument('--baseline',type=Path,default=ROOT/'results/wk-20261021T062848Z');p.add_argument('--raw-root',type=Path,default=Path('/var/tmp/ebpfos-wk-raw'));p.add_argument('--report-dir',type=Path,default=HERE);a=p.parse_args();out=a.out.absolute();out.parent.mkdir(parents=True,exist_ok=True);a.raw_root.mkdir(parents=True,exist_ok=True);out.symlink_to(Path(tempfile.mkdtemp(prefix=out.name+'-',dir=a.raw_root)),target_is_directory=True);started=time.monotonic_ns()
  for name in['run.py','report.py','audit.py']:(out/(name+'.gz')).write_bytes(gzip.compress((HERE/name).read_bytes()))
- classifier=ROOT/'experiments/wk-whole-kernel/report.py';code=classifier.read_bytes();(out/'classifier.py.gz').write_bytes(gzip.compress(code));sys.path.insert(0,str(classifier.parent));ns={'__file__':str(classifier),'__name__':'wk_checkpoint_classifier'};exec(compile(code,str(classifier),'exec'),ns)
+ classifier=ROOT/'tools/eval/whole_image/report.py';code=classifier.read_bytes();(out/'classifier.py.gz').write_bytes(gzip.compress(code));sys.path.insert(0,str(classifier.parent));ns={'__file__':str(classifier),'__name__':'wk_checkpoint_classifier'};exec(compile(code,str(classifier),'exec'),ns)
  source_names=gzip.decompress((a.run/'source-names.gz').read_bytes()).decode().splitlines();canonical={x.split('\t')[0]for x in source_names if x and not x.startswith('{')};inventory=list(csv.DictReader(gzip.open(a.run/'functions.tsv.gz','rt'),delimiter='\t'))
  baseline={}
  with gzip.open(a.baseline/'per-function.jsonl.gz','rt')as f:

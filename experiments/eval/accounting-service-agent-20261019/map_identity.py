@@ -3,7 +3,7 @@ from pathlib import Path
 import gzip,hashlib,json,shutil,sys,time
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));from runtime.measurement import rows,table,table_rows,checked_task_measurement_boot
-sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'));from publication import locked,submit_locked
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,submit_locked
 
 def main():
  state_path=ROOT/'.build/wk-whole-kernel/accounting-service-current.json';state=json.loads(state_path.read_text());raw,work=Path(state['raw']),Path(state['build']);before=time.monotonic_ns();pilot=raw/'map-name-control';assert not pilot.exists();pilot.mkdir()
