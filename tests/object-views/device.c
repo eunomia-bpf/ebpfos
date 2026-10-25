@@ -10,11 +10,77 @@
 #include <linux/interrupt.h>
 #include <linux/major.h>
 #include <linux/uaccess.h>
+#include <linux/slab.h>
 #include <linux/ebpfos_file_view.h>
 #include "commands.h"
 static DECLARE_WAIT_QUEUE_HEAD(held_wait);
 static atomic_t entered = ATOMIC_INIT(0), released = ATOMIC_INIT(0);
 struct call { struct work_struct work; struct file *file; loff_t result; bool fresh, hold; };
+struct table_file {struct file *file; const struct file_operations *operations; struct file_operations *copy;};
+struct table_call {struct work_struct work; struct table_file *files; struct rt_object_tables result; int error;};
+static void table_worker(struct work_struct *work)
+{
+ struct table_call *call = container_of(work, struct table_call, work);
+ struct file *global = filp_open("/dev/null", O_RDONLY, 0);
+ unsigned int i, j;
+ call->result.kernel_worker = !!(current->flags & PF_KTHREAD) && !current->mm;
+ if (IS_ERR(global)) {call->error = PTR_ERR(global);return;}
+ for (i = 0; i < call->result.count; ++i) {
+  struct table_file *sample = &call->files[i];
+  bool seen = false;
+  sample->operations = READ_ONCE(sample->file->f_op);
+  for (j = 0; j < i; ++j) seen |= call->files[j].operations == sample->operations;
+  if (!seen && sample->operations != global->f_op) {
+   /* Only memory_open files are accepted. Their resolved operations are
+    * the first member of the kmalloc-owned bound_file_operations table.
+    * The fget references keep that table and its code live throughout. */
+   ++call->result.shared_tables;
+   call->result.shared_bytes += ksize(sample->operations);
+  }
+  sample->copy = kmemdup(sample->operations, sizeof(*sample->copy), GFP_KERNEL);
+  if (!sample->copy) {call->error = -ENOMEM;goto out;}
+  call->result.copy_bytes += ksize(sample->copy);
+ }
+ /* Keep every copy allocated at once. Dispatch through each copied slot,
+  * but never install the control data in file->f_op or invoke its release.
+  * This measures duplicate operations data, not a different file runtime. */
+ for (i = 0; i < call->result.count; ++i) {
+  struct table_file *sample = &call->files[i];
+  loff_t shared = sample->operations->llseek(sample->file, 0, SEEK_SET);
+  loff_t copied = sample->copy->llseek(sample->file, 0, SEEK_SET);
+  if (!i) call->result.version = shared;
+  call->result.errors += shared != call->result.version || copied != shared;
+  call->result.calls += 2;
+ }
+out:
+ for (i = 0; i < call->result.count; ++i) kfree(call->files[i].copy);
+ fput(global);
+}
+static long observe_tables(unsigned long argument)
+{
+ struct table_call call = {};
+ struct rt_object_tables input;
+ unsigned int i, j;
+ int *descriptors;
+ if (copy_from_user(&input, (void __user *)argument, sizeof(input))) return -EFAULT;
+ if (!input.count || input.count > RT_OBJECT_MAX_FILES) return -EINVAL;
+ call.result.count = input.count;call.result.descriptors = input.descriptors;
+ descriptors = memdup_user(u64_to_user_ptr(input.descriptors), input.count * sizeof(*descriptors));
+ if (IS_ERR(descriptors)) return PTR_ERR(descriptors);
+ call.files = kcalloc(input.count, sizeof(*call.files), GFP_KERNEL);
+ if (!call.files) {kfree(descriptors);return -ENOMEM;}
+ for (i = 0; i < input.count; ++i) {
+  struct file *file = call.files[i].file = fget(descriptors[i]);
+  if (!file) {call.error = -EBADF;goto out;}
+  if (!S_ISCHR(file_inode(file)->i_mode) || file_inode(file)->i_rdev != MKDEV(MEM_MAJOR, 3)) {call.error = -EINVAL;goto out;}
+  for (j = 0; j < i; ++j) if (call.files[j].file == file) {call.error = -EINVAL;goto out;}
+ }
+ INIT_WORK(&call.work, table_worker);schedule_work(&call.work);flush_work(&call.work);
+ if (!call.error && copy_to_user((void __user *)argument, &call.result, sizeof(call.result))) call.error = -EFAULT;
+out:
+ for (i = 0; i < input.count; ++i) if (call.files[i].file) fput(call.files[i].file);
+ kfree(call.files);kfree(descriptors);return call.error;
+}
 /* Observe real memory-device operations without adding an indirection to
  * their dispatch. These two null_lseek versions do not sleep; arbitrary
  * file operations must never be called from the timer interrupt. */
@@ -102,6 +168,7 @@ static long invoke(struct file *file, unsigned int command, unsigned long argume
 {
  struct call call = { .file = file, .fresh = command == RT_OBJECT_FRESH, .hold = command == RT_OBJECT_HOLD };
  if (command == RT_OBJECT_CONTEXT) return observe_context(argument);
+ if (command == RT_OBJECT_TABLES) return observe_tables(argument);
  if (command == RT_OBJECT_ENTERED) return atomic_read(&entered);
  if (command == RT_OBJECT_RELEASE) { atomic_set(&released, 1);wake_up_all(&held_wait);return 0; }
  if (command == RT_OBJECT_FAULT) return -EFAULT; /* Explicit test fault, not a compiler guard. */

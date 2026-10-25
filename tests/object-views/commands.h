@@ -17,4 +17,12 @@ struct rt_object_context {
  __s64 worker_held, worker_fresh, interrupt_held, interrupt_fresh;
 };
 #define RT_OBJECT_CONTEXT _IOWR('R', 7, struct rt_object_context)
+struct rt_object_tables {
+ __u64 descriptors;
+ __u32 count, shared_tables, kernel_worker, errors;
+ __u64 shared_bytes, copy_bytes, calls;
+ __s64 version;
+};
+#define RT_OBJECT_TABLES _IOWR('R', 8, struct rt_object_tables)
+#define RT_OBJECT_MAX_FILES 512
 #endif
