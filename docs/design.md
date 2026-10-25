@@ -485,7 +485,13 @@ Shared data is unchanged from the design ("Components, data and versions", "Per-
 - Globals and per-CPU data are accessed in place, through typed globals and the per-CPU KOperations. They are never copied.
 
 In the staged plan:
-- Layout changes are refused at link time. The design's epoch-with-migration path is not implemented yet.
+- Layout changes are required, through the design's epoch-with-migration path:
+  1. quiesce the functions that touch the layout;
+  2. migrate every live object with the BTF-generated migration;
+  3. publish every function compiled against the new layout together;
+  4. roll back on any failure.
+
+  For large populations, migration runs per object on first access, using a version tag. The path is not implemented yet. Until it is, a layout change is refused at link time.
 - For a changed version, the differential contract requires that every effect that depends on the change stays within the original's effects.
 - Versions that run at the same time, per process or per object, must agree on the locks, RCU, reference counts and field invariants of the objects they share. The co-running compatibility check refuses a binding that does not.
 
@@ -511,6 +517,7 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
 
 - **2026-10-25:** the current staged plan (this section). The end state is unchanged, and no run-time checks are added.
 - **2026-10-25:** fixing function by function is forbidden. The verified tier scales only through a whole-image failure table ranked by class, one generic compiler rule or one generic, upstreamable verifier rule per class, and acceptance by whole-image gain (rule in AGENTS.md).
+- **2026-10-25:** the layout-change epoch with migration ("Components, data and versions") must be implemented as part of dyn link, after the organization pass.
 
 ### Not in the design
 

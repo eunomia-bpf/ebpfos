@@ -632,3 +632,9 @@ Coordinator changes, 2026-10-25:
 Recorded 2026-10-25:
 - Fixing function by function is forbidden. The operator said this on 2026-10-15 ("这些应该统一修, 用 poc 修, 而不是一个个函数停下来") and again here.
 - The three steps are now the rule in AGENTS.md (Work rules) and a dated entry in design.md (Design changes). The design already required this in P2 ("no per-function cases") and P9 ("failures clustered and fixed once in the compiler").
+
+> 原设计里"停一下、迁移数据"的那条路径还没实现 应该要实现. 这些所有都去整理
+
+Recorded 2026-10-25:
+- The layout-change epoch with migration is required. It is part of dyn link and is implemented after the organization pass (design.md, Design changes).
+- Everything discussed today goes into the organization pass: rules, design, tools, the runtime interface, shared data and the scaling approach.
