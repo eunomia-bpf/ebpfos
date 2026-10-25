@@ -318,6 +318,8 @@ control_delta,readonly-source-guard,1,,,,allowed=0->1; checkable=0->1
 control_delta,writeonly-source-independent,1,,,,allowed=0->1; checkable=0->1
 control_delta,mutual-source-guard,1,,,,allowed=0->1; checkable=0->1
 controls,source_memory_and_RT,81,,,,results/u-source-memory-20261025/controls/controls.csv
+controls,identical_comparisons_after_header_move,103,,,,results/u-source-memory-20261025/organization/comparisons.csv
+controls,source_memory_and_RT_after_header_move,81,,,,results/u-source-memory-20261025/organization/controls/controls.csv
 retired_private_code,experiments/u-imports/annotated-field-writers-20261024/build.py,1,,,,shared image.py/field_writes.cpp/test_image.py replace this implementation
 retired_private_code,experiments/u-imports/annotated-field-writers-20261024/probe.cpp,1,,,,shared image.py/field_writes.cpp/test_image.py replace this implementation
 retired_private_code,experiments/u-imports/annotated-field-writers-20261024/report.py,1,,,,shared image.py/field_writes.cpp/test_image.py replace this implementation
