@@ -1,3 +1,5 @@
+> Superseded for replaced functions by [design.md](design.md) (2026-10-25): functions are linked in place through journals, not invoked through executor roots and handle tables. Kept as the record of the handle runtime.
+
 # Component model
 
 A logical component is a stable object contract and its abstract state. Its
