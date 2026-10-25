@@ -503,6 +503,7 @@ Scale is a design constraint (P9).
 | Census, change study, evaluation | `tools/whole_image`, `tools/change_study*.py`, `tools/evaluate_changes.py`, `tools/native_change_study.py`, `tools/stable_compatibility.py`, `experiments/wk-whole-kernel/*.py` | `tools/eval` |
 | Linker command and host runtime | `tools/rt.py`, `runtime/` (217 flat files) | `runtime/{link,process,native,measure,tests}` |
 | Guests | `tools/kvm_guest.py`, `runtime/guest.py`, `runtime/guest_pool.py` | one guest module |
+| User interface | scripts and experiment directories | one library and one command (link, unlink, select for a process or object, status) over the existing kernel interface (journal descriptors, per-task and per-object views); experiments call the library, and no new kernel mechanism is needed for this |
 
 ### Design changes
 
