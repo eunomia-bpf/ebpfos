@@ -11,6 +11,14 @@ HERE = Path(__file__).resolve().parent
 
 
 @functools.cache
+def static_link_flags():
+    """Static RT consumers include the IR resolver and its target parsers."""
+    return shlex.split(subprocess.check_output([
+        'llvm-config-18', '--link-static', '--ldflags', '--system-libs', '--libs',
+        'core', 'irreader', 'analysis', 'object', 'bitwriter', 'all-targets'], text=True))
+
+
+@functools.cache
 def compiler_dependencies():
     flags = shlex.split(subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
                                                 '--system-libs', '--libs', 'support'], text=True))

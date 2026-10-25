@@ -2,10 +2,10 @@
 import argparse
 import gzip
 import json
-import shlex
 import subprocess
 from pathlib import Path
 from runtime.pipeline import ROOT, guest
+from tools.componentizer.effects.contract import static_link_flags
 
 
 def main():
@@ -18,6 +18,8 @@ def main():
     parser.add_argument('--file',action='append',default=[],help='Guest basename=host file')
     parser.add_argument('--followup-plan',type=Path,action='append',default=[],help='Run another independent controller in the same boot after this plan')
     parser.add_argument('--effects-reader',type=Path,help='retained shared source-effects executable for a reproducible replay')
+    parser.add_argument('--differential-effects',action='store_true',
+                        help='compare change-dependent effects and retain complete original field authority')
     parser.add_argument('--mode',choices=['protected','native-comparison','verified-comparison','mixed-comparison'],default='protected',
                         help='protected refuses changed callbacks until protected admission and guard-fault rollback are complete; comparison modes are explicit')
     args=parser.parse_args();work=args.work.resolve();out=args.out.resolve()
@@ -59,9 +61,21 @@ def main():
             key=(str(source),function)
             if key not in derived:
                 name='source-effect-'+str(len(derived))+'.json';destination=work/name
-                run(name,[''+str(reader),'--input',source,'--function',function,'--shared-state','--linux-primitives','--output',destination])
+                run(name,[''+str(reader),'--input',source,'--function',function,'--shared-state','--linux-primitives',
+                          *(['--differential'] if args.differential_effects else []),'--output',destination])
                 (out/(name+'.gz')).write_bytes(gzip.compress(destination.read_bytes()))
                 derived[key]=name;contracts[name]=destination
+            if args.differential_effects and command['op']=='baseline':
+                name=derived[key];destination=contracts[name]
+                model=json.loads(destination.read_text())
+                if 'original_field_authority' not in model:
+                    original=work/(name+'.original.json')
+                    run(name+'-original',[reader,'--input',source,'--function',function,'--shared-state',
+                                         '--linux-primitives','--output',original])
+                    model['original_field_authority']=json.loads(original.read_text())
+                    destination.write_text(json.dumps(model)+'\n')
+                    (out/(name+'.gz')).write_bytes(gzip.compress(destination.read_bytes()))
+                    (out/(original.name+'.gz')).write_bytes(gzip.compress(original.read_bytes()))
             member['effects']='/'+derived[key]
         session.append(command)
     prepared=work/'session.jsonl';prepared.write_text(''.join(json.dumps(command)+'\n' for command in session[:lengths[0]]))
@@ -71,7 +85,7 @@ def main():
     run('object-manager-build',['clang-18','-target','bpf','-mcpu=v3','-g','-O2',*includes,'-I/usr/include/x86_64-linux-gnu','-c',ROOT/'runtime/host/object_views.bpf.c','-o',work/'manager.o'])
     if any(command['op']=='prepare_global' for command in session):
         run('native-manager-build',['clang-18','-target','bpf','-mcpu=v3','-g','-O2',*includes,'-I/usr/include/x86_64-linux-gnu','-c',ROOT/'runtime/host/native_entries.bpf.c','-o',work/'native-manager.o'])
-    libraries=shlex.split(subprocess.check_output(['llvm-config-18','--link-static','--ldflags','--system-libs','--libs','support'],text=True))
+    libraries=static_link_flags()
     run('field-binder-build',['clang-18','-O2',*includes,'-c',ROOT/'tools/componentizer/idioms/field_authority.c','-o',work/'field-binder.o'])
     run('object-controller-build',['clang++-18','-static','-O2','-pthread','-std=c++17',*includes,'-I/usr/lib/llvm-18/include',ROOT/'runtime/host/object_link.cpp',work/'field-binder.o',args.libbpf.resolve(),*libraries,'-lelf','-lz','-lzstd','-o',work/'controller'])
     files={'controller':work/'controller','manager.o':work/'manager.o','session.jsonl':prepared,**contracts,**objects}

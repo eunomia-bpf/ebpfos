@@ -1,8 +1,9 @@
 """Finish a task-local loop fault trial after a retained direct rejection."""
-import gzip,json,os,shlex,subprocess,sys
+import gzip,json,os,subprocess,sys
 from pathlib import Path
 from runtime.pipeline import ROOT,guest
 from runtime.source_module import compile_callbacks
+from tools.componentizer.effects.contract import static_link_flags
 
 
 def finish(a):
@@ -25,7 +26,7 @@ def finish(a):
  compiled=compile_callbacks(effects=[guarded],root=root,driver=a.driver.resolve(),btf=a.image_btf.resolve(),work=checked,out=out/'checked-code',run=run,entry_section='syscall',prefix_name='checked-loop')[0]
  sys.path.insert(0,str(ROOT/'experiments/rt-live'));from entry_build import sdk_includes
  includes=sdk_includes(a.sdk.resolve(),w,run)
- libraries=shlex.split(subprocess.check_output(['llvm-config-18','--link-static','--ldflags','--system-libs','--libs','support'],text=True))
+ libraries=static_link_flags()
  run('fault-controller',['clang++-18','-static','-O2','-std=c++17',*includes,'-I/usr/lib/llvm-18/include',ROOT/'runtime/host/scheduler_policy.cpp',a.libbpf.resolve(),*libraries,'-lelf','-lz','-lzstd','-o',w/'fault-controller'])
  files={'scheduler-policy':w/'fault-controller','manager.o':w/'manager.o','policy.o':w/'callback-0.o','loop.o':Path(compiled['object']),'functions.tsv':w/'functions.tsv','declaration.json':w/'declaration.json',**{name+'.json':w/(name+'.json') for name in ['original','policy','write','loop']}}
  snapshots=out/'checked-files';snapshots.mkdir()

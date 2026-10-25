@@ -230,8 +230,15 @@ int main(int argc,char **argv){
        auto compiled=member->getString("compiled_function").value_or(native);
        std::string owner=compiled.str();
        std::vector<ebpfos_named_field_access> original;
-       try{original=ebpfos::effects::originalFieldAuthority(compatibility.original(native),types,function_id(native),owner.c_str());}
-       catch(const std::runtime_error &failure){error=-EOPNOTSUPP;unsupported_fields=true;result["field_authority_error"]=failure.what();break;}
+       try{
+        const auto &source=compatibility.original(native);const llvm::json::Value *authority=&source;
+        if(auto *model=source.getAsObject();model && model->getInteger("format")==2){
+         authority=model->get("original_field_authority");
+         if(!authority)throw std::runtime_error("complete original field authority missing");
+        }
+        original=ebpfos::effects::originalFieldAuthority(*authority,types,function_id(native),owner.c_str());
+       }
+       catch(const std::runtime_error &failure){error=-EOPNOTSUPP;unsupported_fields=true;result["field_authority_error"]=std::string(failure.what());break;}
        // Keep the function name alive until the shared final-order binder
        // has consumed the rows. No authority belongs to the loader entry.
        error=bpf_object__prepare(object);

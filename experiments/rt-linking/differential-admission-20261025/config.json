@@ -1,0 +1,23 @@
+{
+  "raw": "results/rt-link-admission-20261025-01",
+  "base": "69af7164bc51a5422c124ec4bc0be5c2d668f836",
+  "command": "tools/rt.py object-link --differential-effects",
+  "source_effects": "U canonical effects; complete original field report from same reader and baseline IR before verified load",
+  "default": "legacy full source comparison",
+  "normal_plan": "normal-plan.json.gz",
+  "legacy_plan": "legacy-plan.json.gz",
+  "snapshot": "candidate-source.tar.gz",
+  "identities": "identities.json",
+  "frozen": "V exact census-3707 and census-1465 lists; canonical linked IR d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea; unchanged-source gate, not new compiler/KVM census",
+  "guest": "runtime.pipeline.guest/tools.kvm_guest; production controller without adapter",
+  "kernel": "164c0658649d42a956b8f4c7eb062aaff6fc07bc",
+  "diagnostics": [
+    "retirement-bad-reader: compressed ELF passed as executable, resumed with executable",
+    "missing: wrong argv; missing-fixed: missing /run; missing-final: refusal passes but diagnostic borrows dead exception; missing-message-fixed owns message",
+    "frozen names: initial order assertion corrected; equal sets replayed in V order"
+  ],
+  "scope": "comparison modes; stock verification of changed bodies only; general protected/stateful recovery open",
+  "scratch_cap_gib": 40,
+  "completed_normal": "normal-final: error message ownership repaired; earlier normal trial retained separately",
+  "missing_authority": "missing-final before message ownership repair; missing-message-fixed after repair"
+}

@@ -1,5 +1,7 @@
 # LLVM JSON objects need explicit ownership when reused
 
+RT’s [differential field-admission control/CSV](../../experiments/rt-linking/differential-admission-20261025/analysis.md) correctly refuses missing original authority before loading, but initially stores `failure.what()` as borrowed JSON text. The exception dies before serialization and the reason becomes corrupted. Copy it into `std::string` inside the catch; the repeated KVM refusal must retain the exact message, zero loaded programs and zero publications. The pre-repair receipt remains in the raw results.
+
 The [native-symbol reader and CSV](../../experiments/p-asm-files/native-symbols-20261012.md)
 initially failed to build: LLVM 18's `json::Array::push_back` accepts a
 `json::Value`, while an lvalue `json::Object` does not implicitly convert.

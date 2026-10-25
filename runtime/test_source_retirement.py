@@ -11,6 +11,9 @@ def main():
  w=a.work.resolve();out=a.out.resolve();w.mkdir();out.mkdir(parents=True)
  root=Path(__file__).resolve().parents[1];commands=[]
  include=w/'include'
+ # The shared comparator includes the source resolver and sibling headers.
+ shutil.copytree(root/'tools/componentizer',include/'tools/componentizer',
+                 ignore=shutil.ignore_patterns('__pycache__'),dirs_exist_ok=True)
  for name in ['runtime/host/source_compatibility.h','runtime/host/source_registry.h','tools/componentizer/effects/contract.h']:
   path=include/name;path.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/name,path)
   (out/(name.replace('/','-')+'.gz')).write_bytes(gzip.compress(path.read_bytes()))

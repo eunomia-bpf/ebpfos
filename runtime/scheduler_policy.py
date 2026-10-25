@@ -1,8 +1,9 @@
 """Compile and trial a declared sched_yield policy for selected tasks."""
-import argparse,gzip,json,os,shlex,shutil,subprocess,sys
+import argparse,gzip,json,os,shutil,subprocess,sys
 from pathlib import Path
 from runtime.pipeline import ROOT,guest
 from runtime.native_build import compiler_command
+from tools.componentizer.effects.contract import static_link_flags
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
@@ -78,7 +79,7 @@ def main():
  from entry_build import sdk_includes
  includes=sdk_includes(a.sdk.resolve(),w,run)
  run('manager',['clang-18','-target','bpf','-mcpu=v3','-g','-O2',*includes,'-I/usr/include/x86_64-linux-gnu','-c',ROOT/'experiments/rt-live/task_views.bpf.c','-o',w/'manager.o'])
- libraries=shlex.split(subprocess.check_output(['llvm-config-18','--link-static','--ldflags','--system-libs','--libs','support'],text=True))
+ libraries=static_link_flags()
  run('controller',['clang++-18','-static','-O2','-std=c++17',*includes,'-I/usr/lib/llvm-18/include',ROOT/'runtime/host/scheduler_policy.cpp',a.libbpf.resolve(),*libraries,'-lelf','-lz','-lzstd','-o',w/'scheduler-policy'])
  files={'scheduler-policy':w/'scheduler-policy','manager.o':w/'manager.o',**backend_files,'declaration.json':w/'declaration.json',**{name+'.json':path for name,path in units.items()}}
  for name,path in files.items():(out/(name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
