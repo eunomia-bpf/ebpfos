@@ -450,13 +450,17 @@ def report_object_retirement(raw,out,regression=None):
  table(out,'results',[dict(scope='admission',**result),dict(scope='failed_trial',binding_revoked=1,revocation_ns=failed[0].get('revocation_ns')),*statuses,*rows],fields)
  return result
 
-def report_mixed_component(raw,out,verified_fields=False):
+def report_mixed_component(raw,out,verified_fields=False,retained_controls=None,additional_runs=()):
  """File component trust, application work and whole-view fault revocation."""
  out.mkdir(parents=True,exist_ok=True)
  records=[];apps=[];all_ratios={};calls=0
  def add(metric,value,unit,scope):records.append(dict(metric=metric,value=value,unit=unit,scope=scope))
  runs=[('initial',raw/'benefit-current/run'),('final',raw/'benefit-repeat/run')] if verified_fields else [('initial',raw/'run'),('final',raw/'run-a/run')]
+ runs.extend((f'additional-{i+1}',run)for i,run in enumerate(additional_runs))
  for label,run in runs:
+  boot=run/'object-link'
+  clocks=[gzip.decompress((boot/(phase+'.gz')).read_bytes()).strip()for phase in ['clock-before','clock-after']]
+  assert clocks[0]==clocks[1], 'guest clock changed during application measurement'
   admission=report_object_link(run,raw/('measurement-'+label))
   assert (admission['native_publications'],admission['verified_publications'])==((0,4) if verified_fields else (2,2))
   if not verified_fields:assert admission['refused_compositions']==1
@@ -499,7 +503,7 @@ def report_mixed_component(raw,out,verified_fields=False):
    assert statuses==([('base',1,1,0),('same',2,2,0),('candidate',2,2,0),('fault',2,2,0),('fault',0,0,0),('candidate',0,0,0)] if verified_fields else [('same',2,1,1),('candidate',2,1,1),('fault',2,1,1),('fault',1,0,1),('candidate',1,0,1),('fault',0,0,0),('candidate',0,0,0)])
    registry=json.loads(gzip.decompress((boot/'source-registry.json.gz').read_bytes()))
    assert not registry['leases'] and len(registry['contracts'])==2 and all(r['owner']=='' for r in registry['contracts'])
- assert len(apps)==96 and all(r['errors']=='0' for r in apps)
+ assert len(apps)==48*len(runs) and all(r['errors']=='0' for r in apps)
  pairs={}
  for r in apps:pairs.setdefault((r['boot'],r['round']),{})[r['tag']]=r
  for (boot,tag),members in sorted(pairs.items()):
@@ -516,24 +520,25 @@ def report_mixed_component(raw,out,verified_fields=False):
   boot,left,right,jobs,block=key
   add('application_ratio_median',statistics.median(values),'right/left wall',f'{boot} {left}/{right}; jobs={jobs}; block={block}; four counterbalanced pairs; '+('all changed members verifier-admitted' if verified_fields else 'native policy trusted'))
  if verified_fields:
-  before=report_object_link(raw/'before',raw/'measurement-before');assert before['verified_publications']==0 and before['refused_batches']==2
-  after_run=raw/'after-final';after=report_object_link(after_run,raw/'measurement-after');assert after['verified_publications']==2 and after['refused_batches']==0
-  for index in [0,1]:assert gzip.decompress((raw/('before/candidate-'+str(index)+'.o.gz')).read_bytes())==gzip.decompress((after_run/('candidate-'+str(index)+'.o.gz')).read_bytes())
+  control_root=retained_controls or raw
+  before=report_object_link(control_root/'before',raw/'measurement-before');assert before['verified_publications']==0 and before['refused_batches']==2
+  after_run=control_root/'after-final';after=report_object_link(after_run,raw/'measurement-after');assert after['verified_publications']==2 and after['refused_batches']==0
+  for index in [0,1]:assert gzip.decompress((control_root/('before/candidate-'+str(index)+'.o.gz')).read_bytes())==gzip.decompress((after_run/('candidate-'+str(index)+'.o.gz')).read_bytes())
   controls=rows(after_run/'object-link/field-controls.csv.gz');assert len(controls)==7 and all(r['errno']==r['expected_errno'] for r in controls)
-  host=json.loads((raw/'field-consumer.json').read_text());assert host==dict(controls=13,passed=True)
-  verification=json.loads((raw/'verification.json').read_text());assert verification['host_controls']==42 and verification['prior_runtime_controls']==29 and all(r['body_unchanged'] for r in verification['body_checks'])
-  protected=report_object_link(raw/'protected',raw/'measurement-protected');assert protected['prepared_batches']==2 and protected['native_publications']==protected['verified_publications']==0
-  range_admission=report_object_link(raw/'range/run',raw/'measurement-range');assert range_admission['verified_publications']==range_admission['refused_batches']==2
-  range_boot=raw/'range/run/object-link';range_replies=[json.loads(l) for l in gzip.decompress((range_boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
+  host=json.loads((control_root/'field-consumer.json').read_text());assert host==dict(controls=13,passed=True)
+  verification=json.loads((control_root/'verification.json').read_text());assert verification['host_controls']==42 and verification['prior_runtime_controls']==29 and all(r['body_unchanged'] for r in verification['body_checks'])
+  protected=report_object_link(control_root/'protected',raw/'measurement-protected');assert protected['prepared_batches']==2 and protected['native_publications']==protected['verified_publications']==0
+  range_admission=report_object_link(control_root/'range/run',raw/'measurement-range');assert range_admission['verified_publications']==range_admission['refused_batches']==2
+  range_boot=control_root/'range/run/object-link';range_replies=[json.loads(l) for l in gzip.decompress((range_boot/'object-session.jsonl.gz').read_bytes()).decode().splitlines()]
   offers={r['name']:r for r in range_replies if r['op']=='prepare'}
   assert offers['write']['errno']==-91 and offers['write']['reason']=='source_effects_differ' and offers['wrong-producer']['errno']==-13
   assert b'type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_' in gzip.decompress((range_boot/'verifier-2-0.log.gz').read_bytes())
   samples=[r for name in ['held','global-0','same-0','same-1','global-1','after'] for r in rows(range_boot/(name+'.csv.gz'))]
   assert len(samples)==185 and all(r['errors']=='0' and r['calls']=='100000' for r in samples)
   for metric,value,unit,scope in [
-   ('gnu_dd_jobs',160,'jobs','two KVM boots; all changed component members verified with existing L1 source permissions; zero application errors'),
+   ('gnu_dd_jobs',sum(int(r['jobs'])for r in apps),'jobs',str(len(runs))+' KVM boots; all changed component members verified with existing L1 source permissions; zero application errors'),
    ('held_file_calls',calls,'calls','same PID/file across both-slot fault revocation; healthy peer retains its two verified methods'),
-   ('in_call_component_revocations',2,'views','effect-free checked I/O loop revokes the complete component; earlier permitted position writes are retained'),
+   ('in_call_component_revocations',len(runs),'views','effect-free checked I/O loop revokes the complete component; earlier permitted position writes are retained'),
    ('source_field_consumer_controls',13,'controls','canonical U effects consumed; invalid offsets, type, argument, width, qualifiers and unresolved sources refuse'),
    ('host_controls',42,'controls','13 source-field consumer controls plus29 prior admission, retirement and application-report controls'),
    ('source_bodies_unchanged',3,'functions','LLVM comparison preserves both seek bodies and the I/O body; only the iterator load wrapper return changes'),
@@ -544,9 +549,13 @@ def report_mixed_component(raw,out,verified_fields=False):
    ('field_writer_regression_calls',18500000,'calls','fresh null_lseek original/private/native comparisons; zero errors'),
    ('changed_functions_per_component',2,'functions','only seek policy and I/O callback; every other method stays at its global entry'),
    ('final_programs_alive',0,'programs','copied member leases survive parent-close; unused overwritten graph retires immediately; all release after file close'),
-   ('supervisor_revocations',0,'calls','file fault revokes in the verified callback')]:add(metric,value,unit,scope)
+   ('supervisor_revocations',0,'calls','file fault revokes in the verified callback')
+  ]:
+   if retained_controls and metric in {'source_field_consumer_controls','host_controls','source_bodies_unchanged','kernel_load_controls','source_range_refused','typed_caller_refused','protected_admission_refused','field_writer_regression_calls'}:
+    scope='retained controls from '+str(control_root)+'; '+scope
+   add(metric,value,unit,scope)
   table(out,'results',records,['metric','value','unit','scope'])
-  return dict(gnu_dd_jobs=160,held_file_calls=calls,in_call_revocations=2,native_members=0,source_controls=13,load_controls=7,regression_calls=18500000)
+  return dict(gnu_dd_jobs=sum(int(r['jobs'])for r in apps),held_file_calls=calls,in_call_revocations=len(runs),native_members=0,source_controls=13,load_controls=7,regression_calls=18500000)
  preflight=raw/'write-preflight/run';refusal=report_object_link(preflight,raw/'measurement-preflight');assert refusal['refused_batches']==2 and refusal['verified_publications']==0
  for step in [2,3]:assert b'only read is supported' in gzip.decompress((preflight/('object-link/verifier-'+str(step)+'-0.log.gz')).read_bytes())
  protected=raw/'protected';report_object_link(protected,raw/'measurement-protected')
@@ -1484,10 +1493,10 @@ def report_scheduler_loop_fault(raw,out):
  return dict(fault_errno=40,fault_ns=int(fault['elapsed_ns']),post_fault_native_calls=400,stable_peer_calls=int(peers['stable_policy']['peer_blocks']),scope_controls=len(controls))
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','mixed-component','verified-fields','typed-file-views','memory-device-views','file-open-costs','file-trials','file-loop-fault','file-direct-fault','source-retirement','shared-sources','global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path,nargs='+');p.add_argument('--out',type=Path,required=True);p.add_argument('--kind',choices=['named','object-link','object-check','object-retirement','native-objects','mixed-component','verified-fields','typed-file-views','memory-device-views','file-open-costs','file-trials','file-loop-fault','file-direct-fault','source-retirement','shared-sources','global-file','mixed-file-rollback','file-source-trials','scheduler-effects','scheduler-enums','scheduler-policy','verified-scheduler-policy','scheduler-loop-fault'],default='named');p.add_argument('--retained-controls',type=Path,help='prior verified-fields controls, identified separately in the CSV');p.add_argument('--additional-run',type=Path,action='append',default=[],help='additional complete component application/rollback runs');a=p.parse_args()
  if a.kind=='verified-fields':
   if len(a.raw)!=1:p.error('verified-fields requires source-field component trials')
-  print(json.dumps(report_mixed_component(a.raw[0],a.out,verified_fields=True)));return
+  print(json.dumps(report_mixed_component(a.raw[0],a.out,verified_fields=True,retained_controls=a.retained_controls,additional_runs=a.additional_run)));return
  if a.kind=='mixed-component':
   if len(a.raw)!=1:p.error('mixed-component requires native/verified composition trials')
   print(json.dumps(report_mixed_component(a.raw[0],a.out)));return

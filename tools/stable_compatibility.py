@@ -17,22 +17,51 @@ sys.path.insert(0, str(ROOT))
 from runtime.compatibility_batch import SourceBatches
 
 
+def set_whole_fix(row, verdict, raw):
+    names={'complete':'effects_complete','batch_allowed':'effects_allowed'}
+    fields=['required_functions','source_pairs','missing_pairs','unresolved_functions',
+            'incompatible_functions','complete','batch_allowed','empty_function_list']
+    row.update(**{'whole_fix_'+names.get(field,field):verdict[field]for field in fields},whole_fix_raw=str(raw))
+
+
+def refresh_whole_fixes(rows, pairs, raw):
+    """Conjoin existing U verdicts; never run a second source-effects analysis."""
+    indexed={}
+    required={row['commit']:set(filter(None,row['functions'].split(';')))for row in rows}
+    for pair in pairs:
+        if pair['function']not in required.get(pair['commit'],set()):
+            raise ValueError('source-effects pair is outside the changed-function list')
+        key=pair['commit'],pair['function']
+        if key in indexed:raise ValueError('duplicate source-effects pair')
+        indexed[key]=pair
+    for row in rows:
+        names=list(filter(None,row['functions'].split(';')))
+        members=[indexed.get((row['commit'],name))for name in names]
+        present=[pair for pair in members if pair is not None]
+        complete=bool(names)and len(present)==len(names)and all(
+            int(pair['old_complete'])and int(pair['new_complete'])for pair in present)
+        verdict=dict(required_functions=len(names),source_pairs=len(present),missing_pairs=len(names)-len(present),
+            unresolved_functions=sum(pair['reason']=='unresolved_source_effects'for pair in present),
+            incompatible_functions=sum(pair['reason']=='source_effects_differ'for pair in present),
+            complete=int(complete),batch_allowed=int(complete and all(int(pair['allowed'])for pair in present)),
+            empty_function_list=int(not names))
+        set_whole_fix(row,verdict,raw)
+    return rows
+
+
 def join_study(path, results, raw):
     """Keep the whole-fix verdict beside the per-function benchmark results."""
     before=path.read_bytes();rows=list(csv.DictReader(io.StringIO(before.decode())))
     by_commit={row['commit']:row for row in results}
     if len(by_commit)!=len(results)or set(by_commit)!={row['commit']for row in rows}:
         raise ValueError('whole-fix replay changed the commit cohort')
-    fields=['required_functions','source_pairs','missing_pairs','unresolved_functions',
-            'incompatible_functions','complete','batch_allowed','empty_function_list']
     for row in rows:
         verdict=by_commit[row['commit']];receipt=raw/row['commit']/'comparison.json'
         if not receipt.exists():receipt=receipt.with_suffix('.json.gz')
         data=receipt.read_bytes();data=gzip.decompress(data)if receipt.suffix=='.gz'else data
         if json.loads(data)['required_functions']!=list(filter(None,row['functions'].split(';'))):
             raise ValueError('whole-fix replay used a different changed-function list')
-        names={'complete':'effects_complete','batch_allowed':'effects_allowed'}
-        row.update(**{'whole_fix_'+names.get(field,field):verdict[field]for field in fields},whole_fix_raw=str(raw))
+        set_whole_fix(row,verdict,raw)
     output=io.StringIO();writer=csv.DictWriter(output,fieldnames=list(dict.fromkeys(k for row in rows for k in row)),lineterminator='\n')
     writer.writeheader();writer.writerows(rows)
     from tools.change_study_update import replace_unchanged

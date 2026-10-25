@@ -1,0 +1,168 @@
+metric,value,unit,scope
+verified_member_processed,14,instructions,"initial same; existing L1 field permissions, unchanged verifier rules and limits"
+verified_member_processed,35,instructions,"initial base; existing L1 field permissions, unchanged verifier rules and limits"
+verified_member_processed,9,instructions,"initial good-code; existing L1 field permissions, unchanged verifier rules and limits"
+verified_member_processed,28,instructions,"initial fault-code; existing L1 field permissions, unchanged verifier rules and limits"
+source_field_permissions,1,fields,"initial same; original source file-position store; active function1 only, offset104/size8"
+source_field_permissions,1,fields,"initial base; original source file-position store; active function1 only, offset104/size8"
+guard_fault_elapsed_ms,250.221911,ms,initial; held file returns ELOOP and both seek/write slots restore; healthy peer overlaps
+verified_member_processed,14,instructions,"final same; existing L1 field permissions, unchanged verifier rules and limits"
+verified_member_processed,35,instructions,"final base; existing L1 field permissions, unchanged verifier rules and limits"
+verified_member_processed,9,instructions,"final good-code; existing L1 field permissions, unchanged verifier rules and limits"
+verified_member_processed,28,instructions,"final fault-code; existing L1 field permissions, unchanged verifier rules and limits"
+source_field_permissions,1,fields,"final same; original source file-position store; active function1 only, offset104/size8"
+source_field_permissions,1,fields,"final base; original source file-position store; active function1 only, offset104/size8"
+guard_fault_elapsed_ms,250.208619,ms,final; held file returns ELOOP and both seek/write slots restore; healthy peer overlaps
+verified_member_processed,14,instructions,"additional-1 same; existing L1 field permissions, unchanged verifier rules and limits"
+verified_member_processed,35,instructions,"additional-1 base; existing L1 field permissions, unchanged verifier rules and limits"
+verified_member_processed,9,instructions,"additional-1 good-code; existing L1 field permissions, unchanged verifier rules and limits"
+verified_member_processed,28,instructions,"additional-1 fault-code; existing L1 field permissions, unchanged verifier rules and limits"
+source_field_permissions,1,fields,"additional-1 same; original source file-position store; active function1 only, offset104/size8"
+source_field_permissions,1,fields,"additional-1 base; original source file-position store; active function1 only, offset104/size8"
+guard_fault_elapsed_ms,250.16221,ms,additional-1; held file returns ELOOP and both seek/write slots restore; healthy peer overlaps
+verified_member_processed,14,instructions,"additional-2 same; existing L1 field permissions, unchanged verifier rules and limits"
+verified_member_processed,35,instructions,"additional-2 base; existing L1 field permissions, unchanged verifier rules and limits"
+verified_member_processed,9,instructions,"additional-2 good-code; existing L1 field permissions, unchanged verifier rules and limits"
+verified_member_processed,28,instructions,"additional-2 fault-code; existing L1 field permissions, unchanged verifier rules and limits"
+source_field_permissions,1,fields,"additional-2 same; original source file-position store; active function1 only, offset104/size8"
+source_field_permissions,1,fields,"additional-2 base; original source file-position store; active function1 only, offset104/size8"
+guard_fault_elapsed_ms,250.198878,ms,additional-2; held file returns ELOOP and both seek/write slots restore; healthy peer overlaps
+application_pair_ratio,1.001767875169599,right/left wall,"additional-1 same/candidate; jobs=1; block=4096; round=1-4096-0-0; same work, overlapping groups"
+application_pair_ratio,1.0303176770133755,right/left wall,"additional-1 same/candidate; jobs=1; block=4096; round=1-4096-1-0; same work, overlapping groups"
+application_pair_ratio,1.0052531784930803,right/left wall,"additional-1 same/candidate; jobs=1; block=4096; round=1-4096-2-0; same work, overlapping groups"
+application_pair_ratio,1.0070202404146082,right/left wall,"additional-1 same/candidate; jobs=1; block=4096; round=1-4096-3-0; same work, overlapping groups"
+application_pair_ratio,0.9178647567421712,right/left wall,"additional-1 same/candidate; jobs=1; block=64; round=1-64-0-0; same work, overlapping groups"
+application_pair_ratio,1.1804838278337162,right/left wall,"additional-1 same/candidate; jobs=1; block=64; round=1-64-1-0; same work, overlapping groups"
+application_pair_ratio,0.9867684029780891,right/left wall,"additional-1 same/candidate; jobs=1; block=64; round=1-64-2-0; same work, overlapping groups"
+application_pair_ratio,1.0290416558706448,right/left wall,"additional-1 same/candidate; jobs=1; block=64; round=1-64-3-0; same work, overlapping groups"
+application_pair_ratio,1.0413142508646152,right/left wall,"additional-1 native/same; jobs=2; block=4096; round=2-4096-0-0; same work, overlapping groups"
+application_pair_ratio,0.6926957424074588,right/left wall,"additional-1 native/candidate; jobs=2; block=4096; round=2-4096-0-1; same work, overlapping groups"
+application_pair_ratio,0.9490053337467096,right/left wall,"additional-1 native/same; jobs=2; block=4096; round=2-4096-1-0; same work, overlapping groups"
+application_pair_ratio,0.7556789153104743,right/left wall,"additional-1 native/candidate; jobs=2; block=4096; round=2-4096-1-1; same work, overlapping groups"
+application_pair_ratio,1.1706540026597083,right/left wall,"additional-1 native/same; jobs=2; block=4096; round=2-4096-2-0; same work, overlapping groups"
+application_pair_ratio,0.7069164517728567,right/left wall,"additional-1 native/candidate; jobs=2; block=4096; round=2-4096-2-1; same work, overlapping groups"
+application_pair_ratio,1.002134593700251,right/left wall,"additional-1 native/same; jobs=2; block=4096; round=2-4096-3-0; same work, overlapping groups"
+application_pair_ratio,0.7860967751952479,right/left wall,"additional-1 native/candidate; jobs=2; block=4096; round=2-4096-3-1; same work, overlapping groups"
+application_pair_ratio,1.017265376441032,right/left wall,"additional-1 native/same; jobs=2; block=64; round=2-64-0-0; same work, overlapping groups"
+application_pair_ratio,0.8622661526709505,right/left wall,"additional-1 native/candidate; jobs=2; block=64; round=2-64-0-1; same work, overlapping groups"
+application_pair_ratio,1.0343865191161925,right/left wall,"additional-1 native/same; jobs=2; block=64; round=2-64-1-0; same work, overlapping groups"
+application_pair_ratio,0.48945570801698957,right/left wall,"additional-1 native/candidate; jobs=2; block=64; round=2-64-1-1; same work, overlapping groups"
+application_pair_ratio,1.0365224755903113,right/left wall,"additional-1 native/same; jobs=2; block=64; round=2-64-2-0; same work, overlapping groups"
+application_pair_ratio,0.6852238983421035,right/left wall,"additional-1 native/candidate; jobs=2; block=64; round=2-64-2-1; same work, overlapping groups"
+application_pair_ratio,0.9569799966160344,right/left wall,"additional-1 native/same; jobs=2; block=64; round=2-64-3-0; same work, overlapping groups"
+application_pair_ratio,0.6211348876614039,right/left wall,"additional-1 native/candidate; jobs=2; block=64; round=2-64-3-1; same work, overlapping groups"
+application_pair_ratio,1.0163357803890347,right/left wall,"additional-2 same/candidate; jobs=1; block=4096; round=1-4096-0-0; same work, overlapping groups"
+application_pair_ratio,1.0274502522002524,right/left wall,"additional-2 same/candidate; jobs=1; block=4096; round=1-4096-1-0; same work, overlapping groups"
+application_pair_ratio,1.0037398815812533,right/left wall,"additional-2 same/candidate; jobs=1; block=4096; round=1-4096-2-0; same work, overlapping groups"
+application_pair_ratio,1.1707832767720519,right/left wall,"additional-2 same/candidate; jobs=1; block=4096; round=1-4096-3-0; same work, overlapping groups"
+application_pair_ratio,0.968947680189464,right/left wall,"additional-2 same/candidate; jobs=1; block=64; round=1-64-0-0; same work, overlapping groups"
+application_pair_ratio,1.0190796623523433,right/left wall,"additional-2 same/candidate; jobs=1; block=64; round=1-64-1-0; same work, overlapping groups"
+application_pair_ratio,0.9697842590852042,right/left wall,"additional-2 same/candidate; jobs=1; block=64; round=1-64-2-0; same work, overlapping groups"
+application_pair_ratio,0.9935811034715779,right/left wall,"additional-2 same/candidate; jobs=1; block=64; round=1-64-3-0; same work, overlapping groups"
+application_pair_ratio,1.0059681754961096,right/left wall,"additional-2 native/same; jobs=2; block=4096; round=2-4096-0-0; same work, overlapping groups"
+application_pair_ratio,0.6701419619999317,right/left wall,"additional-2 native/candidate; jobs=2; block=4096; round=2-4096-0-1; same work, overlapping groups"
+application_pair_ratio,0.9487060447512914,right/left wall,"additional-2 native/same; jobs=2; block=4096; round=2-4096-1-0; same work, overlapping groups"
+application_pair_ratio,1.0677016666738564,right/left wall,"additional-2 native/candidate; jobs=2; block=4096; round=2-4096-1-1; same work, overlapping groups"
+application_pair_ratio,1.0420101199603633,right/left wall,"additional-2 native/same; jobs=2; block=4096; round=2-4096-2-0; same work, overlapping groups"
+application_pair_ratio,0.7190133365146987,right/left wall,"additional-2 native/candidate; jobs=2; block=4096; round=2-4096-2-1; same work, overlapping groups"
+application_pair_ratio,1.0732480072959325,right/left wall,"additional-2 native/same; jobs=2; block=4096; round=2-4096-3-0; same work, overlapping groups"
+application_pair_ratio,0.7050348232712467,right/left wall,"additional-2 native/candidate; jobs=2; block=4096; round=2-4096-3-1; same work, overlapping groups"
+application_pair_ratio,1.0584087952448755,right/left wall,"additional-2 native/same; jobs=2; block=64; round=2-64-0-0; same work, overlapping groups"
+application_pair_ratio,0.5914458358254152,right/left wall,"additional-2 native/candidate; jobs=2; block=64; round=2-64-0-1; same work, overlapping groups"
+application_pair_ratio,0.9852425954474697,right/left wall,"additional-2 native/same; jobs=2; block=64; round=2-64-1-0; same work, overlapping groups"
+application_pair_ratio,0.6127923866332635,right/left wall,"additional-2 native/candidate; jobs=2; block=64; round=2-64-1-1; same work, overlapping groups"
+application_pair_ratio,1.1055117209996945,right/left wall,"additional-2 native/same; jobs=2; block=64; round=2-64-2-0; same work, overlapping groups"
+application_pair_ratio,0.5402656323521404,right/left wall,"additional-2 native/candidate; jobs=2; block=64; round=2-64-2-1; same work, overlapping groups"
+application_pair_ratio,0.918616414854126,right/left wall,"additional-2 native/same; jobs=2; block=64; round=2-64-3-0; same work, overlapping groups"
+application_pair_ratio,0.4844868499801019,right/left wall,"additional-2 native/candidate; jobs=2; block=64; round=2-64-3-1; same work, overlapping groups"
+application_pair_ratio,1.0156872885657653,right/left wall,"final same/candidate; jobs=1; block=4096; round=1-4096-0-0; same work, overlapping groups"
+application_pair_ratio,1.05568476044086,right/left wall,"final same/candidate; jobs=1; block=4096; round=1-4096-1-0; same work, overlapping groups"
+application_pair_ratio,1.0065524979592904,right/left wall,"final same/candidate; jobs=1; block=4096; round=1-4096-2-0; same work, overlapping groups"
+application_pair_ratio,1.0026583305328403,right/left wall,"final same/candidate; jobs=1; block=4096; round=1-4096-3-0; same work, overlapping groups"
+application_pair_ratio,1.5794804902947894,right/left wall,"final same/candidate; jobs=1; block=64; round=1-64-0-0; same work, overlapping groups"
+application_pair_ratio,0.710034892099818,right/left wall,"final same/candidate; jobs=1; block=64; round=1-64-1-0; same work, overlapping groups"
+application_pair_ratio,1.3011935112696842,right/left wall,"final same/candidate; jobs=1; block=64; round=1-64-2-0; same work, overlapping groups"
+application_pair_ratio,0.9421668562263317,right/left wall,"final same/candidate; jobs=1; block=64; round=1-64-3-0; same work, overlapping groups"
+application_pair_ratio,0.9661012717705559,right/left wall,"final native/same; jobs=2; block=4096; round=2-4096-0-0; same work, overlapping groups"
+application_pair_ratio,1.0046823952799482,right/left wall,"final native/candidate; jobs=2; block=4096; round=2-4096-0-1; same work, overlapping groups"
+application_pair_ratio,1.0097191544160522,right/left wall,"final native/same; jobs=2; block=4096; round=2-4096-1-0; same work, overlapping groups"
+application_pair_ratio,1.0162680439541782,right/left wall,"final native/candidate; jobs=2; block=4096; round=2-4096-1-1; same work, overlapping groups"
+application_pair_ratio,1.0297760310467925,right/left wall,"final native/same; jobs=2; block=4096; round=2-4096-2-0; same work, overlapping groups"
+application_pair_ratio,1.0040200290659866,right/left wall,"final native/candidate; jobs=2; block=4096; round=2-4096-2-1; same work, overlapping groups"
+application_pair_ratio,0.9927348120630578,right/left wall,"final native/same; jobs=2; block=4096; round=2-4096-3-0; same work, overlapping groups"
+application_pair_ratio,0.8191952346007926,right/left wall,"final native/candidate; jobs=2; block=4096; round=2-4096-3-1; same work, overlapping groups"
+application_pair_ratio,1.0290932367731433,right/left wall,"final native/same; jobs=2; block=64; round=2-64-0-0; same work, overlapping groups"
+application_pair_ratio,1.0196617300075923,right/left wall,"final native/candidate; jobs=2; block=64; round=2-64-0-1; same work, overlapping groups"
+application_pair_ratio,0.9369494257665847,right/left wall,"final native/same; jobs=2; block=64; round=2-64-1-0; same work, overlapping groups"
+application_pair_ratio,0.9239143556392962,right/left wall,"final native/candidate; jobs=2; block=64; round=2-64-1-1; same work, overlapping groups"
+application_pair_ratio,1.1002718167535095,right/left wall,"final native/same; jobs=2; block=64; round=2-64-2-0; same work, overlapping groups"
+application_pair_ratio,0.7935063483230295,right/left wall,"final native/candidate; jobs=2; block=64; round=2-64-2-1; same work, overlapping groups"
+application_pair_ratio,0.9887089563862431,right/left wall,"final native/same; jobs=2; block=64; round=2-64-3-0; same work, overlapping groups"
+application_pair_ratio,1.280912475329658,right/left wall,"final native/candidate; jobs=2; block=64; round=2-64-3-1; same work, overlapping groups"
+application_pair_ratio,0.9831861693567473,right/left wall,"initial same/candidate; jobs=1; block=4096; round=1-4096-0-0; same work, overlapping groups"
+application_pair_ratio,0.9765634190250925,right/left wall,"initial same/candidate; jobs=1; block=4096; round=1-4096-1-0; same work, overlapping groups"
+application_pair_ratio,1.040771537437771,right/left wall,"initial same/candidate; jobs=1; block=4096; round=1-4096-2-0; same work, overlapping groups"
+application_pair_ratio,0.9878257655309196,right/left wall,"initial same/candidate; jobs=1; block=4096; round=1-4096-3-0; same work, overlapping groups"
+application_pair_ratio,0.9445399350173945,right/left wall,"initial same/candidate; jobs=1; block=64; round=1-64-0-0; same work, overlapping groups"
+application_pair_ratio,0.9673706626813711,right/left wall,"initial same/candidate; jobs=1; block=64; round=1-64-1-0; same work, overlapping groups"
+application_pair_ratio,1.0005978059179612,right/left wall,"initial same/candidate; jobs=1; block=64; round=1-64-2-0; same work, overlapping groups"
+application_pair_ratio,0.9852355187192234,right/left wall,"initial same/candidate; jobs=1; block=64; round=1-64-3-0; same work, overlapping groups"
+application_pair_ratio,0.9863609927181392,right/left wall,"initial native/same; jobs=2; block=4096; round=2-4096-0-0; same work, overlapping groups"
+application_pair_ratio,0.9806324010989632,right/left wall,"initial native/candidate; jobs=2; block=4096; round=2-4096-0-1; same work, overlapping groups"
+application_pair_ratio,0.9947293338578853,right/left wall,"initial native/same; jobs=2; block=4096; round=2-4096-1-0; same work, overlapping groups"
+application_pair_ratio,0.9741106419070134,right/left wall,"initial native/candidate; jobs=2; block=4096; round=2-4096-1-1; same work, overlapping groups"
+application_pair_ratio,0.9989209844348022,right/left wall,"initial native/same; jobs=2; block=4096; round=2-4096-2-0; same work, overlapping groups"
+application_pair_ratio,0.9903481068536815,right/left wall,"initial native/candidate; jobs=2; block=4096; round=2-4096-2-1; same work, overlapping groups"
+application_pair_ratio,1.0003275819141968,right/left wall,"initial native/same; jobs=2; block=4096; round=2-4096-3-0; same work, overlapping groups"
+application_pair_ratio,0.6216154872965158,right/left wall,"initial native/candidate; jobs=2; block=4096; round=2-4096-3-1; same work, overlapping groups"
+application_pair_ratio,1.006495502252582,right/left wall,"initial native/same; jobs=2; block=64; round=2-64-0-0; same work, overlapping groups"
+application_pair_ratio,1.1502494613592562,right/left wall,"initial native/candidate; jobs=2; block=64; round=2-64-0-1; same work, overlapping groups"
+application_pair_ratio,1.0235256294073247,right/left wall,"initial native/same; jobs=2; block=64; round=2-64-1-0; same work, overlapping groups"
+application_pair_ratio,1.007797362748527,right/left wall,"initial native/candidate; jobs=2; block=64; round=2-64-1-1; same work, overlapping groups"
+application_pair_ratio,0.9744288025693458,right/left wall,"initial native/same; jobs=2; block=64; round=2-64-2-0; same work, overlapping groups"
+application_pair_ratio,0.9618610751559445,right/left wall,"initial native/candidate; jobs=2; block=64; round=2-64-2-1; same work, overlapping groups"
+application_pair_ratio,1.0058023741177646,right/left wall,"initial native/same; jobs=2; block=64; round=2-64-3-0; same work, overlapping groups"
+application_pair_ratio,0.9746308639960789,right/left wall,"initial native/candidate; jobs=2; block=64; round=2-64-3-1; same work, overlapping groups"
+application_ratio_median,0.6531793930017538,right/left wall,additional-1 native/candidate; jobs=2; block=64; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,0.7312976835416655,right/left wall,additional-1 native/candidate; jobs=2; block=4096; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,1.0258259477786122,right/left wall,additional-1 native/same; jobs=2; block=64; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,1.021724422282433,right/left wall,additional-1 native/same; jobs=2; block=4096; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,1.007905029424367,right/left wall,additional-1 same/candidate; jobs=1; block=64; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,1.0061367094538443,right/left wall,additional-1 same/candidate; jobs=1; block=4096; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,0.5658557340887778,right/left wall,additional-2 native/candidate; jobs=2; block=64; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,0.7120240798929727,right/left wall,additional-2 native/candidate; jobs=2; block=4096; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,1.0218256953461726,right/left wall,additional-2 native/same; jobs=2; block=64; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,1.0239891477282366,right/left wall,additional-2 native/same; jobs=2; block=4096; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,0.981682681278391,right/left wall,additional-2 same/candidate; jobs=1; block=64; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,1.0218930162946436,right/left wall,additional-2 same/candidate; jobs=1; block=4096; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,0.9717880428234442,right/left wall,final native/candidate; jobs=2; block=64; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,1.0043512121729674,right/left wall,final native/candidate; jobs=2; block=4096; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,1.0089010965796932,right/left wall,final native/same; jobs=2; block=64; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,1.001226983239555,right/left wall,final native/same; jobs=2; block=4096; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,1.121680183748008,right/left wall,final same/candidate; jobs=1; block=64; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,1.0111198932625278,right/left wall,final same/candidate; jobs=1; block=4096; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,0.9912141133723029,right/left wall,initial native/candidate; jobs=2; block=64; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,0.9773715215029883,right/left wall,initial native/candidate; jobs=2; block=4096; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,1.0061489381851734,right/left wall,initial native/same; jobs=2; block=64; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,0.9968251591463437,right/left wall,initial native/same; jobs=2; block=4096; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,0.9763030907002972,right/left wall,initial same/candidate; jobs=1; block=64; four counterbalanced pairs; all changed members verifier-admitted
+application_ratio_median,0.9855059674438335,right/left wall,initial same/candidate; jobs=1; block=4096; four counterbalanced pairs; all changed members verifier-admitted
+gnu_dd_jobs,320,jobs,4 KVM boots; all changed component members verified with existing L1 source permissions; zero application errors
+held_file_calls,4282960,calls,same PID/file across both-slot fault revocation; healthy peer retains its two verified methods
+in_call_component_revocations,4,views,effect-free checked I/O loop revokes the complete component; earlier permitted position writes are retained
+source_field_consumer_controls,13,controls,"retained controls from results/rt-verified-fields-20261024-01; canonical U effects consumed; invalid offsets, type, argument, width, qualifiers and unresolved sources refuse"
+host_controls,42,controls,"retained controls from results/rt-verified-fields-20261024-01; 13 source-field consumer controls plus29 prior admission, retirement and application-report controls"
+source_bodies_unchanged,3,functions,retained controls from results/rt-verified-fields-20261024-01; LLVM comparison preserves both seek bodies and the I/O body; only the iterator load wrapper return changes
+kernel_load_controls,7,loads,retained controls from results/rt-verified-fields-20261024-01; six invalid permission/context variants refuse; exact original field declaration admits
+source_range_refused,-91,errno,retained controls from results/rt-verified-fields-20261024-01; memory-safe field store17 exceeds original range0; refused before load/publication
+typed_caller_refused,-13,errno,retained controls from results/rt-verified-fields-20261024-01; a field declaration cannot make map storage a typed live file
+protected_admission_refused,-95,errno,retained controls from results/rt-verified-fields-20261024-01; existing protected policy stays closed
+field_writer_regression_calls,18500000,calls,retained controls from results/rt-verified-fields-20261024-01; fresh null_lseek original/private/native comparisons; zero errors
+changed_functions_per_component,2,functions,only seek policy and I/O callback; every other method stays at its global entry
+final_programs_alive,0,programs,copied member leases survive parent-close; unused overwritten graph retires immediately; all release after file close
+supervisor_revocations,0,calls,file fault revokes in the verified callback
+diagnostic_kvm_attempts,1,boots,"diagnostics/unsynchronized-repeat; no return errors; peer completed 34,001 ns before the fault began; not in accepted medians"
+total_new_kvm_attempts,5,boots,four accepted plus one retained missed-overlap attempt
+diagnostic_gnu_dd_jobs,80,jobs,retained missed-overlap attempt; excluded from accepted cohort
+current_reader_component_allowed,0,verdict,d52fc6dd: null_lseek six CFG differences; write_null return difference; host-only preflight
+pinned_reader_component_allowed,1,verdict,80d2e602: same two-function source pair accepted; four new KVM proofs/loads use this retained reader

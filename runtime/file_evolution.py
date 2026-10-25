@@ -65,7 +65,7 @@ def collect(roots,config,report,out):
   writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(rows)
  (out/'paired-medians.json.gz').write_bytes(gzip.compress(json.dumps([dict(first=k[0],second=k[1],block=k[2],jobs=k[3],boot_medians=v)for k,v in medians.items()]).encode()))
  (report/'analysis.md').write_text('An agent-proposed Linux null_lseek policy skips its position reset on positive relative seeks. '
-  'U’s shared checker admits this guarded update without an extension; native code remains trusted, with no verifier or guard-fault rollback claim. '
+  'Source-check verdicts belong to their retained reader and run; historical timing does not establish admission under newer tools. Native code remains trusted, with no verifier or guard-fault rollback claim. '
   'Two GNU dd workers share a fresh /dev/null output description per group, opened and bound before timing; concurrent peers keep native operations. '
   +' '.join(descriptions)+'. '+(f'Unchanged private-body controls span {min(controls):.3f}–{max(controls):.3f}× native. 'if controls else '')
   +(f'One-worker candidate/same controls span {min(single):.3f}–{max(single):.3f}×. 'if single else '')

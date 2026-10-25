@@ -509,3 +509,4 @@ results/wk-seek-evolution-20261024/single/run-0,application,same,0-1-5,1,4096,13
 results/wk-seek-evolution-20261024/preflight-replay,source_effects,no_store,,,,,,,,,,,0,0,source_effects_differ
 results/wk-seek-evolution-20261024/preflight-replay,source_effects,guarded_store,,,,,,,,,,,0,0,source_effects_differ
 results/wk-seek-evolution-20261024/preflight-replay,source_effects,offset_guard,,,,,,,,,,,0,1,source_effects_within_contract
+results/wk-link-preflight-20261025T0005/seek,source_effects,offset_guard,,,,,,,,,,,0,0,source_effects_differ

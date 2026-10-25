@@ -38,7 +38,7 @@ def merge_effect_replay(current,before,after):
     tables=[list(csv.DictReader(io.StringIO(data.decode())))for data in [current,before,after]]
     current_rows,old,new=[{row['commit']:row for row in table}for table in tables]
     if current_rows.keys()!=old.keys()or new.keys()!=old.keys():raise ValueError('effects replay changed the pinned commit cohort')
-    def effect_field(key):return key.startswith(('effects_','delta_effects_'))or key in ['both_direct','both_checks']
+    def effect_field(key):return key.startswith(('effects_','delta_effects_','whole_fix_'))or key in ['both_direct','both_checks']
     rows=[]
     for row in tables[0]:
         key=row['commit']
@@ -79,7 +79,15 @@ def collect_effects(out,report):
             owned=producer.exists()and gzip.decompress(producer.read_bytes())==current
             if changed and not owned:raise RuntimeError('shared benchmark has uncommitted edits; completed effects replay retained for --collect-only')
         after=merge_effect_replay(current,before,after)
+    # A later U replay can resolve a sibling: do not retain old whole-fix flags.
+    from tools.stable_compatibility import refresh_whole_fixes
+    rows=list(csv.DictReader(io.StringIO(after.decode())))
+    with (out/'replay/pairs.csv').open()as stream:pairs=list(csv.DictReader(stream))
+    refresh_whole_fixes(rows,pairs,out/'replay')
+    output=io.StringIO();writer=csv.DictWriter(output,fieldnames=list(dict.fromkeys(k for row in rows for k in row)),lineterminator='\n')
+    writer.writeheader();writer.writerows(rows);after=output.getvalue().encode()
     replace_unchanged(target,current,after)
+    (out/'after.csv.gz').write_bytes(gzip.compress(after))
     (report/'analysis.md').write_bytes(gzip.decompress((out/'analysis.md.gz').read_bytes()))
     refresh_status(report)
     packed(out/'collected.json.gz',dict(reader_sha256=inputs['reader_sha256'],kvm_runs=0,
@@ -242,6 +250,16 @@ def collect(out, report):
             effects_replay_allowed=row['effects_allowed'],effects_replay_unresolved=row['effects_unresolved'],
             effects_replay_both_direct=row['both_direct'],effects_replay_both_checks=row['both_checks'],
             effects_replay_reasons=json.dumps(reasons,separators=(',',':')),effects_replay_raw=str(replay.relative_to(ROOT)))
+    from tools.stable_compatibility import refresh_whole_fixes
+    known={'source_effects_equal','source_effects_within_contract','source_effects_extended','source_effects_differ'}
+    pair_verdicts=[]
+    for item in instances:
+        function=item['function']
+        if not function.get('versions',{}).get('new',{}).get('compiled'):continue
+        effects=function['effects'];complete=int(effects.get('reason')in known)
+        pair_verdicts.append(dict(commit=item['commit'],function=function['function'],allowed=int(effects.get('allowed',False)),
+            reason=effects.get('reason','source_reader_failed'),old_complete=complete,new_complete=complete))
+    refresh_whole_fixes(combined,pair_verdicts,replay)
     fields=list(dict.fromkeys(key for row in combined for key in row))
     output=io.StringIO();writer=csv.DictWriter(output,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(combined)
     if inputs.get('guard_shared_benchmark'):
