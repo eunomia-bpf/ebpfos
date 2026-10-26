@@ -1,0 +1,198 @@
+{
+  "recorded_at": 1793044633.7190552,
+  "source": "results/p-verifier-scope-20261026/host-link-frozen-20261026T172123Z",
+  "source_baseline": "results/wk-20261026T031352Z",
+  "raw": "results/p-verifier-scope-20261026/linker-BTF-controls-20261026T1955Z",
+  "work": "/var/tmp/ebpfos-p/verifier-scope-20261026/linker-BTF-controls-1955",
+  "frozen_comparisons_observed": 1728,
+  "class_selection": "all completed off/on pairs with different ELF bytes in this fixed snapshot",
+  "selected_ids": [
+    4006,
+    4635,
+    4637,
+    6091
+  ],
+  "graph_checks": [
+    {
+      "id": 4006,
+      "function": "unregister_reboot_notifier",
+      "ELF_equal": false,
+      "instructions_equal": true,
+      "BTF_type_graph_equal": true,
+      "changed_type_IDs": 6,
+      "changed_type_kinds": {
+        "7": 4,
+        "18": 2
+      },
+      "BTF_extensions_equal": true,
+      "function_records": 37,
+      "line_records": 625,
+      "CO_RE_records": 0,
+      "linked_authority_equal": true,
+      "object_SHA256": {
+        "off": "41c59a66b5eaabbbd11ce9e0506a48a0b7e7eb7b864a0b9fc23b25d128f2d741",
+        "on": "d747bf69499154643753585f72713a26277496608c47d3cc0566690367cd943a"
+      },
+      "linked_authority_SHA256": "066c271c2db61c314babbd22975f533a7f86eb0c83950c9343101b3f4476865a"
+    },
+    {
+      "id": 4635,
+      "function": "update_other_load_avgs",
+      "ELF_equal": false,
+      "instructions_equal": true,
+      "BTF_type_graph_equal": true,
+      "changed_type_IDs": 542,
+      "changed_type_kinds": {
+        "18": 131,
+        "7": 411
+      },
+      "BTF_extensions_equal": true,
+      "function_records": 184,
+      "line_records": 4008,
+      "CO_RE_records": 0,
+      "linked_authority_equal": true,
+      "object_SHA256": {
+        "off": "09e8787ca6ad274068f07386c903e30a857a25eeb3e4466a192839b31a6fbfa4",
+        "on": "2f505afe5b6746bfcfc39e25a42e5833629e8b1eb7461c597deabc387b946ca0"
+      },
+      "linked_authority_SHA256": "00a6184e99dd1f0b770637c8f5d9df053b54e3fabe2b16680e2659e3a97d3dfb"
+    },
+    {
+      "id": 4637,
+      "function": "dequeue_task_dl",
+      "ELF_equal": false,
+      "instructions_equal": true,
+      "BTF_type_graph_equal": true,
+      "changed_type_IDs": 781,
+      "changed_type_kinds": {
+        "18": 177,
+        "7": 604
+      },
+      "BTF_extensions_equal": true,
+      "function_records": 80,
+      "line_records": 1551,
+      "CO_RE_records": 0,
+      "linked_authority_equal": true,
+      "object_SHA256": {
+        "off": "72e9f9434e272290af7c55e0e222a746caa2196be8e317750b050eb62ae839c0",
+        "on": "e5d0768d9d9c7c03148885cf93c0100c79bbbedb09b964c3fa7a9ec651629967"
+      },
+      "linked_authority_SHA256": "419bcdf86e08b962dbcd9203e2d3ce4cbe53ba07b9e8e522549b35ef1d03dd0a"
+    },
+    {
+      "id": 6091,
+      "function": "dma_direct_free_pages",
+      "ELF_equal": false,
+      "instructions_equal": true,
+      "BTF_type_graph_equal": true,
+      "changed_type_IDs": 46,
+      "changed_type_kinds": {
+        "7": 31,
+        "18": 15
+      },
+      "BTF_extensions_equal": true,
+      "function_records": 30,
+      "line_records": 649,
+      "CO_RE_records": 0,
+      "linked_authority_equal": true,
+      "object_SHA256": {
+        "off": "6394a6e343939167b4671e5e2bd1d942ee75e4d87cc62177c796edcdaf951bc5",
+        "on": "b9add0308727635a83af36667cf5ef8316575a68340eb3838482d821a167c396"
+      },
+      "linked_authority_SHA256": "725ecdc13c63fbeeb11612c55e2209cb150bfac2a81a318d58af01e0ea61de12"
+    }
+  ],
+  "candidate_SHA256": "670185edd827d5173124feb07f4613f5261b77257bd51a1b78560ffe80584f4c",
+  "compact_fields": false,
+  "scope": "fixed observed BTF-numbering difference class; libbpf stops before body verification",
+  "full_frozen_replay_complete": false,
+  "whole_image_gain_measured": false,
+  "final_tiers_recorded": false,
+  "image_SHA256": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+  "image_BTF_SHA256": "53549ce880af17d498f15da9b5873a7d259ff2f6e236dc8f348bf1595fb5938f",
+  "loader_SHA256": "0e69c1a469530e36a06b07af78abff4a85e5722f36ab4b3307053a6e57719764",
+  "load_calls": [
+    {
+      "case": "off",
+      "tool": "tools/eval/whole_image/scope_load.py::load",
+      "build": "/var/tmp/ebpfos-p/verifier-scope-20261026/host-link-frozen-20261026T172123Z/off",
+      "run": "/workspaces/repository/results/p-verifier-scope-20261026/linker-BTF-controls-20261026T1955Z/off",
+      "indices": [
+        4006,
+        4635,
+        4637,
+        6091
+      ],
+      "number": "linker-control",
+      "work": "/var/tmp/ebpfos-p/verifier-scope-20261026/linker-BTF-controls-1955/off",
+      "module": null,
+      "cache": null,
+      "compact_fields": false,
+      "packed_records": true,
+      "start_memory": "               total        used        free      shared  buff/cache   available\nMem:              31          18           5           0           7          12\nSwap:              0           0           0\n",
+      "started_at": 1793044667.295418
+    },
+    {
+      "case": "on",
+      "tool": "tools/eval/whole_image/scope_load.py::load",
+      "build": "/var/tmp/ebpfos-p/verifier-scope-20261026/host-link-frozen-20261026T172123Z/off",
+      "run": "/workspaces/repository/results/p-verifier-scope-20261026/linker-BTF-controls-20261026T1955Z/on",
+      "indices": [
+        4006,
+        4635,
+        4637,
+        6091
+      ],
+      "number": "linker-control",
+      "work": "/var/tmp/ebpfos-p/verifier-scope-20261026/linker-BTF-controls-1955/on",
+      "module": null,
+      "cache": null,
+      "compact_fields": false,
+      "packed_records": true,
+      "start_memory": "               total        used        free      shared  buff/cache   available\nMem:              31          19           6           0           6          12\nSwap:              0           0           0\n",
+      "started_at": 1793044758.0672638
+    }
+  ],
+  "new_compiler_invocations": 0,
+  "source_functions_executed": 0,
+  "guest_cpus": 4,
+  "guest_memory_mib": 4096,
+  "verifier_log_capacity": 8388608,
+  "cache_reuse": false,
+  "completed_at": 1793044899.7292063,
+  "summary": {
+    "programs": 4,
+    "KVM_guests": 2,
+    "KVM_loads": 8,
+    "off_own_admissions": 0,
+    "on_own_admissions": 0,
+    "off_complete_loads": 0,
+    "on_complete_loads": 0,
+    "off_verifier_attempts": 0,
+    "on_verifier_attempts": 0,
+    "equal_load_outcome_pairs": 4,
+    "total_changed_type_IDs": 1375,
+    "total_FWD_IDs": 1050,
+    "total_TYPE_TAG_IDs": 325,
+    "function_records": 331,
+    "line_records": 6833,
+    "CO_RE_records": 0,
+    "new_compiler_invocations": 0,
+    "source_body_executions": 0,
+    "whole_image_gain_measured": false,
+    "final_tiers_recorded": false
+  },
+  "prototype_committed": false,
+  "prototype_default_enabled": false,
+  "off_on_field_declarations_equal": true,
+  "full_frozen_validation_complete": false,
+  "comparison_reader_SHA256": {
+    "scope_btf_compare.py": "82df92143a0bba77489fe5cc11901e204f73cb26bc3807c779e1e259f284a72f",
+    "scope_load.py": "a24a384a9144d1d3d0d5c27438a989b0e535fd00ae5d751785e255945ea20d56",
+    "scope_fields.py": "60ed07e760c7ff51064974615a53eba529941504cde2f0763d35b4f1944bde22",
+    "linked_authority.py": "cb1ec85df5e34e6416f58d77dbe247ce1c2b45f2611aceca817b452cc6a002b2",
+    "run.py": "0a467d840942d9a2c9749a2a3c1d21d67be69bd259e8285dcd2567bc463cbdac",
+    "subprograms.py": "035d1375869f4a3fd846d620033b9ac42ce57d583b2081940714aec4144c30d0",
+    "retention.py": "ac8e40efc47f6713a8c1b08ea82f2317dc676b92095a087ad78527acae0a2d5f"
+  }
+}

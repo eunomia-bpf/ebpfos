@@ -1,0 +1,5 @@
+id,function,before_types,after_types,changed_type_IDs,changed_FWD_IDs,changed_TYPE_TAG_IDs,complete_type_bijection,all_non_BTF_sections_equal,instructions_equal,BTF_extensions_equal,function_records,line_records,CO_RE_records,full_field_declarations_equal,source_equivalence_proven
+4006,unregister_reboot_notifier,1916,1916,6,4,2,True,True,True,True,37,625,0,True,False
+4635,update_other_load_avgs,27972,27972,542,411,131,True,True,True,True,184,4008,0,True,False
+4637,dequeue_task_dl,7131,7131,781,604,177,True,True,True,True,80,1551,0,True,False
+6091,dma_direct_free_pages,945,945,46,31,15,True,True,True,True,30,649,0,True,False

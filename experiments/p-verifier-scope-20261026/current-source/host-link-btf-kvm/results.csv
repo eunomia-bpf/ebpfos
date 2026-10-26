@@ -1,0 +1,5 @@
+id,function,off_rc,on_rc,off_own_body_verdict,on_own_body_verdict,off_verifier_attempted,on_verifier_attempted,same_load_outcome,off_load_class,on_load_class,message,own_body_admission_gain_measured,whole_image_gain_measured,tier
+4006,unregister_reboot_notifier,-2,-2,not_checked,not_checked,False,False,True,unresolved_symbol,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,False,False,unrecorded
+4635,update_other_load_avgs,-2,-2,not_checked,not_checked,False,False,True,unresolved_symbol,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irq' [412] section: -2,False,False,unrecorded
+4637,dequeue_task_dl,-2,-2,not_checked,not_checked,False,False,True,unresolved_symbol,unresolved_symbol,libbpf: failed to find BTF for extern 'dequeue_dl_entity' [691] section: -2,False,False,unrecorded
+6091,dma_direct_free_pages,-2,-2,not_checked,not_checked,False,False,True,unresolved_symbol,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_mm_page_free': -2,False,False,unrecorded
