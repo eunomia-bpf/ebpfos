@@ -67,6 +67,21 @@ def load_records(path):
         for member in archive:
             if not member.isfile(): continue
             name = member.name.removeprefix('./')
+            base = Path(name).name
+            if base.endswith('.records.tar.gz') and base.removesuffix('.records.tar.gz').isdigit():
+                index=int(base.removesuffix('.records.tar.gz'));contents={}
+                try:
+                    payload=archive.extractfile(member).read()
+                    # Check the complete gzip member, including its CRC,
+                    # before exposing a purported verifier triplet.
+                    decoded=gzip.decompress(payload)
+                    with tarfile.open(fileobj=io.BytesIO(decoded),mode='r:')as packed:
+                        for entry in packed:
+                            for kind in ('json','verifier','libbpf'):
+                                if entry.isfile()and entry.name==f'{index}.{kind}':contents[kind]=packed.extractfile(entry).read()
+                except(OSError,EOFError,tarfile.TarError):contents={}
+                yield index,contents
+                continue
             if '.' not in name: continue
             index, kind = name.rsplit('.', 1)
             if not index.isdigit() or kind not in {'json', 'verifier', 'libbpf'}: continue

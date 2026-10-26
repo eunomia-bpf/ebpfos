@@ -9,6 +9,7 @@ from pathlib import Path
 import sys
 import tempfile
 import subprocess
+import tarfile
 from unittest.mock import patch
 
 CODE=Path(__file__).resolve().parent
@@ -28,6 +29,7 @@ def main():
         p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--module',type=Path)
     p.add_argument('--compact',action='store_true')
+    p.add_argument('--pack-records',action='store_true')
     p.add_argument('--bind-tool',type=Path,help='Compare actual C binder output for the control ELFs')
     p.add_argument('--frozen',type=Path)
     p.add_argument('--frozen-run',action='append',default=[],metavar='OPTION=DIRECTORY')
@@ -128,7 +130,11 @@ def main():
     with gzip.open(a.source/'function-debug-names.tsv.gz','rt')as stream:
         configure_names(list(csv.reader(stream,delimiter='\t')))
     (raw/'kvm').mkdir(exist_ok=True)
-    results=load(a.build.resolve(),raw,list(before),'field-transport',work/'guests',a.module,compact_fields=a.compact)
+    results=load(a.build.resolve(),raw,list(before),'field-transport',work/'guests',a.module,compact_fields=a.compact,packed_records=a.pack_records)
+    if a.pack_records:
+        with tarfile.open(raw/'kvm/batch-field-transport-output.tar.gz','r:gz')as archive:
+            packed=sum(entry.name.endswith('.records.tar.gz')for entry in archive if entry.isfile())
+        if packed!=len(before):raise RuntimeError('record packing did not complete for every loader')
     rows={i:dict(id=i,function=before[i]['function'],compiled=True,admitted=False)for i in before}
     for index,record in results.items():
         verifier=record.pop('verifier_log');libbpf=record.pop('libbpf_log')

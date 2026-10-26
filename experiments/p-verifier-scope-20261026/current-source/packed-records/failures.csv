@@ -1,0 +1,5 @@
+stage,diagnostic,raw,result
+B actual record export,cat/gzip write error: No space left on device; RT_COMPONENT_ARCHIVE_ERROR 1,B-whole-current/kvm/batch-0b7dfe0a706048d2a2b72893f84ac5ff-0-0-serial.log.gz,No complete archive from that guest; later individual records retained
+first synthetic storage guest,tar: can't execute 'gzip': No such file or directory,packed-log-stress/kvm/record-storage-serial.log.gz,Synthetic writer failed; no BPF program loaded
+first positive control,tar -z failed and kept original loader files,C-packed-positive/kvm/batch-field-transport-serial.log.gz,Original load outcome preserved through fallback; packing not validated
+host memory assertion,Expected one guard call; observed two in the shared working file,tool terminal diagnostic only; full failed stderr not saved,Test now checks both launcher paths enforce the memory rule

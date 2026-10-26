@@ -1,0 +1,1 @@
+The first positive load preserves the original admitted/full-load outcome, but BusyBox tar cannot find gzip and the shell retains ordinary loader files. It therefore does not validate the packed format ([results CSV](results.csv)); its actual raw serial is `results/p-verifier-scope-20261026/C-packed-positive/kvm/`. The fixed control is recorded separately.

@@ -12,6 +12,7 @@ from pathlib import Path
 import sys
 import shutil
 import uuid
+import tarfile
 
 CODE=Path(__file__).resolve().parent
 ROOT=CODE.parents[2]
@@ -21,9 +22,10 @@ from scope_fields import FieldTables,PREPARE,ONE
 from tools.kvm_guest import guest
 from cache import Cache, read_verdict, verdict_key, write_packed_records
 from verdict_protocol import VerdictProtocols
+from retention import load_records
 
 
-def load(build,run,indices,number,work,module=None,cache=None,context=None,protocols=None,compact_fields=True):
+def load(build,run,indices,number,work,module=None,cache=None,context=None,protocols=None,compact_fields=True,packed_logs=False,packed_records=True):
     folder=work/str(number);folder.mkdir(parents=True,exist_ok=True)
     files={'loader':build/'loader'}
     keys={}
@@ -40,6 +42,7 @@ def load(build,run,indices,number,work,module=None,cache=None,context=None,proto
     ids=folder/'ids';ids.write_text('\n'.join(map(str,indices))+'\n');files['ids']=ids
     one=folder/'one';one.write_text(ONE);files['one']=one
     launch=PREPARE
+    if packed_records:launch+='export EBPFOS_PACK_RECORDS=1\n'
     if module:
         files['scope_fields.ko']=module
         launch+='/bin/busybox insmod /scope_fields.ko > /output/module.log 2>&1\n'
@@ -55,11 +58,26 @@ def load(build,run,indices,number,work,module=None,cache=None,context=None,proto
     output=run/'kvm'/label
     if module and int(gzip.decompress((output/'module.rc.gz').read_bytes())):
         raise RuntimeError('C interface module did not load; '+str(output))
-    contents={path.name[:-3]:gzip.decompress(path.read_bytes())for path in output.glob('*.gz')}
-    results=runner.completed_load_records(contents,indices)
+    results={};wanted=set(indices);saved={}
+    try:
+        for index,payload in load_records(run/'kvm'/(label+'-output.tar.gz')):
+            if index not in wanted:continue
+            decoded=runner.completed_load_records({f'{index}.{kind}':data for kind,data in payload.items()},[index])
+            if index not in decoded:continue
+            result=decoded[index]
+            if packed_logs or cache is not None:
+                verifier=gzip.compress(payload['verifier'],compresslevel=1);libbpf=gzip.compress(payload['libbpf'],compresslevel=1)
+                if cache is not None:saved[index]=(payload['json'],verifier,libbpf)
+                if packed_logs:
+                    result.pop('verifier_log');result.pop('libbpf_log')
+                    result.update(verifier_log_gz=verifier,libbpf_log_gz=libbpf)
+            results[index]=result
+    except(OSError,EOFError,tarfile.TarError)as error:
+        raise RuntimeError('invalid guest record archive; raw retained: '+str(error))from error
+    # Commit cache evidence only after the outer archive/footer also decoded.
     if cache is not None:
-        for index in results:
-            cache.save_verdict(keys[index],{kind:contents[f'{index}.{kind}']for kind in ['json','verifier','libbpf']},
+        for index,(data,verifier,libbpf)in saved.items():
+            cache.save_verdict(keys[index],dict(json=data,verifier=gzip.decompress(verifier),libbpf=gzip.decompress(libbpf)),
                 dict(run=str(run),archive=label+'-output.tar.gz',load_id=index))
     shutil.rmtree(folder)
     return results
@@ -114,14 +132,17 @@ def verify_pending(build,run,indices,rows,work,module,jobs,batch_size,session,ca
         batches=[pending[n:n+size]for n in range(0,len(pending),size)]
         done=set()
         with ThreadPoolExecutor(max_workers=jobs)as pool:
-            futures=[pool.submit(load,build,run,batch,f'{session}-{attempt}-{n}',work,module,cache,context,protocols)
+            futures=[pool.submit(load,build,run,batch,f'{session}-{attempt}-{n}',work,module,cache,context,protocols,packed_logs=True)
                      for n,batch in enumerate(batches)]
             for future in as_completed(futures):
                 try:results=future.result()
                 except RuntimeError as error:
                     print('scope guest incomplete; raw output retained:',error,flush=True);continue
                 for index,measured in results.items():
-                    raw=measured.pop('verifier_log');libbpf=measured.pop('libbpf_log')
+                    if 'verifier_log_gz'in measured:
+                        raw=gzip.decompress(measured.pop('verifier_log_gz')).decode(errors='replace')
+                        libbpf=gzip.decompress(measured.pop('libbpf_log_gz')).decode(errors='replace')
+                    else:raw=measured.pop('verifier_log');libbpf=measured.pop('libbpf_log')
                     runner.apply_verdict(rows[index],measured,raw,libbpf);done.add(index);completed.add(index)
                     rows[index]['verdict_cached']=False
                 print('scope KVM loads completed',len(done),'/',len(pending),flush=True)

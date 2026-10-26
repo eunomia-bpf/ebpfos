@@ -1,0 +1,11 @@
+rank,load_failure_class,own_body_verdict,programs
+1,unresolved_symbol,not_checked,71
+2,offset_bounds,rejected,4
+3,verifier_limit,admitted,3
+4,other,not_checked,3
+5,other,rejected,3
+6,pointer_provenance,rejected,2
+7,pointer_provenance,admitted,2
+8,offset_bounds,admitted,1
+9,call_structure,not_checked,1
+10,field_authority,not_checked,1

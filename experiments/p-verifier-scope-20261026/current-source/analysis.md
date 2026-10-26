@@ -37,3 +37,5 @@ The complete register-layout retries and CSVs are [B step 13](B-registers/analys
 [Step 28 and CSVs](field-projection/analysis.md) retain identical bound permissions with smaller authority tables, preserve both frozen lists and 25 KVM outcomes, and resume the exact saved A/B selections; this is no measured option gain.
 
 [Step 29 and CSVs](continuous-loading/C-next/analysis.md) complete 100 more disjoint C loads in sixteen automatic batches, all stopped at unresolved symbols before own-body verification; completed disjoint C records total 460, with one already-admitted baseline root.
+
+[Step 30 and CSVs](packed-records/analysis.md) prevent retained loader logs from filling the guest output filesystem, preserve a real admitted load and synthetic stress bytes, and apply the new memory-start rule; A/B resume the same saved selections. Whole-image gains and tiers remain pending.

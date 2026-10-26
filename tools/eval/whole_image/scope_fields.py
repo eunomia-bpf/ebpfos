@@ -70,6 +70,14 @@ elif [ -f /$1.fields-extra.gz ]; then
 fi
 /loader /$1.o /output/$1 $fields > /output/$1.libbpf 2>&1
 result=$?
+if [ "${EBPFOS_PACK_RECORDS:-0}" = 1 ] && [ -f /output/$1.json ] && [ -f /output/$1.verifier ] && [ -f /output/$1.libbpf ]; then
+ if (set -o pipefail; /bin/busybox tar -cf - -C /output $1.json $1.verifier $1.libbpf | /bin/busybox gzip -c > /output/$1.records.tmp); then
+  /bin/busybox mv /output/$1.records.tmp /output/$1.records.tar.gz
+  /bin/busybox rm -f /output/$1.json /output/$1.verifier /output/$1.libbpf
+ else
+  /bin/busybox rm -f /output/$1.records.tmp
+ fi
+fi
 if [ "$fields" = "/output/$1.fields" ]; then /bin/busybox rm -f "$fields"; fi
 exit "$result"
 '''

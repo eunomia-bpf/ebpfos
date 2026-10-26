@@ -9,6 +9,7 @@ from collections import Counter
 import csv
 import gzip
 import json
+import tarfile
 from pathlib import Path
 
 import run as runner
@@ -38,15 +39,21 @@ def main():
     for path in paths:
         if not path.exists():continue
         count=0
-        for index,payload in load_records(path):
-            if not {'json','verifier','libbpf'}<=payload.keys():continue
-            try:measured=json.loads(payload['json'])
-            except ValueError:continue
-            row=dict(id=index,function=inventory[index]['function'],compiled=True,admitted=False)
-            runner.apply_verdict(row,measured,payload['verifier'].decode(errors='replace'),payload['libbpf'].decode(errors='replace'))
-            row.update(verdict_cached=path.name.startswith('cached-'),recovered_from_archive=str(path))
-            loads.append(row);rows[index]=row;count+=1
-            (cached if row['verdict_cached']else fresh).add(index)
+        new_loads=[];new_rows={};new_cached=set();new_fresh=set()
+        try:
+            for index,payload in load_records(path):
+                if not {'json','verifier','libbpf'}<=payload.keys():continue
+                try:measured=json.loads(payload['json'])
+                except ValueError:continue
+                row=dict(id=index,function=inventory[index]['function'],compiled=True,admitted=False)
+                runner.apply_verdict(row,measured,payload['verifier'].decode(errors='replace'),payload['libbpf'].decode(errors='replace'))
+                row.update(verdict_cached=path.name.startswith('cached-'),recovered_from_archive=str(path))
+                new_loads.append(row);new_rows[index]=row;count+=1
+                (new_cached if row['verdict_cached']else new_fresh).add(index)
+        except(OSError,EOFError,tarfile.TarError)as error:
+            archives.append(dict(archive=str(path),complete_records=0,error=str(error)))
+            continue
+        loads.extend(new_loads);rows.update(new_rows);cached.update(new_cached);fresh.update(new_fresh)
         archives.append(dict(archive=str(path),complete_records=count))
     collect_evidence(loads)
     destination=raw/'ready-verification'/report.name;destination.mkdir(parents=True,exist_ok=True)
