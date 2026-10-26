@@ -1,0 +1,13 @@
+batch,function,comparison,affected_new_effects,affected_old_effects,allowed,checkable,differences,identical_ir,reason
+wave09,propagate_mount_busy,unchanged_source,0,0,True,True,[],True,differential_effects_within_contract
+wave09,propagate_mount_busy,tagged_preparation,,,False,True,[],,source_interface_differs
+wave09,__genradix_iter_peek_prev,unchanged_source,0,0,True,True,[],True,differential_effects_within_contract
+wave09,__genradix_iter_peek_prev,tagged_preparation,,,False,True,[],,source_interface_differs
+wave09,__genradix_iter_peek,unchanged_source,0,0,True,True,[],True,differential_effects_within_contract
+wave09,__genradix_iter_peek,tagged_preparation,,,False,True,[],,source_interface_differs
+earlier_unmeasured,trace_pid_list_is_set,unchanged_source,0,0,True,True,[],True,differential_effects_within_contract
+earlier_unmeasured,trace_pid_list_is_set,tagged_preparation,,,False,True,[],,source_interface_differs
+earlier_unmeasured,hash_contains_ip,unchanged_source,0,0,True,True,[],True,differential_effects_within_contract
+earlier_unmeasured,hash_contains_ip,tagged_preparation,,,False,True,[],,source_interface_differs
+earlier_unmeasured,ops_references_ip,unchanged_source,0,0,True,True,[],True,differential_effects_within_contract
+earlier_unmeasured,ops_references_ip,tagged_preparation,,,False,True,[],,source_interface_differs

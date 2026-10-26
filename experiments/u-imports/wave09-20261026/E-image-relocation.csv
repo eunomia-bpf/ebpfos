@@ -1,0 +1,3 @@
+function,section,instruction,before_hex,after_hex,change,old_BTF_id,new_BTF_id,target,reachable_type_graph_equal
+propagate_mount_busy,.text,320,b73c140700000000,b73d140700000000,KOperation metadata instruction,29004,29005,bpf_ebpfos_kop_tzcnt64,True
+propagate_mount_busy,.text,321,854000004c710000,854000004d710000,KOperation call,29004,29005,bpf_ebpfos_kop_tzcnt64,True

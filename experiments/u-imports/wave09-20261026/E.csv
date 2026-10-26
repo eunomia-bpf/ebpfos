@@ -1,0 +1,7 @@
+batch,function,plain_own,E_own,plain_load,E_load,own_gain,complete_gain,E_used,paired_loss,whole_image_gain_measured,body_executed
+wave09,propagate_mount_busy,rejected,admitted,verifier_failure,admitted,1,1,True,False,False,False
+wave09,__genradix_iter_peek_prev,rejected,rejected,verifier_failure,verifier_failure,0,0,True,False,False,False
+wave09,__genradix_iter_peek,rejected,rejected,verifier_failure,verifier_failure,0,0,True,False,False,False
+earlier_unmeasured,trace_pid_list_is_set,rejected,admitted,verifier_failure,admitted,1,1,True,False,False,False
+earlier_unmeasured,hash_contains_ip,rejected,admitted,verifier_failure,admitted,1,1,True,False,False,False
+earlier_unmeasured,ops_references_ip,rejected,admitted,verifier_failure,admitted,1,1,True,False,False,False

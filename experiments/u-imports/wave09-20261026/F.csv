@@ -1,0 +1,2 @@
+new_observations,new_authority_refusals,retained_requests,retained_eligible_grants,new_grants,new_materializer_runs,new_F_verifier_runs,retained_table_sha256,whole_image_gain_measured,focused_E_loads,focused_E_authority_refusals
+1201,0,6,2,0,0,0,0ac50e33e7d00f431910a10c4008669752417ad7b0b765f7e2c3ac47a127c99e,False,24,0
