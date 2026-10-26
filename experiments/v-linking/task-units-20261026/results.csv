@@ -1,0 +1,30 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed denominator
+whole_image_relinkable,,functions,not established by this focused syscall-unit check
+source_unit_originals_previously_exercised,4,functions,separate computed Linux source-unit reports; not expanded by this task-interface check
+task_unit_syscall_entries,2,entries,sched_get_priority_min and max; changed Linux native bodies
+task_unit_generations,4,generations,four immutable two-entry views; one sleeping old function
+task_boundary_publications,5,operations,held-frame change; two later generations; predecessor rollback; native restore
+held_call_elapsed,1505152968,ns,1500ms sleep inside changed Linux native body
+request_after_old_call_begin,70762,ns,request issued while old nested function is still on stack
+fault_overrides_pending_change,1,operations,unprivileged old body revokes; pending new view cannot reinstate changed code
+pending_task_exit,1,operations,SIGKILL while blocked drops the only pending lease; incoming version never runs
+retired_program_ids,1,programs,verified code IDs disappear after descriptors close and RCU/stack retirement
+native_task_modules_unloaded,4,modules,all provider/BTF descriptors close before calls; task leases retain native code
+native_automatic_fault_revocation,0,guarantees,ordinary native module trust; in-body fault revocation refuses; explicit boundary rollback succeeds
+old_helper_unloads,1,modules,ordinary delete_module succeeds after old-frame retention
+control_assertions,215,checks,actual stock loads; stale/invalid/duplicate/cancel; results; exited target; leases
+queue_release_observe_0,9971,ns,end-to-end control including pipe wake and result delivery; not kernel publication alone
+queue_release_observe_1,6860,ns,end-to-end control including pipe wake and result delivery; not kernel publication alone
+queue_release_observe_2,5960,ns,end-to-end control including pipe wake and result delivery; not kernel publication alone
+queue_release_observe_3,6401,ns,end-to-end control including pipe wake and result delivery; not kernel publication alone
+call_median_native_before,52.44274,ns/call,syscall plus loop; before/selected/after in one guest; separate_native in original image; diagnostic bodies differ
+calls_native_before,2000000,calls,actual measured syscall batches
+call_median_selected,52.672645,ns/call,syscall plus loop; before/selected/after in one guest; separate_native in original image; diagnostic bodies differ
+calls_selected,2000000,calls,actual measured syscall batches
+call_median_native_after,52.511245,ns/call,syscall plus loop; before/selected/after in one guest; separate_native in original image; diagnostic bodies differ
+calls_native_after,2000000,calls,actual measured syscall batches
+call_median_native_final,53.685125,ns/call,syscall plus loop; before/selected/after in one guest; separate_native in original image; diagnostic bodies differ
+calls_native_final,2000000,calls,actual measured syscall batches
+call_median_separate_native,52.316244999999995,ns/call,syscall plus loop; before/selected/after in one guest; separate_native in original image; diagnostic bodies differ
+calls_separate_native,2000000,calls,actual measured syscall batches

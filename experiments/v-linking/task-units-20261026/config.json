@@ -1,0 +1,15 @@
+{
+  "driver": "python3 tools/rt.py check-task-transition --native-comparison",
+  "replay": "results/v-native-task-20261024/replay",
+  "work": "/var/tmp/ebpfos-v-f1/task",
+  "raw": "results/v-task-units-20261026",
+  "entries": [
+    "__x64_sys_sched_get_priority_min",
+    "__x64_sys_sched_get_priority_max"
+  ],
+  "generations": 4,
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "timeout_seconds": 180,
+  "scope": "replay of retained Linux source-built syscall versions; unchanged shared task-boundary implementation; no general changed-unit closure claim"
+}
