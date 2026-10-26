@@ -1,0 +1,32 @@
+{
+  "roots": [
+    "/var/tmp/ebpfos-p/verifier-scope-20261026/current-B-units/before",
+    "/var/tmp/ebpfos-p/verifier-scope-20261026/current-B-units/B",
+    "/var/tmp/ebpfos-p/verifier-scope-20261026/B-register-units/before",
+    "/var/tmp/ebpfos-p/verifier-scope-20261026/B-register-units/B"
+  ],
+  "started_at": 1793040414.1343946,
+  "files": 35104,
+  "mode": "disk scratch; preserve every path and content; no compiler or KVM change",
+  "raw": "results/p-verifier-scope-20261026/scratch-dedup-20261026T1848Z",
+  "operation": [
+    "hardlink",
+    "--ignore-time",
+    "--respect-name",
+    "--cache-size",
+    "8M",
+    "--io-size",
+    "1M",
+    "--include",
+    "\\.bc$",
+    "/var/tmp/ebpfos-p/verifier-scope-20261026/current-B-units/before",
+    "/var/tmp/ebpfos-p/verifier-scope-20261026/current-B-units/B",
+    "/var/tmp/ebpfos-p/verifier-scope-20261026/B-register-units/before",
+    "/var/tmp/ebpfos-p/verifier-scope-20261026/B-register-units/B"
+  ],
+  "hardlink_version": "hardlink from util-linux 2.39.3 (features: reflink, cryptoapi)",
+  "compiler_changed": false,
+  "measurement_inputs_changed": false,
+  "whole_image_gain_measured": false,
+  "final_tiers_recorded": false
+}
