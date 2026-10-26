@@ -1,0 +1,16 @@
+{
+  "source_report": "experiments/v-linking/f1-resolved-20261026/results.csv",
+  "source_commit": "98e12f2114091ba0a9f3b4ab3da914be4cb87095",
+  "previous_report": "experiments/v-linking/f1-source-20261026/results.csv",
+  "source_raw": "results/v-f1-resolved-20261026",
+  "raw": "results/wk-native-intake-20261026",
+  "census_source": "results/wk-20261026T031352Z",
+  "native_metric": "native_coverage/canonical-20965/complete_recorded_entry_sets",
+  "canonical_denominator": 20965,
+  "kernel_source_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "compiler": "Clang/LLVM 18.1.3",
+  "linked_image_sha256": "b87aa078d96aa0f5ca56a99fcb1d0d004bd009c9211c43917bf4dac022713e72",
+  "oracle_image_sha256": "88bc4b6bd04b4d5569938fa7c25e2c888a1371bd13836b8d1f315585acb21d8c",
+  "scope": "intake of completed native source coverage; no new compiler or KVM calls; no eBPF admission or every-body invocation claim",
+  "STATUS": "unchanged; last committed 2026-10-26 06:14:21 UTC; minimum interval 1800 seconds"
+}

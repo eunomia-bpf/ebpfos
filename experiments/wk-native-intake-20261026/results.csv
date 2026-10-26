@@ -1,0 +1,19 @@
+metric,before,after,unit,scope,source
+execution/image/native_entries_switched,14398,14636,entry bodies,same-source native code; not eBPF admissions,experiments/v-linking/f1-resolved-20261026/results.csv
+native_coverage/canonical-20965/complete_recorded_entry_sets,14360,14602,source selections,every entry in the earlier recorded unit was switched; invocation of every body is not established,experiments/v-linking/f1-resolved-20261026/results.csv
+native_coverage/canonical-20965/prepared_selections_not_covered,275,33,source selections,at least one native entry remains unsupported,experiments/v-linking/f1-resolved-20261026/results.csv
+native_coverage/census-3707/complete_recorded_entry_sets,2921,3144,source selections,every entry in the earlier recorded unit was switched; invocation of every body is not established,experiments/v-linking/f1-resolved-20261026/results.csv
+native_coverage/census-1465/complete_recorded_entry_sets,1160,1377,source selections,every entry in the earlier recorded unit was switched; invocation of every body is not established,experiments/v-linking/f1-resolved-20261026/results.csv
+frozen_plans/census-3707/after_prepared,3156,3156,source selections,source-unit plans; not verifier admission counts,experiments/v-linking/f1-resolved-20261026/results.csv
+frozen_plans/census-1465/after_prepared,1381,1381,source selections,source-unit plans; not verifier admission counts,experiments/v-linking/f1-resolved-20261026/results.csv
+frozen_plans/census-3707/lost,0,0,source selections,source-unit plans; not verifier admission counts,experiments/v-linking/f1-resolved-20261026/results.csv
+frozen_plans/census-1465/lost,0,0,source selections,source-unit plans; not verifier admission counts,experiments/v-linking/f1-resolved-20261026/results.csv
+execution/image/entry_states_checked,71990,73180,entry states,all JMP targets decoded independently; originals restored exactly,experiments/v-linking/f1-resolved-20261026/results.csv
+syscall_observation/replaced/distinct_paths,28,29,syscall handlers,completed syscall paths in generations one and two; each recorded entry is patched,experiments/v-linking/f1-resolved-20261026/results.csv
+timing/image/switch_median,103210116.5,99311698.0,ns,four kernel control intervals including text synchronization; no per-call timing claim,experiments/v-linking/f1-resolved-20261026/results.csv
+verified_ebpf_running,,1465,functions,historical 2026-10-24; direct-only rerun pending,experiments/wk-whole-kernel/link-census/current.csv
+compiler_calls_this_intake,,0,calls,read completed evidence only,results/wk-native-intake-20261026/readback.json.gz
+KVM_runs_this_intake,,0,runs,read completed evidence only,results/wk-native-intake-20261026/readback.json.gz
+STATUS_commits_this_intake,,0,commits,last STATUS 06:14:21 UTC; next eligible 06:44:21 UTC,experiments/wk-whole-kernel/STATUS.md
+regression_matrix_changes,,0,paths,coordinator stopped the matrix; unchanged,experiments/wk-link-regression-20261025/results.csv
+compiler_framework_changes_committed,,0,changes,full whole-image gain and both frozen entry-binding lists pending,experiments/wk-compiler-checkpoint-20261026/results.csv
