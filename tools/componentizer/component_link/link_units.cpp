@@ -403,6 +403,7 @@ int main(int argc,char **argv) {
   std::string kind="missing_entry";uint64_t site=0;
   if(n.section==".init.text"||n.section==".exit.text")kind="discarded_text";
   else if(reservations.count(n.address+4)){site=n.address+4;kind="reserved_instruction";}
+  else if(reservations.count(n.address)){site=n.address;kind="reserved_instruction";}
   else {auto i=ftrace.lower_bound(n.address);if(i!=ftrace.end()&&*i-n.address<=4){site=*i;kind="ftrace";}}
   json::Object entry{{"symbol",n.name},{"address",int64_t(n.address)},
    {"size",int64_t(n.size)},{"section",n.section},{"site",int64_t(site)},{"entry_kind",kind}};

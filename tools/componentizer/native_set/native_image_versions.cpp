@@ -92,6 +92,7 @@ int main(int argc,char **argv) {
    }
   }
   if(!reason.empty()){row["status"]=reason;rows.push_back(std::move(row));continue;}
+  row["entry_offset"]=ebpfos::native_set::nativeEntryLandingPadBytes(*function);
   if(resolvedWeak)resolved.push_back(function);
   std::string targets[2];
   for(unsigned generation=0;generation<2;++generation) {
@@ -133,6 +134,24 @@ int main(int argc,char **argv) {
   ConstantArray::get(all,addresses),"__ebpfos_native_version_entry_storage");
  table->setInitializer(entries);
  number->setInitializer(ConstantInt::get(number->getValueType(),addresses.size()));
+ SmallVector<Constant *,64> offsets;
+ for(auto *address:addresses) {
+  auto *function=dyn_cast<Function>(address->stripPointerCasts());
+  if(!function){errs()<<"reservation is not a function entry\n";return 1;}
+  offsets.push_back(ConstantInt::get(Type::getInt8Ty(context),
+    ebpfos::native_set::nativeEntryLandingPadBytes(*function)));
+ }
+ auto *offsetType=ArrayType::get(Type::getInt8Ty(context),offsets.size());
+ auto *offsetStorage=new GlobalVariable(*module,offsetType,true,GlobalValue::PrivateLinkage,
+  ConstantArray::get(offsetType,offsets),"__ebpfos_native_version_entry_offsets");
+ auto *offsetTable=module->getGlobalVariable("ebpfos_native_entry_offsets");
+ if(offsetTable&&(!offsetTable->isConstant()||offsetTable->getValueType()!=PointerType::getUnqual(context))) {
+  errs()<<"invalid source reservation offset declaration\n";return 1;
+ }
+ if(!offsetTable)offsetTable=new GlobalVariable(*module,PointerType::getUnqual(context),true,
+  GlobalValue::ExternalLinkage,nullptr,"ebpfos_native_entry_offsets");
+ offsetTable->setLinkage(GlobalValue::ExternalLinkage);offsetTable->setInitializer(offsetStorage);
+ appendToCompilerUsed(*module,{offsetTable});
  auto *blocked=ArrayType::get(PointerType::getUnqual(context),blacklist.size());
  auto *probes=new GlobalVariable(*module,blocked,false,GlobalValue::PrivateLinkage,
   ConstantArray::get(blocked,blacklist),"__ebpfos_native_version_kprobe_blacklist");

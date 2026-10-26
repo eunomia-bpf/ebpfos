@@ -48,7 +48,7 @@ def source_type_metadata(base,source,image,declarations,native_source,pahole,wor
 
 
 def include_resident_entries(base, source, image, manifest, work, out, run,
-                             *, inlining_records=None, body_object=None):
+                             *, inlining_records=None, body_object=None,entry_properties=None):
     """Bind provider entries too, using aliases after their reserved NOPs."""
     import shlex
     flags=shlex.split(subprocess.check_output(
@@ -60,8 +60,10 @@ def include_resident_entries(base, source, image, manifest, work, out, run,
     contracts=work/'entry-bodies.btf';aliases=out/'body-aliases.tsv';expanded=out/'functions-ready.tsv'
     # The source manifest can itself be the usual readiness destination.
     original=work/'body-source-functions.tsv';shutil.copyfile(manifest,original)
-    run('body-prepare',[tool,image/'vmlinux.o',image/'vmlinux',original,contracts,
-                        aliases,expanded,out/'body-entries.json'])
+    command=[tool,image/'vmlinux.o',image/'vmlinux',original,contracts,
+             aliases,expanded,out/'body-entries.json']
+    if entry_properties:command+=['--entry-properties',entry_properties]
+    run('body-prepare',command)
     native=work/'entry-bodies.o';shutil.copyfile(body_object or image/'vmlinux.o',native)
     rows=[line.split() for line in aliases.read_text().splitlines()]
     for start in ([] if body_object else range(0,len(rows),1024)):
@@ -165,6 +167,7 @@ def complete(arguments=None):
     parser.add_argument('--include-resident-entries',action='store_true')
     parser.add_argument('--inlining-record',type=Path,action='append')
     parser.add_argument('--body-object',type=Path,help='Resume from an existing aggregate with body symbols; code/data and final aliases are rechecked')
+    parser.add_argument('--entry-properties',type=Path,help='Actual compiler entry offsets; required for providers without an indirect landing pad')
     parser.add_argument('--type-native-source',type=Path,
                         help='Original source IR for matching data-only C type declarations from --table-ir')
     parser.add_argument('--pahole',type=Path)
@@ -198,7 +201,8 @@ def complete(arguments=None):
         image=include_resident_entries(args.base.resolve(),args.source.resolve(),image,
             out/'functions-ready.tsv' if args.native_ir else manifest,work,out,run,
             inlining_records=args.inlining_record,
-            body_object=args.body_object.resolve()if args.body_object else None)
+            body_object=args.body_object.resolve()if args.body_object else None,
+            entry_properties=args.entry_properties.resolve()if args.entry_properties else None)
     (out/'ready.json').write_text(json.dumps(dict(image=str(image/'arch/x86/boot/bzImage'),
         versions=str(out/'functions-ready.tsv')))+'\n')
 
@@ -282,7 +286,7 @@ def main(arguments=None):
         table_ir=work/'source-link/resolved.bc' if args.table_contracts else None)
     if args.include_resident_entries:
         image=include_resident_entries(args.base.resolve(),source,image,
-            out/'functions-ready.tsv',work,out,run)
+            out/'functions-ready.tsv',work,out,run,entry_properties=out/'versions.json')
     (out/'ready.json').write_text(json.dumps(dict(image=str(image/'arch/x86/boot/bzImage'),
                                                 versions=str(out/'functions-ready.tsv')))+'\n')
 

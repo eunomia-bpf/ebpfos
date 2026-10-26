@@ -40,6 +40,16 @@ def main(arguments=None):
     if config.get('require_direct_target_refusal'):
         assert any(r['step']=='ordinary-native-view'and int(r['result'])>=0 for r in operations)
         assert any(r['step']=='direct-body-view-refused'and r['result']=='-91'and r['state']=='0'for r in operations)
+    view_refusals = []
+    if config.get('require_view_refusals'):
+        view_refusals = table('view-refusals.csv')
+        assert view_refusals
+        assert all(r['result']=='-91' and r['abi_equal']=='1' and
+                   r['type_ids_distinct']=='1' for r in view_refusals)
+        requested = [line.split() for line in
+                     (raw/config['view_refusals']).read_text().splitlines()]
+        assert {(r['source'],r['target']) for r in view_refusals} == {
+            (row[0],row[1]) for row in requested}
     entries=table('entry-bytes.csv');original={r['function']:r for r in entries if r['round']=='-1'}
     assert set(original)==linked and len(entries)==len(linked)*5
     for r in entries:
@@ -110,6 +120,9 @@ def main(arguments=None):
     if config.get('require_direct_target_refusal'):
         add('execution','image','indirect_body_binding_refused',1,'requests',
             'ordinary native-view control succeeds; direct-only body alias is refused before an indirect task/object binding can be created')
+    if view_refusals:
+        add('execution','image','indirect_no_landing_pad_provider_refused',len(view_refusals),'requests',
+            'first generation provider of each recorded direct-only source keeps its ABI and has a distinct prototype; indirect view creation refuses it')
     elapsed=[int(r['end_ns'])-int(r['begin_ns'])for r in switches]
     for label,value in [('minimum',min(elapsed)),('median',statistics.median(elapsed)),('maximum',max(elapsed))]:
         add('timing','image','switch_'+label,value,'ns','four kernel control intervals including text synchronization; no per-call timing claim')
@@ -161,10 +174,30 @@ def main(arguments=None):
     classes=Counter();class_symbols=Counter();canonical_plans=None
     full_before=(units(read(ROOT/config['full_input_before_inventory']))
                  if config.get('full_input_before_inventory') else None)
+    native_before = None
+    if config.get('native_coverage_before_manifest'):
+        assert full_before is not None
+        native_before = {line.split()[0] for line in
+                         (ROOT/config['native_coverage_before_manifest']).read_text().splitlines()}
     for label,names in cohorts.items():
         old=previous_plans(names);new=transactions(after,[[name]for name in names])
         if full_before is not None:
             full_old=transactions(full_before,[[name]for name in names])
+            if native_before is not None:
+                old_complete = {name for name,plan in zip(names,full_old)
+                                if plan['status']=='prepared' and set(plan['symbols'])<=native_before}
+                new_complete = {name for name,plan in zip(names,new)
+                                if plan['status']=='prepared' and set(plan['symbols'])<=linked}
+                losses = old_complete-new_complete
+                if losses and not config.get('native_coverage_loss_reason'):
+                    raise RuntimeError('complete native coverage losses: '+', '.join(sorted(losses)))
+                for metric,value in [('before_complete',len(old_complete)),('after_complete',len(new_complete)),
+                                     ('gained',len(new_complete-old_complete)),('lost',len(losses))]:
+                    add('matched_native_coverage',label,metric,value,'source selections',
+                        'complete units compared with the preceding accepted KVM entry manifest')
+                for name in sorted(losses):
+                    add('matched_native_coverage_loss',label,name,1,'source selection',
+                        config['native_coverage_loss_reason'])
             full_lost=[name for name,a,b in zip(names,full_old,new)
                        if a['status']=='prepared'and b['status']!='prepared']
             if full_lost and not config.get('full_input_plan_loss_reason'):

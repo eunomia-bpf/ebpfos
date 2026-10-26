@@ -89,8 +89,8 @@ int main(int argc,char **argv) {
     module.setTargetTriple(triple);f->eraseFromParent();
   }
   {
-    auto *f=make("no_ibt");f->addFnAttr(Attribute::NoCfCheck);auto attrs=f->getAttributes();
-    check(ebpfos::native_set::reserveNativeEntryPadding(*f)=="native_entry_ibt" && f->getAttributes()==attrs);
+    auto *f=make("no_ibt");f->addFnAttr(Attribute::NoCfCheck);
+    check(ebpfos::native_set::reserveNativeEntryPadding(*f).empty() && f->hasFnAttribute(Attribute::NoCfCheck));
     f->eraseFromParent();
   }
   for(StringRef section:{".noinstr.text",".entry.text",".head.text",".init.text"}) {

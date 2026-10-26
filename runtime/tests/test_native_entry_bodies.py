@@ -9,6 +9,11 @@ import unittest
 
 class EntryBodies(unittest.TestCase):
     def test_body_targets_keep_all_arguments_and_refuse_a_slot_alias(self):
+        for no_landing_pad in [False,True]:
+            with self.subTest(no_landing_pad=no_landing_pad):
+                self.body_targets(no_landing_pad)
+
+    def body_targets(self,no_landing_pad):
         names=['RT_NATIVE_ENTRY_BODIES','RT_NATIVE_ENTRY_RESERVER',
                'RT_NATIVE_IMAGE_VERSIONS','RT_NATIVE_PAHOLE']
         if any(not os.environ.get(name)for name in names):self.skipTest('set native body tools')
@@ -17,7 +22,7 @@ class EntryBodies(unittest.TestCase):
             r=Path(directory)
             def run(*command):return subprocess.run(list(map(str,command)),check=True,capture_output=True)
             (r/'source.c').write_text('volatile long shared=7;'
-                '__attribute__((noinline)) long entry(long x,long y,long z,long w,long a,long b,long c)'
+                '__attribute__(('+('noinline,nocf_check'if no_landing_pad else'noinline')+')) long entry(long x,long y,long z,long w,long a,long b,long c)'
                 '{return shared+x+2*y+3*z+4*w+5*a+6*b+7*c;}')
             (r/'roots').write_text('entry\n')
             run('clang-18','-O2','-g','-fcf-protection=branch','-emit-llvm','-c',
@@ -28,12 +33,20 @@ class EntryBodies(unittest.TestCase):
             (r/'main.c').write_text('int main(void){return 0;}')
             run('clang-18','-g','-no-pie',r/'aggregate.o',r/'main.c','-o',r/'image')
             run(pahole,'-J','--btf_features=var,global_var',r/'image')
-            run(tool,r/'aggregate.o',r/'image',r/'manifest',r/'bodies.btf',
-                r/'aliases',r/'expanded',r/'prepare.json')
+            command=[tool,r/'aggregate.o',r/'image',r/'manifest',r/'bodies.btf',
+                     r/'aliases',r/'expanded',r/'prepare.json']
+            if no_landing_pad:
+                refused=subprocess.run(list(map(str,command)),capture_output=True)
+                self.assertNotEqual(refused.returncode,0)
+                self.assertFalse((r/'bodies.btf').exists())
+                command+=['--entry-properties',r/'versions.json']
+            run(*command)
             report=json.loads((r/'prepare.json').read_text())
             self.assertEqual(report['entry_bindings'],3)
             self.assertEqual(report['body_aliases'],2)
             self.assertTrue(report['indirect_binding_type_ids_distinct'])
+            self.assertEqual(report['skipped_prefix_sizes'],[5]if no_landing_pad else[9])
+            self.assertEqual(report['direct_only_provider_prototypes'],1 if no_landing_pad else 0)
             rows=[line.split()for line in(r/'aliases').read_text().splitlines()]
             command=['llvm-objcopy-18']
             for name,section,offset,provider in rows:

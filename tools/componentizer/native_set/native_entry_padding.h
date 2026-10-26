@@ -9,6 +9,11 @@
 #include <string>
 
 namespace ebpfos::native_set {
+inline unsigned nativeEntryLandingPadBytes(const llvm::Function &function) {
+  auto *branch=llvm::mdconst::dyn_extract_or_null<llvm::ConstantInt>(
+    function.getParent()->getModuleFlag("cf-protection-branch"));
+  return branch&&!branch->isZero()&&!function.hasFnAttribute(llvm::Attribute::NoCfCheck)?4:0;
+}
 // On Linux x86-64 a zero-argument fastcc integer/void function uses the same
 // return register and stack call/return convention as C. There are no argument
 // registers to remap. Retain fastcc on the body and all its native callers;
@@ -44,9 +49,6 @@ inline std::string reserveNativeEntryPadding(llvm::Function &function,
   if((function.isWeakForLinker() && !prevailingDefinition) ||
      function.hasAvailableExternallyLinkage())return "replaceable_definition";
   if(function.hasFnAttribute(Attribute::Naked))return "naked_body";
-  // L1's reserved slot starts after ENDBR. nocf_check deliberately suppresses
-  // that instruction, so publishing it would invalidate the entire table.
-  if(function.hasFnAttribute(Attribute::NoCfCheck))return "native_entry_ibt";
   auto section=function.getSection();
   if(section.starts_with(".noinstr") || section.starts_with(".entry") ||
      section.starts_with(".head") || section.starts_with(".init"))return "native_entry_context";
@@ -75,21 +77,27 @@ inline bool publishNativeEntryReservations(llvm::Module &module,
       global->isConstant() && global->getAddressSpace()==0 && global->getValueType()==type;
   };
   if(!declaration("ebpfos_native_entry_functions",pointer) ||
+     !declaration("ebpfos_native_entry_offsets",pointer) ||
      !declaration("ebpfos_native_entry_function_count",Type::getInt32Ty(context)) ||
      module.getNamedValue("__ebpfos_native_entry_storage") ||
+     module.getNamedValue("__ebpfos_native_entry_offset_storage") ||
      module.getNamedValue("__ebpfos_native_entry_kprobe_blacklist"))return false;
-  SmallVector<Constant *,64> addresses;SmallPtrSet<Function *,32> seen;
+  SmallVector<Constant *,64> addresses,offsets;SmallPtrSet<Function *,32> seen;
   for(auto *function:functions) {
     if(!function || function->getParent()!=&module || !seen.insert(function).second)return false;
     auto padding=function->getFnAttribute("patchable-function-entry");
     if(!padding.isStringAttribute() || padding.getValueAsString()!="5" ||
        !reserveNativeEntryPadding(*function).empty())return false;
     addresses.push_back(function);
+    offsets.push_back(ConstantInt::get(Type::getInt8Ty(context),nativeEntryLandingPadBytes(*function)));
   }
   if(addresses.empty())return false;
   auto *array=ArrayType::get(pointer,addresses.size());
   auto *storage=new GlobalVariable(module,array,true,GlobalValue::PrivateLinkage,
     ConstantArray::get(array,addresses),"__ebpfos_native_entry_storage");
+  auto *offsetType=ArrayType::get(Type::getInt8Ty(context),offsets.size());
+  auto *offsetStorage=new GlobalVariable(module,offsetType,true,GlobalValue::PrivateLinkage,
+    ConstantArray::get(offsetType,offsets),"__ebpfos_native_entry_offset_storage");
   auto define=[&](StringRef name,Type *type,Constant *value) {
     auto *global=module.getGlobalVariable(name);
     if(!global)global=new GlobalVariable(module,type,true,GlobalValue::ExternalLinkage,nullptr,name);
@@ -97,6 +105,7 @@ inline bool publishNativeEntryReservations(llvm::Module &module,
     return global;
   };
   auto *table=define("ebpfos_native_entry_functions",pointer,storage);
+  auto *offsetTable=define("ebpfos_native_entry_offsets",pointer,offsetStorage);
   auto *count=define("ebpfos_native_entry_function_count",Type::getInt32Ty(context),
     ConstantInt::get(Type::getInt32Ty(context),addresses.size()));
   // Match NOKPROBE_SYMBOL's ordinary Linux section. Prevent another text
@@ -104,6 +113,6 @@ inline bool publishNativeEntryReservations(llvm::Module &module,
   auto *blacklist=new GlobalVariable(module,array,false,GlobalValue::PrivateLinkage,
     ConstantArray::get(array,addresses),"__ebpfos_native_entry_kprobe_blacklist");
   blacklist->setSection("_kprobe_blacklist");blacklist->setAlignment(Align(8));
-  appendToCompilerUsed(module,{table,count,blacklist});return true;
+  appendToCompilerUsed(module,{table,offsetTable,count,blacklist});return true;
 }
 }

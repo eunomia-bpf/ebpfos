@@ -1,0 +1,2 @@
+function,first_generation,second_generation,reserved_entry_offset,skipped_prefix_bytes
+is_endbr,__ebpfos_native_version1_8888,__ebpfos_native_version2_8888,0,5

@@ -31,6 +31,8 @@ def main(arguments=None):
                         help='Check the kernel lifecycle at cold journal preparation for source units excluding freed init code')
     parser.add_argument('--kernel-types',type=Path,
                         help='Target ELF/BTF for the cold lifecycle observer variable and enum declarations')
+    parser.add_argument('--view-refusals',type=Path,
+                        help='Source/native-provider triples whose direct-only prototype domain must refuse an indirect view')
     parser.add_argument('--mode', choices=['protected','native-comparison'], default='protected',
                         help='native-comparison is a trusted-code diagnostic; native bodies have no changed-function verifier guarantee')
     args = parser.parse_args(arguments)
@@ -82,7 +84,7 @@ def main(arguments=None):
     from entry_build import sdk_includes
     includes = sdk_includes(args.sdk.resolve(), work, run)
     define = '-DRT_NATIVE_CAPACITY='+str(max(len(rows), 1))
-    defines=[define,*(['-DRT_NATIVE_DIRECT_TARGETS']if args.check_direct_targets else[]),
+    defines=[define,*(['-DRT_NATIVE_DIRECT_TARGETS']if args.check_direct_targets or args.view_refusals else[]),
              *(['-DRT_NATIVE_REQUIRE_RUNNING']if running else[])]
     if running:
         reader=work/'kernel-lifecycle-types'
@@ -100,6 +102,8 @@ def main(arguments=None):
         *libraries, '-lelf', '-lz', '-lzstd', '-o', work/'controller'])
     files = dict(controller=work/'controller', **{'manager.o':work/'manager.o',
         'manifest.tsv':args.manifest.resolve(), 'workload':args.workload.resolve()})
+    if args.view_refusals:
+        files['view-refusals.tsv']=args.view_refusals.resolve()
     if args.initial_module:
         files[args.initial_module.name] = args.initial_module.resolve()
     if args.generation_workload:
@@ -116,6 +120,7 @@ def main(arguments=None):
             parser.error('guest file basename is empty, contains a slash or is duplicated')
         files[name] = Path(path).resolve()
     launch = ('/bin/busybox --install -s /bin\n'
+              +('RT_NATIVE_VIEW_REFUSALS=/view-refusals.tsv 'if args.view_refusals else'')+
               'RT_NATIVE_PAIRED_STOP_ROUNDS='+str(args.paired_stop_rounds)+' RT_NATIVE_MODULE_STOP_ROUNDS='+str(args.module_stop_rounds)+' /bin/busybox taskset -c 0 /controller /manager.o /manifest.tsv '+str(args.rounds)+
               (' /setup.tsv' if args.setup else ' -')+' /workload'+
               (' /background' if args.background_workload else ' -')+

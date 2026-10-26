@@ -7,6 +7,7 @@
 #include <llvm/Object/ELFObjectFile.h>
 #include <llvm/Object/ObjectFile.h>
 #include <llvm/Support/JSON.h>
+#include <llvm/Support/MemoryBuffer.h>
 #include <fstream>
 #include <sstream>
 using namespace llvm;
@@ -47,14 +48,19 @@ struct Image {
    if(out)memcpy(out,contents->data()+address-begin,size);return true;
   }return false;
  }
- void prefix(const std::string &name) {
+ unsigned prefix(const std::string &name) {
   auto &symbol=function(name);auto contents=symbol.section.getContents();
   if(!contents)throw std::runtime_error(toString(contents.takeError()));
   uint64_t offset=symbol.address-symbol.section.getAddress();
-  const unsigned char code[]={0xf3,0x0f,0x1e,0xfa,0x0f,0x1f,0x44,0,8};
-  if(symbol.size<=sizeof(code)||offset>contents->size()||
-     contents->size()-offset<sizeof(code)||memcmp(contents->data()+offset,code,sizeof(code)))
-   throw std::runtime_error("entry body does not follow ENDBR and reserved NOP: "+name);
+  const unsigned char endbr[]={0xf3,0x0f,0x1e,0xfa};
+  if(offset>contents->size()||contents->size()-offset<sizeof(endbr))
+   throw std::runtime_error("entry prefix is truncated: "+name);
+  unsigned landing=memcmp(contents->data()+offset,endbr,sizeof(endbr))?0:sizeof(endbr);
+  unsigned size=landing+sizeof(entry_native_nop);
+  if(symbol.size<=size||contents->size()-offset<size||
+     memcmp(contents->data()+offset+landing,entry_native_nop,sizeof(entry_native_nop)))
+   throw std::runtime_error("entry body does not follow its reserved NOP: "+name);
+  return size;
  }
  std::set<uint64_t> reservations() {
   std::map<std::string,std::vector<NativeEntryGlobal>> globals;
@@ -121,7 +127,8 @@ int main(int argc,char **argv)try {
                             {"unchanged_allocated_bytes",bytes}});return 0;
  }
  bool check=argc==6&&StringRef(argv[1])=="--check";
- if(!check&&argc!=8) {
+ bool properties=argc==10&&StringRef(argv[8])=="--entry-properties";
+ if(!check&&argc!=8&&!properties) {
   errs()<<"native-entry-bodies AGGREGATE.o IMAGE MANIFEST OUT.btf ALIASES.tsv EXPANDED.tsv REPORT\n"
            "native-entry-bodies --check IMAGE ALIASES.tsv EXPANDED.tsv REPORT\n";return 2;
  }
@@ -129,28 +136,36 @@ int main(int argc,char **argv)try {
  if(check) {
   std::ifstream aliases(argv[3]),manifest(argv[4]);if(!aliases||!manifest)return 2;
   std::string line;unsigned count=0;std::set<uint64_t> entries;
+  std::map<std::string,std::string> providers;
+  std::set<std::string> providerNames;
   while(std::getline(aliases,line)) {
    std::istringstream row(line);std::string alias,section,provider,extra;uint64_t offset;
    if(!(row>>alias>>section>>offset>>provider)||(row>>extra))return 2;
-   image.prefix(provider);
-   if(image.function(alias).address!=image.function(provider).address+9||
+   unsigned prefix=image.prefix(provider);providers[alias]=provider;providerNames.insert(provider);
+   if(image.function(alias).address!=image.function(provider).address+prefix||
       !types.directPrototype(alias,provider))throw std::runtime_error("body alias differs: "+alias);
+   if(prefix==5&&!types.directFunctions.count(types.ids.at(provider)[0]))
+    throw std::runtime_error("provider without a landing pad lost its direct-only contract");
    ++count;
   }
   unsigned bindings=0;
   while(std::getline(manifest,line)) {
    std::istringstream row(line);std::string source,first,second,extra;
    if(!(row>>source>>first>>second)||(row>>extra))return 2;
-   auto &symbol=image.function(source);image.prefix(source);
+   auto &symbol=image.function(source);unsigned prefix=image.prefix(source);
    auto *a=btf__type_by_id(types.value,types.prototype(source));
    auto compatible=[&](const std::string &name) {
     auto *b=btf__type_by_id(types.value,types.prototype(name));
     return btf_is_func_proto(a)&&btf_is_func_proto(b)&&a->type==b->type&&
       btf_vlen(a)==btf_vlen(b)&&!memcmp(btf_params(a),btf_params(b),btf_vlen(a)*sizeof(btf_param));
    };
-   if(!sites.count(symbol.address+4)||!entries.insert(symbol.address).second||
+   if(!sites.count(symbol.address+prefix-sizeof(entry_native_nop))||!entries.insert(symbol.address).second||
       !compatible(first)||!compatible(second)||types.prototype(source)==types.prototype(first))
     throw std::runtime_error("incomplete or aliased source binding: "+source);
+   auto provider=providers.find(first);
+   if(prefix==5&&!providerNames.count(source)&&provider!=providers.end()&&
+      types.prototype(source)==types.prototype(provider->second))
+    throw std::runtime_error("provider without a landing pad shares its original indirect prototype");
    ++bindings;
   }
   report(argv[5],json::Object{{"valid",true},{"body_aliases",count},{"entry_bindings",bindings},
@@ -160,13 +175,52 @@ int main(int argc,char **argv)try {
  std::ofstream aliases(argv[5]),expanded(argv[6]);if(!manifest||!aliases||!expanded)return 2;
  std::string line;unsigned count=0;std::set<std::string> sources,targets;std::set<uint64_t> entries;
  std::map<unsigned,unsigned> directPrototypes;
+ std::map<unsigned,unsigned> providerPrototypes;
+ std::map<std::string,unsigned> expectedPrefixes;
+ if(properties) {
+  auto data=MemoryBuffer::getFile(argv[9]);if(!data)throw std::runtime_error("missing compiler entry properties");
+  auto parsed=json::parse((*data)->getBuffer());if(!parsed)throw std::runtime_error(toString(parsed.takeError()));
+  auto *object=parsed->getAsObject();auto *rows=object?object->getArray("functions"):nullptr;
+  if(!rows)throw std::runtime_error("invalid compiler entry properties");
+  for(auto &value:*rows) {
+   auto *row=value.getAsObject();if(!row)throw std::runtime_error("invalid compiler entry row");
+   if(row->getString("status")!="compiled_ir")continue;
+   auto offset=row->getInteger("entry_offset");
+   if(!offset||(*offset!=0&&*offset!=4))throw std::runtime_error("missing compiler entry offset");
+   for(auto key:{"function","first","second"}) {
+    auto name=row->getString(key);if(!name)throw std::runtime_error("missing compiler entry symbol");
+    if(!expectedPrefixes.emplace(name->str(),unsigned(*offset)+5).second)
+     throw std::runtime_error("reused compiler entry symbol");
+   }
+  }
+ }
+ auto prefix=[&](Image &object,const std::string &name) {
+  unsigned bytes=object.prefix(name);
+  if(properties) {
+   auto found=expectedPrefixes.find(name);
+   if(found==expectedPrefixes.end()||found->second!=bytes)
+    throw std::runtime_error("machine entry differs from compiler properties: "+name);
+  } else if(bytes!=9)throw std::runtime_error("entry without ENDBR needs its compiler properties");
+  return bytes;
+ };
+ auto duplicatePrototype=[&](unsigned prototype) {
+  auto *p=btf__type_by_id(types.value,prototype);unsigned result=p->type;
+  std::vector<std::pair<std::string,unsigned>> parameters;
+  for(unsigned j=0;j<btf_vlen(p);++j)parameters.emplace_back(
+   btf__name_by_offset(types.value,btf_params(p)[j].name_off),btf_params(p)[j].type);
+  int id=btf__add_func_proto(types.value,result);if(id<0)throw std::runtime_error("cannot retain direct prototype");
+  for(auto &[name,type]:parameters)if(btf__add_func_param(types.value,name.c_str(),type)<0)
+   throw std::runtime_error("cannot retain direct parameter");
+  return unsigned(id);
+ };
+ std::set<unsigned> prefixSizes;
  while(std::getline(manifest,line)) {
   std::istringstream row(line);std::string source,names[2],extra;
   if(!(row>>source>>names[0]>>names[1])||(row>>extra))return 2;
   if(!sources.insert(source).second)throw std::runtime_error("duplicate source binding");
   unsigned prototype=types.prototype(source);std::string bodies[2];
   for(unsigned i=0;i<2;++i) {
-   auto &name=names[i];image.prefix(name);aggregate.prefix(name);
+   auto &name=names[i];unsigned skipped=prefix(image,name);prefix(aggregate,name);prefixSizes.insert(skipped);
    auto &symbol=aggregate.function(name);
    auto section=symbol.section.getName();if(!section)return 1;
    if(section->find_first_of("=,: \t\n")!=StringRef::npos)throw std::runtime_error("unsupported section spelling");
@@ -175,7 +229,15 @@ int main(int argc,char **argv)try {
    bodies[i]=name+"__entry_body";
    if(image.symbols.count(bodies[i])||aggregate.symbols.count(bodies[i])||types.ids.count(bodies[i]))
     throw std::runtime_error("body alias collision");
-   aliases<<bodies[i]<<'\t'<<section->str()<<'\t'<<symbol.address-symbol.section.getAddress()+9<<'\t'<<name<<'\n';
+   aliases<<bodies[i]<<'\t'<<section->str()<<'\t'<<symbol.address-symbol.section.getAddress()+skipped<<'\t'<<name<<'\n';
+   if(skipped==5) {
+    auto [where,inserted]=providerPrototypes.emplace(prototype,0);
+    if(inserted)where->second=duplicatePrototype(prototype);
+    auto id=types.ids.at(name)[0];
+    const_cast<btf_type *>(btf__type_by_id(types.value,id))->type=where->second;
+    if(btf__add_decl_tag(types.value,"__direct_entry_only",id,-1)<0)
+     throw std::runtime_error("cannot retain provider direct-entry restriction");
+   }
    // These labels support direct jumps only. Keep their prototype IDs in a
    // separate domain, so the existing resident native-view API (which requires
    // an identical prototype ID) cannot publish them in an indirect-call table.
@@ -184,14 +246,7 @@ int main(int argc,char **argv)try {
    auto found=directPrototypes.find(prototype);unsigned direct=0;
    if(found!=directPrototypes.end())direct=found->second;
    else {
-    auto *p=btf__type_by_id(types.value,prototype);unsigned result=p->type;
-    std::vector<std::pair<std::string,unsigned>> parameters;
-    for(unsigned j=0;j<btf_vlen(p);++j)parameters.emplace_back(
-      btf__name_by_offset(types.value,btf_params(p)[j].name_off),btf_params(p)[j].type);
-    int id=btf__add_func_proto(types.value,result);if(id<0)throw std::runtime_error("cannot retain direct prototype");
-    direct=id;
-    for(auto &[name,type]:parameters)if(btf__add_func_param(types.value,name.c_str(),type)<0)
-      throw std::runtime_error("cannot retain direct parameter");
+    direct=duplicatePrototype(prototype);
     directPrototypes.emplace(prototype,direct);
    }
    int id=btf__add_func(types.value,bodies[i].c_str(),BTF_FUNC_GLOBAL,direct);
@@ -201,8 +256,8 @@ int main(int argc,char **argv)try {
     throw std::runtime_error("cannot retain direct entry restriction");
   }
   for(auto &name:{source,names[0],names[1]}) {
-   image.prefix(name);auto &symbol=image.function(name);
-   if(!sites.count(symbol.address+4)||!entries.insert(symbol.address).second)
+   unsigned skipped=prefix(image,name);auto &symbol=image.function(name);
+   if(!sites.count(symbol.address+skipped-sizeof(entry_native_nop))||!entries.insert(symbol.address).second)
     throw std::runtime_error("source entry is not a unique reservation: "+name);
    expanded<<name<<'\t'<<bodies[0]<<'\t'<<bodies[1]<<'\n';
   }
@@ -212,8 +267,11 @@ int main(int argc,char **argv)try {
  for(auto &name:targets)if(sources.count(name))throw std::runtime_error("provider also supplied as a source");
  unsigned size=0;auto *raw=static_cast<const char *>(btf__raw_data(types.value,&size));
  std::ofstream output(argv[4],std::ios::binary);output.write(raw,size);if(!output)return 2;
+ json::Array sizes;for(auto size:prefixSizes)sizes.push_back(size);
  report(argv[7],json::Object{{"source_entries",count},{"resident_provider_entries",targets.size()},
    {"body_aliases",targets.size()},{"entry_bindings",entries.size()},
    {"direct_prototypes",directPrototypes.size()},{"indirect_binding_type_ids_distinct",true},
-   {"skipped_bytes",9},{"skipped_operations","ENDBR and reserved NOP only"}});return 0;
+   {"skipped_prefix_sizes",std::move(sizes)},
+   {"direct_only_provider_prototypes",providerPrototypes.size()},
+   {"skipped_operations","optional ENDBR and reserved NOP only"}});return 0;
 }catch(const std::exception &error){errs()<<error.what()<<'\n';return 1;}

@@ -107,6 +107,27 @@ int main(int argc,char **argv){
   int indirect=policy.call(7);record("direct-body-view-refused",indirect);
   if(indirect>=0)close(indirect);
   if(indirect!=-EPROTOTYPE)throw std::runtime_error("direct body accepted for an indirect binding");
+  if(const char *path=getenv("RT_NATIVE_VIEW_REFUSALS")) {
+   auto saved=std::make_unique<rt_native_request>(policy.request);
+   auto checked=names(path,policy,types);
+   std::ofstream checks("/output/view-refusals.csv");checks<<"source,target,result,abi_equal,type_ids_distinct\n";
+   for(unsigned i=0;i<checked.size();++i) {
+    auto entry=policy.request.entries[i];
+    auto *source=btf__type_by_id(types,entry.native_function);
+    auto *target=btf__type_by_id(types,entry.first_function);
+    auto *a=btf__type_by_id(types,source->type),*b=btf__type_by_id(types,target->type);
+    bool equal=btf_kind(a)==BTF_KIND_FUNC_PROTO&&btf_kind(b)==BTF_KIND_FUNC_PROTO&&
+     a->type==b->type&&btf_vlen(a)==btf_vlen(b)&&
+     !memcmp(btf_params(a),btf_params(b),btf_vlen(a)*sizeof(btf_param));
+    if(!equal||source->type==target->type)throw std::runtime_error("direct-only view control lacks a separate equivalent prototype");
+    policy.request.entries[0]=entry;policy.request.to=1;
+    int refused=policy.call(7);
+    checks<<checked[i]<<','<<btf__name_by_offset(types,target->name_off)<<','<<refused<<",1,1\n";checks.flush();
+    if(refused>=0)close(refused);
+    if(refused!=-EPROTOTYPE)throw std::runtime_error("direct-only native provider view accepted");
+   }
+   policy.request=*saved;
+  }
 #endif
   if(source_module&&selected.size()>1){
    policy.request.from=0;policy.request.to=0;

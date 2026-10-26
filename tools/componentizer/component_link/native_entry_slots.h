@@ -23,6 +23,7 @@ inline std::set<uint64_t> reservedNativeEntries(
     const NativeEntryRead &read) {
   auto table = globals.find("ebpfos_native_entry_functions");
   auto count = globals.find("ebpfos_native_entry_function_count");
+  auto offsets = globals.find("ebpfos_native_entry_offsets");
   if (table == globals.end() && count == globals.end()) return {};
   auto fail = []() -> void {
     throw std::runtime_error("invalid native entry reservation table");
@@ -41,14 +42,23 @@ inline std::set<uint64_t> reservedNativeEntries(
   if (entries && !read(address, nullptr, bytes, NativeEntryRegion::Constant)) fail();
   functions.resize(entries);
   if (entries && !read(address, functions.data(), bytes, NativeEntryRegion::Constant)) fail();
+  std::vector<unsigned char> positions(entries,4);
+  if(offsets!=globals.end()) {
+    uint64_t data=0;
+    if(offsets->second.size()!=1||offsets->second[0].size!=8||
+       !read(offsets->second[0].address,&data,sizeof(data),NativeEntryRegion::Constant)||
+       (entries&&!read(data,positions.data(),entries,NativeEntryRegion::Constant)))fail();
+  }
   std::set<uint64_t> sites;
   const unsigned char endbr[] = {0xf3, 0x0f, 0x1e, 0xfa};
-  for (uint64_t function : functions) {
+  for (unsigned index=0;index<functions.size();++index) {
+    uint64_t function=functions[index];unsigned offset=positions[index];
     unsigned char code[sizeof(endbr) + sizeof(entry_native_nop)];
-    if (!read(function, code, sizeof(code), NativeEntryRegion::Text) ||
-        std::memcmp(code, endbr, sizeof(endbr)) ||
-        std::memcmp(code + sizeof(endbr), entry_native_nop, sizeof(entry_native_nop))) fail();
-    sites.insert(function + sizeof(endbr));
+    if ((offset&&offset!=sizeof(endbr))||
+        !read(function, code, offset+sizeof(entry_native_nop), NativeEntryRegion::Text) ||
+        (offset&&std::memcmp(code, endbr, sizeof(endbr))) ||
+        std::memcmp(code + offset, entry_native_nop, sizeof(entry_native_nop))) fail();
+    sites.insert(function + offset);
   }
   return sites;
 }
