@@ -1,0 +1,12 @@
+actor,cpu,before,offline,restored
+original,3,1,0,1
+selected-idle_sched_class,3,1,0,1
+selected-stop_sched_class,3,1,0,1
+selected-fair_sched_class,3,1,0,1
+selected-dl_sched_class,3,1,0,1
+selected-rt_sched_class,3,1,0,1
+restored-rt_sched_class,3,1,0,1
+restored-dl_sched_class,3,1,0,1
+restored-fair_sched_class,3,1,0,1
+restored-stop_sched_class,3,1,0,1
+restored-idle_sched_class,3,1,0,1

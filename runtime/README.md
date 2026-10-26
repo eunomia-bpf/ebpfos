@@ -166,6 +166,15 @@ serialized again. This changes controller memory and file operations without
 adding instructions to replacement bodies.
 
 
+[Scheduler lifecycle steps and CSVs](../experiments/rt-linking/scheduler-lifecycle-20261026/analysis.md)
+extend observation to marked whole-guest windows for callbacks running in
+idle tasks and kernel threads. The same named class journals survive CPU
+offline/online, task exits and voluntary yields. Native source bodies and
+the public library/command are unchanged; the old process-only probe mode
+retains its separate regression. These diagnostic counts carry no timing
+or per-process attribution claim.
+
+
 The shared entry point is `python3 tools/rt.py`: [source compilation andnamed linking](SOURCE.md), then [matched workload measurement](MEASUREMENT.md). Measurement uses the same public named controller andprepared objects;the client,builder,reader andfixed four-arm runner live here. The sections below retain the separately scoped compiled-runtime algorithms andtheir evidence.
 
 `link/compiled/link.c` is the first product runtime policy compiled by the

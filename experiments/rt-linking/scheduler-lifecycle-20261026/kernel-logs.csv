@@ -1,6 +1,8 @@
 interface,mode,kvm,kernel_errors,image_sha256,raw
 library,session,True,0,c777e6969f28b42bf17901f9c68894b355b08e3db75b946df7c3e00257173c60,results/rt-scheduler-lifecycle-20261026-01/session/object-link/kernel.log.gz
 library,native,True,0,c777e6969f28b42bf17901f9c68894b355b08e3db75b946df7c3e00257173c60,results/rt-scheduler-lifecycle-20261026-01/native/native/kernel.log.gz
+command,session,True,0,c777e6969f28b42bf17901f9c68894b355b08e3db75b946df7c3e00257173c60,results/rt-scheduler-lifecycle-20261026-02/session/object-link/kernel.log.gz
+command,native,True,0,c777e6969f28b42bf17901f9c68894b355b08e3db75b946df7c3e00257173c60,results/rt-scheduler-lifecycle-20261026-02/native/native/kernel.log.gz
 legacy,session,True,0,c777e6969f28b42bf17901f9c68894b355b08e3db75b946df7c3e00257173c60,results/rt-scheduler-lifecycle-20261026-06/session/object-link/kernel.log.gz
 legacy,native,True,0,c777e6969f28b42bf17901f9c68894b355b08e3db75b946df7c3e00257173c60,results/rt-scheduler-lifecycle-20261026-06/native/native/kernel.log.gz
 native-control,native,True,0,c777e6969f28b42bf17901f9c68894b355b08e3db75b946df7c3e00257173c60,results/rt-scheduler-lifecycle-20261026-04/native/kernel.log.gz

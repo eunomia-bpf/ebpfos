@@ -10,3 +10,14 @@ library,selected-fair_sched_class,12,0,True,True,True
 library,selected-idle_sched_class,12,0,True,True,True
 library,selected-rt_sched_class,12,0,True,True,True
 library,selected-stop_sched_class,12,0,True,True,True
+command,original,12,0,True,True,True
+command,restored-dl_sched_class,12,0,True,True,True
+command,restored-fair_sched_class,12,0,True,True,True
+command,restored-idle_sched_class,12,0,True,True,True
+command,restored-rt_sched_class,12,0,True,True,True
+command,restored-stop_sched_class,12,0,True,True,True
+command,selected-dl_sched_class,12,0,True,True,True
+command,selected-fair_sched_class,12,0,True,True,True
+command,selected-idle_sched_class,12,0,True,True,True
+command,selected-rt_sched_class,12,0,True,True,True
+command,selected-stop_sched_class,12,0,True,True,True

@@ -11,3 +11,15 @@ library,task_tick_idle,idle_sched_class,guest-window,True,True,False,1082114
 library,update_curr_fair,fair_sched_class,guest-window,True,False,True,0
 library,yield_task_dl,dl_sched_class,guest-window,True,True,False,192
 library,yield_task_rt,rt_sched_class,guest-window,True,True,False,64
+command,dequeue_task_idle,idle_sched_class,guest-window,True,False,False,0
+command,dequeue_task_stop,stop_sched_class,guest-window,True,True,False,59
+command,put_prev_task_idle,idle_sched_class,guest-window,True,True,False,17511
+command,put_prev_task_stop,stop_sched_class,guest-window,True,True,False,59
+command,rq_offline_fair,fair_sched_class,guest-window,True,True,False,65
+command,rq_online_fair,fair_sched_class,guest-window,True,True,False,65
+command,select_task_rq_idle,idle_sched_class,guest-window,True,False,False,0
+command,task_dead_fair,fair_sched_class,guest-window,True,True,False,326
+command,task_tick_idle,idle_sched_class,guest-window,True,True,False,893648
+command,update_curr_fair,fair_sched_class,guest-window,True,False,True,0
+command,yield_task_dl,dl_sched_class,guest-window,True,True,False,192
+command,yield_task_rt,rt_sched_class,guest-window,True,True,False,64

@@ -39,3 +39,13 @@ is restored before the next one is selected. These are diagnostic execution
 counts; the client column `wakeups` counts completed pipe exchanges.
 The runner's `--timeout-seconds` includes complete source-registry export;
 increasing that watchdog does not change source contracts or verifier limits.
+
+`--group --lifecycle-from <previous-methods.csv>` selects every previously
+unobserved built method and retains the fair entry-address control. This
+diagnostic uses the same Session library and tools/rt.py session command.
+Each marked window observes the whole guest, including idle tasks and kernel
+threads. The workload offlines/onlines CPU 3, checks the state readbacks, and
+makes each child yield once before exit. READ closes the observation window;
+RCU synchronization drains its readers before snapshot/reset. Counts have
+no per-process attribution or timing claim. The original parent-only mode
+retains its separate regression. [Lifecycle steps and CSVs](../../experiments/rt-linking/scheduler-lifecycle-20261026/analysis.md).
