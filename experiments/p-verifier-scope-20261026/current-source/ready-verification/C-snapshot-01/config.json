@@ -1,0 +1,11 @@
+{
+  "option": "C",
+  "raw": "results/p-verifier-scope-20261026/C-whole-width",
+  "subset": "144 prepared affected roots; disjoint from eight-object C control",
+  "compiler_recoveries_in_subset": 17,
+  "baseline": "results/wk-20261026T031352Z",
+  "baseline_readback": "results/p-verifier-scope-20261026/C-snapshot-baseline-readback/summary.json.gz",
+  "native_module": "/var/tmp/ebpfos-p/verifier-scope-20261026/C-v3-field-module/scope_fields.ko",
+  "recipe": "same frozen tools and 17 stages, repaired narrow-result codegen; unchanged budgets",
+  "scope": "complete finite KVM batch, not a whole-image C gain or final tier"
+}

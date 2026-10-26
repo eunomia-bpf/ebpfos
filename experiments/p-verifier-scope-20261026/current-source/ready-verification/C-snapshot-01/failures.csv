@@ -1,0 +1,6 @@
+verification,failure_class,own_body_verdict,programs
+libbpf_failure,unresolved_symbol,not_checked,135
+verifier_failure,btf_prototype,rejected,4
+verifier_failure,pointer_provenance,rejected,2
+not_checked,load_entry,not_checked,2
+admitted,,admitted,1
