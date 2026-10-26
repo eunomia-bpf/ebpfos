@@ -44,7 +44,7 @@ def source_entry_reusable(command, names, work, label, out):
             frontend.is_file() and json.loads(gzip.decompress(frontend.read_bytes()).split(b'\n',1)[0])['argv']==list(map(str,expected)))
 
 
-def reservation_sources(functions, base, source, entry_report=None):
+def reservation_sources(functions, base, source, entry_report=None, *, available_sources=None):
     from runtime.link.source_names import source_manifest
     names = [name.strip() for name in Path(functions).read_text().splitlines()
              if name.strip() and not name.lstrip().startswith('#')] if functions else []
@@ -58,7 +58,8 @@ def reservation_sources(functions, base, source, entry_report=None):
                     'no_entry_trace_site' in row.get('obligations', [])):
                 names.append(row['function'])
     names = list(dict.fromkeys(names))
-    return source_manifest(names, base, source)
+    options = {} if available_sources is None else dict(available_sources=available_sources)
+    return source_manifest(names, base, source, **options)
 
 
 def source_member(row):

@@ -186,7 +186,10 @@ def main():
  entry_rows=[]
  if a.entry_functions or a.entry_report:
   from runtime.native.native_entries import reservation_sources,source_member
-  entry_rows=reservation_sources(a.entry_functions,base,ROOT/'kernel',a.entry_report)
+  # The frozen tree is extracted lazily below. Check availability in its Git
+  # tree, rather than the live checkout or the already extracted subset.
+  source_paths=run('entry-source-paths',['git','-C',repository/'kernel','ls-tree','-r','--name-only',pin]).decode().splitlines()
+  entry_rows=reservation_sources(a.entry_functions,base,source,a.entry_report,available_sources=source_paths)
   objects.update(str(source_member(row).with_suffix(''))for row in entry_rows if not row.get('source_error'))
   (o/'native-entry-intake.json.gz').write_bytes(gzip.compress(json.dumps(entry_rows).encode()))
  for stem in support_units:

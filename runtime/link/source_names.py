@@ -73,15 +73,18 @@ def resolve_source_manifest(rows, directory):
     return result
 
 
-def source_manifest(names, build, source_tree, *, nm='llvm-nm-18'):
+def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sources=None):
     """Keep an intake refusal for every name lacking one configured definition.
 
     The native archive identifies the actual TU, including header definitions.
     Nothing is inferred from a function spelling or a census's source location.
-    Only the resulting selected TUs enter compilation.
+    Only the resulting selected TUs enter compilation. A builder extracting
+    source lazily can supply the selected revision's file list for availability.
     """
     build = Path(build).resolve()
     source_tree = Path(source_tree).resolve()
+    available_sources = (None if available_sources is None else
+                         {Path(path) for path in available_sources})
     requested = list(dict.fromkeys(names))
     if not requested:
         raise ValueError('empty function-name list')
@@ -151,7 +154,9 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18'):
             relative, command = next(iter(recipes))
             row.update(source=str(source_tree / relative), module=str(relative.parent),
                        source_build=str(build), source_command=str(command))
-            if relative.suffix != '.c' or not Path(row['source']).is_file():
+            available = (Path(row['source']).is_file() if available_sources is None
+                         else relative in available_sources)
+            if relative.suffix != '.c' or not available:
                 row['source_error'] = 'configured C source absent from selected tree'
         rows.append(row)
     return rows

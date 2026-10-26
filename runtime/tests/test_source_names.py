@@ -35,6 +35,16 @@ class SourceNameTests(unittest.TestCase):
                     self.assertEqual(rows[0]['source'], str(selected / 'sub/owner.c'))
                     self.assertEqual(rows[0]['source_command'], 'sub/.owner.o.cmd')
                     self.assertEqual(rows[1]['source_error'], 'no native archive definition')
+            # A frozen revision can contain a TU that has not been extracted
+            # yet and was removed or renamed in the live checkout.
+            (selected / 'sub/owner.c').unlink()
+            rows = source_manifest(['member'], build, selected,
+                                   available_sources=['sub/owner.c'])
+            self.assertNotIn('source_error', rows[0])
+            self.assertEqual(rows[0]['source'], str(selected / 'sub/owner.c'))
+            (selected / 'sub/owner.c').write_text('/* unrelated checkout copy */')
+            rows = source_manifest(['member'], build, selected, available_sources=[])
+            self.assertEqual(rows[0]['source_error'], 'configured C source absent from selected tree')
 
     def test_manifest_move_keeps_relative_source_and_build_targets(self):
         roots=[dict(id=4,function='root',source='revised.c',

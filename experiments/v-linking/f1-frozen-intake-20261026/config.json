@@ -1,0 +1,48 @@
+{
+  "driver": "source_manifest/reservation_sources/compile_source_entries/reserve_archive; native-image-versions; native-image-contracts; native-link; report-native image-versions",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "versions": "versions",
+  "run": "link01",
+  "previous_run": "link01",
+  "oracle": "../v-f1-resolved-20261026/native-oracle",
+  "before_inventory": "results/v-prandom-source-20261025/after-inventory.json.gz",
+  "after_inventory": "units/inventory.json.gz",
+  "cohorts": {
+    "census-3707": "results/v-prandom-source-20261025/census-3707.txt",
+    "census-1465": "results/v-prandom-source-20261025/census-1465.txt",
+    "canonical-20965": "results/v-prandom-source-20261025/canonical-20965.txt"
+  },
+  "syscall_table": ".build/wk-link-image/source/arch/x86/entry/syscalls/syscall_64.tbl",
+  "raw": "results/v-f1-frozen-intake-20261026",
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "scratch": "/var/tmp/ebpfos-v-f1",
+  "scratch_cap_bytes": 40000000000,
+  "scope": "native same-source versions; lazily extracted source selected from the frozen revision; no eBPF admission or full-body invocation claim",
+  "previous_raw": "results/v-f1-table-types-20261026",
+  "inputs_raw": "results/v-f1-source-20261026",
+  "host_controls": {
+    "native": 109,
+    "image": 6,
+    "intake": 25
+  },
+  "comparison": {
+    "before_metric": "entries_before_frozen_source_intake",
+    "gain_metric": "entries_gained_by_frozen_source_intake",
+    "before_detail": "preceding successful KVM run",
+    "gain_detail": "availability resolved in the selected kernel Git tree; two source TUs recompiled with their original entry ABIs"
+  },
+  "native_controls_source": "31c9534b61 frozen native tests; pending RT callback tests require a different extractor and are reported separately",
+  "machine_object_comparison": "versions/machine-object.json",
+  "prepared": "prepared",
+  "prepared_inputs_reused": "results/v-f1-source-20261026/image-build/source-context.json.gz",
+  "source_diagnostics": "diagnostics/source-owners",
+  "packaging_resume": "replay/repack-command.py.gz",
+  "interrupted_attempts": [
+    "diagnostics/interrupted-image.json",
+    "diagnostics/interrupted-packaging.json"
+  ],
+  "intake_comparison": "prepared/intake-comparison.json",
+  "native_controls_scope": "109 native and six image controls retained from the preceding source-identical compiler step; 25 intake/entry controls run for this step"
+}
