@@ -1,0 +1,9 @@
+id,function,rc,own_body_verdict,failed_subprogram,load_verifier_class,load_verifier_message
+6419,ktime_get_clock_ts64,-22,admitted,ktime_get_real_ts64,loop_bound,infinite loop detected at insn 25
+10620,ktime_get_real_ns,-22,admitted,ktime_get_with_offset,loop_bound,infinite loop detected at insn 21
+10619,ktime_get_clocktai_ns,-22,admitted,ktime_get_with_offset,loop_bound,infinite loop detected at insn 21
+6553,get_boottime_timespec,-22,admitted,ktime_get_with_offset,loop_bound,infinite loop detected at insn 46
+10618,ktime_get_boottime_ns,-22,admitted,ktime_get_with_offset,loop_bound,infinite loop detected at insn 21
+6551,ktime_get_real,-22,admitted,ktime_get_with_offset,loop_bound,infinite loop detected at insn 21
+6552,ktime_get_boottime,-22,admitted,ktime_get_with_offset,loop_bound,infinite loop detected at insn 21
+6349,__hrtimer_cb_get_time,-22,admitted,ktime_get,loop_bound,infinite loop detected at insn 27

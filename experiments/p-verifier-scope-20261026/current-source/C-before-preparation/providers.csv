@@ -1,0 +1,6 @@
+id,function,before_compiled,before_stage,before_message,after_compiled,after_stage,after_body_checked_in_selected_loads,after_body_state_in_selected_loads,tier
+6421,ktime_get,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,True,compiled,True,rejected,unrecorded
+6401,ktime_get_with_offset,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,True,compiled,True,rejected,unrecorded
+6413,ktime_get_raw_ts64,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,True,compiled,False,not_checked,unrecorded
+6410,ktime_get_real_ts64,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,True,compiled,True,rejected,unrecorded
+6403,ktime_get_ts64,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,True,compiled,False,not_checked,unrecorded

@@ -1,5 +1,18 @@
 # An early stock checkpoint was not a whole-image delta
 
+The [October26 preparation-receipt readback/CSV](../../experiments/p-verifier-scope-20261026/current-source/C-before-preparation/analysis.md)
+resolves eight C comparisons whose before state was reported as pending even
+though the baseline already retained missing-callee preparation refusals.
+Exact source object bytes and emitted calls match those receipts; five called
+timekeeping providers failed compilation on unresolved indirect targets. The
+existing reader records these as preparation refusals with own bodies not
+checked, never verifier rejections. Eight later C body successes retain their
+separate loop failures in complete loads. This corrects the partial join
+without another compiler or baseline guest; a fresh full-field control
+repeats all eight C body successes and complete-load loop failures. Later
+global checks and the full-image comparison remain necessary before assigning
+final gains or tiers.
+
 The [October26 census-reader repair/CSV](../../experiments/wk-census-reader-counts-20261026/analysis.md)
 finds the last periodic compiler sample (21,500 attempts, 16,953 emitted)
 still displayed after compilation completed (21,594 and 17,026). Read completed

@@ -1,0 +1,9 @@
+id,function,verification,admitted,own_body_verdict
+6349,__hrtimer_cb_get_time,admitted,True,admitted
+6419,ktime_get_clock_ts64,admitted,True,admitted
+6551,ktime_get_real,admitted,True,admitted
+6552,ktime_get_boottime,admitted,True,admitted
+6553,get_boottime_timespec,admitted,True,admitted
+10618,ktime_get_boottime_ns,admitted,True,admitted
+10619,ktime_get_clocktai_ns,admitted,True,admitted
+10620,ktime_get_real_ns,admitted,True,admitted
