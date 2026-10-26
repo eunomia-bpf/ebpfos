@@ -1,0 +1,107 @@
+section,cohort,metric,value,unit,detail
+execution,image,canonical_functions,20965,functions,fixed denominator; generated versions are excluded
+lifecycle,image,system_running,3,kernel enum value,actual kernel state equals CO-RE-resolved SYSTEM_RUNNING; checked again before journal preparation
+execution,image,native_entries_switched,44082,entry bodies,same-source native code; not eBPF admissions
+execution,image,source_native_generations,2,generations,compiled IR bodies share original globals and call original entries
+execution,image,switches_and_restores,4,operations,one journal; stock text patcher; all results zero
+execution,image,entry_states_checked,220410,entry states,all JMP targets decoded independently; originals restored exactly
+execution,image,workload_matches,5,windows,all five outputs equal separate native Linux
+execution,image,stale_requests_refused,2,requests,active generation remains one
+execution,image,indirect_body_binding_refused,1,requests,ordinary native-view control succeeds; direct-only body alias is refused before an indirect task/object binding can be created
+timing,image,switch_minimum,335553014,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_median,344482943.5,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_maximum,443263898,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_0_to_1,443263898,ns,kernel control interval
+timing,image,switch_1_to_2,350060053,ns,kernel control interval
+timing,image,switch_2_to_1,335553014,ns,kernel control interval
+timing,image,switch_1_to_0,338905834,ns,kernel control interval
+execution,image,verified_entry_bindings_before_record_readback,44082,entry bodies,preceding successful corrected F1 KVM run without init-lifetime refinement
+execution,image,additional_entry_bindings,0,entry bodies,no extra entry bindings; complete units are measured in a real post-init kernel with the cold lifecycle condition enforced
+compiler,image,resolved_weak_bodies,238,IR bodies,stock linker selects the same final source definitions before and after native version generation; weak linkage retained
+execution,image,resolved_weak_entries,238,entry bodies,typed native bindings passed KVM publication and restore
+scope,image,protected_admissions,0,functions,all replacement bodies are native staged exceptions
+compiler,image,unchanged_native_allocated_bytes,18355648,bytes,all allocated code and data sections of the machine aggregate remain byte-identical; ELF aliases added; final relocations may differ
+host_controls,units,passed,41,tests,compiler diagnostics; execution claims use KVM evidence separately
+host_controls,lifetime,passed,1,tests,compiler diagnostics; execution claims use KVM evidence separately
+full_input_plans,census-3707,before_prepared,3332,source selections,"same full source IR, ELF and inliner records; post-init source-unit requirements are discharged only after a real cold lifecycle observation; compared with the preceding conservative all-lifetime plans"
+full_input_plans,census-3707,after_prepared,3354,source selections,"same full source IR, ELF and inliner records; post-init source-unit requirements are discharged only after a real cold lifecycle observation; compared with the preceding conservative all-lifetime plans"
+full_input_plans,census-3707,lost,0,source selections,"same full source IR, ELF and inliner records; post-init source-unit requirements are discharged only after a real cold lifecycle observation; compared with the preceding conservative all-lifetime plans"
+full_input_plans,census-3707,gained,22,source selections,"same full source IR, ELF and inliner records; post-init source-unit requirements are discharged only after a real cold lifecycle observation; compared with the preceding conservative all-lifetime plans"
+frozen_plans,census-3707,names,3707,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,before_prepared,3156,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,after_prepared,3354,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,lost,0,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,gained,198,source selections,source-unit plans; not verifier admission counts
+native_coverage,census-3707,complete_recorded_entry_sets,3157,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,census-3707,historical_prepared_selections_rechecked_complete,3155,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,census-3707,prepared_selections_not_covered,197,source selections,at least one native entry remains unsupported
+full_input_plans,census-1465,before_prepared,1446,source selections,"same full source IR, ELF and inliner records; post-init source-unit requirements are discharged only after a real cold lifecycle observation; compared with the preceding conservative all-lifetime plans"
+full_input_plans,census-1465,after_prepared,1464,source selections,"same full source IR, ELF and inliner records; post-init source-unit requirements are discharged only after a real cold lifecycle observation; compared with the preceding conservative all-lifetime plans"
+full_input_plans,census-1465,lost,0,source selections,"same full source IR, ELF and inliner records; post-init source-unit requirements are discharged only after a real cold lifecycle observation; compared with the preceding conservative all-lifetime plans"
+full_input_plans,census-1465,gained,18,source selections,"same full source IR, ELF and inliner records; post-init source-unit requirements are discharged only after a real cold lifecycle observation; compared with the preceding conservative all-lifetime plans"
+frozen_plans,census-1465,names,1465,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,before_prepared,1381,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,after_prepared,1464,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,lost,0,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,gained,83,source selections,source-unit plans; not verifier admission counts
+native_coverage,census-1465,complete_recorded_entry_sets,1381,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,census-1465,historical_prepared_selections_rechecked_complete,1380,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,census-1465,prepared_selections_not_covered,83,source selections,at least one native entry remains unsupported
+full_input_plans,canonical-20965,before_prepared,15113,source selections,"same full source IR, ELF and inliner records; post-init source-unit requirements are discharged only after a real cold lifecycle observation; compared with the preceding conservative all-lifetime plans"
+full_input_plans,canonical-20965,after_prepared,15163,source selections,"same full source IR, ELF and inliner records; post-init source-unit requirements are discharged only after a real cold lifecycle observation; compared with the preceding conservative all-lifetime plans"
+full_input_plans,canonical-20965,lost,0,source selections,"same full source IR, ELF and inliner records; post-init source-unit requirements are discharged only after a real cold lifecycle observation; compared with the preceding conservative all-lifetime plans"
+full_input_plans,canonical-20965,gained,50,source selections,"same full source IR, ELF and inliner records; post-init source-unit requirements are discharged only after a real cold lifecycle observation; compared with the preceding conservative all-lifetime plans"
+frozen_plans,canonical-20965,names,20965,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,before_prepared,14635,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,after_prepared,15163,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,lost,0,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,gained,528,source selections,source-unit plans; not verifier admission counts
+native_coverage,canonical-20965,complete_recorded_entry_sets,14643,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,canonical-20965,historical_prepared_selections_rechecked_complete,14633,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,canonical-20965,prepared_selections_not_covered,520,source selections,at least one native entry remains unsupported
+remaining_prepared_class,canonical-20965,source_unavailable,1,source selections,rank=1; fixed historical prepared denominator; overlapping classes
+remaining_prepared_class,canonical-20965,native_entry_ibt,1,source selections,rank=2; fixed historical prepared denominator; overlapping classes
+failure_class,canonical-20965,missing_entry,3736,source selections,rank=1; classes overlap; native entry bodies=0
+failure_class,canonical-20965,no_surviving_native_copy,1640,source selections,rank=2; classes overlap; native entry bodies=0
+failure_class,canonical-20965,source_unavailable,519,source selections,rank=3; classes overlap; native entry bodies=0
+failure_class,canonical-20965,unknown_source_function,395,source selections,rank=4; classes overlap; native entry bodies=0
+failure_class,canonical-20965,discarded_text,27,source selections,rank=5; classes overlap; native entry bodies=0
+failure_class,canonical-20965,unresolved_inline_record,9,source selections,rank=6; classes overlap; native entry bodies=0
+failure_class,canonical-20965,native_entry_ibt,1,source selections,rank=7; classes overlap; native entry bodies=1
+syscall_observation,0,completed_syscalls,1873,returns,stock ptrace; registers are never modified
+syscall_observation,0,paths_with_complete_patched_entry_sets,30,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,1,completed_syscalls,1940,returns,stock ptrace; registers are never modified
+syscall_observation,1,paths_with_complete_patched_entry_sets,30,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,2,completed_syscalls,1861,returns,stock ptrace; registers are never modified
+syscall_observation,2,paths_with_complete_patched_entry_sets,30,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,replaced,distinct_paths,30,syscall handlers,completed syscall paths in generations one and two; each recorded entry is patched
+stock_function_trace,0,retained_body_entry_records,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,0,distinct_native_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,0,distinct_source_function_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,1,retained_body_entry_records,53061,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,1,distinct_native_bodies,431,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,1,distinct_source_function_bodies,431,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,2,retained_body_entry_records,54384,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,2,distinct_native_bodies,446,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,2,distinct_source_function_bodies,446,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,replaced,distinct_native_bodies,877,native bodies,observed resident generation bodies; aliases verified against actual ELF entry instructions
+stock_function_trace,replaced,distinct_source_function_bodies,674,source bodies,actual retained native entry observations; invocation of every prepared body is not established
+matched_native_coverage,census-3707,before_complete,3154,source selections,same native entries in a new real KVM run; conditional post-init units require the observed kernel lifecycle
+matched_native_coverage,census-3707,after_complete,3157,source selections,same native entries in a new real KVM run; conditional post-init units require the observed kernel lifecycle
+matched_native_coverage,census-3707,gained,3,source selections,same native entries in a new real KVM run; conditional post-init units require the observed kernel lifecycle
+matched_native_coverage,census-3707,lost,0,source selections,same native entries in a new real KVM run; conditional post-init units require the observed kernel lifecycle
+lifecycle_units,census-3707,prepared_with_lifecycle_requirement,22,source selections,SYSTEM_RUNNING propagated into source-unit selection and enforced before journal preparation
+lifecycle_units,census-3707,complete_with_lifecycle_requirement,3,source selections,SYSTEM_RUNNING propagated into source-unit selection and enforced before journal preparation
+matched_native_coverage,census-1465,before_complete,1378,source selections,same native entries in a new real KVM run; conditional post-init units require the observed kernel lifecycle
+matched_native_coverage,census-1465,after_complete,1381,source selections,same native entries in a new real KVM run; conditional post-init units require the observed kernel lifecycle
+matched_native_coverage,census-1465,gained,3,source selections,same native entries in a new real KVM run; conditional post-init units require the observed kernel lifecycle
+matched_native_coverage,census-1465,lost,0,source selections,same native entries in a new real KVM run; conditional post-init units require the observed kernel lifecycle
+lifecycle_units,census-1465,prepared_with_lifecycle_requirement,18,source selections,SYSTEM_RUNNING propagated into source-unit selection and enforced before journal preparation
+lifecycle_units,census-1465,complete_with_lifecycle_requirement,3,source selections,SYSTEM_RUNNING propagated into source-unit selection and enforced before journal preparation
+matched_native_coverage,canonical-20965,before_complete,14640,source selections,same native entries in a new real KVM run; conditional post-init units require the observed kernel lifecycle
+matched_native_coverage,canonical-20965,after_complete,14643,source selections,same native entries in a new real KVM run; conditional post-init units require the observed kernel lifecycle
+matched_native_coverage,canonical-20965,gained,3,source selections,same native entries in a new real KVM run; conditional post-init units require the observed kernel lifecycle
+matched_native_coverage,canonical-20965,lost,0,source selections,same native entries in a new real KVM run; conditional post-init units require the observed kernel lifecycle
+lifecycle_units,canonical-20965,prepared_with_lifecycle_requirement,50,source selections,SYSTEM_RUNNING propagated into source-unit selection and enforced before journal preparation
+lifecycle_units,canonical-20965,complete_with_lifecycle_requirement,3,source selections,SYSTEM_RUNNING propagated into source-unit selection and enforced before journal preparation
+lifecycle,image,retired_init_entry_names,1742,native names,entire .init.text extent lies within actual ELF __init_begin/__init_end bounds

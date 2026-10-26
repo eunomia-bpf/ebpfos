@@ -319,6 +319,46 @@ const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));
             row,=[row for row in overridden['entries']if row['symbol']=='asm_alias']
             self.assertNotIn('equivalent_entry',row)
 
+    def test_freed_init_copies_need_a_running_kernel_and_do_not_admit_init_only_bodies(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);source=root/'source.c'
+            source.write_text('static __attribute__((always_inline)) inline int helper(int x){return (x*17)^73;}\n'
+                '__attribute__((section(".init.text"),noinline)) int init_caller(int x){return helper(x)+3;}\n'
+                '__attribute__((noinline)) int live(int x){return helper(x)+5;}\n'
+                'int main(int n,char **v){return live(n);}\n'
+                'const void *__start_mcount_loc[] __attribute__((section(".sites"),used))={init_caller,live,main};'
+                'const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));')
+            subprocess.run(['clang-18','-O2','-g','-fno-pie','-no-pie',source,
+                '-Wl,--defsym,__init_begin=ADDR(.init.text)',
+                '-Wl,--defsym,__init_end=ADDR(.init.text)+SIZEOF(.init.text)',
+                '-o',root/'image'],check=True,capture_output=True)
+            subprocess.run(['clang-18','-O2','-g','-emit-llvm','-Xclang','-disable-llvm-passes',
+                '-c',source,'-o',root/'source.bc'],check=True,capture_output=True)
+            command=[self.reader,root/'source.bc',root/'image']
+            before=units(json.loads(subprocess.check_output(command)))
+            self.assertEqual(transaction(before,['helper'])['status'],'blocked')
+            self.assertIn('discarded_text',{r['reason']for r in transaction(before,['helper'])['refusals']})
+            after=units(json.loads(subprocess.check_output([*command,'--after-initmem'])))
+            plan=transaction(after,['helper'])
+            self.assertEqual(plan['symbols'],['live'])
+            self.assertTrue(plan['requires_system_running'])
+            self.assertEqual(transaction(after,['init_caller'])['status'],'blocked')
+            write(root/'units.gz',after);(root/'names').write_text('helper\n')
+            self.assertTrue(selection(root/'units.gz',root/'names')['requires_system_running'])
+            (root/'manifest').write_text('live first second\n')
+            from runtime.native.native_link import main as native_link
+            arguments=['--mode','native-comparison','--units',str(root/'units.gz'),
+                       '--functions',str(root/'names'),'--manifest',str(root/'manifest')]
+            for name in ['sdk','libbpf','image','work','out','workload']:
+                arguments+=['--'+name,str(root/name)]
+            with self.assertRaises(SystemExit):
+                native_link(arguments)
+            self.assertFalse((root/'work').exists())
+            subprocess.run(['llvm-objcopy-18','--strip-symbol=__init_begin',root/'image',root/'no-bounds'],
+                check=True,capture_output=True)
+            missing=subprocess.run([self.reader,root/'source.bc',root/'no-bounds','--after-initmem'],capture_output=True)
+            self.assertNotEqual(missing.returncode,0);self.assertEqual(missing.stdout,b'')
+
     def test_shared_command_discovers_record_directory(self):
         from runtime.link.link_units import main,read
         import importlib.util,shutil

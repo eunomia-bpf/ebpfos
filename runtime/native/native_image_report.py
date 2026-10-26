@@ -23,6 +23,10 @@ def main(arguments=None):
     def unpack(path):return gzip.decompress(path.read_bytes()).decode()
     def table(name):return list(csv.DictReader(io.StringIO(unpack(run/(name+'.gz')))))
     assert unpack(run/'controller.rc.gz').strip()=='0'
+    lifecycle = None
+    if config.get('require_system_running'):
+        lifecycle, = table('lifecycle.csv')
+        assert lifecycle['result']=='0' and lifecycle['actual']==lifecycle['required']
     manifest=[line.split() for line in (versions/'functions-ready.tsv').read_text().splitlines()]
     linked={row[0]for row in manifest};assert len(linked)==len(manifest)
     providers={name for line in (versions/'functions.tsv').read_text().splitlines()
@@ -94,6 +98,9 @@ def main(arguments=None):
     rows=[]
     def add(section,cohort,metric,value,unit,detail):rows.append([section,cohort,metric,value,unit,detail])
     add('execution','image','canonical_functions',20965,'functions','fixed denominator; generated versions are excluded')
+    if lifecycle:
+        add('lifecycle','image','system_running',int(lifecycle['actual']),'kernel enum value',
+            'actual kernel state equals CO-RE-resolved SYSTEM_RUNNING; checked again before journal preparation')
     add('execution','image','native_entries_switched',len(linked),'entry bodies','same-source native code; not eBPF admissions')
     add('execution','image','source_native_generations',2,'generations','compiled IR bodies share original globals and call original entries')
     add('execution','image','switches_and_restores',len(switches),'operations','one journal; stock text patcher; all results zero')

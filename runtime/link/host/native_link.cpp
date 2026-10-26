@@ -74,6 +74,16 @@ int main(int argc,char **argv){
    initial_module.resize(initial_module.size()-3);initial_types=rt_module_btf(initial_module,types,initial_fd);
   }
   Policy policy(argv[1]);auto selected=names(argv[2],policy,types,initial_types);
+#ifdef RT_NATIVE_REQUIRE_RUNNING
+  {
+   int status=policy.call(8);
+   std::ofstream lifecycle("/output/lifecycle.csv");
+   lifecycle<<"actual,required,result\n"<<policy.request.from<<','<<policy.request.generation<<','<<status<<'\n';
+   if(status||policy.request.from!=policy.request.generation)
+    throw std::runtime_error("kernel has not completed init-memory retirement");
+   policy.request.from=0;policy.request.generation=0;
+  }
+#endif
   // A containing unit cannot be published through the legacy mixed path.
   // Single ftrace entries retain the existing native-comparison operation.
   policy.request.atomic=source_module&&selected.size()==1?0:1;

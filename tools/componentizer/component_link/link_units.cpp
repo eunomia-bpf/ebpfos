@@ -62,7 +62,9 @@ int main(int argc,char **argv) {
  if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...]\n";return 2;}
  std::vector<std::string> recordPaths;
  std::map<std::string,std::vector<std::string>> recordInputs;
+ bool afterInitmem=false;
  for(int index=3;index<argc;++index) {
+  if(StringRef(argv[index])=="--after-initmem") {afterInitmem=true;continue;}
   if(StringRef(argv[index])!="--inline-input") {recordPaths.emplace_back(argv[index]);continue;}
   if(index+2>=argc){errs()<<"inline input requires a record and its compiler input\n";return 2;}
   std::string record=argv[++index],input=argv[++index];recordInputs[record].push_back(input);
@@ -89,6 +91,21 @@ int main(int argc,char **argv) {
   globals[name->str()].push_back({*address,size});
   if(*type==SymbolRef::ST_Function && (*section)->isText())
    natives.push_back({name->str(),sectionName->str(),*address,size});
+ }
+ bool freedInitText=false;
+ if(afterInitmem) {
+  auto begin=globals.find("__init_begin"),end=globals.find("__init_end");
+  if(begin==globals.end()||end==globals.end()||begin->second.size()!=1||end->second.size()!=1||
+     end->second[0].address<=begin->second[0].address) {
+   errs()<<"post-init source units require the actual freed init-memory bounds\n";return 1;
+  }
+  for(auto &section:image.sections()) {
+   auto name=section.getName();if(!name)return 1;
+   if(*name!=".init.text")continue;
+   auto start=section.getAddress(),size=section.getSize();
+   if(section.isText()&&start>=begin->second[0].address&&start<end->second[0].address&&
+      size<=end->second[0].address-start)freedInitText=true;
+  }
  }
  auto read=[&](uint64_t address,void *out,uint64_t size,NativeEntryRegion region) {
   for(auto &section:image.sections()) {
@@ -389,6 +406,7 @@ int main(int argc,char **argv) {
   else {auto i=ftrace.lower_bound(n.address);if(i!=ftrace.end()&&*i-n.address<=4){site=*i;kind="ftrace";}}
   json::Object entry{{"symbol",n.name},{"address",int64_t(n.address)},
    {"size",int64_t(n.size)},{"section",n.section},{"site",int64_t(site)},{"entry_kind",kind}};
+  if(freedInitText&&n.section==".init.text")entry["retired_after_initmem"]=true;
   Function *target=nullptr;std::string aliasKind;
   if(auto *alias=module->getNamedAlias(n.name)) {
    target=ebpfos::native_set::nativeAliasDefinition(*alias);aliasKind="typed_llvm_alias";
@@ -445,6 +463,7 @@ int main(int argc,char **argv) {
   {"inline_record_input_modules",int64_t(inputModules)},
   {"discarded_weak_inline_owners",std::move(discardedWeakDefinitions)},
   {"module_assembly_parse_failed",assemblySymbols.parseFailed},
+  {"requires_system_running",afterInitmem},
   {"ambiguous_inline_record_locations",int64_t(ambiguousRecords)},
   {"unresolved_inline_record_owners",int64_t(unresolvedRecordOwners)},
   {"inline_record_failures",std::move(recordFailures)},

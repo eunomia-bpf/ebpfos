@@ -33,9 +33,12 @@ def units(inventory):
         if name in names:
             raise ValueError('duplicate image function: ' + name)
         names.add(name)
+        retired = {symbol for symbol in function['native_copies']
+                   if inventory.get('requires_system_running') and len(entries[symbol]) == 1
+                   and entries[symbol][0].get('retired_after_initmem')}
         copies = sorted({entries[symbol][0].get('equivalent_entry', symbol)
                          if len(entries[symbol]) == 1 else symbol
-                         for symbol in function['native_copies']})
+                         for symbol in function['native_copies'] if symbol not in retired})
         failures = []
         if not function['file'] or not function['line'] or not function['source_name']:
             failures.append(dict(symbol=name, reason='missing_source_declaration'))
@@ -53,8 +56,11 @@ def units(inventory):
                 failures.append(dict(symbol=symbol, reason='ambiguous_native_symbol' if candidates else 'missing_native_symbol'))
             elif candidates[0]['entry_kind'] not in ['ftrace', 'reserved_instruction']:
                 failures.append(dict(symbol=symbol, reason=candidates[0]['entry_kind']))
-        result.append(dict(function, symbols=copies, refusals=failures,
-                           status='blocked' if failures else 'prepared'))
+        row = dict(function, symbols=copies, refusals=failures,
+                   status='blocked' if failures else 'prepared')
+        if retired:
+            row.update(requires_system_running=True, retired_init_symbols=sorted(retired))
+        result.append(row)
     return result
 
 
@@ -77,6 +83,7 @@ def _transaction(by_name, by_source_name, names, reserve_entries):
     requested = sorted(set(names))
     symbols = set()
     refused = []
+    requires_system_running = False
     for name in requested:
         row = by_name.get(name)
         if row is None:
@@ -91,6 +98,7 @@ def _transaction(by_name, by_source_name, names, reserve_entries):
         if row is None:
             refused.append(dict(function=name, reason='unknown_source_function'))
         else:
+            requires_system_running |= row.get('requires_system_running', False)
             failures = [failure for failure in row['refusals']
                         if not (reserve_entries and failure['reason'] == 'missing_entry')]
             # Previously saved units lack per-source unresolved-owner counts.
@@ -103,8 +111,11 @@ def _transaction(by_name, by_source_name, names, reserve_entries):
             else:
                 symbols.update(row['symbols'])
     # No partially prepared selection escapes to a caller on failure.
-    return dict(functions=requested, symbols=[] if refused else sorted(symbols),
-                refusals=refused, status='blocked' if refused else 'prepared')
+    result = dict(functions=requested, symbols=[] if refused else sorted(symbols),
+                  refusals=refused, status='blocked' if refused else 'prepared')
+    if requires_system_running:
+        result['requires_system_running'] = True
+    return result
 
 
 def selection(units_path, functions_path, *, reserve_entries=False):
@@ -148,6 +159,8 @@ def main(arguments=None):
                         help='LLVM YAML inlining records from this image link')
     parser.add_argument('--inline-input-map', type=Path,
                         help='JSON record/input pairs from actual compiler commands; input is LLVM IR before the recorded optimization')
+    parser.add_argument('--after-initmem', action='store_true',
+                        help='Conditional source units after init memory is freed; binding must require SYSTEM_RUNNING')
     args = parser.parse_args(arguments)
     args.out.mkdir(parents=True, exist_ok=True)
     command = [str(p.resolve()) for p in [args.reader, args.source, args.image]]
@@ -156,6 +169,8 @@ def main(arguments=None):
     if not records and record_directory.is_dir():
         records = sorted(record_directory.rglob('*.yaml'))
     command.extend(str(p.resolve()) for p in records)
+    if args.after_initmem:
+        command.append('--after-initmem')
     if args.inline_input_map:
         for row in read(args.inline_input_map):
             command.extend(['--inline-input', str(Path(row['record']).resolve()),

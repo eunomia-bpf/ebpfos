@@ -27,6 +27,10 @@ def main(arguments=None):
     parser.add_argument('--controller-source', type=Path, help='Optional frozen C++ controller source for replay in a shared checkout')
     parser.add_argument('--check-direct-targets',action='store_true',
                         help='Exercise the native-view refusal for direct-only body targets before publication')
+    parser.add_argument('--require-system-running',action='store_true',
+                        help='Check the kernel lifecycle at cold journal preparation for source units excluding freed init code')
+    parser.add_argument('--kernel-types',type=Path,
+                        help='Target ELF/BTF for the cold lifecycle observer variable and enum declarations')
     parser.add_argument('--mode', choices=['protected','native-comparison'], default='protected',
                         help='native-comparison is a trusted-code diagnostic; native bodies have no changed-function verifier guarantee')
     args = parser.parse_args(arguments)
@@ -59,6 +63,9 @@ def main(arguments=None):
                     if str(manifest) not in candidates:
                         raise ValueError('source unit generation manifest needs a --file mapping: '+str(manifest))
                     check_manifest(plan, Path(candidates[str(manifest)]).read_text().splitlines())
+    running = args.require_system_running or bool(plan and plan.get('requires_system_running'))
+    if running and not args.kernel_types:
+        parser.error('post-init source units require --kernel-types for their cold lifecycle observer')
     args.work.mkdir(parents=True, exist_ok=True)
     args.out.mkdir(parents=True, exist_ok=True)
     work, out = args.work.resolve(), args.out.resolve()
@@ -75,7 +82,15 @@ def main(arguments=None):
     from entry_build import sdk_includes
     includes = sdk_includes(args.sdk.resolve(), work, run)
     define = '-DRT_NATIVE_CAPACITY='+str(max(len(rows), 1))
-    defines=[define,*(['-DRT_NATIVE_DIRECT_TARGETS']if args.check_direct_targets else[])]
+    defines=[define,*(['-DRT_NATIVE_DIRECT_TARGETS']if args.check_direct_targets else[]),
+             *(['-DRT_NATIVE_REQUIRE_RUNNING']if running else[])]
+    if running:
+        reader=work/'kernel-lifecycle-types'
+        run('lifecycle-type-tool',['clang++-18','-std=c++17','-O2',*includes,
+            ROOT/'runtime/link/host/kernel_lifecycle_types.cpp',args.libbpf.resolve(),
+            '-lelf','-lz','-lzstd','-o',reader])
+        (work/'kernel-lifecycle-types.h').write_bytes(run('lifecycle-types',[reader,args.kernel_types.resolve()]))
+        defines.append('-I'+str(work))
     run('native-manager-build', ['clang-18', '-target', 'bpf', '-mcpu=v3', '-g', '-O2', *defines,
         *includes, '-I/usr/include/x86_64-linux-gnu', '-c', ROOT/'runtime/link/host/native_entries.bpf.c', '-o', work/'manager.o'])
     libraries = shlex.split(subprocess.check_output(['llvm-config-18', '--link-static', '--ldflags', '--system-libs', '--libs', 'support'], text=True))

@@ -93,3 +93,5 @@ after validation would compute different answers for these histories; those
 incorrect variants were not separately executed. Raw `results/proto-printk-sequence-verified-steps-20261011-06/`
 and adjacent CSVs retain the measured scope. These staged private fixtures
 establish no arbitrary SMP publication or lifetime contract.
+
+The [October26 V cold-manager snapshot repair/CSVs](../../experiments/v-linking/f1-init-lifetime-20261026/analysis.md) exposes the same distinction across an ordinary helper call: after a new lifecycle probe, the manager reloads the map's count and the stock verifier cannot reuse the earlier bound for the journal's memory/length arguments. Capture count once, check that scalar, and use the same snapshot for preparation and append. The original rejection remains under run02; the final unchanged-budget manager loads and switches 44,082 entries in KVM. This is cold control code, with no added work in a replaced function.

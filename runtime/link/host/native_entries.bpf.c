@@ -3,6 +3,19 @@
 #include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>
 #include "../include/native_entries.h"
+#ifdef RT_NATIVE_REQUIRE_RUNNING
+#include <bpf/bpf_core_read.h>
+#include "kernel-lifecycle-types.h"
+static __always_inline int running_state(__u32 *actual,__u32 *required)
+{
+ enum system_states value;
+ *required=bpf_core_enum_value(enum system_states,SYSTEM_RUNNING);
+ int error=bpf_probe_read_kernel(&value,sizeof(value),&system_state);
+ if(error)return error;
+ *actual=value;
+ return value==*required?0:-11;
+}
+#endif
 extern int bpf_ebpfos_function_entries_open_native(const struct ebpfos_native_function_link *, __u32 entries__sz) __ksym;
 extern int bpf_ebpfos_function_entries_open_native_btf(__u32 btf_fd,const struct ebpfos_native_function_link *, __u32 entries__sz) __ksym;
 extern int bpf_ebpfos_function_entries_switch_atomic(__u32 fd, __u32 from, __u32 to) __ksym;
@@ -29,8 +42,17 @@ SEC("syscall") int manage(void *context)
  __u32 key=0;struct rt_native_request *r=bpf_map_lookup_elem(&requests,&key);
  int result=-22;
  if(!r)return 0;
- if((r->operation==0 || r->operation==6) && resident<0 && r->count && r->count<=RT_NATIVE_CAPACITY){
-  result=r->operation==6?bpf_ebpfos_function_entries_open_native_btf(r->btf_fd,r->entries,r->count*sizeof(r->entries[0])):bpf_ebpfos_function_entries_open_native(r->entries,r->count*sizeof(r->entries[0]));
+ __u32 count=r->count;
+#ifdef RT_NATIVE_REQUIRE_RUNNING
+ if(r->operation==8){result=running_state(&r->from,&r->generation);goto finish;}
+#endif
+ if((r->operation==0 || r->operation==6) && resident<0 && count && count<=RT_NATIVE_CAPACITY){
+#ifdef RT_NATIVE_REQUIRE_RUNNING
+  __u32 actual=0,required=0;
+  result=running_state(&actual,&required);
+  if(result)goto finish;
+#endif
+  result=r->operation==6?bpf_ebpfos_function_entries_open_native_btf(r->btf_fd,r->entries,count*sizeof(r->entries[0])):bpf_ebpfos_function_entries_open_native(r->entries,count*sizeof(r->entries[0]));
   if(result>=0){resident=result;result=0;}
  }else if(resident<0)result=-9;
  else if(r->operation==1){
@@ -44,7 +66,7 @@ SEC("syscall") int manage(void *context)
   int state=bpf_ebpfos_function_entries_state(resident);
   result=state<0?state:state?bpf_ebpfos_function_entries_switch(resident,state,0):0;
   if(!result){result=bpf_sys_close(resident);if(!result)resident=-1;}
- }else if(r->operation==4 && r->count && r->count<=RT_NATIVE_CAPACITY)result=bpf_ebpfos_function_entries_append_native(resident,r->btf_fd,r->entries,r->count*sizeof(r->entries[0]));
+ }else if(r->operation==4 && count && count<=RT_NATIVE_CAPACITY)result=bpf_ebpfos_function_entries_append_native(resident,r->btf_fd,r->entries,count*sizeof(r->entries[0]));
  else if(r->operation==5){r->begin=bpf_ktime_get_ns();result=bpf_ebpfos_function_entries_retire(resident,r->generation);r->end=bpf_ktime_get_ns();}
 #ifdef RT_NATIVE_DIRECT_TARGETS
  else if(r->operation==7){
@@ -55,6 +77,9 @@ SEC("syscall") int manage(void *context)
 #endif
 #if RT_NATIVE_READBACK
  else if(r->operation==3)result=bpf_probe_read_kernel(r->bytes,sizeof(r->bytes),(void *)r->address);
+#endif
+#ifdef RT_NATIVE_REQUIRE_RUNNING
+finish:
 #endif
  r->result=result;r->descriptor=resident;
  r->state=resident<0?-1:bpf_ebpfos_function_entries_state(resident);
