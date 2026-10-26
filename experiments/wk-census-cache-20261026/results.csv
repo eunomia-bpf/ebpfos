@@ -16,3 +16,33 @@ cache,raw_directories_retired,0,only unused cache blobs removed,results/wk-link-
 native_status,canonical_complete_entry_sets,14360,native staged exceptions; not eBPF admission,experiments/v-linking/f1-source-20261026/results.csv
 native_status,entry_bodies_switched,14398,distinct from canonical source selections,experiments/v-linking/f1-source-20261026/results.csv
 native_status,headline_host_controls,4,report-only canonical-cohort/metric selection,tools/eval/whole_image/test_link_headline.py
+cache_02,before_allocated_bytes,21538533376,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-02.json.gz
+cache_02,after_allocated_bytes,21036630016,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-02.json.gz
+cache_02,released_allocated_bytes,501903360,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-02.json.gz
+cache_02,removed_blobs,2204,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-02.json.gz
+cache_02,protected_blobs,127402,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-02.json.gz
+cache_02,protected_bytes_at_inventory,19315277824,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-02.json.gz
+cache_02,record_bytes,1713762304,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-02.json.gz
+cache_02,bounded,False,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-02.json.gz
+cache_02,elapsed_seconds,355.8840551376343,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-02.json.gz
+cache_03,before_allocated_bytes,22084218880,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-03.json.gz
+cache_03,after_allocated_bytes,22015242240,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-03.json.gz
+cache_03,released_allocated_bytes,68976640,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-03.json.gz
+cache_03,removed_blobs,158,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-03.json.gz
+cache_03,protected_blobs,135627,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-03.json.gz
+cache_03,protected_bytes_at_inventory,20263903232,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-03.json.gz
+cache_03,record_bytes,1746833408,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-03.json.gz
+cache_03,bounded,False,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-03.json.gz
+cache_03,elapsed_seconds,649.0858688354492,completed attempt; 20 GB target not met; protected inputs retained,results/wk-link-census-20261026T031352Z/cache-collection-03.json.gz
+archives,units_files,10605,unchanged gzip payloads in stored ZIP; CRC checked by existing bundler; old directory removed,results/wk-20261026T011808Z/units.zip
+archives,units_compressed_payload_bytes,2462945804,unchanged gzip payloads in stored ZIP; CRC checked by existing bundler; old directory removed,results/wk-20261026T011808Z/units.zip
+archives,units_archive_bytes,2463981152,unchanged gzip payloads in stored ZIP; CRC checked by existing bundler; old directory removed,results/wk-20261026T011808Z/units.zip
+archives,objects_files,10605,unchanged gzip payloads in stored ZIP; CRC checked by existing bundler; old directory removed,results/wk-20261026T011808Z/objects.zip
+archives,objects_compressed_payload_bytes,1005375959,unchanged gzip payloads in stored ZIP; CRC checked by existing bundler; old directory removed,results/wk-20261026T011808Z/objects.zip
+archives,objects_archive_bytes,1006376653,unchanged gzip payloads in stored ZIP; CRC checked by existing bundler; old directory removed,results/wk-20261026T011808Z/objects.zip
+latest_readback,pushed_analyses_and_CSVs,4,"path presence, not byte audit; live compilation continues",results/wk-link-census-20261026T031352Z/archive-collection-readback.json.gz
+latest_readback,current_unit_paths,17026,"path presence, not byte audit; live compilation continues",results/wk-link-census-20261026T031352Z/archive-collection-readback.json.gz
+latest_readback,current_object_paths,17026,"path presence, not byte audit; live compilation continues",results/wk-link-census-20261026T031352Z/archive-collection-readback.json.gz
+latest_readback,missing_current_paths,0,"path presence, not byte audit; live compilation continues",results/wk-link-census-20261026T031352Z/archive-collection-readback.json.gz
+latest_readback,scratch_allocated_bytes,30877347840,"path presence, not byte audit; live compilation continues",results/wk-link-census-20261026T031352Z/archive-collection-readback.json.gz
+latest_readback,cache_allocated_bytes,22978166784,"path presence, not byte audit; live compilation continues",results/wk-link-census-20261026T031352Z/archive-collection-readback.json.gz

@@ -715,6 +715,10 @@ Recorded 2026-10-25. All six verifier-scope options A–F are approved, with no 
 
 > Coordinator 2026-10-26 01:25: the regression cause is established (the missing declaration catalog, and bodies that relied on retired checks). Stop the regression matrix and keep its results as they are. Spend the compute on the census by tier, the change study and the baselines.
 
+## Coordinator 2026-10-26 02:25 — finished-step commits
+
+> Coordinator 2026-10-26 02:25: you made about 15 commits in the last hour, many of them progress-only. Commit STATUS at most once every 30 minutes, and commit only finished steps; no progress-only commits.
+
 ## P 2026-10-26 — verifier-scope compiler options
 
 > Continue your lane task. P: verifier-scope options A–D in the compiler. First measure the whole-image gain of each option over all compiled functions. Then land the options in order of gain, and record each function's tier. Report each step in one paragraph with a CSV.

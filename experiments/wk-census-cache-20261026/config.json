@@ -11,5 +11,15 @@
     "cohort": "canonical-20965",
     "metric": "complete_recorded_entry_sets"
   },
-  "compiler_framework_changes": "held pending full whole-image and both frozen binding lists"
+  "compiler_framework_changes": "held pending full whole-image and both frozen binding lists",
+  "later_collections": [
+    "results/wk-link-census-20261026T031352Z/cache-collection-02-command.json.gz",
+    "results/wk-link-census-20261026T031352Z/cache-collection-03-command.json.gz"
+  ],
+  "archives": [
+    "results/wk-20261026T011808Z/units.zip",
+    "results/wk-20261026T011808Z/objects.zip"
+  ],
+  "current_collection_target_met": false,
+  "next_collection": "after compilation joins and releases temporary phase pins"
 }
