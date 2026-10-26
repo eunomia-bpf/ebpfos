@@ -1,0 +1,2 @@
+option,function,scope,reason,old_frozen,new_frozen
+A,modify_user_hw_breakpoint_check,originals,documented compiler stack limit,False,False

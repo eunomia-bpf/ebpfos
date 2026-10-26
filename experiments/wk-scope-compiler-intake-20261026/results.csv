@@ -1,0 +1,9 @@
+option,scope,functions,before_compiled,compiled,common_compiled,ELF_equal,instructions_equal,instructions_changed,BTF_changed,compiler_gains,compiler_losses,own_body_admission_gain,closure_gain,binding_gain,tier_assignment,new_compiler_calls,new_KVM_runs
+A,originals,20965,16539,16538,16538,13827,15550,988,2473,0,1,,,,pending matched admissions,0,0
+A,helpers,629,487,487,487,368,456,31,105,0,0,,,,pending matched admissions,0,0
+B,originals,20965,16539,16539,16539,15107,16008,531,1305,0,0,,,,pending matched admissions,0,0
+B,helpers,629,487,487,487,439,477,10,41,0,0,,,,pending matched admissions,0,0
+C,originals,20965,16539,16838,16539,16539,16539,0,0,299,0,,,,pending matched admissions,0,0
+C,helpers,629,487,517,487,487,487,0,0,30,0,,,,pending matched admissions,0,0
+D,originals,20965,16539,16539,16539,16539,16539,0,0,0,0,,,,pending matched admissions,0,0
+D,helpers,629,487,487,487,487,487,0,0,0,0,,,,pending matched admissions,0,0
