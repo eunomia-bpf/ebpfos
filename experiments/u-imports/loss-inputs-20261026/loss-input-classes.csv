@@ -1,0 +1,5 @@
+rank,input_difference_class,option_function_pairs,A_pairs,B_pairs,authority_changed_pairs,examples,scope
+1,instructions and root prototype summary changed,9,6,3,0,hybrid_td_is_visible;hybrid_events_is_visible;hybrid_format_is_visible,all fifteen known selected A/B loss pairs; not whole image
+2,instructions changed; root contract summary retained,4,2,2,0,e820__mapped_raw_any;e820__mapped_any;e820__mapped_raw_any,all fifteen known selected A/B loss pairs; not whole image
+3,identical instructions; trust tag changed,1,0,1,0,arch_remove_reservations,all fifteen known selected A/B loss pairs; not whole image
+4,instructions and root trust tags changed,1,1,0,0,clear_ti_thread_flag,all fifteen known selected A/B loss pairs; not whole image

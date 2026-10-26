@@ -2,6 +2,18 @@
 
 A compiler that gains functions while losing previously admitted ones needs explicit regression ownership. Net improvement alone can hide a damaged common-kernel path.
 
+The [October26 A/B input comparison and CSVs](../../experiments/u-imports/loss-inputs-20261026/analysis.md)
+replays all fifteen known selected loss pairs: eleven baseline objects admit,
+while nine A and six B objects refuse. Fourteen pairs change instructions.
+The remaining B pair has identical instructions, data, relocations and field
+authority; its BTF changes only `arg:nonnull` to `arg:trusted`, rejecting the
+same generated map-pointer caller. Preserve that stronger contract while
+resolving source-derived argument transport; equal instructions alone do not
+establish equal entry obligations. The first replay's duplicate suffix
+headers stop eighteen objects before verification. Only the corrected
+full-table replay establishes the matched outcomes. No Linux body runs,
+and these selected results supply no whole-image gain or causal compiler commit.
+
 The [October 19 scheduler loss readback](../../experiments/wk-whole-kernel/scheduler-loss-refresh/analysis.md) locates actual pointer poison at three callers' checked native boundaries: `switch_mm_irqs_off` argument 0 and `pick_task_fair` argument 1. Debug-only poison is excluded from its [three source-unit extracts](../../experiments/wk-whole-kernel/scheduler-loss-refresh/native-undefined-operands.csv). An unobserved source formal does not satisfy the selected native BTF contract; removing the undefined-pointer refusal or filling an arbitrary address is not recovery. Real callee composition must also satisfy the callee's own storage and global pointer-return obligations. The readback adds no compiler/KVM verdict; the independently frozen four-name scoped check reports its actual result separately. These are admission losses, not evidence that four live links were removed.
 
 The [October 15 walk-interface readback/CSV](../history/wk-runs/wk-walk-admission-regressions-20261015.md)

@@ -1,0 +1,16 @@
+option,function,known_source_written_types,missing_field_authority,common_authority_equal,local_authority_equal,new_authority_requests,new_authority_rows,F_rule_changed
+A,hybrid_td_is_visible,0,False,True,True,0,0,False
+A,hybrid_events_is_visible,0,False,True,True,0,0,False
+A,hybrid_format_is_visible,0,False,True,True,0,0,False
+A,pt_topa_entry_for_page,0,False,True,True,0,0,False
+A,pt_event_addr_filters_validate,0,False,True,True,0,0,False
+A,clear_ti_thread_flag,0,False,True,True,0,0,False
+A,e820__mapped_raw_any,0,False,True,True,0,0,False
+A,_e820__mapped_any,0,False,True,True,0,0,False
+A,e820__mapped_any,0,False,True,True,0,0,False
+B,pt_topa_entry_for_page,0,False,True,True,0,0,False
+B,e820__mapped_raw_any,0,False,True,True,0,0,False
+B,_e820__mapped_any,0,False,True,True,0,0,False
+B,e820__mapped_any,0,False,True,True,0,0,False
+B,arch_remove_reservations,1,False,True,True,0,0,False
+B,arch_check_bp_in_kernelspace,0,False,True,True,0,0,False

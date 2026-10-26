@@ -1,0 +1,3 @@
+attempt,KVM_runs,recorded_objects,field_table_parse_failures,verifier_loads,baseline_complete_loads,variant_complete_loads,scope
+initial,1,26,18,8,4,0,duplicate suffix headers; diagnostic only
+corrected,1,26,0,26,11,0,existing full-table composer; actual input comparison

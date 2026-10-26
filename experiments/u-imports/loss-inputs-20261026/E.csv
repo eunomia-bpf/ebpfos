@@ -1,0 +1,16 @@
+option,function,original_source_E_candidate,fresh_load_failure_class,new_E_tags,E_rule_changed,scope
+A,hybrid_td_is_visible,False,memory_bounds,0,False,selected A/B loss replay; no E application
+A,hybrid_events_is_visible,False,memory_bounds,0,False,selected A/B loss replay; no E application
+A,hybrid_format_is_visible,False,memory_bounds,0,False,selected A/B loss replay; no E application
+A,pt_topa_entry_for_page,False,btf_prototype,0,False,selected A/B loss replay; no E application
+A,pt_event_addr_filters_validate,False,pointer_provenance,0,False,selected A/B loss replay; no E application
+A,clear_ti_thread_flag,False,other,0,False,selected A/B loss replay; no E application
+A,e820__mapped_raw_any,False,offset_bounds,0,False,selected A/B loss replay; no E application
+A,_e820__mapped_any,False,offset_bounds,0,False,selected A/B loss replay; no E application
+A,e820__mapped_any,False,offset_bounds,0,False,selected A/B loss replay; no E application
+B,pt_topa_entry_for_page,False,other,0,False,selected A/B loss replay; no E application
+B,e820__mapped_raw_any,False,btf_prototype,0,False,selected A/B loss replay; no E application
+B,_e820__mapped_any,False,other,0,False,selected A/B loss replay; no E application
+B,e820__mapped_any,False,btf_prototype,0,False,selected A/B loss replay; no E application
+B,arch_remove_reservations,False,other,0,False,selected A/B loss replay; no E application
+B,arch_check_bp_in_kernelspace,False,other,0,False,selected A/B loss replay; no E application

@@ -1,0 +1,9 @@
+metric,value,scope
+pairs,103,retained completed source replay; no new effects comparison
+source_descriptions,206,retained completed source replay; no new effects comparison
+checkable_pairs,23,retained completed source replay; no new effects comparison
+allowed_pairs,3,retained completed source replay; no new effects comparison
+unresolved_pairs,80,retained completed source replay; no new effects comparison
+new_effects_replays,0,retained completed source replay; no new effects comparison
+new_allowances,0,retained completed source replay; no new effects comparison
+Linux_bodies_executed,0,retained completed source replay; no new effects comparison
