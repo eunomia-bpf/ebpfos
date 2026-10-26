@@ -25,3 +25,16 @@ Historical snapshots retain their recorded compiler and data; replay resolves
 the snapshot's source layout without replacing its compiler.
 
 `binding_domains.py` measures syscall, object and asynchronous binding domains from retained whole-image inputs; its output is static evidence, not binding admission.
+
+`whole_image/tiers.py` projects saved outcomes by each function's explicit
+`verifier_scope_options` list (`A` through `F`). An empty list means no scope
+option is recorded as required; an absent or invalid list stays `unrecorded`.
+Neither value establishes the original fully proven definition. Source
+admission, source closure and checked entry bindings have separate columns.
+The entry census writes the projection in its report's `tiers/` directory.
+A standalone projection is:
+
+```sh
+python3 -m tools.eval.whole_image.tiers --source RUN/per-function.jsonl.gz \
+  --entries ENTRY_RUN/per-function.jsonl.gz --out REPORT/tiers
+```

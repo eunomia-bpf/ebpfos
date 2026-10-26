@@ -186,6 +186,10 @@ def finish(args,source_rows,prepared,outcomes):
             for candidate,count in candidate_counts(cluster):
                 writer.writerow(['idiom',cluster['cause'],count,cluster['owner'],'',candidate,str(args.out/'clusters.json.gz')])
     (args.report/'analysis.md').write_text(f"The {'diagnostic'if args.diagnostic else'whole-image'} link census retains {counts['total']:,} originals: {counts['compiled']:,} compiled, {counts['source_admitted']:,} source-admitted ({counts['source_closure_complete']:,} source closures complete), {counts['entry_prepared']:,} entries prepared and {counts['verified_linked']:,} verified bindings checked in real KVM. The shared service checks loads, entry bytes, native-equal workload windows and restoration; incomplete cuts split and retry, with failures excluded. Callees remain compiled providers. This is a union of checked cuts, without simultaneous whole-image residency or a positive call witness for every function. The CSV ranks 20 causes and their non-exclusive idiom candidates; raw retains exact combinations. Coverage deltas across images and recipes do not establish compiler causality. Raw `{args.out}/per-function.jsonl.gz` retains every compiler, preparation and runtime stop. {'The diagnostic does not change the headline.'if args.diagnostic else'The new census replaces the previous dated headline.'if not counts['runtime_unmeasured']else'Incomplete runtime measurements keep the previous dated headline.'} [CSV](results.csv).\n")
+    from tools.eval.whole_image.tiers import project
+    project(args.source_run/'per-function.jsonl.gz',args.out/'per-function.jsonl.gz',args.report/'tiers')
+    with (args.report/'analysis.md').open('a') as stream:
+        stream.write('Verifier options are reported separately in [tier CSV](tiers/results.csv); missing records stay unrecorded and do not establish the fully proven count.\n')
     if not args.diagnostic and not counts['runtime_unmeasured']:
         assert len(rows)==20965
         current=HERE/'link-census/current.csv';prior=list(csv.DictReader(current.open()))[0];prior.update(census_date=time.strftime('%Y-%m-%d',time.gmtime()),verified_ebpf_running=str(counts['verified_linked']),source=str(args.out/'per-function.jsonl.gz'),scope='fresh verified-link union across checked KVM cuts; no per-function hit claim')
@@ -193,7 +197,7 @@ def finish(args,source_rows,prepared,outcomes):
         from tools.eval.whole_image.link_headline import headline
         status=HERE/'STATUS.md';lines=status.read_text().splitlines();lines[0]=headline();status.write_text('\n'.join(lines)+'\n')
         from publication import submit
-        submit(ROOT,[str(p.relative_to(ROOT))for p in [current,status,args.report/'analysis.md',args.report/'results.csv']],note='Complete current-compiler whole-image verified-link census; retain real per-function failures and checked-cut scope')
+        submit(ROOT,[str(p.relative_to(ROOT))for p in [current,status,args.report/'analysis.md',args.report/'results.csv',*sorted((args.report/'tiers').glob('*.csv'))]],note='Complete current-compiler whole-image verified-link census; retain real per-function failures and checked-cut scope')
     print(json.dumps(counts),flush=True)
     return counts
 
