@@ -1,0 +1,80 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "frozen": "results/p-verifier-scope-20261026/frozen-names.json.gz",
+  "baseline_inputs": [
+    "results/wk-ready-shared-fields-20261026/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave01/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave02/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave03/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave04/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-pilot/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave01/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave02/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave03/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave04-continuation/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave04-recovery/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave05/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave06/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave07/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave08/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave09/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave10/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave11/per-function.jsonl.gz",
+    "results/p-verifier-scope-20261026/baseline-pairs-20261026T1553Z/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave05/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave06/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave07/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave08/per-function.jsonl.gz",
+    "results/p-verifier-scope-20261026/baseline-wave09-partial-20261026T2130Z/per-function.jsonl.gz"
+  ],
+  "options": {
+    "A": {
+      "raw": "results/p-verifier-scope-20261026/A-whole-current",
+      "first": 1,
+      "last": 393
+    },
+    "B": {
+      "raw": "results/p-verifier-scope-20261026/B-whole-current",
+      "first": 1,
+      "last": 367
+    },
+    "C": {
+      "raw": "results/p-verifier-scope-20261026/C-whole-width",
+      "first": 1,
+      "last": 565
+    }
+  },
+  "raw": "results/p-verifier-scope-20261026/all-follow-20261026T2138Z",
+  "baseline_loads": 8613,
+  "duplicate_baseline_records": 46,
+  "compiler_calls": 0,
+  "new_KVM_runs": 0,
+  "raw_triplet_readbacks": 331,
+  "original_guest_archives": 158,
+  "whole_image_gain_measured": false,
+  "final_tiers_recorded": false,
+  "recorded_at": 1793051110.767012,
+  "scope": "all finished follow batches through fixed endpoints; initial controls excluded; no compiler helpers yet",
+  "functions_CSVs": [
+    "functions-00.csv",
+    "functions-01.csv",
+    "functions-02.csv",
+    "functions-03.csv",
+    "functions-04.csv",
+    "functions-05.csv",
+    "functions-06.csv",
+    "functions-07.csv",
+    "functions-08.csv",
+    "functions-09.csv"
+  ],
+  "pending_before_observations": 39,
+  "pending_before_unique_roots": 19,
+  "pending_resource_timeout_roots": 17,
+  "pending_resource_timeout_observations": 35,
+  "pending_other_preparation_roots": 2,
+  "pending_other_preparation_observations": 4,
+  "raw_triplets_checked": 331,
+  "source_summary_counts_match": true,
+  "compiler_helpers_observed": 0,
+  "compiler_defaults_changed": false
+}

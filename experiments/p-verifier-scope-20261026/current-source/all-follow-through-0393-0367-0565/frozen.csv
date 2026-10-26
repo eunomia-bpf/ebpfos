@@ -1,0 +1,7 @@
+option,list,names,observed,own_gains,own_losses,complete_load_gains,complete_load_losses,binding_replay
+A,old,3707,506,1,78,0,80,False
+A,new,1465,72,0,57,0,59,False
+B,old,3707,466,3,74,2,73,False
+B,new,1465,60,1,43,0,43,False
+C,old,3707,142,8,0,0,0,False
+C,new,1465,0,0,0,0,0,False
