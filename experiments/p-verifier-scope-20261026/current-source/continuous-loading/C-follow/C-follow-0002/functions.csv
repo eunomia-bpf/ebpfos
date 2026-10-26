@@ -1,0 +1,14 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+2399,kernel_physical_mapping_init,True,libbpf_failure,False,not_checked,False
+2400,__kernel_physical_mapping_init,True,libbpf_failure,False,not_checked,False
+2401,phys_p4d_init,True,libbpf_failure,False,not_checked,False
+2402,phys_pud_init,True,libbpf_failure,False,not_checked,False
+2403,phys_pmd_init,True,libbpf_failure,False,not_checked,False
+2405,kernel_physical_mapping_change,True,libbpf_failure,False,not_checked,False
+2408,arch_mm_preinit,True,libbpf_failure,False,not_checked,False
+2410,preallocate_vmalloc_pages,True,libbpf_failure,False,not_checked,False
+2411,mark_rodata_ro,True,libbpf_failure,False,not_checked,False
+2417,vmemmap_populate,True,libbpf_failure,False,not_checked,False
+2419,trace_raw_output_exceptions,True,libbpf_failure,False,not_checked,False
+2420,trace_event_raw_event_exceptions,True,libbpf_failure,False,not_checked,False
+2437,bad_area_access_error,True,libbpf_failure,False,not_checked,False

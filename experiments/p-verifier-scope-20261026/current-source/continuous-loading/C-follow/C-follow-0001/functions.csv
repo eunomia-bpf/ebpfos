@@ -1,0 +1,12 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+2387,__set_pte_vaddr,True,libbpf_failure,False,not_checked,False
+2388,fill_pmd,True,libbpf_failure,False,not_checked,False
+2389,fill_pte,True,libbpf_failure,False,not_checked,False
+2390,spp_getpage,True,libbpf_failure,False,not_checked,False
+2391,set_pte_vaddr_pud,True,libbpf_failure,False,not_checked,False
+2392,set_pte_vaddr,True,libbpf_failure,False,not_checked,False
+2393,populate_extra_pmd,True,libbpf_failure,False,not_checked,False
+2394,populate_extra_pte,True,libbpf_failure,False,not_checked,False
+2395,init_extra_mapping_wb,True,libbpf_failure,False,not_checked,False
+2396,__init_extra_mapping,True,libbpf_failure,False,not_checked,False
+2397,init_extra_mapping_uc,True,libbpf_failure,False,not_checked,False
