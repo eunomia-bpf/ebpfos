@@ -1,0 +1,9 @@
+metric,value,scope
+function_type_pairs_before,12553,original-source written types and exact field-table retention; no F load
+function_type_pairs_after,12553,original-source written types and exact field-table retention; no F load
+type_pairs_lost,0,original-source written types and exact field-table retention; no F load
+type_pairs_added,0,original-source written types and exact field-table retention; no F load
+field_authority_rows,3124011,original-source written types and exact field-table retention; no F load
+field_authority_matches_previous,True,original-source written types and exact field-table retention; no F load
+new_authority_rows,0,original-source written types and exact field-table retention; no F load
+new_verifier_runs,0,original-source written types and exact field-table retention; no F load

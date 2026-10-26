@@ -1,0 +1,18 @@
+{
+  "work": "/var/tmp/ebpfos-u-current-composition-20261026/pipeline",
+  "source": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+  "source_btf": "/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf",
+  "image_btf": "/workspaces/repository/.build/wk-link-image/image/vmlinux",
+  "loops": "/var/tmp/ebpfos-u-current-composition-20261026/scope-loops",
+  "C": "/var/tmp/ebpfos-u-current-composition-20261026/scope-C",
+  "fields": "/var/tmp/ebpfos-u-current-composition-20261026/fields",
+  "names": "results/u-option-compiler-20261026/frozen-names.json",
+  "original_types": "results/u-written-types-20261026/final-types.tsv.gz",
+  "original_fields": "results/u-written-types-20261026/fields.tsv.gz",
+  "previous_E": "results/u-loop-order-20261026/preserved-E.bc.gz",
+  "raw": "results/u-current-composition-20261026",
+  "C_producer": "exact retained P scope-open-fields-v3; SHA256 4a9c2524abdfd477f89d31da925f2b91544612b530dd192cba21c1dd146ed515",
+  "scope": "current C source composition with E and original F inventories; no BPF compiler/verifier invocation",
+  "default_pipeline_changed": false,
+  "whole_image_post_A_D": false
+}

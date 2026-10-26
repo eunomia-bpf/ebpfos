@@ -1,0 +1,11 @@
+step,item,value,scope
+failure_table,combined_post_A_D_admissions_complete,False,matched admissions and final census rows remain pending
+failure_table,retained_C_original_compiler_failures,4127,separate completed compiler variant; not rerun
+E,current_C_changed_calls,838,"canonical source, distinct from prepared census image"
+E,current_C_native_IR_interfaces,316,"not registered, verified or executed"
+E,E_tags_retained,1250,zero additions/losses
+E,C_changed_E_functions,65,whole original cohort
+F,original_function_type_pairs_retained,12553,zero additions/losses
+F,field_rows_unchanged,3124011,same complete field-authority output
+effects,checkable_pairs_retained,23,103 pairs; three allowances; not replayed
+execution,new_BPF_compiler_or_KVM_runs,0,source preparation/inventory only

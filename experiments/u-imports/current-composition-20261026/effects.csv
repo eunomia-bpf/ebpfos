@@ -1,0 +1,8 @@
+metric,value,scope
+pairs,103,retained latest U replay and WK confirmation; not rerun
+source_descriptions,206,retained latest U replay and WK confirmation; not rerun
+checkable_pairs,23,retained latest U replay and WK confirmation; not rerun
+allowed_pairs,3,retained latest U replay and WK confirmation; not rerun
+unresolved_pairs,80,retained latest U replay and WK confirmation; not rerun
+new_source_replays,0,retained latest U replay and WK confirmation; not rerun
+new_KVM_runs,0,retained latest U replay and WK confirmation; not rerun

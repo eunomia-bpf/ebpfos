@@ -1,0 +1,13 @@
+metric,value,scope
+source_functions,20965,current C/E canonical-source preparation; not an admission tier
+C_changed_calls,838,current C/E canonical-source preparation; not an admission tier
+C_changed_functions,500,current C/E canonical-source preparation; not an admission tier
+C_native_IR_interfaces,316,current C/E canonical-source preparation; not an admission tier
+C_changed_E_functions,65,current C/E canonical-source preparation; not an admission tier
+E_tags_before,1250,current C/E canonical-source preparation; not an admission tier
+E_tags_after,1250,current C/E canonical-source preparation; not an admission tier
+E_tags_lost,0,current C/E canonical-source preparation; not an admission tier
+E_tags_added,0,current C/E canonical-source preparation; not an admission tier
+E_after_C_declared,0,current C/E canonical-source preparation; not an admission tier
+E_repeat_after_C_exit,3,current C/E canonical-source preparation; not an admission tier
+E_bitcode_matches_previous,True,current C/E canonical-source preparation; not an admission tier

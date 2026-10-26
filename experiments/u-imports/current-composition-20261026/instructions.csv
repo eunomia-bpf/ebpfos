@@ -1,0 +1,2 @@
+functions,hash_changes,use_order_changes,scope
+20965,0,0,"current C versus E-then-current-C; source diagnostic, no equivalence proof or BPF object comparison"
