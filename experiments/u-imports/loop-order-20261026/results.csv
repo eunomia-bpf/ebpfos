@@ -1,0 +1,18 @@
+step,metric,value,scope
+class_table,saved_recipe_retired_check_passes,4,last complete historical cohort; unsuitable for direct-only gain attribution
+class_table,post_A_D_direct_census_complete,0,P/WK gain measurements remain pending
+class_table,report_controls,9,preserve unknown/checked/direct recipe distinction
+E,source_functions,20965,source/compiler diagnostics; not whole-image admission gain
+E,old_artifact_hash_changes,0,source/compiler diagnostics; not whole-image admission gain
+E,old_artifact_use_order_changes,0,source/compiler diagnostics; not whole-image admission gain
+E,preserving_artifact_hash_changes,0,source/compiler diagnostics; not whole-image admission gain
+E,preserving_artifact_use_order_changes,0,source/compiler diagnostics; not whole-image admission gain
+E,source_contract_candidates,1250,source/compiler diagnostics; not whole-image admission gain
+E,serialization_controls,3,source/compiler diagnostics; not whole-image admission gain
+E,source_controls,18,source/compiler diagnostics; not whole-image admission gain
+E,matching_retained_KVM_objects,5,source/compiler diagnostics; not whole-image admission gain
+E,new_KVM_runs,0,source/compiler diagnostics; not whole-image admission gain
+F,changed_source_write_output_files,0,all four complete source outputs remain byte-identical
+differential,progress_effects_controls,4,fresh source decisions; unchanged engine
+differential,existing_effects_controls,87,fresh source decisions; unchanged engine
+all,whole_image_admission_gain,,unmeasured; E/F not integrated by default

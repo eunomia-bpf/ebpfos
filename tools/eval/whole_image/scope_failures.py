@@ -12,6 +12,26 @@ import gzip
 import json
 from pathlib import Path
 import re
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from runtime.link.source_checks import CHECK_PASSES
+
+
+def recipe_policy(identity):
+    stages = identity.get('lowering_stages')
+    if not isinstance(stages, list):
+        return dict(recipe_policy='unrecorded', retired_check_passes=[],
+                    direct_recipe_recorded=False)
+    pipelines = [stage[2] for stage in stages if isinstance(stage, (list, tuple))
+                 and len(stage) == 3 and isinstance(stage[2], str)]
+    tokens = set(re.findall(r'[A-Za-z0-9_.-]+', ','.join(pipelines)))
+    inserted = sorted(tokens & CHECK_PASSES)
+    direct = not inserted and any('ebpfos-check-scope<>' in pipeline for pipeline in pipelines)
+    policy = ('inserted checks recorded' if inserted else
+              'direct recipe recorded' if direct else 'internal check scope unrecorded')
+    return dict(recipe_policy=policy, retired_check_passes=inserted,
+                direct_recipe_recorded=direct)
 
 
 def observed_option(message):
@@ -124,15 +144,25 @@ def main():
         summary = json.load(stream)
     if len(rows) != summary['denominator'] or summary['measured'] != len(rows):
         raise ValueError('census is incomplete; use its existing partial report')
+    identity = run / 'identity.json.gz'
+    policy = recipe_policy({})
+    if identity.exists():
+        with gzip.open(identity, 'rt') as stream:
+            policy = recipe_policy(json.load(stream))
+    post_A_D = config['applied_options'] == 'ABCD' and policy['direct_recipe_recorded']
+    for row in ranked:
+        row.update(recipe_policy=policy['recipe_policy'], post_A_D=post_A_D)
     args.out.mkdir(parents=True, exist_ok=True)
     write(args.out / 'failure-classes.csv', ranked,
           ['scope', 'rank', 'stage', 'failure_class', 'functions',
            'written_type_functions', 'unresolved_writer_functions',
-           'protocol_candidate_functions', 'examples'])
+           'protocol_candidate_functions', 'recipe_policy', 'post_A_D', 'examples'])
     write(args.out / 'observed-options.csv', candidates,
           ['function', 'scope', 'option', 'stage', 'failure_class', 'message'])
     totals.update(applied_options=config['applied_options'], census=str(run),
-                  post_A_D=config['applied_options'] == 'ABCD',
+                  post_A_D=post_A_D,
+                  post_A_D_requested=config['applied_options'] == 'ABCD',
+                  **policy,
                   source_written_types_measured=coverage is not None,
                   source_loop_candidates_measured=loops is not None,
                   new_verifier_runs=0, new_links=0)

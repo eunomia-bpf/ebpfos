@@ -60,6 +60,13 @@ as preparation metadata; actual verifier use and admission must be measured
 separately. It inserts no executable instructions and is outside the default
 compiler pending whole-image gain. [Source, KVM and progress/effects CSVs](../../../experiments/u-imports/loop-contracts-20261026/analysis.md).
 
+The bitcode writer preserves LLVM use-list order explicitly. The separate
+`roundtrip.cpp` diagnostic compares detailed LLVM structural hashes and the
+ordered ordinary SSA uses after serialization, including both frozen name
+lists. It supplies no verifier or binding verdict. A noncanonical-order
+fixture distinguishes preserving output from the old writer even when the
+structural hashes agree. [Serialized-input checks and CSVs](../../../experiments/u-imports/loop-order-20261026/analysis.md).
+
 `--image IMAGE_BTF INPUT.bc A|B OUTPUT.bc` inspects the original source before
 preparation. This retains functions that failed the archived compiler; a late
 scan of only successful units misses those possible gains.

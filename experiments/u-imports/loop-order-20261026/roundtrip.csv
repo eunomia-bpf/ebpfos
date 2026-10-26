@@ -1,0 +1,3 @@
+variant,functions,hash_changes,new_verifier_runs,use_order_changes,scope
+previous,20965,0,0,0,serialized source diagnostic; no admission or binding replay
+preserved,20965,0,0,0,serialized source diagnostic; no admission or binding replay

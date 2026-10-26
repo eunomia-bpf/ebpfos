@@ -1,6 +1,6 @@
 """Saved first stops do not establish unobserved E/F gains."""
 import unittest
-from scope_failures import observed_option, rank, writer_coverage
+from scope_failures import observed_option, rank, writer_coverage, recipe_policy
 
 
 class ScopeFailures(unittest.TestCase):
@@ -52,6 +52,22 @@ class ScopeFailures(unittest.TestCase):
         self.assertEqual(observed, [])
         self.assertNotIn('E_admitted', totals)
         self.assertEqual(rank(rows)[0][0]['protocol_candidate_functions'], '')
+
+    def test_inserted_checks_cannot_supply_the_direct_recipe(self):
+        policy = recipe_policy(dict(lowering_stages=[
+            ['scope', [], 'ebpfos-check-scope<>,verify'],
+            ['loop', [], 'ebpfos-checked-loop-backedges,verify']]))
+        self.assertFalse(policy['direct_recipe_recorded'])
+        self.assertEqual(policy['retired_check_passes'], ['ebpfos-checked-loop-backedges'])
+
+    def test_missing_internal_scope_does_not_mean_direct(self):
+        self.assertFalse(recipe_policy({})['direct_recipe_recorded'])
+        self.assertFalse(recipe_policy(dict(lowering_stages=[['types', [], 'verify']]))['direct_recipe_recorded'])
+
+    def test_explicit_direct_recipe_retains_its_scope(self):
+        policy = recipe_policy(dict(lowering_stages=[['scope', [], 'ebpfos-check-scope<>,verify']]))
+        self.assertTrue(policy['direct_recipe_recorded'])
+        self.assertEqual(policy['retired_check_passes'], [])
 
 
 if __name__ == '__main__':

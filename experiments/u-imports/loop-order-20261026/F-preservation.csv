@@ -1,0 +1,5 @@
+table,rows,byte_identical,scope
+scalar,7138,1,source write output only; no fresh F admission or binding
+sites,69522,1,source write output only; no fresh F admission or binding
+fields,3124011,1,source write output only; no fresh F admission or binding
+types,191837,1,source write output only; no fresh F admission or binding

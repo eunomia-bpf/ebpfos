@@ -1,0 +1,22 @@
+{
+  "raw": "results/u-loop-order-20261026",
+  "scratch": "/var/tmp/ebpfos-u-loop-order-20261026",
+  "census": "results/wk-20261024T075947Z",
+  "applied_options": "",
+  "source_ir": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+  "original_ir": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+  "loop_contracts": "results/u-loop-contracts-20261026/ready-source-loops.jsonl.gz",
+  "write_types": "results/u-written-types-20261026/final-types.tsv.gz",
+  "loop_tool": "/var/tmp/ebpfos-u-loop-order-20261026/scope-loops",
+  "default_pipeline_changed": false,
+  "native_progress_rule": "E requires explicit original input and unchanged full source body; existing E contract with changed body is refused",
+  "kernel_patch": "tools/componentizer/tests/protocol_loops/verifier.patch",
+  "images": "results/u-protocol-loops-20261026",
+  "image_identity": "Linux 7.1.8 kernel source 973cde00bcc0432a6754c41b9aa6c5e178bcf8a1; isolated paired images; clang/LLD 18.1.3; unchanged budgets",
+  "rerun_source": "scope-loops --input SOURCE.bc --original SOURCE.bc --mode E --report source.jsonl --output candidate.bc --names results/u-source-memory-20261025/frozen-names.json --frozen frozen.csv",
+  "rerun_KVM": "python3 tools/componentizer/tests/protocol_loops/run.py --work /var/tmp/protocol-source-rerun --out results/protocol-source-rerun --images results/u-protocol-loops-20261026 --scope-tool SCOPE_LOOPS",
+  "scope": "serialized source diagnostics, fixed use-list-order control and honest saved-recipe labeling; no whole-image admission gain or new KVM guest",
+  "comparison": "ordinary SSA uses and detailed LLVM structural hashes, before/after bitcode read; diagnostics not proof",
+  "full_source": "20965 original functions; both frozen lists",
+  "Census_status": "01:18 cohort stopped due retired checks; replacement direct-only census incomplete; post-A-D gains unmeasured"
+}

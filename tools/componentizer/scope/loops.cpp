@@ -101,7 +101,7 @@ int main(int argc, char **argv) {
   if (verifyModule(*module, &errs())) return 3;
   if (!Output.empty()) {
     raw_fd_ostream output(Output, error); if (error) return 2;
-    WriteBitcodeToFile(*module, output);
+    WriteBitcodeToFile(*module, output, /* ShouldPreserveUseListOrder */ true);
   }
   if (!Names.empty()) {
     auto buffer = MemoryBuffer::getFile(Names); if (!buffer) return 2;

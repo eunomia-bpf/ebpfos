@@ -1,0 +1,4 @@
+case,passed
+previous_writer_drops_explicit_order,1
+preserving_writer_retains_order,1
+both_keep_detailed_IR_hash,1
