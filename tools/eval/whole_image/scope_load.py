@@ -23,7 +23,7 @@ from cache import Cache, read_verdict, verdict_key, write_packed_records
 from verdict_protocol import VerdictProtocols
 
 
-def load(build,run,indices,number,work,module=None,cache=None,context=None,protocols=None):
+def load(build,run,indices,number,work,module=None,cache=None,context=None,protocols=None,compact_fields=True):
     folder=work/str(number);folder.mkdir(parents=True,exist_ok=True)
     files={'loader':build/'loader'}
     keys={}
@@ -33,7 +33,10 @@ def load(build,run,indices,number,work,module=None,cache=None,context=None,proto
         files[obj.name]=obj
         if cache is not None:
             keys[index]=verdict_key(obj.read_bytes(),*context,protocols.for_object(obj.read_bytes(),index))
-    files.update(FieldTables(run).stage(folder,indices))
+    if compact_fields:
+        if protocols is None:protocols=VerdictProtocols(run,{})
+        files.update(FieldTables(run).stage(folder,indices,{i:files[str(i)+'.o']for i in indices},protocols))
+    else:files.update(FieldTables(run).stage(folder,indices))
     ids=folder/'ids';ids.write_text('\n'.join(map(str,indices))+'\n');files['ids']=ids
     one=folder/'one';one.write_text(ONE);files['one']=one
     launch=PREPARE

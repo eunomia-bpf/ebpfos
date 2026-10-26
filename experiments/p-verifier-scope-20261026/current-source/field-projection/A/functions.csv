@@ -1,0 +1,9 @@
+id,function,verification,admitted,own_body_verdict
+0,trace_raw_output_initcall_start,libbpf_failure,False,not_checked
+1,trace_raw_output_initcall_level,libbpf_failure,False,not_checked
+2,trace_raw_output_initcall_finish,libbpf_failure,False,not_checked
+15,warn_bootconfig,libbpf_failure,False,not_checked
+17,set_debug_rodata,libbpf_failure,False,not_checked
+20,loglevel,admitted,True,admitted
+21,initcall_blacklist,libbpf_failure,False,not_checked
+35,get_boot_config_from_initrd,libbpf_failure,False,not_checked

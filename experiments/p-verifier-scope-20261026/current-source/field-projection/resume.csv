@@ -1,0 +1,3 @@
+option,pid,ppid,selected_roots,selection_unchanged,recovered_complete_records,recovered_fresh_records,new_worker_started,whole_image_gain_measured
+A,1211553,1,128,True,98,98,True,False
+B,1211554,1,128,True,9,0,True,False

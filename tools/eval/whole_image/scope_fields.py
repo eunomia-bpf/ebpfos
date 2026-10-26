@@ -1,5 +1,8 @@
-"""Stage the common field table once, preserving each loader's exact bytes."""
+"""Stage shared or smaller field tables with identical bound permissions."""
 import gzip
+import io
+
+from verdict_protocol import btf_strings
 
 
 class FieldTables:
@@ -17,14 +20,39 @@ class FieldTables:
             raise ValueError('invalid linked field-authority table')
         return ((b''if self.base.endswith(b'\n')else b'\n')+body)if self.base else extra
 
-    def stage(self,folder,indices):
+    def compact_common(self,obj,protocols):
+        # The existing verdict protocol validates the entire common table.
+        # Unknown/invalid input keeps the full table and its original errors.
+        if not protocols.rows:return None
+        names=btf_strings(obj)
+        if names is None:return None
+        matched={position:line for name in names for position,line in protocols.rows.get(name,())}
+        # Retain one original row even if nothing binds. The C binder still
+        # performs its func_info validation, as it did for the full table.
+        first=next(line for line in io.BytesIO(self.base)
+            if line.strip() and line!=b'function\tbtf_id\toffset\tsize\n')
+        matched[0]=first
+        return b'function\tbtf_id\toffset\tsize\n'+b''.join(matched[n]for n in sorted(matched))
+
+    def compact(self,index,obj,protocols):
+        common=self.compact_common(obj,protocols)
+        return None if common is None else common+self.suffix(index)
+
+    def stage(self,folder,indices,objects=None,protocols=None):
         files={}
-        if self.base:files['base.fields.gz']=self.path
+        fallback=False
         for index in indices:
+            compact=self.compact(index,objects[index].read_bytes(),protocols)if objects is not None else None
+            if compact is not None:
+                path=folder/(str(index)+'.fields.gz')
+                path.write_bytes(gzip.compress(compact,compresslevel=1,mtime=0));files[path.name]=path
+                continue
+            fallback=True
             extra=self.suffix(index)
             if extra:
                 path=folder/(str(index)+'.fields-extra.gz')
                 path.write_bytes(gzip.compress(extra,compresslevel=1,mtime=0));files[path.name]=path
+        if fallback and self.base:files['base.fields.gz']=self.path
         return files
 
 
@@ -32,7 +60,10 @@ PREPARE='if [ -f /base.fields.gz ]; then /bin/busybox gzip -dc /base.fields.gz >
 ONE='''#!/bin/busybox sh
 fields=""
 if [ -f /base.fields ]; then fields=/base.fields; fi
-if [ -f /$1.fields-extra.gz ]; then
+if [ -f /$1.fields.gz ]; then
+ fields=/output/$1.fields
+ /bin/busybox gzip -dc /$1.fields.gz > "$fields" || exit 1
+elif [ -f /$1.fields-extra.gz ]; then
  fields=/output/$1.fields
  if [ -f /base.fields ]; then /bin/busybox cat /base.fields > "$fields"; else : > "$fields"; fi
  /bin/busybox gzip -dc /$1.fields-extra.gz >> "$fields" || exit 1

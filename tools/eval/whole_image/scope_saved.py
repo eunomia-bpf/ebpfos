@@ -27,6 +27,7 @@ def main():
     for name in ['raw','source','report','frozen']:p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--session',required=True)
     p.add_argument('--planned',type=int,required=True,help='Original count from retained worker stdout')
+    p.add_argument('--selection',type=Path,help='Original selection when the interrupted loader saved it')
     a=p.parse_args();raw=a.raw.resolve();report=a.report.resolve();report.mkdir(parents=True,exist_ok=True)
     with gzip.open(a.source/'function-debug-names.tsv.gz','rt')as stream:configure_names(list(csv.reader(stream,delimiter='\t')))
     with gzip.open(a.source/'compilation-only.jsonl.gz','rt')as stream:
@@ -71,7 +72,8 @@ def main():
             own_body_admitted=sum(names[name].get('admitted',False)for name in cohort if name in names),new_verifier_runs=0,new_binding_replay=False))
     write(report/'frozen.csv',frozen,list(frozen[0]))
     (report/'config.json').write_text(json.dumps(dict(raw=str(raw),source=str(a.source),session=a.session,planned=a.planned,
-        archives=archives,selection_recorded_before_loading=False,frozen=str(a.frozen)),indent=2)+'\n')
+        archives=archives,selection_recorded_before_loading=bool(a.selection),selection=str(a.selection)if a.selection else None,
+        frozen=str(a.frozen)),indent=2)+'\n')
     print(json.dumps(summary),flush=True)
 
 

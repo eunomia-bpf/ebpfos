@@ -1,0 +1,5 @@
+case,option,programs,C_binder_rows_equal,C_bound_rows,KVM_outcomes_equal,old_per_object_full_compressed_bytes,shared_common_compressed_bytes,projected_compressed_bytes,whole_image_gain_measured
+A,A,8,True,29604,True,69101937,8189117,120637,False
+B,B,8,True,29604,True,69101937,8189117,120637,False
+control,C,8,True,39318,True,69118430,8205276,163276,False
+positive,C,1,True,126,True,8631789,8140158,516,False
