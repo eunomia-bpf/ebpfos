@@ -1,0 +1,4 @@
+observed_at,option,supervisor_pid,supervisor_alive,stage,affected_inputs,recovered_preparations,whole_image_measurement_complete,baseline_complete,previous_worker_termination_cause,admission_gain_measured
+2026-10-26T09:26:47.833096+00:00,A,850943,True,measurement,15247,322,False,False,unrecorded,False
+2026-10-26T09:26:47.833096+00:00,B,850944,True,measurement,13977,361,False,False,unrecorded,False
+2026-10-26T09:26:47.833096+00:00,C,850945,True,measurement,6140,929,False,False,unrecorded,False

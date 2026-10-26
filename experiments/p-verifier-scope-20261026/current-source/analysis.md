@@ -11,3 +11,5 @@ Further step paragraphs and CSVs cover the [C prototype repair](prototype-repair
 The complete register-layout retries and CSVs are [B step 13](B-registers/analysis.md) (zero compiler losses) and [A step 14](A-registers/analysis.md) (one stack-limit loss, none frozen). [Step 15](load-policy/analysis.md) corrects the load path to match the baseline before accepting any verifier delta. The three affected-load comparisons remain in progress.
 
 [Step 16 and CSVs](compiler-whole-image/analysis.md) account for every original/helper compiler result. Verifier gain order, default integration and final function tiers remain pending.
+
+[Step 17 and CSV](worker-recovery/analysis.md) recover absent workers with persistent process sessions. Earlier queued status was not a completed measurement; whole-image verifier gains remain pending.
