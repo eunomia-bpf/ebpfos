@@ -1,0 +1,4 @@
+option,originals,candidate_originals,candidate_calls,native_interfaces,admission_gain,gain_measured
+A,20965,4132,,,,False
+B,20965,1901,,,,False
+C,20965,462,771,297,,False

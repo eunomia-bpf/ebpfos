@@ -33,6 +33,7 @@ def main():
     p.add_argument('--inputs',type=Path,help='Matched extracted input manifest, including generated helpers')
     p.add_argument('--before',type=Path,help='Directory containing matched pre-option inputs')
     p.add_argument('--option',choices=['A','B','C'],default='C')
+    p.add_argument('--reuse-baseline',action='store_true',help='Reuse byte-matched retained baseline compiler results')
     a=p.parse_args();config=json.loads(a.config.read_text());source=Path(config['source_run']).resolve()
     work=a.work.resolve();raw=a.raw.resolve();report=a.report.resolve()
     if work.is_relative_to('/workspaces'):p.error('compiler scratch must be on node disk')
@@ -45,7 +46,8 @@ def main():
     runner.KERNEL_BUILD=Path(config['image_btf']).resolve().parent;runner.BPF_CPU=identity['bpf_cpu'];runner.CACHE=None
     if runner.digest(runner.KERNEL_BUILD/'vmlinux')!=identity['input']['vmlinux.btf']:
         raise ValueError('source snapshot requires its matching image')
-    runner.FROZEN_STAGES=checked_stages(identity['lowering_stages'],'direct','whole_image')
+    runner.FROZEN_STAGES=checked_stages([stage for stage in identity['lowering_stages']
+        if stage[0]!='check-scope'],'direct','whole_image')
     call_types=build/'source-callsite-types.json';call_types.write_bytes(gzip.decompress((source/'source-callsite-types.json.gz').read_bytes()))
     runner.SOURCE_CALLSITE_TYPES=SourceCallsiteTypes(call_types)
     packed(raw/'identity.json.gz',dict(source_snapshot=str(source),source_compiler=identity['git'],
@@ -72,6 +74,23 @@ def main():
             saved=raw/arm/(index+'.json.gz')
             if saved.exists():result=json.load(gzip.open(saved,'rt'))
             else:
+                reused=None
+                baseline_row=source/'rows'/(index+'.json.gz')
+                if a.reuse_baseline and a.inputs and baseline_row.is_file():
+                    before=json.load(gzip.open(baseline_row,'rt'))
+                    if before['function']!=row['function'] or before['input_ir_hash']!=row['before_SHA256']:
+                        raise ValueError('baseline source mismatch: '+index)
+                    if arm=='before' or row['before_SHA256']==row[a.option+'_SHA256']:reused=before
+                if reused is not None:
+                    result=dict(compiled=reused['compiled'],stage=reused['compiler_stage'],diagnostic='',
+                        reused_from=str(baseline_row),input_SHA256=row[arm+'_SHA256'])
+                    if reused['compiled']:
+                        for leaf,suffix in [('objects','.o.gz'),('units','.bc.gz')]:
+                            target=raw/arm/leaf/(index+suffix);target.parent.mkdir(parents=True,exist_ok=True)
+                            shutil.copyfile(source/leaf/(index+suffix),target)
+                    packed(saved,result)
+                    outcome[arm+'_compiled']=result['compiled'];outcome[arm+'_stage']=result['stage']
+                    continue
                 folder=work/arm/index;folder.mkdir(parents=True,exist_ok=True);unit=folder/'source.bc'
                 if arm=='before':
                     if a.before:shutil.copyfile(a.before/(index+'.bc'),unit)

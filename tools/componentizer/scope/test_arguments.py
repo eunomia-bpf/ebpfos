@@ -56,5 +56,27 @@ unsigned long explicit_nullable(struct rb_node *p __attribute__((btf_decl_tag("a
                 if row['changed_arguments']:
                     text=subprocess.check_output(['llvm-dis-18',row['output'],'-o','-'],text=True)
                     assert '!ebpfos.verifier.scope' in text
+        # A loop helper executes its callback in the caller's context. The
+        # caller must retain D when only that callback selects the CPU/task.
+        callbacks=w/'callbacks.ll';callbacks.write_text('''
+target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
+define i64 @callback(i64 %i, ptr %context) {
+  %task = call ptr inttoptr (i64 158 to ptr)()
+  ret i64 0
+}
+define i64 @callback_caller() {
+  %result = call i64 inttoptr (i64 181 to ptr)(i32 4, ptr @callback, ptr null, i64 0)
+  ret i64 %result
+}
+define i64 @ordinary() { ret i64 0 }
+''')
+        manifest.write_text(f'0\tcallback_caller\t{callbacks}\n1\tordinary\t{callbacks}\n')
+        target=w/'D';target.mkdir()
+        rows=[json.loads(line)for line in subprocess.check_output(
+            [str(a.tool),str(a.btf),str(manifest),'D',str(target)],text=True).splitlines()]
+        assert rows[0]['D_candidate'] and rows[0]['D_direct_operations']==0,rows
+        assert rows[0]['D_context_sources']==['bpf_get_current_task_btf'],rows
+        assert not rows[1]['D_candidate'],rows
+        subprocess.run(['llvm-diff-18',str(callbacks),str(target/'0.bc')],check=True)
     print('source NULL and conditional paths retained; scalar excluded; all candidate instructions unchanged; LLVM validation passed')
 if __name__=='__main__':main()

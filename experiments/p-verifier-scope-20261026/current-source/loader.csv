@@ -1,0 +1,5 @@
+function,rc,admitted,scope
+__probestub_initcall_start,0,True,loader control only; archived checked objects; no admission gain
+__probestub_initcall_level,0,True,loader control only; archived checked objects; no admission gain
+__probestub_initcall_finish,0,True,loader control only; archived checked objects; no admission gain
+set_reset_devices,0,True,loader control only; archived checked objects; no admission gain

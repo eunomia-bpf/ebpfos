@@ -1,0 +1,7 @@
+list,function,before_compiled,compiled,before_own_admitted,own_admitted,before_closure,closure,in_place_binding_measured
+old,handle_irq_desc,False,True,False,False,False,False,False
+old,intel_pmu_check_period,False,True,False,False,False,False,False
+old,is_visible,False,True,False,False,False,False,False
+old,perf_adjust_period,False,True,False,False,False,False,False
+old,timecounter_init,False,True,False,False,False,False,False
+old,uart_xchar_out,False,True,False,False,False,False,False

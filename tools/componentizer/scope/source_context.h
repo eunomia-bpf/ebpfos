@@ -53,6 +53,12 @@ struct SourceContext {
             case BPF_FUNC_this_cpu_ptr:operation="bpf_this_cpu_ptr";break;
             case BPF_FUNC_get_current_task_btf:operation="bpf_get_current_task_btf";break;
             }
+            // These helpers invoke the supplied callback synchronously.
+            // Its CPU/context assumptions also belong to this caller.
+            auto helper=number->getZExtValue();
+            if((helper==BPF_FUNC_loop || helper==BPF_FUNC_for_each_map_elem) && call->arg_size()>1)
+              if(auto *callback=dyn_cast<Function>(call->getArgOperand(1)->stripPointerCastsAndAliases()))
+                if(!callback->isDeclaration())callers[callback].insert(&function);
           }
         }
         if(!operation.empty()){sources[&function].insert(operation);++directOperations[&function];}

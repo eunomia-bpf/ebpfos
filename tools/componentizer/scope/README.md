@@ -83,7 +83,8 @@ progress assumptions are described in the
 preparation. This retains functions that failed the archived compiler; a late
 scan of only successful units misses those possible gains.
 `scope_source_arguments.py` records this complete source cohort. D records
-actual typed per-CPU operations and their direct defined callers through
+actual typed per-CPU operations, their direct defined callers and synchronous
+helper callback callers through
 `SourceContext`; it does not remove context checks. Bitcode writing preserves
 use-list order so adding metadata does not change instruction selection.
 

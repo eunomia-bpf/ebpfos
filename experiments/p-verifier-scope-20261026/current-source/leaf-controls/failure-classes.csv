@@ -1,0 +1,7 @@
+class,functions,sample
+unresolved_symbol,23,libbpf: extern (func ksym) '__ebpfos_scope_C_field_59082_512_9c410fb9de4f4a5263c32495aaa1049cd375dd140973c2aab19a8c5872a06761': func_proto [169] incompatible with scope_fields [50977]
+pointer_provenance,14,R6 invalid mem access 'mem_or_null'
+load_entry,11,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+btf_prototype,7,"arg#0 pointer type STRUCT x86_pmu must point to scalar, or struct with scalar"
+ownership,4,R1 must be referenced or trusted
+verifier_limit,1,The sequence of 8193 jumps is too complex.

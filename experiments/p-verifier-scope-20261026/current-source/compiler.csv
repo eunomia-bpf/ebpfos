@@ -1,0 +1,3 @@
+option,scope,pairs,before_compiled,C_compiled,gains,losses,admission_gain_measured
+C,originals,506,33,312,279,0,False
+C,helpers,65,31,61,30,0,False
