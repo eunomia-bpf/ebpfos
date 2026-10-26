@@ -1,0 +1,4 @@
+option,retained_preparation_outcomes,retained_completed_objects,object_archives_unchanged,linked_tables_present,linked_metadata_unchanged,incomplete_archives_preserved,measurement_identity_unchanged,start_available_GB,fresh_reader_worker_running,new_KVM_runs_in_repair,whole_image_gain_measured
+A,4034,3875,3875,3875,3875,0,True,20,True,0,False
+B,4023,3859,3859,3859,3859,0,True,20,True,0,False
+C,1657,1437,1437,1437,1437,0,True,16,True,0,False

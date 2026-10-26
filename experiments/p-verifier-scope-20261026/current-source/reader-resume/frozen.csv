@@ -1,0 +1,7 @@
+option,cohort,names,retained_load_inputs,retained_inputs_changed,complete_binding_replay
+A,old,3707,540,0,False
+A,new,1465,85,0,False
+B,old,3707,503,0,False
+B,new,1465,68,0,False
+C,old,3707,144,0,False
+C,new,1465,3,0,False
