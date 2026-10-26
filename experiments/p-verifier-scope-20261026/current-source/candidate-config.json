@@ -18,5 +18,6 @@
   "scope_tools": "results/p-verifier-scope-20261026/matched-tools",
   "scope_tool": "/var/tmp/ebpfos-p/verifier-scope-20261026/scope-open-fields-next",
   "source_prepared_sha256": "4fc92675d524740dcb56e271df29e9e90ae8e061fb7353b1b51cb99bd0170bcf",
-  "candidate_classification_run": "results/wk-20261024T075947Z"
+  "candidate_classification_run": "results/wk-20261024T075947Z",
+  "classification_rows": "results/p-verifier-scope-20261026/baseline-root-outcomes.jsonl.gz"
 }

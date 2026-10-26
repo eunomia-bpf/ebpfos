@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import gzip
 from pathlib import Path
 import sys
+import shutil
 
 CODE=Path(__file__).resolve().parent
 ROOT=CODE.parents[2]
@@ -26,12 +27,19 @@ def load(build,run,indices,number,work,module=None):
         files[obj.name]=obj
         fields=authority(run,index)
         if fields:
-            path=folder/(str(index)+'.fields');path.write_bytes(fields);files[path.name]=path
+            path=folder/(str(index)+'.fields.gz')
+            path.write_bytes(gzip.compress(fields,compresslevel=1,mtime=0));files[path.name]=path
     ids=folder/'ids';ids.write_text('\n'.join(map(str,indices))+'\n');files['ids']=ids
     one=folder/'one';one.write_text('''#!/bin/busybox sh
 fields=""
-if [ -f /$1.fields ]; then fields=/$1.fields; fi
+if [ -f /$1.fields.gz ]; then
+ fields=/output/$1.fields
+ /bin/busybox gzip -dc /$1.fields.gz > "$fields" || exit 1
+fi
 /loader /$1.o /output/$1 $fields > /output/$1.libbpf 2>&1
+result=$?
+if [ -n "$fields" ]; then /bin/busybox rm -f "$fields"; fi
+exit "$result"
 ''');files['one']=one
     launch=''
     if module:
@@ -50,7 +58,9 @@ if [ -f /$1.fields ]; then fields=/$1.fields; fi
     if module and int(gzip.decompress((output/'module.rc.gz').read_bytes())):
         raise RuntimeError('C interface module did not load; '+str(output))
     contents={path.name[:-3]:gzip.decompress(path.read_bytes())for path in output.glob('*.gz')}
-    return runner.completed_load_records(contents,indices)
+    results=runner.completed_load_records(contents,indices)
+    shutil.rmtree(folder)
+    return results
 
 
 def verify(build,run,indices,rows,work,module=None,jobs=2,batch_size=32):

@@ -25,6 +25,7 @@ from scope_load import verify
 from subprograms import collect_evidence, configure_names
 from report import complete_functions
 from native_dependencies import ebpf_callees
+from compiled_calls import unresolved_direct_calls, refuse_missing_calls
 
 
 def packed(path,value):
@@ -52,8 +53,12 @@ def main():
     p.add_argument('--option',choices=['A','B','C'],required=True)
     p.add_argument('--calls',type=Path);p.add_argument('--module',type=Path)
     p.add_argument('--leaf-controls',action='store_true',help='Only paired compiled leaves; no whole-image delta')
+    p.add_argument('--compiler-baseline',action='store_true',help='Measure variant now; compare only after baseline KVM completes')
+    p.add_argument('--compare-only',action='store_true',help='Join completed affected loads with the completed baseline')
+    p.add_argument('--affected',type=Path,help='Actual compiled-import dependency scan; retains source closure accounting')
     p.add_argument('--jobs',type=int,default=4);p.add_argument('--guest-jobs',type=int,default=2)
     a=p.parse_args();config=json.loads(a.config.read_text());source=Path(config['source_run']).resolve()
+    if a.compare_only and(a.compiler_baseline or a.leaf_controls):p.error('comparison requires a completed full baseline')
     work=a.work.resolve();raw=a.raw.resolve();report=a.report.resolve()
     if work.is_relative_to('/workspaces'):p.error('scratch must be on node disk')
     for folder in [work,raw,report]:folder.mkdir(parents=True,exist_ok=True)
@@ -84,7 +89,13 @@ def main():
         before={}
         for path in (source/'rows').glob('*.json.gz'):
             row=json.load(gzip.open(path,'rt'));before[int(row['id'])]=row
+    elif a.compiler_baseline:
+        with gzip.open(source/'compilation-only.jsonl.gz','rt')as stream:
+            before={int(row['id']):row for line in stream if(row:=json.loads(line))}
     else:before=read_rows(source)
+    for row in before.values():
+        row.setdefault('verification','pending'if row['compiled']else'not_compiled')
+        row.setdefault('admitted',False)
     if not a.leaf_controls and set(before)!={int(r['id'])for r in inventory}:
         raise ValueError('baseline must contain every original and helper outcome')
     graph={r['function']:r for r in inventory};changed=set()
@@ -93,9 +104,21 @@ def main():
         with path.open()as stream:
             replacements.update({r['function']:r for r in csv.DictReader(stream,delimiter='\t')})
     native=set()
+    emitted={}
+    with gzip.open(source/'compiled-calls.tsv.gz','rt')as stream:
+        for entry in csv.DictReader(stream,delimiter='\t'):
+            emitted[int(entry['id'])]=set(filter(None,entry['callees'].split(',')))
     if a.option=='C':
         if not a.calls or not a.module:p.error('C requires --calls and --module')
         calls=json.load(gzip.open(a.calls,'rt'));native={r['name']for r in calls['native_interfaces']}
+    for entry in inputs:
+        obj=a.compiled/a.option/'objects'/(entry['id']+'.o.gz')
+        if obj.is_file():
+            record=replacements[entry['function']]
+            emitted[int(entry['id'])]=unresolved_direct_calls(gzip.decompress(obj.read_bytes()))
+            targets=set(filter(None,record['callees'].split(',')))
+            targets|=emitted[int(entry['id'])]
+            record['callees']=','.join(sorted(targets))
     if a.leaf_controls:
         selected_inputs=[]
         for entry in inputs:
@@ -133,6 +156,12 @@ def main():
     affected=set(changed);pending=list(changed)
     while pending:
         for caller in reverse[pending.pop()]-affected:affected.add(caller);pending.append(caller)
+    source_affected=len(affected)
+    if a.affected:
+        actual=json.load(gzip.open(a.affected,'rt'))
+        if actual['option']!=a.option:raise ValueError('affected option mismatch')
+        affected=set(actual['affected'])
+        if not changed<=affected:raise ValueError('changed units missing from affected scan')
     for leaf,suffix in [('objects','.o.gz'),('units','.bc.gz')]:
         folder=raw/leaf;folder.mkdir(exist_ok=True)
         for index,row in rows.items():
@@ -145,21 +174,42 @@ def main():
     if fields.is_file():shutil.copyfile(fields,raw/fields.name)
     (raw/'link').mkdir(exist_ok=True);(raw/'load-objects').mkdir(exist_ok=True)
     selected=[index for index,row in rows.items()if row['function']in affected]
-    for index in selected:
-        rows[index].update(verification='pending',admitted=False)
-        for key in ['own_body_verdict','own_body_message','own_body_evidence','subprogram_verdicts',
-                    'retained_global_successes','closure_blocker']:rows[index].pop(key,None)
+    if a.compare_only:
+        with gzip.open(raw/'measured-affected.jsonl.gz','rt')as stream:
+            measured={int(row['id']):row for line in stream if(row:=json.loads(line))}
+        if set(measured)!=set(selected):raise ValueError('affected measurement is incomplete')
+        for index in selected:rows[index]=measured[index]
+    else:
+        for index in selected:
+            rows[index].update(verification='pending',admitted=False)
+            for key in ['own_body_verdict','own_body_message','own_body_evidence','subprogram_verdicts',
+                        'retained_global_successes','closure_blocker','global_root_verified']:
+                rows[index].pop(key,None)
     packed(raw/'identity.json.gz',dict(option=a.option,baseline=str(source),compiler=identity['compiler'],
         image=identity['input'],changed_units=len(changed),affected_units=len(selected),
         native_module_SHA256=runner.digest(a.module)if a.module else None,source_checks_inserted=False,
+        source_affected_units=source_affected,unchanged_body_verdicts_reused=not a.compiler_baseline,
         scope='paired leaf controls'if a.leaf_controls else'whole-image option comparison'))
-    runner.assemble_all(build,raw,None,list(graph.values()),rows,a.jobs,indices=selected,standalone_units=True)
-    ready=[index for index in selected if rows[index]['verification']=='ready']
-    verify(build,raw,ready,rows,work/'guests',a.module,a.guest_jobs)
+    ready=[]
+    if not a.compare_only:
+        recovered=runner.recover_preparations(raw,[rows[index]for index in selected])
+        refused=refuse_missing_calls(list(graph.values()),rows,emitted,
+            lambda index:gzip.decompress((raw/'objects'/(str(index)+'.o.gz')).read_bytes()))
+        packed(raw/'load-dependency-refusals.json.gz',dict(scope='existing emitted-call dependency check; no verifier rejection',rows=refused))
+        print('scope preparation',len(selected),'affected units;',recovered,'retained outcomes;',len(refused),'known missing-call refusals',flush=True)
+        runner.assemble_all(build,raw,None,list(graph.values()),rows,a.jobs,indices=selected,standalone_units=True)
+        ready=[index for index in selected if rows[index]['verification']=='ready']
+        verify(build,raw,ready,rows,work/'guests',a.module,a.guest_jobs)
     collect_evidence(list(rows.values()))
+    if a.compiler_baseline:
+        runner.packed_rows(raw/'measured-affected.jsonl.gz',[rows[index]for index in selected])
+        packed(raw/'measurement.json.gz',dict(option=a.option,affected=len(selected),new_KVM_loads=len(ready),
+            baseline_KVM_comparison_pending=True,whole_image_admission_gain_measured=False))
+        print(json.dumps(dict(affected=len(selected),new_KVM_loads=len(ready),baseline_comparison='pending')),flush=True)
+        return
     complete=complete_functions(list(rows.values()),graph)
     for row in rows.values():row['closure_complete']=row['function']in complete
-    # Record exact observed tiers separately from compilation and admission.
+    # Record compiler and verifier outcomes without inferring option tiers.
     all_rows=[]
     for index,row in sorted(rows.items()):
         previous=before[index]

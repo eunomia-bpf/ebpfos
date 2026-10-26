@@ -1,0 +1,3 @@
+list,names,affected,before_compiled,option_compiled,losses,verifier_binding_comparison
+old,3707,740,3359,3359,0,False
+new,1465,87,1465,1465,0,False

@@ -31,7 +31,8 @@ def main():
             stderr=q.stderr.decode(errors='replace'))).encode(),mtime=0));q.check_returncode()
     rows=[json.loads(line)for line in gzip.open(saved,'rt')]
     baseline={}
-    with gzip.open(Path(config['source_run'])/'per-function.jsonl.gz','rt')as stream:
+    classification=Path(config['classification_rows'])if config.get('classification_rows')else Path(config['source_run'])/'per-function.jsonl.gz'
+    with gzip.open(classification,'rt')as stream:
         for line in stream:
             r=json.loads(line);baseline[r['function']]={k:r[k]for k in ['id','compiled','compiler_stage']}
     all_rows=rows
