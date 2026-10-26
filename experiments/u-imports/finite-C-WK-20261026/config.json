@@ -4,12 +4,23 @@
     "WK128": "results/wk-ready-verification-20261026-wave05/per-function.jsonl.gz",
     "C93": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-snapshot-02/functions.jsonl.gz",
     "WK06": "results/wk-ready-verification-20261026-wave06/per-function.jsonl.gz",
-    "C64": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-snapshot-03/functions.jsonl.gz"
+    "C64": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-snapshot-03/functions.jsonl.gz",
+    "A559": [
+      "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-partial/functions.jsonl.gz"
+    ],
+    "B559": [
+      "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-partial/functions.jsonl.gz"
+    ],
+    "C51": [
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0000/functions.jsonl.gz",
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0001/functions.jsonl.gz",
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0002/functions.jsonl.gz"
+    ]
   },
   "raw": "results/u-finite-C-WK-20261026",
   "original_loop_inventory": "results/u-finite-C-WK-20261026/E.jsonl.gz",
   "source_written_types": "results/u-finite-C-WK-20261026/source-types.tsv.gz",
-  "scope": "Five finite cohorts ranked separately, plus overlapping matched pairs kept outside the finite counts; not combined A-D",
+  "scope": "Eight selected cohorts ranked separately; A559/B559 are complete records from incomplete interrupted batches; overlapping matched pairs remain separate; not combined A-D",
   "post_A_D": false,
   "new_U_compiler_calls": 0,
   "new_U_KVM_runs": 0,

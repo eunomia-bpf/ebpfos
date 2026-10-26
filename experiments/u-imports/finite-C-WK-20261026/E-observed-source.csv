@@ -6,3 +6,6 @@ WK06,load,parse_pci,admitted,strcmp,False,1,0
 WK06,load,parse_acpi,admitted,strcmp,False,1,0
 WK06,own,__acpi_acquire_global_lock,rejected,__acpi_acquire_global_lock,False,1,0
 WK06,load,__acpi_acquire_global_lock,rejected,__acpi_acquire_global_lock,False,1,0
+A559,load,vsyscall_setup,admitted,strcmp,False,1,0
+A559,load,tsc_read_refs,admitted,acpi_pm_read_verified,False,1,0
+B559,load,tsc_read_refs,admitted,acpi_pm_read_verified,False,1,0

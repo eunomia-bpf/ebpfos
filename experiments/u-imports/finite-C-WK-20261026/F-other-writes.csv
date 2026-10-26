@@ -1,0 +1,3 @@
+cohort,function,own_body_verdict,message,missing_field_authority,source_authority_request_emitted,new_authority_rows
+A559,idt_invalidate,rejected,"write into map forbidden, value_size=10 off=0 size=10",False,False,0
+B559,idt_invalidate,rejected,"write into map forbidden, value_size=10 off=0 size=10",False,False,0

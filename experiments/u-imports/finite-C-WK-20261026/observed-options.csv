@@ -7,3 +7,6 @@ WK06,parse_pci,load,E,verifier or load preparation,loop_bound,infinite loop dete
 WK06,parse_acpi,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 90
 WK06,__acpi_acquire_global_lock,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 32
 WK06,__acpi_acquire_global_lock,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 32
+A559,vsyscall_setup,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 39
+A559,tsc_read_refs,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 84
+B559,tsc_read_refs,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 84

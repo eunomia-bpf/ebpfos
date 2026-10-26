@@ -34,3 +34,51 @@ C64,own,1,body not checked,unresolved_symbol,63,,,,unrecorded,False,False,machin
 C64,own,2,body not checked,load_entry,1,,,,unrecorded,False,False,ioapic_configure_entry
 C64,load,1,verifier or load preparation,unresolved_symbol,63,,,,unrecorded,False,False,machine_power_off;native_machine_restart;native_machine_power_off
 C64,load,2,verifier or load preparation,btf_prototype,1,,,,unrecorded,False,False,ioapic_configure_entry
+A559,own,1,body not checked,unresolved_symbol,458,,,,unrecorded,False,False,try_to_run_init_process;__do_trace_initcall_level;__do_trace_initcall_start
+A559,own,2,verifier or load preparation,pointer_provenance,13,,,,unrecorded,False,False,do_reset;do_header;do_collect
+A559,own,3,body not checked,load_entry,11,,,,unrecorded,False,False,bts_update;decode_branch_type;set_vsyscall_pgtable_user_bits
+A559,own,4,verifier or load preparation,other,9,,,,unrecorded,False,False,init_rootfs;split_fs_names;__cyc2ns_read
+A559,own,5,verifier or load preparation,offset_bounds,7,,,,unrecorded,False,False,load_direct_gdt;perf_arch_instruction_pointer;perf_assign_events
+A559,own,6,verifier or load preparation,memory_bounds,6,,,,unrecorded,False,False,hybrid_td_is_visible;hybrid_events_is_visible;hybrid_tsx_is_visible
+A559,own,7,verifier or load preparation,btf_prototype,2,,,,unrecorded,False,False,lpj_setup;fixup_bad_iret
+A559,own,8,verifier or load preparation,global_linkage,1,,,,unrecorded,False,False,intel_pebs_isolation_quirk
+A559,own,9,verifier or load preparation,memory_write_authority,1,,,,unrecorded,False,False,idt_invalidate
+A559,own,10,verifier or load preparation,return_abi,1,,,,unrecorded,False,False,zhaoxin_get_event_constraints
+A559,own,11,verifier or load preparation,verifier_limit,1,,,,unrecorded,False,False,native_write_cr4
+A559,load,1,verifier or load preparation,unresolved_symbol,458,,,,unrecorded,False,False,try_to_run_init_process;__do_trace_initcall_level;__do_trace_initcall_start
+A559,load,2,verifier or load preparation,btf_prototype,14,,,,unrecorded,False,False,bts_update;lpj_setup;root_delay_setup
+A559,load,3,verifier or load preparation,pointer_provenance,14,,,,unrecorded,False,False,do_reset;do_header;do_collect
+A559,load,4,verifier or load preparation,offset_bounds,9,,,,unrecorded,False,False,load_direct_gdt;perf_arch_instruction_pointer;perf_assign_events
+A559,load,5,verifier or load preparation,other,9,,,,unrecorded,False,False,init_rootfs;split_fs_names;__cyc2ns_read
+A559,load,6,verifier or load preparation,memory_bounds,6,,,,unrecorded,False,False,hybrid_td_is_visible;hybrid_events_is_visible;hybrid_tsx_is_visible
+A559,load,7,verifier or load preparation,loop_bound,2,,,,unrecorded,False,False,vsyscall_setup;tsc_read_refs
+A559,load,8,verifier or load preparation,verifier_limit,2,,,,unrecorded,False,False,native_write_cr4;__native_tlb_flush_global
+A559,load,9,verifier or load preparation,global_linkage,1,,,,unrecorded,False,False,intel_pebs_isolation_quirk
+A559,load,10,verifier or load preparation,memory_write_authority,1,,,,unrecorded,False,False,idt_invalidate
+A559,load,11,verifier or load preparation,return_abi,1,,,,unrecorded,False,False,zhaoxin_get_event_constraints
+A559,load,12,verifier or load preparation,stack,1,,,,unrecorded,False,False,sync_regs
+B559,own,1,body not checked,unresolved_symbol,477,,,,unrecorded,False,False,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+B559,own,2,body not checked,load_entry,18,,,,unrecorded,False,False,bts_update;cpu_topology_fixup_amd;decode_branch_type
+B559,own,3,verifier or load preparation,pointer_provenance,14,,,,unrecorded,False,False,do_reset;do_header;do_collect
+B559,own,4,verifier or load preparation,offset_bounds,6,,,,unrecorded,False,False,load_direct_gdt;perf_arch_instruction_pointer;perf_assign_events
+B559,own,5,verifier or load preparation,btf_prototype,4,,,,unrecorded,False,False,lpj_setup;fixup_bad_iret;e820__mapped_raw_any
+B559,own,6,verifier or load preparation,other,2,,,,unrecorded,False,False,init_rootfs;split_fs_names
+B559,own,7,verifier or load preparation,global_linkage,1,,,,unrecorded,False,False,intel_pebs_isolation_quirk
+B559,own,8,verifier or load preparation,memory_bounds,1,,,,unrecorded,False,False,debug_alt
+B559,own,9,verifier or load preparation,memory_write_authority,1,,,,unrecorded,False,False,idt_invalidate
+B559,own,10,verifier or load preparation,return_abi,1,,,,unrecorded,False,False,zhaoxin_get_event_constraints
+B559,own,11,verifier or load preparation,verifier_limit,1,,,,unrecorded,False,False,native_write_cr4
+B559,load,1,verifier or load preparation,unresolved_symbol,477,,,,unrecorded,False,False,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+B559,load,2,verifier or load preparation,pointer_provenance,16,,,,unrecorded,False,False,loglevel;do_reset;do_header
+B559,load,3,verifier or load preparation,other,15,,,,unrecorded,False,False,cpu_topology_fixup_amd;init_rootfs;split_fs_names
+B559,load,4,verifier or load preparation,btf_prototype,10,,,,unrecorded,False,False,bts_update;lpj_setup;root_delay_setup
+B559,load,5,verifier or load preparation,offset_bounds,6,,,,unrecorded,False,False,load_direct_gdt;perf_arch_instruction_pointer;perf_assign_events
+B559,load,6,verifier or load preparation,verifier_limit,2,,,,unrecorded,False,False,native_write_cr4;__native_tlb_flush_global
+B559,load,7,verifier or load preparation,global_linkage,1,,,,unrecorded,False,False,intel_pebs_isolation_quirk
+B559,load,8,verifier or load preparation,loop_bound,1,,,,unrecorded,False,False,tsc_read_refs
+B559,load,9,verifier or load preparation,memory_bounds,1,,,,unrecorded,False,False,debug_alt
+B559,load,10,verifier or load preparation,memory_write_authority,1,,,,unrecorded,False,False,idt_invalidate
+B559,load,11,verifier or load preparation,return_abi,1,,,,unrecorded,False,False,zhaoxin_get_event_constraints
+B559,load,12,verifier or load preparation,stack,1,,,,unrecorded,False,False,sync_regs
+C51,own,1,body not checked,unresolved_symbol,51,,,,unrecorded,False,False,io_apic_init_mappings;ioapic_setup_resources;ftrace_replace_code
+C51,load,1,verifier or load preparation,unresolved_symbol,51,,,,unrecorded,False,False,io_apic_init_mappings;ioapic_setup_resources;ftrace_replace_code

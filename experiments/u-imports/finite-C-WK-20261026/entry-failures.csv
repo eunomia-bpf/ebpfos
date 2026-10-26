@@ -7,3 +7,32 @@ WK128,setup_clear_cpu_cap,not_checked,call_structure,recursive call from __wk_bt
 WK128,nosgx,not_checked,call_structure,recursive call from __wk_btf_646f5f636c6561725f6370755f636170() to __wk_btf_646f5f636c6561725f6370755f636170(),False
 WK06,__apply_microcode,not_checked,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_5f5f6170706c795f6d6963726f636f6465'),False
 C64,ioapic_configure_entry,not_checked,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_696f617069635f636f6e6669677572655f656e747279'),False
+A559,bts_update,not_checked,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6274735f757064617465'),False
+A559,decode_branch_type,not_checked,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6465636f64655f6272616e63685f74797065'),False
+A559,set_vsyscall_pgtable_user_bits,not_checked,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_7365745f7673797363616c6c5f70677461626c655f757365725f62697473'),False
+A559,text_poke_memset,not_checked,btf_prototype,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,False
+A559,__memcpy,not_checked,btf_prototype,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,False
+A559,sync_regs,not_checked,stack,[47] VAR init_stack type_id=46 linkage=2 Linkage not supported,False
+A559,pt_topa_entry_for_page,not_checked,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_70745f746f70615f656e7472795f666f725f70616765'),False
+A559,pt_buffer_reset_markers,not_checked,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_70745f6275666665725f72657365745f6d61726b657273'),False
+A559,pt_buffer_reset_offsets,not_checked,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_70745f6275666665725f72657365745f6f666673657473'),False
+A559,idt_install_sysvec,not_checked,btf_prototype,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,False
+A559,analyze_patch_site,not_checked,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_616e616c797a655f70617463685f73697465'),False
+B559,bts_update,not_checked,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6274735f757064617465'),False
+B559,cpu_topology_fixup_amd,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B559,decode_branch_type,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B559,x86_perf_get_lbr,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B559,pt_topa_entry_for_page,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B559,pt_buffer_reset_markers,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B559,pt_buffer_reset_offsets,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B559,idt_install_sysvec,not_checked,btf_prototype,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,False
+B559,__memcpy,not_checked,btf_prototype,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,False
+B559,sync_regs,not_checked,stack,[44] VAR init_stack type_id=43 linkage=2 Linkage not supported,False
+B559,_e820__mapped_any,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B559,arch_remove_reservations,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B559,cyc2ns_read_begin,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B559,__cyc2ns_read,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B559,hw_breakpoint_arch_parse,not_checked,other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B559,arch_check_bp_in_kernelspace,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B559,text_poke_memset,not_checked,btf_prototype,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,False
+B559,analyze_patch_site,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
