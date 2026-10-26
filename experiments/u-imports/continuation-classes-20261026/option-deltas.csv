@@ -1,0 +1,4 @@
+option,selected,known_before,pending_before,own_gain,own_loss,complete_load_gain,complete_load_loss,whole_image,causal_rule_attribution
+A,1711,1711,0,4,56,0,56,False,False
+B,1711,1646,65,3,46,2,41,False,False
+C,1118,514,604,0,0,0,0,False,False

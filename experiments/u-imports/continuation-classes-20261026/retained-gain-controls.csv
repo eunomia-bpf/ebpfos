@@ -1,0 +1,8 @@
+option,id,function,baseline_own,baseline_rc,compacted_own,compacted_rc,full_table_own,full_table_rc,own_outcome_equal,complete_load_outcome_equal,tier,whole_image_gain_measured
+A,1492,load_fixmap_gdt,rejected,-22,admitted,-22,admitted,-22,True,True,unrecorded,False
+A,1506,default_init,rejected,-13,admitted,-13,admitted,-13,True,True,unrecorded,False
+A,1533,x86_match_min_microcode_rev,rejected,-13,admitted,-13,admitted,-13,True,True,unrecorded,False
+A,1763,collect_cpu_info,rejected,-13,admitted,-13,admitted,-13,True,True,unrecorded,False
+B,1492,load_fixmap_gdt,rejected,-22,admitted,-22,admitted,-22,True,True,unrecorded,False
+B,4451,avg_vruntime,rejected,-13,admitted,0,admitted,0,True,True,unrecorded,False
+B,4577,init_rt_rq,not_checked,-13,admitted,0,admitted,0,True,True,unrecorded,False

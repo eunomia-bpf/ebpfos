@@ -1,0 +1,9 @@
+image,function,variant,stage,rc,own,load,failure_class,message,protocol_rule_used,instructions,Linux_body_executed
+baseline,ns_tree_lookup_rcu,plain,open,-2,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'ns_tree_from_type' [9] section: -2,False,0,False
+baseline,ns_tree_lookup_rcu,E,open,-2,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'ns_tree_from_type' [10] section: -2,False,0,False
+baseline,is_rlimit_overlimit,plain,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 39,False,77,False
+baseline,is_rlimit_overlimit,E,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 39,False,77,False
+candidate,ns_tree_lookup_rcu,plain,open,-2,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'ns_tree_from_type' [9] section: -2,False,0,False
+candidate,ns_tree_lookup_rcu,E,open,-2,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'ns_tree_from_type' [10] section: -2,False,0,False
+candidate,is_rlimit_overlimit,plain,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 39,False,77,False
+candidate,is_rlimit_overlimit,E,load,0,admitted,admitted,,,True,77,False

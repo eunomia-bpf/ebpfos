@@ -1,5 +1,18 @@
 # Different cohorts and recipes were compared as one compiler delta
 
+The [October26 continuation comparison/CSVs](../../experiments/u-imports/continuation-classes-20261026/analysis.md)
+finds another source-preparation mismatch: fresh `ns_tree_lookup_rcu` plain/E
+outputs have 108/69 ELF slots versus the saved WK object's 150 slots. Native
+`llvm-diff` reports equal instruction bodies, but both fresh variants stop
+before verification at missing callable BTF for `ns_tree_from_type`. Equal
+native bodies and equal cross-image BPF code do not turn that preparation
+stop into a loop result or exact repair. The same run's `is_rlimit_overlimit`
+keeps the WK bytes and supplies one focused admission under the unchanged
+rule. The first host comparison refuses the mismatch; an early launcher
+also stops before KVM on an absent preparation manifest. Both are retained
+separately from the two completed guests and their four verifier loads.
+Raw ELF slots and the loader's instruction count remain separate measures.
+
 The [October26 completed E-class comparison/CSVs](../../experiments/u-imports/completed-classes-20261026/analysis.md)
 checks both eligible own-loop refusals among 1,920 completed WK records.
 Fresh `read_hpet` preparation emits 86 load instructions versus the saved

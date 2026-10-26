@@ -1,0 +1,3 @@
+function,plain_E_instructions_equal,plain_instructions_equal_WK,E_instructions_equal_across_images,plain_instructions_equal_across_images,saved_WK_ELF_slots,saved_WK_loader_instructions,baseline_plain_ELF_slots,baseline_E_ELF_slots,candidate_plain_ELF_slots,candidate_E_ELF_slots
+ns_tree_lookup_rcu,False,False,True,True,150,149,108,69,108,69
+is_rlimit_overlimit,True,True,True,True,77,77,77,77,77,77

@@ -1,0 +1,3 @@
+function,prepared_id,native_id,source_loops,fresh_observation_loops,unknown_loops,candidate_E_result,whole_image_gain_measured,termination_proof
+ns_tree_lookup_rcu,3927,3924,6,6,0,libbpf_failure,False,False
+is_rlimit_overlimit,4099,4097,1,1,0,admitted,False,False
