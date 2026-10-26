@@ -47,7 +47,7 @@ def shared_owners(ir, optimized, elf, work, out, run):
     data = run('operations-owners', [tool, ir, optimized, elf, 'inode_operations', 'proto_ops', 'sched_class'])
     (out/'operations-owners.json.gz').write_bytes(gzip.compress(data))
     (out/'operations-owners.cpp.gz').write_bytes(gzip.compress(source.read_bytes()))
-    for name in ['native_constant_entry.h', 'native_entry_convention.h']:
+    for name in ['native_constant_entry.h', 'native_entry_convention.h', 'native_table_entry.h']:
         (out/(name+'.gz')).write_bytes(gzip.compress((ROOT/'tools/componentizer/native_set'/name).read_bytes()))
     return json.loads(data)['methods']
 

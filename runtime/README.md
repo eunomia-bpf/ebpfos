@@ -85,6 +85,12 @@ request from the largest journal batch across the session and follow-up plans;
 the BPF manager and host controller use the same layout. [Batch KVM steps and
 CSVs](../experiments/rt-linking/scheduler-batch-20261026/analysis.md) cover three
 methods of the stop class, restoration, retirement and failed preparation.
+[Nonconstant scheduler steps and CSVs](../experiments/rt-linking/scheduler-table-abi-20261026/analysis.md)
+cover four unmodified stop-class methods that read real runqueue/task state
+and update `exec_start`. The native builder can prepare private callbacks
+through their immutable table when the final image retains their complete C
+ABI and original argument positions. This supplies no shared-state compatibility
+proof for changed algorithms.
 [Scheduler KVM steps and CSVs](../experiments/rt-linking/scheduler-20261026/analysis.md)
 record the measured method, identity/order, rollback and code lifetime.
 Private task classes, changed scheduler algorithms and whole-image F2 remain

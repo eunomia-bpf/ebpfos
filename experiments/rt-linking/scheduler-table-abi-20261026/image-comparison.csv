@@ -1,0 +1,5 @@
+check,before,after,losses
+table_method_rows,6754,6754,0
+ownership_eligible,1428,1428,0
+table_abi_private_parameterized_nonconstant,1484,1484,0
+already_refused_owner_spellings_changed,0,5,0

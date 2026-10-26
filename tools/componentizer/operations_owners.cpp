@@ -12,6 +12,7 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
 #include "native_set/native_constant_entry.h"
+#include "native_set/native_table_entry.h"
 #include <cctype>
 #include <map>
 #include <set>
@@ -113,7 +114,7 @@ int main(int argc,char **argv) {
    found.insert(after.begin(),after.end());for (auto &item:found) all.push_back(item);
    for (auto &item:barriers) reasons.push_back(item);
    output.push_back(json::Object{{"table",table},{"type",owner.type},{"function",name},
-    {"eligible",barriers.empty()},{"source_private",function && function->hasLocalLinkage()},{"source_parameters",function?int64_t(function->arg_size()):int64_t(-1)},{"constant_native_entry",function && ebpfos::native_set::constantNativeEntry(*function,optimized.get())},{"owners",std::move(all)},{"barriers",std::move(reasons)}});
+    {"eligible",barriers.empty()},{"source_private",function && function->hasLocalLinkage()},{"source_parameters",function?int64_t(function->arg_size()):int64_t(-1)},{"constant_native_entry",function && ebpfos::native_set::constantNativeEntry(*function,optimized.get())},{"table_native_entry",function && ebpfos::native_set::tableNativeEntry(*function,optimized.get())},{"owners",std::move(all)},{"barriers",std::move(reasons)}});
   }
  }
  outs()<<json::Value(json::Object{{"format",1},{"methods",std::move(output)},

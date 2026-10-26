@@ -1,4 +1,4 @@
-"""Exercise an exclusive method of a shared scheduler-class object in KVM."""
+"""Exercise exclusive methods of a shared scheduler-class object in KVM."""
 import argparse
 import csv
 import gzip
@@ -29,12 +29,14 @@ def report(raw):
     if [e['code_units_alive'] for e in statuses] != [1, 0] or [e['controller_journal_open'] for e in statuses] != [True, False]:
         raise ValueError('shared object code lifetime differs')
     native = list(csv.DictReader(io.StringIO(read(raw/'native/native', 'classes.csv'))))
-    if read(raw/'native/native', 'classes.rc').strip() != '0' or len(native) not in (1, 3):
+    if read(raw/'native/native', 'classes.rc').strip() != '0' or len(native) not in (1, 3, 4):
         raise ValueError('native class control failed')
-    if len(refused) != (4 if len(native)==3 else 2):
+    if len(refused) != (4 if len(native)>1 else 2):
         raise ValueError('missing refusal controls')
     if len(native)==3 and ([row.get('operation') for row in native] != ['task_tick','update_curr','wakeup_preempt'] or len({row['method'] for row in native})!=3):
         raise ValueError('batch must observe three distinct methods')
+    if len(native)==4 and ([row.get('operation') for row in native] != ['select_task_rq','balance','pick_task','set_next_task'] or len({row['method'] for row in native})!=4):
+        raise ValueError('stateful batch must observe four distinct methods')
     if len(native)==3:
         controls=list(csv.DictReader(io.StringIO(read(raw/'session/object-link','journal-controls.csv'))))
         expected=[('duplicate_after_valid_entry','16','-22'),('invalid_id_after_valid_entry','3','-22'),('wrong_prototype_after_valid_entry','3','-91')]
@@ -66,7 +68,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ['source','build','image','binding-ir','binding-optimized-ir','binding-elf','work','out','effects-reader']:
         p.add_argument('--'+name, type=Path, required=True)
-    p.add_argument('--batch', action='store_true', help='bind all three constant stop-class methods in one journal')
+    kinds=p.add_mutually_exclusive_group()
+    kinds.add_argument('--batch', action='store_true', help='bind all three constant stop-class methods in one journal')
+    kinds.add_argument('--stateful', action='store_true', help='bind four nonconstant stop-class methods in one journal')
     args = p.parse_args()
     source, build, work, out = [getattr(args, name).resolve() for name in ['source','build','work','out']]
     work.mkdir(parents=True, exist_ok=True);out.mkdir(parents=True, exist_ok=True)
@@ -79,10 +83,16 @@ def main():
         if path.is_file(): (out/(path.name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
     run('workload-build', ['clang-18','-O2','-static',ROOT/'tests/scheduler-views/workload.c','-o',work/'sched-workload'])
     text = (source/'kernel/sched/stop_task.c').read_text()
-    before = 'static void task_tick_stop(struct rq *rq, struct task_struct *curr, int queued)\n{\n}'
-    assert text.count(before) == 1
-    changed = text.replace(before, before[7:-1]+' volatile int changed_private_state = 1;\n (void)changed_private_state;\n}')
-    roots = ['task_tick_stop', 'update_curr_stop', 'wakeup_preempt_stop'] if args.batch else ['task_tick_stop']
+    if args.stateful:
+        before='return task_cpu(p);'
+        assert text.count(before)==1
+        changed=text.replace(before,'return task_cpu(p) ^ 1;')
+        roots=['select_task_rq_stop','balance_stop','pick_task_stop','set_next_task_stop']
+    else:
+        before = 'static void task_tick_stop(struct rq *rq, struct task_struct *curr, int queued)\n{\n}'
+        assert text.count(before) == 1
+        changed = text.replace(before, before[7:-1]+' volatile int changed_private_state = 1;\n (void)changed_private_state;\n}')
+        roots = ['task_tick_stop', 'update_curr_stop', 'wakeup_preempt_stop'] if args.batch else ['task_tick_stop']
     module, versions, effects = build_versions(source_tree=source, build=build, recipe=build/'kernel/sched/.build_policy.o.cmd',
         root=roots, module='rt_sched_versions', units=[('original', text), ('changed', changed)], work=work, out=out, run=run, pahole='pahole', native_ir=args.binding_optimized_ir.resolve())
     targets = [{entry['source']:entry['target'] for entry in version['entries']} for version in versions]
@@ -92,21 +102,23 @@ def main():
     for root in roots:session.baseline(root, effects[0])
     session.execute(['/bin/busybox','insmod','/rt_sched_versions.ko'])
     originals = ['original']*len(roots)
-    session.execute(['/sched-workload',*originals], stdout='/output/original.csv')
+    prefix=['/sched-workload',*(['stateful'] if args.stateful else [])]
+    session.execute([*prefix,*originals], stdout='/output/original.csv')
     session.link('wrong', binding(0), backend='native', module='rt_sched_versions', shared_object='idle_sched_class', expect_errno=-95)
     session.link('changed', binding(1), backend='native', module='rt_sched_versions', shared_object='stop_sched_class', expect_errno=-95)
-    if args.batch:
-        mismatched = binding(0);mismatched[0]['replacement'] = targets[0]['update_curr_stop']
+    if args.batch or args.stateful:
+        mismatched = binding(0);mismatched[0]['replacement'] = targets[0][roots[-1 if args.stateful else 1]]
         session.link('abi', mismatched, backend='native', module='rt_sched_versions', shared_object='stop_sched_class', expect_errno=-91)
         # Sixteen is the largest constant/exclusive table width in this image.
         session.link('duplicate', [binding(0)[0]]*16, backend='native', module='rt_sched_versions', shared_object='stop_sched_class', expect_errno=-22)
+    if args.batch:
         includes=sdk_includes(source,work,run)
         run('journal-check-build',['clang++-18','-static','-O2','-std=c++17','-DRT_NATIVE_CAPACITY=16','-I'+str(ROOT),*includes,ROOT/'tests/scheduler-views/entries.cpp',build/'tools/bpf/resolve_btfids/libbpf/libbpf.a','-lelf','-lz','-lzstd','-o',work/'journal-check'])
         session.execute(['/journal-check',*[targets[0][root] for root in roots]],stdout='/output/journal-controls.csv')
     session.link('stop', binding(0), backend='native', module='rt_sched_versions', shared_object='stop_sched_class')
-    session.status('stop').select('stop').execute(['/sched-workload',*[targets[0][root] for root in roots]], stdout='/output/selected.csv')
+    session.status('stop').select('stop').execute([*prefix,*[targets[0][root] for root in roots]], stdout='/output/selected.csv')
     session.execute(['/sched-workload','pinned']).unlink('stop')
-    session.execute(['/sched-workload',*originals], stdout='/output/restored.csv')
+    session.execute([*prefix,*originals], stdout='/output/restored.csv')
     session.execute(['/sched-workload','unload']).status('stop', release_wait_ms=5000)
     session.run(work=work/'session', out=out/'session', sdk=source, image=args.image.resolve(), libbpf=build/'tools/bpf/resolve_btfids/libbpf/libbpf.a',
         binding_ir=args.binding_ir.resolve(), binding_optimized_ir=args.binding_optimized_ir.resolve(), binding_elf=args.binding_elf.resolve(),
@@ -114,7 +126,7 @@ def main():
         file=['sched-workload='+str(work/'sched-workload'),'rt_sched_versions.ko='+str(module/'rt_sched_versions.ko'),*(['journal-check='+str(work/'journal-check')] if args.batch else [])])
     native = out/'native';native.mkdir(exist_ok=True)
     guest(work/'native', native, args.image.resolve(), {'sched-workload':work/'sched-workload'},
-          '/sched-workload '+' '.join(originals)+' > /output/classes.csv 2> /output/classes.log\necho $? > /output/classes.rc\n', 'native', memory_mib=512, timeout_seconds=120)
+          ' '.join([*prefix,*originals])+' > /output/classes.csv 2> /output/classes.log\necho $? > /output/classes.rc\n', 'native', memory_mib=512, timeout_seconds=120)
     print(json.dumps(report(out)))
 
 

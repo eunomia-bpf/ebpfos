@@ -1,0 +1,5 @@
+rank,reason,method_rows,scope
+1,ownership_refusal,5326,image
+2,nonconstant_table_abi_imports_pending,1234,image
+3,native_abi_pending,106,image
+4,constant_native_candidate,88,image

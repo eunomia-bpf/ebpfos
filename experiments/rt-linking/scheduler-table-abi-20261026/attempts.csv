@@ -1,0 +1,10 @@
+step,raw,result,scope
+compiler,results/rt-scheduler-table-abi-20261026-01,1484 entries prepared; before batch refused,host diagnostics
+source,results/rt-scheduler-table-abi-20261026-02,four nonconstant bodies built; fentry import only,host diagnostics
+incomplete_image,results/rt-scheduler-table-abi-20261026-03,dependent source preparation stopped; no KVM result,image build had not produced new bzImage
+interrupted_library_setup,results/rt-scheduler-table-abi-20261026-04,source module built; session preparation interrupted,no KVM result
+interrupted_inode_setup,results/rt-scheduler-table-abi-20261026-05,source module built; session preparation interrupted,no KVM result
+library,results/rt-scheduler-table-abi-20261026-06,19 operations; 768 calls; four native observations match,real KVM pair
+inode_regression,results/rt-scheduler-table-abi-20261026-08,38 operations; 1984 calls; seven native observations match,real KVM pair
+socket_regression,results/rt-scheduler-table-abi-20261026-09,26 operations; 3584 calls; twelve native observations match,real KVM pair
+command,results/rt-scheduler-table-abi-20261026-07,19 operations; 768 calls; four native observations match,real KVM pair

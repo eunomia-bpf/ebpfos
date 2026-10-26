@@ -1,0 +1,6 @@
+rank,reason,method_rows
+1,nonconstant_abi_prepared_module_and_execution_unmeasured,67
+2,ownership_refusal,14
+3,constant_native_candidate_previous_rule,4
+4,nonconstant_native_executed_in_this_step,4
+5,native_abi_pending,3

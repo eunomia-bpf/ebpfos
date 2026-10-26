@@ -21,12 +21,21 @@ static int inspect(void *argument)
  unsigned int i;unsigned long entry;int displacement;
  void (*method)(struct rq *,struct task_struct *,int) = NULL;
  void (*update)(struct rq *) = NULL;
+ int (*select)(struct task_struct *, int, int) = NULL;
+ int (*balance)(struct rq *, struct task_struct *, struct rq_flags *) = NULL;
+ struct task_struct *(*pick)(struct rq *, struct rq_flags *) = NULL;
+ void (*next)(struct rq *, struct task_struct *, bool) = NULL;
  result->task_is_stop = current->sched_class == &stop_sched_class;
  rq_lock(rq, &flags);
- if (request->operation == RT_SCHED_OBSERVE_UPDATE) update = READ_ONCE(current->sched_class->update_curr);
+ if (request->operation == RT_SCHED_OBSERVE_SELECT) select = READ_ONCE(current->sched_class->select_task_rq);
+ else if (request->operation == RT_SCHED_OBSERVE_BALANCE) balance = READ_ONCE(current->sched_class->balance);
+ else if (request->operation == RT_SCHED_OBSERVE_PICK) pick = READ_ONCE(current->sched_class->pick_task);
+ else if (request->operation == RT_SCHED_OBSERVE_NEXT) next = READ_ONCE(current->sched_class->set_next_task);
+ else if (request->operation == RT_SCHED_OBSERVE_UPDATE) update = READ_ONCE(current->sched_class->update_curr);
  else if (request->operation == RT_SCHED_OBSERVE_WAKEUP) method = READ_ONCE(current->sched_class->wakeup_preempt);
  else method = READ_ONCE(current->sched_class->task_tick);
- result->method = update ? (unsigned long)update : (unsigned long)method;
+ result->method = select ? (unsigned long)select : balance ? (unsigned long)balance :
+  pick ? (unsigned long)pick : next ? (unsigned long)next : update ? (unsigned long)update : (unsigned long)method;
  entry = ftrace_location(result->method);
  if (!entry) {result->errors++;goto unlock;}
  memcpy(result->instruction, (void *)entry, sizeof(result->instruction));
@@ -36,7 +45,11 @@ static int inspect(void *argument)
  }
  result->errors += result->target != result->expected_target;
  for (i = 0; i < 64; ++i) {
-  if (update) update(rq);else method(rq, current, 0);
+  if (select) result->errors += select(current, task_cpu(current), 0) != task_cpu(current);
+  else if (balance) result->errors += balance(rq, current, &flags) != sched_stop_runnable(rq);
+  else if (pick) result->errors += pick(rq, &flags) != rq->stop;
+  else if (next) {update_rq_clock(rq);next(rq, current, true);result->errors += current->se.exec_start != rq_clock_task(rq);}
+  else if (update) update(rq);else method(rq, current, 0);
   ++result->calls;
  }
 unlock:
@@ -53,7 +66,9 @@ static long control(struct file *file,unsigned int command,unsigned long argumen
 {
  struct observation request = {.operation = command};int error;
  if (!capable(CAP_SYS_ADMIN)) return -EPERM;
- if (command != RT_SCHED_OBSERVE && command != RT_SCHED_OBSERVE_UPDATE && command != RT_SCHED_OBSERVE_WAKEUP) return -ENOTTY;
+ if (command != RT_SCHED_OBSERVE && command != RT_SCHED_OBSERVE_UPDATE && command != RT_SCHED_OBSERVE_WAKEUP &&
+     command != RT_SCHED_OBSERVE_SELECT && command != RT_SCHED_OBSERVE_BALANCE &&
+     command != RT_SCHED_OBSERVE_PICK && command != RT_SCHED_OBSERVE_NEXT) return -ENOTTY;
  if (copy_from_user(&request.result, (void __user *)argument, sizeof(request.result))) return -EFAULT;
  request.result.calls=request.result.errors=request.result.target=0;
  error=stop_one_cpu(cpumask_first(cpu_online_mask), inspect, &request);

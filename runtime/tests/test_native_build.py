@@ -469,7 +469,7 @@ class NativeSource(unittest.TestCase):
         self.assertNotEqual(q.returncode,0)
         self.assertIn(b'both changed and imported',q.stderr)
 
-    def constant_callback_image(self, source):
+    def callback_image(self, source):
         (self.root/'image.c').write_text(source)
         native=self.root/'constant-image.bc'
         q=self.run_command('clang-18','-O2','-g','-emit-llvm','-c',self.root/'image.c','-o',native)
@@ -477,8 +477,8 @@ class NativeSource(unittest.TestCase):
         return native
 
     def test_static_constant_callback_needs_no_argument_transport(self):
-        source='struct ops{int(*method)(int*);};static int entry(int*unused){return 7;}const struct ops methods={entry};'
-        native=self.constant_callback_image(source)
+        source='struct ops{int(*method)(int*);};static int entry(int*unused){return 7;}struct ops methods={entry};'
+        native=self.callback_image(source)
         q,ir=self.extract(source,native=native)
         self.assertEqual(q.returncode,0,q.stderr)
         self.assertEqual(json.loads((self.root/'prepare.json').read_text())['private_native_constant_entries'],1)
@@ -487,13 +487,65 @@ class NativeSource(unittest.TestCase):
         self.assertEqual(self.run_command(self.root/'check').returncode,0)
 
     def test_static_constant_callback_cannot_change_its_result(self):
-        source='struct ops{int(*method)(int*);};static int entry(int*unused){return 7;}const struct ops methods={entry};'
-        q,_=self.extract(source.replace('return 7;','return 8;'),native=self.constant_callback_image(source))
+        source='struct ops{int(*method)(int*);};static int entry(int*unused){return 7;}struct ops methods={entry};'
+        q,_=self.extract(source.replace('return 7;','return 8;'),native=self.callback_image(source))
         self.assertNotEqual(q.returncode,0)
 
     def test_static_constant_callback_cannot_start_reading_arguments(self):
-        source='struct ops{int(*method)(int*);};static int entry(int*unused){return 7;}const struct ops methods={entry};'
-        q,_=self.extract(source.replace('return 7;','return *unused;'),native=self.constant_callback_image(source))
+        source='struct ops{int(*method)(int*);};static int entry(int*unused){return 7;}struct ops methods={entry};'
+        q,_=self.extract(source.replace('return 7;','return *unused;'),native=self.callback_image(source))
+        self.assertNotEqual(q.returncode,0)
+
+    def table_callback(self):
+        source='struct ops{int(*method)(int*,int);};static int entry(int *a,int b){return *a*17+b;}const struct ops methods={entry};'
+        return source,self.callback_image(source)
+
+    def test_immutable_table_preserves_nonconstant_c_argument_transport(self):
+        source,native=self.table_callback()
+        q,ir=self.extract(source.replace('*a*17+b','*a*17+b+1'),native=native)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['private_native_table_entries'],1)
+        (self.root/'main.c').write_text('struct ops{int(*method)(int*,int);};extern const struct ops methods;int version_0(int*,int);int main(void){int x=2;return methods.method(&x,3)!=37||version_0(&x,3)!=38;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_table_callback_without_native_image_is_refused(self):
+        source,_=self.table_callback()
+        q,_=self.extract(source)
+        self.assertNotEqual(q.returncode,0)
+
+    def test_mutable_table_supplies_no_nonconstant_source_abi(self):
+        source,_=self.table_callback();source=source.replace('const struct ops methods','struct ops methods')
+        q,_=self.extract(source,native=self.callback_image(source))
+        self.assertNotEqual(q.returncode,0)
+
+    def test_changed_table_field_supplies_no_source_abi(self):
+        source,native=self.table_callback()
+        q,_=self.extract(source.replace('methods={entry}','different={entry}'),native=native)
+        self.assertNotEqual(q.returncode,0)
+
+    def test_table_callback_fastcc_is_not_called_as_c(self):
+        source,native=self.table_callback()
+        text=self.run_command('llvm-dis-18',native,'-o','-').stdout.decode()
+        (self.root/'wrong.ll').write_text(text.replace('define internal ', 'define internal fastcc ',1))
+        q,_=self.extract(source,native=self.root/'wrong.ll')
+        self.assertNotEqual(q.returncode,0)
+
+    def test_table_callback_argument_order_requires_native_debug_bindings(self):
+        source='struct ops{int(*method)(int,int);};static int entry(int a,int b){return a*17+b;}const struct ops methods={entry};'
+        native=self.callback_image(source)
+        text=self.run_command('llvm-dis-18',native,'-o','-').stdout.decode()
+        wrong=text.replace('metadata i32 %0,','metadata i32 %swap,').replace('metadata i32 %1,','metadata i32 %0,').replace('metadata i32 %swap,','metadata i32 %1,')
+        self.assertNotEqual(wrong,text)
+        (self.root/'wrong.ll').write_text(wrong)
+        q,_=self.extract(source,native=self.root/'wrong.ll')
+        self.assertNotEqual(q.returncode,0)
+
+    def test_table_callback_return_extension_must_match(self):
+        source='struct ops{signed char(*method)(signed char);};static signed char entry(signed char x){return x+1;}const struct ops methods={entry};'
+        native=self.callback_image(source)
+        q,_=self.extract(source.replace('signed char','unsigned char'),native=native)
         self.assertNotEqual(q.returncode,0)
 
     def test_static_parameters_follow_the_prepared_native_source_abi(self):

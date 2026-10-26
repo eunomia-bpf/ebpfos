@@ -172,9 +172,10 @@ def main(arguments=None):
                 (out/(label+'-objtool-deferred.json')).write_text(json.dumps(dict(
                     stage='Kbuild final module link', recipe=str(build/'.vmlinux.o.cmd')))+'\n')
             objects.append(obj.name)
+            prepared_counts=json.loads(prepare_report.read_text())
             parts.append(dict(json.loads(receipt.read_text()), source_file=str(source), recipe=str(recipe),
-                              private_native_source_abis=json.loads(prepare_report.read_text()).get('private_native_source_abis',0),
-                              native_imports_bound=json.loads(prepare_report.read_text()).get('native_imports_bound',0)))
+                              **{key:prepared_counts.get(key,0) for key in ['private_native_source_abis',
+                                 'private_native_constant_entries','private_native_table_entries','native_imports_bound']}))
         merged = dict(parts[0] if len(parts) == 1 else {},
                       entries=complete_entries(parts, root_names), trust='native module', translation_units=parts)
         (out/(prefix+'.json')).write_text(json.dumps(merged, indent=2)+'\n')

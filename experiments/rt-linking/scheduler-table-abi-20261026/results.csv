@@ -1,0 +1,5 @@
+step,operations,observations,explicit_calls,native_observations,errors
+library,19,12,768,4,0
+command,19,12,768,4,0
+inode_regression,38,31,1984,7,0
+socket_regression,26,60,3584,12,0

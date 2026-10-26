@@ -1,0 +1,87 @@
+{
+  "kernel_commit": "4acabd25277ae593360cdd60e7e7e1d5cc65d19d",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "source": "/var/tmp/ebpfos-rt-sockets/source",
+  "build": "/var/tmp/ebpfos-rt-sockets/build",
+  "inputs": {
+    "image": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "bytes": 5063680,
+      "sha256": "a0776a29c7e634ec169bf6d44f34c3ddccb2729554808242ad1cfa8ea52c7c8a"
+    },
+    "native_ir": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc",
+      "bytes": 176579668,
+      "sha256": "290a249be59b8bb98b8d4611f727c1101a264333f50a4a0f96da601ba6d8cb97"
+    },
+    "vmlinux": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/vmlinux",
+      "bytes": 110664496,
+      "sha256": "fc40b013c27065135dd6cecdd90ad7b63e60badd5eca4ef838d910635625403b"
+    },
+    "config": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/.config",
+      "bytes": 47974,
+      "sha256": "b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0"
+    },
+    "caller_ir": {
+      "path": "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "bytes": 148570972,
+      "sha256": "40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3"
+    },
+    "before_tool": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/batch-after/native-version",
+      "bytes": 196992,
+      "sha256": "15559bd6dc9cd01664b6cb1337aef027b815ff19308e40de92d1fd626ec930de"
+    },
+    "after_tool": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/table-abi/native-version",
+      "bytes": 197152,
+      "sha256": "a24e01b5612f51efeb2d4d6dce1a2f96251549690b04e56bfd28669393797f88"
+    },
+    "effects_reader": {
+      "path": "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+      "bytes": 674752,
+      "sha256": "98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173"
+    },
+    "inode_native_image": {
+      "path": "/var/tmp/ebpfos-rt-inodes/native-bzImage",
+      "bytes": 4789248,
+      "sha256": "847834ff68f287098a7043156a5c20ddcd80b2109f71008b3eee4130c864d1d6"
+    },
+    "socket_native_image": {
+      "path": "/var/tmp/ebpfos-rt-sockets/native-bzImage",
+      "bytes": 4789248,
+      "sha256": "6b5ae3b2364098e559a8753968a3f6c247fa2bf19ee6e8a34d8c768561d8750f"
+    },
+    "inode_native_observer": {
+      "path": "/var/tmp/ebpfos-rt-ramfs/native-observer/observer/rt_inode_observer.ko",
+      "bytes": 215752,
+      "sha256": "848d20d32c0e462f331861aacd85d418ffffb311dd2217726021c9c9117648c2"
+    }
+  },
+  "source_unit": "kernel/sched/stop_task.c",
+  "recipe": "kernel/sched/.build_policy.o.cmd",
+  "roots": [
+    "select_task_rq_stop",
+    "balance_stop",
+    "pick_task_stop",
+    "set_next_task_stop"
+  ],
+  "executed_replacement_trust": "native staged exceptions, not verified eBPF",
+  "diagnostic_overlay": "tests/scheduler-views/device.c and control.h copied to source/kernel/ebpfos; unchanged product kernel and configuration",
+  "class_scope": "all users of original shared stop_sched_class, no private task class",
+  "compatibility": "unchanged complete source only; modified CPU result is a refusal control",
+  "frozen_scope": "exact 3707 and 1465 unchanged-source contract checks; no historical binding/admission replay",
+  "kvm": "qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 512",
+  "commands": {
+    "build": "make -s -C SOURCE O=BUILD LLVM=-18 -j4 'KBUILD_LDFLAGS=--threads=1 --save-temps' bzImage modules",
+    "library": "python3 -m runtime.process.scheduler_check --stateful --source SOURCE --build BUILD --image IMAGE --binding-ir ORIGINAL --binding-optimized-ir OPTIMIZED --binding-elf VMLINUX --effects-reader READER --work WORK --out OUT",
+    "command": "python3 tools/rt.py session --plan PLAN --sdk SOURCE --libbpf LIBBPF --image IMAGE --binding-ir ORIGINAL --binding-optimized-ir OPTIMIZED --binding-elf VMLINUX --effects-reader READER --work WORK --out OUT --mode native-comparison --differential-effects --file sched-workload=CLIENT --file rt_sched_versions.ko=VERSIONS"
+  },
+  "executed_native_replacement_bodies": 4,
+  "native_source_versions_built_for_session": 2,
+  "shared_source_changed_control": "CPU-selection return XOR 1 is built but rejected before publication",
+  "scheduler_native_oracle": "independent boot of same completed diagnostic image, no version module or entry journal",
+  "regression_native_oracles": "retained original-native image; inode observer built from archived frame-pointer config"
+}

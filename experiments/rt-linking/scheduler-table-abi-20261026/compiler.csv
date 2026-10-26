@@ -1,0 +1,4 @@
+check,before,after,unit
+private_parameterized_nonconstant_prepare_batch,0,1484,native_prepared_entries
+exclusive_parameterized_nonconstant_candidates,0,1229,native_candidates_not_executions
+verified_ebpf_admission_gain,0,0,functions

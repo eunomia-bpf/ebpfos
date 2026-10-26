@@ -1,0 +1,5 @@
+rank,reason,method_rows,scope
+1,nonconstant_table_abi_imports_pending,71,scheduler
+2,ownership_refusal,14,scheduler
+3,constant_native_candidate,4,scheduler
+4,native_abi_pending,3,scheduler

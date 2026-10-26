@@ -12,4 +12,8 @@ struct rt_sched_observation {
 #define RT_SCHED_OBSERVE _IOWR('C', 0x71, struct rt_sched_observation)
 #define RT_SCHED_OBSERVE_UPDATE _IOWR('C', 0x72, struct rt_sched_observation)
 #define RT_SCHED_OBSERVE_WAKEUP _IOWR('C', 0x73, struct rt_sched_observation)
+#define RT_SCHED_OBSERVE_SELECT _IOWR('C', 0x74, struct rt_sched_observation)
+#define RT_SCHED_OBSERVE_BALANCE _IOWR('C', 0x75, struct rt_sched_observation)
+#define RT_SCHED_OBSERVE_PICK _IOWR('C', 0x76, struct rt_sched_observation)
+#define RT_SCHED_OBSERVE_NEXT _IOWR('C', 0x77, struct rt_sched_observation)
 #endif

@@ -1,0 +1,3 @@
+check,tests,failures,scope
+initial_suite,112,1,111 controls pass; one nonexistent requested module is a test-loader error
+resumed_suite,158,0,host native ABI and ownership/framework controls
