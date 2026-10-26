@@ -1,5 +1,7 @@
 # Bounded lowering truncated valid Linux I/O
 
+The [October26 source protocol contract/CSVs](../../experiments/u-imports/loop-contracts-20261026/analysis.md) exposes a complementary progress obligation. The source-effects checker allows an ordinary pointer walk to change from `next` to `alternate`: it changes no shared writes, but an alternate self-link can loop where the original next-link reaches NULL. This is a host source-containment decision and a source counterexample, not an executed Linux failure. The E compiler therefore requires an explicit original input and conservatively retains the native progress assumption only for the unchanged complete source body; it refuses a changed body carrying an old E tag. All four progress/effects controls pass. This can withhold harmless edits, and does not prove native termination, but prevents effect containment from silently supplying it. Runtime instructions and verifier budgets are unchanged.
+
 The October17 [source-frame regression/CSVs](../../experiments/u-imports/returning-source-frames-20261017/analysis.md)
 shows why complete iteration counts and equal effects still do not establish
 the source result. A generated returning group exposes its own caller frame:

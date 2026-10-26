@@ -2,6 +2,8 @@
 
 LLVM debug annotations must be traversed using their actual metadata representation. A typed iterator that assumes another node kind can assert before type recovery reaches BPF codegen.
 
+The [October26 E source-contract emitter/CSVs](../../experiments/u-imports/loop-contracts-20261026/analysis.md) repeats the same assertion on DISubprogram function annotations, before its first inventory completes. Iterate raw MDOperand tuples for both inspection and copying, then rebase retained variables and instruction scopes through the shared debug helper. The final 18 source controls preserve an unrelated function annotation, an argument contract and repeated-pass behavior; the assertion and corrected builds remain under `results/u-loop-contracts-20261026/`. Five emitted fixture objects match the actual KVM-tested objects byte for byte after the final compiler repairs. No annotation supplies a pointer or termination proof.
+
 The [October22 scalar-entry proof/CSV](../../experiments/p-asm-files/scalar-entry-proof-20261022/analysis.md) repeats the typed-array assertion while removing compiler-inferred scalar tags. The corrected reader traverses raw `MDOperand` tuples and updates both retained variables and instruction debug records. Eleven controls preserve executable instructions, types, source facts and pointer annotations, and check idempotence. The original host assertion remains in `results/p-scalar-entry-proof-20261022/controls-old.log`; it supplies no KVM evidence.
 
 ## What happened

@@ -32,10 +32,11 @@ def writer_coverage(rows):
     return result
 
 
-def rank(rows, coverage=None):
+def rank(rows, coverage=None, loops=None):
     counts = Counter()
     typed = Counter()
     unresolved = Counter()
+    protocol = Counter()
     examples = defaultdict(list)
     candidates = []
     totals = Counter()
@@ -67,6 +68,8 @@ def rank(rows, coverage=None):
                 writers = coverage.get(row['function'], {})
                 typed[key] += writers.get('typed', False)
                 unresolved[key] += writers.get('unresolved', False)
+            if loops is not None:
+                protocol[key] += loops.get(row['function'], False)
             if len(examples[key]) < 3:
                 examples[key].append(row['function'])
             option = observed_option(message)
@@ -82,6 +85,7 @@ def rank(rows, coverage=None):
                 failure_class=key[2], functions=counts[key],
                 written_type_functions=typed[key] if coverage is not None else '',
                 unresolved_writer_functions=unresolved[key] if coverage is not None else '',
+                protocol_candidate_functions=protocol[key] if loops is not None else '',
                 examples=';'.join(examples[key])))
     return ranked, candidates, dict(totals)
 
@@ -108,7 +112,13 @@ def main():
         opener = gzip.open if path.suffix == '.gz' else open
         with opener(path, 'rt') as stream:
             coverage = writer_coverage(csv.DictReader(stream, delimiter='\t'))
-    ranked, candidates, totals = rank(rows, coverage)
+    loops = None
+    if config.get('loop_contracts'):
+        path = Path(config['loop_contracts'])
+        opener = gzip.open if path.suffix == '.gz' else open
+        with opener(path, 'rt') as stream:
+            loops = {row['function']: row['E_candidate'] for row in map(json.loads, stream)}
+    ranked, candidates, totals = rank(rows, coverage, loops)
     # A partial saved run must not silently acquire a whole-image label.
     with gzip.open(run / 'summary.json.gz', 'rt') as stream:
         summary = json.load(stream)
@@ -117,12 +127,14 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     write(args.out / 'failure-classes.csv', ranked,
           ['scope', 'rank', 'stage', 'failure_class', 'functions',
-           'written_type_functions', 'unresolved_writer_functions', 'examples'])
+           'written_type_functions', 'unresolved_writer_functions',
+           'protocol_candidate_functions', 'examples'])
     write(args.out / 'observed-options.csv', candidates,
           ['function', 'scope', 'option', 'stage', 'failure_class', 'message'])
     totals.update(applied_options=config['applied_options'], census=str(run),
                   post_A_D=config['applied_options'] == 'ABCD',
                   source_written_types_measured=coverage is not None,
+                  source_loop_candidates_measured=loops is not None,
                   new_verifier_runs=0, new_links=0)
     (args.out / 'counts.json').write_text(json.dumps(totals, indent=2) + '\n')
     print(json.dumps(totals))

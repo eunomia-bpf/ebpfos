@@ -45,6 +45,14 @@ class ScopeFailures(unittest.TestCase):
         self.assertEqual(ranked[0]['unresolved_writer_functions'], 1)
         self.assertEqual(rank(rows)[0][0]['written_type_functions'], '')
 
+    def test_loop_shapes_are_candidates_not_observed_rejections(self):
+        rows = [dict(function='f', compiled=False, compiler_stage='types')]
+        ranked, observed, totals = rank(rows, loops={'f': True})
+        self.assertEqual(ranked[0]['protocol_candidate_functions'], 1)
+        self.assertEqual(observed, [])
+        self.assertNotIn('E_admitted', totals)
+        self.assertEqual(rank(rows)[0][0]['protocol_candidate_functions'], '')
+
 
 if __name__ == '__main__':
     unittest.main()

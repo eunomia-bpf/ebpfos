@@ -1,0 +1,15 @@
+metric,value,scope
+loops,9992,source shapes and declared progress assumptions; not proof or admission
+finite,2601,source shapes and declared progress assumptions; not proof or admission
+observed,994,source shapes and declared progress assumptions; not proof or admission
+atomic,0,source shapes and declared progress assumptions; not proof or admission
+walks,1732,source shapes and declared progress assumptions; not proof or admission
+unknown,4665,source shapes and declared progress assumptions; not proof or admission
+E_candidate_functions,1250,source shapes and declared progress assumptions; not proof or admission
+E_declared_functions,1250,source shapes and declared progress assumptions; not proof or admission
+irreducible_functions,23,source shapes and declared progress assumptions; not proof or admission
+conflicting_functions,0,source shapes and declared progress assumptions; not proof or admission
+loop_functions,5298,source shapes and declared progress assumptions; not proof or admission
+functions,20965,source shapes and declared progress assumptions; not proof or admission
+instruction_changes,0,source shapes and declared progress assumptions; not proof or admission
+withheld_unknown_functions,2984,source shapes and declared progress assumptions; not proof or admission

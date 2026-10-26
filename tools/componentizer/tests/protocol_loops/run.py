@@ -25,6 +25,8 @@ def main():
     p.add_argument('--work', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--images', type=Path, required=True)
+    p.add_argument('--scope-tool', type=Path,
+                   help='emit loop contracts from source LLVM instead of fixture C tags')
     p.add_argument('--arms', nargs='+', choices=['baseline', 'candidate'],
                    default=['baseline', 'candidate'])
     args = p.parse_args()
@@ -48,11 +50,32 @@ def main():
     files = {}
     for name, (kind, tag) in CASES.items():
         target = work / (name + '.o')
+        automatic = args.scope_tool and tag == 1 and kind != 4
+        source = work / (name + '.source.bc') if args.scope_tool else target
         run(['clang-18', '-target', 'bpf', '-O2', '-g', '-Wall', '-Wextra',
              '-Werror', '-Wno-unused-parameter', *includes, '-DKIND=' + str(kind),
-             '-DTAG=' + str(tag), '-c', here / 'program.c', '-o', target])
+             '-DTAG=' + str(0 if automatic else tag),
+             *(['-emit-llvm'] if args.scope_tool else []),
+             '-c', here / 'program.c', '-o', source])
+        if args.scope_tool:
+            if automatic:
+                before = work / (name + '.untagged.o')
+                run(['llc-18', '-mtriple=bpf', '-filetype=obj', source, '-o', before])
+                revised = work / (name + '.E.bc')
+                run([args.scope_tool.resolve(), '--input', source, '--mode', 'E',
+                     '--original', source,
+                     '--report', out / (name + '-source-loops.jsonl'), '--output', revised])
+                selected = [json.loads(line) for line in
+                            (out / (name + '-source-loops.jsonl')).read_text().splitlines()]
+                assert any(r['function'] == 'entry' and r['E_declared'] for r in selected)
+                run(['llc-18', '-mtriple=bpf', '-filetype=obj', revised, '-o', target])
+                run(['llvm-objcopy-18', '--dump-section', 'socket=' + str(work / (name + '.before.text')), before])
+            else:
+                run(['llc-18', '-mtriple=bpf', '-filetype=obj', source, '-o', target])
         files['objects/' + name + '.o'] = target
         run(['llvm-objcopy-18', '--dump-section', 'socket=' + str(work / (name + '.text')), target])
+        if automatic:
+            assert (work / (name + '.before.text')).read_bytes() == (work / (name + '.text')).read_bytes()
     assert (work / 'plain.text').read_bytes() == (work / 'protocol.text').read_bytes()
     assert (work / 'finite.text').read_bytes() == (work / 'annotated_finite.text').read_bytes()
     driver = work / 'driver'
@@ -91,6 +114,7 @@ def main():
         assert f'PROTOCOL_LOOP_CONTROL_PASS arm={arm}' in body
     (out / 'bytecode.json').write_text(json.dumps(dict(
         plain_protocol_equal=True, finite_annotated_equal=True,
+        automatically_annotated_loop_objects=5 if args.scope_tool else 0,
         socket_sha256=hashlib.sha256((work / 'plain.text').read_bytes()).hexdigest()), indent=2))
     print(json.dumps(dict(kvm_runs=len(args.arms), loads=len(rows), execution=len(executions))))
 

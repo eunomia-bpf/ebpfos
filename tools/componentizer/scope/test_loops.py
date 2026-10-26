@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Complete loop forests must support the experimental E declaration."""
+import argparse
+import csv
+import json
+from pathlib import Path
+import subprocess
+
+SOURCE = '''
+struct node {struct node *next; unsigned value;};
+void observed(volatile unsigned *p){while(*p){}}
+__attribute__((btf_decl_tag("source:kept"))) void kept(volatile unsigned *p __attribute__((btf_decl_tag("arg:untrusted")))){while(*p){}}
+void atomic_read(unsigned *p){while(__atomic_load_n(p,2)){}}
+void retry(unsigned *p){unsigned old=0;while(!__atomic_compare_exchange_n(p,&old,1,0,5,5)){}}
+unsigned walk(struct node *p){unsigned n=0;while(p){++n;p=p->next;}return n;}
+unsigned finite(unsigned *p){unsigned n=0;for(unsigned i=0;i<8;++i)n+=p[i];return n;}
+unsigned counter(unsigned n){unsigned x=0;while(n--)x+=n;return x;}
+void ordinary(unsigned *p){while(*p){}}
+void forever(void){for(;;)__asm__ volatile("pause");}
+void mixed_unknown(volatile unsigned *p,unsigned n){while(*p){};while(n--)__asm__ volatile("pause");}
+unsigned mixed_finite(volatile unsigned *p,unsigned *q){while(*p){};unsigned n=0;for(unsigned i=0;i<8;++i)n+=q[i];return n;}
+void opaque(volatile unsigned *p){extern unsigned native(void);while(native()){} (void)p;}
+__attribute__((btf_decl_tag("loop:other"))) void explicit_contract(volatile unsigned *p){while(*p){}}
+void irreducible(volatile unsigned *p,unsigned x){if(x)goto a;goto b;a:if(*p)goto b;return;b:if(*p)goto a;}
+'''
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--tool', type=Path, required=True)
+    p.add_argument('--out', type=Path, required=True)
+    args = p.parse_args(); out = args.out.resolve(); out.mkdir(parents=True, exist_ok=True)
+    commands = []
+
+    def run(argv):
+        argv = list(map(str, argv)); result = subprocess.run(argv, capture_output=True, text=True)
+        commands.append(dict(argv=argv, exit=result.returncode, stdout=result.stdout, stderr=result.stderr))
+        (out / 'commands.json').write_text(json.dumps(commands, indent=2))
+        result.check_returncode()
+
+    (out / 'source.c').write_text(SOURCE)
+    run(['clang-18', '-g', '-O1', '-Xclang', '-disable-llvm-passes', '-emit-llvm',
+         '-c', out / 'source.c', '-o', out / 'frontend.bc'])
+    run(['opt-18', '-passes=sroa,mem2reg,simplifycfg', out / 'frontend.bc', '-o', out / 'source.bc'])
+    for mode in ['inventory', 'E']:
+        run([args.tool.resolve(), '--input', out / 'source.bc', '--mode', mode,
+             '--original', out / 'source.bc',
+             '--report', out / (mode + '.jsonl'), '--output', out / (mode + '.bc')])
+    data = {r['function']: r for r in map(json.loads, (out / 'E.jsonl').read_text().splitlines())}
+    expected = {'observed': True, 'kept': True, 'atomic_read': True, 'retry': True, 'walk': True,
+                'finite': False, 'counter': False, 'ordinary': False, 'forever': False,
+                'mixed_unknown': False, 'mixed_finite': True, 'opaque': False,
+                'explicit_contract': False, 'irreducible': False}
+    rows = []
+    for name, selected in expected.items():
+        assert data[name]['E_declared'] == selected, (name, data[name])
+        assert data[name]['instructions_unchanged']
+        rows.append(dict(case=name,expected_E=int(selected),passed=1))
+    assert data['irreducible']['irreducible']
+    run(['llvm-dis-18', out / 'E.bc', '-o', out / 'E.ll'])
+    text = (out / 'E.ll').read_text()
+    assert 'btf_decl_tag", !"source:kept"' in text
+    assert 'btf_decl_tag", !"arg:untrusted"' in text
+    rows.append(dict(case='other_function_and_argument_tags_preserved',expected_E=1,passed=1))
+    run([args.tool.resolve(), '--input', out / 'E.bc', '--mode', 'E',
+         '--original', out / 'source.bc',
+         '--report', out / 'repeated.jsonl', '--output', out / 'repeated.bc'])
+    assert not any(r['E_declared'] for r in map(json.loads, (out / 'repeated.jsonl').read_text().splitlines()))
+    rows.append(dict(case='no_duplicate_or_replaced_contract',expected_E=0,passed=1))
+    run(['opt-18', '-passes=strip', out / 'source.bc', '-o', out / 'no-debug.bc'])
+    run([args.tool.resolve(), '--input', out / 'no-debug.bc', '--mode', 'E',
+         '--original', out / 'no-debug.bc',
+         '--report', out / 'no-debug.jsonl', '--output', out / 'no-debug-E.bc'])
+    assert not any(r['E_declared'] for r in map(json.loads, (out / 'no-debug.jsonl').read_text().splitlines()))
+    rows.append(dict(case='no_debug_no_declaration',expected_E=0,passed=1))
+    run([args.tool.resolve(), '--input', out / 'source.bc', '--mode', 'inventory',
+         '--report', out / 'unbound-inventory.jsonl'])
+    assert not any(r['native_progress_preserved'] or r['E_declared']
+                   for r in map(json.loads, (out / 'unbound-inventory.jsonl').read_text().splitlines()))
+    rows.append(dict(case='inventory_without_original_claims_no_progress',expected_E=0,passed=1))
+    with (out / 'results.csv').open('w') as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n')
+        writer.writeheader(); writer.writerows(rows)
+    print(json.dumps(dict(controls=len(rows), passed=True, kvm_runs=0)))
+
+
+if __name__ == '__main__':
+    main()

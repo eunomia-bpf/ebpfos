@@ -1,0 +1,13 @@
+arm,kind,value,returned,elapsed_ns,protocol
+baseline,bpf,1,1,525341,0
+baseline,bpf,2,2,1870,0
+baseline,bpf,3,3,910,0
+candidate,bpf,1,1,9270,0
+candidate,bpf,1,1,23330240,1
+candidate,native,1,1,23550975,1
+candidate,bpf,2,2,11280,0
+candidate,bpf,2,2,20828385,1
+candidate,native,2,2,22782978,1
+candidate,bpf,3,3,12700,0
+candidate,bpf,3,3,23079164,1
+candidate,native,3,3,23095885,1

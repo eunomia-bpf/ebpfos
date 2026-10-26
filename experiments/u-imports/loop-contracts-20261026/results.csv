@@ -1,0 +1,26 @@
+step,metric,value,scope
+class_table,cohort,20965,complete saved pre-A-D census
+class_table,post_A_D_complete,0,P/WK matched option gain measurements pending
+class_table,report_controls,6,source candidate joins preserve first-stop meaning
+E,source_functions,20965,explicit contract candidate; not whole-image admission gain
+E,source_loops,9992,explicit contract candidate; not whole-image admission gain
+E,contract_candidates,1250,explicit contract candidate; not whole-image admission gain
+E,already_own_admitted_candidates,15,explicit contract candidate; not whole-image admission gain
+E,withheld_unknown_loop_functions,2984,explicit contract candidate; not whole-image admission gain
+E,irreducible_functions,23,explicit contract candidate; not whole-image admission gain
+E,source_controls,18,explicit contract candidate; not whole-image admission gain
+E,new_KVM_guests,2,explicit contract candidate; not whole-image admission gain
+E,KVM_load_verdicts,22,explicit contract candidate; not whole-image admission gain
+E,auto_tagged_loop_objects,5,explicit contract candidate; not whole-image admission gain
+E,BPF_protocol_executions,3,explicit contract candidate; not whole-image admission gain
+E,native_protocol_executions,3,explicit contract candidate; not whole-image admission gain
+E,execution_mismatches,0,explicit contract candidate; not whole-image admission gain
+E,runtime_checks_added,0,explicit contract candidate; not whole-image admission gain
+E,budget_changes,0,explicit contract candidate; not whole-image admission gain
+E,whole_image_gain,,unmeasured; default pipeline and shared kernel unchanged
+E,native_original_input_required,1,changed whole source body receives no E contract
+F,changed_source_write_output_files,0,scalar/sites/load-authority/type inventory byte-identical over source image
+F,retained_KVM_load_verdicts,8,previous load-only F diagnostic; no new F guest or executed program
+differential,new_progress_effects_controls,4,source effects do not imply native progress; no effects-engine relaxation
+differential,existing_effects_controls,87,source effects do not imply native progress; no effects-engine relaxation
+differential,changed_traversal_effects_allowed_but_E_withheld,1,source effects do not imply native progress; no effects-engine relaxation

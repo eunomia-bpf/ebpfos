@@ -32,6 +32,34 @@ single-census handoff are in
 [the analysis](../../../experiments/p-verifier-scope-20261026/analysis.md).
 Repository execution and coordination rules are in [AGENTS.md](../../../AGENTS.md).
 
+`loops.cpp` prepares experimental E contracts from complete source loop
+forests. It recognizes fresh volatile/atomic exit observations and pointer
+walks advanced by loads through their carried cursor, alongside compiler-known
+finite loops. Opaque calls, ordinary scalar observations, unresolved loops,
+irreducible control flow and missing debug records do not establish a contract.
+Every loop in a selected function must qualify. These shapes are candidates;
+the native protocol supplies the progress assumption, not a termination proof.
+
+```sh
+sh tools/componentizer/scope/build_loops.sh /var/tmp/scope-loops
+/var/tmp/scope-loops --input original.bc --original original.bc --mode E \
+  --report contracts.jsonl --output candidate.bc
+python3 tools/componentizer/scope/test_loops.py \
+  --tool /var/tmp/scope-loops --out results/source-loop-controls
+```
+
+Mode `inventory` emits source facts without adding contracts. Mode `E`
+requires an explicit native-original input and preserves the entire source
+instruction body, ignoring debug information and preparation option metadata.
+If a changed body carries an existing E contract, preparation fails. This
+conservative comparison can withhold benign edits: shared-state effect
+containment alone cannot transfer native termination to a changed traversal.
+Other function/argument tags and existing scope options are preserved. The
+tool emits the generic `loop:kernel_protocol` BTF function tag and records E
+as preparation metadata; actual verifier use and admission must be measured
+separately. It inserts no executable instructions and is outside the default
+compiler pending whole-image gain. [Source, KVM and progress/effects CSVs](../../../experiments/u-imports/loop-contracts-20261026/analysis.md).
+
 `--image IMAGE_BTF INPUT.bc A|B OUTPUT.bc` inspects the original source before
 preparation. This retains functions that failed the archived compiler; a late
 scan of only successful units misses those possible gains.

@@ -36,3 +36,9 @@ arm can be rerun with `--arms candidate` and a new scratch directory after
 preserving its failed artifacts. Fixture executable sections are compared
 without rewriting instructions. These are bounded synthetic controls, not a
 whole-image result or a proof of verifier soundness or Linux equivalence.
+
+`--scope-tool /var/tmp/scope-loops` exercises the source contract emitter
+instead of hand-written C tags on the five loop cases. The runner passes
+each unmodified fixture as its own native-original input, compares executable
+sections before and after tagging, and retains the emitted LLVM/BTF objects.
+Explicit finite/invalid contract fixtures still test the kernel interface.
