@@ -143,8 +143,8 @@ int main(int argc,char **argv) {
     std::error_code error;raw_fd_ostream output(argv[5],error);if(error)return 7;
     WriteBitcodeToFile(*module,output,true);return 0;
   }
-  if(argc!=5){errs()<<"usage: scope-arguments IMAGE_BTF MANIFEST.tsv inventory|A|B|D OUTPUT_DIRECTORY\n";return 2;}
-  StringRef mode=argv[3];if(mode!="inventory" && mode!="A" && mode!="B" && mode!="D")return 2;
+  if(argc!=5){errs()<<"usage: scope-arguments IMAGE_BTF MANIFEST.tsv inventory|A|B|D|D-record OUTPUT_DIRECTORY\n";return 2;}
+  StringRef mode=argv[3];if(mode!="inventory" && mode!="A" && mode!="B" && mode!="D" && mode!="D-record")return 2;
   DataLayout layout("e-m:e-p:64:64-i64:64-i128:128-n32:64-S128");
   ebpfos::ImageTypes types(argv[1],layout);
   std::ifstream manifest(argv[2]);std::string line;
@@ -158,7 +158,9 @@ int main(int argc,char **argv) {
     types.debugIds.clear();types.enclosingIds.clear();
     auto *function=module->getFunction(name);if(!function || function->isDeclaration())return 5;
     ebpfos::scope::SourceContext contextUse(*module,types);
-    auto metadataChanged=mode=="D" ? contextUse.annotate():0;
+    // D reports an existing source assumption. It must not rewrite bitcode
+    // or perturb the BTF consumed by the ordinary verifier.
+    unsigned metadataChanged=0;
     auto report=inspect(*function,types,mode);report["id"]=id;report["mode"]=mode;
     report["D_candidate"]=!contextUse.sources[function].empty();
     report["D_direct_operations"]=contextUse.directOperations[function];

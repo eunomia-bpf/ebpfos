@@ -45,7 +45,7 @@ def main():
     scans=[json.loads(line)for number in range(config.get('jobs',8))
            for line in gzip.open(raw/f'{mode}-{number}.jsonl.gz','rt')]
     baseline={}
-    with gzip.open(source/'per-function.jsonl.gz','rt')as stream:
+    with gzip.open(source/config.get('input_rows','per-function.jsonl.gz'),'rt')as stream:
         for line in stream:
             row=json.loads(line)
             if row['compiled']:baseline[str(row['id'])]=(row['function'],row.get('own_body_verdict'),row.get('admitted'))
@@ -78,7 +78,7 @@ def main():
             control_equal=not control_rc and control_obj.read_bytes()==candidate
             control_bc.unlink();control_obj.unlink(missing_ok=True)
         receipt=dict(id=index,function=row['function'],option=mode,variant_emitted=bool(variant),
-            codegen_rc=rc,compiled_ELF_equal=same,control_codegen_rc=control_rc,
+            codegen_executed=bool(variant),codegen_rc=rc,compiled_ELF_equal=same,control_codegen_rc=control_rc,
             variant_equals_control=control_equal,changed_sections=';'.join(differences),baseline_own_body=baseline[index][1],
             baseline_object_admitted=baseline[index][2],new_verifier_verdict=False)
         (raw/f'{mode}-codegen').mkdir(exist_ok=True)
@@ -91,12 +91,18 @@ def main():
         with(report/f'{mode}-codegen-{offset//4000:02d}.csv').open('w')as stream:
             writer=csv.DictWriter(stream,columns,lineterminator='\n');writer.writeheader();writer.writerows(rows[offset:offset+4000])
     summary=dict(option=mode,compiled_originals=len(rows),regenerated=sum(r['variant_emitted']for r in rows),
+        codegen_invocations=sum(r['codegen_executed']for r in rows),
         compiled_ELF_equal=sum(r['compiled_ELF_equal']for r in rows),codegen_failures=sum(bool(r['codegen_rc'])for r in rows),
         roundtrip_equal=sum(r['variant_equals_control']is True for r in rows),
         BTF_only_differences=sum(r['changed_sections']=='.BTF'for r in rows),
         scope_variant_differences=sum(not r['compiled_ELF_equal'] and r['variant_equals_control']is not True for r in rows),new_KVM_runs=0,
-        baseline=str(source),baseline_own_body_admitted=sum(r['baseline_own_body']=='admitted'for r in rows),
+        baseline=str(source),baseline_own_body_admitted=None if config.get('input_rows')else sum(r['baseline_own_body']=='admitted'for r in rows),
         no_check_whole_image_gain_measured=False,in_place_link_gain_measured=False)
+    if config.get('include_helpers'):
+        with gzip.open(source/'source-names.gz','rt')as stream:
+            originals={line.split('\t',1)[0]for line in stream if '\t'in line}
+        summary.update(compiled_functions=len(rows),compiled_originals=sum(r['function']in originals for r in rows),
+            compiled_helpers=sum(r['function']not in originals for r in rows))
     (raw/f'{mode}-codegen-summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
     print(json.dumps(summary),flush=True)
 

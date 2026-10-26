@@ -1,0 +1,2 @@
+option,compiled_originals,compiled_helpers,D_originals,D_helpers,changed_verifier_inputs,new_compiler_invocations,new_KVM_loads,admission_gain,admission_losses,method,default_enabled
+D,16539,487,1798,69,0,0,0,0,0,same inputs; reuse baseline verdicts; absolute admissions pending,False

@@ -15,6 +15,8 @@ python3 tools/componentizer/scope/test_arguments.py \
 ```
 
 The executable reads `IMAGE_BTF MANIFEST.tsv inventory|A|B|D OUTPUT_DIRECTORY`.
+D (also named `D-record`) emits the CPU/context report without rewriting any
+compiled program. Earlier metadata-writing diagnostics remain archived.
 Each manifest row contains an ID, function symbol and plain or gzip LLVM
 bitcode path, separated by tabs. JSON lines report all inputs, including
 unsupported signatures. Changed variants go to the output directory; their

@@ -46,7 +46,7 @@ def summarize(originals, scans):
 
 def scan(config, work, raw, mode):
     source = Path(config['source_run']).resolve()
-    originals = read_rows(source / 'per-function.jsonl.gz', ['id', 'function', 'compiled'])
+    originals = read_rows(source / config.get('input_rows','per-function.jsonl.gz'), ['id', 'function', 'compiled'])
     selected = [row for row in originals if row['compiled']]
     jobs = config.get('jobs', 8)
     targets = work / mode
@@ -56,8 +56,9 @@ def scan(config, work, raw, mode):
         manifest = work / f'manifest-{number}.tsv'
         manifest.write_text(''.join(f"{row['id']}\t{row['function']}\t{source / 'units' / str(row['id'])}.bc.gz\n"
                                     for row in selected[number::jobs]))
+        tool_mode='D-record'if mode=='D'and config.get('record_only')else mode
         argv = [str(Path(config['tool']).resolve()), str(Path(config['image_btf']).resolve()),
-                str(manifest), mode, str(targets)]
+                str(manifest), tool_mode, str(targets)]
         result = subprocess.run(argv, capture_output=True)
         (raw / f'{mode}-{number}.jsonl.gz').write_bytes(gzip.compress(result.stdout, mtime=0))
         (raw / f'{mode}-{number}.stderr.gz').write_bytes(gzip.compress(result.stderr, mtime=0))
@@ -86,12 +87,19 @@ def main():
     args.work.mkdir(parents=True, exist_ok=True)
     args.report.mkdir(parents=True, exist_ok=True)
     if args.read_saved:
-        originals = read_rows(Path(config['source_run']) / 'per-function.jsonl.gz', ['id', 'function', 'compiled'])
+        originals = read_rows(Path(config['source_run']) / config.get('input_rows','per-function.jsonl.gz'), ['id', 'function', 'compiled'])
         scans = [row for number in range(config.get('jobs', 8))
                  for row in read_rows(args.raw / f'{args.mode}-{number}.jsonl.gz')]
     else:
         originals, scans = scan(config, args.work, args.raw, args.mode)
     totals = summarize(originals, scans)
+    if config.get('include_helpers'):
+        with gzip.open(Path(config['source_run'])/'source-names.gz','rt')as stream:
+            names={line.split('\t',1)[0]for line in stream if '\t'in line}
+        totals.update(input_functions=len(originals),originals=sum(r['function']in names for r in originals),
+            helpers=sum(r['function']not in names for r in originals),
+            compiled_originals=sum(r['compiled']and r['function']in names for r in originals),
+            compiled_helpers=sum(r['compiled']and r['function']not in names for r in originals))
     (args.raw / f'{args.mode}-summary.json.gz').write_bytes(gzip.compress(json.dumps(totals).encode(), mtime=0))
     fields = ['id', 'function', 'status', 'A_candidates', 'B_candidates', 'existing_untrusted',
               'changed_arguments', 'indirect_calls', 'cpu_named_calls', 'D_candidate', 'D_direct_operations', 'D_metadata_functions']

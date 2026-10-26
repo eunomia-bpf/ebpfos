@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "tiers.h"
 #include "../btf_image_types.h"
 #include "../plan/koperation_result.h"
 #include <llvm/IR/InstIterator.h>
@@ -73,17 +72,6 @@ struct SourceContext {
         if(size!=sources[caller].size())pending.push_back(caller);
       }
     }
-  }
-  unsigned annotate() {
-    unsigned changed=0;
-    for(auto &[function,operations]:sources)if(!operations.empty()) {
-      bool present=false;
-      if(auto *previous=function->getMetadata("ebpfos.verifier.scope"))
-        for(auto &operand:previous->operands())if(auto *value=llvm::dyn_cast<llvm::MDString>(operand.get()))
-          present|=value->getString()=="D";
-      if(!present){record(*function,"D");++changed;}
-    }
-    return changed;
   }
 };
 }

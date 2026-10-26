@@ -77,6 +77,11 @@ define i64 @ordinary() { ret i64 0 }
         assert rows[0]['D_candidate'] and rows[0]['D_direct_operations']==0,rows
         assert rows[0]['D_context_sources']==['bpf_get_current_task_btf'],rows
         assert not rows[1]['D_candidate'],rows
-        subprocess.run(['llvm-diff-18',str(callbacks),str(target/'0.bc')],check=True)
+        assert not any(target.iterdir())
+        target=w/'D-record';target.mkdir()
+        records=[json.loads(line)for line in subprocess.check_output(
+            [str(a.tool),str(a.btf),str(manifest),'D-record',str(target)],text=True).splitlines()]
+        assert [r['D_candidate']for r in records]==[True,False],records
+        assert not any(target.iterdir())
     print('source NULL and conditional paths retained; scalar excluded; all candidate instructions unchanged; LLVM validation passed')
 if __name__=='__main__':main()
