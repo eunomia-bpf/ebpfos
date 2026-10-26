@@ -1,0 +1,6 @@
+sample,elapsed_seconds,operation,top_frame,host_diagnostic,whole_image
+0,10.497021913528442,LLVM module-linker construction,"#0  0x00007546ce46ace3 in llvm::MetadataTracking::track(void*, llvm::Metadata&, llvm::PointerUnion<llvm::MetadataAsValue*, llvm::Metadata*, llvm::DebugValueUser*>) () from /lib/x86_64-linux-gnu/libLLVM.so.18.1",True,False
+1,20.41338539123535,bitcode metadata parsing,#0  0x00007546ce3d7ffc in ?? () from /lib/x86_64-linux-gnu/libLLVM.so.18.1,True,False
+2,30.40766739845276,LLVM metadata type walk; stack truncated,#0  0x00007546ce4b19dd in llvm::TypeFinder::incorporateMDNode(llvm::MDNode const*) () from /lib/x86_64-linux-gnu/libLLVM.so.18.1,True,False
+3,40.41322636604309,LLVM metadata type walk; stack truncated,#0  0x00007546ce4b21e6 in ?? () from /lib/x86_64-linux-gnu/libLLVM.so.18.1,True,False
+4,50.414846420288086,LLVM module-linker construction,#0  0x00007546ceeb30b0 in ?? () from /lib/x86_64-linux-gnu/libLLVM.so.18.1,True,False

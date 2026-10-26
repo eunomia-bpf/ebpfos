@@ -1,0 +1,19 @@
+{
+  "raw": "results/p-verifier-scope-20261026/host-link-profile",
+  "source_profile_config": "/workspaces/repository/results/p-verifier-scope-20261026/host-link-profile/config.json.gz",
+  "sampled_compiler_SHA256": "b2d86dd2c91f63539098e773270ba83f3d4e3f854bf58ec26c2ae2ef1c86e4a2",
+  "candidate_compiler_SHA256": "670185edd827d5173124feb07f4613f5261b77257bd51a1b78560ffe80584f4c",
+  "candidate_build": "/workspaces/repository/results/p-verifier-scope-20261026/host-link-profile/candidate-build.json.gz",
+  "scope": "five stack samples of one frozen compiled-dependency replay; one off/on comparison using one rebuilt candidate on copied input units; no whole-image or workload speed claim",
+  "private_debugger": "GNU gdb 15.1; extracted packages in node scratch; no system-library installation",
+  "sampled_replay_intentionally_stopped": true,
+  "live_measurement_workers_changed": false,
+  "prototype_source": "tools/componentizer/component_link/link.cpp",
+  "prototype_default_enabled": false,
+  "prototype_committed": false,
+  "frozen_3707_1465_validation_complete": false,
+  "new_KVM_runs": 0,
+  "source_functions_executed": 0,
+  "whole_image_gain_measured": false,
+  "final_tiers_assigned": false
+}

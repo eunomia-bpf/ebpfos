@@ -1,0 +1,3 @@
+case,compiled_unit_members,input_bytes,returncode,host_seconds,user_CPU_seconds,system_CPU_seconds,graph_equal,bitcode_equal,ELF_equal,instructions_equal,BTF_equal,default_enabled,prototype_landed,frozen_validation_complete,new_KVM_runs,whole_image_gain_measured,final_tiers_assigned
+fresh-linker,284,89197352,0,152.8740023523569,101.122327,7.725415,True,False,False,True,False,False,False,False,0,False,False
+reused-linker,284,89197352,0,41.57671635597944,25.248942,1.3135250000000003,True,False,False,True,False,False,False,False,0,False,False
