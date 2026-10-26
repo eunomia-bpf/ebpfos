@@ -25,6 +25,8 @@
   "kernel_links_started": 0,
   "product_source": "tools/kvm_guest.py",
   "host_test": "runtime/tests/test_kvm_guest.py",
-  "code_publication": "not submitted; shared helper dependency and compiler/framework frozen-list validation remain separate",
-  "scope": "finished host launch-policy diagnostic; no eBPF admission or execution gain"
+  "code_publication": "shared launcher is committed by P; WK submits its host regression test, with no product-source change",
+  "scope": "finished host launch-policy diagnostic; no eBPF admission or execution gain",
+  "implementation_commit": "e8d1223344",
+  "after_dependency_host_controls_passed": 9
 }

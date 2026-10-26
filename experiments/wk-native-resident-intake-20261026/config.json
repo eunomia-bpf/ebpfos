@@ -1,0 +1,29 @@
+{
+  "source": "experiments/v-linking/f1-resident-entries-20261026",
+  "source_commit": "8d46ddb54b0cde4d4badf48060f55506e1f8433a",
+  "raw_source": "results/v-f1-resident-entries-20261026",
+  "accepted_run": "link02",
+  "replayed_rows": 117,
+  "source_rows": 135,
+  "source_csv_sha256": "76af4b7b3e08e67046b42f7068c9e44c01340d911cbbfb6f5fd0d56b32a3fedf",
+  "replay_command": [
+    "python3",
+    "-m",
+    "runtime.native.native_image_report",
+    "--config",
+    "experiments/v-linking/f1-resident-entries-20261026/config.json",
+    "--raw",
+    "results/v-f1-resident-entries-20261026",
+    "--csv",
+    "/var/tmp/ebpfos-wk/native-resident-intake-20261026/replayed.csv"
+  ],
+  "full_input_before": "results/v-f1-source-types-20261026/named-inline-baseline/inventory.json.gz",
+  "full_input_after": "results/v-f1-resident-entries-20261026/units02/inventory.json.gz",
+  "LLVM": "18.1.3",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "WK_compiler_calls": 0,
+  "WK_KVM_calls": 0,
+  "scope": "independent saved native KVM evidence readback; native staged exceptions; no new eBPF admissions"
+}

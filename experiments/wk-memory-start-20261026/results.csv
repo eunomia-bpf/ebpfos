@@ -11,3 +11,6 @@ memory_wait_outside_timeout,1,2.3-second wait precedes2-second job budget
 compiler_calls,0,host diagnostic
 KVM_runs,0,host diagnostic
 kernel_links_started,0,this WK policy step
+after_dependency_host_controls_passed,9,committed P launcher e8d1223344
+redundant_uncommitted_WK_call_removed,1,source now matches HEAD
+product_source_changes_this_WK_step,0,host test only

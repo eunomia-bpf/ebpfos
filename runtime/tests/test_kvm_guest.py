@@ -30,6 +30,40 @@ def until(predicate, seconds=10):
 
 
 class GuestLifecycle(unittest.TestCase):
+    def test_warm_launcher_waits_before_starting_timeout(self):
+        with tempfile.TemporaryDirectory(dir='/var/tmp') as tmp:
+            folder = Path(tmp)
+            memory = folder/'meminfo'
+            marker = folder/'started'
+            script = folder/'kvm_guest.py'
+            source = (Path(__file__).resolve().parents[2]/'tools/kvm_guest.py').read_text()
+            source = source.replace("Path('/proc/meminfo')", f'Path({str(memory)!r})')
+            source = source.replace('time.sleep(10)', 'time.sleep(.01)')
+            script.write_text(source)
+            memory.write_text(f'MemAvailable: {5*1024*1024} kB\n')
+            # Retained controllers already have this command protocol, even
+            # when their imported GuestProcess has no memory-start check.
+            command = [sys.executable, str(script), '--owned-exec', str(os.getpid()),
+                       'timeout', '--signal=TERM', '--kill-after=5s', '2s',
+                       sys.executable, str(script), '--owned-exec', '0',
+                       sys.executable, '-c',
+                       f'from pathlib import Path; Path({str(marker)!r}).write_text("started")']
+            child = subprocess.Popen(command, stdout=subprocess.PIPE,
+                                     stderr=subprocess.PIPE, start_new_session=True)
+            try:
+                time.sleep(2.3)
+                self.assertIsNone(child.poll())
+                self.assertFalse(marker.exists())
+                memory.write_text(f'MemAvailable: {6*1024*1024} kB\n')
+                stdout, stderr = child.communicate(timeout=5)
+                self.assertEqual(child.returncode, 0, stderr)
+                self.assertTrue(marker.exists())
+                self.assertIn(b'KVM start waiting: 5', stdout)
+            finally:
+                if child.poll() is None:
+                    os.killpg(child.pid, signal.SIGKILL)
+                    child.communicate(timeout=5)
+
     def test_normal_exit(self):
         with GuestProcess([sys.executable, '-c', 'print("done")'], timeout=2,
                           stdout=subprocess.PIPE) as child:

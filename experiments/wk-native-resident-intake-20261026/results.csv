@@ -1,0 +1,45 @@
+section,cohort,metric,value,unit,detail
+execution,image,canonical_functions,20965,functions,fixed denominator; generated versions are excluded
+execution,image,native_entries_switched,43941,entry bodies,same-source native code; not eBPF admissions
+execution,image,source_native_generations,2,generations,compiled IR bodies share original globals and call original entries
+execution,image,switches_and_restores,4,operations,one journal; stock text patcher; all results zero
+execution,image,entry_states_checked,219705,entry states,all JMP targets decoded independently; originals restored exactly
+execution,image,workload_matches,5,windows,all five outputs equal separate native Linux
+execution,image,stale_requests_refused,2,requests,active generation remains one
+execution,image,indirect_body_binding_refused,1,requests,ordinary native-view control succeeds; direct-only body alias is refused before an indirect task/object binding can be created
+timing,image,switch_minimum,342962434,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_median,383253338.0,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_maximum,597069509,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_0_to_1,597069509,ns,kernel control interval
+timing,image,switch_1_to_2,342962434,ns,kernel control interval
+timing,image,switch_2_to_1,369067692,ns,kernel control interval
+timing,image,switch_1_to_0,397438984,ns,kernel control interval
+execution,image,entry_bindings_before_resident_entries,14647,entry bodies,preceding closed-ABI KVM image; source entry bindings only
+execution,image,resident_entry_bindings_added,29294,entry bodies,the two existing native provider entries for each source join the same journal; target aliases avoid entry self-loops
+compiler,image,resolved_weak_bodies,238,IR bodies,stock linker selects the same final source definitions before and after native version generation; weak linkage retained
+execution,image,resolved_weak_entries,238,entry bodies,typed native bindings passed KVM publication and restore
+scope,image,protected_admissions,0,functions,all replacement bodies are native staged exceptions
+compiler,image,unchanged_native_allocated_bytes,18799136,bytes,all allocated code and data sections of the machine aggregate remain byte-identical; ELF aliases added; final relocations may differ
+host_controls,bodies,passed,1,tests,compiler diagnostics; execution claims use KVM evidence separately
+native_coverage,census-3707,complete_recorded_entry_sets,3133,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,census-3707,historical_prepared_selections_rechecked_complete,3133,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,census-3707,prepared_selections_not_covered,20,source selections,at least one native entry remains unsupported
+native_coverage,census-1465,complete_recorded_entry_sets,1368,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,census-1465,historical_prepared_selections_rechecked_complete,1368,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,census-1465,prepared_selections_not_covered,5,source selections,at least one native entry remains unsupported
+native_coverage,canonical-20965,complete_recorded_entry_sets,14570,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,canonical-20965,historical_prepared_selections_rechecked_complete,14567,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,canonical-20965,prepared_selections_not_covered,102,source selections,at least one native entry remains unsupported
+syscall_observation,0,completed_syscalls,1783,returns,stock ptrace; registers are never modified
+syscall_observation,0,paths_with_complete_patched_entry_sets,30,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,1,completed_syscalls,1789,returns,stock ptrace; registers are never modified
+syscall_observation,1,paths_with_complete_patched_entry_sets,30,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,2,completed_syscalls,1844,returns,stock ptrace; registers are never modified
+syscall_observation,2,paths_with_complete_patched_entry_sets,30,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,replaced,distinct_paths,30,syscall handlers,completed syscall paths in generations one and two; each recorded entry is patched
+compiler,image,source_entries,14647,entries,cold binding metadata; no machine instruction or data change
+compiler,image,resident_provider_entries,29294,entries,cold binding metadata; no machine instruction or data change
+compiler,image,body_aliases,29294,entries,cold binding metadata; no machine instruction or data change
+compiler,image,direct_prototypes,7840,entries,cold binding metadata; no machine instruction or data change
+scope,source_types,failed_full_LTO_attempts,2,build attempts,"both native linkers exited -9 without diagnostics; no image or KVM credit; raw results/v-f1-source-types-20261026/versions{,02}"
+scope,initial_resident_run,global_transaction_passes,4,switches,link01 passed global execution but lacked the final direct-only type restriction; link02 is the accepted replay
