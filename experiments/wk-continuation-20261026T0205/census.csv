@@ -1,0 +1,6 @@
+metric,value,scope,source
+source_compile_attempts,6700,units include generated helpers; not original-function admission,results/wk-continuation-20261026T0205/observation-20261026T021812.986461Z.json.gz
+source_compile_total,21594,units include generated helpers; not original-function admission,results/wk-continuation-20261026T0205/observation-20261026T021812.986461Z.json.gz
+source_emitted_units,5184,units include generated helpers; not original-function admission,results/wk-continuation-20261026T0205/observation-20261026T021812.986461Z.json.gz
+last_completed_verified_bindings,1465,current census verdicts pending,experiments/wk-whole-kernel/link-census/current.csv
+scratch_bytes,29550440448,40000000000 byte cap,results/wk-continuation-20261026T0205/observation-20261026T021812.986461Z.json.gz

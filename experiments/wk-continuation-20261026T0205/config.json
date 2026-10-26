@@ -1,0 +1,6 @@
+{
+  "raw": "results/wk-continuation-20261026T0205",
+  "census_observation": "results/wk-continuation-20261026T0205/observation-20261026T021812.986461Z.json.gz",
+  "baseline_replay": "experiments/eval/baseline-replays-20261026/config.json",
+  "study_reused": "experiments/wk-change-rerun-20261026/config.json"
+}

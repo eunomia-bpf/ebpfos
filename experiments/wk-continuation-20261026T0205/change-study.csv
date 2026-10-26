@@ -1,0 +1,8 @@
+metric,value,source
+direct_admitted,2,experiments/wk-change-rerun-20261026/results.csv
+checks_admitted,0,experiments/wk-change-rerun-20261026/results.csv
+verifier_reached,57,experiments/wk-change-rerun-20261026/results.csv
+effects_replay_checkable,23,experiments/wk-change-rerun-20261026/results.csv
+effects_replay_allowed,6,experiments/wk-change-rerun-20261026/results.csv
+effects_replay_both_direct,1,experiments/wk-change-rerun-20261026/results.csv
+complete_ring_buffer_fix_contract,0,experiments/wk-change-rerun-20261026/study/results.csv

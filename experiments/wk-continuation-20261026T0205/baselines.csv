@@ -1,0 +1,8 @@
+metric,value,source
+new_KVM_guests,3,experiments/eval/baseline-replays-20261026/results.csv
+successful_baseline_copies,6,experiments/eval/baseline-replays-20261026/copies.csv
+new_compiler_calls,0,experiments/eval/baseline-replays-20261026/config.json
+timed_calls_two_copies,113246208,experiments/eval/baseline-replays-20261026/analysis.md
+call_validation,batch XOR checksums; no return-by-return comparison,tools/eval/baselines/call_probe.c
+passing_TTY_cases_two_copies,1944,experiments/eval/baseline-replays-20261026/tty/results.csv
+matching_SHA256_digests_two_copies,768,results/wk-baseline-replays-20261026/readback.json.gz
