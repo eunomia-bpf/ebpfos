@@ -26,6 +26,7 @@ from subprograms import collect_evidence, configure_names
 from report import complete_functions
 from native_dependencies import ebpf_callees
 from compiled_calls import unresolved_direct_calls, refuse_missing_calls
+from scope_affected import closed_functions
 
 
 def packed(path,value):
@@ -56,9 +57,11 @@ def main():
     p.add_argument('--compiler-baseline',action='store_true',help='Measure variant now; compare only after baseline KVM completes')
     p.add_argument('--compare-only',action='store_true',help='Join completed affected loads with the completed baseline')
     p.add_argument('--affected',type=Path,help='Actual compiled-import dependency scan; retains source closure accounting')
+    p.add_argument('--prepared-source',type=Path,help='Complete prepared variant for the baseline source-link path')
     p.add_argument('--jobs',type=int,default=4);p.add_argument('--guest-jobs',type=int,default=2)
     a=p.parse_args();config=json.loads(a.config.read_text());source=Path(config['source_run']).resolve()
     if a.compare_only and(a.compiler_baseline or a.leaf_controls):p.error('comparison requires a completed full baseline')
+    if not a.leaf_controls and not a.prepared_source:p.error('whole-image comparison requires the complete prepared variant')
     work=a.work.resolve();raw=a.raw.resolve();report=a.report.resolve()
     if work.is_relative_to('/workspaces'):p.error('scratch must be on node disk')
     for folder in [work,raw,report]:folder.mkdir(parents=True,exist_ok=True)
@@ -156,11 +159,15 @@ def main():
     affected=set(changed);pending=list(changed)
     while pending:
         for caller in reverse[pending.pop()]-affected:affected.add(caller);pending.append(caller)
-    source_affected=len(affected)
+    source_affected=set(affected)
+    closed_before=closed_functions(inventory,{r['function']:r['compiled']for r in before.values()})
+    closed_after=closed_functions(list(graph.values()),{r['function']:r['compiled']for r in rows.values()})
     if a.affected:
         actual=json.load(gzip.open(a.affected,'rt'))
         if actual['option']!=a.option:raise ValueError('affected option mismatch')
-        affected=set(actual['affected'])
+        # A closed source graph is rebuilt from source in the baseline. Its
+        # retained globals can change even after an own-unit call was erased.
+        affected=set(actual['affected'])|(source_affected&(closed_before|closed_after))
         if not changed<=affected:raise ValueError('changed units missing from affected scan')
     for leaf,suffix in [('objects','.o.gz'),('units','.bc.gz')]:
         folder=raw/leaf;folder.mkdir(exist_ok=True)
@@ -173,6 +180,21 @@ def main():
     fields=source/'field-authority.tsv.gz'
     if fields.is_file():shutil.copyfile(fields,raw/fields.name)
     (raw/'link').mkdir(exist_ok=True);(raw/'load-objects').mkdir(exist_ok=True)
+    policy=raw/'load-policy.json.gz'
+    if not a.leaf_controls and not policy.exists():
+        if(raw/'kvm').exists():raise ValueError('earlier load policy has KVM results; use a new raw run')
+        diagnostic=raw/'standalone-policy-diagnostic'
+        moved=[]
+        for name in sorted(closed_after):
+            index=graph[name]['id']
+            for leaf,suffix in [('link',''),('load-objects','.o.gz')]:
+                origin=raw/leaf/(str(index)+suffix)
+                if origin.exists():
+                    target=diagnostic/leaf/origin.name;target.parent.mkdir(parents=True,exist_ok=True)
+                    origin.rename(target);moved.append(str(origin.relative_to(raw)))
+        packed(policy,dict(policy='baseline source-link for closed graphs; compiled-unit link for open graphs',
+            prepared_source=str(a.prepared_source.resolve()),prepared_SHA256=runner.digest(a.prepared_source),
+            retired_diagnostic_paths=moved))
     selected=[index for index,row in rows.items()if row['function']in affected]
     if a.compare_only:
         with gzip.open(raw/'measured-affected.jsonl.gz','rt')as stream:
@@ -188,7 +210,8 @@ def main():
     packed(raw/'identity.json.gz',dict(option=a.option,baseline=str(source),compiler=identity['compiler'],
         image=identity['input'],changed_units=len(changed),affected_units=len(selected),
         native_module_SHA256=runner.digest(a.module)if a.module else None,source_checks_inserted=False,
-        source_affected_units=source_affected,unchanged_body_verdicts_reused=not a.compiler_baseline,
+        source_affected_units=len(source_affected),closed_source_roots=len(closed_after),
+        unchanged_body_verdicts_reused=not a.compiler_baseline,
         scope='paired leaf controls'if a.leaf_controls else'whole-image option comparison'))
     ready=[]
     if not a.compare_only:
@@ -197,7 +220,8 @@ def main():
             lambda index:gzip.decompress((raw/'objects'/(str(index)+'.o.gz')).read_bytes()))
         packed(raw/'load-dependency-refusals.json.gz',dict(scope='existing emitted-call dependency check; no verifier rejection',rows=refused))
         print('scope preparation',len(selected),'affected units;',recovered,'retained outcomes;',len(refused),'known missing-call refusals',flush=True)
-        runner.assemble_all(build,raw,None,list(graph.values()),rows,a.jobs,indices=selected,standalone_units=True)
+        runner.assemble_all(build,raw,a.prepared_source,list(graph.values()),rows,a.jobs,
+            indices=selected,standalone_units=a.leaf_controls)
         ready=[index for index in selected if rows[index]['verification']=='ready']
         verify(build,raw,ready,rows,work/'guests',a.module,a.guest_jobs)
     collect_evidence(list(rows.values()))

@@ -34,6 +34,8 @@ def main():
     p.add_argument('--before',type=Path,help='Directory containing matched pre-option inputs')
     p.add_argument('--option',choices=['A','B','C'],default='C')
     p.add_argument('--reuse-baseline',action='store_true',help='Reuse byte-matched retained baseline compiler results')
+    p.add_argument('--previous-inputs',type=Path)
+    p.add_argument('--previous-results',type=Path)
     a=p.parse_args();config=json.loads(a.config.read_text());source=Path(config['source_run']).resolve()
     work=a.work.resolve();raw=a.raw.resolve();report=a.report.resolve()
     if work.is_relative_to('/workspaces'):p.error('compiler scratch must be on node disk')
@@ -53,6 +55,14 @@ def main():
     packed(raw/'identity.json.gz',dict(source_snapshot=str(source),source_compiler=identity['git'],
         compiler=identity['compiler'],lowering_stages=runner.FROZEN_STAGES,source_checks_inserted=False,
         image_SHA256=identity['input']['image.bzImage'],option=a.option,whole_image_admission_gain_measured=False))
+    previous={}
+    if a.previous_results or a.previous_inputs:
+        if not(a.previous_results and a.previous_inputs):p.error('previous inputs and results are required together')
+        old=json.load(gzip.open(a.previous_results/'identity.json.gz','rt'))
+        current=json.load(gzip.open(raw/'identity.json.gz','rt'))
+        for key in ['source_snapshot','compiler','lowering_stages','image_SHA256','option']:
+            if old[key]!=current[key]:raise ValueError('previous compiler context mismatch: '+key)
+        with a.previous_inputs.open()as stream:previous={r['id']:r for r in csv.DictReader(stream)}
     variants={int(path.stem):path for path in a.variants.resolve().glob('*.bc')if path.stem.isdecimal()}
     originals=[]
     if a.inputs:
@@ -74,6 +84,18 @@ def main():
             saved=raw/arm/(index+'.json.gz')
             if saved.exists():result=json.load(gzip.open(saved,'rt'))
             else:
+                old=previous.get(index)
+                old_saved=a.previous_results/arm/(index+'.json.gz')if a.previous_results else None
+                if arm==a.option and old and old[a.option+'_SHA256']==row[a.option+'_SHA256']and old_saved.is_file():
+                    try:result=json.load(gzip.open(old_saved,'rt'))
+                    except(EOFError,OSError,json.JSONDecodeError):result=None
+                    if result is not None:
+                        if result['compiled']:
+                            for leaf,suffix in [('objects','.o.gz'),('units','.bc.gz')]:
+                                target=raw/arm/leaf/(index+suffix);target.parent.mkdir(parents=True,exist_ok=True)
+                                shutil.copyfile(a.previous_results/arm/leaf/(index+suffix),target)
+                        result=dict(result,reused_from=str(old_saved),input_SHA256=row[arm+'_SHA256'])
+                        packed(saved,result);outcome[arm+'_compiled']=result['compiled'];outcome[arm+'_stage']=result['stage'];continue
                 reused=None
                 baseline_row=source/'rows'/(index+'.json.gz')
                 if a.reuse_baseline and a.inputs and baseline_row.is_file():
@@ -118,6 +140,24 @@ def main():
         option=a.option,option_compiled=sum(r[a.option+'_compiled']for r in rows),gains=sum(r[a.option+'_compiled']and not r['before_compiled']for r in rows),
         losses=sum(r['before_compiled']and not r[a.option+'_compiled']for r in rows),new_KVM_runs=0,
         whole_image_admission_gain_measured=False)
+    if config.get('frozen_names'):
+        baseline=source/'compilation-only.jsonl.gz'
+        if not baseline.is_file():baseline=source/'per-function.jsonl.gz'
+        with gzip.open(baseline,'rt')as stream:
+            compiled={r['function']:bool(r['compiled'])for line in stream if(r:=json.loads(line))}
+        pairs={r['function']:r for r in rows}
+        frozen=json.load(gzip.open(Path(config['frozen_names']),'rt'));counts=[]
+        for label,names in frozen.items():
+            if set(names)-compiled.keys():raise ValueError('frozen names absent from baseline')
+            before=sum(compiled[name]for name in names)
+            after=sum(pairs[name][a.option+'_compiled']if name in pairs else compiled[name]for name in names)
+            counts.append(dict(list=label,names=len(names),affected_inputs=sum(name in pairs for name in names),
+                before_compiled=before,option_compiled=after,
+                gains=sum(not compiled[name]and name in pairs and pairs[name][a.option+'_compiled']for name in names),
+                losses=sum(compiled[name]and name in pairs and not pairs[name][a.option+'_compiled']for name in names),
+                verifier_binding_comparison=False))
+        with(report/'frozen.csv').open('w')as stream:
+            writer=csv.DictWriter(stream,list(counts[0]),lineterminator='\n');writer.writeheader();writer.writerows(counts)
     packed(raw/'summary.json.gz',summary);print(json.dumps(summary),flush=True)
 
 

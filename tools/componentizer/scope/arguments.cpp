@@ -3,6 +3,7 @@
 // does not change the default compiler pipeline or insert executable checks.
 #include "../btf_object_layout.h"
 #include "../idioms/image_nonnull_arguments.h"
+#include "../idioms/scalar_packet_layout.h"
 #include "tiers.h"
 #include "source_context.h"
 #include <llvm/Bitcode/BitcodeWriter.h>
@@ -38,6 +39,10 @@ static std::set<std::string> tags(DILocalVariable &variable) {
 }
 static json::Object inspect(Function &function,ebpfos::ImageTypes &types,StringRef mode) {
   unsigned possibleA=0,possibleB=0,existingA=0,changed=0,indirect=0,percpu=0;
+  // Object pointer contracts need a representable register interface. Do not
+  // turn an existing address-word interface into an unsupported pointer packet.
+  bool objectABI=function.arg_size()<=5 ||
+      ebpfos::scalar_packets::eligible(function.getFunctionType(),function.getAttributes());
   for(auto &i:instructions(function)) {
     if(auto *call=dyn_cast<CallBase>(&i)) {
       indirect+=!call->isInlineAsm() && !call->getCalledFunction() &&
@@ -85,11 +90,11 @@ static json::Object inspect(Function &function,ebpfos::ImageTypes &types,StringR
     bool used=llvm::any_of(argument.users(),[](User *u){return !isa<DbgInfoIntrinsic>(u);});
     if(!ordinary || !used)continue;
     existingA+=before.count("arg:untrusted");
-    bool a=before.empty();
+    bool a=objectABI && before.empty();
     bool inferred=before.empty() || function.getAttributes().hasParamAttr(n-1,"ebpfos.typed.object") ||
         function.getAttributes().hasParamAttr(n-1,"ebpfos.inferred.read.object") ||
         function.getAttributes().hasParamAttr(n-1,"ebpfos.scope.inferred.object");
-    bool b=inferred && ebpfos::requiresIncomingMemoryObject(argument,record->size) &&
+    bool b=objectABI && inferred && ebpfos::requiresIncomingMemoryObject(argument,record->size) &&
         (!before.count("arg:trusted") || before.count("arg:nullable"));
     possibleA+=a;possibleB+=b;
     json::Array previous;for(auto &tag:before)previous.push_back(tag);
@@ -125,6 +130,7 @@ static json::Object inspect(Function &function,ebpfos::ImageTypes &types,StringR
   }
   return json::Object{{"function",function.getName()},{"status","inspected"},{"A_candidates",possibleA},
       {"B_candidates",possibleB},{"existing_untrusted",existingA},{"changed_arguments",changed},
+      {"A_register_interface",objectABI},{"B_register_interface",objectABI},
       {"indirect_calls",indirect},{"cpu_named_calls",percpu},{"arguments",std::move(arguments)}};
 }
 int main(int argc,char **argv) {

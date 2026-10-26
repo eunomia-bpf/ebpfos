@@ -16,16 +16,18 @@ unsigned long optional(struct rb_node *p) { return p ? p->__rb_parent_color : 0;
 unsigned long conditional(struct rb_node *p, int flag) { return flag ? p->__rb_parent_color : 0; }
 unsigned long scalar(unsigned long n) { return n+1; }
 unsigned long explicit_nullable(struct rb_node *p __attribute__((btf_decl_tag("arg:nullable")))) { return p ? p->__rb_parent_color : 0; }
+unsigned long scalar_tail(struct rb_node *p,long a,long b,long c,long d,long e) {return p->__rb_parent_color+a+b+c+d+e;}
+unsigned long pointer_tail(struct rb_node *p,void *a,void *b,void *c,void *d,long n) {return p->__rb_parent_color+(unsigned long)a+(unsigned long)b+(unsigned long)c+(unsigned long)d+n;}
 ''')
         subprocess.run(['clang-18','-target','bpf','-O1','-g','-fno-eliminate-unused-debug-types','-emit-llvm','-c',str(source),'-o',str(bc)],check=True)
         packed=w/'source.bc.gz';packed.write_bytes(gzip.compress(bc.read_bytes()))
-        names=['required','optional','conditional','scalar','explicit_nullable']
+        names=['required','optional','conditional','scalar','explicit_nullable','scalar_tail','pointer_tail']
         manifest=w/'manifest.tsv';manifest.write_text(''.join(f'{i}\t{name}\t{packed}\n'for i,name in enumerate(names)))
         reports={}
         for mode in ['inventory','A','B']:
             out=w/mode;out.mkdir()
             q=subprocess.run([str(a.tool),str(a.btf),str(manifest),mode,str(out)],capture_output=True,text=True,check=True)
-            rows=[json.loads(line)for line in q.stdout.splitlines()];assert len(rows)==5
+            rows=[json.loads(line)for line in q.stdout.splitlines()];assert len(rows)==len(names)
             reports[mode]={r['function']:r for r in rows}
             for i,name in enumerate(names):
                 target=out/f'{i}.bc'
@@ -34,7 +36,11 @@ unsigned long explicit_nullable(struct rb_node *p __attribute__((btf_decl_tag("a
                     subprocess.run(['llvm-diff-18',str(bc),str(target),name],check=True)
         b=reports['B'];assert b['required']['changed_arguments']==1,b
         assert all(b[name]['changed_arguments']==0 for name in ['optional','conditional','scalar','explicit_nullable']),b
+        assert b['scalar_tail']['changed_arguments']==1 and b['scalar_tail']['B_register_interface'],b
+        assert b['pointer_tail']['changed_arguments']==0 and not b['pointer_tail']['B_register_interface'],b
         assert reports['A']['required']['changed_arguments']==1
+        assert reports['A']['scalar_tail']['changed_arguments']==1
+        assert reports['A']['pointer_tail']['changed_arguments']==0
         assert reports['A']['scalar']['changed_arguments']==0
         assert reports['A']['explicit_nullable']['changed_arguments']==0
         for mode in ['A','B']:

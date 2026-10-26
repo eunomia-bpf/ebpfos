@@ -11,6 +11,22 @@ import gzip
 import json
 from pathlib import Path
 import struct
+from native_dependencies import ebpf_callees
+
+
+def closed_functions(inventory, compiled):
+    """Roots whose complete source graph can take the census source-link path."""
+    graph={r['function']:r for r in inventory}
+    reverse={name:set()for name in graph};bad=set()
+    for name,row in graph.items():
+        if not compiled[name]or int(row['indirect']):bad.add(name)
+        for target in ebpf_callees(row):
+            if target in graph:reverse[target].add(name)
+            else:bad.add(name)
+    pending=list(bad)
+    while pending:
+        for caller in reverse[pending.pop()]-bad:bad.add(caller);pending.append(caller)
+    return set(graph)-bad
 
 
 def undefined(data):
