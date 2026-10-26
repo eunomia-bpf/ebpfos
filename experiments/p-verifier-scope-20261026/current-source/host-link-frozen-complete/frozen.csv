@@ -1,0 +1,3 @@
+list,names,compiled_names,both_prepared,ELF_equal,BTF_renumbered,instructions_equal,field_declarations_equal,off_ready_on_failure,off_failure_on_ready,binding_replay
+old,3707,3359,3334,3298,36,3334,3334,0,2,False
+new,1465,1465,1465,1465,0,1465,1465,0,0,False

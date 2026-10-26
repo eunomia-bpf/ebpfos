@@ -1,0 +1,2 @@
+frozen_names,compiled_names,unchanged_uncompiled,both_prepared,byte_equal_ELFs,renumbered_ELFs,off_ready_on_failure,off_failure_on_ready,both_preparation_failure,changed_type_IDs,func_records,line_records,core_records,new_compiler_calls,new_KVM_runs,binding_replay,whole_image_gain_measured
+3806,3458,348,3433,3397,36,0,2,23,4936,5146,256631,0,0,0,False,False
