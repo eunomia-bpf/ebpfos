@@ -1,0 +1,60 @@
+option,id,function,baseline_kind,before_own,before_rc,before_compiler_stage,after_own,after_complete_load,own_gain,own_loss,complete_load_gain,complete_load_loss,tier,whole_image
+C,7593,ftrace_stacktrace_callback,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7597,ftrace_trace_onoff_callback,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7614,graph_trace_close,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7616,print_graph_function,pending,pending,,,not_checked,False,False,False,False,False,unrecorded,False
+C,7622,print_graph_function_flags,compiler failure,not_compiled,,types,not_checked,False,False,False,False,False,unrecorded,False
+C,7634,print_graph_function_event,pending,pending,,,not_checked,False,False,False,False,False,unrecorded,False
+C,7608,__initstub__kmod_trace_functions_graph__434_1838_init_graph_trace1,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7639,__trace_graph_entry,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7641,trace_graph_function,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7643,free_fgraph_ops,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7662,ftrace_graph_exit_task,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7681,__put_system_dir,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7682,event_file_put,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7677,__ftrace_set_clr_event_nolock,pending,pending,,,not_checked,False,False,False,False,False,unrecorded,False
+C,7683,__put_system,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7689,trace_event_raw_init,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7706,event_release,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7717,system_callback,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7734,trace_event_enable_disable,pending,pending,,,not_checked,False,False,False,False,False,unrecorded,False
+C,7705,event_callback,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7745,events_callback,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7746,show_header_page_file,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7747,show_header_event_file,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7748,system_tr_open,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7779,s_next.8199,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7744,__trace_early_add_event_dirs,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7793,event_enable_init,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7794,event_enable_free,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7799,ftrace_event_is_function,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7796,free_probe_data,pending,pending,,,not_checked,False,False,False,False,False,unrecorded,False
+C,7803,perf_trace_event_unreg,compiler failure,not_compiled,,types,not_checked,False,False,False,False,False,unrecorded,False
+C,7807,perf_trace_add,compiler failure,not_compiled,,types,not_checked,False,False,False,False,False,unrecorded,False
+C,7808,perf_trace_del,compiler failure,not_compiled,,types,not_checked,False,False,False,False,False,unrecorded,False
+C,7816,free_event_filter,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7817,__free_filter,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7818,free_predicate,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7820,create_event_filter,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7821,create_filter,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7822,create_filter_start,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7833,free_filter_list_tasks,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7834,free_filter_list_work,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7835,free_filter_list,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7837,ftrace_profile_free_filter,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7844,trigger_create_kthread_locked,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7854,trace_event_trigger_enable_disable,pending,pending,,,not_checked,False,False,False,False,False,unrecorded,False
+C,7832,apply_event_filter,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7864,event_trigger_register,compiler failure,not_compiled,,types,rejected,False,False,False,False,False,unrecorded,False
+C,7865,event_trigger_unregister,compiler failure,not_compiled,,types,rejected,False,False,False,False,False,unrecorded,False
+C,7866,set_trigger_filter,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7870,del_named_trigger,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7878,enable_trigger_private_data_free,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7907,__initstub__kmod_trace_eprobe__451_988_trace_events_eprobe_init_early1,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7909,eprobe_dyn_event_create,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7902,event_trigger_release,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7914,trace_event_probe_cleanup,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7916,trace_eprobe_parse_filter,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7918,disable_eprobe,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False
+C,7942,trace_event_raw_event_bpf_trace_printk,pending,pending,,,not_checked,False,False,False,False,False,unrecorded,False
+C,7944,trace_raw_output_bpf_trace_printk,loaded,not_checked,-2,,not_checked,False,False,False,False,False,unrecorded,False

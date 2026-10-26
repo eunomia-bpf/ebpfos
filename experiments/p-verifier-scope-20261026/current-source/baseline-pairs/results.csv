@@ -1,0 +1,2 @@
+option,variant_roots,known_before,fresh_baseline_KVM_records,baseline_compiler_failures,pending_before,own_gains,own_losses,complete_load_gains,complete_load_losses,reusable_baseline_verdicts,whole_image_gain_measured,final_tiers_assigned
+C,59,52,46,6,7,0,0,0,0,46,False,False
