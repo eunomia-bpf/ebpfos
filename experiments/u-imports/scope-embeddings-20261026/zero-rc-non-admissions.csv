@@ -1,0 +1,3 @@
+option,id,function,rc,stage,own,load,failure_class,admitted
+A,6564,clockevents_config,0,load,not_checked,not_global,global_linkage,False
+B,6564,clockevents_config,0,load,not_checked,not_global,global_linkage,False

@@ -1,0 +1,3 @@
+case,authority_rows_added,relies_on_F,effects_allowed,passed,scope
+same_source,1,1,1,1,actual C/LLVM source and pre-load metadata; no program execution
+new_field_same_subobject,1,1,0,1,actual C/LLVM source and pre-load metadata; no program execution

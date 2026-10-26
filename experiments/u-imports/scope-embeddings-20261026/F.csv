@@ -1,0 +1,5 @@
+root,owner,failed_subprogram,requested_type,offset,size,source_written_types,eligible,new_rows,reason,admission_gain
+cyc2ns_init_secondary_cpus,cyc2ns_init_secondary_cpus,1,23973,151712,4,33135;33137,True,1,span inside original source-written BTF subobject,False
+init_scattered_cpuid_features,__wk_load_test,0,23973,82136,8,,False,0,generated entry has no original source-written type,False
+init_rt_rq,__wk_load_test,0,23973,156928,8,,False,0,generated entry has no original source-written type,False
+hrtimers_cpu_starting,hrtimers_cpu_starting,1,23973,100820,2,36954,True,1,span inside original source-written BTF subobject,False

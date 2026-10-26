@@ -1,0 +1,8 @@
+metric,value,scope
+original_rows,3110433,opt-in pre-load authority; no admission follows
+requested_rows,4,opt-in pre-load authority; no admission follows
+source_function_type_pairs,12553,opt-in pre-load authority; no admission follows
+eligible_requests,2,opt-in pre-load authority; no admission follows
+added_rows,2,opt-in pre-load authority; no admission follows
+F_functions,2,opt-in pre-load authority; no admission follows
+verifier_runs,0,opt-in pre-load authority; no admission follows

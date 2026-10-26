@@ -1,0 +1,14 @@
+case,allowed,expected,passed
+typedef_subobject,1,1,1
+array_element,1,1,1
+cross_record_boundary,0,0,1
+cross_array_element,0,0,1
+neighbor_before,0,0,1
+neighbor_after,0,0,1
+pointer_not_followed,0,0,1
+union_member_unselected,0,0,1
+another_type,0,0,1
+unresolved_source,0,0,1
+direct_type,1,1,1
+existing_exact,1,1,1
+existing_inner,1,1,1

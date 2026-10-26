@@ -1,0 +1,6 @@
+function,prepared_id,source_loops,fresh_observation_loops,unknown_loops,C_EC_instructions_equal,instructions_equal_across_images,C_EC_fields_equal,instructions_equal_saved_C,candidate_own,candidate_load,whole_image_gain_measured,termination_proof
+ktime_get_with_offset,6401,2,2,0,True,False,True,False,not_checked,libbpf_failure,False,False
+ktime_get_snapshot,6407,2,2,0,True,False,True,False,not_checked,libbpf_failure,False,False
+ktime_get_raw,6415,2,2,0,True,False,True,False,not_checked,libbpf_failure,False,False
+ktime_get,6421,2,2,0,True,False,True,False,not_checked,libbpf_failure,False,False
+ktime_get_update_offsets_now,6454,2,2,0,True,False,True,False,not_checked,libbpf_failure,False,False

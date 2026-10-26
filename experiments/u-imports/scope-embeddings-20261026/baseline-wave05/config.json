@@ -1,0 +1,71 @@
+{
+  "raw": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05",
+  "source": "/workspaces/repository/results/wk-20261026T031352Z",
+  "session": "ba7eb537144a40e283cd20e804bd5260",
+  "planned": 1024,
+  "archives": [
+    {
+      "archive": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05/kvm/cached-ba7eb537144a40e283cd20e804bd5260.tar.gz",
+      "complete_records": 260
+    },
+    {
+      "archive": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05/kvm/batch-ba7eb537144a40e283cd20e804bd5260-0-0-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05/kvm/batch-ba7eb537144a40e283cd20e804bd5260-0-1-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05/kvm/batch-ba7eb537144a40e283cd20e804bd5260-0-10-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05/kvm/batch-ba7eb537144a40e283cd20e804bd5260-0-11-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05/kvm/batch-ba7eb537144a40e283cd20e804bd5260-0-12-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05/kvm/batch-ba7eb537144a40e283cd20e804bd5260-0-13-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05/kvm/batch-ba7eb537144a40e283cd20e804bd5260-0-2-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05/kvm/batch-ba7eb537144a40e283cd20e804bd5260-0-3-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05/kvm/batch-ba7eb537144a40e283cd20e804bd5260-0-4-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05/kvm/batch-ba7eb537144a40e283cd20e804bd5260-0-5-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05/kvm/batch-ba7eb537144a40e283cd20e804bd5260-0-6-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05/kvm/batch-ba7eb537144a40e283cd20e804bd5260-0-7-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05/kvm/batch-ba7eb537144a40e283cd20e804bd5260-0-8-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05/kvm/batch-ba7eb537144a40e283cd20e804bd5260-0-9-output.tar.gz",
+      "complete_records": 32
+    }
+  ],
+  "selection_recorded_before_loading": true,
+  "selection": "/workspaces/repository/results/u-scope-embeddings-20261026/baseline-wave05/selection.jsonl.gz",
+  "frozen": "/workspaces/repository/results/p-verifier-scope-20261026/frozen-names.json.gz"
+}

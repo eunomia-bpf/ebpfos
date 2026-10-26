@@ -1,0 +1,10 @@
+metric,value,scope
+new_source_cases,2,fresh original-source inventory/subobject permission/differential comparison
+new_F_allowed_but_effects_refused,1,fresh additional-field case
+frozen_source_checks,5172,fresh unchanged-source effects comparison
+frozen_source_losses,0,fresh unchanged-source effects comparison
+retained_study_pairs,103,prior comparison retained; not rerun here
+retained_study_checkable,23,prior comparison retained
+retained_study_allowed,3,prior comparison retained
+new_study_allowances,0,no new study allowance
+Linux_bodies_executed,0,no source-body execution

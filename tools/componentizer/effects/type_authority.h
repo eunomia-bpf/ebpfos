@@ -8,24 +8,38 @@
 #include <string>
 #include <tuple>
 #include <utility>
+#include <vector>
 
 namespace ebpfos::effects {
 struct TypeWriteAuthority {
   using Write = std::tuple<std::string, unsigned, unsigned, unsigned>;
   using Types = std::map<std::string, std::set<unsigned>>;
+  struct Subobject { unsigned type, offset, size; };
+  using Subobjects = std::map<unsigned, std::vector<Subobject>>;
   std::set<Write> fields;
   Types types;
+  Subobjects subobjects;
 
   // Take the actual original source-written types, independently of whether
   // an exact destination span could be declared. Never infer this set from
   // a read, a requested replacement write or another function's declarations.
-  TypeWriteAuthority(std::set<Write> original, Types written)
-      : fields(std::move(original)), types(std::move(written)) {}
+  TypeWriteAuthority(std::set<Write> original, Types written,
+                     Subobjects contained = {})
+      : fields(std::move(original)), types(std::move(written)),
+        subobjects(std::move(contained)) {}
   bool authorizes(const Write &write) const {
     const auto &[function, type, offset, size] = write;
     auto found = types.find(function);
-    return fields.count(write) ||
-        (type && found != types.end() && found->second.count(type));
+    if (fields.count(write)) return true;
+    if (!type || found == types.end()) return false;
+    if (found->second.count(type)) return true;
+    auto layout = subobjects.find(type);
+    if (layout == subobjects.end()) return false;
+    for (const auto &part : layout->second)
+      if (found->second.count(part.type) && offset >= part.offset &&
+          size <= part.size && offset - part.offset <= part.size - size)
+        return true;
+    return false;
   }
   bool usesF(const Write &write) const {
     return !fields.count(write) && authorizes(write);

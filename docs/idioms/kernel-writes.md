@@ -40,6 +40,17 @@ Existing exact permissions survive incomplete type recovery. A read, a new
 replacement write or another function's source supplies no member of `T(f)`.
 The implementation is `tools/componentizer/effects/type_authority.h`.
 
+The optional `type_authority_subobjects.cpp` builder also accepts an image BTF
+argument before those five table arguments. When a request uses an enclosing
+layout as its destination type, it follows BTF value members and fixed array
+elements to find a complete contained object whose type belongs to `T(f)`.
+The entire requested span must lie inside that object. It grants only that
+measured span, never the enclosing layout's other fields. It does not follow
+pointers or project through unions, and it supplies no type from another
+function, a read or a generated caller. The same table parser and output
+writer serve both builders; the original CLI still uses direct type membership.
+Neither builder is invoked by the default compiler or loader.
+
 Type recovery follows source address computations, casts and agreeing
 alternatives, stopping at a loaded pointer whose pointee has a different
 source type. An unknown destination remains unresolved. In particular, a
@@ -76,3 +87,13 @@ are not a whole-image gain or a proof of all store forms. The
 [state review and evidence CSVs](../../experiments/u-imports/loop-state-20261026/analysis.md)
 map these existing observations to the argument; matched post-A–D whole-image
 admissions and frozen-name binding results remain pending.
+
+The [contained-type continuation and CSVs](../../experiments/u-imports/scope-embeddings-20261026/analysis.md)
+find two source-written records inside the verifier's per-CPU layout and
+grant two requested spans, retaining every original row and both frozen name
+sets. The exact original objects then reject at the existing per-CPU offset
+and member-bound checks. In particular, permission for a two-byte store does
+not permit crossing the end of a one-byte BTF member. There is no new F
+admission or whole-image acceptance. Actual C/LLVM controls also show that a
+new field of the contained record can receive F permission while still
+failing the independent differential effects contract.
