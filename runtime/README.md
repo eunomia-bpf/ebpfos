@@ -12,6 +12,34 @@ The current source groups follow the staged code map in [the design](../docs/des
 
 Guest transport is shared in [tools/kvm_guest.py](../tools/kvm_guest.py), and the command remains `python3 tools/rt.py`.
 
+The object interface is `runtime.link.api.Session` and
+`python3 tools/rt.py session --plan PLAN --sdk SDK --libbpf LIBBPF --image IMAGE --work WORK --out OUT`.
+A session links source-checked native or verified versions, selects the view
+inherited by subsequent workloads, runs workloads, unlinks a view and reads its
+status. Experiments call the same library as the command:
+
+```python
+from runtime.link.api import Session
+
+session = Session().baseline("method", "original.bc")
+session.link("version", [{"function": "method", "replacement": "new_method",
+                          "source": "changed.bc"}], backend="native")
+session.select("version").execute(["/workload"])
+session.unlink("version").status("version")
+session.write("plan.json")
+```
+
+`backend="verified"` supplies `object` and `compiled_function` in place of
+`replacement`. Native bodies are counted staged exceptions; source effects,
+shared-state compatibility and BTF/ABI checks apply through the shared runner.
+Selection controls future object creation. Unlink clears that selection and
+closes the controller's lease; already-created objects retain their tables and
+code until their callbacks finish. The current automatic creation hook covers
+file operations. The common BTF table preparer also supports inode, socket and
+scheduler-class table shapes, but their general Linux publication paths are
+still pending. Scheduler table addresses encode identity and priority order;
+prepared copies must not replace those identity pointers.
+
 
 The shared entry point is `python3 tools/rt.py`: [source compilation andnamed linking](SOURCE.md), then [matched workload measurement](MEASUREMENT.md). Measurement uses the same public named controller andprepared objects;the client,builder,reader andfixed four-arm runner live here. The sections below retain the separately scoped compiled-runtime algorithms andtheir evidence.
 

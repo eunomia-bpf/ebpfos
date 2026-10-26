@@ -25,3 +25,18 @@ Inspect which fields an initialization helper writes. Check self-linked empty-no
 ## Related lessons
 
 [detached wait membership](detached-wait-membership.md), [px1 wait rebind wakeup gap](px1-wait-rebind-wakeup-gap.md), [probe defined return register](probe-defined-return-register.md).
+
+## Operations-table fixtures, 2026-10-26
+
+The [RT table-preparation analysis and CSV](../../experiments/rt-linking/operations-20261026/analysis.md)
+retain two further partial-initialization failures. A misc device's open path
+starts `file->private_data` at the misc-device descriptor, not NULL; treating it
+as the test owner faulted in `iput` during release. The fixture now initializes
+its owner pointer in its own open method. Next, `new_inode_pseudo` on a tmpfs
+superblock initialized the generic inode but omitted tmpfs's extended-attribute
+state; destruction faulted in `simple_xattrs_free`. The fixture now uses
+`shmem_file_setup` and retains that file until synchronous final release.
+Both are fixture construction failures, not compiler or verifier refusals.
+Raw `results/rt-operations-20261026-01/` and `-03/` retain the faults;
+the corrected table runs are `-04/` and `-06/`. No call-path check repairs either
+failure. The original lesson's initialization precondition applies to both.

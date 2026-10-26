@@ -1,0 +1,13 @@
+kind,variant,phase,calls,value,bound_slots,preserved,worker_has_mm
+inode,0,lease_after_close,64,0,1,1,0
+inode,1,lease_after_close,64,17,1,1,0
+inode,1,revoked,64,0,1,1,0
+inode,1,size_refused,0,0,0,0,0
+socket,0,lease_after_close,64,0,1,1,0
+socket,1,lease_after_close,64,29,1,1,0
+socket,1,revoked,64,0,1,1,0
+socket,1,size_refused,0,0,0,0,0
+scheduler,0,lease_after_close,64,1,1,1,0
+scheduler,1,lease_after_close,64,43,1,1,0
+scheduler,1,revoked,64,1,1,1,0
+scheduler,1,size_refused,0,0,0,0,0

@@ -116,6 +116,7 @@ int main(int argc,char **argv){
   for(unsigned id=1;id<btf__type_cnt(types);++id){auto *type=btf__type_by_id(types,id);if(btf_kind(type)==BTF_KIND_FUNC)ids[btf__name_by_offset(types,type->name_off)].push_back(id);}
   auto function_id=[&](const std::string &name){if(ids[name].size()!=1)throw std::runtime_error("missing or ambiguous native function: "+name);return ids[name][0];};
   std::map<std::string,int> views;std::map<std::string,std::unique_ptr<ObjectJob>> jobs;
+  std::string selected_view;
   using SourceLease=RtSourceLease;
   std::map<std::string,SourceLease> view_code;
   std::map<std::string,std::map<std::string,SourceLease>> view_members;
@@ -388,13 +389,20 @@ int main(int argc,char **argv){
     auto name=string(*command,"name");if(!views.count(name))throw std::runtime_error("unknown object view");
     auto begin=now_ns();error=policy.revoke(views[name]);result["revocation_ns"]=now_ns()-begin;
     result["name"]=name;result["binding_revoked"]=!error;
+   }else if(op=="select"){
+    auto name=command->getString("name");
+    if(name&&!views.count(name->str()))throw std::runtime_error("unknown object view");
+    error=policy.select(name?views.at(name->str()):-1);
+    if(!error)selected_view=name?name->str():"";
+    result["name"]=selected_view;result["selection_scope"]="future_objects";
    }else if(op=="close_view"){
     auto name=string(*command,"name");auto found=views.find(name);if(found==views.end())throw std::runtime_error("unknown object view");
+    if(selected_view==name){error=policy.select(-1);if(error)throw std::runtime_error("clear selected object view");selected_view.clear();}
     auto lease=std::find(leases.begin(),leases.end(),found->second);if(lease==leases.end())throw std::runtime_error("object lease missing");
     if(close(found->second))error=-errno;else{leases.erase(lease);views.erase(found);}
     result["name"]=name;result["controller_lease_closed"]=!error;
    }else if(op=="status"){
-    auto name=string(*command,"name");if(!view_code.count(name)&&!composed_views.count(name))throw std::runtime_error("object view has no code lifetime witness");
+    auto name=string(*command,"name");if(!view_members.count(name))throw std::runtime_error("unknown object view");
     auto remaining=command->getInteger("release_wait_ms").value_or(0);if(remaining<0||remaining>10000)throw std::runtime_error("invalid release wait");
     unsigned count;
     if(!view_code.count(name)){
@@ -403,7 +411,7 @@ int main(int argc,char **argv){
      for(auto &member:view_members.at(name)){builtins+=member.second.kind=="builtin";for(auto id:member.second.ids)units.emplace(member.second.kind,id);}
      unsigned programs=0,modules=0;
      do{count=programs=modules=0;for(auto &unit:units){SourceLease code;code.kind=unit.first;code.ids.insert(unit.second);unsigned live=alive(code);count+=live;if(unit.first=="program")programs+=live;else modules+=live;}if(!count||!remaining)break;usleep(1000);--remaining;}while(true);
-     result["code_kind"]="composed";result["code_units"]=int64_t(units.size());result["programs_alive"]=int64_t(programs);result["modules_alive"]=int64_t(modules);
+     result["code_kind"]=composed_views.count(name)?"composed":"builtin";result["code_units"]=int64_t(units.size());result["programs_alive"]=int64_t(programs);result["modules_alive"]=int64_t(modules);
      if(builtins)result["builtin_members"]=int64_t(builtins);
     }else{
     do{count=alive(view_code[name]);if(!count||remaining==0)break;usleep(1000);--remaining;}while(true);
@@ -413,22 +421,25 @@ int main(int argc,char **argv){
     }
     }
     result["name"]=name;result["code_units_alive"]=int64_t(count);
+    result["controller_view_open"]=bool(views.count(name));
     shared.lock();shared.load(compatibility,source_leases);
     auto later=collect_sources();for(auto &entry:later)retired.push_back(std::move(entry));
     shared.save(compatibility,source_leases);shared.unlock();
    }else if(op=="spawn"){
     auto id=string(*command,"id");auto view=command->getString("view");
+    if(!view&&!selected_view.empty())view=selected_view;
     if(jobs.count(id)||(view&&!views.count(view->str())))throw std::runtime_error("invalid workload or view name");
     error=policy.select(view?views[view->str()]:-1);
     if(!error){auto job=std::make_unique<ObjectJob>();result=job->start(*command,true,policy);error=result.getInteger("errno").value_or(-EIO);jobs[id]=std::move(job);}
-    int restored=policy.select(-1);if(!error)error=restored;
+    int restored=policy.select(selected_view.empty()?-1:views.at(selected_view));if(!error)error=restored;
    }else if(op=="join"){
     auto id=string(*command,"id");if(!jobs.count(id))throw std::runtime_error("unknown workload");result=jobs[id]->join();error=result.getInteger("errno").value_or(-EIO);
    }else if(op=="exec"){
     auto view=command->getString("view");
+    if(!view&&!selected_view.empty())view=selected_view;
     if(view){if(!views.count(view->str()))throw std::runtime_error("unknown object view");error=policy.select(views[view->str()]);}
     if(!error){ObjectJob job;result=job.start(*command,false,policy);error=result.getInteger("errno").value_or(-EIO);}
-    int restored=policy.select(-1);if(!error)error=restored;
+    int restored=policy.select(selected_view.empty()?-1:views.at(selected_view));if(!error)error=restored;
     if(error&&view&&command->getBoolean("rollback_on_failure").value_or(false)){
      auto begin=now_ns();int rollback=policy.revoke(views[view->str()]);result["revocation_ns"]=now_ns()-begin;
      result["rollback_errno"]=rollback;result["binding_revoked"]=!rollback;

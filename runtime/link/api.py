@@ -1,0 +1,50 @@
+"""The object-linking library used by the rt command and experiments.
+
+Selections affect objects created by subsequent workloads. Existing objects
+keep their operations and code leases. Native versions remain staged exceptions.
+"""
+import json
+from pathlib import Path
+
+
+class Session:
+    """Build a session of link, select, workload, unlink and status commands."""
+
+    def __init__(self):
+        self.commands = []
+
+    def baseline(self, function, source):
+        self.commands.append(dict(op='baseline', function=function, source=str(source)))
+        return self
+
+    def link(self, name, bindings, *, backend):
+        self.commands.append(dict(op='prepare', name=name, bindings=bindings, backend=backend))
+        return self
+
+    def select(self, name=None):
+        self.commands.append(dict(op='select', **({'name': name} if name is not None else {})))
+        return self
+
+    def execute(self, argv, **options):
+        self.commands.append(dict(op='exec', argv=list(argv), **options))
+        return self
+
+    def unlink(self, name):
+        self.commands.append(dict(op='close_view', name=name))
+        return self
+
+    def status(self, name, **options):
+        self.commands.append(dict(op='status', name=name, **options))
+        return self
+
+    def write(self, path):
+        path = Path(path)
+        path.write_text(json.dumps(dict(commands=self.commands), indent=2) + '\n')
+        return path
+
+    def run(self, *, work, **configuration):
+        """Build and boot via the command's implementation, without a subprocess."""
+        from runtime.process.object_link import run_session
+        work = Path(work)
+        work.mkdir(parents=True, exist_ok=True)
+        return run_session(work=work, plan=self.write(work/'session-plan.json'), **configuration)

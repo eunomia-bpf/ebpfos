@@ -1,0 +1,14 @@
+step,measure,value
+tables,accepted_worker_calls,576
+tables,size_refusals,3
+tables,automatic_creation_hooks_added,0
+tables,live_scheduler_classes_changed,0
+interface,command_operations,15
+interface,library_operations,15
+interface,native_versions_per_session,2
+interface,verified_replacement_versions,0
+host,focused_tests_passed,83
+frozen_3707,source_names_allowed,3707
+frozen_3707,source_names_lost,0
+frozen_1465,source_names_allowed,1465
+frozen_1465,source_names_lost,0

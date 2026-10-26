@@ -1,0 +1,9 @@
+raw_suffix,phase,outcome,detail
+01,kernel build and first table guest,failed,listxattr return type/no_llseek; disabled-KOperation link; misc private_data fault
+02,staging,failed_before_KVM,previous guest staging directory reused
+03,table guest,failed,tmpfs incomplete inode construction; then failed destructor helper/header build attempts
+04,table + library,partial,table passes; library refuses incomplete socket source layout
+05,source compilation,failed_before_KVM,missing kernel -fms-extensions invalidates anonymous struct layout
+06,table + library,partial,table passes; library selection/unlink succeeds but built-in status has no disappearing-code witness
+07,command session,passed,15 operations; two trusted native publications
+08,library session,passed,15 operations; generations 2/3/0/0

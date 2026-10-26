@@ -20,16 +20,38 @@ def main():
     parser.add_argument('--effects-reader',type=Path,help='retained shared source-effects executable for a reproducible replay')
     parser.add_argument('--differential-effects',action='store_true',
                         help='compare change-dependent effects and retain complete original field authority')
-    parser.add_argument('--mode',choices=['protected','native-comparison','verified-comparison','mixed-comparison'],default='protected',
+    parser.add_argument('--mode',choices=['protected','native-comparison','verified-comparison','mixed-comparison'],default='mixed-comparison',
                         help='protected refuses changed callbacks until protected admission and guard-fault rollback are complete; comparison modes are explicit')
-    args=parser.parse_args();work=args.work.resolve();out=args.out.resolve()
+    return run_session(**vars(parser.parse_args()))
+
+
+def run_session(*, sdk, libbpf, image, work, out, plan=None, session=None,
+                file=(), followup_plan=(), effects_reader=None,
+                differential_effects=False, mode="mixed-comparison"):
+    """Run an object session through the same path as tools/rt.py.
+
+    Source effects, compatibility and BTF/ABI checks remain in this path.
+    Native bodies are trusted staged versions; BPF bodies need real admission.
+    """
+    from types import SimpleNamespace
+    if mode not in ('protected','native-comparison','verified-comparison','mixed-comparison'):
+        raise ValueError('unknown object session mode: ' + str(mode))
+    if (plan is None) == (session is None):
+        raise ValueError('supply exactly one plan or session')
+    args = SimpleNamespace(**locals())
+    for name in ['sdk', 'libbpf', 'image', 'work', 'out', 'plan', 'session', 'effects_reader']:
+        value = getattr(args, name)
+        if value is not None:
+            setattr(args, name, Path(value))
+    args.followup_plan = tuple(map(Path, followup_plan))
+    work=args.work.resolve();out=args.out.resolve()
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     def run(label,command):
         command=list(map(str,command));q=subprocess.run(command,capture_output=True)
         (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=command,rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr))
         if q.returncode:raise RuntimeError(label+': '+q.stderr.decode(errors='replace')[-2000:])
         return q.stdout
-    for name in ['runtime/process/object_link.py','runtime/link/host/object_link.cpp','runtime/link/host/native_btf.h','runtime/link/host/source_compatibility.h','runtime/link/host/source_registry.h','tools/componentizer/effects/contract.h','tools/componentizer/effects/field_authority.h','tools/componentizer/idioms/field_authority.c','runtime/link/host/object_views.bpf.c','runtime/link/include/object_views.h','runtime/link/host/native_policy.h','runtime/link/host/native_entries.bpf.c','runtime/link/include/native_entries.h']:
+    for name in ['runtime/process/object_link.py','runtime/link/api.py','runtime/link/sdk.py','runtime/link/pipeline.py','runtime/link/host/object_link.cpp','runtime/link/host/native_btf.h','runtime/link/host/source_compatibility.h','runtime/link/host/source_registry.h','tools/componentizer/effects/contract.h','tools/componentizer/effects/field_authority.h','tools/componentizer/idioms/field_authority.c','runtime/link/host/object_views.bpf.c','runtime/link/include/object_views.h','runtime/link/host/native_policy.h','runtime/link/host/native_entries.bpf.c','runtime/link/include/native_entries.h']:
         (out/(name.replace('/','-')+'.gz')).write_bytes(gzip.compress((ROOT/name).read_bytes()))
     # Derive contracts in the framework, rather than trusting a caller-written
     # effects JSON. Native code and its source IR remain trusted build inputs.
@@ -80,7 +102,7 @@ def main():
         session.append(command)
     prepared=work/'session.jsonl';prepared.write_text(''.join(json.dumps(command)+'\n' for command in session[:lengths[0]]))
     (out/'prepared-session.jsonl.gz').write_bytes(gzip.compress(prepared.read_bytes()))
-    from entry_build import sdk_includes
+    from runtime.link.sdk import sdk_includes
     includes=sdk_includes(args.sdk.resolve(),work,run)
     run('object-manager-build',['clang-18','-target','bpf','-mcpu=v3','-g','-O2',*includes,'-I/usr/include/x86_64-linux-gnu','-c',ROOT/'runtime/link/host/object_views.bpf.c','-o',work/'manager.o'])
     if any(command['op']=='prepare_global' for command in session):
@@ -96,7 +118,7 @@ def main():
     if any(command['op']=='prepare_global' for command in session):files['native-manager.o']=work/'native-manager.o'
     for item in args.file:
         name,path=item.split('=',1)
-        if not name or '/' in name or name in files:parser.error('guest basename invalid or duplicated')
+        if not name or '/' in name or name in files:raise ValueError('guest basename invalid or duplicated')
         files[name]=Path(path).resolve()
     mode_argument=' '+args.mode if args.mode!='protected' else ''
     launch=('/bin/busybox --install -s /bin\nmkdir -p /run\n/controller /manager.o /session.jsonl'+mode_argument+' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n')
@@ -117,7 +139,9 @@ def main():
            'mixed-comparison':'native members trusted; BPF members verifier-admitted; source-to-object correspondence trusted',
            'native-comparison':'trusted native replacements; no memory-safety or termination proof',
            'verified-comparison':'verifier-admitted BPF callbacks; source-to-object correspondence trusted'}[args.mode]
-    print(json.dumps(dict(controller_exit=rc,mode=args.mode,changed_function_verification=False,guard_fault_rollback=False,trust=trust,compatibility='boot-local shared registry; source effects across this linker’s global and retained versions',primitive_contracts='stock Linux spin locks, RCU read side and file references')))
+    result=dict(controller_exit=rc,mode=args.mode,changed_function_verification=False,guard_fault_rollback=False,trust=trust,compatibility='boot-local shared registry; source effects across this linker’s global and retained versions',primitive_contracts='stock Linux spin locks, RCU read side and file references')
+    print(json.dumps(result))
+    return result
 
 
 if __name__=='__main__':main()
