@@ -1,4 +1,4 @@
 check,passed,failed,raw
 host workload/source/object controls,37,0,results/rt-scheduler-group-20261026-19/host.log.gz
-source retirement and complete snapshot roundtrip,14,0,results/rt-scheduler-group-20261026-20/retirement/results.csv
-shared registry persistence and corruption,8,0,results/rt-scheduler-group-20261026-20/retirement/shared-results.csv
+source retirement and exact snapshot roundtrip,14,0,results/rt-scheduler-group-20261026-20/retirement/results.csv
+shared registry persistence and corruption refusals,8,0,results/rt-scheduler-group-20261026-20/retirement/shared-results.csv

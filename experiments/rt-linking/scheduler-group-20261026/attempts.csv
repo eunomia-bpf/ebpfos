@@ -1,0 +1,12 @@
+step,result,detail,raw
+initial detached launcher,failed before builds,missing Python module search path; fixed environment only,results/rt-scheduler-group-20261026-20/bootstrap-failed.log.gz
+initial library guest,failed,2 GiB guest OOM-killed controller after eight baselines; no journal was prepared,results/rt-scheduler-group-20261026-01/
+initial host and frozen controls,pass,37 controls; zero planner losses before controller changes,results/rt-scheduler-group-20261026-03/
+stopped overlap-control attempt,incomplete,control expected refusal at prepare; corrected to refuse conflicting selection before retry,results/rt-scheduler-group-20261026-04/
+first complete-contract guest,failed diagnostic expectation,32 baselines and six deadline methods selected; stock ftrace overlap activation returned EINVAL rather than expected EBUSY,results/rt-scheduler-group-20261026-09/
+three selected classes,failed identity expectation,24 methods selected; four functional windows pass; identity worker incorrectly requested original update_curr_fair target,results/rt-scheduler-group-20261026-11/
+expanded contracts exhaust 8 GiB,failed,all 32 prepared; 29 selected across four classes; OOM during next registry reload,results/rt-scheduler-group-20261026-14/
+library KVM retry pair,pass,8 GiB; complete contracts; 32 methods; five active journals and an inactive overlap control,results/rt-scheduler-group-20261026-17/
+command KVM pair,pass,same plan through tools/rt.py session; separate native boot,results/rt-scheduler-group-20261026-18/
+contract persistence and input readback,pass,14 retirement and eight shared-registry controls; current SDK bytes,results/rt-scheduler-group-20261026-20/
+final host and frozen controls,pass,37 controls; zero planner losses after controller changes,results/rt-scheduler-group-20261026-19/
