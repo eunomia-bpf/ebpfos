@@ -1,0 +1,43 @@
+{
+  "source": "results/p-verifier-scope-20261026/all-follow-20261026T2138Z",
+  "raw": "results/p-verifier-scope-20261026/option-resource-audit-20261026T2225Z",
+  "recorded_at": 1793053618.294592,
+  "resource_errno_source": "existing cache.save_verdict transient allocation/transport policy",
+  "records": [
+    {
+      "option": "A",
+      "completed_observations": 4155,
+      "EINTR_records": 0,
+      "EAGAIN_records": 0,
+      "ENOMEM_records": 0,
+      "new_compiler_calls": 0,
+      "new_KVM_runs": 0,
+      "whole_image_gain_measured": false
+    },
+    {
+      "option": "B",
+      "completed_observations": 4122,
+      "EINTR_records": 0,
+      "EAGAIN_records": 0,
+      "ENOMEM_records": 0,
+      "new_compiler_calls": 0,
+      "new_KVM_runs": 0,
+      "whole_image_gain_measured": false
+    },
+    {
+      "option": "C",
+      "completed_observations": 1592,
+      "EINTR_records": 0,
+      "EAGAIN_records": 0,
+      "ENOMEM_records": 0,
+      "new_compiler_calls": 0,
+      "new_KVM_runs": 0,
+      "whole_image_gain_measured": false
+    }
+  ],
+  "source_result_scope": "all completed follow intervals through A0393/B0367/C0565; initial controls excluded",
+  "compiler_helpers_observed": 0,
+  "comparison_outcomes_changed": false,
+  "scope_options_landed": false,
+  "final_tiers_recorded": false
+}
