@@ -1,0 +1,13 @@
+{
+  "raw": "results/u-effects-barriers-20261026",
+  "effects_source": "results/wk-change-rerun-20261026/effects/replay",
+  "comparison": "results/u-loop-inputs-20261026/effects-study/results.csv",
+  "whole_image": "results/wk-20261024T075947Z",
+  "pending_direct_image": "results/wk-20261026T031352Z",
+  "E_report": "experiments/u-imports/loop-inputs-20261026/analysis.md",
+  "F_report": "experiments/u-imports/type-authority-20261026/analysis.md",
+  "engine_changed": false,
+  "new_source_replay": false,
+  "new_KVM_runs": 0,
+  "scope": "saved decisions by unresolved class and other refusals; no inferred gain"
+}

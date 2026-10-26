@@ -811,6 +811,12 @@ def differential_study(record):
     directory=Path(record['effects'])
     pairs=list(csv.DictReader((directory/'pairs.csv').open()))
     rows=[];reasons=collections.Counter();obligations=collections.Counter();outcomes=collections.Counter();memory_operations=collections.Counter()
+    resolution_context=collections.defaultdict(collections.Counter)
+    # These are definite negative decisions in the shared comparator. An
+    # unresolved description can coexist with one; resolving that description
+    # alone would not remove the recorded refusal. Never infer an admission.
+    refusals={'affected_effect_not_covered','protocol_or_call_added',
+              'protocol_or_call_removed','protocol_or_call_execution_differs'}
     for pair in pairs:
         with gzip.open(directory/(pair['index']+'-comparison.json.gz'),'rt')as stream:receipt=json.load(stream)
         tool=receipt['tool'];assert bool(int(pair['allowed']))==tool['allowed']==receipt['host']['allowed']
@@ -818,6 +824,13 @@ def differential_study(record):
         differences=tool['differences'];classes=sorted({item['reason']for item in differences})
         unresolved={issue for item in differences for issue in item.get('obligations',[])}
         reasons.update(classes);obligations.update(unresolved)
+        refused=bool(refusals.intersection(classes))
+        for issue in unresolved:
+            context=resolution_context[issue]
+            context['other_unresolved_classes']+=int(len(unresolved)>1)
+            context['recorded_refusal']+=int(refused)
+            context['only_class_with_recorded_refusal']+=int(len(unresolved)==1 and refused)
+            context['only_class_without_recorded_refusal']+=int(len(unresolved)==1 and not refused)
         memory_operations.update({d.get('operation','unknown')for d in differences if d['reason']=='affected_memory_dependency_unresolved'})
         outcomes[pair['reason']]+=1
         rows.append(dict(kind='differential_source_pair',item=pair['function']+':'+pair['commit'],count=pair['allowed'],
@@ -827,7 +840,11 @@ def differential_study(record):
                           refused=sum(not int(p['allowed'])for p in pairs),unresolved=sum(not int(p['checkable'])for p in pairs)).items():
         rows.append(dict(kind='differential_source_totals',item=key,count=value,detail='pair checkability; individual absolute descriptions are not required'))
     rows.extend(dict(kind='affected_refusal_class',item=key,count=value,detail='pairs; classes overlap')for key,value in sorted(reasons.items()))
-    rows.extend(dict(kind='affected_resolution_class',item=key,count=value,detail='pairs; classes overlap')for key,value in sorted(obligations.items()))
+    for key,value in sorted(obligations.items(),key=lambda item:(-item[1],item[0])):
+        context=resolution_context[key]
+        rows.append(dict(kind='affected_resolution_class',item=key,count=value,
+            detail='pairs; classes overlap; '+ '; '.join(name+'='+str(count)for name,count in context.items())+
+                   '; saved decisions only, not predicted gains'))
     rows.extend(dict(kind='differential_source_outcome',item=key,count=value)for key,value in sorted(outcomes.items()))
     rows.extend(dict(kind='memory_dependency_operation',item=key,count=value,detail='pairs; operations overlap')for key,value in sorted(memory_operations.items()))
     if record.get('before'):

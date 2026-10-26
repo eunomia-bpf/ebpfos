@@ -1,0 +1,12 @@
+step,item,count,status
+failure_table,post_A_D_direct_table,,pending matched A-D admissions and complete direct census
+E,new_rule_or_preparation_changes,0,generic verifier prototype and source guard unchanged
+F,new_authority_rows,0,type-level authority candidate unchanged
+effects,classes_ranked,19,saved receipts; new other-refusal counts
+effects,source_pairs_unchanged,103,reporting change only
+effects,existing_summary_counts_unchanged,145,all prior counts retain
+effects,checkable_pairs,23,unchanged
+effects,allowed_pairs,6,unchanged
+effects,older_frozen_receipts_retained,3707,retained source-gate receipts reread; no binding replay
+effects,latest_frozen_receipts_retained,1465,retained source-gate receipts reread; no binding replay
+execution,new_KVM_guests,0,no new execution
