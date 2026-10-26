@@ -5,3 +5,5 @@ WK128,clear_cpu_cap,not_checked,call_structure,recursive call from __wk_btf_646f
 WK128,do_clear_cpu_cap,not_checked,call_structure,recursive call from __wk_btf_646f5f636c6561725f6370755f636170() to __wk_btf_646f5f636c6561725f6370755f636170(),False
 WK128,setup_clear_cpu_cap,not_checked,call_structure,recursive call from __wk_btf_646f5f636c6561725f6370755f636170() to __wk_btf_646f5f636c6561725f6370755f636170(),False
 WK128,nosgx,not_checked,call_structure,recursive call from __wk_btf_646f5f636c6561725f6370755f636170() to __wk_btf_646f5f636c6561725f6370755f636170(),False
+WK06,__apply_microcode,not_checked,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_5f5f6170706c795f6d6963726f636f6465'),False
+C64,ioapic_configure_entry,not_checked,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_696f617069635f636f6e6669677572655f656e747279'),False

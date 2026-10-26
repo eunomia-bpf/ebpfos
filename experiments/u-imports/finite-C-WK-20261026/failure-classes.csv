@@ -30,3 +30,7 @@ WK06,load,3,verifier or load preparation,offset_bounds,4,,,,direct recipe record
 WK06,load,4,verifier or load preparation,other,3,,,,direct recipe recorded,False,False,load_ucode_intel_ap;reload_ucode_intel;collect_cpu_info
 WK06,load,5,verifier or load preparation,btf_prototype,2,,,,direct recipe recorded,False,False,__apply_microcode;acpi_get_cpu_uid
 WK06,load,6,verifier or load preparation,pointer_provenance,1,,,,direct recipe recorded,False,False,collect_cpu_info_amd
+C64,own,1,body not checked,unresolved_symbol,63,,,,unrecorded,False,False,machine_power_off;native_machine_restart;native_machine_power_off
+C64,own,2,body not checked,load_entry,1,,,,unrecorded,False,False,ioapic_configure_entry
+C64,load,1,verifier or load preparation,unresolved_symbol,63,,,,unrecorded,False,False,machine_power_off;native_machine_restart;native_machine_power_off
+C64,load,2,verifier or load preparation,btf_prototype,1,,,,unrecorded,False,False,ioapic_configure_entry
