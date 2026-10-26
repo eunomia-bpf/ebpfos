@@ -106,3 +106,13 @@ The [state-review CSVs](../../experiments/u-imports/loop-state-20261026/analysis
 distinguish the new candidate's regression measurements from these earlier
 results. A matched post-A–D whole-image delta, complete function tiers and
 binding losses remain necessary before default integration.
+
+The [matched L1 comparison](../../experiments/u-imports/l1-loop-20261026/analysis.md)
+reproduces the observed `delay_with_tsc` loop refusal with actual KOperations
+enabled. Plain and tagged instructions match within each image; only the
+tagged candidate admits. Each pair uses its own image's actual KOperation
+BTF bindings. Twenty-two syscall load controls pass on that L1 pair, and the
+default fixture retains twenty-two load verdicts and twelve synthetic
+execution rows on the earlier isolated pair. The Linux body is never run.
+This supplies one focused admission gain, with whole-image acceptance and
+the native progress premise still open.

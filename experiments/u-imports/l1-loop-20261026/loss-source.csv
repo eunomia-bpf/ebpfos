@@ -1,0 +1,16 @@
+option,id,function,own_body_loss,complete_load_loss,old_frozen,new_frozen,own_verdict,load_class,load_message,raw_triplets_reproduced,source_E_candidate,known_written_types,unresolved_destination_records,opaque_callee_records,missing_field_authority,source_authority_request_emitted
+A,425,hybrid_td_is_visible,1,1,1,0,rejected,memory_bounds,access beyond struct attribute at off 48 size 8,1,False,0,0,0,False,False
+A,424,hybrid_events_is_visible,1,1,1,0,rejected,memory_bounds,access beyond struct attribute at off 48 size 8,1,False,0,0,0,False,False
+A,422,hybrid_format_is_visible,1,1,1,0,rejected,memory_bounds,access beyond struct attribute at off 32 size 8,1,False,0,0,0,False,False
+A,671,pt_topa_entry_for_page,1,1,0,0,not_checked,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_70745f746f70615f656e7472795f666f725f70616765'),1,False,0,0,0,False,False
+A,659,pt_event_addr_filters_validate,1,1,1,0,rejected,pointer_provenance,R9 invalid mem access 'untrusted_ptr_or_null_',1,False,0,0,0,False,False
+A,801,clear_ti_thread_flag,1,1,0,0,rejected,other,pointer store: destination is not writable,1,False,0,0,1,False,False
+A,1099,e820__mapped_raw_any,0,1,0,0,admitted,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,1,False,0,0,0,False,False
+A,1096,_e820__mapped_any,1,1,1,0,rejected,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,1,False,0,0,0,False,False
+A,1095,e820__mapped_any,0,1,0,0,admitted,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,1,False,0,0,0,False,False
+B,671,pt_topa_entry_for_page,1,1,0,0,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,False,0,0,0,False,False
+B,1099,e820__mapped_raw_any,1,1,0,0,rejected,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_5f653832305f5f6d61707065645f616e79'),1,False,0,0,0,False,False
+B,1096,_e820__mapped_any,1,1,1,0,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,False,0,0,0,False,False
+B,1095,e820__mapped_any,1,1,0,0,rejected,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_5f653832305f5f6d61707065645f616e79'),1,False,0,0,0,False,False
+B,1282,arch_remove_reservations,1,1,1,1,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,False,1,0,0,False,False
+B,1220,arch_check_bp_in_kernelspace,1,1,1,0,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,False,0,0,2,False,False

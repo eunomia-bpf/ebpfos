@@ -1,0 +1,36 @@
+{
+  "raw": "results/u-l1-loop-20261026",
+  "scope": "matched L1 images and one existing E-selected observed loop refusal; not whole-image acceptance",
+  "post_A_D": false,
+  "default_changed": false,
+  "kernel_builds": 2,
+  "new_KVM_runs": 9,
+  "corrected_Linux_loads": 4,
+  "initial_open_failures": 4,
+  "unsupported_socket_fixture_attempts": 1,
+  "passed_control_load_verdicts": 44,
+  "synthetic_execution_rows": 12,
+  "Linux_bodies_executed": 0,
+  "compiler_snapshot": "results/wk-20261026T031352Z/compiler",
+  "compiler_identity": "results/wk-20261026T031352Z/identity.json.gz",
+  "native_source": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+  "E_source": "results/u-loop-order-20261026/preserved-E.bc.gz",
+  "canonical_linker_map": "/workspaces/canonical/20261006-2d3e88d9f/linker.map",
+  "kernel_source_archive": "results/u-l1-loop-20261026/candidate-source.tar.gz",
+  "E_patch": "results/u-l1-loop-20261026/verifier-context.patch",
+  "baseline_config": "CONFIG_EBPFOS=y, CONFIG_EBPFOS_KOPERATION=y; CONFIG_NET disabled",
+  "image_sha256": {
+    "baseline": "57888cbeca9c2d132547d23bdbc0c4a189f5a4dea817e9349823d5e0b861f119",
+    "candidate": "3d7f49626b880bcf0bb3880375b04c0e04145fb24f53753204524ed97887d303"
+  },
+  "compiler_versions": {
+    "clang-18": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "retained_tables": "experiments/u-imports/finite-C-WK-20261026",
+  "retained_compiler_classes": "experiments/u-imports/option-compiler-20261026",
+  "memory_policy": "free -g captured before both builds, extractions and paired Linux loads; shared guest helper also checks MemAvailable before every guest; one kernel link at a time",
+  "source_compiler_changed": false,
+  "kernel_rule_changed": false,
+  "test_fixture_changed": true
+}

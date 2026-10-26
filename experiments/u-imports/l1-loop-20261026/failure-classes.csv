@@ -1,0 +1,107 @@
+cohort,scope,rank,stage,failure_class,functions,written_type_functions,unresolved_writer_functions,protocol_candidate_functions,recipe_policy,post_A_D,whole_image,examples
+C144,own,1,body not checked,unresolved_symbol,135,,,,unrecorded,False,False,print_unknown_bootoptions;do_initcalls;trace_initcall_finish_cb
+C144,own,2,verifier or load preparation,btf_prototype,4,,,,unrecorded,False,False,is_visible;intel_pmu_check_period;get_data_src
+C144,own,3,body not checked,load_entry,2,,,,unrecorded,False,False,x86_setup_perfctr;bts_update
+C144,own,4,verifier or load preparation,pointer_provenance,2,,,,unrecorded,False,False,x86_pmu_start_txn;x86_pmu_cancel_txn
+C144,load,1,verifier or load preparation,unresolved_symbol,135,,,,unrecorded,False,False,print_unknown_bootoptions;do_initcalls;trace_initcall_finish_cb
+C144,load,2,verifier or load preparation,btf_prototype,6,,,,unrecorded,False,False,is_visible;x86_setup_perfctr;intel_pmu_check_period
+C144,load,3,verifier or load preparation,pointer_provenance,2,,,,unrecorded,False,False,x86_pmu_start_txn;x86_pmu_cancel_txn
+WK128,own,1,body not checked,unresolved_symbol,80,,,,direct recipe recorded,False,False,mds_update_mitigation;taa_update_mitigation;mmio_update_mitigation
+WK128,own,2,body not checked,load_entry,4,,,,direct recipe recorded,False,False,clear_cpu_cap;do_clear_cpu_cap;setup_clear_cpu_cap
+WK128,own,3,verifier or load preparation,offset_bounds,4,,,,direct recipe recorded,False,False,disable_freq_invariance_workfn;topology_unit_count;topology_hotunplug_apic
+WK128,own,4,verifier or load preparation,pointer_provenance,3,,,,direct recipe recorded,False,False,arch_set_cpu_capacity;topo_register_apic;topology_hotplug_apic
+WK128,load,1,verifier or load preparation,unresolved_symbol,80,,,,direct recipe recorded,False,False,mds_update_mitigation;taa_update_mitigation;mmio_update_mitigation
+WK128,load,2,verifier or load preparation,offset_bounds,5,,,,direct recipe recorded,False,False,disable_freq_invariance_workfn;topology_unit_count;topology_hotunplug_apic
+WK128,load,3,verifier or load preparation,pointer_provenance,5,,,,direct recipe recorded,False,False,arch_set_cpu_capacity;setup_possible_cpus;topo_register_apic
+WK128,load,4,verifier or load preparation,call_structure,4,,,,direct recipe recorded,False,False,clear_cpu_cap;do_clear_cpu_cap;setup_clear_cpu_cap
+WK128,load,5,verifier or load preparation,loop_bound,1,,,,direct recipe recorded,False,False,rdrand_cmdline
+C93,own,1,body not checked,unresolved_symbol,93,,,,unrecorded,False,False,get_setup_data_total_num;setup_data_data_read;get_setup_data_paddr
+C93,load,1,verifier or load preparation,unresolved_symbol,93,,,,unrecorded,False,False,get_setup_data_total_num;setup_data_data_read;get_setup_data_paddr
+WK06,own,1,body not checked,unresolved_symbol,80,,,,direct recipe recorded,False,False,init_centaur;init_zhaoxin;__initstub__kmod_microcode__356_932_microcode_init7
+WK06,own,2,verifier or load preparation,offset_bounds,4,,,,direct recipe recorded,False,False,find_patch;microcode_fini_cpu_amd;acpi_unmap_cpu
+WK06,own,3,verifier or load preparation,other,3,,,,direct recipe recorded,False,False,load_ucode_intel_ap;reload_ucode_intel;collect_cpu_info
+WK06,own,4,verifier or load preparation,loop_bound,2,,,,direct recipe recorded,False,False,early_parse_cmdline;__acpi_acquire_global_lock
+WK06,own,5,body not checked,load_entry,1,,,,direct recipe recorded,False,False,__apply_microcode
+WK06,own,6,verifier or load preparation,btf_prototype,1,,,,direct recipe recorded,False,False,acpi_get_cpu_uid
+WK06,own,7,verifier or load preparation,pointer_provenance,1,,,,direct recipe recorded,False,False,collect_cpu_info_amd
+WK06,load,1,verifier or load preparation,unresolved_symbol,80,,,,direct recipe recorded,False,False,init_centaur;init_zhaoxin;__initstub__kmod_microcode__356_932_microcode_init7
+WK06,load,2,verifier or load preparation,loop_bound,5,,,,direct recipe recorded,False,False,early_parse_cmdline;setup_acpi_sci;parse_pci
+WK06,load,3,verifier or load preparation,offset_bounds,4,,,,direct recipe recorded,False,False,find_patch;microcode_fini_cpu_amd;acpi_unmap_cpu
+WK06,load,4,verifier or load preparation,other,3,,,,direct recipe recorded,False,False,load_ucode_intel_ap;reload_ucode_intel;collect_cpu_info
+WK06,load,5,verifier or load preparation,btf_prototype,2,,,,direct recipe recorded,False,False,__apply_microcode;acpi_get_cpu_uid
+WK06,load,6,verifier or load preparation,pointer_provenance,1,,,,direct recipe recorded,False,False,collect_cpu_info_amd
+C64,own,1,body not checked,unresolved_symbol,63,,,,unrecorded,False,False,machine_power_off;native_machine_restart;native_machine_power_off
+C64,own,2,body not checked,load_entry,1,,,,unrecorded,False,False,ioapic_configure_entry
+C64,load,1,verifier or load preparation,unresolved_symbol,63,,,,unrecorded,False,False,machine_power_off;native_machine_restart;native_machine_power_off
+C64,load,2,verifier or load preparation,btf_prototype,1,,,,unrecorded,False,False,ioapic_configure_entry
+A559,own,1,body not checked,unresolved_symbol,458,,,,unrecorded,False,False,try_to_run_init_process;__do_trace_initcall_level;__do_trace_initcall_start
+A559,own,2,verifier or load preparation,pointer_provenance,13,,,,unrecorded,False,False,do_reset;do_header;do_collect
+A559,own,3,body not checked,load_entry,11,,,,unrecorded,False,False,bts_update;decode_branch_type;set_vsyscall_pgtable_user_bits
+A559,own,4,verifier or load preparation,other,9,,,,unrecorded,False,False,init_rootfs;split_fs_names;__cyc2ns_read
+A559,own,5,verifier or load preparation,offset_bounds,7,,,,unrecorded,False,False,load_direct_gdt;perf_arch_instruction_pointer;perf_assign_events
+A559,own,6,verifier or load preparation,memory_bounds,6,,,,unrecorded,False,False,hybrid_td_is_visible;hybrid_events_is_visible;hybrid_tsx_is_visible
+A559,own,7,verifier or load preparation,btf_prototype,2,,,,unrecorded,False,False,lpj_setup;fixup_bad_iret
+A559,own,8,verifier or load preparation,global_linkage,1,,,,unrecorded,False,False,intel_pebs_isolation_quirk
+A559,own,9,verifier or load preparation,memory_write_authority,1,,,,unrecorded,False,False,idt_invalidate
+A559,own,10,verifier or load preparation,return_abi,1,,,,unrecorded,False,False,zhaoxin_get_event_constraints
+A559,own,11,verifier or load preparation,verifier_limit,1,,,,unrecorded,False,False,native_write_cr4
+A559,load,1,verifier or load preparation,unresolved_symbol,458,,,,unrecorded,False,False,try_to_run_init_process;__do_trace_initcall_level;__do_trace_initcall_start
+A559,load,2,verifier or load preparation,btf_prototype,14,,,,unrecorded,False,False,bts_update;lpj_setup;root_delay_setup
+A559,load,3,verifier or load preparation,pointer_provenance,14,,,,unrecorded,False,False,do_reset;do_header;do_collect
+A559,load,4,verifier or load preparation,offset_bounds,9,,,,unrecorded,False,False,load_direct_gdt;perf_arch_instruction_pointer;perf_assign_events
+A559,load,5,verifier or load preparation,other,9,,,,unrecorded,False,False,init_rootfs;split_fs_names;__cyc2ns_read
+A559,load,6,verifier or load preparation,memory_bounds,6,,,,unrecorded,False,False,hybrid_td_is_visible;hybrid_events_is_visible;hybrid_tsx_is_visible
+A559,load,7,verifier or load preparation,loop_bound,2,,,,unrecorded,False,False,vsyscall_setup;tsc_read_refs
+A559,load,8,verifier or load preparation,verifier_limit,2,,,,unrecorded,False,False,native_write_cr4;__native_tlb_flush_global
+A559,load,9,verifier or load preparation,global_linkage,1,,,,unrecorded,False,False,intel_pebs_isolation_quirk
+A559,load,10,verifier or load preparation,memory_write_authority,1,,,,unrecorded,False,False,idt_invalidate
+A559,load,11,verifier or load preparation,return_abi,1,,,,unrecorded,False,False,zhaoxin_get_event_constraints
+A559,load,12,verifier or load preparation,stack,1,,,,unrecorded,False,False,sync_regs
+B559,own,1,body not checked,unresolved_symbol,477,,,,unrecorded,False,False,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+B559,own,2,body not checked,load_entry,18,,,,unrecorded,False,False,bts_update;cpu_topology_fixup_amd;decode_branch_type
+B559,own,3,verifier or load preparation,pointer_provenance,14,,,,unrecorded,False,False,do_reset;do_header;do_collect
+B559,own,4,verifier or load preparation,offset_bounds,6,,,,unrecorded,False,False,load_direct_gdt;perf_arch_instruction_pointer;perf_assign_events
+B559,own,5,verifier or load preparation,btf_prototype,4,,,,unrecorded,False,False,lpj_setup;fixup_bad_iret;e820__mapped_raw_any
+B559,own,6,verifier or load preparation,other,2,,,,unrecorded,False,False,init_rootfs;split_fs_names
+B559,own,7,verifier or load preparation,global_linkage,1,,,,unrecorded,False,False,intel_pebs_isolation_quirk
+B559,own,8,verifier or load preparation,memory_bounds,1,,,,unrecorded,False,False,debug_alt
+B559,own,9,verifier or load preparation,memory_write_authority,1,,,,unrecorded,False,False,idt_invalidate
+B559,own,10,verifier or load preparation,return_abi,1,,,,unrecorded,False,False,zhaoxin_get_event_constraints
+B559,own,11,verifier or load preparation,verifier_limit,1,,,,unrecorded,False,False,native_write_cr4
+B559,load,1,verifier or load preparation,unresolved_symbol,477,,,,unrecorded,False,False,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+B559,load,2,verifier or load preparation,pointer_provenance,16,,,,unrecorded,False,False,loglevel;do_reset;do_header
+B559,load,3,verifier or load preparation,other,15,,,,unrecorded,False,False,cpu_topology_fixup_amd;init_rootfs;split_fs_names
+B559,load,4,verifier or load preparation,btf_prototype,10,,,,unrecorded,False,False,bts_update;lpj_setup;root_delay_setup
+B559,load,5,verifier or load preparation,offset_bounds,6,,,,unrecorded,False,False,load_direct_gdt;perf_arch_instruction_pointer;perf_assign_events
+B559,load,6,verifier or load preparation,verifier_limit,2,,,,unrecorded,False,False,native_write_cr4;__native_tlb_flush_global
+B559,load,7,verifier or load preparation,global_linkage,1,,,,unrecorded,False,False,intel_pebs_isolation_quirk
+B559,load,8,verifier or load preparation,loop_bound,1,,,,unrecorded,False,False,tsc_read_refs
+B559,load,9,verifier or load preparation,memory_bounds,1,,,,unrecorded,False,False,debug_alt
+B559,load,10,verifier or load preparation,memory_write_authority,1,,,,unrecorded,False,False,idt_invalidate
+B559,load,11,verifier or load preparation,return_abi,1,,,,unrecorded,False,False,zhaoxin_get_event_constraints
+B559,load,12,verifier or load preparation,stack,1,,,,unrecorded,False,False,sync_regs
+C51,own,1,body not checked,unresolved_symbol,51,,,,unrecorded,False,False,io_apic_init_mappings;ioapic_setup_resources;ftrace_replace_code
+C51,load,1,verifier or load preparation,unresolved_symbol,51,,,,unrecorded,False,False,io_apic_init_mappings;ioapic_setup_resources;ftrace_replace_code
+C38,own,1,body not checked,unresolved_symbol,38,,,,unrecorded,False,False,ioremap_wt;ioremap_wc;ioremap_uc
+C38,load,1,verifier or load preparation,unresolved_symbol,38,,,,unrecorded,False,False,ioremap_wt;ioremap_wc;ioremap_uc
+WK07,own,1,body not checked,unresolved_symbol,82,,,,direct recipe recorded,False,False,arch_cpuhp_init_parallel_bringup;disable_smp;arch_thaw_secondary_cpus_end
+WK07,own,2,verifier or load preparation,offset_bounds,4,,,,direct recipe recorded,False,False,cpu_clustergroup_mask;set_cpu_sibling_map;cpu_coregroup_mask
+WK07,own,3,verifier or load preparation,btf_prototype,3,,,,direct recipe recorded,False,False,match_smt;apic_default_calc_apicid;default_cpu_present_to_apicid
+WK07,own,4,body not checked,load_entry,2,,,,direct recipe recorded,False,False,setup_nolapic;parse_lapic
+WK07,load,1,verifier or load preparation,unresolved_symbol,82,,,,direct recipe recorded,False,False,arch_cpuhp_init_parallel_bringup;disable_smp;arch_thaw_secondary_cpus_end
+WK07,load,2,verifier or load preparation,offset_bounds,4,,,,direct recipe recorded,False,False,cpu_clustergroup_mask;set_cpu_sibling_map;cpu_coregroup_mask
+WK07,load,3,verifier or load preparation,btf_prototype,3,,,,direct recipe recorded,False,False,match_smt;apic_default_calc_apicid;default_cpu_present_to_apicid
+WK07,load,4,verifier or load preparation,call_structure,2,,,,direct recipe recorded,False,False,setup_nolapic;parse_lapic
+WK07,load,5,verifier or load preparation,pointer_provenance,2,,,,direct recipe recorded,False,False,cpu_init_udelay;apic_ipi_shorthand
+C62,own,1,body not checked,unresolved_symbol,62,,,,unrecorded,False,False,set_memory_p;set_memory_x;set_memory_nx
+C62,load,1,verifier or load preparation,unresolved_symbol,62,,,,unrecorded,False,False,set_memory_p;set_memory_x;set_memory_nx
+WK08,own,1,body not checked,unresolved_symbol,89,,,,direct recipe recorded,False,False,apic_send_IPI_allbutself;native_smp_send_reschedule;native_send_call_func_single_ipi
+WK08,own,2,verifier or load preparation,pointer_provenance,7,,,,direct recipe recorded,False,False,apic_mem_wait_icr_idle;__ioapic_write_entry;native_io_apic_read
+WK08,own,3,verifier or load preparation,memory_bounds,2,,,,direct recipe recorded,False,False,x86_fwspec_is_ioapic;x86_fwspec_is_hpet
+WK08,own,4,verifier or load preparation,loop_bound,1,,,,direct recipe recorded,False,False,delay_with_tsc
+WK08,own,5,verifier or load preparation,offset_bounds,1,,,,direct recipe recorded,False,False,mp_ioapic_registered
+WK08,load,1,verifier or load preparation,unresolved_symbol,89,,,,direct recipe recorded,False,False,apic_send_IPI_allbutself;native_smp_send_reschedule;native_send_call_func_single_ipi
+WK08,load,2,verifier or load preparation,pointer_provenance,7,,,,direct recipe recorded,False,False,apic_mem_wait_icr_idle;__ioapic_write_entry;native_io_apic_read
+WK08,load,3,verifier or load preparation,loop_bound,2,,,,direct recipe recorded,False,False,setup_show_lapic;delay_with_tsc
+WK08,load,4,verifier or load preparation,memory_bounds,2,,,,direct recipe recorded,False,False,x86_fwspec_is_ioapic;x86_fwspec_is_hpet
+WK08,load,5,verifier or load preparation,offset_bounds,1,,,,direct recipe recorded,False,False,mp_ioapic_registered

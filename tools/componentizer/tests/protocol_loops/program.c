@@ -6,6 +6,9 @@
 #ifndef KIND
 #define KIND 0
 #endif
+#ifndef PROGRAM_SECTION
+#define PROGRAM_SECTION "socket"
+#endif
 #if TAG == 1
 #define CONTRACT __attribute__((btf_decl_tag("loop:kernel_protocol")))
 #elif TAG == 2
@@ -29,7 +32,7 @@ struct {
 } ring SEC(".maps");
 #endif
 
-CONTRACT SEC("socket") int entry(struct __sk_buff *ctx)
+CONTRACT SEC(PROGRAM_SECTION) int entry(struct __sk_buff *ctx)
 {
 	unsigned key = 0;
 	volatile struct cell *p = bpf_map_lookup_elem(&state, &key);

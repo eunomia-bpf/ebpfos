@@ -29,7 +29,11 @@ def main():
                    help='emit loop contracts from source LLVM instead of fixture C tags')
     p.add_argument('--arms', nargs='+', choices=['baseline', 'candidate'],
                    default=['baseline', 'candidate'])
+    p.add_argument('--section', choices=['socket', 'syscall'], default='socket')
+    p.add_argument('--load-only', action='store_true')
     args = p.parse_args()
+    if args.section == 'syscall' and not args.load_only:
+        p.error('--section syscall requires --load-only')
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
@@ -55,6 +59,7 @@ def main():
         run(['clang-18', '-target', 'bpf', '-O2', '-g', '-Wall', '-Wextra',
              '-Werror', '-Wno-unused-parameter', *includes, '-DKIND=' + str(kind),
              '-DTAG=' + str(0 if automatic else tag),
+             '-DPROGRAM_SECTION="' + args.section + '"',
              *(['-emit-llvm'] if args.scope_tool else []),
              '-c', here / 'program.c', '-o', source])
         if args.scope_tool:
@@ -69,11 +74,11 @@ def main():
                             (out / (name + '-source-loops.jsonl')).read_text().splitlines()]
                 assert any(r['function'] == 'entry' and r['E_declared'] for r in selected)
                 run(['llc-18', '-mtriple=bpf', '-filetype=obj', revised, '-o', target])
-                run(['llvm-objcopy-18', '--dump-section', 'socket=' + str(work / (name + '.before.text')), before])
+                run(['llvm-objcopy-18', '--dump-section', args.section + '=' + str(work / (name + '.before.text')), before])
             else:
                 run(['llc-18', '-mtriple=bpf', '-filetype=obj', source, '-o', target])
         files['objects/' + name + '.o'] = target
-        run(['llvm-objcopy-18', '--dump-section', 'socket=' + str(work / (name + '.text')), target])
+        run(['llvm-objcopy-18', '--dump-section', args.section + '=' + str(work / (name + '.text')), target])
         if automatic:
             assert (work / (name + '.before.text')).read_bytes() == (work / (name + '.text')).read_bytes()
     assert (work / 'plain.text').read_bytes() == (work / 'protocol.text').read_bytes()
@@ -91,7 +96,7 @@ def main():
         launch = ('/bin/busybox mkdir /objects\n'
                   '/bin/busybox cp /bin/*.o /objects/\n'
                   'set -o pipefail\n'
-                  f'/bin/driver {arm} 2>&1 | /bin/busybox tee /output/driver.log\n'
+                  f'/bin/driver {arm}' + (' --load-only' if args.load_only else '') + ' 2>&1 | /bin/busybox tee /output/driver.log\n'
                   'echo $? > /output/launch.rc\n')
         if label in args.arms:
             guest(work, out, args.images.resolve() / (label + '.bzImage'), files,
@@ -115,7 +120,10 @@ def main():
     (out / 'bytecode.json').write_text(json.dumps(dict(
         plain_protocol_equal=True, finite_annotated_equal=True,
         automatically_annotated_loop_objects=5 if args.scope_tool else 0,
-        socket_sha256=hashlib.sha256((work / 'plain.text').read_bytes()).hexdigest()), indent=2))
+        section=args.section, load_only=args.load_only,
+        **({'socket_sha256': hashlib.sha256((work / 'plain.text').read_bytes()).hexdigest()}
+           if args.section == 'socket' else {}),
+        section_sha256=hashlib.sha256((work / 'plain.text').read_bytes()).hexdigest()), indent=2))
     print(json.dumps(dict(kvm_runs=len(args.arms), loads=len(rows), execution=len(executions))))
 
 

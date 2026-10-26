@@ -1,0 +1,5 @@
+image,variant,function,stage,rc,own_body_admitted,complete_load_admitted,protocol_rule_used,load_instructions,KOperation_BTF_id,plain_E_instructions_equal,new_F_rows,Linux_body_executed,whole_image_gain_measured,post_A_D,raw_verdict
+baseline,plain,delay_with_tsc,load,-22,False,False,False,19,28986,True,0,False,False,False,results/u-l1-loop-20261026/mapped/baseline/plain.json.gz
+baseline,E,delay_with_tsc,load,-22,False,False,False,19,28986,True,0,False,False,False,results/u-l1-loop-20261026/mapped/baseline/E.json.gz
+candidate,plain,delay_with_tsc,load,-22,False,False,False,19,28987,True,0,False,False,False,results/u-l1-loop-20261026/mapped/candidate/plain.json.gz
+candidate,E,delay_with_tsc,load,0,True,True,True,19,28987,True,0,False,False,False,results/u-l1-loop-20261026/mapped/candidate/E.json.gz

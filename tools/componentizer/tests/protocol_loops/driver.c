@@ -181,7 +181,7 @@ static void without_admin(void)
 int main(int argc, char **argv)
 {
 	struct bpf_object *finite, *protocol, *tagged;
-	if (argc != 2)
+	if (argc != 2 && (argc != 3 || strcmp(argv[2], "--load-only")))
 		return 2;
 	expect_protocol = atoi(argv[1]);
 	setvbuf(stdout, NULL, _IONBF, 0);
@@ -199,7 +199,7 @@ int main(int argc, char **argv)
 	load("unknown_contract", !expect_protocol);
 	load("duplicate_contract", !expect_protocol);
 	without_admin();
-	for (unsigned value = 1; value <= 3; value++) {
+	for (unsigned value = 1; argc == 2 && value <= 3; value++) {
 		execution(finite, value, 0);
 		if (protocol) {
 			execution(protocol, value, 1);

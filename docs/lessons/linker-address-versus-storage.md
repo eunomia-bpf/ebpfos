@@ -162,3 +162,16 @@ the actual integer representation recovers that storage identity without a
 private initializer, fabricated boundary extent or integer-built pointer.
 The existing [memory rule](../idioms/memory-model.md) retains the independent
 write/value obligations. [Paired controls and selected cohort](../../experiments/u-imports/scalar-linker-aliases-20261019/analysis.md) distinguish host binding/instruction checks from subsequent real KVM admission and linking.
+
+## Focused L1 extraction recurrence, 2026-10-26
+
+The [matched E comparison and CSVs](../../experiments/u-imports/l1-loop-20261026/analysis.md)
+initially extracts the original unit without the canonical `linker.map`.
+Both plain and tagged objects retain an unresolved `jiffies` in
+`.data..cacheline_aligned`; four real guest attempts stop at libbpf open,
+before verification. Repeating extraction with the existing linker-map
+option resolves `jiffies` to `jiffies_64` and retains the observed WK
+instructions. The corrected paired loads then isolate the loop refusal
+and E admission. This is an input repair, not a new alias rule or Linux
+execution result. Raw preparation commands and both guest pairs remain in
+`results/u-l1-loop-20261026/`.

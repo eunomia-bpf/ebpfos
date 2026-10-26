@@ -1,0 +1,9 @@
+option,post_A_D,scope,cohort,names,present,before_compiled,after_compiled,compiler_gains,compiler_losses
+A,False,separate option compiler output; combined A-D admissions pending,1465,1465,1465,1465,1465,0,0
+A,False,separate option compiler output; combined A-D admissions pending,3707,3707,3707,3359,3359,0,0
+B,False,separate option compiler output; combined A-D admissions pending,1465,1465,1465,1465,1465,0,0
+B,False,separate option compiler output; combined A-D admissions pending,3707,3707,3707,3359,3359,0,0
+C,False,separate option compiler output; combined A-D admissions pending,1465,1465,1465,1465,1465,0,0
+C,False,separate option compiler output; combined A-D admissions pending,3707,3707,3707,3359,3388,29,0
+D,False,separate option compiler output; combined A-D admissions pending,1465,1465,1465,1465,1465,0,0
+D,False,separate option compiler output; combined A-D admissions pending,3707,3707,3707,3359,3359,0,0

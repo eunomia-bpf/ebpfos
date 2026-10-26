@@ -1,0 +1,7 @@
+check,measured,value,scope
+combined_A_D_whole_image_failure_table,False,,sole WK census and P option comparisons incomplete
+focused_E_admission_gain,True,1,one selected source root; load only
+whole_image_E_gain,False,,requires completed matched post-A-D census
+whole_image_F_gain,False,,no new authority request
+known_A_complete_load_losses,True,9,selected recovery; not isolated rule cause
+known_B_complete_load_losses,True,6,selected recovery; not isolated rule cause
