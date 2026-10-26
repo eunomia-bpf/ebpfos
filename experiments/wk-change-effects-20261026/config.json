@@ -16,5 +16,12 @@
   "reader_sha256": "124b08a23141f145ed19ca63cd56c72590449b7f9152f606eb8d3d610e75c9c2",
   "checker_sha256": "2d95418972854738171279d0115a8e2e5c89e1c3bb566cbfda731550a0bb472d",
   "reader_matches_retained": true,
-  "effects_source_archive": "results/u-callback-returns-20261026/source.tar.gz"
+  "effects_source_archive": "results/u-callback-returns-20261026/source.tar.gz",
+  "latest_effects_confirmation": {
+    "source_commit": "9a189be5e0",
+    "replay": "results/u-asm-callback-20261026/study-final",
+    "WK_readback": "results/wk-change-effects-20261026/assembly-callback-confirmation.json.gz",
+    "decisions_unchanged": true,
+    "source_descriptions": 206
+  }
 }

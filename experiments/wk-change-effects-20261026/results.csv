@@ -19,3 +19,6 @@ native_prepared_unsupported,33,28,source selections,recorded source plans; not t
 compiler_calls_this_join,0,0,calls,existing-output join only
 KVM_runs_this_join,0,0,runs,existing-output join only
 WK_STATUS_commits_this_step,0,0,commits,latest STATUS committed by U at 06:40:59 UTC; next eligible 07:10:59 UTC
+assembly_callback_confirmation_pairs,,103,pairs,"all source descriptions, decisions, checkability and self checks unchanged"
+assembly_callback_confirmation_source_descriptions,,206,source descriptions,same old/new IR hashes
+assembly_callback_decision_changes,,0,pairs,new checker confirms the corrected three allowances

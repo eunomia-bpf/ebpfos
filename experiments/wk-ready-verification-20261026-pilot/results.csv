@@ -1,0 +1,16 @@
+metric,value,scope
+selected_programs,32,finite ready-object snapshot; not the whole image
+verdicts_reused,14,same object/image/loader/authority protocol
+new_KVM_programs,18,one real KVM guest
+new_KVM_guests,1,four CPUs; 4096 MiB; same protocol as source census
+global_admitted,14,all fourteen reused; no new global admission
+new_global_admissions,0,eighteen new measurements all refuse
+own_body_admitted,14,partial scope; no whole-image gradient
+libbpf_unresolved_symbols,17,load/link failures; not verifier rejections
+verifier_memory_bounds_refusals,1,actual verifier rejection
+source_cache_reusable,32,read back through original source-run protocols
+compiler_calls,0,already prepared ELF inputs
+whole_census_complete,0,source preparation and final source/entry joins pending
+unrecorded_tier_programs,32,missing A-F records do not establish full proof
+fully_proven_count,,unknown
+regression_matrix_changes,0,no matrix rerun or attribution

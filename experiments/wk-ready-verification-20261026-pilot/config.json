@@ -1,0 +1,249 @@
+{
+  "source": "/workspaces/repository/results/wk-20261026T031352Z",
+  "source_build": "/workspaces/repository/.build/wk-whole-kernel/20261026T031352Z",
+  "raw": "/workspaces/repository/results/wk-ready-verification-20261026-pilot",
+  "build": "/workspaces/repository/.build/wk-whole-kernel/ready-verification-20261026-pilot",
+  "indices": [
+    0,
+    1,
+    2,
+    10,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    27,
+    31,
+    32,
+    33,
+    35,
+    36,
+    37,
+    39,
+    40,
+    44,
+    47,
+    51,
+    53,
+    54,
+    57,
+    58,
+    61
+  ],
+  "compiler_snapshot": "results/wk-20261026T011808Z",
+  "source_key": "5416dea94a07e28293373b2f71ee68b428255dec46ca88861b928b8c118770c0",
+  "image": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+  "btf": "53549ce880af17d498f15da9b5873a7d259ff2f6e236dc8f348bf1595fb5938f",
+  "loader": "0e69c1a469530e36a06b07af78abff4a85e5722f36ab4b3307053a6e57719764",
+  "guest_cpus": 4,
+  "guest_memory_mb": 4096,
+  "guest_jobs": 1,
+  "batch_size": 32,
+  "compiler_calls": 0,
+  "scope": "first 32 already prepared source-run objects; exact cache keys; no compiler calls; no whole-image or execution claim",
+  "inputs": [
+    {
+      "id": 0,
+      "function": "trace_raw_output_initcall_start",
+      "object_sha256": "0d4a53d925cefc67c057d0f3c0c75eb66a2a5d55cf2ad4a02df6a8ad290a00ae",
+      "verdict_key": "1a622f574ada07ac761df6b74bc2fdc9e3021a3e975643e776e650517cdcfc8e"
+    },
+    {
+      "id": 1,
+      "function": "trace_raw_output_initcall_level",
+      "object_sha256": "66c39a0cfa0b0c528def207236e9d8e7a52cbdfddfbf8a45dc5d19d85519a8bb",
+      "verdict_key": "43088718b1f262afe7c82ca8165404c1cdf5115c6ca5e72e7c507e8c8a5b13af"
+    },
+    {
+      "id": 2,
+      "function": "trace_raw_output_initcall_finish",
+      "object_sha256": "538486987a3e3b9670c4038a385c09481f66054c953f6c413e9b626b718425dc",
+      "verdict_key": "3bed818f850f0a5cea4e302978e9febb5b264c4b37e83efa4797c101b65da5ff"
+    },
+    {
+      "id": 10,
+      "function": "__probestub_initcall_start",
+      "object_sha256": "b6f8dff6adf949169b318ab8e608ceb637701cd31188d47a9aadaf41972ec51d",
+      "verdict_key": "1b62e342cc984beb3ec4629f207a91d3d0c73d6097040565bc31121e40ddf3b0"
+    },
+    {
+      "id": 12,
+      "function": "__probestub_initcall_level",
+      "object_sha256": "7211756cec399dec126563b02457c67a76163cc60b1069530d38cc01a67f5ccb",
+      "verdict_key": "b24784e2f5e41b37acdf39034bdf20e419dc1fb6cb21b9e4efe44b959b2f8f48"
+    },
+    {
+      "id": 14,
+      "function": "__probestub_initcall_finish",
+      "object_sha256": "760cc07c010109aaefb2736514b14d054c3436f4a15a0e274b710ca596e0c11e",
+      "verdict_key": "b21027203d91a6bcf68c7f39285b81907047d8b0912d245d4a5792759734bc69"
+    },
+    {
+      "id": 15,
+      "function": "warn_bootconfig",
+      "object_sha256": "5341f3b9944eb8f92165c6127a44ac5277de588d6c59876fc39374b0dc71f135",
+      "verdict_key": "d0bebfbc10d0a5f6bb3855db50b68cb3ea8c59373980ec39d443894082f9439b"
+    },
+    {
+      "id": 16,
+      "function": "set_reset_devices",
+      "object_sha256": "87e9c845403dfb2f680c88a8cd7b3736701559291a63b5b53c672382f115718b",
+      "verdict_key": "1df338dc3764c4ff5ba1ae01bb49bc9c3377e35f5c411d7b0fd9030475844cd6"
+    },
+    {
+      "id": 17,
+      "function": "set_debug_rodata",
+      "object_sha256": "caf857c7fc0637cb496221ddeb28c7bebb1a83f1a76e336d523b15cdd61e9345",
+      "verdict_key": "3faf16a40f5bec09ef92a2b71f22f4a43abb250d2dad5f47f8a22d1cda1a3cde"
+    },
+    {
+      "id": 18,
+      "function": "rdinit_setup",
+      "object_sha256": "a2ac3caabd5b04147a351bb5e500e18e2e8acdc214406dcf55635d805210c7ea",
+      "verdict_key": "5ee64482a88f9e4f69310645edfd89ad809be71a746e6ae47c4f9e10ee8847e7"
+    },
+    {
+      "id": 19,
+      "function": "quiet_kernel",
+      "object_sha256": "25850a6460559b925301bc7a1fce53697d5af4305dcac2cceec826790ef3dd86",
+      "verdict_key": "e1a657b7caf15b4aa44953d48711c1188cbc5999a488f971dd4dda78ba36c2ec"
+    },
+    {
+      "id": 20,
+      "function": "loglevel",
+      "object_sha256": "179364cf5e77610421055ce351f3ec9cc6ea6140baf2e24d20c0005e2cacfa4c",
+      "verdict_key": "3c86beac4df42ca5655c9fd06deca732b32403050e0ee180c78389769fdbb43c"
+    },
+    {
+      "id": 21,
+      "function": "initcall_blacklist",
+      "object_sha256": "4ef089f8139f56895e9e4ad1cac33301152811dfe4606cd2c5338723fb0c409a",
+      "verdict_key": "ea17a69472f13f70cb5c9bb39b2850de765914f4952ee2db372941fbeae67c01"
+    },
+    {
+      "id": 22,
+      "function": "init_setup",
+      "object_sha256": "1e2f01d4a3ab4730cae1bd9714fa8fb284943153ffebbb47658501b70f991b24",
+      "verdict_key": "f1ae892a3c7a1dc023beecb3b0f2d7a7e495af3bb2bf957666500da0c9e1fc16"
+    },
+    {
+      "id": 23,
+      "function": "debug_kernel",
+      "object_sha256": "23d72081e617c05528a4477e36b40ffec96deda6439b631ea2834448acac542a",
+      "verdict_key": "68fff70142962855cba9449756df20c1d6ae8929b5875c61344630883df85f34"
+    },
+    {
+      "id": 27,
+      "function": "cmdline_has_extra_options",
+      "object_sha256": "13f31f82310e0d53d3ca2a998870d57ddcc27403f48d99429963687ee38679f0",
+      "verdict_key": "397ec4cab8ac11f03a58d257bda63c7cdac0be45b33b7c5ba635a7fd649cea92"
+    },
+    {
+      "id": 31,
+      "function": "smp_setup_processor_id",
+      "object_sha256": "1de269d2319c5dd932639709110e330d75acc2ca5a58b1de3ee04e346e3ab77b",
+      "verdict_key": "c84724899179e4870ded0680ee66cf6a5a3c7e3e77bb35b8bf743a8efc242bc9"
+    },
+    {
+      "id": 32,
+      "function": "thread_stack_cache_init",
+      "object_sha256": "03f809f9dc94ea13741a065c79f5e6df6c3a20082c6b9fe72b1d0e38fee492c7",
+      "verdict_key": "f19d1a47ee1383409e08a3c1d07298f851e8ec831b6666b46cb0be6c64be7574"
+    },
+    {
+      "id": 33,
+      "function": "pgtable_cache_init",
+      "object_sha256": "440e8eb13c5064e946c53a805d26d965ddee8ab3e580c5c85dc4a3831ea5cbfc",
+      "verdict_key": "5afd0ca911c453b9f97eff06fa92d40a1f72a188f6e2728a4d309fbbf2e56ad8"
+    },
+    {
+      "id": 35,
+      "function": "get_boot_config_from_initrd",
+      "object_sha256": "7bf1a2bca417f62b6bc2b1f26036eb27635b79217835d58b709453e4c0f1cdf6",
+      "verdict_key": "7a19d52404013415226a27734e4ba36e1f0a7e18c4a926ed7d9563353898ead8"
+    },
+    {
+      "id": 36,
+      "function": "setup_command_line",
+      "object_sha256": "b95e0ed06799e12204e88d9a3584c6063e58b4e174f2f219d731000d57f9969d",
+      "verdict_key": "55a0d426f0f9547af73b59aa03a865839cb1f82fed4b1f49c77b0cc47fdaac32"
+    },
+    {
+      "id": 37,
+      "function": "print_kernel_cmdline",
+      "object_sha256": "31e39f337599659db77f197a355ef26f59f2ed5eca25b1413228f2808be760e2",
+      "verdict_key": "ce05869abe5c8c6be9a35cf50da6200a4af458c3b2ea248780216a15a068df5b"
+    },
+    {
+      "id": 39,
+      "function": "print_unknown_bootoptions",
+      "object_sha256": "30453166b3f765b82f045c1b67d7618ae87645f98ff026f7cef4ac053409674a",
+      "verdict_key": "67fdf89255fa7524b9087be6d35024ee90d9454f1056e28afb34116517ee858c"
+    },
+    {
+      "id": 40,
+      "function": "set_init_arg",
+      "object_sha256": "baf5d76729c1e7ee89a0d950a31ac576cb4de1a3de68c8bea1c970aefa7887ba",
+      "verdict_key": "02bb3fe304d8296e3cec80672f2b98177e1b2aa7a0e6c20426a4db601ba71154"
+    },
+    {
+      "id": 44,
+      "function": "rcu_read_unlock",
+      "object_sha256": "431083add2585e0b54484030f5f420858900193fce8dd2fc5f3b78b6aa30ba17",
+      "verdict_key": "43f7960529d18972215480dc3ddec37e7377f41940ab620049869a28c7eb88c4"
+    },
+    {
+      "id": 47,
+      "function": "try_to_run_init_process",
+      "object_sha256": "1be0135033ea5352b28349276a5b79bad35000fc623aa0d9c111de722b131009",
+      "verdict_key": "2991977bbfd72a666a7c8e84eb73543b613919ebb01aed860a454ef14293b6bd"
+    },
+    {
+      "id": 51,
+      "function": "do_initcalls",
+      "object_sha256": "753e3db2f89fdead4d29ea7a6d6747f50fe85c5e18327f7a0d5cfb9fa0619749",
+      "verdict_key": "123045ab2372832bdb9c7f6f294a3db14d994ace7377a481be4ef5f7df26a1c7"
+    },
+    {
+      "id": 53,
+      "function": "ignore_unknown_bootoption",
+      "object_sha256": "ed7781343b487c231690900d0bef1db7f9cdc0d135d21cd2db2a63a7748fea8a",
+      "verdict_key": "a08b95b72f7bc28e2f8d06d06b5633074e35c41e979be4c26a298b6845dedb56"
+    },
+    {
+      "id": 54,
+      "function": "__do_trace_initcall_level",
+      "object_sha256": "fa8f4ab7df40d20e0a0a816c7e8a7e8feaa463343e1873294f6dd9d12522819b",
+      "verdict_key": "cf1990c5f8a4cc74dd943de3460ed750f628547513cf11cba51db2ca958400aa"
+    },
+    {
+      "id": 57,
+      "function": "__do_trace_initcall_start",
+      "object_sha256": "4fc5458f41314b7a9b76758ddb5fdfa3f66cec91a22ea167052f71b17215789c",
+      "verdict_key": "d1956f629eddba9a636118faabc661ef76b37d37dc7b2540de385705f56b7da9"
+    },
+    {
+      "id": 58,
+      "function": "__do_trace_initcall_finish",
+      "object_sha256": "5b4973d557b3f193acdd8eed3d303ff7103ce3678aca389f080e03edbfed141c",
+      "verdict_key": "af985b6c92ca6fd39e4b9673bd15e654dcab783974cd885128ea319fac334196"
+    },
+    {
+      "id": 61,
+      "function": "trace_initcall_level_cb",
+      "object_sha256": "d28c37605d0f33b8182b119552bcb79d3d22b98d4d61a86509f1153851fcc251",
+      "verdict_key": "aeebc59e742eee0c4f3dd93e2fe6a547cc2b87eeffeb31b6893cb36c975423af"
+    }
+  ],
+  "tiers": "unrecorded; no fully proven count inferred",
+  "whole_image_results": "pending",
+  "verdicts_reused": 14,
+  "new_KVM_programs": 18
+}
