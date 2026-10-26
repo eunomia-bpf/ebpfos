@@ -1,0 +1,5 @@
+id,function,verification,admitted,own_body_verdict
+1492,load_fixmap_gdt,admitted,True,admitted
+1506,default_init,admitted,True,admitted
+1533,x86_match_min_microcode_rev,admitted,True,admitted
+1763,collect_cpu_info,admitted,True,admitted

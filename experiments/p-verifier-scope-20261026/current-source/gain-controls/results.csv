@@ -1,0 +1,3 @@
+option,selected_gain_observations,fresh_KVM_loads,own_body_admitted,complete_loads,all_own_outcomes_equal,all_complete_load_outcomes_equal,source_functions_executed,whole_image_gain_measured,final_tiers_assigned
+A,4,4,4,0,True,True,0,False,False
+B,3,3,3,2,True,True,0,False,False

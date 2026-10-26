@@ -1,0 +1,4 @@
+id,function,verification,admitted,own_body_verdict
+1492,load_fixmap_gdt,admitted,True,admitted
+4451,avg_vruntime,admitted,True,admitted
+4577,init_rt_rq,admitted,True,admitted

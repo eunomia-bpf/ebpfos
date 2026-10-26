@@ -1,0 +1,12 @@
+case,id,bytes,equal
+base-0,0,0,True
+local-0,0,41,True
+base-1,0,0,True
+local-1,0,41,True
+base-2,0,28,True
+local-2,0,41,True
+base-3,0,27,True
+local-3,0,41,True
+actual,1492,100409664,True
+actual,4451,100410672,True
+actual,4577,100417486,True
