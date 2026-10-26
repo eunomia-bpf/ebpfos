@@ -15,7 +15,7 @@ struct NativeEntryConvention {
   llvm::Function *function = nullptr;
   llvm::SmallVector<llvm::CallBase *, 8> calls;
 
-  static bool sourceRegister(llvm::Type *physical, llvm::DIType *source) {
+  static llvm::DIType *unqualifiedSource(llvm::DIType *source) {
     using namespace llvm;
     for (unsigned depth = 0; source && depth < 32; ++depth) {
       auto *derived = dyn_cast<DIDerivedType>(source);
@@ -25,6 +25,12 @@ struct NativeEntryConvention {
           derived->getTag() == dwarf::DW_TAG_restrict_type)) break;
       source = derived->getBaseType();
     }
+    return source;
+  }
+
+  static bool sourceRegister(llvm::Type *physical, llvm::DIType *source) {
+    using namespace llvm;
+    source = unqualifiedSource(source);
     if (physical->isVoidTy()) return !source;
     if (!source) return false;
     if (physical->isPointerTy()) {
@@ -50,6 +56,24 @@ struct NativeEntryConvention {
     auto *enumeration = dyn_cast<DICompositeType>(source);
     return enumeration && enumeration->getTag() == dwarf::DW_TAG_enumeration_type &&
         enumeration->getSizeInBits() == physical->getIntegerBitWidth();
+  }
+
+  static bool sourceBinding(llvm::Argument &argument, llvm::DIType *source,
+                            llvm::DIExpression *expression) {
+    using namespace llvm;
+    if (expression->getNumElements() == 0) return true;
+    // Clang describes C _Bool's byte representation by zero-extending the
+    // existing i1 formal. This is a debug expression, not an argument shuffle
+    // or executable conversion. Require the exact source type and C ABI.
+    auto *boolean = dyn_cast_or_null<DIBasicType>(unqualifiedSource(source));
+    const uint64_t representation[] = {dwarf::DW_OP_LLVM_convert, 1,
+      dwarf::DW_ATE_unsigned, dwarf::DW_OP_LLVM_convert, 8,
+      dwarf::DW_ATE_unsigned, dwarf::DW_OP_stack_value};
+    return argument.getType()->isIntegerTy(1) &&
+        argument.hasAttribute(Attribute::ZExt) && boolean &&
+        boolean->getEncoding() == dwarf::DW_ATE_boolean &&
+        boolean->getSizeInBits() == 8 &&
+        expression->getElements() == ArrayRef<uint64_t>(representation);
   }
 
   static bool sourceSignature(llvm::Function &candidate) {
@@ -84,7 +108,8 @@ struct NativeEntryConvention {
                            Value *value) {
           if (variable->getScope() == scope &&
               variable->getArg() == argument.getArgNo()+1 &&
-              expression->getNumElements() == 0 && value == &argument)
+              sourceBinding(argument, dyn_cast_or_null<DIType>(types[argument.getArgNo()+1]),
+                            expression) && value == &argument)
             bound = true;
         };
         if (auto *value = dyn_cast<DbgValueInst>(&instruction);

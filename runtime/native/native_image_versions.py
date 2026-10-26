@@ -106,7 +106,11 @@ def main(arguments=None):
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--resolve-weak',action='store_true',
                         help='Use stock whole-image symbol resolution for weak source bodies; check the final link again')
+    parser.add_argument('--table-contracts',action='store_true',
+                        help='Complete source types from actual kernel tables using the full source link retained by --resolve-weak')
     args = parser.parse_args(arguments)
+    if args.table_contracts and not args.resolve_weak:
+        parser.error('--table-contracts requires the full source IR from --resolve-weak')
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
@@ -165,7 +169,8 @@ def main(arguments=None):
         run('check-link-resolution',[tool,'--check-resolution',versioned,out/'functions.tsv',
             work/'image/vmlinux.o.resolution.txt',out/'final-link-resolution.json'])
     source=Path(context['source']) if 'source' in context else reserved[0].parents[1]/'source'
-    image=complete_contracts(args.base.resolve(),source,work,out,run)
+    image=complete_contracts(args.base.resolve(),source,work,out,run,
+        table_ir=work/'source-link/resolved.bc' if args.table_contracts else None)
     (out/'ready.json').write_text(json.dumps(dict(image=str(image/'arch/x86/boot/bzImage'),
                                                 versions=str(out/'functions-ready.tsv')))+'\n')
 

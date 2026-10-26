@@ -11,6 +11,35 @@ from runtime.native.native_entries import aggregate_members, source_member, rese
 
 
 class EntryArchives(unittest.TestCase):
+    def test_closed_boolean_formal_retains_its_source_representation(self):
+        tool=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
+        if not tool:self.skipTest('set RT_NATIVE_ENTRY_RESERVER')
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'functions').write_text('candidate\n')
+            (root/'source.c').write_text('static __attribute__((noinline)) int candidate(int x,_Bool enabled){return enabled?x+3:x-7;}int entry(int x,_Bool enabled){return candidate(x,enabled);}')
+            def run(*args):return subprocess.run(list(map(str,args)),capture_output=True,check=True)
+            run('clang-18','-O2','-g','-fcf-protection=branch','-emit-llvm','-c',root/'source.c','-o',root/'source.bc')
+            text=run('llvm-dis-18',root/'source.bc','-o','-').stdout.decode()
+            expression='DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value'
+            self.assertIn(expression,text)
+            for variant in ['original','signed_debug','missing_zeroext']:
+                with self.subTest(variant=variant):
+                    changed=text
+                    if variant=='signed_debug':changed=changed.replace(expression,expression.replace('1, DW_ATE_unsigned','1, DW_ATE_signed'))
+                    if variant=='missing_zeroext':
+                        lines=changed.splitlines();definition=next(i for i,line in enumerate(lines)if line.startswith('define internal')and'@candidate('in line)
+                        self.assertIn('i1 noundef zeroext',lines[definition])
+                        lines[definition]=lines[definition].replace('i1 noundef zeroext','i1 noundef');changed='\n'.join(lines)+'\n'
+                    (root/'input.ll').write_text(changed)
+                    result=subprocess.run([tool,str(root/'input.ll'),str(root/'functions'),str(root/'reserved.bc')],capture_output=True)
+                    report=json.loads(result.stdout);row,=report['functions']
+                    self.assertTrue(row['body_instructions_preserved'])
+                    if variant!='original':
+                        self.assertNotEqual(result.returncode,0);self.assertEqual(row['status'],'native_calling_convention');continue
+                    self.assertEqual(result.returncode,0);self.assertTrue(row['closed_calling_convention_restored']);self.assertEqual(row['native_calls_retagged'],1)
+                    (root/'main.c').write_text('int entry(int,_Bool);extern void **ebpfos_native_entry_functions;int main(void){int(*f)(int,_Bool)=ebpfos_native_entry_functions[0];return entry(9,0)!=2||entry(9,1)!=12||f(9,0)!=2||f(9,1)!=12;}')
+                    run('clang-18',root/'reserved.bc',root/'main.c','-o',root/'check');run(root/'check')
+
     def test_entry_reservation_compares_a_self_callback(self):
         tool=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
         if not tool:self.skipTest('set RT_NATIVE_ENTRY_RESERVER')

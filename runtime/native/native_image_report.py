@@ -45,7 +45,28 @@ def main(arguments=None):
     assert all(gzip.decompress(path.read_bytes())==expected for path in outputs)
     receipts=[json.loads(line)for line in unpack(run/'workloads.jsonl.gz').splitlines()]
     assert len(receipts)==5 and all(not r.get('errno')for r in receipts)
-    before=units(read(ROOT/config['before_inventory']));after=units(read(raw/config['after_inventory']))
+    after=units(read(raw/config['after_inventory']))
+    if config.get('before_plans_csv'):
+        saved={}
+        for filename in config['before_plans_csv']:
+            for row in csv.DictReader((ROOT/filename).open()):
+                name=row['function']
+                if name in saved:raise ValueError('duplicate reference source selection: '+name)
+                saved[name]=dict(functions=[name],status=row['status'],
+                    symbols=json.loads(row['symbols']),refusals=json.loads(row['refusals']))
+        def previous_plans(names):return [saved[name]for name in names]
+    else:
+        before=units(read(ROOT/config['before_inventory']))
+        def previous_plans(names):return transactions(before,[[name]for name in names])
+    if config.get('cohort_names_csv'):
+        reader=csv.DictReader((ROOT/config['cohort_names_csv']).open())
+        cohorts={label:[]for label in reader.fieldnames if label!='function'}
+        for row in reader:
+            for label in cohorts:
+                if row[label]=='1':cohorts[label].append(row['function'])
+    else:
+        cohorts={label:(ROOT/filename).read_text().split()
+                 for label,filename in config['cohorts'].items()}
     source_status={r['function']:r['status']for r in json.loads((versions/'versions.json').read_text())['functions']}
     reservation=json.loads(gzip.decompress((inputs/'image-build/native-entry-reservations.json.gz').read_bytes()))['reservations']
     reserved={r['function']:r['status']for r in reservation['functions']}
@@ -94,11 +115,12 @@ def main(arguments=None):
         add('compiler','image','unchanged_native_text_bytes',text_comparison['text_bytes'],'bytes','BTF prototype completion changes no native text bytes')
     for suite,count in config.get('host_controls',{'native':109,'image':5}).items():
         control=unpack(raw/'controls'/(suite+'.log.gz'))
-        assert f'Ran {count} tests' in control and control.rstrip().endswith('OK')
+        noun='test' if count==1 else 'tests'
+        assert f'Ran {count} {noun}' in control and control.rstrip().endswith('OK')
         add('host_controls',suite,'passed',count,'tests','compiler diagnostics; execution claims use KVM evidence separately')
     classes=Counter();class_symbols=Counter();canonical_plans=None
-    for label,filename in config['cohorts'].items():
-        names=(ROOT/filename).read_text().split();old=transactions(before,[[name]for name in names]);new=transactions(after,[[name]for name in names])
+    for label,names in cohorts.items():
+        old=previous_plans(names);new=transactions(after,[[name]for name in names])
         lost=[name for name,a,b in zip(names,old,new)if a['status']=='prepared'and b['status']!='prepared']
         for metric,value in [('names',len(names)),('before_prepared',sum(r['status']=='prepared'for r in old)),('after_prepared',sum(r['status']=='prepared'for r in new)),('lost',len(lost)),('gained',sum(a['status']!='prepared'and b['status']=='prepared'for a,b in zip(old,new)))]:
             add('frozen_plans',label,metric,value,'source selections','source-unit plans; not verifier admission counts')
@@ -125,7 +147,7 @@ def main(arguments=None):
         data=list(csv.DictReader(io.StringIO(unpack(path))))
         exits=[r for r in data if r['event']=='exit'and int(r['syscall'])>=0]
         observed=sorted({syscall_table.get(int(r['syscall']))for r in exits}&linked)
-        plans=transactions(before,[[name]for name in observed])
+        plans=previous_plans(observed)
         observed={name for name,plan in zip(observed,plans)if plan['status']=='prepared'and set(plan['symbols'])<=linked}
         add('syscall_observation',generation,'completed_syscalls',len(exits),'returns','stock ptrace; registers are never modified')
         add('syscall_observation',generation,'paths_with_complete_patched_entry_sets',len(observed),'syscall handlers','syscall-table declarations joined to checked entry sets; not per-body counters')

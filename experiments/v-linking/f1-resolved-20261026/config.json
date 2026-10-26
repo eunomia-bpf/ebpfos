@@ -6,13 +6,7 @@
   "run": "link01",
   "previous_run": "link05",
   "oracle": "native-oracle",
-  "before_inventory": "results/v-prandom-source-20261025/after-inventory.json.gz",
   "after_inventory": "units/inventory.json.gz",
-  "cohorts": {
-    "census-3707": "results/v-prandom-source-20261025/census-3707.txt",
-    "census-1465": "results/v-prandom-source-20261025/census-1465.txt",
-    "canonical-20965": "results/v-prandom-source-20261025/canonical-20965.txt"
-  },
   "syscall_table": ".build/wk-link-image/source/arch/x86/entry/syscalls/syscall_64.tbl",
   "raw": "results/v-f1-resolved-20261026",
   "guest_cpus": 4,
@@ -32,5 +26,17 @@
     "before_detail": "previous successful whole-image KVM run; unresolved weak bodies omitted",
     "gain_detail": "stock LLD selects the final IR definition; original weak linkage remains unchanged"
   },
-  "native_controls_source": "31c9534b61 frozen native tests; pending RT callback tests require a different extractor and are reported separately"
+  "native_controls_source": "31c9534b61 frozen native tests; pending RT callback tests require a different extractor and are reported separately",
+  "retired_before_inventory": "results/v-prandom-source-20261025/after-inventory.json.gz",
+  "retired_cohorts": {
+    "census-3707": "results/v-prandom-source-20261025/census-3707.txt",
+    "census-1465": "results/v-prandom-source-20261025/census-1465.txt",
+    "canonical-20965": "results/v-prandom-source-20261025/canonical-20965.txt"
+  },
+  "before_plans_csv": [
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-1.csv",
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-2.csv",
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-3.csv"
+  ],
+  "cohort_names_csv": "experiments/v-linking/f1-closed-abi-20261026/reference-cohorts.csv"
 }

@@ -6,13 +6,7 @@
   "run": "link01",
   "previous_run": "link01",
   "oracle": "../v-f1-resolved-20261026/native-oracle",
-  "before_inventory": "results/v-prandom-source-20261025/after-inventory.json.gz",
   "after_inventory": "units/inventory.json.gz",
-  "cohorts": {
-    "census-3707": "results/v-prandom-source-20261025/census-3707.txt",
-    "census-1465": "results/v-prandom-source-20261025/census-1465.txt",
-    "canonical-20965": "results/v-prandom-source-20261025/canonical-20965.txt"
-  },
   "syscall_table": ".build/wk-link-image/source/arch/x86/entry/syscalls/syscall_64.tbl",
   "raw": "results/v-f1-frozen-intake-20261026",
   "guest_cpus": 4,
@@ -44,5 +38,17 @@
     "diagnostics/interrupted-packaging.json"
   ],
   "intake_comparison": "prepared/intake-comparison.json",
-  "native_controls_scope": "109 native and six image controls retained from the preceding source-identical compiler step; 25 intake/entry controls run for this step"
+  "native_controls_scope": "109 native and six image controls retained from the preceding source-identical compiler step; 25 intake/entry controls run for this step",
+  "retired_before_inventory": "results/v-prandom-source-20261025/after-inventory.json.gz",
+  "retired_cohorts": {
+    "census-3707": "results/v-prandom-source-20261025/census-3707.txt",
+    "census-1465": "results/v-prandom-source-20261025/census-1465.txt",
+    "canonical-20965": "results/v-prandom-source-20261025/canonical-20965.txt"
+  },
+  "before_plans_csv": [
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-1.csv",
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-2.csv",
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-3.csv"
+  ],
+  "cohort_names_csv": "experiments/v-linking/f1-closed-abi-20261026/reference-cohorts.csv"
 }

@@ -1,0 +1,68 @@
+section,cohort,metric,value,unit,detail
+execution,image,canonical_functions,20965,functions,fixed denominator; generated versions are excluded
+execution,image,native_entries_switched,14647,entry bodies,same-source native code; not eBPF admissions
+execution,image,source_native_generations,2,generations,compiled IR bodies share original globals and call original entries
+execution,image,switches_and_restores,4,operations,one journal; stock text patcher; all results zero
+execution,image,entry_states_checked,73235,entry states,all JMP targets decoded independently; originals restored exactly
+execution,image,workload_matches,5,windows,all five outputs equal separate native Linux
+execution,image,stale_requests_refused,2,requests,active generation remains one
+timing,image,switch_minimum,102564037,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_median,155482132.0,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_maximum,310930583,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_0_to_1,128450726,ns,kernel control interval
+timing,image,switch_1_to_2,182513538,ns,kernel control interval
+timing,image,switch_2_to_1,102564037,ns,kernel control interval
+timing,image,switch_1_to_0,310930583,ns,kernel control interval
+execution,image,entries_before_boolean_source_binding,14646,entry bodies,preceding successful F1 KVM run
+execution,image,entries_gained_by_boolean_source_binding,1,entry bodies,exact C boolean debug representation; original closed callers and complete source ABI retained after IPO
+compiler,image,resolved_weak_bodies,238,IR bodies,stock linker selects the same final source definitions before and after native version generation; weak linkage retained
+execution,image,resolved_weak_entries,238,entry bodies,typed native bindings passed KVM publication and restore
+scope,image,protected_admissions,0,functions,all replacement bodies are native staged exceptions
+compiler,image,unchanged_native_machine_object_bytes,211014144,bytes,same aggregate native object; final symbol relocations may differ
+host_controls,native,passed,109,tests,compiler diagnostics; execution claims use KVM evidence separately
+host_controls,image,passed,6,tests,compiler diagnostics; execution claims use KVM evidence separately
+host_controls,boolean,passed,1,tests,compiler diagnostics; execution claims use KVM evidence separately
+frozen_plans,census-3707,names,3707,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,before_prepared,3156,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,after_prepared,3156,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,lost,0,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,gained,0,source selections,source-unit plans; not verifier admission counts
+native_coverage,census-3707,complete_recorded_entry_sets,3151,source selections,every entry in the earlier recorded unit was switched; invocation of every body is not established
+native_coverage,census-3707,prepared_selections_not_covered,5,source selections,at least one native entry remains unsupported
+frozen_plans,census-1465,names,1465,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,before_prepared,1381,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,after_prepared,1381,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,lost,0,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,gained,0,source selections,source-unit plans; not verifier admission counts
+native_coverage,census-1465,complete_recorded_entry_sets,1377,source selections,every entry in the earlier recorded unit was switched; invocation of every body is not established
+native_coverage,census-1465,prepared_selections_not_covered,4,source selections,at least one native entry remains unsupported
+frozen_plans,canonical-20965,names,20965,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,before_prepared,14635,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,after_prepared,14637,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,lost,0,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,gained,2,source selections,source-unit plans; not verifier admission counts
+native_coverage,canonical-20965,complete_recorded_entry_sets,14616,source selections,every entry in the earlier recorded unit was switched; invocation of every body is not established
+native_coverage,canonical-20965,prepared_selections_not_covered,19,source selections,at least one native entry remains unsupported
+failure_class,canonical-20965,missing_entry,3968,source selections,rank=1; classes overlap; native entry bodies=0
+failure_class,canonical-20965,discarded_text,1960,source selections,rank=2; classes overlap; native entry bodies=0
+failure_class,canonical-20965,unknown_source_function,416,source selections,rank=3; classes overlap; native entry bodies=0
+failure_class,canonical-20965,ambiguous_source_function,60,source selections,rank=4; classes overlap; native entry bodies=0
+failure_class,canonical-20965,source_btf_absent,8,source selections,rank=5; classes overlap; native entry bodies=7
+failure_class,canonical-20965,no native archive definition,8,source selections,rank=6; classes overlap; native entry bodies=7
+failure_class,canonical-20965,ambiguous configured C source recipes,3,source selections,rank=7; classes overlap; native entry bodies=2
+failure_class,canonical-20965,source_definition_absent,2,source selections,rank=8; classes overlap; native entry bodies=48
+failure_class,canonical-20965,unresolved_inline_record,2,source selections,rank=9; classes overlap; native entry bodies=0
+failure_class,canonical-20965,native_entry_ibt,1,source selections,rank=10; classes overlap; native entry bodies=1
+syscall_observation,0,completed_syscalls,2054,returns,stock ptrace; registers are never modified
+syscall_observation,0,paths_with_complete_patched_entry_sets,29,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,1,completed_syscalls,2030,returns,stock ptrace; registers are never modified
+syscall_observation,1,paths_with_complete_patched_entry_sets,29,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,2,completed_syscalls,2032,returns,stock ptrace; registers are never modified
+syscall_observation,2,paths_with_complete_patched_entry_sets,29,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,replaced,distinct_paths,29,syscall handlers,completed syscall paths in generations one and two; each recorded entry is patched
+compiler,closed_abi,native_calling_conventions_restored,1,functions,full original source signature; closed original callers; exact C boolean debug representation
+compiler,closed_abi,native_calls_retagged,2,calls,existing calls use the restored source C ABI
+compiler,closed_abi,instructions_added,0,IR instructions,no assumption or executable check is added
+compiler,closed_abi,prepared_source_sets_gained,5,source selections,14611 to 14616 of the original 14635 prepared selections
+compiler,closed_abi,reference_source_plans_retained,20965,source selections,exact round trip from the original saved plans; each reference CSV is below one MB
+compiler,closed_abi,prior_reports_reproduced,4,reports,every generated row matches the preceding committed reports

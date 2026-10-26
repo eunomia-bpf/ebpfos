@@ -6,18 +6,24 @@
   "run": "link05",
   "previous_run": "link04",
   "oracle": "native-oracle",
-  "before_inventory": "results/v-prandom-source-20261025/after-inventory.json.gz",
   "after_inventory": "units03/inventory.json.gz",
-  "cohorts": {
-    "census-3707": "results/v-prandom-source-20261025/census-3707.txt",
-    "census-1465": "results/v-prandom-source-20261025/census-1465.txt",
-    "canonical-20965": "results/v-prandom-source-20261025/canonical-20965.txt"
-  },
   "syscall_table": ".build/wk-link-image/source/arch/x86/entry/syscalls/syscall_64.tbl",
   "raw": "results/v-f1-source-20261026",
   "guest_cpus": 4,
   "guest_memory_mib": 2048,
   "scratch": "/var/tmp/ebpfos-v-f1",
   "scratch_cap_bytes": 40000000000,
-  "scope": "native source versions and stock typed entry checks; no eBPF admission or full-body invocation claim"
+  "scope": "native source versions and stock typed entry checks; no eBPF admission or full-body invocation claim",
+  "retired_before_inventory": "results/v-prandom-source-20261025/after-inventory.json.gz",
+  "retired_cohorts": {
+    "census-3707": "results/v-prandom-source-20261025/census-3707.txt",
+    "census-1465": "results/v-prandom-source-20261025/census-1465.txt",
+    "canonical-20965": "results/v-prandom-source-20261025/canonical-20965.txt"
+  },
+  "before_plans_csv": [
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-1.csv",
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-2.csv",
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-3.csv"
+  ],
+  "cohort_names_csv": "experiments/v-linking/f1-closed-abi-20261026/reference-cohorts.csv"
 }

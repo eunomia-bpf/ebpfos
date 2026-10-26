@@ -6,13 +6,7 @@
   "run": "link01",
   "previous_run": "link01",
   "oracle": "../v-f1-resolved-20261026/native-oracle",
-  "before_inventory": "results/v-prandom-source-20261025/after-inventory.json.gz",
   "after_inventory": "units/inventory.json.gz",
-  "cohorts": {
-    "census-3707": "results/v-prandom-source-20261025/census-3707.txt",
-    "census-1465": "results/v-prandom-source-20261025/census-1465.txt",
-    "canonical-20965": "results/v-prandom-source-20261025/canonical-20965.txt"
-  },
   "syscall_table": ".build/wk-link-image/source/arch/x86/entry/syscalls/syscall_64.tbl",
   "raw": "results/v-f1-table-types-20261026",
   "guest_cpus": 4,
@@ -33,5 +27,17 @@
     "gain_detail": "existing compiler retains the actual table prototype when physical ABI and unused pointer arguments are established"
   },
   "native_controls_source": "31c9534b61 frozen native tests; pending RT callback tests require a different extractor and are reported separately",
-  "machine_object_comparison": "versions/machine-object.json"
+  "machine_object_comparison": "versions/machine-object.json",
+  "retired_before_inventory": "results/v-prandom-source-20261025/after-inventory.json.gz",
+  "retired_cohorts": {
+    "census-3707": "results/v-prandom-source-20261025/census-3707.txt",
+    "census-1465": "results/v-prandom-source-20261025/census-1465.txt",
+    "canonical-20965": "results/v-prandom-source-20261025/canonical-20965.txt"
+  },
+  "before_plans_csv": [
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-1.csv",
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-2.csv",
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-3.csv"
+  ],
+  "cohort_names_csv": "experiments/v-linking/f1-closed-abi-20261026/reference-cohorts.csv"
 }
