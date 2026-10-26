@@ -169,7 +169,8 @@ def main(arguments=None):
                 ('gained',sum(a['status']!='prepared'and b['status']=='prepared'
                               for a,b in zip(full_old,new)))]:
                 add('full_input_plans',label,metric,value,'source selections',
-                    'same full source IR and retained inlining records; original and resident providers included')
+                    config.get('full_input_comparison_detail',
+                        'same full source IR and retained inlining records; original and resident providers included'))
             for name in full_lost:
                 add('full_input_plan_loss',label,name,1,'source selection',
                     config['full_input_plan_loss_reason'])

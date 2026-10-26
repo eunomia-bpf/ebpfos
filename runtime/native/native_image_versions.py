@@ -212,6 +212,8 @@ def main(arguments=None):
     parser.add_argument('--table-contracts',action='store_true',
                         help='Complete source types from actual kernel tables using the full source link retained by --resolve-weak')
     parser.add_argument('--include-resident-entries',action='store_true')
+    parser.add_argument('--lto-opt',type=int,choices=range(4),default=2,
+                        help='Stock native LTO optimization level; no change to verifier settings')
     args = parser.parse_args(arguments)
     if args.table_contracts and not args.resolve_weak:
         parser.error('--table-contracts requires the full source IR from --resolve-weak')
@@ -248,7 +250,8 @@ def main(arguments=None):
             '--base',args.base.resolve(),'--source',context.get('source',reserved[0].parents[1]/'source'),
             '--archive',archive,'--initcall-archive',context['initcall_archive'],
             '--native-set',context['native_set'],'--typed-globals',
-            '--output',image,'--raw',raw,'--pahole',args.pahole.resolve()]
+            '--output',image,'--raw',raw,'--pahole',args.pahole.resolve(),
+            '--lto-opt',args.lto_opt]
         for replacement in context['replacements']:command+=['--replacement',replacement]
         for extra in context['extra_objects']:command+=['--extra-object',extra]
         records = (map(Path, context['inlining_records']) if 'inlining_records' in context else

@@ -1,0 +1,42 @@
+{
+  "driver": "native-image-versions --resolve-weak --table-contracts --include-resident-entries --lto-opt 0; native-link; report-native image-versions",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "versions": "closure-control-versions",
+  "run": "closure-control-link",
+  "previous_run": "metadata-link",
+  "oracle": "oracle-reference",
+  "after_inventory": "closure-control-units/inventory.json.gz",
+  "syscall_table": ".build/wk-link-image/source/arch/x86/entry/syscalls/syscall_64.tbl",
+  "raw": "results/v-f1-source-closure-20261026",
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "scratch": "/var/tmp/ebpfos-v-f1",
+  "scratch_cap_bytes": 40000000000,
+  "scope": "Stock native LTO0 control, with the unchanged source-entry selection. Native staged exceptions only; no verifier change, no added runtime checks, no causal per-call timing comparison.",
+  "previous_raw": "results/v-f1-source-types-20261026",
+  "inputs_raw": "results/v-f1-source-closure-20261026/inputs-control",
+  "host_controls": {},
+  "comparison": {
+    "before_metric": "entry_bindings_before_native_LTO0",
+    "gain_metric": "entry_bindings_gained_by_native_LTO0",
+    "before_detail": "previous native LTO2 image; actual source-entry selection unchanged",
+    "gain_detail": "native optimization profile control; no source-intake fix in this arm"
+  },
+  "before_plans_csv": [
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-1.csv",
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-2.csv",
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-3.csv"
+  ],
+  "cohort_names_csv": "experiments/v-linking/f1-closed-abi-20261026/reference-cohorts.csv",
+  "coverage_plans": "current",
+  "plan_loss_reason": "Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.",
+  "body_machine_object_comparison": "closure-control-versions/body-machine-object.json",
+  "body_aliases": "closure-control-versions/body-aliases.tsv",
+  "prepared_failures_csv": "prepared-failures.csv",
+  "require_direct_target_refusal": true,
+  "full_input_before_inventory": "results/v-f1-source-types-20261026/metadata-units/inventory.json.gz",
+  "native_lto_opt": 0,
+  "full_input_comparison_detail": "same Linux source and source-entry list; each native optimization profile has its own complete source IR and retained inlining records",
+  "full_input_plan_loss_reason": "Native LTO0 retains a different set of code copies; the current complete source-unit refusals are preserved."
+}

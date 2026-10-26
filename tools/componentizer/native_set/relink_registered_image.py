@@ -242,6 +242,8 @@ def main():
                         help="Emit stock whole-image LTO symbol resolutions and O0 IR, without a machine image")
     parser.add_argument("--save-link-resolution", action="store_true",
                         help="Retain the stock final LTO symbol resolutions with the native image")
+    parser.add_argument("--lto-opt", type=int, choices=range(4), default=2,
+                        help="Stock native LTO optimization level; does not change eBPF compilation or verification")
     parser.add_argument("--inlining-record", type=Path, action="append", default=[],
                         help="Retain compiler inlining records with an unchanged machine object")
     parser.add_argument("--btf-source", type=Path,
@@ -482,7 +484,8 @@ def main():
                          inlining / "inline.yaml", "--opt-remarks-format", "yaml",
                          "--opt-remarks-passes", "(inline|always-inline)",
                          *(["--save-temps=resolution","--lto-O0","--plugin-opt=emit-llvm"] if args.resolution_only else
-                           ["--save-temps=resolution"] if args.save_link_resolution else [])])
+                           ["--save-temps=resolution","--lto-O"+str(args.lto_opt)] if args.save_link_resolution else
+                           ["--lto-O"+str(args.lto_opt)])])
         if args.resolution_only or args.save_link_resolution:
             (raw/"link-resolution.txt.gz").write_bytes(gzip.compress((output/(lto_output+".resolution.txt")).read_bytes()))
         if args.resolution_only:
