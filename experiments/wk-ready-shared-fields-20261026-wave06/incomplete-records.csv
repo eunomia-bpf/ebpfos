@@ -1,0 +1,4 @@
+initial_archive,id,function,present_records,completed_retry_archive
+batch-0c82016066724a11bfb35195c24c14f4-0-23-output.tar.gz,9955,bpf_cpumask_test_and_set_cpu,libbpf,batch-0c82016066724a11bfb35195c24c14f4-1-2-output.tar.gz
+batch-0c82016066724a11bfb35195c24c14f4-0-23-output.tar.gz,9954,bpf_cpumask_test_and_clear_cpu,libbpf,batch-0c82016066724a11bfb35195c24c14f4-1-1-output.tar.gz
+batch-0c82016066724a11bfb35195c24c14f4-0-23-output.tar.gz,9951,bpf_cpumask_set_cpu,libbpf,batch-0c82016066724a11bfb35195c24c14f4-1-0-output.tar.gz
