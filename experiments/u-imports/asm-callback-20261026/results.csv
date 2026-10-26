@@ -1,0 +1,11 @@
+step,item,count,scope
+failure_table,post_A_D_admissions_complete,0,matched A-D and final direct admission rows remain pending
+failure_table,compiler_failure_classes_retained,42,earlier completed direct compiler checkpoint; not rerun
+E,new_verifier_changes,0,generic loop candidate unchanged
+F,new_authority_rows,0,type-level authority and original source types unchanged
+effects,controls_passed,101,final host C/LLVM and shared host-preflight controls
+effects,new_assembly_refusals,3,"module data pointer, strong alias and weak alias; old checker allowed all three"
+effects,frozen_source_gates_passed,5172,3707 plus 1465; zero final source-gate losses
+effects,checkable_pairs,23,103-pair final replay; same decisions and source descriptions
+effects,allowed_pairs,3,unchanged from callback-return repair
+execution,new_KVM_runs,0,no kernel execution or publication

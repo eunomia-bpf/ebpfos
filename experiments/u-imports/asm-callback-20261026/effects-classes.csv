@@ -1,0 +1,20 @@
+rank,failure_class,pairs,other_unresolved_classes,recorded_refusal,only_class_with_recorded_refusal,only_class_without_recorded_refusal,scope
+1,read_without_unique_full_store,69,63,59,5,1,fresh source replay; overlapping classes; no admission gain
+2,opaque_memory_result,62,60,54,2,0,fresh source replay; overlapping classes; no admission gain
+3,unsupported_memory_observer,60,58,52,2,0,fresh source replay; overlapping classes; no admission gain
+4,published_memory_dependency,36,36,34,0,0,fresh source replay; overlapping classes; no admission gain
+5,undefined_value,18,17,13,0,1,fresh source replay; overlapping classes; no admission gain
+6,unresolved_shared_memory_base,10,10,9,0,0,fresh source replay; overlapping classes; no admission gain
+7,opaque_inline_assembly,8,8,8,0,0,fresh source replay; overlapping classes; no admission gain
+8,unmodeled_memory_intrinsic:llvm.read_register.i64,6,6,6,0,0,fresh source replay; overlapping classes; no admission gain
+9,unmodeled_memory_intrinsic:llvm.write_register.i64,6,6,6,0,0,fresh source replay; overlapping classes; no admission gain
+10,unsupported_value,6,6,6,0,0,fresh source replay; overlapping classes; no admission gain
+11,indirect_call,5,5,5,0,0,fresh source replay; overlapping classes; no admission gain
+12,union_or_negative_storage_access,5,5,4,0,0,fresh source replay; overlapping classes; no admission gain
+13,unresolved_shared_byte_extent,5,5,4,0,0,fresh source replay; overlapping classes; no admission gain
+14,unresolved_pointer_alias,4,4,4,0,0,fresh source replay; overlapping classes; no admission gain
+15,memory_without_source_storage,2,2,2,0,0,fresh source replay; overlapping classes; no admission gain
+16,global_without_unique_source_type,1,1,1,0,0,fresh source replay; overlapping classes; no admission gain
+17,incomplete_global_source_layout,1,1,1,0,0,fresh source replay; overlapping classes; no admission gain
+18,recursive_memory_dependency,1,1,1,0,0,fresh source replay; overlapping classes; no admission gain
+19,unmodeled_constant_expression,1,1,1,0,0,fresh source replay; overlapping classes; no admission gain

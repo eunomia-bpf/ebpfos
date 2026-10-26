@@ -44,6 +44,15 @@ int entry(unsigned x){return 1;}
 DIRECT_CALLER='''int entry(unsigned x){return 1;}
 int caller(unsigned x){return entry(x);}
 '''
+ASM_CALLBACK='''asm(".pushsection .data\\n.globl callback_slot\\ncallback_slot: .quad entry\\n.popsection\\n");
+int entry(unsigned x){return 1;}
+'''
+ASM_ALIAS_CALLBACK=ASM_CALLBACK.replace('callback_slot: .quad entry',
+    '.set callback_alias, entry\\ncallback_slot: .quad callback_alias')
+ASM_WEAK_CALLBACK=ASM_CALLBACK.replace('callback_slot: .quad entry',
+    '.weakref callback_alias, entry\\ncallback_slot: .quad callback_alias')
+ASM_UNRELATED=ASM_CALLBACK.replace('.quad entry', '.quad entry_other')+'''int entry_other(unsigned x){return x;}
+'''
 READ='''struct state {unsigned value,other;};
 int entry(struct state *p,unsigned x){p->value=p->other&7;return 1;}
 '''
@@ -146,6 +155,14 @@ def main():
  ('registered-callback-return','registered-callback',REGISTERED_CALLBACK.replace('return 1;','return 9;'),False),
  ('direct-caller-original','direct-caller',DIRECT_CALLER,True),
  ('direct-caller-return','direct-caller',DIRECT_CALLER.replace('return 1;','return 9;'),True),
+ ('asm-callback-original','asm-callback',ASM_CALLBACK,True),
+ ('asm-callback-return','asm-callback',ASM_CALLBACK.replace('return 1;','return 9;'),False),
+ ('asm-alias-original','asm-alias',ASM_ALIAS_CALLBACK,True),
+ ('asm-alias-return','asm-alias',ASM_ALIAS_CALLBACK.replace('return 1;','return 9;'),False),
+ ('asm-weak-original','asm-weak',ASM_WEAK_CALLBACK,True),
+ ('asm-weak-return','asm-weak',ASM_WEAK_CALLBACK.replace('return 1;','return 9;'),False),
+ ('asm-unrelated-original','asm-unrelated',ASM_UNRELATED,True),
+ ('asm-unrelated-return','asm-unrelated',ASM_UNRELATED.replace('return 1;','return 9;'),True),
  ('read-original','read',READ,True),('read-field','read',READ.replace('p->other&7','p->value&7'),False),
  ('read-narrow','read',READ.replace('&7','&3'),False),
  ('phi-original','phi',PHI,True),('phi-condition','phi',PHI.replace('if(x)','if(x==3)'),True),

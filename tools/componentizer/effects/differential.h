@@ -4,11 +4,14 @@
 #include "source_effects_core.h"
 #include "protocol_uses.h"
 #include "source_memory.h"
+#include "../plan/asm_module_symbols.h"
 #include "llvm/Analysis/PostDominators.h"
 #include "llvm/Analysis/CaptureTracking.h"
 #include "llvm/Analysis/MemorySSA.h"
 #include "llvm/Support/Base64.h"
 #include "llvm/Support/SHA256.h"
+#include "llvm/ADT/SmallString.h"
+#include "llvm/IR/Mangler.h"
 #include "llvm/ADT/StringExtras.h"
 #include <numeric>
 #include <unordered_map>
@@ -101,7 +104,16 @@ struct Graph {
       if(call && &use==&call->getCalledOperandUse() && call->getCalledFunction()==&function)continue;
       return true;
     }
-    return false;
+    // Module assembly has no ordinary LLVM Use edges. Reuse the source
+    // compiler's MC symbol reader, including data, aliases and bindings.
+    auto &module=*function.getParent();
+    if(module.getModuleInlineAsm().empty())return false;
+    if(Triple(module.getTargetTriple()).getArch()!=Triple::x86_64)return true;
+    auto symbols=asm_lifter::readModuleSymbols(module.getModuleInlineAsm());
+    if(symbols.parseFailed)return true;
+    SmallString<128> spelling;Mangler().getNameWithPrefix(spelling,&function,false);
+    auto name=spelling.str().str();
+    return symbols.references.count(name) || symbols.bindings.count(name);
   }
   explicit Graph(Function &function):function(function),memoryBehavior(*function.getParent()) {
     bool escaped=addressEscapes();

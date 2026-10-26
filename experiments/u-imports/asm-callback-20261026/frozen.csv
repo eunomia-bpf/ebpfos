@@ -1,0 +1,3 @@
+cohort,names,allowed,losses,scope
+3707,3707,3707,0,fresh final identical-source gates; no compiler/verifier/binding replay
+1465,1465,1465,0,fresh final identical-source gates; no compiler/verifier/binding replay

@@ -1,0 +1,9 @@
+case,allowed,checkable,reason,affected_old,affected_new,passed,kvm_runs,before_allowed,before_checkable
+asm-callback-original,1,1,differential_effects_within_contract,0,0,1,0,1,1
+asm-callback-return,0,1,affected_effects_differ,1,1,1,0,1,1
+asm-alias-original,1,1,differential_effects_within_contract,0,0,1,0,1,1
+asm-alias-return,0,1,affected_effects_differ,1,1,1,0,1,1
+asm-weak-original,1,1,differential_effects_within_contract,0,0,1,0,1,1
+asm-weak-return,0,1,affected_effects_differ,1,1,1,0,1,1
+asm-unrelated-original,1,1,differential_effects_within_contract,0,0,1,0,1,1
+asm-unrelated-return,1,1,differential_effects_within_contract,0,0,1,0,1,1

@@ -1,0 +1,24 @@
+{
+  "raw": "results/u-asm-callback-20261026",
+  "scratch": "/var/tmp/ebpfos-u-asm-callback-20261026",
+  "source_preparation": "results/u-asm-callback-20261026/source-preparation.json",
+  "source_baseline": "5afa33234a8ced7fa56f51ef4d119c10402c8f22",
+  "changed_files": [
+    "tools/componentizer/effects/differential.h",
+    "tools/componentizer/effects/test_differential.py"
+  ],
+  "assembly_reader": "existing plan/asm_module_symbols.h; MC references and bindings; exact mangled symbol names",
+  "reader": "retained results/u-callback-returns-20261026/before-reader.gz; IR carrier unchanged",
+  "checker": "fresh same-source before/after; Clang and LLVM 18.1.3; raw build commands",
+  "effects_source": "results/u-callback-returns-20261026/study",
+  "frozen_names": "results/u-source-memory-20261025/frozen-names.json",
+  "canonical_source": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+  "pending_census": "results/wk-20261026T031352Z",
+  "default_compiler_or_verifier_changed": false,
+  "shared_differential_checker_changed": true,
+  "new_KVM_runs": 0,
+  "scope": "off-path module-assembly callback detection; no admission gain",
+  "final_controls": "controls-final",
+  "final_effects": "study-final",
+  "final_frozen": "frozen-final.json.gz"
+}

@@ -42,3 +42,15 @@ marker: this is a recorded conservative refusal, not evidence of runtime
 publication. Raw: `results/u-callback-returns-20261026/`. This scan covers the
 supplied IR only; it does not discharge this lesson's separate native-image
 and external-use obligations, or establish general semantic equivalence.
+
+The later [module-assembly callback repair/CSVs](../../experiments/u-imports/asm-callback-20261026/analysis.md)
+reproduces the same omission through assembly data and alias references, which
+create no ordinary LLVM use edge. Reuse the compiler's MC module-symbol reader
+and compare the function's exact mangled spelling against references and
+bindings. The reference-only prototype still missed a weak alias; its retained
+counterexample requires the binding records too. Unknown source targets and
+parse failures conservatively retain callback return effects. All 101 final
+host controls and 5,172 frozen identical-source gates pass. The final 103-pair
+replay retains every prior source decision: 23 checkable and three allowed.
+Raw: `results/u-asm-callback-20261026/`. Module assembly coverage still does not
+establish complete native-image or instruction-inline-assembly address use.
