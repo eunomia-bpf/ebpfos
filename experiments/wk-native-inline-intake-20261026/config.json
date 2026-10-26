@@ -1,0 +1,24 @@
+{
+  "source": "experiments/v-linking/f1-inlining-records-20261026",
+  "source_commit": "e9e5e7d22c0b41df11853147a9193dd3e61513e4",
+  "source_csv_sha256": "39cbf6620c8ce641d19d4116fa1deb4204f31245e7d4c4404be12b9a8cde44dc",
+  "raw_source": "results/v-f1-source-types-20261026",
+  "executed_raw": "results/v-f1-closed-abi-20261026",
+  "replayed_rows": 98,
+  "source_rows": 117,
+  "compiler": "Clang/LLVM 18.1.3",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "scope": "completed metadata correction of an already executed image; no new compiler or KVM calls",
+  "replay_command": [
+    "python3",
+    "-m",
+    "runtime.native.native_image_report",
+    "--config",
+    "experiments/v-linking/f1-inlining-records-20261026/config.json",
+    "--raw",
+    "results/v-f1-source-types-20261026",
+    "--csv",
+    "/var/tmp/ebpfos-wk/native-inline-intake-20261026/replayed.csv"
+  ],
+  "WK_headline_controls_passed": 4
+}

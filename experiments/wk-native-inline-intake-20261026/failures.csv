@@ -1,0 +1,11 @@
+section,cohort,metric,value,unit,detail
+failure_class,canonical-20965,missing_entry,3995,source selections,rank=1; classes overlap; native entry bodies=0
+failure_class,canonical-20965,discarded_text,1969,source selections,rank=2; classes overlap; native entry bodies=0
+failure_class,canonical-20965,resident_version_entry_not_switched,1684,source selections,rank=3; classes overlap; native entry bodies=0
+failure_class,canonical-20965,unknown_source_function,395,source selections,rank=4; classes overlap; native entry bodies=0
+failure_class,canonical-20965,source_unavailable,89,source selections,rank=5; classes overlap; native entry bodies=0
+failure_class,canonical-20965,unresolved_inline_record,26,source selections,rank=6; classes overlap; native entry bodies=0
+failure_class,canonical-20965,source_btf_absent,9,source selections,rank=7; classes overlap; native entry bodies=7
+failure_class,canonical-20965,ambiguous configured C source recipes,5,source selections,rank=8; classes overlap; native entry bodies=2
+failure_class,canonical-20965,source_definition_absent,1,source selections,rank=9; classes overlap; native entry bodies=48
+failure_class,canonical-20965,native_entry_ibt,1,source selections,rank=10; classes overlap; native entry bodies=1

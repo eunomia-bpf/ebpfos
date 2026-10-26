@@ -1,0 +1,8 @@
+metric,value,scope
+reconciled_commit,c4968d556b32337c8c6fa31ecef11a41a5c1b51d,same completed phase; no replacement commit
+published_paths,13,owned reports and WK row
+remote_exact_owned_readback,1,shared document checked by WK row
+waiting_publisher_stopped,1,PID 1131540; waiting after original phase already drained
+additional_commits,0,recovery only
+compiler_calls,0,recovery only
+KVM_calls,0,recovery only

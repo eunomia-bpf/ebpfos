@@ -1,0 +1,55 @@
+section,cohort,metric,value,unit,detail
+execution,image,canonical_functions,20965,functions,fixed denominator; generated versions are excluded
+execution,image,native_entries_switched,14647,entry bodies,same-source native code; not eBPF admissions
+execution,image,source_native_generations,2,generations,compiled IR bodies share original globals and call original entries
+execution,image,switches_and_restores,4,operations,one journal; stock text patcher; all results zero
+execution,image,entry_states_checked,73235,entry states,all JMP targets decoded independently; originals restored exactly
+execution,image,workload_matches,5,windows,all five outputs equal separate native Linux
+execution,image,stale_requests_refused,2,requests,active generation remains one
+execution,image,entries_in_existing_kvm_run,14647,entry bodies,the same already executed closed-ABI image
+execution,image,new_entries_executed_by_readback,0,entry bodies,metadata readback changes no executable or runtime observation
+execution,image,resolved_weak_entries,238,entry bodies,typed native bindings passed KVM publication and restore
+scope,image,protected_admissions,0,functions,all replacement bodies are native staged exceptions
+host_controls,inlining,passed,38,tests,compiler diagnostics; execution claims use KVM evidence separately
+frozen_plans,census-3707,names,3707,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,before_prepared,3156,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,after_prepared,3153,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,lost,9,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,gained,6,source selections,source-unit plans; not verifier admission counts
+native_coverage,census-3707,complete_recorded_entry_sets,2449,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,census-3707,historical_prepared_selections_rechecked_complete,2449,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,census-3707,prepared_selections_not_covered,704,source selections,at least one native entry remains unsupported
+frozen_plans,census-1465,names,1465,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,before_prepared,1381,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,after_prepared,1373,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,lost,8,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,gained,0,source selections,source-unit plans; not verifier admission counts
+native_coverage,census-1465,complete_recorded_entry_sets,1146,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,census-1465,historical_prepared_selections_rechecked_complete,1146,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,census-1465,prepared_selections_not_covered,227,source selections,at least one native entry remains unsupported
+frozen_plans,canonical-20965,names,20965,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,before_prepared,14635,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,after_prepared,14672,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,lost,19,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,gained,56,source selections,source-unit plans; not verifier admission counts
+native_coverage,canonical-20965,complete_recorded_entry_sets,12921,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,canonical-20965,historical_prepared_selections_rechecked_complete,12918,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,canonical-20965,prepared_selections_not_covered,1751,source selections,at least one native entry remains unsupported
+reader_fix,census-3707,before_prepared,3037,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,census-3707,after_prepared,3153,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,census-3707,gained,116,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,census-3707,lost,0,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,census-1465,before_prepared,1257,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,census-1465,after_prepared,1373,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,census-1465,gained,116,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,census-1465,lost,0,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,canonical-20965,before_prepared,14440,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,canonical-20965,after_prepared,14672,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,canonical-20965,gained,232,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,canonical-20965,lost,0,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+scope,readback,new_KVM_runs,0,runs,execution rows reuse the exact already executed closed-ABI image
+scope,readback,earlier_recorded_entry_sets,14616,source selections,historical inventory omitted retained compilation records and resident provider copies
+WK_readback,saved-image,identical_generated_rows,98,CSV rows,saved evidence replay and headline parsing only; no new execution
+WK_readback,saved-image,headline_controls_passed,4,host tests,saved evidence replay and headline parsing only; no new execution
+WK_readback,saved-image,compiler_calls,0,calls,saved evidence replay and headline parsing only; no new execution
+WK_readback,saved-image,KVM_calls,0,calls,saved evidence replay and headline parsing only; no new execution
