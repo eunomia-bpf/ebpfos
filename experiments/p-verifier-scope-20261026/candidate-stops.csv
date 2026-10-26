@@ -1,0 +1,7 @@
+option,stage,functions,scope
+A,entry_prepare,60,archived first stop; no causal gain measured
+A,provider,59,archived first stop; no causal gain measured
+A,program_load,23,archived first stop; no causal gain measured
+A,entry_site,2,archived first stop; no causal gain measured
+A,linked,1,archived first stop; no causal gain measured
+B,provider,4,archived first stop; no causal gain measured

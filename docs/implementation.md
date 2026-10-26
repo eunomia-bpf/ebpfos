@@ -33,7 +33,7 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
 
 | Lane | Current work |
 |---|---|
-| P | Verifier-scope options A–D in the compiler: measure each option's whole-image gain over all compiled functions, then land the options in order of gain, with function tiers recorded. |
+| P | Verifier-scope options A–D: [all 16,540 archived compiled originals scanned](../experiments/p-verifier-scope-20261026/analysis.md), with 145 A and four B argument candidates. These are not admission gains; no option is landed. Complete C/D candidates, measure all four matched no-check whole-image deltas through WK’s sole census, then land by gain and record full function tiers. |
 | U | [Failure table, E/F assessment and effects CSVs](../experiments/u-imports/verifier-scope-20261026/analysis.md): pre-A–D 20,965 names, 16,540 compiled, 2,247 own bodies admitted. E's generic state-convergence route assessed; no rule installed. F's existing-table candidate withdrawn (0/2 requests have source-written types). Fresh effects replay: 23/103 decided, 6 allowed; 81 controls and both frozen source lists pass. Next: post-A–D table from P/WK, source-written type collection, generic E contract and whole-image E/F gain; no E/F gain accepted. |
 | V | Dyn link: execute the 14,635 prepared relinkable functions at scale (F1), the layout-change epoch with migration, and per-task transition for changed units. |
 | RT | Dyn link: per-object binding for inode, socket and scheduler-class operations tables, and one library and one command as the user interface. |

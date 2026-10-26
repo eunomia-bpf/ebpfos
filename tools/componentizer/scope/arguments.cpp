@@ -1,0 +1,158 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Experimental argument contracts for the approved verifier scopes. This tool
+// does not change the default compiler pipeline or insert executable checks.
+#include "../btf_object_layout.h"
+#include "../idioms/image_nonnull_arguments.h"
+#include <llvm/Bitcode/BitcodeWriter.h>
+#include <llvm/IR/DebugInfo.h>
+#include <llvm/IR/Verifier.h>
+#include <llvm/IRReader/IRReader.h>
+#include <llvm/Support/JSON.h>
+#include <llvm/Support/SourceMgr.h>
+#include <llvm/Support/FileSystem.h>
+#include <fstream>
+#include <zlib.h>
+using namespace llvm;
+
+static std::string unpack(const std::string &path) {
+  gzFile file=gzopen(path.c_str(),"rb");
+  if(!file)report_fatal_error("cannot read scope input");
+  std::string data;char buffer[65536];int bytes;
+  while((bytes=gzread(file,buffer,sizeof(buffer)))>0)data.append(buffer,bytes);
+  int status=gzclose(file);
+  if(bytes<0 || status!=Z_OK)report_fatal_error("invalid compressed scope input");
+  return data;
+}
+static std::set<std::string> tags(DILocalVariable &variable) {
+  std::set<std::string> result;
+  if(auto *annotations=dyn_cast_or_null<MDNode>(variable.getRawAnnotations()))for(const auto &operand:annotations->operands()) {
+    auto *tag=dyn_cast_or_null<MDTuple>(operand.get());
+    auto *kind=tag && tag->getNumOperands()==2?dyn_cast<MDString>(tag->getOperand(0)):nullptr;
+    auto *value=kind?dyn_cast<MDString>(tag->getOperand(1)):nullptr;
+    if(!kind || !value || kind->getString()!="btf_decl_tag")result.insert("unsupported");
+    else result.insert(value->getString().str());
+  }
+  return result;
+}
+static json::Object inspect(Function &function,ebpfos::ImageTypes &types,StringRef mode) {
+  unsigned possibleA=0,possibleB=0,existingA=0,changed=0,indirect=0,percpu=0;
+  for(auto &i:instructions(function)) {
+    if(auto *call=dyn_cast<CallBase>(&i)) {
+      indirect+=!call->isInlineAsm() && !call->getCalledFunction() &&
+          !isa<ConstantExpr>(call->getCalledOperand());
+      auto *callee=call->getCalledFunction();
+      if(callee && (callee->getName().contains("percpu") ||
+          callee->getName().contains("cpu_")))++percpu;
+    }
+  }
+  auto *scope=function.getSubprogram();
+  if(!scope || !scope->getType())return json::Object{{"function",function.getName()},
+      {"status","missing_debug_signature"},{"indirect_calls",indirect},{"cpu_named_calls",percpu}};
+  auto signature=scope->getType()->getTypeArray();
+  if(signature.size()!=function.arg_size()+1)return json::Object{{"function",function.getName()},
+      {"status","physical_signature_mismatch"},{"indirect_calls",indirect},{"cpu_named_calls",percpu}};
+  DenseMap<DILocalVariable *,DILocalVariable *> replacements;
+  json::Array arguments;
+  for(auto &argument:function.args()) {
+    unsigned n=argument.getArgNo()+1;
+    if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
+        argument.hasByValAttr() || argument.hasStructRetAttr() || argument.hasInAllocaAttr() ||
+        argument.hasPreallocatedAttr())continue;
+    auto *description=dyn_cast_or_null<DIType>(signature[n]);
+    auto id=types.fromDebug(description);
+    auto *pointer=types.image.type(types.image.strip(id));
+    auto *record=pointer && btf_is_ptr(pointer)?types.image.type(types.image.strip(pointer->type)):nullptr;
+    if(!record || !btf_is_struct(record) || !record->size ||
+        !ebpfos::objectParameterLayout(types,id,description))continue;
+    SmallVector<DILocalVariable *,4> variables;
+    auto collect=[&](DILocalVariable *v){if(v && v->getScope()==scope && v->getArg()==n && !is_contained(variables,v))variables.push_back(v);};
+    for(auto *node:scope->getRetainedNodes())collect(dyn_cast<DILocalVariable>(node));
+    for(auto &i:instructions(function)) {
+      if(auto *v=dyn_cast<DbgVariableIntrinsic>(&i))collect(v->getVariable());
+      for(auto &v:i.getDbgValueRange())collect(v.getVariable());
+    }
+    std::set<std::string> before;
+    bool consistent=true;
+    for(auto *v:variables) {
+      auto t=tags(*v);if(v!=variables.front() && t!=before)consistent=false;before=std::move(t);
+      consistent &= v->getType()==description;
+    }
+    if(!consistent)continue;
+    bool ordinary=llvm::all_of(before,[](const std::string &t){return t=="arg:trusted" ||
+        t=="arg:untrusted" || t=="arg:nullable" || t=="arg:nonnull";});
+    bool used=llvm::any_of(argument.users(),[](User *u){return !isa<DbgInfoIntrinsic>(u);});
+    if(!ordinary || !used)continue;
+    existingA+=before.count("arg:untrusted");
+    bool a=before.empty();
+    bool inferred=before.empty() || function.getAttributes().hasParamAttr(n-1,"ebpfos.typed.object") ||
+        function.getAttributes().hasParamAttr(n-1,"ebpfos.inferred.read.object") ||
+        function.getAttributes().hasParamAttr(n-1,"ebpfos.scope.inferred.object");
+    bool b=inferred && ebpfos::requiresIncomingMemoryObject(argument,record->size) &&
+        (!before.count("arg:trusted") || before.count("arg:nullable"));
+    possibleA+=a;possibleB+=b;
+    json::Array previous;for(auto &tag:before)previous.push_back(tag);
+    arguments.push_back(json::Object{{"argument",n-1},{"A_candidate",a},{"B_candidate",b},
+        {"existing_untrusted",bool(before.count("arg:untrusted"))},{"tags",std::move(previous)}});
+    if(!((mode=="A" && a) || (mode=="B" && b)))continue;
+    auto &context=function.getContext();
+    argument.addAttr(Attribute::get(context,"ebpfos.scope.inferred.object"));
+    auto *annotations=MDTuple::get(context,{MDTuple::get(context,{
+        MDString::get(context,"btf_decl_tag"),MDString::get(context,mode=="A"?"arg:untrusted":"arg:trusted")})});
+    auto replacement=[&](DILocalVariable *v){return DILocalVariable::get(context,scope,v->getName(),v->getFile(),
+        v->getLine(),description,n,v->getFlags(),v->getAlignInBits(),annotations);};
+    for(auto *v:variables)replacements[v]=replacement(v);
+    if(variables.empty()) {
+      auto *v=DILocalVariable::get(context,scope,argument.getName(),scope->getFile(),scope->getLine(),
+          description,n,DINode::FlagArtificial,0,annotations);
+      SmallVector<Metadata *,8> retained(scope->getRetainedNodes().begin(),scope->getRetainedNodes().end());
+      retained.push_back(v);scope->replaceRetainedNodes(MDTuple::get(context,retained));
+    }
+    ++changed;
+  }
+  if(changed) {
+    SmallVector<Metadata *,8> retained;
+    for(auto *node:scope->getRetainedNodes()) {
+      auto *v=dyn_cast<DILocalVariable>(node);retained.push_back(v && replacements.count(v)?replacements[v]:node);
+    }
+    scope->replaceRetainedNodes(MDTuple::get(function.getContext(),retained));
+    for(auto &i:instructions(function)) {
+      if(auto *v=dyn_cast<DbgVariableIntrinsic>(&i))if(replacements.count(v->getVariable()))v->setVariable(replacements[v->getVariable()]);
+      for(auto &v:i.getDbgValueRange())if(replacements.count(v.getVariable()))v.setVariable(replacements[v.getVariable()]);
+    }
+    SmallVector<Metadata *,6> options;
+    if(auto *previous=function.getMetadata("ebpfos.verifier.scope"))
+      for(const auto &operand:previous->operands())options.push_back(operand.get());
+    auto *option=MDString::get(function.getContext(),mode);
+    if(!is_contained(options,option))options.push_back(option);
+    function.setMetadata("ebpfos.verifier.scope",MDNode::get(function.getContext(),options));
+  }
+  return json::Object{{"function",function.getName()},{"status","inspected"},{"A_candidates",possibleA},
+      {"B_candidates",possibleB},{"existing_untrusted",existingA},{"changed_arguments",changed},
+      {"indirect_calls",indirect},{"cpu_named_calls",percpu},{"arguments",std::move(arguments)}};
+}
+int main(int argc,char **argv) {
+  if(argc!=5){errs()<<"usage: scope-arguments IMAGE_BTF MANIFEST.tsv inventory|A|B OUTPUT_DIRECTORY\n";return 2;}
+  StringRef mode=argv[3];if(mode!="inventory" && mode!="A" && mode!="B")return 2;
+  DataLayout layout("e-m:e-p:64:64-i64:64-i128:128-n32:64-S128");
+  ebpfos::ImageTypes types(argv[1],layout);
+  std::ifstream manifest(argv[2]);std::string line;
+  while(std::getline(manifest,line)) {
+    StringRef row(line);auto [id,rest]=row.split('\t');auto [name,path]=rest.split('\t');
+    if(id.empty() || name.empty() || path.empty())return 3;
+    LLVMContext context;SMDiagnostic diagnostic;
+    auto data=unpack(path.str());auto buffer=MemoryBuffer::getMemBufferCopy(data,path);
+    auto module=parseIR(buffer->getMemBufferRef(),diagnostic,context);
+    if(!module){diagnostic.print(argv[0],errs());return 4;}
+    types.debugIds.clear();types.enclosingIds.clear();
+    auto *function=module->getFunction(name);if(!function || function->isDeclaration())return 5;
+    auto report=inspect(*function,types,mode);report["id"]=id;report["mode"]=mode;
+    if(mode!="inventory" && report.getInteger("changed_arguments").value_or(0)) {
+      std::error_code error;std::string output=std::string(argv[4])+"/"+id.str()+".bc";
+      if(verifyModule(*module,&errs()))return 6;
+      raw_fd_ostream stream(output,error);if(error)return 7;WriteBitcodeToFile(*module,stream);
+      report["output"]=output;
+    }
+    outs()<<json::Value(std::move(report))<<'\n';outs().flush();
+  }
+  return manifest.eof()?0:8;
+}

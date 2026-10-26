@@ -1,0 +1,13 @@
+step,option,metric,value,admission_gain,status,raw
+whole_image_argument_scan,,original_functions,20965,,host scan complete; not admission gain,results/p-verifier-scope-20261026
+whole_image_argument_scan,,compiled_originals_scanned,16540,,host scan complete; not admission gain,results/p-verifier-scope-20261026
+whole_image_argument_scan,A,argument_candidate_functions,145,,host scan complete; not admission gain,results/p-verifier-scope-20261026
+whole_image_argument_scan,B,argument_candidate_functions,4,,host scan complete; not admission gain,results/p-verifier-scope-20261026
+whole_image_argument_scan,A,existing_untrusted_argument_functions,1080,,host scan complete; not admission gain,results/p-verifier-scope-20261026
+whole_image_argument_scan,,physical_signature_mismatches,15,,host scan complete; not admission gain,results/p-verifier-scope-20261026
+admission_measurement,A,net_new_admitted_functions,,,pending; no gain order or option landing,results/p-verifier-scope-20261026
+admission_measurement,B,net_new_admitted_functions,,,pending; no gain order or option landing,results/p-verifier-scope-20261026
+admission_measurement,C,net_new_admitted_functions,,,pending; no gain order or option landing,results/p-verifier-scope-20261026
+admission_measurement,D,net_new_admitted_functions,,,pending; no gain order or option landing,results/p-verifier-scope-20261026
+direct_baseline,,saved_compiler_rows,595,,stopped when WK started the fresh whole-image census,results/p-verifier-scope-20261026/direct
+execution,,new_KVM_runs,0,,not run,results/p-verifier-scope-20261026

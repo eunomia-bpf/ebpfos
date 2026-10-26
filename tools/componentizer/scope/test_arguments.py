@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Check source NULL paths and unchanged instructions in candidate contracts."""
+import argparse,gzip,json,os,subprocess,tempfile
+from pathlib import Path
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--tool',type=Path,required=True);p.add_argument('--btf',type=Path,required=True)
+    a=p.parse_args();a.tool=a.tool.resolve();a.btf=a.btf.resolve()
+    with tempfile.TemporaryDirectory(prefix='scope-arguments-',dir='/var/tmp/ebpfos-p')as directory:
+        w=Path(directory);source=w/'source.c';bc=w/'source.bc'
+        source.write_text('''
+struct rb_node { unsigned long __rb_parent_color; struct rb_node *rb_right, *rb_left; };
+unsigned long required(struct rb_node *p) { return p->__rb_parent_color; }
+unsigned long optional(struct rb_node *p) { return p ? p->__rb_parent_color : 0; }
+unsigned long conditional(struct rb_node *p, int flag) { return flag ? p->__rb_parent_color : 0; }
+unsigned long scalar(unsigned long n) { return n+1; }
+unsigned long explicit_nullable(struct rb_node *p __attribute__((btf_decl_tag("arg:nullable")))) { return p ? p->__rb_parent_color : 0; }
+''')
+        subprocess.run(['clang-18','-target','bpf','-O1','-g','-fno-eliminate-unused-debug-types','-emit-llvm','-c',str(source),'-o',str(bc)],check=True)
+        packed=w/'source.bc.gz';packed.write_bytes(gzip.compress(bc.read_bytes()))
+        names=['required','optional','conditional','scalar','explicit_nullable']
+        manifest=w/'manifest.tsv';manifest.write_text(''.join(f'{i}\t{name}\t{packed}\n'for i,name in enumerate(names)))
+        reports={}
+        for mode in ['inventory','A','B']:
+            out=w/mode;out.mkdir()
+            q=subprocess.run([str(a.tool),str(a.btf),str(manifest),mode,str(out)],capture_output=True,text=True,check=True)
+            rows=[json.loads(line)for line in q.stdout.splitlines()];assert len(rows)==5
+            reports[mode]={r['function']:r for r in rows}
+            for i,name in enumerate(names):
+                target=out/f'{i}.bc'
+                if target.exists():
+                    subprocess.run(['opt-18','-passes=verify',str(target),'-disable-output'],check=True)
+                    subprocess.run(['llvm-diff-18',str(bc),str(target),name],check=True)
+        b=reports['B'];assert b['required']['changed_arguments']==1,b
+        assert all(b[name]['changed_arguments']==0 for name in ['optional','conditional','scalar','explicit_nullable']),b
+        assert reports['A']['required']['changed_arguments']==1
+        assert reports['A']['scalar']['changed_arguments']==0
+        assert reports['A']['explicit_nullable']['changed_arguments']==0
+        for mode in ['A','B']:
+            target=w/mode/'0.bc';manifest.write_text(f'0\trequired\t{target}\n')
+            repeat=w/(mode+'-repeat');repeat.mkdir()
+            result=subprocess.check_output([str(a.tool),str(a.btf),str(manifest),mode,str(repeat)],text=True)
+            assert json.loads(result)['changed_arguments']==0
+            assert not any(repeat.iterdir())
+        combined=w/'combined';combined.mkdir()
+        manifest.write_text(f'0\trequired\t{w/"A"/"0.bc"}\n')
+        result=json.loads(subprocess.check_output([str(a.tool),str(a.btf),str(manifest),'B',str(combined)],text=True))
+        assert result['changed_arguments']==1
+        text=subprocess.check_output(['llvm-dis-18',str(combined/'0.bc'),'-o','-'],text=True)
+        scope_line=next(line for line in text.splitlines() if line.startswith('!') and '!"A"' in line)
+        assert '!"B"' in scope_line
+        assert not any((w/'inventory').iterdir())
+        for mode in ['A','B']:
+            for row in reports[mode].values():
+                if row['changed_arguments']:
+                    text=subprocess.check_output(['llvm-dis-18',row['output'],'-o','-'],text=True)
+                    assert '!ebpfos.verifier.scope' in text
+    print('source NULL and conditional paths retained; scalar excluded; all candidate instructions unchanged; LLVM validation passed')
+if __name__=='__main__':main()
