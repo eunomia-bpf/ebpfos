@@ -1,0 +1,17 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "raw_base": "results/p-verifier-scope-20261026",
+  "raw": [
+    "packed-retry-stress",
+    "C-packed-retries-positive",
+    "packed-retry-host-checks"
+  ],
+  "source_archive": "packed-retries-host-source.tar.gz",
+  "repair": "gzip stderr while it is written; gzip each immutable retry verifier file after the frozen loader creates its matching JSON; retain every diagnostic in the final bundle",
+  "loader_order_source": "tools/componentizer/whole_kernel/batch_load.cpp:107-110 closes verifier before creating JSON",
+  "compiler_changed": false,
+  "loader_binary_changed": false,
+  "verifier_log_settings_changed": false,
+  "verifier_budgets_changed": false,
+  "scope": "diagnostic storage, not whole-image A-D admission gain or final tiers"
+}

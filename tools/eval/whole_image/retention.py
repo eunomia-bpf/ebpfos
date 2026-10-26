@@ -74,19 +74,27 @@ def load_records(path):
                     payload=archive.extractfile(member).read()
                     # Check the complete gzip member, including its CRC,
                     # before exposing a purported verifier triplet.
-                    decoded=gzip.decompress(payload)
-                    with tarfile.open(fileobj=io.BytesIO(decoded),mode='r:')as packed:
+                    with gzip.GzipFile(fileobj=io.BytesIO(payload))as checked:
+                        while checked.read(1<<20):pass
+                    with gzip.GzipFile(fileobj=io.BytesIO(payload))as checked,tarfile.open(fileobj=checked,mode='r|')as packed:
                         for entry in packed:
                             for kind in ('json','verifier','libbpf'):
                                 if entry.isfile()and entry.name==f'{index}.{kind}':contents[kind]=packed.extractfile(entry).read()
+                                elif entry.isfile()and entry.name==f'{index}.{kind}.gz':contents[kind]=gzip.decompress(packed.extractfile(entry).read())
                 except(OSError,EOFError,tarfile.TarError):contents={}
                 yield index,contents
                 continue
             if '.' not in name: continue
+            compressed=name.endswith('.gz')
+            if compressed:name=name[:-3]
             index, kind = name.rsplit('.', 1)
             if not index.isdigit() or kind not in {'json', 'verifier', 'libbpf'}: continue
             index = int(index)
-            pending[index][kind] = archive.extractfile(member).read()
+            data=archive.extractfile(member).read()
+            if compressed:
+                try:data=gzip.decompress(data)
+                except(OSError,EOFError):continue
+            pending[index][kind] = data
             if {'json', 'verifier', 'libbpf'} <= pending[index].keys():
                 yield index, pending.pop(index)
         # Tar iteration can stop before gzip's footer. Check the remaining

@@ -1,0 +1,3 @@
+control,fresh_guests,BPF_loads,synthetic_records,outcome,whole_image_gain_measured
+positive,1,1,0,same admitted body and complete load,False
+retry_stress,1,0,48,all 9 GiB retained in 3264 KiB on a 384 MiB filesystem,False

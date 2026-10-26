@@ -40,6 +40,16 @@ class PackedScopeRecords(unittest.TestCase):
         packed[-8]^=1
         self.assertEqual(self.read(archive({'9.records.tar.gz':bytes(packed)})),[(9,{})])
 
+    def test_streamed_stderr_preserves_bytes_and_retry_logs_are_not_primary(self):
+        rows={'9.json':b'{}','9.verifier':b'primary','9.libbpf.gz':gzip.compress(b'stderr\x00\xff'),
+            '9.log-8388608.json':b'{}','9.log-8388608.verifier.gz':gzip.compress(b'retry diagnostic')}
+        result=self.read(archive({'9.records.tar.gz':archive(rows)}))
+        self.assertEqual(result,[(9,dict(json=b'{}',verifier=b'primary',libbpf=b'stderr\x00\xff'))])
+
+    def test_flat_streamed_stderr_remains_recoverable_on_bundle_failure(self):
+        result=self.read(archive({'9.json':b'{}','9.verifier':b'primary','9.libbpf.gz':gzip.compress(b'failure text')}))
+        self.assertEqual(result,[(9,dict(json=b'{}',verifier=b'primary',libbpf=b'failure text'))])
+
     def test_memory_rule_waits_below_six_gib(self):
         with patch('tools.kvm_guest.available_memory_gib',side_effect=[5,6]),patch('tools.kvm_guest.time.sleep')as sleep:
             wait_for_guest_memory();sleep.assert_called_once_with(10)

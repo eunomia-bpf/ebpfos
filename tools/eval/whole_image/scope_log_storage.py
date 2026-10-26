@@ -25,6 +25,24 @@ def packed_record(index,rows):
     return stream.getvalue()
 
 
+def check_retry_records(path,size):
+    expected=hashlib.sha256()
+    for _ in range(size//(1<<20)):expected.update(bytes(1<<20))
+    found=set()
+    with tarfile.open(path,'r:gz')as outer:
+        for member in outer:
+            if not member.isfile()or not member.name.endswith('.records.tar.gz'):continue
+            index=int(Path(member.name).name.removesuffix('.records.tar.gz'))
+            data=outer.extractfile(member).read()
+            with gzip.GzipFile(fileobj=io.BytesIO(data))as stream,tarfile.open(fileobj=stream,mode='r|')as inner:
+                for entry in inner:
+                    if entry.name!=f'{index}.log-8388608.verifier.gz':continue
+                    raw=gzip.decompress(inner.extractfile(entry).read())
+                    if len(raw)!=size or hashlib.sha256(raw).digest()!=expected.digest():raise ValueError('retry log bytes changed')
+                    found.add(index)
+    return found
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['raw','work','report','image','frozen','source']:p.add_argument('--'+name,type=Path,required=True)
@@ -50,8 +68,12 @@ def main():
         writer=csv.DictWriter(stream,list(frozen[0]),lineterminator='\n');writer.writeheader();writer.writerows(frozen)
     count=48;size=64*1024*1024
     loader=work/'loader';loader.write_text('#!/bin/busybox sh\n'
-        '/bin/busybox echo \'{"transport_only":true,"payload_bytes":67108864}\' > "$2.json"\n'
-        '/bin/busybox dd if=/dev/zero of="$2.verifier" bs=1048576 count=64 2>/dev/null\n')
+        '/bin/busybox dd if=/dev/zero of="$2.log-8388608.verifier" bs=1048576 count=64 2>/dev/null || exit 1\n'
+        '/bin/busybox echo \'{"transport_only":true}\' > "$2.log-8388608.json"\n'
+        '/bin/busybox sleep 5\n'
+        '/bin/busybox dd if=/dev/zero bs=1048576 count=64 1>&2 2>/dev/null || exit 1\n'
+        '/bin/busybox dd if=/dev/zero of="$2.verifier" bs=1048576 count=64 2>/dev/null || exit 1\n'
+        '/bin/busybox echo \'{"transport_only":true,"payload_bytes":67108864}\' > "$2.json"\n')
     one=work/'one';one.write_text(ONE.replace('/output','/output/records'))
     ids=work/'ids';ids.write_text('\n'.join(map(str,range(count)))+'\n')
     launch='''/bin/busybox mkdir /output/records
@@ -72,10 +94,12 @@ export EBPFOS_PACK_RECORDS=1
         if not json.loads(rows['json']).get('transport_only'):raise ValueError('unexpected fixture payload')
         if len(rows['verifier'])!=size or hashlib.sha256(rows['verifier']).hexdigest()!=expected_hash:
             raise ValueError('synthetic bytes changed')
+        if len(rows['libbpf'])!=size or hashlib.sha256(rows['libbpf']).hexdigest()!=expected_hash:raise ValueError('stderr bytes changed')
         seen.add(index)
     if seen!=set(range(count)):raise ValueError('synthetic output records missing')
+    if check_retry_records(raw/'kvm/record-storage-output.tar.gz',size)!=seen:raise ValueError('retry logs missing')
     allocated_kib=int(gzip.decompress((output/'storage-kib.gz').read_bytes()).split()[0])
-    summary=dict(synthetic_records=count,uncompressed_log_bytes=count*size,log_filesystem_limit_bytes=384*1024*1024,
+    summary=dict(synthetic_records=count,uncompressed_log_bytes=count*size*3,primary_log_bytes=count*size,retry_log_bytes=count*size,stderr_bytes=count*size,log_filesystem_limit_bytes=384*1024*1024,
         allocated_log_kib=allocated_kib,all_payload_bytes_equal=True,BPF_programs_loaded=0,eBPF_components_executed=0,
         whole_image_gain_measured=False)
     (raw/'summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode()))

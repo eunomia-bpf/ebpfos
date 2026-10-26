@@ -68,16 +68,43 @@ elif [ -f /$1.fields-extra.gz ]; then
  if [ -f /base.fields ]; then /bin/busybox cat /base.fields > "$fields"; else : > "$fields"; fi
  /bin/busybox gzip -dc /$1.fields-extra.gz >> "$fields" || exit 1
 fi
-/loader /$1.o /output/$1 $fields > /output/$1.libbpf 2>&1
-result=$?
-if [ "${EBPFOS_PACK_RECORDS:-0}" = 1 ] && [ -f /output/$1.json ] && [ -f /output/$1.verifier ] && [ -f /output/$1.libbpf ]; then
- if (set -o pipefail; /bin/busybox tar -cf - -C /output $1.json $1.verifier $1.libbpf | /bin/busybox gzip -c > /output/$1.records.tmp); then
-  /bin/busybox mv /output/$1.records.tmp /output/$1.records.tar.gz
-  /bin/busybox rm -f /output/$1.json /output/$1.verifier /output/$1.libbpf
- else
-  /bin/busybox rm -f /output/$1.records.tmp
- fi
+id=$1
+compact_retries() {
+ for row in /output/$id.log-*.json /output/$id.level1-log-*.json; do
+  [ -f "$row" ] || continue
+  log="${row%.json}.verifier"
+  [ -f "$log" ] || continue
+  # The frozen loader closes this verifier file before creating its JSON.
+  if /bin/busybox gzip -c "$log" > "$log.gz.tmp"; then
+   /bin/busybox mv "$log.gz.tmp" "$log.gz"
+   /bin/busybox rm -f "$log"
+  else /bin/busybox rm -f "$log.gz.tmp"; fi
+ done
+}
+if [ "${EBPFOS_PACK_RECORDS:-0}" = 1 ]; then
+ (while [ ! -f /output/$id.loader-done ]; do compact_retries; /bin/busybox sleep 1; done) &
+ watcher=$!
+ (set -o pipefail; /loader /$id.o /output/$id $fields 2>&1 | /bin/busybox gzip -c > /output/$id.libbpf.gz)
+ result=$?
+ /bin/busybox touch /output/$id.loader-done
+ wait "$watcher"
+ compact_retries
+ /bin/busybox rm -f /output/$id.loader-done
+else
+ /loader /$id.o /output/$id $fields > /output/$id.libbpf 2>&1
+ result=$?
 fi
 if [ "$fields" = "/output/$1.fields" ]; then /bin/busybox rm -f "$fields"; fi
+if [ "${EBPFOS_PACK_RECORDS:-0}" = 1 ] && [ -f /output/$id.json ] && [ -f /output/$id.verifier ]; then
+ set --
+ for file in /output/$id.*; do
+  case "$file" in *.records.tmp|*.records.tar.gz) continue;; esac
+  [ -f "$file" ] && set -- "$@" "${file##*/}"
+ done
+ if (set -o pipefail; /bin/busybox tar -cf - -C /output "$@" | /bin/busybox gzip -c > /output/$id.records.tmp); then
+  /bin/busybox mv /output/$id.records.tmp /output/$id.records.tar.gz
+  for file in "$@"; do /bin/busybox rm -f "/output/$file"; done
+ else /bin/busybox rm -f /output/$id.records.tmp; fi
+fi
 exit "$result"
 '''
