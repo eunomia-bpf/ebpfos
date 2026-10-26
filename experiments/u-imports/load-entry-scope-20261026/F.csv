@@ -1,0 +1,2 @@
+selected_function,own_body_verdict,own_failure_class,BPF_function_index,btf_id,offset,size,checked_source_owner,source_owner_recorded,source_authority_request_emitted,new_authority_rows,scope
+init_scattered_cpuid_features,not_checked,load_entry,0,23973,82136,8,,False,False,0,load-entry refusal; selected object name supplies no source write owner

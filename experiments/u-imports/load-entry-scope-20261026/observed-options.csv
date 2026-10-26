@@ -1,0 +1,9 @@
+function,scope,option,stage,failure_class,message
+init_scattered_cpuid_features,load,F,verifier or load preparation,field_authority,pointer store: field authority missing for func#0 type=23973 off=82136 size=8
+tsx_async_abort_parse_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 54
+srbds_parse_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 26
+rfds_parse_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 42
+mmio_stale_data_parse_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 54
+mds_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 54
+l1tf_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 64
+gds_parse_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 40

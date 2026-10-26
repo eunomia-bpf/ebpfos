@@ -1,0 +1,10 @@
+{
+  "outcomes": "results/u-load-entry-scope-20261026/per-function.jsonl.gz",
+  "applied_options": "",
+  "raw": "results/u-load-entry-scope-20261026",
+  "source": "results/wk-ready-verification-20261026-wave04-continuation",
+  "scope": "completed selected 128-program continuation; not post-A-D or whole image",
+  "new_BPF_compiler_calls": 0,
+  "new_KVM_runs": 0,
+  "observed_loop_source": "results/u-scope-composition-20261026/pipeline/E.jsonl.gz"
+}

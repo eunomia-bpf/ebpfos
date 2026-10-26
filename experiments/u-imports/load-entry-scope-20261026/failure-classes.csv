@@ -1,0 +1,19 @@
+scope,rank,stage,failure_class,functions,written_type_functions,unresolved_writer_functions,protocol_candidate_functions,recipe_policy,post_A_D,whole_image,examples
+own,1,body not checked,unresolved_symbol,61,,,,direct recipe recorded,False,False,cache_rendezvous_handler;cache_cpu_init;cache_disable
+own,2,body not checked,load_entry,7,,,,direct recipe recorded,False,False,cacheinfo_amd_init_llc_id;init_intel_cacheinfo;init_scattered_cpuid_features
+own,3,verifier or load preparation,offset_bounds,4,,,,direct recipe recorded,False,False,init_hygon_cacheinfo;populate_cache_leaves;load_fixmap_gdt
+own,4,verifier or load preparation,verifier_limit,3,,,,direct recipe recorded,False,False,xfeature_get_offset;init_amd_cacheinfo;native_write_cr4
+own,5,verifier or load preparation,memory_bounds,2,,,,direct recipe recorded,False,False,x86_match_min_microcode_rev;x86_match_cpu
+own,6,verifier or load preparation,btf_prototype,1,,,,direct recipe recorded,False,False,init_cache_level
+own,7,verifier or load preparation,other,1,,,,direct recipe recorded,False,False,default_init
+own,8,verifier or load preparation,pointer_provenance,1,,,,direct recipe recorded,False,False,topology_set_dom
+load,1,verifier or load preparation,unresolved_symbol,61,,,,direct recipe recorded,False,False,cache_rendezvous_handler;cache_cpu_init;cache_disable
+load,2,verifier or load preparation,loop_bound,7,,,,direct recipe recorded,False,False,tsx_async_abort_parse_cmdline;srbds_parse_cmdline;rfds_parse_cmdline
+load,3,verifier or load preparation,verifier_limit,7,,,,direct recipe recorded,False,False,xfeature_get_offset;cacheinfo_amd_init_llc_id;init_amd_cacheinfo
+load,4,verifier or load preparation,offset_bounds,5,,,,direct recipe recorded,False,False,init_hygon_cacheinfo;init_intel_cacheinfo;populate_cache_leaves
+load,5,verifier or load preparation,other,4,,,,direct recipe recorded,False,False,topo_set_ids;cpu_topology_fixup_amd;default_init
+load,6,verifier or load preparation,memory_bounds,2,,,,direct recipe recorded,False,False,x86_match_min_microcode_rev;x86_match_cpu
+load,7,verifier or load preparation,btf_prototype,1,,,,direct recipe recorded,False,False,init_cache_level
+load,8,verifier or load preparation,call_structure,1,,,,direct recipe recorded,False,False,get_cpu_cap
+load,9,verifier or load preparation,field_authority,1,,,,direct recipe recorded,False,False,init_scattered_cpuid_features
+load,10,verifier or load preparation,pointer_provenance,1,,,,direct recipe recorded,False,False,topology_set_dom

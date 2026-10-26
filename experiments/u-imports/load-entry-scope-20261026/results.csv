@@ -1,0 +1,12 @@
+step,item,count,scope
+failure_table,selected_programs,128,completed continuation only; not whole image
+failure_table,selected_own_admissions,48,saved WK results
+failure_table,complete_load_admissions,38,saved WK results
+failure_table,combined_post_A_D_admissions_complete,0,matched comparisons and final census rows remain pending
+E,load_only_loop_observations,7,admitted roots; strcmp unknown loop
+E,own_loop_observations,0,no own-body loop rejection in selected cohort
+F,load_only_authority_observations,1,func#0 entry; source write owner unrecorded
+F,own_authority_observations,0,selected Linux body has no independent verdict
+F,source_authority_requests_emitted,0,no source owner inferred from selected object name
+effects,checkable_pairs_retained,23,103 pairs; three allowances; not replayed
+execution,new_BPF_compiler_or_KVM_runs,0,saved measurements only

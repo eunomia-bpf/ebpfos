@@ -1,0 +1,8 @@
+selected_function,own_body_verdict,failed_subprogram,message,source_unknown_loops,source_E_candidate,new_loop_contracts,scope
+tsx_async_abort_parse_cmdline,admitted,strcmp,infinite loop detected at insn 54,1,False,0,selected load-only observation; no E gain
+srbds_parse_cmdline,admitted,strcmp,infinite loop detected at insn 26,1,False,0,selected load-only observation; no E gain
+rfds_parse_cmdline,admitted,strcmp,infinite loop detected at insn 42,1,False,0,selected load-only observation; no E gain
+mmio_stale_data_parse_cmdline,admitted,strcmp,infinite loop detected at insn 54,1,False,0,selected load-only observation; no E gain
+mds_cmdline,admitted,strcmp,infinite loop detected at insn 54,1,False,0,selected load-only observation; no E gain
+l1tf_cmdline,admitted,strcmp,infinite loop detected at insn 64,1,False,0,selected load-only observation; no E gain
+gds_parse_cmdline,admitted,strcmp,infinite loop detected at insn 40,1,False,0,selected load-only observation; no E gain
