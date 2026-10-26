@@ -1,0 +1,4 @@
+cohort,names,baseline_compiled,baseline_not_compiled,completed_host_pairs,byte_equal_ELFs,byte_equal_field_tables,whole_frozen_validation_complete,new_KVM_runs,whole_image_gain_measured
+old,3707,3359,348,30,30,30,False,0,False
+new,1465,1465,0,12,12,12,False,0,False
+union,3806,3458,348,32,32,32,False,0,False
