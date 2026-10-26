@@ -1,0 +1,6 @@
+check,count,losses,scope
+host_controls,150,0,real Clang/LLVM controls; no skips
+fresh_candidates,70,0,same inputs before/after; five prepared gains
+independent_complete_module_plan,21,0,no new exports; eight function/four data aliases
+frozen_source_facts,5172,0,all before/after facts identical; optimized-source diagnostic
+frozen_unchanged_source_contracts,5172,0,all allowed; no admission replay

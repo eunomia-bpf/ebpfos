@@ -81,11 +81,24 @@ static int planNativeImports(char **argv) {
      // this TU's helper was inlined away. Only its own retained original body
      // can request an import; archive lookup later still rejects ambiguity.
      auto *old=original->getFunction(callee->getName());
-     auto *a=callee->getSubprogram(),*b=old?old->getSubprogram():nullptr;
-     bool ownBody=old&&!old->isDeclaration()&&a&&b&&a->getLine()==b->getLine()&&
-      a->getFile()&&b->getFile()&&a->getFile()->getFilename()==b->getFile()->getFilename()&&
-      a->getFile()->getDirectory()==b->getFile()->getDirectory();
-     if(ownBody&&!callee->hasFnAttribute(Attribute::AlwaysInline)&&native.count(callee->getName().str()))functions.insert(callee->getName().str());
+     auto ownBody=[&](const Function *candidate){
+      auto *a=callee->getSubprogram(),*b=candidate?candidate->getSubprogram():nullptr;
+      return candidate&&!candidate->isDeclaration()&&a&&b&&a->getName()==b->getName()&&a->getLine()==b->getLine()&&
+       a->getFile()&&b->getFile()&&a->getFile()->getFilename()==b->getFile()->getFilename()&&
+       a->getFile()->getDirectory()==b->getFile()->getDirectory();
+     };
+     bool available=ownBody(old)&&native.count(callee->getName().str());
+     // LLVM can retain the ordinary exported alias as the definition's IR
+     // and ELF name. Follow that actual alias/body only when it still names
+     // this TU's original C declaration and is in the real export table.
+     // Import extraction subsequently checks its complete final C ABI.
+     std::string alias="__ebpfos_native_import_"+callee->getName().str();
+     if(!available&&exported.count(alias)&&native.count(alias)){
+      auto *bound=original->getFunction(alias);
+      if(auto *named=original->getNamedAlias(alias))bound=ebpfos::native_set::nativeAliasTarget(*named);
+      available=ownBody(bound)&&bound->hasExternalLinkage()&&!bound->isInterposable();
+     }
+     if(available&&!callee->hasFnAttribute(Attribute::AlwaysInline))functions.insert(callee->getName().str());
      else {inlineFunctions.insert(callee->getName().str());body(*callee);}
     }else if(exported.count(callee->getName().str()))ordinaryFunctions.insert(callee->getName().str());
     else if(native.count(callee->getName().str()))publicFunctions.insert(callee->getName().str());

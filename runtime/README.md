@@ -107,6 +107,10 @@ Session guest RAM is configurable with `memory_mib` in the library and
 `--memory-mib` in the command; complete source contracts can exceed 512 MiB.
 The guest watchdog, including result export, is configurable with
 `timeout_seconds` and `--timeout-seconds`.
+[Combined scheduler session and CSVs](../experiments/rt-linking/scheduler-alias-plan-20261026/analysis.md)
+use one 21-method generation across deadline, RT and fair class journals.
+The import planner follows existing exported aliases by their original C
+declarations and retains exact compressed inputs for replay after SDK builds.
 Private task classes, changed scheduler algorithms and whole-image F2 remain
 pending.
 

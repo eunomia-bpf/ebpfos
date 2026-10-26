@@ -1,0 +1,165 @@
+{
+  "kernel_commit": "4acabd25277ae593360cdd60e7e7e1d5cc65d19d",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "inputs": {
+    "image": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "bytes": 5067776,
+      "sha256": "ae8a243c25c7927bcbeb407666b5a5f5c43ba9af4279e8e91ad1ee9714c56740"
+    },
+    "native_ir": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc",
+      "bytes": 176613292,
+      "sha256": "5c6ec609908fd1b650f10b5b1973ea7f6b02a9e156f0566c27ba7ff06108b30e"
+    },
+    "elf": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/alias-plan/inputs/vmlinux",
+      "bytes": 110683648,
+      "sha256": "f0a561cda1f117291b4f4ed313b533bd327f607c60c308f89853e6c0deb34c02"
+    },
+    "symbols": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/alias-plan/inputs/Module.symvers",
+      "bytes": 279401,
+      "sha256": "e21201d741cc8c62ece70ae35582a145f7272b9c3c349386c598079c2288fc6f"
+    },
+    "config": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/.config",
+      "bytes": 47974,
+      "sha256": "b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0"
+    },
+    "caller_ir": {
+      "path": "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "bytes": 148570972,
+      "sha256": "40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3"
+    },
+    "module": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/alias-plan/module/rt_sched_private.ko",
+      "bytes": 815736,
+      "sha256": "4f6f179fef03e663d8137567a9e23b5c7dfcf63ff6bb7570f9132e09c5f629de"
+    },
+    "before": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/alias-plan/native-imports-before",
+      "bytes": 205656,
+      "sha256": "4793f709bdce1dbbec5d84bfbc6bbc461792784cbb7bf1f4653fff0e1090bf81"
+    },
+    "after": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/alias-plan/native-imports-after",
+      "bytes": 205760,
+      "sha256": "56ac516e93e87e4c5b76a92c98d3ae2828650121e671c228f7c793a34591deec"
+    },
+    "extractor": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/private-imports/native-version-alias",
+      "bytes": 206304,
+      "sha256": "f854512c7feb23a53836e87b1450dd0589f32e1a1a8d86ab0759518b7bbbf5ed"
+    },
+    "effects_reader": {
+      "path": "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+      "bytes": 674752,
+      "sha256": "98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173"
+    }
+  },
+  "candidates": 70,
+  "prepared_before": 16,
+  "prepared_after": 21,
+  "losses": 0,
+  "source_generations": 1,
+  "built_methods": 21,
+  "executed_methods": [
+    "get_prio_dl",
+    "get_rr_interval_rt",
+    "get_rr_interval_fair"
+  ],
+  "new_executed_function_names": 0,
+  "trust": "unchanged source native staged exceptions; no eBPF admission gain",
+  "source_units": [
+    "kernel/sched/build_policy.c",
+    "kernel/sched/build_utility.c",
+    "kernel/sched/fair.c"
+  ],
+  "alias_rule": "same original C declaration and actual strong exported import alias; final ABI check remains separate",
+  "retention": "compressed exact image/exports/selected names/source IR/original IR in every current plan output, including refusal",
+  "frozen_scope": "before/after actual planner on optimized frozen source as both source and original; not unoptimized configured frontend, admission or historical binding replay; separate 5172 unchanged-source contract checks",
+  "source_scope": "fresh configured frontend/native object pairs; cached frontend diagnostic kept separate",
+  "source_manifest": "/var/tmp/ebpfos-rt-scheduler/alias-plan/version.json",
+  "guest": {
+    "cpus": 4,
+    "memory_mib": 2048,
+    "timeout_seconds": 600,
+    "native_timeout_seconds": 120
+  },
+  "class_scope": "shared class objects switch for all users; unchanged complete source only",
+  "commands": {
+    "fresh": "raw02 frontend and runner logs",
+    "after": "raw03 runner.log.gz argv",
+    "build": "raw04 class-plan.log.gz and module.log.gz argv",
+    "library": [
+      "python3",
+      "-B",
+      "-m",
+      "runtime.process.scheduler_combined_check",
+      "--source",
+      "/var/tmp/ebpfos-rt-sockets/source",
+      "--build",
+      "/var/tmp/ebpfos-rt-sockets/build",
+      "--image",
+      "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "--binding-ir",
+      "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "--binding-optimized-ir",
+      "/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc",
+      "--binding-elf",
+      "/var/tmp/ebpfos-rt-sockets/build/vmlinux",
+      "--effects-reader",
+      "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+      "--module",
+      "/var/tmp/ebpfos-rt-scheduler/alias-plan/module/rt_sched_private.ko",
+      "--units",
+      "/var/tmp/ebpfos-rt-scheduler/alias-plan/version.json",
+      "--work",
+      "/var/tmp/ebpfos-rt-scheduler/alias-plan/library",
+      "--out",
+      "/workspaces/repository/results/rt-scheduler-alias-plan-20261026-05"
+    ],
+    "command": [
+      "python3",
+      "-B",
+      "/workspaces/repository/tools/rt.py",
+      "session",
+      "--plan",
+      "/var/tmp/ebpfos-rt-scheduler/alias-plan/library/session/session-plan.json",
+      "--sdk",
+      "/var/tmp/ebpfos-rt-sockets/source",
+      "--libbpf",
+      "/var/tmp/ebpfos-rt-sockets/build/tools/bpf/resolve_btfids/libbpf/libbpf.a",
+      "--image",
+      "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "--binding-ir",
+      "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "--binding-optimized-ir",
+      "/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc",
+      "--binding-elf",
+      "/var/tmp/ebpfos-rt-sockets/build/vmlinux",
+      "--effects-reader",
+      "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+      "--work",
+      "/var/tmp/ebpfos-rt-scheduler/alias-plan/command/session",
+      "--out",
+      "/workspaces/repository/results/rt-scheduler-alias-plan-20261026-06/session",
+      "--memory-mib",
+      "2048",
+      "--timeout-seconds",
+      "600",
+      "--mode",
+      "native-comparison",
+      "--differential-effects",
+      "--file",
+      "interval-workload=/var/tmp/ebpfos-rt-scheduler/alias-plan/library/interval-workload",
+      "--file",
+      "priority-workload=/var/tmp/ebpfos-rt-scheduler/alias-plan/library/priority-workload",
+      "--file",
+      "rt_sched_private.ko=/var/tmp/ebpfos-rt-scheduler/alias-plan/module/rt_sched_private.ko",
+      "--file",
+      "rt_sched_state.ko=/var/tmp/ebpfos-rt-scheduler/alias-plan/library/state/rt_sched_state.ko"
+    ]
+  }
+}

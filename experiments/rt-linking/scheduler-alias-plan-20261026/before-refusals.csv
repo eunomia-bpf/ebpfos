@@ -1,0 +1,7 @@
+rank,class,occurrences,affected_methods
+1,unresolved_external_data_owner,68,37
+2,native assembly symbolic immediate needs binding,65,37
+3,native assembly directives need binding,33,13
+4,unsupported_source_storage,14,12
+5,native assembly external symbol: preempt_schedule_thunk,11,11
+6,no_original_native_function,2,2

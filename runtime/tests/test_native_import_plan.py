@@ -1,4 +1,5 @@
 """Real configured-source import discovery; no effects or verification claims."""
+import gzip
 import json
 import os
 import subprocess
@@ -35,6 +36,23 @@ class NativeImportPlan(unittest.TestCase):
         self.assertEqual(part['data'], [dict(variable='shared', owner='root')])
         self.assertEqual(part['inline_helpers'], ['folded'])
         self.assertEqual(part['status'], 'prepared')
+
+    def test_exported_alias_keeps_the_original_private_callee_boundary(self):
+        part=self.fixture('static union {int value;char bytes[4];} hidden;static __attribute__((noinline)) int helper(int x){return hidden.value+x;}int root(int x){return helper(x);}extern typeof(helper) __ebpfos_native_import_helper __attribute__((alias("helper")));',exports='__ebpfos_native_import_helper')
+        self.assertEqual(part['status'],'prepared')
+        self.assertEqual(part['functions'],['helper'])
+        self.assertEqual(part['data'],[])
+        self.assertNotIn('helper',part['inline_helpers'])
+
+    def test_unexported_alias_does_not_supply_an_import(self):
+        part=self.fixture('static union {int value;char bytes[4];} hidden;static __attribute__((noinline)) int helper(int x){return hidden.value+x;}int root(int x){return helper(x);}extern typeof(helper) __ebpfos_native_import_helper __attribute__((alias("helper")));')
+        self.assertEqual(part['status'],'blocked')
+        self.assertEqual(part['functions'],[])
+
+    def test_another_declarations_alias_cannot_hide_private_storage(self):
+        part=self.fixture('static union {int value;char bytes[4];} hidden;static int helper(int x){return hidden.value+x;}int root(int x){return helper(x);}static int other(int x){return x+1;}extern typeof(other) __ebpfos_native_import_helper __attribute__((alias("other")));',exports='__ebpfos_native_import_helper')
+        self.assertEqual(part['status'],'blocked')
+        self.assertEqual(part['functions'],[])
 
     def test_selected_callee_is_not_an_original_import(self):
         part = self.fixture('int second(int x){return x+1;}int root(int x){return second(x);}', roots='root second')
@@ -85,6 +103,11 @@ class NativeImportPlan(unittest.TestCase):
         main(['--tool', self.tool, '--image', str(self.root/'image'), '--symbols', str(self.root/'symbols'), '--roots', str(self.root/'roots'), '--source-ir', str(self.root/'source.bc'), '--original-ir', str(self.root/'original.bc'), '--work', str(self.root/'work'), '--out', str(out)])
         self.assertEqual(json.loads((out/'plan.json').read_text())['status'], 'prepared')
         self.assertEqual(json.loads((out/'exports.json').read_text()), [])
+        # The configured object is routinely rebuilt after exporting imports.
+        # The plan must retain the exact bytes it read, including on refusal.
+        for name,path in [('source-0',self.root/'source.bc'),('original-0',self.root/'original.bc'),('image',self.root/'image'),('symbols',self.root/'symbols')]:
+            before=path.read_bytes();path.write_bytes(b'rebuilt after planning')
+            self.assertEqual(gzip.decompress((out/('input-'+name+'.gz')).read_bytes()),before)
 
     def test_stock_and_new_public_function_exports_are_distinct(self):
         part = self.fixture('extern int old(int),fresh(int);int root(int x){return old(x)+fresh(x);}', exports='old', other='int old(int x){return x;}int fresh(int x){return x+1;}')

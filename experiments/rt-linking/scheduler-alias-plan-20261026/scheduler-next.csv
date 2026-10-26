@@ -1,0 +1,6 @@
+reason,method_rows,scope
+import_planner_refused,49,all70 candidates have fresh configured plans; includes three Boolean setters
+native_module_built_not_executed,18,one21-method generation; no execution claim for these bodies
+ownership_refused,14,no ownership rule weakened
+nonconstant_executed,7,four prior stop and three current/previous getters
+constant_candidates,4,three previously executed

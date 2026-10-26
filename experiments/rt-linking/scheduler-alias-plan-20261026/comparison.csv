@@ -1,0 +1,3 @@
+check,before,after,gains,losses,scope
+methods,70,70,0,0,same fresh frontend/native objects/image/exports
+prepared,16,21,5,0,native import planning only; not eBPF admission

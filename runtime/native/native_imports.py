@@ -145,6 +145,17 @@ def main(arguments=None):
         names = sorted(set(a.roots.read_text().split()))
     selected = work/'roots.txt'; selected.write_text('\n'.join(names)+'\n')
 
+    def retain_input(path, name):
+        # Export preparation rebuilds the configured objects. Keep the exact
+        # planning inputs with the result before that later build can replace
+        # them, including when dependency planning itself refuses the unit.
+        with Path(path).open('rb') as source, gzip.open(out/('input-'+name+'.gz'), 'wb') as target:
+            shutil.copyfileobj(source, target)
+
+    retain_input(a.image, 'image')
+    retain_input(a.symbols, 'symbols')
+    retain_input(selected, 'roots')
+
     def run(label, command, cwd=None):
         command = list(map(str, command)); q = subprocess.run(command, cwd=cwd, capture_output=True)
         (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=command, rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr))
@@ -165,6 +176,8 @@ def main(arguments=None):
             originals.append(build/member)
     parts = []
     for index, source in enumerate(sources):
+        retain_input(source, 'source-'+str(index))
+        retain_input(originals[index], 'original-'+str(index))
         # Intraprocedural LLVM passes remove dead compile-time assertions,
         # while retaining every source function's full ABI and helper body.
         simplified = work/(str(index)+'.planned.bc')
