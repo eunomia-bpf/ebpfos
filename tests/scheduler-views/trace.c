@@ -6,16 +6,23 @@
 #include <linux/miscdevice.h>
 #include <linux/uaccess.h>
 #include "trace.h"
-static char *methods[4];static unsigned int count;
+static char *methods[RT_SCHED_TRACE_METHODS];static unsigned int count;
 module_param_array(methods, charp, &count, 0400);
+static bool children;
+module_param(children, bool, 0400);
 struct observation {struct kprobe probe;atomic64_t calls[4];};
-static struct observation observations[4];
+static struct observation observations[RT_SCHED_TRACE_METHODS];
 static pid_t watched;
 static int observe(struct kprobe *probe,struct pt_regs *registers)
 {
  struct observation *item=container_of(probe,struct observation,probe);
  unsigned int cpu=raw_smp_processor_id();
- if (task_tgid_nr(current)==READ_ONCE(watched) && cpu<4) atomic64_inc(&item->calls[cpu]);
+ pid_t parent=0,owner=READ_ONCE(watched);
+ if (children) {
+  rcu_read_lock();parent=task_tgid_nr(rcu_dereference(current->real_parent));rcu_read_unlock();
+ }
+ if (owner && (task_tgid_nr(current)==owner || parent==owner) && cpu<4)
+  atomic64_inc(&item->calls[cpu]);
  return 0;
 }
 static long control(struct file *file,unsigned int command,unsigned long argument)
@@ -24,7 +31,7 @@ static long control(struct file *file,unsigned int command,unsigned long argumen
  if (!capable(CAP_SYS_ADMIN)) return -EPERM;
  if (command==RT_SCHED_TRACE_START) {
   WRITE_ONCE(watched,0);
-  for (i=0;i<4;++i) for (cpu=0;cpu<4;++cpu) atomic64_set(&observations[i].calls[cpu],0);
+  for (i=0;i<count;++i) for (cpu=0;cpu<4;++cpu) atomic64_set(&observations[i].calls[cpu],0);
   WRITE_ONCE(watched,task_tgid_nr(current));return 0;
  }
  if (command!=RT_SCHED_TRACE_READ) return -ENOTTY;
@@ -40,7 +47,7 @@ static struct miscdevice device={.minor=MISC_DYNAMIC_MINOR,.name="rt-sched-trace
 static int __init start(void)
 {
  unsigned int i;int error;
- if (!count || count>4) return -EINVAL;
+ if (!count || count>RT_SCHED_TRACE_METHODS) return -EINVAL;
  for (i=0;i<count;++i) {
   observations[i].probe.symbol_name=methods[i];observations[i].probe.pre_handler=observe;
   error=register_kprobe(&observations[i].probe);if (error) goto undo;

@@ -49,8 +49,12 @@ public:
   if(!locked)throw std::runtime_error("source registry load without lock");
   auto path=directory+"/state.json";int fd=open(path.c_str(),O_RDONLY|O_CLOEXEC);
   if(fd<0){if(errno==ENOENT){contracts.restore(llvm::json::Array{});leases.clear();return;}throw std::runtime_error("open source registry state");}
-  close(fd);auto value=RtSourceCompatibility::read(path);auto *state=value.getAsObject();
-  if(!state || state->getInteger("format")!=1 || !state->get("contracts") || !state->getArray("leases"))throw std::runtime_error("invalid source registry state");
+  close(fd);
+  // The locked file is authoritative. Release the previous cache before
+  // parsing its replacement; an invalid file still aborts the controller.
+  contracts.restore(llvm::json::Array{});
+  auto value=RtSourceCompatibility::read(path);auto *state=value.getAsObject();
+  if(!state || (state->getInteger("format")!=1 && state->getInteger("format")!=2) || !state->get("contracts") || !state->getArray("leases"))throw std::runtime_error("invalid source registry state");
   std::vector<RtSourceLease> restored;
   for(auto &row:*state->getArray("leases")){auto *entry=row.getAsObject();
    if(!entry || !entry->getString("owner") || !entry->getString("name") || !entry->getString("kind") || !entry->getArray("ids"))throw std::runtime_error("invalid source registry lease");
@@ -60,7 +64,8 @@ public:
    if(lease.ids.empty())throw std::runtime_error("empty source registry code lease");
    restored.push_back(std::move(lease));
   }
-  contracts.restore(*state->get("contracts"));leases=std::move(restored);
+  bool encoded=state->getInteger("format")==2;
+  contracts.restore(std::move(*state->get("contracts")),encoded);leases=std::move(restored);
  }
  void save(const RtSourceCompatibility &contracts,const std::vector<RtSourceLease> &leases){
   if(!locked)throw std::runtime_error("source registry save without lock");
@@ -68,11 +73,16 @@ public:
   for(auto &lease:leases){llvm::json::Array ids;for(auto id:lease.ids)ids.push_back(int64_t(id));
    rows.push_back(llvm::json::Object{{"owner",lease.owner},{"name",lease.name},{"kind",lease.kind},{"ids",std::move(ids)}});
   }
-  auto bytes=llvm::formatv("{0}",llvm::json::Value(llvm::json::Object{{"format",1},{"contracts",contracts.snapshot()},{"leases",std::move(rows)}})).str();
   auto temporary=directory+"/state.new";int fd=open(temporary.c_str(),O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC,0600);
   if(fd<0)throw std::runtime_error("create source registry state");
-  size_t offset=0;while(offset<bytes.size()){ssize_t n=write(fd,bytes.data()+offset,bytes.size()-offset);if(n<0&&errno==EINTR)continue;if(n<=0){close(fd);throw std::runtime_error("write source registry state");}offset+=n;}
-  int error=fsync(fd);if(close(fd))error=-1;
+  int error;
+  {
+   llvm::raw_fd_ostream output(fd,false);
+   output<<"{\"format\":2,\"contracts\":";contracts.writeEncodedSnapshot(output);
+   output<<",\"leases\":"<<llvm::formatv("{0}",llvm::json::Value(std::move(rows)))<<'}';
+   output.flush();error=output.has_error()?-1:0;
+  }
+  if(!error)error=fsync(fd);if(close(fd))error=-1;
   if(error || rename(temporary.c_str(),(directory+"/state.json").c_str()))throw std::runtime_error("publish source registry state");
  }
  ~RtSharedSourceRegistry(){if(mutex){if(locked)pthread_mutex_unlock(mutex);munmap(mutex,sizeof(pthread_mutex_t));}}

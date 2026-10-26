@@ -94,8 +94,11 @@ that immutable table in the complete supplied source and optimized image,
 with no direct callers, inline copies or native symbol aliases. These remain
 trusted corresponding build inputs. Current shared bindings accept native
 versions from the same complete source unit only; changed versions need a
-shared-state compatibility proof. One journal is available per controller,
-with several methods allowed in the same binding unit. The runner sizes its
+shared-state compatibility proof. Each named binding owns an independent
+journal, with several methods allowed in the same binding unit. Journals for
+distinct entries may remain selected together; selecting or unlinking one
+leaves the others alone. The kernel retains its existing rejection of
+conflicting activation, including stock ftrace conflicts. The runner sizes its
 request from the largest journal batch across the session and follow-up plans;
 the BPF manager and host controller use the same layout. [Batch KVM steps and
 CSVs](../experiments/rt-linking/scheduler-batch-20261026/analysis.md) cover three
@@ -151,6 +154,16 @@ library or command. Multi-CPU task masks exercise the real class selection
 methods; stock probes distinguish the active class from restored classes.
 Private task classes, changed scheduler algorithms and whole-image F2 remain
 pending.
+
+[Complete scheduler group and CSVs](../experiments/rt-linking/scheduler-group-20261026/analysis.md)
+exercise the prepared methods through overlapping deadline, RT, fair, idle
+and stop journals, with reverse restoration and an inactive overlap control.
+The same library and command retain complete source contracts as JSON text,
+decoding one resident at comparison time. Registry format 2 validates every
+encoded contract on load; the reader also accepts format 1. Older controllers
+reject the new format. Saves stream the contracts, and unchanged state is not
+serialized again. This changes controller memory and file operations without
+adding instructions to replacement bodies.
 
 
 The shared entry point is `python3 tools/rt.py`: [source compilation andnamed linking](SOURCE.md), then [matched workload measurement](MEASUREMENT.md). Measurement uses the same public named controller andprepared objects;the client,builder,reader andfixed four-arm runner live here. The sections below retain the separately scoped compiled-runtime algorithms andtheir evidence.

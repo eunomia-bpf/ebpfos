@@ -32,6 +32,32 @@ Keep guest panic text, loader return, complete result markers and host counters 
 
 [Host group OOM](workspace-group-oom.md), [guest output attribution](interleaved-serial-records.md), [deferred BPF destruction](deferred-bpf-object-destruction.md), [offline cache validity](offline-cache-validity.md).
 
+## Complete source contracts exhausted a controller guest, October26
+
+The [RT scheduler group check and CSVs](../../experiments/rt-linking/scheduler-group-20261026/analysis.md)
+records a 2-GiB guest explicitly OOM-killing its native-link controller after
+eight baseline records. The complete diagnostic archive reports controller
+exit 137 and about 1.7 GiB anonymous RSS; no journal was prepared and no
+replacement execution follows from this attempt. It is not a compiler or
+verifier rejection. Raw: `results/rt-scheduler-group-20261026-01/`.
+
+The controller copied complete contract trees during registry serialization
+and deserialization. Streaming the full JSON, moving parsed values, releasing
+the prior local cache before reloading the locked authoritative file, and
+avoiding writes of unchanged state retain all source facts and checks.
+An 8-GiB retry still exhausts memory after preparing all 32 methods and
+selecting 29 across four classes: retaining all expanded contract trees is
+itself too large. Complete contracts now remain JSON text in memory and in
+registry format 2; reload validates one expanded contract at a time and
+comparison decodes the required resident. Format 1 remains readable. Fourteen
+retirement controls and eight persistence/concurrency/corruption controls
+retain their decisions, including logical snapshot equality, malformed
+encoded data and legacy import. The later retries retain 8 GiB. The adjacent
+analysis distinguishes the complete OOM
+archive, an interrupted harness attempt, and a subsequent overlap-errno
+expectation failure. A complete guest archive can still contain a failed
+controller; inspect both the kernel log and operation receipts.
+
 ## Recurrence during the C6 whole-image run, 2026-10-11
 
 The [guest 95 observation and CSV](../history/wk-runs/wk-20261011T115921Z-guest-memory-95.md)

@@ -1,0 +1,6 @@
+status,methods,scope
+ownership refused,14,unchanged whole-image ownership inventory
+planner refused,38,unchanged 70-name source plan
+built and installed but not yet observed,11,32-method native module
+observed nonconstant RT native names,25,union with earlier RT steps; includes four stop methods outside this module
+constant candidates,4,three observed in earlier steps

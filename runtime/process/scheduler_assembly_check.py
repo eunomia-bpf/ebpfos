@@ -11,6 +11,8 @@ import subprocess
 from runtime.link.api import Session
 from runtime.link.pipeline import ROOT
 from runtime.link.source_module import compile_units
+from runtime.link.operations import shared_owners
+from runtime.process import scheduler_group_check
 from tools.kvm_guest import guest
 
 ROOTS = ['task_fork_fair']
@@ -82,7 +84,10 @@ def main():
     for name in ['source', 'build', 'image', 'binding-ir', 'binding-optimized-ir', 'binding-elf', 'effects-reader', 'module', 'work', 'out']:
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--interface', choices=['library', 'command'], default='library')
-    p.add_argument('--complete', action='store_true', help='exercise the four prepared assembly-import methods across three class journals')
+    kinds = p.add_mutually_exclusive_group()
+    kinds.add_argument('--complete', action='store_true', help='exercise the four prepared assembly-import methods across three class journals')
+    kinds.add_argument('--group', action='store_true', help='install all prepared methods through overlapping class journals')
+    p.add_argument('--memory-mib', type=int, default=2048, help='binding guest RAM for complete source contracts')
     p.add_argument('--timeout-seconds', type=int, default=600, help='guest watchdog including complete result export')
     a = p.parse_args(); work = a.work.resolve(); out = a.out.resolve()
     source = a.source.resolve(); build = a.build.resolve()
@@ -107,6 +112,16 @@ def main():
     roots = COMPLETE_ROOTS if a.complete else ROOTS; owners = COMPLETE_OWNERS if a.complete else OWNERS
     version = json.loads((a.module.parent/'versions.json').read_text())['versions'][0]
     targets = {e['source']: e['target'] for e in version['entries']}; effects = {}
+    if a.group:
+        records = shared_owners(a.binding_ir, a.binding_optimized_ir, a.binding_elf, work, out, run)
+        roots = sorted(targets)
+        owners = []
+        for root in roots:
+            matching = {r['table'] for r in records if r['function'] == root and r['eligible']}
+            if len(matching) != 1: raise ValueError('module method lacks one admitted owner: '+root)
+            owners.append(matching.pop())
+        (out/'group.json.gz').write_bytes(gzip.compress(json.dumps(dict(roots=roots, owners=owners)).encode()))
+        (out/'scheduler_group_check.py.gz').write_bytes(gzip.compress(Path(scheduler_group_check.__file__).read_bytes()))
     for i, unit in enumerate(version['translation_units']):
         used = [e['source'] for e in unit['entries'] if e['source'] in roots]
         if not used: continue
@@ -122,32 +137,25 @@ def main():
     s = Session()
     for root in roots: s.baseline(root, effects[root])
     s.execute(['/bin/busybox', 'insmod', '/rt_sched_private.ko'])
-    s.execute(['/bin/busybox', 'insmod', '/rt_sched_trace.ko', 'methods='+','.join(targets[root] for root in roots)])
+    s.execute(['/bin/busybox', 'insmod', '/rt_sched_trace.ko', 'methods='+','.join(targets[root] for root in roots), *(['children=1'] if a.group else [])])
 
     def observe(actor):
-        s.execute(['/affinity-workload', actor, *(['all'] if a.complete else [])], stdout='/output/'+actor+'.csv')
+        s.execute(['/affinity-workload', actor, *(['group'] if a.group else ['all'] if a.complete else [])], stdout='/output/'+actor+'.csv')
         s.execute(['/bin/busybox', 'mv', '/output/trace.csv', '/output/'+actor+'-trace.csv'])
-        s.execute(['/fair-workload', 'original'], stdout='/output/'+actor+'-identity.csv')
+        fair_active = a.group and 'fair_sched_class' in dict(scheduler_group_check.stages(owners))[actor]
+        s.execute(['/fair-workload', targets['update_curr_fair'] if fair_active else 'original'], stdout='/output/'+actor+'-identity.csv')
 
     observe('original')
-    s.link('wrong', [binding(roots[0])], backend='native', module='rt_sched_private', shared_object='fair_sched_class' if a.complete else 'dl_sched_class', expect_errno=-95)
-    invalid = [binding(roots[-1], targets['get_rr_interval_fair'])]
-    if a.complete: invalid.insert(0, binding('set_cpus_allowed_fair'))
-    s.link('abi', invalid, backend='native', module='rt_sched_private', shared_object='fair_sched_class', expect_errno=-91)
-    for owner in dict.fromkeys(owners):
-        s.link(owner, [binding(root) for root, own in zip(roots, owners) if own == owner], backend='native', module='rt_sched_private', shared_object=owner)
-        s.status(owner).select(owner)
-        if a.complete:
-            actor = {'dl_sched_class': 'dl', 'rt_sched_class': 'rt', 'fair_sched_class': 'fair'}[owner]
-            observe(actor); s.execute(['/priority-workload', 'pinned']).unlink(owner)
-            observe('restored' if actor == 'fair' else 'after_'+actor); s.status(owner)
-    if not a.complete:
-        observe('selected'); s.execute(['/priority-workload', 'pinned']).unlink(owners[0]); observe('restored')
+    if a.group:
+        scheduler_group_check.plan(s, roots, owners, binding, observe, targets)
+    else:
+        append_partial_plan(s, roots, owners, binding, observe, targets, a.complete)
     s.execute(['/bin/busybox', 'rmmod', 'rt_sched_trace']).execute(['/priority-workload', 'unload'])
     for owner in dict.fromkeys(owners): s.status(owner, release_wait_ms=5000)
+    if a.group: s.status('overlap', release_wait_ms=5000)
     configuration = dict(sdk=source, libbpf=build/'tools/bpf/resolve_btfids/libbpf/libbpf.a', image=a.image.resolve(), binding_ir=a.binding_ir.resolve(),
                          binding_optimized_ir=a.binding_optimized_ir.resolve(), binding_elf=a.binding_elf.resolve(), effects_reader=a.effects_reader.resolve(),
-                         differential_effects=True, mode='native-comparison', memory_mib=2048, timeout_seconds=a.timeout_seconds,
+                         differential_effects=True, mode='native-comparison', memory_mib=a.memory_mib, timeout_seconds=a.timeout_seconds,
                          file=[*[name+'-workload='+str(work/(name+'-workload')) for name in ['affinity', 'fair', 'priority']],
                                'rt_sched_private.ko='+str(a.module.resolve()), 'rt_sched_trace.ko='+str(observer/'rt_sched_trace.ko')])
     if a.interface == 'library':
@@ -162,9 +170,26 @@ def main():
         run('command', command)
     native = out/'native'; native.mkdir(exist_ok=True)
     guest(work/'native', native, a.image.resolve(), {'affinity-workload': work/'affinity-workload'},
-          '/affinity-workload native'+(' all' if a.complete else '')+' > /output/affinity.csv 2> /output/affinity.log\necho $? > /output/affinity.rc\n',
+          '/affinity-workload native'+(' group' if a.group else ' all' if a.complete else '')+' > /output/affinity.csv 2> /output/affinity.log\necho $? > /output/affinity.rc\n',
           'native', memory_mib=512, timeout_seconds=120)
-    result = report(out, a.complete); (out/'report.json').write_text(json.dumps(result, indent=2)+'\n'); print(json.dumps(result), flush=True)
+    result = scheduler_group_check.report(out) if a.group else report(out, a.complete)
+    (out/'report.json').write_text(json.dumps(result, indent=2)+'\n'); print(json.dumps(result), flush=True)
+
+
+def append_partial_plan(s, roots, owners, binding, observe, targets, complete):
+    s.link('wrong', [binding(roots[0])], backend='native', module='rt_sched_private', shared_object='fair_sched_class' if complete else 'dl_sched_class', expect_errno=-95)
+    invalid = [binding(roots[-1], targets['get_rr_interval_fair'])]
+    if complete: invalid.insert(0, binding('set_cpus_allowed_fair'))
+    s.link('abi', invalid, backend='native', module='rt_sched_private', shared_object='fair_sched_class', expect_errno=-91)
+    for owner in dict.fromkeys(owners):
+        s.link(owner, [binding(root) for root, own in zip(roots, owners) if own == owner], backend='native', module='rt_sched_private', shared_object=owner)
+        s.status(owner).select(owner)
+        if complete:
+            actor = {'dl_sched_class': 'dl', 'rt_sched_class': 'rt', 'fair_sched_class': 'fair'}[owner]
+            observe(actor); s.execute(['/priority-workload', 'pinned']).unlink(owner)
+            observe('restored' if actor == 'fair' else 'after_'+actor); s.status(owner)
+    if not complete:
+        observe('selected'); s.execute(['/priority-workload', 'pinned']).unlink(owners[0]); observe('restored')
 
 
 if __name__ == '__main__': main()

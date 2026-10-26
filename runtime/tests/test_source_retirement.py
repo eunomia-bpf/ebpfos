@@ -63,6 +63,23 @@ int main(int argc,char **argv){
  assert(!registry.retire("generation-two"));check("repeat-retirement-is-empty",{{"first",old}},true,1);
  registry.published({{"first",narrow}});assert(!registry.retire(""));
  check("untracked-native-contract-retained",{{"first",middle}},false,2);
+ // Serialization must preserve every contract, owner and nested field while
+ // avoiding the extra whole-registry copy on the controller's save path.
+ std::string bytes;llvm::raw_string_ostream output(bytes);registry.writeSnapshot(output);output.flush();
+ auto parsed=llvm::json::parse(bytes);assert(parsed && *parsed==registry.snapshot());
+ R restored;restored.restore(std::move(*parsed));assert(restored.snapshot()==registry.snapshot());
+ std::string reason;unsigned compared=0;
+ assert(restored.check({{"first",middle}},reason,compared)==-EPROTOTYPE && compared==2);
+ std::cout<<"streamed-registry-preserves-contracts,1,"<<compared<<",0\n";
+ bytes.clear();registry.writeEncodedSnapshot(output);output.flush();
+ auto encoded=llvm::json::parse(bytes);assert(encoded);
+ R compact;compact.restore(*encoded,true);assert(compact.snapshot()==registry.snapshot());
+ assert(compact.check({{"first",middle}},reason,compared)==-EPROTOTYPE&&compared==2);
+ std::cout<<"encoded-registry-preserves-contracts,1,"<<compared<<",0\n";
+ (*encoded->getAsArray())[0].getAsObject()->operator[]("effects_json")="{";
+ bool refused=false;try{compact.restore(std::move(*encoded),true);}catch(const std::exception &){refused=true;}
+ assert(refused&&compact.snapshot()==registry.snapshot());
+ std::cout<<"malformed-encoded-contract-refuses,1,0,0\n";
 }
 ''')
  flags=shlex.split(subprocess.check_output(['llvm-config-18','--ldflags','--system-libs','--libs','support'],text=True))
@@ -80,12 +97,19 @@ int main(int argc,char **argv){
  std::string directory=argv[5];std::cout<<"case,passed,compared_versions,removed_contracts\n";
  {RtSharedSourceRegistry shared(directory);R r;std::vector<RtSourceLease> leases;shared.load(r,leases);
   r.baseline({"first",old});r.published({{"first",narrow}},"first-controller");leases.push_back({"first-controller","same-name","program",{41}});shared.save(r,leases);}
+ // A prior controller's format-1 snapshot must retain both the global and
+ // resident contract when the new reader imports it.
+ {auto state=R::read(directory+"/state.json");auto *object=state.getAsObject();assert(object->getInteger("format")==2);
+  for(auto &row:*object->getArray("contracts")){auto *entry=row.getAsObject();auto value=llvm::json::parse(*entry->getString("effects_json"));assert(value);
+   (*entry)["effects"]=std::move(*value);entry->erase("effects_json");}
+  (*object)["format"]=1;std::ofstream(directory+"/state.json")<<llvm::formatv("{0}",state).str();}
  pid_t child=fork();assert(child>=0);
  if(!child){RtSharedSourceRegistry shared(directory);R r;std::vector<RtSourceLease> leases;shared.load(r,leases);
   r.baseline({"first",old});std::string reason;unsigned count=0;
   assert(r.check({{"first",middle}},reason,count)==-EPROTOTYPE&&count==2);
   assert(leases.size()==1&&leases[0].ids==std::set<unsigned>{41});_exit(0);}
  int status;assert(waitpid(child,&status,0)==child&&WIFEXITED(status)&&!WEXITSTATUS(status));
+ std::cout<<"legacy-registry-retains-resident,1,2,0\n";
  std::cout<<"independent-controller-refuses-resident-conflict,1,2,0\n";
  {RtSharedSourceRegistry shared(directory);R r;std::vector<RtSourceLease> leases;shared.load(r,leases);
   r.baseline({"first",old});std::string reason;unsigned count;
@@ -121,7 +145,7 @@ int main(int argc,char **argv){
   shared_result=run([w/'shared',*inputs,w/'registry']);(out/'shared-results.csv').write_text(shared_result)
  for path in w.iterdir():
   if path.suffix in ['.c','.bc','.cpp','.json']:(out/(path.name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
- print(json.dumps(dict(controls=len(list(csv.DictReader(result.splitlines()))),shared_controls=7 if a.shared else 0,kvm_runs=0)))
+ print(json.dumps(dict(controls=len(list(csv.DictReader(result.splitlines()))),shared_controls=len(list(csv.DictReader(shared_result.splitlines()))) if a.shared else 0,kvm_runs=0)))
 
 
 if __name__=='__main__':main()

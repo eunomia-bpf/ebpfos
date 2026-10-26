@@ -25,7 +25,8 @@ static void transfer(int fd,void *data,size_t bytes,int writing)
 int main(int argc,char **argv)
 {
  if(argc!=2&&argc!=3)return 2;
- int complete=argc==3&&!strcmp(argv[2],"all"),native=!strcmp(argv[1],"native"),fd=-1;
+ int group=argc==3&&!strcmp(argv[2],"group");
+ int complete=group||(argc==3&&!strcmp(argv[2],"all")),native=!strcmp(argv[1],"native"),fd=-1;
  unsigned selected=complete?(!strcmp(argv[1],"dl")?1:!strcmp(argv[1],"rt")?2:!strcmp(argv[1],"fair")?12:0):!strcmp(argv[1],"selected");
  if(!native){fd=open("/dev/rt-sched-trace",O_RDWR|O_CLOEXEC);require(fd>=0,"tracer");require(!ioctl(fd,RT_SCHED_TRACE_START),"start tracing");}
  puts("parent_cpu,policy,children,wakeups,affinity_checks,policy_checks,checksums");
@@ -67,11 +68,11 @@ int main(int argc,char **argv)
  if(!native){
   struct rt_sched_trace trace;require(!ioctl(fd,RT_SCHED_TRACE_READ,&trace),"read tracing");close(fd);
   FILE *output=fopen("/output/trace.csv","w");require(output!=NULL,"trace output");fputs("method,cpu,address,calls\n",output);
-  require(trace.count==(complete?4:1),"traced method count");
+  require(trace.count==(group?RT_SCHED_TRACE_METHODS:complete?4:1),"traced method count");
   for(unsigned i=0;i<trace.count;++i){
    unsigned long long total=0;
    for(unsigned cpu=0;cpu<4;++cpu){total+=trace.calls[i][cpu];fprintf(output,"%u,%u,%llu,%llu\n",i,cpu,(unsigned long long)trace.address[i],(unsigned long long)trace.calls[i][cpu]);}
-   require(trace.address[i]&&((total>0)==!!(selected&(1U<<i))),"generation execution");
+   require(trace.address[i]&&(group||((total>0)==!!(selected&(1U<<i)))),"generation execution");
   }
   require(!fclose(output),"trace close");
  }

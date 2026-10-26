@@ -109,9 +109,8 @@ int main(int argc,char **argv){
  const bool verified_comparison=mode=="verified-comparison";
  try{
   ObjectPolicy policy(argv[1]);RtSourceCompatibility compatibility;
-  std::unique_ptr<RtNativePolicy> global;
-  std::string global_name;
-  bool global_active=false;
+  std::map<std::string,std::unique_ptr<RtNativePolicy>> globals;
+  std::set<std::string> global_active;
   std::map<std::string,std::string> shared_objects;
   auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);
   if(libbpf_get_error(types))throw std::runtime_error("native BTF unavailable");
@@ -174,7 +173,7 @@ int main(int argc,char **argv){
    auto *command=parsed->getAsObject();if(!command)throw std::runtime_error("session command is not an object");
    auto op=string(*command,"op");llvm::json::Object result{{"step",index},{"op",op},{"errno",0}};
    RtSharedSourceRegistry shared;shared.load(compatibility,source_leases);
-   auto retired=collect_sources();shared.save(compatibility,source_leases);
+   auto retired=collect_sources();if(index==1 || !retired.empty())shared.save(compatibility,source_leases);
    const bool publication=op=="baseline"||op=="prepare"||op=="prepare_global"||op=="compose";
    if(!publication)shared.unlock();
    int error=0;
@@ -357,7 +356,7 @@ int main(int argc,char **argv){
    }else if(op=="prepare_global"){
     auto name=string(*command,"name");std::string reason;unsigned compared=0;
     auto *bindings=command->getArray("bindings");
-    if(!bindings || bindings->empty() || bindings->size()>RT_NATIVE_CAPACITY || global)throw std::runtime_error("invalid global native batch");
+    if(!bindings || bindings->empty() || bindings->size()>RT_NATIVE_CAPACITY || globals.count(name))throw std::runtime_error("invalid global native batch");
     std::vector<RtSourceCompatibility::Member> effects;
     for(auto &binding:*bindings){auto *member=binding.getAsObject();if(!member)throw std::runtime_error("invalid global binding");
      auto *extension=member->get("effects_extension");
@@ -373,7 +372,7 @@ int main(int argc,char **argv){
      // users. Without an interleaving proof, accept only the same complete
      // source unit, including its return values, helpers and initializers.
      for(auto &member:effects){
-      auto *old=compatibility.original(member.function).getAsObject();
+      auto original=compatibility.original(member.function);auto *old=original.getAsObject();
       auto *next=member.effects.getAsObject();
       if(!old||!next||old->getInteger("format")!=2||next->getInteger("format")!=2||
          !old->getString("ir")||old->getString("ir")!=next->getString("ir")||
@@ -411,28 +410,33 @@ int main(int argc,char **argv){
       auto owner=session_owner+std::to_string(index);compatibility.published(std::move(effects),owner);
       source_leases.push_back({owner,name,"module_btf",{info.id}});
       if(shared_object){
-       shared_objects[name]=shared_object->str();global_name=name;global_active=false;
+       shared_objects[name]=shared_object->str();global_active.erase(name);
        view_code[name]={owner,name,"module_btf",{info.id}};view_members[name]={};
       }
       result["kernel_publications"]=1;result["descriptor"]=prepared->request.descriptor;
-      global=std::move(prepared);
+      globals[name]=std::move(prepared);
      }
     }
     result["name"]=name;result["reason"]=reason;result["compared_versions"]=compared;
     result["replacement_verified"]=false;result["trust"]="trusted native module";
     if(shared_object){result["binding_scope"]="shared_object";result["object"]=*shared_object;result["affects_all_object_users"]=true;}
    }else if(op=="switch_global" || op=="close_global"){
-    if(!global)throw std::runtime_error("global native journal is not prepared");
+    auto named=command->getString("name");
+    if(!named && globals.size()!=1)throw std::runtime_error("global operation needs one journal or an explicit name");
+    std::string name=named?named->str():globals.begin()->first;
+    if(!globals.count(name))throw std::runtime_error("global native journal is not prepared");
+    auto &global=globals.at(name);
     if(op=="switch_global"){
      auto from=command->getInteger("from"),to=command->getInteger("to");
      if(!from || !to || *from<0 || *from>1 || *to<0 || *to>1)throw std::runtime_error("invalid global generation");
      global->request.from=*from;global->request.to=*to;error=global->call(1);
+     if(!error){if(*to)global_active.insert(name);else global_active.erase(name);}
      result["switch_ns"]=int64_t(global->request.end-global->request.begin);result["from"]=*from;result["to"]=*to;
     }else{
      // Restored calls have drained through the existing native stack audit.
      global->request.generation=1;error=global->call(5);
      if(!error)error=global->call(2);
-     if(!error)global.reset();
+     if(!error){globals.erase(name);global_active.erase(name);}
     }
    }else if(op=="revoke"){
     auto name=string(*command,"name");if(!views.count(name))throw std::runtime_error("unknown object view");
@@ -441,8 +445,9 @@ int main(int argc,char **argv){
    }else if(op=="select"){
     auto name=command->getString("name");
     if(name&&shared_objects.count(name->str())){
-     if(!global||global_name!=name->str())throw std::runtime_error("shared object journal is closed");
-     if(!global_active){global->request.from=0;global->request.to=1;error=global->call(1);if(!error)global_active=true;}
+     if(!globals.count(name->str()))throw std::runtime_error("shared object journal is closed");
+     auto &global=globals.at(name->str());
+     if(!global_active.count(name->str())){global->request.from=0;global->request.to=1;error=global->call(1);if(!error)global_active.insert(name->str());}
      result["name"]=*name;result["object"]=shared_objects.at(name->str());result["selection_scope"]="shared_object";
      result["affects_all_object_users"]=true;
     }else{
@@ -454,11 +459,12 @@ int main(int argc,char **argv){
    }else if(op=="close_view"){
     auto name=string(*command,"name");
     if(shared_objects.count(name)){
-     if(!global||global_name!=name)throw std::runtime_error("shared object journal is closed");
-     if(global_active){global->request.from=1;global->request.to=0;error=global->call(1);if(!error)global_active=false;}
+     if(!globals.count(name))throw std::runtime_error("shared object journal is closed");
+     auto &global=globals.at(name);
+     if(global_active.count(name)){global->request.from=1;global->request.to=0;error=global->call(1);if(!error)global_active.erase(name);}
      if(!error){global->request.generation=1;error=global->call(5);}
      if(!error)error=global->call(2);
-     if(!error){global.reset();global_name.clear();}
+     if(!error)globals.erase(name);
      result["name"]=name;result["binding_scope"]="shared_object";result["object"]=shared_objects.at(name);
      result["controller_lease_closed"]=!error;
     }else{
@@ -491,12 +497,12 @@ int main(int argc,char **argv){
     result["controller_view_open"]=bool(views.count(name));
     if(shared_objects.count(name)){
      result["binding_scope"]="shared_object";result["object"]=shared_objects.at(name);
-     result["controller_journal_open"]=bool(global)&&global_name==name;
-     result["binding_active"]=bool(global)&&global_name==name&&global_active;
+     result["controller_journal_open"]=bool(globals.count(name));
+     result["binding_active"]=bool(globals.count(name)&&global_active.count(name));
     }
     shared.lock();shared.load(compatibility,source_leases);
     auto later=collect_sources();for(auto &entry:later)retired.push_back(std::move(entry));
-    shared.save(compatibility,source_leases);shared.unlock();
+    if(!later.empty())shared.save(compatibility,source_leases);shared.unlock();
    }else if(op=="spawn"){
     auto id=string(*command,"id");auto view=command->getString("view");
     if(!view&&!selected_view.empty())view=selected_view;
