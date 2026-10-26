@@ -1,0 +1,13 @@
+metric,value,scope
+minimum_start_available_free_g,6,host launch rule
+host_available_free_g_at_capture,10,one observed host snapshot
+host_lifecycle_controls_passed,9,host subprocesses; no KVM
+host_lifecycle_controls_total,9,host subprocesses; no KVM
+initial_host_controls_passed,8,retained too-short .2-second fixture
+initial_host_controls_failed,1,fixture timeout124 after memory release
+warm_launcher_waits_below_threshold,1,mocked5GiB; actual Python subprocess
+warm_launcher_starts_at_threshold,1,mocked6GiB; actual Python subprocess
+memory_wait_outside_timeout,1,2.3-second wait precedes2-second job budget
+compiler_calls,0,host diagnostic
+KVM_runs,0,host diagnostic
+kernel_links_started,0,this WK policy step

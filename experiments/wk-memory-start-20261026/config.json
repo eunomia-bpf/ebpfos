@@ -1,0 +1,30 @@
+{
+  "rule": "AGENTS.md Work rules: operator memory-start threshold and one kernel link per lane",
+  "rule_commit": "80f284b48ada525740df7d847720357558de126a",
+  "host_controls": [
+    "python3",
+    "-m",
+    "unittest",
+    "runtime.tests.test_kvm_guest",
+    "-v"
+  ],
+  "threshold_free_g_available": 6,
+  "host_available_at_capture": 10,
+  "fixture_memory_gib": [
+    5,
+    6
+  ],
+  "fixture_initial_timeout_seconds": 0.2,
+  "fixture_initial_wait_seconds": 0.3,
+  "fixture_final_timeout_seconds": 2,
+  "fixture_final_wait_seconds": 2.3,
+  "fixture_memory_source": "temporary mock meminfo for host-only subprocess diagnostic",
+  "actual_kernel_or_verifier_timeouts_changed": false,
+  "WK_compiler_calls": 0,
+  "WK_KVM_runs_for_host_control": 0,
+  "kernel_links_started": 0,
+  "product_source": "tools/kvm_guest.py",
+  "host_test": "runtime/tests/test_kvm_guest.py",
+  "code_publication": "not submitted; shared helper dependency and compiler/framework frozen-list validation remain separate",
+  "scope": "finished host launch-policy diagnostic; no eBPF admission or execution gain"
+}
