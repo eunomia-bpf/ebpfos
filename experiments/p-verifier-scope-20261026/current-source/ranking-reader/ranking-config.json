@@ -1,0 +1,17 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "options": {
+    "A": "results/p-verifier-scope-20261026/A-whole-current",
+    "B": "results/p-verifier-scope-20261026/B-whole-current",
+    "C": "results/p-verifier-scope-20261026/C-whole-width"
+  },
+  "D_input_tables": [
+    "experiments/p-verifier-scope-20261026/current-source/D-record/input-equality-00.csv",
+    "experiments/p-verifier-scope-20261026/current-source/D-record/input-equality-01.csv",
+    "experiments/p-verifier-scope-20261026/current-source/D-record/input-equality-02.csv",
+    "experiments/p-verifier-scope-20261026/current-source/D-record/input-equality-03.csv",
+    "experiments/p-verifier-scope-20261026/current-source/D-record/input-equality-04.csv",
+    "experiments/p-verifier-scope-20261026/current-source/D-record/input-equality-05.csv"
+  ],
+  "frozen": "results/p-verifier-scope-20261026/frozen-names.json.gz"
+}

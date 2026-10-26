@@ -1,0 +1,27 @@
+{
+  "raw": "results/p-verifier-scope-20261026/ranking-reader-20261026T1840Z",
+  "source": "results/wk-20261026T031352Z",
+  "ranking_config": "experiments/p-verifier-scope-20261026/current-source/ranking-reader/ranking-config.json",
+  "launch": {
+    "argv": [
+      "/usr/bin/python3",
+      "-u",
+      "tools/eval/whole_image/scope_rank.py",
+      "--config",
+      "experiments/p-verifier-scope-20261026/current-source/ranking-reader/ranking-config.json",
+      "--out",
+      "experiments/p-verifier-scope-20261026/current-source/whole-image-ranking",
+      "--wait"
+    ],
+    "PID": 1926398,
+    "started_at": 1793039933.0260046,
+    "log": "/var/tmp/ebpfos-p/verifier-scope-20261026/scope-ranking-reader.log",
+    "compiler_changed": false,
+    "measurement_jobs_changed": false,
+    "new_KVM_runs": 0,
+    "prior_reader_PID": 1924370
+  },
+  "host_fixture_synthetic_verdicts": true,
+  "whole_image_gain_measured": false,
+  "final_tiers_recorded": false
+}

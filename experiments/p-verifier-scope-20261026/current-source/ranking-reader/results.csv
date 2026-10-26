@@ -1,0 +1,6 @@
+check,names,passed,lost_names,new_KVM_runs,whole_image_gain_measured,final_tiers_recorded
+host_controls,6,6,0,0,False,False
+frozen_old_reader_fixture,3707,3707,0,0,False,False
+frozen_new_reader_fixture,1465,1465,0,0,False,False
+complete_original_and_helper_inventory_fixture,21594,21594,0,0,False,False
+actual_incomplete_measurements_remain_pending,1,1,0,0,False,False
