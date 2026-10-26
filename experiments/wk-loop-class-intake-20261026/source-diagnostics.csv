@@ -1,0 +1,7 @@
+comparison,list,names,present,hash_changes,use_order_changes,scope
+source-comparison.jsonl.gz,3707,3707,3707,0,0,saved detailed IR and use-order diagnostics; no equivalence or binding proof
+source-comparison.jsonl.gz,1465,1465,1465,0,0,saved detailed IR and use-order diagnostics; no equivalence or binding proof
+prepared-plain-comparison.jsonl.gz,3707,3707,3707,0,0,saved detailed IR and use-order diagnostics; no equivalence or binding proof
+prepared-plain-comparison.jsonl.gz,1465,1465,1465,0,0,saved detailed IR and use-order diagnostics; no equivalence or binding proof
+prepared-E-comparison.jsonl.gz,3707,3707,3707,0,0,saved detailed IR and use-order diagnostics; no equivalence or binding proof
+prepared-E-comparison.jsonl.gz,1465,1465,1465,0,0,saved detailed IR and use-order diagnostics; no equivalence or binding proof

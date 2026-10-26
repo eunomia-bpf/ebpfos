@@ -1,0 +1,5 @@
+preparation,image,records,archive_bytes,archive_SHA256,export_transport,CPUs,memory_mib
+initial independent units,baseline,10,8098,e56ba063a9b128dbecd0f88ac8bb510e1766d78305f713ec796eb1d0d81683a2,qmp-physical-memory,4,2048
+initial independent units,candidate,10,8088,e5c1bc0400cd3f44cd7c698a788d83f90e373e332b358a3867dde0a439e84853,qmp-physical-memory,4,2048
+original image preparation and load recipe,baseline,10,34848,093ac91b9381fecb4e90a6b2dd8edd89d9f59a2a56f62f479450dfcac3c14c81,qmp-physical-memory,4,2048
+original image preparation and load recipe,candidate,10,35183,3eff33d2d6a595f8cbeb726b7502f6cd7056f12606d6e49430fa59a176584a92,qmp-physical-memory,4,2048

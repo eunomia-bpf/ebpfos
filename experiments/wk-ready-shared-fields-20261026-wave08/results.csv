@@ -1,0 +1,19 @@
+metric,value,scope
+programs,1024,completed disjoint baseline; no whole-image gain
+initial_programs_per_guest,32,completed disjoint baseline; no whole-image gain
+own_body_admitted,220,completed disjoint baseline; no whole-image gain
+complete_load_admitted,212,completed disjoint baseline; no whole-image gain
+verdicts_reused,143,completed disjoint baseline; no whole-image gain
+fresh_own_body_admitted,90,completed disjoint baseline; no whole-image gain
+new_KVM_programs,881,completed disjoint baseline; no whole-image gain
+KVM_attempts,28,completed disjoint baseline; no whole-image gain
+source_cache_reusable,1024,completed disjoint baseline; no whole-image gain
+byte_identical_full_field_tables,1024,completed disjoint baseline; no whole-image gain
+field_projection_enabled,False,completed disjoint baseline; no whole-image gain
+compiler_calls,0,completed disjoint baseline; no whole-image gain
+completed_unique_programs,7936,completed disjoint baseline; no whole-image gain
+completed_own_body_admitted,2488,completed disjoint baseline; no whole-image gain
+completed_complete_load_admitted,2356,completed disjoint baseline; no whole-image gain
+whole_census_complete,False,completed disjoint baseline; no whole-image gain
+host_RSS_before_unused_index_release_KiB,1773164,host metadata only; guest/verifier resources unchanged
+host_RSS_after_unused_index_release_KiB,49500,host metadata only; guest/verifier resources unchanged

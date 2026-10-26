@@ -1,0 +1,19 @@
+{
+  "source_commit": "b102ecf39f80dc13da49c6a5e5cb1b7c0d978015",
+  "source_report": "experiments/u-imports/wave07-20261026",
+  "source_raw": "results/u-wave07-20261026",
+  "LLVM": "18.1.3",
+  "BPF_CPU": "v4",
+  "Linux": "7.1.8",
+  "subprogram_cap": 2048,
+  "upstream_256_tested": false,
+  "instruction_budget": 1000000,
+  "new_WK_BPF_compiler_calls": 0,
+  "new_WK_KVM_runs": 0,
+  "compiler_rule_repaired": false,
+  "read_contract_scanner_rerun": false,
+  "source_predicate_scan_rows": 20965,
+  "final_tiers_assigned": false,
+  "whole_image_gain_measured": false,
+  "effects_checker_SHA256": "9c216de8284441180da4217869a211fa394e1afff551565a4282056f2067e15e"
+}

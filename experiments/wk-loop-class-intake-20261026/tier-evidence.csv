@@ -1,0 +1,6 @@
+function,source_id,focused_candidate_option,protocol_rule_observed,own_body_admitted,complete_load_admitted,final_census_tier,closure_complete,verified_linked
+lookup_nulls_elem_raw,9192,E,False,False,False,unrecorded,,
+lookup_elem_raw,9197,E,False,False,False,unrecorded,,
+ebpfos_binding_invocation_enter,9995,E,True,True,True,unrecorded,,
+ebpfos_binding_invocation_exit,9996,E,True,True,True,unrecorded,,
+ebpfos_binding_retire,10000,E,True,True,True,unrecorded,,

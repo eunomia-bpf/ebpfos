@@ -1,0 +1,22 @@
+{
+  "source_commit": "f683dcd70b0166ef7faa1852e4513f2d44c8d211",
+  "source_report": "experiments/u-imports/wave06-loops-20261026",
+  "source_raw": "results/u-wave06-loops-20261026",
+  "actual_census_compiler_revision": "1d8f30ff2d755900f0762c502fc1727ac03ae570",
+  "LLVM": "18.1.3",
+  "BPF_CPU": "v4",
+  "Linux": "7.1.8",
+  "subprogram_cap": 2048,
+  "upstream_256_tested": false,
+  "instruction_budget": 1000000,
+  "original_guests": 4,
+  "new_WK_guests": 0,
+  "new_WK_BPF_compiler_calls": 0,
+  "host_effects_checker_builds": 1,
+  "new_kernel_builds": 0,
+  "host_effects_checker_SHA256": "9c216de8284441180da4217869a211fa394e1afff551565a4282056f2067e15e",
+  "final_tiers_assigned": false,
+  "default_changed": false,
+  "whole_image_gain_measured": false,
+  "selected_body_execution": false
+}

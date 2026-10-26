@@ -1,0 +1,14 @@
+metric,value,scope
+option_observations,1026,independent completed interval join; separate option observations
+completed_batches,253,independent completed interval join; separate option observations
+input_hashes_checked,788,independent completed interval join; separate option observations
+baseline_loaded_roots,6912,independent completed interval join; separate option observations
+baseline_overlaps_deduplicated,46,independent completed interval join; separate option observations
+known_before,942,independent completed interval join; separate option observations
+pending_before,84,independent completed interval join; separate option observations
+changed_option_function_pairs,12,independent completed interval join; separate option observations
+raw_triplets_reparsed,15,independent completed interval join; separate option observations
+original_archives_decoded,11,independent completed interval join; separate option observations
+new_WK_BPF_compiler_calls,0,independent completed interval join; separate option observations
+new_WK_KVM_runs,0,independent completed interval join; separate option observations
+whole_image_gain_measured,False,independent completed interval join; separate option observations

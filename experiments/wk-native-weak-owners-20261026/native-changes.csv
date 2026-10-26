@@ -1,0 +1,14 @@
+cohort,kind,change,function
+canonical-20965,prepared,gained,bpf_jit_binary_free
+canonical-20965,prepared,gained,bpf_jit_uncharge_modmem
+canonical-20965,prepared,gained,sys_ni_syscall
+canonical-20965,prepared,gained,uprobe_write_opcode
+canonical-20965,complete,gained,bpf_jit_binary_free
+canonical-20965,complete,gained,bpf_jit_uncharge_modmem
+canonical-20965,complete,gained,uprobe_write_opcode
+census-3707,prepared,gained,bpf_jit_uncharge_modmem
+census-3707,prepared,gained,sys_ni_syscall
+census-3707,complete,gained,bpf_jit_uncharge_modmem
+census-1465,prepared,gained,bpf_jit_uncharge_modmem
+census-1465,prepared,gained,sys_ni_syscall
+census-1465,complete,gained,bpf_jit_uncharge_modmem

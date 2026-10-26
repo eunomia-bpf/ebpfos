@@ -1,0 +1,11 @@
+cohort,kind,change,function
+canonical-20965,prepared,gained,alloc_name
+canonical-20965,prepared,gained,btf_type_name
+canonical-20965,prepared,gained,hash
+canonical-20965,prepared,gained,is_x86_event
+canonical-20965,prepared,gained,show_state
+canonical-20965,prepared,gained,warn_unsupported
+canonical-20965,complete,gained,is_x86_event
+canonical-20965,complete,gained,warn_unsupported
+census-3707,prepared,gained,is_x86_event
+census-3707,complete,gained,is_x86_event

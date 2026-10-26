@@ -1,0 +1,23 @@
+metric,value,scope
+class_functions,5,focused existing E rule and corrected original-input controls; no main-census addition
+source_observation_loops,6,focused existing E rule and corrected original-input controls; no main-census addition
+diagnostic_labels_changed,15,focused existing E rule and corrected original-input controls; no main-census addition
+raw_load_triplets_reparsed,40,focused existing E rule and corrected original-input controls; no main-census addition
+original_guest_archives_checked,4,focused existing E rule and corrected original-input controls; no main-census addition
+initial_import_stops,8,focused existing E rule and corrected original-input controls; no main-census addition
+initial_entry_contract_stops,12,focused existing E rule and corrected original-input controls; no main-census addition
+exact_plain_control_ELFs,10,focused existing E rule and corrected original-input controls; no main-census addition
+matched_verifier_attempts,20,focused existing E rule and corrected original-input controls; no main-census addition
+focused_paired_own_admissions,3,focused existing E rule and corrected original-input controls; no main-census addition
+focused_paired_complete_loads,3,focused existing E rule and corrected original-input controls; no main-census addition
+changed_instruction_hash_walks,2,focused existing E rule and corrected original-input controls; no main-census addition
+effects_host_comparisons_repeated,10,focused existing E rule and corrected original-input controls; no main-census addition
+frozen_source_effects_read_back,5172,focused existing E rule and corrected original-input controls; no main-census addition
+new_study_allowances,0,focused existing E rule and corrected original-input controls; no main-census addition
+new_F_dependent_admissions,0,focused existing E rule and corrected original-input controls; no main-census addition
+WK_BPF_compiler_calls,0,focused existing E rule and corrected original-input controls; no main-census addition
+host_effects_checker_builds,1,focused existing E rule and corrected original-input controls; no main-census addition
+WK_KVM_calls,0,focused existing E rule and corrected original-input controls; no main-census addition
+default_changed,False,focused existing E rule and corrected original-input controls; no main-census addition
+whole_image_gain_measured,False,focused existing E rule and corrected original-input controls; no main-census addition
+selected_body_execution,False,focused existing E rule and corrected original-input controls; no main-census addition

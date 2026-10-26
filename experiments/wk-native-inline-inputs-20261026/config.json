@@ -1,0 +1,24 @@
+{
+  "source_commit": "da3d225c1ce16609fb1ddcb6d36807bb2658f7ca",
+  "source_report": "experiments/v-linking/f1-inline-inputs-20261026",
+  "primary_raw": "results/v-f1-inline-inputs-20261026",
+  "reused_execution": "results/v-f1-source-closure-20261026/closure-variant02-link",
+  "generic_rows": 106,
+  "supplemental_rows": 22,
+  "published_rows": 128,
+  "inventory_hashes": {
+    "results/v-f1-source-closure-20261026/closure-variant02-units/inventory.json.gz": "73b00f8782ae2a6d8562668135aace0f63506af253250189393bd270ef1f042f",
+    "results/v-f1-inline-inputs-20261026/units/inventory.json.gz": "3ac7bffabdcfc78ba3ec4d74ab001035aa64c24d2b9c0617a9af06dc1de2248a"
+  },
+  "accepted_entry_manifest": "results/v-f1-source-closure-20261026/closure-variant02-versions/functions-ready.tsv",
+  "accepted_entry_manifest_SHA256": "bbb90b915448741364c1511a43614d2990a4ce82dd8a5d876fa2c3a0547d8997",
+  "accepted_entries": 44082,
+  "new_entry_bindings": 0,
+  "WK_compiler_calls": 0,
+  "WK_kernel_links": 0,
+  "WK_KVM_guests": 0,
+  "LLVM": "18.1.3",
+  "native_LTO": 0,
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "scope": "native metadata readback; unchanged completed KVM journal; no new body invocation or eBPF admission"
+}

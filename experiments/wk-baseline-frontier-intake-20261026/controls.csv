@@ -1,0 +1,3 @@
+case,id,function,rc,own_body_verdict,complete_load,full_fields,new_WK_KVM_guests
+before,11822,vma_interval_tree_augment_rotate,-13,rejected,False,True,0
+after,11822,vma_interval_tree_augment_rotate,0,admitted,True,True,0

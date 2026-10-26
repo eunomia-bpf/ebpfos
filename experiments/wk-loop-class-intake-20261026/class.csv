@@ -1,0 +1,6 @@
+function,image_id,source_loops,source_observation_loops,source_unknown_loops,control_ELF_equal_saved_WK,plain_E_instructions_equal,candidate_E_rule_used,candidate_own,candidate_load,whole_image_gain_measured,default_changed
+lookup_nulls_elem_raw,9192,2,2,0,True,False,False,rejected,verifier_failure,False,False
+lookup_elem_raw,9197,1,1,0,True,False,False,rejected,verifier_failure,False,False
+ebpfos_binding_invocation_enter,9995,1,1,0,True,True,True,admitted,admitted,False,False
+ebpfos_binding_invocation_exit,9996,1,1,0,True,True,True,admitted,admitted,False,False
+ebpfos_binding_retire,10000,1,1,0,True,True,True,admitted,admitted,False,False

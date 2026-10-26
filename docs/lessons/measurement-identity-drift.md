@@ -1,5 +1,7 @@
 # Different cohorts and recipes were compared as one compiler delta
 
+The [October26 census audit/CSV](../../experiments/wk-ready-shared-fields-20261026-wave07/analysis.md) encounters a reader-version mismatch: its long-lived worker used the earlier diagnostic classifier, while the later host audit imported the updated shared file and stopped on record 11177. A compatible archived reader reproduces all six saved verdict fields across all 1,024 raw triplets, without another guest or changed admission. The original in-memory reader source was not captured, so the retry records compatibility rather than claiming that exact source identity. Subsequent workers retain the actual diagnostic source after checking that its three reader functions match their loaded code; the host audit uses that snapshot. Raw initial failure, archived source and successful retry remain retained.
+
 The [October26 native LTO0 readback/CSV](../../experiments/wk-native-lto0-intake-20261026/analysis.md)
 keeps the same 43,962 accepted entry names and loses no prepared source plan,
 but loses one completely supplied unit on both frozen lists: round_pipe_size

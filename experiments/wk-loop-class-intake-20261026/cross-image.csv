@@ -1,0 +1,6 @@
+function,plain_instructions_equal_across_images,tagged_instructions_equal_across_images
+lookup_nulls_elem_raw,True,True
+lookup_elem_raw,True,True
+ebpfos_binding_invocation_enter,True,True
+ebpfos_binding_invocation_exit,True,True
+ebpfos_binding_retire,True,True

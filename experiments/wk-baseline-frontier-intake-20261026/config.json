@@ -1,0 +1,20 @@
+{
+  "source_commit": "ac0aa34e693f432097811e8391c40faa3799be3e",
+  "source_report": "experiments/p-verifier-scope-20261026/current-source/baseline-wave07",
+  "primary_raw": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z",
+  "control_raw": "results/p-verifier-scope-20261026/gain-control-20261026T1925Z",
+  "source_inventory": 21594,
+  "baseline_roots": 6912,
+  "input_hashes_checked": 794,
+  "raw_control_triplets": 2,
+  "WK_compiler_calls": 0,
+  "WK_KVM_guests": 0,
+  "inherited_subprogram_cap": 2048,
+  "upstream_256_tested": false,
+  "whole_image_gain_measured": false,
+  "final_tiers_recorded": false,
+  "LLVM": "18.1.3",
+  "BPF_CPU": "v4",
+  "compiler_snapshot_source_revision": "1d8f30ff2d755900f0762c502fc1727ac03ae570",
+  "control_execution_config": "results/p-verifier-scope-20261026/gain-control-20261026T1925Z/completed-config.json"
+}

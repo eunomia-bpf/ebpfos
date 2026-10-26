@@ -1,0 +1,13 @@
+option,batch,id,function,before_compiled,before_known,before_own_admitted,own_admitted,before_complete_load,complete_load,before_rc,rc,before_own_body_verdict,own_body_verdict,before_load_class,load_class,before_message,message,tier,whole_image
+A,A-follow-0136,10572,perf_addr_filter_vma_adjust,True,True,True,False,True,False,0,-13,admitted,rejected,admitted,other,,pointer store: destination is not writable,unrecorded,False
+A,A-follow-0136,10577,perf_prepare_header,True,True,True,False,True,False,0,-13,admitted,rejected,admitted,other,,pointer store: destination is not writable,unrecorded,False
+A,A-follow-0162,11143,file_ra_state_init,True,True,True,False,True,False,0,-13,admitted,rejected,admitted,other,,pointer store: destination is not writable,unrecorded,False
+A,A-follow-0187,11499,folio_pte_batch,True,True,True,False,True,False,0,-22,admitted,not_checked,admitted,btf_prototype,,Caller passes invalid args into func#1 ('__wk_btf_666f6c696f5f7074655f6261746368'),unrecorded,False
+A,A-follow-0187,11503,__next_zones_zonelist,True,True,True,False,True,False,0,-22,admitted,not_checked,admitted,btf_prototype,,Caller passes invalid args into func#1 ('__wk_btf_5f5f6e6578745f7a6f6e65735f7a6f6e656c697374'),unrecorded,False
+A,A-follow-0187,11504,lruvec_init,True,True,True,False,True,False,0,-13,admitted,rejected,admitted,memory_write_authority,,pointer store: destination is not writable,unrecorded,False
+A,A-follow-0209,11679,pcpu_block_update,True,True,True,False,True,False,0,-13,admitted,rejected,admitted,memory_write_authority,,pointer store: destination is not writable,unrecorded,False
+B,B-follow-0138,11504,lruvec_init,True,True,True,False,True,False,0,-13,admitted,not_checked,admitted,other,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",unrecorded,False
+B,B-follow-0150,11679,pcpu_block_update,True,True,True,False,True,False,0,-13,admitted,not_checked,admitted,pointer_provenance,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",unrecorded,False
+B,B-follow-0161,11818,si_meminfo,True,True,True,False,True,False,0,-13,admitted,not_checked,admitted,pointer_provenance,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",unrecorded,False
+B,B-follow-0162,11822,vma_interval_tree_augment_rotate,True,True,False,True,False,True,-13,0,rejected,admitted,memory_bounds,admitted,access beyond struct rb_node at off 24 size 8,,unrecorded,False
+B,B-follow-0167,11842,list_lru_count_node,True,True,True,False,True,False,0,-13,admitted,not_checked,admitted,pointer_provenance,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",unrecorded,False

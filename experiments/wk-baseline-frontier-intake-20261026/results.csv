@@ -1,0 +1,15 @@
+metric,value,scope
+baseline_roots,6912,finished host readback; no whole-image gain or binding replay
+loaded_root_own_admissions,2268,finished host readback; no whole-image gain or binding replay
+loaded_root_complete_admissions,2144,finished host readback; no whole-image gain or binding replay
+global_body_proofs_over_source_inventory,2291,finished host readback; no whole-image gain or binding replay
+source_inventory,21594,finished host readback; no whole-image gain or binding replay
+positive_option_roots,588,finished host readback; no whole-image gain or binding replay
+frontier_observations,36,finished host readback; no whole-image gain or binding replay
+newly_resolved_previous_results,31,finished host readback; no whole-image gain or binding replay
+pending_previous_results,5,finished host readback; no whole-image gain or binding replay
+new_B_gain_observations,1,finished host readback; no whole-image gain or binding replay
+raw_control_triplets_reparsed,2,finished host readback; no whole-image gain or binding replay
+initial_snapshot_records_equal_final,925,finished host readback; no whole-image gain or binding replay
+WK_compiler_calls,0,finished host readback; no whole-image gain or binding replay
+WK_KVM_guests,0,finished host readback; no whole-image gain or binding replay

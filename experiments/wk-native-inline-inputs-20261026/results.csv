@@ -1,0 +1,129 @@
+section,cohort,metric,value,unit,detail
+execution,image,canonical_functions,20965,functions,fixed denominator; generated versions are excluded
+execution,image,native_entries_switched,44082,entry bodies,same-source native code; not eBPF admissions
+execution,image,source_native_generations,2,generations,compiled IR bodies share original globals and call original entries
+execution,image,switches_and_restores,4,operations,one journal; stock text patcher; all results zero
+execution,image,entry_states_checked,220410,entry states,all JMP targets decoded independently; originals restored exactly
+execution,image,workload_matches,5,windows,all five outputs equal separate native Linux
+execution,image,stale_requests_refused,2,requests,active generation remains one
+execution,image,indirect_body_binding_refused,1,requests,ordinary native-view control succeeds; direct-only body alias is refused before an indirect task/object binding can be created
+timing,image,switch_minimum,347164944,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_median,385891148.5,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_maximum,599098518,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_0_to_1,395635960,ns,kernel control interval
+timing,image,switch_1_to_2,376146337,ns,kernel control interval
+timing,image,switch_2_to_1,599098518,ns,kernel control interval
+timing,image,switch_1_to_0,347164944,ns,kernel control interval
+execution,image,verified_entry_bindings_before_record_readback,44082,entry bodies,already completed corrected F1 KVM run reused in this readback
+execution,image,additional_entry_bindings,0,entry bodies,zero new bindings; source-unit completeness is recomputed from actual optimizer input modules
+compiler,image,resolved_weak_bodies,238,IR bodies,stock linker selects the same final source definitions before and after native version generation; weak linkage retained
+execution,image,resolved_weak_entries,238,entry bodies,typed native bindings passed KVM publication and restore
+scope,image,protected_admissions,0,functions,all replacement bodies are native staged exceptions
+compiler,image,unchanged_native_allocated_bytes,18355648,bytes,all allocated code and data sections of the machine aggregate remain byte-identical; ELF aliases added; final relocations may differ
+host_controls,units,passed,37,tests,compiler diagnostics; execution claims use KVM evidence separately
+host_controls,inputs,passed,1,tests,compiler diagnostics; execution claims use KVM evidence separately
+full_input_plans,census-3707,before_prepared,3329,source selections,"same full source IR, ELF, retained records and accepted KVM bindings; actual optimizer input modules disambiguate records missing source locations"
+full_input_plans,census-3707,after_prepared,3330,source selections,"same full source IR, ELF, retained records and accepted KVM bindings; actual optimizer input modules disambiguate records missing source locations"
+full_input_plans,census-3707,lost,0,source selections,"same full source IR, ELF, retained records and accepted KVM bindings; actual optimizer input modules disambiguate records missing source locations"
+full_input_plans,census-3707,gained,1,source selections,"same full source IR, ELF, retained records and accepted KVM bindings; actual optimizer input modules disambiguate records missing source locations"
+frozen_plans,census-3707,names,3707,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,before_prepared,3156,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,after_prepared,3330,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,lost,5,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,gained,179,source selections,source-unit plans; not verifier admission counts
+source_plan_loss,census-3707,bpf_jit_uncharge_modmem,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""bpf_jit_uncharge_modmem"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""bpf_jit_uncharge_modmem""}]"
+source_plan_loss,census-3707,cpuidle_disabled,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""cpuidle_disabled"", ""reason"": ""discarded_text"", ""symbol"": ""__initstub__kmod_cpuidle__591_831_cpuidle_init1""}]"
+source_plan_loss,census-3707,mem_section_usage_size,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""mem_section_usage_size"", ""reason"": ""discarded_text"", ""symbol"": ""sparse_init_early_section""}, {""function"": ""mem_section_usage_size"", ""reason"": ""discarded_text"", ""symbol"": ""sparse_usage_init""}]"
+source_plan_loss,census-3707,rcu_test_sync_prims,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""rcu_test_sync_prims"", ""reason"": ""discarded_text"", ""symbol"": ""__initstub__kmod_update__480_280_rcu_set_runtime_mode1""}]"
+source_plan_loss,census-3707,sys_ni_syscall,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""sys_ni_syscall"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""sys_ni_syscall""}]"
+native_coverage,census-3707,complete_recorded_entry_sets,3152,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,census-3707,historical_prepared_selections_rechecked_complete,3150,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,census-3707,prepared_selections_not_covered,178,source selections,at least one native entry remains unsupported
+full_input_plans,census-1465,before_prepared,1444,source selections,"same full source IR, ELF, retained records and accepted KVM bindings; actual optimizer input modules disambiguate records missing source locations"
+full_input_plans,census-1465,after_prepared,1444,source selections,"same full source IR, ELF, retained records and accepted KVM bindings; actual optimizer input modules disambiguate records missing source locations"
+full_input_plans,census-1465,lost,0,source selections,"same full source IR, ELF, retained records and accepted KVM bindings; actual optimizer input modules disambiguate records missing source locations"
+full_input_plans,census-1465,gained,0,source selections,"same full source IR, ELF, retained records and accepted KVM bindings; actual optimizer input modules disambiguate records missing source locations"
+frozen_plans,census-1465,names,1465,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,before_prepared,1381,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,after_prepared,1444,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,lost,5,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,gained,68,source selections,source-unit plans; not verifier admission counts
+source_plan_loss,census-1465,bpf_jit_uncharge_modmem,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""bpf_jit_uncharge_modmem"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""bpf_jit_uncharge_modmem""}]"
+source_plan_loss,census-1465,cpuidle_disabled,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""cpuidle_disabled"", ""reason"": ""discarded_text"", ""symbol"": ""__initstub__kmod_cpuidle__591_831_cpuidle_init1""}]"
+source_plan_loss,census-1465,mem_section_usage_size,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""mem_section_usage_size"", ""reason"": ""discarded_text"", ""symbol"": ""sparse_init_early_section""}, {""function"": ""mem_section_usage_size"", ""reason"": ""discarded_text"", ""symbol"": ""sparse_usage_init""}]"
+source_plan_loss,census-1465,rcu_test_sync_prims,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""rcu_test_sync_prims"", ""reason"": ""discarded_text"", ""symbol"": ""__initstub__kmod_update__480_280_rcu_set_runtime_mode1""}]"
+source_plan_loss,census-1465,sys_ni_syscall,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""sys_ni_syscall"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""sys_ni_syscall""}]"
+native_coverage,census-1465,complete_recorded_entry_sets,1376,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,census-1465,historical_prepared_selections_rechecked_complete,1375,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,census-1465,prepared_selections_not_covered,68,source selections,at least one native entry remains unsupported
+full_input_plans,canonical-20965,before_prepared,15103,source selections,"same full source IR, ELF, retained records and accepted KVM bindings; actual optimizer input modules disambiguate records missing source locations"
+full_input_plans,canonical-20965,after_prepared,15109,source selections,"same full source IR, ELF, retained records and accepted KVM bindings; actual optimizer input modules disambiguate records missing source locations"
+full_input_plans,canonical-20965,lost,0,source selections,"same full source IR, ELF, retained records and accepted KVM bindings; actual optimizer input modules disambiguate records missing source locations"
+full_input_plans,canonical-20965,gained,6,source selections,"same full source IR, ELF, retained records and accepted KVM bindings; actual optimizer input modules disambiguate records missing source locations"
+frozen_plans,canonical-20965,names,20965,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,before_prepared,14635,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,after_prepared,15109,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,lost,8,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,gained,482,source selections,source-unit plans; not verifier admission counts
+source_plan_loss,canonical-20965,bpf_jit_binary_free,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""bpf_jit_binary_free"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""bpf_jit_binary_free""}]"
+source_plan_loss,canonical-20965,bpf_jit_uncharge_modmem,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""bpf_jit_uncharge_modmem"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""bpf_jit_uncharge_modmem""}]"
+source_plan_loss,canonical-20965,cpuidle_disabled,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""cpuidle_disabled"", ""reason"": ""discarded_text"", ""symbol"": ""__initstub__kmod_cpuidle__591_831_cpuidle_init1""}]"
+source_plan_loss,canonical-20965,free_workqueue_attrs,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""free_workqueue_attrs"", ""reason"": ""discarded_text"", ""symbol"": ""workqueue_init_early""}]"
+source_plan_loss,canonical-20965,mem_section_usage_size,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""mem_section_usage_size"", ""reason"": ""discarded_text"", ""symbol"": ""sparse_init_early_section""}, {""function"": ""mem_section_usage_size"", ""reason"": ""discarded_text"", ""symbol"": ""sparse_usage_init""}]"
+source_plan_loss,canonical-20965,rcu_test_sync_prims,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""rcu_test_sync_prims"", ""reason"": ""discarded_text"", ""symbol"": ""__initstub__kmod_update__480_280_rcu_set_runtime_mode1""}]"
+source_plan_loss,canonical-20965,sys_ni_syscall,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""sys_ni_syscall"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""sys_ni_syscall""}]"
+source_plan_loss,canonical-20965,uprobe_write_opcode,1,source selection,"Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.; [{""function"": ""uprobe_write_opcode"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""uprobe_write_opcode""}]"
+native_coverage,canonical-20965,complete_recorded_entry_sets,14635,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,canonical-20965,historical_prepared_selections_rechecked_complete,14625,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,canonical-20965,prepared_selections_not_covered,474,source selections,at least one native entry remains unsupported
+remaining_prepared_class,canonical-20965,unresolved_inline_record,4,source selections,rank=1; fixed historical prepared denominator; overlapping classes
+remaining_prepared_class,canonical-20965,discarded_text,4,source selections,rank=2; fixed historical prepared denominator; overlapping classes
+remaining_prepared_class,canonical-20965,source_definition_absent,1,source selections,rank=3; fixed historical prepared denominator; overlapping classes
+remaining_prepared_class,canonical-20965,native_entry_ibt,1,source selections,rank=4; fixed historical prepared denominator; overlapping classes
+failure_class,canonical-20965,missing_entry,3736,source selections,rank=1; classes overlap; native entry bodies=0
+failure_class,canonical-20965,discarded_text,1741,source selections,rank=2; classes overlap; native entry bodies=0
+failure_class,canonical-20965,source_unavailable,472,source selections,rank=3; classes overlap; native entry bodies=0
+failure_class,canonical-20965,unknown_source_function,395,source selections,rank=4; classes overlap; native entry bodies=0
+failure_class,canonical-20965,unresolved_inline_record,15,source selections,rank=5; classes overlap; native entry bodies=0
+failure_class,canonical-20965,source_definition_absent,1,source selections,rank=6; classes overlap; native entry bodies=48
+failure_class,canonical-20965,native_entry_ibt,1,source selections,rank=7; classes overlap; native entry bodies=1
+syscall_observation,0,completed_syscalls,1761,returns,stock ptrace; registers are never modified
+syscall_observation,0,paths_with_complete_patched_entry_sets,30,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,1,completed_syscalls,1892,returns,stock ptrace; registers are never modified
+syscall_observation,1,paths_with_complete_patched_entry_sets,30,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,2,completed_syscalls,1782,returns,stock ptrace; registers are never modified
+syscall_observation,2,paths_with_complete_patched_entry_sets,30,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,replaced,distinct_paths,30,syscall handlers,completed syscall paths in generations one and two; each recorded entry is patched
+stock_function_trace,0,retained_body_entry_records,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,0,distinct_native_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,0,distinct_source_function_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,1,retained_body_entry_records,54234,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,1,distinct_native_bodies,432,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,1,distinct_source_function_bodies,432,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,2,retained_body_entry_records,54557,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,2,distinct_native_bodies,451,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,2,distinct_source_function_bodies,451,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,replaced,distinct_native_bodies,883,native bodies,observed resident generation bodies; aliases verified against actual ELF entry instructions
+stock_function_trace,replaced,distinct_source_function_bodies,673,source bodies,actual retained native entry observations; invocation of every prepared body is not established
+matched_native_coverage,census-3707,before_complete,3151,source selections,same executed KVM binding set; complete source-unit membership recomputed with actual optimizer inputs
+matched_native_coverage,census-3707,after_complete,3152,source selections,same executed KVM binding set; complete source-unit membership recomputed with actual optimizer inputs
+matched_native_coverage,census-3707,gained,1,source selections,same executed KVM binding set; complete source-unit membership recomputed with actual optimizer inputs
+matched_native_coverage,census-3707,lost,0,source selections,same executed KVM binding set; complete source-unit membership recomputed with actual optimizer inputs
+matched_native_coverage,census-1465,before_complete,1376,source selections,same executed KVM binding set; complete source-unit membership recomputed with actual optimizer inputs
+matched_native_coverage,census-1465,after_complete,1376,source selections,same executed KVM binding set; complete source-unit membership recomputed with actual optimizer inputs
+matched_native_coverage,census-1465,gained,0,source selections,same executed KVM binding set; complete source-unit membership recomputed with actual optimizer inputs
+matched_native_coverage,census-1465,lost,0,source selections,same executed KVM binding set; complete source-unit membership recomputed with actual optimizer inputs
+matched_native_coverage,canonical-20965,before_complete,14633,source selections,same executed KVM binding set; complete source-unit membership recomputed with actual optimizer inputs
+matched_native_coverage,canonical-20965,after_complete,14635,source selections,same executed KVM binding set; complete source-unit membership recomputed with actual optimizer inputs
+matched_native_coverage,canonical-20965,gained,2,source selections,same executed KVM binding set; complete source-unit membership recomputed with actual optimizer inputs
+matched_native_coverage,canonical-20965,lost,0,source selections,same executed KVM binding set; complete source-unit membership recomputed with actual optimizer inputs
+compiler_records,image,ambiguous_inline_record_locations_before,23,records,actual source-unit reader output; no native instructions or verifier inputs change
+compiler_records,image,ambiguous_inline_record_locations_after,0,records,actual source-unit reader output; no native instructions or verifier inputs change
+compiler_records,image,unresolved_inline_record_owners_before,97,records,actual source-unit reader output; no native instructions or verifier inputs change
+compiler_records,image,unresolved_inline_record_owners_after,97,records,actual source-unit reader output; no native instructions or verifier inputs change
+compiler_records,image,optimization_inline_records_before,133829,records,actual source-unit reader output; no native instructions or verifier inputs change
+compiler_records,image,optimization_inline_records_after,133829,records,actual source-unit reader output; no native instructions or verifier inputs change
+compiler_inputs,image,records,838,records or modules,successful optimizer commands associate copied records with every plausible input
+compiler_inputs,image,associated_records,814,records or modules,successful optimizer commands associate copied records with every plausible input
+compiler_inputs,image,input_modules,812,records or modules,successful optimizer commands associate copied records with every plausible input
+compiler_inputs,image,associations,868,records or modules,successful optimizer commands associate copied records with every plausible input

@@ -1,0 +1,5 @@
+image,function,plain_E_instructions_equal,instructions_equal_saved_WK,plain_E_permissions_equal,plain_own,plain_load,E_own,E_load,E_rule_used,whole_image
+baseline,find_uprobe_rcu,False,True,True,rejected,verifier_failure,rejected,verifier_failure,False,False
+baseline,process_shares_mm,True,True,True,rejected,verifier_failure,rejected,verifier_failure,False,False
+candidate,find_uprobe_rcu,False,True,True,rejected,verifier_failure,rejected,verifier_failure,False,False
+candidate,process_shares_mm,True,True,True,rejected,verifier_failure,admitted,admitted,True,False

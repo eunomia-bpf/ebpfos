@@ -1,0 +1,6 @@
+function,unchanged_source_allowed,unchanged_source_checkable,tagged_preparation_allowed,tagged_preparation_checkable,tagged_preparation_reason,new_changed_source_publication_allowance
+lookup_nulls_elem_raw,True,True,False,True,source_interface_differs,False
+lookup_elem_raw,True,True,False,True,source_interface_differs,False
+ebpfos_binding_invocation_enter,True,True,False,True,source_interface_differs,False
+ebpfos_binding_invocation_exit,True,True,False,True,source_interface_differs,False
+ebpfos_binding_retire,True,True,False,True,source_interface_differs,False

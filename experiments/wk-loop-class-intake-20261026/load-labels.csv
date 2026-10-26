@@ -1,0 +1,41 @@
+preparation,image,function,variant,saved_class,current_class,outcomes_and_messages_equal
+initial independent units,baseline,lookup_nulls_elem_raw,plain,unresolved_symbol,unresolved_symbol,True
+initial independent units,baseline,lookup_nulls_elem_raw,E,unresolved_symbol,unresolved_symbol,True
+initial independent units,baseline,lookup_elem_raw,plain,unresolved_symbol,unresolved_symbol,True
+initial independent units,baseline,lookup_elem_raw,E,unresolved_symbol,unresolved_symbol,True
+initial independent units,baseline,ebpfos_binding_invocation_enter,plain,other,pointer_provenance,True
+initial independent units,baseline,ebpfos_binding_invocation_enter,E,other,pointer_provenance,True
+initial independent units,baseline,ebpfos_binding_invocation_exit,plain,other,pointer_provenance,True
+initial independent units,baseline,ebpfos_binding_invocation_exit,E,other,pointer_provenance,True
+initial independent units,baseline,ebpfos_binding_retire,plain,other,pointer_provenance,True
+initial independent units,baseline,ebpfos_binding_retire,E,other,pointer_provenance,True
+initial independent units,candidate,lookup_nulls_elem_raw,plain,unresolved_symbol,unresolved_symbol,True
+initial independent units,candidate,lookup_nulls_elem_raw,E,unresolved_symbol,unresolved_symbol,True
+initial independent units,candidate,lookup_elem_raw,plain,unresolved_symbol,unresolved_symbol,True
+initial independent units,candidate,lookup_elem_raw,E,unresolved_symbol,unresolved_symbol,True
+initial independent units,candidate,ebpfos_binding_invocation_enter,plain,other,pointer_provenance,True
+initial independent units,candidate,ebpfos_binding_invocation_enter,E,other,pointer_provenance,True
+initial independent units,candidate,ebpfos_binding_invocation_exit,plain,other,pointer_provenance,True
+initial independent units,candidate,ebpfos_binding_invocation_exit,E,other,pointer_provenance,True
+initial independent units,candidate,ebpfos_binding_retire,plain,other,pointer_provenance,True
+initial independent units,candidate,ebpfos_binding_retire,E,other,pointer_provenance,True
+original image preparation and load recipe,baseline,lookup_nulls_elem_raw,plain,loop_bound,loop_bound,True
+original image preparation and load recipe,baseline,lookup_nulls_elem_raw,E,pointer_provenance,pointer_provenance,True
+original image preparation and load recipe,baseline,lookup_elem_raw,plain,loop_bound,loop_bound,True
+original image preparation and load recipe,baseline,lookup_elem_raw,E,pointer_provenance,pointer_provenance,True
+original image preparation and load recipe,baseline,ebpfos_binding_invocation_enter,plain,loop_bound,loop_bound,True
+original image preparation and load recipe,baseline,ebpfos_binding_invocation_enter,E,loop_bound,loop_bound,True
+original image preparation and load recipe,baseline,ebpfos_binding_invocation_exit,plain,loop_bound,loop_bound,True
+original image preparation and load recipe,baseline,ebpfos_binding_invocation_exit,E,loop_bound,loop_bound,True
+original image preparation and load recipe,baseline,ebpfos_binding_retire,plain,loop_bound,loop_bound,True
+original image preparation and load recipe,baseline,ebpfos_binding_retire,E,loop_bound,loop_bound,True
+original image preparation and load recipe,candidate,lookup_nulls_elem_raw,plain,loop_bound,loop_bound,True
+original image preparation and load recipe,candidate,lookup_nulls_elem_raw,E,pointer_provenance,pointer_provenance,True
+original image preparation and load recipe,candidate,lookup_elem_raw,plain,loop_bound,loop_bound,True
+original image preparation and load recipe,candidate,lookup_elem_raw,E,pointer_provenance,pointer_provenance,True
+original image preparation and load recipe,candidate,ebpfos_binding_invocation_enter,plain,loop_bound,loop_bound,True
+original image preparation and load recipe,candidate,ebpfos_binding_invocation_enter,E,,,True
+original image preparation and load recipe,candidate,ebpfos_binding_invocation_exit,plain,loop_bound,loop_bound,True
+original image preparation and load recipe,candidate,ebpfos_binding_invocation_exit,E,,,True
+original image preparation and load recipe,candidate,ebpfos_binding_retire,plain,loop_bound,loop_bound,True
+original image preparation and load recipe,candidate,ebpfos_binding_retire,E,,,True

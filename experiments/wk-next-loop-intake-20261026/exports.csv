@@ -1,0 +1,3 @@
+image,programs,archive_bytes,archive_SHA256,transport,CPUs,memory_mib
+baseline,4,10527,71a33bf9cf3032cffdfe3f2cef5a71a65a961a954147a6d1c7fec940356f8209,qmp-physical-memory,4,2048
+candidate,4,10763,02174d30277853311f5feb096606950ab9e5825a1d5b10d25925eceea5fff912,qmp-physical-memory,4,2048
