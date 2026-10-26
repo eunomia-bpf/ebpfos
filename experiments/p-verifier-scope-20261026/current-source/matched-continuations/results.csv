@@ -1,0 +1,4 @@
+option,continued_roots,known_before,pending_before,own_gains,own_losses,own_net,complete_load_gains,complete_load_losses,complete_load_net,whole_image_gain_measured,final_tiers_assigned
+A,1152,1152,0,4,49,-45,0,47,-47,False,False
+B,1152,1087,65,3,40,-37,2,35,-33,False,False
+C,817,295,522,0,0,0,0,0,0,False,False

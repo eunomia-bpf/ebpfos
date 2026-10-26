@@ -53,3 +53,5 @@ The complete register-layout retries and CSVs are [B step 13](B-registers/analys
 [Step 36 and CSVs](continuous-loading/through-AB0005-C0177/analysis.md) retain 1,585 further completed observations: A/B/C own-body admissions 34/30/5 and complete loads 23/18/0. All selected records are complete, and no newly compiled C root in this group admits; the full-image comparisons continue.
 
 [Step 37 and CSV](scratch-retirement/analysis.md) retire three inactive expanded guest input trees after duplicate-byte and live-reference checks; source inputs and raw outcomes remain retained, lane scratch is 34 GB, and full-image comparisons continue.
+
+[Step 38 and CSVs](matched-continuations/analysis.md) join 3,121 completed continuation observations to the 2,816-record completed baseline subset: A has four/49 own-body gains/losses, B three/40 and C zero/zero on known pairs; B has two complete-load gains. These overlapping finite comparisons retain all losses, 587 pending before outcomes and unrecorded tiers; whole-image gains remain pending.
