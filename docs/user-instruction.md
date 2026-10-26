@@ -710,3 +710,7 @@ Recorded 2026-10-25. The coordinator lists options that narrow what the verifier
 > 放宽都可以放宽, 其他设计不要动. 继续做
 
 Recorded 2026-10-25. All six verifier-scope options A–F are approved, with no inserted checks. The rest of the design is unchanged. Recorded in design.md (Verifier guarantee scope, Design changes), the AGENTS.md safety invariant and implementation.md (Lanes). Lanes resume.
+
+## Coordinator 2026-10-26 01:25 — close the regression matrix
+
+> Coordinator 2026-10-26 01:25: the regression cause is established (the missing declaration catalog, and bodies that relied on retired checks). Stop the regression matrix and keep its results as they are. Spend the compute on the census by tier, the change study and the baselines.

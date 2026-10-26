@@ -1,0 +1,10 @@
+{
+  "instruction": "Coordinator 2026-10-26 01:25",
+  "matrix_action": "leave stopped; preserve results; no rerun",
+  "compute": [
+    "census by tier",
+    "change study",
+    "baselines"
+  ],
+  "raw": "results/wk-coordinator-20261026T0125"
+}
