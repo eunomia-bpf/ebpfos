@@ -134,3 +134,21 @@ actual controls to saved WK objects. `compile` is a separate independent-unit
 diagnostic; it does not establish a WK repair when its controls differ.
 The controller emits no loop contracts and changes no default recipe.
 [Wave06 class, controls and verdicts](../../../experiments/u-imports/wave06-loops-20261026/analysis.md).
+
+The controller's `recompile` phase lowers both prepared inputs with the same
+frozen compiler and compares them with saved unit objects. `effects` extracts
+the selected native source bodies for the existing differential reader and
+checker. Neither phase changes the source contracts or assigns a final tier.
+
+`build_read_contracts.sh` builds the read-only `read_contracts.cpp` diagnostic.
+It reports the existing address-result predicate for every definition, then
+evaluates an annotation-free function scope inside the diagnostic process.
+It emits JSON only. The view neither changes the compiler rule nor generates
+a candidate. [Wave07 CSVs](../../../experiments/u-imports/wave07-20261026/analysis.md)
+retain the affected source class and both complete frozen lists.
+
+`tools/eval/whole_image/scope_snapshot.py` combines explicit completed additions
+with saved separate WK/A/B/C cohorts, retains actual compiler failures in the
+before join and ranks first stops. Its output keeps incomplete before outcomes,
+losses, original/helper counts and frozen subsets explicit. It supplies no
+combined post-A–D whole-image result or final option order.

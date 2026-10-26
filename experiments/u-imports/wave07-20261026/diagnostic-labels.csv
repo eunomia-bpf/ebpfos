@@ -1,0 +1,13 @@
+cohort,field,failure_class,fields
+A,load_verifier_class,memory_write_authority,1
+A,verifier_class,memory_write_authority,1
+B,load_verifier_class,memory_write_authority,1
+B,load_verifier_class,pointer_provenance,4
+B,verifier_class,memory_write_authority,1
+B,verifier_class,pointer_provenance,2
+WK,load_verifier_class,memory_write_authority,3
+WK,load_verifier_class,offset_bounds,1
+WK,load_verifier_class,pointer_provenance,41
+WK,verifier_class,memory_write_authority,3
+WK,verifier_class,offset_bounds,1
+WK,verifier_class,pointer_provenance,17

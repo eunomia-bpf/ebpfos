@@ -1,0 +1,3 @@
+function,unchanged_source_allowed,unchanged_source_checkable,tagged_preparation_allowed,tagged_preparation_checkable,tagged_preparation_reason,new_changed_source_publication_allowance
+find_uprobe_rcu,True,True,False,True,source_interface_differs,False
+process_shares_mm,True,True,False,True,source_interface_differs,False

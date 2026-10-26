@@ -1,0 +1,9 @@
+image,function,variant,protocol_rule_used,own_body_verdict,load_verification,load_verifier_class,load_verifier_message,stock_verifier_attempted,global_root_verified,rc
+baseline,find_uprobe_rcu,plain,False,rejected,verifier_failure,loop_bound,infinite loop detected at insn 18,True,False,-22
+baseline,find_uprobe_rcu,E,False,rejected,verifier_failure,pointer_provenance,R1 invalid mem access 'scalar',True,False,-13
+baseline,process_shares_mm,plain,False,rejected,verifier_failure,loop_bound,infinite loop detected at insn 39,True,False,-22
+baseline,process_shares_mm,E,False,rejected,verifier_failure,loop_bound,infinite loop detected at insn 39,True,False,-22
+candidate,find_uprobe_rcu,plain,False,rejected,verifier_failure,loop_bound,infinite loop detected at insn 18,True,False,-22
+candidate,find_uprobe_rcu,E,False,rejected,verifier_failure,pointer_provenance,R1 invalid mem access 'scalar',True,False,-13
+candidate,process_shares_mm,plain,False,rejected,verifier_failure,loop_bound,infinite loop detected at insn 39,True,False,-22
+candidate,process_shares_mm,E,True,admitted,admitted,,,True,True,0

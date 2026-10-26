@@ -25,3 +25,18 @@ this lesson adds no new repository rule.
 The [October26 E writer continuation/CSVs](../../experiments/u-imports/loop-order-20261026/analysis.md) checks the serialized source image as well as the in-memory edit. The preceding E artifact and the explicitly preserving writer both retain all 20,965 detailed LLVM hashes and ordinary SSA use orders, including both frozen lists; no regression is attributed to that cohort. A noncanonical-order fixture does lose its explicit ordering through the old writer while keeping its structural hash, and the preserving writer retains it. Five complete regenerated E objects match the previously KVM-tested objects. These are source/object diagnostics without a new verifier run, whole-image object comparison or admission gain. The old artifact, fixture and raw before/after records remain under `results/u-loop-order-20261026/`.
 
 The [October26 U wave06 replay/CSVs](../../experiments/u-imports/wave06-loops-20261026/analysis.md) shows the limit of the local-use diagnostic: plain and E image preparation preserve all 21,594 detailed function hashes and ordinary intra-function SSA use orders, yet the two tagged hash walks generate different instructions and reject scalar-pointer accesses on both images. The cause is not isolated here. All ten untagged control ELF objects reproduce saved WK, and the three admitted binding-wait candidates preserve their instructions and permissions. Compare the actual objects; equal local hashes/use orders do not establish identical target instructions or equivalence. No source rewriting, verifier budget change or default integration is used.
+
+The [wave07 continuation/CSVs](../../experiments/u-imports/wave07-20261026/analysis.md)
+identifies a compiler analysis barrier for that class. Both hash-walk plain
+units recompile to their saved ELF bytes, and the tagged lowered bitcode
+reproduces the prior inputs. The address-result predicate rejects every
+function annotation, so E's function-only loop tag disables the predicate for
+180 pointer-returning source functions. An annotation-free diagnostic scope
+restores all 180 results, including both hash walks and the newly measured
+find_uprobe_rcu. Actual tagged inputs lose the ordinary read profile and
+reader calls, then fail scalar-pointer checks before using E. All 20,965
+source names are scanned; both frozen lists have zero predicate changes.
+The diagnostic emits no candidate and proves no admission gain. Preserved
+instruction hashes and use order cannot detect a metadata-dependent compiler
+analysis decision; the generic annotation distinction remains to be repaired
+and measured over the affected class.

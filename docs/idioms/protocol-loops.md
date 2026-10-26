@@ -135,3 +135,13 @@ instructions and reject scalar-pointer accesses before using E. Whole-image
 acceptance and default integration remain pending. The initial independent
 units stop before the intended body checks; replaying whole-image source
 preparation and original closure/driver order is necessary for this group.
+
+The [wave07 class replay](../../experiments/u-imports/wave07-20261026/analysis.md)
+adds an exact-instruction/permission admission for process_shares_mm; all four
+untagged controls reproduce WK ELF. The other newly eligible traversal,
+find_uprobe_rcu, changes instructions and rejects before E. A read-only source
+diagnostic identifies 180 pointer-result functions whose ordinary address-result
+analysis is disabled by E's function annotation, including the two earlier hash
+walks. This is a generic compiler class, not 180 measured admission gains.
+Both full frozen lists retain their predicate results. No compiler rule,
+verifier rule, budget or default is changed by the diagnostic.

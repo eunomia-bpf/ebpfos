@@ -40,7 +40,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['config', 'work', 'raw']:
         parser.add_argument('--' + name, type=Path, required=True)
-    parser.add_argument('--phase', choices=['prepare', 'matched', 'compile', 'fields', 'load'], required=True)
+    parser.add_argument('--phase', choices=['prepare', 'effects', 'recompile', 'matched', 'compile', 'fields', 'load'], required=True)
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
     work, raw = args.work.resolve(), args.raw.resolve()
@@ -55,8 +55,8 @@ def main():
     runner.FROZEN_STAGES = identity['lowering_stages']
     runner.SOURCE_CALLSITE_TYPES = SourceCallsiteTypes(build / 'source-callsite-types.json')
     commands = []
-    def command(argv):
-        p = subprocess.run(list(map(str, argv)), capture_output=True, text=True)
+    def command(argv, data=None):
+        p = subprocess.run(list(map(str, argv)), input=data, capture_output=True, text=True)
         commands.append(dict(argv=p.args, rc=p.returncode, stdout=p.stdout, stderr=p.stderr))
         save(raw / (args.phase + '-commands.json'), commands)
         p.check_returncode()
@@ -93,6 +93,64 @@ def main():
             command([build / 'units', '--input', bindings, '--out', folder / 'prepared',
                      '--prepare', '--linker-map', canonical / 'linker.map'])
             print(mode, 'global preparation complete', flush=True)
+        return
+    if args.phase == 'effects':
+        names = [row['function'] for row in selected]; models = {}; decisions = []
+        for mode, key in [('plain', 'plain_source'), ('E', 'tagged_source')]:
+            memory(raw, mode + '-effects-extract')
+            folder = work / ('effects-native-' + mode)
+            command([build / 'units', '--input', config[key], '--out', folder,
+                     '--select-function', ','.join(names), '--preserve-root-inlining',
+                     '--linker-map', canonical / 'linker.map'])
+            inventory = {row['function']: row['id'] for row in
+                         csv.DictReader((folder / 'functions-0.tsv').open(), delimiter='\t')}
+            for name in names:
+                unit = folder / (inventory[name] + '.bc'); model = work / (mode + '-' + name + '-model.json')
+                command([config['reader'], '--input', unit, '--function', name,
+                         '--shared-state', '--differential', '--output', model])
+                models[mode, name] = json.loads(model.read_text())
+                for leaf, data in [('source.bc', unit.read_bytes()), ('model.json', model.read_bytes())]:
+                    (raw / (mode + '-' + name + '-' + leaf + '.gz')).write_bytes(gzip.compress(data))
+        for name in names:
+            decisions.append(dict(function=name, **{label: json.loads(command([config['checker']],
+                json.dumps(dict(old=models['plain', name], new=models[mode, name]))))
+                for label, mode in [('unchanged_source', 'plain'), ('tagged_preparation', 'E')]}))
+        save(raw / 'effects.json', decisions)
+        return
+    if args.phase == 'recompile':
+        # A saved control object can match while its candidate is compiled
+        # through a different extracted input. Lower both preparations with
+        # the same frozen compiler before attributing a bytecode difference.
+        runner.KERNEL_BUILD = Path(config['source_image_BTF']).resolve().parent
+        indices = [int(r['image_id']) for r in selected]
+        outputs = {}; comparisons = []
+        for mode in ['plain', 'E']:
+            memory(raw, mode + '-recompile-extract')
+            inputs = work / ('recompile-input-' + mode)
+            command([build / 'units', '--input', config['prepared_' + mode],
+                     '--out', inputs, '--select', ','.join(map(str, indices))])
+            for row in selected:
+                index = int(row['image_id']); label = mode + '-' + str(index)
+                folder = work / ('recompile-' + label); folder.mkdir(exist_ok=True)
+                logs = raw / ('recompile-' + label); logs.mkdir(exist_ok=True)
+                stage, diagnostic, obj = runner.lower(build, inputs / (str(index) + '.bc'), folder, logs)
+                if obj is None: raise RuntimeError(stage + ': ' + diagnostic)
+                final = runner.final_lowered_unit(folder, runner.FROZEN_STAGES)
+                for leaf, path in [('input.bc', inputs / (str(index) + '.bc')),
+                                   ('lowered.bc', final), ('object.o', obj)]:
+                    (raw / ('recompile-' + label + '-' + leaf + '.gz')).write_bytes(gzip.compress(path.read_bytes()))
+                outputs[mode, index] = obj.read_bytes()
+                print('recompiled', label, flush=True)
+        for row in selected:
+            index = int(row['image_id'])
+            old = gzip.decompress((source / 'objects' / (str(index) + '.o.gz')).read_bytes())
+            plain, tagged = outputs['plain', index], outputs['E', index]
+            comparisons.append(dict(function=row['function'], source_id=index,
+                fresh_plain_ELF_equal_saved=plain == old,
+                fresh_plain_instructions_equal_saved=code_sections(plain) == code_sections(old),
+                fresh_plain_E_instructions_equal=code_sections(plain) == code_sections(tagged),
+                whole_image=False, causal_rule_attribution=False))
+        save(raw / 'recompile-comparison.json', comparisons)
         return
     if args.phase == 'matched':
         # The complete native source received E before any image preparation.

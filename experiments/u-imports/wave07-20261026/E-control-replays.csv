@@ -1,0 +1,9 @@
+image,variant,function,source_id,ELF_equal_saved_WK,instructions_equal_saved_WK
+baseline,plain,find_uprobe_rcu,10791,True,True
+baseline,plain,process_shares_mm,11016,True,True
+candidate,plain,find_uprobe_rcu,10791,True,True
+candidate,plain,process_shares_mm,11016,True,True
+baseline,E,find_uprobe_rcu,10791,False,False
+baseline,E,process_shares_mm,11016,False,True
+candidate,E,find_uprobe_rcu,10791,False,False
+candidate,E,process_shares_mm,11016,False,True
