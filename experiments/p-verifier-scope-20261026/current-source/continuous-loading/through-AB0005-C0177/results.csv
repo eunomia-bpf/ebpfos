@@ -1,0 +1,4 @@
+option,programs,own_body_admitted,complete_loads,reused,fresh_verdicts,newly_compiled_roots,newly_compiled_own_admitted,whole_image_gain_measured
+A,640,34,23,116,524,0,0,False
+B,640,30,18,140,500,0,0,False
+C,305,5,0,0,305,35,0,False

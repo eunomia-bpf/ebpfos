@@ -49,3 +49,5 @@ The complete register-layout retries and CSVs are [B step 13](B-registers/analys
 [Step 34 and CSVs](memory-export/analysis.md) validate WK’s post-verification memory export with a 24 MiB payload, nine unchanged BPF load outcomes and the nine-GiB/frozen-name transport controls; exact A/B/C selections resume while compiler preparation continues.
 
 [Step 35 and CSVs](continuous-loading/AB-complete-0000/analysis.md) complete the exact A/B 128-root selections: 18/21 own-body admissions and 9/14 complete loads, with 212 reused verdicts and 44 fresh KVM records; full-image gains and final tiers remain pending.
+
+[Step 36 and CSVs](continuous-loading/through-AB0005-C0177/analysis.md) retain 1,585 further completed observations: A/B/C own-body admissions 34/30/5 and complete loads 23/18/0. All selected records are complete, and no newly compiled C root in this group admits; the full-image comparisons continue.
