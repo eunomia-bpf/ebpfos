@@ -18,7 +18,7 @@ def completed_status(text, current_headline, counts, report, status):
         paragraph+=f" [Frozen-name CSV]({link}/tiers/frozen.csv)."
     blocks=text.strip().split('\n\n')if text.strip()else[current_headline]
     blocks[0]=current_headline
-    blocks=[b for b in blocks if not b.startswith('Latest completed census:')]
+    blocks=[b for b in blocks if not b.startswith(('Latest completed census:','Latest census progress ('))]
     blocks.insert(1,paragraph)
     return '\n\n'.join(blocks)+'\n'
 

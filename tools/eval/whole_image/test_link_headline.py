@@ -12,10 +12,11 @@ class HeadlineTest(unittest.TestCase):
    root=Path(directory);status=root/'STATUS.md';report=root/'link-census/run';(report/'tiers').mkdir(parents=True)
    (report/'tiers/frozen.csv').write_text('cohort,names\nold,3707\n')
    counts=dict(total=20965,compiled=16540,source_admitted=2247,source_closure_complete=1949,verified_linked=1465)
-   text='old headline\n\nLatest completed census: stale values.\n\nChange study: retained.\n\nBaseline: retained.\n'
+   text='old headline\n\nLatest completed census: stale values.\n\nLatest census progress (earlier): verdicts pending.\n\nChange study: retained.\n\nBaseline: retained.\n'
    updated=link_headline.completed_status(text,'current headline',counts,report,status)
    self.assertEqual(updated.count('Latest completed census:'),1)
    self.assertNotIn('stale values',updated)
+   self.assertNotIn('verdicts pending',updated)
    self.assertIn('1,465 verified bindings',updated)
    self.assertIn('link-census/run/tiers/frozen.csv',updated)
    self.assertTrue(updated.endswith('Change study: retained.\n\nBaseline: retained.\n'))
