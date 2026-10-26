@@ -11,5 +11,7 @@
   "guest_cpus": 4,
   "guest_memory_mib": 2048,
   "timeout_seconds": 180,
-  "scope": "replay of retained Linux source-built syscall versions; unchanged shared task-boundary implementation; no general changed-unit closure claim"
+  "scope": "replay of retained Linux source-built syscall versions; unchanged shared task-boundary implementation; no general changed-unit closure claim",
+  "kernel_revision": "ecf32b0ce3f74628198eb9aaa82337b9909ca04a",
+  "diagnostic_extension": "first native priority version contains an inserted 1500ms sleep; not an unchanged Linux call-path measurement"
 }

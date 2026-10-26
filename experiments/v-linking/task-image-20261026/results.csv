@@ -1,0 +1,29 @@
+metric,value,unit,scope
+source_unit_entries,1,entries,complete recorded wait4 source unit
+native_generations,2,generations,same-source native staged exceptions; no inserted hold or counter
+boundary_transitions,3,operations,first to second; rollback to first; restore original
+completed_wait_calls,6,calls,four changing-task calls; unchanged selected peer; original native peer
+separate_native_wait_calls,4,calls,separate original native Linux boot; returned child and exit status agree
+stack_observations,17,observations,old version before/after queue; next version at next wait; isolated peers
+control_assertions,61,checks,real KVM stock manager load and existing task-view API
+stale_requests_refused,3,requests,each refusal keeps active and pending views unchanged
+general_internal_unit_coverage,0,units,current task table accepts syscall entries only; no general changed-unit claim
+wait_elapsed_generation_1,929742,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,443620,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,358169,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,320367,ns,includes fixture coordination; not per-call cost
+fixture_census-3707_names,3707,source plans,one-root test image; prandom reservation not requested; not verifier admissions or default F1 coverage
+fixture_census-3707_before_prepared,3156,source plans,one-root test image; prandom reservation not requested; not verifier admissions or default F1 coverage
+fixture_census-3707_after_prepared,3156,source plans,one-root test image; prandom reservation not requested; not verifier admissions or default F1 coverage
+fixture_census-3707_lost,1,source plans,one-root test image; prandom reservation not requested; not verifier admissions or default F1 coverage
+fixture_census-3707_gained,1,source plans,one-root test image; prandom reservation not requested; not verifier admissions or default F1 coverage
+fixture_census-1465_names,1465,source plans,one-root test image; prandom reservation not requested; not verifier admissions or default F1 coverage
+fixture_census-1465_before_prepared,1381,source plans,one-root test image; prandom reservation not requested; not verifier admissions or default F1 coverage
+fixture_census-1465_after_prepared,1381,source plans,one-root test image; prandom reservation not requested; not verifier admissions or default F1 coverage
+fixture_census-1465_lost,0,source plans,one-root test image; prandom reservation not requested; not verifier admissions or default F1 coverage
+fixture_census-1465_gained,0,source plans,one-root test image; prandom reservation not requested; not verifier admissions or default F1 coverage
+fixture_canonical-20965_names,20965,source plans,one-root test image; prandom reservation not requested; not verifier admissions or default F1 coverage
+fixture_canonical-20965_before_prepared,14635,source plans,one-root test image; prandom reservation not requested; not verifier admissions or default F1 coverage
+fixture_canonical-20965_after_prepared,14635,source plans,one-root test image; prandom reservation not requested; not verifier admissions or default F1 coverage
+fixture_canonical-20965_lost,1,source plans,one-root test image; prandom reservation not requested; not verifier admissions or default F1 coverage
+fixture_canonical-20965_gained,1,source plans,one-root test image; prandom reservation not requested; not verifier admissions or default F1 coverage

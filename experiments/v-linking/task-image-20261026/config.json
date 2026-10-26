@@ -1,0 +1,24 @@
+{
+  "driver": "python3 tools/rt.py check-task-image",
+  "kernel_revision": "ecf32b0ce3f74628198eb9aaa82337b9909ca04a",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3; cc (Ubuntu 13.3.0) for the cold user-space controller",
+  "source_entry": "__x64_sys_wait4",
+  "unit_inventory": "results/v-prandom-source-20261025/after-inventory.json.gz",
+  "native_generations": 2,
+  "source_changes": "none; native body clones with shared original data and original kernel calls",
+  "raw": "results/v-task-image-20261026",
+  "image_build": "results/v-task-image-20261026/image-build",
+  "versions": "results/v-task-image-20261026/versions",
+  "final_run": "run",
+  "native_oracle_image": "results/v-task-image-20261026/replay/native-bzImage.gz",
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "timeout_seconds": 180,
+  "scratch": "/var/tmp/ebpfos-v-f1",
+  "scope": "one complete recorded syscall unit; no general internal changed-unit or migration claim",
+  "final_unit_inventory": "results/v-task-image-20261026/units/inventory.json.gz",
+  "fixture_reservations": [
+    "__x64_sys_wait4"
+  ],
+  "fixture_frozen_difference": "prandom_u32_state reservation intentionally absent in this one-root image; __do_softirq has a stock ftrace entry"
+}
