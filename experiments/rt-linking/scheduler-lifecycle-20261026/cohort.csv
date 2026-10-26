@@ -1,0 +1,13 @@
+function,previously_unobserved,purpose
+dequeue_task_idle,True,remaining method
+dequeue_task_stop,True,remaining method
+put_prev_task_idle,True,remaining method
+put_prev_task_stop,True,remaining method
+rq_offline_fair,True,remaining method
+rq_online_fair,True,remaining method
+select_task_rq_idle,True,remaining method
+task_dead_fair,True,remaining method
+task_tick_idle,True,remaining method
+update_curr_fair,False,entry-address control
+yield_task_dl,True,remaining method
+yield_task_rt,True,remaining method

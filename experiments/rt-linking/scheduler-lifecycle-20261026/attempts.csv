@@ -1,0 +1,2 @@
+attempt,result,reason,raw
+native smoke without explicit serial,failed export,fresh launcher selected RAM; retained image lacks pagemap; no accepted comparison,results/rt-scheduler-lifecycle-20261026-03/
