@@ -1,0 +1,7 @@
+option,id,function,before_rc,after_rc,failed_subprogram,load_message,isolated_rule_cause_proved
+A,8320,bpf_adj_delta_to_imm,0,-13,bpf_adj_delta_to_imm,pointer store: destination is not writable,False
+A,8482,bpf_tracing_link_fill_link_info,0,-13,bpf_tracing_link_fill_link_info,pointer store: destination is not writable,False
+A,8487,bpf_prog_get_stats,0,-22,,Caller passes invalid args into func#1 ('__wk_btf_6270665f70726f675f6765745f7374617473'),False
+B,8320,bpf_adj_delta_to_imm,0,-13,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,8482,bpf_tracing_link_fill_link_info,0,-13,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,8487,bpf_prog_get_stats,0,-13,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
