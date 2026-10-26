@@ -1,0 +1,12 @@
+step,item,count,scope
+failure_table,post_A_D_complete,0,matched whole-image table pending
+E,source_precondition_order_corrected,1,static review; no crash reproduced
+E,new_KVM_guests,2,existing paired synthetic controls
+E,load_verdicts_retained,22,all actual verdict rows identical to prior paired run
+E,unchanged_BPF_executable_sections,10,same fixture bytes
+E,protocol_BPF_returns_matching_native,3,separate synthetic native loop; not Linux-function execution
+E,instruction_budget,1000000,unchanged
+E,subprogram_budget,2048,unchanged inherited budget
+F,prior_load_verdicts_mapped,8,earlier guest only; no new F load
+effects,saved_pairs_checkable,23,prior study; no new replay
+effects,saved_pairs_allowed,6,prior study; no changed-body execution

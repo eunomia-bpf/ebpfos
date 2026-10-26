@@ -57,6 +57,10 @@ valid lowerings.
 
 Lane U owns [locking](locking.md), [allocation/ownership](allocation.md),
 [reference counts](reference-counts.md) and [field writes](kernel-writes.md).
+The optional scope candidates have conditional safety arguments for
+[protocol loops](protocol-loops.md) and
+[type-level write authority](kernel-writes.md#type-level-write-authority);
+whole-image acceptance remains pending.
 The late [source-unreachable exit rule](unreachable-exits.md) preserves real
 registered terminals while materializing otherwise missing BPF exits.
 M2 owns the component-switching safety design. Designs describe supported

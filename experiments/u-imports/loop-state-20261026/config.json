@@ -1,0 +1,18 @@
+{
+  "raw": "results/u-loop-state-20261026",
+  "kernel_revision": "973cde00bcc0432a6754c41b9aa6c5e178bcf8a1",
+  "kernel_config": "results/u-loop-state-20261026/kernel.config",
+  "kernel_patch": "tools/componentizer/tests/protocol_loops/verifier.patch",
+  "compiler": "Ubuntu clang/LLD 18.1.3",
+  "baseline_image": "results/u-protocol-loops-20261026/baseline.bzImage",
+  "candidate_image": "results/u-loop-state-20261026/candidate.bzImage",
+  "scope": "candidate helper-precondition correction and conditional safety arguments; whole-image E/F acceptance still pending",
+  "new_KVM_guests": 2,
+  "source_finding": "states_equal must establish frame/stack compatibility before iterator-depth helper",
+  "guest_crash_reproduced": false,
+  "default_compiler_changed": false,
+  "shared_kernel_changed": false,
+  "F_engine_changed": false,
+  "differential_engine_changed": false,
+  "rerun": "python3 tools/componentizer/tests/protocol_loops/run.py --work /var/tmp/loop-state-fixtures --out results/loop-state-fixtures --images DIRECTORY_WITH_baseline.bzImage_AND_candidate.bzImage"
+}

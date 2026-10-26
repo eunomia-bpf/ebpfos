@@ -1,0 +1,11 @@
+case,unchanged,bytes,scope
+plain,1,104,BPF executable section; not source or native equivalence proof
+protocol,1,104,BPF executable section; not source or native equivalence proof
+bad_memory,1,104,BPF executable section; not source or native equivalence proof
+late_bad_memory,1,224,BPF executable section; not source or native equivalence proof
+reference_leak,1,152,BPF executable section; not source or native equivalence proof
+reference_balanced,1,192,BPF executable section; not source or native equivalence proof
+finite,1,88,BPF executable section; not source or native equivalence proof
+annotated_finite,1,88,BPF executable section; not source or native equivalence proof
+unknown_contract,1,88,BPF executable section; not source or native equivalence proof
+duplicate_contract,1,88,BPF executable section; not source or native equivalence proof

@@ -1,0 +1,5 @@
+property,before,after,scope
+frame_and_stack_comparison_before_iterator_slots,0,1,candidate source review; no guest crash reproduced
+existing_state_comparison_reused,1,1,same RANGE_WITHIN and SCC hit path
+instruction_budget,1000000,1000000,same source constant; no change
+subprogram_budget,2048,2048,same inherited source constant; no change

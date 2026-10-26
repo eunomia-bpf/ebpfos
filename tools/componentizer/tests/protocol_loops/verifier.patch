@@ -57,8 +57,8 @@
 +			    env->insn_aux_data[insn_idx].scc &&
 +			    sl->state.may_goto_depth == cur->may_goto_depth &&
 +			    sl->state.callback_unroll_depth == cur->callback_unroll_depth &&
-+			    !iter_active_depths_differ(&sl->state, cur) &&
-+			    states_equal(env, &sl->state, cur, RANGE_WITHIN)) {
++			    states_equal(env, &sl->state, cur, RANGE_WITHIN) &&
++			    !iter_active_depths_differ(&sl->state, cur)) {
 +				verbose(env, "kernel protocol loop state covered at insn %d\n", insn_idx);
 +				loop = true;
 +				goto hit;

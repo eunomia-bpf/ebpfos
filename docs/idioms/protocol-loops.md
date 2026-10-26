@@ -1,0 +1,97 @@
+# Protocol-bounded loops
+
+This is the conditional safety argument for the experimental implementation of
+[option E](../design.md#verifier-guarantee-scope). The implementation is the
+single generic [verifier patch](../../tools/componentizer/tests/protocol_loops/verifier.patch),
+against kernel `973cde00bcc0432a6754c41b9aa6c5e178bcf8a1`.
+It is a candidate for upstream review, not an upstream-reviewed rule or a
+landed default. Whole-image acceptance remains unmeasured.
+
+## Contract and state comparison
+
+A BTF function declaration tag, `loop:kernel_protocol`, supplies the external
+progress assumption. The loader must have `CAP_SYS_ADMIN`; malformed,
+duplicate and unknown loop contracts fail preparation. The tag applies only
+to its function's subprogram record. It names no Linux function, subsystem or
+particular loop syntax and supplies no memory or execution-context fact.
+An untagged program follows the existing verifier path.
+
+At a checkpoint in a control-flow strongly connected component, the candidate
+may cover a current state with an active ancestor state at the same instruction.
+It requires equal callback and may-goto depths, the existing
+`states_equal(..., RANGE_WITHIN)` relation and equal active iterator depths.
+The ordinary state comparison runs **before** the iterator-depth helper:
+the comparison checks frame counts, call sites, references, registers and
+stack compatibility. The helper indexes current frame/stack storage using
+the ancestor's layout, so it cannot establish those preconditions itself.
+The initial candidate put these operations in the opposite order; the review
+and correction are recorded in the [state review](../../experiments/u-imports/loop-state-20261026/analysis.md).
+No guest crash is claimed from that source finding.
+
+A successful comparison goes through the existing loop-hit path rather than
+merely stopping exploration. That path records the backedge in the existing
+per-call-chain SCC visit and propagates precision information to a fixed
+point after all paths in that visit have been explored. This matters when an
+exit reads a value that was not yet marked precise when a backedge matched.
+The existing transfer checks, stack/read tracking, pointer rules, reference
+and lock/RCU/IRQ rules still apply. Limits on processed instructions, states
+and call depth are unchanged; failure to find a covering state still rejects
+or exhausts the ordinary verifier work limit.
+
+## Conditional safety argument
+
+The argument depends on the existing verifier's state abstraction, transfer
+checks, `RANGE_WITHIN` comparison and SCC propagation being sound. The new
+rule supplies no replacement for any of them. A state at an admitted entry
+satisfies its original entry contract. Each explored instruction must satisfy
+the existing transfer checks. At a covered backedge the current state lies
+within the ancestor state under the existing relation, with the same resource
+and call context. Repeating this argument covers every finite number of loop
+iterations; the ordinary path checks still cover each explored exit. SCC
+precision propagation is needed to make that argument valid for reads on
+paths explored after the first backedge match.
+
+The additional premise is progress: the native protocol eventually permits
+an exit under the same environment and scheduling assumptions. This premise
+is not established by state convergence, administrative privilege, source
+shape or the load tests. An intentionally nonterminating protocol can still
+be memory-safe and can occupy a CPU indefinitely. The candidate therefore
+does not prove termination or establish a general bound on execution time.
+A formal proof of the verifier extension is not supplied here.
+
+## Preserving the native premise
+
+The optional source compiler selects complete loop forests whose loops are
+compiler-known finite loops, fresh volatile/atomic observations or pointer
+walks advanced through their carried cursor. It withholds opaque exits,
+unknown loops and irreducible control flow. These are preparation candidates,
+not a proof of protocol progress or an admission tier.
+
+The compiler requires an explicit native-original input and compares the
+complete supplied source module before assigning E. This includes global
+initializers and helper/producer bodies, rather than only the loop body.
+It ignores debug information, source filenames and preparation option tags;
+literal loop hints compare by value. A changed module carrying a previous E
+tag fails preparation. This conservatively withholds unrelated changes.
+It cannot establish an external binding's behavior or the progress of a
+producer outside the supplied module. Subsequent compilation must preserve
+the source behavior under the design's ordinary lowering obligations.
+
+The differential effects check is independent. A changed read-only traversal
+or producer can stay within shared-state effects while failing to terminate.
+Likewise, [type-level write authority](kernel-writes.md#type-level-write-authority)
+does not transfer a progress assumption. Neither check supplies E's premise.
+
+## Evidence and open acceptance
+
+The [paired KVM controls](../../experiments/u-imports/protocol-loops-20261026/analysis.md)
+retain 22 load verdicts, including invalid memory, reference leaks and invalid
+contracts; the accepted flag loop has three separate native/BPF result pairs.
+Those synthetic observations are not a proof of state abstraction or general
+Linux equivalence. The [complete-module source controls](../../experiments/u-imports/loop-inputs-20261026/analysis.md)
+retain all 20,965 prepared functions byte for byte and both frozen source name
+lists, while demonstrating initializer, helper and producer counterexamples.
+The [state-review CSVs](../../experiments/u-imports/loop-state-20261026/analysis.md)
+distinguish the new candidate's regression measurements from these earlier
+results. A matched post-A–D whole-image delta, complete function tiers and
+binding losses remain necessary before default integration.

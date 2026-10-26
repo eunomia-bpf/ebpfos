@@ -1,0 +1,9 @@
+case,admitted,expected,errno,uses_F,measurement,source
+original,1,1,0,0,earlier F load-only guest; not rerun,experiments/u-imports/type-authority-20261026/loads.csv
+new_field_exact,0,0,13,0,earlier F load-only guest; not rerun,experiments/u-imports/type-authority-20261026/loads.csv
+new_field_F,1,1,0,1,earlier F load-only guest; not rerun,experiments/u-imports/type-authority-20261026/loads.csv
+pointer_F,1,1,0,1,earlier F load-only guest; not rerun,experiments/u-imports/type-authority-20261026/loads.csv
+forged_pointer_F,0,0,13,1,earlier F load-only guest; not rerun,experiments/u-imports/type-authority-20261026/loads.csv
+partial_pointer_F,0,0,13,1,earlier F load-only guest; not rerun,experiments/u-imports/type-authority-20261026/loads.csv
+other_function,0,0,13,0,earlier F load-only guest; not rerun,experiments/u-imports/type-authority-20261026/loads.csv
+other_type,0,0,13,0,earlier F load-only guest; not rerun,experiments/u-imports/type-authority-20261026/loads.csv

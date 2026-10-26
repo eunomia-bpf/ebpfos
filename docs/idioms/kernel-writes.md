@@ -27,3 +27,52 @@ storage now uses the original area's typed root and field offsets
 dynamic producers and construction/publication proofs remain open. Protected
 typed reads can return zero where native faults; valid-object comparisons do
 not resolve that difference. [Retired destination-only controls](../history/2026-10-10-destination-only-memory-model.md).
+
+## Type-level write authority
+
+[Option F](../design.md#verifier-guarantee-scope) is implemented as an optional
+pre-load authority builder, not a new verifier rule. For a function `f`, let
+`W(f)` be its original exact `(type, offset, width)` permissions and `T(f)` the
+BTF types independently recovered from its original source writes. For the
+replacement's requested writes `R(f)`, the builder supplies
+`W(f)` together with requests in `R(f)` whose type belongs to `T(f)`.
+Existing exact permissions survive incomplete type recovery. A read, a new
+replacement write or another function's source supplies no member of `T(f)`.
+The implementation is `tools/componentizer/effects/type_authority.h`.
+
+Type recovery follows source address computations, casts and agreeing
+alternatives, stopping at a loaded pointer whose pointee has a different
+source type. An unknown destination remains unresolved. In particular, a
+write outside a leading embedded record does not establish the enclosing
+type from that leading record alone. This is why the two exposed historical
+whole-image requests still gain no permission; recovery must not invent a
+container type or attribute a callee's writes to its caller.
+
+The existing binder maps each function's rows to the final BTF `func_info`
+index before `BPF_PROG_LOAD`; a missing function supplies no authority and
+ambiguous ownership fails. At a store the kernel still checks the active
+subprogram, destination type, exact offset and width, writable/non-NULL
+state and modeled lifetime. The ordinary typed-store checks separately
+validate bounds, stored pointee type, nullability, address space and modeled
+reference/RCU/ownership conditions. Widening the permission set changes none
+of those transfer checks. Under their existing assumptions, a newly permitted
+store has the same typed-memory obligations as an original permitted store.
+This is a conditional safety argument, not a proof of general object lifetime.
+
+The differential checker does not consume `T(f)` or the expanded permission
+table. It compares change-dependent effects against the original source and
+resident versions, so a permitted new field can still fail containment.
+F also supplies no [loop progress assumption](protocol-loops.md). Function
+tiers emitted by the builder describe pre-load preparation, not actual
+verifier reliance or admission. Type-version, context and co-running checks
+remain independent link obligations.
+
+The [F evidence](../../experiments/u-imports/type-authority-20261026/analysis.md)
+contains eight focused KVM load verdicts: exact-field versus same-type scalar
+and typed-pointer cases, forged/partial pointers, and unrelated owners/types.
+No F program executes in that run. The source cases show two expanded
+permissions that the differential contract still refuses. These controls
+are not a whole-image gain or a proof of all store forms. The
+[state review and evidence CSVs](../../experiments/u-imports/loop-state-20261026/analysis.md)
+map these existing observations to the argument; matched post-A–D whole-image
+admissions and frozen-name binding results remain pending.

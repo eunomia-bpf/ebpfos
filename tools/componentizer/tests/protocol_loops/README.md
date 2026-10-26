@@ -2,16 +2,11 @@
 
 `verifier.patch` is an experimental generic rule against kernel commit
 `973cde00bcc0432a6754c41b9aa6c5e178bcf8a1`. It is not installed in the shared
-kernel. Whole-image gain and automatic source-contract selection remain open.
+kernel. Whole-image gain remains open; the optional source selector is in `scope/loops.cpp`.
 
-A privileged program can declare the BTF function tag
-`loop:kernel_protocol`. At an active loop state, the rule uses the existing
-`states_equal(..., RANGE_WITHIN)` comparison and existing SCC backedge
-propagation. It removes the termination obligation only. It changes neither
-instruction limits nor pointer, stack, reference, locking or context checks.
-The tag is a progress assumption supplied at load time; it does not establish
-that an arbitrary changed loop follows the original Linux protocol. The
-differential effects check remains independent.
+The contract, state-comparison preconditions and conditional safety argument
+are in [the protocol-loop note](../../../../docs/idioms/protocol-loops.md).
+The ordinary state comparison runs before inspection of iterator stack slots.
 
 The fixtures cover a concurrent flag loop, balanced references, an unannotated
 loop, out-of-bounds reads including a value changed inside a loop, a reference
