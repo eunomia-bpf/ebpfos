@@ -55,9 +55,11 @@ Type recovery follows source address computations, casts and agreeing
 alternatives, stopping at a loaded pointer whose pointee has a different
 source type. An unknown destination remains unresolved. In particular, a
 write outside a leading embedded record does not establish the enclosing
-type from that leading record alone. This is why the two exposed historical
-whole-image requests still gain no permission; recovery must not invent a
-container type or attribute a callee's writes to its caller.
+type from that leading record alone. The original direct-type-only builder
+therefore grants neither of the two historical whole-image requests. The
+subobject builder can recognize contained storage without adding the enclosing
+type to the source-written set; recovery must not invent a container type or
+attribute a callee's writes to its caller.
 
 The existing binder maps each function's rows to the final BTF `func_info`
 index before `BPF_PROG_LOAD`; a missing function supplies no authority and
