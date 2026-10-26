@@ -120,6 +120,7 @@ int main(int argc, char **argv) {
         {"debug", loops.debug}, {"conflicting", loops.conflicting},
         {"E_candidate", loops.eligible()}, {"native_progress_preserved", progress},
         {"E_declared", Mode == "E" && loops.eligible() && progress},
+        {"E_present", loops.existing || (Mode == "E" && loops.eligible() && progress)},
         {"instructions_unchanged", same}}) << '\n';
   }
   if (verifyModule(*module, &errs())) return 3;

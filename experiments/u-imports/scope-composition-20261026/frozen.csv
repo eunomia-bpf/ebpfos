@@ -1,0 +1,3 @@
+cohort,names,present,E_before,E_after,E_lost,type_pairs_lost,type_pairs_added,scope
+3707,3707,3707,67,67,0,0,0,source metadata/type inventory; no compiler admission or binding replay
+1465,1465,1465,10,10,0,0,0,source metadata/type inventory; no compiler admission or binding replay

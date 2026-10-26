@@ -1,0 +1,13 @@
+item,count,scope
+source_functions,20965,canonical original source; not prepared-unit compiler pairs
+C_changed_functions,464,canonical source; no compiler/verifier gain measured
+C_changed_calls,775,same C report with and without E
+C_native_entries,297,emitted IR only; not registered in this step
+E_before_C,1250,actual tag presence; not a tier
+E_after_C,1250,actual tag presence; not a tier
+E_lost,0,zero source tag losses
+E_added,0,zero new source tags from C
+E_and_C_functions,60,source overlap; not predicted admissions
+E_declared_after_C,0,original-source comparison withholds contracts
+repeat_after_C_refused,1,existing E against raw original refuses with exit 3
+E_bitcode_matches_prior,1,report field does not change prepared bitcode

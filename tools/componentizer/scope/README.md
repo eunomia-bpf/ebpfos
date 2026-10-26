@@ -70,6 +70,15 @@ lists. It supplies no verifier or binding verdict. A noncanonical-order
 fixture distinguishes preserving output from the old writer even when the
 structural hashes agree. [Serialized-input checks and CSVs](../../../experiments/u-imports/loop-order-20261026/analysis.md).
 
+`E_present` reports the actual function tag separately from new declarations
+and candidate selection. `tools/eval/whole_image/scope_composition.py` checks
+C/E source preparation and F's original-type/field tables, including both
+frozen name lists; its config supplies the source, BTF files and executables.
+The [composition results](../../../experiments/u-imports/scope-composition-20261026/analysis.md)
+cover metadata and LLVM input preservation only. Pipeline ordering and the
+progress assumptions are described in the
+[protocol-loop argument](../../../docs/idioms/protocol-loops.md#preserving-the-native-premise).
+
 `--image IMAGE_BTF INPUT.bc A|B OUTPUT.bc` inspects the original source before
 preparation. This retains functions that failed the archived compiler; a late
 scan of only successful units misses those possible gains.

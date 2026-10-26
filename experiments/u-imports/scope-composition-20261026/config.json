@@ -1,0 +1,18 @@
+{
+  "work": "/var/tmp/ebpfos-u-scope-composition-20261026/pipeline",
+  "source": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+  "source_btf": "/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf",
+  "image_btf": "/workspaces/repository/.build/wk-link-image/image/vmlinux",
+  "loops": "/var/tmp/ebpfos-u-scope-composition-20261026/scope-loops",
+  "C": "/var/tmp/ebpfos-u-scope-composition-20261026/scope-C",
+  "fields": "/var/tmp/ebpfos-u-scope-composition-20261026/fields",
+  "names": "results/u-source-memory-20261025/frozen-names.json",
+  "original_types": "results/u-written-types-20261026/final-types.tsv.gz",
+  "original_fields": "results/u-written-types-20261026/fields.tsv.gz",
+  "previous_E": "results/u-loop-order-20261026/preserved-E.bc.gz",
+  "raw": "results/u-scope-composition-20261026",
+  "C_producer": "committed de742a76f6; fresh build; transitive source retained",
+  "scope": "whole-source C/E metadata composition and F inventory preservation; no compiler admission, verification or binding result",
+  "default_pipeline_changed": false,
+  "whole_image_post_A_D": false
+}

@@ -77,6 +77,17 @@ It cannot establish an external binding's behavior or the progress of a
 producer outside the supplied module. Subsequent compilation must preserve
 the source behavior under the design's ordinary lowering obligations.
 
+Select E on the native source before lowering C's indirect calls. C changes
+the instruction module, so assigning E afterward against the raw original
+correctly supplies no contract; trying to reassign retained E after lowering
+fails the same source comparison. The
+[whole-source composition measurements](../../experiments/u-imports/scope-composition-20261026/analysis.md)
+retain all 1,250 E tags through C, including 60 functions changed by both
+options. The selector's `E_present` report records metadata already present
+or just emitted; it establishes neither a valid kernel contract nor actual
+verifier use. Original written types for F remain source inputs independent
+of the lowered representation.
+
 The differential effects check is independent. A changed read-only traversal
 or producer can stay within shared-state effects while failing to terminate.
 Likewise, [type-level write authority](kernel-writes.md#type-level-write-authority)

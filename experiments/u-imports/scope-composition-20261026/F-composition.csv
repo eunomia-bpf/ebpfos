@@ -1,0 +1,6 @@
+item,before,after,scope
+written_function_type_pairs,12553,12553,original source inventory; no new type authority
+pairs_lost,0,0,zero losses
+pairs_added,0,0,zero additions
+field_authority_rows,3124011,3124011,byte-identical table against original source output
+field_table_matches_prior,1,1,same field table bytes; no new verifier load

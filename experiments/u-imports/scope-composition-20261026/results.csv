@@ -1,0 +1,10 @@
+step,item,count,scope
+failure_table,post_A_D_whole_image_complete,0,complete matched admissions remain pending
+E,retained_tags,1250,whole-source preparation only
+E,C_E_overlap,60,same source selection; no predicted gains
+E,source_controls,18,fresh presence and repeated-preparation controls
+E,older_frozen_present,3707,fresh source metadata/hash/use comparison; no binding replay
+E,latest_frozen_present,1465,fresh source metadata/hash/use comparison; no binding replay
+F,preserved_function_type_pairs,12553,fresh source projection; no authority expansion
+effects,engine_changes,0,no effects replay; saved study remains 23/103 checkable and six allowed
+execution,new_KVM_guests,0,no new load or execution

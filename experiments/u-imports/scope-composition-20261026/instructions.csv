@@ -1,0 +1,2 @@
+functions,hash_changes,new_verifier_runs,use_order_changes,scope
+20965,0,0,0,C versus E-then-C detailed hash and ordinary local SSA uses; diagnostic only

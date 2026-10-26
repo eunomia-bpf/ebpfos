@@ -54,6 +54,7 @@ def main():
     rows = []
     for name, selected in expected.items():
         assert data[name]['E_declared'] == selected, (name, data[name])
+        assert data[name]['E_present'] == selected, (name, data[name])
         assert data[name]['instructions_unchanged']
         rows.append(dict(case=name,expected_E=int(selected),passed=1))
     assert data['irreducible']['irreducible']
@@ -66,6 +67,8 @@ def main():
          '--original', out / 'source.bc',
          '--report', out / 'repeated.jsonl', '--output', out / 'repeated.bc'])
     assert not any(r['E_declared'] for r in map(json.loads, (out / 'repeated.jsonl').read_text().splitlines()))
+    repeated = {r['function']: r for r in map(json.loads, (out / 'repeated.jsonl').read_text().splitlines())}
+    assert all(repeated[name]['E_present'] == selected for name, selected in expected.items())
     rows.append(dict(case='no_duplicate_or_replaced_contract',expected_E=0,passed=1))
     run(['opt-18', '-passes=strip', out / 'source.bc', '-o', out / 'no-debug.bc'])
     run([args.tool.resolve(), '--input', out / 'no-debug.bc', '--mode', 'E',
