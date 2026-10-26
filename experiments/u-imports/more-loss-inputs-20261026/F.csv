@@ -1,0 +1,11 @@
+option,function,source_known_written_types,unresolved_destinations,opaque_callee_records,missing_field_authority,diagnostic_class,common_authority_equal,local_authority_equal,new_F_permissions,new_F_tier
+A,arch_remove_reservations,1,0,0,False,untrusted destination before field permission,True,True,0,False
+A,ptrace_fill_bp_fields,1,2,5,False,untrusted nonnull requires nominal caller pointer,True,True,0,False
+A,amd_fill_cpuid4_info,1,0,5,False,untrusted nonnull requires nominal caller pointer,True,True,0,False
+A,cacheinfo_hygon_init_llc_id,1,0,1,False,untrusted destination before field permission,True,True,0,False
+A,parse_legacy,1,0,2,False,untrusted nonnull requires nominal caller pointer,True,True,0,False
+A,cpu_detect_cache_sizes,1,0,2,False,untrusted destination before field permission,True,True,0,False
+A,cpu_detect,1,0,2,False,untrusted destination before field permission,True,True,0,False
+A,get_cpu_address_sizes,1,0,1,False,untrusted destination before field permission,True,True,0,False
+B,get_topology_cpu_type_name,0,0,0,False,nullable trusted formal passed to nonnull callee,True,True,0,False
+B,parse_legacy,1,0,2,False,generated map caller lacks trusted object,True,True,0,False

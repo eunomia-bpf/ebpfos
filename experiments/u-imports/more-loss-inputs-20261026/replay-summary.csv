@@ -1,0 +1,4 @@
+arm,objects,own_admitted,complete_loads,own_body_losses,complete_load_losses,whole_image
+baseline,9,9,9,0,0,False
+A,8,0,0,8,8,False
+B,2,0,0,2,2,False

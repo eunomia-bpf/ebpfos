@@ -1,0 +1,5 @@
+option,failure_class,selected_pairs,rank,whole_image
+A,untrusted destination before field permission,5,1,False
+A,untrusted nonnull requires nominal caller pointer,3,2,False
+B,generated map caller lacks trusted object,1,3,False
+B,nullable trusted formal passed to nonnull callee,1,4,False

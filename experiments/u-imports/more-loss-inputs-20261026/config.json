@@ -1,0 +1,22 @@
+{
+  "raw": "results/u-more-loss-inputs-20261026",
+  "selected_loss_pairs": 10,
+  "baseline_objects": 9,
+  "option_objects": 10,
+  "whole_image": false,
+  "post_A_D": false,
+  "compiler_changes": false,
+  "verifier_changes": false,
+  "runtime_checks_inserted": false,
+  "image": "results/u-loss-inputs-20261026/image.bzImage",
+  "image_sha256": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+  "compiler_identity": "results/wk-20261026T031352Z/identity.json.gz",
+  "selected_inputs": "results/u-next-loops-20261026/additional-pair-inputs",
+  "retained_class_table": "experiments/u-imports/next-loops-20261026/failure-classes.csv",
+  "retained_class_variants": 4479,
+  "new_KVM_runs": 1,
+  "new_BPF_loads": 19,
+  "Linux_bodies_executed": 0,
+  "frozen_binding_replay": false,
+  "whole_image_gain_measured": false
+}

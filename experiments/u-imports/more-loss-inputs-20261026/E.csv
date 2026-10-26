@@ -1,0 +1,11 @@
+option,function,source_loops,source_finite_loops,source_unknown_loops,source_E_candidate,fresh_stop_is_loop,E_applied,new_E_loads,new_tier
+A,arch_remove_reservations,0,0,0,False,False,False,0,False
+A,ptrace_fill_bp_fields,0,0,0,False,False,False,0,False
+A,amd_fill_cpuid4_info,0,0,0,False,False,False,0,False
+A,cacheinfo_hygon_init_llc_id,0,0,0,False,False,False,0,False
+A,parse_legacy,2,2,0,False,False,False,0,False
+A,cpu_detect_cache_sizes,0,0,0,False,False,False,0,False
+A,cpu_detect,0,0,0,False,False,False,0,False
+A,get_cpu_address_sizes,0,0,0,False,False,False,0,False
+B,get_topology_cpu_type_name,0,0,0,False,False,False,0,False
+B,parse_legacy,2,2,0,False,False,False,0,False

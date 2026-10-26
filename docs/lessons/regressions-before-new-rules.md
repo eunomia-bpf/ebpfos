@@ -2,6 +2,18 @@
 
 A compiler that gains functions while losing previously admitted ones needs explicit regression ownership. Net improvement alone can hide a damaged common-kernel path.
 
+The [additional October26 paired replay and CSVs](../../experiments/u-imports/more-loss-inputs-20261026/analysis.md)
+reproduces ten more selected losses with nineteen fresh loads: nine baseline
+objects admit, eight A and two B objects reject. Five A failures concern
+untrusted write destinations before field permission lookup; three concern
+untrusted/non-null formals whose map-backed caller lacks a matching BTF
+pointee. The two B failures preserve real trusted/nullability obligations.
+All actual common/local authority bytes match; F cannot make an untrusted
+destination writable. Five pairs preserve instructions and non-tag BTF
+records, including a second trusted-tag-only B pair. Keep the generic read,
+write and argument-transport contracts distinct; do not infer a causal
+compiler commit or repaired binding from these selected rejections.
+
 The [October26 A/B input comparison and CSVs](../../experiments/u-imports/loss-inputs-20261026/analysis.md)
 replays all fifteen known selected loss pairs: eleven baseline objects admit,
 while nine A and six B objects refuse. Fourteen pairs change instructions.
