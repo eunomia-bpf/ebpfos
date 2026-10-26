@@ -1,0 +1,20 @@
+{
+  "input_snapshots": {
+    "C-functions.csv": "experiments/p-verifier-scope-20261026/current-source/native-return-width/C-compiler/functions.csv",
+    "width-compiler.csv": "experiments/p-verifier-scope-20261026/current-source/native-return-width/compiler.csv",
+    "width-frozen.csv": "experiments/p-verifier-scope-20261026/current-source/native-return-width/frozen.csv",
+    "fixtures.csv": "experiments/p-verifier-scope-20261026/current-source/native-return-width/fixtures.csv",
+    "E.jsonl.gz": "results/u-scope-composition-20261026/pipeline/E.jsonl.gz",
+    "source-types.tsv.gz": "results/u-written-types-20261026/final-types.tsv.gz",
+    "WK-compiler.csv": "experiments/wk-scope-compiler-intake-20261026/results.csv",
+    "WK-frozen.csv": "experiments/wk-scope-compiler-intake-20261026/frozen.csv",
+    "U-compiler.csv": "experiments/u-imports/option-compiler-20261026/compiler-counts.csv",
+    "U-frozen.csv": "experiments/u-imports/option-compiler-20261026/frozen.csv",
+    "failure-classes.csv": "experiments/u-imports/option-compiler-20261026/failure-classes.csv"
+  },
+  "raw": "results/u-native-result-scope-20261026",
+  "scope": "six completed C native-result normalization changes and saved KVM controls; no whole-image admission measurement",
+  "applied_options": [],
+  "post_A_D": false,
+  "default_pipeline_changed": false
+}

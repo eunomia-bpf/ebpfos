@@ -1,0 +1,7 @@
+function,known_written_types,unresolved_write_records,source_authority_request_emitted,new_authority_rows,whole_image_admission_gain_measured
+default_do_nmi,1,13,False,0,False
+pat_pfn_immune_to_uc_mtrr,0,4,False,0,False
+dequeue_task,0,2,False,0,False
+bpf_map_fd_get_ptr,1,7,False,0,False
+mapping_seek_hole_data,2,44,False,0,False
+folio_mark_dirty,1,5,False,0,False

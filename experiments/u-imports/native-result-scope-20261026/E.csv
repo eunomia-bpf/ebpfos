@@ -1,0 +1,7 @@
+function,source_E_candidate,source_loops,source_unknown_loops,new_contracts,whole_image_admission_gain_measured
+default_do_nmi,False,1,1,0,False
+pat_pfn_immune_to_uc_mtrr,False,0,0,0,False
+dequeue_task,False,0,0,0,False
+bpf_map_fd_get_ptr,False,0,0,0,False
+mapping_seek_hole_data,False,4,3,0,False
+folio_mark_dirty,False,0,0,0,False

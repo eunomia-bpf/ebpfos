@@ -1,0 +1,9 @@
+step,metric,value,scope
+failure_table,WK_separate_compiler_and_frozen_rows_match,16,saved outputs; not combined A-D admissions
+failure_table,C_original_compiler_failures_retained,4127,previous ranking; six changed units remain compiled
+E,changed_C_units_with_source_E_candidate,0,six normalization changes; no new E contract
+F,changed_C_units_with_known_written_types,4,source inventory only; zero requests/permissions
+effects,retained_source_pairs,103,23 checkable; three allowed; not replayed
+effects,P_narrow_result_mismatches_before,1024,2048 synthetic callbacks; saved real KVM output
+effects,P_narrow_result_mismatches_after,0,2048 synthetic callbacks; saved real KVM output
+execution,new_U_compiler_or_KVM_runs,0,saved-result intake only

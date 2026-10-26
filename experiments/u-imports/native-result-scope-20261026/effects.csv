@@ -1,0 +1,4 @@
+case,calls,mismatches,loader_rc,scope,new_U_KVM_runs
+C-narrow-direct,2048,1024,1,synthetic C field-call fixture; no Linux admission gain,0
+C-narrow-fixed,2048,0,0,synthetic C field-call fixture; no Linux admission gain,0
+C-long-fixed-matched,2048,0,0,synthetic C field-call fixture; no Linux admission gain,0
