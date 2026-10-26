@@ -1,0 +1,3 @@
+option,scope,functions,before_compiled,compiled,before_own_admitted,own_admitted,own_gains,own_losses,before_closure,closure
+C,originals,60,0,60,0,0,,,0,0
+C,helpers,0,0,0,0,0,,,0,0

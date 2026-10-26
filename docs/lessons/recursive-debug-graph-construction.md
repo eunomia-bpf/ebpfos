@@ -23,3 +23,5 @@ The importer completed distinct native records and recursive prototypes through 
 ## Notice it early
 
 Import two initially empty records with different eventual members, and a callback referring back to its containing type. Inspect final BTF and repeat the pass; verify cached unsupported members cannot become supported by being visited again.
+
+The [October26 scope-interface regression and CSVs](../../experiments/p-verifier-scope-20261026/current-source/prototype-repair/analysis.md) repeat a context-sensitive cache failure: a prototype first visited inside an owner record retained forward-declared pointer arguments when reused as an outer native interface. Native DWARF and BPF BTF then disagreed on record kinds. Import each outer argument at its own level. The old executable fails the two-field host control; the repaired one passes, and all 21 comparable KVM import failures advance without creating a body admission. Nominal nested declarations are not permission to discard an outer interface.

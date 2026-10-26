@@ -1,0 +1,3 @@
+list,names,affected_inputs,before_compiled,C_compiled,compiler_losses,new_verifier_binding_comparison
+old,3707,39,0,29,0,False
+new,1465,1,1,1,0,False

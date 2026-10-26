@@ -1,0 +1,6 @@
+failure_class,functions
+pointer_provenance,25
+load_entry,15
+btf_prototype,11
+ownership,8
+verifier_limit,1

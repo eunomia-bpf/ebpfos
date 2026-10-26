@@ -1,0 +1,4 @@
+run,module_rc,load_rc,calls,mismatches,actual,expected,negative,whole_image_gain_measured
+C-v3-fixture-positive,0,0,2048,0,1031,1031,,False
+C-v3-fixture-owner,0,5,0,,,,owner,False
+C-v3-fixture-context,0,5,0,,,,context,False

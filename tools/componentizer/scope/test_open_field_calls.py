@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exercise source field identity, effects and actual host callback behavior."""
-import argparse,contextlib,json,subprocess,tempfile
+import argparse,contextlib,json,re,subprocess,tempfile
 from pathlib import Path
 
 
@@ -100,6 +100,29 @@ int wrong_abi(struct operations *ops, int value) {
         run([tool,segment_bc,btf,w/'segment-compiled.bc',w/'segment-native.bc',w/'segment-report.json'])
         segment_data=json.loads((w/'segment-report.json').read_text())
         assert segment_data['changed_calls']==0 and segment_data['calls'][0]['reason']=='owner_address_space',segment_data
+        repeated=w/'repeated.c';repeated_bc=w/'repeated.bc';repeated_btf=w/'repeated.o'
+        repeated.write_text('''
+struct first {long value;}; struct second {long value;};
+struct methods {long (*a)(struct first *,long);long (*b)(struct second *,long);};
+long first_call(struct methods *m,struct first *v,long n){return m->a(v,n);}
+long second_call(struct methods *m,struct second *v,long n){return m->b(v,n);}
+''')
+        run(['clang-18','-O1','-g','-fno-eliminate-unused-debug-types','-emit-llvm','-c',repeated,'-o',repeated_bc])
+        run(['clang-18','-target','bpf','-O1','-g','-fno-eliminate-unused-debug-types','-c',repeated,'-o',repeated_btf])
+        run([tool,repeated_bc,repeated_btf,w/'repeated-compiled.bc',w/'repeated-native.bc',w/'repeated-report.json'])
+        report=json.loads((w/'repeated-report.json').read_text())
+        assert report['changed_calls']==2,report
+        entry_second=next(row['entry']for row in report['calls']if row['function']=='second_call')
+        text=run(['llvm-dis-18',w/'repeated-native.bc','-o','-']).stdout.decode()
+        metadata=dict(re.findall(r'^!(\d+) = (.*)$',text,re.M))
+        definition=next(line for line in text.splitlines()if line.startswith('define ')and '@'+entry_second+'('in line)
+        scope=metadata[re.search(r'!dbg !(\d+)',definition)[1]]
+        prototype=metadata[re.search(r'type: !(\d+)',scope)[1]]
+        signature=metadata[re.search(r'types: !(\d+)',prototype)[1]]
+        arguments=re.findall(r'!(\d+)|\bnull\b',signature)
+        pointer=metadata[arguments[2]]
+        record=metadata[re.search(r'baseType: !(\d+)',pointer)[1]]
+        assert 'name: "second"'in record and 'size: 64'in record and 'DIFlagFwdDecl'not in record,record
         entry=by['plain']['entry']
         # Native fixture only: synthetic callbacks, never an OS execution claim.
         harness=w/'harness.c';harness.write_text('''

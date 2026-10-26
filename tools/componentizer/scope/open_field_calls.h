@@ -61,7 +61,13 @@ struct OpenFieldCalls {
       return prior->second->getFunctionType()==type ? prior->second:nullptr;
     auto &debug=descriptions.debug;auto &types=descriptions.types;
     types.supported=true;
-    auto *logical=dyn_cast_or_null<DISubroutineType>(types.get(prototype));
+    // A field prototype may already have been imported inside its owner's
+    // layout. Its nested pointer descriptions can be forward declarations.
+    // Each native argument is an outer interface: import its type at this
+    // level so LLVM's BTF and native DWARF agree on record kinds.
+    SmallVector<Metadata *,6> logicalArguments{types.get(field->type)};
+    for(unsigned i=0;i<btf_vlen(field);++i)logicalArguments.push_back(types.get(btf_params(field)[i].type));
+    auto *logical=debug.createSubroutineType(debug.getOrCreateTypeArray(logicalArguments));
     auto *object=types.get(record);
     CheckedSourceABI abi(source.image,physical,prototype,native.getTargetTriple());
     auto *flattened=logical ? abi.signature(logical,debug):nullptr;

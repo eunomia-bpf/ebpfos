@@ -1,0 +1,2 @@
+source_originals,C_candidate_originals,original_call_sites,all_call_sites,native_interfaces,compiled_changed_units,before_compiled_changed_units,compiler_gains,compiler_losses,leaf_controls,leaf_body_admissions,comparable_prior_ABI_failures,remaining_ABI_failures_in_replay,whole_image_admission_gain_measured
+20965,497,833,895,315,393,64,329,0,60,0,21,0,False
