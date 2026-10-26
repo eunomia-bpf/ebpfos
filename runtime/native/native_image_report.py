@@ -1,0 +1,126 @@
+"""Read native image switching evidence, frozen plans and remaining classes."""
+import argparse
+from collections import Counter
+import csv
+import gzip
+import io
+import json
+from pathlib import Path
+import statistics
+from runtime.link.link_units import read, units, transactions
+from runtime.link.pipeline import ROOT
+
+
+def main(arguments=None):
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config',type=Path,required=True)
+    parser.add_argument('--raw',type=Path,required=True)
+    parser.add_argument('--csv',type=Path,required=True)
+    args=parser.parse_args(arguments)
+    config=json.loads(args.config.read_text());raw=args.raw.resolve()
+    versions=raw/config['versions'];run=raw/config['run']/'native-link'
+    def unpack(path):return gzip.decompress(path.read_bytes()).decode()
+    def table(name):return list(csv.DictReader(io.StringIO(unpack(run/(name+'.gz')))))
+    assert unpack(run/'controller.rc.gz').strip()=='0'
+    manifest=[line.split() for line in (versions/'functions-ready.tsv').read_text().splitlines()]
+    linked={row[0]for row in manifest};assert len(linked)==len(manifest)
+    operations=table('transactions.csv');switches=[r for r in operations if r['step'].startswith('switch-')]
+    assert [(int(r['from']),int(r['to']))for r in switches]==[(0,1),(1,2),(2,1),(1,0)]
+    assert all(int(r['result'])==0 and r['state']==r['to']for r in switches)
+    assert any(r['step']=='invalid-last-member'and int(r['result'])<0 and r['state']=='-1'for r in operations)
+    stale=[r for r in operations if r['step']=='stale-from']
+    assert len(stale)==2 and all(r['result']=='-116'and r['state']=='1'for r in stale)
+    entries=table('entry-bytes.csv');original={r['function']:r for r in entries if r['round']=='-1'}
+    assert set(original)==linked and len(entries)==len(linked)*5
+    for r in entries:
+        assert r['matched']=='1'
+        if r['generation']=='0':assert r['actual']==original[r['function']]['actual']
+        else:
+            instruction=bytes.fromhex(r['actual']);assert instruction[0]==0xe9
+            assert int(r['site'],16)+5+int.from_bytes(instruction[1:],'little',signed=True)==int(r['expected_target'],16)
+    oracle=raw/config['oracle'];assert unpack(oracle/'controller.rc.gz').strip()=='0'
+    expected=gzip.decompress((oracle/'workload.stdout.gz').read_bytes())
+    outputs=sorted(run.glob('workload*.stdout.gz'));assert len(outputs)==5
+    assert all(gzip.decompress(path.read_bytes())==expected for path in outputs)
+    receipts=[json.loads(line)for line in unpack(run/'workloads.jsonl.gz').splitlines()]
+    assert len(receipts)==5 and all(not r.get('errno')for r in receipts)
+    before=units(read(ROOT/config['before_inventory']));after=units(read(raw/config['after_inventory']))
+    source_status={r['function']:r['status']for r in json.loads((versions/'versions.json').read_text())['functions']}
+    reservation=json.loads(gzip.decompress((raw/'image-build/native-entry-reservations.json.gz').read_bytes()))['reservations']
+    reserved={r['function']:r['status']for r in reservation['functions']}
+    intake={r['function']:r for r in json.loads(gzip.decompress((raw/'sources.json.gz').read_bytes()))}
+    closed={r['function']for r in json.loads((raw/'callable-roots.json').read_text())['functions']if r['status']!='candidate'}
+    def refusal(name):
+        if name in linked:return None
+        if intake.get(name,{}).get('source_error'):return intake[name]['source_error']
+        if name in closed:return 'source_requires_closed_call_invariants'
+        status=source_status.get(name,'source_unavailable')
+        if status=='source_entry_not_reserved':return reserved.get(name,status)
+        if status=='compiled_ir':return 'source_btf_absent'
+        return status
+    rows=[]
+    def add(section,cohort,metric,value,unit,detail):rows.append([section,cohort,metric,value,unit,detail])
+    add('execution','image','canonical_functions',20965,'functions','fixed denominator; generated versions are excluded')
+    add('execution','image','native_entries_switched',len(linked),'entry bodies','same-source native code; not eBPF admissions')
+    add('execution','image','source_native_generations',2,'generations','compiled IR bodies share original globals and call original entries')
+    add('execution','image','switches_and_restores',len(switches),'operations','one journal; stock text patcher; all results zero')
+    add('execution','image','entry_states_checked',len(entries),'entry states','all JMP targets decoded independently; originals restored exactly')
+    add('execution','image','workload_matches',len(outputs),'windows','all five outputs equal separate native Linux')
+    add('execution','image','stale_requests_refused',len(stale),'requests','active generation remains one')
+    elapsed=[int(r['end_ns'])-int(r['begin_ns'])for r in switches]
+    for label,value in [('minimum',min(elapsed)),('median',statistics.median(elapsed)),('maximum',max(elapsed))]:
+        add('timing','image','switch_'+label,value,'ns','four kernel control intervals including text synchronization; no per-call timing claim')
+    for r in switches:add('timing','image','switch_'+r['from']+'_to_'+r['to'],int(r['end_ns'])-int(r['begin_ns']),'ns','kernel control interval')
+    previous=raw/config['previous_run']/'native-link';old_count=int(next(csv.DictReader(io.StringIO(unpack(previous/'transactions.csv.gz'))))['count'])
+    add('execution','image','entries_before_prototype_copy',old_count,'entry bodies','separate successful KVM run; different-prototype candidates omitted')
+    add('execution','image','entries_gained_by_prototype_copy',len(linked)-old_count,'entry bodies','completed source prototypes retained on IR-identical native bodies')
+    add('scope','image','protected_admissions',0,'functions','all replacement bodies are native staged exceptions')
+    text_comparison=json.loads((raw/'text-comparison.json').read_text())
+    assert text_comparison['same_native_text']
+    add('compiler','image','unchanged_native_text_bytes',text_comparison['text_bytes'],'bytes','BTF prototype completion changes no native text bytes')
+    for suite,count in [('native',109),('image',5)]:
+        control=unpack(raw/'controls'/(suite+'.log.gz'))
+        assert f'Ran {count} tests' in control and control.rstrip().endswith('OK')
+        add('host_controls',suite,'passed',count,'tests','compiler diagnostics; execution claims use KVM evidence separately')
+    classes=Counter();class_symbols=Counter();canonical_plans=None
+    for label,filename in config['cohorts'].items():
+        names=(ROOT/filename).read_text().split();old=transactions(before,[[name]for name in names]);new=transactions(after,[[name]for name in names])
+        lost=[name for name,a,b in zip(names,old,new)if a['status']=='prepared'and b['status']!='prepared']
+        for metric,value in [('names',len(names)),('before_prepared',sum(r['status']=='prepared'for r in old)),('after_prepared',sum(r['status']=='prepared'for r in new)),('lost',len(lost)),('gained',sum(a['status']!='prepared'and b['status']=='prepared'for a,b in zip(old,new)))]:
+            add('frozen_plans',label,metric,value,'source selections','source-unit plans; not verifier admission counts')
+        if lost:raise RuntimeError('source plan losses: '+', '.join(lost))
+        complete=[r for r in old if r['status']=='prepared'and set(r['symbols'])<=linked]
+        add('native_coverage',label,'complete_recorded_entry_sets',len(complete),'source selections','every entry in the earlier recorded unit was switched; invocation of every body is not established')
+        add('native_coverage',label,'prepared_selections_not_covered',sum(r['status']=='prepared'for r in old)-len(complete),'source selections','at least one native entry remains unsupported')
+        if label=='canonical-20965':canonical_plans=old
+    for plan in canonical_plans:
+        reasons=({r['reason']for r in plan['refusals']}if plan['status']!='prepared'else{refusal(name)for name in plan['symbols']}-{None})
+        classes.update(reasons)
+    for name in intake:
+        reason=refusal(name)
+        if reason:class_symbols[reason]+=1
+    for rank,(reason,count)in enumerate(classes.most_common(),1):
+        add('failure_class','canonical-20965',reason,count,'source selections',f'rank={rank}; classes overlap; native entry bodies={class_symbols[reason]}')
+    syscall_table={}
+    for line in (ROOT/config['syscall_table']).read_text().splitlines():
+        fields=line.split()
+        if len(fields)>=4 and fields[0].isdigit()and fields[1]in ['common','64']:syscall_table[int(fields[0])]='__x64_'+fields[3]
+    witnessed=set()
+    for path in sorted(run.glob('syscalls-generation-*.csv.gz')):
+        generation=path.name.split('-')[-1].split('.')[0]
+        data=list(csv.DictReader(io.StringIO(unpack(path))))
+        exits=[r for r in data if r['event']=='exit'and int(r['syscall'])>=0]
+        observed=sorted({syscall_table.get(int(r['syscall']))for r in exits}&linked)
+        plans=transactions(before,[[name]for name in observed])
+        observed={name for name,plan in zip(observed,plans)if plan['status']=='prepared'and set(plan['symbols'])<=linked}
+        add('syscall_observation',generation,'completed_syscalls',len(exits),'returns','stock ptrace; registers are never modified')
+        add('syscall_observation',generation,'paths_with_complete_patched_entry_sets',len(observed),'syscall handlers','syscall-table declarations joined to checked entry sets; not per-body counters')
+        if generation!='0':witnessed.update(observed)
+    add('syscall_observation','replaced','distinct_paths',len(witnessed),'syscall handlers','completed syscall paths in generations one and two; each recorded entry is patched')
+    args.csv.parent.mkdir(parents=True,exist_ok=True)
+    with args.csv.open('w')as stream:
+        writer=csv.writer(stream,lineterminator='\n');writer.writerow(['section','cohort','metric','value','unit','detail']);writer.writerows(rows)
+    print(json.dumps(dict(entries=len(linked),entry_checks=len(entries),workload_matches=len(outputs),observed_syscall_paths=len(witnessed))))
+
+
+if __name__=='__main__':main()

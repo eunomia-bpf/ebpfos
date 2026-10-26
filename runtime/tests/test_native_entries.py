@@ -11,6 +11,62 @@ from runtime.native.native_entries import aggregate_members, source_member, rese
 
 
 class EntryArchives(unittest.TestCase):
+    def test_entry_reservation_compares_a_self_callback(self):
+        tool=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
+        if not tool:self.skipTest('set RT_NATIVE_ENTRY_RESERVER')
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'functions').write_text('entry\n')
+            (root/'source.c').write_text('extern int walk(int (*)(int),int);int entry(int x){return x?walk(entry,x-1):7;}')
+            def run(*args):return subprocess.run(list(map(str,args)),capture_output=True,check=True)
+            run('clang-18','-O2','-g','-fcf-protection=branch','-emit-llvm','-c',root/'source.c','-o',root/'source.bc')
+            run(tool,root/'source.bc',root/'functions',root/'reserved.bc')
+            (root/'main.c').write_text('int entry(int);int walk(int(*f)(int),int x){return f(x);}extern void **ebpfos_native_entry_functions;int main(void){int(*f)(int)=ebpfos_native_entry_functions[0];return f!=entry||f(3)!=7;}')
+            run('clang-18',root/'reserved.bc',root/'main.c','-o',root/'check');run(root/'check')
+
+    def test_source_pin_retains_weak_alias_without_selecting_its_fallback(self):
+        tool=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
+        if not tool:self.skipTest('set RT_NATIVE_ENTRY_RESERVER')
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'functions').write_text('entry\n')
+            (root/'source.c').write_text('static int fallback(int x,int y){return x+y;}extern typeof(fallback) entry __attribute__((weak,alias("fallback")));int original(int x){return fallback(x,7);}')
+            def run(*args):return subprocess.run(list(map(str,args)),capture_output=True,check=True)
+            run('clang-18','-O2','-g','-fcf-protection=branch','-emit-llvm','-Xclang','-disable-llvm-passes','-c',root/'source.c','-o',root/'raw.bc')
+            run(tool,'--prepare-source',root/'raw.bc',root/'functions',root/'prepared.bc')
+            run('opt-18','-passes=default<O2>',root/'prepared.bc','-o',root/'optimized.bc')
+            ir=run('llvm-dis-18',root/'optimized.bc','-o','-').stdout.decode()
+            self.assertIn('@entry = weak',ir)
+            body=next(line for line in ir.splitlines() if line.startswith('define internal'))
+            self.assertNotIn('fastcc',body);self.assertEqual(body.count('i32 noundef'),2)
+            # Taking the address must not authorize the weak alias as a version.
+            refused=subprocess.run([str(tool),str(root/'optimized.bc'),str(root/'functions'),str(root/'reserved.bc')],capture_output=True)
+            self.assertNotEqual(refused.returncode,0)
+            (root/'main.c').write_text('int entry(int,int),original(int);int main(void){return entry(3,7)!=10||original(3)!=10;}')
+            run('clang-18',root/'optimized.bc',root/'main.c','-o',root/'fallback');run(root/'fallback')
+            (root/'strong.c').write_text('int entry(int x,int y){return x-y;}')
+            (root/'main.c').write_text('int entry(int,int),original(int);int main(void){return entry(3,7)!=-4||original(3)!=10;}')
+            run('clang-18',root/'optimized.bc',root/'strong.c',root/'main.c','-o',root/'strong');run(root/'strong')
+
+    def test_source_pin_refuses_a_differently_typed_alias(self):
+        tool=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
+        if not tool:self.skipTest('set RT_NATIVE_ENTRY_RESERVER')
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'functions').write_text('entry\n')
+            (root/'source.ll').write_text('target triple = "x86_64-pc-linux-gnu"\n@entry = weak alias i64 (i32), ptr @fallback\ndefine internal i32 @fallback(i32 %x) { ret i32 %x }\n')
+            q=subprocess.run([str(tool),'--prepare-source',str(root/'source.ll'),str(root/'functions'),str(root/'prepared.bc')],capture_output=True)
+            self.assertNotEqual(q.returncode,0);self.assertFalse((root/'prepared.bc').exists())
+
+    def test_partial_source_pin_reports_missing_assembly_alias(self):
+        tool=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
+        if not tool:self.skipTest('set RT_NATIVE_ENTRY_RESERVER')
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'functions').write_text('entry\nmissing\n')
+            (root/'source.ll').write_text('target triple = "x86_64-pc-linux-gnu"\nmodule asm ".weak missing\\0A.set missing,entry"\ndefine i32 @entry(i32 %x) { ret i32 %x }\n')
+            q=subprocess.run([str(tool),'--prepare-source-partial',str(root/'source.ll'),str(root/'functions'),str(root/'prepared.bc')],capture_output=True)
+            self.assertEqual(q.returncode,0,q.stderr)
+            rows=json.loads(q.stdout)['source_entries']
+            self.assertEqual(rows[-1],dict(function='missing',status='source_definition_absent'))
+            self.assertEqual(rows[0]['function'],'entry')
+
     def test_source_addresses_retain_private_formals_before_optimization(self):
         tool=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
         if not tool:self.skipTest('set RT_NATIVE_ENTRY_RESERVER')

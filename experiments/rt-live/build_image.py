@@ -63,6 +63,7 @@ def main():
  p.add_argument('--scalar-import-objects',type=Path,action='append',default=[],help='Scoped compiled receipts; derive declarations for total memory-free integer providers from their original native bodies')
  p.add_argument('--scalar-import-image',type=Path,help='Current ELF identifying native function imports separately from data')
  p.add_argument('--entry-functions',type=Path,help='Named C functions requiring reserved native entry instructions; callable contracts remain checked separately')
+ p.add_argument('--partial-entry-reservations',action='store_true',help='Retain source preparation refusals while building the supported entries; this does not authorize an incomplete link unit')
  p.add_argument('--native-import-functions',type=Path,help='Unchanged C functions exposed by ordinary GPL exports for native versions')
  p.add_argument('--native-exports',type=Path,help='Public function or variable/owner requests for ordinary module exports')
  p.add_argument('--native-import-data',type=Path,help='Mutable or read-only integer/enum storage, including arrays and records, as variable/owner pairs')
@@ -248,7 +249,10 @@ def main():
    completed=json.loads(gzip.decompress(log.read_bytes()).split(b'\n',1)[0])['argv']==list(map(str,clang_command(args,record)))
   # Re-derive source entry ABIs on resume; an older optimized object may have
   # already lost a formal, even though its entry-padding build succeeded.
-  if stem in source_entries:completed=False
+  if stem in source_entries:
+   from runtime.native.native_entries import source_entry_reusable
+   completed=bool(a.partial_entry_reservations and a.resume and completed and
+    source_entry_reusable(args,source_entries[stem],w/'source-entry-abi'/stem,label,o))
   if refreshed and (refreshed['all_objects'] or stem in refreshed['units']):completed=False
   if not a.resume or not completed:builds.append((stem,label,args))
   if count or auxiliary:replacements.append(suffix+'='+str(target))
@@ -257,7 +261,7 @@ def main():
   def compile_native(stem,label,args):
    record=w/'inlining'/(stem+'.yaml')
    if stem in source_entries:
-    return compile_source_entries(args,source_entries[stem],abi_tool,w/'source-entry-abi'/stem,label,run,base,inlining=record)
+    return compile_source_entries(args,source_entries[stem],abi_tool,w/'source-entry-abi'/stem,label,run,base,inlining=record,partial=a.partial_entry_reservations)
    from runtime.link.inlining_records import clang_command
    return run(label,clang_command(args,record),cwd=base)
   futures=[pool.submit(compile_native,stem,label,args) for stem,label,args in builds]

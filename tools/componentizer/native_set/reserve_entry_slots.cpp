@@ -12,12 +12,14 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/FunctionComparator.h"
+#include "llvm/Transforms/Utils/ValueMapper.h"
 #include <fstream>
 #include <set>
 #include "native_alias.h"
 using namespace llvm;
 int main(int argc,char **argv) {
-  if(argc==5 && StringRef(argv[1])=="--prepare-source") {
+  if(argc==5 && (StringRef(argv[1])=="--prepare-source" || StringRef(argv[1])=="--prepare-source-partial")) {
+    bool partial=StringRef(argv[1])=="--prepare-source-partial";
     LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
     if(!module){error.print(argv[0],errs());return 3;}
     std::ifstream names(argv[3]);if(!names)return 2;
@@ -25,20 +27,27 @@ int main(int argc,char **argv) {
     while(names>>name){
       if(!unique.insert(name).second)return 2;
       auto *function=module->getFunction(name);
-      if(!function)if(auto *alias=module->getNamedAlias(name))function=ebpfos::native_set::nativeAliasTarget(*alias);
+      if(!function)if(auto *alias=module->getNamedAlias(name)) {
+        function=ebpfos::native_set::nativeAliasDefinition(*alias);
+        // Retain both the named alias and its source body. Neither is renamed
+        // or made strong: the ordinary Linux link still chooses any overriding
+        // definition. This grants no callable binding or reservation.
+        if(function)addresses.push_back(alias);
+      }
       if(!function||function->isDeclaration()){
+        if(partial){rows.push_back(json::Object{{"function",name},{"status","source_definition_absent"}});continue;}
         errs()<<"source entry needs its original definition: "<<name<<'\n';return 4;
       }
       if(pinned.insert(function).second)addresses.push_back(function);
       rows.push_back(json::Object{{"function",name},{"parameters",int64_t(function->arg_size())},
         {"private",function->hasLocalLinkage()}});
     }
-    if(!names.eof()||addresses.empty())return 2;
+    if(!names.eof()||(!partial&&addresses.empty()))return 2;
     // Like Linux's __used: retain the actual source function's address before
     // IPO can specialize private formals or change its calling convention.
     // Keep local linkage and allow inlining; unrelated same-named statics in
     // other translation units must not become duplicate external definitions.
-    appendToCompilerUsed(*module,addresses);
+    if(!addresses.empty())appendToCompilerUsed(*module,addresses);
     if(verifyModule(*module,&errs()))return 4;
     std::error_code ec;raw_fd_ostream output(argv[4],ec);if(ec)return 5;WriteBitcodeToFile(*module,output);
     outs()<<json::Value(json::Object{{"source_entries",std::move(rows)},{"pinned",int64_t(addresses.size())}})<<'\n';return 0;
@@ -91,10 +100,13 @@ int main(int argc,char **argv) {
     ebpfos::native_set::NativeEntryConvention convention;
     bool closed=convention.plan(*function);
     ValueToValueMapTy mapping;auto *original=CloneFunction(function,mapping);
-    // CloneFunction leaves direct recursive calls referring to the source.
-    // Make the comparison clone self-contained before ABI normalization.
-    for(auto &instruction:instructions(original))if(auto *call=dyn_cast<CallBase>(&instruction))
-      if(call->getCalledFunction()==function)call->setCalledFunction(original);
+    // FunctionComparator identifies a function's own address specially.
+    // Normalize every self-reference in this diagnostic clone, including
+    // callback arguments and constant expressions, before comparing bodies.
+    // The source and the emitted version keep their original references.
+    ValueToValueMapTy self;self[function]=original;
+    for(auto &instruction:instructions(original))
+      RemapInstruction(&instruction,self,RF_NoModuleLevelChanges|RF_IgnoreMissingLocals);
     auto reason=ebpfos::native_set::reserveNativeEntryPadding(*function);
     bool normalized=false;
     if(reason=="native_calling_convention" && closed) {

@@ -17,7 +17,7 @@ def source_entry_tool(work, helper, run):
     return tool
 
 
-def compile_source_entries(command, names, tool, work, label, run, cwd, inlining=None):
+def compile_source_entries(command, names, tool, work, label, run, cwd, inlining=None, partial=False):
     """Keep the configured Clang frontend and optimize after taking addresses."""
     work.mkdir(parents=True, exist_ok=True)
     command = list(command)
@@ -26,12 +26,22 @@ def compile_source_entries(command, names, tool, work, label, run, cwd, inlining
     selected = work/'functions'; selected.write_text('\n'.join(names)+'\n')
     command[command.index('-o')+1] = raw
     run(label+'-frontend', [*command, '-emit-llvm', '-Xclang', '-disable-llvm-passes'], cwd=cwd)
-    run(label+'-source-abi', [tool, '--prepare-source', raw, selected, prepared], cwd=cwd)
+    run(label+'-source-abi', [tool, '--prepare-source-partial' if partial else '--prepare-source', raw, selected, prepared], cwd=cwd)
     optimization = ['opt-18', '-passes=default<O2>', prepared, '-o', target]
     if inlining is not None:
         from runtime.link.inlining_records import opt_command
         optimization = opt_command(optimization, inlining)
     run(label, optimization, cwd=cwd)
+
+
+def source_entry_reusable(command, names, work, label, out):
+    """Reuse a frozen source object only for its recorded frontend and roots."""
+    frontend=out/(label+'-frontend.log.gz')
+    selected=work/'functions'
+    expected=[*command,'-emit-llvm','-Xclang','-disable-llvm-passes']
+    expected[expected.index('-o')+1]=str(work/'source.bc')
+    return (selected.is_file() and selected.read_text().splitlines()==names and
+            frontend.is_file() and json.loads(gzip.decompress(frontend.read_bytes()).split(b'\n',1)[0])['argv']==list(map(str,expected)))
 
 
 def reservation_sources(functions, base, source, entry_report=None):

@@ -1,0 +1,23 @@
+{
+  "driver": "python3 tools/rt.py native-image-versions; native-link --mode native-comparison; report-native image-versions",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "versions": "versions03",
+  "run": "link05",
+  "previous_run": "link04",
+  "oracle": "native-oracle",
+  "before_inventory": "results/v-prandom-source-20261025/after-inventory.json.gz",
+  "after_inventory": "units03/inventory.json.gz",
+  "cohorts": {
+    "census-3707": "results/v-prandom-source-20261025/census-3707.txt",
+    "census-1465": "results/v-prandom-source-20261025/census-1465.txt",
+    "canonical-20965": "results/v-prandom-source-20261025/canonical-20965.txt"
+  },
+  "syscall_table": ".build/wk-link-image/source/arch/x86/entry/syscalls/syscall_64.tbl",
+  "raw": "results/v-f1-source-20261026",
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "scratch": "/var/tmp/ebpfos-v-f1",
+  "scratch_cap_bytes": 40000000000,
+  "scope": "native source versions and stock typed entry checks; no eBPF admission or full-body invocation claim"
+}

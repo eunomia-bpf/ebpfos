@@ -1,0 +1,61 @@
+section,cohort,metric,value,unit,detail
+execution,image,canonical_functions,20965,functions,fixed denominator; generated versions are excluded
+execution,image,native_entries_switched,14398,entry bodies,same-source native code; not eBPF admissions
+execution,image,source_native_generations,2,generations,compiled IR bodies share original globals and call original entries
+execution,image,switches_and_restores,4,operations,one journal; stock text patcher; all results zero
+execution,image,entry_states_checked,71990,entry states,all JMP targets decoded independently; originals restored exactly
+execution,image,workload_matches,5,windows,all five outputs equal separate native Linux
+execution,image,stale_requests_refused,2,requests,active generation remains one
+timing,image,switch_minimum,92905476,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_median,103210116.5,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_maximum,112273672,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_0_to_1,107058732,ns,kernel control interval
+timing,image,switch_1_to_2,112273672,ns,kernel control interval
+timing,image,switch_2_to_1,99361501,ns,kernel control interval
+timing,image,switch_1_to_0,92905476,ns,kernel control interval
+execution,image,entries_before_prototype_copy,14381,entry bodies,separate successful KVM run; different-prototype candidates omitted
+execution,image,entries_gained_by_prototype_copy,17,entry bodies,completed source prototypes retained on IR-identical native bodies
+scope,image,protected_admissions,0,functions,all replacement bodies are native staged exceptions
+compiler,image,unchanged_native_text_bytes,12834680,bytes,BTF prototype completion changes no native text bytes
+host_controls,native,passed,109,tests,compiler diagnostics; execution claims use KVM evidence separately
+host_controls,image,passed,5,tests,compiler diagnostics; execution claims use KVM evidence separately
+frozen_plans,census-3707,names,3707,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,before_prepared,3156,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,after_prepared,3156,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,lost,0,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,gained,0,source selections,source-unit plans; not verifier admission counts
+native_coverage,census-3707,complete_recorded_entry_sets,2921,source selections,every entry in the earlier recorded unit was switched; invocation of every body is not established
+native_coverage,census-3707,prepared_selections_not_covered,235,source selections,at least one native entry remains unsupported
+frozen_plans,census-1465,names,1465,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,before_prepared,1381,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,after_prepared,1381,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,lost,0,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,gained,0,source selections,source-unit plans; not verifier admission counts
+native_coverage,census-1465,complete_recorded_entry_sets,1160,source selections,every entry in the earlier recorded unit was switched; invocation of every body is not established
+native_coverage,census-1465,prepared_selections_not_covered,221,source selections,at least one native entry remains unsupported
+frozen_plans,canonical-20965,names,20965,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,before_prepared,14635,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,after_prepared,14637,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,lost,0,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,gained,2,source selections,source-unit plans; not verifier admission counts
+native_coverage,canonical-20965,complete_recorded_entry_sets,14360,source selections,every entry in the earlier recorded unit was switched; invocation of every body is not established
+native_coverage,canonical-20965,prepared_selections_not_covered,275,source selections,at least one native entry remains unsupported
+failure_class,canonical-20965,missing_entry,3968,source selections,rank=1; classes overlap; native entry bodies=0
+failure_class,canonical-20965,discarded_text,1960,source selections,rank=2; classes overlap; native entry bodies=0
+failure_class,canonical-20965,unknown_source_function,416,source selections,rank=3; classes overlap; native entry bodies=0
+failure_class,canonical-20965,replaceable_definition,242,source selections,rank=4; classes overlap; native entry bodies=238
+failure_class,canonical-20965,ambiguous_source_function,60,source selections,rank=5; classes overlap; native entry bodies=0
+failure_class,canonical-20965,source_btf_absent,13,source selections,rank=6; classes overlap; native entry bodies=10
+failure_class,canonical-20965,no native archive definition,8,source selections,rank=7; classes overlap; native entry bodies=7
+failure_class,canonical-20965,source_definition_absent,6,source selections,rank=8; classes overlap; native entry bodies=55
+failure_class,canonical-20965,source_requires_closed_call_invariants,5,source selections,rank=9; classes overlap; native entry bodies=1
+failure_class,canonical-20965,ambiguous configured C source recipes,3,source selections,rank=10; classes overlap; native entry bodies=2
+failure_class,canonical-20965,unresolved_inline_record,2,source selections,rank=11; classes overlap; native entry bodies=0
+failure_class,canonical-20965,native_entry_ibt,1,source selections,rank=12; classes overlap; native entry bodies=1
+syscall_observation,0,completed_syscalls,2015,returns,stock ptrace; registers are never modified
+syscall_observation,0,paths_with_complete_patched_entry_sets,28,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,1,completed_syscalls,2030,returns,stock ptrace; registers are never modified
+syscall_observation,1,paths_with_complete_patched_entry_sets,28,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,2,completed_syscalls,2043,returns,stock ptrace; registers are never modified
+syscall_observation,2,paths_with_complete_patched_entry_sets,28,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,replaced,distinct_paths,28,syscall handlers,completed syscall paths in generations one and two; each recorded entry is patched
