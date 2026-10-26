@@ -1,0 +1,5 @@
+metric,value,scope
+source_functions,20965,complete pre-A-D census
+observed_loop_first_failures,0,earlier failures censor later loop checks
+new_loop_rule_installed,0,waiting for post-A-D failure class and generic compiler contract
+new_verifier_runs,0,source review only

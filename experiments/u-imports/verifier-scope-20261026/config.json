@@ -5,5 +5,13 @@
   "raw": "results/u-verifier-scope-20261026",
   "scratch": "/var/tmp/ebpfos-u-scope-20261026",
   "post_A_D": "pending P's matched option measurements and WK's complete census",
-  "rerun": "python3 tools/eval/whole_image/scope_failures.py --config experiments/u-imports/verifier-scope-20261026/config.json --out results/u-verifier-scope-20261026"
+  "rerun": "python3 tools/eval/whole_image/scope_failures.py --config experiments/u-imports/verifier-scope-20261026/config.json --out results/u-verifier-scope-20261026",
+  "E": {
+    "status": "source rule assessed; not installed",
+    "verifier": "kernel/kernel/bpf/states.c",
+    "rule": "for an explicitly protocol-bounded loop, prove state coverage with the existing RANGE_WITHIN comparison, then use the existing SCC backedge propagation; leave all memory and resource checks intact",
+    "contract": "loop protocol and per-function E reliance must be recorded by compiler metadata; this interface is not implemented",
+    "blocked_on": "P/WK post-A-D whole-image rows; no first loop rejection is visible in the retained complete census",
+    "new_verifier_runs": 0
+  }
 }
