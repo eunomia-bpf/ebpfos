@@ -15,12 +15,22 @@
       "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0000/functions.jsonl.gz",
       "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0001/functions.jsonl.gz",
       "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0002/functions.jsonl.gz"
+    ],
+    "C38": [
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0003/functions.jsonl.gz",
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0004/functions.jsonl.gz",
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0005/functions.jsonl.gz",
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0006/functions.jsonl.gz",
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0007/functions.jsonl.gz"
+    ],
+    "WK07": [
+      "results/wk-ready-verification-20261026-wave07/per-function.jsonl.gz"
     ]
   },
   "raw": "results/u-finite-C-WK-20261026",
   "original_loop_inventory": "results/u-finite-C-WK-20261026/E.jsonl.gz",
   "source_written_types": "results/u-finite-C-WK-20261026/source-types.tsv.gz",
-  "scope": "Eight selected cohorts ranked separately; A559/B559 are complete records from incomplete interrupted batches; overlapping matched pairs remain separate; not combined A-D",
+  "scope": "Ten selected cohorts ranked separately; A559/B559 remain interrupted partial cohorts, and overlapping matched pairs remain separate; not combined A-D",
   "post_A_D": false,
   "new_U_compiler_calls": 0,
   "new_U_KVM_runs": 0,

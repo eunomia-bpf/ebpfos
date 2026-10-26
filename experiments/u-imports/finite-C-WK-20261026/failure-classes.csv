@@ -82,3 +82,14 @@ B559,load,11,verifier or load preparation,return_abi,1,,,,unrecorded,False,False
 B559,load,12,verifier or load preparation,stack,1,,,,unrecorded,False,False,sync_regs
 C51,own,1,body not checked,unresolved_symbol,51,,,,unrecorded,False,False,io_apic_init_mappings;ioapic_setup_resources;ftrace_replace_code
 C51,load,1,verifier or load preparation,unresolved_symbol,51,,,,unrecorded,False,False,io_apic_init_mappings;ioapic_setup_resources;ftrace_replace_code
+C38,own,1,body not checked,unresolved_symbol,38,,,,unrecorded,False,False,ioremap_wt;ioremap_wc;ioremap_uc
+C38,load,1,verifier or load preparation,unresolved_symbol,38,,,,unrecorded,False,False,ioremap_wt;ioremap_wc;ioremap_uc
+WK07,own,1,body not checked,unresolved_symbol,82,,,,direct recipe recorded,False,False,arch_cpuhp_init_parallel_bringup;disable_smp;arch_thaw_secondary_cpus_end
+WK07,own,2,verifier or load preparation,offset_bounds,4,,,,direct recipe recorded,False,False,cpu_clustergroup_mask;set_cpu_sibling_map;cpu_coregroup_mask
+WK07,own,3,verifier or load preparation,btf_prototype,3,,,,direct recipe recorded,False,False,match_smt;apic_default_calc_apicid;default_cpu_present_to_apicid
+WK07,own,4,body not checked,load_entry,2,,,,direct recipe recorded,False,False,setup_nolapic;parse_lapic
+WK07,load,1,verifier or load preparation,unresolved_symbol,82,,,,direct recipe recorded,False,False,arch_cpuhp_init_parallel_bringup;disable_smp;arch_thaw_secondary_cpus_end
+WK07,load,2,verifier or load preparation,offset_bounds,4,,,,direct recipe recorded,False,False,cpu_clustergroup_mask;set_cpu_sibling_map;cpu_coregroup_mask
+WK07,load,3,verifier or load preparation,btf_prototype,3,,,,direct recipe recorded,False,False,match_smt;apic_default_calc_apicid;default_cpu_present_to_apicid
+WK07,load,4,verifier or load preparation,call_structure,2,,,,direct recipe recorded,False,False,setup_nolapic;parse_lapic
+WK07,load,5,verifier or load preparation,pointer_provenance,2,,,,direct recipe recorded,False,False,cpu_init_udelay;apic_ipi_shorthand

@@ -36,3 +36,5 @@ B559,hw_breakpoint_arch_parse,not_checked,other,"R2 type=map_value expected=ptr_
 B559,arch_check_bp_in_kernelspace,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
 B559,text_poke_memset,not_checked,btf_prototype,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,False
 B559,analyze_patch_site,not_checked,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+WK07,setup_nolapic,not_checked,call_structure,recursive call from __wk_btf_646f5f636c6561725f6370755f636170() to __wk_btf_646f5f636c6561725f6370755f636170(),False
+WK07,parse_lapic,not_checked,call_structure,recursive call from __wk_btf_646f5f636c6561725f6370755f636170() to __wk_btf_646f5f636c6561725f6370755f636170(),False
