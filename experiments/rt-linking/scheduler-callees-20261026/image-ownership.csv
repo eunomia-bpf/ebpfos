@@ -1,0 +1,3 @@
+phase,rows,eligible,refused,table_abi,constant_abi,scope
+before,6754,1428,5326,1331,88,ABI columns overlap; ownership only; not installed F2 bindings
+after,6754,1428,5326,1331,88,ABI columns overlap; ownership only; not installed F2 bindings

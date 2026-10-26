@@ -1,0 +1,3 @@
+interface,operations,observations,children,pipe_exchanges,replacement_calls,native_children,observed_native_bodies,new_native_body_names,cpus
+library,52,84,1344,5376,829,192,4,3,4
+command,52,84,1344,5376,840,192,4,3,4

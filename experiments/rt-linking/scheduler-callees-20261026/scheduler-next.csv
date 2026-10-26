@@ -1,0 +1,6 @@
+status,methods,scope
+ownership refused,14,unchanged scheduler inventory
+planner refused,38,full 70-name plan
+built not yet observed,24,32-name native group; eight names observed across RT steps
+observed nonconstant native methods,12,eight group names and four earlier stop methods
+constant candidates,4,three observed in earlier RT steps

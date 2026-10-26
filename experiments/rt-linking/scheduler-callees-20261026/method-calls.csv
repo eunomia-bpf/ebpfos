@@ -1,0 +1,9 @@
+interface,function,calls,cpus
+library,select_task_rq_dl,185,4
+library,select_task_rq_rt,256,4
+library,set_cpus_allowed_fair,196,4
+library,task_fork_fair,192,4
+command,select_task_rq_dl,196,4
+command,select_task_rq_rt,256,4
+command,set_cpus_allowed_fair,196,4
+command,task_fork_fair,192,4

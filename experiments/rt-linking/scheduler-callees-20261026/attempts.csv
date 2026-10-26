@@ -1,0 +1,11 @@
+run,stage,result,execution_credit
+01,image and original exports,pass; three added and none lost,0
+02,frozen lists and host controls,zero planner/source losses; 176 controls pass,0
+03,full plan; closed plan; native module,32 prepared and 32 built,0
+04,whole-image ownership,6754 rows and 1428 eligible retain,0
+05,first library KVM attempt,600-second watchdog cuts serial export; no complete archive,0
+06,command KVM pair,pass with 1800-second main watchdog,1
+07,fresh inode pair,38 operations and 1984 worker calls pass,1
+08,fresh socket pair,26 operations and 3584 worker calls pass,1
+09,artifact and input readbacks,exact inputs and complete sources retained,0
+10,library KVM retry,pass with 1800-second main watchdog; same image/workload/RAM/checks,1

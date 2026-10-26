@@ -28,3 +28,14 @@ to L1, after a valid first entry: duplicate entries, an invalid ID and an
 incompatible prototype. None may return a journal descriptor. Its request
 width of 16 is the largest exclusive constant-method table width in this
 configured image; it is a preparation refusal test, not 16 executable bindings.
+
+`trace.c` counts replacement-body entries with stock kprobes for the process
+running `affinity.c`. The ordinary mode observes the fork method. The runner
+`runtime.process.scheduler_assembly_check --complete` observes deadline and RT
+CPU selection, fair affinity changes and fair forks through three sequential
+class journals. RT and deadline children have multiple allowed CPUs because
+Linux bypasses the class selection callback for a single-CPU mask. Each class
+is restored before the next one is selected. These are diagnostic execution
+counts; the client column `wakeups` counts completed pipe exchanges.
+The runner's `--timeout-seconds` includes complete source-registry export;
+increasing that watchdog does not change source contracts or verifier limits.

@@ -24,8 +24,9 @@ static void transfer(int fd,void *data,size_t bytes,int writing)
 }
 int main(int argc,char **argv)
 {
- if(argc!=2)return 2;
- int selected=!strcmp(argv[1],"selected"),native=!strcmp(argv[1],"native"),fd=-1;
+ if(argc!=2&&argc!=3)return 2;
+ int complete=argc==3&&!strcmp(argv[2],"all"),native=!strcmp(argv[1],"native"),fd=-1;
+ unsigned selected=complete?(!strcmp(argv[1],"dl")?1:!strcmp(argv[1],"rt")?2:!strcmp(argv[1],"fair")?12:0):!strcmp(argv[1],"selected");
  if(!native){fd=open("/dev/rt-sched-trace",O_RDWR|O_CLOEXEC);require(fd>=0,"tracer");require(!ioctl(fd,RT_SCHED_TRACE_START),"start tracing");}
  puts("parent_cpu,policy,children,wakeups,affinity_checks,policy_checks,checksums");
  for(unsigned cpu=0;cpu<4;++cpu){
@@ -46,7 +47,7 @@ int main(int argc,char **argv)
      _exit(0);
     }
     close(to[0]);close(from[1]);unsigned ready;transfer(from[0],&ready,sizeof(ready),0);require(ready==1,"child ready");
-    cpu_set_t allowed,actual;mask(&allowed,kind==2?-1:(int)((cpu+1)%4));
+    cpu_set_t allowed,actual;mask(&allowed,(kind==2||(complete&&kind==1))?-1:(int)((cpu+1)%4));
     require(!sched_setaffinity(child,sizeof(allowed),&allowed),"child affinity");
     require(!sched_getaffinity(child,sizeof(actual),&actual)&&CPU_EQUAL(&allowed,&actual),"affinity readback");++affinity;
     struct sched_attr attr={.size=sizeof(attr),.sched_policy=policy,.sched_priority=kind==1?1:0};
@@ -66,11 +67,11 @@ int main(int argc,char **argv)
  if(!native){
   struct rt_sched_trace trace;require(!ioctl(fd,RT_SCHED_TRACE_READ,&trace),"read tracing");close(fd);
   FILE *output=fopen("/output/trace.csv","w");require(output!=NULL,"trace output");fputs("method,cpu,address,calls\n",output);
-  require(trace.count==1,"traced method count");
+  require(trace.count==(complete?4:1),"traced method count");
   for(unsigned i=0;i<trace.count;++i){
    unsigned long long total=0;
    for(unsigned cpu=0;cpu<4;++cpu){total+=trace.calls[i][cpu];fprintf(output,"%u,%u,%llu,%llu\n",i,cpu,(unsigned long long)trace.address[i],(unsigned long long)trace.calls[i][cpu]);}
-   require(trace.address[i]&&((total>0)==selected),"generation execution");
+   require(trace.address[i]&&((total>0)==!!(selected&(1U<<i))),"generation execution");
   }
   require(!fclose(output),"trace close");
  }

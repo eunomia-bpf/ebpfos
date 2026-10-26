@@ -134,6 +134,12 @@ Symbolic operands, assembly directives and raw data references retain their
 existing refusals. The fork-method workload uses the same `Session` library
 and `tools/rt.py session` command, with stock kprobes for diagnostic execution
 counts; it makes no timing claim.
+[Original-callee closure and CSVs](../experiments/rt-linking/scheduler-callees-20261026/analysis.md)
+complete the prepared scheduler group using two original private function
+aliases and one ordinary function export. The diagnostic runner's `--complete`
+mode uses sequential deadline, RT and fair class journals through the same
+library or command. Multi-CPU task masks exercise the real class selection
+methods; stock probes distinguish the active class from restored classes.
 Private task classes, changed scheduler algorithms and whole-image F2 remain
 pending.
 

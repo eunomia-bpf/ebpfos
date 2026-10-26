@@ -1,0 +1,4 @@
+function,original_callee,callee_symbol
+select_task_rq_dl,find_later_rq,__ebpfos_native_import_find_later_rq
+select_task_rq_rt,find_lowest_rq,__ebpfos_native_import_find_lowest_rq
+set_cpus_allowed_fair,set_cpus_allowed_common,set_cpus_allowed_common

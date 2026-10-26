@@ -1,0 +1,4 @@
+source,entries,native_imports_bound
+build_policy.unchanged.c,16,11
+build_utility.unchanged.c,3,0
+fair.unchanged.c,13,9
