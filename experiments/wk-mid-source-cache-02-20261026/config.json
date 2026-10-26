@@ -1,0 +1,34 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "raw": "results/wk-link-census-20261026T031352Z",
+  "collection": {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "tools.eval.whole_image.cache",
+      "--cache-root",
+      "/var/tmp/ebpfos-wk/cache",
+      "--workspace",
+      "/workspaces/repository",
+      "--max-bytes",
+      "20000000000",
+      "--report",
+      "/workspaces/repository/results/wk-link-census-20261026T031352Z/cache-collection-mid-source-02.json.gz"
+    ],
+    "started_at": 1793025696.9880078,
+    "cache_allocated_at_trigger": 22002241536,
+    "scratch_before": 31214772224,
+    "reason": "observed growing load-object archives; one mid-source collection; live phase journals protect active inputs"
+  },
+  "readback": {
+    "compiled_units_present": 17026,
+    "compiled_objects_present": 17026,
+    "missing_paths": [],
+    "prepared_path": "/var/tmp/ebpfos-wk/work-20261026T011808Z/prepared/linked.bc",
+    "prepared_sha256": "4fc92675d524740dcb56e271df29e9e90ae8e061fb7353b1b51cb99bd0170bcf",
+    "at": 1793026941.665664
+  },
+  "lane_cap_bytes": 40000000000,
+  "cache_write_limit_bytes": 24000000000,
+  "scope": "completed second threshold-based cache collection; no compiler/KVM run"
+}

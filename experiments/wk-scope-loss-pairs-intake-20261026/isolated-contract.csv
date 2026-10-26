@@ -1,0 +1,2 @@
+option,id,function,before_tag,after_tag,instructions_equal,BTF_type_records_equal,caller_refusal
+B,1282,arch_remove_reservations,arg:nonnull,arg:trusted,True,True,map pointer does not meet trusted-pointer entry obligation

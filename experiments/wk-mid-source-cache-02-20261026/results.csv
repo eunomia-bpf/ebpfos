@@ -1,0 +1,15 @@
+metric,value,scope
+returncode,0,completed inventory; live writers remain active
+before_allocated_bytes,21232861184,completed inventory; live writers remain active
+after_allocated_bytes,18999992320,completed inventory; live writers remain active
+released_allocated_bytes,2232868864,completed inventory; live writers remain active
+removed_blobs,11232,completed inventory; live writers remain active
+bounded,True,completed inventory; live writers remain active
+max_bytes,20000000000,completed inventory; live writers remain active
+target_bytes,19000000000,completed inventory; live writers remain active
+source_units_present,17026,completed inventory; live writers remain active
+source_objects_present,17026,completed inventory; live writers remain active
+missing_source_paths,0,completed inventory; live writers remain active
+prepared_input_hash_equal,True,completed inventory; live writers remain active
+compiler_calls,0,completed inventory; live writers remain active
+KVM_calls,0,completed inventory; live writers remain active
