@@ -1,0 +1,7 @@
+id,function,baseline_compiled,old_frozen,new_frozen,before_normalized,after_normalized,codegen_rc
+984,default_do_nmi,False,False,False,0,1,0
+2626,pat_pfn_immune_to_uc_mtrr,False,False,False,0,1,0
+4373,dequeue_task,False,False,False,0,1,0
+9357,bpf_map_fd_get_ptr,False,False,False,0,1,0
+10946,mapping_seek_hole_data,False,False,False,0,1,0
+11046,folio_mark_dirty,False,False,False,0,1,0

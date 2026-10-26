@@ -1,0 +1,8 @@
+run,module_rc,loader_rc,expected,calls,mismatches,actual,native_state,retval,whole_image_gain_measured
+C-narrow-before,0,5,fixture type mismatch,0,,,,,False
+C-narrow-direct,0,1,return mismatch,2048,1024,1031,1031,0,False
+C-narrow-fixed,0,0,matching results,2048,0,1031,1031,0,False
+C-long-fixed,0,5,fixture type mismatch,0,,,,,False
+C-long-fixed-matched,0,0,matching results,2048,0,1031,1031,0,False
+C-owner-fixed,0,5,owner rejection,0,,,,,False
+C-context-fixed,0,5,context rejection,0,,,,,False

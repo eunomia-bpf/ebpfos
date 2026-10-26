@@ -12,5 +12,18 @@
   "new_compiler_calls": 0,
   "new_KVM_runs": 0,
   "default_options_changed": false,
-  "final_tiers_available": false
+  "final_tiers_available": false,
+  "native_return_width": {
+    "source_commit": "43ede06bb3fae522f215a3223cea2bfe0c61bce1",
+    "source_report": "experiments/p-verifier-scope-20261026/current-source/native-return-width",
+    "raw": "results/wk-scope-compiler-intake-20261026/return-width",
+    "baseline_units": 17026,
+    "C_candidates": 393,
+    "changed_C_units": 6,
+    "all_changed_units_baseline_uncompiled": true,
+    "all_changed_units_outside_both_frozen_lists": true,
+    "codegen_SHA256": "5afae86cd74366441a4227ed0e77bafee75eb82d5fcd2faa4b75df5c58691633",
+    "WK_compiler_calls": 0,
+    "WK_KVM_runs": 0
+  }
 }
