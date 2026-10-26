@@ -638,7 +638,10 @@ class Study:
                     **({'source_error':row['source_error']}if row.get('source_error')else{})))
         packed(self.out / 'frontends.json.gz', frontends)
         if self.args.through == 'frontend':return
-        if self.config.get('checked_policy')=='verifier_refusals':
+        if self.config.get('checked_policy')=='direct_only':
+            direct=self.admission(manifest,'direct',kit,compile_mode='direct')
+            checked=[]
+        elif self.config.get('checked_policy')=='verifier_refusals':
             final=self.admission(manifest,'direct',kit,compile_mode='auto')
             path=self.out/'direct/direct-verified.json.gz'
             direct=read(path)if path.exists()else final

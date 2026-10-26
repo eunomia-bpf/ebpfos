@@ -41,7 +41,7 @@
   "binding_replay_tool": "tools/eval/change_study_bindings.py",
   "binding_compiler_identity": "LLVM18.1.3/v4;matched arg-packets before/after rebuild;results/p-change-entry-values-20261025/compiler-tools.tar.gz",
   "source_units_ir": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
-  "checked_policy": "verifier_refusals",
+  "checked_policy": "direct_only",
   "verification_snapshot": {
     "btf": "results/p-change-entry-values-20261025/vmlinux.gz",
     "image": "results/p-change-entry-values-20261025/bzImage.gz",

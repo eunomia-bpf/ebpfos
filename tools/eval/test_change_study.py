@@ -8,10 +8,33 @@ import subprocess
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock
 from tools.eval.change_study import Study
 
 
 class ReplayTest(unittest.TestCase):
+    def test_direct_only_policy_never_retries_a_verifier_refusal_with_checks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'history/.git').mkdir(parents=True)
+            study=Study.__new__(Study)
+            study.args=SimpleNamespace(rediscover=False,through='verify',jobs=1)
+            study.config=dict(commits=1,checked_policy='direct_only')
+            study.history=root/'history';study.out=root;study.build=root/'image'
+            candidate=dict(commit='one',functions=[dict(function='f',path='unit.c',
+                recipe='unit.cmd',versions=dict(new=dict(source='unit.c')))])
+            for name,value in [('selected',[dict(commit='one')]),('one/frontend',candidate)]:
+                path=root/(name+'.json.gz');path.parent.mkdir(exist_ok=True)
+                path.write_bytes(gzip.compress(json.dumps(value).encode()))
+            study.toolkit=Mock(return_value=dict(source='framework'))
+            study.effects=Mock(return_value={})
+            study.admission=Mock(return_value=[dict(id=1,verdict=dict(admitted=False))])
+            study.report=Mock();study.classify_stages=Mock()
+            study.run()
+            study.admission.assert_called_once()
+            self.assertEqual(study.admission.call_args.args[1],'direct')
+            self.assertEqual(study.admission.call_args.kwargs,dict(compile_mode='direct'))
+            self.assertEqual(study.report.call_args.args[2],[])
+
     def fixture(self, root, value):
         history = root / 'history'; history.mkdir()
         def git(*args):
