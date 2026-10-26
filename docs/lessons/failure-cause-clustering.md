@@ -430,3 +430,17 @@ reporting is not an admission gain. Seventeen generated CSVs replay exactly.
 The [RT task-route reason check](../../experiments/rt-live/task-route-reason-20261019-01-analysis.md) exposes a phase/scope collision:vm_munmap has an ELF body and a found BTF FUNC,but the current per-task substrate accepts only actual syscall-table entries. Its later ENOENT was labeled missing_native_entry,which could incorrectly suggest an absent/inlined body eligible for caller coverage. Keep absent-BTF lookup separate from cold task-route availability. The shared host service now reports task_entry_unavailable for the latter without changing errno or any admission/publication check. The real absent-function control retains missing_native_entry;two valid entries still execute302 calls and roll back in KVM. Global-function classification and new-link counts are unchanged.
 
 The [2026-10-24 whole-image census/CSV](../../experiments/wk-whole-kernel/link-census/20261024T075946Z/analysis.md) found one provider prototype failure split by graph positions such as `provider-imports-0-0` and `provider-imports-0-2`. Normalize those positions while preserving each function’s terminal stage; the combined class contains 7,237 originals. Expanding every idiom combination made the extract exceed 2 MB. Keep exact combinations compressed and extract non-exclusive candidate counts instead; the compact top-20 table and 33 reporting/batch controls preserve the measured census, including both runtime failures.
+
+## Reused compiler diagnostics, 2026-10-26
+
+The [U separate-option compiler tables/CSVs](../../experiments/u-imports/option-compiler-20261026/analysis.md)
+initially put 386 A failures under bare `types` and 178 under bare
+`assembly-requirements`: cached pair records omitted their diagnostic text.
+The final reader retains the baseline cause only when the pair explicitly
+reuses the same nonempty input hash and compiler stage. A different input
+uses its own diagnostic, even when it still fails: C exposes 70 later
+compiler failures while recovering 299 original outputs. Borrowing the
+earlier cause by function name or stage alone would hide those transitions.
+All option compiler counts retain, and 18 report controls plus the repeated
+whole-image/frozen-name tables pass without new compilation or KVM. Raw:
+`results/u-option-compiler-20261026/{report-before-reuse,report,comparison.json}`.

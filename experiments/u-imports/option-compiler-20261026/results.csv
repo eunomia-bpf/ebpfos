@@ -1,0 +1,11 @@
+step,item,count,scope
+failure_table,originals_per_option,20965,A B C D individually; not combined A-D
+failure_table,C_compiler_failures,4127,42 classes; no admission result
+failure_table,C_original_compiler_gains,299,saved P results
+failure_table,C_helper_compiler_gains,30,629 helpers counted separately
+failure_table,A_compiler_losses,1,stack limit; outside both frozen lists
+failure_table,controls_passed,18,reporter only
+E,C_additional_compiled_source_candidates,30,730 to 760; E not enabled
+F,C_additional_compiled_known_type_writers,156,5360 to 5516; zero authority changes
+effects,checkable_pairs_retained,23,103 pairs; three allowances
+execution,new_BPF_compiler_or_KVM_runs,0,saved outcomes only

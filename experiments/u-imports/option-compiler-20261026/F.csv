@@ -1,0 +1,9 @@
+option,compiler_state,functions,source_written_type_functions,source_unresolved_writer_functions,post_A_D,scope
+A,compiled,16538,5359,5574,False,separate option compiler output; combined A-D admissions pending
+A,compiler_stopped,4427,2488,2153,False,separate option compiler output; combined A-D admissions pending
+B,compiled,16539,5360,5575,False,separate option compiler output; combined A-D admissions pending
+B,compiler_stopped,4426,2487,2152,False,separate option compiler output; combined A-D admissions pending
+C,compiled,16838,5516,5662,False,separate option compiler output; combined A-D admissions pending
+C,compiler_stopped,4127,2331,2065,False,separate option compiler output; combined A-D admissions pending
+D,compiled,16539,5360,5575,False,separate option compiler output; combined A-D admissions pending
+D,compiler_stopped,4426,2487,2152,False,separate option compiler output; combined A-D admissions pending

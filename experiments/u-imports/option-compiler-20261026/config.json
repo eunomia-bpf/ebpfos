@@ -1,0 +1,31 @@
+{
+  "census": "results/wk-20261026T031352Z",
+  "baseline": "results/wk-20261026T031352Z",
+  "write_types": "results/u-written-types-20261026/final-types.tsv.gz",
+  "loop_contracts": "results/u-scope-composition-20261026/pipeline/E.jsonl.gz",
+  "names": "results/u-option-compiler-20261026/frozen-names.json",
+  "raw": "results/u-option-compiler-20261026",
+  "scope": "separate completed A/B/C/D whole-image compiler outcomes; not combined A-D or admission results",
+  "default_pipeline_changed": false,
+  "originals": "results/u-direct-compiler-20261026/inputs/originals.tsv.gz",
+  "original_inventory_source": ".build/wk-whole-kernel/20261026T031352Z/original/functions-0.tsv",
+  "compiler_variants": {
+    "A": {
+      "pairs": "experiments/p-verifier-scope-20261026/current-source/A-registers/compiler-pairs.csv",
+      "outcomes": "results/p-verifier-scope-20261026/A-register-paired-compile/A"
+    },
+    "B": {
+      "pairs": "experiments/p-verifier-scope-20261026/current-source/B-registers/compiler-pairs.csv",
+      "outcomes": "results/p-verifier-scope-20261026/B-register-paired-compile/B"
+    },
+    "C": {
+      "pairs": "experiments/p-verifier-scope-20261026/current-source/prototype-repair/compiler-pairs.csv",
+      "outcomes": "results/p-verifier-scope-20261026/C-v3-paired-compile/C"
+    },
+    "D": {
+      "unchanged": true,
+      "evidence": "experiments/p-verifier-scope-20261026/current-source/D-record/gain.csv"
+    }
+  },
+  "baseline_compilation": "results/wk-20261026T031352Z/compilation-only.jsonl.gz"
+}

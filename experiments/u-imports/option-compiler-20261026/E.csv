@@ -1,0 +1,9 @@
+option,compiler_state,functions,source_E_candidates,post_A_D,scope
+A,compiled,16538,730,False,separate option compiler output; combined A-D admissions pending
+A,compiler_stopped,4427,520,False,separate option compiler output; combined A-D admissions pending
+B,compiled,16539,730,False,separate option compiler output; combined A-D admissions pending
+B,compiler_stopped,4426,520,False,separate option compiler output; combined A-D admissions pending
+C,compiled,16838,760,False,separate option compiler output; combined A-D admissions pending
+C,compiler_stopped,4127,490,False,separate option compiler output; combined A-D admissions pending
+D,compiled,16539,730,False,separate option compiler output; combined A-D admissions pending
+D,compiler_stopped,4426,520,False,separate option compiler output; combined A-D admissions pending
