@@ -1,0 +1,14 @@
+option,id,function,raw_rc,raw_own_body_verdict,saved_rc,saved_own_body_verdict,outcomes_equal,saved_load_class,current_load_class,new_KVM_runs
+A,11818,si_meminfo,-13,rejected,-13,rejected,True,memory_write_authority,memory_write_authority,0
+A,11842,list_lru_count_node,-13,rejected,-13,rejected,True,pointer_provenance,pointer_provenance,0
+A,11853,workingset_age_nonresident,-13,rejected,-13,rejected,True,memory_write_authority,memory_write_authority,0
+A,11875,follow_pfn_pte,-22,not_checked,-22,not_checked,True,btf_prototype,btf_prototype,0
+A,12126,mprotect_folio_pte_batch,-22,not_checked,-22,not_checked,True,btf_prototype,btf_prototype,0
+A,12551,should_skip_region,0,admitted,0,admitted,True,,,0
+A,12557,memblock_overlaps_region,-13,rejected,-13,rejected,True,pointer_provenance,pointer_provenance,0
+A,12596,memblock_is_region_reserved,-13,admitted,-13,admitted,True,pointer_provenance,pointer_provenance,0
+B,12557,memblock_overlaps_region,-13,not_checked,-13,not_checked,True,pointer_provenance,pointer_provenance,0
+B,12596,memblock_is_region_reserved,-13,rejected,-13,rejected,True,pointer_provenance,pointer_provenance,0
+B,12772,build_open_flags,-13,not_checked,-13,not_checked,True,pointer_provenance,pointer_provenance,0
+B,12994,generic_fill_statx_attr,-13,not_checked,-13,not_checked,True,pointer_provenance,pointer_provenance,0
+B,12995,generic_fill_statx_atomic_writes,-13,not_checked,-13,not_checked,True,pointer_provenance,pointer_provenance,0

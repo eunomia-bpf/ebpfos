@@ -1,0 +1,55 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "frozen": "results/p-verifier-scope-20261026/frozen-names.json.gz",
+  "baseline_inputs": [
+    "results/wk-ready-shared-fields-20261026/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave01/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave02/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave03/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave04/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-pilot/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave01/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave02/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave03/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave04-continuation/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave04-recovery/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave05/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave06/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave07/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave08/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave09/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave10/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave11/per-function.jsonl.gz",
+    "results/p-verifier-scope-20261026/baseline-pairs-20261026T1553Z/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave05/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave06/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave07/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave08/per-function.jsonl.gz"
+  ],
+  "options": {
+    "A": {
+      "raw": "results/p-verifier-scope-20261026/A-whole-current",
+      "first": 221,
+      "last": 350
+    },
+    "B": {
+      "raw": "results/p-verifier-scope-20261026/B-whole-current",
+      "first": 209,
+      "last": 330
+    },
+    "C": {
+      "raw": "results/p-verifier-scope-20261026/C-whole-width",
+      "first": 430,
+      "last": 530
+    }
+  },
+  "raw": "results/p-verifier-scope-20261026/continuation-after-A0220-B0208-C0429",
+  "baseline_loads": 7936,
+  "duplicate_baseline_records": 46,
+  "compiler_calls": 0,
+  "new_KVM_runs": 0,
+  "raw_triplet_readbacks": 13,
+  "original_guest_archives": 11,
+  "whole_image_gain_measured": false,
+  "final_tiers_recorded": false
+}
