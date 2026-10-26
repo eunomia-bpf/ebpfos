@@ -1,0 +1,15 @@
+step,metric,value,scope
+source_inventory,inode_table_candidates,27,configured image; source address-use eligibility only
+source_inventory,socket_table_candidates,4,configured image; all four exercised in regression
+source_inventory,scheduler_tables_refused,5,identity/order unresolved; no installation
+inode_library,operations,38,final real KVM; all errno zero
+inode_library,worker_calls,1984,31 observations; no user address space
+inode_library,native_shared_rows,7,matched for each of four ordinary actors
+inode_command,operations,38,final real KVM; all errno zero
+inode_command,worker_calls,1984,revocation and close during held RCU reader
+socket_regression,operations,26,final real KVM; all errno zero
+socket_regression,worker_calls,3584,60 observations and twelve shared native rows
+versions,native_replacement_bodies,2,unmodified Linux C; staged exceptions; no replacement BPF admission
+host,focused_controls,68,all pass
+frozen_source,3707_losses,0,source comparison only; twice checked
+frozen_source,1465_losses,0,source comparison only; not a binding replay

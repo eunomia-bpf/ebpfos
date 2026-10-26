@@ -41,3 +41,15 @@ The October18 [P native writer-view comparison/CSVs](../../experiments/p-asm-fil
 The [October19 used-field entry comparison/CSVs](../../experiments/v-verifier/ENTRY-FIELD-LAYOUT-20261019/analysis.md) finds a real added `bpf_subprog_info.requires_rcu` bit at254 in source but not native BTF, despite equal outer sizes. The image also retains two incompatible `bpf_verifier_env` records (264008/182008 bytes); nominal input typing must still refuse that ambiguity. Match every actually accessed field by name,offset,width and complete leaf type,retaining const layers and following each defined consumer at each distinct offset. Keep an already lowered address word integer through normal packet restoration;do not manufacture a typed pointer. Changed used fields,bulk accesses,pointer escapes and recursive consumers refuse. The whole25-name group preserves18 body ELFs/four complete admissions and newly links two core entries;448 compiled calls accompany416 native-matching BPF-load decisions per window. Raw:`results/v-entry-layout-proof-20261019/`.
 
 The [October21 runtime initializer batch/CSV](../../experiments/rt-live/literal-state-batches-20261021/analysis.md) retains `rt_mutex_proxy_unlock` at `image-link: unmatched source storage type 262`: admission of its retained compiler unit on another image does not establish the live storage contract on this L1. The scoped batch publishes three independently compatible initializers instead, with zero observed calls to those entries and no credit for the refused function. Both native/compiled KVM boots pass their surrounding mount/file regression; this is no repair of the incompatible type. Raw: `results/rt-literal-state-batches-20261021-01/`.
+
+The [October 26 inode binding step/CSVs](../../experiments/rt-linking/inodes-20261026/analysis.md)
+retains a different opaque-type boundary: the complete original
+`fs/anon_inodes.c` intentionally has only a forward declaration of
+`mnt_idmap`. The ordinary complete-effects mode refuses the unchanged
+`anon_inode_setattr` prototype before publication. The existing differential
+mode compares the two actual source bodies and reports zero changed or
+dependent effects; neither body accesses the opaque object. No type
+completion, pointer authority or checker weakening is introduced. Native
+BTF/ABI checks still apply. This supports that unchanged-body comparison,
+not a future change that reads or writes the opaque type. The initial KVM
+refusal remains retained alongside successful inode and RCU runs.

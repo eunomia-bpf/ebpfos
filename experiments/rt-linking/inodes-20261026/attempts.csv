@@ -1,0 +1,9 @@
+raw,stage,result,scope
+results/rt-inode-bindings-20261026-01,build_and_host,native and bound images pass; 68 host controls pass,original IR and final retirement build retained; frozen source checks twice pass
+results/rt-inode-bindings-20261026-02,initial_inode_kvm,global controls pass; first link refuses -95,complete-effects source signature intentionally has opaque mnt_idmap; no selected version published
+results/rt-inode-bindings-20261026-03,initial_socket_regression,26 operations and 3584 worker calls pass,separate native comparison passes; earlier retirement order
+results/rt-inode-bindings-20261026-04,inode_library_and_native,37 operations and 1984 worker calls pass,existing differential mode; seven native rows match; earlier retirement order
+results/rt-inode-bindings-20261026-05,inode_command,38 operations and 1984 worker calls pass,adds revocation during held RCU reader; earlier retirement order
+results/rt-inode-bindings-20261026-06,final_inode_library_and_native,38 operations and 1984 worker calls pass,retirement follows synchronous filesystem destroy; seven native rows match
+results/rt-inode-bindings-20261026-07,final_socket_regression_and_native,26 operations and 3584 worker calls pass,final retirement order; twelve native rows match
+results/rt-inode-bindings-20261026-08,final_inode_command,38 operations and 1984 worker calls pass,same plan and files as final library run; shared native functional rows match

@@ -1,0 +1,8 @@
+failure_class,primary_tables,all_barrier_incidence,scope
+table_address_escape,16,16,complete original configured image; source address uses only
+dynamic_table_comparison,3,8,complete original configured image; source address uses only
+table_initializer_escape,3,3,complete original configured image; source address uses only
+table_address_comparison,0,8,complete original configured image; source address uses only
+dynamic_table_ordering,0,5,complete original configured image; source address uses only
+table_address_ordering,0,5,complete original configured image; source address uses only
+unresolved_table_address_use,0,5,complete original configured image; source address uses only

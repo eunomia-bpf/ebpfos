@@ -35,7 +35,7 @@ shared-state compatibility and BTF/ABI checks apply through the shared runner.
 Selection controls future object creation. Unlink clears that selection and
 closes the controller's lease; already-created objects retain their tables and
 code until their callbacks finish. Automatic creation hooks cover file
-operations and socket protocol operations. Socket links also supply
+operations, inode operations and socket protocol operations. Inode and socket links supply
 `binding_ir=Path("original-image.bc")` to `Session.run`, or
 `--binding-ir original-image.bc` to the command. This is the complete configured
 Linux image IR before the binding hooks; the linker analyzes table address
@@ -47,13 +47,22 @@ cover Unix stream, datagram and sequenced-packet tables plus netlink in the
 test configuration. Other protocols and later changes to socket operations
 remain unmeasured.
 
-The common BTF table preparer supports inode and scheduler-class shapes;
-their general Linux publication paths remain pending. Table address equality
-can encode inode identity; scheduler addresses also encode priority order.
-Prepared copies must preserve those meanings before installation. The
-current image analysis admits some inode tables and refuses the tables with
-unresolved identity or ordering uses. Eligible inode tables still need creation
-and lifetime integration.
+Admitted image tables are allocated and BTF-checked at link time, before
+selection. Inodes reserve their creation view during allocation and resolve
+its table at the first dentry publication under the inode lock. Their code
+reference survives synchronous filesystem destruction and RCU readers through
+an independent retirement record. Existing shared inodes keep their original
+binding. [Inode KVM steps and CSVs](../experiments/rt-linking/inodes-20261026/analysis.md)
+exercise Linux anonymous inodes, descriptor sharing and a held RCU reader.
+The unchanged-source versions with an opaque prototype use the existing
+`differential_effects=True` option or `--differential-effects`; the comparison
+grants no access to opaque storage. Other filesystems and later changes to
+inode operations remain unmeasured.
+
+The common BTF table preparer supports scheduler-class shapes, but live
+scheduler installation remains pending. Table address equality can encode
+identity; scheduler addresses also encode priority order. The image analysis
+refuses tables with unresolved identity or ordering uses.
 
 
 The shared entry point is `python3 tools/rt.py`: [source compilation andnamed linking](SOURCE.md), then [matched workload measurement](MEASUREMENT.md). Measurement uses the same public named controller andprepared objects;the client,builder,reader andfixed four-arm runner live here. The sections below retain the separately scoped compiled-runtime algorithms andtheir evidence.
