@@ -14,5 +14,15 @@
   "scope_F": "source type collection only; no field permissions granted",
   "regression_scope": "source scan and byte-identical default declaration tables, not an in-place KVM replay",
   "rerun": "python3 tools/eval/whole_image/scope_failures.py --config experiments/u-imports/written-types-20261026/config.json --out results/u-written-types-20261026/failure-table",
-  "source_snapshot_revision": "1d8f30ff2d755900f0762c502fc1727ac03ae570"
+  "source_snapshot_revision": "1d8f30ff2d755900f0762c502fc1727ac03ae570",
+  "differential_effects": {
+    "controls": "results/u-written-types-20261026/before-effects-controls/controls.csv",
+    "test": "tools/componentizer/effects/test_differential.py",
+    "reader_archive": "results/u-verifier-scope-20261026/reader.gz",
+    "checker_archive": "results/u-verifier-scope-20261026/checker.gz",
+    "host_archive": "results/u-verifier-scope-20261026/host.gz",
+    "engine_changed": false,
+    "WK_fresh_study": "experiments/wk-change-rerun-20261026/study/results.csv",
+    "scope": "new source-publication controls; no new U study replay or KVM execution"
+  }
 }

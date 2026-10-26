@@ -73,6 +73,12 @@ WRITEONLY_SOURCE='''struct state {unsigned value,other;};
 __attribute__((noinline)) void helper(struct state *p,unsigned x){p->other=x;}
 int entry(struct state *p,unsigned x){p->value=x&7;helper(p,x);p->value=p->other;return 1;}
 '''
+PUBLISH_SOURCE='''struct state {unsigned value,other;};struct state *published;
+__attribute__((noinline)) void helper(struct state *p){published=p;}
+int entry(struct state *p,unsigned x){p->value=x&7;helper(p);return 1;}
+'''
+WRAPPED_PUBLISH=PUBLISH_SOURCE.replace('int entry(', '__attribute__((noinline)) void wrapper(struct state *p){helper(p);}\nint entry(').replace('helper(p);return 1;', 'wrapper(p);return 1;')
+WORD_PUBLISH=PUBLISH_SOURCE.replace('struct state *published;', 'unsigned long published;').replace('published=p;', 'published=(unsigned long)p;')
 MUTUAL_SOURCE='''struct state {unsigned value,other;};
 static unsigned other(struct state *p,unsigned n);
 __attribute__((noinline)) static unsigned helper(struct state *p,unsigned n){if(n)return other(p,n-1);return p->value;}
@@ -152,6 +158,12 @@ def main():
  ('writeonly-source-original','writeonly-source',WRITEONLY_SOURCE,True),
  ('writeonly-source-independent','writeonly-source',WRITEONLY_SOURCE.replace('p->value=x&7;','if(x)p->value=x&7;'),True),
  ('writeonly-source-guard','writeonly-source',WRITEONLY_SOURCE.replace('helper(p,x);','if(x)helper(p,x);'),False),
+ ('source-publish-original','source-publish',PUBLISH_SOURCE,True),
+ ('source-publish-narrow','source-publish',PUBLISH_SOURCE.replace('x&7','x&3'),False),
+ ('wrapped-publish-original','wrapped-publish',WRAPPED_PUBLISH,True),
+ ('wrapped-publish-narrow','wrapped-publish',WRAPPED_PUBLISH.replace('x&7','x&3'),False),
+ ('word-publish-original','word-publish',WORD_PUBLISH,True),
+ ('word-publish-narrow','word-publish',WORD_PUBLISH.replace('x&7','x&3'),False),
  ('weak-source-original','weak-source',PURE_SOURCE.replace('__attribute__((noinline))','__attribute__((noinline,weak))'),True),
  ('weak-source-guard','weak-source',PURE_SOURCE.replace('__attribute__((noinline))','__attribute__((noinline,weak))').replace('p->value=x&7;','if(x)p->value=x&7;'),False),
  ('extern-inline-original','extern-inline',PURE_SOURCE.replace('__attribute__((noinline)) unsigned helper','inline __attribute__((visibility("hidden"))) unsigned helper'),True),

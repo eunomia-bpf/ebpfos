@@ -1,0 +1,9 @@
+metric,value,scope
+controls_passed,87,fresh host C/IR and actual shared checker plus RT host comparator
+new_publication_controls,6,"direct source helper, nested wrapper, pointer encoded as integer"
+new_unchanged_cases_allowed,3,identical source remains accepted
+new_changed_cases_refused,3,affected effects differ after pointer publication
+effects_engine_changed,0,no containment rule or permission widened
+fresh_WK_study_pairs_checkable,23,WK completed the fresh direct-only study; source decisions not a U rerun
+fresh_WK_study_pairs_allowed,6,one also directly admitted; no changed-body execution/publication
+new_U_KVM_runs,0,host diagnostics only
