@@ -5,10 +5,13 @@ An optional ordinary module supplies C's generated typed native interfaces.
 Verifier verdicts are read by the existing census result reader.
 """
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import fcntl
 import gzip
+import json
 from pathlib import Path
 import sys
 import shutil
+import uuid
 
 CODE=Path(__file__).resolve().parent
 ROOT=CODE.parents[2]
@@ -16,15 +19,20 @@ sys.path.insert(0,str(CODE));sys.path.insert(0,str(ROOT))
 import run as runner
 from linked_authority import table as authority
 from tools.kvm_guest import guest
+from cache import Cache, read_verdict, verdict_key, write_packed_records
+from verdict_protocol import VerdictProtocols
 
 
-def load(build,run,indices,number,work,module=None):
+def load(build,run,indices,number,work,module=None,cache=None,context=None,protocols=None):
     folder=work/str(number);folder.mkdir(parents=True,exist_ok=True)
     files={'loader':build/'loader'}
+    keys={}
     for index in indices:
         obj=folder/(str(index)+'.o')
         obj.write_bytes(gzip.decompress((run/'load-objects'/(str(index)+'.o.gz')).read_bytes()))
         files[obj.name]=obj
+        if cache is not None:
+            keys[index]=verdict_key(obj.read_bytes(),*context,protocols.for_object(obj.read_bytes(),index))
         fields=authority(run,index)
         if fields:
             path=folder/(str(index)+'.fields.gz')
@@ -59,25 +67,74 @@ exit "$result"
         raise RuntimeError('C interface module did not load; '+str(output))
     contents={path.name[:-3]:gzip.decompress(path.read_bytes())for path in output.glob('*.gz')}
     results=runner.completed_load_records(contents,indices)
+    if cache is not None:
+        for index in results:
+            cache.save_verdict(keys[index],{kind:contents[f'{index}.{kind}']for kind in ['json','verifier','libbpf']},
+                dict(run=str(run),archive=label+'-output.tar.gz',load_id=index))
     shutil.rmtree(folder)
     return results
 
 
 def verify(build,run,indices,rows,work,module=None,jobs=2,batch_size=32):
+    # Preparation and a ready-object reader may overlap. Serialize only the
+    # guest/cache phase so the final join can reuse finished loads.
+    with (run/'scope-load.lock').open('a')as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        return verify_locked(build,run,indices,rows,work,module,jobs,batch_size)
+
+
+def verify_locked(build,run,indices,rows,work,module,jobs,batch_size):
     (run/'kvm').mkdir(exist_ok=True)
+    session=uuid.uuid4().hex
+    identity=json.load(gzip.open(run/'identity.json.gz','rt'))
+    context=(identity['image']['image.bzImage'],identity['image']['vmlinux.btf'],runner.digest(build/'loader'))
+    protocol=runner.load_protocol(run,memory_mb=runner.GUEST_MEMORY_MB)
+    if module:protocol['native_module_sha256']=runner.digest(module)
+    protocols=VerdictProtocols(run,protocol)
+    with CacheSession(run)as cache:
+        reused={}
+        for index in indices:
+            obj=gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes())
+            key,saved=read_verdict(cache,obj,*context,protocols.for_object(obj,index))
+            if saved:
+                record,payload,packed=saved;reused[index]=packed
+                runner.apply_verdict(rows[index],json.loads(payload['json']),
+                    payload['verifier'].decode(errors='replace'),payload['libbpf'].decode(errors='replace'))
+                rows[index].update(verdict_cached=True,verdict_cache_key=key,verdict_cache_origin=record['origin'])
+        if reused:write_packed_records(run/'kvm'/('cached-'+session+'.tar.gz'),reused)
+        pending=[index for index in indices if index not in reused]
+        print('scope verdicts:',len(reused),'reused;',len(pending),'need KVM',flush=True)
+        fresh=verify_pending(build,run,pending,rows,work,module,jobs,batch_size,session,cache,context,protocols)
+        summary=dict(inputs=len(indices),reused=len(reused),fresh_verdicts=fresh)
+        (run/'kvm'/('verification-'+session+'.json.gz')).write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
+        return summary
+
+
+class CacheSession:
+    def __init__(self,run):self.cache=Cache(ROOT/'results/wk-cache',run)
+    def __enter__(self):return self.cache
+    def __exit__(self,*exception):self.cache.close(not any(exception))
+
+
+def verify_pending(build,run,indices,rows,work,module,jobs,batch_size,session,cache,context,protocols):
     pending=list(indices)
+    completed=set()
     for attempt in range(2):
         size=batch_size if not attempt else 1
         batches=[pending[n:n+size]for n in range(0,len(pending),size)]
         done=set()
         with ThreadPoolExecutor(max_workers=jobs)as pool:
-            futures=[pool.submit(load,build,run,batch,f'{attempt}-{n}',work,module)
+            futures=[pool.submit(load,build,run,batch,f'{session}-{attempt}-{n}',work,module,cache,context,protocols)
                      for n,batch in enumerate(batches)]
             for future in as_completed(futures):
-                for index,measured in future.result().items():
+                try:results=future.result()
+                except RuntimeError as error:
+                    print('scope guest incomplete; raw output retained:',error,flush=True);continue
+                for index,measured in results.items():
                     raw=measured.pop('verifier_log');libbpf=measured.pop('libbpf_log')
-                    runner.apply_verdict(rows[index],measured,raw,libbpf);done.add(index)
+                    runner.apply_verdict(rows[index],measured,raw,libbpf);done.add(index);completed.add(index)
+                    rows[index]['verdict_cached']=False
                 print('scope KVM loads completed',len(done),'/',len(pending),flush=True)
         pending=[index for index in pending if index not in done]
-        if not pending:return
+        if not pending:return len(completed)
     raise RuntimeError('loaders lack complete records: '+str(pending))

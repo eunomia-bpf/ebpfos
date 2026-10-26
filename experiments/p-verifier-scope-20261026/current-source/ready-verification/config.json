@@ -1,0 +1,19 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "runs": {
+    "A": "/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current",
+    "B": "/workspaces/repository/results/p-verifier-scope-20261026/B-whole-current",
+    "C": "/workspaces/repository/results/p-verifier-scope-20261026/C-whole-width"
+  },
+  "cache": "Existing results/wk-cache offline verdict API; no runtime cache",
+  "key": "Actual loaded ELF, image, BTF, loader, object field authority, guest CPU/memory protocol; C also includes native-module bytes",
+  "frozen": "results/p-verifier-scope-20261026/frozen-names.json.gz",
+  "frozen_scope": "All available compiled frozen objects compared byte-for-byte; no new binding replay",
+  "compiler_stages": 17,
+  "compiler_stages_unchanged": true,
+  "limits_unchanged": true,
+  "whole_image_admission_gains": null,
+  "options_landed": "",
+  "ready_snapshot_scope": "Finite prepared-object snapshots, not whole-image comparisons; B snapshot may overlap its control and must be joined by option/id",
+  "raw_host_source": "results/p-verifier-scope-20261026/ready-verification-host-source.tar.gz"
+}

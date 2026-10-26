@@ -17,3 +17,5 @@ The complete register-layout retries and CSVs are [B step 13](B-registers/analys
 [Step 18 and CSV](whole-image-objects/analysis.md) compare every compiler object and retain all originals/helpers; these object differences do not replace the pending whole-image verifier comparisons.
 
 [Step 19 and CSVs](native-return-width/analysis.md) repair the executed narrow-return counterexample, preserve every baseline/frozen compiler outcome and restart C with the corrected instruction selector; A/B/C admission ordering and final tiers remain pending.
+
+[Step 20 and CSVs](ready-verification/analysis.md) verify ready objects during preparation and preserve their exact verdicts for the final join; completed controls and repeats establish no whole-image gain order.

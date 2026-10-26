@@ -1,0 +1,6 @@
+option,run,programs,own_body_admitted,complete_loads,reused,fresh_verdicts,whole_image_gain_measured
+A,control,8,1,0,2,6,False
+A,control-repeat,8,1,0,8,0,False
+B,control,8,1,0,2,6,False
+C,control,8,0,0,0,8,False
+C,control-repeat,8,0,0,8,0,False

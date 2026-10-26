@@ -264,13 +264,18 @@ def main():
         runner.assemble_all(build,raw,a.prepared_source,list(graph.values()),rows,a.jobs,
             indices=selected,standalone_units=a.leaf_controls)
         ready=[index for index in selected if rows[index]['verification']=='ready']
-        verify(build,raw,ready,rows,work/'guests',a.module,a.guest_jobs)
+        verification=verify(build,raw,ready,rows,work/'guests',a.module,a.guest_jobs)
+        # Ready-object batches can finish while preparation is still running.
+        # Count only their completed fresh verdicts, not cache readbacks.
+        verification['fresh_verdicts_in_run']=sum(json.load(gzip.open(path,'rt'))['fresh_verdicts']
+            for path in(raw/'kvm').glob('verification-*.json.gz'))
     collect_evidence(list(rows.values()))
     if a.compiler_baseline:
         runner.packed_rows(raw/'measured-affected.jsonl.gz',[rows[index]for index in selected])
-        packed(raw/'measurement.json.gz',dict(option=a.option,affected=len(selected),new_KVM_loads=len(ready),
+        packed(raw/'measurement.json.gz',dict(option=a.option,affected=len(selected),
+            new_KVM_loads=verification['fresh_verdicts_in_run'],verified_load_objects=len(ready),verification=verification,
             baseline_KVM_comparison_pending=True,whole_image_admission_gain_measured=False))
-        print(json.dumps(dict(affected=len(selected),new_KVM_loads=len(ready),baseline_comparison='pending')),flush=True)
+        print(json.dumps(dict(affected=len(selected),verification=verification,baseline_comparison='pending')),flush=True)
         return
     complete=complete_source_functions(list(rows.values()),graph,native)
     before_complete=complete_source_functions(list(before.values()),
@@ -312,7 +317,8 @@ def main():
     if frozen_rows:
       with(report/(a.option+'-frozen.csv')).open('w')as stream:
         writer=csv.DictWriter(stream,list(frozen_rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(frozen_rows)
-    packed(raw/'summary.json.gz',dict(option=a.option,affected=len(selected),new_KVM_loads=len(ready),
+    fresh=sum(json.load(gzip.open(path,'rt'))['fresh_verdicts']for path in(raw/'kvm').glob('verification-*.json.gz'))
+    packed(raw/'summary.json.gz',dict(option=a.option,affected=len(selected),new_KVM_loads=fresh,
         summaries=summaries,in_place_binding_measured=False,whole_image_admission_gain_measured=not a.leaf_controls))
     if a.wait_for_results:
         packed(raw/'comparison-wait.json.gz',dict(option=a.option,baseline=str(source),
