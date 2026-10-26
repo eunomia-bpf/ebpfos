@@ -47,6 +47,12 @@ cover Unix stream, datagram and sequenced-packet tables plus netlink in the
 test configuration. Other protocols and later changes to socket operations
 remain unmeasured.
 
+[Descriptor-transfer KVM steps and CSVs](../experiments/rt-linking/socket-transfer-20261026/analysis.md)
+exercise `SCM_RIGHTS` between independent tasks, creator exit, retained socket
+bindings after unlink, explicit revocation and final code release. The receiving
+task's newly created sockets keep the global binding. These tests use the same
+`Session` library and `tools/rt.py session` command.
+
 Admitted image tables are allocated and BTF-checked at link time, before
 selection. Inodes reserve their creation view during allocation and resolve
 its table at the first dentry publication under the inode lock. Their code

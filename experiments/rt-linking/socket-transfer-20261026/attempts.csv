@@ -1,0 +1,6 @@
+run,phase,result,bound_observations,raw
+01,host build,UAPI header warning under Werror; standard __EXPORTED_HEADERS__ added,0,results/rt-socket-transfer-20261026-01
+02,library setup,older module rejected: struct module size mismatch; no linking,0,results/rt-socket-transfer-20261026-02
+03,host diagnostics,16 controls and 22 host IPC rows pass; retained inputs read back,0,results/rt-socket-transfer-20261026-03
+04,library KVM pair,pass; source-bound session and independent native boot,44,results/rt-socket-transfer-20261026-04
+05,command KVM pair,pass; source-bound session and independent native boot,44,results/rt-socket-transfer-20261026-05

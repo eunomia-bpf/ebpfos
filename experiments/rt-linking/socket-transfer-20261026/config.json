@@ -1,0 +1,206 @@
+{
+  "kernel_commit": "4acabd25277ae593360cdd60e7e7e1d5cc65d19d",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "public_library": "runtime.link.api.Session",
+  "public_command": "python3 tools/rt.py session",
+  "driver": "runtime.process.socket_transfer_check",
+  "methods": [
+    "sock_no_mmap"
+  ],
+  "source_generations": 2,
+  "source_units": [
+    "net/core/sock.c"
+  ],
+  "protocols": [
+    "AF_UNIX/SOCK_STREAM",
+    "AF_UNIX/SOCK_DGRAM",
+    "AF_UNIX/SOCK_SEQPACKET"
+  ],
+  "transfer": "SCM_RIGHTS, six close-on-exec descriptors per independent creator",
+  "ownership": "recipient has global selection; descriptor binding follows socket; creator exits before unlink/revoke",
+  "guest": {
+    "cpus": 4,
+    "memory_mib": 1024,
+    "timeout_seconds": 300,
+    "native_memory_mib": 512,
+    "native_timeout_seconds": 120
+  },
+  "oracle": "independent boot of same configured image, no replacement module or selection; original native methods",
+  "trust": "two unchanged-source native staged exceptions; no new executed function name or eBPF admission",
+  "scope": "diagnostic driver and observer changes only; compiler, linker, kernel, source version bodies and budgets unchanged; no frozen compiler replay required",
+  "unchanged_scheduler_plan": "49 refused methods in scheduler-alias-plan-20261026; no import-planner change in this step",
+  "commands": {
+    "library": [
+      "python3",
+      "-B",
+      "-m",
+      "runtime.process.socket_transfer_check",
+      "--source",
+      "/var/tmp/ebpfos-rt-sockets/source",
+      "--build",
+      "/var/tmp/ebpfos-rt-sockets/build",
+      "--image",
+      "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "--binding-ir",
+      "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "--effects-reader",
+      "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+      "--module",
+      "/var/tmp/ebpfos-rt-scheduler/private-imports/socket-regression/versions/rt_socket_versions.ko",
+      "--versions",
+      "/var/tmp/ebpfos-rt-scheduler/private-imports/socket-regression/versions/versions.json",
+      "--work",
+      "/var/tmp/ebpfos-rt-sockets/transfer-01/library-04",
+      "--out",
+      "/workspaces/repository/results/rt-socket-transfer-20261026-04"
+    ],
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "runtime.process.socket_transfer_check",
+      "--interface",
+      "command",
+      "--source",
+      "/var/tmp/ebpfos-rt-sockets/source",
+      "--build",
+      "/var/tmp/ebpfos-rt-sockets/build",
+      "--image",
+      "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "--binding-ir",
+      "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "--effects-reader",
+      "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+      "--module",
+      "/var/tmp/ebpfos-rt-scheduler/private-imports/socket-regression/versions/rt_socket_versions.ko",
+      "--versions",
+      "/var/tmp/ebpfos-rt-scheduler/private-imports/socket-regression/versions/versions.json",
+      "--work",
+      "/var/tmp/ebpfos-rt-sockets/transfer-01/command-05",
+      "--out",
+      "/workspaces/repository/results/rt-socket-transfer-20261026-05"
+    ]
+  },
+  "inputs": [
+    {
+      "input": "image",
+      "path": "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "bytes": "5067776",
+      "sha256": "ae8a243c25c7927bcbeb407666b5a5f5c43ba9af4279e8e91ad1ee9714c56740",
+      "retained": "results/rt-scheduler-private-20261026-02/image.gz",
+      "matches": "True"
+    },
+    {
+      "input": "config",
+      "path": "/var/tmp/ebpfos-rt-sockets/build/.config",
+      "bytes": "47974",
+      "sha256": "b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0",
+      "retained": "results/rt-scheduler-private-20261026-02/config.gz",
+      "matches": "True"
+    },
+    {
+      "input": "caller IR",
+      "path": "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "bytes": "148570972",
+      "sha256": "40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3",
+      "retained": "results/rt-scheduler-private-20261026-09/caller-ir.bc.gz",
+      "matches": "True"
+    },
+    {
+      "input": "effects reader",
+      "path": "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+      "bytes": "674752",
+      "sha256": "98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173",
+      "retained": "results/rt-scheduler-private-20261026-09/effects-reader.gz",
+      "matches": "True"
+    },
+    {
+      "input": "native versions",
+      "path": "/var/tmp/ebpfos-rt-sockets/check-01/versions/rt_socket_versions.ko",
+      "bytes": "866680",
+      "sha256": "f051d362448d669c4e4191030603f5d698a220f6e867b1f330fc9d517b536812",
+      "retained": "results/rt-socket-bindings-20261026-02/native-rt_socket_versions.ko.gz",
+      "matches": "True"
+    },
+    {
+      "input": "linux-first.c",
+      "path": "/var/tmp/ebpfos-rt-sockets/check-01/linux-first.c",
+      "bytes": "114845",
+      "sha256": "6e612481c271162474de29585e79b9b6ff1b4ed273989595104797e4bfb62e70",
+      "retained": "results/rt-socket-bindings-20261026-02/linux-first.c.gz",
+      "matches": "True"
+    },
+    {
+      "input": "linux-first.bc",
+      "path": "/var/tmp/ebpfos-rt-sockets/check-01/linux-first.bc",
+      "bytes": "957164",
+      "sha256": "346033e883486881c2bbe5cc7fe4c04d40223f1a3a47e04a1920b94a923e7a7e",
+      "retained": "results/rt-socket-bindings-20261026-02/linux-first.bc.gz",
+      "matches": "True"
+    },
+    {
+      "input": "linux-second.c",
+      "path": "/var/tmp/ebpfos-rt-sockets/check-01/linux-second.c",
+      "bytes": "114845",
+      "sha256": "6e612481c271162474de29585e79b9b6ff1b4ed273989595104797e4bfb62e70",
+      "retained": "results/rt-socket-bindings-20261026-02/linux-second.c.gz",
+      "matches": "True"
+    },
+    {
+      "input": "linux-second.bc",
+      "path": "/var/tmp/ebpfos-rt-sockets/check-01/linux-second.bc",
+      "bytes": "957116",
+      "sha256": "a69946378abde1c4e0fa65d743494f664ded82f0667a9f8f9c25be4911baf62e",
+      "retained": "results/rt-socket-bindings-20261026-02/linux-second.bc.gz",
+      "matches": "True"
+    },
+    {
+      "input": "versions.json",
+      "path": "/var/tmp/ebpfos-rt-sockets/check-01/versions/versions.json",
+      "bytes": "2782",
+      "sha256": "869d9b2f9eafff9bc311d73beadce9f93e6438e6a8fd373858354678522b3fa8",
+      "retained": "results/rt-socket-transfer-20261026-03/versions.json.gz",
+      "matches": "True"
+    },
+    {
+      "input": "current native versions",
+      "path": "/var/tmp/ebpfos-rt-scheduler/private-imports/socket-regression/versions/rt_socket_versions.ko",
+      "bytes": "870760",
+      "sha256": "9463f1b363b37230231e7fa757c500634a938f916a7d68eec1de2c1fb2864907",
+      "retained": "results/rt-scheduler-private-20261026-07/native-rt_socket_versions.ko.gz",
+      "matches": "True"
+    },
+    {
+      "input": "current linux-first.c",
+      "path": "/var/tmp/ebpfos-rt-scheduler/private-imports/socket-regression/linux-first.c",
+      "bytes": "114845",
+      "sha256": "6e612481c271162474de29585e79b9b6ff1b4ed273989595104797e4bfb62e70",
+      "retained": "results/rt-scheduler-private-20261026-07/linux-first.c.gz",
+      "matches": "True"
+    },
+    {
+      "input": "current linux-first.bc",
+      "path": "/var/tmp/ebpfos-rt-scheduler/private-imports/socket-regression/linux-first.bc",
+      "bytes": "956704",
+      "sha256": "93c14530e8f7c822be9fd08238b48075f6a6a7364e15dee07bbb8e3e48282943",
+      "retained": "results/rt-scheduler-private-20261026-07/linux-first.bc.gz",
+      "matches": "True"
+    },
+    {
+      "input": "current linux-second.c",
+      "path": "/var/tmp/ebpfos-rt-scheduler/private-imports/socket-regression/linux-second.c",
+      "bytes": "114845",
+      "sha256": "6e612481c271162474de29585e79b9b6ff1b4ed273989595104797e4bfb62e70",
+      "retained": "results/rt-scheduler-private-20261026-07/linux-second.c.gz",
+      "matches": "True"
+    },
+    {
+      "input": "current linux-second.bc",
+      "path": "/var/tmp/ebpfos-rt-scheduler/private-imports/socket-regression/linux-second.bc",
+      "bytes": "956708",
+      "sha256": "42661429d81544dbca616e15a9995f73bfcf85fc847e548b90fb696fabc2bfdc",
+      "retained": "results/rt-scheduler-private-20261026-07/linux-second.bc.gz",
+      "matches": "True"
+    }
+  ]
+}

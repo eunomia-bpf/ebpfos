@@ -1,0 +1,16 @@
+input,path,bytes,sha256,retained,matches
+image,/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage,5067776,ae8a243c25c7927bcbeb407666b5a5f5c43ba9af4279e8e91ad1ee9714c56740,results/rt-scheduler-private-20261026-02/image.gz,True
+config,/var/tmp/ebpfos-rt-sockets/build/.config,47974,b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0,results/rt-scheduler-private-20261026-02/config.gz,True
+caller IR,/var/tmp/ebpfos-rt-inodes/binding-image.bc,148570972,40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3,results/rt-scheduler-private-20261026-09/caller-ir.bc.gz,True
+effects reader,/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects,674752,98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173,results/rt-scheduler-private-20261026-09/effects-reader.gz,True
+native versions,/var/tmp/ebpfos-rt-sockets/check-01/versions/rt_socket_versions.ko,866680,f051d362448d669c4e4191030603f5d698a220f6e867b1f330fc9d517b536812,results/rt-socket-bindings-20261026-02/native-rt_socket_versions.ko.gz,True
+linux-first.c,/var/tmp/ebpfos-rt-sockets/check-01/linux-first.c,114845,6e612481c271162474de29585e79b9b6ff1b4ed273989595104797e4bfb62e70,results/rt-socket-bindings-20261026-02/linux-first.c.gz,True
+linux-first.bc,/var/tmp/ebpfos-rt-sockets/check-01/linux-first.bc,957164,346033e883486881c2bbe5cc7fe4c04d40223f1a3a47e04a1920b94a923e7a7e,results/rt-socket-bindings-20261026-02/linux-first.bc.gz,True
+linux-second.c,/var/tmp/ebpfos-rt-sockets/check-01/linux-second.c,114845,6e612481c271162474de29585e79b9b6ff1b4ed273989595104797e4bfb62e70,results/rt-socket-bindings-20261026-02/linux-second.c.gz,True
+linux-second.bc,/var/tmp/ebpfos-rt-sockets/check-01/linux-second.bc,957116,a69946378abde1c4e0fa65d743494f664ded82f0667a9f8f9c25be4911baf62e,results/rt-socket-bindings-20261026-02/linux-second.bc.gz,True
+versions.json,/var/tmp/ebpfos-rt-sockets/check-01/versions/versions.json,2782,869d9b2f9eafff9bc311d73beadce9f93e6438e6a8fd373858354678522b3fa8,results/rt-socket-transfer-20261026-03/versions.json.gz,True
+current native versions,/var/tmp/ebpfos-rt-scheduler/private-imports/socket-regression/versions/rt_socket_versions.ko,870760,9463f1b363b37230231e7fa757c500634a938f916a7d68eec1de2c1fb2864907,results/rt-scheduler-private-20261026-07/native-rt_socket_versions.ko.gz,True
+current linux-first.c,/var/tmp/ebpfos-rt-scheduler/private-imports/socket-regression/linux-first.c,114845,6e612481c271162474de29585e79b9b6ff1b4ed273989595104797e4bfb62e70,results/rt-scheduler-private-20261026-07/linux-first.c.gz,True
+current linux-first.bc,/var/tmp/ebpfos-rt-scheduler/private-imports/socket-regression/linux-first.bc,956704,93c14530e8f7c822be9fd08238b48075f6a6a7364e15dee07bbb8e3e48282943,results/rt-scheduler-private-20261026-07/linux-first.bc.gz,True
+current linux-second.c,/var/tmp/ebpfos-rt-scheduler/private-imports/socket-regression/linux-second.c,114845,6e612481c271162474de29585e79b9b6ff1b4ed273989595104797e4bfb62e70,results/rt-scheduler-private-20261026-07/linux-second.c.gz,True
+current linux-second.bc,/var/tmp/ebpfos-rt-scheduler/private-imports/socket-regression/linux-second.bc,956708,42661429d81544dbca616e15a9995f73bfcf85fc847e548b90fb696fabc2bfdc,results/rt-scheduler-private-20261026-07/linux-second.bc.gz,True

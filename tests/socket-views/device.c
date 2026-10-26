@@ -24,6 +24,7 @@ static void observe(struct work_struct *work)
  unsigned int i;
  request->result.has_mm = !!current->mm;
  if (!socket) {request->result.errors = 1;return;}
+ request->result.object = (unsigned long)socket;
  request->result.method = (unsigned long)READ_ONCE(socket->ops)->mmap;
  for (i = 0; i < 64; ++i) {
   request->result.result = READ_ONCE(socket->ops)->mmap(request->file, socket, NULL);

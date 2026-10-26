@@ -18,6 +18,7 @@
 #include "runtime/link/include/object_selection.h"
 
 static int observed = 1;
+static int handoff_mode;
 static unsigned long long selected_method, original_method;
 static void require(int ok, const char *message)
 {if (!ok) {perror(message);exit(1);}}
@@ -46,8 +47,10 @@ static void check_socket(const char *stage, int fd, int expected, int type)
   require(result.method == selected_method, "socket method binding");
   close(control);
  }
- printf("%s,%d,%d,%d,%u,%u,%d,%llu\n", stage, type, expected, error,
+ printf("%s,%d,%d,%d,%u,%u,%d,%llu", stage, type, expected, error,
         result.calls, result.errors, result.has_mm, (unsigned long long)result.method);
+ if (handoff_mode) printf(",%llu", (unsigned long long)result.object);
+ putchar('\n');
  fflush(stdout);
 }
 static void transfer(int a, int b)
@@ -62,9 +65,81 @@ static void wait_file(const char *name)
  for (i = 0; i < 30000 && access(name, F_OK); ++i) usleep(1000);
  require(i < 30000, "socket release handshake");
 }
+/* Independent processes exchange real files; neither process inherits the
+ * other's descriptors or selection. All instrumentation stays in this fixture. */
+static int handoff(int argc, char **argv)
+{
+ if (argc != 6) return 2;
+ int receiver = !strcmp(argv[1], "receive");
+ observed = strcmp(argv[3], "native") != 0;handoff_mode = 1;
+ if (observed) {original_method = symbol("sock_no_mmap");selected_method = symbol(argv[3]);}
+ puts("stage,type,expected,mmap_errno,worker_calls,worker_errors,worker_has_mm,method,object");
+ int channel = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0), connection = channel;
+ require(channel >= 0, "handoff channel");
+ struct sockaddr_un address = {.sun_family = AF_UNIX};
+ require(strlen(argv[2]) < sizeof(address.sun_path), "handoff path");
+ strcpy(address.sun_path, argv[2]);
+ if (receiver) {
+  require(bind(channel, (struct sockaddr *)&address, sizeof(address)) == 0 && listen(channel, 1) == 0, "handoff listen");
+  const char *ready = getenv("RT_WORKLOAD_READY_FD");
+  if (ready) {int fd = atoi(ready);int64_t pid = getpid();require(write(fd, &pid, sizeof(pid)) == sizeof(pid), "handoff ready");close(fd);}
+  connection = accept4(channel, NULL, NULL, SOCK_CLOEXEC);require(connection >= 0, "handoff accept");
+  close(channel);unlink(argv[2]);
+ } else {
+  unsigned i;
+  for (i = 0; i < 30000; ++i) {
+   if (!connect(channel, (struct sockaddr *)&address, sizeof(address))) break;
+   require(errno == ENOENT || errno == ECONNREFUSED, "handoff connect");usleep(1000);
+  }
+  require(i < 30000, "handoff receiver ready");
+ }
+ int sockets[6], types[] = {SOCK_STREAM, SOCK_DGRAM, SOCK_SEQPACKET};
+ char payload = 'F';struct iovec vector = {.iov_base = &payload, .iov_len = 1};
+ union {struct cmsghdr alignment;char bytes[CMSG_SPACE(sizeof(sockets))];} control = {};
+ struct msghdr message = {.msg_iov = &vector, .msg_iovlen = 1, .msg_control = control.bytes, .msg_controllen = sizeof(control.bytes)};
+ if (!receiver) {
+  for (unsigned i = 0; i < 3; ++i) {
+   require(socketpair(AF_UNIX, types[i] | SOCK_CLOEXEC, 0, sockets + 2*i) == 0, "handoff pair");
+   for (unsigned j = 0; j < 2; ++j) check_socket("sent", sockets[2*i+j], ENODEV, types[i]);
+  }
+  struct cmsghdr *rights = CMSG_FIRSTHDR(&message);
+  rights->cmsg_level = SOL_SOCKET;rights->cmsg_type = SCM_RIGHTS;rights->cmsg_len = CMSG_LEN(sizeof(sockets));
+  memcpy(CMSG_DATA(rights), sockets, sizeof(sockets));
+  require(sendmsg(connection, &message, 0) == 1, "send rights");
+  for (unsigned i = 0; i < 6; ++i) close(sockets[i]);
+  require(recv(connection, &payload, 1, 0) == 1 && payload == 'A', "handoff acknowledgement");
+ } else {
+  require(recvmsg(connection, &message, MSG_CMSG_CLOEXEC) == 1 && payload == 'F' && !(message.msg_flags & (MSG_CTRUNC | MSG_TRUNC)), "receive rights");
+  struct cmsghdr *rights = CMSG_FIRSTHDR(&message);
+  require(rights && rights->cmsg_level == SOL_SOCKET && rights->cmsg_type == SCM_RIGHTS && rights->cmsg_len == CMSG_LEN(sizeof(sockets)) && !CMSG_NXTHDR(&message, rights), "six socket rights");
+  memcpy(sockets, CMSG_DATA(rights), sizeof(sockets));
+  int own[2];require(socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, own) == 0, "receiver pair");
+  for (unsigned phase = 0; phase < 2; ++phase) {
+   for (unsigned i = 0; i < 6; ++i) {
+    require(fcntl(sockets[i], F_GETFD) & FD_CLOEXEC, "received close-on-exec");
+    check_socket(phase ? "retained" : "received", sockets[i], ENODEV, types[i/2]);
+   }
+   unsigned long long selected = selected_method;selected_method = original_method;
+   for (unsigned i = 0; i < 2; ++i) check_socket(phase ? "global-retained" : "global-created", own[i], ENODEV, SOCK_STREAM);
+   selected_method = selected;
+   for (unsigned i = 0; i < 3; ++i) {transfer(sockets[2*i], sockets[2*i+1]);transfer(sockets[2*i+1], sockets[2*i]);}
+   if (!phase) {
+    require(send(connection, "A", 1, 0) == 1, "handoff acknowledgement");close(connection);connection = -1;
+    wait_file(argv[5]);
+    /* The release marker follows sender exit and unlink/revoke in the plan. */
+    if (observed) selected_method = symbol(argv[4]);
+   }
+  }
+  for (unsigned i = 0; i < 6; ++i) close(sockets[i]);
+  close(own[0]);close(own[1]);
+ }
+ if (connection >= 0) close(connection);
+ return 0;
+}
 int main(int argc, char **argv)
 {
  if (argc < 2) return 2;
+ if (!strcmp(argv[1], "send") || !strcmp(argv[1], "receive")) return handoff(argc, argv);
  if (!strcmp(argv[1], "pinned")) {
   errno = 0;long rc = syscall(SYS_delete_module, "rt_socket_versions", O_NONBLOCK);
   require(rc == -1 && (errno == EBUSY || errno == EWOULDBLOCK), "source module must remain pinned");

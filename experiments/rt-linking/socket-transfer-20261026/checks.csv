@@ -1,0 +1,6 @@
+check,count,result,scope
+existing host controls,16,pass,"source mode, object retirement and native mode controls"
+host IPC observations,22,pass,fixture only; no kernel binding claim
+strict C build,2,pass,Clang 18.1.3 -Wall -Wextra -Werror with exported UAPI headers
+retained inputs,15,pass,exact bytes; includes separately identified older module from failed attempt
+product compiler/linker/kernel changes,0,unchanged,diagnostic fixtures and driver only; no frozen replay or admission delta claimed

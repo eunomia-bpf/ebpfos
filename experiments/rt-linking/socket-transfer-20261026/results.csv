@@ -1,0 +1,3 @@
+interface,operations,observations,explicit_worker_calls,transferred_sockets,native_observations,executed_native_bodies,new_executed_function_names,replacement_worker_calls,original_worker_calls,native_worker_calls,kernel_warning_bug_oom,result,raw
+library,22,44,2816,12,22,2,0,1920,896,1408,0,pass,results/rt-socket-transfer-20261026-04
+command,22,44,2816,12,22,2,0,1920,896,1408,0,pass,results/rt-socket-transfer-20261026-05

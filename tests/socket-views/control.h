@@ -6,7 +6,7 @@
 struct rt_socket_observation {
  __s32 descriptor, expected, result, has_mm;
  __u32 calls, errors;
- __u64 method;
+ __u64 method, object;
 };
 #define RT_SOCKET_OBSERVE _IOWR('S', 0x71, struct rt_socket_observation)
 #define RT_SOCKET_KERNEL_CREATE _IOWR('S', 0x72, struct rt_socket_observation)
