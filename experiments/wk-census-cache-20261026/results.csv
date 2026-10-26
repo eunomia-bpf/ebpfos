@@ -1,0 +1,18 @@
+step,metric,value,scope,source
+cache,before_allocated_bytes,23518507008,existing offline collector; active/linked inputs protected,results/wk-link-census-20261026T031352Z/cache-collection.json.gz
+cache,after_allocated_bytes,18999947264,existing offline collector; active/linked inputs protected,results/wk-link-census-20261026T031352Z/cache-collection.json.gz
+cache,released_allocated_bytes,4518559744,existing offline collector; active/linked inputs protected,results/wk-link-census-20261026T031352Z/cache-collection.json.gz
+cache,removed_blobs,17052,existing offline collector; active/linked inputs protected,results/wk-link-census-20261026T031352Z/cache-collection.json.gz
+cache,protected_blobs,98201,existing offline collector; active/linked inputs protected,results/wk-link-census-20261026T031352Z/cache-collection.json.gz
+cache,symlink_count,166993,existing offline collector; active/linked inputs protected,results/wk-link-census-20261026T031352Z/cache-collection.json.gz
+cache,bounded,True,existing offline collector; active/linked inputs protected,results/wk-link-census-20261026T031352Z/cache-collection.json.gz
+cache,elapsed_seconds,348.3572292327881,existing offline collector; active/linked inputs protected,results/wk-link-census-20261026T031352Z/cache-collection.json.gz
+cache,lane_scratch_before,32016060416,allocated path bytes before concurrent collection,results/wk-link-census-20261026T031352Z/cache-collection-command.json.gz
+cache,lane_scratch_after,27871092736,allocated path bytes after collection; compiler remains active,results/wk-link-census-20261026T031352Z/cache-collection-readback.json.gz
+readback,units_paths_present,7865,current compiled paths remain present,results/wk-link-census-20261026T031352Z/cache-collection-readback.json.gz
+readback,objects_paths_present,7865,current compiled paths remain present,results/wk-link-census-20261026T031352Z/cache-collection-readback.json.gz
+readback,missing_current_artifact_paths,0,"path presence, not an independent byte-by-byte audit",results/wk-link-census-20261026T031352Z/cache-collection-readback.json.gz
+cache,raw_directories_retired,0,only unused cache blobs removed,results/wk-link-census-20261026T031352Z/cache-collection-readback.json.gz
+native_status,canonical_complete_entry_sets,14360,native staged exceptions; not eBPF admission,experiments/v-linking/f1-source-20261026/results.csv
+native_status,entry_bodies_switched,14398,distinct from canonical source selections,experiments/v-linking/f1-source-20261026/results.csv
+native_status,headline_host_controls,4,report-only canonical-cohort/metric selection,tools/eval/whole_image/test_link_headline.py

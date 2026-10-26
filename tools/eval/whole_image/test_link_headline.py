@@ -7,6 +7,20 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'tools/eval/whole_imag
 from tools.eval.whole_image import link_headline
 import closed_status
 class HeadlineTest(unittest.TestCase):
+ def test_native_coverage_uses_canonical_complete_entry_sets(self):
+  with tempfile.TemporaryDirectory()as directory:
+   root=Path(directory);current=root/'experiments/wk-whole-kernel/link-census/current.csv';current.parent.mkdir(parents=True)
+   current.write_text('census_date,verified_ebpf_running,native_source\n2026-10-24,1465,V.csv\n')
+   (root/'V.csv').write_text('section,cohort,metric,value\n'
+    'execution,image,native_entries_switched,14398\n'
+    'frozen_plans,canonical-20965,after_prepared,14637\n'
+    'native_coverage,census-3707,complete_recorded_entry_sets,2921\n'
+    'native_coverage,canonical-20965,complete_recorded_entry_sets,14360\n'
+    'native_coverage,census-1465,complete_recorded_entry_sets,1160\n')
+   text=link_headline.headline(root)
+   self.assertIn('1465/20,965 functions',text)
+   self.assertTrue(text.endswith('14360/20,965 relinkable with native versions (V)'))
+
  def test_completed_census_replaces_stale_summary_and_keeps_other_results(self):
   with tempfile.TemporaryDirectory()as directory:
    root=Path(directory);status=root/'STATUS.md';report=root/'link-census/run';(report/'tiers').mkdir(parents=True)
