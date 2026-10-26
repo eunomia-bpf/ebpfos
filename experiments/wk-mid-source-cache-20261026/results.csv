@@ -1,0 +1,15 @@
+metric,value,scope
+returncode,0,completed inventory/collection; concurrent writers remain active
+before_allocated_bytes,21235908608,completed inventory/collection; concurrent writers remain active
+after_allocated_bytes,18999984128,completed inventory/collection; concurrent writers remain active
+released_allocated_bytes,2235924480,completed inventory/collection; concurrent writers remain active
+removed_blobs,16726,completed inventory/collection; concurrent writers remain active
+bounded,True,completed inventory/collection; concurrent writers remain active
+max_bytes,20000000000,completed inventory/collection; concurrent writers remain active
+target_bytes,19000000000,completed inventory/collection; concurrent writers remain active
+source_units_present,17026,completed inventory/collection; concurrent writers remain active
+source_objects_present,17026,completed inventory/collection; concurrent writers remain active
+missing_source_paths,0,completed inventory/collection; concurrent writers remain active
+prepared_input_present,1,completed inventory/collection; concurrent writers remain active
+compiler_calls,0,completed inventory/collection; concurrent writers remain active
+KVM_calls,0,completed inventory/collection; concurrent writers remain active

@@ -1,0 +1,26 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "raw": "results/wk-link-census-20261026T031352Z",
+  "collection": {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "tools.eval.whole_image.cache",
+      "--cache-root",
+      "/var/tmp/ebpfos-wk/cache",
+      "--workspace",
+      "/workspaces/repository",
+      "--max-bytes",
+      "20000000000",
+      "--report",
+      "/workspaces/repository/results/wk-link-census-20261026T031352Z/cache-collection-mid-source.json.gz"
+    ],
+    "started_at": 1793005699.9586408,
+    "cache_allocated_at_trigger": 22002024448,
+    "scratch_before": 31726841856,
+    "reason": "observed growing load-object archives; one mid-source collection; live phase journals protect active inputs"
+  },
+  "lane_cap_bytes": 40000000000,
+  "cache_write_limit_bytes": 24000000000,
+  "scope": "completed offline-cache collection while source load preparation is live; no compiler or KVM calls"
+}
