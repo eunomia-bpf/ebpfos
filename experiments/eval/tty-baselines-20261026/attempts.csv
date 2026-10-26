@@ -1,0 +1,5 @@
+attempt,kvm_started,status,raw
+1,0,system pahole refused --btf_features,results/wk-tty-baselines-20261026
+2,0,system pahole refused --btf_features,results/wk-tty-baselines-20261026-02
+3,1,serial export pending; launch contained an unsatisfied old-worker barrier,results/wk-tty-baselines-20261026-03
+4,1,completed,results/wk-tty-baselines-20261026-04
