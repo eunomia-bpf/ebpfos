@@ -1,0 +1,12 @@
+metric,value,scope
+original_rows,3110433,host materialization only; actual requested owners; no F load
+requested_rows,2,host materialization only; actual requested owners; no F load
+source_function_type_pairs,12553,host materialization only; actual requested owners; no F load
+eligible_requests,0,host materialization only; actual requested owners; no F load
+added_rows,0,host materialization only; actual requested owners; no F load
+F_functions,0,host materialization only; actual requested owners; no F load
+verifier_runs,0,host materialization only; actual requested owners; no F load
+new_rows,0,host materialization only; actual requested owners; no F load
+normalized_row_sets_equal,True,host materialization only; actual requested owners; no F load
+output_order_changed,True,host materialization only; actual requested owners; no F load
+source_type_pairs,12553,host materialization only; actual requested owners; no F load

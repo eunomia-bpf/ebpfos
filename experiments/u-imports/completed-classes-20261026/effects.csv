@@ -1,0 +1,8 @@
+metric,value,scope
+pairs,103,saved-source readback; no new effects replay
+source_descriptions,206,saved-source readback; no new effects replay
+checkable,23,saved-source readback; no new effects replay
+allowed,3,saved-source readback; no new effects replay
+unresolved,80,saved-source readback; no new effects replay
+new_effects_replays,0,saved-source readback; no new effects replay
+E_class_members_in_change_study,0,saved-source readback; no new effects replay

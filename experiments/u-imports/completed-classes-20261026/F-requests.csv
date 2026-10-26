@@ -1,0 +1,3 @@
+root,function,btf_id,offset,size,failed_subprogram,source_written_types,owner,eligible,new_rows,verifier_runs
+cyc2ns_init_secondary_cpus,cyc2ns_init_secondary_cpus,23973,151712,4,1,33135;33137,original source root,False,0,0
+init_scattered_cpuid_features,__wk_load_test,23973,82136,8,0,,generated load entry; root not checked,False,0,0

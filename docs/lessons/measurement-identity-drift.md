@@ -1,5 +1,14 @@
 # Different cohorts and recipes were compared as one compiler delta
 
+The [October26 completed E-class comparison/CSVs](../../experiments/u-imports/completed-classes-20261026/analysis.md)
+checks both eligible own-loop refusals among 1,920 completed WK records.
+Fresh `read_hpet` preparation emits 86 load instructions versus the saved
+object's 84 and rejects at loop instruction 70 versus 68. Plain/tagged
+instructions match within each image, so its tagged admission measures that
+fresh pair; it is not an exact repair of the saved WK object or a whole-image
+gain. `delay_with_tsc` retains the saved baseline instructions. Both original
+and fresh object comparisons remain under `results/u-completed-classes-20261026/`.
+
 RT’s [October25 verified differential integration](../../experiments/rt-linking/verified-differential-20261025/analysis.md) initially stages the older fanout workload, which lacks `single-phase`: all source checks and verifier loads pass, then the command fails at step18. The actual independent-bindings workload binary supplies that command. Preserve the first guest separately and count only the completed rerun; a working source file does not identify an older retained executable’s interface.
 
 The October23 [entry-contract refresh/CSV](../../experiments/p-asm-files/entry-contract-refresh-20261023/analysis.md)

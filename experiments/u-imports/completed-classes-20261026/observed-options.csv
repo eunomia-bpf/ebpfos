@@ -1,0 +1,46 @@
+cohort,function,scope,option,stage,failure_class,message
+WK1920,vsyscall_setup,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 39
+WK1920,analyze_patch_site,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 96
+WK1920,analyze_patch_site,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 96
+WK1920,tsc_read_refs,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 84
+WK1920,__cyc2ns_read,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 9
+WK1920,__cyc2ns_read,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 9
+WK1920,cyc2ns_read_begin,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 29
+WK1920,cyc2ns_read_begin,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 29
+WK1920,native_sched_clock,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 8
+WK1920,native_sched_clock,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 8
+WK1920,cyc2ns_init_secondary_cpus,own,F,verifier or load preparation,field_authority,pointer store: field authority missing for func#1 type=23973 off=151712 size=4
+WK1920,cyc2ns_init_secondary_cpus,load,F,verifier or load preparation,field_authority,pointer store: field authority missing for func#1 type=23973 off=151712 size=4
+WK1920,io_delay_param,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 45
+WK1920,regs_query_register_offset,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 137
+WK1920,init_scattered_cpuid_features,load,F,verifier or load preparation,field_authority,pointer store: field authority missing for func#0 type=23973 off=82136 size=8
+WK1920,tsx_async_abort_parse_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 54
+WK1920,srbds_parse_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 26
+WK1920,rfds_parse_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 42
+WK1920,mmio_stale_data_parse_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 54
+WK1920,mds_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 54
+WK1920,l1tf_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 64
+WK1920,gds_parse_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 40
+WK1920,rdrand_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 16
+WK1920,early_parse_cmdline,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 46
+WK1920,early_parse_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 46
+WK1920,setup_acpi_sci,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 70
+WK1920,parse_pci,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 26
+WK1920,parse_acpi,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 90
+WK1920,__acpi_acquire_global_lock,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 32
+WK1920,__acpi_acquire_global_lock,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 32
+WK1920,setup_show_lapic,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 32
+WK1920,delay_with_tsc,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 9
+WK1920,delay_with_tsc,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 9
+WK1920,read_hpet,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 68
+WK1920,read_hpet,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 68
+WK1920,nonx32_setup,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 37
+WK1920,do_kernel_range_flush,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 28
+WK1920,do_kernel_range_flush,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 28
+WK1920,setup_panic_sys_info,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 69
+WK1920,oops_setup,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 32
+WK1920,panic_smp_self_stop,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 3
+WK1920,panic_smp_self_stop,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 3
+A559,vsyscall_setup,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 39
+A559,tsc_read_refs,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 84
+B559,tsc_read_refs,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 84

@@ -1,0 +1,9 @@
+image,function,variant,rc,stage,load_instructions,own_body_admitted,complete_load_admitted,protocol_rule_used,within_image_instructions_equal,instructions_equal_saved_WK,Linux_body_executed,whole_image_gain_measured
+baseline,delay_with_tsc,plain,-22,load,19,False,False,False,True,True,False,False
+baseline,delay_with_tsc,E,-22,load,19,False,False,False,True,True,False,False
+baseline,read_hpet,plain,-22,load,86,False,False,False,True,False,False,False
+baseline,read_hpet,E,-22,load,86,False,False,False,True,False,False,False
+candidate,delay_with_tsc,plain,-22,load,19,False,False,False,True,False,False,False
+candidate,delay_with_tsc,E,0,load,19,True,True,True,True,False,False,False
+candidate,read_hpet,plain,-22,load,86,False,False,False,True,False,False,False
+candidate,read_hpet,E,0,load,86,True,True,True,True,False,False,False

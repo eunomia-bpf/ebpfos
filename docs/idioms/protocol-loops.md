@@ -116,3 +116,11 @@ default fixture retains twenty-two load verdicts and twelve synthetic
 execution rows on the earlier isolated pair. The Linux body is never run.
 This supplies one focused admission gain, with whole-image acceptance and
 the native progress premise still open.
+
+The [completed-class comparison](../../experiments/u-imports/completed-classes-20261026/analysis.md)
+selects both eligible own-loop refusals from all 1,920 completed disjoint WK
+records. Both freshly compiled tagged candidates admit; the other six paired
+loads reject. `read_hpet` has 86 instructions in this preparation versus 84
+in the saved WK object, so its result belongs to the fresh paired input.
+The rule and images are unchanged, no Linux body executes, and neither the
+selected class nor its two gains supplies whole-image acceptance.
