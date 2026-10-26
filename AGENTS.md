@@ -41,7 +41,11 @@ problem. Merge records of the same problem while preserving their content.
   generic, upstreamable typed-pointer-store rule (operator, 2026-10-10) and
   kfunc-style argument contracts for compiled global functions (operator,
   2026-10-12), both in `docs/idioms/memory-model.md`; they only add checks and
-  change no budget. Other
+  change no budget. On 2026-10-25 the operator also approved narrowing what
+  the verifier proves, by options A–F in `docs/design.md` (Verifier guarantee
+  scope). Option E, the protocol-bounded loop rule, is the only rule that
+  accepts more programs. Narrowing never inserts checks, and each function
+  records the options it relies on. Other
   kernel changes are limited to the
   policy-free L1 substrate in `docs/design.md` and should be upstreamable.
   Raising verifier budgets, forking verifier analyses, or rewriting bytecode

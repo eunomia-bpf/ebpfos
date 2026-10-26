@@ -706,3 +706,7 @@ Recorded 2026-10-25:
 > 可以适当给出选项放宽 verifier 的保证范围, 但是不应该插入检查
 
 Recorded 2026-10-25. The coordinator lists options that narrow what the verifier proves without inserting checks. The operator chooses, and the choice then goes into design.md (Design changes) and the AGENTS.md safety invariant.
+
+> 放宽都可以放宽, 其他设计不要动. 继续做
+
+Recorded 2026-10-25. All six verifier-scope options A–F are approved, with no inserted checks. The rest of the design is unchanged. Recorded in design.md (Verifier guarantee scope, Design changes), the AGENTS.md safety invariant and implementation.md (Lanes). Lanes resume.

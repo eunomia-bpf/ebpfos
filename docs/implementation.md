@@ -18,7 +18,7 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
 
 ## Current phase
 
-1. **This organization pass (ORG).** Evaluation tools in `tools/eval`; one guest module; runtime grouped by purpose; this plan trimmed with history preserved; componentizer tests moved last, only after `P/STOP` exists. No behavior change.
+1. **Organization pass: done 2026-10-25** (ORG).
 2. **Dyn link completion**, following [the staged design](design.md#current-staged-plan-supplement-2026-10-25):
    - Whole-image relinkability (F1) and bindability (F2) measurements.
    - Per-object binding for more operations tables: inode, socket and scheduler class.
@@ -26,17 +26,15 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
    - Per-task transition for changed units.
    - One library and one command as the user interface.
    - Evaluate switch time and per-call cost against livepatch and a trampoline baseline, and per-process benefit on real workloads.
-3. **The verified tier's whole-image failure table**, ranked by class, with one generic compiler rule or one generic, upstreamable verifier rule per class, accepted by whole-image gain ([AGENTS.md](../AGENTS.md#work-rules)).
+3. **The verified tier's whole-image failure table**, ranked by class, with the verifier-scope options A–F applied first ([design](design.md#verifier-guarantee-scope)), with one generic compiler rule or one generic, upstreamable verifier rule per class, accepted by whole-image gain ([AGENTS.md](../AGENTS.md#work-rules)).
 4. **Restore the census to at least 3,707**, using the frozen lists and reporting losses. The current measured count remains in [WK STATUS](../experiments/wk-whole-kernel/STATUS.md) until a complete rerun replaces it.
 
 ## Lanes
 
-| Lane | Current work | Evidence / handoff |
-|---|---|---|
-| ORG | Organization pass complete: evaluation, guest, runtime, plan, kernel views, design paths and compiler-root tests are organized. `P/STOP` preceded the test move; `ORG/STOP` records completion and retained test limitations. Dyn link completion follows the ordered phase above. | [Organization record](repo-layout.md#current-organization-2026-10-25), [test move/checks](../experiments/org-20261025/componentizer-tests/analysis.md) |
-| WK | Run the current-compiler census after P's binding repair; attribute remaining losses, then carry the linking evaluation. | [Regression](../experiments/wk-link-regression-20261025/analysis.md), [change study](../experiments/wk-change-study/analysis.md), [STATUS](../experiments/wk-whole-kernel/STATUS.md) |
-| P | **Stopped; external lane marker.** Three rebuilt kernel pins reject all88 stopped names with identical verifier messages and positions; no good-to-bad kernel bracket or justified revert. Both later pins bind11/12 controls; the recovered pin loads those11 then refuses the older manager API. Target174/200 remains unmet; no frozen binding census rerun or whole-image gain claim. Compiler/kernel source unchanged. ORG owns componentizer organization. | [Kernel isolation/CSV](../experiments/p-asm-files/kernel-bisect-20261025/analysis.md) |
-| RT | Organize the shared task/object binding interface; dyn link completion follows this pass. | [Acceptance table](acceptance-pocs.md), [binding domains](../experiments/rt-linking/binding-domains-20261025/analysis.md) |
-| V | Organize link-unit and native-journal code; F1 and changed-unit transitions remain in dyn link completion. | [Whole-image link classes](../experiments/v-linking/prandom-source-20261025/analysis.md) |
-| U | Organize shared source-effects analysis; retain differential compatibility results and unresolved effects. | [Source-memory analysis](../experiments/u-imports/source-memory-20261025/analysis.md) |
-| PX2 | Retain the current prototype handoff in history; no new organization-phase features. | [Preserved lane reports](history/2026-10-25-implementation-before-organization.md#lanes) |
+| Lane | Current work |
+|---|---|
+| P | Verifier-scope options A–D in the compiler: measure each option's whole-image gain over all compiled functions, then land the options in order of gain, with function tiers recorded. |
+| U | The whole-image failure table by class after A–D. Options E (one generic, upstreamable loop rule) and F (type-level write authority). The differential effects check. |
+| V | Dyn link: execute the 14,635 prepared relinkable functions at scale (F1), the layout-change epoch with migration, and per-task transition for changed units. |
+| RT | Dyn link: per-object binding for inode, socket and scheduler-class operations tables, and one library and one command as the user interface. |
+| WK | Census rerun reported by tier, the change-study rerun, the evaluation baselines (livepatch, a trampoline baseline, sched_ext), and STATUS. |

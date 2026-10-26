@@ -476,6 +476,17 @@ A version that fails a check is not linked. Nothing is inserted into a version t
 
 Every code move runs the frozen in-place lists (the 3,707 and 1,465 names) and loses nothing.
 
+### Verifier guarantee scope
+
+The operator approved all six options below on 2026-10-25, with no inserted checks. Each function records which of them it relies on. The headline reports every tier separately, and the fully proven count stays as defined.
+
+- **A. Reads through kernel-typed pointers.** These use the stock fault-handled BTF pointer loads, which add nothing on the normal path; a faulting read yields zero. A read is no longer proven to hit a live object.
+- **B. The source's own invariants.** A pointer that the Linux source dereferences without a check is non-NULL and trusted in the version too, through stock argument annotations inferred from the source. Memory safety then holds under those invariants.
+- **C. Indirect calls whose target set does not close.** These go to native code through the open boundary, typed by the field's prototype. The targets are not enumerated.
+- **D. Per-CPU and execution context.** These follow the source's own discipline. Accesses stay typed through the per-CPU KOperations, but the current CPU and the preemption state are not proven.
+- **E. Loops bounded by a kernel protocol** (lock retry, sequence-counter retry, list walk). These are accepted without a termination proof by one generic, upstreamable verifier rule; such a loop terminates whenever the native one does.
+- **F. Write authority.** This widens from the fields the function's own source writes to the fields of the types it writes.
+
 ### Shared data
 
 Shared data is unchanged from the design ("Components, data and versions", "Per-process kernels"):
@@ -518,6 +529,7 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
 - **2026-10-25:** the current staged plan (this section). The end state is unchanged, and no run-time checks are added.
 - **2026-10-25:** fixing function by function is forbidden. The verified tier scales only through a whole-image failure table ranked by class, one generic compiler rule or one generic, upstreamable verifier rule per class, and acceptance by whole-image gain (rule in AGENTS.md).
 - **2026-10-25:** the layout-change epoch with migration ("Components, data and versions") must be implemented as part of dyn link, after the organization pass.
+- **2026-10-25** (operator: "放宽都可以放宽, 其他设计不要动"): the verifier guarantee scope narrows by options A–F (Verifier guarantee scope), with no inserted checks. Each function records its tier. Nothing else in the design changes.
 
 - **2026-10-25 (organization):** operator: "One guest module." The shared guest implementation is now `tools/kvm_guest.py`; the earlier code-map paths record the pre-organization layout. [Organization record](repo-layout.md#current-organization-2026-10-25).
 
