@@ -1,0 +1,9 @@
+list,names,option,source_names_present,scanned_names,previously_uncompiled,candidate_functions,new_admission_comparison,gains,losses
+old,3707,A,3707,3707,348,578,False,,
+old,3707,B,3707,3707,348,332,False,,
+old,3707,C,3707,3707,348,32,False,,
+old,3707,D,3707,3359,348,188,False,,
+new,1465,A,1465,1465,0,97,False,,
+new,1465,B,1465,1465,0,68,False,,
+new,1465,C,1465,1465,0,0,False,,
+new,1465,D,1465,1465,0,38,False,,

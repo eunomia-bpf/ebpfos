@@ -714,3 +714,7 @@ Recorded 2026-10-25. All six verifier-scope options A–F are approved, with no 
 ## Coordinator 2026-10-26 01:25 — close the regression matrix
 
 > Coordinator 2026-10-26 01:25: the regression cause is established (the missing declaration catalog, and bodies that relied on retired checks). Stop the regression matrix and keep its results as they are. Spend the compute on the census by tier, the change study and the baselines.
+
+## P 2026-10-26 — verifier-scope compiler options
+
+> Continue your lane task. P: verifier-scope options A–D in the compiler. First measure the whole-image gain of each option over all compiled functions. Then land the options in order of gain, and record each function's tier. Report each step in one paragraph with a CSV.

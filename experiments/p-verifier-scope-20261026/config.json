@@ -8,8 +8,12 @@
   "raw": "results/p-verifier-scope-20261026",
   "work": "/var/tmp/ebpfos-p/verifier-scope-20261026",
   "compiler": "LLVM 18.1.3; archived census compiler 7f9f7949946b6f9eb344683ae3967214a2df0eab; scope-arguments built from the adjacent shared C++ source",
-  "measurement": "archived argument-contract candidates; no new verifier verdicts or function tiers",
+  "measurement": "preparation candidates over all 20,965 original sources; late compiled-unit audit; synthetic C KVM fixture; no matched whole-image admission deltas",
   "default_pipeline_changed": false,
   "gain_order": null,
-  "options_landed": ""
+  "options_landed": "",
+  "source_ir": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+  "source_btf": "/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf",
+  "open_field_tool": "/var/tmp/ebpfos-p/verifier-scope-20261026/scope-open-fields",
+  "scope_tools": "results/p-verifier-scope-20261026/scope-tools-final"
 }

@@ -1587,3 +1587,5 @@ The [native observer/direct-entry coexistence lesson](lessons/observer-occupies-
 - [Dynamic-pointer backing storage](lessons/dynptr-backing-storage.md) — The frozen L1 helper rejected stack storage; owned map-value backing admitted the local-buffer client.
 
 - [Diagnostic options must be validated before mutation](lessons/diagnostic-options-before-mutation.md) — Status-only lifetime fields once returned EINVAL after unlinking live exports; both runtime services now refuse them before effects.
+
+- [Metadata-only bitcode writing changed generated instructions](lessons/bitcode-use-list-order.md) — Preserving use-list order removed five unrelated instruction differences; three BTF-only differences remain explicit.

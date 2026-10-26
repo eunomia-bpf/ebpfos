@@ -3,6 +3,8 @@
 // does not change the default compiler pipeline or insert executable checks.
 #include "../btf_object_layout.h"
 #include "../idioms/image_nonnull_arguments.h"
+#include "tiers.h"
+#include "source_context.h"
 #include <llvm/Bitcode/BitcodeWriter.h>
 #include <llvm/IR/DebugInfo.h>
 #include <llvm/IR/Verifier.h>
@@ -119,20 +121,30 @@ static json::Object inspect(Function &function,ebpfos::ImageTypes &types,StringR
       if(auto *v=dyn_cast<DbgVariableIntrinsic>(&i))if(replacements.count(v->getVariable()))v->setVariable(replacements[v->getVariable()]);
       for(auto &v:i.getDbgValueRange())if(replacements.count(v.getVariable()))v.setVariable(replacements[v.getVariable()]);
     }
-    SmallVector<Metadata *,6> options;
-    if(auto *previous=function.getMetadata("ebpfos.verifier.scope"))
-      for(const auto &operand:previous->operands())options.push_back(operand.get());
-    auto *option=MDString::get(function.getContext(),mode);
-    if(!is_contained(options,option))options.push_back(option);
-    function.setMetadata("ebpfos.verifier.scope",MDNode::get(function.getContext(),options));
+    ebpfos::scope::record(function,mode);
   }
   return json::Object{{"function",function.getName()},{"status","inspected"},{"A_candidates",possibleA},
       {"B_candidates",possibleB},{"existing_untrusted",existingA},{"changed_arguments",changed},
       {"indirect_calls",indirect},{"cpu_named_calls",percpu},{"arguments",std::move(arguments)}};
 }
 int main(int argc,char **argv) {
-  if(argc!=5){errs()<<"usage: scope-arguments IMAGE_BTF MANIFEST.tsv inventory|A|B OUTPUT_DIRECTORY\n";return 2;}
-  StringRef mode=argv[3];if(mode!="inventory" && mode!="A" && mode!="B")return 2;
+  if(argc==6 && StringRef(argv[1])=="--image") {
+    StringRef mode=argv[4];if(mode!="inventory" && mode!="A" && mode!="B")return 2;
+    LLVMContext context;SMDiagnostic diagnostic;auto data=unpack(argv[3]);
+    auto buffer=MemoryBuffer::getMemBufferCopy(data,argv[3]);
+    auto module=parseIR(buffer->getMemBufferRef(),diagnostic,context);
+    if(!module){diagnostic.print(argv[0],errs());return 4;}
+    ebpfos::ImageTypes types(argv[2],module->getDataLayout());
+    for(auto &function:*module)if(!function.isDeclaration()) {
+      auto report=inspect(function,types,mode);report["mode"]=mode;
+      outs()<<json::Value(std::move(report))<<'\n';outs().flush();
+    }
+    if(verifyModule(*module,&errs()))return 6;
+    std::error_code error;raw_fd_ostream output(argv[5],error);if(error)return 7;
+    WriteBitcodeToFile(*module,output,true);return 0;
+  }
+  if(argc!=5){errs()<<"usage: scope-arguments IMAGE_BTF MANIFEST.tsv inventory|A|B|D OUTPUT_DIRECTORY\n";return 2;}
+  StringRef mode=argv[3];if(mode!="inventory" && mode!="A" && mode!="B" && mode!="D")return 2;
   DataLayout layout("e-m:e-p:64:64-i64:64-i128:128-n32:64-S128");
   ebpfos::ImageTypes types(argv[1],layout);
   std::ifstream manifest(argv[2]);std::string line;
@@ -145,11 +157,21 @@ int main(int argc,char **argv) {
     if(!module){diagnostic.print(argv[0],errs());return 4;}
     types.debugIds.clear();types.enclosingIds.clear();
     auto *function=module->getFunction(name);if(!function || function->isDeclaration())return 5;
+    ebpfos::scope::SourceContext contextUse(*module,types);
+    auto metadataChanged=mode=="D" ? contextUse.annotate():0;
     auto report=inspect(*function,types,mode);report["id"]=id;report["mode"]=mode;
-    if(mode!="inventory" && report.getInteger("changed_arguments").value_or(0)) {
+    report["D_candidate"]=!contextUse.sources[function].empty();
+    report["D_direct_operations"]=contextUse.directOperations[function];
+    report["D_metadata_functions"]=metadataChanged;
+    json::Array contextSources;for(auto &name:contextUse.sources[function])contextSources.push_back(name);
+    report["D_context_sources"]=std::move(contextSources);
+    if(mode!="inventory" && (report.getInteger("changed_arguments").value_or(0) || metadataChanged)) {
       std::error_code error;std::string output=std::string(argv[4])+"/"+id.str()+".bc";
       if(verifyModule(*module,&errs()))return 6;
-      raw_fd_ostream stream(output,error);if(error)return 7;WriteBitcodeToFile(*module,stream);
+      // Scope metadata must not reorder instruction users before backend
+      // selection: even identical LLVM instructions can otherwise allocate
+      // registers differently after a bitcode roundtrip.
+      raw_fd_ostream stream(output,error);if(error)return 7;WriteBitcodeToFile(*module,stream,true);
       report["output"]=output;
     }
     outs()<<json::Value(std::move(report))<<'\n';outs().flush();

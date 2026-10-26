@@ -1,0 +1,3 @@
+option,functions,detailed_hashes_equal,llvm_diff_completed,scope
+A,20965,True,False,LLVM structural diagnostic; no source equivalence proof
+B,20965,True,False,LLVM structural diagnostic; no source equivalence proof

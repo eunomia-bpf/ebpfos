@@ -1,0 +1,2 @@
+option,compiled_originals,regenerated,compiled_ELF_equal,codegen_failures,roundtrip_equal,BTF_only_differences,scope_variant_differences,new_KVM_runs,baseline,baseline_own_body_admitted,no_check_whole_image_gain_measured,in_place_link_gain_measured
+D,16540,1798,16537,0,0,3,3,0,/workspaces/repository/results/wk-20261024T075947Z,2247,False,False

@@ -1,0 +1,7 @@
+run,module_rc,load_rc,BTF_load_error,observation,validation,whole_image_admission_gain
+C-kvm,0,5,False,,fixture load failed: 5,unmeasured
+C-kvm-typed,0,5,False,,fixture load failed: 5,unmeasured
+C-kvm-inline,0,0,True,"calls,mismatches,actual,expected,retval;2048,0,0,0,0",fixture BTF was rejected,unmeasured
+C-kvm-observe,0,5,False,,fixture load failed: 5,unmeasured
+C-kvm-retarget,0,0,False,"calls,mismatches,actual,expected,retval;2048,0,1031,1031,0",passed,unmeasured
+C-kvm-final,0,0,False,"calls,mismatches,actual,expected,retval;2048,0,1031,1031,0",passed,unmeasured

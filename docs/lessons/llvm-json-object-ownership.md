@@ -1,5 +1,13 @@
 # LLVM JSON objects need explicit ownership when reused
 
+The [October26 scope compiler/CSVs](../../experiments/p-verifier-scope-20261026/analysis.md)
+returned JSON containing native entry `getName()` references after its local
+native Module was destroyed. The full-source report contained invalid UTF-8.
+Copy the entry name with `.str()` before returning; the complete repeated
+report parses and accounts for all20,965 original names. The exact malformed
+report remains under `results/p-verifier-scope-20261026/C-first-report/` and is
+excluded from counts. This reporting repair does not establish admission.
+
 RT’s [differential field-admission control/CSV](../../experiments/rt-linking/differential-admission-20261025/analysis.md) correctly refuses missing original authority before loading, but initially stores `failure.what()` as borrowed JSON text. The exception dies before serialization and the reason becomes corrupted. Copy it into `std::string` inside the catch; the repeated KVM refusal must retain the exact message, zero loaded programs and zero publications. The pre-repair receipt remains in the raw results.
 
 The [native-symbol reader and CSV](../../experiments/p-asm-files/native-symbols-20261012.md)

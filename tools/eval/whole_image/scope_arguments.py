@@ -39,6 +39,7 @@ def summarize(originals, scans):
     return dict(originals=len(originals), compiled=len(expected), statuses=dict(counts),
         A_candidate_functions=sum(bool(row.get('A_candidates')) for row in scans),
         B_candidate_functions=sum(bool(row.get('B_candidates')) for row in scans),
+        D_context_functions=sum(bool(row.get('D_candidate')) for row in scans),
         existing_untrusted_argument_functions=sum(bool(row.get('existing_untrusted')) for row in scans),
         admission_gain_measured=False, new_KVM_runs=0, default_pipeline_changed=False)
 
@@ -74,7 +75,7 @@ def main():
     p.add_argument('--config', type=Path, required=True)
     p.add_argument('--work', type=Path, required=True)
     p.add_argument('--raw', type=Path, required=True)
-    p.add_argument('--mode', choices=['inventory', 'A', 'B'], default='inventory')
+    p.add_argument('--mode', choices=['inventory', 'A', 'B', 'D'], default='inventory')
     p.add_argument('--report', type=Path, required=True)
     p.add_argument('--read-saved', action='store_true')
     args = p.parse_args()
@@ -93,7 +94,7 @@ def main():
     totals = summarize(originals, scans)
     (args.raw / f'{args.mode}-summary.json.gz').write_bytes(gzip.compress(json.dumps(totals).encode(), mtime=0))
     fields = ['id', 'function', 'status', 'A_candidates', 'B_candidates', 'existing_untrusted',
-              'changed_arguments', 'indirect_calls', 'cpu_named_calls']
+              'changed_arguments', 'indirect_calls', 'cpu_named_calls', 'D_candidate', 'D_direct_operations', 'D_metadata_functions']
     compact = [{key: row.get(key, '') for key in fields} for row in sorted(scans, key=lambda row: int(row['id']))]
     # Keep every committed table under the repository's 1 MB limit.
     for offset in range(0, len(compact), 4000):

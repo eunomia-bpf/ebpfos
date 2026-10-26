@@ -1,0 +1,5 @@
+option,scanned_originals,unscanned_originals,candidate_functions,candidate_compiled_functions,candidate_uncompiled_functions,whole_image_admission_gain,gain_measured,default_enabled
+A,20965,0,4067,3159,908,,False,False
+B,20965,0,1857,1461,396,,False,False
+C,20965,0,464,0,464,,False,False
+D,16540,4425,1797,1797,,,False,False
