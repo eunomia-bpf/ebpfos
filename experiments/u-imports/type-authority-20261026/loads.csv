@@ -1,0 +1,9 @@
+case,admitted,expected,errno,uses_F
+original,1,1,0,0
+new_field_exact,0,0,13,0
+new_field_F,1,1,0,1
+pointer_F,1,1,0,1
+forged_pointer_F,0,0,13,1
+partial_pointer_F,0,0,13,1
+other_function,0,0,13,0
+other_type,0,0,13,0

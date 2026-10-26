@@ -1,0 +1,26 @@
+step,metric,value,scope
+class_table,cohort,20965,last complete pre-A-D census
+class_table,post_A_D_completed,0,P/WK matched option gains pending
+E,retained_load_verdicts,22,previous paired KVM candidate; not rerun in this step
+E,whole_image_gain,,unmeasured; generic candidate not installed
+F,original_rows,3111102,complete saved permission table plus both exposed own-body requests
+F,requested_rows,2,complete saved permission table plus both exposed own-body requests
+F,source_function_type_pairs,12553,complete saved permission table plus both exposed own-body requests
+F,eligible_requests,0,complete saved permission table plus both exposed own-body requests
+F,added_rows,0,complete saved permission table plus both exposed own-body requests
+F,F_functions,0,complete saved permission table plus both exposed own-body requests
+F,policy_controls,18,explicit candidate only; not whole-image gain
+F,CLI_controls,7,explicit candidate only; not whole-image gain
+F,combined_source_cases,3,explicit candidate only; not whole-image gain
+F,KVM_load_verdicts,8,explicit candidate only; not whole-image gain
+F,load_only_new_scalar_cases,1,explicit candidate only; not whole-image gain
+F,load_only_new_typed_pointer_cases,1,explicit candidate only; not whole-image gain
+F,unsafe_pointer_cases_rejected,2,explicit candidate only; not whole-image gain
+F,wrong_owner_or_type_cases_rejected,2,explicit candidate only; not whole-image gain
+F,KVM_launches,2,explicit candidate only; not whole-image gain
+F,programs_executed,0,explicit candidate only; not whole-image gain
+F,runtime_checks_added,0,explicit candidate only; not whole-image gain
+differential,existing_controls_passed,87,fresh C/IR and RT replay; engine unchanged
+differential,F_expanded_new_source_fields_refused,2,both source cases gain F authority but fail effects containment
+differential,WK_study_checkable,23,existing direct-only study; no study rerun here
+differential,WK_study_allowed,6,no changed-body publication or execution

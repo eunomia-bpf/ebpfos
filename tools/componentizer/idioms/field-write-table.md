@@ -37,6 +37,27 @@ leading object does not identify that object as the enclosing write owner.
 This is input collection for option F, without field grants, pointer facts or
 an F reliance record. [Whole-image comparison and CSV](../../../experiments/u-imports/written-types-20261026/analysis.md).
 
+The opt-in `effects/type_authority.cpp` candidate consumes that original
+inventory, the existing exact table and a table of requested destinations:
+
+```sh
+clang++-18 -O2 -std=c++17 tools/componentizer/effects/type_authority.cpp \
+  -o /var/tmp/type-authority
+/var/tmp/type-authority original-types.tsv original-fields.tsv requests.tsv \
+  candidate-fields.tsv candidate-tiers.csv
+```
+
+It preserves every exact original declaration and adds a request only when
+that function's original source-written type set contains the requested BTF
+type. Unresolved destinations and callee effects add no types. The candidate
+table uses the existing pre-load binder above; the separate CSV names only
+functions receiving new F authority, before admission. All IDs must refer to
+the same loading image's BTF. Field bounds, pointer values, qualifiers and
+modeled lifetimes remain verifier obligations. The differential contract
+still compares changes against original source effects, independently of
+this wider permission. The default compiler and linker do not invoke this
+candidate pending whole-image gain. [KVM, source and frozen-list CSVs](../../../experiments/u-imports/type-authority-20261026/analysis.md).
+
 `load.tsv` combines scalar and full-width pointer destinations, including
 precise original struct-global fields. Fixed-array indices enumerate only
 the source array's member spans, even without an LLVM `inbounds` flag; L1

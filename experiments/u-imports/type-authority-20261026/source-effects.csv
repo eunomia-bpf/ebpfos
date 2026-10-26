@@ -1,0 +1,4 @@
+case,authority_rows_added,relies_on_F,effects_allowed,passed,scope
+unchanged,0,0,1,1,source and pre-load metadata; no admission or execution claim
+new_field_same_type,8,1,0,1,source and pre-load metadata; no admission or execution claim
+dynamic_original,8,1,0,1,source and pre-load metadata; no admission or execution claim
