@@ -33,7 +33,9 @@ def units(inventory):
         if name in names:
             raise ValueError('duplicate image function: ' + name)
         names.add(name)
-        copies = sorted(set(function['native_copies']))
+        copies = sorted({entries[symbol][0].get('equivalent_entry', symbol)
+                         if len(entries[symbol]) == 1 else symbol
+                         for symbol in function['native_copies']})
         failures = []
         if not function['file'] or not function['line'] or not function['source_name']:
             failures.append(dict(symbol=name, reason='missing_source_declaration'))

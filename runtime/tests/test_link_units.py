@@ -288,6 +288,37 @@ const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));
             self.assertEqual(missing['discarded_weak_inline_owners'],[])
             self.assertEqual(transaction(units(missing),['leaf'])['status'],'blocked')
 
+    def test_actual_typed_and_assembler_aliases_share_only_the_same_physical_entry(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            source=root/'aliases.c'
+            source.write_text('__attribute__((noinline)) long original(long x){return x*7;}\n'
+                'extern typeof(original) typed_alias __attribute__((alias("original")));\n'
+                'extern int incompatible_alias(void) __attribute__((alias("original")));\n'
+                '__asm__(".weak asm_alias\\n.set asm_alias,original");\n'
+                'long caller(long x){return original(x)+5;}\n'
+                'int main(int n,char **v){return caller(n);}\n'
+                'const void *__start_mcount_loc[] __attribute__((section(".sites"),used))={original,caller,main};'
+                'const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));')
+            subprocess.run(['clang-18','-O2','-g','-fno-pie','-no-pie',source,'-o',root/'image'],
+                check=True,capture_output=True)
+            subprocess.run(['clang-18','-O2','-g','-emit-llvm','-Xclang','-disable-llvm-passes',
+                '-c',source,'-o',root/'source.bc'],check=True,capture_output=True)
+            result=json.loads(subprocess.check_output([self.reader,root/'source.bc',root/'image']))
+            entries={row['symbol']:row for row in result['entries']}
+            self.assertEqual(entries['typed_alias']['equivalent_entry'],'original')
+            self.assertEqual(entries['asm_alias']['equivalent_entry'],'original')
+            self.assertNotIn('equivalent_entry',entries['incompatible_alias'])
+            self.assertEqual(transaction(units(result),['original'])['symbols'],['incompatible_alias','original'])
+            # The original assembler assignment is still present in this input,
+            # but the stock native link selects the strong override instead.
+            (root/'override.c').write_text('long asm_alias(long x){return x+99;}')
+            subprocess.run(['clang-18','-O2','-g','-fno-pie','-no-pie',source,root/'override.c',
+                '-o',root/'overridden'],check=True,capture_output=True)
+            overridden=json.loads(subprocess.check_output([self.reader,root/'source.bc',root/'overridden']))
+            row,=[row for row in overridden['entries']if row['symbol']=='asm_alias']
+            self.assertNotIn('equivalent_entry',row)
+
     def test_shared_command_discovers_record_directory(self):
         from runtime.link.link_units import main,read
         import importlib.util,shutil

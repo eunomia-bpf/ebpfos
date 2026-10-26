@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Source declarations and their surviving native copies, without BPF admission.
 #include "native_entry_slots.h"
+#include "../native_set/native_alias.h"
+#include "../plan/asm_module_symbols.h"
 #include <llvm/DebugInfo/DWARF/DWARFContext.h>
 #include <llvm/DebugInfo/DWARF/DWARFDie.h>
 #include <llvm/IR/DebugInfoMetadata.h>
@@ -364,14 +366,51 @@ int main(int argc,char **argv) {
  for(auto &[key,owners]:additions)copies[key].insert(owners.begin(),owners.end());
  for(auto &[key,count]:unknownAdditions)unresolved[key]+=count;
  for(auto &[key,count]:recordUnknownAdditions)recordUnresolved[key]+=count;
+ auto assemblySymbols=asm_lifter::readModuleSymbols(module->getModuleInlineAsm());
+ auto simpleC=[](const Function &function) {
+  if(function.isDeclaration()||function.getCallingConv()!=CallingConv::C||function.isVarArg()||
+     function.hasFnAttribute(Attribute::Naked))return false;
+  auto scalar=[](Type *type){return type->isPointerTy()||
+   (type->isIntegerTy()&&type->getIntegerBitWidth()<=64);};
+  if(!function.getReturnType()->isVoidTy()&&!scalar(function.getReturnType()))return false;
+  for(auto &argument:function.args()) {
+   if(!scalar(argument.getType()))return false;
+   for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::StructRet,Attribute::InAlloca,
+       Attribute::Preallocated,Attribute::InReg,Attribute::Nest,Attribute::SwiftSelf,
+       Attribute::SwiftError,Attribute::SwiftAsync})if(argument.hasAttribute(kind))return false;
+  }
+  return true;
+ };
  json::Array entries;
  for(auto &n:natives){
   std::string kind="missing_entry";uint64_t site=0;
   if(n.section==".init.text"||n.section==".exit.text")kind="discarded_text";
   else if(reservations.count(n.address+4)){site=n.address+4;kind="reserved_instruction";}
   else {auto i=ftrace.lower_bound(n.address);if(i!=ftrace.end()&&*i-n.address<=4){site=*i;kind="ftrace";}}
-  entries.push_back(json::Object{{"symbol",n.name},{"address",int64_t(n.address)},
-   {"size",int64_t(n.size)},{"section",n.section},{"site",int64_t(site)},{"entry_kind",kind}});
+  json::Object entry{{"symbol",n.name},{"address",int64_t(n.address)},
+   {"size",int64_t(n.size)},{"section",n.section},{"site",int64_t(site)},{"entry_kind",kind}};
+  Function *target=nullptr;std::string aliasKind;
+  if(auto *alias=module->getNamedAlias(n.name)) {
+   target=ebpfos::native_set::nativeAliasDefinition(*alias);aliasKind="typed_llvm_alias";
+  } else if(!assemblySymbols.parseFailed) {
+   auto found=assemblySymbols.aliases.find(n.name);
+   if(found!=assemblySymbols.aliases.end()) {
+    target=module->getFunction(found->second);aliasKind="assembler_assignment";
+    // An assembler assignment supplies no new callable prototype. It can
+    // identify another name for an already typed physical entry only.
+    if(target)if(auto *declared=module->getFunction(n.name))
+     if(!declared->isDeclaration()||declared->getFunctionType()!=target->getFunctionType()||
+        declared->getCallingConv()!=target->getCallingConv())target=nullptr;
+   }
+  }
+  if(target&&simpleC(*target)&&globals[n.name].size()==1) {
+   auto found=globals.find(target->getName().str());
+   if(found!=globals.end()&&found->second.size()==1&&found->second[0].address==n.address&&
+      found->second[0].size==n.size) {
+    entry["equivalent_entry"]=target->getName().str();entry["alias_kind"]=aliasKind;
+   }
+  }
+  entries.push_back(std::move(entry));
  }
  json::Array functions;
  std::set<Source> represented;
@@ -405,6 +444,7 @@ int main(int argc,char **argv) {
   {"optimization_inline_records",int64_t(inlineRecords)},
   {"inline_record_input_modules",int64_t(inputModules)},
   {"discarded_weak_inline_owners",std::move(discardedWeakDefinitions)},
+  {"module_assembly_parse_failed",assemblySymbols.parseFailed},
   {"ambiguous_inline_record_locations",int64_t(ambiguousRecords)},
   {"unresolved_inline_record_owners",int64_t(unresolvedRecordOwners)},
   {"inline_record_failures",std::move(recordFailures)},
