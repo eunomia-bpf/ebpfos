@@ -1,0 +1,17 @@
+cohort,scope,rank,stage,failure_class,functions,written_type_functions,unresolved_writer_functions,protocol_candidate_functions,recipe_policy,post_A_D,whole_image,examples
+C144,own,1,body not checked,unresolved_symbol,135,,,,unrecorded,False,False,print_unknown_bootoptions;do_initcalls;trace_initcall_finish_cb
+C144,own,2,verifier or load preparation,btf_prototype,4,,,,unrecorded,False,False,is_visible;intel_pmu_check_period;get_data_src
+C144,own,3,body not checked,load_entry,2,,,,unrecorded,False,False,x86_setup_perfctr;bts_update
+C144,own,4,verifier or load preparation,pointer_provenance,2,,,,unrecorded,False,False,x86_pmu_start_txn;x86_pmu_cancel_txn
+C144,load,1,verifier or load preparation,unresolved_symbol,135,,,,unrecorded,False,False,print_unknown_bootoptions;do_initcalls;trace_initcall_finish_cb
+C144,load,2,verifier or load preparation,btf_prototype,6,,,,unrecorded,False,False,is_visible;x86_setup_perfctr;intel_pmu_check_period
+C144,load,3,verifier or load preparation,pointer_provenance,2,,,,unrecorded,False,False,x86_pmu_start_txn;x86_pmu_cancel_txn
+WK128,own,1,body not checked,unresolved_symbol,80,,,,direct recipe recorded,False,False,mds_update_mitigation;taa_update_mitigation;mmio_update_mitigation
+WK128,own,2,body not checked,load_entry,4,,,,direct recipe recorded,False,False,clear_cpu_cap;do_clear_cpu_cap;setup_clear_cpu_cap
+WK128,own,3,verifier or load preparation,offset_bounds,4,,,,direct recipe recorded,False,False,disable_freq_invariance_workfn;topology_unit_count;topology_hotunplug_apic
+WK128,own,4,verifier or load preparation,pointer_provenance,3,,,,direct recipe recorded,False,False,arch_set_cpu_capacity;topo_register_apic;topology_hotplug_apic
+WK128,load,1,verifier or load preparation,unresolved_symbol,80,,,,direct recipe recorded,False,False,mds_update_mitigation;taa_update_mitigation;mmio_update_mitigation
+WK128,load,2,verifier or load preparation,offset_bounds,5,,,,direct recipe recorded,False,False,disable_freq_invariance_workfn;topology_unit_count;topology_hotunplug_apic
+WK128,load,3,verifier or load preparation,pointer_provenance,5,,,,direct recipe recorded,False,False,arch_set_cpu_capacity;setup_possible_cpus;topo_register_apic
+WK128,load,4,verifier or load preparation,call_structure,4,,,,direct recipe recorded,False,False,clear_cpu_cap;do_clear_cpu_cap;setup_clear_cpu_cap
+WK128,load,5,verifier or load preparation,loop_bound,1,,,,direct recipe recorded,False,False,rdrand_cmdline

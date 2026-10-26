@@ -1,0 +1,7 @@
+cohort,function,own_body_verdict,load_failure_class,message,source_authority_request_emitted
+C144,x86_setup_perfctr,not_checked,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_7838365f73657475705f70657266637472'),False
+C144,bts_update,not_checked,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6274735f757064617465'),False
+WK128,clear_cpu_cap,not_checked,call_structure,recursive call from __wk_btf_646f5f636c6561725f6370755f636170() to __wk_btf_646f5f636c6561725f6370755f636170(),False
+WK128,do_clear_cpu_cap,not_checked,call_structure,recursive call from __wk_btf_646f5f636c6561725f6370755f636170() to __wk_btf_646f5f636c6561725f6370755f636170(),False
+WK128,setup_clear_cpu_cap,not_checked,call_structure,recursive call from __wk_btf_646f5f636c6561725f6370755f636170() to __wk_btf_646f5f636c6561725f6370755f636170(),False
+WK128,nosgx,not_checked,call_structure,recursive call from __wk_btf_646f5f636c6561725f6370755f636170() to __wk_btf_646f5f636c6561725f6370755f636170(),False

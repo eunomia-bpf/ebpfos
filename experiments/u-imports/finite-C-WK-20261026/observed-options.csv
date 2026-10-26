@@ -1,0 +1,2 @@
+cohort,function,scope,option,stage,failure_class,message
+WK128,rdrand_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 16
