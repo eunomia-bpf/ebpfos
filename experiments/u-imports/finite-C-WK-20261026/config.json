@@ -25,14 +25,31 @@
     ],
     "WK07": [
       "results/wk-ready-verification-20261026-wave07/per-function.jsonl.gz"
+    ],
+    "C62": [
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0008/functions.jsonl.gz",
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0009/functions.jsonl.gz",
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0010/functions.jsonl.gz",
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0011/functions.jsonl.gz",
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0012/functions.jsonl.gz",
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0013/functions.jsonl.gz",
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0014/functions.jsonl.gz",
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0015/functions.jsonl.gz",
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0016/functions.jsonl.gz",
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0017/functions.jsonl.gz",
+      "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0018/functions.jsonl.gz"
+    ],
+    "WK08": [
+      "results/wk-ready-verification-20261026-wave08/per-function.jsonl.gz"
     ]
   },
   "raw": "results/u-finite-C-WK-20261026",
   "original_loop_inventory": "results/u-finite-C-WK-20261026/E.jsonl.gz",
   "source_written_types": "results/u-finite-C-WK-20261026/source-types.tsv.gz",
-  "scope": "Ten selected cohorts ranked separately; A559/B559 remain interrupted partial cohorts, and overlapping matched pairs remain separate; not combined A-D",
+  "scope": "Twelve selected cohorts ranked separately; recovered A/B remain incomplete; overlapping matched recovery losses kept separate; not combined A-D",
   "post_A_D": false,
   "new_U_compiler_calls": 0,
   "new_U_KVM_runs": 0,
-  "matched_readback": "experiments/wk-scope-verifier-intake-20261026/programs.csv"
+  "matched_readback": "experiments/wk-scope-verifier-intake-20261026/programs.csv",
+  "matched_recovery": "experiments/wk-scope-recovery-intake-20261026"
 }

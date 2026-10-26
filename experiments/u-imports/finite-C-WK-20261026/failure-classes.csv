@@ -93,3 +93,15 @@ WK07,load,2,verifier or load preparation,offset_bounds,4,,,,direct recipe record
 WK07,load,3,verifier or load preparation,btf_prototype,3,,,,direct recipe recorded,False,False,match_smt;apic_default_calc_apicid;default_cpu_present_to_apicid
 WK07,load,4,verifier or load preparation,call_structure,2,,,,direct recipe recorded,False,False,setup_nolapic;parse_lapic
 WK07,load,5,verifier or load preparation,pointer_provenance,2,,,,direct recipe recorded,False,False,cpu_init_udelay;apic_ipi_shorthand
+C62,own,1,body not checked,unresolved_symbol,62,,,,unrecorded,False,False,set_memory_p;set_memory_x;set_memory_nx
+C62,load,1,verifier or load preparation,unresolved_symbol,62,,,,unrecorded,False,False,set_memory_p;set_memory_x;set_memory_nx
+WK08,own,1,body not checked,unresolved_symbol,89,,,,direct recipe recorded,False,False,apic_send_IPI_allbutself;native_smp_send_reschedule;native_send_call_func_single_ipi
+WK08,own,2,verifier or load preparation,pointer_provenance,7,,,,direct recipe recorded,False,False,apic_mem_wait_icr_idle;__ioapic_write_entry;native_io_apic_read
+WK08,own,3,verifier or load preparation,memory_bounds,2,,,,direct recipe recorded,False,False,x86_fwspec_is_ioapic;x86_fwspec_is_hpet
+WK08,own,4,verifier or load preparation,loop_bound,1,,,,direct recipe recorded,False,False,delay_with_tsc
+WK08,own,5,verifier or load preparation,offset_bounds,1,,,,direct recipe recorded,False,False,mp_ioapic_registered
+WK08,load,1,verifier or load preparation,unresolved_symbol,89,,,,direct recipe recorded,False,False,apic_send_IPI_allbutself;native_smp_send_reschedule;native_send_call_func_single_ipi
+WK08,load,2,verifier or load preparation,pointer_provenance,7,,,,direct recipe recorded,False,False,apic_mem_wait_icr_idle;__ioapic_write_entry;native_io_apic_read
+WK08,load,3,verifier or load preparation,loop_bound,2,,,,direct recipe recorded,False,False,setup_show_lapic;delay_with_tsc
+WK08,load,4,verifier or load preparation,memory_bounds,2,,,,direct recipe recorded,False,False,x86_fwspec_is_ioapic;x86_fwspec_is_hpet
+WK08,load,5,verifier or load preparation,offset_bounds,1,,,,direct recipe recorded,False,False,mp_ioapic_registered

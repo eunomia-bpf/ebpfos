@@ -10,3 +10,6 @@ WK06,__acpi_acquire_global_lock,load,E,verifier or load preparation,loop_bound,i
 A559,vsyscall_setup,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 39
 A559,tsc_read_refs,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 84
 B559,tsc_read_refs,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 84
+WK08,setup_show_lapic,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 32
+WK08,delay_with_tsc,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 9
+WK08,delay_with_tsc,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 9
