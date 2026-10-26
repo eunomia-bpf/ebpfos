@@ -1,0 +1,10 @@
+guest_receipt,archive_bytes,export_seconds,channel,archive_hash_verified
+batch-a6637dc790284b689dd77cb5a05508e0-0-0-export.json.gz,20717,0.028717901557683945,qmp-physical-memory,True
+batch-a6637dc790284b689dd77cb5a05508e0-0-1-export.json.gz,54080,0.07126408256590366,qmp-physical-memory,True
+batch-a6637dc790284b689dd77cb5a05508e0-0-2-export.json.gz,76080,0.07610548660159111,qmp-physical-memory,True
+batch-a6637dc790284b689dd77cb5a05508e0-0-3-export.json.gz,854586,0.37812746688723564,qmp-physical-memory,True
+batch-a6637dc790284b689dd77cb5a05508e0-0-4-export.json.gz,67670,0.04219196271151304,qmp-physical-memory,True
+batch-a6637dc790284b689dd77cb5a05508e0-0-5-export.json.gz,30300,0.06765189301222563,qmp-physical-memory,True
+batch-a6637dc790284b689dd77cb5a05508e0-0-6-export.json.gz,95351,0.058922113850712776,qmp-physical-memory,True
+batch-a6637dc790284b689dd77cb5a05508e0-0-7-export.json.gz,2282488,1.083393244072795,qmp-physical-memory,True
+batch-a6637dc790284b689dd77cb5a05508e0-0-8-export.json.gz,2246011,1.2232910143211484,qmp-physical-memory,True

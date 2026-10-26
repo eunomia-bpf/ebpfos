@@ -1,0 +1,5 @@
+function,variant,F_added_rows,rc,own_body_verdict,load_verification,failure_class,message,stock_verifier_attempted,body_executed
+acpi_resource_to_address64,control,0,-13,rejected,verifier_failure,field_authority,pointer store: field authority missing for func#1 type=27017 off=52 size=1,True,False
+acpi_resource_to_address64,selectors,0,-13,rejected,verifier_failure,field_authority,pointer store: field authority missing for func#1 type=27017 off=52 size=1,True,False
+acpi_resource_to_address64,control-F,1,-13,rejected,verifier_failure,pointer_member_access,cannot access ptr member string_ptr with moff 3 in struct acpi_resource_source with off 3 size 1,True,False
+acpi_resource_to_address64,selectors-F,1,-13,rejected,verifier_failure,pointer_member_access,cannot access ptr member string_ptr with moff 3 in struct acpi_resource_source with off 3 size 1,True,False

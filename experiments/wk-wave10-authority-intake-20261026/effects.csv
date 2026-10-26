@@ -1,0 +1,8 @@
+function,comparison,affected_new_effects,affected_old_effects,allowed,checkable,differences,identical_ir,reason
+acpi_map_vaddr_lookup,unchanged_source,0,0,True,True,[],True,differential_effects_within_contract
+acpi_map_vaddr_lookup,tagged_preparation,,,False,True,[],,source_interface_differs
+acpi_data_get_property,unchanged_source,0,0,True,True,[],True,differential_effects_within_contract
+acpi_data_get_property,tagged_preparation,,,False,True,[],,source_interface_differs
+acpi_ps_get_depth_next,unchanged_source,0,0,True,True,[],True,differential_effects_within_contract
+acpi_ps_get_depth_next,tagged_preparation,,,False,True,[],,source_interface_differs
+acpi_resource_to_address64,unchanged_source_F_authority_only,0,0,True,True,[],True,differential_effects_within_contract

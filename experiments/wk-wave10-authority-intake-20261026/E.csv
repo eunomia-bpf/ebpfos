@@ -1,0 +1,4 @@
+function,plain_own,E_own,plain_load,E_load,own_gain,complete_gain,E_used,paired_loss,whole_image_gain_measured,body_executed
+acpi_map_vaddr_lookup,rejected,admitted,verifier_failure,admitted,1,1,True,False,False,False
+acpi_data_get_property,rejected,admitted,verifier_failure,verifier_failure,1,0,True,False,False,False
+acpi_ps_get_depth_next,rejected,admitted,verifier_failure,verifier_failure,1,0,True,False,False,False

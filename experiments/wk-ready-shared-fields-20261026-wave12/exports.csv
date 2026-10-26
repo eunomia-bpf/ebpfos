@@ -1,0 +1,6 @@
+guest_receipt,archive_bytes,export_seconds,channel,archive_hash_verified
+batch-4b30652d943f49f4bc2f40d56099bb2f-0-0-export.json.gz,46842,0.03622714336961508,qmp-physical-memory,True
+batch-4b30652d943f49f4bc2f40d56099bb2f-0-1-export.json.gz,50504,0.03533522319048643,qmp-physical-memory,True
+batch-4b30652d943f49f4bc2f40d56099bb2f-0-2-export.json.gz,41160,0.0346900699660182,qmp-physical-memory,True
+batch-4b30652d943f49f4bc2f40d56099bb2f-0-3-export.json.gz,23576610,8.058497030287981,qmp-physical-memory,True
+batch-4b30652d943f49f4bc2f40d56099bb2f-0-4-export.json.gz,51419,0.027298391796648502,qmp-physical-memory,True

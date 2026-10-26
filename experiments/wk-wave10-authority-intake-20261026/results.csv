@@ -1,0 +1,18 @@
+metric,value,scope
+raw_loader_records,16,focused E/F readback; no whole-image gain
+verifier_attempts,16,focused E/F readback; no whole-image gain
+retained_KVM_archives,3,focused E/F readback; no whole-image gain
+focused_E_own_gains,3,focused E/F readback; no whole-image gain
+focused_E_complete_gains,1,focused E/F readback; no whole-image gain
+F_added_coordinates,1,focused E/F readback; no whole-image gain
+F_own_gains,0,focused E/F readback; no whole-image gain
+F_complete_gains,0,focused E/F readback; no whole-image gain
+F_original_control_permissions,183,focused E/F readback; no whole-image gain
+F_new_permissions,184,focused E/F readback; no whole-image gain
+full_prior_permissions_retained,3110435,focused E/F readback; no whole-image gain
+full_new_permissions,3110436,focused E/F readback; no whole-image gain
+source_function_type_pairs,12553,focused E/F readback; no whole-image gain
+host_effects_comparisons,7,focused E/F readback; no whole-image gain
+new_study_allowances,0,focused E/F readback; no whole-image gain
+new_WK_KVM_runs,0,focused E/F readback; no whole-image gain
+new_WK_BPF_compiler_calls,0,focused E/F readback; no whole-image gain
