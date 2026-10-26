@@ -22,14 +22,33 @@ static void transfer(int fd,void *data,size_t bytes,int writing)
  ssize_t done=writing?write(fd,data,bytes):read(fd,data,bytes);
  require(done==(ssize_t)bytes,"pipe transfer");
 }
+static int cpu_online(int state)
+{
+ const char *path="/sys/devices/system/cpu/cpu3/online";
+ int fd=open(path,state<0?O_RDONLY:O_WRONLY);require(fd>=0,"CPU online file");
+ char value=state?'1':'0';
+ ssize_t done=state<0?read(fd,&value,1):write(fd,&value,1);
+ require(done==1,"CPU online transfer");require(!close(fd),"CPU online close");
+ return value-'0';
+}
 int main(int argc,char **argv)
 {
- if(argc!=2&&argc!=3)return 2;
- int group=argc==3&&!strcmp(argv[2],"group");
+ int lifecycle=argc==4&&!strcmp(argv[2],"lifecycle");
+ if(argc!=2&&argc!=3&&!lifecycle)return 2;
+ int group=lifecycle||(argc==3&&!strcmp(argv[2],"group"));
+ unsigned expected=lifecycle?strtoul(argv[3],NULL,10):RT_SCHED_TRACE_METHODS;
+ require(expected&&expected<=RT_SCHED_TRACE_METHODS,"method count");
  int complete=group||(argc==3&&!strcmp(argv[2],"all")),native=!strcmp(argv[1],"native"),fd=-1;
  unsigned selected=complete?(!strcmp(argv[1],"dl")?1:!strcmp(argv[1],"rt")?2:!strcmp(argv[1],"fair")?12:0):!strcmp(argv[1],"selected");
  if(!native){fd=open("/dev/rt-sched-trace",O_RDWR|O_CLOEXEC);require(fd>=0,"tracer");require(!ioctl(fd,RT_SCHED_TRACE_START),"start tracing");}
- puts("parent_cpu,policy,children,wakeups,affinity_checks,policy_checks,checksums");
+ if(lifecycle){
+  int before=cpu_online(-1);require(before==1,"initial CPU online");cpu_online(0);
+  int offline=cpu_online(-1);require(offline==0,"CPU offline readback");cpu_online(1);
+  int restored=cpu_online(-1);require(restored==1,"CPU online readback");
+  FILE *output=fopen("/output/hotplug.csv","w");require(output!=NULL,"hotplug output");
+  fprintf(output,"cpu,before,offline,restored\n3,%d,%d,%d\n",before,offline,restored);require(!fclose(output),"hotplug close");
+ }
+ puts(lifecycle?"parent_cpu,policy,children,wakeups,affinity_checks,policy_checks,checksums,yields":"parent_cpu,policy,children,wakeups,affinity_checks,policy_checks,checksums");
  for(unsigned cpu=0;cpu<4;++cpu){
   cpu_set_t parent;mask(&parent,cpu);require(!sched_setaffinity(0,sizeof(parent),&parent),"parent affinity");
   for(unsigned kind=0;kind<3;++kind){
@@ -45,6 +64,7 @@ int main(int argc,char **argv)
       unsigned result[3]={(unsigned)sched_getcpu(),(unsigned)sched_getscheduler(0),token*token+7};
       transfer(from[1],result,sizeof(result),1);
      }
+     if(lifecycle)require(!sched_yield(),"child yield");
      _exit(0);
     }
     close(to[0]);close(from[1]);unsigned ready;transfer(from[0],&ready,sizeof(ready),0);require(ready==1,"child ready");
@@ -62,13 +82,14 @@ int main(int argc,char **argv)
     }
     int status;require(waitpid(child,&status,0)==child&&WIFEXITED(status)&&!WEXITSTATUS(status),"child exit");close(to[1]);close(from[0]);
    }
-   printf("%u,%u,16,64,%u,%u,%u\n",cpu,policy,affinity,policies,checksums);fflush(stdout);
+   printf("%u,%u,16,64,%u,%u,%u",cpu,policy,affinity,policies,checksums);
+   if(lifecycle)printf(",16");putchar('\n');fflush(stdout);
   }
  }
  if(!native){
   struct rt_sched_trace trace;require(!ioctl(fd,RT_SCHED_TRACE_READ,&trace),"read tracing");close(fd);
   FILE *output=fopen("/output/trace.csv","w");require(output!=NULL,"trace output");fputs("method,cpu,address,calls\n",output);
-  require(trace.count==(group?RT_SCHED_TRACE_METHODS:complete?4:1),"traced method count");
+  require(trace.count==(group?expected:complete?4:1),"traced method count");
   for(unsigned i=0;i<trace.count;++i){
    unsigned long long total=0;
    for(unsigned cpu=0;cpu<4;++cpu){total+=trace.calls[i][cpu];fprintf(output,"%u,%u,%llu,%llu\n",i,cpu,(unsigned long long)trace.address[i],(unsigned long long)trace.calls[i][cpu]);}

@@ -10,6 +10,8 @@ static char *methods[RT_SCHED_TRACE_METHODS];static unsigned int count;
 module_param_array(methods, charp, &count, 0400);
 static bool children;
 module_param(children, bool, 0400);
+static bool all_tasks;
+module_param(all_tasks, bool, 0400);
 struct observation {struct kprobe probe;atomic64_t calls[4];};
 static struct observation observations[RT_SCHED_TRACE_METHODS];
 static pid_t watched;
@@ -17,12 +19,12 @@ static int observe(struct kprobe *probe,struct pt_regs *registers)
 {
  struct observation *item=container_of(probe,struct observation,probe);
  unsigned int cpu=raw_smp_processor_id();
- pid_t parent=0,owner=READ_ONCE(watched);
- if (children) {
-  rcu_read_lock();parent=task_tgid_nr(rcu_dereference(current->real_parent));rcu_read_unlock();
- }
- if (owner && (task_tgid_nr(current)==owner || parent==owner) && cpu<4)
+ pid_t parent=0,owner;
+ rcu_read_lock();owner=READ_ONCE(watched);
+ if (children && !all_tasks) parent=task_tgid_nr(rcu_dereference(current->real_parent));
+ if (owner && (all_tasks || task_tgid_nr(current)==owner || parent==owner) && cpu<4)
   atomic64_inc(&item->calls[cpu]);
+ rcu_read_unlock();
  return 0;
 }
 static long control(struct file *file,unsigned int command,unsigned long argument)
@@ -31,10 +33,12 @@ static long control(struct file *file,unsigned int command,unsigned long argumen
  if (!capable(CAP_SYS_ADMIN)) return -EPERM;
  if (command==RT_SCHED_TRACE_START) {
   WRITE_ONCE(watched,0);
+  synchronize_rcu();
   for (i=0;i<count;++i) for (cpu=0;cpu<4;++cpu) atomic64_set(&observations[i].calls[cpu],0);
   WRITE_ONCE(watched,task_tgid_nr(current));return 0;
  }
  if (command!=RT_SCHED_TRACE_READ) return -ENOTTY;
+ WRITE_ONCE(watched,0);synchronize_rcu();
  result.count=count;
  for (i=0;i<count;++i) {
   result.address[i]=(unsigned long)observations[i].probe.addr;

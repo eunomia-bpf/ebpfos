@@ -16,12 +16,13 @@ def stages(owners):
         yield 'restored-'+owner, set(active)
 
 
-def plan(session, roots, owners, binding, observe, targets):
+def plan(session, roots, owners, binding, observe, targets, *, lifecycle=False):
     session.link('wrong', [binding(roots[0])], backend='native', module='rt_sched_private',
                  shared_object='fair_sched_class', expect_errno=-95)
     fair = [root for root, owner in zip(roots, owners) if owner == 'fair_sched_class']
-    invalid = [binding(root) for root in fair if root != 'task_fork_fair']
-    invalid.append(binding('task_fork_fair', targets['get_rr_interval_fair']))
+    bad = fair[-1] if lifecycle else 'task_fork_fair'
+    invalid = [binding(root) for root in fair if root != bad]
+    invalid.append(binding(bad, targets['get_rr_interval_fair']))
     session.link('abi', invalid, backend='native', module='rt_sched_private',
                  shared_object='fair_sched_class', expect_errno=-91)
     for owner in dict.fromkeys(owners):
@@ -46,12 +47,17 @@ def report(raw):
     def read(path): return gzip.decompress(path.with_name(path.name+'.gz').read_bytes()).decode()
     def table(path): return list(csv.DictReader(io.StringIO(read(path))))
     metadata = json.loads(read(raw/'group.json')); roots, owners = metadata['roots'], metadata['owners']
+    lifecycle = metadata.get('lifecycle', False)
     output = raw/'session/object-link'; native = raw/'native/native'
     reference = table(native/'affinity.csv')
     if read(native/'affinity.rc').strip() != '0' or len(reference) != 12:
         raise ValueError('native task lifecycle failed')
-    observations = []; traces = []; method_counts = []
+    observations = []; traces = []; method_counts = []; hotplug = []
     required = {'select_task_rq_dl', 'select_task_rq_rt', 'set_cpus_allowed_fair', 'task_fork_fair'}
+    if lifecycle:
+        required = {'put_prev_task_idle', 'put_prev_task_stop', 'rq_offline_fair', 'rq_online_fair', 'task_dead_fair', 'yield_task_dl', 'yield_task_rt'}
+        expected_hotplug = [dict(cpu='3', before='1', offline='0', restored='1')]
+        if table(native/'hotplug.csv') != expected_hotplug: raise ValueError('native CPU hotplug failed')
     for actor, active in stages(owners):
         rows = table(output/(actor+'.csv'))
         if rows != reference: raise ValueError('native lifecycle differs: '+actor)
@@ -59,6 +65,11 @@ def report(raw):
                dict(children='16', wakeups='64', affinity_checks='80', policy_checks='64', checksums='64').items()):
             raise ValueError('incomplete task lifecycle')
         observations += [dict(actor=actor, **row) for row in rows]
+        if lifecycle:
+            if any(row['yields'] != '16' for row in rows): raise ValueError('incomplete child yields')
+            changes = table(output/(actor+'-hotplug.csv'))
+            if changes != expected_hotplug: raise ValueError('CPU hotplug differs: '+actor)
+            hotplug += [dict(actor=actor, **row) for row in changes]
         hits = table(output/(actor+'-trace.csv'))
         if [(int(r['method']), int(r['cpu'])) for r in hits] != [(i, cpu) for i in range(len(roots)) for cpu in range(4)]:
             raise ValueError('incomplete generation trace')
@@ -102,8 +113,13 @@ def report(raw):
                        ('sessions', [dict(step=e['step'], op=e['op'], errno=e['errno'], name=e.get('name', ''), code_units_alive=e.get('code_units_alive', ''), journal_open=e.get('controller_journal_open', '')) for e in events])]:
         with (extract/(name+'.csv')).open('w') as stream:
             writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n'); writer.writeheader(); writer.writerows(rows)
+    if lifecycle:
+        with (extract/'hotplug.csv').open('w') as stream:
+            writer = csv.DictWriter(stream, fieldnames=hotplug[0], lineterminator='\n'); writer.writeheader(); writer.writerows(hotplug)
     observed = {r['function'] for r in method_counts if r['calls']}
-    return dict(operations=len(events), installed_methods=len(roots), class_journals=count, observations=len(observations),
+    result = dict(operations=len(events), installed_methods=len(roots), class_journals=count, observations=len(observations),
                 children=sum(int(r['children']) for r in observations), pipe_exchanges=sum(int(r['wakeups']) for r in observations),
                 observed_native_bodies=len(observed), replacement_probe_hits=sum(r['calls'] for r in method_counts),
                 native_children=sum(int(r['children']) for r in reference), cpus=4)
+    if lifecycle: result.update(yields=sum(int(row['yields']) for row in observations), hotplug_cycles=len(hotplug), observation_scope=metadata['observation_scope'])
+    return result

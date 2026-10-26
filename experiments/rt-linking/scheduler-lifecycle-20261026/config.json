@@ -1,5 +1,5 @@
 {
-  "status": "native serial control passes; linked library and command pairs pending",
+  "status": "library lifecycle and legacy regression pass; command pair running",
   "kernel": "4acabd25277ae593360cdd60e7e7e1d5cc65d19d",
   "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
   "library": "runtime.link.api.Session",
@@ -25,5 +25,22 @@
   "export_transport": "serial",
   "observation_scope": "whole guest during marked window",
   "kernel_links": 0,
-  "new_ebpf_admissions": 0
+  "new_ebpf_admissions": 0,
+  "results": [
+    {
+      "operations": 103,
+      "installed_methods": 12,
+      "class_journals": 5,
+      "observations": 132,
+      "children": 2112,
+      "pipe_exchanges": 8448,
+      "observed_native_bodies": 9,
+      "replacement_probe_hits": 1100837,
+      "native_children": 192,
+      "cpus": 4,
+      "yields": 2112,
+      "hotplug_cycles": 11,
+      "observation_scope": "guest-window"
+    }
+  ]
 }

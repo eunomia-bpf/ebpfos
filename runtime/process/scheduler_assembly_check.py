@@ -89,7 +89,9 @@ def main():
     kinds.add_argument('--group', action='store_true', help='install all prepared methods through overlapping class journals')
     p.add_argument('--memory-mib', type=int, default=2048, help='binding guest RAM for complete source contracts')
     p.add_argument('--timeout-seconds', type=int, default=600, help='guest watchdog including complete result export')
+    p.add_argument('--lifecycle-from', type=Path, help='with --group, exercise every unobserved method in a previous methods CSV with guest-wide tracing, CPU hotplug and yields')
     a = p.parse_args(); work = a.work.resolve(); out = a.out.resolve()
+    if a.lifecycle_from and not a.group: p.error('--lifecycle-from requires --group')
     source = a.source.resolve(); build = a.build.resolve()
     work.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
 
@@ -115,12 +117,17 @@ def main():
     if a.group:
         records = shared_owners(a.binding_ir, a.binding_optimized_ir, a.binding_elf, work, out, run)
         roots = sorted(targets)
+        if a.lifecycle_from:
+            previous = list(csv.DictReader(a.lifecycle_from.open()))
+            observed = {row['function'] for row in previous if row['observed'] == 'True' or row['previously_observed'] == 'True'}
+            roots = sorted((set(roots)-observed) | {'update_curr_fair'})
+            (out/'previous-methods.csv.gz').write_bytes(gzip.compress(a.lifecycle_from.read_bytes()))
         owners = []
         for root in roots:
             matching = {r['table'] for r in records if r['function'] == root and r['eligible']}
             if len(matching) != 1: raise ValueError('module method lacks one admitted owner: '+root)
             owners.append(matching.pop())
-        (out/'group.json.gz').write_bytes(gzip.compress(json.dumps(dict(roots=roots, owners=owners)).encode()))
+        (out/'group.json.gz').write_bytes(gzip.compress(json.dumps(dict(roots=roots, owners=owners, lifecycle=bool(a.lifecycle_from), observation_scope='guest-window' if a.lifecycle_from else 'workload-and-children')).encode()))
         (out/'scheduler_group_check.py.gz').write_bytes(gzip.compress(Path(scheduler_group_check.__file__).read_bytes()))
     for i, unit in enumerate(version['translation_units']):
         used = [e['source'] for e in unit['entries'] if e['source'] in roots]
@@ -137,17 +144,18 @@ def main():
     s = Session()
     for root in roots: s.baseline(root, effects[root])
     s.execute(['/bin/busybox', 'insmod', '/rt_sched_private.ko'])
-    s.execute(['/bin/busybox', 'insmod', '/rt_sched_trace.ko', 'methods='+','.join(targets[root] for root in roots), *(['children=1'] if a.group else [])])
+    s.execute(['/bin/busybox', 'insmod', '/rt_sched_trace.ko', 'methods='+','.join(targets[root] for root in roots), *(['all_tasks=1'] if a.lifecycle_from else ['children=1'] if a.group else [])])
 
     def observe(actor):
-        s.execute(['/affinity-workload', actor, *(['group'] if a.group else ['all'] if a.complete else [])], stdout='/output/'+actor+'.csv')
+        s.execute(['/affinity-workload', actor, *(['lifecycle', str(len(roots))] if a.lifecycle_from else ['group'] if a.group else ['all'] if a.complete else [])], stdout='/output/'+actor+'.csv')
         s.execute(['/bin/busybox', 'mv', '/output/trace.csv', '/output/'+actor+'-trace.csv'])
+        if a.lifecycle_from: s.execute(['/bin/busybox', 'mv', '/output/hotplug.csv', '/output/'+actor+'-hotplug.csv'])
         fair_active = a.group and 'fair_sched_class' in dict(scheduler_group_check.stages(owners))[actor]
         s.execute(['/fair-workload', targets['update_curr_fair'] if fair_active else 'original'], stdout='/output/'+actor+'-identity.csv')
 
     observe('original')
     if a.group:
-        scheduler_group_check.plan(s, roots, owners, binding, observe, targets)
+        scheduler_group_check.plan(s, roots, owners, binding, observe, targets, lifecycle=bool(a.lifecycle_from))
     else:
         append_partial_plan(s, roots, owners, binding, observe, targets, a.complete)
     s.execute(['/bin/busybox', 'rmmod', 'rt_sched_trace']).execute(['/priority-workload', 'unload'])
@@ -170,7 +178,7 @@ def main():
         run('command', command)
     native = out/'native'; native.mkdir(exist_ok=True)
     guest(work/'native', native, a.image.resolve(), {'affinity-workload': work/'affinity-workload'},
-          '/affinity-workload native'+(' group' if a.group else ' all' if a.complete else '')+' > /output/affinity.csv 2> /output/affinity.log\necho $? > /output/affinity.rc\n',
+          '/affinity-workload native'+(' lifecycle '+str(len(roots)) if a.lifecycle_from else ' group' if a.group else ' all' if a.complete else '')+' > /output/affinity.csv 2> /output/affinity.log\necho $? > /output/affinity.rc\n',
           'native', memory_mib=512, timeout_seconds=120)
     result = scheduler_group_check.report(out) if a.group else report(out, a.complete)
     (out/'report.json').write_text(json.dumps(result, indent=2)+'\n'); print(json.dumps(result), flush=True)

@@ -1,0 +1,13 @@
+interface,function,owner,scope,installed,observed,previously_observed,calls
+library,dequeue_task_idle,idle_sched_class,guest-window,True,False,False,0
+library,dequeue_task_stop,stop_sched_class,guest-window,True,True,False,60
+library,put_prev_task_idle,idle_sched_class,guest-window,True,True,False,17892
+library,put_prev_task_stop,stop_sched_class,guest-window,True,True,False,60
+library,rq_offline_fair,fair_sched_class,guest-window,True,True,False,65
+library,rq_online_fair,fair_sched_class,guest-window,True,True,False,65
+library,select_task_rq_idle,idle_sched_class,guest-window,True,False,False,0
+library,task_dead_fair,fair_sched_class,guest-window,True,True,False,325
+library,task_tick_idle,idle_sched_class,guest-window,True,True,False,1082114
+library,update_curr_fair,fair_sched_class,guest-window,True,False,True,0
+library,yield_task_dl,dl_sched_class,guest-window,True,True,False,192
+library,yield_task_rt,rt_sched_class,guest-window,True,True,False,64
