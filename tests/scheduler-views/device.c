@@ -85,6 +85,35 @@ static long priority(unsigned long argument)
  task_rq_unlock(rq,current,&flags);identity(result);
  return copy_to_user((void __user *)argument,&request,sizeof(request))?-EFAULT:0;
 }
+static long fair_update(unsigned long argument)
+{
+ struct rt_sched_fair_observation request = {};
+ struct rt_sched_observation *result = &request.binding;
+ struct rq *rq;struct rq_flags flags;struct sched_entity *entity;
+ void (*method)(struct rq *);unsigned int i;
+ if (copy_from_user(&request, (void __user *)argument, sizeof(request))) return -EFAULT;
+ result->calls=result->errors=result->target=0;
+ rq=task_rq_lock(current,&flags);
+ if (current->sched_class!=&fair_sched_class) {task_rq_unlock(rq,current,&flags);return -EINVAL;}
+ entity=&rq->donor->se;
+ if (cfs_rq_of(entity)->curr!=entity) {task_rq_unlock(rq,current,&flags);return -EAGAIN;}
+ method=READ_ONCE(current->sched_class->update_curr);
+ result->method=(unsigned long)method;request.cpu=task_cpu(current);request.policy=current->policy;
+ request.rq=(unsigned long)rq;request.entity=(unsigned long)entity;
+ request.original_rq=rq==cpu_rq(request.cpu);entry_target(result);
+ for (i=0;i<64;++i) {
+  u64 before_start=entity->exec_start,before_sum=entity->sum_exec_runtime,now;
+  s64 delta;
+  update_rq_clock(rq);now=rq_clock_task(rq);delta=now-before_start;
+  method(rq);
+  request.accounting_valid+=delta>0 ? entity->exec_start==now && entity->sum_exec_runtime==before_sum+delta :
+                                    entity->exec_start==before_start && entity->sum_exec_runtime==before_sum;
+  ++result->calls;
+ }
+ request.exec_start=entity->exec_start;request.sum_exec_runtime=entity->sum_exec_runtime;
+ task_rq_unlock(rq,current,&flags);identity(result);
+ return copy_to_user((void __user *)argument,&request,sizeof(request))?-EFAULT:0;
+}
 static int inspect(void *argument)
 {
  struct observation *request = argument;
@@ -129,6 +158,7 @@ static long control(struct file *file,unsigned int command,unsigned long argumen
  if (!capable(CAP_SYS_ADMIN)) return -EPERM;
  if (command == RT_SCHED_INTERVAL) return interval(argument);
  if (command == RT_SCHED_PRIORITY) return priority(argument);
+ if (command == RT_SCHED_FAIR_UPDATE) return fair_update(argument);
  if (command != RT_SCHED_OBSERVE && command != RT_SCHED_OBSERVE_UPDATE && command != RT_SCHED_OBSERVE_WAKEUP &&
      command != RT_SCHED_OBSERVE_SELECT && command != RT_SCHED_OBSERVE_BALANCE &&
      command != RT_SCHED_OBSERVE_PICK && command != RT_SCHED_OBSERVE_NEXT) return -ENOTTY;

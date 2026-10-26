@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <cctype>
 #include "native_data.h"
+#include "native_public_data.h"
 #include "native_import_plan.h"
 using namespace llvm;
 static bool identifier(StringRef name) {
@@ -17,7 +18,7 @@ static bool identifier(StringRef name) {
  return std::all_of(name.begin(),name.end(),[](unsigned char c){return std::isalnum(c)||c=='_';});
 }
 int main(int argc,char **argv) {
- if(argc==8&&StringRef(argv[1])=="--plan")return planNativeImports(argv);
+ if((argc==8||argc==9)&&StringRef(argv[1])=="--plan")return planNativeImports(argv,argc);
  if(argc!=6&&argc!=7){errs()<<"native-imports SOURCE_IR FUNCTIONS ORIGINAL_C WRAPPER_C REPORT [PUBLIC_EXPORTS]\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[1],diagnostic,context);
@@ -59,7 +60,7 @@ int main(int argc,char **argv) {
    // as for an existing module export. Private definitions keep the alias path.
    bool valid=value&&value->hasExternalLinkage()&&!value->isDeclaration();
    if(function){auto *scope=function->getSubprogram();valid&=scope&&scope->getName()==name&&function->getCallingConv()==CallingConv::C;}
-   else if(global){auto *source=ebpfos::native_set::nativeDataSource(*global);valid&=source&&source->getName()==name&&bool(ebpfos::native_set::nativeDataStorage(*global));}
+   else if(global)valid&=ebpfos::native_set::nativePublicData(*global);
    else valid=false;
    if(!valid){errs()<<"native export needs its original public C definition: "<<name<<'\n';return 1;}
    text+="EXPORT_SYMBOL_GPL("+name+");\n";

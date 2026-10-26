@@ -1,0 +1,18 @@
+run,phase,result,execution_credit,raw
+01,broad original-IR diagnostic,discarded: whole-image input changed private helper boundaries,0,results/rt-scheduler-public-data-20261026-01
+02,dependent initial checks,stopped before checks; separate public-data input replaces broad original input,0,results/rt-scheduler-public-data-20261026-02
+03,70-method comparison,21 to 28 prepared; zero losses,0,results/rt-scheduler-public-data-20261026-03
+04,host and frozen planner,158 controls and both frozen lists pass,0,results/rt-scheduler-public-data-20261026-04
+05,closed group,28 methods planned with original object IR and separate data image,0,results/rt-scheduler-public-data-20261026-05
+06,export source selection,stopped before image: 8 old names now use existing aliases,0,results/rt-scheduler-public-data-20261026-06
+07,alias selection and controls,171 controls; source gains 3 and 0; zero losses,0,results/rt-scheduler-public-data-20261026-07
+08,image,stock Kbuild passes,0,results/rt-scheduler-public-data-20261026-08
+09,native generation,28 methods build in one generation,0,results/rt-scheduler-public-data-20261026-09
+10,image ownership and fresh source plan,1428 eligible unchanged; 28 fresh prepared methods,0,results/rt-scheduler-public-data-20261026-10
+11,first KVM attempt,IO-APIC timer panic before controller; unchanged retry passes,0,results/rt-scheduler-public-data-20261026-11
+13,library KVM pair,14 operations and 2304 calls pass,1,results/rt-scheduler-public-data-20261026-13
+14,command KVM pair,14 operations and 2304 calls pass,1,results/rt-scheduler-public-data-20261026-14
+15,inode KVM pair,pass,1,results/rt-scheduler-public-data-20261026-15
+16,socket KVM pair,pass,1,results/rt-scheduler-public-data-20261026-16
+17,rebuilt-image frozen checks,zero planner and source selection losses,0,results/rt-scheduler-public-data-20261026-17
+18,retained compiler/source inputs,exact artifacts retained,0,results/rt-scheduler-public-data-20261026-18

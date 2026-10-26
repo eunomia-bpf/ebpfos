@@ -1,0 +1,18 @@
+input,path,bytes,sha256,retained,matches
+new image,/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage,5067776,37ba90bcf6c7247b613a8c3c9fc6f83748192c79a27fde992dde17dd0dac1772,results/rt-scheduler-public-data-20261026-08/image.gz,True
+new native IR,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc,176637620,afe0741a9ea6d23db7a73b32b9d9b84ce225b21c2747000c8882282d2f8531f3,results/rt-scheduler-public-data-20261026-08/native-ir.gz,True
+new ELF,/var/tmp/ebpfos-rt-sockets/build/vmlinux,110697352,9e6a38fdac11103eec64c2324f9e68889022e4410c9e46f17007cb7a006a844f,results/rt-scheduler-public-data-20261026-08/vmlinux.gz,True
+configuration,/var/tmp/ebpfos-rt-sockets/build/.config,47974,b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0,results/rt-scheduler-public-data-20261026-08/config.gz,True
+new exports,/var/tmp/ebpfos-rt-sockets/build/Module.symvers,280670,af929954099f3e3cc39824e6508c68deac0d9ef717d956772defdfdaeef0641f,results/rt-scheduler-public-data-20261026-08/Module.symvers.gz,True
+old native IR,/var/tmp/ebpfos-rt-scheduler/public-data/inputs/native-ir.bc,176613292,5c6ec609908fd1b650f10b5b1973ea7f6b02a9e156f0566c27ba7ff06108b30e,results/rt-scheduler-public-data-20261026-01/input-native-ir.bc.gz,True
+old ELF,/var/tmp/ebpfos-rt-scheduler/public-data/inputs/vmlinux,110683648,f0a561cda1f117291b4f4ed313b533bd327f607c60c308f89853e6c0deb34c02,results/rt-scheduler-public-data-20261026-01/input-vmlinux.gz,True
+old exports,/var/tmp/ebpfos-rt-scheduler/public-data/inputs/Module.symvers,279401,e21201d741cc8c62ece70ae35582a145f7272b9c3c349386c598079c2288fc6f,results/rt-scheduler-public-data-20261026-01/input-Module.symvers.gz,True
+original caller IR,/var/tmp/ebpfos-rt-inodes/binding-image.bc,148570972,40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3,results/rt-scheduler-private-20261026-09/caller-ir.bc.gz,True
+effects reader,/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects,674752,98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173,results/rt-scheduler-private-20261026-09/effects-reader.gz,True
+native generation,/var/tmp/ebpfos-rt-scheduler/public-data/module/rt_sched_private.ko,841624,74d674eba4f5a55bed9c88395e0e7a28e957aef1e909fde94c2cadd9f142cb0d,results/rt-scheduler-public-data-20261026-09/module-rt_sched_private.ko.gz,True
+build_policy source,/var/tmp/ebpfos-rt-scheduler/alias-plan/fresh/build_policy.source.bc,1082576,5b2a756a736042459fc3d622a255303d20f55913699020cdbf314501af13ebbe,results/rt-scheduler-public-data-20261026-03/after/input-source-0.gz,True
+build_policy original,/var/tmp/ebpfos-rt-scheduler/alias-plan/inputs/build_policy.original.bc,1042628,2f9ffad242c454bea5e52a45833a56abe3fffed483675f1a2d4737c91f56a42c,results/rt-scheduler-public-data-20261026-03/after/input-original-0.gz,True
+build_utility source,/var/tmp/ebpfos-rt-scheduler/alias-plan/fresh/build_utility.source.bc,859364,92286b48662409285e77c10dee33d6e13e010b659e0727936402aa1cccee5512,results/rt-scheduler-public-data-20261026-03/after/input-source-1.gz,True
+build_utility original,/var/tmp/ebpfos-rt-scheduler/alias-plan/inputs/build_utility.original.bc,762740,43902118951132f2d65b51f0569894dc9353fdfbed7b27ef0633a0381b53892d,results/rt-scheduler-public-data-20261026-03/after/input-original-1.gz,True
+fair source,/var/tmp/ebpfos-rt-scheduler/alias-plan/fresh/fair.source.bc,859668,a6cd1ec23656b328b86993da1f08f99ab6e7cb8ddbefa32b2be25d24c0f037b7,results/rt-scheduler-public-data-20261026-03/after/input-source-2.gz,True
+fair original,/var/tmp/ebpfos-rt-scheduler/alias-plan/inputs/fair.original.bc,735480,7598ae495751cc077ec7e4ae1021e464a9b69ab660d5db8f8c5b325cecfc082f,results/rt-scheduler-public-data-20261026-03/after/input-original-2.gz,True

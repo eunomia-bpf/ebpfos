@@ -1,0 +1,5 @@
+symbol,binding
+runqueues,undefined in module; ordinary original-kernel export
+sched_asym_cpucapacity,undefined in module; ordinary original-kernel export
+sched_numa_balancing,undefined in module; ordinary original-kernel export
+sysctl_sched_features,undefined in module; ordinary original-kernel export

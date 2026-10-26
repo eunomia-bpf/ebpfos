@@ -8,6 +8,33 @@ from runtime.link.source_names import source_manifest, missing_source_providers,
 
 
 class SourceNameTests(unittest.TestCase):
+    def test_original_import_alias_retains_its_configured_source_unit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);build=root/'build';source=root/'source'
+            for tree in [build,source]:(tree/'sub').mkdir(parents=True)
+            (build/'source').symlink_to(source)
+            import shlex
+            def member(name,text):
+                path=source/'sub'/(name+'.c');path.write_text(text)
+                argv=['clang-18','-O2','-g','-emit-llvm','-c',str(path),'-o','sub/'+name+'.o']
+                subprocess.run(argv,cwd=build,check=True,capture_output=True)
+                (build/'sub'/('.'+name+'.o.cmd')).write_text('savedcmd_sub/'+name+'.o := '+shlex.join(argv)+'\nsource_sub/'+name+'.o := '+str(path)+'\n')
+                return 'sub/'+name+'.o'
+            alias=member('alias','static int helper(int x){return x+1;}extern typeof(helper) __ebpfos_native_import_helper __attribute__((alias("helper")));int root(int x){return helper(x);}')
+            subprocess.run(['llvm-ar-18','rcsTP','vmlinux.a',alias],cwd=build,check=True,capture_output=True)
+            names=subprocess.check_output(['llvm-nm-18','--defined-only',build/'vmlinux.a'],text=True)
+            self.assertNotRegex(names,r'\bt helper\b')
+            row,=source_manifest(['helper'],build,source)
+            self.assertNotIn('source_error',row)
+            self.assertEqual(row['source_command'],'sub/.alias.o.cmd')
+            self.assertEqual(row['source_symbol'],'__ebpfos_native_import_helper')
+            # A real original definition wins over the other unit's alias.
+            direct=member('direct','int helper(int x){return x+3;}')
+            subprocess.run(['llvm-ar-18','rcsTP','vmlinux.a',direct],cwd=build,check=True,capture_output=True)
+            row,=source_manifest(['helper'],build,source)
+            self.assertEqual(row['source_command'],'sub/.direct.o.cmd')
+            self.assertNotIn('source_symbol',row)
+
     def test_restored_archive_resolves_names_without_or_with_stale_source_link(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

@@ -1,0 +1,4 @@
+source,entries,native_imports_bound
+/var/tmp/ebpfos-rt-scheduler/imports/build_policy.unchanged.c,14,9
+/var/tmp/ebpfos-rt-scheduler/imports/build_utility.unchanged.c,3,0
+/var/tmp/ebpfos-rt-scheduler/imports/fair.unchanged.c,11,9

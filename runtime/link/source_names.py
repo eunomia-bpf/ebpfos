@@ -94,7 +94,9 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
     owners = defaultdict(set)
     weak_owners = defaultdict(set)
     member = None
-    wanted = set(requested)
+    import_prefix = '__ebpfos_native_import_'
+    wanted = set(requested) | {import_prefix+name for name in requested
+                               if not name.startswith(import_prefix)}
     for line in output.splitlines():
         if line.endswith('.o:'):
             member = Path(line[:-1])
@@ -107,6 +109,15 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
     for name in wanted:
         if not owners[name]:
             owners[name] = weak_owners[name]
+    symbols = {name: name for name in requested}
+    for name in requested:
+        alias = import_prefix+name
+        if not owners[name] and not name.startswith(import_prefix) and owners[alias]:
+            # GlobalOpt can retain the original definition under its existing
+            # export alias. This chooses a C source unit only; the exporter
+            # still requires the requested original C definition and ABI.
+            owners[name] = owners[alias]
+            symbols[name] = alias
     rows = []
     for ident, name in enumerate(requested, 1):
         recipes = set()
@@ -144,6 +155,8 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
                 continue
             recipes.add((relative, command))
         row = dict(id=ident, function=name, source='', module='')
+        if symbols[name] != name:
+            row['source_symbol'] = symbols[name]
         if not owners[name]:
             row['source_error'] = 'no native archive definition'
         elif not recipes:

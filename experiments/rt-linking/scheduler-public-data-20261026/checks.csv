@@ -1,0 +1,7 @@
+check,count,result,scope
+final host controls,171,pass,"actual Clang, alias archive lookup, ABI/storage/export refusal controls"
+same-input frozen planner facts,5172,identical,optimized-source diagnostic; not historical entry replay
+rebuilt-image frozen planner losses,0,pass,optimized-source diagnostic
+frozen source selector losses,0,pass,configured archive source availability
+whole-image ownership eligibility losses,0,pass,6754 rows; 1428 eligible unchanged
+retained input readbacks,17,pass,exact bytes before and after source export build

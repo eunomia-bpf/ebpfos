@@ -1,0 +1,3 @@
+phase,table_method_rows,ownership_eligible,ownership_refused,table_abi,constant_abi,scope
+before,6754,1428,5326,1331,88,"ABI counts overlap; ownership only, not whole-image installed bindings"
+after,6754,1428,5326,1331,88,"ABI counts overlap; ownership only, not whole-image installed bindings"

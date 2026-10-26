@@ -1,0 +1,4 @@
+metric,before,after,gains,losses
+prepared scheduler methods,21,28,7,0
+external data owner refusal occurrences,58,0,58,0
+rebuilt configured-source prepared methods,28,28,0,0

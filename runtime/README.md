@@ -117,6 +117,14 @@ The guest watchdog, including result export, is configurable with
 use one 21-method generation across deadline, RT and fair class journals.
 The import planner follows existing exported aliases by their original C
 declarations and retains exact compressed inputs for replay after SDK builds.
+[Public-data preparation and CSVs](../experiments/rt-linking/scheduler-public-data-20261026/analysis.md)
+build a 28-method generation using original public record and per-CPU storage.
+`tools/rt.py plan-native-imports --public-data-ir image.bc` supplies the original
+image's public data definitions; each `--original-ir` still supplies its own
+configured object for private callee lookup. Source selection follows existing
+import aliases when their old names disappear from the archive. A fair-class
+version checks accounting against original runqueues on all four guest CPUs
+through both public interfaces.
 Private task classes, changed scheduler algorithms and whole-image F2 remain
 pending.
 

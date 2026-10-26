@@ -28,4 +28,10 @@ struct rt_sched_priority_observation {
  __u32 policy, deadline_matches, accounting_valid;
 };
 #define RT_SCHED_PRIORITY _IOWR('C', 0x79, struct rt_sched_priority_observation)
+struct rt_sched_fair_observation {
+ struct rt_sched_observation binding;
+ __u64 rq, entity, exec_start, sum_exec_runtime;
+ __u32 cpu, policy, accounting_valid, original_rq;
+};
+#define RT_SCHED_FAIR_UPDATE _IOWR('C', 0x7a, struct rt_sched_fair_observation)
 #endif

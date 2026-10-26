@@ -1,0 +1,221 @@
+{
+  "kernel": "4acabd25277ae593360cdd60e7e7e1d5cc65d19d",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "library": "runtime.link.api.Session",
+  "command": "tools/rt.py session",
+  "source_rule": "original public C definitions; ordinary module relocation to existing allocation; private callee object IR stays separate from public-data image",
+  "methods": 70,
+  "prepared_before": 21,
+  "prepared_after": 28,
+  "new_public_data_exports": 12,
+  "private_function_aliases": 14,
+  "private_data_aliases": 4,
+  "source_generations": 1,
+  "built_methods": 28,
+  "observed_method": "update_curr_fair",
+  "executed_new_rt_native_body": 1,
+  "new_ebpf_admissions": 0,
+  "guest": {
+    "cpus": 4,
+    "memory_mib": 2048,
+    "timeout_seconds": 600,
+    "native_timeout_seconds": 120
+  },
+  "commands": {
+    "library": [
+      "python3",
+      "-B",
+      "-m",
+      "runtime.process.scheduler_public_data_check",
+      "--interface",
+      "library",
+      "--source",
+      "/var/tmp/ebpfos-rt-sockets/source",
+      "--build",
+      "/var/tmp/ebpfos-rt-sockets/build",
+      "--image",
+      "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "--binding-ir",
+      "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "--binding-optimized-ir",
+      "/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc",
+      "--binding-elf",
+      "/var/tmp/ebpfos-rt-sockets/build/vmlinux",
+      "--effects-reader",
+      "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+      "--module",
+      "/var/tmp/ebpfos-rt-scheduler/public-data/module/rt_sched_private.ko",
+      "--work",
+      "/var/tmp/ebpfos-rt-scheduler/public-data/library-retry",
+      "--out",
+      "/workspaces/repository/results/rt-scheduler-public-data-20261026-13"
+    ],
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "runtime.process.scheduler_public_data_check",
+      "--interface",
+      "command",
+      "--source",
+      "/var/tmp/ebpfos-rt-sockets/source",
+      "--build",
+      "/var/tmp/ebpfos-rt-sockets/build",
+      "--image",
+      "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "--binding-ir",
+      "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "--binding-optimized-ir",
+      "/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc",
+      "--binding-elf",
+      "/var/tmp/ebpfos-rt-sockets/build/vmlinux",
+      "--effects-reader",
+      "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+      "--module",
+      "/var/tmp/ebpfos-rt-scheduler/public-data/module/rt_sched_private.ko",
+      "--work",
+      "/var/tmp/ebpfos-rt-scheduler/public-data/command-retry",
+      "--out",
+      "/workspaces/repository/results/rt-scheduler-public-data-20261026-14"
+    ]
+  },
+  "scope": "native unchanged-source staged exceptions; no verifier or budget change, no whole-image F2 completion, no performance or general equivalence proof",
+  "inputs": [
+    {
+      "input": "new image",
+      "path": "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "bytes": 5067776,
+      "sha256": "37ba90bcf6c7247b613a8c3c9fc6f83748192c79a27fde992dde17dd0dac1772",
+      "retained": "results/rt-scheduler-public-data-20261026-08/image.gz",
+      "matches": true
+    },
+    {
+      "input": "new native IR",
+      "path": "/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc",
+      "bytes": 176637620,
+      "sha256": "afe0741a9ea6d23db7a73b32b9d9b84ce225b21c2747000c8882282d2f8531f3",
+      "retained": "results/rt-scheduler-public-data-20261026-08/native-ir.gz",
+      "matches": true
+    },
+    {
+      "input": "new ELF",
+      "path": "/var/tmp/ebpfos-rt-sockets/build/vmlinux",
+      "bytes": 110697352,
+      "sha256": "9e6a38fdac11103eec64c2324f9e68889022e4410c9e46f17007cb7a006a844f",
+      "retained": "results/rt-scheduler-public-data-20261026-08/vmlinux.gz",
+      "matches": true
+    },
+    {
+      "input": "configuration",
+      "path": "/var/tmp/ebpfos-rt-sockets/build/.config",
+      "bytes": 47974,
+      "sha256": "b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0",
+      "retained": "results/rt-scheduler-public-data-20261026-08/config.gz",
+      "matches": true
+    },
+    {
+      "input": "new exports",
+      "path": "/var/tmp/ebpfos-rt-sockets/build/Module.symvers",
+      "bytes": 280670,
+      "sha256": "af929954099f3e3cc39824e6508c68deac0d9ef717d956772defdfdaeef0641f",
+      "retained": "results/rt-scheduler-public-data-20261026-08/Module.symvers.gz",
+      "matches": true
+    },
+    {
+      "input": "old native IR",
+      "path": "/var/tmp/ebpfos-rt-scheduler/public-data/inputs/native-ir.bc",
+      "bytes": 176613292,
+      "sha256": "5c6ec609908fd1b650f10b5b1973ea7f6b02a9e156f0566c27ba7ff06108b30e",
+      "retained": "results/rt-scheduler-public-data-20261026-01/input-native-ir.bc.gz",
+      "matches": true
+    },
+    {
+      "input": "old ELF",
+      "path": "/var/tmp/ebpfos-rt-scheduler/public-data/inputs/vmlinux",
+      "bytes": 110683648,
+      "sha256": "f0a561cda1f117291b4f4ed313b533bd327f607c60c308f89853e6c0deb34c02",
+      "retained": "results/rt-scheduler-public-data-20261026-01/input-vmlinux.gz",
+      "matches": true
+    },
+    {
+      "input": "old exports",
+      "path": "/var/tmp/ebpfos-rt-scheduler/public-data/inputs/Module.symvers",
+      "bytes": 279401,
+      "sha256": "e21201d741cc8c62ece70ae35582a145f7272b9c3c349386c598079c2288fc6f",
+      "retained": "results/rt-scheduler-public-data-20261026-01/input-Module.symvers.gz",
+      "matches": true
+    },
+    {
+      "input": "original caller IR",
+      "path": "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "bytes": 148570972,
+      "sha256": "40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3",
+      "retained": "results/rt-scheduler-private-20261026-09/caller-ir.bc.gz",
+      "matches": true
+    },
+    {
+      "input": "effects reader",
+      "path": "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+      "bytes": 674752,
+      "sha256": "98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173",
+      "retained": "results/rt-scheduler-private-20261026-09/effects-reader.gz",
+      "matches": true
+    },
+    {
+      "input": "native generation",
+      "path": "/var/tmp/ebpfos-rt-scheduler/public-data/module/rt_sched_private.ko",
+      "bytes": 841624,
+      "sha256": "74d674eba4f5a55bed9c88395e0e7a28e957aef1e909fde94c2cadd9f142cb0d",
+      "retained": "results/rt-scheduler-public-data-20261026-09/module-rt_sched_private.ko.gz",
+      "matches": true
+    },
+    {
+      "input": "build_policy source",
+      "path": "/var/tmp/ebpfos-rt-scheduler/alias-plan/fresh/build_policy.source.bc",
+      "bytes": 1082576,
+      "sha256": "5b2a756a736042459fc3d622a255303d20f55913699020cdbf314501af13ebbe",
+      "retained": "results/rt-scheduler-public-data-20261026-03/after/input-source-0.gz",
+      "matches": true
+    },
+    {
+      "input": "build_policy original",
+      "path": "/var/tmp/ebpfos-rt-scheduler/alias-plan/inputs/build_policy.original.bc",
+      "bytes": 1042628,
+      "sha256": "2f9ffad242c454bea5e52a45833a56abe3fffed483675f1a2d4737c91f56a42c",
+      "retained": "results/rt-scheduler-public-data-20261026-03/after/input-original-0.gz",
+      "matches": true
+    },
+    {
+      "input": "build_utility source",
+      "path": "/var/tmp/ebpfos-rt-scheduler/alias-plan/fresh/build_utility.source.bc",
+      "bytes": 859364,
+      "sha256": "92286b48662409285e77c10dee33d6e13e010b659e0727936402aa1cccee5512",
+      "retained": "results/rt-scheduler-public-data-20261026-03/after/input-source-1.gz",
+      "matches": true
+    },
+    {
+      "input": "build_utility original",
+      "path": "/var/tmp/ebpfos-rt-scheduler/alias-plan/inputs/build_utility.original.bc",
+      "bytes": 762740,
+      "sha256": "43902118951132f2d65b51f0569894dc9353fdfbed7b27ef0633a0381b53892d",
+      "retained": "results/rt-scheduler-public-data-20261026-03/after/input-original-1.gz",
+      "matches": true
+    },
+    {
+      "input": "fair source",
+      "path": "/var/tmp/ebpfos-rt-scheduler/alias-plan/fresh/fair.source.bc",
+      "bytes": 859668,
+      "sha256": "a6cd1ec23656b328b86993da1f08f99ab6e7cb8ddbefa32b2be25d24c0f037b7",
+      "retained": "results/rt-scheduler-public-data-20261026-03/after/input-source-2.gz",
+      "matches": true
+    },
+    {
+      "input": "fair original",
+      "path": "/var/tmp/ebpfos-rt-scheduler/alias-plan/inputs/fair.original.bc",
+      "bytes": 735480,
+      "sha256": "7598ae495751cc077ec7e4ae1021e464a9b69ab660d5db8f8c5b325cecfc082f",
+      "retained": "results/rt-scheduler-public-data-20261026-03/after/input-original-2.gz",
+      "matches": true
+    }
+  ]
+}

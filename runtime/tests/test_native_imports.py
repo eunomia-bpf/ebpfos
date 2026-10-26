@@ -43,6 +43,16 @@ class PublicExports(unittest.TestCase):
         self.assertEqual(q.returncode,0,q.stderr)
         self.assertEqual(subprocess.run([self.root/'check']).returncode,0)
 
+    def test_public_record_export_keeps_its_complex_original_storage(self):
+        q=self.export('struct item {union {int number;char bytes[4];} cell;};struct item shared __attribute__((section(".data..percpu")));void set(int x){shared.cell.number=x;}int entry(void){return shared.cell.number;}', 'shared\n', frontend=True)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(json.loads((self.root/'report.json').read_text())['exports'],[dict(symbol='shared',kind='data')])
+        text=(self.root/'wrapper.c').read_text();self.assertIn('EXPORT_SYMBOL_GPL(shared)',text);self.assertNotIn('__ebpfos_native_import_shared',text)
+        header=self.root/'linux';header.mkdir();(header/'export.h').write_text('#define EXPORT_SYMBOL_GPL(name)\n')
+        (self.root/'main.c').write_text('struct item {union {int number;char bytes[4];} cell;};extern struct item shared;void set(int);int entry(void);int main(void){set(19);if(shared.cell.number!=19)return 1;shared.cell.number=31;return entry()!=31;}')
+        q=subprocess.run(['clang-18','-I'+str(self.root),self.root/'wrapper.c',self.root/'main.c','-o',self.root/'check'],capture_output=True)
+        self.assertEqual(q.returncode,0,q.stderr);self.assertEqual(subprocess.run([self.root/'check']).returncode,0)
+
     def test_private_definition_needs_alias(self):
         q=self.export('static int shared=7;void set(int x){shared=x;}int entry(void){return shared;}','shared\n')
         self.assertNotEqual(q.returncode,0);self.assertIn(b'original public C definition',q.stderr)

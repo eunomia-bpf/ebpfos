@@ -17,12 +17,16 @@ class NativeImportPlan(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
 
-    def fixture(self, source, roots='root', exports='', other=''):
+    def fixture(self, source, roots='root', exports='', other='', linked_original=False):
         source += '\nint main(void){return 0;}\n'
         (self.root/'source.c').write_text(source)
         (self.root/'other.c').write_text(other)
         subprocess.run(['clang-18', '-g', '-O2', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', self.root/'source.c', '-o', self.root/'source.bc'], check=True, capture_output=True)
         subprocess.run(['clang-18', '-g', '-O2', '-emit-llvm', '-c', self.root/'source.c', '-o', self.root/'original.bc'], check=True, capture_output=True)
+        if linked_original:
+            subprocess.run(['clang-18', '-g', '-O2', '-emit-llvm', '-c', self.root/'other.c', '-o', self.root/'other.bc'], check=True, capture_output=True)
+            subprocess.run(['llvm-link-18', self.root/'original.bc', self.root/'other.bc', '-o', self.root/'linked.bc'], check=True, capture_output=True)
+            (self.root/'original.bc').write_bytes((self.root/'linked.bc').read_bytes())
         subprocess.run(['clang-18', '-g', '-O2', self.root/'source.c', self.root/'other.c', '-o', self.root/'image'], check=True, capture_output=True)
         (self.root/'roots').write_text(roots+'\n')
         (self.root/'symbols').write_text(''.join('0 '+name+' vmlinux EXPORT_SYMBOL_GPL\n' for name in exports.split()))
@@ -181,6 +185,71 @@ class NativeImportPlan(unittest.TestCase):
         part = self.fixture('extern int shared;int root(void){return shared;}', exports='shared', other='int shared=7;')
         self.assertEqual(part['status'], 'prepared')
         self.assertEqual(part['ordinary_data'], ['shared'])
+
+    def test_public_data_owner_requests_the_original_allocation(self):
+        part = self.fixture('extern int shared;int root(void){return shared;}',
+                            other='int shared=7;void owner(int x){shared=x;}', linked_original=True)
+        self.assertEqual(part['status'], 'prepared')
+        self.assertEqual(part['exports'], [dict(variable='shared', owner='owner')])
+        self.assertEqual(part['data'], [])
+        self.assertEqual(part['root_plans'][0]['public_data'], part['exports'])
+        plan=merge_plans([('source',part)],['root'])
+        write_plan_requests(plan,self.root)
+        self.assertEqual(json.loads((self.root/'imports.json').read_text()),
+                         dict(imports=[],exports=[dict(symbol='shared',kind='data')]))
+
+    def test_different_public_storage_owners_cannot_merge(self):
+        part=self.fixture('extern int shared;int root(void){return shared;}',
+                          other='int shared=7;void owner(int x){shared=x;}',linked_original=True)
+        other=dict(part,roots_found=['second'],exports=[dict(variable='shared',owner='different')])
+        plan=merge_plans([('source',part),('other',other)],['root','second'])
+        self.assertEqual(plan['status'],'blocked')
+        with self.assertRaisesRegex(ValueError,'ambiguous_public_storage_owner'):
+            write_plan_requests(plan,self.root)
+
+    def test_record_and_percpu_storage_need_no_private_alias(self):
+        declaration='struct value {union {int number;char bytes[4];} cell;};'
+        part=self.fixture(declaration+'extern struct value shared;int root(void){return shared.cell.number;}',
+            other=declaration+'struct value shared __attribute__((section(".data..percpu")));void owner(int x){shared.cell.number=x;}', linked_original=True)
+        self.assertEqual(part['status'], 'prepared')
+        self.assertEqual(part['exports'], [dict(variable='shared', owner='owner')])
+        self.assertEqual(part['data'], [])
+
+    def test_public_data_without_an_owner_function_stays_refused(self):
+        part=self.fixture('extern int shared;int root(void){return shared;}',other='int shared=7;', linked_original=True)
+        self.assertEqual(part['status'], 'blocked')
+        self.assertEqual(part['exports'], [])
+
+    def test_public_image_does_not_replace_the_private_translation_unit(self):
+        (self.root/'shared.h').write_text('static int hidden;static int helper(int x){return hidden+x;}\n')
+        self.fixture('#include "shared.h"\nvoid set(int x){hidden=x;}int root(int x){return helper(x);}',
+                     other='#include "shared.h"\nint (*other(void))(int){return helper;}void set_other(int x){hidden=x;}')
+        subprocess.run(['clang-18','-g','-O2','-emit-llvm','-c',self.root/'other.c','-o',self.root/'other.bc'],check=True,capture_output=True)
+        subprocess.run(['llvm-link-18',self.root/'original.bc',self.root/'other.bc','-o',self.root/'image.bc'],check=True,capture_output=True)
+        q=subprocess.run([self.tool,'--plan',self.root/'source.bc',self.root/'original.bc',self.root/'image',self.root/'roots',self.root/'symbols',self.root/'part.json',self.root/'image.bc'],capture_output=True)
+        self.assertEqual(q.returncode,0,q.stderr)
+        part=json.loads((self.root/'part.json').read_text())
+        self.assertEqual(part['functions'],[])
+        self.assertIn('helper',part['inline_helpers'])
+        self.assertEqual(part['status'],'blocked')
+
+    def test_public_data_must_keep_the_actual_storage_shape(self):
+        part=self.fixture('extern long shared;long root(void){return shared;}',
+            other='int shared=7;void owner(int x){shared=x;}',linked_original=True)
+        self.assertEqual(part['status'], 'blocked')
+        self.assertEqual(part['exports'], [])
+
+    def test_weak_data_does_not_supply_a_fixed_original_owner(self):
+        part=self.fixture('extern int shared;int root(void){return shared;}',
+            other='__attribute__((weak)) int shared=7;void owner(int x){shared=x;}',linked_original=True)
+        self.assertEqual(part['status'], 'blocked')
+        self.assertEqual(part['exports'], [])
+
+    def test_public_data_request_cannot_drop_readonly_storage(self):
+        part=self.fixture('extern int shared;int root(void){return shared;}',
+            other='const int shared=7;int owner(void){return shared;}',linked_original=True)
+        self.assertEqual(part['status'], 'blocked')
+        self.assertEqual(part['exports'], [])
 
     def test_alias_root_is_not_reimported_through_recursion(self):
         part = self.fixture('int base(int x){return x?base(x-1)+1:0;}extern typeof(base) root __attribute__((alias("base")));')

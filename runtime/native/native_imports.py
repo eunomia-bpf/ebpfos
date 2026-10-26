@@ -77,7 +77,7 @@ def extra_symbols(manifest, symbols, destination):
 
 def merge_plans(parts, roots):
     """Join complete source units; no partial import list escapes a refusal."""
-    functions = set(); data = {}; exports = set(); found = set(); refusals = []
+    functions = set(); data = {}; exports = set(); public_data = {}; found = set(); refusals = []
     for source, part in parts:
         duplicate = found.intersection(part['roots_found'])
         refusals.extend(dict(dependency=name, reason='duplicate_source_root') for name in sorted(duplicate))
@@ -89,11 +89,18 @@ def merge_plans(parts, roots):
             if row['variable'] in data:
                 refusals.append(dict(dependency=row['variable'], reason='ambiguous_import_storage'))
             data[row['variable']] = row
-        exports.update(row['function'] for row in part['exports'])
+        for row in part['exports']:
+            if 'function' in row:
+                exports.add(row['function'])
+            else:
+                variable = row['variable']
+                if variable in public_data and public_data[variable] != row:
+                    refusals.append(dict(dependency=variable, reason='ambiguous_public_storage_owner'))
+                public_data[variable] = row
     refusals.extend(dict(dependency=name, reason='missing_source_root') for name in sorted(set(roots)-found))
     return dict(roots=sorted(roots), functions=sorted(functions),
                 data=[data[name] for name in sorted(data)],
-                exports=[dict(function=name) for name in sorted(exports-functions)],
+                exports=[dict(function=name) for name in sorted(exports-functions)]+[public_data[name] for name in sorted(public_data)],
                 status='blocked' if refusals else 'prepared', refusals=refusals,
                 translation_units=[dict(source=str(source), **part) for source, part in parts],
                 scope='native import preparation; no effects or protected-admission claim')
@@ -108,7 +115,8 @@ def write_plan_requests(plan, out):
         (out/(name+'.json')).write_text(json.dumps(plan[name], indent=2)+'\n')
     imports = [dict(function=name, alias='__ebpfos_native_import_'+name) for name in plan['functions']]
     imports += [dict(row, alias='__ebpfos_native_import_'+row['variable']) for row in plan['data']]
-    exports = [dict(symbol=row['function'], kind='function') for row in plan['exports']]
+    exports = [dict(symbol=row.get('function',row.get('variable')),
+                    kind='function' if 'function' in row else 'data') for row in plan['exports']]
     (out/'imports.json').write_text(json.dumps(dict(imports=imports, exports=exports), indent=2)+'\n')
 
 
@@ -125,6 +133,7 @@ def main(arguments=None):
     p.add_argument('--functions', type=Path)
     p.add_argument('--source-ir', type=Path, action='append', default=[], help='Configured unoptimized source IR; otherwise compile selected source units with their saved recipes')
     p.add_argument('--original-ir', type=Path, action='append', default=[], help='The same translation units retained before image LTO, one per --source-ir')
+    p.add_argument('--public-data-ir', type=Path, help='Original image IR for public data definitions; private callees still use their configured translation unit')
     p.add_argument('--kernel-build', type=Path)
     p.add_argument('--kernel-source', type=Path)
     a = p.parse_args(arguments)
@@ -155,6 +164,8 @@ def main(arguments=None):
     retain_input(a.image, 'image')
     retain_input(a.symbols, 'symbols')
     retain_input(selected, 'roots')
+    if a.public_data_ir:
+        retain_input(a.public_data_ir, 'public-data')
 
     def run(label, command, cwd=None):
         command = list(map(str, command)); q = subprocess.run(command, cwd=cwd, capture_output=True)
@@ -183,7 +194,8 @@ def main(arguments=None):
         simplified = work/(str(index)+'.planned.bc')
         run('simplify-'+str(index), ['opt-18', '-passes=function(sroa,mem2reg,instcombine<max-iterations=4>,sccp,simplifycfg)', source, '-o', simplified])
         report = out/(str(index)+'.json')
-        run('plan-'+str(index), [a.tool.resolve(), '--plan', simplified, originals[index], a.image.resolve(), selected, a.symbols.resolve(), report])
+        run('plan-'+str(index), [a.tool.resolve(), '--plan', simplified, originals[index], a.image.resolve(), selected, a.symbols.resolve(), report,
+                               *([a.public_data_ir.resolve()] if a.public_data_ir else [])])
         parts.append((source, json.loads(report.read_text())))
     plan = merge_plans(parts, names)
     (out/'plan.json').write_text(json.dumps(plan, indent=2)+'\n')

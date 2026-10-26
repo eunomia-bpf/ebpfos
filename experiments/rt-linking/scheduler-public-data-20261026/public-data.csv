@@ -1,0 +1,13 @@
+variable,source_selector
+asym_cap_list,alloc_sched_domains
+balance_push_callback,___migrate_enable
+hrtimer_highres_enabled_key,__hrtimer_get_remaining
+runqueues,___migrate_enable
+sched_asym_cpucapacity,alloc_sched_domains
+sched_cluster_active,alloc_sched_domains
+sched_numa_balancing,___migrate_enable
+sd_asym_cpucapacity,alloc_sched_domains
+sd_llc,alloc_sched_domains
+sd_llc_shared,alloc_sched_domains
+sd_llc_size,alloc_sched_domains
+sysctl_sched_features,___migrate_enable

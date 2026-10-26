@@ -8,6 +8,7 @@
 #include <llvm/Support/SourceMgr.h>
 #include <llvm/Support/JSON.h>
 #include "native_data.h"
+#include "native_public_data.h"
 #include "native_alias.h"
 #include "native_asm_imports.h"
 #include <fstream>
@@ -18,22 +19,28 @@
 // Stop at unchanged native functions: their storage stays in the original
 // image. Traverse helpers that have no native body so normal LLVM inlining can
 // retain them in the selected unit; extraction still refuses residual privates.
-static int planNativeImports(char **argv) {
+static int planNativeImports(char **argv,int argc) {
  using namespace llvm;
  LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[2],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
  auto original=parseIRFile(argv[3],diagnostic,context);
  if(!original){diagnostic.print(argv[0],errs());return 1;}
+ std::unique_ptr<Module> publicDataImage;
+ if(argc==9){
+  publicDataImage=parseIRFile(argv[8],diagnostic,context);
+  if(!publicDataImage){diagnostic.print(argv[0],errs());return 1;}
+ }
  auto binary=object::createBinary(argv[4]);
  if(!binary){errs()<<toString(binary.takeError())<<'\n';return 1;}
  auto *image=dyn_cast<object::ObjectFile>(binary->getBinary());
  if(!image){errs()<<"native import plan needs an object image\n";return 1;}
- std::set<std::string> native,exported,roots;
+ std::set<std::string> native,nativeData,exported,roots;
  for(auto symbol:image->symbols()){
   auto name=symbol.getName();auto type=symbol.getType();auto flags=symbol.getFlags();
   if(!name||!type||!flags){if(!name)consumeError(name.takeError());if(!type)consumeError(type.takeError());if(!flags)consumeError(flags.takeError());continue;}
   if(*type==object::SymbolRef::ST_Function&&!(*flags&object::SymbolRef::SF_Undefined))native.insert(name->str());
+  if(*type==object::SymbolRef::ST_Data&&!(*flags&object::SymbolRef::SF_Undefined))nativeData.insert(name->str());
  }
  std::ifstream selected(argv[5]),symbols(argv[6]);std::string line,name;
  if(!selected||!symbols){errs()<<"native import roots or stock exports missing\n";return 1;}
@@ -43,7 +50,7 @@ static int planNativeImports(char **argv) {
  }
  if(roots.empty()){errs()<<"empty native import roots\n";return 1;}
  std::set<std::string> allFunctions,allPublicFunctions,allOrdinaryFunctions,allOrdinaryData,allInlineFunctions,allConstants,found;
- std::map<std::string,std::string> allData;
+ std::map<std::string,std::string> allData,allPublicData;
  json::Array refusals,rootPlans;
  auto names=[](const auto &values){json::Array result;for(auto &value:values)result.push_back(value);return result;};
  std::set<const Function *> selectedBodies;
@@ -60,7 +67,7 @@ static int planNativeImports(char **argv) {
   if(!function)if(auto *alias=module->getNamedAlias(root))function=ebpfos::native_set::nativeAliasTarget(*alias);
   if(!function||function->isDeclaration())continue;
   std::set<std::string> functions,publicFunctions,ordinaryFunctions,ordinaryData,inlineFunctions,constants,selectedFunctions;
-  std::map<std::string,std::string> data;
+  std::map<std::string,std::string> data,publicData;
   auto refusalStart=refusals.size();
   found.insert(root);std::set<const Value *> seen;std::vector<const Value *> queue;
   auto body=[&](const Function &f){for(auto &block:f)for(auto &instruction:block)queue.push_back(&instruction);};
@@ -106,6 +113,9 @@ static int planNativeImports(char **argv) {
    }else if(auto *global=dyn_cast<GlobalVariable>(value)){
     if(global->isDeclaration()){
      if(exported.count(global->getName().str()))ordinaryData.insert(global->getName().str());
+     else if(auto *owner=nativeData.count(global->getName().str())?
+        ebpfos::native_set::nativePublicDataOwner(*const_cast<GlobalVariable *>(global),publicDataImage?*publicDataImage:*original,native):nullptr)
+      publicData.emplace(global->getName().str(),owner->getName().str());
      else refuse(root,global->getName(),"unresolved_external_data_owner");
     }else if(auto *source=ebpfos::native_set::nativeDataSource(*const_cast<GlobalVariable *>(global));source&&!source->getName().empty()){
      auto *scope=function->getSubprogram();
@@ -124,21 +134,26 @@ static int planNativeImports(char **argv) {
    }else if(isa<GlobalIFunc>(value))refuse(root,value->getName(),"unsupported_ifunc_dependency");
    else if(auto *user=dyn_cast<User>(value))for(auto &operand:user->operands())queue.push_back(operand);
   }
-  json::Array storage;
+  json::Array storage,publicStorage;
   for(auto &[variable,owner]:data)storage.push_back(json::Object{{"variable",variable},{"owner",owner}});
-  rootPlans.push_back(json::Object{{"function",root},{"functions",names(functions)},
+  for(auto &[variable,owner]:publicData)publicStorage.push_back(json::Object{{"variable",variable},{"owner",owner}});
+  json::Object rootPlan{{"function",root},{"functions",names(functions)},
    {"exports",names(publicFunctions)},{"data",std::move(storage)},
    {"ordinary_functions",names(ordinaryFunctions)},{"ordinary_data",names(ordinaryData)},
    {"selected_functions",names(selectedFunctions)},{"inline_helpers",names(inlineFunctions)},
-   {"module_constants",names(constants)},{"status",refusals.size()==refusalStart?"prepared":"blocked"}});
+   {"module_constants",names(constants)},{"status",refusals.size()==refusalStart?"prepared":"blocked"}};
+  if(!publicStorage.empty())rootPlan["public_data"]=std::move(publicStorage);
+  rootPlans.push_back(std::move(rootPlan));
   allFunctions.insert(functions.begin(),functions.end());allPublicFunctions.insert(publicFunctions.begin(),publicFunctions.end());
   allOrdinaryFunctions.insert(ordinaryFunctions.begin(),ordinaryFunctions.end());allOrdinaryData.insert(ordinaryData.begin(),ordinaryData.end());
   allInlineFunctions.insert(inlineFunctions.begin(),inlineFunctions.end());allConstants.insert(constants.begin(),constants.end());
   allData.insert(data.begin(),data.end());
+  allPublicData.insert(publicData.begin(),publicData.end());
  }
  json::Array storage,publicExports;
  for(auto &[variable,owner]:allData)storage.push_back(json::Object{{"variable",variable},{"owner",owner}});
  for(auto &function:allPublicFunctions)publicExports.push_back(json::Object{{"function",function}});
+ for(auto &[variable,owner]:allPublicData)publicExports.push_back(json::Object{{"variable",variable},{"owner",owner}});
  json::Object report{{"roots_found",names(found)},{"functions",names(allFunctions)},
   {"data",std::move(storage)},{"exports",std::move(publicExports)},
   {"ordinary_functions",names(allOrdinaryFunctions)},{"ordinary_data",names(allOrdinaryData)},
