@@ -1,0 +1,10 @@
+option,before_record_state,baseline_own_body_verdict,observations,tier
+A,loaded,admitted,26,unrecorded
+A,loaded,not_checked,346,unrecorded
+A,loaded,rejected,26,unrecorded
+B,loaded,admitted,22,unrecorded
+B,loaded,not_checked,262,unrecorded
+B,loaded,rejected,15,unrecorded
+C,dependency_not_compiled,not_loaded,59,unrecorded
+C,loaded,not_checked,169,unrecorded
+C,not_compiled,not_loaded,2,unrecorded

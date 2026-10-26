@@ -1,0 +1,33 @@
+id,function,case,verification,message,host_preparation_failure,verifier_rejection
+2716,mmput,off,link_failure,component unit ABI mismatch: mt_destroy_walk,True,False
+2716,mmput,on,link_failure,component unit ABI mismatch: mt_destroy_walk,True,False
+2884,cpuhp_rollback_install,off,link_failure,BATCH_TIMEOUT,True,False
+2907,notify_cpu_starting,off,link_failure,BATCH_TIMEOUT,True,False
+6167,trace_syscall_exit,off,link_failure,component unit duplicate state needs binding: init_uts_ns,True,False
+6167,trace_syscall_exit,on,link_failure,component unit duplicate state needs binding: init_uts_ns,True,False
+10883,generic_file_readonly_mmap_prepare,off,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+10883,generic_file_readonly_mmap_prepare,on,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+11192,truncate_setsize,off,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+11192,truncate_setsize,on,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+11209,generic_error_remove_folio,off,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+11209,generic_error_remove_folio,on,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+11211,truncate_inode_folio,off,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+11211,truncate_inode_folio,on,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+11375,shmem_mapping,off,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+11375,shmem_mapping,on,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+11396,shmem_create,off,link_failure,component unit ABI mismatch: shmem_create,True,False
+11396,shmem_create,on,link_failure,component unit ABI mismatch: shmem_create,True,False
+11414,vma_is_anon_shmem,off,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+11414,vma_is_anon_shmem,on,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+11415,vma_is_shmem,off,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+11415,vma_is_shmem,on,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+11882,gup_fast_folio_allowed,off,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+11882,gup_fast_folio_allowed,on,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+13548,is_bad_inode,off,link_failure,component unit ABI mismatch: bad_inode_rename2,True,False
+13548,is_bad_inode,on,link_failure,component unit ABI mismatch: bad_inode_rename2,True,False
+13549,iget_failed,off,link_failure,component unit ABI mismatch: bad_inode_rename2,True,False
+13549,iget_failed,on,link_failure,component unit ABI mismatch: bad_inode_rename2,True,False
+13882,simple_setattr,off,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+13882,simple_setattr,on,link_failure,component unit ABI mismatch: shmem_write_begin,True,False
+13942,simple_offset_destroy,off,link_failure,component unit ABI mismatch: mt_destroy_walk,True,False
+13942,simple_offset_destroy,on,link_failure,component unit ABI mismatch: mt_destroy_walk,True,False

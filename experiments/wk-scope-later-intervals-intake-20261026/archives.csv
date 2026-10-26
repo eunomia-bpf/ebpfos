@@ -1,0 +1,12 @@
+archive,records,selected_programs,SHA256,KVM,CPUs,RAM_MiB
+/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-1bf2bdbf99844811baad76928da1d93e-0-0-output.tar.gz,3,1,e0b5be2a82fa77c85c061cc3756304ecdfcfdd56794f172cbd09eae5136ca637,True,4,4096
+/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-05962d9961f946878a661a9a1e9c1950-0-0-output.tar.gz,12,2,631f5ffb71aa3b430aad983121ba2fb95af114a118497c80703a21be298d3e39,True,4,4096
+/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-015c4355866d4de4b12c0c5e0020190a-0-0-output.tar.gz,8,1,ea7712a9475d7fab8b35cc0951fdfc656b325f89d05fe68bede459c0f85f7f53,True,4,4096
+/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-4b06641947e34dd2a9414eb20d213017-0-0-output.tar.gz,15,1,a35a27879bfd3546d3e23e1bd9d68338e396c03eeabf6dbee1d9717c01f70ac1,True,4,4096
+/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-8a043bd7095e4df3b1b655f487eb4e13-0-0-output.tar.gz,3,1,b3d64370d4a2a9f58a68048b987bbf848d782da9dab31408d1a6789df93f1be4,True,4,4096
+/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-95e9705fd2c94985b0cb5ef7df59d59c-0-0-output.tar.gz,2,1,9d3c6950cbc47494e3cc84a322bd096bf454a48251b1ad36e54b6d9120ae6834,True,4,4096
+/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-ce69394d8a4142e6b15269bad245075a-0-0-output.tar.gz,5,1,682984f0df2127bdd3ca1bc1a6299b965d6504fc3bac00d2a91aa74c0626efad,True,4,4096
+/workspaces/repository/results/p-verifier-scope-20261026/B-whole-current/kvm/batch-23fd7053d0e44ab8adcd1f10e3c1ce41-0-0-output.tar.gz,2,1,895f67fc32d6d95c80cd29d8b4fefccae8fedd2cffa7dd10cf1d0d55c9110db9,True,4,4096
+/workspaces/repository/results/p-verifier-scope-20261026/B-whole-current/kvm/batch-70650f632c174dc589429b2730104c47-0-0-output.tar.gz,4,1,b9f15d80287dda5896f3c8685c454f913619f3d2ea03c9b86d30ce2b27764597,True,4,4096
+/workspaces/repository/results/p-verifier-scope-20261026/B-whole-current/kvm/batch-00eb27497f6f451b868c1ba0d31275f5-0-0-output.tar.gz,3,1,5bace33c14246b460ecf24c76695832f6b35e9fa4f06de8e6035ecc4aa1a05c8,True,4,4096
+/workspaces/repository/results/p-verifier-scope-20261026/B-whole-current/kvm/batch-a4884030e18a44f5a59928d2f246e300-0-0-output.tar.gz,9,2,5233fc73f64efab83aaf9e2d4b79b053291bc59021de7563fa3dadd9e511b879,True,4,4096

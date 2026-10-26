@@ -1,0 +1,22 @@
+metric,value,scope
+programs,1024,completed disjoint baseline; no whole-image gain
+initial_programs_per_guest,32,completed disjoint baseline; no whole-image gain
+own_body_admitted,271,completed disjoint baseline; no whole-image gain
+complete_load_admitted,247,completed disjoint baseline; no whole-image gain
+verdicts_reused,138,completed disjoint baseline; no whole-image gain
+fresh_own_body_admitted,152,completed disjoint baseline; no whole-image gain
+new_KVM_programs,886,completed disjoint baseline; no whole-image gain
+KVM_attempts,36,completed disjoint baseline; no whole-image gain
+source_cache_reusable,1024,completed disjoint baseline; no whole-image gain
+byte_identical_full_field_tables,1024,completed disjoint baseline; no whole-image gain
+field_projection_enabled,False,completed disjoint baseline; no whole-image gain
+compiler_calls,0,completed disjoint baseline; no whole-image gain
+completed_unique_programs,8960,completed disjoint baseline; no whole-image gain
+completed_own_body_admitted,2759,completed disjoint baseline; no whole-image gain
+completed_complete_load_admitted,2603,completed disjoint baseline; no whole-image gain
+whole_census_complete,False,completed disjoint baseline; no whole-image gain
+initial_transient_resource_records,3,not verifier rejections; individual stable retries retained
+incomplete_initial_records,5,retained non-verdicts; completed individual retries checked
+recovered_incomplete_records,5,same CPU/RAM/compiler/verifier settings
+host_RSS_before_unused_index_release_KiB,1801256,host metadata only; guest/verifier resources unchanged
+host_RSS_after_unused_index_release_KiB,51320,host metadata only; guest/verifier resources unchanged

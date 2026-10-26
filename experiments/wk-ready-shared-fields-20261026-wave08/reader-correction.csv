@@ -1,0 +1,10 @@
+metric,value,scope
+raw_triplets_reparsed,1024,correction of batch07 failure prose copied into batch08; host readback only
+saved_verdict_fields_per_program,6,correction of batch07 failure prose copied into batch08; host readback only
+all_saved_verdict_fields_equal,True,correction of batch07 failure prose copied into batch08; host readback only
+recorded_initial_batch08_audit_failures,0,correction of batch07 failure prose copied into batch08; host readback only
+worker_actual_diagnostic_source_SHA256,c4404cae6072f9b59665ea526d2d089022bf8f0b8647e8128d7668f92b23df53,correction of batch07 failure prose copied into batch08; host readback only
+new_WK_compiler_calls,0,correction of batch07 failure prose copied into batch08; host readback only
+new_WK_KVM_guests,0,correction of batch07 failure prose copied into batch08; host readback only
+admission_changes,0,correction of batch07 failure prose copied into batch08; host readback only
+tier_changes,0,correction of batch07 failure prose copied into batch08; host readback only

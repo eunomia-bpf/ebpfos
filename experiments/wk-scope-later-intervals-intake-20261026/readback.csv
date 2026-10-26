@@ -1,0 +1,14 @@
+metric,value,scope
+option_observations,927,saved interval replay and exact raw comparison; no new admission or binding
+finished_batches,353,saved interval replay and exact raw comparison; no new admission or binding
+baseline_loaded_roots,7936,saved interval replay and exact raw comparison; no new admission or binding
+duplicate_baseline_records,46,saved interval replay and exact raw comparison; no new admission or binding
+input_hashes,1082,saved interval replay and exact raw comparison; no new admission or binding
+changed_observations,13,saved interval replay and exact raw comparison; no new admission or binding
+raw_triplets,13,saved interval replay and exact raw comparison; no new admission or binding
+original_KVM_archives,11,saved interval replay and exact raw comparison; no new admission or binding
+before_records_available,927,saved interval replay and exact raw comparison; no new admission or binding
+loaded_before_bodies_not_checked,777,saved interval replay and exact raw comparison; no new admission or binding
+WK_compiler_calls,0,saved interval replay and exact raw comparison; no new admission or binding
+WK_KVM_guests,0,saved interval replay and exact raw comparison; no new admission or binding
+whole_image_gain_measured,False,saved interval replay and exact raw comparison; no new admission or binding

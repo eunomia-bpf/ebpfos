@@ -9270,5 +9270,12 @@
   "upstream_256_tested": false,
   "identity_alias": "Private image aliases original input hashes; compiler identity unchanged",
   "original_membership_inventory": "results/wk-ready-shared-fields-20261026-wave08/original-functions.tsv.gz",
-  "membership_rule": "exact canonical name before preparation; not prepared ordinal"
+  "membership_rule": "exact canonical name before preparation; not prepared ordinal",
+  "reader_correction": {
+    "raw": "results/wk-ready-shared-fields-20261026-wave08/reader-correction.json.gz",
+    "actual_worker_snapshot_used_in_correction": true,
+    "raw_verdicts_reparsed": 1024,
+    "new_guests": 0,
+    "admission_changes": 0
+  }
 }

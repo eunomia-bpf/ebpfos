@@ -1,0 +1,4 @@
+initial_archive,id,function,rc,errno,final_stable_archive
+batch-98bbff2cfeb14288b451b8f9230aa928-0-13-output.tar.gz,15132,__bitmap_replace,-12,12,batch-5e19d41bd48641c4a71ca1089c5c45bf-0-1-output.tar.gz
+batch-98bbff2cfeb14288b451b8f9230aa928-0-13-output.tar.gz,15125,__bitmap_weighted_or,-12,12,batch-5e19d41bd48641c4a71ca1089c5c45bf-0-0-output.tar.gz
+batch-98bbff2cfeb14288b451b8f9230aa928-0-14-output.tar.gz,15140,__bitmap_and,-12,12,batch-5e19d41bd48641c4a71ca1089c5c45bf-0-2-output.tar.gz
