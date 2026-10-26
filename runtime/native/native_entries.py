@@ -17,6 +17,27 @@ def source_entry_tool(work, helper, run):
     return tool
 
 
+def source_type_tool(work, helper, run):
+    """Retain selected definitions' actual C pointer types through Clang."""
+    work.mkdir(parents=True, exist_ok=True)
+    flags=shlex.split(subprocess.check_output(
+        ['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','passes'],text=True))
+    library=Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libclang-cpp.so.18.1'
+    tool=work/'source-declarations.so'
+    run('source-type-tool',['clang++-18',*flags,'-O1','-std=c++17','-shared','-fPIC',
+        '-Wl,-z,defs',helper/'source_declarations.cpp',library,'-o',tool])
+    return tool
+
+
+def source_type_command(command, names, tool, work):
+    """The selected declarations are inputs to the C frontend, not signatures."""
+    work.mkdir(parents=True, exist_ok=True)
+    selected=work/'source-types.functions';selected.write_text('\n'.join(names)+'\n')
+    return [*command,'-Xclang','-load','-Xclang',str(tool),'-Xclang','-add-plugin',
+        '-Xclang','ebpfos-source-declarations','-Xclang',
+        '-plugin-arg-ebpfos-source-declarations','-Xclang','defined-functions='+str(selected)]
+
+
 def compile_source_entries(command, names, tool, work, label, run, cwd, inlining=None, partial=False):
     """Keep the configured Clang frontend and optimize after taking addresses."""
     work.mkdir(parents=True, exist_ok=True)

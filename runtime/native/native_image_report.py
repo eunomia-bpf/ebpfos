@@ -119,6 +119,20 @@ def main(arguments=None):
         add('compiler','image','resolved_weak_bodies',len(resolved['functions']),'IR bodies','stock linker selects the same final source definitions before and after native version generation; weak linkage retained')
         add('execution','image','resolved_weak_entries',sum(row['function']in linked for row in resolved['functions']),'entry bodies','typed native bindings passed KVM publication and restore')
     add('scope','image','protected_admissions',0,'functions','all replacement bodies are native staged exceptions')
+    if config.get('source_type_machine_comparison'):
+        machine=json.loads((raw/config['source_type_machine_comparison']).read_text())
+        assert machine['valid']
+        add('compiler','image','source_type_unchanged_code_bytes',machine['unchanged_code_bytes'],
+            'bytes','every original executable section remains byte-identical before final relocation')
+        add('compiler','image','source_type_added_data_bytes',machine['additional_allocated_bytes'],
+            'bytes','constant C function-pointer declarations; no function body or call-path instruction added')
+        declarations=json.loads((raw/config['source_type_declarations']).read_text())
+        assert declarations['defined_functions']==0
+        add('compiler','image','retained_C_function_declarations',declarations['retained'],
+            'declarations','actual C pointer types matched to original source types and physical ABI')
+        contracts=json.loads((raw/config['source_type_contracts']).read_text())
+        add('compiler','image','source_typed_native_generation_records',contracts['added_functions'],
+            'BTF FUNC records','identical native IR bodies retain their source declaration prototypes and ABI attributes')
     if config.get('body_machine_object_comparison'):
         machine=json.loads((raw/config['body_machine_object_comparison']).read_text())
         assert machine['valid']
@@ -138,8 +152,27 @@ def main(arguments=None):
         assert f'Ran {count} {noun}' in control and control.rstrip().endswith('OK')
         add('host_controls',suite,'passed',count,'tests','compiler diagnostics; execution claims use KVM evidence separately')
     classes=Counter();class_symbols=Counter();canonical_plans=None
+    full_before=(units(read(ROOT/config['full_input_before_inventory']))
+                 if config.get('full_input_before_inventory') else None)
     for label,names in cohorts.items():
         old=previous_plans(names);new=transactions(after,[[name]for name in names])
+        if full_before is not None:
+            full_old=transactions(full_before,[[name]for name in names])
+            full_lost=[name for name,a,b in zip(names,full_old,new)
+                       if a['status']=='prepared'and b['status']!='prepared']
+            if full_lost and not config.get('full_input_plan_loss_reason'):
+                raise RuntimeError('full-input source plan losses: '+', '.join(full_lost))
+            for metric,value in [
+                ('before_prepared',sum(r['status']=='prepared'for r in full_old)),
+                ('after_prepared',sum(r['status']=='prepared'for r in new)),
+                ('lost',len(full_lost)),
+                ('gained',sum(a['status']!='prepared'and b['status']=='prepared'
+                              for a,b in zip(full_old,new)))]:
+                add('full_input_plans',label,metric,value,'source selections',
+                    'same full source IR and retained inlining records; original and resident providers included')
+            for name in full_lost:
+                add('full_input_plan_loss',label,name,1,'source selection',
+                    config['full_input_plan_loss_reason'])
         lost=[name for name,a,b in zip(names,old,new)if a['status']=='prepared'and b['status']!='prepared']
         for metric,value in [('names',len(names)),('before_prepared',sum(r['status']=='prepared'for r in old)),('after_prepared',sum(r['status']=='prepared'for r in new)),('lost',len(lost)),('gained',sum(a['status']!='prepared'and b['status']=='prepared'for a,b in zip(old,new)))]:
             add('frozen_plans',label,metric,value,'source selections','source-unit plans; not verifier admission counts')

@@ -63,6 +63,7 @@ def main():
  p.add_argument('--scalar-import-objects',type=Path,action='append',default=[],help='Scoped compiled receipts; derive declarations for total memory-free integer providers from their original native bodies')
  p.add_argument('--scalar-import-image',type=Path,help='Current ELF identifying native function imports separately from data')
  p.add_argument('--entry-functions',type=Path,help='Named C functions requiring reserved native entry instructions; callable contracts remain checked separately')
+ p.add_argument('--entry-type-functions',type=Path,help='Selected definitions whose actual C function-pointer types must be retained in BTF')
  p.add_argument('--partial-entry-reservations',action='store_true',help='Retain source preparation refusals while building the supported entries; this does not authorize an incomplete link unit')
  p.add_argument('--native-import-functions',type=Path,help='Unchanged C functions exposed by ordinary GPL exports for native versions')
  p.add_argument('--native-exports',type=Path,help='Public function or variable/owner requests for ordinary module exports')
@@ -226,13 +227,18 @@ def main():
  objects-={'kernel/ebpfos/native_set','kernel/ebpfos/native_inline'}
  replacements=[];extras=[path.resolve() for path in a.native_object];builds=[];compilation_records=[]
  source_entries={}
+ source_types={}
  if entry_rows:
-  from runtime.native.native_entries import source_entry_tool,compile_source_entries
+  from runtime.native.native_entries import source_entry_tool,compile_source_entries,source_type_tool,source_type_command
+  type_names=set(a.entry_type_functions.read_text().split())if a.entry_type_functions else set()
   for row in entry_rows:
    if not row.get('source_error'):
     stem=str(source_member(row).with_suffix(''))
     source_entries.setdefault(stem,[]).append(row['function'])
+    if row['function']in type_names:source_types.setdefault(stem,[]).append(row['function'])
   abi_tool=source_entry_tool(w/'source-entry-abi',ROOT/'tools/componentizer/native_set',run)
+  if source_types:type_tool=source_type_tool(w/'source-type-abi',ROOT/'tools/componentizer/native_set',run)
+ elif a.entry_type_functions:p.error('--entry-type-functions requires source entry selection')
  for stem in sorted(objects):
   suffix=str(base/(stem+'.o'))
   count=sum(s.endswith(suffix)for s in members)
@@ -240,6 +246,8 @@ def main():
   if count!=1 and not(count==0 and (stem in support_units or auxiliary)):raise RuntimeError('archive must contain exactly one '+stem)
   target=w/'objects'/(stem+'.o');target.parent.mkdir(parents=True,exist_ok=True)
   args=support_command(base,source,original_source,stem,target)
+  if stem in source_types:
+   args=source_type_command(args,source_types[stem],type_tool,w/'source-entry-abi'/stem)
   label=stem.replace('/','-')+'-build';log=o/(label+'.log.gz')
   completed=target.is_file() and log.is_file() and json.loads(gzip.decompress(log.read_bytes()).split(b'\n',1)[0])['rc']==0
   # Earlier Clang/opt inlining can disappear from both LTO remarks and DWARF.
@@ -256,6 +264,8 @@ def main():
    from runtime.native.native_entries import source_entry_reusable
    completed=bool(a.partial_entry_reservations and a.resume and completed and
     source_entry_reusable(args,source_entries[stem],w/'source-entry-abi'/stem,label,o))
+   # This small source cut may request different type witnesses on resume.
+   if stem in source_types:completed=False
   if refreshed and (refreshed['all_objects'] or stem in refreshed['units']):completed=False
   if not a.resume or not completed:builds.append((stem,label,args))
   if count or auxiliary:replacements.append(suffix+'='+str(target))

@@ -9,6 +9,44 @@ from pathlib import Path
 from runtime.link.pipeline import ROOT
 
 
+def source_type_metadata(base,source,image,declarations,native_source,pahole,work,out,run):
+    """Add data-only C declaration types to an existing stock machine object."""
+    import shlex
+    flags=shlex.split(subprocess.check_output(
+        ['llvm-config-18','--cxxflags','--ldflags','--libs','--system-libs'],text=True))
+    tool=work/'native-type-witnesses'
+    run('type-data-compiler',['clang++-18','-O1',*flags,'-std=c++17','-fexceptions',
+        ROOT/'tools/componentizer/native_set/native_type_witnesses.cpp','-o',tool])
+    bitcode=work/'type-data.bc';aliases=out/'type-labels.tsv'
+    run('type-data',[tool,declarations,native_source,image/'vmlinux.o',bitcode,
+                     aliases,out/'type-declarations.json'])
+    run('type-data-object',['clang-18','-O2','-g','-fno-pie','-fno-pic','-mcmodel=kernel',
+                           '-c','-x','ir',bitcode,'-o',work/'type-data.o'])
+    run('type-data-code-check',[tool,'--check-data-object',work/'type-data.o',out/'type-data-object.json'])
+    code=json.loads((out/'type-data-object.json').read_text())['empty_code_sections']
+    # Even an empty .text section can append alignment padding in ld -r.
+    # Strip only sections the ELF reader has just established contain no code.
+    run('type-data-empty-code',['llvm-objcopy-18',
+        *['--remove-section='+name for name in code],work/'type-data.o',work/'type-data-only.o'])
+    command=['llvm-objcopy-18']
+    for line in aliases.read_text().splitlines():
+        label,section,offset,function=line.split()
+        command+=['--add-symbol',label+'='+section+':'+offset+',global']
+    run('type-data-labels',[*command,image/'vmlinux.o',work/'type-labels.o'])
+    native=work/'native-type-data.o'
+    run('type-data-combine',['ld.lld-18','-r',work/'type-labels.o',work/'type-data-only.o','-o',native])
+    run('type-data-machine-check',[tool,'--check-machine',image/'vmlinux.o',native,
+                                   out/'type-machine-object.json'])
+    final=work/'type-image'
+    command=['python3',ROOT/'tools/componentizer/native_set/relink_registered_image.py',
+        '--base',base,'--source',source,'--native-set',image/'native-list/linux/ebpfos_native_set.def',
+        '--machine-object',native,'--no-typed-globals','--pahole',pahole,
+        '--output',final,'--raw',out/'type-image']
+    for record in sorted((image/'inlining').rglob('*.yaml')):command+=['--inlining-record',record]
+    run('type-data-relink',command)
+    return final
+
+
 def include_resident_entries(base, source, image, manifest, work, out, run,
                              *, inlining_records=None, body_object=None):
     """Bind provider entries too, using aliases after their reserved NOPs."""
@@ -72,9 +110,11 @@ def complete_contracts(base, source, work, out, run, *, table_ir=None,
         library,'-lelf','-lz','-lzstd','-o',tool])
     contracts=work/'native-versions.btf'
     run('source-contracts',[tool,native_ir,btf_input,
-        out/'functions.tsv',contracts,out/'contract-copy.json'])
+        out/'functions.tsv',contracts,out/'contract-copy.json',
+        '--native-image',native_image/'vmlinux'])
+    copied=json.loads((out/'contract-copy.json').read_text())
     image=native_image
-    if appended:
+    if appended or copied.get('added_functions',0):
         # Growing an allocated BTF section requires the stock final link.
         # Reuse the unchanged native aggregate, including all its relocations.
         image=work/'contract-image'
@@ -89,7 +129,7 @@ def complete_contracts(base, source, work, out, run, *, table_ir=None,
         (out/'machine-object.json').write_text(json.dumps(dict(same_machine_object=original==linked,
             bytes=len(original),sha256=hashlib.sha256(original).hexdigest(),
             scope='unchanged native aggregate; final symbol relocations may differ'))+'\n')
-    elif json.loads((out/'contract-copy.json').read_text())['updated_functions']:
+    elif copied['updated_functions']:
         image=work/'contract-image';image.mkdir()
         # Only BTF prototype references change. Native instructions, type IDs,
         # symbol addresses and the allocated BTF extent remain unchanged.
@@ -125,11 +165,16 @@ def complete(arguments=None):
     parser.add_argument('--include-resident-entries',action='store_true')
     parser.add_argument('--inlining-record',type=Path,action='append')
     parser.add_argument('--body-object',type=Path,help='Resume from an existing aggregate with body symbols; code/data and final aliases are rechecked')
+    parser.add_argument('--type-native-source',type=Path,
+                        help='Original source IR for matching data-only C type declarations from --table-ir')
+    parser.add_argument('--pahole',type=Path)
     args=parser.parse_args(arguments);work=args.work.resolve();out=args.out.resolve()
     if bool(args.native_ir)!=bool(args.table_ir):parser.error('--native-ir and --table-ir are required together')
     if not args.native_ir and not args.include_resident_entries:
         parser.error('supply the source IR inputs or --include-resident-entries')
     if args.body_object and not args.include_resident_entries:parser.error('--body-object requires --include-resident-entries')
+    if args.type_native_source and (not args.native_ir or not args.pahole):
+        parser.error('--type-native-source requires both source IR inputs and --pahole')
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     manifest=args.manifest.resolve();shutil.copyfile(manifest,out/'functions.tsv')
     for name in ['versions.json','final-link-resolution.json']:
@@ -142,6 +187,10 @@ def complete(arguments=None):
         if result.returncode:raise RuntimeError(label+': '+result.stderr.decode(errors='replace')[-2500:])
         return result.stdout
     image=args.native_image.resolve()
+    if args.type_native_source:
+        image=source_type_metadata(args.base.resolve(),args.source.resolve(),image,
+            args.table_ir.resolve(),args.type_native_source.resolve(),args.pahole.resolve(),
+            work,out,run)
     if args.native_ir:
         image=complete_contracts(args.base.resolve(),args.source.resolve(),work,out,run,
             table_ir=args.table_ir.resolve(),native_image=image,native_ir=args.native_ir.resolve())

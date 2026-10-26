@@ -7,6 +7,9 @@
 #include "clang/AST/RecursiveASTVisitor.h"
 #include "clang/Frontend/CompilerInstance.h"
 #include "clang/Frontend/FrontendPluginRegistry.h"
+#include "llvm/ADT/SmallString.h"
+#include "llvm/Support/MD5.h"
+#include <fstream>
 #include <set>
 using namespace clang;
 namespace {
@@ -16,9 +19,22 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
  std::vector<VarDecl *> variables;
  std::set<FunctionDecl *> seenFunctions;
  std::vector<FunctionDecl *> functions;
+ bool definitionsOnly;
+ std::set<std::string> selectedDefinitions;
+ bool usableFunction(FunctionDecl *function) {
+  if(!function || !function->hasPrototype() || function->getBuiltinID() ||
+     !function->getIdentifier() || function->hasAttr<AnnotateAttr>() ||
+     function->hasAttr<BTFDeclTagAttr>())return false;
+  // A function-pointer type has no parameter declaration-tag slots.
+  for(auto *parameter:function->parameters())
+   if(parameter->hasAttr<AnnotateAttr>() || parameter->hasAttr<BTFDeclTagAttr>())return false;
+  return true;
+ }
 public:
- explicit Consumer(CompilerInstance &c):compiler(c){}
+ explicit Consumer(CompilerInstance &c,bool definitions=false,std::set<std::string> selected={}):
+  compiler(c),definitionsOnly(definitions),selectedDefinitions(std::move(selected)){}
  bool VisitVarDecl(VarDecl *variable) {
+  if(definitionsOnly)return true;
   if(!variable->getDeclContext()->isFileContext() ||
      !variable->hasGlobalStorage() || !variable->hasExternalStorage() ||
      !variable->getIdentifier() || variable->getType()->isIncompleteType() ||
@@ -29,14 +45,18 @@ public:
  // Callback operands and table initializers need the same declared source
  // prototype as direct calls. They may never occur as a CallExpr in this TU.
  bool VisitDeclRefExpr(DeclRefExpr *reference) {
+  if(definitionsOnly)return true;
   auto *function=dyn_cast<FunctionDecl>(reference->getDecl());
-  if(!function || !function->hasPrototype() || function->getBuiltinID() || !function->getIdentifier() ||
-     !function->hasExternalFormalLinkage() || function->getDefinition() ||
-     function->hasAttr<AnnotateAttr>() || function->hasAttr<BTFDeclTagAttr>())return true;
-  // A pointer-type witness has no parameter declaration-tag slots. Keep
-  // annotated declarations refused rather than silently losing obligations.
-  for(auto *parameter:function->parameters())
-   if(parameter->hasAttr<AnnotateAttr>() || parameter->hasAttr<BTFDeclTagAttr>())return true;
+  if(!usableFunction(function) ||
+     !function->hasExternalFormalLinkage() || function->getDefinition())return true;
+  if(seenFunctions.insert(function->getCanonicalDecl()).second)functions.push_back(function);
+  return true;
+ }
+ bool VisitFunctionDecl(FunctionDecl *function) {
+  if(!definitionsOnly || !usableFunction(function) ||
+     !function->getDeclContext()->isFileContext() ||
+     !function->doesThisDeclarationHaveABody() ||
+     !selectedDefinitions.count(function->getNameAsString()))return true;
   if(seenFunctions.insert(function->getCanonicalDecl()).second)functions.push_back(function);
   return true;
  }
@@ -66,8 +86,20 @@ public:
    auto *address=UnaryOperator::Create(context,reference,UO_AddrOf,type,VK_PRValue,
        OK_Ordinary,location,false,FPOptionsOverride());
    auto name="__ebpfos_source_decl_"+function->getNameAsString();
+   if(definitionsOnly) {
+    // Retain the actual C function-pointer type, including aggregate returns
+    // and used pointer parameters. Each TU keeps its own source declaration.
+    llvm::MD5 digest;auto &manager=context.getSourceManager();
+    digest.update(manager.getBufferName(manager.getLocForStartOfFile(manager.getMainFileID())));
+    digest.update(llvm::StringRef("\0",1));digest.update(function->getName());
+    llvm::MD5::MD5Result result;digest.final(result);llvm::SmallString<32> text;
+    llvm::MD5::stringifyResult(result,text);
+    name="__ebpfos_source_function_type_"+text.str().str();
+   }
+   auto witnessType=definitionsOnly?context.getConstType(type):type;
    auto *witness=VarDecl::Create(context,context.getTranslationUnitDecl(),location,
-       location,&context.Idents.get(name),type,context.getTrivialTypeSourceInfo(type),SC_Static);
+       location,&context.Idents.get(name),witnessType,
+       context.getTrivialTypeSourceInfo(witnessType),SC_Static);
    witness->setInit(address);witness->addAttr(UsedAttr::CreateImplicit(context));
    context.getTranslationUnitDecl()->addDecl(witness);
    compiler.getASTConsumer().HandleTopLevelDecl(DeclGroupRef(witness));
@@ -75,9 +107,19 @@ public:
  }
 };
 class Action:public PluginASTAction {
- bool ParseArgs(const CompilerInstance &,const std::vector<std::string>&args)override{return args.empty();}
+ bool definitionsOnly=false;
+ std::set<std::string> selected;
+ bool ParseArgs(const CompilerInstance &,const std::vector<std::string>&args)override {
+  if(args.empty())return true;
+  if(args.size()!=1)return false;
+  llvm::StringRef option(args[0]);if(!option.consume_front("defined-functions="))return false;
+  std::ifstream file(option.str());std::string name;
+  if(!file)return false;
+  while(file>>name)selected.insert(name);
+  definitionsOnly=true;return file.eof()&&!selected.empty();
+ }
  std::unique_ptr<ASTConsumer>CreateASTConsumer(CompilerInstance &compiler,llvm::StringRef)override {
-  return std::make_unique<Consumer>(compiler);
+  return std::make_unique<Consumer>(compiler,definitionsOnly,selected);
  }
  ActionType getActionType()override{return CmdlineBeforeMainAction;}
 };
