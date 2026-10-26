@@ -1,0 +1,4 @@
+option,objects_preserved,object_bytes_preserved,field_tables_preserved,incomplete_preserved,archive_differences,identity_unchanged,workers_before,workers_after,new_KVM_runs,whole_image_gain_measured,final_tiers_recorded,prior_host_timeouts,retained_host_timeouts,extra_host_timeouts_since_route_review
+A,4210,12050078072,4210,0,0,True,4,2,0,False,False,32,45,13
+B,4187,12457798240,4187,0,0,True,4,2,0,False,False,37,45,8
+C,1529,9532746856,1529,0,0,True,4,2,0,False,False,77,150,73
