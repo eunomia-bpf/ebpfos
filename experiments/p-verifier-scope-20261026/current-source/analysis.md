@@ -9,3 +9,5 @@ The ninth step corrects D's context record for synchronous helper callbacks: a c
 Further step paragraphs and CSVs cover the [C prototype repair](prototype-repair/analysis.md), [D with unchanged verifier inputs](D-record/analysis.md), [bounded preparation](preparation/analysis.md), and the complete initial [A](A-compiler/analysis.md)/[B](B-compiler/analysis.md) compiler comparisons. These initial variants stay outside the default compiler; subsequent retries are reported below.
 
 The complete register-layout retries and CSVs are [B step 13](B-registers/analysis.md) (zero compiler losses) and [A step 14](A-registers/analysis.md) (one stack-limit loss, none frozen). [Step 15](load-policy/analysis.md) corrects the load path to match the baseline before accepting any verifier delta. The three affected-load comparisons remain in progress.
+
+[Step 16 and CSVs](compiler-whole-image/analysis.md) account for every original/helper compiler result. Verifier gain order, default integration and final function tiers remain pending.

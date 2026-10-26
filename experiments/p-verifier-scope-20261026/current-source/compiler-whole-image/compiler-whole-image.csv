@@ -1,0 +1,9 @@
+option,scope,functions,before_compiled,compiled,compiler_gains,compiler_losses,net_compiler_gain,admission_gain,admission_gain_measured,admission_delta_method,default_enabled
+A,originals,20965,16539,16538,0,1,-1,,False,pending KVM comparison,False
+A,helpers,629,487,487,0,0,0,,False,pending KVM comparison,False
+B,originals,20965,16539,16539,0,0,0,,False,pending KVM comparison,False
+B,helpers,629,487,487,0,0,0,,False,pending KVM comparison,False
+C,originals,20965,16539,16838,299,0,299,,False,pending KVM comparison,False
+C,helpers,629,487,517,30,0,30,,False,pending KVM comparison,False
+D,originals,20965,16539,16539,0,0,0,0,False,identical verifier inputs,False
+D,helpers,629,487,487,0,0,0,0,False,identical verifier inputs,False

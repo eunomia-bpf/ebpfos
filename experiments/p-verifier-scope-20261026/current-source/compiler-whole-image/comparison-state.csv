@@ -1,0 +1,4 @@
+observed_at,option,affected_inputs,state,affected_report_complete,baseline_complete,admission_gain_measured
+2026-10-26T09:05:59.982786+00:00,A,15247,waiting for completed baseline and affected loads,False,False,False
+2026-10-26T09:05:59.982786+00:00,B,13977,waiting for completed baseline and affected loads,False,False,False
+2026-10-26T09:05:59.982786+00:00,C,6140,waiting for completed baseline and affected loads,False,False,False

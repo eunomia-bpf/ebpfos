@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
+import time
 
 CODE=Path(__file__).resolve().parent
 ROOT=CODE.parents[2]
@@ -65,15 +66,30 @@ def main():
     p.add_argument('--leaf-controls',action='store_true',help='Only paired compiled leaves; no whole-image delta')
     p.add_argument('--compiler-baseline',action='store_true',help='Measure variant now; compare only after baseline KVM completes')
     p.add_argument('--compare-only',action='store_true',help='Join completed affected loads with the completed baseline')
+    p.add_argument('--wait-for-results',action='store_true',help='Wait for both completed reports before a comparison-only join')
     p.add_argument('--affected',type=Path,help='Actual compiled-import dependency scan; retains source closure accounting')
     p.add_argument('--prepared-source',type=Path,help='Complete prepared variant for the baseline source-link path')
     p.add_argument('--jobs',type=int,default=4);p.add_argument('--guest-jobs',type=int,default=2)
     a=p.parse_args();config=json.loads(a.config.read_text());source=Path(config['source_run']).resolve()
     if a.compare_only and(a.compiler_baseline or a.leaf_controls):p.error('comparison requires a completed full baseline')
+    if a.wait_for_results and not a.compare_only:p.error('waiting is only for the comparison-only join')
     if not a.leaf_controls and not a.prepared_source:p.error('whole-image comparison requires the complete prepared variant')
     work=a.work.resolve();raw=a.raw.resolve();report=a.report.resolve()
     if work.is_relative_to('/workspaces'):p.error('scratch must be on node disk')
     for folder in [work,raw,report]:folder.mkdir(parents=True,exist_ok=True)
+    if a.wait_for_results:
+        while True:
+            try:
+                summary=json.load(gzip.open(source/'summary.json.gz','rt'))
+                measurement=json.load(gzip.open(raw/'measurement.json.gz','rt'))
+                if summary.get('diagnostic')or summary.get('measured')!=20965:
+                    raise ValueError('comparison requires a complete source census')
+                if measurement['option']!=a.option:raise ValueError('affected report option mismatch')
+            except(FileNotFoundError,EOFError,json.JSONDecodeError):
+                packed(raw/'comparison-wait.json.gz',dict(option=a.option,baseline=str(source),
+                    state='waiting for completed baseline and affected loads',admission_gain_measured=False))
+                time.sleep(30)
+            else:break
     identity=json.load(gzip.open(source/'identity.json.gz','rt'))
     runner.KERNEL_BUILD=Path(config['image_btf']).resolve().parent
     runner.BPF_CPU=identity['bpf_cpu'];runner.CACHE=None
@@ -104,7 +120,14 @@ def main():
     elif a.compiler_baseline:
         with gzip.open(source/'compilation-only.jsonl.gz','rt')as stream:
             before={int(row['id']):row for line in stream if(row:=json.loads(line))}
-    else:before=read_rows(source)
+    else:
+        while True:
+            try:before=read_rows(source)
+            except(FileNotFoundError,EOFError):
+                if not a.wait_for_results:raise
+                # The source summary is published just before its row stream.
+                time.sleep(30)
+            else:break
     for row in before.values():
         row.setdefault('verification','pending'if row['compiled']else'not_compiled')
         row.setdefault('admitted',False)
@@ -241,6 +264,8 @@ def main():
         print(json.dumps(dict(affected=len(selected),new_KVM_loads=len(ready),baseline_comparison='pending')),flush=True)
         return
     complete=complete_source_functions(list(rows.values()),graph,native)
+    before_complete=complete_source_functions(list(before.values()),
+        {r['function']:r for r in inventory},native)
     for row in rows.values():row['closure_complete']=row['function']in complete
     # Record compiler and verifier outcomes without inferring option tiers.
     all_rows=[]
@@ -250,7 +275,7 @@ def main():
             before_compiled=previous['compiled'],compiled=row['compiled'],
             before_own=previous.get('own_body_verdict',''),own=row.get('own_body_verdict',''),
             before_admitted=bool(previous.get('admitted')),admitted=bool(row.get('admitted')),
-            before_closure=bool(previous.get('closure_complete')),closure=row['closure_complete'],
+            before_closure=previous['function']in before_complete,closure=row['closure_complete'],
             verification=row['verification']))
     for offset in range(0,len(all_rows),4000):
         with(report/f'{a.option}-verdicts-{offset//4000:02d}.csv').open('w')as stream:
@@ -280,6 +305,9 @@ def main():
         writer=csv.DictWriter(stream,list(frozen_rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(frozen_rows)
     packed(raw/'summary.json.gz',dict(option=a.option,affected=len(selected),new_KVM_loads=len(ready),
         summaries=summaries,in_place_binding_measured=False,whole_image_admission_gain_measured=not a.leaf_controls))
+    if a.wait_for_results:
+        packed(raw/'comparison-wait.json.gz',dict(option=a.option,baseline=str(source),
+            state='comparison complete',admission_gain_measured=True))
     print(json.dumps(summaries),flush=True)
 
 
