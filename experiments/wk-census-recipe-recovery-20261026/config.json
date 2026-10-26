@@ -1,0 +1,14 @@
+{
+  "raw": [
+    "results/wk-link-census-20261026T011807Z",
+    "results/wk-link-census-20261026T031206Z",
+    "results/wk-link-census-20261026T031352Z"
+  ],
+  "source_run": "/workspaces/repository/results/wk-20261026T031352Z",
+  "compiler_snapshot": "results/wk-20261026T011808Z",
+  "reason": "retired inserted-check recipe was still the default whole-image path",
+  "checks_inserted": false,
+  "new_scope_options": "",
+  "compiler_patch": "pending full whole-image/frozen-name validation",
+  "frozen_lists": "results/p-preserve-native-imports-20261025/frozen-names.json.gz"
+}

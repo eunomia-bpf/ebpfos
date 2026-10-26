@@ -1,0 +1,10 @@
+step,metric,value,scope,source
+abandoned,retired_check_passes,4,invalid for the required direct-only census,results/wk-link-census-20261026T011807Z/stopped-invalid-recipe.json.gz
+abandoned,last_logged_compile_attempts,13500,not admitted or linked,results/wk-link-census-20261026T011807Z/source.log.gz
+abandoned,last_logged_emitted_units,10535,includes helpers; invalid recipe,results/wk-link-census-20261026T011807Z/source.log.gz
+restore_failure,missing_cache_blob,1,prepared source file survived; no compilation or KVM result,results/wk-20261026T031207Z/batch-failure.json.gz
+publication,unexpected_incomplete_report_commits,1,failure publisher path now removed locally,4f9768ef4c871f5491ac4e3e1107ab55348b350d
+replacement,retired_check_passes,0,saved actual recipe; verifier verdicts pending,/workspaces/repository/results/wk-20261026T031352Z/identity.json.gz
+replacement,internal_checks_disabled,1,empty check-scope before lowering,/workspaces/repository/results/wk-20261026T031352Z/identity.json.gz
+replacement,host_controls_passed,70,focused controls; no whole-image acceptance,results/wk-link-census-20261026T031352Z/recipe-recovery.json.gz
+replacement,compiler_framework_changes_committed,0,both frozen binding comparisons pending,results/wk-link-census-20261026T031352Z/recipe-recovery.json.gz

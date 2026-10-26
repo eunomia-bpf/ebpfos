@@ -1,8 +1,8 @@
 metric,value
 total_originals,20965
-compiled,pending
-verified_linked,pending
+disposition,stopped_invalid_inserted_check_recipe
+last_logged_compile_attempts,13500
+last_logged_emitted_units,10535
+new_verified_links,unmeasured
 prior_verified_linked,1465
-prior_census_date,2026-10-24
-native_relinkable,unmeasured
-canonical_inputs_copied,0
+retired_check_passes,4

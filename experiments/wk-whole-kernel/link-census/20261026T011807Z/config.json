@@ -1,0 +1,12 @@
+{
+  "source_run": "results/wk-20261026T011808Z",
+  "disposition": "stopped_invalid_inserted_check_recipe",
+  "canonical_functions": 20965,
+  "retired_passes": [
+    "ebpfos-checked-null-uses",
+    "ebpfos-checked-loop-backedges",
+    "ebpfos-checked-global-words",
+    "ebpfos-checked-percpu-arrays"
+  ],
+  "raw": "results/wk-link-census-20261026T011807Z"
+}

@@ -1,0 +1,7 @@
+{
+  "source_run": "results/wk-20261026T031207Z",
+  "compiler_snapshot": "results/wk-20261026T011808Z",
+  "compile_policy": "direct",
+  "disposition": "startup_failed_missing_prepared_IR_cache_blob",
+  "raw": "results/wk-link-census-20261026T031206Z"
+}

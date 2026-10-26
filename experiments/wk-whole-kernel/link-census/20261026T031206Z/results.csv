@@ -1,0 +1,7 @@
+metric,value
+returncode,1
+compile_policy,direct
+compiler_units_attempted,0
+KVM_calls,0
+missing_prepared_IR_blob,1
+headline_changed,0
