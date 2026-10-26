@@ -11,6 +11,11 @@ extern int bpf_ebpfos_function_entries_append_native(__u32 fd,__u32 btf_fd,const
 extern int bpf_ebpfos_function_entries_retire(__u32 fd,__u32 generation) __ksym;
 extern int bpf_ebpfos_function_entries_switch_atomic_sync(__u32 fd,__u32 from,__u32 to) __ksym;
 extern int bpf_ebpfos_function_entries_state(__u32 fd) __ksym;
+#ifdef RT_NATIVE_DIRECT_TARGETS
+struct ebpfos_function_view_native_source { __u32 native_function,replacement; };
+extern int bpf_ebpfos_function_view_open_native(
+ const struct ebpfos_function_view_native_source *,__u32 sources__sz,__u64 generation) __ksym;
+#endif
 struct { __uint(type,BPF_MAP_TYPE_ARRAY); __uint(max_entries,1);
  __type(key,__u32); __type(value,struct rt_native_request); } requests SEC(".maps");
 /* Object sessions do not read kernel text; keep that diagnostic optional on
@@ -41,6 +46,13 @@ SEC("syscall") int manage(void *context)
   if(!result){result=bpf_sys_close(resident);if(!result)resident=-1;}
  }else if(r->operation==4 && r->count && r->count<=RT_NATIVE_CAPACITY)result=bpf_ebpfos_function_entries_append_native(resident,r->btf_fd,r->entries,r->count*sizeof(r->entries[0]));
  else if(r->operation==5){r->begin=bpf_ktime_get_ns();result=bpf_ebpfos_function_entries_retire(resident,r->generation);r->end=bpf_ktime_get_ns();}
+#ifdef RT_NATIVE_DIRECT_TARGETS
+ else if(r->operation==7){
+  struct ebpfos_function_view_native_source source={r->entries[0].native_function,
+   r->to?r->entries[0].first_function:r->entries[0].native_function};
+  result=bpf_ebpfos_function_view_open_native(&source,sizeof(source),0);
+ }
+#endif
 #if RT_NATIVE_READBACK
  else if(r->operation==3)result=bpf_probe_read_kernel(r->bytes,sizeof(r->bytes),(void *)r->address);
 #endif

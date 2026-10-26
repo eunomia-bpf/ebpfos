@@ -33,6 +33,9 @@ def main(arguments=None):
     assert any(r['step']=='invalid-last-member'and int(r['result'])<0 and r['state']=='-1'for r in operations)
     stale=[r for r in operations if r['step']=='stale-from']
     assert len(stale)==2 and all(r['result']=='-116'and r['state']=='1'for r in stale)
+    if config.get('require_direct_target_refusal'):
+        assert any(r['step']=='ordinary-native-view'and int(r['result'])>=0 for r in operations)
+        assert any(r['step']=='direct-body-view-refused'and r['result']=='-91'and r['state']=='0'for r in operations)
     entries=table('entry-bytes.csv');original={r['function']:r for r in entries if r['round']=='-1'}
     assert set(original)==linked and len(entries)==len(linked)*5
     for r in entries:
@@ -69,7 +72,10 @@ def main(arguments=None):
     else:
         cohorts={label:(ROOT/filename).read_text().split()
                  for label,filename in config['cohorts'].items()}
-    source_status={r['function']:r['status']for r in json.loads((versions/'versions.json').read_text())['functions']}
+    version_rows=json.loads((versions/'versions.json').read_text())['functions']
+    source_status={r['function']:r['status']for r in version_rows}
+    resident_origins={r[key]:r['function']for r in version_rows
+                      for key in ['first','second']if key in r}
     reservation=json.loads(gzip.decompress((inputs/'image-build/native-entry-reservations.json.gz').read_bytes()))['reservations']
     reserved={r['function']:r['status']for r in reservation['functions']}
     intake={r['function']:r for r in json.loads(gzip.decompress((inputs/'sources.json.gz').read_bytes()))}
@@ -77,6 +83,8 @@ def main(arguments=None):
     def refusal(name):
         if name in linked:return None
         if name in providers:return 'resident_version_entry_not_switched'
+        if name in resident_origins:
+            return refusal(resident_origins[name]) or 'resident_version_entry_not_switched'
         if intake.get(name,{}).get('source_error'):return intake[name]['source_error']
         if name in closed:return 'source_requires_closed_call_invariants'
         status=source_status.get(name,'source_unavailable')
@@ -92,6 +100,9 @@ def main(arguments=None):
     add('execution','image','entry_states_checked',len(entries),'entry states','all JMP targets decoded independently; originals restored exactly')
     add('execution','image','workload_matches',len(outputs),'windows','all five outputs equal separate native Linux')
     add('execution','image','stale_requests_refused',len(stale),'requests','active generation remains one')
+    if config.get('require_direct_target_refusal'):
+        add('execution','image','indirect_body_binding_refused',1,'requests',
+            'ordinary native-view control succeeds; direct-only body alias is refused before an indirect task/object binding can be created')
     elapsed=[int(r['end_ns'])-int(r['begin_ns'])for r in switches]
     for label,value in [('minimum',min(elapsed)),('median',statistics.median(elapsed)),('maximum',max(elapsed))]:
         add('timing','image','switch_'+label,value,'ns','four kernel control intervals including text synchronization; no per-call timing claim')
@@ -108,7 +119,12 @@ def main(arguments=None):
         add('compiler','image','resolved_weak_bodies',len(resolved['functions']),'IR bodies','stock linker selects the same final source definitions before and after native version generation; weak linkage retained')
         add('execution','image','resolved_weak_entries',sum(row['function']in linked for row in resolved['functions']),'entry bodies','typed native bindings passed KVM publication and restore')
     add('scope','image','protected_admissions',0,'functions','all replacement bodies are native staged exceptions')
-    if config.get('machine_object_comparison'):
+    if config.get('body_machine_object_comparison'):
+        machine=json.loads((raw/config['body_machine_object_comparison']).read_text())
+        assert machine['valid']
+        add('compiler','image','unchanged_native_allocated_bytes',machine['unchanged_allocated_bytes'],
+            'bytes','all allocated code and data sections of the machine aggregate remain byte-identical; ELF aliases added; final relocations may differ')
+    elif config.get('machine_object_comparison'):
         machine=json.loads((raw/config['machine_object_comparison']).read_text())
         assert machine['same_machine_object']
         add('compiler','image','unchanged_native_machine_object_bytes',machine['bytes'],'bytes','same aggregate native object; final symbol relocations may differ')
@@ -144,7 +160,26 @@ def main(arguments=None):
             add('native_coverage',label,'historical_prepared_selections_rechecked_complete',
                 historical,'source selections','fixed earlier prepared selections checked against current complete units')
         add('native_coverage',label,'prepared_selections_not_covered',sum(r['status']=='prepared'for r in coverage)-len(complete),'source selections','at least one native entry remains unsupported')
-        if label=='canonical-20965':canonical_plans=coverage
+        if label=='canonical-20965':
+            canonical_plans=coverage
+            if config.get('prepared_failures_csv'):
+                failures=[];remaining_classes=Counter()
+                for name,a,b in zip(names,old,new):
+                    if a['status']!='prepared':continue
+                    reasons=(b['refusals'] if b['status']!='prepared' else
+                        [dict(symbol=symbol,reason=refusal(symbol))for symbol in
+                         sorted(set(b['symbols'])-linked)])
+                    remaining_classes.update({r['reason']for r in reasons})
+                    failures.extend([name,b['status'],r.get('symbol',''),r['reason']]
+                                    for r in reasons)
+                destination=args.csv.parent/config['prepared_failures_csv']
+                with destination.open('w')as stream:
+                    writer=csv.writer(stream,lineterminator='\n')
+                    writer.writerow(['function','current_unit_status','missing_or_refused_symbol','reason'])
+                    writer.writerows(failures)
+                for rank,(reason,count)in enumerate(remaining_classes.most_common(),1):
+                    add('remaining_prepared_class',label,reason,count,'source selections',
+                        f'rank={rank}; fixed historical prepared denominator; overlapping classes')
     for plan in canonical_plans:
         reasons=({r['reason']for r in plan['refusals']}if plan['status']!='prepared'else{refusal(name)for name in plan['symbols']}-{None})
         classes.update(reasons)
@@ -169,6 +204,32 @@ def main(arguments=None):
         add('syscall_observation',generation,'paths_with_complete_patched_entry_sets',len(observed),'syscall handlers','syscall-table declarations joined to checked entry sets; not per-body counters')
         if generation!='0':witnessed.update(observed)
     add('syscall_observation','replaced','distinct_paths',len(witnessed),'syscall handlers','completed syscall paths in generations one and two; each recorded entry is patched')
+    if config.get('body_aliases'):
+        # Stock Linux function tracing records actual body entries. Join exact
+        # ELF-checked alias/provider names, never names guessed from a suffix.
+        alias_rows=(line.split()for line in (raw/config['body_aliases']).read_text().splitlines())
+        aliases={row[0]:row[3]for row in alias_rows if row}
+        origins={provider:row[0]for line in (versions/'functions.tsv').read_text().splitlines()
+                 for row in [line.split()]for provider in row[1:]}
+        all_bodies=set();all_sources=set()
+        for path in sorted(run.glob('executed-generation-*.trace.gz')):
+            generation=path.name.split('-')[-1].split('.')[0]
+            records=[]
+            for line in unpack(path).splitlines():
+                if line.startswith('#')or ': ' not in line:continue
+                event=line.split(': ',1)[1].split(' <-',1)[0].strip()
+                if event in aliases:records.append(aliases[event])
+            bodies=set(records);sources={origins[name]for name in bodies}
+            for metric,value in [('retained_body_entry_records',len(records)),
+                                 ('distinct_native_bodies',len(bodies)),
+                                 ('distinct_source_function_bodies',len(sources))]:
+                add('stock_function_trace',generation,metric,value,'observations',
+                    'existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage')
+            if generation!='0':all_bodies.update(bodies);all_sources.update(sources)
+        add('stock_function_trace','replaced','distinct_native_bodies',len(all_bodies),
+            'native bodies','observed resident generation bodies; aliases verified against actual ELF entry instructions')
+        add('stock_function_trace','replaced','distinct_source_function_bodies',len(all_sources),
+            'source bodies','actual retained native entry observations; invocation of every prepared body is not established')
     args.csv.parent.mkdir(parents=True,exist_ok=True)
     with args.csv.open('w')as stream:
         writer=csv.writer(stream,lineterminator='\n');writer.writerow(['section','cohort','metric','value','unit','detail']);writer.writerows(rows)

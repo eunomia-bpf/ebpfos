@@ -25,6 +25,8 @@ def main(arguments=None):
     parser.add_argument('--units', type=Path, help='Require the complete computed source unit before loading native code')
     parser.add_argument('--functions', type=Path, help='Changed source functions selected from --units')
     parser.add_argument('--controller-source', type=Path, help='Optional frozen C++ controller source for replay in a shared checkout')
+    parser.add_argument('--check-direct-targets',action='store_true',
+                        help='Exercise the native-view refusal for direct-only body targets before publication')
     parser.add_argument('--mode', choices=['protected','native-comparison'], default='protected',
                         help='native-comparison is a trusted-code diagnostic; native bodies have no changed-function verifier guarantee')
     args = parser.parse_args(arguments)
@@ -73,10 +75,11 @@ def main(arguments=None):
     from entry_build import sdk_includes
     includes = sdk_includes(args.sdk.resolve(), work, run)
     define = '-DRT_NATIVE_CAPACITY='+str(max(len(rows), 1))
-    run('native-manager-build', ['clang-18', '-target', 'bpf', '-mcpu=v3', '-g', '-O2', define,
+    defines=[define,*(['-DRT_NATIVE_DIRECT_TARGETS']if args.check_direct_targets else[])]
+    run('native-manager-build', ['clang-18', '-target', 'bpf', '-mcpu=v3', '-g', '-O2', *defines,
         *includes, '-I/usr/include/x86_64-linux-gnu', '-c', ROOT/'runtime/link/host/native_entries.bpf.c', '-o', work/'manager.o'])
     libraries = shlex.split(subprocess.check_output(['llvm-config-18', '--link-static', '--ldflags', '--system-libs', '--libs', 'support'], text=True))
-    run('native-controller-build', ['clang++-18', '-static', '-O2', '-std=c++17', define,
+    run('native-controller-build', ['clang++-18', '-static', '-O2', '-std=c++17', *defines,
         *includes, '-I/usr/lib/llvm-18/include', '-I'+str(ROOT/'runtime/link/host'),
         args.controller_source.resolve() if args.controller_source else ROOT/'runtime/link/host/native_link.cpp', args.libbpf.resolve(),
         *libraries, '-lelf', '-lz', '-lzstd', '-o', work/'controller'])

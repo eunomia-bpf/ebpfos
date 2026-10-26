@@ -88,6 +88,16 @@ int main(int argc,char **argv){
   if(bad>=0||policy.request.descriptor>=0)throw std::runtime_error("partial native preparation");
   policy.request.entries[policy.request.count-1]=last;
   int error=policy.call(open_operation);record("prepare",error);if(error)throw std::runtime_error("native preparation refused");
+#ifdef RT_NATIVE_DIRECT_TARGETS
+  policy.request.to=0;
+  int ordinary=policy.call(7);record("ordinary-native-view",ordinary);
+  if(ordinary<0)throw std::runtime_error("ordinary native view refused");
+  if(close(ordinary))throw std::runtime_error("ordinary view close");
+  policy.request.to=1;
+  int indirect=policy.call(7);record("direct-body-view-refused",indirect);
+  if(indirect>=0)close(indirect);
+  if(indirect!=-EPROTOTYPE)throw std::runtime_error("direct body accepted for an indirect binding");
+#endif
   if(source_module&&selected.size()>1){
    policy.request.from=0;policy.request.to=0;
    int atomic=policy.call(1);record("unit-atomic-preflight",atomic);
