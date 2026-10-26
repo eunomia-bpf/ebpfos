@@ -1,2 +1,9 @@
 cohort,function,scope,option,stage,failure_class,message
 WK128,rdrand_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 16
+WK06,early_parse_cmdline,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 46
+WK06,early_parse_cmdline,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 46
+WK06,setup_acpi_sci,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 70
+WK06,parse_pci,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 26
+WK06,parse_acpi,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 90
+WK06,__acpi_acquire_global_lock,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 32
+WK06,__acpi_acquire_global_lock,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 32

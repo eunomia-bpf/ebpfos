@@ -1,12 +1,14 @@
 {
   "sources": {
     "C144": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-snapshot-01/functions.jsonl.gz",
-    "WK128": "results/wk-ready-verification-20261026-wave05/per-function.jsonl.gz"
+    "WK128": "results/wk-ready-verification-20261026-wave05/per-function.jsonl.gz",
+    "C93": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-snapshot-02/functions.jsonl.gz",
+    "WK06": "results/wk-ready-verification-20261026-wave06/per-function.jsonl.gz"
   },
   "raw": "results/u-finite-C-WK-20261026",
   "original_loop_inventory": "results/u-finite-C-WK-20261026/E.jsonl.gz",
   "source_written_types": "results/u-finite-C-WK-20261026/source-types.tsv.gz",
-  "scope": "C144 and WK128 ranked separately; selected source names joined independently; no combined A-D result",
+  "scope": "Four finite cohorts ranked separately: C144/C93 and WK128 (wave05)/WK06; not a combined A-D result",
   "post_A_D": false,
   "new_U_compiler_calls": 0,
   "new_U_KVM_runs": 0

@@ -15,3 +15,18 @@ WK128,load,2,verifier or load preparation,offset_bounds,5,,,,direct recipe recor
 WK128,load,3,verifier or load preparation,pointer_provenance,5,,,,direct recipe recorded,False,False,arch_set_cpu_capacity;setup_possible_cpus;topo_register_apic
 WK128,load,4,verifier or load preparation,call_structure,4,,,,direct recipe recorded,False,False,clear_cpu_cap;do_clear_cpu_cap;setup_clear_cpu_cap
 WK128,load,5,verifier or load preparation,loop_bound,1,,,,direct recipe recorded,False,False,rdrand_cmdline
+C93,own,1,body not checked,unresolved_symbol,93,,,,unrecorded,False,False,get_setup_data_total_num;setup_data_data_read;get_setup_data_paddr
+C93,load,1,verifier or load preparation,unresolved_symbol,93,,,,unrecorded,False,False,get_setup_data_total_num;setup_data_data_read;get_setup_data_paddr
+WK06,own,1,body not checked,unresolved_symbol,80,,,,direct recipe recorded,False,False,init_centaur;init_zhaoxin;__initstub__kmod_microcode__356_932_microcode_init7
+WK06,own,2,verifier or load preparation,offset_bounds,4,,,,direct recipe recorded,False,False,find_patch;microcode_fini_cpu_amd;acpi_unmap_cpu
+WK06,own,3,verifier or load preparation,other,3,,,,direct recipe recorded,False,False,load_ucode_intel_ap;reload_ucode_intel;collect_cpu_info
+WK06,own,4,verifier or load preparation,loop_bound,2,,,,direct recipe recorded,False,False,early_parse_cmdline;__acpi_acquire_global_lock
+WK06,own,5,body not checked,load_entry,1,,,,direct recipe recorded,False,False,__apply_microcode
+WK06,own,6,verifier or load preparation,btf_prototype,1,,,,direct recipe recorded,False,False,acpi_get_cpu_uid
+WK06,own,7,verifier or load preparation,pointer_provenance,1,,,,direct recipe recorded,False,False,collect_cpu_info_amd
+WK06,load,1,verifier or load preparation,unresolved_symbol,80,,,,direct recipe recorded,False,False,init_centaur;init_zhaoxin;__initstub__kmod_microcode__356_932_microcode_init7
+WK06,load,2,verifier or load preparation,loop_bound,5,,,,direct recipe recorded,False,False,early_parse_cmdline;setup_acpi_sci;parse_pci
+WK06,load,3,verifier or load preparation,offset_bounds,4,,,,direct recipe recorded,False,False,find_patch;microcode_fini_cpu_amd;acpi_unmap_cpu
+WK06,load,4,verifier or load preparation,other,3,,,,direct recipe recorded,False,False,load_ucode_intel_ap;reload_ucode_intel;collect_cpu_info
+WK06,load,5,verifier or load preparation,btf_prototype,2,,,,direct recipe recorded,False,False,__apply_microcode;acpi_get_cpu_uid
+WK06,load,6,verifier or load preparation,pointer_provenance,1,,,,direct recipe recorded,False,False,collect_cpu_info_amd

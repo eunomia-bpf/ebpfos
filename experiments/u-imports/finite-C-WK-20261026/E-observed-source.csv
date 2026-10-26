@@ -1,0 +1,8 @@
+cohort,scope,function,own_body_verdict,failed_subprogram,source_E_candidate,source_unknown_loops,new_contracts
+WK06,own,early_parse_cmdline,rejected,early_parse_cmdline,False,1,0
+WK06,load,early_parse_cmdline,rejected,early_parse_cmdline,False,1,0
+WK06,load,setup_acpi_sci,admitted,strcmp,False,1,0
+WK06,load,parse_pci,admitted,strcmp,False,1,0
+WK06,load,parse_acpi,admitted,strcmp,False,1,0
+WK06,own,__acpi_acquire_global_lock,rejected,__acpi_acquire_global_lock,False,1,0
+WK06,load,__acpi_acquire_global_lock,rejected,__acpi_acquire_global_lock,False,1,0
