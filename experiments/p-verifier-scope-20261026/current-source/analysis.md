@@ -51,3 +51,5 @@ The complete register-layout retries and CSVs are [B step 13](B-registers/analys
 [Step 35 and CSVs](continuous-loading/AB-complete-0000/analysis.md) complete the exact A/B 128-root selections: 18/21 own-body admissions and 9/14 complete loads, with 212 reused verdicts and 44 fresh KVM records; full-image gains and final tiers remain pending.
 
 [Step 36 and CSVs](continuous-loading/through-AB0005-C0177/analysis.md) retain 1,585 further completed observations: A/B/C own-body admissions 34/30/5 and complete loads 23/18/0. All selected records are complete, and no newly compiled C root in this group admits; the full-image comparisons continue.
+
+[Step 37 and CSV](scratch-retirement/analysis.md) retire three inactive expanded guest input trees after duplicate-byte and live-reference checks; source inputs and raw outcomes remain retained, lane scratch is 34 GB, and full-image comparisons continue.
