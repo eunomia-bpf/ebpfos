@@ -4,6 +4,7 @@
   "source": "/workspaces/repository/results/wk-20261026T031352Z",
   "report": "/workspaces/repository/experiments/p-verifier-scope-20261026/current-source/continuous-loading/C-follow",
   "limit": 128,
+  "minimum_ready": 32,
   "after": [
     "/workspaces/repository/results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-snapshot-03/worker.json.gz"
   ],

@@ -59,13 +59,16 @@ def main():
     p.add_argument('--exclude',type=Path,action='append',default=[])
     p.add_argument('--after',type=Path,action='append',default=[],help='Wait for an existing finite worker receipt')
     p.add_argument('--limit',type=int,default=128)
+    p.add_argument('--minimum-ready',type=int,default=1,
+        help='Accumulate this many new ready roots before starting a batch; saved selections always resume')
     p.add_argument('--max-batches',type=int,help='Stop after this many completed batches (diagnostics)')
     a=p.parse_args();raw=a.raw.resolve();work=a.work.resolve();report=a.report.resolve()
     if work.is_relative_to('/workspaces'):p.error('scratch belongs on node disk')
     if a.limit<1 or(a.max_batches is not None and a.max_batches<1):p.error('batch sizes must be positive')
+    if not 1<=a.minimum_ready<=a.limit:p.error('--minimum-ready must be between 1 and --limit')
     state=raw/'ready-verification'/report.name/'follow.json.gz'
     config=dict(option=a.option,raw=str(raw),source=str(a.source.resolve()),
-        report=str(report),limit=a.limit,after=list(map(str,a.after)),exclude=list(map(str,a.exclude)),
+        report=str(report),limit=a.limit,minimum_ready=a.minimum_ready,after=list(map(str,a.after)),exclude=list(map(str,a.exclude)),
         whole_image_admission_gain_measured=False)
     for receipt in a.after:
         while True:
@@ -92,8 +95,8 @@ def main():
         if not selection.exists():
             if(raw/'measurement.json.gz').exists():break
             selected=ready_objects(raw/'load-objects',done,a.limit)
-            if not selected:
-                packed(state,dict(config,state='waiting for prepared objects',batches=number))
+            if len(selected)<a.minimum_ready:
+                packed(state,dict(config,state='waiting for prepared objects',batches=number,ready_programs=len(selected)))
                 time.sleep(30);continue
             saved.mkdir(parents=True,exist_ok=True)
             temporary=selection.with_suffix('.tmp')

@@ -1,0 +1,4 @@
+option,minimum_ready,limit,old_parent,new_parent,completed_batches,state,ready_roots,old_KVM_children_interrupted,main_comparison_restarted,whole_image_gain_measured
+A,32,128,1503361,2398054,522,waiting for prepared objects,22,0,False,False
+B,32,128,1503362,2398056,503,waiting for prepared objects,12,0,False,False
+C,32,128,1511045,2398058,662,waiting for prepared objects,12,0,False,False

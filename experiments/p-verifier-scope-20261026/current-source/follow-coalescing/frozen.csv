@@ -1,0 +1,5 @@
+list,minimum_ready,names,compiled,follow_worker_selected,tail_deferred_to_main,unchanged_uncompiled,unaccounted_names,new_compiler_calls,new_KVM_runs,host_scheduling_control,binding_replay
+old,1,3707,3359,3359,0,348,0,0,0,True,False
+old,32,3707,3359,3328,31,348,0,0,0,True,False
+new,1,1465,1465,1465,0,0,0,0,0,True,False
+new,32,1465,1465,1465,0,0,0,0,0,True,False
