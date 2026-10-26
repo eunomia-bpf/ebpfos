@@ -1,0 +1,5 @@
+interface,path,bytes,verdict
+library,results/rt-socket-queue-20261026-04/session/object-link/kernel.log.gz,10076,clean
+library,results/rt-socket-queue-20261026-04/native/native/kernel.log.gz,10339,clean
+command,results/rt-socket-queue-20261026-05/session/object-link/kernel.log.gz,10144,clean
+command,results/rt-socket-queue-20261026-05/native/native/kernel.log.gz,10135,clean

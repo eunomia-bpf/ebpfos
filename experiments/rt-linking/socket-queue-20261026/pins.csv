@@ -1,0 +1,15 @@
+interface,case,stage,step,action,wait_status,verdict
+library,receive,queued only,15,pinned,0,module removal refused as asserted
+library,receive,after peek descriptors close,19,pinned,0,module removal refused as asserted
+library,receive,after queue release,25,unload,0,module removal succeeded
+library,truncate,queued only,43,pinned,0,module removal refused as asserted
+library,truncate,after queue release,47,unload,0,module removal succeeded
+library,discard,queued only,65,pinned,0,module removal refused as asserted
+library,discard,after queue release,69,unload,0,module removal succeeded
+command,receive,queued only,15,pinned,0,module removal refused as asserted
+command,receive,after peek descriptors close,19,pinned,0,module removal refused as asserted
+command,receive,after queue release,25,unload,0,module removal succeeded
+command,truncate,queued only,43,pinned,0,module removal refused as asserted
+command,truncate,after queue release,47,unload,0,module removal succeeded
+command,discard,queued only,65,pinned,0,module removal refused as asserted
+command,discard,after queue release,69,unload,0,module removal succeeded

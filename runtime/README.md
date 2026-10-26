@@ -53,6 +53,14 @@ bindings after unlink, explicit revocation and final code release. The receiving
 task's newly created sockets keep the global binding. These tests use the same
 `Session` library and `tools/rt.py session` command.
 
+[Queued socket-rights KVM steps and CSVs](../experiments/rt-linking/socket-queue-20261026/analysis.md)
+keep unread `SCM_RIGHTS` messages as the owners of bound socket files after
+creator exit and view unlink. Peeking and closing the resulting descriptors
+leaves the original rights queued. Consuming, truncating or discarding the
+messages releases code after the remaining file references close. Global
+receivers remain alive through module removal. The same library and command
+run all three cases against separate native boots.
+
 [Mixed inode/socket exec steps and CSVs](../experiments/rt-linking/object-exec-20261026/analysis.md)
 bind both kinds in one view and one module. Descriptors retain their objects
 and methods across exec after the task clears its future-object selection;

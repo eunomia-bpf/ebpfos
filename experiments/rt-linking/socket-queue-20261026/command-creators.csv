@@ -1,0 +1,7 @@
+step,stdout,owner_pid,pid,children_drained,wait_status
+6,/output/receive-keep-sender.csv,71,72,True,0
+9,/output/receive-revoke-sender.csv,75,76,True,0
+34,/output/truncate-keep-sender.csv,102,103,True,0
+37,/output/truncate-revoke-sender.csv,106,107,True,0
+56,/output/discard-keep-sender.csv,124,125,True,0
+59,/output/discard-revoke-sender.csv,128,129,True,0

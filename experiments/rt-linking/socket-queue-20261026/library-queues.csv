@@ -1,0 +1,7 @@
+actor,case,sent,peeked,received,undelivered,control_truncated
+keep,receive,6,6,6,0,0
+revoke,receive,6,6,6,0,0
+keep,truncate,6,0,2,4,1
+revoke,truncate,6,0,2,4,1
+keep,discard,6,0,0,6,0
+revoke,discard,6,0,0,6,0

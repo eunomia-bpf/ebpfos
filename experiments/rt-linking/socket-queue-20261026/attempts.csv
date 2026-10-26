@@ -1,0 +1,3 @@
+interface,raw,result,operations,prepared_views,queue_execution,reason,recovery
+library,results/rt-socket-queue-20261026-01/,module load refused,3,0,False,struct module descriptor size mismatch,configured module; both complete interface/native replays pass in -04/ and -05/
+command,results/rt-socket-queue-20261026-02/,module load refused,3,0,False,struct module descriptor size mismatch,configured module; both complete interface/native replays pass in -04/ and -05/

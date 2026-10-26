@@ -1,0 +1,29 @@
+interface,case,stage,view,step,code_units_alive
+library,receive,queued only,receive-keep,13,1
+library,receive,queued only,receive-revoke,14,1
+library,receive,after peek descriptors close,receive-keep,20,1
+library,receive,after peek descriptors close,receive-revoke,21,1
+library,receive,after unload,receive-keep,26,0
+library,receive,after unload,receive-revoke,27,0
+library,truncate,queued only,truncate-keep,41,1
+library,truncate,queued only,truncate-revoke,42,1
+library,truncate,after unload,truncate-keep,48,0
+library,truncate,after unload,truncate-revoke,49,0
+library,discard,queued only,discard-keep,63,1
+library,discard,queued only,discard-revoke,64,1
+library,discard,after unload,discard-keep,70,0
+library,discard,after unload,discard-revoke,71,0
+command,receive,queued only,receive-keep,13,1
+command,receive,queued only,receive-revoke,14,1
+command,receive,after peek descriptors close,receive-keep,20,1
+command,receive,after peek descriptors close,receive-revoke,21,1
+command,receive,after unload,receive-keep,26,0
+command,receive,after unload,receive-revoke,27,0
+command,truncate,queued only,truncate-keep,41,1
+command,truncate,queued only,truncate-revoke,42,1
+command,truncate,after unload,truncate-keep,48,0
+command,truncate,after unload,truncate-revoke,49,0
+command,discard,queued only,discard-keep,63,1
+command,discard,queued only,discard-revoke,64,1
+command,discard,after unload,discard-keep,70,0
+command,discard,after unload,discard-revoke,71,0

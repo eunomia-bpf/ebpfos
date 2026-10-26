@@ -1,0 +1,3 @@
+interface,operations,observations,explicit_worker_calls,queued_sockets,peeked_descriptors,received_descriptors,undelivered_descriptors,native_observations,creator_exits,new_ebpf_admissions,verdict
+library,75,76,4864,36,12,16,20,76,6,0,pass
+command,75,76,4864,36,12,16,20,76,6,0,pass

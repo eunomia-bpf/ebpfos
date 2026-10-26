@@ -1,0 +1,7 @@
+case,actor,queued_sockets,peeked_descriptors,received_descriptors,undelivered_descriptors,after_unlink,transport
+receive,keep,6,6,6,0,creation method,global Unix stream channel
+receive,revoke,6,6,6,0,original method,global Unix stream channel
+truncate,keep,6,0,2,4,creation method,global Unix stream channel
+truncate,revoke,6,0,2,4,original method,global Unix stream channel
+discard,keep,6,0,0,6,creation method,global Unix stream channel
+discard,revoke,6,0,0,6,original method,global Unix stream channel

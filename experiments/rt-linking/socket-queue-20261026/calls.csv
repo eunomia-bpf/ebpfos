@@ -1,0 +1,7 @@
+interface,case,observations,worker_calls,replacement_worker_calls
+library,receive,40,2560,1536
+library,truncate,20,1280,896
+library,discard,16,1024,768
+command,receive,40,2560,1536
+command,truncate,20,1280,896
+command,discard,16,1024,768
