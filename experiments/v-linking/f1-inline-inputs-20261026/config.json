@@ -1,0 +1,53 @@
+{
+  "driver": "link-units with exact optimizer input modules; report-native image-versions readback of the already completed corrected KVM run",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "versions": "../v-f1-source-closure-20261026/closure-variant02-versions",
+  "run": "../v-f1-source-closure-20261026/closure-variant02-link",
+  "previous_run": "closure-variant02-link",
+  "oracle": "../v-f1-source-closure-20261026/oracle-reference",
+  "after_inventory": "units/inventory.json.gz",
+  "syscall_table": ".build/wk-link-image/source/arch/x86/entry/syscalls/syscall_64.tbl",
+  "raw": "results/v-f1-inline-inputs-20261026",
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "scratch": "/var/tmp/ebpfos-v-f1",
+  "scratch_cap_bytes": 40000000000,
+  "scope": "Source-unit readback against the completed corrected F1 KVM publication; no new guest or compiler output, no new eBPF admission or per-body execution claim.",
+  "previous_raw": "results/v-f1-source-closure-20261026",
+  "inputs_raw": "results/v-f1-source-closure-20261026/inputs-variant",
+  "host_controls": {
+    "units": 37,
+    "inputs": 1
+  },
+  "comparison": {
+    "before_metric": "verified_entry_bindings_before_record_readback",
+    "gain_metric": "additional_entry_bindings",
+    "before_detail": "already completed corrected F1 KVM run reused in this readback",
+    "gain_detail": "zero new bindings; source-unit completeness is recomputed from actual optimizer input modules"
+  },
+  "before_plans_csv": [
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-1.csv",
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-2.csv",
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-3.csv"
+  ],
+  "cohort_names_csv": "experiments/v-linking/f1-closed-abi-20261026/reference-cohorts.csv",
+  "coverage_plans": "current",
+  "plan_loss_reason": "Full current inlining records replace the earlier partial metadata; native LTO level also differs. All source-unit refusals remain explicit.",
+  "body_machine_object_comparison": "../v-f1-source-closure-20261026/closure-variant02-versions/body-machine-object.json",
+  "body_aliases": "../v-f1-source-closure-20261026/closure-variant02-versions/body-aliases.tsv",
+  "prepared_failures_csv": "prepared-failures.csv",
+  "require_direct_target_refusal": true,
+  "full_input_before_inventory": "results/v-f1-source-closure-20261026/closure-variant02-units/inventory.json.gz",
+  "native_lto_opt": 0,
+  "full_input_comparison_detail": "same full source IR, ELF, retained records and accepted KVM bindings; actual optimizer input modules disambiguate records missing source locations",
+  "input_associations": "results/v-f1-inline-inputs-20261026/compiler-inputs/inputs.json",
+  "association_summary": "results/v-f1-inline-inputs-20261026/compiler-inputs/summary.json",
+  "optimizer_input_archive": "results/v-f1-inline-inputs-20261026/optimizer-inputs.tar.gz",
+  "optimizer_input_archive_index": "results/v-f1-inline-inputs-20261026/optimizer-input-members.json",
+  "input_control_log": "results/v-f1-inline-inputs-20261026/input-controls.log",
+  "unit_control_log": "results/v-f1-inline-inputs-20261026/host-controls-fixed.log",
+  "initial_control_failure": "results/v-f1-inline-inputs-20261026/host-controls.log; missing RT_NATIVE_VERSION_EXTRACTOR environment path; corrected suite passes",
+  "matched_native_coverage": "results/v-f1-inline-inputs-20261026/matched-native-coverage.json",
+  "control_extract": "controls/units.log.gz retains unittest stderr through OK; complete log and buffered fixture stdout remain in host-controls-fixed.log"
+}

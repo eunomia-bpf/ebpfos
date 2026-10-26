@@ -144,6 +144,8 @@ def main(arguments=None):
     parser.add_argument('--functions', type=Path)
     parser.add_argument('--inlining-record', type=Path, action='append', default=[],
                         help='LLVM YAML inlining records from this image link')
+    parser.add_argument('--inline-input-map', type=Path,
+                        help='JSON record/input pairs from actual compiler commands; input is LLVM IR before the recorded optimization')
     args = parser.parse_args(arguments)
     args.out.mkdir(parents=True, exist_ok=True)
     command = [str(p.resolve()) for p in [args.reader, args.source, args.image]]
@@ -152,6 +154,10 @@ def main(arguments=None):
     if not records and record_directory.is_dir():
         records = sorted(record_directory.rglob('*.yaml'))
     command.extend(str(p.resolve()) for p in records)
+    if args.inline_input_map:
+        for row in read(args.inline_input_map):
+            command.extend(['--inline-input', str(Path(row['record']).resolve()),
+                            str(Path(row['input']).resolve())])
     (args.out/'command.json').write_text(json.dumps(command)+'\n')
     process = subprocess.run(command, capture_output=True)
     (args.out/'reader.log').write_bytes(process.stderr)

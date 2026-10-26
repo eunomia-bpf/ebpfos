@@ -57,7 +57,14 @@ static json::Array strings(const std::set<std::string> &values) {
 }
 struct Native {std::string name,section;uint64_t address,size;};
 int main(int argc,char **argv) {
- if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...]\n";return 2;}
+ if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...]\n";return 2;}
+ std::vector<std::string> recordPaths;
+ std::map<std::string,std::vector<std::string>> recordInputs;
+ for(int index=3;index<argc;++index) {
+  if(StringRef(argv[index])!="--inline-input") {recordPaths.emplace_back(argv[index]);continue;}
+  if(index+2>=argc){errs()<<"inline input requires a record and its compiler input\n";return 2;}
+  std::string record=argv[++index],input=argv[++index];recordInputs[record].push_back(input);
+ }
  LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[1],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
@@ -205,15 +212,23 @@ int main(int argc,char **argv) {
   for(auto &name:owners)namedDeclarations[name].insert(key);
  uint64_t inlineRecords=0,ambiguousRecords=0;
  json::Array recordFailures;
+ std::map<std::string,std::set<Source>> inputDeclarations;
  auto recordSource=[&](const remarks::Argument &argument)->Source {
   std::set<Source> candidates;
   std::string file=argument.Loc?path("",argument.Loc->SourceFilePath):"";
   unsigned line=argument.Loc?argument.Loc->SourceLine:0;
-  for(auto &key:namedDeclarations[argument.Val.str()])
+  // A compiler record names LLVM globals in its own input module. The
+  // definition's actual DISubprogram disambiguates equal C names in other
+  // translation units, including records lacking a CalleeLoc. Do not infer
+  // a callee's declaration from its caller or from the record filename.
+  auto supplied=inputDeclarations.find(argument.Val.str());
+  const auto &available=supplied==inputDeclarations.end()?
+   namedDeclarations[argument.Val.str()]:supplied->second;
+  for(auto &key:available)
    if(file.empty()||compatible(std::get<0>(key),file))candidates.insert(key);
   std::set<Source> exactNames;
   for(auto &key:candidates)if(std::get<2>(key)==argument.Val)exactNames.insert(key);
-  if(!exactNames.empty())candidates=std::move(exactNames);
+  if(supplied==inputDeclarations.end()&&!exactNames.empty())candidates=std::move(exactNames);
   // A macro can define unrelated functions at one scope location. A source
   // line alone cannot identify a missing declaration or promoted LLVM name.
   // Keep the remark's own identity until an actual named declaration joins it.
@@ -235,9 +250,21 @@ int main(int argc,char **argv) {
  };
  std::map<Source,std::set<Source>> inlinedInto;
  std::set<Source> recordNodes;
- for(int index=3;index<argc;++index){
-  auto buffer=MemoryBuffer::getFile(argv[index]);
-  if(!buffer){errs()<<"cannot read inlining records: "<<argv[index]<<'\n';return 1;}
+ uint64_t inputModules=0;
+ for(auto &record:recordPaths){
+  inputDeclarations.clear();
+  for(auto &input:recordInputs[record]) {
+   LLVMContext inputContext;SMDiagnostic inputDiagnostic;
+   auto inputModule=parseIRFile(input,inputDiagnostic,inputContext);
+   if(!inputModule){inputDiagnostic.print(argv[0],errs());return 1;}
+   for(auto &function:*inputModule)if(!function.isDeclaration()) {
+    Source declaration=source(function.getSubprogram());
+    if(known(declaration))inputDeclarations[function.getName().str()].insert(declaration);
+   }
+   ++inputModules;
+  }
+  auto buffer=MemoryBuffer::getFile(record);
+  if(!buffer){errs()<<"cannot read inlining records: "<<record<<'\n';return 1;}
   if((*buffer)->getBuffer().empty())continue; // Valid empty ThinLTO backend.
   auto parser=remarks::createRemarkParser(remarks::Format::YAML,(*buffer)->getBuffer());
   if(!parser){errs()<<toString(parser.takeError())<<'\n';return 1;}
@@ -344,6 +371,7 @@ int main(int argc,char **argv) {
   {"functions",std::move(functions)},{"entries",std::move(entries)},
   {"inline_ranges",int64_t(inlineDies)},{"unresolved_native_ranges",int64_t(unresolvedRanges)},
   {"optimization_inline_records",int64_t(inlineRecords)},
+  {"inline_record_input_modules",int64_t(inputModules)},
   {"ambiguous_inline_record_locations",int64_t(ambiguousRecords)},
   {"unresolved_inline_record_owners",int64_t(unresolvedRecordOwners)},
   {"inline_record_failures",std::move(recordFailures)},

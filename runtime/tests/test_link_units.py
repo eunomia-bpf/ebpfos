@@ -198,6 +198,50 @@ const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));
             self.assertIn(b'lacks caller/callee',result.stderr)
             self.assertEqual(result.stdout,b'')
 
+    def test_record_input_disambiguates_equal_static_names_without_callee_locations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            records=[];modules=[]
+            for stem,entry,factor in [('a','first',3),('b','second',7)]:
+                source=root/(stem+'.c')
+                source.write_text('static __attribute__((always_inline)) inline int helper(int x){return x*'
+                    +str(factor)+';}\nint '+entry+'(int x){return helper(x)+1;}\n')
+                module=root/(stem+'.bc');modules.append(module)
+                subprocess.run(['clang-18','-O2','-g','-emit-llvm','-Xclang','-disable-llvm-passes',
+                    '-c',source,'-o',module],check=True,capture_output=True)
+                record=root/(stem+'.yaml');records.append(record)
+                # This is the observed compiler-record shape: an actual caller
+                # location, with no CalleeLoc for its static inline definition.
+                record.write_text('--- !Passed\nPass: inline\nName: Inlined\nFunction: '+entry
+                    +'\nArgs:\n  - Callee: helper\n  - Caller: '+entry
+                    +'\n    DebugLoc: { File: '+str(source)+', Line: 2, Column: 0 }\n...\n')
+            (root/'main.c').write_text('int first(int),second(int);int main(void){return first(2)+second(3);}'
+                'const void *__start_mcount_loc[] __attribute__((section(".sites"),used))={first,second,main};'
+                'const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));')
+            subprocess.run(['clang-18','-O2','-g','-fno-pie','-no-pie',root/'a.c',root/'b.c',
+                root/'main.c','-o',root/'image'],check=True,capture_output=True)
+            subprocess.run(['llvm-link-18',*modules,'-o',root/'source.bc'],check=True,capture_output=True)
+            command=[self.reader,root/'source.bc',root/'image',*records]
+            before=units(json.loads(subprocess.check_output(command)))
+            self.assertEqual(transaction(before,['helper'])['status'],'blocked')
+            arguments=[word for record,module in zip(records,modules)
+                       for word in ['--inline-input',record,module]]
+            inventory=json.loads(subprocess.check_output([*command,*arguments]));after=units(inventory)
+            self.assertEqual(inventory['inline_record_input_modules'],2)
+            self.assertEqual(transaction(after,['helper'])['symbols'],['first'])
+            other,=[row for row in after if row['source_name']=='helper'and row['function']!='helper']
+            self.assertEqual(transaction(after,[other['function']])['symbols'],['second'])
+            ambiguous=units(json.loads(subprocess.check_output([*command,*arguments,
+                '--inline-input',records[0],modules[1]])))
+            self.assertEqual(transaction(ambiguous,['helper'])['status'],'blocked')
+            mapping=root/'inputs.json';mapping.write_text(json.dumps([
+                dict(record=str(record),input=str(module))for record,module in zip(records,modules)]))
+            from runtime.link.link_units import main,read
+            main(['--reader',str(self.reader),'--source',str(root/'source.bc'),'--image',str(root/'image'),
+                '--inlining-record',str(records[0]),'--inlining-record',str(records[1]),
+                '--inline-input-map',str(mapping),'--out',str(root/'out')])
+            self.assertEqual(transaction(read(root/'out/units.json.gz'),['helper'])['symbols'],['first'])
+
     def test_shared_command_discovers_record_directory(self):
         from runtime.link.link_units import main,read
         import importlib.util,shutil
