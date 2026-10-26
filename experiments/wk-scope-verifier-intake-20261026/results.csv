@@ -1,0 +1,5 @@
+variant,cohort,programs,own_body_admitted,complete_loads,verdicts_reused,fresh_verdicts,baseline_KVM,baseline_compiler_refusal,baseline_pending,known_own_gains,known_own_losses,known_complete_gains,known_complete_losses,whole_image_gain_measured,final_tier
+A,A-control,8,1,0,2,6,8,0,0,0,0,0,0,False,unassigned
+B,B-control,8,1,0,2,6,8,0,0,0,0,0,0,False,unassigned
+C,C-control,8,0,0,0,8,5,0,3,0,0,0,0,False,unassigned
+C,C-snapshot-01,144,1,1,0,144,99,17,28,0,0,0,0,False,unassigned

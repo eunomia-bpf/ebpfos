@@ -1,0 +1,16 @@
+variant,cohort,scope,stage,failure_class,programs
+A,A-control,own body,libbpf_failure,unresolved_symbol,7
+A,A-control,complete load,libbpf_failure,unresolved_symbol,7
+A,A-control,complete load,verifier_failure,pointer_provenance,1
+B,B-control,own body,libbpf_failure,unresolved_symbol,7
+B,B-control,complete load,libbpf_failure,unresolved_symbol,7
+B,B-control,complete load,verifier_failure,pointer_provenance,1
+C,C-control,own body,libbpf_failure,unresolved_symbol,8
+C,C-control,complete load,libbpf_failure,unresolved_symbol,8
+C,C-snapshot-01,own body,libbpf_failure,unresolved_symbol,135
+C,C-snapshot-01,own body,verifier_failure,btf_prototype,4
+C,C-snapshot-01,own body,verifier_failure,pointer_provenance,2
+C,C-snapshot-01,own body,not_checked,load_entry,2
+C,C-snapshot-01,complete load,libbpf_failure,unresolved_symbol,135
+C,C-snapshot-01,complete load,verifier_failure,btf_prototype,6
+C,C-snapshot-01,complete load,verifier_failure,pointer_provenance,2
