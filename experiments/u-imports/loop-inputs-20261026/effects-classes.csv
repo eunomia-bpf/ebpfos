@@ -1,0 +1,24 @@
+group,rank,failure_class,pairs,scope
+differential_source_outcome,1,unresolved_affected_effects,80,saved 103 source pairs; obligations overlap; no new replay or verifier run
+differential_source_outcome,2,affected_effects_differ,11,saved 103 source pairs; obligations overlap; no new replay or verifier run
+differential_source_outcome,3,differential_effects_within_contract,6,saved 103 source pairs; obligations overlap; no new replay or verifier run
+differential_source_outcome,4,source_interface_differs,6,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,1,read_without_unique_full_store,69,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,2,opaque_memory_result,62,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,3,unsupported_memory_observer,57,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,4,published_memory_dependency,36,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,5,undefined_value,18,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,6,unresolved_shared_memory_base,10,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,7,opaque_inline_assembly,8,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,8,unmodeled_memory_intrinsic:llvm.read_register.i64,6,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,9,unmodeled_memory_intrinsic:llvm.write_register.i64,6,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,10,unsupported_value,6,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,11,indirect_call,5,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,12,union_or_negative_storage_access,5,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,13,unresolved_shared_byte_extent,5,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,14,unresolved_pointer_alias,4,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,15,memory_without_source_storage,2,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,16,global_without_unique_source_type,1,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,17,incomplete_global_source_layout,1,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,18,recursive_memory_dependency,1,saved 103 source pairs; obligations overlap; no new replay or verifier run
+affected_resolution_class,19,unmodeled_constant_expression,1,saved 103 source pairs; obligations overlap; no new replay or verifier run

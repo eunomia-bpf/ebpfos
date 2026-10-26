@@ -30,20 +30,48 @@ static Code code(Function &function) {
   return result;
 }
 
-// A progress assumption for native source is not transferable to arbitrary
-// changed code. Be conservative: require the complete source instruction body
-// to remain identical, ignoring debug information and preparation option tags.
-// Wider source-effect containment alone does not preserve loop termination.
-static std::string progressBody(Function &function) {
-  ValueToValueMapTy values;
-  auto *copy = CloneFunction(&function, values);
-  copy->removeFromParent();
-  Module temporary("protocol-progress", function.getContext());
-  temporary.setDataLayout(function.getParent()->getDataLayout());
-  temporary.setTargetTriple(function.getParent()->getTargetTriple());
-  temporary.getFunctionList().push_back(copy); copy->setName(function.getName());
-  stripDebugInfo(*copy); copy->setMetadata("ebpfos.verifier.scope", nullptr);
-  std::string text; raw_string_ostream stream(text); copy->print(stream);
+// A native loop can depend on global initializers, helpers and an independent
+// producer. An identical loop body alone cannot transfer its progress
+// assumption. Conservatively compare the complete supplied source module,
+// ignoring debug information, source filenames and preparation option tags.
+// This can withhold unrelated edits; effects containment is not progress.
+static std::string progressCode(Module &module) {
+  auto copy = CloneModule(module);
+  StripDebugInfo(*copy);
+  copy->setModuleIdentifier("protocol-progress"); copy->setSourceFileName("");
+  DenseMap<MDNode *, MDNode *> normalizedLoops;
+  for (auto &function : *copy) {
+    function.setMetadata("ebpfos.verifier.scope", nullptr);
+    // Debug-scope rebasing duplicates literal loop hints as distinct tuples.
+    // Their sharing is immaterial; keep hint values and all scope-bearing
+    // metadata, but unique these literal hints in the comparison copy only.
+    for (auto &instruction : instructions(function))
+      if (auto *loop = instruction.getMetadata(LLVMContext::MD_loop);
+          loop && loop->getNumOperands() && loop->getOperand(0) == loop) {
+        auto found = normalizedLoops.find(loop);
+        if (found != normalizedLoops.end()) {
+          instruction.setMetadata(LLVMContext::MD_loop, found->second); continue;
+        }
+        SmallVector<Metadata *, 8> hints{nullptr};
+        for (unsigned i = 1; i < loop->getNumOperands(); ++i) {
+          Metadata *item = loop->getOperand(i).get();
+          auto *hint = dyn_cast_or_null<MDTuple>(loop->getOperand(i));
+          auto *tag = hint && hint->getNumOperands() ? dyn_cast_or_null<MDString>(hint->getOperand(0)) : nullptr;
+          if (tag && tag->getString().starts_with("llvm.loop.")) {
+            SmallVector<Metadata *, 4> operands; bool literal = true;
+            for (const auto &operand : hint->operands()) {
+              operands.push_back(operand.get()); literal &= !isa_and_nonnull<MDNode>(operand.get());
+            }
+            if (literal) item = MDTuple::get(copy->getContext(), operands);
+          }
+          hints.push_back(item);
+        }
+        auto *normalized = MDTuple::getDistinct(copy->getContext(), hints);
+        normalized->replaceOperandWith(0, normalized); normalizedLoops[loop] = normalized;
+        instruction.setMetadata(LLVMContext::MD_loop, normalized);
+      }
+  }
+  std::string text; raw_string_ostream stream(text); copy->print(stream, nullptr);
   return text;
 }
 
@@ -63,6 +91,8 @@ int main(int argc, char **argv) {
     if (!originalModule) { diagnostic.print(argv[0], errs()); return 2; }
     original = originalModule.get();
   }
+  const bool progress = !Original.empty() && (original == module.get() ||
+      progressCode(*original) == progressCode(*module));
   std::error_code error;
   raw_fd_ostream report(Report, error); if (error) return 2;
   std::map<std::string, std::pair<bool, bool>> unchanged;
@@ -72,12 +102,6 @@ int main(int argc, char **argv) {
     ++functions;
     auto before = code(function); auto loops = ebpfos::scope::protocolLoops(function);
     eligible += loops.eligible(); loopCount += loops.loops;
-    auto *native = original->getFunction(function.getName());
-    bool progress = !Original.empty() && (original == module.get() ||
-        (native && !native->isDeclaration() &&
-         module->getTargetTriple() == original->getTargetTriple() &&
-         module->getDataLayoutStr() == original->getDataLayoutStr() &&
-         progressBody(*native) == progressBody(function)));
     if (Mode == "E" && loops.existing && !progress) {
       errs() << "existing loop contract does not match native source: "
              << function.getName() << '\n';

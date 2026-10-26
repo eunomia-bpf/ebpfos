@@ -1,0 +1,7 @@
+item,count,changed,scope,reference
+prepared_source_bitcode,20965,0,byte-identical prepared input; no new F scan,results/u-loop-order-20261026/preserved-E.bc.gz
+scalar_rows,7138,0,prior output reused for identical prepared input; no new F scan,results/u-loop-order-20261026/F-comparison.json
+write_sites,69522,0,prior output reused for identical prepared input; no new F scan,results/u-loop-order-20261026/F-comparison.json
+field_authority_rows,3124011,0,prior output reused for identical prepared input; no new F scan,results/u-loop-order-20261026/F-comparison.json
+written_type_rows,191837,0,prior output reused for identical prepared input; no new F scan,results/u-loop-order-20261026/F-comparison.json
+new_F_permissions,0,0,no F authority changes,tools/componentizer/effects/type_authority.h

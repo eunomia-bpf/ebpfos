@@ -1,0 +1,5 @@
+case,effects_allowed,native_progress_preserved,E_declared,passed,scope
+same_walk,1,1,1,1,source decisions only; no changed body execution or admission
+different_link_field,1,0,0,1,source decisions only; no changed body execution or admission
+different_observed_exit,0,0,0,1,source decisions only; no changed body execution or admission
+existing_contract_changed,,0,0,1,changed pre-existing contract refused; no output or load

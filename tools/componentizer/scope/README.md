@@ -49,11 +49,14 @@ python3 tools/componentizer/scope/test_loops.py \
 ```
 
 Mode `inventory` emits source facts without adding contracts. Mode `E`
-requires an explicit native-original input and preserves the entire source
-instruction body, ignoring debug information and preparation option metadata.
-If a changed body carries an existing E contract, preparation fails. This
-conservative comparison can withhold benign edits: shared-state effect
-containment alone cannot transfer native termination to a changed traversal.
+requires an explicit native-original input and compares the complete supplied
+source module, including global initializers, helpers and independent producer
+code. It ignores debug information, source filenames and preparation option
+metadata; literal loop hints are compared by value despite debug rebasing.
+A changed module carrying an existing E contract fails preparation. This
+conservative comparison also withholds unrelated edits: shared-state effect
+containment alone cannot transfer native progress. External bindings and the
+source protocol remain assumptions; this comparison proves no termination.
 Other function/argument tags and existing scope options are preserved. The
 tool emits the generic `loop:kernel_protocol` BTF function tag and records E
 as preparation metadata; actual verifier use and admission must be measured

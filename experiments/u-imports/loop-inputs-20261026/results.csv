@@ -1,0 +1,13 @@
+step,item,count,scope
+failure_table,complete_historical_functions,20965,four inserted-check passes; post-A-D direct table pending
+E,dependency_controls,9,source decisions; old tool reproduces unsound contract transfer
+E,source_controls,18,source decisions; no new load
+E,declared_protocol_functions,1250,unchanged preparation candidates; no admission gain
+E,byte_identical_prepared_functions,20965,entire prepared bitcode identical
+E,older_frozen_names_preserved,3707,source/hash/ordinary-use comparison; no binding replay
+E,latest_frozen_names_preserved,1465,source/hash/ordinary-use comparison; no binding replay
+F,new_permissions,0,source input byte-identical; prior four tables reused
+effects,progress_effects_controls,4,source decisions; no changed body execution
+effects,saved_pairs_checkable,23,existing completed direct-study receipts reread
+effects,saved_pairs_allowed,6,existing completed direct-study receipts reread
+execution,new_KVM_guests,0,no new execution claim

@@ -1,0 +1,10 @@
+case,before_E,after_E,effects_allowed,passed,kvm_runs
+same_source,1,1,1,1,0
+cyclic_initializer,1,0,1,1,0
+cyclic_initializer_existing_contract,1,0,,1,0
+changed_helper,1,0,0,1,0
+changed_helper_existing_contract,1,0,,1,0
+changed_producer,1,0,1,1,0
+changed_producer_existing_contract,1,0,,1,0
+unrelated_edit_withheld,1,0,1,1,0
+unrelated_edit_withheld_existing_contract,1,0,,1,0
