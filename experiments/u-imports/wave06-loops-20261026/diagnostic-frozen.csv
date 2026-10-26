@@ -1,0 +1,9 @@
+cohort,list,list_names,observed_names,name_losses,own_admission_changes,complete_load_changes,source_message_or_PC_changes,new_verifier_runs,new_in_place_binding_replay
+WK,3707,3707,1816,0,0,0,0,0,False
+WK,1465,1465,921,0,0,0,0,0,False
+A,3707,3707,558,0,0,0,0,0,False
+A,1465,1465,85,0,0,0,0,0,False
+B,3707,3707,524,0,0,0,0,0,False
+B,1465,1465,68,0,0,0,0,0,False
+C,3707,3707,144,0,0,0,0,0,False
+C,1465,1465,3,0,0,0,0,0,False

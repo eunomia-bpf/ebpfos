@@ -1,0 +1,396 @@
+{
+  "raw": "results/u-wave06-loops-20261026",
+  "source": "results/wk-20261026T031352Z",
+  "table": {
+    "prior": "results/u-matched-inputs-20261026",
+    "new_baseline": "results/wk-ready-shared-fields-20261026-wave06/per-function.jsonl.gz",
+    "frozen_names": "results/u-wave04-protocol-20261026/frozen-names.json",
+    "write_types": "results/u-written-types-20261026/final-types.tsv.gz",
+    "loops": "results/u-current-composition-20261026/pipeline/E.jsonl.gz",
+    "compiler_before": "results/u-helper-closure-20261026/compiler-before.json.gz",
+    "cohorts": {
+      "WK": "results/u-wave06-loops-20261026/WK-rows.jsonl.gz",
+      "A": "results/u-wave06-loops-20261026/A-rows.jsonl.gz",
+      "B": "results/u-wave06-loops-20261026/B-rows.jsonl.gz",
+      "C": "results/u-wave06-loops-20261026/C-rows.jsonl.gz"
+    },
+    "new_batches": [
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0117/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0118/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0119/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0120/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0121/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0122/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0123/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0124/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0125/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0126/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0127/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0128/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0129/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0130/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0131/summary.json.gz",
+        "records": 8
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0132/summary.json.gz",
+        "records": 6
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0133/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0134/summary.json.gz",
+        "records": 7
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0135/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0136/summary.json.gz",
+        "records": 10
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0137/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0138/summary.json.gz",
+        "records": 10
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0139/summary.json.gz",
+        "records": 6
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0140/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0141/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0142/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0109/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0110/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0111/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0112/summary.json.gz",
+        "records": 13
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0113/summary.json.gz",
+        "records": 17
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0114/summary.json.gz",
+        "records": 8
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0115/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0116/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0117/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0118/summary.json.gz",
+        "records": 20
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0119/summary.json.gz",
+        "records": 24
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0120/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0121/summary.json.gz",
+        "records": 8
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0122/summary.json.gz",
+        "records": 11
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0123/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0124/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0125/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0126/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0127/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0128/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0129/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0130/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0131/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0337/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0338/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0339/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0340/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0341/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0342/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0343/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0344/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0345/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0346/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0347/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0348/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0349/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0350/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0351/summary.json.gz",
+        "records": 1
+      }
+    ]
+  },
+  "source_loop_config": {
+    "source": "results/wk-20261026T031352Z",
+    "canonical": "/workspaces/canonical/20261006-2d3e88d9f",
+    "images": "results/u-l1-loop-20261026",
+    "selection": "results/u-wave06-loops-20261026/E-selection.json",
+    "plain_source": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+    "tagged_source": "/var/tmp/ebpfos-u-wave06-loops-20261026/source-E.bc",
+    "source_image_BTF": ".build/wk-link-image/image/vmlinux",
+    "whole_image": false,
+    "post_A_D": false,
+    "compiler_changed": false,
+    "verifier_changed": false,
+    "default_changed": false,
+    "assembly_catalog": "/workspaces/repository/.build/wk-whole-kernel/20261026T011808Z/assembly-catalog.json"
+  },
+  "matched_config": {
+    "source": "results/wk-20261026T031352Z",
+    "canonical": "/workspaces/canonical/20261006-2d3e88d9f",
+    "images": "results/u-l1-loop-20261026",
+    "selection": "results/u-wave06-loops-20261026/E-selection.json",
+    "plain_source": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+    "tagged_source": "/var/tmp/ebpfos-u-wave06-loops-20261026/source-E.bc",
+    "source_image_BTF": ".build/wk-link-image/image/vmlinux",
+    "whole_image": false,
+    "post_A_D": false,
+    "compiler_changed": false,
+    "verifier_changed": false,
+    "default_changed": false,
+    "assembly_catalog": "/workspaces/repository/.build/wk-whole-kernel/20261026T011808Z/assembly-catalog.json",
+    "prepared_plain": "/var/tmp/ebpfos-u-wave06-loops-20261026/global-plain/prepared/linked.bc",
+    "prepared_E": "/var/tmp/ebpfos-u-wave06-loops-20261026/global-E/prepared/linked.bc"
+  },
+  "diagnostic_commit": "92ce2fb2bd528b47c3da42bfac5217f95f45b613",
+  "compiler_archive": "results/u-l1-loop-20261026/focused-compiler.tar.gz",
+  "source_E": "results/u-loop-order-20261026/preserved-E.bc.gz",
+  "new_KVM_guests": 4,
+  "initial_loader_attempts": 20,
+  "initial_verifier_attempts": 12,
+  "matched_loader_attempts": 20,
+  "matched_verifier_attempts": 20,
+  "new_E_own_admissions": 3,
+  "new_E_complete_loads": 3,
+  "new_F_verifier_attempts": 0,
+  "Linux": "7.1.8",
+  "LLVM": "18.1.3",
+  "subprogram_cap": 2048,
+  "cap_256_tested": false,
+  "instruction_budget": 1000000,
+  "budgets_changed": false,
+  "new_kernel_builds": 0,
+  "verifier_rule_changed": false,
+  "default_pipeline_changed": false,
+  "selected_body_execution": false,
+  "whole_image": false,
+  "post_A_D": false,
+  "final_tiers_assigned": false
+}

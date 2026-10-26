@@ -1,0 +1,5 @@
+root,owner,type,offset,size,source_written_types,F_grant
+cyc2ns_init_secondary_cpus,cyc2ns_init_secondary_cpus,23973,151712,4,33135;33137,True
+init_scattered_cpuid_features,__wk_load_test,23973,82136,8,,False
+init_rt_rq,__wk_load_test,23973,156928,8,,False
+hrtimers_cpu_starting,hrtimers_cpu_starting,23973,100820,2,36954,True

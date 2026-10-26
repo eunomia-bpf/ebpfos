@@ -125,3 +125,12 @@ loader and original permissions, including separately supplied optional F
 rows. Its config names every input and selected function. This is a
 measurement controller; it changes no default compiler or census recipe.
 [Matched inputs and verdicts](../../../experiments/u-imports/matched-inputs-20261026/analysis.md).
+
+`tools/eval/whole_image/scope_loop_replay.py` measures a selected loop class
+with frozen tools and existing native-source E declarations. The `prepare`,
+`matched`, `fields` and `load` phases replay whole-image source preparation,
+original source/compiled closures and driver placement before comparing the
+actual controls to saved WK objects. `compile` is a separate independent-unit
+diagnostic; it does not establish a WK repair when its controls differ.
+The controller emits no loop contracts and changes no default recipe.
+[Wave06 class, controls and verdicts](../../../experiments/u-imports/wave06-loops-20261026/analysis.md).

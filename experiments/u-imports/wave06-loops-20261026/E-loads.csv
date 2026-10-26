@@ -1,0 +1,41 @@
+preparation,image,source_id,function,variant,protocol_rule_used,stock_verifier_attempted,own_body_verdict,load_verification,load_verifier_class,load_verifier_message
+initial independent units,baseline,9192,lookup_nulls_elem_raw,plain,False,False,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'bcmp' [21] section: -2
+initial independent units,baseline,9192,lookup_nulls_elem_raw,E,False,False,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'bcmp' [22] section: -2
+initial independent units,baseline,9197,lookup_elem_raw,plain,False,False,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'bcmp' [21] section: -2
+initial independent units,baseline,9197,lookup_elem_raw,E,False,False,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'bcmp' [22] section: -2
+initial independent units,baseline,9995,ebpfos_binding_invocation_enter,plain,False,True,not_checked,verifier_failure,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+initial independent units,baseline,9995,ebpfos_binding_invocation_enter,E,False,True,not_checked,verifier_failure,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+initial independent units,baseline,9996,ebpfos_binding_invocation_exit,plain,False,True,not_checked,verifier_failure,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+initial independent units,baseline,9996,ebpfos_binding_invocation_exit,E,False,True,not_checked,verifier_failure,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+initial independent units,baseline,10000,ebpfos_binding_retire,plain,False,True,not_checked,verifier_failure,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+initial independent units,baseline,10000,ebpfos_binding_retire,E,False,True,not_checked,verifier_failure,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+initial independent units,candidate,9192,lookup_nulls_elem_raw,plain,False,False,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'bcmp' [21] section: -2
+initial independent units,candidate,9192,lookup_nulls_elem_raw,E,False,False,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'bcmp' [22] section: -2
+initial independent units,candidate,9197,lookup_elem_raw,plain,False,False,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'bcmp' [21] section: -2
+initial independent units,candidate,9197,lookup_elem_raw,E,False,False,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'bcmp' [22] section: -2
+initial independent units,candidate,9995,ebpfos_binding_invocation_enter,plain,False,True,not_checked,verifier_failure,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+initial independent units,candidate,9995,ebpfos_binding_invocation_enter,E,False,True,not_checked,verifier_failure,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+initial independent units,candidate,9996,ebpfos_binding_invocation_exit,plain,False,True,not_checked,verifier_failure,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+initial independent units,candidate,9996,ebpfos_binding_invocation_exit,E,False,True,not_checked,verifier_failure,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+initial independent units,candidate,10000,ebpfos_binding_retire,plain,False,True,not_checked,verifier_failure,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+initial independent units,candidate,10000,ebpfos_binding_retire,E,False,True,not_checked,verifier_failure,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+original image preparation and load recipe,baseline,9192,lookup_nulls_elem_raw,plain,False,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 52
+original image preparation and load recipe,baseline,9192,lookup_nulls_elem_raw,E,False,True,rejected,verifier_failure,pointer_provenance,R6 invalid mem access 'scalar'
+original image preparation and load recipe,baseline,9197,lookup_elem_raw,plain,False,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 48
+original image preparation and load recipe,baseline,9197,lookup_elem_raw,E,False,True,rejected,verifier_failure,pointer_provenance,R9 invalid mem access 'scalar'
+original image preparation and load recipe,baseline,9995,ebpfos_binding_invocation_enter,plain,False,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 7
+original image preparation and load recipe,baseline,9995,ebpfos_binding_invocation_enter,E,False,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 7
+original image preparation and load recipe,baseline,9996,ebpfos_binding_invocation_exit,plain,False,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 16
+original image preparation and load recipe,baseline,9996,ebpfos_binding_invocation_exit,E,False,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 16
+original image preparation and load recipe,baseline,10000,ebpfos_binding_retire,plain,False,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 11
+original image preparation and load recipe,baseline,10000,ebpfos_binding_retire,E,False,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 11
+original image preparation and load recipe,candidate,9192,lookup_nulls_elem_raw,plain,False,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 52
+original image preparation and load recipe,candidate,9192,lookup_nulls_elem_raw,E,False,True,rejected,verifier_failure,pointer_provenance,R6 invalid mem access 'scalar'
+original image preparation and load recipe,candidate,9197,lookup_elem_raw,plain,False,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 48
+original image preparation and load recipe,candidate,9197,lookup_elem_raw,E,False,True,rejected,verifier_failure,pointer_provenance,R9 invalid mem access 'scalar'
+original image preparation and load recipe,candidate,9995,ebpfos_binding_invocation_enter,plain,False,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 7
+original image preparation and load recipe,candidate,9995,ebpfos_binding_invocation_enter,E,True,True,admitted,admitted,,
+original image preparation and load recipe,candidate,9996,ebpfos_binding_invocation_exit,plain,False,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 16
+original image preparation and load recipe,candidate,9996,ebpfos_binding_invocation_exit,E,True,True,admitted,admitted,,
+original image preparation and load recipe,candidate,10000,ebpfos_binding_retire,plain,False,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 11
+original image preparation and load recipe,candidate,10000,ebpfos_binding_retire,E,True,True,admitted,admitted,,

@@ -1,0 +1,2 @@
+original_rows,requested_rows,source_function_type_pairs,eligible_requests,added_rows,F_functions,verifier_runs,original_rows_lost,normalized_output_equal_previous,new_baseline_records,new_baseline_field_authority_stops,new_E_load_attempts,new_E_field_authority_stops,new_F_verifier_attempts,new_admissions_requiring_F,default_changed,whole_image_acceptance
+3110433,4,12553,2,2,2,0,0,True,1024,0,40,0,0,0,False,False

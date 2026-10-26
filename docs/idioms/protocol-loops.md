@@ -124,3 +124,14 @@ loads reject. `read_hpet` has 86 instructions in this preparation versus 84
 in the saved WK object, so its result belongs to the fresh paired input.
 The rule and images are unchanged, no Linux body executes, and neither the
 selected class nor its two gains supplies whole-image acceptance.
+
+The [wave06 class replay](../../experiments/u-imports/wave06-loops-20261026/analysis.md)
+adds three exact-input complete admissions under the same rule: the binding
+invocation enter/exit waits and retirement wait. Every untagged control
+reproduces the saved WK ELF on both images. The three admitted tagged
+candidates preserve instructions and permissions; their source progress is
+still assumed from the native protocol. Two tagged hash walks instead change
+instructions and reject scalar-pointer accesses before using E. Whole-image
+acceptance and default integration remain pending. The initial independent
+units stop before the intended body checks; replaying whole-image source
+preparation and original closure/driver order is necessary for this group.

@@ -1,0 +1,11 @@
+image,function,plain_E_instructions_equal,instructions_equal_saved_WK,plain_E_fields_equal
+baseline,lookup_nulls_elem_raw,False,True,True
+baseline,lookup_elem_raw,False,True,True
+baseline,ebpfos_binding_invocation_enter,True,True,True
+baseline,ebpfos_binding_invocation_exit,True,True,True
+baseline,ebpfos_binding_retire,True,True,True
+candidate,lookup_nulls_elem_raw,False,True,True
+candidate,lookup_elem_raw,False,True,True
+candidate,ebpfos_binding_invocation_enter,True,True,True
+candidate,ebpfos_binding_invocation_exit,True,True,True
+candidate,ebpfos_binding_retire,True,True,True
