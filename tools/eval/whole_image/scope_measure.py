@@ -47,6 +47,15 @@ def read_rows(source):
     return result
 
 
+def complete_source_functions(rows,graph,native_fields):
+    # C permits a native callback boundary for body admission. That boundary
+    # remains an external native dependency in the fixed headline.
+    proof_graph={name:dict(record,native_callees=','.join(sorted(
+        set(filter(None,record.get('native_callees','').split(',')))-native_fields)))
+        for name,record in graph.items()}
+    return complete_functions(rows,proof_graph)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['config','compiled','variants','inputs','work','raw','report']:
@@ -231,7 +240,7 @@ def main():
             baseline_KVM_comparison_pending=True,whole_image_admission_gain_measured=False))
         print(json.dumps(dict(affected=len(selected),new_KVM_loads=len(ready),baseline_comparison='pending')),flush=True)
         return
-    complete=complete_functions(list(rows.values()),graph)
+    complete=complete_source_functions(list(rows.values()),graph,native)
     for row in rows.values():row['closure_complete']=row['function']in complete
     # Record compiler and verifier outcomes without inferring option tiers.
     all_rows=[]

@@ -1,0 +1,4 @@
+check,scope,cases,result,KVM_runs
+closed_graph_policy,host,100,pass,0
+erased_source_call,host,1,pass,0
+native_field_source_closure,host,1,pass,0
