@@ -17,3 +17,14 @@ source versions, calls `runtime.link.api.Session`, and boots a separate native
 oracle. The saved session plan also runs through `python3 tools/rt.py session`.
 The experimental record is
 [the scheduler binding analysis](../../experiments/rt-linking/scheduler-20261026/analysis.md).
+
+Use `--batch` with the diagnostic runner to bind `task_tick`, `update_curr`
+and `wakeup_preempt` in one journal. Each observation calls all three through
+their original, correctly typed table fields, 64 times per method, under the
+runqueue lock. The ordinary single-method mode remains available.
+
+`entries.cpp` uses the same native manager to submit invalid batches directly
+to L1, after a valid first entry: duplicate entries, an invalid ID and an
+incompatible prototype. None may return a journal descriptor. Its request
+width of 16 is the largest exclusive constant-method table width in this
+configured image; it is a preparation refusal test, not 16 executable bindings.

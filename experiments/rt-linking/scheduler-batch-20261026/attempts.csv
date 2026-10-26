@@ -1,0 +1,7 @@
+run,stage,result,selected_replacement_calls
+01,build_image_scan_and_host_checks,pass,0
+02,old_framework,invalid_global_native_batch,0
+03,command_and_native_oracle,pass,192
+04,library_and_native_oracle,pass,192
+05,inode_regression_and_native_oracle,pass,1984
+06,socket_regression_and_native_oracle,pass,3584

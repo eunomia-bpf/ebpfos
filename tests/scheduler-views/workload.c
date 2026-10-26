@@ -22,7 +22,7 @@ static unsigned long long symbol(const char *name)
 }
 int main(int argc,char **argv)
 {
- if(argc!=2)return 2;
+ if(argc!=2 && argc!=4)return 2;
  if(!strcmp(argv[1],"pinned")) {
   errno=0;long rc=syscall(SYS_delete_module,"rt_sched_versions",O_NONBLOCK);
   require(rc==-1&&(errno==EBUSY||errno==EWOULDBLOCK),"shared object code retained");return 0;
@@ -31,10 +31,14 @@ int main(int argc,char **argv)
   for(unsigned i=0;i<5000;++i){if(!syscall(SYS_delete_module,"rt_sched_versions",O_NONBLOCK))return 0;if(errno!=EBUSY&&errno!=EWOULDBLOCK)break;usleep(1000);}
   perror("class code retirement");return 1;
  }
+ const unsigned commands[]={RT_SCHED_OBSERVE,RT_SCHED_OBSERVE_UPDATE,RT_SCHED_OBSERVE_WAKEUP};
+ const char *names[]={"task_tick","update_curr","wakeup_preempt"};
+ puts("operation,calls,errors,order,tables_unchanged,task_is_stop,method,target,stop,deadline,rt,fair,idle,policy_transitions");
+ for(unsigned operation=0;operation<(unsigned)argc-1;++operation){
  struct rt_sched_observation result={};
- if(strcmp(argv[1],"original"))result.expected_target=symbol(argv[1]);
+ if(strcmp(argv[operation+1],"original"))result.expected_target=symbol(argv[operation+1]);
  int fd=open("/dev/rt-sched-observe",O_RDWR|O_CLOEXEC);require(fd>=0,"scheduler observer");
- require(ioctl(fd,RT_SCHED_OBSERVE,&result)==0,"stopper observation");close(fd);
+ require(ioctl(fd,commands[operation],&result)==0,"stopper observation");close(fd);
  require(result.calls==64&&!result.errors&&result.order&&result.tables_unchanged&&result.task_is_stop,"class identity and dispatch");
  // Exercise shared runqueues under both ordinary and real-time policies.
  for(unsigned i=0;i<8;++i){
@@ -46,8 +50,8 @@ int main(int argc,char **argv)
   }
   int status;require(waitpid(child,&status,0)==child&&WIFEXITED(status)&&!WEXITSTATUS(status),"scheduler child");
  }
- puts("calls,errors,order,tables_unchanged,task_is_stop,method,target,stop,deadline,rt,fair,idle,policy_transitions");
- printf("%u,%u,%u,%u,%u,%llu,%llu,%llu,%llu,%llu,%llu,%llu,16\n",result.calls,result.errors,result.order,result.tables_unchanged,result.task_is_stop,
+ printf("%s,%u,%u,%u,%u,%u,%llu,%llu,%llu,%llu,%llu,%llu,%llu,16\n",names[operation],result.calls,result.errors,result.order,result.tables_unchanged,result.task_is_stop,
  (unsigned long long)result.method,(unsigned long long)result.target,(unsigned long long)result.classes[0],(unsigned long long)result.classes[1],
- (unsigned long long)result.classes[2],(unsigned long long)result.classes[3],(unsigned long long)result.classes[4]);return 0;
+ (unsigned long long)result.classes[2],(unsigned long long)result.classes[3],(unsigned long long)result.classes[4]);
+ }return 0;
 }

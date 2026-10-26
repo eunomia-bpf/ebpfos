@@ -81,6 +81,11 @@ def run_session(*, sdk, libbpf, image, work, out, plan=None, session=None,
     else:
         owners = []
     attach_shared(commands, owners)
+    # A journal contains the complete binding unit. Use the same request
+    # layout in its BPF manager and host controller, including follow-up plans.
+    native_capacity=max((len(command.get('bindings', [])) for command in commands
+                         if command.get('op')=='prepare_global'), default=1)
+    native_defines=['-DRT_NATIVE_CAPACITY='+str(max(1, native_capacity))]
     for command in commands:
         if isinstance(command.get('expect_errno'),dict):command['expect_errno']=command['expect_errno'][args.mode]
         members=[command] if command.get('op')=='baseline' else command.get('bindings',[]) if command.get('op') in ['prepare','prepare_global'] else []
@@ -119,10 +124,10 @@ def run_session(*, sdk, libbpf, image, work, out, plan=None, session=None,
     includes=sdk_includes(args.sdk.resolve(),work,run)
     run('object-manager-build',['clang-18','-target','bpf','-mcpu=v3','-g','-O2',*includes,'-I/usr/include/x86_64-linux-gnu','-c',ROOT/'runtime/link/host/object_views.bpf.c','-o',work/'manager.o'])
     if any(command['op']=='prepare_global' for command in session):
-        run('native-manager-build',['clang-18','-target','bpf','-mcpu=v3','-g','-O2','-DRT_NATIVE_READBACK=0',*includes,'-I/usr/include/x86_64-linux-gnu','-c',ROOT/'runtime/link/host/native_entries.bpf.c','-o',work/'native-manager.o'])
+        run('native-manager-build',['clang-18','-target','bpf','-mcpu=v3','-g','-O2','-DRT_NATIVE_READBACK=0',*native_defines,*includes,'-I/usr/include/x86_64-linux-gnu','-c',ROOT/'runtime/link/host/native_entries.bpf.c','-o',work/'native-manager.o'])
     libraries=static_link_flags()
     run('field-binder-build',['clang-18','-O2',*includes,'-c',ROOT/'tools/componentizer/idioms/field_authority.c','-o',work/'field-binder.o'])
-    run('object-controller-build',['clang++-18','-static','-O2','-pthread','-std=c++17',*includes,'-I/usr/lib/llvm-18/include',ROOT/'runtime/link/host/object_link.cpp',work/'field-binder.o',args.libbpf.resolve(),*libraries,'-lelf','-lz','-lzstd','-o',work/'controller'])
+    run('object-controller-build',['clang++-18','-static','-O2','-pthread','-std=c++17',*native_defines,*includes,'-I/usr/lib/llvm-18/include',ROOT/'runtime/link/host/object_link.cpp',work/'field-binder.o',args.libbpf.resolve(),*libraries,'-lelf','-lz','-lzstd','-o',work/'controller'])
     files={'controller':work/'controller','manager.o':work/'manager.o','session.jsonl':prepared,**contracts,**objects}
     offset=lengths[0]
     for index,length in enumerate(lengths[1:],1):

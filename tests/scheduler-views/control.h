@@ -10,4 +10,6 @@ struct rt_sched_observation {
  __u8 instruction[5];
 };
 #define RT_SCHED_OBSERVE _IOWR('C', 0x71, struct rt_sched_observation)
+#define RT_SCHED_OBSERVE_UPDATE _IOWR('C', 0x72, struct rt_sched_observation)
+#define RT_SCHED_OBSERVE_WAKEUP _IOWR('C', 0x73, struct rt_sched_observation)
 #endif

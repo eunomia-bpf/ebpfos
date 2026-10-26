@@ -75,7 +75,12 @@ that immutable table in the complete supplied source and optimized image,
 with no direct callers, inline copies or native symbol aliases. These remain
 trusted corresponding build inputs. Current shared bindings accept native
 versions from the same complete source unit only; changed versions need a
-shared-state compatibility proof. One journal is available per controller.
+shared-state compatibility proof. One journal is available per controller,
+with several methods allowed in the same binding unit. The runner sizes its
+request from the largest journal batch across the session and follow-up plans;
+the BPF manager and host controller use the same layout. [Batch KVM steps and
+CSVs](../experiments/rt-linking/scheduler-batch-20261026/analysis.md) cover three
+methods of the stop class, restoration, retirement and failed preparation.
 [Scheduler KVM steps and CSVs](../experiments/rt-linking/scheduler-20261026/analysis.md)
 record the measured method, identity/order, rollback and code lifetime.
 Private task classes, changed scheduler algorithms and whole-image F2 remain

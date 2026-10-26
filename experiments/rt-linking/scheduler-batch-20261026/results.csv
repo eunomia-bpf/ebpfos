@@ -1,0 +1,5 @@
+step,operations,methods,explicit_calls,policy_transitions,errors
+command,19,3,576,144,0
+library,19,3,576,144,0
+inode_regression,38,1,1984,0,0
+socket_regression,26,1,3584,0,0

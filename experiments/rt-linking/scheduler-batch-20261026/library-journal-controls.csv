@@ -1,0 +1,4 @@
+case,count,errno,descriptor
+duplicate_after_valid_entry,16,-22,-1
+invalid_id_after_valid_entry,3,-22,-1
+wrong_prototype_after_valid_entry,3,-91,-1

@@ -9,6 +9,7 @@ import subprocess
 from runtime.link.api import Session
 from runtime.link.pipeline import ROOT
 from runtime.link.source_module import build_versions
+from runtime.link.sdk import sdk_includes
 from tools.kvm_guest import guest
 
 
@@ -17,41 +18,55 @@ def report(raw):
         return gzip.decompress((root/(name+'.gz')).read_bytes()).decode()
     events = [json.loads(line) for line in read(raw/'session/object-link', 'object-session.jsonl').splitlines()]
     refused = [event for event in events if event['op'] == 'prepare_global' and event['errno']]
-    if [event['reason'] for event in refused] != ['method_not_exclusive_to_shared_object', 'shared_object_requires_unchanged_source']:
+    if [event['reason'] for event in refused[:2]] != ['method_not_exclusive_to_shared_object', 'shared_object_requires_unchanged_source']:
         raise ValueError('shared object refusal controls differ')
     if any(event['kernel_publications'] for event in refused):
         raise ValueError('refused object was published')
+    for event in refused[2:]:
+        if event['name'] not in ('abi', 'duplicate') or event['errno'] != (-91 if event['name']=='abi' else -22):
+            raise ValueError('batch refusal control differs')
     statuses = [event for event in events if event['op'] == 'status']
     if [e['code_units_alive'] for e in statuses] != [1, 0] or [e['controller_journal_open'] for e in statuses] != [True, False]:
         raise ValueError('shared object code lifetime differs')
+    native = list(csv.DictReader(io.StringIO(read(raw/'native/native', 'classes.csv'))))
+    if read(raw/'native/native', 'classes.rc').strip() != '0' or len(native) not in (1, 3):
+        raise ValueError('native class control failed')
+    if len(refused) != (4 if len(native)==3 else 2):
+        raise ValueError('missing refusal controls')
+    if len(native)==3 and ([row.get('operation') for row in native] != ['task_tick','update_curr','wakeup_preempt'] or len({row['method'] for row in native})!=3):
+        raise ValueError('batch must observe three distinct methods')
+    if len(native)==3:
+        controls=list(csv.DictReader(io.StringIO(read(raw/'session/object-link','journal-controls.csv'))))
+        expected=[('duplicate_after_valid_entry','16','-22'),('invalid_id_after_valid_entry','3','-22'),('wrong_prototype_after_valid_entry','3','-91')]
+        if [(row['case'],row['count'],row['errno']) for row in controls]!=expected or any(row['descriptor']!='-1' for row in controls):
+            raise ValueError('L1 journal refusal controls differ')
+        with (raw/'journal-controls.csv').open('w') as f:
+            writer=csv.DictWriter(f,fieldnames=controls[0],lineterminator='\n');writer.writeheader();writer.writerows(controls)
     rows = []
     for stage in ['original', 'selected', 'restored']:
         values = list(csv.DictReader(io.StringIO(read(raw/'session/object-link', stage+'.csv'))))
-        if len(values) != 1:
+        if len(values) != len(native):
             raise ValueError('missing class observation')
-        row = values[0]
-        if any(row[key] != value for key, value in [('calls', '64'), ('errors', '0'), ('order', '1'), ('tables_unchanged', '1'), ('task_is_stop', '1'), ('policy_transitions', '16')]):
-            raise ValueError('class identity/order/native behavior differs')
-        if (int(row['target']) != 0) != (stage == 'selected'):
-            raise ValueError('class method jump not switched/restored')
-        rows.append(dict(stage=stage, **row))
-    native = list(csv.DictReader(io.StringIO(read(raw/'native/native', 'classes.csv'))))
-    if read(raw/'native/native', 'classes.rc').strip() != '0' or len(native) != 1:
-        raise ValueError('native class control failed')
-    keys = [key for key in native[0] if key != 'target']
-    if any(any(row[key] != native[0][key] for key in keys) for row in rows):
-        raise ValueError('separate native comparison differs')
+        for row, original in zip(values, native):
+            if any(row[key] != value for key, value in [('calls', '64'), ('errors', '0'), ('order', '1'), ('tables_unchanged', '1'), ('task_is_stop', '1'), ('policy_transitions', '16')]):
+                raise ValueError('class identity/order/native behavior differs')
+            if (int(row['target']) != 0) != (stage == 'selected'):
+                raise ValueError('class method jump not switched/restored')
+            if any(row[key] != original[key] for key in original if key != 'target'):
+                raise ValueError('separate native comparison differs')
+            rows.append(dict(stage=stage, **row))
     out = raw/'extract';out.mkdir(exist_ok=True)
     for name, records in [('classes', rows), ('sessions', [dict(step=e['step'], op=e['op'], errno=e['errno'], reason=e.get('reason',''), kernel_publications=e.get('kernel_publications',''), code_units_alive=e.get('code_units_alive','')) for e in events])]:
         with (out/(name+'.csv')).open('w') as f:
             writer = csv.DictWriter(f, fieldnames=records[0], lineterminator='\n');writer.writeheader();writer.writerows(records)
-    return dict(operations=len(events), explicit_method_calls=192, policy_transitions=48, private_task_binding=False, shared_class_binding=True)
+    return dict(operations=len(events), methods=len(native), explicit_method_calls=sum(int(row['calls']) for row in rows), policy_transitions=sum(int(row['policy_transitions']) for row in rows), private_task_binding=False, shared_class_binding=True)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ['source','build','image','binding-ir','binding-optimized-ir','binding-elf','work','out','effects-reader']:
         p.add_argument('--'+name, type=Path, required=True)
+    p.add_argument('--batch', action='store_true', help='bind all three constant stop-class methods in one journal')
     args = p.parse_args()
     source, build, work, out = [getattr(args, name).resolve() for name in ['source','build','work','out']]
     work.mkdir(parents=True, exist_ok=True);out.mkdir(parents=True, exist_ok=True)
@@ -67,28 +82,39 @@ def main():
     before = 'static void task_tick_stop(struct rq *rq, struct task_struct *curr, int queued)\n{\n}'
     assert text.count(before) == 1
     changed = text.replace(before, before[7:-1]+' volatile int changed_private_state = 1;\n (void)changed_private_state;\n}')
+    roots = ['task_tick_stop', 'update_curr_stop', 'wakeup_preempt_stop'] if args.batch else ['task_tick_stop']
     module, versions, effects = build_versions(source_tree=source, build=build, recipe=build/'kernel/sched/.build_policy.o.cmd',
-        root='task_tick_stop', module='rt_sched_versions', units=[('original', text), ('changed', changed)], work=work, out=out, run=run, pahole='pahole', native_ir=args.binding_optimized_ir.resolve())
-    target, rejected = [v['entries'][0]['target'] for v in versions]
-    def binding(index, replacement):
-        return [dict(function='task_tick_stop', replacement=replacement, source=str(effects[index]), source_function='task_tick_stop')]
-    session = Session().baseline('task_tick_stop', effects[0])
+        root=roots, module='rt_sched_versions', units=[('original', text), ('changed', changed)], work=work, out=out, run=run, pahole='pahole', native_ir=args.binding_optimized_ir.resolve())
+    targets = [{entry['source']:entry['target'] for entry in version['entries']} for version in versions]
+    def binding(index):
+        return [dict(function=root, replacement=targets[index][root], source=str(effects[index]), source_function=root) for root in roots]
+    session = Session()
+    for root in roots:session.baseline(root, effects[0])
     session.execute(['/bin/busybox','insmod','/rt_sched_versions.ko'])
-    session.execute(['/sched-workload','original'], stdout='/output/original.csv')
-    session.link('wrong', binding(0,target), backend='native', module='rt_sched_versions', shared_object='idle_sched_class', expect_errno=-95)
-    session.link('changed', binding(1,rejected), backend='native', module='rt_sched_versions', shared_object='stop_sched_class', expect_errno=-95)
-    session.link('stop', binding(0,target), backend='native', module='rt_sched_versions', shared_object='stop_sched_class')
-    session.status('stop').select('stop').execute(['/sched-workload',target], stdout='/output/selected.csv')
+    originals = ['original']*len(roots)
+    session.execute(['/sched-workload',*originals], stdout='/output/original.csv')
+    session.link('wrong', binding(0), backend='native', module='rt_sched_versions', shared_object='idle_sched_class', expect_errno=-95)
+    session.link('changed', binding(1), backend='native', module='rt_sched_versions', shared_object='stop_sched_class', expect_errno=-95)
+    if args.batch:
+        mismatched = binding(0);mismatched[0]['replacement'] = targets[0]['update_curr_stop']
+        session.link('abi', mismatched, backend='native', module='rt_sched_versions', shared_object='stop_sched_class', expect_errno=-91)
+        # Sixteen is the largest constant/exclusive table width in this image.
+        session.link('duplicate', [binding(0)[0]]*16, backend='native', module='rt_sched_versions', shared_object='stop_sched_class', expect_errno=-22)
+        includes=sdk_includes(source,work,run)
+        run('journal-check-build',['clang++-18','-static','-O2','-std=c++17','-DRT_NATIVE_CAPACITY=16','-I'+str(ROOT),*includes,ROOT/'tests/scheduler-views/entries.cpp',build/'tools/bpf/resolve_btfids/libbpf/libbpf.a','-lelf','-lz','-lzstd','-o',work/'journal-check'])
+        session.execute(['/journal-check',*[targets[0][root] for root in roots]],stdout='/output/journal-controls.csv')
+    session.link('stop', binding(0), backend='native', module='rt_sched_versions', shared_object='stop_sched_class')
+    session.status('stop').select('stop').execute(['/sched-workload',*[targets[0][root] for root in roots]], stdout='/output/selected.csv')
     session.execute(['/sched-workload','pinned']).unlink('stop')
-    session.execute(['/sched-workload','original'], stdout='/output/restored.csv')
+    session.execute(['/sched-workload',*originals], stdout='/output/restored.csv')
     session.execute(['/sched-workload','unload']).status('stop', release_wait_ms=5000)
     session.run(work=work/'session', out=out/'session', sdk=source, image=args.image.resolve(), libbpf=build/'tools/bpf/resolve_btfids/libbpf/libbpf.a',
         binding_ir=args.binding_ir.resolve(), binding_optimized_ir=args.binding_optimized_ir.resolve(), binding_elf=args.binding_elf.resolve(),
         effects_reader=args.effects_reader.resolve(), differential_effects=True, mode='native-comparison',
-        file=['sched-workload='+str(work/'sched-workload'),'rt_sched_versions.ko='+str(module/'rt_sched_versions.ko')])
+        file=['sched-workload='+str(work/'sched-workload'),'rt_sched_versions.ko='+str(module/'rt_sched_versions.ko'),*(['journal-check='+str(work/'journal-check')] if args.batch else [])])
     native = out/'native';native.mkdir(exist_ok=True)
     guest(work/'native', native, args.image.resolve(), {'sched-workload':work/'sched-workload'},
-          '/sched-workload original > /output/classes.csv 2> /output/classes.log\necho $? > /output/classes.rc\n', 'native', memory_mib=512, timeout_seconds=120)
+          '/sched-workload '+' '.join(originals)+' > /output/classes.csv 2> /output/classes.log\necho $? > /output/classes.rc\n', 'native', memory_mib=512, timeout_seconds=120)
     print(json.dumps(report(out)))
 
 

@@ -1,0 +1,7 @@
+metric,before,after,scope
+largest_request_entries,1,16,actual_compiled_session_request
+fresh_three_method_batch_linked,0,3,KVM
+selected_replacement_calls,0,192,KVM
+exclusive_constant_table_candidates,51,51,source_image_scan
+extra_method_slot_candidates,37,37,source_image_scan
+BPF_replacement_admission_gain,0,0,native_staged_versions

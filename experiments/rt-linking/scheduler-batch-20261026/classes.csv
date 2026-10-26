@@ -1,0 +1,4 @@
+class_name,method_rows,scope
+native_nonconstant_abi_or_imports_pending,74,scheduler_image_scan
+ownership_refusal,14,scheduler_image_scan
+constant_native_candidate,4,scheduler_image_scan

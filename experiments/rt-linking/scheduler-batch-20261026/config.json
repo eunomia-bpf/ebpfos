@@ -1,0 +1,75 @@
+{
+  "kernel_base": "deaacd5dd29ddbcc40145cb81ad6696b797ccbb6",
+  "kernel_commit": "4acabd25277ae593360cdd60e7e7e1d5cc65d19d",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "build": "/var/tmp/ebpfos-rt-sockets/build",
+  "source": "/var/tmp/ebpfos-rt-sockets/source",
+  "kernel_fix": "reset error to EINVAL before each entry validation; no budget or verifier change",
+  "diagnostic_overlay": "tests/scheduler-views/device.c and control.h built in under kernel/ebpfos; ordinary product calls unchanged",
+  "inputs": {
+    "kernel.config": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/.config",
+      "bytes": 47974,
+      "sha256": "b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0"
+    },
+    "bzImage": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "bytes": 5063680,
+      "sha256": "47e15a1abec1ff84410783c45f75c7e87f701ef8178856fb5c8bb04b095b67ac"
+    },
+    "original-caller-ir.bc": {
+      "path": "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "bytes": 148570972,
+      "sha256": "40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3"
+    },
+    "optimized-native-ir.bc": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc",
+      "bytes": 176573972,
+      "sha256": "570c15bfe0350d7d285fb5c0edae9e03497b8c95e170624b69b8e9f0ee1d913d"
+    },
+    "vmlinux": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/vmlinux",
+      "bytes": 110662784,
+      "sha256": "3d19bcd0d330acd03e334cc1e75a035b251151aa7a4b148fea55d68852b5d11f"
+    },
+    "build.log": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/batch-build.log",
+      "bytes": 496678,
+      "sha256": "897948c755c65ea271932f0a36f5aec10463288a9100d8c21d090e0429c9693a"
+    },
+    "frozen-names.json": {
+      "path": "/var/tmp/ebpfos-rt-sockets/frozen-names.json",
+      "bytes": 127228,
+      "sha256": "e9612ab2b3713873cd83c260d6a7928d65086afc90288efea0bfb8a3e434e13f"
+    }
+  },
+  "roots": [
+    "task_tick_stop",
+    "update_curr_stop",
+    "wakeup_preempt_stop"
+  ],
+  "source_unit": "kernel/sched/stop_task.c",
+  "source_recipe": "kernel/sched/.build_policy.o.cmd",
+  "executed_native_replacement_bodies": 3,
+  "source_versions_built": 2,
+  "native_request_capacity": 16,
+  "native_capacity_derivation": "largest prepare_global batch over main and follow-up plans; includes sixteen-entry duplicate refusal control",
+  "unchanged_complete_source_only": true,
+  "class_scope": "all users of original shared stop_sched_class object; no private task classes",
+  "source_image_candidates": {
+    "methods": 88,
+    "tables": 51,
+    "beyond_first_method": 37,
+    "max_width": 16
+  },
+  "frozen_scope": "retained exact 3707/1465 unchanged-source comparisons, no new BPF admissions or historical binding replay",
+  "effects_reader": "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+  "effects_reader_sha256": "98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173",
+  "kvm": "qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 512; actual clock samples retained",
+  "native_oracles": "independent boot per scheduler interface, same image without a version module or entry journal; inode/socket use retained native image and observer",
+  "commands": {
+    "build": "make -s -C SOURCE O=BUILD LLVM=-18 -j4 'KBUILD_LDFLAGS=--threads=1 --save-temps' bzImage modules",
+    "library": "python3 -m runtime.process.scheduler_check --batch --source SOURCE --build BUILD --image IMAGE --binding-ir ORIGINAL --binding-optimized-ir OPTIMIZED --binding-elf VMLINUX --work WORK --out OUT --effects-reader READER",
+    "command": "python3 tools/rt.py session --plan PLAN --sdk SOURCE --libbpf LIBBPF --image IMAGE --binding-ir ORIGINAL --binding-optimized-ir OPTIMIZED --binding-elf VMLINUX --effects-reader READER --work WORK --out OUT --mode native-comparison --differential-effects --file sched-workload=CLIENT --file rt_sched_versions.ko=VERSIONS --file journal-check=CHECKER"
+  }
+}
