@@ -8,6 +8,25 @@ from tools.eval.whole_image.rebuild_snapshot import rewrite
 from pathlib import Path
 
 class Selection(unittest.TestCase):
+    def test_resumed_archived_runner_can_import_moved_work_pool_and_cache(self):
+        from tools.eval.whole_image import regression_matrix as matrix
+        import subprocess
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory);target=work/'framework';target.mkdir()
+            (target/'.complete').touch()
+            (target/'experiments/wk-whole-kernel').mkdir(parents=True)
+            sentinel=target/'compiler.so';sentinel.write_bytes(b'frozen compiler')
+            matrix.framework({},work)
+            script=matrix.archived_orchestration('tools/eval/whole_image/run.py')
+            self.assertIn('sys.path.insert(0, str(ROOT))',script)
+            subprocess.run(['python3','-c',
+                'import sys;sys.path.insert(0,sys.argv[1]);'
+                'from tools.whole_image.work_pool import results;'
+                'from tools.whole_image.cache_budget import Budget;'
+                'assert list(results([1],lambda x:x,lambda x:None,1))==[1]',
+                str(target)],check=True)
+            self.assertEqual(sentinel.read_bytes(),b'frozen compiler')
+
     def test_matrix_continuation_launches_a_fresh_census_once_and_keeps_its_receipt(self):
         from tools.eval.whole_image import regression_matrix as matrix
         import subprocess

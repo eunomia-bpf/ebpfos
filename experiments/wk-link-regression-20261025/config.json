@@ -57,6 +57,9 @@
   "prepared_resumes": {
     "old-old": "results/wk-20261025T035908Z"
   },
+  "source_resumes": {
+    "old-new": "results/wk-20261025T055114Z"
+  },
   "single_import_control_entries": "results/wk-link-regression-20261025T0147/matrix/old-old/entries/per-function.jsonl.gz",
   "current_old_image_control_entries": "results/wk-link-regression-20261025T0147/current-old-image-control/entries/per-function.jsonl.gz",
   "then_census": true

@@ -115,6 +115,9 @@ def archived_orchestration(name):
                         'Path(__file__).resolve().parents[2]')
     text = text.replace("HERE = ROOT / 'experiments/wk-whole-kernel'",
                         'HERE = Path(__file__).resolve().parent')
+    if Path(name).name == 'run.py':
+        text = text.replace("sys.path.insert(0, str(ROOT / 'tools'))",
+                            "sys.path.insert(0, str(ROOT))\nsys.path.insert(0, str(ROOT / 'tools'))")
     return text
 
 
@@ -127,7 +130,8 @@ def framework(config,work):
         # Only diagnostic selection/orchestration is overlaid; product sources
         # remain the exact entry-framework archive consumed by the fresh census.
         overlays=['experiments/wk-whole-kernel/run.py','experiments/wk-whole-kernel/report.py','experiments/wk-whole-kernel/cache.py','tools/whole_image/function_selection.py',
-                  'tools/whole_image/scratch_space.py','tools/whole_image/cache_budget.py']
+                  'tools/whole_image/scratch_space.py','tools/whole_image/cache_budget.py',
+                  'tools/whole_image/work_pool.py']
         for name in overlays:
             p=target/name;p.parent.mkdir(parents=True,exist_ok=True)
             p.write_text(archived_orchestration('tools/eval/whole_image/' + Path(name).name))
@@ -147,7 +151,9 @@ def framework(config,work):
     # Carry already-verified batch resource/selection repairs into a resumed
     # archived framework; its product compiler/runtime sources stay frozen.
     for name in ['experiments/wk-whole-kernel/run.py','experiments/wk-whole-kernel/report.py','experiments/wk-whole-kernel/cache.py','tools/whole_image/function_selection.py',
-                 'tools/whole_image/scratch_space.py','tools/whole_image/cache_budget.py']:
+                 'tools/whole_image/scratch_space.py','tools/whole_image/cache_budget.py',
+                 'tools/whole_image/work_pool.py']:
+        (target/name).parent.mkdir(parents=True,exist_ok=True)
         (target/name).write_text(archived_orchestration('tools/eval/whole_image/' + Path(name).name))
     if config.get('historical_boundary_writer'):
         writer=target/'experiments/wk-busybox-open/scoped.py';writer.parent.mkdir(exist_ok=True)

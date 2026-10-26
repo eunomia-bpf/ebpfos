@@ -1,0 +1,8 @@
+metric,value,source
+host_controls_passed,16,results/wk-resume-20261026/readback.json.gz
+compiler_changes,0,results/wk-resume-20261026/readback.json.gz
+kernel_changes,0,results/wk-resume-20261026/readback.json.gz
+canonical_inputs_copied,0,results/wk-resume-20261026/readback.json.gz
+new_whole_image_count,pending,results/wk-resume-20261026/readback.json.gz
+resumed_source_run,,results/wk-resume-20261026/readback.json.gz
+workers,4,results/wk-resume-20261026/readback.json.gz
