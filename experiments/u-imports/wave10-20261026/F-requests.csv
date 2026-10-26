@@ -1,0 +1,8 @@
+root,function,btf_id,offset,size,source_written_types,owner
+cyc2ns_init_secondary_cpus,cyc2ns_init_secondary_cpus,23973,151712,4,33135;33137,original source root
+init_scattered_cpuid_features,__wk_load_test,23973,82136,8,,generated load entry; root not checked
+init_rt_rq,__wk_load_test,23973,156928,8,,generated load entry; root not checked
+hrtimers_cpu_starting,hrtimers_cpu_starting,23973,100820,2,36954,original source root
+get_callchain_entry,get_callchain_entry,23973,143852,1,,original source root; source-written types unresolved
+mnt_make_shortterm,mnt_make_shortterm,49644,200,8,,original source root; source-written destination unresolved
+acpi_resource_to_address64,acpi_resource_to_address64,27017,52,1,27017,original source root; type recorded by argument and source layout

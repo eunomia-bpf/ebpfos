@@ -17,6 +17,8 @@ def classify(text):
     text = re.sub(r'__wk_btf_[0-9a-f]+', '<function>', text)
     if re.search(r'^pointer store: field authority\b', text, re.I):
         return 'field_authority'
+    if re.fullmatch(r'cannot access ptr member \S+ with moff \d+ in struct \S+ with off \d+ size \d+', text.strip()):
+        return 'pointer_member_access'
     if re.search(r'^misaligned access\b', text, re.I):
         return 'memory_alignment'
     if re.search(r'^callback function not static\b|^[\w.$]+\(\) is not a global function$|^Cannot replace static functions$', text, re.I):

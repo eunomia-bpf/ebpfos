@@ -1,0 +1,13 @@
+image,variant,function,source_id,ELF_equal_saved_WK,instructions_equal_saved_WK
+baseline,plain,acpi_map_vaddr_lookup,15936,True,True
+baseline,plain,acpi_data_get_property,16391,True,True
+baseline,plain,acpi_ps_get_depth_next,16905,True,True
+candidate,plain,acpi_map_vaddr_lookup,15936,True,True
+candidate,plain,acpi_data_get_property,16391,True,True
+candidate,plain,acpi_ps_get_depth_next,16905,True,True
+baseline,E,acpi_map_vaddr_lookup,15936,False,True
+baseline,E,acpi_data_get_property,16391,False,True
+baseline,E,acpi_ps_get_depth_next,16905,False,True
+candidate,E,acpi_map_vaddr_lookup,15936,False,True
+candidate,E,acpi_data_get_property,16391,False,True
+candidate,E,acpi_ps_get_depth_next,16905,False,True

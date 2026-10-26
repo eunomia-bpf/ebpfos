@@ -18,6 +18,27 @@ RAW = ('Validating __wk_btf_73746f72655f74657374() func#1...\n'
 
 
 class PointerStoreDiagnostics(unittest.TestCase):
+    def test_partial_pointer_store_is_distinct_from_field_authority(self):
+        diagnostic = ('cannot access ptr member string_ptr with moff 3 in '
+                      'struct acpi_resource_source with off 3 size 1')
+        raw = ('Validating __wk_btf_73746f72655f74657374() func#1...\n'
+               '193: (73) *(u8 *)(r2 +0) = r1\n'+diagnostic+'\n'
+               'processed 194 insns (limit 1000000)\n')
+        row = dict(id=0, function='store_test', compiled=True)
+        run.apply_verdict(row, dict(rc=-13, errno=13, stage='load'), raw, '')
+        self.assertEqual(row['own_body_verdict'], 'rejected')
+        self.assertEqual(row['verifier_message'], diagnostic)
+        self.assertEqual(row['verifier_instruction'], 193)
+        self.assertEqual(row['verifier_class'], 'pointer_member_access')
+
+    def test_pointer_member_reads_and_shifted_accesses_keep_one_family(self):
+        for offset, width in [(8, 4), (11, 8)]:
+            diagnostic = (f'cannot access ptr member stack_lock with moff 8 '
+                          f'in struct state with off {offset} size {width}')
+            raw = '9: (79) r1 = *(u64 *)(r2 +0)\n'+diagnostic+'\n'
+            self.assertEqual(run.verifier_failure(raw), (diagnostic, 9))
+            self.assertEqual(run.classify(diagnostic), 'pointer_member_access')
+
     def test_field_authority_is_explicit_not_a_silent_store(self):
         self.assertEqual(run.verifier_failure(RAW), (FIELD_ERROR, 48))
         self.assertEqual(run.classify(FIELD_ERROR), 'field_authority')

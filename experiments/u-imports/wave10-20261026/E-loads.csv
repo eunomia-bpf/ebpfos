@@ -1,0 +1,13 @@
+image,source_id,function,variant,rc,own_body_verdict,load_verification,protocol_rule_used,stock_verifier_attempted,global_root_verified,load_verifier_class,load_verifier_message,failed_subprogram,load_instructions
+baseline,15936,acpi_map_vaddr_lookup,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 42,acpi_map_vaddr_lookup,65
+baseline,15936,acpi_map_vaddr_lookup,E,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 42,acpi_map_vaddr_lookup,65
+baseline,16391,acpi_data_get_property,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 78,acpi_data_get_property,220
+baseline,16391,acpi_data_get_property,E,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 78,acpi_data_get_property,220
+baseline,16905,acpi_ps_get_depth_next,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 110,acpi_ps_get_depth_next,505
+baseline,16905,acpi_ps_get_depth_next,E,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 110,acpi_ps_get_depth_next,505
+candidate,15936,acpi_map_vaddr_lookup,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 42,acpi_map_vaddr_lookup,65
+candidate,15936,acpi_map_vaddr_lookup,E,0,admitted,admitted,True,True,True,,,,65
+candidate,16391,acpi_data_get_property,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 78,acpi_data_get_property,220
+candidate,16391,acpi_data_get_property,E,-22,admitted,verifier_failure,True,True,True,loop_bound,infinite loop detected at insn 196,strcmp,220
+candidate,16905,acpi_ps_get_depth_next,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 110,acpi_ps_get_depth_next,505
+candidate,16905,acpi_ps_get_depth_next,E,-13,admitted,verifier_failure,True,True,True,memory_bounds,"invalid access to map value, value_size=3144 off=6139 size=1",acpi_ps_get_arg,505

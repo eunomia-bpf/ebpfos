@@ -1,0 +1,7 @@
+image,function,plain_E_equal,removed,added
+baseline,acpi_map_vaddr_lookup,True,0,0
+baseline,acpi_data_get_property,True,0,0
+baseline,acpi_ps_get_depth_next,True,0,0
+candidate,acpi_map_vaddr_lookup,True,0,0
+candidate,acpi_data_get_property,True,0,0
+candidate,acpi_ps_get_depth_next,True,0,0

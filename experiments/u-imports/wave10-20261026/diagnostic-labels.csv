@@ -1,0 +1,3 @@
+cohort,field,failure_class,fields
+B,load_verifier_class,pointer_member_access,1
+B,verifier_class,pointer_member_access,1

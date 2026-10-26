@@ -1,0 +1,5 @@
+suite,controls,passed
+pointer diagnostic reader,16,True
+failure reader,12,True
+scope snapshot,6,True
+register contract diagnostic reader,4,True
