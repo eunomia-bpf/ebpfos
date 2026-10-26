@@ -1,0 +1,12 @@
+cohort,function
+canonical-20965,ZSTD_findFrameSizeInfo
+canonical-20965,ZSTD_getcBlockSize
+canonical-20965,acpi_ns_check_package_list
+canonical-20965,btf_modifier_show
+canonical-20965,btf_var_show
+canonical-20965,cpupri_find
+canonical-20965,cpupri_find_fitness
+canonical-20965,restore_regs
+canonical-20965,rtc_ktime_to_tm
+census-3707,ZSTD_getcBlockSize
+census-3707,cpupri_find

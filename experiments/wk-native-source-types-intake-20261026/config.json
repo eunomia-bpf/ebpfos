@@ -1,0 +1,54 @@
+{
+  "source": "experiments/v-linking/f1-source-types-20261026",
+  "source_commit": "97e021a60ac013c7d66d0a7ed4b4904bdaa7e2f6",
+  "raw_source": "results/v-f1-source-types-20261026",
+  "accepted_run": "metadata-link",
+  "replayed_rows": 132,
+  "source_rows": 134,
+  "source_csv_sha256": "49a3d7249f6ec884271df0739b0e67c5a64ce2d8e619932c028e312cee9b4c5b",
+  "full_input_inventories": [
+    "results/v-f1-resident-entries-20261026/units02/inventory.json.gz",
+    "results/v-f1-source-types-20261026/metadata-units/inventory.json.gz"
+  ],
+  "LLVM": "18.1.3",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "WK_compiler_calls": 0,
+  "WK_KVM_calls": 0,
+  "scope": "independent existing native KVM readback; staged exceptions; no eBPF admissions",
+  "independent_machine_readbacks": 3,
+  "source_generated_prefix_rows": 132,
+  "WK_host_readback_commands": 3,
+  "machine_readback_commands": [
+    {
+      "argv": [
+        "/var/tmp/ebpfos-v-f1/source-types-metadata-image/native-type-witnesses",
+        "--check-machine",
+        "/var/tmp/ebpfos-v-f1/closed-abi-versions/contract-image/vmlinux.o",
+        "/var/tmp/ebpfos-v-f1/source-types-metadata-image/native-type-data.o",
+        "results/wk-native-source-types-intake-20261026/type-machine-object.json"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/var/tmp/ebpfos-v-f1/source-types-metadata-image/native-entry-bodies",
+        "--check-object",
+        "/var/tmp/ebpfos-v-f1/source-types-metadata-image/contract-image/vmlinux.o",
+        "/var/tmp/ebpfos-v-f1/source-types-metadata-image/entry-bodies.o",
+        "results/wk-native-source-types-intake-20261026/body-machine-object.json"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/var/tmp/ebpfos-v-f1/source-types-metadata-image/native-type-witnesses",
+        "--check-data-object",
+        "/var/tmp/ebpfos-v-f1/source-types-metadata-image/type-data.o",
+        "results/wk-native-source-types-intake-20261026/type-data-object.json"
+      ],
+      "rc": 0
+    }
+  ]
+}
