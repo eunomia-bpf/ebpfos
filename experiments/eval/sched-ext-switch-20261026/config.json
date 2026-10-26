@@ -1,0 +1,10 @@
+{
+  "source": "results/wk-sched-ext-baseline-20261026",
+  "copies": 2,
+  "cycles": 6,
+  "protocol": "two fresh KVM guests; six attach/detach cycles each; no timing-based repeats",
+  "poll_interval_us": 1000,
+  "scope": "attach: fork through observed enabled, including upstream loader preparation, verification and JIT; detach: SIGTERM through observed disabled; loader exit reported separately",
+  "raw": "results/wk-sched-ext-switch-20261026",
+  "controller_compiler": "clang++-18 -O2 -static"
+}
