@@ -1,0 +1,4 @@
+label,creation,publishable_inodes,exclusive_inodes,creator,receiver,after_unlink,late_publication,table
+global,O_TMPFILE|O_RDWR,2,1,global,independent global task,original,linkat AT_EMPTY_PATH,ramfs_file_inode_operations
+keep,O_TMPFILE|O_RDWR,2,1,version 1,independent global task,creation version,linkat AT_EMPTY_PATH,ramfs_file_inode_operations
+revoke,O_TMPFILE|O_RDWR,2,1,version 2,independent global task,original,linkat AT_EMPTY_PATH,ramfs_file_inode_operations

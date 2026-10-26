@@ -1,0 +1,5 @@
+interface,path,bytes,verdict
+library,results/rt-inode-tmpfile-20261026-01/session/object-link/kernel.log.gz,10468,clean
+library,results/rt-inode-tmpfile-20261026-01/native/native/kernel.log.gz,10288,clean
+command,results/rt-inode-tmpfile-20261026-02/session/object-link/kernel.log.gz,10144,clean
+command,results/rt-inode-tmpfile-20261026-02/native/native/kernel.log.gz,10339,clean

@@ -1,0 +1,2 @@
+operations,observations,worker_calls,exec_tasks,inherited_objects,closed_on_exec,native_observations,native_worker_calls,new_executed_function_names,scope
+57,134,7808,4,28,12,67,3904,0,retained earlier mixed-object KVM pair; no new execution

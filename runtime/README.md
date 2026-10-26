@@ -86,6 +86,14 @@ the creator exits. Two views coexist; revocation restores one while the other
 keeps its binding, and final alias removal or unmount releases code. Other
 filesystems and later changes to inode operations remain unmeasured.
 
+[Unnamed-inode KVM steps and CSVs](../experiments/rt-linking/inode-tmpfile-20261026/analysis.md)
+exercise ramfs `O_TMPFILE` creation in two views, descriptor transfer to a
+global receiver, and later `linkat` publication after creator exit and view
+unlink or revocation. Adding a name and reopening it preserve the inode
+binding. Exclusive temporary files remain unnamed, and a final cached name
+retains code after all descriptors close. Both public interfaces use the
+existing creation hooks and unchanged-source native versions.
+
 Scheduler-class tables remain at their original addresses because Linux uses
 their identity and address order. For an immutable shared table, pass
 `shared_object="stop_sched_class"` to `Session.link` (the same field in a

@@ -1,0 +1,13 @@
+interface,stage,view,step,code_units_alive
+library,unnamed descriptors,keep,15,1
+library,unnamed descriptors,revoke,16,1
+library,cached keep name only,keep,25,1
+library,cached keep name only,revoke,26,1
+library,final name removed,keep,29,0
+library,final name removed,revoke,30,0
+command,unnamed descriptors,keep,15,1
+command,unnamed descriptors,revoke,16,1
+command,cached keep name only,keep,25,1
+command,cached keep name only,revoke,26,1
+command,final name removed,keep,29,0
+command,final name removed,revoke,30,0

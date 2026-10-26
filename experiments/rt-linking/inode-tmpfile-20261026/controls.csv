@@ -1,0 +1,3 @@
+control,tests,verdict
+workload/source/object/retirement tests,43,pass
+prior mixed-object result readback,1,pass

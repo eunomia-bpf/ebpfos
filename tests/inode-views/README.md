@@ -25,3 +25,13 @@ with each image's actual configuration. The native observer needs no module
 BTF registration; replacement modules keep BTF and use the ordinary binding
 checks. [Ramfs analysis and CSVs](../../experiments/rt-linking/ramfs-20261026/analysis.md)
 record both the initial mismatch and successful runs.
+
+`runtime.process.tmpfile_check` uses `tmpfile.c` with the existing regular-file
+observer and two previously built native source versions. Separate creators
+transfer nine `O_TMPFILE` descriptors to a global receiver with `SCM_RIGHTS`.
+After view unlink/revocation, `linkat(AT_EMPTY_PATH)` publishes three names,
+three `O_EXCL` link attempts retain `ENOENT`, and three spare objects close
+without names. Reopen, dup and fork preserve identity and method selection.
+The final retained name pins code with all file descriptors closed; removing
+it releases code while the receiver and mount remain alive. Both the library
+and command are compared with separate native boots. [Steps and CSVs](../../experiments/rt-linking/inode-tmpfile-20261026/analysis.md).
