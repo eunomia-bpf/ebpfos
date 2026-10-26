@@ -1,0 +1,7 @@
+option,cohort,frozen_names,observed_variant_names,known_before,own_gains,own_losses,complete_load_gains,complete_load_losses,in_place_binding_measured
+A,old,3707,113,113,1,10,0,11,False
+A,new,1465,17,17,0,13,0,14,False
+B,old,3707,96,96,0,9,0,9,False
+B,new,1465,15,15,0,9,0,9,False
+C,old,3707,4,2,0,0,0,0,False
+C,new,1465,0,0,0,0,0,0,False
