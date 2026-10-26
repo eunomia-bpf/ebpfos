@@ -1,0 +1,15 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "raw": "results/p-verifier-scope-20261026",
+  "follow_raw": "results/p-verifier-scope-20261026/follow-control",
+  "source_archive": "results/p-verifier-scope-20261026/follow-host-source.tar.gz",
+  "selection_limit": 128,
+  "guest_jobs": 1,
+  "diagnostic": "pre-save four control IDs; complete one cached batch; remove only its generated analysis; restart for two additional disjoint batches, including one admitted control",
+  "controls": "C-control eight roots plus admitted root 565 from C-snapshot-01",
+  "frozen_names": "results/p-verifier-scope-20261026/frozen-names.json.gz",
+  "compiler_unchanged": true,
+  "loader_unchanged": true,
+  "verifier_limits_unchanged": true,
+  "whole_image_gains_measured": false
+}

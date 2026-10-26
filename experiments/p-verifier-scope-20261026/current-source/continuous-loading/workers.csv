@@ -1,0 +1,4 @@
+option,pid,ppid,observed_state,after,batches,whole_image_admission_gain_measured
+A,1155145,1,waiting for preceding batch,A-snapshot-01,0,False
+B,1155146,1,waiting for preceding batch,B-snapshot-01,0,False
+C,1155147,1,loading,C-snapshot-03,0,False

@@ -1,0 +1,5 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+0,trace_raw_output_initcall_start,True,libbpf_failure,False,not_checked,True
+1,trace_raw_output_initcall_level,True,libbpf_failure,False,not_checked,True
+2,trace_raw_output_initcall_finish,True,libbpf_failure,False,not_checked,True
+3,trace_event_raw_event_initcall_start,True,libbpf_failure,False,not_checked,True

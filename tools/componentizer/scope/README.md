@@ -113,3 +113,5 @@ compiler. `scope_recompile.py` measures all changed units before/after under
 one archived direct recipe and retains real code-generation failures. These
 compiler-output deltas are separate from whole-image admission deltas.
 The [registration and compiler steps](../../../experiments/p-verifier-scope-20261026/registration/analysis.md) retain the module/context/owner controls and both frozen-name joins.
+
+`tools/eval/whole_image/scope_follow.py` continues finite ready-object loads while the full affected preparation runs. It saves each selected batch before loading, excludes completed cohorts, resumes saved IDs after restart, and stops when the full affected measurement completes. Existing finite workers can finish first through `--after`; every completed batch gets a paragraph and CSV. It uses the existing offline verdict cache, loader and verifier settings. Its finite results do not establish whole-image gains or final function tiers.

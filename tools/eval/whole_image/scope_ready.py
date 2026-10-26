@@ -19,6 +19,22 @@ from scope_load import verify
 from subprograms import configure_names,collect_evidence
 
 
+def ready_objects(directory,excluded=(),limit=None,requested=None):
+    selected=[]
+    candidates=([directory/f'{index}.o.gz'for index in requested]if requested is not None else
+        sorted(directory.glob('*.o.gz'),key=lambda path:int(path.name.split('.')[0])))
+    for path in candidates:
+        index=int(path.name.split('.')[0])
+        if index in excluded:continue
+        try:
+            with gzip.open(path,'rb')as stream:
+                while stream.read(1<<20):pass
+        except(EOFError,OSError):continue # A preparation writer may still be packing it.
+        selected.append(index)
+        if requested is None and limit is not None and len(selected)>=limit:break
+    return selected
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['raw','work','source','report','build','kernel-build']:p.add_argument('--'+name,type=Path,required=True)
@@ -43,21 +59,18 @@ def main():
     excluded=set()
     for path in a.exclude:
         with gzip.open(path,'rt')as stream:excluded.update(int(json.loads(line)['id'])for line in stream)
-    selection=[]
+    requested=None
     if a.selection:
         with gzip.open(a.selection,'rt')as stream:requested=[int(json.loads(line)['id'])for line in stream]
-        candidates=[raw/'load-objects'/f'{index}.o.gz'for index in requested]
-    else:candidates=sorted((raw/'load-objects').glob('*.o.gz'),key=lambda path:int(path.name.split('.')[0]))
-    for path in candidates:
-        index=int(path.name.split('.')[0])
-        if index in excluded:continue
-        try:
-            with gzip.open(path,'rb')as stream:
-                while stream.read(1<<20):pass
-        except(EOFError,OSError):continue # The preparation writer can still be packing this object.
-        selection.append(index)
-        if not a.selection and len(selection)>=a.limit:break
+    selection=ready_objects(raw/'load-objects',excluded,a.limit,requested)
+    if requested is not None and selection!=[i for i in requested if i not in excluded]:
+        raise RuntimeError('saved selection has missing or incomplete load objects')
     rows={i:dict(id=i,function=baseline[i]['function'],compiled=True,verification='ready',admitted=False)for i in selection}
+    destination=raw/'ready-verification'/a.report.name;destination.mkdir(parents=True,exist_ok=True)
+    temporary=destination/'selection.tmp'
+    temporary.write_bytes(gzip.compress(
+        (''.join(json.dumps(dict(id=i,function=baseline[i]['function']))+'\n'for i in selection)).encode(),mtime=0))
+    temporary.replace(destination/'selection.jsonl.gz')
     print('ready scope objects',len(selection),flush=True)
     measured=verify(build,raw,selection,rows,work,a.module,a.guest_jobs)
     collect_evidence(list(rows.values()))
@@ -69,7 +82,6 @@ def main():
         whole_image_admission_gain_measured=False,recorded_at=time.time())
     (a.report/'results.csv').write_text('programs,own_body_admitted,complete_loads,reused,fresh_verdicts,whole_image_admission_gain_measured\n'+
         f"{len(rows)},{summary['own_body_admitted']},{summary['complete_loads']},{measured['reused']},{measured['fresh_verdicts']},False\n")
-    destination=raw/'ready-verification'/a.report.name;destination.mkdir(parents=True,exist_ok=True)
     (destination/'summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
     (destination/'functions.jsonl.gz').write_bytes(gzip.compress((''.join(json.dumps(r)+'\n'for r in rows.values())).encode(),mtime=0))
     print(json.dumps(summary),flush=True)

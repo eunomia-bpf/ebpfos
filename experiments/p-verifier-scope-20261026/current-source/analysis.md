@@ -27,3 +27,5 @@ The complete register-layout retries and CSVs are [B step 13](B-registers/analys
 [Step 23 and CSVs](ready-verification/C-snapshot-02/analysis.md) complete 93 additional disjoint C loads, all stopped at unresolved symbols before verification; full admission comparisons continue.
 
 [Step 24 and CSVs](ready-verification/C-snapshot-03/analysis.md) complete 64 additional disjoint C loads: 63 unresolved-symbol stops and one prototype stop, with no new admissions.
+
+[Step 25 and CSVs](continuous-loading/analysis.md) keep loading new prepared objects automatically, preserve selections across restarts, and retain both frozen lists and nine exact cached KVM outcomes; full gains and final tiers remain pending.

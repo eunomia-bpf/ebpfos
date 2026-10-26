@@ -1,0 +1,7 @@
+option,list,names,compiler_objects_available,selection_losses,new_compilation,new_binding_replay
+A,old,3707,3359,0,False,False
+A,new,1465,1465,0,False,False
+B,old,3707,3359,0,False,False
+B,new,1465,1465,0,False,False
+C,old,3707,3388,0,False,False
+C,new,1465,1465,0,False,False
