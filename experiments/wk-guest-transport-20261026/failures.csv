@@ -1,0 +1,14 @@
+scope,stage,class,programs
+own body,libbpf_failure,unresolved_symbol,15
+own body,not_checked,blocked_subprogram,3
+own body,not_checked,load_entry,3
+own body,verifier_failure,pointer_provenance,2
+own body,verifier_failure,offset_bounds,1
+own body,verifier_failure,verifier_limit,1
+complete load,libbpf_failure,unresolved_symbol,15
+complete load,verifier_failure,verifier_limit,4
+complete load,verifier_failure,btf_prototype,2
+complete load,verifier_failure,pointer_provenance,2
+complete load,verifier_failure,offset_bounds,1
+complete load,verifier_failure,other,1
+complete load,verifier_failure,loop_bound,1

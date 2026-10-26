@@ -1,0 +1,19 @@
+metric,value,scope
+interrupted_selected_programs,1024,completed finite transport recovery; no whole-image gain
+interrupted_verdicts_reused,262,completed finite transport recovery; no whole-image gain
+interrupted_fresh_guest_groups,2,completed finite transport recovery; no whole-image gain
+interrupted_fresh_complete_archives,0,completed finite transport recovery; no whole-image gain
+recovered_programs,32,completed finite transport recovery; no whole-image gain
+recovery_batch_size,1,completed finite transport recovery; no whole-image gain
+guest_cpus,4,completed finite transport recovery; no whole-image gain
+guest_memory_mb,4096,completed finite transport recovery; no whole-image gain
+recovery_KVM_attempts,32,completed finite transport recovery; no whole-image gain
+own_body_admitted,7,completed finite transport recovery; no whole-image gain
+complete_load_admitted,6,completed finite transport recovery; no whole-image gain
+fresh_own_body_admitted,7,completed finite transport recovery; no whole-image gain
+source_cache_reusable,32,completed finite transport recovery; no whole-image gain
+compiler_calls,0,completed finite transport recovery; no whole-image gain
+whole_census_complete,False,completed finite transport recovery; no whole-image gain
+completed_unique_programs,896,completed finite transport recovery; no whole-image gain
+completed_own_body_admitted,353,completed finite transport recovery; no whole-image gain
+completed_complete_load_admitted,343,completed finite transport recovery; no whole-image gain

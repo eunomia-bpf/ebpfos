@@ -1,0 +1,10 @@
+{
+  "source": "experiments/v-linking/f1-closed-abi-20261026/results.csv",
+  "source_commit": "fbc4fc7b7ea9dc4a4615089a6477d9b53181ef7f",
+  "source_sha256": "dc0723c39ea1cfd3de21baeafd420f050597f38642fe8db773ca07b11477cdbb",
+  "prior_source": "experiments/v-linking/f1-frozen-intake-20261026/results.csv",
+  "raw_source": "results/v-f1-closed-abi-20261026",
+  "compiler": "Clang/LLVM 18.1.3",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "scope": "completed V native KVM evidence intake; no new WK compiler or KVM call"
+}

@@ -1,0 +1,13 @@
+metric,before,after,unit,scope
+canonical_native_source_selections,14611,14616,source selections,completed native KVM reports; source plans are not eBPF admission/binding checks
+native_entry_bodies_switched,14646,14647,native entry bodies,completed native KVM reports; source plans are not eBPF admission/binding checks
+canonical_prepared_unsupported,24,19,source selections,completed native KVM reports; source plans are not eBPF admission/binding checks
+entry_states_checked,73230,73235,entry states,completed native KVM reports; source plans are not eBPF admission/binding checks
+whole_image_switch_restore_operations,4,4,operations,completed native KVM reports; source plans are not eBPF admission/binding checks
+native_oracle_matching_windows,5,5,workload windows,completed native KVM reports; source plans are not eBPF admission/binding checks
+observed_replaced_syscall_paths,29,29,paths,completed native KVM reports; source plans are not eBPF admission/binding checks
+new_verified_ebpf_admissions,0,0,functions,completed native KVM reports; source plans are not eBPF admission/binding checks
+frozen_3707_source_plan_losses,0,0,source selections,completed native KVM reports; source plans are not eBPF admission/binding checks
+frozen_1465_source_plan_losses,0,0,source selections,completed native KVM reports; source plans are not eBPF admission/binding checks
+WK_intake_compiler_calls,0,0,calls,completed native KVM reports; source plans are not eBPF admission/binding checks
+WK_intake_KVM_calls,0,0,calls,completed native KVM reports; source plans are not eBPF admission/binding checks
