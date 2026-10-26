@@ -1,0 +1,13 @@
+batch,image,function,plain_E_instructions_equal,instructions_equal_saved_WK
+wave09,baseline,propagate_mount_busy,True,True
+wave09,candidate,propagate_mount_busy,True,False
+wave09,baseline,__genradix_iter_peek_prev,True,True
+wave09,candidate,__genradix_iter_peek_prev,True,True
+wave09,baseline,__genradix_iter_peek,True,True
+wave09,candidate,__genradix_iter_peek,True,True
+earlier_unmeasured,baseline,trace_pid_list_is_set,True,True
+earlier_unmeasured,candidate,trace_pid_list_is_set,True,True
+earlier_unmeasured,baseline,hash_contains_ip,True,True
+earlier_unmeasured,candidate,hash_contains_ip,True,True
+earlier_unmeasured,baseline,ops_references_ip,True,True
+earlier_unmeasured,candidate,ops_references_ip,True,True

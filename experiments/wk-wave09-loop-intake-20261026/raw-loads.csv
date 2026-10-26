@@ -1,0 +1,25 @@
+batch,image,source_id,function,variant,rc,own_body_verdict,load_verification,protocol_rule_used,stock_verifier_attempted,global_root_verified,verifier_class,verifier_message,load_instructions
+wave09,baseline,14139,propagate_mount_busy,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 164,368
+wave09,baseline,14139,propagate_mount_busy,E,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 164,368
+wave09,baseline,15352,__genradix_iter_peek_prev,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 58,175
+wave09,baseline,15352,__genradix_iter_peek_prev,E,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 58,175
+wave09,baseline,15353,__genradix_iter_peek,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 81,169
+wave09,baseline,15353,__genradix_iter_peek,E,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 81,169
+wave09,candidate,14139,propagate_mount_busy,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 164,368
+wave09,candidate,14139,propagate_mount_busy,E,0,admitted,admitted,True,True,True,,,368
+wave09,candidate,15352,__genradix_iter_peek_prev,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 58,175
+wave09,candidate,15352,__genradix_iter_peek_prev,E,-13,rejected,verifier_failure,True,True,False,pointer_provenance,R0 invalid mem access 'scalar',175
+wave09,candidate,15353,__genradix_iter_peek,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 81,169
+wave09,candidate,15353,__genradix_iter_peek,E,-13,rejected,verifier_failure,True,True,False,pointer_provenance,R0 invalid mem access 'scalar',169
+earlier_unmeasured,baseline,7527,trace_pid_list_is_set,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 78,131
+earlier_unmeasured,baseline,7527,trace_pid_list_is_set,E,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 78,131
+earlier_unmeasured,baseline,6837,hash_contains_ip,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 151,173
+earlier_unmeasured,baseline,6837,hash_contains_ip,E,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 151,173
+earlier_unmeasured,baseline,6829,ops_references_ip,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 146,245
+earlier_unmeasured,baseline,6829,ops_references_ip,E,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 146,245
+earlier_unmeasured,candidate,7527,trace_pid_list_is_set,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 78,131
+earlier_unmeasured,candidate,7527,trace_pid_list_is_set,E,0,admitted,admitted,True,True,True,,,131
+earlier_unmeasured,candidate,6837,hash_contains_ip,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 151,173
+earlier_unmeasured,candidate,6837,hash_contains_ip,E,0,admitted,admitted,True,True,True,,,173
+earlier_unmeasured,candidate,6829,ops_references_ip,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 146,245
+earlier_unmeasured,candidate,6829,ops_references_ip,E,0,admitted,admitted,True,True,True,,,245
