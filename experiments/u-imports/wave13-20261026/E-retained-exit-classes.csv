@@ -1,0 +1,7 @@
+source_selection_class,observed_own_loop_failures,bytecode_failure_cause_isolated,whole_image_gain_measured
+eligible,37,False,False
+all unknown loops have assembly exits,17,False,False
+other unknown exit shapes,15,False,False
+all unknown loops have called exits,7,False,False
+mixed unknown exit shapes,2,False,False
+other unqualified,2,False,False

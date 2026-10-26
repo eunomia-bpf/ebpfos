@@ -1,0 +1,7 @@
+function,comparison,allowed,checkable,identical_ir,reason,differences,study_allowance,body_executed
+fileattr_fill_xflags,original_self,True,True,True,differential_effects_within_contract,0,False,False
+fileattr_fill_xflags,original_vs_A,False,True,,source_interface_differs,0,False,False
+fileattr_fill_xflags,original_vs_B,False,True,,source_interface_differs,0,False,False
+fileattr_fill_flags,original_self,True,True,True,differential_effects_within_contract,0,False,False
+fileattr_fill_flags,original_vs_A,False,True,,source_interface_differs,0,False,False
+fileattr_fill_flags,original_vs_B,False,True,,source_interface_differs,0,False,False

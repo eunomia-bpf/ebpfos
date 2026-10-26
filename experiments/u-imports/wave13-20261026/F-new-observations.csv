@@ -1,0 +1,5 @@
+cohort,new_observations,field_authority_refusals,destination_writability_refusals,functions
+WK,112,0,0,
+A,34,0,2,fileattr_fill_xflags;fileattr_fill_flags
+B,0,0,0,
+C,32,0,0,

@@ -1,0 +1,5 @@
+function,cohort,id,own_verdict,complete_verdict,failure_class,matched_fields,all_fields_equal,raw_archive,new_KVM_run
+fileattr_fill_xflags,A,14381,rejected,verifier_failure,memory_write_authority,8,True,results/p-verifier-scope-20261026/A-whole-current/kvm/batch-0a2674d787074441957000a95a4a2329-0-0-output.tar.gz,False
+fileattr_fill_flags,A,14382,rejected,verifier_failure,memory_write_authority,8,True,results/p-verifier-scope-20261026/A-whole-current/kvm/batch-0a2674d787074441957000a95a4a2329-0-0-output.tar.gz,False
+maximum_alignment,A,14432,not_checked,verifier_failure,btf_prototype,8,True,results/p-verifier-scope-20261026/A-whole-current/kvm/batch-0a2674d787074441957000a95a4a2329-0-0-output.tar.gz,False
+total_mapping_size,A,14431,rejected,verifier_failure,offset_bounds,8,True,results/p-verifier-scope-20261026/A-whole-current/kvm/batch-0a2674d787074441957000a95a4a2329-0-0-output.tar.gz,False

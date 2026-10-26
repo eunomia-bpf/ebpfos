@@ -1,0 +1,9 @@
+function,instruction,btf_id,type,source
+fileattr_fill_xflags,3,35297,file_kattr,argument
+fileattr_fill_xflags,5,35297,file_kattr,source_layout
+fileattr_fill_xflags,7,35297,file_kattr,source_layout
+fileattr_fill_xflags,28,35297,file_kattr,argument
+fileattr_fill_flags,4,35297,file_kattr,argument
+fileattr_fill_flags,6,35297,file_kattr,source_layout
+fileattr_fill_flags,7,35297,file_kattr,argument
+fileattr_fill_flags,34,35297,file_kattr,argument

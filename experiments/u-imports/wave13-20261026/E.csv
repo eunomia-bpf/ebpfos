@@ -1,0 +1,2 @@
+retained_WK_own_loop_failures,failure_names_preserved,new_observations,new_loop_refusals,new_E_declarations,new_verifier_rules,fresh_KVM_guests,new_admission_evidence,default_E_enabled,whole_image_gain_measured,source_inventory
+80,True,178,0,0,0,0,0,False,False,results/u-wave11-20261026/loop-exits/inventory.jsonl.gz
