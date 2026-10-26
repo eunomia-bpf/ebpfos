@@ -1,0 +1,8 @@
+step,metric,value,state,csv
+census,last_complete_verified_bindings,1465,fresh census pending,experiments/wk-census-tiers-20261026/results.csv
+census,scope_recorded_functions,0,all 20965 historical tiers unrecorded,experiments/wk-census-tiers-20261026/results.csv
+regression,retained_primary_outcomes,621/800,entry preparation and real KVM binding checks,experiments/wk-link-regression-20261025/results.csv
+change_study,policy,direct_only,committed compiler rebuilding; verifier results pending,experiments/wk-change-rerun-20261026/results.csv
+livepatch,median_worker_CPU_ratio,0.9079,KVM complete,experiments/eval/tty-baselines-20261026/results.csv
+trampoline,median_worker_CPU_ratio,0.9611,KVM complete,experiments/eval/tty-baselines-20261026/results.csv
+sched_ext,workload_result,unmeasured,separate configured image building,experiments/eval/sched-ext-baseline-20261026/results.csv

@@ -1290,3 +1290,7 @@ The [October25 P rebuilt-image replay/CSV](../../experiments/p-asm-files/rebuilt
 
 
 The October25 [views consolidation](../../experiments/org-20261025/kernel-views/analysis.md) first tries a partial relink of an older retained archive. Current view headers require `ebpfos_prog_native_result2`, absent from that archive's old BPF core. Keep the failed link and use complete matching source/configuration builds on both sides; repairing one missing symbol would not establish a consistent header closure. A fresh external hold module is built against the matching release and split BTF before the successful task-transition KVM replay.
+
+## Archived Python layout after organization, 2026-10-26
+
+The [WK recovery/CSV](../../experiments/wk-resume-20261026/analysis.md) finds an archived census runner missing its moved work-pool import, then resolving the cache import against the live repository instead of the archive. Copy the actual orchestration dependency and put the archived repository root on its Python search path; the frozen compiler stays unchanged. After source verification finishes, entry-tool capture also asks the old archive for the new tools/eval/whole_image directory. Select the census directory and guest module from the captured layout instead of assuming the live layout. Sixteen focused host controls include a real archived-package import; pending entry checks remain pending, not compiler or verifier rejections.
