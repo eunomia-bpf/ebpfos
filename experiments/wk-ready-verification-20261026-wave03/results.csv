@@ -1,0 +1,20 @@
+metric,value,scope
+programs,512,completed finite ready-object wave
+global_admitted,205,completed finite ready-object wave
+own_body_admitted,205,completed finite ready-object wave
+complete_load_admitted,201,completed finite ready-object wave
+verdicts_reused,186,completed finite ready-object wave
+reused_global_admissions,172,completed finite ready-object wave
+fresh_global_admissions,33,completed finite ready-object wave
+new_KVM_programs,326,completed finite ready-object wave
+new_KVM_guests,11,completed finite ready-object wave
+cached_for_source,512,completed finite ready-object wave
+compiler_calls,0,completed finite ready-object wave
+whole_census_complete,False,completed finite ready-object wave
+completed_batches_unique_programs,864,completed finite ready-object wave
+completed_batches_own_body_admitted,346,completed finite ready-object wave
+completed_batches_complete_load_admitted,337,completed finite ready-object wave
+unrecorded_tier_programs,512,missing A-F records; no fully proven count inferred
+verified_ebpf_running_historical,1465,whole image; 2026-10-24; fresh bindings pending
+native_source_relinkable,14611,canonical source selections; completed V frozen-intake KVM
+regression_matrix_changes,0,matrix remains stopped

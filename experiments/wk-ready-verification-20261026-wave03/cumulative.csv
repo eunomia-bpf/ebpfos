@@ -1,0 +1,6 @@
+scope,tier,programs,global_admitted,own_body_admitted,complete_load_admitted,closure_complete,verified_linked,status
+pilot,unrecorded,32,14,14,13,,,completed disjoint finite snapshot; no whole-image gain
+wave01,unrecorded,64,25,25,22,,,completed disjoint finite snapshot; no whole-image gain
+wave02,unrecorded,256,102,102,101,,,completed disjoint finite snapshot; no whole-image gain
+wave03,unrecorded,512,205,205,201,,,completed disjoint finite snapshot; no whole-image gain
+all completed snapshots,unrecorded,864,346,346,337,,,whole-image closure and entry bindings pending

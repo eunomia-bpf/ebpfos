@@ -1,0 +1,24 @@
+scope,stage,class,programs,reused,fresh
+own body,libbpf_failure,unresolved_symbol,271,11,260
+own body,verifier_failure,pointer_provenance,12,1,11
+own body,not_checked,load_entry,9,1,8
+own body,verifier_failure,offset_bounds,4,0,4
+own body,verifier_failure,loop_bound,4,0,4
+own body,verifier_failure,btf_prototype,3,0,3
+own body,verifier_failure,return_abi,1,0,1
+own body,verifier_failure,memory_write_authority,1,1,0
+own body,verifier_failure,memory_bounds,1,0,1
+own body,verifier_failure,field_authority,1,0,1
+complete load,libbpf_failure,unresolved_symbol,271,11,260
+complete load,verifier_failure,pointer_provenance,12,1,11
+complete load,verifier_failure,btf_prototype,7,0,7
+complete load,verifier_failure,loop_bound,6,0,6
+complete load,verifier_failure,offset_bounds,4,0,4
+complete load,verifier_failure,other,4,1,3
+complete load,verifier_failure,return_abi,1,0,1
+complete load,verifier_failure,verifier_limit,1,0,1
+complete load,verifier_failure,stack,1,0,1
+complete load,verifier_failure,memory_write_authority,1,1,0
+complete load,verifier_failure,memory_bounds,1,0,1
+complete load,verifier_failure,no_diagnostic,1,0,1
+complete load,verifier_failure,field_authority,1,0,1

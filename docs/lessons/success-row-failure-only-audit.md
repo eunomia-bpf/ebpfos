@@ -8,6 +8,17 @@ On 2026-10-10 [ffb9aceb](https://github.com/eunomia-bpf/ebpfos/commit/ffb9acebc)
 
 On October 11, the [completed C6 named-gradient readback/CSV](../history/wk-runs/wk-20261011T115921Z-completed-name-delta.md) assumed the historical table always supplied `verifier_class`. The saved source and reproduced `KeyError` show this optional diagnostic is absent on some older rows. Keeping missing diagnostics absent while requiring the actual three verdict flags reproduces +31 compiled/+18 own-body/+18 closed, with no losses, across the same 20,965 names. Seventeen named admission gains were previously unchecked; only one had a prior own-body rejection. An absent diagnostic is neither a rejection nor admission, and a gained admission need not repair a previously checked body. Both partial failed projections remain compressed beside the corrected readback; no KVM rerun follows from the host correction.
 
+The October 26 [32-object
+pilot](../../experiments/wk-ready-verification-20261026-pilot/analysis.md) summary
+inferred that its 14 cached verdicts were its 14 admissions. The unchanged per-function
+rows show 13 cached admissions, one cached unresolved-symbol failure and one fresh
+own-body success, loglevel. That fresh body has a separate complete-load
+pointer-provenance failure, so only 13 complete loads succeed. The corrected summary
+joins admitted, verdict_cached and load_verification independently; the
+source/loader/image and cumulative 14-own-body/13-complete-load totals stay unchanged.
+No compiler or KVM rerun is needed. Raw correction:
+`results/wk-ready-verification-20261026-pilot/summary-correction.json.gz`.
+
 ## Root cause
 
 The preceding selection had negative outcomes; its assumed failure schema did not apply to an admitted row. The [checkpoint analysis](../history/wk-runs/wk-gains-20261010T053749Z.md) identifies both failures directly. Absence of a failure field is not proof of missing source dependencies, and a successful verdict has no rejection cause to normalize.

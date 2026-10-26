@@ -1,0 +1,27 @@
+scope,rank,stage,class,programs,reused,fresh,tier
+own body,1,libbpf_failure,unresolved_symbol,438,20,418,unrecorded
+own body,2,verifier_failure,pointer_provenance,35,1,34,unrecorded
+own body,3,not_checked,load_entry,13,1,12,unrecorded
+own body,4,verifier_failure,offset_bounds,9,0,9,unrecorded
+own body,5,verifier_failure,btf_prototype,5,0,5,unrecorded
+own body,6,verifier_failure,return_abi,5,1,4,unrecorded
+own body,7,verifier_failure,memory_bounds,4,0,4,unrecorded
+own body,8,verifier_failure,loop_bound,4,0,4,unrecorded
+own body,9,verifier_failure,other,2,0,2,unrecorded
+own body,10,verifier_failure,global_linkage,1,0,1,unrecorded
+own body,11,verifier_failure,memory_write_authority,1,1,0,unrecorded
+own body,12,verifier_failure,field_authority,1,0,1,unrecorded
+complete load,1,libbpf_failure,unresolved_symbol,438,20,418,unrecorded
+complete load,2,verifier_failure,pointer_provenance,39,1,38,unrecorded
+complete load,3,verifier_failure,btf_prototype,12,0,12,unrecorded
+complete load,4,verifier_failure,offset_bounds,9,0,9,unrecorded
+complete load,5,verifier_failure,other,7,1,6,unrecorded
+complete load,6,verifier_failure,loop_bound,7,0,7,unrecorded
+complete load,7,verifier_failure,return_abi,5,1,4,unrecorded
+complete load,8,verifier_failure,memory_bounds,4,0,4,unrecorded
+complete load,9,verifier_failure,global_linkage,1,0,1,unrecorded
+complete load,10,verifier_failure,verifier_limit,1,0,1,unrecorded
+complete load,11,verifier_failure,stack,1,0,1,unrecorded
+complete load,12,verifier_failure,memory_write_authority,1,1,0,unrecorded
+complete load,13,verifier_failure,no_diagnostic,1,0,1,unrecorded
+complete load,14,verifier_failure,field_authority,1,0,1,unrecorded

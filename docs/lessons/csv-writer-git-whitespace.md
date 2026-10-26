@@ -7,6 +7,15 @@ Explicit LF preserves every parsed field; initial extracts, refusal and
 `publication-lf-repair.json.gz` remain under the cited compressed readback.
 Check staged new files as well as tracked worktree diffs: the latter omitted
 these newly created CSVs and did not expose their line endings.
+The October 26 [256-object verification
+wave](../../experiments/wk-ready-verification-20261026-wave02/analysis.md) repeats this
+at the batched publisher: default writer CRLF stops the dependent commit. Explicit LF
+preserves all parsed cells in the four extracts.
+`results/wk-ready-verification-20261026-wave02/publication-format.json.gz` records the
+comparison; reconstructed CRLF forms and a reproduced whitespace refusal remain
+alongside it. The first terminal diagnostic was not retained as a file. The successful
+commit follows 30m29s after the previous STATUS commit; compiler and KVM results do not
+change.
 
 V's [October 11 KOperation reader report/CSV](../../experiments/v-verifier/KOPERATION-READ-BOUNDS-20261011.md)
 repeated the default CSV terminator error. The staged whitespace check stopped
