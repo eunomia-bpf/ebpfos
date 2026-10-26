@@ -1,0 +1,9 @@
+option,repeat,id,function,rc,own_body_verdict,outcome_equal
+A,1,13857,sx_hashfn,-7,admitted,True
+A,1,13855,simple_xattr_hashfn,-7,admitted,True
+A,1,13861,simple_xattr_obj_hashfn,-7,admitted,True
+A,2,13855,simple_xattr_hashfn,-7,admitted,True
+A,2,13861,simple_xattr_obj_hashfn,-7,admitted,True
+A,2,13857,sx_hashfn,-7,admitted,True
+C,1,13295,poll_select_set_timeout,-22,admitted,True
+C,2,13295,poll_select_set_timeout,-22,admitted,True

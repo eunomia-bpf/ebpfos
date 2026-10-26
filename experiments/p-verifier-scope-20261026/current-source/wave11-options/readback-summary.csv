@@ -1,0 +1,2 @@
+changed_observations,previously_checked_unchanged_rows,new_checked_rows,retained_original_archives,new_archive_decodes,distinct_original_archives,all_new_actual_image_hashes_equal,compiler_calls,new_KVM_runs
+355,346,9,171,6,177,True,0,0

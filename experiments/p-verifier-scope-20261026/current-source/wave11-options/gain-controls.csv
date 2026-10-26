@@ -1,0 +1,9 @@
+option,repeat,id,function,expected_rc,rc,own_body_verdict,load_class,message,outcome_equal,full_fields,fresh_KVM,complete_load,tier
+A,1,13855,simple_xattr_hashfn,-7,-7,admitted,verifier_limit,The sequence of 8193 jumps is too complex.,True,True,True,False,unrecorded
+A,1,13857,sx_hashfn,-7,-7,admitted,verifier_limit,The sequence of 8193 jumps is too complex.,True,True,True,False,unrecorded
+A,1,13861,simple_xattr_obj_hashfn,-7,-7,admitted,verifier_limit,The sequence of 8193 jumps is too complex.,True,True,True,False,unrecorded
+A,2,13855,simple_xattr_hashfn,-7,-7,admitted,verifier_limit,The sequence of 8193 jumps is too complex.,True,True,True,False,unrecorded
+A,2,13857,sx_hashfn,-7,-7,admitted,verifier_limit,The sequence of 8193 jumps is too complex.,True,True,True,False,unrecorded
+A,2,13861,simple_xattr_obj_hashfn,-7,-7,admitted,verifier_limit,The sequence of 8193 jumps is too complex.,True,True,True,False,unrecorded
+C,1,13295,poll_select_set_timeout,-22,-22,admitted,loop_bound,infinite loop detected at insn 89,True,True,True,False,unrecorded
+C,2,13295,poll_select_set_timeout,-22,-22,admitted,loop_bound,infinite loop detected at insn 89,True,True,True,False,unrecorded
