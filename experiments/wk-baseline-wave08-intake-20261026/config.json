@@ -1,0 +1,17 @@
+{
+  "source_commit": "e3bd2dc3424d9e1998f0c406ca9c1cabff54f8e0",
+  "primary_raw": "results/p-verifier-scope-20261026/baseline-wave08-readback-20261026T2040Z",
+  "source_report": "experiments/p-verifier-scope-20261026/current-source/baseline-wave08",
+  "raw": "results/wk-baseline-wave08-intake-20261026",
+  "WK_compiler_calls": 0,
+  "WK_KVM_guests": 0,
+  "whole_image_gain_measured": false,
+  "final_tiers_recorded": false,
+  "per_load_batch_records_reparsed": false,
+  "per_load_batch_records": "exact comparison to completed WK batch08 readback; its 1024 raw triplets are not reparsed here",
+  "inherited_subprogram_cap": 2048,
+  "upstream_256_tested": false,
+  "missing_before_records": 0,
+  "before_records_with_unchecked_own_body": 6,
+  "initial_host_readback_failures": 1
+}

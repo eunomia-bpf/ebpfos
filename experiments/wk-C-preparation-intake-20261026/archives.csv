@@ -1,0 +1,6 @@
+scope,archive,SHA256,selected_programs,new_WK_guests
+earlier C load,results/p-verifier-scope-20261026/C-whole-width/kvm/batch-7262b16d99cc4dd5b4ff77a328ddcc3e-0-0-output.tar.gz,d81a6cdd50b83011b3d61f1dacc8be5b70afb0fedcc6e799872aaf860b76de83,1,0
+earlier C load,results/p-verifier-scope-20261026/C-whole-width/kvm/batch-711ddcd6670a4b39bf7f3bc6ee337984-0-0-output.tar.gz,7f5dd8f5e11e0bed81781acbf31f6179a586c9805288b306369dfc0bbd8057f9,4,0
+earlier C load,results/p-verifier-scope-20261026/C-whole-width/kvm/batch-2795a65085774cf99cca864236448904-0-0-output.tar.gz,fbbae0c6e1fa0b7d3adf38654f20421b35c3d367937c9fcc36e55efb2f588ccf,2,0
+earlier C load,results/p-verifier-scope-20261026/C-whole-width/kvm/batch-ba97c0d5043948d98ca3535d1fef6f0b-0-0-output.tar.gz,f68ed1670d52c1abb23acf4f893dd12c5871c730e666021509a85ffb04867821,1,0
+full-field C control,results/p-verifier-scope-20261026/C-before-preparation-20261026T2010Z/full-field-control/kvm/batch-field-transport-output.tar.gz,acd7f7f7019cfe2f063a3c98773a84783551845bad2025db361094852cd21b40,8,0

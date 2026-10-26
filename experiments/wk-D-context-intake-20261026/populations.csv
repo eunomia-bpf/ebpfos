@@ -1,0 +1,10 @@
+original,newly_compiled_by_C,D_context_detected,inspection_status,functions,tier
+False,False,False,inspected,418,unrecorded
+False,False,True,inspected,69,unrecorded
+False,True,False,inspected,2,unrecorded
+False,True,True,inspected,28,unrecorded
+True,False,False,inspected,14726,unrecorded
+True,False,False,physical_signature_mismatch,15,unrecorded
+True,False,True,inspected,1798,unrecorded
+True,True,False,inspected,244,unrecorded
+True,True,True,inspected,55,unrecorded

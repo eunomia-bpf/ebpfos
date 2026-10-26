@@ -1,0 +1,14 @@
+metric,value
+current_raw_records,17355
+baseline_D_records_equal,17026
+added_C_D_records_equal,329
+published_function_rows_equal,17355
+added_function_rows_equal,329
+baseline_C_bitcode_bytes_equal,17026
+saved_input_receipt_hashes_equal,606
+original_names,20965
+host_controls_retained,4
+WK_tool_builds,0
+WK_compiler_calls,0
+WK_KVM_guests,0
+initial_wrong_population_host_failures,1

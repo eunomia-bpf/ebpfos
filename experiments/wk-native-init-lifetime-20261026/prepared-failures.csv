@@ -1,0 +1,3 @@
+function,current_unit_status,missing_or_refused_symbol,reason
+free_workqueue_attrs,prepared,alloc_workqueue_attrs_noprof,source_unavailable
+is_endbr,prepared,is_endbr,native_entry_ibt

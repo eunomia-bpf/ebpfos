@@ -1,0 +1,3 @@
+list,names,baseline_compiled,C_compiled,C_compile_gains,C_compile_losses,D_context_functions,D_verifier_inputs_changed,binding_replay,final_tiers_recorded
+old,3707,3359,3388,29,0,191,0,False,False
+new,1465,1465,1465,0,0,38,0,False,False

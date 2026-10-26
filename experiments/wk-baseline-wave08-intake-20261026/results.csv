@@ -1,0 +1,13 @@
+metric,value,scope
+baseline_roots,7936,finished positive-option comparison readback; not whole-image gain
+per_load_own_admissions,2488,finished positive-option comparison readback; not whole-image gain
+per_load_complete_loads,2356,finished positive-option comparison readback; not whole-image gain
+source_inventory,21594,finished positive-option comparison readback; not whole-image gain
+global_body_proofs,2509,finished positive-option comparison readback; not whole-image gain
+positive_option_observations,628,finished positive-option comparison readback; not whole-image gain
+newly_resolved_before_states,21,finished positive-option comparison readback; not whole-image gain
+new_A_complete_gain_observations,1,finished positive-option comparison readback; not whole-image gain
+full_field_control_triplets,2,finished positive-option comparison readback; not whole-image gain
+input_hashes,46,finished positive-option comparison readback; not whole-image gain
+new_WK_compiler_calls,0,finished positive-option comparison readback; not whole-image gain
+new_WK_KVM_guests,0,finished positive-option comparison readback; not whole-image gain

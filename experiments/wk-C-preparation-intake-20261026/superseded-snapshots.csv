@@ -1,0 +1,3 @@
+source_report,scope,previous_pending_before,resolved_preparation_states,remaining_pending_before,historical_CSV_rewritten,in_place_binding_replayed
+wk-baseline-frontier-intake-20261026,positive C comparisons,5,5,0,False,False
+wk-scope-next-intervals-intake-20261026,all option observations in the fixed 1026-row interval,84,3,81,False,False

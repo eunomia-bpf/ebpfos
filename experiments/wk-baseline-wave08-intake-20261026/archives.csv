@@ -1,0 +1,3 @@
+case,archive,SHA256,KVM,CPU,RAM_MiB
+before,results/p-verifier-scope-20261026/baseline-wave08-readback-20261026T2040Z/gain-control/before/kvm/batch-field-transport-output.tar.gz,e4c8c5b9fdaa15539dd94808bf1c1899598a62477adbc8e0eee0e95c79e6ad6e,True,4,4096
+after,results/p-verifier-scope-20261026/baseline-wave08-readback-20261026T2040Z/gain-control/after/kvm/batch-field-transport-output.tar.gz,8d7e463611e226b7388ca51fda12d18406d3a2d953605d35ccbc9a8cda982978,True,4,4096

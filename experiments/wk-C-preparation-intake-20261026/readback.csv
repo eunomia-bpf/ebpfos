@@ -1,0 +1,17 @@
+metric,value,scope
+resolved_before_preparation_states,8,positive C roots with retained before preparation refusals; not whole-image net gain
+baseline_preparation_refusals,4605,positive C roots with retained before preparation refusals; not whole-image net gain
+baseline_roots_in_fixed_snapshot,6912,positive C roots with retained before preparation refusals; not whole-image net gain
+refusals_already_loaded,0,positive C roots with retained before preparation refusals; not whole-image net gain
+refusals_with_successful_global_checks,0,positive C roots with retained before preparation refusals; not whole-image net gain
+input_hashes_checked,63,positive C roots with retained before preparation refusals; not whole-image net gain
+raw_triplets_reparsed,16,positive C roots with retained before preparation refusals; not whole-image net gain
+retained_KVM_archives_checked,5,positive C roots with retained before preparation refusals; not whole-image net gain
+equal_before_C_own_objects,8,positive C roots with retained before preparation refusals; not whole-image net gain
+providers_compiled_in_C,5,positive C roots with retained before preparation refusals; not whole-image net gain
+C_own_admission_observations,8,positive C roots with retained before preparation refusals; not whole-image net gain
+C_complete_load_gains,0,positive C roots with retained before preparation refusals; not whole-image net gain
+full_field_controls_with_equal_outcomes,8,positive C roots with retained before preparation refusals; not whole-image net gain
+new_WK_compiler_calls,0,positive C roots with retained before preparation refusals; not whole-image net gain
+new_WK_KVM_runs,0,positive C roots with retained before preparation refusals; not whole-image net gain
+whole_image_gain_measured,False,positive C roots with retained before preparation refusals; not whole-image net gain

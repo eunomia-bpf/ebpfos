@@ -1,0 +1,3 @@
+case,id,full_field_bytes,source_and_control_equal,SHA256,projection
+before,12551,100409664,True,73ae7af36618fe0c5a71bfcc7df79a773c27ff7ab00278e04ec912874d87016f,False
+after,12551,100409664,True,73ae7af36618fe0c5a71bfcc7df79a773c27ff7ab00278e04ec912874d87016f,False

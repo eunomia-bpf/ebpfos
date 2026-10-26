@@ -1,0 +1,4 @@
+cohort,names,before_prepared,after_prepared,lost_prepared,gained_prepared,before_complete,after_complete,gained_complete,lost_complete,prepared_with_lifecycle_requirement,complete_with_lifecycle_requirement
+canonical-20965,20965,15113,15163,0,50,14640,14643,3,0,50,3
+census-3707,3707,3332,3354,0,22,3154,3157,3,0,22,3
+census-1465,1465,1446,1464,0,18,1378,1381,3,0,18,3

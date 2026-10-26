@@ -1,0 +1,5 @@
+control,returncode,expected_returncode,scope
+old rewriting expectation against current source,1,1,host diagnostic; no kernel body execution
+tools/componentizer/scope/test_source_context.py,0,0,host diagnostic; no kernel body execution
+tools/componentizer/scope/test_arguments.py,0,0,host diagnostic; no kernel body execution
+expanded CPU-name exclusion and repeated read-only modes,0,0,host diagnostic; no kernel body execution

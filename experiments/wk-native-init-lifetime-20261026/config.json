@@ -1,0 +1,39 @@
+{
+  "source_commit": "3fb975479aceabc526e7e4a8fbcc3e89897e0dd1",
+  "source_report": "experiments/v-linking/f1-init-lifetime-20261026",
+  "primary_raw": "results/v-f1-init-lifetime-20261026",
+  "execution": "results/v-f1-init-lifetime-20261026/run04",
+  "generic_rows": 87,
+  "supplemental_rows": 19,
+  "published_rows": 106,
+  "inventory_hashes": {
+    "results/v-f1-entry-aliases-20261026/units/inventory.json.gz": "f03578117e8bb97fced1764db7dfea22256203b92d628aa49a76554c770eef43",
+    "results/v-f1-init-lifetime-20261026/units/inventory.json.gz": "e7a7747f75463ff606f32756a637b1c1f81f6e10d1a86ad2befa50fc2a724a95"
+  },
+  "accepted_entry_manifest": "results/v-f1-source-closure-20261026/closure-variant02-versions/functions-ready.tsv",
+  "accepted_entry_manifest_SHA256": "bbb90b915448741364c1511a43614d2990a4ce82dd8a5d876fa2c3a0547d8997",
+  "accepted_entries": 44082,
+  "additional_entry_bindings": 0,
+  "producer_KVM_attempts_retained": 4,
+  "accepted_run_read_back": "run04",
+  "WK_compiler_calls": 0,
+  "WK_kernel_links": 0,
+  "WK_KVM_guests": 0,
+  "LLVM": "18.1.3",
+  "native_LTO": 0,
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "lifecycle_requirement": true,
+  "actual_image_SHA256": "c0bd57d549993fc47ed257cec265af5c2344636686a49ca022951d42e4a0df5f",
+  "scope": "readback of new completed native KVM run with enforced cold SYSTEM_RUNNING requirement; no WK execution or eBPF admission",
+  "retained_lifecycle_source_review": {
+    "async_sync_line": 1550,
+    "free_initmem_line": 1557,
+    "system_running_assignment_line": 1566,
+    "cold_read_line": 52,
+    "cold_refusal_line": 53,
+    "cold_journal_open_line": 55,
+    "manager_compile_macro": true,
+    "manager_BPF_CPU": "v3",
+    "scope": "retained source and build command readback; no new execution"
+  }
+}

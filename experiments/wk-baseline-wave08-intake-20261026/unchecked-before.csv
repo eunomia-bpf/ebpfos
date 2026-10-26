@@ -1,0 +1,7 @@
+option,id,function,before_own,before_rc,before_record_present,after_own,own_before_measured,tier
+A,5305,prb_read_valid,not_checked,-13,True,admitted,False,unrecorded
+A,6351,remove_hrtimer,not_checked,-13,True,admitted,False,unrecorded
+A,7454,trace_wake_hex,not_checked,-13,True,admitted,False,unrecorded
+A,7461,trace_ctx_hex,not_checked,-13,True,admitted,False,unrecorded
+B,4577,init_rt_rq,not_checked,-13,True,admitted,False,unrecorded
+B,4693,init_dl_rq,not_checked,0,True,admitted,False,unrecorded

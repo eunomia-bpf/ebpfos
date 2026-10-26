@@ -1,0 +1,3 @@
+case,id,function,rc,own_body_verdict,complete_load,message,full_fields,whole_image
+before,12551,should_skip_region,-13,rejected,False,R1 invalid mem access 'scalar',True,False
+after,12551,should_skip_region,0,admitted,True,,True,False

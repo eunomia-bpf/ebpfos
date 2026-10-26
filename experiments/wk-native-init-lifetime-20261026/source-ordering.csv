@@ -1,0 +1,6 @@
+property,value,scope,evidence
+async_init_finished_before_free,True,retained kernel source order,async_synchronize_full line 1550; free_initmem line 1557
+init_free_precedes_system_running,True,retained kernel source order,free_initmem line 1557; SYSTEM_RUNNING assignment line 1566
+failed_lifecycle_read_refuses_cold_open,True,retained manager source order,running_state line 52; error return line 53; journal open line 55
+lifecycle_compile_macro_enabled,True,recorded successful manager build,-DRT_NATIVE_REQUIRE_RUNNING
+manager_BPF_CPU,v3,recorded manager build; separate from census BPF v4,-mcpu=v3
