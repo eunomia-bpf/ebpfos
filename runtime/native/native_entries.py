@@ -65,7 +65,8 @@ def source_entry_reusable(command, names, work, label, out):
             frontend.is_file() and json.loads(gzip.decompress(frontend.read_bytes()).split(b'\n',1)[0])['argv']==list(map(str,expected)))
 
 
-def reservation_sources(functions, base, source, entry_report=None, *, available_sources=None):
+def reservation_sources(functions, base, source, entry_report=None, *, available_sources=None,
+                        source_identities=None):
     from runtime.link.source_names import source_manifest
     names = [name.strip() for name in Path(functions).read_text().splitlines()
              if name.strip() and not name.lstrip().startswith('#')] if functions else []
@@ -80,6 +81,8 @@ def reservation_sources(functions, base, source, entry_report=None, *, available
                 names.append(row['function'])
     names = list(dict.fromkeys(names))
     options = {} if available_sources is None else dict(available_sources=available_sources)
+    if source_identities is not None:
+        options['source_identities']=source_identities
     return source_manifest(names, base, source, **options)
 
 
@@ -107,7 +110,8 @@ def aggregate_members(members, replacements, selected, aggregate):
     return combined, ordered
 
 
-def reserve_archive(*, rows, base, archive, replacements, work, out, helper, run):
+def reserve_archive(*, rows, base, archive, replacements, work, out, helper, run,
+                    source_identities=None):
     """Use the existing C++ reservation/ABI proof on the configured source cut.
 
     Linux's initcall selector is derived from separate TUs, before aggregation.
@@ -131,6 +135,19 @@ def reserve_archive(*, rows, base, archive, replacements, work, out, helper, run
                              if not row.get('source_error')))
     flags = shlex.split(subprocess.check_output(
         ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', '--system-libs'], text=True))
+    if source_identities:
+        selected_names={row['function']for row in rows if not row.get('source_error')}
+        identities=json.loads(Path(source_identities).read_text())
+        selected_identities=work/'source-identities.json'
+        selected_identities.write_text(json.dumps(dict(functions=[r for r in identities['functions']
+            if r['function']in selected_names]))+'\n')
+        identity_tool=work/'native-source-names'
+        run('source-name-tool',['clang++-18','-O1',*flags,'-std=c++17','-fexceptions',
+            helper/'native_source_names.cpp','-o',identity_tool])
+        restored=work/'source-names.bc'
+        run('source-names',[identity_tool,'--restore',merged,selected_identities,
+                            restored,out/'source-names.json'])
+        merged=restored
     tool = work / 'reserve-entry-slots'
     run('entry-reservation-tool', ['clang++-18', '-O1', *flags, '-std=c++17',
         '-fexceptions', helper / 'reserve_entry_slots.cpp', '-o', tool])

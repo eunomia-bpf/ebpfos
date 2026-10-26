@@ -1,0 +1,124 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Join source definitions by their declaration and compilation unit, not a
+// linker-assigned numeric suffix. All renaming precedes native code generation.
+#include <llvm/Bitcode/BitcodeWriter.h>
+#include <llvm/IR/DebugInfoMetadata.h>
+#include <llvm/IR/Module.h>
+#include <llvm/IR/Verifier.h>
+#include <llvm/IRReader/IRReader.h>
+#include "native_alias.h"
+#include <llvm/Support/FileSystem.h>
+#include <llvm/Support/JSON.h>
+#include <llvm/Support/Path.h>
+#include <llvm/Support/SourceMgr.h>
+#include <fstream>
+#include <map>
+#include <set>
+#include <stdexcept>
+#include <tuple>
+using namespace llvm;
+using Identity=std::tuple<std::string,unsigned,std::string,std::string>;
+static std::string path(const DIFile *file) {
+ if(!file)return {};
+ SmallString<256> result;
+ if(!sys::path::is_absolute(file->getFilename()))result=file->getDirectory();
+ sys::path::append(result,file->getFilename());sys::path::remove_dots(result,true);
+ return result.str().str();
+}
+static Identity identity(Function &function) {
+ auto *scope=function.getSubprogram();
+ if(!scope)return {};
+ return {path(scope->getFile()),scope->getLine(),scope->getName().str(),
+         scope->getUnit()?path(scope->getUnit()->getFile()):""};
+}
+static bool complete(const Identity &key) {
+ return !std::get<0>(key).empty()&&std::get<1>(key)&&
+        !std::get<2>(key).empty()&&!std::get<3>(key).empty();
+}
+static void report(StringRef file,json::Object object) {
+ std::ofstream output(file.str());output<<formatv("{0:2}\n",json::Value(std::move(object))).str();
+ if(!output)throw std::runtime_error("cannot write source-name report");
+}
+int main(int argc,char **argv)try {
+ bool read=argc==5&&StringRef(argv[1])=="--read";
+ bool restore=argc==6&&StringRef(argv[1])=="--restore";
+ if(!read&&!restore)throw std::runtime_error(
+  "native-source-names --read SOURCE.bc NAMES REPORT.json | --restore INPUT.bc IDENTITIES.json OUTPUT.bc REPORT.json");
+ LLVMContext context;SMDiagnostic diagnostic;
+ auto module=parseIRFile(argv[2],diagnostic,context);
+ if(!module){diagnostic.print(argv[0],errs());return 1;}
+ if(read) {
+  std::ifstream input(argv[3]);if(!input)throw std::runtime_error("cannot read names");
+  json::Array rows;std::set<std::string> names;std::string name;
+  while(input>>name) {
+   if(!names.insert(name).second)throw std::runtime_error("duplicate source request");
+   auto *function=module->getFunction(name);Identity key=function?identity(*function):Identity{};
+   json::Object row{{"function",name},{"status",function&&!function->isDeclaration()&&complete(key)?
+    "definition":"missing_complete_source_definition"}};
+   if(function&&!function->isDeclaration()&&complete(key)) {
+    row["file"]=std::get<0>(key);row["line"]=std::get<1>(key);
+    row["source_function"]=std::get<2>(key);row["unit"]=std::get<3>(key);
+    row["calling_convention"]=unsigned(function->getCallingConv());
+    row["physical_parameters"]=function->arg_size();
+    auto *scope=function->getSubprogram();
+    row["source_type_entries"]=scope->getType()?scope->getType()->getTypeArray().size():0;
+   }
+   rows.push_back(std::move(row));
+  }
+  if(!input.eof())throw std::runtime_error("invalid source requests");
+  report(argv[4],json::Object{{"functions",std::move(rows)}});return 0;
+ }
+ auto bytes=MemoryBuffer::getFile(argv[3]);if(!bytes)throw std::runtime_error("missing source identities");
+ auto parsed=json::parse((*bytes)->getBuffer());
+ if(!parsed)throw std::runtime_error(toString(parsed.takeError()));
+ auto *object=parsed->getAsObject();auto *rows=object?object->getArray("functions"):nullptr;
+ if(!rows)throw std::runtime_error("invalid source identities");
+ std::map<Identity,std::vector<Function *>> definitions;
+ for(auto &function:*module)if(!function.isDeclaration()&&complete(identity(function)))
+  definitions[identity(function)].push_back(&function);
+ std::map<Function *,std::string> names;std::set<std::string> targets;json::Array records;
+ for(auto &value:*rows) {
+  auto *row=value.getAsObject();if(!row)throw std::runtime_error("invalid source identity row");
+  auto status=row->getString("status");if(status!="definition")continue;
+  auto name=row->getString("function"),file=row->getString("file"),
+       source=row->getString("source_function"),unit=row->getString("unit");
+  auto line=row->getInteger("line");
+  if(!name||!file||!source||!unit||!line||*line<=0)throw std::runtime_error("incomplete source identity");
+  Identity key{file->str(),unsigned(*line),source->str(),unit->str()};
+  auto &found=definitions[key];
+  // The caller supplies identities for its selected source cut. A spelling
+  // already present in another TU cannot stand in for a missing declaration.
+  if(found.empty())throw std::runtime_error("missing selected source declaration: "+name->str());
+  if(found.size()!=1||!targets.insert(name->str()).second)
+   throw std::runtime_error("ambiguous source declaration: "+name->str());
+  auto *function=found[0];auto [where,inserted]=names.emplace(function,name->str());
+  if(!inserted&&where->second!=*name)throw std::runtime_error("two names for one source definition");
+  if(auto *alias=module->getNamedAlias(*name)) {
+   if(ebpfos::native_set::nativeAliasTarget(*alias)!=function)
+    throw std::runtime_error("source alias does not name this definition");
+   if(ebpfos::native_set::materializeNativeAlias(*module,*name)!=function)
+    throw std::runtime_error("cannot retain source alias definition");
+  }
+  if(function->getName()!=*name) {
+   if(!function->hasLocalLinkage())throw std::runtime_error("external source spelling changed");
+   records.push_back(json::Object{{"before",function->getName().str()},{"after",name->str()},
+     {"file",file->str()},{"line",*line},{"unit",unit->str()}});
+  }
+ }
+ // Vacate only colliding local symbols. LLVM references follow GlobalValue
+ // renaming; externally visible function and data names never move.
+ for(auto &[function,name]:names)if(auto *other=module->getNamedValue(name))if(other!=function) {
+  auto *local=dyn_cast<Function>(other);
+  if(!local||!local->hasLocalLinkage())throw std::runtime_error("source name collides with external symbol");
+  local->setName("__ebpfos_displaced_local_"+local->getName());
+ }
+ for(auto &[function,name]:names)if(function->getName()!=name)
+  function->setName("__ebpfos_restoring_local_"+function->getName());
+ for(auto &[function,name]:names)function->setName(name);
+ if(verifyModule(*module,&errs()))return 1;
+ std::error_code error;raw_fd_ostream output(argv[4],error,sys::fs::OF_None);
+ if(error)throw std::runtime_error(error.message());WriteBitcodeToFile(*module,output);
+ report(argv[5],json::Object{{"matched",names.size()},{"renamed",std::move(records)},
+  {"scope","source declaration names only; no ABI, instruction or callable permission change"}});
+ return 0;
+}catch(const std::exception &error){errs()<<error.what()<<'\n';return 1;}

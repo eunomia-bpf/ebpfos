@@ -64,6 +64,7 @@ def main():
  p.add_argument('--scalar-import-image',type=Path,help='Current ELF identifying native function imports separately from data')
  p.add_argument('--entry-functions',type=Path,help='Named C functions requiring reserved native entry instructions; callable contracts remain checked separately')
  p.add_argument('--entry-type-functions',type=Path,help='Selected definitions whose actual C function-pointer types must be retained in BTF')
+ p.add_argument('--entry-source-identities',type=Path,help='Compiler source declarations and compilation units for native symbol names')
  p.add_argument('--partial-entry-reservations',action='store_true',help='Retain source preparation refusals while building the supported entries; this does not authorize an incomplete link unit')
  p.add_argument('--native-import-functions',type=Path,help='Unchanged C functions exposed by ordinary GPL exports for native versions')
  p.add_argument('--native-exports',type=Path,help='Public function or variable/owner requests for ordinary module exports')
@@ -190,7 +191,10 @@ def main():
   # The frozen tree is extracted lazily below. Check availability in its Git
   # tree, rather than the live checkout or the already extracted subset.
   source_paths=run('entry-source-paths',['git','-C',repository/'kernel','ls-tree','-r','--name-only',pin]).decode().splitlines()
-  entry_rows=reservation_sources(a.entry_functions,base,source,a.entry_report,available_sources=source_paths)
+  identities=({r['function']:r for r in json.loads(a.entry_source_identities.read_text())['functions']
+               if r['status']=='definition'}if a.entry_source_identities else None)
+  entry_rows=reservation_sources(a.entry_functions,base,source,a.entry_report,
+      available_sources=source_paths,source_identities=identities)
   objects.update(str(source_member(row).with_suffix(''))for row in entry_rows if not row.get('source_error'))
   (o/'native-entry-intake.json.gz').write_bytes(gzip.compress(json.dumps(entry_rows).encode()))
  for stem in support_units:
@@ -234,8 +238,9 @@ def main():
   for row in entry_rows:
    if not row.get('source_error'):
     stem=str(source_member(row).with_suffix(''))
-    source_entries.setdefault(stem,[]).append(row['function'])
-    if row['function']in type_names:source_types.setdefault(stem,[]).append(row['function'])
+    declared=row.get('source_function',row['function'])
+    source_entries.setdefault(stem,[]).append(row.get('source_entry',declared))
+    if row['function']in type_names:source_types.setdefault(stem,[]).append(declared)
   abi_tool=source_entry_tool(w/'source-entry-abi',ROOT/'tools/componentizer/native_set',run)
   if source_types:type_tool=source_type_tool(w/'source-type-abi',ROOT/'tools/componentizer/native_set',run)
  elif a.entry_type_functions:p.error('--entry-type-functions requires source entry selection')
@@ -315,7 +320,7 @@ def main():
   from runtime.native.native_entries import reserve_archive
   link_archive,order_archive,replacements=reserve_archive(rows=entry_rows,base=base,
       archive=archive,replacements=replacements,work=w/'entry-reservations',out=o,
-      helper=helper,run=run)
+      helper=helper,run=run,source_identities=a.entry_source_identities)
  tool_hashes={str(path.relative_to(tool_root)):hashlib.sha256(path.read_bytes()).hexdigest()
               for path in tool_root.rglob('*') if path.is_file()}
  record=dict(kernel=pin,parent=parent,tools=tool_hashes,base=str(base),archive=str(link_archive),initcall_archive=str(order_archive),native_set=str(native),declarations=str(a.native_set.resolve()),replacements=replacements,extra_objects=list(map(str,extras)),canonical_inputs_copied=False)

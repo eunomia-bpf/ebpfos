@@ -73,7 +73,8 @@ def resolve_source_manifest(rows, directory):
     return result
 
 
-def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sources=None):
+def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sources=None,
+                    source_identities=None):
     """Keep an intake refusal for every name lacking one configured definition.
 
     The native archive identifies the actual TU, including header definitions.
@@ -86,6 +87,7 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
     available_sources = (None if available_sources is None else
                          {Path(path) for path in available_sources})
     requested = list(dict.fromkeys(names))
+    source_identities = source_identities or {}
     if not requested:
         raise ValueError('empty function-name list')
     output = subprocess.check_output(
@@ -93,10 +95,13 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
         text=True)
     owners = defaultdict(set)
     weak_owners = defaultdict(set)
+    public_symbols = set()
     member = None
     import_prefix = '__ebpfos_native_import_'
     wanted = set(requested) | {import_prefix+name for name in requested
                                if not name.startswith(import_prefix)}
+    wanted.update(row['source_function'] for name,row in source_identities.items()
+                  if name in requested)
     for line in output.splitlines():
         if line.endswith('.o:'):
             member = Path(line[:-1])
@@ -104,11 +109,16 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
         fields = line.split()
         if member and len(fields) >= 2 and fields[0] in wanted and fields[1] in ('t', 'T', 'w', 'W'):
             (weak_owners if fields[1] in ('w', 'W') else owners)[fields[0]].add(member)
+            if fields[1] in ('T','W'):
+                public_symbols.add(fields[0])
     # Match ordinary ELF resolution: a real definition overrides a weak
     # fallback, even when the strong definition lacks a usable C recipe.
     for name in wanted:
         if not owners[name]:
             owners[name] = weak_owners[name]
+    for name in requested:
+        if name in source_identities and not owners[name]:
+            owners[name] = set(owners[source_identities[name]['source_function']])
     symbols = {name: name for name in requested}
     for name in requested:
         alias = import_prefix+name
@@ -153,8 +163,19 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
                 relative = old.resolve().relative_to(original)
             except ValueError:
                 continue
+            if name in source_identities:
+                try:
+                    unit = Path(source_identities[name]['unit']).relative_to(original)
+                except ValueError:
+                    continue
+                if relative != unit:
+                    continue
             recipes.add((relative, command))
         row = dict(id=ident, function=name, source='', module='')
+        if name in source_identities:
+            row['source_function'] = source_identities[name]['source_function']
+            row['source_entry'] = name if name in public_symbols else row['source_function']
+            row['source_identity'] = source_identities[name]
         if symbols[name] != name:
             row['source_symbol'] = symbols[name]
         if not owners[name]:
