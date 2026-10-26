@@ -1,0 +1,14 @@
+first_missing_symbol,programs
+__alloc_frozen_pages_noprof,17
+__ebpfos_bound_tp_func_contention_begin,14
+__ebpfos_bound_apic_call_read,8
+down_write,7
+vprintk_emit,4
+__ebpfos_bound_tp_func_irq_matrix_assign_system,4
+__ebpfos_bound_tp_func_read_msr,2
+__ebpfos_bound_tp_func_irq_matrix_alloc,2
+__per_cpu_start,1
+generic_exec_single,1
+__ebpfos_bound_tp_func_irq_matrix_alloc_managed,1
+__ebpfos_bound_apic_call_eoi,1
+ftrace_call,1

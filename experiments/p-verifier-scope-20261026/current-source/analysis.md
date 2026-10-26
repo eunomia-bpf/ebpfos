@@ -25,3 +25,5 @@ The complete register-layout retries and CSVs are [B step 13](B-registers/analys
 [Step 22 and CSVs](field-transport/analysis.md) share the common authority table while preserving all frozen input bytes and nine KVM verdicts; this reduces staged data without changing the compiler or verifier.
 
 [Step 23 and CSVs](ready-verification/C-snapshot-02/analysis.md) complete 93 additional disjoint C loads, all stopped at unresolved symbols before verification; full admission comparisons continue.
+
+[Step 24 and CSVs](ready-verification/C-snapshot-03/analysis.md) complete 64 additional disjoint C loads: 63 unresolved-symbol stops and one prototype stop, with no new admissions.

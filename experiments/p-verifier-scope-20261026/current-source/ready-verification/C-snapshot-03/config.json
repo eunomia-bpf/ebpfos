@@ -1,0 +1,10 @@
+{
+  "option": "C",
+  "raw": "results/p-verifier-scope-20261026/C-whole-width",
+  "subset": "64 prepared affected roots, disjoint from all preceding C cohorts",
+  "compiler_recoveries_in_subset": 17,
+  "baseline": "results/wk-20261026T031352Z",
+  "worker": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-snapshot-03/worker.json.gz",
+  "recipe": "same frozen tools and 17 stages, repaired narrow-result codegen; byte-preserving common authority table; unchanged budgets",
+  "scope": "complete finite KVM batch, not a whole-image C gain or final tier"
+}
