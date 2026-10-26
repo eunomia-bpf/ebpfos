@@ -14,12 +14,13 @@
   "compiler_framework_changes": "held pending full whole-image and both frozen binding lists",
   "later_collections": [
     "results/wk-link-census-20261026T031352Z/cache-collection-02-command.json.gz",
-    "results/wk-link-census-20261026T031352Z/cache-collection-03-command.json.gz"
+    "results/wk-link-census-20261026T031352Z/cache-collection-03-command.json.gz",
+    "results/wk-link-census-20261026T031352Z/cache-collection-05-command.json.gz"
   ],
   "archives": [
     "results/wk-20261026T011808Z/units.zip",
     "results/wk-20261026T011808Z/objects.zip"
   ],
-  "current_collection_target_met": false,
-  "next_collection": "after compilation joins and releases temporary phase pins"
+  "current_collection_target_met": true,
+  "next_collection": "only when measured cache pressure requires it"
 }

@@ -1,0 +1,2 @@
+function,compiler_failure_class,compiler_diagnostic,baseline,scope
+con_unify_unimap,codegen: BPF stack limit exceeded,bpf_natural_spills con_unify_unimap slots=15,/workspaces/repository/results/wk-20261024T075947Z,compiler-output coverage difference; compiler and recipe differ; no causal attribution

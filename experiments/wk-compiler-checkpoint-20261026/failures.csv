@@ -1,0 +1,58 @@
+rank,compiler_failure_class,original_functions,owner,scope
+1,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2205,SC,completed host compilation; verifier and bindings pending
+2,assembly: typed CPU/context storage binding required,1901,U,completed host compilation; verifier and bindings pending
+3,assembly: opcode=CLI; effect instruction requires its lowering: CLI,81,P,completed host compilation; verifier and bindings pending
+4,codegen: BPF stack limit exceeded,36,U,completed host compilation; verifier and bindings pending
+5,codegen: unsupported argument ABI,32,V,completed host compilation; verifier and bindings pending
+6,assembly: opcode=STI; effect instruction requires its lowering: STI,31,P,completed host compilation; verifier and bindings pending
+7,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,14,V,completed host compilation; verifier and bindings pending
+8,codegen: only small returns supported,14,V,completed host compilation; verifier and bindings pending
+9,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P,completed host compilation; verifier and bindings pending
+10,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,12,V,completed host compilation; verifier and bindings pending
+11,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,8,V,completed host compilation; verifier and bindings pending
+12,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,7,P,completed host compilation; verifier and bindings pending
+13,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,6,P,completed host compilation; verifier and bindings pending
+14,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,5,P,completed host compilation; verifier and bindings pending
+15,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",4,P,completed host compilation; verifier and bindings pending
+16,assembly: opcode=MOV64cr; control-register transfer lacks its reviewed full-width operation,4,P,completed host compilation; verifier and bindings pending
+17,assembly: opcode=STAC; effect instruction requires its lowering: STAC,4,P,completed host compilation; verifier and bindings pending
+18,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,4,P,completed host compilation; verifier and bindings pending
+19,codegen: unsupported LLVM opcode,4,U,completed host compilation; verifier and bindings pending
+20,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P,completed host compilation; verifier and bindings pending
+21,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P,completed host compilation; verifier and bindings pending
+22,codegen: aggregate returns are not supported,3,V,completed host compilation; verifier and bindings pending
+23,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,2,P,completed host compilation; verifier and bindings pending
+24,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,P,completed host compilation; verifier and bindings pending
+25,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",2,P,completed host compilation; verifier and bindings pending
+26,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P,completed host compilation; verifier and bindings pending
+27,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,P,completed host compilation; verifier and bindings pending
+28,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",2,P,completed host compilation; verifier and bindings pending
+29,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,P,completed host compilation; verifier and bindings pending
+30,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,P,completed host compilation; verifier and bindings pending
+31,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,P,completed host compilation; verifier and bindings pending
+32,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P,completed host compilation; verifier and bindings pending
+33,assembly: opcode=LTRr; effect instruction requires its lowering: LTRr,1,P,completed host compilation; verifier and bindings pending
+34,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,P,completed host compilation; verifier and bindings pending
+35,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,P,completed host compilation; verifier and bindings pending
+36,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,P,completed host compilation; verifier and bindings pending
+37,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,V,completed host compilation; verifier and bindings pending
+38,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,P,completed host compilation; verifier and bindings pending
+39,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,P,completed host compilation; verifier and bindings pending
+40,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P,completed host compilation; verifier and bindings pending
+41,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,P,completed host compilation; verifier and bindings pending
+42,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,P,completed host compilation; verifier and bindings pending
+43,"codegen: aggregate returns are not supported
+
+bpf_natural_spills find_cpio_data slots=#",1,V,completed host compilation; verifier and bindings pending
+44,"codegen: only small returns supported
+
+bpf_natural_spills __x64_sys_mount slots=#",1,V,completed host compilation; verifier and bindings pending
+45,"codegen: only small returns supported
+
+bpf_natural_spills copy_mnt_id_req slots=#",1,V,completed host compilation; verifier and bindings pending
+46,"codegen: only small returns supported
+
+bpf_natural_spills exit_robust_list slots=#",1,V,completed host compilation; verifier and bindings pending
+47,"codegen: only small returns supported
+
+bpf_natural_spills genregs_set slots=#",1,V,completed host compilation; verifier and bindings pending

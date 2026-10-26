@@ -1,0 +1,14 @@
+{
+  "raw": "results/wk-link-census-20261026T031352Z",
+  "source_run": "results/wk-20261026T031352Z",
+  "compiler_identity": "results/wk-20261026T031352Z/identity.json.gz",
+  "compiler_snapshot": "results/wk-20261026T011808Z",
+  "llvm": "LLVM 18.1.3; captured compiler binaries",
+  "recipe": "direct; explicit empty check scope; no retired inserted-check passes",
+  "image_build": ".build/wk-link-image/image",
+  "original_functions": 20965,
+  "scope": "completed host compilation and field metadata only; source KVM and entry binding comparisons pending",
+  "frozen_names": "results/p-preserve-native-imports-20261025/frozen-names.json.gz",
+  "cache_command": "results/wk-link-census-20261026T031352Z/cache-collection-05-command.json.gz",
+  "compiler_framework_changes": "uncommitted pending full whole-image gain and both frozen binding lists"
+}

@@ -1,0 +1,3 @@
+cohort,names,present,compiled,compiler_failed,absent,verified_linked,scope
+old,3707,3707,3359,348,0,,compilation only; frozen entry binding comparison pending
+new,1465,1465,1465,0,0,,compilation only; frozen entry binding comparison pending

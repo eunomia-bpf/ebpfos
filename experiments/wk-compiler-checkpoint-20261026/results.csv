@@ -1,0 +1,25 @@
+step,metric,value,scope,source
+compilation,original_denominator,20965,completed host compilation; no admission or binding claim,results/wk-20261026T031352Z/compiler-checkpoint.json.gz
+compilation,inventory,21594,completed host compilation; no admission or binding claim,results/wk-20261026T031352Z/compiler-checkpoint.json.gz
+compilation,compiled_originals,16539,completed host compilation; no admission or binding claim,results/wk-20261026T031352Z/compiler-checkpoint.json.gz
+compilation,compiled_auxiliary,487,completed host compilation; no admission or binding claim,results/wk-20261026T031352Z/compiler-checkpoint.json.gz
+compilation,compiled_total,17026,completed host compilation; no admission or binding claim,results/wk-20261026T031352Z/compiler-checkpoint.json.gz
+compilation,source_roots_with_uncompiled_callees,11441,completed host compilation; no admission or binding claim,results/wk-20261026T031352Z/compiler-checkpoint.json.gz
+field_metadata,added_rows,26283,host field analysis; no body execution,results/wk-20261026T031352Z/terminal-field-authority.json.gz
+field_metadata,compiler_body_calls,0,host field analysis; no body execution,results/wk-20261026T031352Z/terminal-field-authority.json.gz
+field_metadata,final_rows,3110433,host field analysis; no body execution,results/wk-20261026T031352Z/terminal-field-authority.json.gz
+field_metadata,kvm_calls,0,host field analysis; no body execution,results/wk-20261026T031352Z/terminal-field-authority.json.gz
+field_metadata,other_function_rows_omitted,8,host field analysis; no body execution,results/wk-20261026T031352Z/terminal-field-authority.json.gz
+field_metadata,prepared_rows,3084150,host field analysis; no body execution,results/wk-20261026T031352Z/terminal-field-authority.json.gz
+field_metadata,units_adding_rows,575,host field analysis; no body execution,results/wk-20261026T031352Z/terminal-field-authority.json.gz
+field_metadata,units_analyzed,17026,host field analysis; no body execution,results/wk-20261026T031352Z/terminal-field-authority.json.gz
+cache,released_allocated_bytes,3261747200,completed collection using current phase journals and materialized links,results/wk-link-census-20261026T031352Z/cache-collection-05.json.gz
+cache,removed_blobs,12336,completed collection using current phase journals and materialized links,results/wk-link-census-20261026T031352Z/cache-collection-05.json.gz
+cache,after_allocated_bytes,18999934976,completed collection using current phase journals and materialized links,results/wk-link-census-20261026T031352Z/cache-collection-05.json.gz
+cache,bounded,True,completed collection using current phase journals and materialized links,results/wk-link-census-20261026T031352Z/cache-collection-05.json.gz
+cache,elapsed_seconds,381.66816425323486,completed collection using current phase journals and materialized links,results/wk-link-census-20261026T031352Z/cache-collection-05.json.gz
+readback,current_IR_paths,17026,"path presence, not byte audit",results/wk-link-census-20261026T031352Z/cache-collection-05-readback.json.gz
+readback,current_object_paths,17026,"path presence, not byte audit",results/wk-link-census-20261026T031352Z/cache-collection-05-readback.json.gz
+readback,missing_paths,0,"path presence, not byte audit",results/wk-link-census-20261026T031352Z/cache-collection-05-readback.json.gz
+readback,scratch_allocated_bytes,27909033984,"path presence, not byte audit",results/wk-link-census-20261026T031352Z/cache-collection-05-readback.json.gz
+readback,cache_allocated_bytes,19893239808,"path presence, not byte audit",results/wk-link-census-20261026T031352Z/cache-collection-05-readback.json.gz

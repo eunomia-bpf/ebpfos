@@ -46,3 +46,12 @@ latest_readback,current_object_paths,17026,"path presence, not byte audit; live 
 latest_readback,missing_current_paths,0,"path presence, not byte audit; live compilation continues",results/wk-link-census-20261026T031352Z/archive-collection-readback.json.gz
 latest_readback,scratch_allocated_bytes,30877347840,"path presence, not byte audit; live compilation continues",results/wk-link-census-20261026T031352Z/archive-collection-readback.json.gz
 latest_readback,cache_allocated_bytes,22978166784,"path presence, not byte audit; live compilation continues",results/wk-link-census-20261026T031352Z/archive-collection-readback.json.gz
+cache_05,before_allocated_bytes,22261682176,completed after compilation released temporary pins; current journals used; 20 GB target met,results/wk-link-census-20261026T031352Z/cache-collection-05.json.gz
+cache_05,after_allocated_bytes,18999934976,completed after compilation released temporary pins; current journals used; 20 GB target met,results/wk-link-census-20261026T031352Z/cache-collection-05.json.gz
+cache_05,released_allocated_bytes,3261747200,completed after compilation released temporary pins; current journals used; 20 GB target met,results/wk-link-census-20261026T031352Z/cache-collection-05.json.gz
+cache_05,removed_blobs,12336,completed after compilation released temporary pins; current journals used; 20 GB target met,results/wk-link-census-20261026T031352Z/cache-collection-05.json.gz
+cache_05,protected_blobs,93720,completed after compilation released temporary pins; current journals used; 20 GB target met,results/wk-link-census-20261026T031352Z/cache-collection-05.json.gz
+cache_05,protected_bytes_at_inventory,15272828928,completed after compilation released temporary pins; current journals used; 20 GB target met,results/wk-link-census-20261026T031352Z/cache-collection-05.json.gz
+cache_05,record_bytes,1757626368,completed after compilation released temporary pins; current journals used; 20 GB target met,results/wk-link-census-20261026T031352Z/cache-collection-05.json.gz
+cache_05,bounded,True,completed after compilation released temporary pins; current journals used; 20 GB target met,results/wk-link-census-20261026T031352Z/cache-collection-05.json.gz
+cache_05,elapsed_seconds,381.66816425323486,completed after compilation released temporary pins; current journals used; 20 GB target met,results/wk-link-census-20261026T031352Z/cache-collection-05.json.gz

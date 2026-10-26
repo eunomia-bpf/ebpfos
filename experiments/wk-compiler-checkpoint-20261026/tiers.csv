@@ -1,0 +1,3 @@
+scope,tier,functions,compile_attempts,compiled,compiler_failed,own_body_admitted,closure_complete,verified_linked,status
+helpers,unrecorded,629,629,487,142,,,,compilation complete; verifier and bindings pending
+originals,unrecorded,20965,20965,16539,4426,,,,compilation complete; verifier and bindings pending
