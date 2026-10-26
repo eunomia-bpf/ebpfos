@@ -4,3 +4,4 @@ results/rt-socket-bindings-20261026-02,library_and_native_kvm,both guests pass; 
 results/rt-socket-bindings-20261026-03,command_kvm,26 operations pass,same socket plan and source versions through one command
 results/rt-socket-bindings-20261026-04,old_image_plan_preparation,refused before KVM,selected scratch placeholder plan named nonexistent x.bc; corrected to retained real session plan
 results/rt-socket-bindings-20261026-05,old_image_kvm,15 operations pass,new manager weak table kfunc remains compatible with older image
+results/rt-socket-bindings-20261026-06,literal_refinement_kvm,26 operations pass,corrected literal equality and either-side ordering analysis; same four socket targets and 3584 worker calls

@@ -51,7 +51,9 @@ The common BTF table preparer supports inode and scheduler-class shapes;
 their general Linux publication paths remain pending. Table address equality
 can encode inode identity; scheduler addresses also encode priority order.
 Prepared copies must preserve those meanings before installation. The
-current conservative image analysis refuses these tables.
+current image analysis admits some inode tables and refuses the tables with
+unresolved identity or ordering uses. Eligible inode tables still need creation
+and lifetime integration.
 
 
 The shared entry point is `python3 tools/rt.py`: [source compilation andnamed linking](SOURCE.md), then [matched workload measurement](MEASUREMENT.md). Measurement uses the same public named controller andprepared objects;the client,builder,reader andfixed four-arm runner live here. The sections below retain the separately scoped compiled-runtime algorithms andtheir evidence.

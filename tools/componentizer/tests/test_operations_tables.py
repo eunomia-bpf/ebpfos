@@ -51,6 +51,15 @@ int invoke(struct object *p) {return p->ops->method(p);}
     def test_scheduler_style_order_refuses_observed_table(self):
         rows = self.analyze('int above(struct object *p) {return p->ops < &first;}')
         self.assertIn('table_address_ordering', rows['first']['barriers'])
+        self.assertFalse(rows['second']['eligible'])
+
+    def test_equality_with_an_empty_literal_table_keeps_other_tables_copyable(self):
+        rows = self.analyze('const struct ops empty = {}; int empty_kind(struct object *p) {return p->ops == &empty;}')
+        self.assertTrue(all(row['eligible'] for row in rows.values()))
+
+    def test_unknown_external_table_address_remains_refused(self):
+        rows = self.analyze('extern const struct ops external; int kind(struct object *p) {return p->ops == &external;}')
+        self.assertTrue(all(not row['eligible'] for row in rows.values()))
 
     def test_dynamic_identity_cannot_hide_behind_method_dispatch(self):
         rows = self.analyze('int same(struct object *a, struct object *b) {return a->ops == b->ops;}')

@@ -15,9 +15,11 @@ debug values with empty expressions recover actual containing layouts and
 field offsets, keeping all matching fields rather than choosing by spelling.
 A focused control with a nonempty debug expression stays refused; its earlier
 positive expectation was wrong. These facts recover source uses, not general
-alias completeness, lifetime or verifier pointer authority. The canonical
-49-table inventory remains refused; four socket tables are eligible only in
-the separate configured image. [Ranked classes and controls](../../experiments/rt-linking/sockets-20261026/classes.csv).
+alias completeness, lifetime or verifier pointer authority. The initial canonical
+49-table inventory is refused; four socket tables are eligible only in
+the separate configured image. A subsequent literal-comparison refinement
+admits 28 canonical inode tables by address-use analysis, with publication
+still pending. [Ranked classes and controls](../../experiments/rt-linking/sockets-20261026/classes.csv).
 
 ## Root cause
 

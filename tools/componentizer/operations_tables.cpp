@@ -142,12 +142,21 @@ class Tables {
     Value *other = comparison->getOperand(use.getOperandNo() ? 0 : 1)->stripPointerCasts();
     if (isa<ConstantPointerNull>(other) && comparison->isEquality()) continue;
     auto *global = dyn_cast<GlobalVariable>(other);
-    if (global && tables.count(global->getName().str())) {
-     Names observed{global->getName().str()};
-     reject(observed, comparison->isEquality() ? "table_address_comparison" : "table_address_ordering");
+    if (!comparison->isEquality()) {
+     // Copying either operand can change ordering, even if the other one is
+     // a literal table. Equality against another allocation is different.
+     reject(names, global ? "table_address_ordering" : "dynamic_table_ordering");
+    } else if (global && tables.count(global->getName().str())) {
+     reject({global->getName().str()}, "table_address_comparison");
      // For a comparison between two literal tables both addresses matter.
      if (isa<GlobalVariable>(value)) reject(names, "table_address_comparison");
-    } else reject(names, comparison->isEquality() ? "dynamic_table_comparison" : "dynamic_table_ordering");
+    } else if (global && global->hasInitializer() && !global->isInterposable() &&
+               !global->hasGlobalUnnamedAddr() && global->getValueType()->isSized() &&
+               layout.getTypeAllocSize(global->getValueType()).getFixedValue()) {
+     // An address-significant, defined nonempty allocation outside the
+     // candidate set cannot equal a candidate table or its private copy.
+     // In particular, an empty operations table has no replaceable methods.
+    } else reject(names, "dynamic_table_comparison");
    } else if (auto *read = dyn_cast<LoadInst>(user)) {
     bool firstField = true;
     for (auto &name : names) {

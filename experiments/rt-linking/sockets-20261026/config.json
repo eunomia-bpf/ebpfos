@@ -34,5 +34,15 @@
     "apply socket creation/accept hooks; rebuild bound image and modules",
     "build source versions and observer against final bound image BTF"
   ],
-  "effects_reader_sha256": "98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173"
+  "effects_reader_sha256": "98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173",
+  "literal_refinement": {
+    "baseline_parent": "170c2cf120",
+    "raw": "results/rt-socket-bindings-20261026-06",
+    "canonical_inode_candidates": 28,
+    "test_inode_candidates": 27,
+    "socket_tables_unchanged": 4,
+    "source_checks": "3707 and 1465 both zero losses again",
+    "controls": "nine pass; prior empty-literal and either-side-ordering controls failed",
+    "scope": "source table eligibility only; no inode publication or new scheduler binding"
+  }
 }

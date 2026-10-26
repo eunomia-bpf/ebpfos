@@ -1,0 +1,7 @@
+image,table_type,total,eligible_before,eligible_after,gained,lost,scope
+canonical,inode_operations,44,0,28,28,0,address-use eligibility; no new inode or scheduler execution
+canonical,proto_ops,0,0,0,0,0,address-use eligibility; no new inode or scheduler execution
+canonical,sched_class,5,0,0,0,0,address-use eligibility; no new inode or scheduler execution
+native,inode_operations,44,0,27,27,0,address-use eligibility; no new inode or scheduler execution
+native,proto_ops,4,4,4,0,0,address-use eligibility; no new inode or scheduler execution
+native,sched_class,5,0,0,0,0,address-use eligibility; no new inode or scheduler execution
