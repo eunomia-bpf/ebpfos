@@ -1,0 +1,8 @@
+{
+  "raw": "results/wk-call-baselines-20261026",
+  "cycles": 9,
+  "calls_per_sample": 131072,
+  "samples": 16,
+  "warm_samples_excluded": 2,
+  "function": "int_sqrt"
+}
