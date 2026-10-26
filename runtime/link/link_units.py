@@ -150,7 +150,7 @@ def main(arguments=None):
     records = args.inlining_record
     record_directory = args.image.resolve().parent/'inlining'
     if not records and record_directory.is_dir():
-        records = sorted(record_directory.glob('*.yaml'))
+        records = sorted(record_directory.rglob('*.yaml'))
     command.extend(str(p.resolve()) for p in records)
     (args.out/'command.json').write_text(json.dumps(command)+'\n')
     process = subprocess.run(command, capture_output=True)

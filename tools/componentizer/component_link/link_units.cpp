@@ -204,6 +204,7 @@ int main(int argc,char **argv) {
  for(auto &[key,owners]:definitions)if(known(key))
   for(auto &name:owners)namedDeclarations[name].insert(key);
  uint64_t inlineRecords=0,ambiguousRecords=0;
+ json::Array recordFailures;
  auto recordSource=[&](const remarks::Argument &argument)->Source {
   std::set<Source> candidates;
   std::string file=argument.Loc?path("",argument.Loc->SourceFilePath):"";
@@ -213,17 +214,20 @@ int main(int argc,char **argv) {
   std::set<Source> exactNames;
   for(auto &key:candidates)if(std::get<2>(key)==argument.Val)exactNames.insert(key);
   if(!exactNames.empty())candidates=std::move(exactNames);
-  if(candidates.empty()&&argument.Loc){
-   // Remarks locate the opening scope, while DWARF names the declaration.
-   // The source IR supplies this exact correspondence for promoted names.
-   for(auto &f:*module)if(!f.isDeclaration()&&f.getSubprogram()&&
-      compatible(std::get<0>(source(f.getSubprogram())),file)&&
-      f.getSubprogram()->getScopeLine()==line)candidates.insert(source(f.getSubprogram()));
-  }
+  // A macro can define unrelated functions at one scope location. A source
+  // line alone cannot identify a missing declaration or promoted LLVM name.
+  // Keep the remark's own identity until an actual named declaration joins it.
   if(candidates.size()==1)return *candidates.begin();
   if(candidates.size()>1){
    ++ambiguousRecords;
    for(auto &key:candidates)++recordUnresolved[key];
+   json::Array alternatives;
+   for(auto &key:candidates)alternatives.push_back(json::Object{
+    {"file",std::get<0>(key)},{"line",std::get<1>(key)},
+    {"source_name",std::get<2>(key)}});
+   recordFailures.push_back(json::Object{{"reason","ambiguous_declaration"},
+    {"name",argument.Val.str()},{"file",file},{"line",line},
+    {"candidates",std::move(alternatives)}});
   }
   Source result{file,line,argument.Val.str()};
   if(known(result))namedDeclarations[argument.Val.str()].insert(result);
@@ -283,6 +287,9 @@ int main(int argc,char **argv) {
  uint64_t unresolvedRecordOwners=0;
  for(auto &key:recordNodes)if(copies[key].empty()&&additions[key].empty()){
   ++recordUnresolved[key];++unresolvedRecordOwners;
+  recordFailures.push_back(json::Object{{"reason","unresolved_owner"},
+   {"name",std::get<2>(key)},{"file",std::get<0>(key)},
+   {"line",std::get<1>(key)}});
  }
  recordUnknownAdditions.clear();
  for(auto &key:recordNodes){
@@ -339,6 +346,7 @@ int main(int argc,char **argv) {
   {"optimization_inline_records",int64_t(inlineRecords)},
   {"ambiguous_inline_record_locations",int64_t(ambiguousRecords)},
   {"unresolved_inline_record_owners",int64_t(unresolvedRecordOwners)},
+  {"inline_record_failures",std::move(recordFailures)},
   {"ir_instructions_without_location",int64_t(missingLocations)},
   {"scope","Source-derived preparation inventory; observed provenance is not a complete live-frame or source-dependency proof."}}));
 }

@@ -147,7 +147,9 @@ def main(arguments=None):
             '--output',image,'--raw',raw,'--pahole',args.pahole.resolve()]
         for replacement in context['replacements']:command+=['--replacement',replacement]
         for extra in context['extra_objects']:command+=['--extra-object',extra]
-        for record in sorted((reserved[0].parents[1]/'inlining').glob('*.yaml')):
+        records = (map(Path, context['inlining_records']) if 'inlining_records' in context else
+                   (reserved[0].parents[1]/'inlining').rglob('*.yaml'))
+        for record in sorted(records):
             command+=['--inlining-record',record]
         return command
     resolution=[]

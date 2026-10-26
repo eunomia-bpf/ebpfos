@@ -1,0 +1,41 @@
+{
+  "driver": "report-native image-versions; full recorded source-unit readback of the already executed closed-ABI image; no new KVM run",
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "versions": "../v-f1-closed-abi-20261026/versions",
+  "run": "../v-f1-closed-abi-20261026/link01",
+  "previous_run": "link01",
+  "oracle": "../v-f1-resolved-20261026/native-oracle",
+  "after_inventory": "named-inline-baseline/inventory.json.gz",
+  "syscall_table": ".build/wk-link-image/source/arch/x86/entry/syscalls/syscall_64.tbl",
+  "raw": "results/v-f1-source-types-20261026",
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "scratch": "/var/tmp/ebpfos-v-f1",
+  "scratch_cap_bytes": 40000000000,
+  "scope": "Readback correction of previous KVM evidence; all current native copies, including resident versions, remain in each source unit; no new native execution or admission claim",
+  "previous_raw": "results/v-f1-closed-abi-20261026",
+  "inputs_raw": "results/v-f1-source-20261026",
+  "host_controls": {
+    "inlining": 38
+  },
+  "comparison": {
+    "before_metric": "entries_in_existing_kvm_run",
+    "gain_metric": "new_entries_executed_by_readback",
+    "before_detail": "the same already executed closed-ABI image",
+    "gain_detail": "metadata readback changes no executable or runtime observation"
+  },
+  "native_controls_source": "31c9534b61 frozen native tests; pending RT callback tests require a different extractor and are reported separately",
+  "machine_object_comparison": "../v-f1-closed-abi-20261026/versions/machine-object.json",
+  "prepared": "prepared",
+  "prepared_inputs_reused": "results/v-f1-frozen-intake-20261026/prepared/source-context.json.gz",
+  "native_controls_scope": "109 tests frozen at 31c9534b61, using the new ABI reader and the preceding extractor; six image controls and one boolean control with three cases",
+  "before_plans_csv": [
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-1.csv",
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-2.csv",
+    "experiments/v-linking/f1-closed-abi-20261026/reference-source-plans-3.csv"
+  ],
+  "cohort_names_csv": "experiments/v-linking/f1-closed-abi-20261026/reference-cohorts.csv",
+  "coverage_plans": "current",
+  "plan_loss_reason": "Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed"
+}

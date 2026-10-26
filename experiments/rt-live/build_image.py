@@ -309,6 +309,7 @@ def main():
  tool_hashes={str(path.relative_to(tool_root)):hashlib.sha256(path.read_bytes()).hexdigest()
               for path in tool_root.rglob('*') if path.is_file()}
  record=dict(kernel=pin,parent=parent,tools=tool_hashes,base=str(base),archive=str(link_archive),initcall_archive=str(order_archive),native_set=str(native),declarations=str(a.native_set.resolve()),replacements=replacements,extra_objects=list(map(str,extras)),canonical_inputs_copied=False)
+ record['inlining_records']=list(map(str,compilation_records))
  if refreshed:record['source_refresh']=refreshed
  (o/'source-context.json.gz').write_bytes(gzip.compress(json.dumps(record,indent=2).encode()))
  image_output=a.image_output.resolve() if a.image_output else w/'image'

@@ -101,6 +101,20 @@ const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));
             result=json.loads(subprocess.check_output([self.reader,root/'callee.bc',root/'image',*records]))
             self.assertEqual(transaction(units(result),['helper'])['symbols'],['first','helper','middle','second'])
 
+    def test_default_record_directory_includes_nested_compiler_outputs(self):
+        from runtime.link.link_units import main, read
+        with tempfile.TemporaryDirectory() as directory:
+            root,records=self.record_fixture(directory,thin=True,strip_debug=True)
+            nested=root/'inlining'/'kernel'/'subsystem'
+            nested.mkdir(parents=True)
+            for record in records:record.rename(nested/record.name)
+            output=root/'readback'
+            main(['--reader',str(self.reader),'--source',str(root/'source.bc'),
+                  '--image',str(root/'image'),'--out',str(output)])
+            plan=transaction(read(output/'units.json.gz'),['helper'])
+            self.assertEqual(plan['status'],'prepared')
+            self.assertEqual(plan['symbols'],['first','helper','middle','second'])
+
     def test_missed_inlining_records_do_not_turn_calls_into_copies(self):
         with tempfile.TemporaryDirectory() as directory:
             root,records=self.record_fixture(directory,noinline=True,strip_debug=True)

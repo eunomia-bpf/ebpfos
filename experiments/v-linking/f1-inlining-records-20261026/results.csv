@@ -1,0 +1,118 @@
+section,cohort,metric,value,unit,detail
+execution,image,canonical_functions,20965,functions,fixed denominator; generated versions are excluded
+execution,image,native_entries_switched,14647,entry bodies,same-source native code; not eBPF admissions
+execution,image,source_native_generations,2,generations,compiled IR bodies share original globals and call original entries
+execution,image,switches_and_restores,4,operations,one journal; stock text patcher; all results zero
+execution,image,entry_states_checked,73235,entry states,all JMP targets decoded independently; originals restored exactly
+execution,image,workload_matches,5,windows,all five outputs equal separate native Linux
+execution,image,stale_requests_refused,2,requests,active generation remains one
+timing,image,switch_minimum,102564037,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_median,155482132.0,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_maximum,310930583,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_0_to_1,128450726,ns,kernel control interval
+timing,image,switch_1_to_2,182513538,ns,kernel control interval
+timing,image,switch_2_to_1,102564037,ns,kernel control interval
+timing,image,switch_1_to_0,310930583,ns,kernel control interval
+execution,image,entries_in_existing_kvm_run,14647,entry bodies,the same already executed closed-ABI image
+execution,image,new_entries_executed_by_readback,0,entry bodies,metadata readback changes no executable or runtime observation
+compiler,image,resolved_weak_bodies,238,IR bodies,stock linker selects the same final source definitions before and after native version generation; weak linkage retained
+execution,image,resolved_weak_entries,238,entry bodies,typed native bindings passed KVM publication and restore
+scope,image,protected_admissions,0,functions,all replacement bodies are native staged exceptions
+compiler,image,unchanged_native_machine_object_bytes,211014144,bytes,same aggregate native object; final symbol relocations may differ
+host_controls,inlining,passed,38,tests,compiler diagnostics; execution claims use KVM evidence separately
+frozen_plans,census-3707,names,3707,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,before_prepared,3156,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,after_prepared,3153,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,lost,9,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,gained,6,source selections,source-unit plans; not verifier admission counts
+source_plan_loss,census-3707,ZSTD_estimateDCtxSize,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""ZSTD_estimateDCtxSize"", ""reason"": ""discarded_text"", ""symbol"": ""__unzstd""}]"
+source_plan_loss,census-3707,bpf_jit_uncharge_modmem,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""bpf_jit_uncharge_modmem"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""bpf_jit_uncharge_modmem""}]"
+source_plan_loss,census-3707,cpuidle_disabled,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""cpuidle_disabled"", ""reason"": ""discarded_text"", ""symbol"": ""__initstub__kmod_cpuidle__591_831_cpuidle_init1""}]"
+source_plan_loss,census-3707,is_x86_event,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""is_x86_event"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""is_x86_event""}]"
+source_plan_loss,census-3707,mem_section_usage_size,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""mem_section_usage_size"", ""reason"": ""discarded_text"", ""symbol"": ""sparse_init_early_section""}, {""function"": ""mem_section_usage_size"", ""reason"": ""discarded_text"", ""symbol"": ""sparse_usage_init""}]"
+source_plan_loss,census-3707,memtype_free,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""memtype_free"", ""reason"": ""missing_entry"", ""symbol"": ""klist_dec_and_del""}, {""function"": ""memtype_free"", ""reason"": ""missing_entry"", ""symbol"": ""kobject_put""}, {""function"": ""memtype_free"", ""reason"": ""missing_entry"", ""symbol"": ""kref_put""}]"
+source_plan_loss,census-3707,pat_enabled,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""pat_enabled"", ""reason"": ""missing_entry"", ""symbol"": ""klist_dec_and_del""}, {""function"": ""pat_enabled"", ""reason"": ""missing_entry"", ""symbol"": ""kobject_put""}, {""function"": ""pat_enabled"", ""reason"": ""missing_entry"", ""symbol"": ""kref_put""}]"
+source_plan_loss,census-3707,rcu_test_sync_prims,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""rcu_test_sync_prims"", ""reason"": ""discarded_text"", ""symbol"": ""__initstub__kmod_update__480_280_rcu_set_runtime_mode1""}]"
+source_plan_loss,census-3707,sys_ni_syscall,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""sys_ni_syscall"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""sys_ni_syscall""}]"
+native_coverage,census-3707,complete_recorded_entry_sets,2449,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,census-3707,historical_prepared_selections_rechecked_complete,2449,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,census-3707,prepared_selections_not_covered,704,source selections,at least one native entry remains unsupported
+frozen_plans,census-1465,names,1465,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,before_prepared,1381,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,after_prepared,1373,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,lost,8,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,gained,0,source selections,source-unit plans; not verifier admission counts
+source_plan_loss,census-1465,ZSTD_estimateDCtxSize,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""ZSTD_estimateDCtxSize"", ""reason"": ""discarded_text"", ""symbol"": ""__unzstd""}]"
+source_plan_loss,census-1465,bpf_jit_uncharge_modmem,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""bpf_jit_uncharge_modmem"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""bpf_jit_uncharge_modmem""}]"
+source_plan_loss,census-1465,cpuidle_disabled,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""cpuidle_disabled"", ""reason"": ""discarded_text"", ""symbol"": ""__initstub__kmod_cpuidle__591_831_cpuidle_init1""}]"
+source_plan_loss,census-1465,mem_section_usage_size,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""mem_section_usage_size"", ""reason"": ""discarded_text"", ""symbol"": ""sparse_init_early_section""}, {""function"": ""mem_section_usage_size"", ""reason"": ""discarded_text"", ""symbol"": ""sparse_usage_init""}]"
+source_plan_loss,census-1465,memtype_free,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""memtype_free"", ""reason"": ""missing_entry"", ""symbol"": ""klist_dec_and_del""}, {""function"": ""memtype_free"", ""reason"": ""missing_entry"", ""symbol"": ""kobject_put""}, {""function"": ""memtype_free"", ""reason"": ""missing_entry"", ""symbol"": ""kref_put""}]"
+source_plan_loss,census-1465,pat_enabled,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""pat_enabled"", ""reason"": ""missing_entry"", ""symbol"": ""klist_dec_and_del""}, {""function"": ""pat_enabled"", ""reason"": ""missing_entry"", ""symbol"": ""kobject_put""}, {""function"": ""pat_enabled"", ""reason"": ""missing_entry"", ""symbol"": ""kref_put""}]"
+source_plan_loss,census-1465,rcu_test_sync_prims,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""rcu_test_sync_prims"", ""reason"": ""discarded_text"", ""symbol"": ""__initstub__kmod_update__480_280_rcu_set_runtime_mode1""}]"
+source_plan_loss,census-1465,sys_ni_syscall,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""sys_ni_syscall"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""sys_ni_syscall""}]"
+native_coverage,census-1465,complete_recorded_entry_sets,1146,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,census-1465,historical_prepared_selections_rechecked_complete,1146,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,census-1465,prepared_selections_not_covered,227,source selections,at least one native entry remains unsupported
+frozen_plans,canonical-20965,names,20965,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,before_prepared,14635,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,after_prepared,14672,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,lost,19,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,gained,56,source selections,source-unit plans; not verifier admission counts
+source_plan_loss,canonical-20965,ZSTD_estimateDCtxSize,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""ZSTD_estimateDCtxSize"", ""reason"": ""discarded_text"", ""symbol"": ""__unzstd""}]"
+source_plan_loss,canonical-20965,acpi_fan_notify_remove,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""acpi_fan_notify_remove"", ""reason"": ""missing_entry"", ""symbol"": ""devm_bitmap_alloc""}]"
+source_plan_loss,canonical-20965,auxiliary_device_destroy,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""auxiliary_device_destroy"", ""reason"": ""missing_entry"", ""symbol"": ""devm_bitmap_alloc""}]"
+source_plan_loss,canonical-20965,bpf_jit_binary_free,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""bpf_jit_binary_free"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""bpf_jit_binary_free""}]"
+source_plan_loss,canonical-20965,bpf_jit_uncharge_modmem,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""bpf_jit_uncharge_modmem"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""bpf_jit_uncharge_modmem""}]"
+source_plan_loss,canonical-20965,cpuidle_disabled,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""cpuidle_disabled"", ""reason"": ""discarded_text"", ""symbol"": ""__initstub__kmod_cpuidle__591_831_cpuidle_init1""}]"
+source_plan_loss,canonical-20965,devm_battery_hook_unregister,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""devm_battery_hook_unregister"", ""reason"": ""missing_entry"", ""symbol"": ""devm_bitmap_alloc""}]"
+source_plan_loss,canonical-20965,devm_unregister_sys_off_handler,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""devm_unregister_sys_off_handler"", ""reason"": ""missing_entry"", ""symbol"": ""devm_bitmap_alloc""}]"
+source_plan_loss,canonical-20965,devm_workqueue_release,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""devm_workqueue_release"", ""reason"": ""missing_entry"", ""symbol"": ""devm_bitmap_alloc""}]"
+source_plan_loss,canonical-20965,free_workqueue_attrs,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""free_workqueue_attrs"", ""reason"": ""discarded_text"", ""symbol"": ""workqueue_init_early""}]"
+source_plan_loss,canonical-20965,is_x86_event,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""is_x86_event"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""is_x86_event""}]"
+source_plan_loss,canonical-20965,mem_section_usage_size,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""mem_section_usage_size"", ""reason"": ""discarded_text"", ""symbol"": ""sparse_init_early_section""}, {""function"": ""mem_section_usage_size"", ""reason"": ""discarded_text"", ""symbol"": ""sparse_usage_init""}]"
+source_plan_loss,canonical-20965,memtype_free,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""memtype_free"", ""reason"": ""missing_entry"", ""symbol"": ""klist_dec_and_del""}, {""function"": ""memtype_free"", ""reason"": ""missing_entry"", ""symbol"": ""kobject_put""}, {""function"": ""memtype_free"", ""reason"": ""missing_entry"", ""symbol"": ""kref_put""}]"
+source_plan_loss,canonical-20965,next_online_pgdat,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""next_online_pgdat"", ""reason"": ""discarded_text"", ""symbol"": ""page_alloc_init_late""}, {""function"": ""next_online_pgdat"", ""reason"": ""discarded_text"", ""symbol"": ""setup_per_cpu_pageset""}]"
+source_plan_loss,canonical-20965,pat_enabled,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""pat_enabled"", ""reason"": ""missing_entry"", ""symbol"": ""klist_dec_and_del""}, {""function"": ""pat_enabled"", ""reason"": ""missing_entry"", ""symbol"": ""kobject_put""}, {""function"": ""pat_enabled"", ""reason"": ""missing_entry"", ""symbol"": ""kref_put""}]"
+source_plan_loss,canonical-20965,rcu_test_sync_prims,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""rcu_test_sync_prims"", ""reason"": ""discarded_text"", ""symbol"": ""__initstub__kmod_update__480_280_rcu_set_runtime_mode1""}]"
+source_plan_loss,canonical-20965,sys_ni_syscall,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""sys_ni_syscall"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""sys_ni_syscall""}]"
+source_plan_loss,canonical-20965,uprobe_write_opcode,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""uprobe_write_opcode"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""uprobe_write_opcode""}]"
+source_plan_loss,canonical-20965,warn_unsupported,1,source selection,"Additional retained per-TU inlining records and full source declarations reveal previously omitted owners; no refusal is suppressed; [{""function"": ""warn_unsupported"", ""reason"": ""unresolved_inline_record"", ""symbol"": ""warn_unsupported""}]"
+native_coverage,canonical-20965,complete_recorded_entry_sets,12921,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,canonical-20965,historical_prepared_selections_rechecked_complete,12918,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,canonical-20965,prepared_selections_not_covered,1751,source selections,at least one native entry remains unsupported
+failure_class,canonical-20965,missing_entry,3995,source selections,rank=1; classes overlap; native entry bodies=0
+failure_class,canonical-20965,discarded_text,1969,source selections,rank=2; classes overlap; native entry bodies=0
+failure_class,canonical-20965,resident_version_entry_not_switched,1684,source selections,rank=3; classes overlap; native entry bodies=0
+failure_class,canonical-20965,unknown_source_function,395,source selections,rank=4; classes overlap; native entry bodies=0
+failure_class,canonical-20965,source_unavailable,89,source selections,rank=5; classes overlap; native entry bodies=0
+failure_class,canonical-20965,unresolved_inline_record,26,source selections,rank=6; classes overlap; native entry bodies=0
+failure_class,canonical-20965,source_btf_absent,9,source selections,rank=7; classes overlap; native entry bodies=7
+failure_class,canonical-20965,ambiguous configured C source recipes,5,source selections,rank=8; classes overlap; native entry bodies=2
+failure_class,canonical-20965,source_definition_absent,1,source selections,rank=9; classes overlap; native entry bodies=48
+failure_class,canonical-20965,native_entry_ibt,1,source selections,rank=10; classes overlap; native entry bodies=1
+syscall_observation,0,completed_syscalls,2054,returns,stock ptrace; registers are never modified
+syscall_observation,0,paths_with_complete_patched_entry_sets,29,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,1,completed_syscalls,2030,returns,stock ptrace; registers are never modified
+syscall_observation,1,paths_with_complete_patched_entry_sets,29,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,2,completed_syscalls,2032,returns,stock ptrace; registers are never modified
+syscall_observation,2,paths_with_complete_patched_entry_sets,29,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,replaced,distinct_paths,29,syscall handlers,completed syscall paths in generations one and two; each recorded entry is patched
+reader_fix,census-3707,before_prepared,3037,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,census-3707,after_prepared,3153,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,census-3707,gained,116,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,census-3707,lost,0,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,census-1465,before_prepared,1257,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,census-1465,after_prepared,1373,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,census-1465,gained,116,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,census-1465,lost,0,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,canonical-20965,before_prepared,14440,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,canonical-20965,after_prepared,14672,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,canonical-20965,gained,232,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+reader_fix,canonical-20965,lost,0,source selections,same complete source IR and retained inlining decisions; named declarations replace source-line-only inference
+report_replay,resolved,identical_generated_rows,61,CSV data rows,the generated rows remain identical; additional manual rows=0
+report_replay,table-types,identical_generated_rows,61,CSV data rows,the generated rows remain identical; additional manual rows=0
+report_replay,frozen-intake,identical_generated_rows,62,CSV data rows,the generated rows remain identical; additional manual rows=5
+report_replay,closed-abi,identical_generated_rows,61,CSV data rows,the generated rows remain identical; additional manual rows=6
+scope,readback,new_KVM_runs,0,runs,execution rows reuse the exact already executed closed-ABI image
+scope,readback,earlier_recorded_entry_sets,14616,source selections,historical inventory omitted retained compilation records and resident provider copies
+diagnostic,source_types,failed_lto_process_status,-9,process status,no stderr; no completed image or new KVM execution credited

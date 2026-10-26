@@ -25,6 +25,8 @@ def main(arguments=None):
     assert unpack(run/'controller.rc.gz').strip()=='0'
     manifest=[line.split() for line in (versions/'functions-ready.tsv').read_text().splitlines()]
     linked={row[0]for row in manifest};assert len(linked)==len(manifest)
+    providers={name for line in (versions/'functions.tsv').read_text().splitlines()
+               for name in line.split()[1:]}
     operations=table('transactions.csv');switches=[r for r in operations if r['step'].startswith('switch-')]
     assert [(int(r['from']),int(r['to']))for r in switches]==[(0,1),(1,2),(2,1),(1,0)]
     assert all(int(r['result'])==0 and r['state']==r['to']for r in switches)
@@ -74,6 +76,7 @@ def main(arguments=None):
     closed={r['function']for r in json.loads((inputs/'callable-roots.json').read_text())['functions']if r['status']!='candidate'}
     def refusal(name):
         if name in linked:return None
+        if name in providers:return 'resident_version_entry_not_switched'
         if intake.get(name,{}).get('source_error'):return intake[name]['source_error']
         if name in closed:return 'source_requires_closed_call_invariants'
         status=source_status.get(name,'source_unavailable')
@@ -124,11 +127,24 @@ def main(arguments=None):
         lost=[name for name,a,b in zip(names,old,new)if a['status']=='prepared'and b['status']!='prepared']
         for metric,value in [('names',len(names)),('before_prepared',sum(r['status']=='prepared'for r in old)),('after_prepared',sum(r['status']=='prepared'for r in new)),('lost',len(lost)),('gained',sum(a['status']!='prepared'and b['status']=='prepared'for a,b in zip(old,new)))]:
             add('frozen_plans',label,metric,value,'source selections','source-unit plans; not verifier admission counts')
-        if lost:raise RuntimeError('source plan losses: '+', '.join(lost))
-        complete=[r for r in old if r['status']=='prepared'and set(r['symbols'])<=linked]
+        if lost:
+            reason=config.get('plan_loss_reason')
+            if not reason:raise RuntimeError('source plan losses: '+', '.join(lost))
+            for name,plan in zip(names,new):
+                if name in lost:
+                    add('source_plan_loss',label,name,1,'source selection',
+                        reason+'; '+json.dumps(plan['refusals'],sort_keys=True))
+        coverage=new if config.get('coverage_plans')=='current' else old
+        complete=[r for r in coverage if r['status']=='prepared'and set(r['symbols'])<=linked]
         add('native_coverage',label,'complete_recorded_entry_sets',len(complete),'source selections','every entry in the earlier recorded unit was switched; invocation of every body is not established')
-        add('native_coverage',label,'prepared_selections_not_covered',sum(r['status']=='prepared'for r in old)-len(complete),'source selections','at least one native entry remains unsupported')
-        if label=='canonical-20965':canonical_plans=old
+        if config.get('coverage_plans')=='current':
+            rows[-1][-1]='every entry in the current source unit was switched; invocation of every body is not established'
+            historical=sum(a['status']=='prepared'and b['status']=='prepared'and
+                set(b['symbols'])<=linked for a,b in zip(old,new))
+            add('native_coverage',label,'historical_prepared_selections_rechecked_complete',
+                historical,'source selections','fixed earlier prepared selections checked against current complete units')
+        add('native_coverage',label,'prepared_selections_not_covered',sum(r['status']=='prepared'for r in coverage)-len(complete),'source selections','at least one native entry remains unsupported')
+        if label=='canonical-20965':canonical_plans=coverage
     for plan in canonical_plans:
         reasons=({r['reason']for r in plan['refusals']}if plan['status']!='prepared'else{refusal(name)for name in plan['symbols']}-{None})
         classes.update(reasons)
