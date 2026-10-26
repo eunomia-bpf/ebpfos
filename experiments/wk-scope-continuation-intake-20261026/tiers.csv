@@ -1,0 +1,7 @@
+option,unit_kind,tier,programs,known_before,pending_before,own_body_admitted,complete_load_admitted,closure_complete,verified_linked,fully_proven
+A,canonical original,unrecorded,367,286,81,50,39,,,
+A,added unit,unrecorded,0,0,0,0,0,,,
+B,canonical original,unrecorded,472,217,255,33,31,,,
+B,added unit,unrecorded,0,0,0,0,0,,,
+C,canonical original,unrecorded,101,96,5,0,0,,,
+C,added unit,unrecorded,0,0,0,0,0,,,

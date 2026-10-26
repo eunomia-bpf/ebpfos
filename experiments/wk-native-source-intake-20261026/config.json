@@ -1,0 +1,24 @@
+{
+  "source_report": "experiments/v-linking/f1-source-closure-20261026",
+  "source_commit": "51ec05754226539766a108d3c14b9fbdaa9f83d0",
+  "primary_raw": "results/v-f1-source-closure-20261026",
+  "accepted_run": "closure-variant02-link",
+  "source_rows": 124,
+  "source_csv_SHA256": "2b3b40a6290900be9646d8e33f7f9d3464a977012e071f1ec6c583bf2072b4bb",
+  "before_after_inventories": [
+    "results/v-f1-source-closure-20261026/closure-control-units/inventory.json.gz",
+    "results/v-f1-source-closure-20261026/closure-variant02-units/inventory.json.gz"
+  ],
+  "before_after_manifests": [
+    "results/v-f1-source-closure-20261026/closure-control-versions/functions-ready.tsv",
+    "results/v-f1-source-closure-20261026/closure-variant02-versions/functions-ready.tsv"
+  ],
+  "kernel_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "LLVM": "18.1.3",
+  "native_LTO_before": 0,
+  "native_LTO_after": 0,
+  "WK_compiler_calls": 0,
+  "WK_kernel_links": 0,
+  "WK_KVM_guests": 0,
+  "scope": "native staged exceptions only; no eBPF admission or frozen eBPF binding replay"
+}

@@ -1,0 +1,4 @@
+metric,value,scope
+unchanged_allocated_bytes,18355648,alias stage within the source-intake native image; no cross-image byte-identity claim
+unchanged_allocated_sections,101062,alias stage within the source-intake native image; no cross-image byte-identity claim
+valid,True,alias stage within the source-intake native image; no cross-image byte-identity claim

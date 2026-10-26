@@ -1,0 +1,5 @@
+id,function,saved_ELF_equal_replay,saved_instructions_equal_replay,control_instructions_equal_replay,selectors_instructions_equal_replay,changed_stores
+177,x86_pmu_add,True,True,True,True,3
+1266,cyc2ns_init_secondary_cpus,True,True,True,True,0
+6379,hrtimers_cpu_starting,True,True,True,False,3
+6381,hrtimers_init,True,True,True,False,3

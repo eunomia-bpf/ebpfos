@@ -1,0 +1,19 @@
+check,matched,scope
+producer_input_hashes,1019,host readback; no compiler or KVM
+results.csv,3,all columns match producer; no new execution
+functions.csv,940,all columns match producer; no new execution
+changes.csv,51,all columns match producer; no new execution
+frozen.csv,6,all columns match producer; no new execution
+baseline_unique_records,5888,46 matching overlaps deduplicated
+source_not_compiled_known_before,2,compiler refusals are known before outcomes
+WK_compiler_calls,0,host readback only
+WK_KVM_runs,0,existing KVM measurements only
+matched_width_exact_saved_ELF_controls,4,byte equality to saved WK objects; no compiler rerun
+matched_width_raw_verifier_triplets,12,raw retained KVM output reparsed; no new guest
+matched_frozen_source_effects,5172,all allowed; zero losses; no binding replay
+canonical_original_tier_memberships,940,exact source-name join; final tiers unrecorded
+reported_tier_rows,6,original and added units separated; proof counts remain unknown
+diagnostic_variants_before_after,15331,only diagnostic labels and retained original labels change
+diagnostic_fields_reclassified,906,all named changes match producer; admissions unchanged
+diagnostic_frozen_membership_rows,8,observed subsets retain names and verdicts; no binding replay
+zero_returns_without_root_proof,2,retained as global-linkage failures; not admitted

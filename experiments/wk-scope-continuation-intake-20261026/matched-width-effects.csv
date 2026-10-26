@@ -1,0 +1,5 @@
+function,id,allowed,checkable,reason,scope
+x86_pmu_add,177,False,False,unresolved_affected_effects,matched WK lowered-IR compiler diagnostic; no changed native source publication
+cyc2ns_init_secondary_cpus,1266,True,True,differential_effects_within_contract,matched WK lowered-IR compiler diagnostic; no changed native source publication
+hrtimers_cpu_starting,6379,False,False,unresolved_affected_effects,matched WK lowered-IR compiler diagnostic; no changed native source publication
+hrtimers_init,6381,False,False,unresolved_affected_effects,matched WK lowered-IR compiler diagnostic; no changed native source publication
