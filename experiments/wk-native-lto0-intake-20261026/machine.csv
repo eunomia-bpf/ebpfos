@@ -1,0 +1,4 @@
+metric,value,scope
+unchanged_allocated_bytes,18319695,within the native LTO0 image only; cross-profile code differs
+unchanged_allocated_sections,100819,within the native LTO0 image only; cross-profile code differs
+valid,True,within the native LTO0 image only; cross-profile code differs

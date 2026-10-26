@@ -1,0 +1,23 @@
+{
+  "source": "experiments/u-imports/helper-closure-20261026",
+  "source_commit": "31e81cadc77519cb4d44c343f9945ed77fb1be1c",
+  "primary_raw": "results/u-helper-closure-20261026",
+  "raw": "results/wk-store-width-class-intake-20261026",
+  "compiler": "LLVM 18.1.3; producer focused compiler plus standalone optional width adapter",
+  "inherited_subprogram_cap": 2048,
+  "upstream_256_tested": false,
+  "instruction_budget": 1000000,
+  "primary_KVM_guests": 3,
+  "WK_KVM_guests": 0,
+  "WK_compiler_calls": 0,
+  "default_pipeline_changed": false,
+  "source_IR": "saved 21594-function prepared image; serialized diagnostic hashes omit the independently reported volatile flags",
+  "study": "existing 103-pair source study remains 23 checkable and 3 allowed; not rerun",
+  "primary_archives": [
+    "baseline-output.tar.gz",
+    "candidate-output.tar.gz",
+    "widths-output.tar.gz"
+  ],
+  "prepared_source_sha256": "4fc92675d524740dcb56e271df29e9e90ae8e061fb7353b1b51cb99bd0170bcf",
+  "prepared_input_readback": "results/wk-store-width-class-intake-20261026/prepared-input.json.gz"
+}

@@ -1,0 +1,13 @@
+function,source_id,variant,F_added_rows,rc,stage,own,load,failure_class,message,Linux_body_executed
+hrtimers_cpu_starting,6379,saved,0,-13,load,rejected,verifier_failure,field_authority,pointer store: field authority missing for func#1 type=23973 off=100820 size=2,False
+hrtimers_cpu_starting,6379,control,0,-13,load,rejected,verifier_failure,field_authority,pointer store: field authority missing for func#1 type=23973 off=100820 size=2,False
+hrtimers_cpu_starting,6379,selectors,0,0,load,admitted,admitted,,,False
+hrtimers_cpu_starting,6379,control-F,1,-13,load,rejected,verifier_failure,memory_bounds,access beyond the end of member softirq_activated (mend:21) in struct hrtimer_cpu_base with off 20 size 2,False
+hrtimers_init,6381,saved,0,-2,open,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave' [117] section: -2,False
+hrtimers_init,6381,control,0,-2,open,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'hrtimer_run_softirq' [4] section: -2,False
+hrtimers_init,6381,selectors,0,-2,open,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'hrtimer_run_softirq' [4] section: -2,False
+x86_pmu_add,177,saved,0,-2,open,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_x86_pmu_schedule_events': -2,False
+x86_pmu_add,177,control,0,-2,open,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'collect_events' [348] section: -2,False
+x86_pmu_add,177,selectors,0,-2,open,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'collect_events' [348] section: -2,False
+cyc2ns_init_secondary_cpus,1266,control-F,1,-22,load,rejected,verifier_failure,offset_bounds,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,False
+cyc2ns_init_secondary_cpus,1266,selectors-F,1,-22,load,rejected,verifier_failure,offset_bounds,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,False

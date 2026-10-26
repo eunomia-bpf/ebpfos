@@ -1,0 +1,20 @@
+metric,value,scope
+prepared_functions,21594,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+affected_functions,11,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+additional_width_retention_flags,28,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+compiled_class_members,3,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+unchanged_earlier_compiler_stops,8,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+raw_KVM_triplets_reproduced,32,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+helper_retention_attempts,20,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+helper_retention_admissions,0,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+E_rule_uses_before_pointer_contract_refusal,5,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+width_loader_attempts,12,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+width_verifier_attempts,6,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+fresh_width_pair_admissions,1,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+admissions_requiring_F,0,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+fresh_frozen_source_effects_allowances,5172,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+fresh_study_reruns,0,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+new_study_allowances,0,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+WK_compiler_calls,0,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+WK_KVM_calls,0,readback of completed whole-class experiment; no whole-image acceptance or binding replay
+default_integrations,0,readback of completed whole-class experiment; no whole-image acceptance or binding replay

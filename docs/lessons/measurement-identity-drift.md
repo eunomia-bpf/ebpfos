@@ -1,5 +1,14 @@
 # Different cohorts and recipes were compared as one compiler delta
 
+The [October26 native LTO0 readback/CSV](../../experiments/wk-native-lto0-intake-20261026/analysis.md)
+keeps the same 43,962 accepted entry names and loses no prepared source plan,
+but loses one completely supplied unit on both frozen lists: round_pipe_size
+now also requires the unsupplied round_pipe_size_ul entry. Canonical coverage
+gains 31 names and loses one, net +30. Compare exact complete-unit membership
+as well as plan counts. Each optimization profile has its own full source IR
+and retained inline copies; their code is not byte-identical. The paired loss
+CSV retains the old/new required entries, and no missing provider is waived.
+
 The [October26 continuation comparison/CSVs](../../experiments/u-imports/continuation-classes-20261026/analysis.md)
 finds another source-preparation mismatch: fresh `ns_tree_lookup_rcu` plain/E
 outputs have 108/69 ELF slots versus the saved WK object's 150 slots. Native
