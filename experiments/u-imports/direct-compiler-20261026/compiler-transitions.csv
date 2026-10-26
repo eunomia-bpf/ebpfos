@@ -1,0 +1,2 @@
+function,before_compiled,after_compiled,compiler_stage,failure_class,extracted_input_unchanged,diagnostic,scope
+con_unify_unimap,True,False,codegen,codegen: BPF stack limit exceeded,True,bpf_natural_spills con_unify_unimap slots=15,compiler output comparison; recipe changed; no causal rule or admission gain

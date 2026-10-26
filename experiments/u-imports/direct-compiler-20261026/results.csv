@@ -1,0 +1,13 @@
+step,item,count,scope
+failure_table,compiled_originals,16539,completed direct host compilation; not post-A-D admission
+failure_table,compiler_stopped_originals,4426,42 cause classes; generated helpers excluded
+failure_table,compiled_helpers,487,629 helpers total; outside original denominator
+failure_table,compiler_losses,1,con_unify_unimap stack-limit class; changed recipe; not a causal rule delta
+failure_table,new_report_tests_passed,14,host controls; no compiler/verifier run
+E,source_candidates_compiled,730,source shape only; no E gain inferred
+E,source_candidates_compiler_stopped,520,earlier compiler failures censor verifier loops
+F,typed_source_writer_functions_compiled,5360,original source type inventory only; no grant
+F,typed_source_writer_functions_compiler_stopped,2487,no F gain inferred
+effects,checkable_pairs,23,saved 103-pair study; unchanged
+effects,allowed_pairs,6,saved source decisions; no rerun
+execution,new_compiler_or_KVM_runs,0,read completed checkpoint only

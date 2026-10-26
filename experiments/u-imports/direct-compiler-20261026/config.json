@@ -1,0 +1,12 @@
+{
+  "census": "results/wk-20261026T031352Z",
+  "baseline": "results/wk-20261024T075947Z",
+  "write_types": "results/u-written-types-20261026/final-types.tsv.gz",
+  "loop_contracts": "results/u-scope-composition-20261026/pipeline/E.jsonl.gz",
+  "names": "results/u-source-memory-20261025/frozen-names.json",
+  "raw": "results/u-direct-compiler-20261026",
+  "scope": "completed direct host compilation; original-source E/F inventory projection; no post-A-D admission or execution",
+  "default_pipeline_changed": false,
+  "originals": "results/u-direct-compiler-20261026/inputs/originals.tsv.gz",
+  "original_inventory_source": ".build/wk-whole-kernel/20261026T031352Z/original/functions-0.tsv"
+}
