@@ -1,0 +1,7 @@
+option,list,list_names,selected_known_before,selected_pending_before,own_gain,own_loss,load_gain,load_loss,whole_frozen_replay,in_place_binding
+A,1465,1465,56,0,0,34,0,34,False,False
+A,3707,3707,413,0,2,43,0,43,False,False
+B,1465,1465,48,0,1,24,1,24,False,False
+B,3707,3707,380,0,3,37,3,37,False,False
+C,1465,1465,3,0,0,0,0,0,False,False
+C,3707,3707,85,53,0,0,0,0,False,False

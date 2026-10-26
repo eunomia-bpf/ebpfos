@@ -1,0 +1,8 @@
+metric,value,scope
+original_rows,3110433,host permission materialization; no F verifier load
+requested_rows,4,host permission materialization; no F verifier load
+source_function_type_pairs,12553,host permission materialization; no F verifier load
+eligible_requests,0,host permission materialization; no F verifier load
+added_rows,0,host permission materialization; no F verifier load
+F_functions,0,host permission materialization; no F verifier load
+verifier_runs,0,host permission materialization; no F verifier load

@@ -1,0 +1,8 @@
+metric,value,scope
+pairs_recompared,103,fresh comparison of saved descriptions; no new source execution
+checkable,23,fresh comparison of saved descriptions; no new source execution
+allowed,3,fresh comparison of saved descriptions; no new source execution
+unresolved,80,fresh comparison of saved descriptions; no new source execution
+decisions_equal_saved,103,fresh comparison of saved descriptions; no new source execution
+new_allowances,0,fresh comparison of saved descriptions; no new source execution
+Linux_bodies_executed,0,fresh comparison of saved descriptions; no new source execution

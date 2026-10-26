@@ -1,0 +1,10 @@
+function,WK_id,source_loops,fresh_observation_loops,unknown_loops,candidate_own,candidate_load,candidate_rule_used,instructions_equal_saved_WK,whole_image_gain_measured,termination_proof,Linux_body_executed
+kmsg_dump_rewind,5179,1,1,0,not_checked,libbpf_failure,False,False,False,False,False
+__printk_cpu_sync_wait,5195,1,1,0,admitted,admitted,True,True,False,False,False
+devkmsg_llseek,5238,1,1,0,not_checked,libbpf_failure,False,False,False,False,False
+ktime_real_to_base_clock,6399,2,2,0,admitted,admitted,True,True,False,False,False
+ktime_get_resolution_ns,6409,2,2,0,admitted,admitted,True,True,False,False,False
+ktime_get_coarse_with_offset,6416,2,2,0,admitted,admitted,True,True,False,False,False
+ktime_get_coarse_real_ts64,6418,2,2,0,admitted,admitted,True,True,False,False,False
+ktime_expiry_to_cycles,6438,2,2,0,admitted,admitted,True,True,False,False,False
+ktime_get_coarse_real_ts64_mg,6451,2,2,0,admitted,admitted,True,True,False,False,False

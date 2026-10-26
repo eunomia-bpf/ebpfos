@@ -1,0 +1,5 @@
+root,owner,failed_subprogram,requested_type,offset,size,owner_source_written_types,root_source_written_types,eligible,new_rows,F_tier,reason
+cyc2ns_init_secondary_cpus,cyc2ns_init_secondary_cpus,1,23973,151712,4,33135;33137,33135;33137,False,0,False,original source root
+init_scattered_cpuid_features,__wk_load_test,0,23973,82136,8,,,False,0,False,generated load entry; root not checked
+init_rt_rq,__wk_load_test,0,23973,156928,8,,39244;44610;44613,False,0,False,generated load entry; root not checked
+hrtimers_cpu_starting,hrtimers_cpu_starting,1,23973,100820,2,36954,36954,False,0,False,original source root

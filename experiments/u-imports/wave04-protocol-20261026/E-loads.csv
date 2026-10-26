@@ -1,0 +1,37 @@
+image,function,variant,stage,rc,own,load,failure_class,message,protocol_rule_used,instructions,Linux_body_executed
+baseline,kmsg_dump_rewind,plain,open,-2,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'prb_next_seq' [25] section: -2,False,0,False
+baseline,kmsg_dump_rewind,E,open,-2,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'prb_next_seq' [26] section: -2,False,0,False
+baseline,__printk_cpu_sync_wait,plain,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 5,False,8,False
+baseline,__printk_cpu_sync_wait,E,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 5,False,8,False
+baseline,devkmsg_llseek,plain,open,-2,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'prb_next_seq' [84] section: -2,False,0,False
+baseline,devkmsg_llseek,E,open,-2,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'prb_next_seq' [85] section: -2,False,0,False
+baseline,ktime_real_to_base_clock,plain,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 57,False,174,False
+baseline,ktime_real_to_base_clock,E,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 57,False,174,False
+baseline,ktime_get_resolution_ns,plain,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 8,False,18,False
+baseline,ktime_get_resolution_ns,E,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 8,False,18,False
+baseline,ktime_get_coarse_with_offset,plain,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 20,False,32,False
+baseline,ktime_get_coarse_with_offset,E,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 20,False,32,False
+baseline,ktime_get_coarse_real_ts64,plain,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 20,False,22,False
+baseline,ktime_get_coarse_real_ts64,E,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 20,False,22,False
+baseline,ktime_expiry_to_cycles,plain,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 24,False,57,False
+baseline,ktime_expiry_to_cycles,E,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 24,False,57,False
+baseline,ktime_get_coarse_real_ts64_mg,plain,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 10,False,56,False
+baseline,ktime_get_coarse_real_ts64_mg,E,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 10,False,56,False
+candidate,kmsg_dump_rewind,plain,open,-2,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'prb_next_seq' [25] section: -2,False,0,False
+candidate,kmsg_dump_rewind,E,open,-2,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'prb_next_seq' [26] section: -2,False,0,False
+candidate,__printk_cpu_sync_wait,plain,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 5,False,8,False
+candidate,__printk_cpu_sync_wait,E,load,0,admitted,admitted,,,True,8,False
+candidate,devkmsg_llseek,plain,open,-2,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'prb_next_seq' [84] section: -2,False,0,False
+candidate,devkmsg_llseek,E,open,-2,not_checked,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'prb_next_seq' [85] section: -2,False,0,False
+candidate,ktime_real_to_base_clock,plain,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 57,False,174,False
+candidate,ktime_real_to_base_clock,E,load,0,admitted,admitted,,,True,183,False
+candidate,ktime_get_resolution_ns,plain,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 8,False,18,False
+candidate,ktime_get_resolution_ns,E,load,0,admitted,admitted,,,True,18,False
+candidate,ktime_get_coarse_with_offset,plain,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 20,False,32,False
+candidate,ktime_get_coarse_with_offset,E,load,0,admitted,admitted,,,True,32,False
+candidate,ktime_get_coarse_real_ts64,plain,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 20,False,22,False
+candidate,ktime_get_coarse_real_ts64,E,load,0,admitted,admitted,,,True,22,False
+candidate,ktime_expiry_to_cycles,plain,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 24,False,57,False
+candidate,ktime_expiry_to_cycles,E,load,0,admitted,admitted,,,True,57,False
+candidate,ktime_get_coarse_real_ts64_mg,plain,load,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 10,False,56,False
+candidate,ktime_get_coarse_real_ts64_mg,E,load,0,admitted,admitted,,,True,56,False
