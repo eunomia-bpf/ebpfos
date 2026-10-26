@@ -122,3 +122,5 @@ retain dead executable dependencies or infer a callback prototype from opaque
 pointer registers. Native width conversion also matters: the fixture's initial
 assumed overflow refusal was wrong in both native phase-zero guests and is
 retained before the corrected native-equal replay.
+
+The [October26 multi-file scheduler module/CSVs](../../experiments/rt-linking/scheduler-imports-20261026/analysis.md) repeats the distinction before optimization: a header's external data declaration belongs to another translation unit's definition, so it cannot satisfy that unit's source-storage ownership check. Partial native preparation leaves the declaration at its original name and checks aliases at their actual definitions. A reachable declaration remains an ordinary original-symbol dependency; it is not silently renamed or dropped. A host control keeps that live relocation and retains the full-unit refusal, while the complete twelve-method build checks four original allocations in their owning units.

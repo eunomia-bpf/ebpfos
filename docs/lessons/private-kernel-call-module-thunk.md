@@ -58,3 +58,5 @@ establish that the generated module call can be linked.
 ## Related lessons
 
 [Store-prefix effects](nofault-store-prefix-effects.md), [native instrumentation](native-instrumentation-on-bpf-target.md), [native oracle stack alignment](native-oracle-module-stack-alignment.md), [JIT return bindings](jit-return-thunk-closure.md).
+
+The [October26 scheduler scalar-import batch/CSVs](../../experiments/rt-linking/scheduler-imports-20261026/analysis.md) finds the other export-file direction: a retained `vmlinux.symvers` lacks the ten new exports while the current build writes them into `Module.symvers`. Feeding those same ten records back through `KBUILD_EXTRA_SYMBOLS` fails modpost as duplicate exports. Omit only records identical to ones in the standard file; retain conflicting providers, CRCs, export kinds and namespaces for ordinary modpost refusal. The complete twelve-method module then builds with all four original data bindings. No modpost check is disabled.

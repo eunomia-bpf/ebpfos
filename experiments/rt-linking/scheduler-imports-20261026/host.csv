@@ -1,0 +1,3 @@
+check,tests,failures,scope
+initial_import_controls,34,1,fixture image lacked a definition; repaired test fixture
+final_native_controls,141,0,host source import ABI/storage/modpost controls

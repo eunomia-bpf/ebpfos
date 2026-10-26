@@ -91,6 +91,11 @@ and update `exec_start`. The native builder can prepare private callbacks
 through their immutable table when the final image retains their complete C
 ABI and original argument positions. This supplies no shared-state compatibility
 proof for changed algorithms.
+[Scheduler global-data steps and CSVs](../experiments/rt-linking/scheduler-imports-20261026/analysis.md)
+cover RT and fair interval methods, original scalar storage imports, policy
+changes and sequential journal retirement with module unload/reload. The
+source builder keeps non-owning data declarations as ordinary imports and
+omits identical extra exports already present in Kbuild's symbol file.
 [Scheduler KVM steps and CSVs](../experiments/rt-linking/scheduler-20261026/analysis.md)
 record the measured method, identity/order, rollback and code lifetime.
 Private task classes, changed scheduler algorithms and whole-image F2 remain

@@ -42,9 +42,10 @@ static int planNativeImports(char **argv) {
   std::istringstream fields(line);std::string crc;if(fields>>crc>>name)exported.insert(name);
  }
  if(roots.empty()){errs()<<"empty native import roots\n";return 1;}
- std::set<std::string> functions,publicFunctions,ordinaryFunctions,ordinaryData,inlineFunctions,constants,found;
- std::map<std::string,std::string> data;
- json::Array refusals;
+ std::set<std::string> allFunctions,allPublicFunctions,allOrdinaryFunctions,allOrdinaryData,allInlineFunctions,allConstants,found;
+ std::map<std::string,std::string> allData;
+ json::Array refusals,rootPlans;
+ auto names=[](const auto &values){json::Array result;for(auto &value:values)result.push_back(value);return result;};
  std::set<const Function *> selectedBodies;
  for(auto &root:roots){
   auto *function=module->getFunction(root);
@@ -58,6 +59,9 @@ static int planNativeImports(char **argv) {
   auto *function=module->getFunction(root);
   if(!function)if(auto *alias=module->getNamedAlias(root))function=ebpfos::native_set::nativeAliasTarget(*alias);
   if(!function||function->isDeclaration())continue;
+  std::set<std::string> functions,publicFunctions,ordinaryFunctions,ordinaryData,inlineFunctions,constants,selectedFunctions;
+  std::map<std::string,std::string> data;
+  auto refusalStart=refusals.size();
   found.insert(root);std::set<const Value *> seen;std::vector<const Value *> queue;
   auto body=[&](const Function &f){for(auto &block:f)for(auto &instruction:block)queue.push_back(&instruction);};
   body(*function);
@@ -68,7 +72,10 @@ static int planNativeImports(char **argv) {
     if(!assembly->getAsmString().empty())if(auto error=ebpfos::native_set::nativeAssemblyImports(*const_cast<CallBase *>(call),*assembly))
      refuse(root,"asm",toString(std::move(error)));
    if(auto *callee=dyn_cast<Function>(value)){
-    if(callee->isIntrinsic()||roots.count(callee->getName().str())||selectedBodies.count(callee))continue;
+    if(callee->isIntrinsic())continue;
+    if(roots.count(callee->getName().str())||selectedBodies.count(callee)){
+     selectedFunctions.insert(callee->getName().str());continue;
+    }
     if(!callee->isDeclaration()){
      // A bare ELF name can belong to a different TU's static function after
      // this TU's helper was inlined away. Only its own retained original body
@@ -104,15 +111,26 @@ static int planNativeImports(char **argv) {
    }else if(isa<GlobalIFunc>(value))refuse(root,value->getName(),"unsupported_ifunc_dependency");
    else if(auto *user=dyn_cast<User>(value))for(auto &operand:user->operands())queue.push_back(operand);
   }
+  json::Array storage;
+  for(auto &[variable,owner]:data)storage.push_back(json::Object{{"variable",variable},{"owner",owner}});
+  rootPlans.push_back(json::Object{{"function",root},{"functions",names(functions)},
+   {"exports",names(publicFunctions)},{"data",std::move(storage)},
+   {"ordinary_functions",names(ordinaryFunctions)},{"ordinary_data",names(ordinaryData)},
+   {"selected_functions",names(selectedFunctions)},{"inline_helpers",names(inlineFunctions)},
+   {"module_constants",names(constants)},{"status",refusals.size()==refusalStart?"prepared":"blocked"}});
+  allFunctions.insert(functions.begin(),functions.end());allPublicFunctions.insert(publicFunctions.begin(),publicFunctions.end());
+  allOrdinaryFunctions.insert(ordinaryFunctions.begin(),ordinaryFunctions.end());allOrdinaryData.insert(ordinaryData.begin(),ordinaryData.end());
+  allInlineFunctions.insert(inlineFunctions.begin(),inlineFunctions.end());allConstants.insert(constants.begin(),constants.end());
+  allData.insert(data.begin(),data.end());
  }
- auto names=[](const auto &values){json::Array result;for(auto &value:values)result.push_back(value);return result;};
  json::Array storage,publicExports;
- for(auto &[variable,owner]:data)storage.push_back(json::Object{{"variable",variable},{"owner",owner}});
- for(auto &function:publicFunctions)publicExports.push_back(json::Object{{"function",function}});
- json::Object report{{"roots_found",names(found)},{"functions",names(functions)},
+ for(auto &[variable,owner]:allData)storage.push_back(json::Object{{"variable",variable},{"owner",owner}});
+ for(auto &function:allPublicFunctions)publicExports.push_back(json::Object{{"function",function}});
+ json::Object report{{"roots_found",names(found)},{"functions",names(allFunctions)},
   {"data",std::move(storage)},{"exports",std::move(publicExports)},
-  {"ordinary_functions",names(ordinaryFunctions)},{"ordinary_data",names(ordinaryData)},
-  {"inline_helpers",names(inlineFunctions)},{"module_constants",names(constants)},
+  {"ordinary_functions",names(allOrdinaryFunctions)},{"ordinary_data",names(allOrdinaryData)},
+  {"inline_helpers",names(allInlineFunctions)},{"module_constants",names(allConstants)},
+  {"root_plans",std::move(rootPlans)},
   {"status",refusals.empty()?"prepared":"blocked"},{"refusals",std::move(refusals)},
   {"scope","source import preparation only; existing ABI/storage/module admission remains required"}};
  std::error_code error;raw_fd_ostream output(argv[7],error);if(error)return 1;

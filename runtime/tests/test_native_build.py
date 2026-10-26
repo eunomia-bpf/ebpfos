@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from runtime.native.native_build import compiler_command, objtool_command, complete_entries
+from runtime.native.native_build import compiler_command, objtool_command, complete_entries, additional_symbols
 
 
 class NativeSource(unittest.TestCase):
@@ -20,17 +20,17 @@ class NativeSource(unittest.TestCase):
     def run_command(self, *argv):
         return subprocess.run(list(map(str, argv)), capture_output=True)
 
-    def extract(self, source, root='entry', native=None, imports=None):
+    def extract(self, source, root='entry', native=None, imports=None, partial=False):
         (self.root/'input.c').write_text(source)
         (self.root/'roots').write_text(root+'\n')
         q = self.run_command('clang-18', '-O2', '-g', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', self.root/'input.c', '-o', self.root/'source.bc')
         self.assertEqual(q.returncode, 0, q.stderr)
-        q = self.run_command(self.tool, 'prepare', self.root/'source.bc', self.root/'roots', 'version', self.root/'prepared.bc', self.root/'prepare.json',*([native] if native else []),*([imports] if imports else []))
+        q = self.run_command(self.tool, 'prepare-part' if partial else 'prepare', self.root/'source.bc', self.root/'roots', 'version', self.root/'prepared.bc', self.root/'prepare.json',*([native] if native else []),*([imports] if imports else []))
         if q.returncode:
             return q, ''
         q = self.run_command('opt-18', '-passes=default<O2>', self.root/'prepared.bc', '-o', self.root/'optimized.bc')
         self.assertEqual(q.returncode, 0, q.stderr)
-        q = self.run_command(self.tool, 'extract', self.root/'optimized.bc', self.root/'roots', 'version', self.root/'extracted.bc', self.root/'extract.json')
+        q = self.run_command(self.tool, 'extract-part' if partial else 'extract', self.root/'optimized.bc', self.root/'roots', 'version', self.root/'extracted.bc', self.root/'extract.json')
         if q.returncode:
             return q, ''
         q = self.run_command('opt-18', '-passes=globaldce,strip-dead-prototypes', '-S', self.root/'extracted.bc', '-o', self.root/'final.ll')
@@ -84,6 +84,17 @@ class NativeSource(unittest.TestCase):
         (self.root/'main.c').write_text('int entry(int),version_0(int),read_shared(void);void set_shared(int);int main(void){if(version_0(2)!=10||read_shared()!=9)return 1;set_shared(11);if(version_0(3)!=15||read_shared()!=14)return 2;return entry(2)!=16||version_0(0)!=17;}')
         q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
         self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_partial_unit_does_not_bind_another_units_data_declaration(self):
+        native=self.callback_image('int shared=9;int owner(void){return shared;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='__ebpfos_native_import_shared',owner='owner')])))
+        q,ir=self.extract('extern int shared;int entry(void){return shared;}',native=native,imports=imports,partial=True)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertIn('@shared = external',ir)
+        self.assertNotIn('@__ebpfos_native_import_shared',ir)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['native_imports_bound'],0)
+        q,_=self.extract('extern int shared;int entry(void){return shared;}',native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0)
 
     def test_native_data_import_rejects_signedness_change(self):
         source,native,imports=self.data_fixture()
@@ -802,6 +813,15 @@ int entry(int x){return boot(x);}
         recipe = self.root/'cmd'
         recipe.write_text('savedcmd_x.o := clang-18 -Ipath -DVALUE=\'"a b"\' -Wp,-MMD,x.d -pg -c -o x.o /source/x.c ; ./objtool --orc x.o\n')
         self.assertEqual(compiler_command(recipe), ['clang-18', '-Ipath', '-DVALUE="a b"'])
+
+    def test_additional_exports_omit_only_identical_kbuild_records(self):
+        existing=self.root/'Module.symvers';requested=self.root/'requested';out=self.root/'additional'
+        existing.write_text('0x00 same vmlinux EXPORT_SYMBOL_GPL\n0x01 mismatch vmlinux EXPORT_SYMBOL_GPL NS\n')
+        requested.write_text('0x00\tsame\tvmlinux\tEXPORT_SYMBOL_GPL\t\n0x02 mismatch vmlinux EXPORT_SYMBOL_GPL NS\n0x00 fresh provider EXPORT_SYMBOL_GPL\n')
+        additional_symbols(requested,existing,out)
+        self.assertEqual(out.read_text(),'0x02 mismatch vmlinux EXPORT_SYMBOL_GPL NS\n0x00 fresh provider EXPORT_SYMBOL_GPL\n')
+        existing.unlink();additional_symbols(requested,existing,out)
+        self.assertEqual(out.read_text(),requested.read_text())
 
     def test_delayed_objtool_requires_saved_final_link_recipe(self):
         recipe = self.root/'cmd'

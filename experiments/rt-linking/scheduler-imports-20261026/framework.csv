@@ -1,0 +1,5 @@
+check,before,after,scope
+scheduler_roots_planned,0,67,native import planning; no admission gain
+complete_export_and_scalar_storage_class,0,12,one native module; not twelve execution claims
+duplicate_extra_exports,10,0,exact existing records omitted; conflicting records retained
+whole_image_native_preparation,1484,1484,same names; no losses

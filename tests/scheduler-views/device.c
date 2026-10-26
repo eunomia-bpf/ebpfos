@@ -3,6 +3,7 @@
 #include <linux/module.h>
 #include <linux/capability.h>
 #include <linux/ftrace.h>
+#include <linux/jiffies.h>
 #include <linux/miscdevice.h>
 #include <linux/stop_machine.h>
 #include <linux/uaccess.h>
@@ -13,12 +14,55 @@ static const struct sched_class *classes[] = {
 };
 static struct sched_class initial[5];
 struct observation {struct rt_sched_observation result;unsigned int operation;};
+static void identity(struct rt_sched_observation *result)
+{
+ unsigned int i;
+ result->order = result->tables_unchanged = 1;
+ for (i = 0; i < ARRAY_SIZE(classes); ++i) {
+  result->classes[i] = (unsigned long)classes[i];
+  result->tables_unchanged &= !memcmp(classes[i], &initial[i], sizeof(initial[i]));
+  if (i) result->order &= sched_class_above(classes[i-1], classes[i]);
+ }
+}
+static void entry_target(struct rt_sched_observation *result)
+{
+ unsigned long entry = ftrace_location(result->method);int displacement;
+ if (!entry) {result->errors++;return;}
+ memcpy(result->instruction, (void *)entry, sizeof(result->instruction));
+ if (result->instruction[0] == 0xe9) {
+  memcpy(&displacement, result->instruction + 1, sizeof(displacement));
+  result->target = entry + 5 + displacement;
+ }
+ result->errors += result->target != result->expected_target;
+}
+static long interval(unsigned long argument)
+{
+ struct rt_sched_interval_observation request = {};
+ struct rt_sched_observation *result=&request.binding;
+ struct rq *rq;struct rq_flags flags;unsigned int i;
+ unsigned int (*method)(struct rq *, struct task_struct *);
+ if (copy_from_user(&request, (void __user *)argument, sizeof(request))) return -EFAULT;
+ result->calls=result->errors=result->target=0;
+ rq=task_rq_lock(current,&flags);
+ method=READ_ONCE(current->sched_class->get_rr_interval);
+ if (!method) {task_rq_unlock(rq,current,&flags);return -EOPNOTSUPP;}
+ result->method=(unsigned long)method;result->task_is_stop=current->sched_class==&stop_sched_class;
+ request.policy=current->policy;request.tick_nsec=TICK_NSEC;
+ entry_target(result);
+ for (i=0;i<64;++i) {
+  unsigned int value=method(rq,current);
+  if (!i) request.interval=value;else result->errors += value!=request.interval;
+  ++result->calls;
+ }
+ task_rq_unlock(rq,current,&flags);identity(result);
+ return copy_to_user((void __user *)argument,&request,sizeof(request))?-EFAULT:0;
+}
 static int inspect(void *argument)
 {
  struct observation *request = argument;
  struct rt_sched_observation *result = &request->result;
  struct rq *rq = this_rq();struct rq_flags flags;
- unsigned int i;unsigned long entry;int displacement;
+ unsigned int i;
  void (*method)(struct rq *,struct task_struct *,int) = NULL;
  void (*update)(struct rq *) = NULL;
  int (*select)(struct task_struct *, int, int) = NULL;
@@ -36,14 +80,8 @@ static int inspect(void *argument)
  else method = READ_ONCE(current->sched_class->task_tick);
  result->method = select ? (unsigned long)select : balance ? (unsigned long)balance :
   pick ? (unsigned long)pick : next ? (unsigned long)next : update ? (unsigned long)update : (unsigned long)method;
- entry = ftrace_location(result->method);
- if (!entry) {result->errors++;goto unlock;}
- memcpy(result->instruction, (void *)entry, sizeof(result->instruction));
- if (result->instruction[0] == 0xe9) {
-  memcpy(&displacement, result->instruction + 1, sizeof(displacement));
-  result->target = entry + 5 + displacement;
- }
- result->errors += result->target != result->expected_target;
+ entry_target(result);
+ if (result->errors) goto unlock;
  for (i = 0; i < 64; ++i) {
   if (select) result->errors += select(current, task_cpu(current), 0) != task_cpu(current);
   else if (balance) result->errors += balance(rq, current, &flags) != sched_stop_runnable(rq);
@@ -54,18 +92,14 @@ static int inspect(void *argument)
  }
 unlock:
  rq_unlock(rq, &flags);
- result->order = result->tables_unchanged = 1;
- for (i = 0; i < ARRAY_SIZE(classes); ++i) {
-  result->classes[i] = (unsigned long)classes[i];
-  result->tables_unchanged &= !memcmp(classes[i], &initial[i], sizeof(initial[i]));
-  if (i) result->order &= sched_class_above(classes[i-1], classes[i]);
- }
+ identity(result);
  return 0;
 }
 static long control(struct file *file,unsigned int command,unsigned long argument)
 {
  struct observation request = {.operation = command};int error;
  if (!capable(CAP_SYS_ADMIN)) return -EPERM;
+ if (command == RT_SCHED_INTERVAL) return interval(argument);
  if (command != RT_SCHED_OBSERVE && command != RT_SCHED_OBSERVE_UPDATE && command != RT_SCHED_OBSERVE_WAKEUP &&
      command != RT_SCHED_OBSERVE_SELECT && command != RT_SCHED_OBSERVE_BALANCE &&
      command != RT_SCHED_OBSERVE_PICK && command != RT_SCHED_OBSERVE_NEXT) return -ENOTTY;

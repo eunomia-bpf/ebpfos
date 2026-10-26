@@ -168,7 +168,7 @@ def main(arguments=None):
         # Intraprocedural LLVM passes remove dead compile-time assertions,
         # while retaining every source function's full ABI and helper body.
         simplified = work/(str(index)+'.planned.bc')
-        run('simplify-'+str(index), ['opt-18', '-passes=function(sroa,mem2reg,instcombine,sccp,simplifycfg)', source, '-o', simplified])
+        run('simplify-'+str(index), ['opt-18', '-passes=function(sroa,mem2reg,instcombine<max-iterations=4>,sccp,simplifycfg)', source, '-o', simplified])
         report = out/(str(index)+'.json')
         run('plan-'+str(index), [a.tool.resolve(), '--plan', simplified, originals[index], a.image.resolve(), selected, a.symbols.resolve(), report])
         parts.append((source, json.loads(report.read_text())))

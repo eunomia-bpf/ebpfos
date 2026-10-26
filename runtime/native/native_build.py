@@ -90,6 +90,14 @@ def complete_entries(receipts, roots):
     return [entries[name] for name in roots]
 
 
+def additional_symbols(requested, existing, destination):
+    """Keep modpost conflicts; omit exact exports Kbuild already reads."""
+    present={tuple(line.split()) for line in existing.read_text().splitlines()} if existing.is_file() else set()
+    lines=[line for line in requested.read_text().splitlines() if tuple(line.split()) not in present]
+    destination.write_text(''.join(line+'\n' for line in lines))
+    return destination
+
+
 def main(arguments=None):
     p = argparse.ArgumentParser(description=__doc__)
     for name in ['build', 'source-tree', 'extractor', 'out']:
@@ -189,8 +197,9 @@ def main(arguments=None):
     for name in ['bootstrap.o', a.module+'.mod.o', a.module+'.o']:
         (out/name).unlink(missing_ok=True)
     pahole = str(Path(a.pahole).resolve()) if '/' in a.pahole else a.pahole
+    additional=additional_symbols(a.extra_symbols.resolve(),build/'Module.symvers',out/'additional.symvers') if a.extra_symbols else None
     run('module', ['make', '-s', '-C', source_tree, 'O='+str(build), 'LLVM=-18', 'PAHOLE='+pahole, 'M='+str(out),
-                   *(['KBUILD_EXTRA_SYMBOLS='+str(a.extra_symbols.resolve())] if a.extra_symbols else []),'modules'])
+                   *(['KBUILD_EXTRA_SYMBOLS='+str(additional)] if additional else []),'modules'])
     (out/'versions.json').write_text(json.dumps(dict(module=a.module, versions=receipts, scope='external fixed C ABI roots; exported imports; selected bodies only'), indent=2)+'\n')
     second = receipts[1] if len(receipts)>=2 else receipts[0]
     (out/'functions.tsv').write_text(''.join(first['source']+'\t'+first['target']+'\t'+other['target']+'\n' for first,other in zip(receipts[0]['entries'],second['entries'])))

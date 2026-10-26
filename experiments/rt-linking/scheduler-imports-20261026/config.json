@@ -1,0 +1,93 @@
+{
+  "kernel_commit": "4acabd25277ae593360cdd60e7e7e1d5cc65d19d",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "inputs": {
+    "image": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "bytes": 5063680,
+      "sha256": "87a4b32a3f4f02ee61e1a234247e0de58e9532f75b8a3bd4c0c108d2411961b5"
+    },
+    "native_ir": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc",
+      "bytes": 176596572,
+      "sha256": "c573acb6a8808ec7f3f83e0017f8a0e2bf4ef730d9718e779a2746fcd56f0ddd"
+    },
+    "vmlinux": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/vmlinux",
+      "bytes": 110675256,
+      "sha256": "da698bc8ac87badc0210f2a38ec5939cfed1b321925a1d6a634e955f49b68cbf"
+    },
+    "config": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/.config",
+      "bytes": 47974,
+      "sha256": "b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0"
+    },
+    "symbols": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/Module.symvers",
+      "bytes": 278673,
+      "sha256": "660a57bc6f4a817fdcbff382c6e61446bb6d1bf19851ff04c770eb779b01621e"
+    },
+    "retained_symbols": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/vmlinux.symvers",
+      "bytes": 277781,
+      "sha256": "aac1db47f528a3fc08e01a6cceba1a0c05a39523d20f1aa77f248467d4dbb1c9"
+    },
+    "caller_ir": {
+      "path": "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "bytes": 148570972,
+      "sha256": "40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3"
+    },
+    "effects_reader": {
+      "path": "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+      "bytes": 674752,
+      "sha256": "98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173"
+    },
+    "native_module": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/imports/module-final/rt_sched_imports.ko",
+      "bytes": 803696,
+      "sha256": "8f707762ef8da9a6680665ac765ce77d81e5b404c074db3a1e91043d4d8fa976"
+    },
+    "import_planner": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/imports/native-imports-fixed",
+      "bytes": 205656,
+      "sha256": "4793f709bdce1dbbec5d84bfbc6bbc461792784cbb7bf1f4653fff0e1090bf81"
+    },
+    "native_extractor": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/imports/native-version-fixed",
+      "bytes": 197152,
+      "sha256": "566f7ef9966be43c697280ed0e69cdefd5c930bdaf2366a705ac2d40f7d69a4b"
+    }
+  },
+  "source": "/var/tmp/ebpfos-rt-sockets/source",
+  "build": "/var/tmp/ebpfos-rt-sockets/build",
+  "source_units": [
+    "kernel/sched/build_policy.c",
+    "kernel/sched/build_utility.c",
+    "kernel/sched/fair.c"
+  ],
+  "initial_candidates": 67,
+  "prepared_import_class": 12,
+  "source_data_bindings": 4,
+  "public_function_exports": 6,
+  "source_versions_built": 1,
+  "executed_native_bodies": 2,
+  "execution_roots": [
+    "get_rr_interval_rt",
+    "get_rr_interval_fair"
+  ],
+  "trust": "unchanged native source bodies; no verifier admission claim",
+  "configuration": "unchanged; PROC_SYSCTL disabled; ORC and reliable stack trace",
+  "diagnostic_writer": "ordinary rt_sched_state module parameter; writes valid positive intervals to original sched_rr_timeslice alias; no replacement instrumentation",
+  "observer": "built-in tests/scheduler-views/device.c; real current task/rq lock; actual class fields; 64 explicit calls per row",
+  "native_oracle": "independent boot of same export image without source module or journal; same diagnostic writer/observer",
+  "class_scope": "all users of original shared RT or fair class; no private task classes",
+  "frozen_scope": "exact 3707 and 1465 unchanged-source contract comparisons, not admission or historical binding replay",
+  "kvm": "qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 512",
+  "commands": {
+    "import_plan": "python3 tools/rt.py plan-native-imports --tool PLANNER --image VMLINUX --symbols SYMBOLS --roots ROOTS --work WORK --out OUT --source-ir FRONTEND --original-ir PRELTO (each complete configured unit)",
+    "image": "existing runtime.native.native_imports.prepare_sources then ordinary make bzImage modules; no entry reservation or configuration change",
+    "native_module": "python3 tools/rt.py native-build --version UNITS --roots CLASS --imports IMPORTS --extra-symbols SYMBOLS --native-ir NATIVE --build BUILD --source-tree SOURCE --extractor EXTRACTOR --out OUT --module rt_sched_imports",
+    "library": "python3 -m runtime.process.scheduler_import_check --source SOURCE --build BUILD --image IMAGE --binding-ir ORIGINAL --binding-optimized-ir OPTIMIZED --binding-elf VMLINUX --effects-reader READER --module MODULE --units UNITS --work WORK --out OUT",
+    "command": "python3 tools/rt.py session --plan PLAN --sdk SOURCE --image IMAGE --libbpf LIBBPF --binding-ir ORIGINAL --binding-optimized-ir OPTIMIZED --binding-elf VMLINUX --effects-reader READER --work WORK --out OUT --mode native-comparison --differential-effects --file interval-workload=CLIENT --file rt_sched_imports.ko=MODULE --file rt_sched_state.ko=WRITER"
+  }
+}

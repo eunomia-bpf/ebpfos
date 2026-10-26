@@ -1,0 +1,17 @@
+step,raw,result,scope
+initial_plan,results/rt-scheduler-imports-20261026-01,LLVM InstCombine abort after one iteration,no completed plan
+diagnostic_plan,results/rt-scheduler-imports-20261026-02,three plans without InstCombine,diagnostic only; product keeps InstCombine
+fixed_plan,results/rt-scheduler-imports-20261026-03,all 67 roots examined; 46 have refusals,host planning; no admission claim
+class_plan,results/rt-scheduler-imports-20261026-04,12 roots; 4 data imports; 6 public exports,complete source-derived class
+image,results/rt-scheduler-imports-20261026-05,original data aliases and public exports built,unchanged kernel config; diagnostic observer
+module_before,results/rt-scheduler-imports-20261026-06,private mutable storage refusal,no KVM
+module_imports,results/rt-scheduler-imports-20261026-07,non-owning translation-unit declaration refusal,no KVM; stale symbol file also retained
+module_part_fix,results/rt-scheduler-imports-20261026-08,modpost duplicate exports refusal,all 12 bodies compile; no KVM
+module_final,results/rt-scheduler-imports-20261026-09,12 bodies; 4 original storage bindings; module builds,no runtime claim for unselected methods
+initial_library,results/rt-scheduler-imports-20261026-10,first workload fails: PROC_SYSCTL disabled,no completed binding or comparison credit
+inode,results/rt-scheduler-imports-20261026-11,38 operations; 1984 calls; native matches,real KVM pair
+socket,results/rt-scheduler-imports-20261026-12,26 operations; 3584 calls; native matches,real KVM pair
+scheduler_regression,results/rt-scheduler-imports-20261026-13,19 operations; 768 calls; native matches,real KVM pair
+writer_library,results/rt-scheduler-imports-20261026-14,functional comparison succeeds; liveness reporter expected BTF dead while module loaded,no completed liveness credit
+library,results/rt-scheduler-imports-20261026-15,27 operations; 2880 calls; nine native observations match,real KVM pair; unload between journals
+command,results/rt-scheduler-imports-20261026-16,27 operations; 2880 calls; nine native observations match,real KVM pair

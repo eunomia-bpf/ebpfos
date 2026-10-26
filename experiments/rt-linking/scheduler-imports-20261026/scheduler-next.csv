@@ -1,0 +1,9 @@
+reason,method_rows,scope
+native_import_planner_refusals,46,overlapping assembly/storage classes in refusal-classes.csv
+ownership_refusal,14,unchanged source/image scan
+native_module_built_not_selected,10,this twelve-entry source module
+private_function_imports_pending,9,no planner refusal; outside the selected import class
+nonconstant_executed_previous_step,4,unchanged source native
+constant_candidates_previous_rule,4,three executed in previous steps
+native_abi_pending,3,unchanged
+nonconstant_executed_this_step,2,RT and fair interval methods

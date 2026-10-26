@@ -41,6 +41,18 @@ class NativeImportPlan(unittest.TestCase):
         self.assertEqual(part['roots_found'], ['root', 'second'])
         self.assertEqual(part['functions'], [])
         self.assertEqual(part['exports'], [])
+        roots={row['function']:row for row in part['root_plans']}
+        self.assertEqual(roots['root']['selected_functions'], ['second'])
+        self.assertEqual(roots['second']['selected_functions'], [])
+
+    def test_each_root_keeps_shared_imports_and_its_own_refusals(self):
+        part=self.fixture('extern int old(int);static union {int value;char bytes[4];} shared;int first(int x){return old(x);}int second(int x){return old(x)+shared.value;}', roots='first second', exports='old', other='int old(int x){return x+1;}')
+        roots={row['function']:row for row in part['root_plans']}
+        self.assertEqual(roots['first']['ordinary_functions'], ['old'])
+        self.assertEqual(roots['second']['ordinary_functions'], ['old'])
+        self.assertEqual(roots['first']['status'], 'prepared')
+        self.assertEqual(roots['second']['status'], 'blocked')
+        self.assertEqual(part['status'], 'blocked')
 
     def test_always_inline_helper_is_not_imported_even_with_a_native_symbol(self):
         part = self.fixture('static __attribute__((always_inline,used)) inline int folded(int x){return x+1;}int root(int x){return folded(x);}')

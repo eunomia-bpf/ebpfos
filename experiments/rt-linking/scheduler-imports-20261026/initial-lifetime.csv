@@ -1,0 +1,5 @@
+name,code_units_alive,controller_journal_open,module_loaded_at_status
+rt,1,True,True
+rt,1,False,True
+fair,1,True,True
+fair,1,False,True

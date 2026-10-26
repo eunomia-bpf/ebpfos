@@ -16,4 +16,10 @@ struct rt_sched_observation {
 #define RT_SCHED_OBSERVE_BALANCE _IOWR('C', 0x75, struct rt_sched_observation)
 #define RT_SCHED_OBSERVE_PICK _IOWR('C', 0x76, struct rt_sched_observation)
 #define RT_SCHED_OBSERVE_NEXT _IOWR('C', 0x77, struct rt_sched_observation)
+struct rt_sched_interval_observation {
+ struct rt_sched_observation binding;
+ __u64 interval, tick_nsec;
+ __u32 policy;
+};
+#define RT_SCHED_INTERVAL _IOWR('C', 0x78, struct rt_sched_interval_observation)
 #endif

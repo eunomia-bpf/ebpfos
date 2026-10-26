@@ -95,7 +95,13 @@ int main(int argc,char **argv) {
     auto variable=*row->getString("variable");auto owner=row->getString("owner");
     if(!alias||!owner||alias->str()!="__ebpfos_native_import_"+variable.str())return fail("invalid native data import");
     auto *global=module->getGlobalVariable(variable,true);
-    if(!global){if(partial)continue;return fail("missing native data source");}
+    if(!global || global->isDeclaration()){
+     // Another translation unit owns this definition and its source contract.
+     // Leave declarations at their original names. If a selected body uses
+     // one, ordinary module linking still needs that original export.
+     if(partial)continue;
+     if(!global)return fail("missing native data source");
+    }
     auto *exported=native->getNamedAlias(*alias);
     auto *bound=exported?ebpfos::native_set::nativeDataAlias(*exported):native->getGlobalVariable(*alias);
     auto *original=native->getGlobalVariable(variable,true);
