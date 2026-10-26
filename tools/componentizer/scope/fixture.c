@@ -7,12 +7,29 @@
 #include <linux/module.h>
 
 struct object { long value; };
+#ifdef SCOPE_NARROW_RETURN
+struct operations { _Bool (*method)(struct object *,long); };
+#else
 typedef long (*callback)(struct object *,long);
 struct operations { callback method; };
+#endif
 struct holder {struct operations *owner;};
 static struct object actual,expected;
+#ifdef SCOPE_NARROW_RETURN
+// A valid C boolean defines AL, not the rest of RAX. Keep nonzero high bits
+// so a wider compiled test can expose a native-return ABI mismatch.
+static noinline _Bool parity(long value) {
+ unsigned char low;
+ asm volatile("testq $1,%1\n\tmovabsq $0x1234000012340000,%%rax\n\tsetnz %%al"
+              : "=a"(low) : "r"(value) : "cc");
+ return low;
+}
+static _Bool plus(struct object *o,long v) {o->value+=v;return parity(v);}
+static _Bool minus(struct object *o,long v) {o->value-=v;return parity(v);}
+#else
 static long plus(struct object *o,long v) { o->value+=v;return o->value; }
 static long minus(struct object *o,long v) { o->value-=v;return o->value; }
+#endif
 static struct operations owner={plus};
 static struct holder holder={&owner};
 __bpf_kfunc struct holder *scope_fixture_holder(void) {return &holder;}
@@ -21,7 +38,13 @@ __bpf_kfunc struct operations *scope_fixture_owner(unsigned int selector) {
 }
 __bpf_kfunc struct object *scope_fixture_object(void) {return &actual;}
 __bpf_kfunc void scope_fixture_reset(void) {actual.value=7;expected.value=7;}
-__bpf_kfunc long scope_fixture_reference(long value) {return owner.method(&expected,value);}
+__bpf_kfunc long scope_fixture_reference(long value) {
+#ifdef SCOPE_NARROW_RETURN
+ return owner.method(&expected,value) ? expected.value+3:expected.value-5;
+#else
+ return owner.method(&expected,value);
+#endif
+}
 __bpf_kfunc long scope_fixture_state(unsigned int reference) {return reference ? expected.value:actual.value;}
 BTF_KFUNCS_START(scope_functions)
 BTF_ID_FLAGS(func,scope_fixture_owner)

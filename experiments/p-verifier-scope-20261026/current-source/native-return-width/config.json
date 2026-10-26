@@ -1,0 +1,14 @@
+{
+  "baseline": "results/wk-20261026T031352Z",
+  "compiler": "LLVM 18.1.3 BPF v4",
+  "new_codegen_SHA256": "5afae86cd74366441a4227ed0e77bafee75eb82d5fcd2faa4b75df5c58691633",
+  "scope_compiler": "/var/tmp/ebpfos-p/verifier-scope-20261026/scope-open-fields-v3",
+  "whole_audit_manifest": "/var/tmp/ebpfos-p/verifier-scope-20261026/native-result-all.tsv",
+  "candidate_manifest": "/var/tmp/ebpfos-p/verifier-scope-20261026/native-result-C.tsv",
+  "native_return_raw": "results/p-verifier-scope-20261026/native-return-width",
+  "candidate_codegen_raw": "results/p-verifier-scope-20261026/native-result-C-codegen",
+  "corrected_C_run": "results/p-verifier-scope-20261026/C-whole-width",
+  "retired_C_run": "results/p-verifier-scope-20261026/C-whole-current",
+  "options_landed": "",
+  "gain_order": null
+}

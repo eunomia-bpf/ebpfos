@@ -18,17 +18,21 @@ int main(int argc,char **argv) {
  }
  if(argc!=1)return 1;
  outs()<<"case,normalized,idempotent\n";
- for(unsigned bits:{1,8,16,32,64})for(unsigned mode=0;mode<4;++mode) {
+ for(unsigned bits:{1,8,16,32,64})for(unsigned mode=0;mode<5;++mode) {
   LLVMContext context;Module module("result-width",context);module.setTargetTriple("bpfel");
   auto *type=IntegerType::get(context,bits);
   auto *callee=Function::Create(FunctionType::get(type,{},false),GlobalValue::ExternalLinkage,"external",module);
   if(mode!=1)callee->setSection(".ksyms");
   if(mode!=2)callee->setMetadata("ebpfos.native.entry",MDNode::get(context,{}));
+  if(mode==4) {
+   IRBuilder<> body(BasicBlock::Create(context,"entry",callee));
+   body.CreateRet(ConstantInt::get(type,0));
+  }
   auto *root=Function::Create(callee->getFunctionType(),GlobalValue::ExternalLinkage,"root",module);
   IRBuilder<> builder(BasicBlock::Create(context,"entry",root));
   auto *call=builder.CreateCall(callee);
   builder.CreateRet(mode==3?static_cast<Value *>(ConstantInt::get(type,0)):call);
-  bool expected=bits<32 && mode==0;
+  bool expected=bits<32 && (mode==0 || mode==2);
   unsigned count=ebpfos::normalizeNarrowScalarResults(module);
   assert(count==unsigned(expected));assert(!verifyModule(module,&errs()));
   assert(ebpfos::normalizeNarrowScalarResults(module)==0);

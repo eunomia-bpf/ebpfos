@@ -26,8 +26,10 @@ inline unsigned normalizeNarrowScalarResults(llvm::Module &module) {
   auto *call=dyn_cast<CallInst>(&instruction);
   auto *callee=call?call->getCalledFunction():nullptr;
   if(!callee || callee->isIntrinsic() || !call->getType()->isIntegerTy())continue;
-  bool native=callee->isDeclaration() && callee->getSection()==".ksyms" &&
-      callee->getMetadata("ebpfos.native.entry");
+  // .ksyms includes module kfuncs whose BTF IDs are assigned at load time.
+  // They have the same native return ABI as vmlinux imports, even without
+  // a vmlinux entry-identity record.
+  bool native=callee->isDeclaration() && callee->getSection()==".ksyms";
   bool compiled=!callee->hasLocalLinkage() && callee->getSection()!=".ksyms" &&
       (call->hasRetAttr(Attribute::ZExt) || call->hasRetAttr(Attribute::SExt)) &&
       scalarNeedsCallerContext(call);

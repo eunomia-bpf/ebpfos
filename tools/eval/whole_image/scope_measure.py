@@ -69,6 +69,7 @@ def main():
     p.add_argument('--wait-for-results',action='store_true',help='Wait for both completed reports before a comparison-only join')
     p.add_argument('--affected',type=Path,help='Actual compiled-import dependency scan; retains source closure accounting')
     p.add_argument('--prepared-source',type=Path,help='Complete prepared variant for the baseline source-link path')
+    p.add_argument('--codegen',type=Path,help='Measured instruction-selection repair; retain every other baseline tool')
     p.add_argument('--jobs',type=int,default=4);p.add_argument('--guest-jobs',type=int,default=2)
     a=p.parse_args();config=json.loads(a.config.read_text());source=Path(config['source_run']).resolve()
     if a.compare_only and(a.compiler_baseline or a.leaf_controls):p.error('comparison requires a completed full baseline')
@@ -91,6 +92,8 @@ def main():
                 time.sleep(30)
             else:break
     identity=json.load(gzip.open(source/'identity.json.gz','rt'))
+    compiler=dict(identity['compiler'])
+    if a.codegen:compiler['bpf-codegen']=runner.digest(a.codegen.resolve())
     runner.KERNEL_BUILD=Path(config['image_btf']).resolve().parent
     runner.BPF_CPU=identity['bpf_cpu'];runner.CACHE=None
     for leaf,key in [('vmlinux','vmlinux.btf'),('arch/x86/boot/bzImage','image.bzImage')]:
@@ -100,10 +103,15 @@ def main():
     if json.dumps(runner.FROZEN_STAGES)!=json.dumps(identity['lowering_stages']):
         raise ValueError('baseline must already disable inserted checks')
     build=work/'compiler';build.mkdir(exist_ok=True)
-    for name,digest in identity['compiler'].items():
+    for name,digest in compiler.items():
         target=build/name
-        if not target.exists():target.write_bytes(gzip.decompress((source/'compiler'/(name+'.gz')).read_bytes()));target.chmod(0o755)
+        if not target.exists():
+            data=a.codegen.resolve().read_bytes()if name=='bpf-codegen'and a.codegen else gzip.decompress((source/'compiler'/(name+'.gz')).read_bytes())
+            target.write_bytes(data);target.chmod(0o755)
         if runner.digest(target)!=digest:raise ValueError('compiler mismatch: '+name)
+    if a.codegen:
+        (raw/'compiler').mkdir(exist_ok=True)
+        (raw/'compiler/bpf-codegen.gz').write_bytes(gzip.compress((build/'bpf-codegen').read_bytes(),mtime=0))
     call_types=build/'source-callsite-types.json';call_types.write_bytes(gzip.decompress((source/'source-callsite-types.json.gz').read_bytes()))
     runner.SOURCE_CALLSITE_TYPES=SourceCallsiteTypes(call_types)
     with gzip.open(source/'functions.tsv.gz','rt')as stream:inventory=list(csv.DictReader(stream,delimiter='\t'))
@@ -239,7 +247,8 @@ def main():
             for key in ['own_body_verdict','own_body_message','own_body_evidence','subprogram_verdicts',
                         'retained_global_successes','closure_blocker','global_root_verified']:
                 rows[index].pop(key,None)
-    packed(raw/'identity.json.gz',dict(option=a.option,baseline=str(source),compiler=identity['compiler'],
+    packed(raw/'identity.json.gz',dict(option=a.option,baseline=str(source),compiler=compiler,
+        baseline_compiler=identity['compiler'],
         image=identity['input'],changed_units=len(changed),affected_units=len(selected),
         native_module_SHA256=runner.digest(a.module)if a.module else None,source_checks_inserted=False,
         source_affected_units=len(source_affected),closed_source_roots=len(closed_after),

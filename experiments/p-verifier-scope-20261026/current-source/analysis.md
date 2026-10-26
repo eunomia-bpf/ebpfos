@@ -15,3 +15,5 @@ The complete register-layout retries and CSVs are [B step 13](B-registers/analys
 [Step 17 and CSV](worker-recovery/analysis.md) recover absent workers with persistent process sessions. Earlier queued status was not a completed measurement; whole-image verifier gains remain pending.
 
 [Step 18 and CSV](whole-image-objects/analysis.md) compare every compiler object and retain all originals/helpers; these object differences do not replace the pending whole-image verifier comparisons.
+
+[Step 19 and CSVs](native-return-width/analysis.md) repair the executed narrow-return counterexample, preserve every baseline/frozen compiler outcome and restart C with the corrected instruction selector; A/B/C admission ordering and final tiers remain pending.

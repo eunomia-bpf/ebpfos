@@ -2,7 +2,11 @@
 #include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>
 struct object {long value;};
+#ifdef SCOPE_NARROW_RETURN
+struct operations {_Bool (*method)(struct object *,long);};
+#else
 struct operations {long (*method)(struct object *,long);};
+#endif
 struct holder {struct operations *owner;};
 extern struct holder *scope_fixture_holder(void) __ksym;
 extern struct operations *scope_fixture_owner(unsigned int selector) __ksym;

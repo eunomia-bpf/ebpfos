@@ -26,7 +26,9 @@ int main() {
    auto *address=builder.CreateInBoundsGEP(data->getValueType(),data,{builder.getInt64(0),index});
    builder.CreateRet(builder.CreateZExt(builder.CreateLoad(builder.getInt8Ty(),address),word));
   }
-  bool expected=bits<32 && (mode==1 || mode==2 || mode==3);
+  // Module kfunc declarations use the native ABI even without a vmlinux
+  // entry-identity record; mode 6 now follows the same return-width rule.
+  bool expected=bits<32 && (mode==1 || mode==2 || mode==3 || mode==6);
   auto linkage=callee->getLinkage();auto attrs=callee->getAttributes();
   unsigned count=ebpfos::normalizeNarrowScalarResults(module);assert(count==unsigned(expected));
   assert(!verifyModule(module,&errs()));assert(!ebpfos::normalizeNarrowScalarResults(module));
