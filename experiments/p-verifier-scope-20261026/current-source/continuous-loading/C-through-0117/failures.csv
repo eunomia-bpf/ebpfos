@@ -1,0 +1,7 @@
+rank,load_class,own_body_verdict,programs,whole_image
+1,unresolved_symbol,not_checked,314,False
+2,pointer_provenance,rejected,3,False
+3,other,rejected,2,False
+4,other,not_checked,2,False
+5,btf_prototype,rejected,2,False
+6,ownership,rejected,1,False
