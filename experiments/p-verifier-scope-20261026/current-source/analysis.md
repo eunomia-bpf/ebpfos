@@ -59,3 +59,5 @@ The complete register-layout retries and CSVs are [B step 13](B-registers/analys
 [Step 39 and CSVs](gain-controls/analysis.md) reload all seven selected gain observations with full field tables in two fresh KVM guests: all own-body verdicts and complete-load return codes reproduce, including B’s two complete-load gains. These repeated controls add no gains; full-image comparisons and final tiers remain pending.
 
 [Step 40 and CSVs](preparation-route/analysis.md) review the advancing initial preparations and retain 146 host compiled-link timeouts (A/B/C 32/37/77), separate from verifier refusals. The existing serial resource retry follows initial preparation; no measurement worker is restarted or budget changed, and whole-image gains remain pending.
+
+[Step 41 and CSVs](continuous-loading/after-AB0008-C0198/analysis.md) retain 1,083 more disjoint continuation observations: A/B/C own-body admissions 24/25/0 and complete loads 20/21/0, with 75 reused verdicts and 1,008 fresh KVM records. All saved selections complete; no newly compiled C root in this group admits. Whole-image gains and final tiers remain pending.
