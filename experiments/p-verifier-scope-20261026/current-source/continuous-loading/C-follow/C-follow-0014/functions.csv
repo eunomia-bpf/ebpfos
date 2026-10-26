@@ -1,0 +1,5 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+2734,free_vm_stack_cache,True,libbpf_failure,False,not_checked,False
+2818,trace_raw_output_cpuhp_multi_enter,True,libbpf_failure,False,not_checked,False
+2819,trace_raw_output_cpuhp_exit,True,libbpf_failure,False,not_checked,False
+2821,trace_event_raw_event_cpuhp_multi_enter,True,libbpf_failure,False,not_checked,False

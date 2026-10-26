@@ -1,0 +1,3 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+2954,trace_raw_output_tasklet,True,libbpf_failure,False,not_checked,False
+2955,trace_raw_output_softirq,True,libbpf_failure,False,not_checked,False

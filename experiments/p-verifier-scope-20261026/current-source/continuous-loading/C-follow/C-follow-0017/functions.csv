@@ -1,0 +1,5 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+2908,cpuhp_online_idle,True,libbpf_failure,False,not_checked,False
+2927,put_task_struct_rcu_user,True,libbpf_failure,False,not_checked,False
+2928,delayed_put_task_struct,True,libbpf_failure,False,not_checked,False
+2944,put_task_struct,True,libbpf_failure,False,not_checked,False

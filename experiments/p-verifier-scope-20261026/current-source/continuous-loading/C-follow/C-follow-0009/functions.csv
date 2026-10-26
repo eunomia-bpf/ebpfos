@@ -1,0 +1,10 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+2602,set_memory_nonglobal,True,libbpf_failure,False,not_checked,False
+2605,set_pages_ro,True,libbpf_failure,False,not_checked,False
+2606,set_pages_rw,True,libbpf_failure,False,not_checked,False
+2607,set_direct_map_invalid_noflush,True,libbpf_failure,False,not_checked,False
+2608,__set_pages_np,True,libbpf_failure,False,not_checked,False
+2609,set_direct_map_default_noflush,True,libbpf_failure,False,not_checked,False
+2610,__set_pages_p,True,libbpf_failure,False,not_checked,False
+2611,set_direct_map_valid_noflush,True,libbpf_failure,False,not_checked,False
+2620,pat_cpu_init,True,libbpf_failure,False,not_checked,False

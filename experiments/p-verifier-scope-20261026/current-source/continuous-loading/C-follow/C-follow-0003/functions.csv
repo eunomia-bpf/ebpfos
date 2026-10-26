@@ -1,0 +1,6 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+2450,ioremap_wt,True,libbpf_failure,False,not_checked,False
+2454,ioremap_wc,True,libbpf_failure,False,not_checked,False
+2455,ioremap_uc,True,libbpf_failure,False,not_checked,False
+2456,ioremap_prot,True,libbpf_failure,False,not_checked,False
+2460,ioremap_change_attr,True,libbpf_failure,False,not_checked,False

@@ -1,0 +1,11 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+2573,set_pages_array_wb,True,libbpf_failure,False,not_checked,False
+2574,set_pages_array_uc,True,libbpf_failure,False,not_checked,False
+2575,set_memory_wc,True,libbpf_failure,False,not_checked,False
+2576,_set_memory_wc,True,libbpf_failure,False,not_checked,False
+2579,set_mce_nospec,True,libbpf_failure,False,not_checked,False
+2584,clear_mce_nospec,True,libbpf_failure,False,not_checked,False
+2590,_set_memory_uc,True,libbpf_failure,False,not_checked,False
+2591,_set_memory_wt,True,libbpf_failure,False,not_checked,False
+2592,_set_memory_wb,True,libbpf_failure,False,not_checked,False
+2593,set_memory_np,True,libbpf_failure,False,not_checked,False

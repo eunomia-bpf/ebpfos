@@ -1,0 +1,12 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+2820,trace_raw_output_cpuhp_enter,True,libbpf_failure,False,not_checked,False
+2823,trace_event_raw_event_cpuhp_exit,True,libbpf_failure,False,not_checked,False
+2825,trace_event_raw_event_cpuhp_enter,True,libbpf_failure,False,not_checked,False
+2841,cpus_read_unlock,True,libbpf_failure,False,not_checked,False
+2842,cpus_read_trylock,True,libbpf_failure,False,not_checked,False
+2843,cpus_read_lock,True,libbpf_failure,False,not_checked,False
+2853,cpuhp_kick_ap_alive,True,libbpf_failure,False,not_checked,False
+2864,cpuhp_kick_ap,True,libbpf_failure,False,not_checked,False
+2871,cpuhp_kick_ap_work,True,libbpf_failure,False,not_checked,False
+2894,cpus_write_unlock,True,libbpf_failure,False,not_checked,False
+2904,cpuhp_complete_idle_dead,True,libbpf_failure,False,not_checked,False

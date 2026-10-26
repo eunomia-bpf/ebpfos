@@ -1,0 +1,10 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+2594,set_memory_p,True,libbpf_failure,False,not_checked,False
+2595,set_memory_x,True,libbpf_failure,False,not_checked,False
+2596,set_memory_nx,True,libbpf_failure,False,not_checked,False
+2597,set_memory_ro,True,libbpf_failure,False,not_checked,False
+2598,set_memory_rox,True,libbpf_failure,False,not_checked,False
+2599,set_memory_rw,True,libbpf_failure,False,not_checked,False
+2600,set_memory_np_noalias,True,libbpf_failure,False,not_checked,False
+2601,set_memory_4k,True,libbpf_failure,False,not_checked,False
+2603,set_memory_global,True,libbpf_failure,False,not_checked,False

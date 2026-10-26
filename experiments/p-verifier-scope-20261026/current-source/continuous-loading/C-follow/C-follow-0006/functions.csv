@@ -1,0 +1,10 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+2544,percpu_setup_exception_stacks,True,libbpf_failure,False,not_checked,False
+2545,percpu_setup_debug_store,True,libbpf_failure,False,not_checked,False
+2551,set_pages_wb,True,libbpf_failure,False,not_checked,False
+2552,set_memory_wb,True,libbpf_failure,False,not_checked,False
+2555,cpa_flush_all,True,libbpf_failure,False,not_checked,False
+2569,set_pages_uc,True,libbpf_failure,False,not_checked,False
+2570,set_memory_uc,True,libbpf_failure,False,not_checked,False
+2571,set_pages_array_wc,True,libbpf_failure,False,not_checked,False
+2572,_set_pages_array,True,libbpf_failure,False,not_checked,False

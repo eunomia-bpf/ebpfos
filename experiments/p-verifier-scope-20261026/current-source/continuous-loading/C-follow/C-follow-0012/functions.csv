@@ -1,0 +1,3 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+2726,put_task_stack,True,libbpf_failure,False,not_checked,False
+2728,thread_stack_free_rcu,True,libbpf_failure,False,not_checked,False

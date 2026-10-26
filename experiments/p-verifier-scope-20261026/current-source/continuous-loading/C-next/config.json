@@ -1,0 +1,26 @@
+{
+  "option": "C",
+  "raw": "results/p-verifier-scope-20261026/C-whole-width",
+  "completed_batches": [
+    "C-follow-0003",
+    "C-follow-0004",
+    "C-follow-0005",
+    "C-follow-0006",
+    "C-follow-0007",
+    "C-follow-0008",
+    "C-follow-0009",
+    "C-follow-0010",
+    "C-follow-0011",
+    "C-follow-0012",
+    "C-follow-0013",
+    "C-follow-0014",
+    "C-follow-0015",
+    "C-follow-0016",
+    "C-follow-0017",
+    "C-follow-0018"
+  ],
+  "cohort": "100 additional roots disjoint from every earlier C cohort",
+  "scope": "finite KVM loads, no source function execution or whole-image gain",
+  "module": "/var/tmp/ebpfos-p/verifier-scope-20261026/C-v3-field-module/scope_fields.ko",
+  "compiler_and_verifier_limits_changed": false
+}

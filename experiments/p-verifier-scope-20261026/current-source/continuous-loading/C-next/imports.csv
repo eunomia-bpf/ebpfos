@@ -1,0 +1,12 @@
+first_missing_symbol,programs
+_etext,38
+__alloc_frozen_pages_noprof,21
+__ebpfos_bound_tp_func_contention_begin,15
+__ebpfos_bound_tp_func_alloc_vmap_area,9
+vprintk_emit,7
+phys_base,2
+vpanic,2
+preempt_schedule_common,2
+try_to_wake_up,2
+__ebpfos_bound_tp_func_write_msr,1
+_raw_spin_lock_irqsave,1

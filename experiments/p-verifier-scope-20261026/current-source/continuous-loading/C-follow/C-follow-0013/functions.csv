@@ -1,0 +1,12 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+2718,free_task,True,libbpf_failure,False,not_checked,False
+2744,__cleanup_sighand,True,libbpf_failure,False,not_checked,False
+2748,dup_task_struct,True,libbpf_failure,False,not_checked,False
+2757,free_signal_struct,True,libbpf_failure,False,not_checked,False
+2790,crash_smp_send_stop,True,libbpf_failure,False,not_checked,False
+2798,nmi_panic,True,libbpf_failure,False,not_checked,False
+2799,add_taint,True,libbpf_failure,False,not_checked,False
+2800,__initstub__kmod_panic__378_898_alloc_taint_buf2,True,libbpf_failure,False,not_checked,False
+2801,alloc_taint_buf,True,libbpf_failure,False,not_checked,False
+2807,check_panic_on_warn,True,libbpf_failure,False,not_checked,False
+2813,oops_enter,True,libbpf_failure,False,not_checked,False

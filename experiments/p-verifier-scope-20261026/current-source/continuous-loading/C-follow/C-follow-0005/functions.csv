@@ -1,0 +1,10 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+2462,xlate_dev_mem_ptr,True,libbpf_failure,False,not_checked,False
+2494,__native_set_fixmap,True,libbpf_failure,False,not_checked,False
+2495,native_set_fixmap,True,libbpf_failure,False,not_checked,False
+2523,flush_tlb_multi,True,libbpf_failure,False,not_checked,False
+2528,flush_tlb_all,True,libbpf_failure,False,not_checked,False
+2539,cea_set_pte,True,libbpf_failure,False,not_checked,False
+2540,setup_cpu_entry_areas,True,libbpf_failure,False,not_checked,False
+2542,setup_cpu_entry_area,True,libbpf_failure,False,not_checked,False
+2543,cea_map_percpu_pages,True,libbpf_failure,False,not_checked,False

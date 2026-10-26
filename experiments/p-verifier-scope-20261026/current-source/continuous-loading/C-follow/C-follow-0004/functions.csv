@@ -1,0 +1,6 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+2457,ioremap_encrypted,True,libbpf_failure,False,not_checked,False
+2458,ioremap_cache,True,libbpf_failure,False,not_checked,False
+2459,ioremap,True,libbpf_failure,False,not_checked,False
+2461,arch_memremap_wb,True,libbpf_failure,False,not_checked,False
+2463,unxlate_dev_mem_ptr,True,libbpf_failure,False,not_checked,False
