@@ -1,0 +1,14 @@
+{
+  "source": "results/wk-call-baselines-20261026",
+  "label": "calls",
+  "reporter": "calls",
+  "report_args": {
+    "cycles": 9
+  },
+  "files": {
+    "call_probe.ko": "call_probe.ko.gz",
+    "call_live.ko": "call_live.ko.gz",
+    "call_trampoline.ko": "call_trampoline.ko.gz",
+    "control": "control.gz"
+  }
+}

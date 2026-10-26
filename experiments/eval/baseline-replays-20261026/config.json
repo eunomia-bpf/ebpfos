@@ -1,0 +1,10 @@
+{
+  "protocol": "one saved-input replay per baseline; two successful copies including the initial run; no timing-based repetition",
+  "sequence": [
+    "calls",
+    "tty",
+    "sched_ext"
+  ],
+  "raw": "results/wk-baseline-replays-20261026",
+  "compiler_calls": 0
+}

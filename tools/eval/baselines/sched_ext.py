@@ -104,6 +104,11 @@ WORK
     code = int(gzip.decompress((r / 'sched-ext/launch.rc.gz').read_bytes()))
     packed(r / 'exit.json.gz', dict(returncode=code))
     if code:raise RuntimeError('sched_ext workload failed; retained raw')
+    report(a)
+
+
+def report(a):
+    r=a.out.resolve();out=a.report.resolve();out.mkdir(parents=True,exist_ok=True)
     import csv, io, statistics
     rows = []; costs = {};known_digests=set()
     for path in sorted((r / 'sched-ext').glob('*-job.csv.gz')):

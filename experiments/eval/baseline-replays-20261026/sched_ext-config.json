@@ -1,0 +1,13 @@
+{
+  "source": "results/wk-sched-ext-baseline-20261026",
+  "label": "sched-ext",
+  "reporter": "sched_ext",
+  "image_archive": "results/wk-sched-ext-baseline-20261026/bzImage.gz",
+  "report_args": {
+    "source": "/workspaces/repository/.build/wk-link-image/source"
+  },
+  "files": {
+    "control": "control.gz",
+    "scx_simple": "scx_simple.gz"
+  }
+}

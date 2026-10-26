@@ -73,6 +73,11 @@ module_init(start);module_exit(stop);MODULE_LICENSE("GPL");MODULE_INFO(livepatch
     guest(w,r,image/'arch/x86/boot/bzImage',files,launch,'calls',memory_mib=4096,timeout_seconds=300,retire_staging=True)
     code=int(gzip.decompress((r/'calls/launch.rc.gz').read_bytes()));packed(r/'exit.json.gz',dict(returncode=code))
     if code:raise RuntimeError('call benchmark failed; raw retained')
+    report(a)
+
+
+def report(a):
+    r=a.out.resolve();out=a.report.resolve();out.mkdir(parents=True,exist_ok=True)
     rows=[];medians={};checksums=set()
     for path in sorted((r/'calls').glob('*-elapsed.gz')):
         label=path.name.removesuffix('-elapsed.gz');cycle,arm=label.split('-',1)
