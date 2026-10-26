@@ -1,0 +1,19 @@
+{
+  "kernel_revision": "973cde00bcc0432a6754c41b9aa6c5e178bcf8a1",
+  "kernel_patch": "tools/componentizer/tests/protocol_loops/verifier.patch",
+  "kernel_config": "results/u-protocol-loops-20261026/kernel.config",
+  "compiler": "Ubuntu clang 18.1.3; Ubuntu LLD 18.1.3; BPF clang-18",
+  "raw": "results/u-protocol-loops-20261026",
+  "scope": "isolated generic verifier candidate; synthetic paired KVM, no default compiler or shared kernel change",
+  "protocol_contract": "BTF function decl tag loop:kernel_protocol; CAP_SYS_ADMIN; progress assumption only",
+  "automatic_source_contract_selection": "not implemented",
+  "whole_image_gain": "unmeasured; acceptance pending matched P/WK post-A-D census",
+  "inherited_max_subprograms": 2048,
+  "instruction_budget": 1000000,
+  "budget_changed": false,
+  "rerun": "python3 tools/componentizer/tests/protocol_loops/run.py --work /var/tmp/ebpfos-u-protocol-loops-rerun --out results/u-protocol-loops-rerun --images results/u-protocol-loops-20261026",
+  "frozen_names": "results/u-source-memory-20261025/frozen-names.json",
+  "source_ir": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+  "A_D_status": "no measured gains; pre-A-D table copied without relabeling",
+  "type_inventory": "results/u-written-types-20261026/final-types.tsv.gz"
+}

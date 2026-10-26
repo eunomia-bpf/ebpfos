@@ -1,0 +1,27 @@
+step,metric,value,scope
+class_table,whole_image_functions,20965,last complete pre-A-D census; no new whole-image run
+class_table,compiled,16540,last complete pre-A-D census; no new whole-image run
+class_table,own_body_admitted,2247,last complete pre-A-D census; no new whole-image run
+class_table,full_objects_admitted,2121,last complete pre-A-D census; no new whole-image run
+class_table,checked_in_place,1465,last complete pre-A-D census; no new whole-image run
+class_table,post_A_D_measured,0,A-D matched gains remain pending
+E,successful_paired_KVM_runs,2,focused candidate only; not whole-image admission gain
+E,load_verdicts,22,focused candidate only; not whole-image admission gain
+E,annotated_loop_cases_gained,2,focused candidate only; not whole-image admission gain
+E,unsafe_cases_refused,3,focused candidate only; not whole-image admission gain
+E,invalid_or_unprivileged_contracts_refused,3,focused candidate only; not whole-image admission gain
+E,BPF_protocol_executions,3,focused candidate only; not whole-image admission gain
+E,separate_native_executions,3,focused candidate only; not whole-image admission gain
+E,protocol_output_mismatches,0,focused candidate only; not whole-image admission gain
+E,added_loop_instructions,0,focused candidate only; not whole-image admission gain
+E,budget_changes,0,focused candidate only; not whole-image admission gain
+E,whole_image_admission_gain,,unmeasured; candidate not installed
+E,earlier_incomplete_KVM_attempts,4,truncated image; repaired image with starved updater; early boot diagnostic; visible updater diagnosis; raw retained
+F,source_functions_with_written_types,7847,source inventory and first-stop join; permission widening still pending
+F,function_type_pairs,12553,source inventory and first-stop join; permission widening still pending
+F,exposed_own_body_requests,2,source inventory and first-stop join; permission widening still pending
+F,exposed_requests_with_recovered_type,0,source inventory and first-stop join; permission widening still pending
+F,new_F_permissions,0,source inventory and first-stop join; permission widening still pending
+differential,fresh_control_count,87,fresh C/IR replay passed; engine unchanged
+E,all_KVM_launches,7,three complete guests including an initial baseline; four incomplete diagnostic guests
+E,default_compiler_changed,0,explicit fixture tags only; automatic contract inference remains pending

@@ -1,0 +1,8 @@
+metric,value,scope
+controls_passed,87,fresh C/IR replay through retained shared checker and RT comparator
+effects_engine_changed,0,no widening for E or F
+frozen_3707_source_losses,0,unchanged-source effects gate only
+frozen_1465_source_losses,0,unchanged-source effects gate only
+WK_study_checkable,23,completed direct-only study; no new study replay here
+WK_study_allowed,6,one directly admitted; no changed-body execution or publication
+new_effects_KVM_runs,0,E synthetic execution is reported separately

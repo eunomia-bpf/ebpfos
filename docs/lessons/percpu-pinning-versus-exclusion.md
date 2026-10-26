@@ -3,6 +3,8 @@
 A per-CPU pointer can keep its current-CPU meaning while another execution
 on that CPU changes its contents. CPU identity does not supply exclusivity.
 
+The [October26 protocol-loop candidate/CSVs](../../experiments/u-imports/protocol-loops-20261026/analysis.md) exposes the complementary test-driver trap. A forked updater inherits the parent's CPU0 affinity. Moving it to CPU1 only inside the child cannot help if the parent first enters a non-preemptible BPF loop on CPU0: the child never gets its initial run. The verifier's expected verdicts appear before execution stalls. Moving the runnable child to CPU1 from the parent before BPF starts repairs the driver; three BPF loops and three separate native loops then observe the producer and return the expected values. The source loop gains no counter, timeout or check. These bounded synthetic controls establish neither a general scheduling proof nor Linux protocol equivalence.
+
 ## What happened
 
 On 2026-10-10 the
