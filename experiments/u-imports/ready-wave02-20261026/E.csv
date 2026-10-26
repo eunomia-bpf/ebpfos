@@ -1,0 +1,11 @@
+load_first_stop,functions,source_E_candidates,whole_image,post_A_D
+admitted,136,0,False,False
+unresolved_symbol,167,2,False,False
+pointer_provenance,27,1,False,False
+btf_prototype,5,0,False,False
+offset_bounds,5,0,False,False
+return_abi,4,0,False,False
+memory_bounds,3,0,False,False
+other,3,0,False,False
+loop_bound,1,0,False,False
+global_linkage,1,0,False,False
