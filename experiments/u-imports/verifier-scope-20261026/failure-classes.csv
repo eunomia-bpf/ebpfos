@@ -1,0 +1,52 @@
+scope,rank,stage,failure_class,functions,examples
+own,1,body not checked,uncompiled_callee,11027,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+own,2,compiler,types,2205,__traceiter_initcall_start;__traceiter_initcall_level;__traceiter_initcall_finish
+own,3,compiler,assembly-requirements,2127,trace_initcall_start_cb;do_mount_root;do_syscall_64
+own,4,body not checked,unresolved_symbol,1442,warn_bootconfig;set_debug_rodata;rcu_read_unlock
+own,5,body not checked,linked_codegen,1214,do_initcalls;mount_root;initrd_load
+own,6,body not checked,component_link,260,__initstub__kmod_initramfs__455_784_populate_rootfsrootfs;populate_rootfs;amd_pmu_init
+own,7,body not checked,load_entry,97,decode_branch_type;i8259A_suspend;init_scattered_cpuid_features
+own,8,compiler,codegen,93,initcall_blacklisted;perf_ibs_handle_irq;intel_pmu_drain_bts_buffer
+own,9,verifier or load preparation,other,53,init_rootfs;copy_uabi_from_kernel_to_xstate;default_init
+own,10,verifier or load preparation,ownership,47,e820__mapped_any;e820__mapped_raw_any;e820__mapped_all
+own,11,verifier or load preparation,pointer_provenance,28,x86_perf_get_lbr;topo_register_apic;__change_pid
+own,12,verifier or load preparation,btf_prototype,24,update_deadline;prb_read_valid;prb_first_valid_seq
+own,13,verifier or load preparation,return_abi,22,gate_vma_name;set_lookup;housekeeping_cpumask
+own,14,body not checked,batch_timeout,19,do_basic_setup;acpi_boot_init;trace_array_create_dir
+own,15,verifier or load preparation,offset_bounds,19,setup_xstate_cache;load_fixmap_gdt;load_direct_gdt
+own,16,verifier or load preparation,memory_bounds,14,strict_iomem;dirty_sched_domain_sysctl;add_preferred_console
+own,17,verifier or load preparation,no_diagnostic,8,bpf_local_irq_restore;bpf_local_irq_save;nr_free_zone_pages
+own,18,verifier or load preparation,verifier_limit,5,xfeature_get_offset;xstate_calculate_size;hrtimer_update_next_event
+own,19,verifier or load preparation,memory_alignment,3,tracer_tracing_disable;tracer_tracing_enable;bpf_prog_sub
+own,20,body not checked,linked_types,2,amd_pmu_lbr_hw_config;uart_update_timeout
+own,21,verifier or load preparation,btf_metadata,2,swiotlb_dev_init;__hrtimer_get_next_event
+own,22,verifier or load preparation,field_authority,2,exact_lock;mnt_make_shortterm
+own,23,verifier or load preparation,stack,2,__arg_track_join;arg_merge_offsets
+own,24,body not checked,global_linkage,1,clockevents_config
+own,25,verifier or load preparation,global_linkage,1,ftrace_kill
+own,26,verifier or load preparation,memory_write_authority,1,idt_invalidate
+load,1,verifier or load preparation,uncompiled_callee,11027,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+load,2,compiler,types,2205,__traceiter_initcall_start;__traceiter_initcall_level;__traceiter_initcall_finish
+load,3,compiler,assembly-requirements,2127,trace_initcall_start_cb;do_mount_root;do_syscall_64
+load,4,verifier or load preparation,unresolved_symbol,1442,warn_bootconfig;set_debug_rodata;rcu_read_unlock
+load,5,verifier or load preparation,linked_codegen,1214,do_initcalls;mount_root;initrd_load
+load,6,verifier or load preparation,component_link,260,__initstub__kmod_initramfs__455_784_populate_rootfsrootfs;populate_rootfs;amd_pmu_init
+load,7,verifier or load preparation,ownership,125,loglevel;root_delay_setup;early_initrd
+load,8,verifier or load preparation,other,95,init_rootfs;i8259A_suspend;copy_uabi_from_kernel_to_xstate
+load,9,compiler,codegen,93,initcall_blacklisted;perf_ibs_handle_irq;intel_pmu_drain_bts_buffer
+load,10,verifier or load preparation,btf_prototype,78,decode_branch_type;adjust_range_page_size_mask;__execute_only_pkey
+load,11,verifier or load preparation,no_diagnostic,36,vsyscall_setup;io_delay_param;tsx_async_abort_parse_cmdline
+load,12,verifier or load preparation,pointer_provenance,33,x86_perf_get_lbr;topo_register_apic;topology_register_boot_apic
+load,13,verifier or load preparation,return_abi,22,gate_vma_name;set_lookup;housekeeping_cpumask
+load,14,verifier or load preparation,offset_bounds,20,setup_xstate_cache;load_fixmap_gdt;load_direct_gdt
+load,15,verifier or load preparation,batch_timeout,19,do_basic_setup;acpi_boot_init;trace_array_create_dir
+load,16,verifier or load preparation,memory_bounds,17,strict_iomem;dirty_sched_domain_sysctl;add_preferred_console
+load,17,verifier or load preparation,call_structure,8,get_cpu_cap;clear_cpu_cap;setup_clear_cpu_cap
+load,18,verifier or load preparation,verifier_limit,7,xfeature_get_offset;xstate_calculate_size;hrtimer_update_next_event
+load,19,verifier or load preparation,field_authority,4,init_scattered_cpuid_features;init_rt_rq;exact_lock
+load,20,verifier or load preparation,memory_alignment,3,tracer_tracing_disable;tracer_tracing_enable;bpf_prog_sub
+load,21,verifier or load preparation,btf_metadata,2,swiotlb_dev_init;__hrtimer_get_next_event
+load,22,verifier or load preparation,global_linkage,2,clockevents_config;ftrace_kill
+load,23,verifier or load preparation,linked_types,2,amd_pmu_lbr_hw_config;uart_update_timeout
+load,24,verifier or load preparation,stack,2,__arg_track_join;arg_merge_offsets
+load,25,verifier or load preparation,memory_write_authority,1,idt_invalidate

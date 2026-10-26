@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Rank saved whole-image first failures; never infer an option's gain.
+
+Reads the census's original rows only. An entry/closure failure and an
+own-body failure remain separate. Earlier stops censor later loop and write
+checks, so observed E/F candidates are not estimates of all affected bodies.
+"""
+import argparse
+from collections import Counter, defaultdict
+import csv
+import gzip
+import json
+from pathlib import Path
+import re
+
+
+def observed_option(message):
+    if re.search(r'pointer store: field authority missing\b', message):
+        return 'F'
+    if re.search(r'infinite loop|back-edge|loop is not bounded', message, re.I):
+        return 'E'
+    return ''
+
+
+def rank(rows):
+    counts = Counter()
+    examples = defaultdict(list)
+    candidates = []
+    totals = Counter()
+    for row in rows:
+        totals['functions'] += 1
+        totals['compiled'] += bool(row['compiled'])
+        for scope in ('own', 'load'):
+            admitted = (row.get('own_body_verdict') == 'admitted' if scope == 'own'
+                        else row.get('load_verification', row.get('verification')) == 'admitted')
+            if admitted:
+                totals[scope + '_admitted'] += 1
+                continue
+            if not row['compiled']:
+                stage = 'compiler'
+                category = row.get('compiler_stage') or 'unknown'
+                message = row.get('compiler_message', '')
+            elif scope == 'own' and row.get('own_body_verdict') != 'rejected':
+                stage = 'body not checked'
+                category = row.get('verifier_class') or row.get('verification') or 'unknown'
+                message = row.get('verifier_message', '')
+            else:
+                stage = 'verifier or load preparation'
+                prefix = 'load_' if scope == 'load' else ''
+                category = row.get(prefix + 'verifier_class') or row.get('verifier_class') or row.get('verification') or 'unknown'
+                message = row.get(prefix + 'verifier_message', row.get('verifier_message', ''))
+            key = (scope, stage, category)
+            counts[key] += 1
+            if len(examples[key]) < 3:
+                examples[key].append(row['function'])
+            option = observed_option(message)
+            if option:
+                candidates.append(dict(function=row['function'], scope=scope,
+                    option=option, stage=stage, failure_class=category, message=message))
+    ranked = []
+    for scope in ('own', 'load'):
+        selected = sorted((key for key in counts if key[0] == scope),
+                          key=lambda key: (-counts[key], key[1:]))
+        for position, key in enumerate(selected, 1):
+            ranked.append(dict(scope=scope, rank=position, stage=key[1],
+                failure_class=key[2], functions=counts[key],
+                examples=';'.join(examples[key])))
+    return ranked, candidates, dict(totals)
+
+
+def write(path, rows, fields):
+    with path.open('w') as stream:
+        writer = csv.DictWriter(stream, fields, lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    args = parser.parse_args()
+    config = json.loads(args.config.read_text())
+    run = Path(config['census'])
+    with gzip.open(run / 'per-function.jsonl.gz', 'rt') as stream:
+        rows = [json.loads(line) for line in stream]
+    ranked, candidates, totals = rank(rows)
+    # A partial saved run must not silently acquire a whole-image label.
+    with gzip.open(run / 'summary.json.gz', 'rt') as stream:
+        summary = json.load(stream)
+    if len(rows) != summary['denominator'] or summary['measured'] != len(rows):
+        raise ValueError('census is incomplete; use its existing partial report')
+    args.out.mkdir(parents=True, exist_ok=True)
+    write(args.out / 'failure-classes.csv', ranked,
+          ['scope', 'rank', 'stage', 'failure_class', 'functions', 'examples'])
+    write(args.out / 'observed-options.csv', candidates,
+          ['function', 'scope', 'option', 'stage', 'failure_class', 'message'])
+    totals.update(applied_options=config['applied_options'], census=str(run),
+                  post_A_D=config['applied_options'] == 'ABCD',
+                  new_verifier_runs=0, new_links=0)
+    (args.out / 'counts.json').write_text(json.dumps(totals, indent=2) + '\n')
+    print(json.dumps(totals))
+
+
+if __name__ == '__main__':
+    main()

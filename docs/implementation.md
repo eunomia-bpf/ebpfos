@@ -34,7 +34,7 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
 | Lane | Current work |
 |---|---|
 | P | Verifier-scope options A–D in the compiler: measure each option's whole-image gain over all compiled functions, then land the options in order of gain, with function tiers recorded. |
-| U | The whole-image failure table by class after A–D. Options E (one generic, upstreamable loop rule) and F (type-level write authority). The differential effects check. |
+| U | The whole-image failure table by class after A–D. [Pre-A–D baseline/CSV](../experiments/u-imports/verifier-scope-20261026/analysis.md): 20,965 names, 16,540 compiled, 2,247 own bodies admitted; post-A–D measurement pending P/WK. Preparing E (one generic, upstreamable loop rule), F (type-level write authority), and the differential effects check; no E/F gain accepted yet. |
 | V | Dyn link: execute the 14,635 prepared relinkable functions at scale (F1), the layout-change epoch with migration, and per-task transition for changed units. |
 | RT | Dyn link: per-object binding for inode, socket and scheduler-class operations tables, and one library and one command as the user interface. |
 | WK | Census rerun reported by tier, the change-study rerun, the evaluation baselines (livepatch, a trampoline baseline, sched_ext), and STATUS. |

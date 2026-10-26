@@ -1,0 +1,9 @@
+{
+  "census": "results/wk-20261024T075947Z",
+  "applied_options": "",
+  "scope": "last complete original-function census, before A-D; not an in-place link count",
+  "raw": "results/u-verifier-scope-20261026",
+  "scratch": "/var/tmp/ebpfos-u-scope-20261026",
+  "post_A_D": "pending P's matched option measurements and WK's complete census",
+  "rerun": "python3 tools/eval/whole_image/scope_failures.py --config experiments/u-imports/verifier-scope-20261026/config.json --out results/u-verifier-scope-20261026"
+}
