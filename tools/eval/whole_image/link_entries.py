@@ -196,8 +196,8 @@ def finish(args,source_rows,prepared,outcomes):
         assert len(rows)==20965
         current=HERE/'link-census/current.csv';prior=list(csv.DictReader(current.open()))[0];prior.update(census_date=time.strftime('%Y-%m-%d',time.gmtime()),verified_ebpf_running=str(counts['verified_linked']),source=str(args.out/'per-function.jsonl.gz'),scope='fresh verified-link union across checked KVM cuts; no per-function hit claim')
         with current.open('w')as stream:writer=csv.DictWriter(stream,fieldnames=list(prior),lineterminator='\n');writer.writeheader();writer.writerow(prior)
-        from tools.eval.whole_image.link_headline import headline
-        status=HERE/'STATUS.md';lines=status.read_text().splitlines();lines[0]=headline();status.write_text('\n'.join(lines)+'\n')
+        from tools.eval.whole_image.link_headline import headline,completed_status
+        status=HERE/'STATUS.md';status.write_text(completed_status(status.read_text(),headline(),counts,args.report,status))
         from publication import submit
         submit(ROOT,[str(p.relative_to(ROOT))for p in [current,status,args.report/'analysis.md',args.report/'results.csv',*sorted((args.report/'tiers').glob('*.csv'))]],note='Complete current-compiler whole-image verified-link census; retain real per-function failures and checked-cut scope')
     print(json.dumps(counts),flush=True)

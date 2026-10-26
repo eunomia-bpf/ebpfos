@@ -16,6 +16,8 @@ class SourceProgress:
         for line in lines:
             values={}
             if line.startswith(b'run '):values['source_run']=line.decode().split()[1].rstrip(';')
+            if match:=re.fullmatch(rb'compiled attempts (\d+)/(\d+); emitted (\d+)',line):
+                values.update(phase='source compilation',source_compile_attempts=int(match[1]),source_compile_total=int(match[2]),source_emitted_units=int(match[3]))
             if match:=re.fullmatch(rb'load preparation (\d+)/(\d+)',line):
                 values.update(phase='source load preparation',source_load_prepared=int(match[1]),source_preparation_total=int(match[2]))
             if match:=re.fullmatch(rb'retry (\d+) killed/timed-out preparations with the saved compiler',line):

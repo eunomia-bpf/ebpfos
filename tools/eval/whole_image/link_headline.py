@@ -1,7 +1,27 @@
 """Keep the coordinator's link headline independent of application trial counts."""
 import csv
+import os
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
+
+def completed_status(text, current_headline, counts, report, status):
+    """Replace the completed census paragraph while preserving other lane reports."""
+    link=os.path.relpath(report,status.parent)
+    paragraph=(f"Latest completed census: {counts['total']:,} originals, "
+        f"{counts['compiled']:,} compiled, {counts['source_admitted']:,} own-body admitted, "
+        f"{counts['source_closure_complete']:,} source closures complete and "
+        f"{counts['verified_linked']:,} verified bindings checked across KVM cuts. "
+        "These cuts do not establish simultaneous residency or a call witness for every function. "
+        f"[Counts CSV]({link}/results.csv); [tier CSV]({link}/tiers/results.csv). "
+        "Missing option records stay unrecorded; no fully proven count is inferred from them.")
+    if (report/'tiers/frozen.csv').exists():
+        paragraph+=f" [Frozen-name CSV]({link}/tiers/frozen.csv)."
+    blocks=text.strip().split('\n\n')if text.strip()else[current_headline]
+    blocks[0]=current_headline
+    blocks=[b for b in blocks if not b.startswith('Latest completed census:')]
+    blocks.insert(1,paragraph)
+    return '\n\n'.join(blocks)+'\n'
+
 def headline(root=ROOT):
     source=root/'experiments/wk-whole-kernel/link-census/current.csv'
     with source.open()as stream:record=next(csv.DictReader(stream))

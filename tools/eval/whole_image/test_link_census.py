@@ -49,6 +49,18 @@ class CompletedFailure(unittest.TestCase):
 
 
 class Progress(unittest.TestCase):
+    def test_compile_units_do_not_become_original_admissions(self):
+        state=dict(verified_linked=1465)
+        progress=census.SourceProgress(state)
+        progress.feed(b'compiled attempts 900/21594; emit')
+        self.assertNotIn('source_compile_attempts',state)
+        progress.feed(b'ted 738\n')
+        self.assertEqual(state['source_compile_attempts'],900)
+        self.assertEqual(state['source_compile_total'],21594)
+        self.assertEqual(state['source_emitted_units'],738)
+        self.assertEqual(state['verified_linked'],1465)
+        self.assertNotIn('source_admitted_programs',state)
+
     def test_direct_child_script_can_import_shared_tools_without_inherited_pythonpath(self):
         with tempfile.TemporaryDirectory()as directory:
             root=Path(directory);script=root/'child.py';script.write_text('from tools.eval.whole_image.scratch_space import CAP_BYTES\nprint(CAP_BYTES)\n')

@@ -7,6 +7,24 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'tools/eval/whole_imag
 from tools.eval.whole_image import link_headline
 import closed_status
 class HeadlineTest(unittest.TestCase):
+ def test_completed_census_replaces_stale_summary_and_keeps_other_results(self):
+  with tempfile.TemporaryDirectory()as directory:
+   root=Path(directory);status=root/'STATUS.md';report=root/'link-census/run';(report/'tiers').mkdir(parents=True)
+   (report/'tiers/frozen.csv').write_text('cohort,names\nold,3707\n')
+   counts=dict(total=20965,compiled=16540,source_admitted=2247,source_closure_complete=1949,verified_linked=1465)
+   text='old headline\n\nLatest completed census: stale values.\n\nChange study: retained.\n\nBaseline: retained.\n'
+   updated=link_headline.completed_status(text,'current headline',counts,report,status)
+   self.assertEqual(updated.count('Latest completed census:'),1)
+   self.assertNotIn('stale values',updated)
+   self.assertIn('1,465 verified bindings',updated)
+   self.assertIn('link-census/run/tiers/frozen.csv',updated)
+   self.assertTrue(updated.endswith('Change study: retained.\n\nBaseline: retained.\n'))
+   counts['verified_linked']=1500
+   repeated=link_headline.completed_status(updated,'next headline',counts,report,status)
+   self.assertEqual(repeated.count('Latest completed census:'),1)
+   self.assertNotIn('1,465 verified bindings',repeated)
+   self.assertIn('1,500 verified bindings',repeated)
+
  def test_an_unattributed_regression_survives_a_report_refresh(self):
   with tempfile.TemporaryDirectory() as directory:
    root=Path(directory);current=root/'experiments/wk-whole-kernel/link-census/current.csv';current.parent.mkdir(parents=True)
