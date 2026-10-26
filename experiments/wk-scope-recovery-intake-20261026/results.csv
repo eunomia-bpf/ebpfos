@@ -1,0 +1,3 @@
+option,recorded_programs,known_baseline,pending_baseline,own_body_admitted,complete_loads,own_body_gains,own_body_losses,complete_load_gains,complete_load_losses,cached_records,fresh_records,original_unrecorded_programs,original_batch_complete,whole_image_gain_measured
+A,559,553,6,49,41,0,7,0,9,207,352,735,False,False
+B,559,550,9,33,27,0,6,0,6,239,320,784,False,False

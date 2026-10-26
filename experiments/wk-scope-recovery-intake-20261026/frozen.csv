@@ -1,0 +1,5 @@
+option,list,names,recovered_records,not_recovered,known_baseline,pending_baseline,own_body_admitted,complete_loads,own_body_losses,complete_load_losses,binding_replay
+A,old,3707,126,3581,122,4,26,25,5,5,False
+A,new,1465,12,1453,8,4,10,10,0,0,False
+B,old,3707,108,3599,102,6,13,12,3,3,False
+B,new,1465,12,1453,7,5,9,9,1,1,False

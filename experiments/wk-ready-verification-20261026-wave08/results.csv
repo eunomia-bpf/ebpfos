@@ -1,0 +1,15 @@
+metric,value,scope
+programs,128,completed finite snapshots; no whole-image gain
+initial_programs_per_guest,4,completed finite snapshots; no whole-image gain
+own_body_admitted,28,completed finite snapshots; no whole-image gain
+complete_load_admitted,27,completed finite snapshots; no whole-image gain
+verdicts_reused,27,completed finite snapshots; no whole-image gain
+fresh_own_body_admitted,10,completed finite snapshots; no whole-image gain
+new_KVM_programs,101,completed finite snapshots; no whole-image gain
+KVM_attempts,26,completed finite snapshots; no whole-image gain
+source_cache_reusable,128,completed finite snapshots; no whole-image gain
+compiler_calls,0,completed finite snapshots; no whole-image gain
+completed_unique_programs,1536,completed finite snapshots; no whole-image gain
+completed_own_body_admitted,539,completed finite snapshots; no whole-image gain
+completed_complete_load_admitted,509,completed finite snapshots; no whole-image gain
+whole_census_complete,False,completed finite snapshots; no whole-image gain
