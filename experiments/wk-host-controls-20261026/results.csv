@@ -1,0 +1,7 @@
+scope,metric,value
+whole census suite,tests,712
+whole census suite,passed,701
+whole census suite,failures,7
+whole census suite,errors,4
+focused replay,tests,61
+focused replay,failure_ids_same_as_ORG,1

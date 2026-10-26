@@ -1,4 +1,21 @@
 metric,value,source
-host_controls,22,results/wk-change-rerun-20261026/setup.json.gz
-checked_retries,0,experiments/wk-change-rerun-20261026/config.json
-new_verifier_results,pending,results/wk-change-rerun-20261026/
+functions_evaluated,156,results/wk-change-rerun-20261026/readback.json.gz
+native_compiled,103,results/wk-change-rerun-20261026/readback.json.gz
+compiled,74,results/wk-change-rerun-20261026/readback.json.gz
+direct_admitted,2,results/wk-change-rerun-20261026/readback.json.gz
+checks_admitted,0,results/wk-change-rerun-20261026/readback.json.gz
+checks_compiled,0,results/wk-change-rerun-20261026/readback.json.gz
+checks_verifier_attempted,0,results/wk-change-rerun-20261026/readback.json.gz
+verifier_reached,57,results/wk-change-rerun-20261026/readback.json.gz
+binding_failed,4,results/wk-change-rerun-20261026/readback.json.gz
+unreached_without_binding,41,results/wk-change-rerun-20261026/readback.json.gz
+effects_replay_tested,103,results/wk-change-rerun-20261026/readback.json.gz
+effects_replay_checkable,23,results/wk-change-rerun-20261026/readback.json.gz
+effects_replay_allowed,6,results/wk-change-rerun-20261026/readback.json.gz
+effects_replay_both_direct,1,results/wk-change-rerun-20261026/readback.json.gz
+compiled_rows,156,results/wk-change-rerun-20261026/readback.json.gz
+checked_rows,0,results/wk-change-rerun-20261026/readback.json.gz
+load_receipts,74,results/wk-change-rerun-20261026/readback.json.gz
+kvm_serials,1,results/wk-change-rerun-20261026/readback.json.gz
+compiler_revision,08aca717dd3838eb913d345f64d30286a923195e,results/wk-change-rerun-20261026/readback.json.gz
+llvm,Ubuntu clang version 18.1.3 (1ubuntu1),results/wk-change-rerun-20261026/readback.json.gz

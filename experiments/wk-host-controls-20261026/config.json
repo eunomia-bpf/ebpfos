@@ -1,0 +1,12 @@
+{
+  "command": "python3 -m unittest discover -s tools/eval/whole_image -p 'test_*.py'",
+  "focused_modules": [
+    "test_closed_status",
+    "test_compiler_checkpoint",
+    "test_input_transitions",
+    "test_preparation_results",
+    "test_recovery",
+    "test_resume_verification"
+  ],
+  "raw": "results/wk-host-controls-20261026"
+}

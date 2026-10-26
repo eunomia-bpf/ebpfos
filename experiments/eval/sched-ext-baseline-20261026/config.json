@@ -1,0 +1,10 @@
+{
+  "raw": "results/wk-sched-ext-baseline-20261026",
+  "cycles": 6,
+  "source": "/workspaces/repository/.build/wk-link-image/source",
+  "requested_config": [
+    "SCHED_CLASS_EXT=y",
+    "CGROUPS=y",
+    "CGROUP_SCHED=y"
+  ]
+}
