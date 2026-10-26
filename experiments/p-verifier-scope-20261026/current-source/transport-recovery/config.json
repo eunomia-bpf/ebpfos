@@ -1,0 +1,14 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "failure": "B old-transport guest 85786b31688f4f1ca205b9be7f93d7bc-0-10: gzip write No space left on device",
+  "raw": "results/p-verifier-scope-20261026",
+  "processes": "transport-recovery-processes.json.gz",
+  "replacement_commands": "transport-recovery-launch.json.gz",
+  "reader_control": "saved-reader-control",
+  "repair": "restart only old finite A/B consumers using existing byte-preserving common-table transport; leave whole-image preparation workers running",
+  "compiler_changed": false,
+  "loader_changed": false,
+  "guest_memory_mb": 4096,
+  "guest_cpus": 4,
+  "verifier_limits_changed": false
+}

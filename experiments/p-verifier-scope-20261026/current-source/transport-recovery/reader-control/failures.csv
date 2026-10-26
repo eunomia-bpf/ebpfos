@@ -1,0 +1,5 @@
+rank,load_failure_class,own_body_verdict,programs
+1,unresolved_symbol,not_checked,135
+2,btf_prototype,rejected,4
+3,btf_prototype,not_checked,2
+4,pointer_provenance,rejected,2

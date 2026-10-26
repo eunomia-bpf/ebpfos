@@ -1,0 +1,58 @@
+{
+  "raw": "/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current",
+  "source": "results/wk-20261026T031352Z",
+  "session": "c2747fbb17c74c4db5c506f7b18a001b",
+  "planned": 1294,
+  "archives": [
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/cached-c2747fbb17c74c4db5c506f7b18a001b.tar.gz",
+      "complete_records": 207
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-c2747fbb17c74c4db5c506f7b18a001b-0-0-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-c2747fbb17c74c4db5c506f7b18a001b-0-1-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-c2747fbb17c74c4db5c506f7b18a001b-0-10-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-c2747fbb17c74c4db5c506f7b18a001b-0-2-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-c2747fbb17c74c4db5c506f7b18a001b-0-3-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-c2747fbb17c74c4db5c506f7b18a001b-0-4-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-c2747fbb17c74c4db5c506f7b18a001b-0-5-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-c2747fbb17c74c4db5c506f7b18a001b-0-6-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-c2747fbb17c74c4db5c506f7b18a001b-0-7-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-c2747fbb17c74c4db5c506f7b18a001b-0-8-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/kvm/batch-c2747fbb17c74c4db5c506f7b18a001b-0-9-output.tar.gz",
+      "complete_records": 32
+    }
+  ],
+  "selection_recorded_before_loading": false,
+  "frozen": "results/p-verifier-scope-20261026/frozen-names.json.gz"
+}

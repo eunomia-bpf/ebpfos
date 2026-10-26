@@ -29,3 +29,5 @@ The complete register-layout retries and CSVs are [B step 13](B-registers/analys
 [Step 24 and CSVs](ready-verification/C-snapshot-03/analysis.md) complete 64 additional disjoint C loads: 63 unresolved-symbol stops and one prototype stop, with no new admissions.
 
 [Step 25 and CSVs](continuous-loading/analysis.md) keep loading new prepared objects automatically, preserve selections across restarts, and retain both frozen lists and nine exact cached KVM outcomes; full gains and final tiers remain pending.
+
+[Step 26 and CSVs](transport-recovery/analysis.md) preserve 559 completed A and 559 completed B records after an old-transport guest runs out of space; recovered partial cohorts stay incomplete, and new consumers use the unchanged shared field-table bytes.
