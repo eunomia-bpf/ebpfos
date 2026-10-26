@@ -1,0 +1,10 @@
+function,instruction,btf_id,type,source
+mnt_idmap_get,22,39994,mnt_idmap,source_layout
+mnt_idmap_get,31,39994,mnt_idmap,source_layout
+llist_add.15339,7,0,,callee_or_opaque_effect
+llist_add.15339,9,0,,unresolved
+llist_add.15339,18,0,,callee_or_opaque_effect
+llist_add.15339,21,0,,callee_or_opaque_effect
+llist_add.15339,30,0,,unresolved
+llist_add.15339,37,0,,callee_or_opaque_effect
+llist_add.15339,40,0,,callee_or_opaque_effect

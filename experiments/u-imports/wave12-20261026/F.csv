@@ -1,0 +1,2 @@
+original_rows,retained_requests,retained_legal_grants,total_permission_rows,normalized_sha256,new_field_authority_refusals,new_destination_writability_refusals,new_requests,new_grants,materializer_runs,fresh_KVM_guests,F_dependent_admissions,whole_image_gain_measured
+3110433,7,3,3110436,176657ccf6b6b04188cb621f13795aa77f62eee615f4c5cf2896285de3106b00,0,2,0,0,0,0,0,False

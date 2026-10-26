@@ -1,0 +1,4 @@
+function,loops,finite,observed,unknown,E_candidate,E_declared,instructions_unchanged,scope
+current_time,0,0,0,0,False,False,True,retained full original-source inventory; no new declaration
+ktime_get_real_ts64,3,0,2,1,False,False,True,retained full original-source inventory; no new declaration
+ktime_get_coarse_real_ts64_mg,2,0,2,0,True,False,True,retained full original-source inventory; no new declaration

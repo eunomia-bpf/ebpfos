@@ -1,0 +1,7 @@
+function,comparison,allowed,checkable,identical_ir,reason,affected_old_effects,affected_new_effects,differences,study_allowance,body_executed
+current_time,unchanged_source,True,True,True,differential_effects_within_contract,0,0,0,False,False
+current_time,tagged_preparation,False,False,,unresolved_affected_effects,6,6,11,False,False
+mnt_idmap_get,unchanged_source,True,True,True,differential_effects_within_contract,0,0,0,False,False
+mnt_idmap_get,tagged_preparation,True,True,True,differential_effects_within_contract,0,0,0,False,False
+llist_add.15339,unchanged_source,True,True,True,differential_effects_within_contract,0,0,0,False,False
+llist_add.15339,tagged_preparation,True,True,True,differential_effects_within_contract,0,0,0,False,False

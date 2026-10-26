@@ -1,0 +1,5 @@
+cohort,new_observations,field_authority_refusals,destination_writability_refusals,writability_functions
+WK,402,0,0,
+A,100,0,2,mnt_idmap_get;llist_add.15339
+B,66,0,0,
+C,64,0,0,

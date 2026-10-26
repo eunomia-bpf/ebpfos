@@ -1,0 +1,6 @@
+cohort,function,id,own_verdict,complete_verdict,own_loop_refusal,complete_loop_refusal,source_loops,source_finite,source_unknown,source_E_candidate,new_E_declaration,new_E_load,whole_image_gain_measured
+WK,fw_devlink_sync_state_setup,18456,admitted,verifier_failure,False,True,0,0,0,False,False,False,False
+WK,fw_devlink_setup,18458,admitted,verifier_failure,False,True,0,0,0,False,False,False,False
+WK,platform_get_resource_byname,18774,admitted,verifier_failure,False,True,1,1,0,False,False,False,False
+C,atime_needs_update,13429,admitted,verifier_failure,False,True,0,0,0,False,False,False,False
+C,current_time,13432,rejected,verifier_failure,True,True,0,0,0,False,False,False,False

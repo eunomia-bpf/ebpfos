@@ -1,0 +1,3 @@
+function,id,source_written_type,verifier_destination,refusal,before_field_authority_search,new_F_request,raw
+mnt_idmap_get,14330,39994 mnt_idmap,"R1=untrusted_ptr_mnt_idmap(id=1,imm=128)",pointer store: destination is not writable,True,False,results/u-wave12-20261026/A-whole-current-14330.verifier.gz
+llist_add.15339,14352,unresolved,R1=untrusted_ptr_llist_node(id=1),pointer store: destination is not writable,True,False,results/u-wave12-20261026/A-whole-current-14352.verifier.gz
