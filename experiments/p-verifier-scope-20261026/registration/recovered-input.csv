@@ -1,0 +1,2 @@
+id,function,source_SHA256,exact_readback,extractor,prepared
+20509,kobject_namespace,3d3589ed6ca45eb6ddd705ee604a09bfdac955dc4234c97f3cff3cee19efa699,True,/var/tmp/ebpfos-p/verifier-scope-20261026/C-paired-compile/compiler/units,/var/tmp/ebpfos-wk/compiler-20261024T075947Z/prepared/linked.bc

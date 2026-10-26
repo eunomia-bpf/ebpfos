@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Synthetic callback objects for the scope-C compiler control, never Linux
-// replacement functions. SCOPE_ENTRY is the compiler-generated entry symbol.
+// replacement functions. scope-fields.def comes from the C++ compiler.
 #include <linux/bpf.h>
 #include <linux/btf.h>
 #include <linux/btf_ids.h>
@@ -9,10 +9,13 @@
 struct object { long value; };
 typedef long (*callback)(struct object *,long);
 struct operations { callback method; };
+struct holder {struct operations *owner;};
 static struct object actual,expected;
 static long plus(struct object *o,long v) { o->value+=v;return o->value; }
 static long minus(struct object *o,long v) { o->value-=v;return o->value; }
 static struct operations owner={plus};
+static struct holder holder={&owner};
+__bpf_kfunc struct holder *scope_fixture_holder(void) {return &holder;}
 __bpf_kfunc struct operations *scope_fixture_owner(unsigned int selector) {
  owner.method=selector ? plus:minus;return &owner;
 }
@@ -26,10 +29,27 @@ BTF_ID_FLAGS(func,scope_fixture_object)
 BTF_ID_FLAGS(func,scope_fixture_reset)
 BTF_ID_FLAGS(func,scope_fixture_reference)
 BTF_ID_FLAGS(func,scope_fixture_state)
-BTF_ID_FLAGS(func,SCOPE_ENTRY)
+BTF_ID_FLAGS(func,scope_fixture_holder)
+#ifndef SCOPE_FIELD_REGISTRY
+#define SCOPE_FIELD_ENTRY(name,flags) BTF_ID_FLAGS(func,name,flags)
+#include "scope-fields.def"
+#undef SCOPE_FIELD_ENTRY
+#endif
 BTF_KFUNCS_END(scope_functions)
 static const struct btf_kfunc_id_set scope_set={.owner=THIS_MODULE,.set=&scope_functions};
-static int __init scope_init(void) {return register_btf_kfunc_id_set(BPF_PROG_TYPE_SYSCALL,&scope_set);}
+#ifdef SCOPE_FIELD_REGISTRY
+int scope_field_register(void);
+#endif
+static int __init scope_init(void) {
+#ifdef SCOPE_FIELD_REGISTRY
+ // A module has one set per hook. Keep fixture getters in COMMON and the
+ // actual field entries in the registry's SYSCALL/TRACING hooks.
+ int error=register_btf_kfunc_id_set(BPF_PROG_TYPE_UNSPEC,&scope_set);
+ return error ? error:scope_field_register();
+#else
+ return register_btf_kfunc_id_set(BPF_PROG_TYPE_SYSCALL,&scope_set);
+#endif
+}
 static void __exit scope_exit(void) {}
 module_init(scope_init);
 module_exit(scope_exit);

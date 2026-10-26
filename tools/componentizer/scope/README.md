@@ -83,8 +83,9 @@ entry loads the callback from a typed owner field and calls it once, using
 the source prototype and native target attributes. It excludes closed target
 sets, volatile/atomic loads, intervening memory effects, incompatible layouts
 and unsupported register ABIs. It adds no target guard. The generated import
-has a BTF declaration, but whole-image entries still need registration and
-ordinary compiler, linker and verifier acceptance. `scope_field_calls.py`
+has a BTF declaration. `scope_field_module.py` builds normal module
+registration from the emitted macro data; ordinary compiler, linker and
+verifier acceptance still have to complete. `scope_field_calls.py`
 keeps source and prepared-unit scans separate.
 
 `scope_fixture.py` builds a synthetic module and runs the generated call site
@@ -94,3 +95,9 @@ controls and successful test do not establish a Linux admission gain.
 `scope_codegen.py` compares compiled units before linking, and
 `scope_report.py` joins candidate status and both frozen lists. An unmeasured
 function keeps a pending tier; absent metadata never means fully proven.
+
+`scope_field_calls.py --prepared-all` also inspects originals stopped by the
+compiler. `scope_recompile.py` measures all changed units before/after under
+one archived direct recipe and retains real code-generation failures. These
+compiler-output deltas are separate from whole-image admission deltas.
+The [registration and compiler steps](../../../experiments/p-verifier-scope-20261026/registration/analysis.md) retain the module/context/owner controls and both frozen-name joins.

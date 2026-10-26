@@ -1,0 +1,2 @@
+source,blob,source_SHA256,source_bytes,was_present,restored,readback_equal,time,scope
+/var/tmp/ebpfos-wk/work-20261026T011808Z/prepared/linked.bc,/var/tmp/ebpfos-wk/cache/blobs/4f/4fc92675d524740dcb56e271df29e9e90ae8e061fb7353b1b51cb99bd0170bcf.gz,4fc92675d524740dcb56e271df29e9e90ae8e061fb7353b1b51cb99bd0170bcf,150372172,False,True,True,1792984788.2099218,restored exact cache input; no new compiler or verifier results

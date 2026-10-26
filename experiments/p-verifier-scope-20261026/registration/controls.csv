@@ -1,0 +1,9 @@
+run,module_rc,load_rc,verdict,result
+C-registry-obsolete-flag,,,,failed setup/control; raw retained
+C-registry-positive-v2,22,,,failed setup/control; raw retained
+C-registry-positive-v3,0,5,,failed setup/control; raw retained
+C-registry-context,0,0,"calls,mismatches,actual,expected,retval;2048,0,1031,1031,0",failed setup/control; raw retained
+C-registry-owner,0,5,,failed setup/control; raw retained
+C-registry-positive-v4,0,0,"calls,mismatches,actual,expected,retval;2048,0,1031,1031,0","{""scope"": ""synthetic C field-call fixture; no Linux admission gain"", ""module_rc"": 0, ""load_rc"": 0, ""BTF_loaded"": true, ""calls"": 2048, ""mismatches"": 0, ""actual"": 1031, ""expected"": 1031, ""retval"": 0}"
+C-registry-context-v2,0,5,,"{""scope"": ""synthetic C interface negative control"", ""module_rc"": 0, ""load_rc"": 5, ""expected_rejection"": ""context"", ""executed_callbacks"": 0, ""whole_image_admission_gain_measured"": false}"
+C-registry-owner-v2,0,5,,"{""scope"": ""synthetic C interface negative control"", ""module_rc"": 0, ""load_rc"": 5, ""expected_rejection"": ""owner"", ""executed_callbacks"": 0, ""whole_image_admission_gain_measured"": false}"

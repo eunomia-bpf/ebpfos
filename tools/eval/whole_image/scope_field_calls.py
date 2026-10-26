@@ -21,6 +21,7 @@ def main():
         p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--read-saved',action='store_true')
     p.add_argument('--before-preparation',type=Path,help='Inspect original source image before guarded dispatch lowering')
+    p.add_argument('--prepared-all',action='store_true',help='Include failed originals in the prepared-unit scan')
     a=p.parse_args();config=json.loads(a.config.read_text());source=Path(config['source_run']).resolve()
     work=a.work.resolve();raw=a.raw.resolve();report=a.report.resolve()
     if work.is_relative_to('/workspaces'):p.error('compiler scratch must be on node disk')
@@ -29,13 +30,14 @@ def main():
     with gzip.open(source/'per-function.jsonl.gz','rt')as stream:
         for line in stream:
             row=json.loads(line)
-            if row['compiled'] or a.before_preparation:
+            if row['compiled'] or a.before_preparation or a.prepared_all:
                 originals.append({key:row[key]for key in ['id','function','input_ir_hash','compiled','compiler_stage']})
-    jobs=config.get('jobs',8);targets=work/'C';targets.mkdir(exist_ok=True)
+    label='C-prepared-all'if a.prepared_all else'C'
+    jobs=config.get('jobs',8);targets=work/label;targets.mkdir(exist_ok=True)
     def shard(number):
-        saved=raw/f'C-{number}.jsonl.gz'
+        saved=raw/f'{label}-{number}.jsonl.gz'
         if not a.read_saved:
-            manifest=work/f'C-manifest-{number}.tsv';lines=[]
+            manifest=work/f'{label}-manifest-{number}.tsv';lines=[]
             for row in originals[number::jobs]:
                 digest=row['input_ir_hash'];blob=source.parent/'wk-cache/blobs'/digest[:2]/(digest+'.gz')
                 if not blob.is_file():raise FileNotFoundError(blob)
@@ -44,8 +46,8 @@ def main():
             argv=[str(a.tool.resolve()),'--batch',str(a.source_btf.resolve()),str(Path(config['image_btf']).resolve()),str(manifest),str(targets)]
             q=subprocess.run(argv,capture_output=True)
             saved.write_bytes(gzip.compress(q.stdout,mtime=0))
-            (raw/f'C-{number}.stderr.gz').write_bytes(gzip.compress(q.stderr,mtime=0))
-            (raw/f'C-{number}.command.json.gz').write_bytes(gzip.compress(json.dumps(dict(argv=argv,returncode=q.returncode)).encode(),mtime=0))
+            (raw/f'{label}-{number}.stderr.gz').write_bytes(gzip.compress(q.stderr,mtime=0))
+            (raw/f'{label}-{number}.command.json.gz').write_bytes(gzip.compress(json.dumps(dict(argv=argv,returncode=q.returncode)).encode(),mtime=0))
             q.check_returncode()
         return [json.loads(line)for line in gzip.open(saved,'rt')]
     if a.before_preparation:
@@ -70,7 +72,7 @@ def main():
         prefix='C-source'
     else:
         with ThreadPoolExecutor(max_workers=jobs)as pool:rows=[r for part in pool.map(shard,range(jobs))for r in part]
-        prefix='C-prepared'
+        prefix='C-prepared-all'if a.prepared_all else'C-prepared'
     if len(rows)!=len(originals) or {str(r['id']):r['function']for r in rows}!={str(r['id']):r['function']for r in originals}:
         raise ValueError('C scan must retain every compiled original exactly once')
     compact=[];reasons=Counter();baseline={str(r['id']):r for r in originals}

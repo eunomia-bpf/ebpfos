@@ -50,6 +50,8 @@ int wrong_abi(struct operations *ops, int value) {
         q=run([tool,bc,btf,compiled,native,report])
         data=json.loads(report.read_text());print(json.dumps(data),flush=True)
         assert data['changed_calls']==2 and data['native_entries']==1,data
+        assert len(data['native_interfaces'])==1 and data['native_interfaces'][0]['flags']=='0',data
+        assert (w/'native.bc.def').read_text().count('SCOPE_FIELD_ENTRY(')==1
         by={r['function']:r for r in data['calls']}
         assert {n for n,r in by.items()if r['status']=='candidate_emitted'}=={'plain','plain_second'},data
         assert by['effect']['reason']=='effect_between_target_load_and_call'
@@ -85,6 +87,19 @@ int wrong_abi(struct operations *ops, int value) {
         drift_data=json.loads(drift_report.read_text())
         assert drift_data['changed_calls']==0 and drift_data['native_entries']==0,drift_data
         assert [r['reason']for r in drift_data['calls']if r['function'].startswith('plain')]==['owner_layout_mismatch']*2
+        pointer_source=w/'pointer.c';pointer_bc=w/'pointer.bc';pointer_btf=w/'pointer.o'
+        pointer_source.write_text('struct object {long value;};\nstruct pointer_ops {struct object *(*method)(struct object *);};\nstruct object *pointer_source(struct pointer_ops *owner,struct object *value) {return owner->method(value);}\n')
+        run(['clang-18','-O1','-g','-emit-llvm','-c',pointer_source,'-o',pointer_bc])
+        run(['clang-18','-target','bpf','-O1','-g','-c',pointer_source,'-o',pointer_btf])
+        run([tool,pointer_bc,pointer_btf,w/'pointer-compiled.bc',w/'pointer-native.bc',w/'pointer-report.json'])
+        pointer_data=json.loads((w/'pointer-report.json').read_text())
+        assert pointer_data['changed_calls']==1 and pointer_data['native_interfaces'][0]['flags']=='KF_RET_NULL',pointer_data
+        segment=w/'segment.c';segment_bc=w/'segment.bc'
+        segment.write_text('struct object {long value;};\nstruct operations {long (*method)(struct object *,long);};\nlong segment(struct operations __attribute__((address_space(256))) *owner,struct object *value,long n) {return owner->method(value,n);}\n')
+        run(['clang-18','-O1','-g','-emit-llvm','-c',segment,'-o',segment_bc])
+        run([tool,segment_bc,btf,w/'segment-compiled.bc',w/'segment-native.bc',w/'segment-report.json'])
+        segment_data=json.loads((w/'segment-report.json').read_text())
+        assert segment_data['changed_calls']==0 and segment_data['calls'][0]['reason']=='owner_address_space',segment_data
         entry=by['plain']['entry']
         # Native fixture only: synthetic callbacks, never an OS execution claim.
         harness=w/'harness.c';harness.write_text('''

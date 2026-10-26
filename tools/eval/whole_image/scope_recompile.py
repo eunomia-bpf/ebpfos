@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Compile every unit changed by a scope option under a paired direct recipe.
+
+Compiler results are diagnostics until real whole-image linking and KVM
+admission complete. Unchanged source units are not compiled a second time.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import csv
+import gzip
+import json
+from pathlib import Path
+import shutil
+import sys
+
+CODE=Path(__file__).resolve().parent
+ROOT=CODE.parents[2]
+sys.path.insert(0,str(CODE));sys.path.insert(0,str(ROOT))
+import run as runner
+from runtime.link.source_checks import checked_stages
+from source_callsite_types import SourceCallsiteTypes
+
+
+def packed(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_bytes(gzip.compress(json.dumps(value).encode(),mtime=0))
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ['config','variants','work','raw','report']:p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--jobs',type=int,default=4)
+    p.add_argument('--inputs',type=Path,help='Matched extracted input manifest, including generated helpers')
+    p.add_argument('--before',type=Path,help='Directory containing matched pre-option inputs')
+    p.add_argument('--option',choices=['A','B','C'],default='C')
+    a=p.parse_args();config=json.loads(a.config.read_text());source=Path(config['source_run']).resolve()
+    work=a.work.resolve();raw=a.raw.resolve();report=a.report.resolve()
+    if work.is_relative_to('/workspaces'):p.error('compiler scratch must be on node disk')
+    for folder in [work,raw,report]:folder.mkdir(parents=True,exist_ok=True)
+    identity=json.load(gzip.open(source/'identity.json.gz','rt'));build=work/'compiler';build.mkdir(exist_ok=True)
+    for name,digest in identity['compiler'].items():
+        target=build/name
+        if not target.exists():target.write_bytes(gzip.decompress((source/'compiler'/(name+'.gz')).read_bytes()));target.chmod(0o755)
+        if runner.digest(target)!=digest:raise ValueError('archived compiler mismatch: '+name)
+    runner.KERNEL_BUILD=Path(config['image_btf']).resolve().parent;runner.BPF_CPU=identity['bpf_cpu'];runner.CACHE=None
+    if runner.digest(runner.KERNEL_BUILD/'vmlinux')!=identity['input']['vmlinux.btf']:
+        raise ValueError('source snapshot requires its matching image')
+    runner.FROZEN_STAGES=checked_stages(identity['lowering_stages'],'direct','whole_image')
+    call_types=build/'source-callsite-types.json';call_types.write_bytes(gzip.decompress((source/'source-callsite-types.json.gz').read_bytes()))
+    runner.SOURCE_CALLSITE_TYPES=SourceCallsiteTypes(call_types)
+    packed(raw/'identity.json.gz',dict(source_snapshot=str(source),source_compiler=identity['git'],
+        compiler=identity['compiler'],lowering_stages=runner.FROZEN_STAGES,source_checks_inserted=False,
+        image_SHA256=identity['input']['image.bzImage'],option=a.option,whole_image_admission_gain_measured=False))
+    variants={int(path.stem):path for path in a.variants.resolve().glob('*.bc')if path.stem.isdecimal()}
+    originals=[]
+    if a.inputs:
+        if not a.before:p.error('--inputs requires --before')
+        with a.inputs.open()as stream:originals=list(csv.DictReader(stream))
+        for row in originals:
+            for arm,folder in [('before',a.before),(a.option,a.variants)]:
+                if runner.digest(folder/(str(row['id'])+'.bc'))!=row[arm+'_SHA256']:
+                    raise ValueError('extracted input mismatch: '+str(row['id']))
+    else:
+        with gzip.open(source/'per-function.jsonl.gz','rt')as stream:
+            for line in stream:
+                row=json.loads(line)
+                if int(row['id'])in variants:originals.append({k:row[k]for k in ['id','function','input_ir_hash','compiled','compiler_stage']})
+    if len(originals)!=len(variants):raise ValueError('every variant must name an original function')
+    def pair(row):
+        index=str(row['id']);outcome=dict(id=index,function=row['function'])
+        for arm in ['before',a.option]:
+            saved=raw/arm/(index+'.json.gz')
+            if saved.exists():result=json.load(gzip.open(saved,'rt'))
+            else:
+                folder=work/arm/index;folder.mkdir(parents=True,exist_ok=True);unit=folder/'source.bc'
+                if arm=='before':
+                    if a.before:shutil.copyfile(a.before/(index+'.bc'),unit)
+                    else:
+                        digest=row['input_ir_hash'];unit.write_bytes(gzip.decompress((source.parent/'wk-cache/blobs'/digest[:2]/(digest+'.gz')).read_bytes()))
+                else:shutil.copyfile(variants[int(index)],unit)
+                stage,diagnostic,obj=runner.lower(build,unit,folder,raw/arm/'compile'/index)
+                result=dict(compiled=bool(obj),stage=stage,diagnostic=diagnostic)
+                if obj:
+                    packed_object=raw/arm/'objects'/(index+'.o.gz');packed_object.parent.mkdir(exist_ok=True)
+                    packed_object.write_bytes(gzip.compress(obj.read_bytes(),mtime=0))
+                    bitcode=raw/arm/'units'/(index+'.bc.gz');bitcode.parent.mkdir(exist_ok=True)
+                    bitcode.write_bytes(gzip.compress(runner.final_lowered_unit(folder,runner.FROZEN_STAGES).read_bytes(),mtime=0))
+                packed(saved,result);shutil.rmtree(folder)
+            outcome[arm+'_compiled']=result['compiled'];outcome[arm+'_stage']=result['stage']
+        return outcome
+    with ThreadPoolExecutor(max_workers=a.jobs)as pool:
+        rows=[]
+        for row in pool.map(pair,originals):
+            rows.append(row)
+            if len(rows)%25==0:print(a.option,'pairs completed',len(rows),'/',len(originals),flush=True)
+    with(report/'compiler-pairs.csv').open('w')as stream:
+        writer=csv.DictWriter(stream,list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
+    summary=dict(paired_units=len(rows),before_compiled=sum(r['before_compiled']for r in rows),
+        option=a.option,option_compiled=sum(r[a.option+'_compiled']for r in rows),gains=sum(r[a.option+'_compiled']and not r['before_compiled']for r in rows),
+        losses=sum(r['before_compiled']and not r[a.option+'_compiled']for r in rows),new_KVM_runs=0,
+        whole_image_admission_gain_measured=False)
+    packed(raw/'summary.json.gz',summary);print(json.dumps(summary),flush=True)
+
+
+if __name__=='__main__':main()

@@ -44,6 +44,7 @@ static json::Object transform(Module &moduleRef,ImageTypes &types,ImageTypes &ta
       std::string reason;
       if(!load || !load->hasOneUse() || load->isAtomic() || load->isVolatile() ||
           load->getParent()!=call->getParent() || !load->comesBefore(call))reason="target_not_one_plain_field_load";
+      if(reason.empty() && load->getPointerAddressSpace())reason="owner_address_space";
       if(reason.empty())for(auto *next=load->getNextNode();next!=call;next=next->getNextNode())
         if(!isa<DbgInfoIntrinsic>(next) && (next->mayReadOrWriteMemory() || next->mayHaveSideEffects())) {
           reason="effect_between_target_load_and_call";break;
@@ -63,7 +64,8 @@ static json::Object transform(Module &moduleRef,ImageTypes &types,ImageTypes &ta
         auto field=analysis.addressField(load->getPointerOperand(),0,load);
         int64_t displacement=0;
         owner=GetPointerBaseWithConstantOffset(load->getPointerOperand(),displacement,module->getDataLayout());
-        if(!field.first || displacement<0 || field.second!=displacement || analysis.objectType(owner)!=field.first)
+        if(!owner->getType()->isPointerTy() || owner->getType()->getPointerAddressSpace())reason="owner_address_space";
+        else if(!field.first || displacement<0 || field.second!=displacement || analysis.objectType(owner)!=field.first)
           reason="owner_field_type_unresolved";
         else {
           record=field.first;offset=displacement;
@@ -103,16 +105,26 @@ static json::Object transform(Module &moduleRef,ImageTypes &types,ImageTypes &ta
   }
   declarations.finalize();
   if(verifyModule(*module,&errs()) || verifyModule(native,&errs()))report_fatal_error("invalid scope C module");
+  json::Array interfaces;
   if(changed) {
     std::error_code errorCode;
     raw_fd_ostream compiled(compiledPath,errorCode);if(errorCode)report_fatal_error("cannot write compiled scope C unit");
     WriteBitcodeToFile(*module,compiled,true);
     raw_fd_ostream exported(nativePath,errorCode);if(errorCode)report_fatal_error("cannot write native scope C unit");
     WriteBitcodeToFile(native,exported,true);
+    std::ofstream registry(nativePath+".def");if(!registry)report_fatal_error("cannot write scope C registrations");
+    for(auto &function:native)if(!function.isDeclaration()) {
+      // The native entry dereferences its owner. Ordinary trusted-argument
+      // checking must establish a live owner before entering native code.
+      std::string flags=function.getReturnType()->isPointerTy()?"KF_RET_NULL":"0";
+      registry<<"SCOPE_FIELD_ENTRY("<<function.getName().str()<<", "<<flags<<")\n";
+      interfaces.push_back(json::Object{{"name",function.getName().str()},{"flags",flags},
+          {"arguments",function.arg_size()}});
+    }
   }
   unsigned definitions=0;for(auto &function:native)definitions+=!function.isDeclaration();
   return json::Object{{"changed_calls",changed},{"native_entries",definitions},
-      {"registered",false},{"verifier_scope","C"},{"calls",std::move(rows)}};
+      {"registered",false},{"verifier_scope","C"},{"native_interfaces",std::move(interfaces)},{"calls",std::move(rows)}};
 }
 static std::unique_ptr<Module> input(const std::string &path,LLVMContext &context) {
   gzFile file=gzopen(path.c_str(),"rb");if(!file)report_fatal_error("cannot read scope C input");

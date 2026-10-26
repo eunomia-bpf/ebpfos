@@ -25,6 +25,9 @@ struct OpenFieldCalls {
     refusal.clear();
     SmallVector<Attribute,8> codegen;
     std::string profile;
+    // Different physical register signatures must never share one symbol,
+    // including the i1/i8 representations of a source boolean.
+    {raw_string_ostream signature(profile);physical->print(signature);signature<<'\n';}
     for(StringRef name:{"target-cpu","target-features","tune-cpu","frame-pointer","function-return",
                         "branch-target-enforcement","sign-return-address","sign-return-address-key"}) {
       auto attribute=caller.getFnAttribute(name);
