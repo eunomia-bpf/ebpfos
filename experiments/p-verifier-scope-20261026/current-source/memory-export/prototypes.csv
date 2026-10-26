@@ -1,0 +1,4 @@
+test,BPF_loads,status,adopted,raw
+debug port,0,stopped without complete export,False,results/p-verifier-scope-20261026/debugcon-probe
+shared-memory native driver,0,all 24 MiB preserved in 26.714 s host wall; prototype not adopted,False,results/p-verifier-scope-20261026/shared-export-probe
+first WK memory export,0,producer rejected export; complete host byte/hash readback is diagnostic only,False,results/p-verifier-scope-20261026/memory-export-probe

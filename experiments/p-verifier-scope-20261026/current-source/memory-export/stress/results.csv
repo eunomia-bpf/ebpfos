@@ -1,0 +1,2 @@
+synthetic_records,uncompressed_log_bytes,primary_log_bytes,retry_log_bytes,stderr_bytes,log_filesystem_limit_bytes,allocated_log_kib,all_payload_bytes_equal,BPF_programs_loaded,eBPF_components_executed,whole_image_gain_measured
+48,9663676416,3221225472,3221225472,3221225472,402653184,3264,True,0,0,False

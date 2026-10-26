@@ -1,0 +1,9 @@
+id,function,verification,admitted,own_body_verdict
+0,trace_raw_output_initcall_start,libbpf_failure,False,not_checked
+1,trace_raw_output_initcall_level,libbpf_failure,False,not_checked
+2,trace_raw_output_initcall_finish,libbpf_failure,False,not_checked
+3,trace_event_raw_event_initcall_start,libbpf_failure,False,not_checked
+5,trace_event_raw_event_initcall_level,libbpf_failure,False,not_checked
+7,trace_event_raw_event_initcall_finish,libbpf_failure,False,not_checked
+21,initcall_blacklist,libbpf_failure,False,not_checked
+36,setup_command_line,libbpf_failure,False,not_checked

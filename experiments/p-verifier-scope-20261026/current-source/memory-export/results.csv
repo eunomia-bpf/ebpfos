@@ -1,0 +1,4 @@
+control,fresh_KVM_guests,BPF_loads,synthetic_records,outcome,whole_image_gain_measured
+admitted and refused programs,2,9,0,all 9 prior own-body and complete-load outcomes preserved,False
+memory payload,1,0,1,all 24 MiB preserved; 27.897 s diagnostic host wall,False
+log storage,1,0,48,all 9 GiB retained; both frozen name lists preserved,False

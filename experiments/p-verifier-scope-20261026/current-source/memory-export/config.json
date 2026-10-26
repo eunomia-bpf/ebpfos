@@ -1,0 +1,42 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "raw_base": "results/p-verifier-scope-20261026",
+  "commands": "results/p-verifier-scope-20261026/memory-export-commands.json",
+  "source_snapshot": "results/p-verifier-scope-20261026/memory-export-host-source.tar.gz",
+  "compiler_or_framework_code_landed_by_P": false,
+  "transport": "WK working-tree QMP physical-memory export",
+  "environment": {
+    "KVM_EXPORT_TRANSPORT": "ram"
+  },
+  "raw_prototypes": [
+    {
+      "test": "debug port",
+      "BPF_loads": 0,
+      "status": "stopped without complete export",
+      "adopted": false,
+      "raw": "results/p-verifier-scope-20261026/debugcon-probe"
+    },
+    {
+      "test": "shared-memory native driver",
+      "BPF_loads": 0,
+      "status": "all 24 MiB preserved in 26.714 s host wall; prototype not adopted",
+      "adopted": false,
+      "raw": "results/p-verifier-scope-20261026/shared-export-probe"
+    },
+    {
+      "test": "first WK memory export",
+      "BPF_loads": 0,
+      "status": "producer rejected export; complete host byte/hash readback is diagnostic only",
+      "adopted": false,
+      "raw": "results/p-verifier-scope-20261026/memory-export-probe"
+    }
+  ],
+  "source_build": "results/p-verifier-scope-20261026/shared-export-build",
+  "host_checks": "results/p-verifier-scope-20261026/memory-export-host-checks",
+  "restart_records": [
+    "results/p-verifier-scope-20261026/memory-export-old-workers.json.gz",
+    "results/p-verifier-scope-20261026/memory-export-new-workers.json.gz"
+  ],
+  "frozen_scope": "5172 synthetic named transport records; no binding replay",
+  "scope": "post-verification evidence transport; not option gain, ordered compiler integration or final tier"
+}

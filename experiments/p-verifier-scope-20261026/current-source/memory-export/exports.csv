@@ -1,0 +1,5 @@
+control,archive_bytes,export_seconds,memory_read_seconds,extents,raw,archive,whole_image_gain_measured
+positive,7923,0.0063136061653494835,0.002700488083064556,1,/workspaces/repository/results/kvm-fast-export-20261026/143812-1500061,/workspaces/repository/results/kvm-fast-export-20261026/143812-1500061/archive.bin,False
+refusals,7600,0.049255141988396645,0.012296425178647041,2,/workspaces/repository/results/kvm-fast-export-20261026/143830-1500179,/workspaces/repository/results/kvm-fast-export-20261026/143830-1500179/archive.bin,False
+stress,56289,0.10737431794404984,0.05703663174062967,14,/workspaces/repository/results/kvm-fast-export-20261026/143733-1499558,/workspaces/repository/results/kvm-fast-export-20261026/143733-1499558/archive.bin,False
+payload,25176276,0.23735020961612463,0.19644874148070812,2,/workspaces/repository/results/kvm-fast-export-20261026/143621-1496960,/workspaces/repository/results/kvm-fast-export-20261026/143621-1496960/archive.bin,False
