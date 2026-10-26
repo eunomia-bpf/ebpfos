@@ -1,0 +1,6 @@
+{
+  "method": "read current source and design; no KVM execution",
+  "raw": "results/v-layout-epoch-20261026",
+  "required_path": "quiesce every layout user; migrate every live object; publish all users together; restore state and code on failure",
+  "depends_on": "source-unit native linking and complete layout-user/object discovery"
+}

@@ -1,0 +1,7 @@
+requirement,status,evidence,scope
+live_kernel_object_population,missing,tools/componentizer/migrate/README.md:13,generator requires caller-supplied stable disjoint objects; it does not discover live objects or aliases
+layout_user_exclusion,missing,kernel/kernel/ebpfos/function_entries.c:162,journal supports unchanged layouts with retained old frames; stack scan is used for code retirement
+code_and_data_epoch_publication,missing,kernel/kernel/ebpfos/function_entries.c:335,binding requires matching BTF layouts; no migration transaction is integrated with journal publication
+generated_value_migration,available_narrow_scope,tools/componentizer/migrate/typed_migration.cpp,supported retained integer values and explicit defaults; caller supplies object and exclusion conditions
+legacy_private_migration_driver,insufficient,runtime/link/compiled/migration.c,closed private inventory and entry admission; does not implement native journal layout epochs
+layout_epoch_executed_this_run,0,results/v-layout-epoch-20261026/,source audit only; no migration or execution claim
