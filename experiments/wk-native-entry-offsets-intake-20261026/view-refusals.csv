@@ -1,0 +1,2 @@
+source,target,result,abi_equal,type_ids_distinct
+is_endbr,__ebpfos_native_version1_8888,-91,1,1

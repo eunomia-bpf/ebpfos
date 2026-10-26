@@ -1,0 +1,3 @@
+rank,class,historical_selections,generic_rule
+1,source_unavailable,1,retain complete source definitions by actual declaration identity
+2,native_entry_ibt,1,record optional landing-pad size in the immutable entry table

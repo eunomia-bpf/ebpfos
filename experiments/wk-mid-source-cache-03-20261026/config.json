@@ -1,0 +1,37 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "raw": "results/wk-mid-source-cache-03-20261026",
+  "collection": {
+    "after_allocated_bytes": 18999779328,
+    "before_allocated_bytes": 22919458816,
+    "blob_bytes_before": 20582940672,
+    "blobs_before": 83512,
+    "bounded": true,
+    "elapsed_seconds": 322.1871757507324,
+    "max_bytes": 20000000000,
+    "protected_blobs": 54031,
+    "protected_bytes_at_inventory": 15121125376,
+    "record_bytes": 2336518144,
+    "records": 289960,
+    "released_allocated_bytes": 3919679488,
+    "removed_blobs": 21634,
+    "root_free_bytes_after": 284636762112,
+    "root_free_bytes_before": 280820461568,
+    "symlink_count": 158215,
+    "target_bytes": 19000000000
+  },
+  "readback": {
+    "compiled_units_present": 17026,
+    "compiled_objects_present": 17026,
+    "missing_paths": [],
+    "prepared_path": "/var/tmp/ebpfos-wk/work-20261026T031352Z/prepared/linked.bc",
+    "prepared_SHA256": "4fc92675d524740dcb56e271df29e9e90ae8e061fb7353b1b51cb99bd0170bcf",
+    "scratch_after": 29321289728,
+    "at": 1793053168.2155318
+  },
+  "cache_write_limit_bytes": 24000000000,
+  "lane_cap_bytes": 40000000000,
+  "requested_collection_maximum": 20000000000,
+  "new_compiler_calls": 0,
+  "new_KVM_guests": 0
+}

@@ -1,0 +1,25 @@
+metric,value,scope
+after_allocated_bytes,18999779328,existing offline cache collection; no program or verifier changes
+before_allocated_bytes,22919458816,existing offline cache collection; no program or verifier changes
+blob_bytes_before,20582940672,existing offline cache collection; no program or verifier changes
+blobs_before,83512,existing offline cache collection; no program or verifier changes
+bounded,True,existing offline cache collection; no program or verifier changes
+elapsed_seconds,322.1871757507324,existing offline cache collection; no program or verifier changes
+max_bytes,20000000000,existing offline cache collection; no program or verifier changes
+protected_blobs,54031,existing offline cache collection; no program or verifier changes
+protected_bytes_at_inventory,15121125376,existing offline cache collection; no program or verifier changes
+record_bytes,2336518144,existing offline cache collection; no program or verifier changes
+records,289960,existing offline cache collection; no program or verifier changes
+released_allocated_bytes,3919679488,existing offline cache collection; no program or verifier changes
+removed_blobs,21634,existing offline cache collection; no program or verifier changes
+root_free_bytes_after,284636762112,existing offline cache collection; no program or verifier changes
+root_free_bytes_before,280820461568,existing offline cache collection; no program or verifier changes
+symlink_count,158215,existing offline cache collection; no program or verifier changes
+target_bytes,19000000000,existing offline cache collection; no program or verifier changes
+compiled_units_present,17026,existing offline cache collection; no program or verifier changes
+compiled_objects_present,17026,existing offline cache collection; no program or verifier changes
+prepared_hash_unchanged,True,existing offline cache collection; no program or verifier changes
+scratch_before,33328369664,existing offline cache collection; no program or verifier changes
+scratch_after,29321289728,existing offline cache collection; no program or verifier changes
+compiler_calls,0,existing offline cache collection; no program or verifier changes
+KVM_guests,0,existing offline cache collection; no program or verifier changes

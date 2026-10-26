@@ -1,0 +1,17 @@
+function,source_id,before_compiled,after_compiled,before_stage,after_stage,instructions_equal,ELF_equal,whole_image
+kernel_text_address,3596,True,True,compiled,compiled,True,True,False
+try_to_wake_up,4302,False,False,types,types,,,False
+wake_up_new_task,4400,False,False,types,types,,,False
+is_ftrace_trampoline,6907,True,True,compiled,compiled,True,True,False
+is_bpf_text_address,8341,True,True,compiled,compiled,True,True,False
+bpf_has_frame_pointer,8343,True,True,compiled,compiled,False,False,False
+alloc_chrdev_region,12976,True,True,compiled,compiled,False,False,False
+bus_uevent_store,18640,True,True,compiled,compiled,True,True,False
+drivers_autoprobe_store,18645,True,True,compiled,compiled,True,True,False
+bus_unregister_notifier,18659,True,True,compiled,compiled,True,True,False
+bus_register_notifier,18663,True,True,compiled,compiled,True,True,False
+bus_put,18675,True,True,compiled,compiled,True,True,False
+bus_is_registered,18683,True,True,compiled,compiled,True,True,False
+class_is_registered,18754,True,True,compiled,compiled,True,True,False
+software_node_unregister,19073,True,True,compiled,compiled,True,True,False
+is_software_node,19083,True,True,compiled,compiled,True,True,False

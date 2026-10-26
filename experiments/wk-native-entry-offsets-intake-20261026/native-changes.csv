@@ -1,0 +1,6 @@
+cohort,kind,change,function
+canonical-20965,complete,gained,alloc_workqueue_attrs_noprof
+canonical-20965,complete,gained,free_workqueue_attrs
+canonical-20965,complete,gained,is_endbr
+census-3707,complete,gained,is_endbr
+census-1465,complete,gained,is_endbr

@@ -1,0 +1,7 @@
+function,unchanged_source_allowed,unchanged_source_checkable,tagged_preparation_allowed,tagged_preparation_checkable,tagged_preparation_reason,new_changed_source_publication_allowance
+ns_tree_lookup_rcu,True,True,False,True,source_interface_differs,False
+ftrace_lookup_ip,True,True,False,True,source_interface_differs,False
+ftrace_find_tramp_ops_next,True,True,False,True,source_interface_differs,False
+lookup_nulls_elem_raw,True,True,False,True,source_interface_differs,False
+lookup_elem_raw,True,True,False,True,source_interface_differs,False
+find_uprobe_rcu,True,True,False,True,source_interface_differs,False

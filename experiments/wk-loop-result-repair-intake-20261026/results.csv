@@ -1,0 +1,7 @@
+group,mode,loader_attempts,verifier_attempts,own_admitted,complete_loads,E_rule_used,source_body_execution,whole_image
+main,after,24,24,22,19,6,False,False
+main,before,24,24,0,0,0,False,False
+frozen_callers,after,14,0,0,0,0,False,False
+frozen_callers,before,14,0,0,0,0,False,False
+saved_WK_control,WK,1,1,0,0,0,False,False
+baseline_rule_control,after,6,6,0,0,0,False,False
