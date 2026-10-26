@@ -1,0 +1,5 @@
+interface,mode,kvm,kernel_errors,raw
+library,session,True,0,results/rt-object-exec-20261026-03/session/object-link/kernel.log.gz
+library,native,True,0,results/rt-object-exec-20261026-03/native/native/kernel.log.gz
+command,session,True,0,results/rt-object-exec-20261026-04/session/object-link/kernel.log.gz
+command,native,True,0,results/rt-object-exec-20261026-04/native/native/kernel.log.gz

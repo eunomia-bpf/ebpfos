@@ -1,0 +1,7 @@
+step,status,detail,raw
+initial source selection,failed,net/socket.c does not define sock_no_mmap; extraction stopped at .BTF_ids,results/rt-object-exec-20261026-01/
+configured source selection and module build,pass,fs/anon_inodes.c and net/core/sock.c; two generations,results/rt-object-exec-20261026-02/
+library KVM pair,pass,session plus separate native boot,results/rt-object-exec-20261026-03/
+command KVM pair,pass,session plus separate native boot,results/rt-object-exec-20261026-04/
+frozen lists and host controls,pass,zero losses; 37 host controls,results/rt-object-exec-20261026-05/
+input and kernel log readback,pass,same current SDK; complete sources and initial client warning retained,results/rt-object-exec-20261026-06/

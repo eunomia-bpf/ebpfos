@@ -1,0 +1,11 @@
+input,bytes,sha256,retained,matches
+image,5067776,c777e6969f28b42bf17901f9c68894b355b08e3db75b946df7c3e00257173c60,results/rt-scheduler-callees-20261026-01/image.gz,True
+native IR,176639688,bdefb9baef88eb953a46ff0261e2300468dee98d7b5e0cee82cf37af4e219cee,results/rt-scheduler-callees-20261026-01/native-ir.gz,True
+ELF,110698360,e7741863641fd559e8d70a05a354fa9b43f43a66228ac223e682990e61cd85df,results/rt-scheduler-callees-20261026-01/vmlinux.gz,True
+config,47974,b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0,results/rt-scheduler-callees-20261026-01/config.gz,True
+exports,280883,32f2deff46cb7d410c920068d8adfedc42926a398c727b74b54125b04ca17396,results/rt-scheduler-callees-20261026-01/Module.symvers.gz,True
+module,1108504,74011a29c12524d77c5e764c4612dd9217e6688ae15c2e2a743ad87062434b35,results/rt-object-exec-20261026-06/module.gz,True
+planner,228048,000f36f2bad6025d2fa254cf8de0dbd9fdfb8bbf16856c47f2d37d9503439f3d,results/rt-object-exec-20261026-06/planner.gz,True
+extractor,206304,f854512c7feb23a53836e87b1450dd0589f32e1a1a8d86ab0759518b7bbbf5ed,results/rt-object-exec-20261026-06/extractor.gz,True
+binding IR,148570972,40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3,results/rt-object-exec-20261026-06/binding-IR.gz,True
+effects reader,674752,98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173,results/rt-object-exec-20261026-06/effects-reader.gz,True

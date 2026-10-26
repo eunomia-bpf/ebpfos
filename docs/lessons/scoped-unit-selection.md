@@ -39,6 +39,19 @@ correctly cannot repair extraction at the wrong prototype stage.
 
 [Per-function units](per-function-compilation.md), [prepared inventory identity](px2-prepared-inventory.md), [duplicate image batches](duplicate-image-batches.md), [shared disk pressure](disk-pressure.md).
 
+## Configured source selection recurrence, October26
+
+The [mixed inode/socket exec check and CSVs](../../experiments/rt-linking/object-exec-20261026/analysis.md)
+initially chose `net/socket.c` for `sock_no_mmap`, which is defined in
+`net/core/sock.c`. Extraction stopped on the wrong unit's `.BTF_ids` assembly
+before any version executed. The existing configured archive source index
+selects the defining unit and its actual compiler recipe; the two-unit,
+two-generation module then builds without changing any assembly rule.
+Keep the failed input separate from a compiler limitation. The defining
+configured object, rather than a plausible subsystem filename, supplies the
+source selection. Raw attempts remain in `results/rt-object-exec-20261026-01/`
+and `-02/`.
+
 ## Original/prepared inventory recurrence, 2026-10-11
 
 The [GS arithmetic control/CSVs](../../experiments/u-imports/percpu-arithmetic-20261011.md)
