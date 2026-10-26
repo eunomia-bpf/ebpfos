@@ -1,0 +1,16 @@
+{
+  "outcomes": "results/u-ready-wave01-20261026/per-function.jsonl.gz",
+  "applied_options": "",
+  "write_types": "results/u-written-types-20261026/final-types.tsv.gz",
+  "loop_contracts": "results/u-scope-composition-20261026/pipeline/E.jsonl.gz",
+  "originals": "results/u-direct-compiler-20261026/inputs/originals.tsv.gz",
+  "raw": "results/u-ready-wave01-20261026",
+  "source_runs": [
+    "results/wk-ready-verification-20261026-pilot",
+    "results/wk-ready-verification-20261026-wave01"
+  ],
+  "scope": "96 disjoint selected direct-load results; whole-image A-D admissions pending",
+  "new_U_compiler_calls": 0,
+  "new_U_KVM_runs": 0,
+  "compiler_framework_changed": false
+}

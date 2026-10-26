@@ -1,0 +1,12 @@
+step,item,count,scope
+failure_table,selected_programs,96,32 plus 64 disjoint saved results; not whole image
+failure_table,own_admitted,39,selected own-body admissions; not complete loads
+failure_table,complete_load_admitted,35,saved complete-load outcomes
+failure_table,unresolved_symbol_load_failures,45,body not checked in 45 selected functions
+failure_table,whole_image_post_A_D_complete,0,matched A-D admission table remains pending
+E,observed_load_loop_first_stops,1,failed strcmp callee; selected body admitted
+E,observed_own_loop_first_stops,0,not inferred from a callee failure
+E,new_loop_contracts,0,callee unknown loop remains withheld
+F,observed_authority_first_stops,0,no new authority rows
+effects,checkable_pairs_retained,23,103 pairs; three allowed
+execution,new_U_KVM_runs,0,saved WK results only

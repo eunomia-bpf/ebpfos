@@ -1,0 +1,2 @@
+selected_function,selected_body,failed_subprogram,verifier_message,source_loop_inventory_found,source_loops,source_unknown_loops,source_E_candidate,new_contract_emitted,scope
+vsyscall_setup,admitted,strcmp,infinite loop detected at insn 39,True,1,1,False,False,load-only loop failure; source selector withholds unknown loop; no E gain

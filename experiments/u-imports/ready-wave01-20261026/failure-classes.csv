@@ -1,0 +1,16 @@
+scope,rank,stage,failure_class,functions,written_type_functions,unresolved_writer_functions,protocol_candidate_functions,recipe_policy,post_A_D,whole_image,examples
+own,1,body not checked,unresolved_symbol,45,10,18,2,direct recipe recorded,False,False,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+own,2,verifier or load preparation,pointer_provenance,5,0,5,0,direct recipe recorded,False,False,early_initrdmem;do_collect;do_header
+own,3,verifier or load preparation,memory_bounds,2,0,2,0,direct recipe recorded,False,False,set_init_arg;repair_env_string
+own,4,verifier or load preparation,other,2,0,2,0,direct recipe recorded,False,False,split_fs_names;init_rootfs
+own,5,verifier or load preparation,btf_prototype,1,0,0,0,direct recipe recorded,False,False,lpj_setup
+own,6,verifier or load preparation,offset_bounds,1,1,1,0,direct recipe recorded,False,False,perf_assign_events
+own,7,verifier or load preparation,return_abi,1,0,0,0,direct recipe recorded,False,False,gate_vma_name
+load,1,verifier or load preparation,unresolved_symbol,45,10,18,2,direct recipe recorded,False,False,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+load,2,verifier or load preparation,pointer_provenance,7,0,6,0,direct recipe recorded,False,False,loglevel;early_initrdmem;early_initrd
+load,3,verifier or load preparation,btf_prototype,2,0,0,0,direct recipe recorded,False,False,root_delay_setup;lpj_setup
+load,4,verifier or load preparation,memory_bounds,2,0,2,0,direct recipe recorded,False,False,set_init_arg;repair_env_string
+load,5,verifier or load preparation,other,2,0,2,0,direct recipe recorded,False,False,split_fs_names;init_rootfs
+load,6,verifier or load preparation,loop_bound,1,0,1,0,direct recipe recorded,False,False,vsyscall_setup
+load,7,verifier or load preparation,offset_bounds,1,1,1,0,direct recipe recorded,False,False,perf_assign_events
+load,8,verifier or load preparation,return_abi,1,0,0,0,direct recipe recorded,False,False,gate_vma_name

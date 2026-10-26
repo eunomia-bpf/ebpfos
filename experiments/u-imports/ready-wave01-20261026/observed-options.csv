@@ -1,0 +1,2 @@
+function,scope,option,stage,failure_class,message
+vsyscall_setup,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 39
