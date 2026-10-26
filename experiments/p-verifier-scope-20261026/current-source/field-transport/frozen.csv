@@ -1,0 +1,7 @@
+option,list,names,field_tables_equal,compiled_objects_retained,verifier_binding_replay
+A,old,3707,3707,3359,False
+A,new,1465,1465,1465,False
+B,old,3707,3707,3359,False
+B,new,1465,1465,1465,False
+C,old,3707,3707,3388,False
+C,new,1465,1465,1465,False

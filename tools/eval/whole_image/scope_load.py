@@ -17,7 +17,7 @@ CODE=Path(__file__).resolve().parent
 ROOT=CODE.parents[2]
 sys.path.insert(0,str(CODE));sys.path.insert(0,str(ROOT))
 import run as runner
-from linked_authority import table as authority
+from scope_fields import FieldTables,PREPARE,ONE
 from tools.kvm_guest import guest
 from cache import Cache, read_verdict, verdict_key, write_packed_records
 from verdict_protocol import VerdictProtocols
@@ -33,23 +33,10 @@ def load(build,run,indices,number,work,module=None,cache=None,context=None,proto
         files[obj.name]=obj
         if cache is not None:
             keys[index]=verdict_key(obj.read_bytes(),*context,protocols.for_object(obj.read_bytes(),index))
-        fields=authority(run,index)
-        if fields:
-            path=folder/(str(index)+'.fields.gz')
-            path.write_bytes(gzip.compress(fields,compresslevel=1,mtime=0));files[path.name]=path
+    files.update(FieldTables(run).stage(folder,indices))
     ids=folder/'ids';ids.write_text('\n'.join(map(str,indices))+'\n');files['ids']=ids
-    one=folder/'one';one.write_text('''#!/bin/busybox sh
-fields=""
-if [ -f /$1.fields.gz ]; then
- fields=/output/$1.fields
- /bin/busybox gzip -dc /$1.fields.gz > "$fields" || exit 1
-fi
-/loader /$1.o /output/$1 $fields > /output/$1.libbpf 2>&1
-result=$?
-if [ -n "$fields" ]; then /bin/busybox rm -f "$fields"; fi
-exit "$result"
-''');files['one']=one
-    launch=''
+    one=folder/'one';one.write_text(ONE);files['one']=one
+    launch=PREPARE
     if module:
         files['scope_fields.ko']=module
         launch+='/bin/busybox insmod /scope_fields.ko > /output/module.log 2>&1\n'

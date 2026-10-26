@@ -1,0 +1,20 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "source_raw": "results/p-verifier-scope-20261026/C-whole-width",
+  "controls": "C-control eight roots and all admitted C-snapshot-01 roots",
+  "frozen_names": "results/p-verifier-scope-20261026/frozen-names.json.gz",
+  "frozen_runs": {
+    "A": "results/p-verifier-scope-20261026/A-whole-current",
+    "B": "results/p-verifier-scope-20261026/B-whole-current",
+    "C": "results/p-verifier-scope-20261026/C-whole-width"
+  },
+  "comparison": "Exact uncompressed authority bytes against existing linked_authority.table, including every frozen name; independent KVM verdict comparison without cache readback",
+  "compiler_recipe_unchanged": true,
+  "verifier_limits_unchanged": true,
+  "whole_image_admission_gains": null,
+  "raw": [
+    "results/p-verifier-scope-20261026/C-fields-transport",
+    "results/p-verifier-scope-20261026/C-fields-positive",
+    "results/p-verifier-scope-20261026/fields-frozen"
+  ]
+}

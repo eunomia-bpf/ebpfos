@@ -21,3 +21,5 @@ The complete register-layout retries and CSVs are [B step 13](B-registers/analys
 [Step 20 and CSVs](ready-verification/analysis.md) verify ready objects during preparation and preserve their exact verdicts for the final join; completed controls and repeats establish no whole-image gain order.
 
 [Step 21 and CSVs](ready-verification/C-snapshot-01/analysis.md) complete 144 C root loads; the single admitted root was already admitted in the exact baseline. The full C gain remains pending.
+
+[Step 22 and CSVs](field-transport/analysis.md) share the common authority table while preserving all frozen input bytes and nine KVM verdicts; this reduces staged data without changing the compiler or verifier.
