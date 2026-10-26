@@ -73,6 +73,7 @@ The design is the frozen baseline. Change it only through a dated entry in its "
 - Before committing a compiler or framework change, run it on the frozen in-place name lists: the 3,707 names of 2026-10-19 and the latest census. Report any losses. Do not commit a change that loses names without a stated reason.
 - An experiment directory holds a config, the results CSV and `analysis.md`. Code goes into the shared tools (`tools/`, `runtime/`).
 - Caches and scratch go in `/var/tmp` on the node disk, at most 40 GB per lane. Never put them on `/workspaces`.
+- Start a memory-heavy job (kernel link, full compile, census, KVM guest) only when at least 6 GB is available (`free -g`). Otherwise do other work and retry. Run at most one kernel link per lane at a time.
 - Start every commit subject with the lane name and a colon.
 - After 3–6 hours without clear progress, stop and review the route.
 
