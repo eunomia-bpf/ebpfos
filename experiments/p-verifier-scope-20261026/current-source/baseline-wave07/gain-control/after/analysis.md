@@ -1,0 +1,1 @@
+The saved after object is reloaded in KVM with full original field tables; its verdict matches the saved measurement. The [paired analysis](../analysis.md) gives scope and raw paths. This is one load control, with no source-body execution or whole-image gain.

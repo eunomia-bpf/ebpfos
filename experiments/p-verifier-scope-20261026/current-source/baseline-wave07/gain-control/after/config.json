@@ -1,0 +1,23 @@
+{
+  "id": 11822,
+  "function": "vma_interval_tree_augment_rotate",
+  "before_raw": "results/wk-20261026T031352Z",
+  "after_raw": "results/p-verifier-scope-20261026/B-whole-current",
+  "before_rc": -13,
+  "after_rc": 0,
+  "before_own": "rejected",
+  "after_own": "admitted",
+  "compact_fields": false,
+  "new_compiler_invocations": 0,
+  "whole_image_gain_measured": false,
+  "final_tiers_recorded": false,
+  "recorded_at": 1793042808.93696,
+  "raw": "results/p-verifier-scope-20261026/gain-control-20261026T1925Z/after",
+  "before_source": "results/wk-20261026T031352Z",
+  "after_source": "results/p-verifier-scope-20261026/B-whole-current",
+  "tool": "tools/eval/whole_image/scope_fields_check.py",
+  "tool_SHA256": "79c26c26042cf39d90045f3f5636bf362e77296a548851469bdd8f51a84e9c5c",
+  "KVM_guests": 2,
+  "source_functions_executed": 0,
+  "case": "after"
+}

@@ -1,0 +1,3 @@
+case,id,function,rc,own_body_verdict,complete_load,full_fields,same_saved_outcome,new_KVM_guests,source_functions_executed,whole_image_gain_measured,final_tiers_recorded
+before,11822,vma_interval_tree_augment_rotate,-13,rejected,False,True,True,1,0,False,False
+after,11822,vma_interval_tree_augment_rotate,0,admitted,True,True,True,1,0,False,False

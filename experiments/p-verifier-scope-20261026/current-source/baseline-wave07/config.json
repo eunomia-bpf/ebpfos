@@ -1,0 +1,246 @@
+{
+  "raw": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z",
+  "source": "results/wk-20261026T031352Z",
+  "session": "ac0492f4190c43a89192edc017d453d3",
+  "planned": 1024,
+  "selection_recorded_before_loading": true,
+  "selection": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/source-selection.json.gz",
+  "frozen": "results/p-verifier-scope-20261026/frozen-names.json.gz",
+  "final_source": "results/wk-ready-shared-fields-20261026-wave07",
+  "final_raw": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final",
+  "completed_baseline_programs": 1024,
+  "distinct_completed_baseline_roots": 6912,
+  "initial_snapshot_programs": 925,
+  "initial_snapshot_matches_final": true,
+  "positive_frontier_observations": 36,
+  "resolved_frontier_observations": 31,
+  "pending_frontier_observations": 5,
+  "new_counterpart_loads": 0,
+  "control_guests": 2,
+  "compiler_calls": 0,
+  "source_functions_executed": 0,
+  "whole_image_gain_measured": false,
+  "final_tiers_recorded": false,
+  "initial_archives": [
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/cached-ac0492f4190c43a89192edc017d453d3.tar.gz",
+      "complete_records": 253
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-0-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-1-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-10-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-11-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-12-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-13-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-14-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-15-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-16-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-17-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-18-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-19-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-2-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-20-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-3-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-4-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-5-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-6-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-7-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-8-output.tar.gz",
+      "complete_records": 32
+    },
+    {
+      "archive": "/workspaces/repository/results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-9-output.tar.gz",
+      "complete_records": 32
+    }
+  ],
+  "final_archives": [
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-0-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-1-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-10-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-11-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-12-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-13-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-14-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-15-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-16-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-17-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-18-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-19-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-2-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-20-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-21-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-22-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-23-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-24-output.tar.gz",
+      "complete_records": 3,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-3-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-4-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-5-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-6-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-7-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-8-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/batch-ac0492f4190c43a89192edc017d453d3-0-9-output.tar.gz",
+      "complete_records": 32,
+      "cached": false
+    },
+    {
+      "archive": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z/final/kvm/cached-ac0492f4190c43a89192edc017d453d3.tar.gz",
+      "complete_records": 253,
+      "cached": true
+    }
+  ]
+}
