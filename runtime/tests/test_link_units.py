@@ -242,6 +242,52 @@ const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));
                 '--inline-input-map',str(mapping),'--out',str(root/'out')])
             self.assertEqual(transaction(read(root/'out/units.json.gz'),['helper'])['symbols'],['first'])
 
+    def test_discarded_weak_owner_needs_actual_input_and_live_strong_definition(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);weak=root/'weak.c'
+            text=('static __attribute__((always_inline)) inline int leaf(int x){return x+7;}\n'
+                  '__attribute__((weak)) int fallback(int x){return leaf(x)+3;}\n'
+                  '__attribute__((noinline)) int live(int x){return leaf(x)+5;}\n')
+            weak.write_text(text)
+            (root/'winner.c').write_text('__attribute__((noinline)) int fallback(int x){return x+90;}\n')
+            (root/'main.c').write_text('int fallback(int),live(int);int main(void){return fallback(2)+live(3);}'
+                'const void *__start_mcount_loc[] __attribute__((section(".sites"),used))={fallback,live,main};'
+                'const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));')
+            for stem in ['weak','winner']:
+                subprocess.run(['clang-18','-O2','-g','-emit-llvm','-Xclang','-disable-llvm-passes',
+                    '-c',root/(stem+'.c'),'-o',root/(stem+'.bc')],check=True,capture_output=True)
+            subprocess.run(['llvm-link-18',root/'weak.bc',root/'winner.bc','-o',root/'source.bc'],
+                check=True,capture_output=True)
+            subprocess.run(['clang-18','-O2','-g','-flto','-fuse-ld=lld-18','-fno-pie','-no-pie',weak,
+                root/'winner.c',root/'main.c','-o',root/'image'],check=True,capture_output=True)
+            record=root/'inline.yaml'
+            record.write_text(''.join('--- !Passed\nPass: inline\nName: Inlined\nFunction: '+caller
+                +'\nArgs:\n  - Callee: leaf\n    DebugLoc: { File: '+str(weak)
+                +', Line: 1, Column: 0 }\n  - Caller: '+caller+'\n    DebugLoc: { File: '
+                +str(weak)+', Line: '+str(line)+', Column: 0 }\n...\n'
+                for caller,line in [('fallback',2),('live',3)]))
+            command=[self.reader,root/'source.bc',root/'image',record]
+            before=units(json.loads(subprocess.check_output(command)))
+            self.assertEqual(transaction(before,['leaf'])['status'],'blocked')
+            result=json.loads(subprocess.check_output([*command,'--inline-input',record,root/'weak.bc']))
+            self.assertEqual(transaction(units(result),['leaf'])['symbols'],['live'])
+            self.assertEqual([r['symbol']for r in result['discarded_weak_inline_owners']],['fallback'])
+            # An address-taken weak input cannot use this narrow elimination
+            # rule, even though ordinary strong binding may still discard it.
+            weak.write_text(text+'int(*keep_fallback)(int)=fallback;\n')
+            subprocess.run(['clang-18','-O2','-g','-emit-llvm','-Xclang','-disable-llvm-passes',
+                '-c',weak,'-o',root/'weak-address.bc'],check=True,capture_output=True)
+            refused=json.loads(subprocess.check_output([*command,'--inline-input',record,root/'weak-address.bc']))
+            self.assertEqual(refused['discarded_weak_inline_owners'],[])
+            self.assertEqual(transaction(units(refused),['leaf'])['status'],'blocked')
+            stripped=root/'stripped-image'
+            subprocess.run(['llvm-objcopy-18','--strip-symbol=fallback',root/'image',stripped],
+                check=True,capture_output=True)
+            missing=json.loads(subprocess.check_output([self.reader,root/'source.bc',stripped,record,
+                '--inline-input',record,root/'weak.bc']))
+            self.assertEqual(missing['discarded_weak_inline_owners'],[])
+            self.assertEqual(transaction(units(missing),['leaf'])['status'],'blocked')
+
     def test_shared_command_discovers_record_directory(self):
         from runtime.link.link_units import main,read
         import importlib.util,shutil

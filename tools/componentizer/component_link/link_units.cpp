@@ -250,6 +250,8 @@ int main(int argc,char **argv) {
  };
  std::map<Source,std::set<Source>> inlinedInto;
  std::set<Source> recordNodes;
+ std::map<Source,std::set<std::string>> weakInputDefinitions;
+ std::set<Source> otherInputDefinitions;
  uint64_t inputModules=0;
  for(auto &record:recordPaths){
   inputDeclarations.clear();
@@ -259,7 +261,15 @@ int main(int argc,char **argv) {
    if(!inputModule){inputDiagnostic.print(argv[0],errs());return 1;}
    for(auto &function:*inputModule)if(!function.isDeclaration()) {
     Source declaration=source(function.getSubprogram());
-    if(known(declaration))inputDeclarations[function.getName().str()].insert(declaration);
+    if(known(declaration)) {
+     inputDeclarations[function.getName().str()].insert(declaration);
+     // WeakAny definitions cannot be inlined as exact definitions before
+     // link resolution. Address-taking can retain a separate body identity;
+     // conservatively leave those definitions unresolved.
+     if(function.hasWeakAnyLinkage()&&!function.hasAddressTaken())
+      weakInputDefinitions[declaration].insert(function.getName().str());
+     else otherInputDefinitions.insert(declaration);
+    }
    }
    ++inputModules;
   }
@@ -312,7 +322,29 @@ int main(int argc,char **argv) {
  // symbol information is indistinguishable from a deleted caller. Refuse
  // that source unit rather than publishing a known prefix of its copies.
  uint64_t unresolvedRecordOwners=0;
+ json::Array discardedWeakDefinitions;
  for(auto &key:recordNodes)if(copies[key].empty()&&additions[key].empty()){
+  bool discarded=false;
+  // A stock llvm-link strong definition replaces a WeakAny body. Establish
+  // that from the actual input and merged definitions and the final ELF's
+  // declaration, rather than interpreting missing DWARF as dead code. Keep
+  // any address-taken, inlined, multiply-defined or unresolved body.
+  if(!otherInputDefinitions.count(key)&&!unresolved[key]&&inlinedInto[key].empty()) {
+   auto weak=weakInputDefinitions.find(key);
+   if(weak!=weakInputDefinitions.end()&&weak->second.size()==1) {
+    auto name=*weak->second.begin();auto *winner=module->getFunction(name);
+    if(winner&&!winner->isDeclaration()&&winner->hasExternalLinkage()) {
+     Source winningSource=source(winner->getSubprogram());
+     if(known(winningSource)&&winningSource!=key&&definitions[winningSource].count(name)) {
+      discarded=true;
+      discardedWeakDefinitions.push_back(json::Object{{"symbol",name},
+       {"file",std::get<0>(key)},{"line",std::get<1>(key)},
+       {"winning_file",std::get<0>(winningSource)},{"winning_line",std::get<1>(winningSource)}});
+     }
+    }
+   }
+  }
+  if(discarded)continue;
   ++recordUnresolved[key];++unresolvedRecordOwners;
   recordFailures.push_back(json::Object{{"reason","unresolved_owner"},
    {"name",std::get<2>(key)},{"file",std::get<0>(key)},
@@ -372,6 +404,7 @@ int main(int argc,char **argv) {
   {"inline_ranges",int64_t(inlineDies)},{"unresolved_native_ranges",int64_t(unresolvedRanges)},
   {"optimization_inline_records",int64_t(inlineRecords)},
   {"inline_record_input_modules",int64_t(inputModules)},
+  {"discarded_weak_inline_owners",std::move(discardedWeakDefinitions)},
   {"ambiguous_inline_record_locations",int64_t(ambiguousRecords)},
   {"unresolved_inline_record_owners",int64_t(unresolvedRecordOwners)},
   {"inline_record_failures",std::move(recordFailures)},
