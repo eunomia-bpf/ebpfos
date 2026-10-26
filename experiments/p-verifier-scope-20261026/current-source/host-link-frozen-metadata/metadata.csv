@@ -1,0 +1,17 @@
+id,function,off_prepared,on_prepared,ELF_equal,instructions_equal,non_BTF_sections_equal,BTF_type_graph_equal,BTF_extensions_equal,field_declarations_equal,changed_type_IDs,func_records,line_records,core_records,tier,KVM_runs,whole_image_gain_measured
+4006,unregister_reboot_notifier,True,True,False,True,True,True,True,True,6,37,625,0,unrecorded,0,False
+4635,update_other_load_avgs,True,True,False,True,True,True,True,True,542,184,4008,0,unrecorded,0,False
+4637,dequeue_task_dl,True,True,False,True,True,True,True,True,781,80,1551,0,unrecorded,0,False
+6091,dma_direct_free_pages,True,True,False,True,True,True,True,True,46,30,649,0,unrecorded,0,False
+10740,uprobe_unregister_sync,True,True,False,True,True,True,True,True,209,177,9773,0,unrecorded,0,False
+10924,filemap_fdatawait_range_keep_errors,True,True,False,True,True,True,True,True,74,65,2321,0,unrecorded,0,False
+11008,unregister_oom_notifier,True,True,False,True,True,True,True,True,6,37,625,0,unrecorded,0,False
+11172,lru_add_drain,True,True,False,True,True,True,True,True,16,51,1814,0,unrecorded,0,False
+11188,lru_add_drain_per_cpu,True,True,False,True,True,True,True,True,89,51,1814,0,unrecorded,0,False
+11864,unpin_user_folio,True,True,False,True,True,True,True,True,7,32,784,0,unrecorded,0,False
+12030,mlock_drain_remote,True,True,False,True,True,True,True,True,5,33,1124,0,unrecorded,0,False
+12323,unregister_vmap_purge_notifier,True,True,False,True,True,True,True,True,6,37,625,0,unrecorded,0,False
+12463,free_pages_exact,True,True,False,True,True,True,True,True,8,30,659,0,unrecorded,0,False
+12495,free_frozen_pages,True,True,False,True,True,True,True,True,46,28,630,0,unrecorded,0,False
+13321,shrink_dcache_parent,True,True,False,True,True,True,True,True,14,115,8369,0,unrecorded,0,False
+13875,simple_transaction_release,True,True,False,True,True,True,True,True,10,30,653,0,unrecorded,0,False
