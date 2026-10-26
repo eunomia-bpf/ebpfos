@@ -1,0 +1,55 @@
+{
+  "raw": "results/p-verifier-scope-20261026/report-reader-projection-20261026T2150Z",
+  "recorded_at": 1793051394.096924,
+  "readers": [
+    {
+      "reader": "scope_rank.py",
+      "commit": "0ccf95c3bc",
+      "compiler_epoch_requested_before": true,
+      "compiler_epoch_requested_after": false,
+      "source_body_changes": false,
+      "new_compiler_calls": 0,
+      "new_KVM_runs": 0
+    },
+    {
+      "reader": "scope_interval.py",
+      "commit": "bebf25e83b",
+      "compiler_epoch_requested_before": true,
+      "compiler_epoch_requested_after": false,
+      "source_body_changes": false,
+      "new_compiler_calls": 0,
+      "new_KVM_runs": 0
+    }
+  ],
+  "actual_compiler_revision": "6650a97c0",
+  "actual_compiler_revision_still_changes_key": true,
+  "frozen": [
+    {
+      "list": "old",
+      "names": 3707,
+      "existing_compile_outcomes_retained": 3707,
+      "existing_compiled_names": 3359,
+      "compiler_inputs_changed": 0,
+      "names_removed": 0,
+      "new_compile_replay": false,
+      "new_binding_replay": false
+    },
+    {
+      "list": "new",
+      "names": 1465,
+      "existing_compile_outcomes_retained": 1465,
+      "existing_compiled_names": 1465,
+      "compiler_inputs_changed": 0,
+      "names_removed": 0,
+      "new_compile_replay": false,
+      "new_binding_replay": false
+    }
+  ],
+  "scope": "report-only source projection; no producer or active controller change",
+  "source": "results/wk-20261026T031352Z",
+  "new_compiler_calls": 0,
+  "new_KVM_runs": 0,
+  "whole_image_gain_measured": false,
+  "final_tiers_recorded": false,
+  "active_watcher_process_found": false
+}

@@ -1,0 +1,3 @@
+list,names,existing_compile_outcomes_retained,existing_compiled_names,compiler_inputs_changed,names_removed,new_compile_replay,new_binding_replay
+old,3707,3707,3359,0,0,False,False
+new,1465,1465,1465,0,0,False,False
