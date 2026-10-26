@@ -1,0 +1,15 @@
+case,passed,compared_versions,removed_contracts
+global-containment,1,1,0
+resident-conflict,1,2,0
+unknown-owner-retains-contract,1,2,0
+global-owner-cannot-retire,1,2,0
+released-owner-unblocks-subset,1,1,1
+baseline-still-refuses-wider-write,1,1,0
+whole-batch-retired,1,2,2
+other-generation-remains,1,2,1
+last-generation-released,1,1,1
+repeat-retirement-is-empty,1,1,0
+untracked-native-contract-retained,1,2,0
+streamed-registry-preserves-contracts,1,2,0
+encoded-registry-preserves-contracts,1,2,0
+malformed-encoded-contract-refuses,1,0,0

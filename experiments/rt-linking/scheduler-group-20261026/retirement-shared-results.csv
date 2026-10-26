@@ -1,0 +1,9 @@
+case,passed,compared_versions,removed_contracts
+legacy-registry-retains-resident,1,2,0
+independent-controller-refuses-resident-conflict,1,2,0
+repeated-baseline-retains-resident,1,2,0
+different-global-baseline-refused,1,0,0
+retired-contract-absent-in-next-controller,1,1,1
+sixteen-concurrent-publications-preserved,1,17,0
+dead-mutex-owner-recovers-retained-contracts,1,17,0
+corrupt-registry-refuses,1,0,0

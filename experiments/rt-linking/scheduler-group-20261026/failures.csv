@@ -1,0 +1,6 @@
+attempt,guest_mib,controller_exit,completed_baselines,journals_prepared,raw,scope
+initial,2048,137,8,0,results/rt-scheduler-group-20261026-01/,guest OOM; complete diagnostic archive; no linked execution
+overlap-control interrupted,8192,1,,,results/rt-scheduler-group-20261026-04/,agent stopped after finding incorrect prepare-refusal expectation; incomplete serial only
+overlap errno expectation,8192,1,32,2,results/rt-scheduler-group-20261026-09/,complete archive; six deadline methods selected; overlapping activation refused with EINVAL rather than expected EBUSY
+fair identity expectation,8192,1,32,4,results/rt-scheduler-group-20261026-11/,24 methods selected in three classes plus inactive overlap; four functional windows pass; identity requested original rather than active fair target
+expanded-contract registry OOM,8192,137,32,6,results/rt-scheduler-group-20261026-14/,all 32 main methods prepared; 29 selected across four classes plus inactive overlap; controller OOM after stop preparation

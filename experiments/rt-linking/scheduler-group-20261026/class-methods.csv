@@ -1,0 +1,6 @@
+class,prepared_methods
+dl_sched_class,6
+fair_sched_class,13
+idle_sched_class,5
+rt_sched_class,5
+stop_sched_class,3
