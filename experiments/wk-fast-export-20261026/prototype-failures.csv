@@ -1,0 +1,11 @@
+raw,archive_bytes,archive_hash_valid,stage,verdicts_accepted
+results/kvm-fast-export-20261026/143105-1486023,28568,True,host manifest parsing,0
+results/kvm-fast-export-20261026/143121-1486675,11202,True,host manifest parsing,0
+results/kvm-fast-export-20261026/143137-1487326,,False,guest export setup,0
+results/kvm-fast-export-20261026/143137-1487340,12329,True,host manifest parsing,0
+results/kvm-fast-export-20261026/143151-1487682,11027,True,host manifest parsing,0
+results/kvm-fast-export-20261026/143207-1488271,10952,True,host manifest parsing,0
+results/kvm-fast-export-20261026/143223-1489622,6207,True,host manifest parsing,0
+results/kvm-fast-export-20261026/143239-1489992,6221,True,host manifest parsing,0
+results/kvm-fast-export-20261026/143327-1491516,,False,guest export setup,0
+results/kvm-fast-export-20261026/143403-1492647,25176299,True,host manifest parsing,0

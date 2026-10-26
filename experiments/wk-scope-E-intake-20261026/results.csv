@@ -1,0 +1,12 @@
+metric,value,scope
+matched_Linux_loads_reparsed,4,focused existing-rule evidence; no default integration
+focused_own_body_gain,1,focused existing-rule evidence; no default integration
+focused_complete_load_gain,1,focused existing-rule evidence; no default integration
+main_census_additions,0,focused existing-rule evidence; no default integration
+control_loads_matched,44,focused existing-rule evidence; no default integration
+synthetic_fixture_rows,12,focused existing-rule evidence; no default integration
+Linux_bodies_executed,0,focused existing-rule evidence; no default integration
+new_F_rows,0,focused existing-rule evidence; no default integration
+new_WK_compiler_calls,0,focused existing-rule evidence; no default integration
+new_WK_KVM_runs,0,focused existing-rule evidence; no default integration
+whole_image_gain_measured,False,focused existing-rule evidence; no default integration

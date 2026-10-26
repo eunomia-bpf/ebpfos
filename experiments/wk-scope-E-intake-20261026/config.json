@@ -1,0 +1,22 @@
+{
+  "source_commit": "2f640e3cb1",
+  "source_report": "experiments/u-imports/l1-loop-20261026",
+  "source_raw": "results/u-l1-loop-20261026",
+  "main_source": "results/wk-20261026T031352Z",
+  "main_compiler_snapshot": "results/wk-20261026T011808Z",
+  "actual_compiler_revision": "1d8f30ff2d755900f0762c502fc1727ac03ae570",
+  "LLVM": "18.1.3",
+  "bpf_cpu": "v4",
+  "canonical_id": 2233,
+  "prepared_id": 2237,
+  "images": {
+    "baseline": "57888cbeca9c2d132547d23bdbc0c4a189f5a4dea817e9349823d5e0b861f119",
+    "candidate": "3d7f49626b880bcf0bb3880375b04c0e04145fb24f53753204524ed97887d303"
+  },
+  "new_compiler_calls": 0,
+  "new_KVM_runs": 0,
+  "main_census_changed": false,
+  "default_scope_changed": false,
+  "whole_image_gain_measured": false,
+  "upstream_256_tested": false
+}

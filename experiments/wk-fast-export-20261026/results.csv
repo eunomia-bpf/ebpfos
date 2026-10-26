@@ -1,0 +1,19 @@
+metric,value,unit,scope
+programs,32,programs,one actual census batch; load only
+compressed_archive_bytes,7129,bytes,same archive for both channels
+serial_export_seconds,1.2946796687319875,seconds,frame start to end; guest UART
+RAM_export_seconds,0.03589340299367905,seconds,manifest start through verified host read
+export_speedup,36.07012879107576,ratio,one batch; excludes loader/boot/archive creation
+archive_bytes_equal,True,boolean,all compressed bytes
+saved_program_outcomes_equal,32,programs,all six saved own/load fields
+own_body_admitted,8,programs,existing batch; no main-census additions
+complete_load_admitted,8,programs,existing batch; no main-census additions
+smoke_payload_bytes,1048576,bytes,separate incompressible integrity control
+smoke_archive_bytes,1054532,bytes,separate integrity control
+smoke_RAM_export_seconds,0.01594521291553974,seconds,not a census speed comparison
+host_controls_passed,12,tests,nine lifecycle; two archive; one field-input
+new_WK_test_guests,7,guests,includes initial failed export and controlled controller death
+source_census_restarted,False,boolean,same supervisor and source worker
+kernel_changed,False,boolean,current image SHA unchanged
+stale_export_receipt_replaced,True,boolean,reused actual guest directory; malformed previous receipt
+KVM_controller_death_survivors,0,processes,timeout supervisor and QEMU descendants all exited

@@ -1,0 +1,5 @@
+image,variant,function,canonical_id,prepared_id,rc,own_body_admitted,complete_load_admitted,protocol_rule_used,load_instructions,KOperation_BTF_id,bound_F_rows,Linux_body_executed,whole_image_gain_measured,object_sha256
+baseline,plain,delay_with_tsc,2233,2237,-22,0,0,False,19,28986,0,False,False,9bfa2ae31995e281587847039faee064bb39a4a00f6421aed840d84751e6db04
+baseline,E,delay_with_tsc,2233,2237,-22,0,0,False,19,28986,0,False,False,40b4090e0c110aeffab8e495fe04cbb00efa0a50d7b01e7ec294ed881ce44bb5
+candidate,plain,delay_with_tsc,2233,2237,-22,0,0,False,19,28987,0,False,False,e3cf1aa6c9ab550bb5f60893189927bb0b39f99f23d23314a6d2e3d0b5fc9c91
+candidate,E,delay_with_tsc,2233,2237,0,1,1,True,19,28987,0,False,False,0689e509fc924e8ab1e170b75ecec9db3ab6c4e973deeca5951db7d14491fa9b

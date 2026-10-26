@@ -381,3 +381,20 @@ wait or an archive-start marker, supplies the successful execution evidence.
 The [erased-input differential/CSVs](../../experiments/v-verifier/ERASED-OBJECT-INPUTS-20261015.md) initially completed guest observations but exported a gzip archive with a bad CRC. Reject that transport; apparent corrupted records cannot establish a source-memory bug or matching results. A subsequent output-disk attempt had no usable guest block driver. Final serial chunks carry sequence/CRC with duplicate transmission, followed by full gzip validation; damaged fragments are ignored only when an intact checked duplicate supplies the exact bytes. Both complete4,096-record streams then match. Failed attempts remain compressed under results/v-erased-object-inputs-20261015/differential/.
 
 On 2026-10-18,[RT's TTY diagnostic](../../experiments/rt-live/tty-analysis.md) left shell xtrace enabled across serial export. The ordinary reader failed;the diagnostic's raw serial remains unchanged. Anchoring actual marker lines and excluding exactly the four retained xtrace lines recovers a base64-valid,gzip-CRC-valid tar. No final execution result relies on this recovery:all three final TTY guests decode normally. The existing exact-reconstruction rule applies;disable tracing before exporting structured data rather than broadly filtering diagnostics. Raw:`results/rt-tty-callers-20261018-01/probe/`,reader and exclusion list in its replay archives.
+
+
+## Census archive export, October26
+
+The [WK export comparison/CSV](../../experiments/wk-fast-export-20261026/results.csv)
+measures the same 32-program archive through UART and QEMU RAM: 7,129 bytes
+in 1.295 versus 0.0359 seconds. The configured image has no block/network/virtio
+support; its pagemap interface permits a driver-free RAM export. Only the
+archive transport changes, through the existing fresh launcher, so the census
+is not restarted. Actual console output remains separate from host framing
+for retained readers. The initial rollout was enabled too early: firmware
+prefixes before the first control line and absent guest directories/mounts
+caused failed exports. Ten failed attempts remain named in the adjacent
+prototype-failures.csv; eight closed payloads still match their original hashes,
+but no verdict is accepted from them here. Final controls verify the entire
+archive, both frozen name lists, real completion and staging cleanup. Raw:
+`results/wk-fast-export-20261026/` and `results/kvm-fast-export-20261026/`.

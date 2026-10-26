@@ -25,7 +25,7 @@ import subprocess
 import sys
 
 
-def owned_exec(parent, argv):
+def owned_exec(parent, argv, *, direct=False):
     original = os.getppid()
     if original == 1 or (parent and original != parent):
         raise RuntimeError('guest controller exited before launcher startup')
@@ -36,6 +36,12 @@ def owned_exec(parent, argv):
     wait_for_guest_memory()
     if os.getppid() != original:
         raise RuntimeError('guest controller exited while establishing ownership')
+    if not direct and Path(argv[0]).name == 'qemu-system-x86_64':
+        sys.path.insert(0,str(Path(__file__).resolve().parent))
+        from kvm_guest_memory import prepare, supervise
+        prepared=prepare(argv)
+        if prepared is not None:
+            raise SystemExit(supervise(prepared))
     os.execvp(argv[0], argv)
 
 
@@ -117,9 +123,13 @@ fi
 
 
 def guest_export(directory='/output',archive='/tmp/rt-component-output.tar.gz'):
-    """Keep archiver diagnostics outside the encoded evidence frame."""
+    """Keep archiver diagnostics outside the evidence frame.
+
+    The fresh QEMU launcher replaces this legacy framing with RAM export,
+    including for controllers that imported this function before the change.
+    """
     target=shlex.quote(str(archive));errors=shlex.quote(str(archive)+'.stderr')
-    return f'''(
+    prefix=f'''(
  set -o pipefail
  /bin/busybox tar -cf - -C {shlex.quote(str(directory))} . 2>{errors} | /bin/busybox gzip -c > {target}
 )
@@ -128,10 +138,17 @@ rt_archive_result=$?
 if [ "$rt_archive_result" -ne 0 ]; then
  echo RT_COMPONENT_ARCHIVE_ERROR "$rt_archive_result"
 fi
+'''
+    serial=f'''
 echo RT_COMPONENT_RESULTS_BEGIN
 /bin/busybox base64 {target}
 echo RT_COMPONENT_RESULTS_END
 '''
+    transport=os.environ.get('KVM_EXPORT_TRANSPORT','serial')
+    if transport=='serial':return prefix+serial
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from kvm_guest_memory import ram_export
+    return prefix+(serial if transport=='compare' else '')+ram_export(archive)
 
 
 def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),timeout_seconds=1800,retire_staging=False,on_serial=None):
@@ -200,7 +217,13 @@ echo RT_COMPONENT_COMPLETE
             packed(out/(label+'-serial.log.gz'),serial.read_bytes())
     body=serial.read_bytes();packed(out/(label+'-serial.log.gz'),body)
     if b'RT_COMPONENT_COMPLETE' not in body:raise RuntimeError(label+' guest incomplete')
-    data=base64.b64decode(b''.join(body.split(b'RT_COMPONENT_RESULTS_BEGIN',1)[1].split(b'RT_COMPONENT_RESULTS_END',1)[0].split()),validate=True)
+    export_receipt=initrd.parent/'fast-export.json'
+    if export_receipt.is_file():
+        exported=json.loads(export_receipt.read_text())
+        data=Path(exported['archive']).read_bytes()
+        packed(out/(label+'-export.json.gz'),json.dumps(exported).encode())
+    else:
+        data=base64.b64decode(b''.join(body.split(b'RT_COMPONENT_RESULTS_BEGIN',1)[1].split(b'RT_COMPONENT_RESULTS_END',1)[0].split()),validate=True)
     (out/(label+'-output.tar.gz')).write_bytes(data)
     if b'\nRT_COMPONENT_ARCHIVE_ERROR 'in body:
         raise RuntimeError(label+' guest output archive failed; raw serial/archive retained')
@@ -280,8 +303,8 @@ if __name__ == '__main__':
         owned_exec(os.getppid(), ['timeout', '--signal=TERM', '--kill-after=5s',
             f'{seconds}s', sys.executable, str(Path(__file__).resolve()),
             '--owned-exec', '0', *sys.argv[3:]])
-    elif len(sys.argv) >= 4 and sys.argv[1] == '--owned-exec':
-        owned_exec(int(sys.argv[2]), sys.argv[3:])
+    elif len(sys.argv) >= 4 and sys.argv[1] in ('--owned-exec','--owned-exec-direct'):
+        owned_exec(int(sys.argv[2]), sys.argv[3:],direct=sys.argv[1]=='--owned-exec-direct')
     elif '--config' in sys.argv or sys.argv[1:] in (['--help'], ['-h']):
         main()
     else:

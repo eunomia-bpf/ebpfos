@@ -1,0 +1,3 @@
+list,names,retained,losses,scope
+census-3707,3707,3707,0,name bytes transported through legacy reader; no binding replay
+census-1465,1465,1465,0,name bytes transported through legacy reader; no binding replay
