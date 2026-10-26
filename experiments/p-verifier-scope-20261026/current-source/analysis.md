@@ -57,3 +57,5 @@ The complete register-layout retries and CSVs are [B step 13](B-registers/analys
 [Step 38 and CSVs](matched-continuations/analysis.md) join 3,121 completed continuation observations to the 2,816-record completed baseline subset: A has four/49 own-body gains/losses, B three/40 and C zero/zero on known pairs; B has two complete-load gains. These overlapping finite comparisons retain all losses, 587 pending before outcomes and unrecorded tiers; whole-image gains remain pending.
 
 [Step 39 and CSVs](gain-controls/analysis.md) reload all seven selected gain observations with full field tables in two fresh KVM guests: all own-body verdicts and complete-load return codes reproduce, including B’s two complete-load gains. These repeated controls add no gains; full-image comparisons and final tiers remain pending.
+
+[Step 40 and CSVs](preparation-route/analysis.md) review the advancing initial preparations and retain 146 host compiled-link timeouts (A/B/C 32/37/77), separate from verifier refusals. The existing serial resource retry follows initial preparation; no measurement worker is restarted or budget changed, and whole-image gains remain pending.

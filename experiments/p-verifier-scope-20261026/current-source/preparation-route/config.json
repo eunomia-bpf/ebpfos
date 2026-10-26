@@ -1,0 +1,24 @@
+{
+  "recorded_at": 1793029317.6717796,
+  "raw": "results/p-verifier-scope-20261026/preparation-route-20261026T1538Z",
+  "observed_stages": [
+    "compiled-dependencies.gz",
+    "source.gz",
+    "driver.gz",
+    "codegen.gz"
+  ],
+  "scope": "completed command headers observed during still-running initial preparation; not all lowering stages or a complete image",
+  "selected_functions": {
+    "A": 15247,
+    "B": 13977,
+    "C": 6140
+  },
+  "host_command_timeout_seconds": 180,
+  "verifier_budgets_changed": false,
+  "compiler_framework_change": false,
+  "retry_policy": "existing retry_preparations uses one worker after initial preparation; no restart or additional retry job started",
+  "source_functions_executed": 0,
+  "new_KVM_runs": 0,
+  "whole_image_gain_measured": false,
+  "final_tiers_assigned": false
+}

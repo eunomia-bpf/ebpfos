@@ -1,0 +1,4 @@
+option,observed_main_stage_successes,observed_main_stage_failures,observed_main_stage_timeouts,timed_out_roots,incomplete_headers,stock_verifier_rejections_counted,whole_image_preparation_complete,whole_image_gain_measured
+A,9377,60,32,32,0,0,False,False
+B,9327,65,37,37,0,0,False,False
+C,3506,47,77,77,0,0,False,False
