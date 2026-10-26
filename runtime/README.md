@@ -125,6 +125,15 @@ configured object for private callee lookup. Source selection follows existing
 import aliases when their old names disappear from the archive. A fair-class
 version checks accounting against original runqueues on all four guest CPUs
 through both public interfaces.
+[Exported assembly imports and CSVs](../experiments/rt-linking/scheduler-assembly-20261026/analysis.md)
+retain native inline assembly and its original constraints when an external
+symbol names a function already defined and exported by the image. The ordinary
+module linker resolves that reference; the planner records it separately as
+`assembly_functions`, without claiming a C prototype or eBPF admission.
+Symbolic operands, assembly directives and raw data references retain their
+existing refusals. The fork-method workload uses the same `Session` library
+and `tools/rt.py session` command, with stock kprobes for diagnostic execution
+counts; it makes no timing claim.
 Private task classes, changed scheduler algorithms and whole-image F2 remain
 pending.
 

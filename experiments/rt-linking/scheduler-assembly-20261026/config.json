@@ -1,0 +1,122 @@
+{
+  "kernel": "4acabd25277ae593360cdd60e7e7e1d5cc65d19d",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "library": "runtime.link.api.Session",
+  "command": "tools/rt.py session",
+  "rule": "existing exported image function references in unchanged native assembly; normal module relocation; no C prototype or verifier admission",
+  "scheduler_methods": 70,
+  "prepared_before": 28,
+  "prepared_after": 32,
+  "built": 29,
+  "new_built_method": "task_fork_fair",
+  "kernel_image_changed": false,
+  "kernel_links_started": 0,
+  "new_ebpf_admissions": 0,
+  "guest": {
+    "cpus": 4,
+    "memory_mib": 2048,
+    "timeout_seconds": 600
+  },
+  "scope": "native staged exception, not whole-image F2 or performance",
+  "inputs": [
+    {
+      "input": "new image",
+      "bytes": 5067776,
+      "sha256": "37ba90bcf6c7247b613a8c3c9fc6f83748192c79a27fde992dde17dd0dac1772",
+      "retained": "results/rt-scheduler-public-data-20261026-08/image.gz",
+      "matches": true
+    },
+    {
+      "input": "new native IR",
+      "bytes": 176637620,
+      "sha256": "afe0741a9ea6d23db7a73b32b9d9b84ce225b21c2747000c8882282d2f8531f3",
+      "retained": "results/rt-scheduler-public-data-20261026-08/native-ir.gz",
+      "matches": true
+    },
+    {
+      "input": "new ELF",
+      "bytes": 110697352,
+      "sha256": "9e6a38fdac11103eec64c2324f9e68889022e4410c9e46f17007cb7a006a844f",
+      "retained": "results/rt-scheduler-public-data-20261026-08/vmlinux.gz",
+      "matches": true
+    },
+    {
+      "input": "configuration",
+      "bytes": 47974,
+      "sha256": "b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0",
+      "retained": "results/rt-scheduler-public-data-20261026-08/config.gz",
+      "matches": true
+    },
+    {
+      "input": "new exports",
+      "bytes": 280670,
+      "sha256": "af929954099f3e3cc39824e6508c68deac0d9ef717d956772defdfdaeef0641f",
+      "retained": "results/rt-scheduler-public-data-20261026-08/Module.symvers.gz",
+      "matches": true
+    },
+    {
+      "input": "original caller IR",
+      "bytes": 148570972,
+      "sha256": "40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3",
+      "retained": "results/rt-scheduler-private-20261026-09/caller-ir.bc.gz",
+      "matches": true
+    },
+    {
+      "input": "effects reader",
+      "bytes": 674752,
+      "sha256": "98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173",
+      "retained": "results/rt-scheduler-private-20261026-09/effects-reader.gz",
+      "matches": true
+    },
+    {
+      "input": "native generation",
+      "bytes": 844912,
+      "sha256": "dcd72cd8b0ea864caf397f5334bc85d96dc63516e5790927911ae4f6b93502a1",
+      "retained": "results/rt-scheduler-assembly-20261026-04/rt_sched_private.ko.gz",
+      "matches": true
+    },
+    {
+      "input": "native import planner",
+      "bytes": 228048,
+      "sha256": "000f36f2bad6025d2fa254cf8de0dbd9fdfb8bbf16856c47f2d37d9503439f3d",
+      "retained": "results/rt-scheduler-assembly-20261026-07/native-imports.gz",
+      "matches": true
+    }
+  ],
+  "minimum_available_gib": 6,
+  "executed_new_rt_native_bodies": 1,
+  "results": [
+    {
+      "interface": "library",
+      "operations": 22,
+      "observations": 36,
+      "children": 576,
+      "pipe_exchanges": 2304,
+      "replacement_calls": 192,
+      "native_children": 192,
+      "native_rows": 12,
+      "observed_native_bodies": 1,
+      "cpus": 4
+    },
+    {
+      "interface": "command",
+      "operations": 22,
+      "observations": 36,
+      "children": 576,
+      "pipe_exchanges": 2304,
+      "replacement_calls": 192,
+      "native_children": 192,
+      "native_rows": 12,
+      "observed_native_bodies": 1,
+      "cpus": 4
+    }
+  ],
+  "command_native_retry": "results/rt-scheduler-assembly-20261026-08",
+  "failed_native_attempt": "results/rt-scheduler-assembly-20261026-06/native",
+  "failed_native_reason": "experimental RAM exporter requires absent pagemap; init exit panic",
+  "frozen_source": {
+    "path": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+    "sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+    "retained": "results/rt-scheduler-assembly-20261026-07/frozen-source.bc.gz"
+  }
+}

@@ -1,0 +1,5 @@
+interface,case,errno,kernel_publications,reason
+library,wrong,-95,0,method_not_exclusive_to_shared_object
+library,abi,-91,0,shared_state_effects_equal
+command,wrong,-95,0,method_not_exclusive_to_shared_object
+command,abi,-91,0,shared_state_effects_equal

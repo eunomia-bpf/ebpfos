@@ -1,0 +1,156 @@
+"""Observe exported-assembly native scheduler bodies in real task lifecycles."""
+import argparse
+import csv
+import gzip
+import io
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+from runtime.link.api import Session
+from runtime.link.pipeline import ROOT
+from runtime.link.source_module import compile_units
+from tools.kvm_guest import guest
+
+ROOTS = ['task_fork_fair']
+OWNERS = ['fair_sched_class']
+
+
+def report(raw):
+    def read(path):
+        return gzip.decompress(path.with_name(path.name+'.gz').read_bytes()).decode()
+
+    def table(path):
+        return list(csv.DictReader(io.StringIO(read(path))))
+
+    output = raw/'session/object-link'; native = raw/'native/native'
+    reference = table(native/'affinity.csv')
+    if read(native/'affinity.rc').strip() != '0' or len(reference) != 12:
+        raise ValueError('native task lifecycle failed')
+    observations = []; traces = []
+    for actor in ['original', 'selected', 'restored']:
+        rows = table(output/(actor+'.csv'))
+        if rows != reference:
+            raise ValueError('native task lifecycle differs: '+actor)
+        for row in rows:
+            if any(row[k] != v for k, v in dict(children='16', wakeups='64', affinity_checks='80', policy_checks='64', checksums='64').items()):
+                raise ValueError('incomplete task lifecycle: '+actor)
+            observations.append(dict(actor=actor, **row))
+        hits = table(output/(actor+'-trace.csv'))
+        if [(r['method'], r['cpu']) for r in hits] != [('0', str(cpu)) for cpu in range(4)]:
+            raise ValueError('incomplete generation trace')
+        for hit in hits:
+            if not int(hit['address']) or bool(int(hit['calls'])) != (actor == 'selected'):
+                raise ValueError('generation did not follow binding: '+actor)
+            traces.append(dict(actor=actor, function=ROOTS[int(hit['method'])], **hit))
+        if actor == 'selected' and sum(int(r['calls']) for r in hits) != 192:
+            raise ValueError('fork body count differs')
+        identity = table(output/(actor+'-identity.csv'))
+        if len(identity) != 12 or any(r[k] != v for r in identity for k, v in dict(order='1', tables_unchanged='1', original_rq='1', errors='0').items()):
+            raise ValueError('class identity changed')
+    for method in range(len(ROOTS)):
+        if len({r['address'] for r in traces if int(r['method']) == method}) != 1:
+            raise ValueError('generation probe moved')
+    events = [json.loads(line) for line in read(output/'object-session.jsonl').splitlines()]
+    refused = [e for e in events if e['op'] == 'prepare_global' and e['errno']]
+    if [(e['name'], e['errno']) for e in refused] != [('wrong', -95), ('abi', -91)] or any(e['kernel_publications'] for e in refused):
+        raise ValueError('owner/prototype refusal differs')
+    if any(e['errno'] for e in events if e not in refused):
+        raise ValueError('scheduler session failed')
+    statuses = [e for e in events if e['op'] == 'status']
+    if [e['code_units_alive'] for e in statuses] != [1, 0]:
+        raise ValueError('generation lifetime differs')
+    extract = raw/'extract'; extract.mkdir(exist_ok=True)
+    for name, rows in [('tasks', observations), ('traces', traces), ('native', reference),
+                       ('sessions', [dict(step=e['step'], op=e['op'], errno=e['errno'], name=e.get('name', ''), code_units_alive=e.get('code_units_alive', '')) for e in events])]:
+        with (extract/(name+'.csv')).open('w') as stream:
+            writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n'); writer.writeheader(); writer.writerows(rows)
+    return dict(operations=len(events), observations=len(observations), children=sum(int(r['children']) for r in observations),
+                wakeups=sum(int(r['wakeups']) for r in observations), observed_native_bodies=1, cpus=4,
+                replacement_probe_hits=sum(int(r['calls']) for r in traces), native_children=sum(int(r['children']) for r in reference))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ['source', 'build', 'image', 'binding-ir', 'binding-optimized-ir', 'binding-elf', 'effects-reader', 'module', 'work', 'out']:
+        p.add_argument('--'+name, type=Path, required=True)
+    p.add_argument('--interface', choices=['library', 'command'], default='library')
+    a = p.parse_args(); work = a.work.resolve(); out = a.out.resolve()
+    source = a.source.resolve(); build = a.build.resolve()
+    work.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
+
+    def run(label, command, cwd=None):
+        command = list(map(str, command)); q = subprocess.run(command, cwd=cwd, capture_output=True)
+        (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=command, rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr))
+        if q.returncode:
+            raise RuntimeError(label+': '+q.stderr.decode(errors='replace')[-3000:])
+        return q.stdout
+
+    fixtures = ROOT/'tests/scheduler-views'
+    for path in [Path(__file__), *fixtures.iterdir()]:
+        if path.is_file(): (out/(path.name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
+    for name in ['affinity', 'fair', 'priority']:
+        run(name+'-build', ['clang-18', '-O2', '-Wall', '-Wextra', '-Werror', '-static', fixtures/(name+'.c'), '-o', work/(name+'-workload')])
+    observer = work/'observer'; observer.mkdir(exist_ok=True)
+    for name in ['trace.c', 'trace.h']: shutil.copyfile(fixtures/name, observer/name)
+    (observer/'Makefile').write_text('obj-m := rt_sched_trace.o\nrt_sched_trace-y := trace.o\n')
+    run('observer-build', ['make', '-s', '-C', source, 'O='+str(build), 'M='+str(observer), 'LLVM=-18', 'modules'])
+    version = json.loads((a.module.parent/'versions.json').read_text())['versions'][0]
+    targets = {e['source']: e['target'] for e in version['entries']}; effects = {}
+    for i, unit in enumerate(version['translation_units']):
+        used = [e['source'] for e in unit['entries'] if e['source'] in ROOTS]
+        if not used: continue
+        unit_work = work/str(i); unit_out = out/str(i)
+        unit_work.mkdir(exist_ok=True); unit_out.mkdir(exist_ok=True)
+        def unit_run(label, command, cwd=None): return run(str(i)+'-'+label, command, cwd)
+        _, bodies = compile_units(build=build, recipe=Path(unit['recipe']), units=[('unchanged', Path(unit['source_file']).read_text())], work=unit_work, out=unit_out, run=unit_run)
+        effects.update({name: str(bodies[0]) for name in used})
+
+    def binding(root, target=None):
+        return dict(function=root, replacement=target or targets[root], source=effects[root], source_function=root)
+
+    s = Session()
+    for root in ROOTS: s.baseline(root, effects[root])
+    s.execute(['/bin/busybox', 'insmod', '/rt_sched_private.ko'])
+    s.execute(['/bin/busybox', 'insmod', '/rt_sched_trace.ko', 'methods='+','.join(targets[root] for root in ROOTS)])
+
+    def observe(actor):
+        s.execute(['/affinity-workload', actor], stdout='/output/'+actor+'.csv')
+        s.execute(['/bin/busybox', 'mv', '/output/trace.csv', '/output/'+actor+'-trace.csv'])
+        s.execute(['/fair-workload', 'original'], stdout='/output/'+actor+'-identity.csv')
+
+    observe('original')
+    s.link('wrong', [binding(ROOTS[0])], backend='native', module='rt_sched_private', shared_object='dl_sched_class', expect_errno=-95)
+    s.link('abi', [binding(ROOTS[0], targets['get_rr_interval_fair'])], backend='native', module='rt_sched_private', shared_object='fair_sched_class', expect_errno=-91)
+    for owner in dict.fromkeys(OWNERS):
+        s.link(owner, [binding(root) for root, own in zip(ROOTS, OWNERS) if own == owner], backend='native', module='rt_sched_private', shared_object=owner)
+        s.status(owner).select(owner)
+    observe('selected'); s.execute(['/priority-workload', 'pinned'])
+    for owner in dict.fromkeys(OWNERS): s.unlink(owner)
+    observe('restored')
+    s.execute(['/bin/busybox', 'rmmod', 'rt_sched_trace']).execute(['/priority-workload', 'unload'])
+    for owner in dict.fromkeys(OWNERS): s.status(owner, release_wait_ms=5000)
+    configuration = dict(sdk=source, libbpf=build/'tools/bpf/resolve_btfids/libbpf/libbpf.a', image=a.image.resolve(), binding_ir=a.binding_ir.resolve(),
+                         binding_optimized_ir=a.binding_optimized_ir.resolve(), binding_elf=a.binding_elf.resolve(), effects_reader=a.effects_reader.resolve(),
+                         differential_effects=True, mode='native-comparison', memory_mib=2048, timeout_seconds=600,
+                         file=[*[name+'-workload='+str(work/(name+'-workload')) for name in ['affinity', 'fair', 'priority']],
+                               'rt_sched_private.ko='+str(a.module.resolve()), 'rt_sched_trace.ko='+str(observer/'rt_sched_trace.ko')])
+    if a.interface == 'library':
+        s.run(work=work/'session', out=out/'session', **configuration)
+    else:
+        plan = s.write(work/'plan.json'); command = ['python3', '-B', ROOT/'tools/rt.py', 'session', '--plan', plan, '--work', work/'session', '--out', out/'session']
+        for key, value in configuration.items():
+            if key == 'file':
+                for item in value: command += ['--file', item]
+            elif value is True: command += ['--'+key.replace('_', '-')]
+            else: command += ['--'+key.replace('_', '-'), str(value)]
+        run('command', command)
+    native = out/'native'; native.mkdir(exist_ok=True)
+    guest(work/'native', native, a.image.resolve(), {'affinity-workload': work/'affinity-workload'},
+          '/affinity-workload native > /output/affinity.csv 2> /output/affinity.log\necho $? > /output/affinity.rc\n',
+          'native', memory_mib=512, timeout_seconds=120)
+    result = report(out); (out/'report.json').write_text(json.dumps(result, indent=2)+'\n'); print(json.dumps(result), flush=True)
+
+
+if __name__ == '__main__': main()

@@ -1,0 +1,10 @@
+phase,rank,refusal_class,occurrences,methods
+before,1,native assembly symbolic immediate needs binding,46,29
+before,2,native assembly directives need binding,27,11
+before,3,unsupported_source_storage,14,12
+before,4,native assembly external symbol: preempt_schedule_thunk,5,5
+before,5,no_original_native_function,2,2
+after,1,native assembly symbolic immediate needs binding,46,29
+after,2,native assembly directives need binding,27,11
+after,3,unsupported_source_storage,14,12
+after,4,no_original_native_function,2,2

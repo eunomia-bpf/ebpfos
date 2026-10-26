@@ -12,6 +12,8 @@
 #include "native_alias.h"
 #include "native_asm_imports.h"
 #include <fstream>
+#include <algorithm>
+#include <iterator>
 #include <map>
 #include <sstream>
 
@@ -49,7 +51,10 @@ static int planNativeImports(char **argv,int argc) {
   std::istringstream fields(line);std::string crc;if(fields>>crc>>name)exported.insert(name);
  }
  if(roots.empty()){errs()<<"empty native import roots\n";return 1;}
- std::set<std::string> allFunctions,allPublicFunctions,allOrdinaryFunctions,allOrdinaryData,allInlineFunctions,allConstants,found;
+ std::set<std::string> exportedAssemblyFunctions;
+ std::set_intersection(native.begin(),native.end(),exported.begin(),exported.end(),
+  std::inserter(exportedAssemblyFunctions,exportedAssemblyFunctions.end()));
+ std::set<std::string> allFunctions,allPublicFunctions,allOrdinaryFunctions,allOrdinaryData,allInlineFunctions,allConstants,allAssemblyFunctions,found;
  std::map<std::string,std::string> allData,allPublicData;
  json::Array refusals,rootPlans;
  auto names=[](const auto &values){json::Array result;for(auto &value:values)result.push_back(value);return result;};
@@ -66,7 +71,7 @@ static int planNativeImports(char **argv,int argc) {
   auto *function=module->getFunction(root);
   if(!function)if(auto *alias=module->getNamedAlias(root))function=ebpfos::native_set::nativeAliasTarget(*alias);
   if(!function||function->isDeclaration())continue;
-  std::set<std::string> functions,publicFunctions,ordinaryFunctions,ordinaryData,inlineFunctions,constants,selectedFunctions;
+  std::set<std::string> functions,publicFunctions,ordinaryFunctions,ordinaryData,inlineFunctions,constants,selectedFunctions,assemblyFunctions;
   std::map<std::string,std::string> data,publicData;
   auto refusalStart=refusals.size();
   found.insert(root);std::set<const Value *> seen;std::vector<const Value *> queue;
@@ -76,7 +81,7 @@ static int planNativeImports(char **argv,int argc) {
    auto *value=queue.back();queue.pop_back();if(!seen.insert(value).second)continue;
    if(isa<MetadataAsValue>(value))continue;
    if(auto *call=dyn_cast<CallBase>(value))if(auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand()))
-    if(!assembly->getAsmString().empty())if(auto error=ebpfos::native_set::nativeAssemblyImports(*const_cast<CallBase *>(call),*assembly))
+    if(!assembly->getAsmString().empty())if(auto error=ebpfos::native_set::nativeAssemblyImports(*const_cast<CallBase *>(call),*assembly,exportedAssemblyFunctions,assemblyFunctions))
      refuse(root,"asm",toString(std::move(error)));
    if(auto *callee=dyn_cast<Function>(value)){
     if(callee->isIntrinsic())continue;
@@ -143,12 +148,14 @@ static int planNativeImports(char **argv,int argc) {
    {"selected_functions",names(selectedFunctions)},{"inline_helpers",names(inlineFunctions)},
    {"module_constants",names(constants)},{"status",refusals.size()==refusalStart?"prepared":"blocked"}};
   if(!publicStorage.empty())rootPlan["public_data"]=std::move(publicStorage);
+  if(!assemblyFunctions.empty())rootPlan["assembly_functions"]=names(assemblyFunctions);
   rootPlans.push_back(std::move(rootPlan));
   allFunctions.insert(functions.begin(),functions.end());allPublicFunctions.insert(publicFunctions.begin(),publicFunctions.end());
   allOrdinaryFunctions.insert(ordinaryFunctions.begin(),ordinaryFunctions.end());allOrdinaryData.insert(ordinaryData.begin(),ordinaryData.end());
   allInlineFunctions.insert(inlineFunctions.begin(),inlineFunctions.end());allConstants.insert(constants.begin(),constants.end());
   allData.insert(data.begin(),data.end());
   allPublicData.insert(publicData.begin(),publicData.end());
+  allAssemblyFunctions.insert(assemblyFunctions.begin(),assemblyFunctions.end());
  }
  json::Array storage,publicExports;
  for(auto &[variable,owner]:allData)storage.push_back(json::Object{{"variable",variable},{"owner",owner}});
@@ -161,6 +168,7 @@ static int planNativeImports(char **argv,int argc) {
   {"root_plans",std::move(rootPlans)},
   {"status",refusals.empty()?"prepared":"blocked"},{"refusals",std::move(refusals)},
   {"scope","source import preparation only; existing ABI/storage/module admission remains required"}};
+ if(!allAssemblyFunctions.empty())report["assembly_functions"]=names(allAssemblyFunctions);
  std::error_code error;raw_fd_ostream output(argv[7],error);if(error)return 1;
  output<<formatv("{0:2}\n",json::Value(std::move(report)));
  return 0;

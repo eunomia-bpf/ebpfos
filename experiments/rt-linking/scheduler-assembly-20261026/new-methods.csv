@@ -1,0 +1,5 @@
+function,prepared,built,extra_exports_needed,assembly_function
+select_task_rq_dl,1,0,find_later_rq,preempt_schedule_thunk
+select_task_rq_rt,1,0,find_lowest_rq,preempt_schedule_thunk
+set_cpus_allowed_fair,1,0,set_cpus_allowed_common,preempt_schedule_thunk
+task_fork_fair,1,1,,preempt_schedule_thunk

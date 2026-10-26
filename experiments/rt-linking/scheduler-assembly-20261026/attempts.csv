@@ -1,0 +1,12 @@
+attempt,status,result
+01 old-object diagnostic,excluded baseline,23 to 27 prepared; stale configured helper-alias input
+02 matched comparison,complete,28 to 32 prepared; no losses
+03 frozen comparison,complete,3707 gains one; 1465 retains; no losses
+04 native module,complete,29 entries; original thunk import; image unchanged
+05 library KVM pair,pass,22 operations; 192 replacement calls; native rows match
+06 command KVM session,pass,22 operations; 192 replacement calls
+06 first native boot,failed export,RAM helper missing pagemap; init exit panic; no recovered native result
+08 native-only serial retry,pass,same image and workload; 12 native rows match command session
+07 script setup diagnostic,repaired,missing PYTHONPATH; no compiler or guest verdict
+07 observer preflight,repaired,no_llseek is absent; noop_llseek builds normally
+07 added host control first run,repaired,wrong expected generated name; final 176 controls pass

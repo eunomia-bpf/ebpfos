@@ -1,0 +1,5 @@
+interface,name,code_units_alive,controller_journal_open,binding_active
+library,fair_sched_class,1,True,False
+library,fair_sched_class,0,False,False
+command,fair_sched_class,1,True,False
+command,fair_sched_class,0,False,False

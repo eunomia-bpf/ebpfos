@@ -3,12 +3,15 @@
 #include "../plan/asm_inline_constraints.h"
 #include "../plan/asm_object_assembler.h"
 #include <llvm/MC/MCParser/AsmLexer.h>
+#include <set>
+#include <string>
 
 namespace ebpfos::native_set {
 // Native instructions stay intact. This only checks whether an instruction
 // template needs symbols beyond its typed LLVM operands. Register allocation
 // can affect assembler conditionals, so directive templates remain unresolved.
-inline llvm::Error nativeAssemblyImports(llvm::CallBase &call,llvm::InlineAsm &assembly) {
+inline llvm::Error nativeAssemblyImports(llvm::CallBase &call,llvm::InlineAsm &assembly,
+ const std::set<std::string> &exportedFunctions,std::set<std::string> &imports) {
  using namespace llvm;
  auto fail=[](const Twine &why){return createStringError(inconvertibleErrorCode(),why);};
  if(Triple(call.getModule()->getTargetTriple()).getArch()!=Triple::x86_64 ||
@@ -43,7 +46,12 @@ inline llvm::Error nativeAssemblyImports(llvm::CallBase &call,llvm::InlineAsm &a
   auto flags=symbol.getFlags();if(!flags)return flags.takeError();
   if(!(*flags&object::SymbolRef::SF_Undefined))continue;
   auto name=symbol.getName();if(!name)return name.takeError();
-  if(!name->empty())return fail("native assembly external symbol: "+*name);
+  if(name->empty())continue;
+  // The unchanged native template retains its own register/stack convention.
+  // An existing exported function resolves through the ordinary module linker;
+  // this grants no C prototype, data binding or eBPF assembly permission.
+  if(!exportedFunctions.count(name->str()))return fail("native assembly external symbol: "+*name);
+  imports.insert(name->str());
  }
  return Error::success();
 }

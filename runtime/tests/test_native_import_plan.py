@@ -156,6 +156,54 @@ class NativeImportPlan(unittest.TestCase):
         self.assertEqual(part['status'], 'blocked')
         self.assertIn('native assembly external symbol: hidden', [r['reason'] for r in part['refusals']])
 
+    def test_assembly_function_uses_its_existing_module_export(self):
+        part = self.fixture('int root(void){asm volatile("call old":::"memory");return 1;}',
+                            exports='old', other='void old(void){}')
+        self.assertEqual(part['status'], 'prepared')
+        self.assertEqual(part['assembly_functions'], ['old'])
+        self.assertEqual(part['root_plans'][0]['assembly_functions'], ['old'])
+        self.assertEqual(part['functions'], [])
+        self.assertEqual(part['ordinary_functions'], [])
+
+    def test_unexported_assembly_function_still_refuses(self):
+        part = self.fixture('int root(void){asm volatile("call old":::"memory");return 1;}',
+                            other='void old(void){}')
+        self.assertEqual(part['status'], 'blocked')
+        self.assertIn('native assembly external symbol: old', [r['reason'] for r in part['refusals']])
+
+    def test_extracted_assembly_calls_the_original_exported_body(self):
+        extractor = os.environ.get('RT_NATIVE_VERSION_EXTRACTOR')
+        if not extractor: self.skipTest('set RT_NATIVE_VERSION_EXTRACTOR')
+        part = self.fixture('void root(void){asm volatile("call old":::"memory","cc");}',
+                            exports='old', other='volatile int shared;void old(void){++shared;}')
+        self.assertEqual(part['status'], 'prepared')
+        def run(*args): return subprocess.run(list(map(str, args)), check=True, capture_output=True)
+        run(extractor, 'prepare', self.root/'source.bc', self.root/'roots', 'planned', self.root/'prepared.bc', self.root/'prepare.json')
+        run('opt-18', '-passes=default<O2>', self.root/'prepared.bc', '-o', self.root/'optimized.bc')
+        run(extractor, 'extract', self.root/'optimized.bc', self.root/'roots', 'planned', self.root/'version.bc', self.root/'extract.json')
+        run('opt-18', '-passes=globaldce,strip-dead-prototypes', self.root/'version.bc', '-o', self.root/'final.bc')
+        run('clang-18', '-O2', '-Dmain=baseline_main', '-c', self.root/'source.c', '-o', self.root/'baseline.o')
+        (self.root/'control.c').write_text('extern volatile int shared;void root(void),planned_0(void);int main(void){shared=0;root();planned_0();return shared!=2;}')
+        run('clang-18', '-O2', self.root/'baseline.o', self.root/'other.c', self.root/'final.bc', self.root/'control.c', '-o', self.root/'control')
+        run(self.root/'control')
+
+    def test_exported_assembly_data_is_not_a_function_import(self):
+        part = self.fixture('int hidden=7;int root(void){asm volatile("movl hidden(%%rip),%%eax":::"eax");return 1;}',
+                            exports='hidden')
+        self.assertEqual(part['status'], 'blocked')
+        self.assertIn('native assembly external symbol: hidden', [r['reason'] for r in part['refusals']])
+
+    def test_export_record_needs_a_defined_image_function(self):
+        self.fixture('int root(void){asm volatile("call old":::"memory");return 1;}',
+                     exports='old', other='void old(void){}')
+        subprocess.run(['llvm-objcopy-18', '--strip-symbol=old', self.root/'image'], check=True, capture_output=True)
+        q = subprocess.run([self.tool, '--plan', self.root/'source.bc', self.root/'original.bc', self.root/'image',
+                            self.root/'roots', self.root/'symbols', self.root/'part.json'], capture_output=True)
+        self.assertEqual(q.returncode, 0, q.stderr)
+        part = json.loads((self.root/'part.json').read_text())
+        self.assertEqual(part['status'], 'blocked')
+        self.assertIn('native assembly external symbol: old', [r['reason'] for r in part['refusals']])
+
     def test_register_dependent_directive_cannot_hide_a_symbol(self):
         part = self.fixture('int hidden=7;int root(void){int r;asm(".ifc %0,%%eax\\nmovl hidden(%%rip),%0\\n.else\\nmovl $1,%0\\n.endif":"=r"(r));return r;}')
         self.assertEqual(part['status'], 'blocked')
