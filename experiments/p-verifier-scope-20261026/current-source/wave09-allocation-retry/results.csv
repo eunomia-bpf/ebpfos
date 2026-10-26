@@ -1,0 +1,4 @@
+id,function,before_rc,before_own_body_verdict,after_rc,after_own_body_verdict,after_message,raw_outcome_equal,WK_outcome_equal,input_object_equal,full_fields_equal,cached_WK_retry,new_P_KVM_guests,compiler_calls,tier
+15125,__bitmap_weighted_or,-12,not_checked,-13,rejected,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first",True,True,True,True,True,0,0,unrecorded
+15132,__bitmap_replace,-12,not_checked,0,admitted,,True,True,True,True,True,0,0,unrecorded
+15140,__bitmap_and,-12,not_checked,-13,rejected,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",True,True,True,True,False,1,0,unrecorded

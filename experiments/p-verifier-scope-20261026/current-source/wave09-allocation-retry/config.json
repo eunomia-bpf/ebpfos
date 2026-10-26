@@ -1,0 +1,272 @@
+{
+  "raw": "results/p-verifier-scope-20261026/wave09-cache-failure-20261026T2153Z",
+  "source": "results/wk-20261026T031352Z",
+  "source_wave": "results/wk-ready-shared-fields-20261026-wave09",
+  "recorded_at": 1793052453.0719805,
+  "baseline_inputs": [
+    "results/wk-ready-shared-fields-20261026/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave01/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave02/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave03/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave04/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-pilot/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave01/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave02/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave03/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave04-continuation/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave04-recovery/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave05/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave06/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave07/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave08/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave09/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave10/per-function.jsonl.gz",
+    "results/wk-ready-verification-20261026-wave11/per-function.jsonl.gz",
+    "results/p-verifier-scope-20261026/baseline-pairs-20261026T1553Z/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave05/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave06/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave07/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave08/per-function.jsonl.gz",
+    "results/wk-ready-shared-fields-20261026-wave09/per-function.jsonl.gz"
+  ],
+  "summary": {
+    "completed_wave_roots": 1024,
+    "wave_per_load_own_admitted": 271,
+    "wave_root_proven_zero_returns": 247,
+    "initial_source_cached_records": 138,
+    "source_fresh_unique_roots": 886,
+    "source_individual_allocation_retries": 3,
+    "P_cached_WK_retry_records": 2,
+    "additional_P_control_guests": 1,
+    "total_distinct_baseline_roots": 8960,
+    "baseline_per_load_body_admissions": 2759,
+    "observed_distinct_body_proofs": 2771,
+    "baseline_zero_returns": 2605,
+    "baseline_root_proven_zero_returns": 2603,
+    "compiler_calls": 0,
+    "whole_image_gain_measured": false,
+    "final_tiers_recorded": false
+  },
+  "commands": [
+    {
+      "id": 15125,
+      "function": "__bitmap_weighted_or",
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-c",
+        "import functools,sys;sys.path.insert(0,'tools/eval/whole_image');import scope_load,scope_ready;scope_load.load=functools.partial(scope_load.load,compact_fields=False);scope_ready.main()",
+        "--raw",
+        "results/p-verifier-scope-20261026/wave09-cache-failure-20261026T2153Z/retry",
+        "--source",
+        "results/wk-20261026T031352Z",
+        "--work",
+        "/var/tmp/ebpfos-p/verifier-scope-20261026/wave09-serial-retry/15125",
+        "--build",
+        "/var/tmp/ebpfos-wk/work-20261026T031352Z",
+        "--kernel-build",
+        ".build/wk-link-image/image",
+        "--report",
+        "experiments/p-verifier-scope-20261026/current-source/wave09-allocation-retry/15125",
+        "--selection",
+        "results/p-verifier-scope-20261026/wave09-cache-failure-20261026T2153Z/retry/15125-selection.jsonl.gz",
+        "--limit",
+        "1",
+        "--guest-jobs",
+        "1"
+      ],
+      "free_g": "               total        used        free      shared  buff/cache   available\nMem:              31          15           6           0           9          15\nSwap:              0           0           0\n",
+      "started_at": 1793051986.4267356,
+      "input_object_equal": true,
+      "full_fields_equal": true,
+      "returncode": 0,
+      "finished_at": 1793051999.6995318
+    },
+    {
+      "id": 15132,
+      "function": "__bitmap_replace",
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-c",
+        "import functools,sys;sys.path.insert(0,'tools/eval/whole_image');import scope_load,scope_ready;scope_load.load=functools.partial(scope_load.load,compact_fields=False);scope_ready.main()",
+        "--raw",
+        "results/p-verifier-scope-20261026/wave09-cache-failure-20261026T2153Z/retry",
+        "--source",
+        "results/wk-20261026T031352Z",
+        "--work",
+        "/var/tmp/ebpfos-p/verifier-scope-20261026/wave09-serial-retry/15132",
+        "--build",
+        "/var/tmp/ebpfos-wk/work-20261026T031352Z",
+        "--kernel-build",
+        ".build/wk-link-image/image",
+        "--report",
+        "experiments/p-verifier-scope-20261026/current-source/wave09-allocation-retry/15132",
+        "--selection",
+        "results/p-verifier-scope-20261026/wave09-cache-failure-20261026T2153Z/retry/15132-selection.jsonl.gz",
+        "--limit",
+        "1",
+        "--guest-jobs",
+        "1"
+      ],
+      "free_g": "               total        used        free      shared  buff/cache   available\nMem:              31          13           8           0           9          17\nSwap:              0           0           0\n",
+      "started_at": 1793051999.7045045,
+      "input_object_equal": true,
+      "full_fields_equal": true,
+      "returncode": 0,
+      "finished_at": 1793052012.3815987
+    },
+    {
+      "id": 15140,
+      "function": "__bitmap_and",
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-c",
+        "import functools,sys;sys.path.insert(0,'tools/eval/whole_image');import scope_load,scope_ready;scope_load.load=functools.partial(scope_load.load,compact_fields=False);scope_ready.main()",
+        "--raw",
+        "results/p-verifier-scope-20261026/wave09-cache-failure-20261026T2153Z/retry",
+        "--source",
+        "results/wk-20261026T031352Z",
+        "--work",
+        "/var/tmp/ebpfos-p/verifier-scope-20261026/wave09-serial-retry/15140",
+        "--build",
+        "/var/tmp/ebpfos-wk/work-20261026T031352Z",
+        "--kernel-build",
+        ".build/wk-link-image/image",
+        "--report",
+        "experiments/p-verifier-scope-20261026/current-source/wave09-allocation-retry/15140",
+        "--selection",
+        "results/p-verifier-scope-20261026/wave09-cache-failure-20261026T2153Z/retry/15140-selection.jsonl.gz",
+        "--limit",
+        "1",
+        "--guest-jobs",
+        "1"
+      ],
+      "free_g": "               total        used        free      shared  buff/cache   available\nMem:              31          14           6           0          10          16\nSwap:              0           0           0\n",
+      "started_at": 1793052012.3874688,
+      "input_object_equal": true,
+      "full_fields_equal": true,
+      "returncode": 0,
+      "finished_at": 1793052117.3857257
+    }
+  ],
+  "archives": [
+    {
+      "path": "results/p-verifier-scope-20261026/wave09-cache-failure-20261026T2153Z/retry/kvm/cached-0d76e43c74564d9a926d7ed0320fcee4.tar.gz",
+      "SHA256": "b9d383f890c968d210bdd910ef73c9c260444f0b781a156a78f024955b676274",
+      "command": null,
+      "ids": [
+        15125
+      ],
+      "complete": true,
+      "cached": true
+    },
+    {
+      "path": "results/p-verifier-scope-20261026/wave09-cache-failure-20261026T2153Z/retry/kvm/cached-590a015d59014cfb87051f2b09db0274.tar.gz",
+      "SHA256": "222394231559c67836cc5d435f06102ab8d7a7b1f8288c1d36d0edfc5310ca05",
+      "command": null,
+      "ids": [
+        15132
+      ],
+      "complete": true,
+      "cached": true
+    },
+    {
+      "path": "results/p-verifier-scope-20261026/wave09-cache-failure-20261026T2153Z/retry/kvm/batch-746cff0ff78244bc9dedb47133ced00f-0-0-output.tar.gz",
+      "SHA256": "cf6cc9de27eda737066c580c8f62fe8887f589edc1d59c0b08bd0d4243a8e155",
+      "command": {
+        "argv": [
+          "qemu-system-x86_64",
+          "-enable-kvm",
+          "-cpu",
+          "host",
+          "-smp",
+          "4",
+          "-m",
+          "4096",
+          "-kernel",
+          "/workspaces/repository/.build/wk-link-image/image/arch/x86/boot/bzImage",
+          "-initrd",
+          "/var/tmp/ebpfos-p/verifier-scope-20261026/wave09-serial-retry/15140/746cff0ff78244bc9dedb47133ced00f-0-0/batch-746cff0ff78244bc9dedb47133ced00f-0-0-guest/initramfs.gz",
+          "-append",
+          "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init",
+          "-nographic",
+          "-no-reboot"
+        ],
+        "image_sha256": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3"
+      },
+      "ids": [
+        15140
+      ],
+      "complete": true,
+      "cached": false
+    },
+    {
+      "path": "/workspaces/repository/results/wk-ready-shared-fields-20261026-wave09/kvm/batch-5e19d41bd48641c4a71ca1089c5c45bf-0-0-output.tar.gz",
+      "SHA256": "a77301eeb12b4d6ce2b7e739360269db83d18d2097b91009523d6b13540b54de",
+      "command": {
+        "argv": [
+          "qemu-system-x86_64",
+          "-enable-kvm",
+          "-cpu",
+          "host",
+          "-smp",
+          "4",
+          "-m",
+          "4096",
+          "-kernel",
+          "/workspaces/repository/.build/wk-link-image/image/arch/x86/boot/bzImage",
+          "-initrd",
+          "/var/tmp/ebpfos-wk/work-ready-shared-fields-20261026-wave09-resource-recovery/5e19d41bd48641c4a71ca1089c5c45bf-0-0/batch-5e19d41bd48641c4a71ca1089c5c45bf-0-0-guest/initramfs.gz",
+          "-append",
+          "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init",
+          "-nographic",
+          "-no-reboot"
+        ],
+        "image_sha256": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3"
+      },
+      "ids": [
+        15125
+      ],
+      "complete": true,
+      "cached_origin": true
+    },
+    {
+      "path": "/workspaces/repository/results/wk-ready-shared-fields-20261026-wave09/kvm/batch-5e19d41bd48641c4a71ca1089c5c45bf-0-1-output.tar.gz",
+      "SHA256": "a73b3c480014f2f32486887f78457b7493246a4a8f02cf46a6c4f19ce66cdb6c",
+      "command": {
+        "argv": [
+          "qemu-system-x86_64",
+          "-enable-kvm",
+          "-cpu",
+          "host",
+          "-smp",
+          "4",
+          "-m",
+          "4096",
+          "-kernel",
+          "/workspaces/repository/.build/wk-link-image/image/arch/x86/boot/bzImage",
+          "-initrd",
+          "/var/tmp/ebpfos-wk/work-ready-shared-fields-20261026-wave09-resource-recovery/5e19d41bd48641c4a71ca1089c5c45bf-0-1/batch-5e19d41bd48641c4a71ca1089c5c45bf-0-1-guest/initramfs.gz",
+          "-append",
+          "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init",
+          "-nographic",
+          "-no-reboot"
+        ],
+        "image_sha256": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3"
+      },
+      "ids": [
+        15132
+      ],
+      "complete": true,
+      "cached_origin": true
+    }
+  ],
+  "classification": "allocation errors remain transient and uncached; all affected records retried individually",
+  "input_ELFs_changed": false,
+  "verifier_budgets_changed": false,
+  "source_body_execution": false,
+  "framework_retry_patch_owner": "WK; not included in this P evidence commit",
+  "full_measurements_pending": true
+}

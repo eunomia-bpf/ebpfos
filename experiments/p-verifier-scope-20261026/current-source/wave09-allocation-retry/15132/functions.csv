@@ -1,0 +1,2 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+15132,__bitmap_replace,True,admitted,True,admitted,True

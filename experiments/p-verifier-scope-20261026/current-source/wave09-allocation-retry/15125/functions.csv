@@ -1,0 +1,2 @@
+id,function,compiled,verification,admitted,own_body_verdict,verdict_cached
+15125,__bitmap_weighted_or,True,verifier_failure,False,rejected,True
