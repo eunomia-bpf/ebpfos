@@ -1,0 +1,14 @@
+first_missing_symbol,programs
+__alloc_frozen_pages_noprof,28
+__ebpfos_bound_tp_func_contention_begin,13
+__ebpfos_bound_tp_func_read_msr,12
+__ebpfos_bound_tp_func_alloc_vmap_area,11
+_etext,10
+vprintk_emit,8
+__ebpfos_bound_tp_func_irq_matrix_assign_system,4
+write_ibpb,2
+__smp_locks,1
+int3_selftest_asm,1
+_stext,1
+preempt_schedule_notrace,1
+__ebpfos_bound_apic_call_read,1
