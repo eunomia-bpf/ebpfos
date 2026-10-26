@@ -2,6 +2,7 @@
 // Compile resident native versions from source IR, sharing the original data
 // and calling unchanged kernel symbols. No runtime generator or code cache.
 #include "native_entry_padding.h"
+#include "native_link_resolution.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/Verifier.h"
@@ -14,6 +15,25 @@
 #include <set>
 using namespace llvm;
 int main(int argc,char **argv) {
+ if(argc==6&&StringRef(argv[1])=="--check-resolution") {
+  LLVMContext context;SMDiagnostic diagnostic;
+  auto module=parseIRFile(argv[2],diagnostic,context);
+  if(!module){diagnostic.print(argv[0],errs());return 1;}
+  ebpfos::native_set::NativeLinkResolution resolution;
+  if(!resolution.load(argv[4],argv[2]))return 2;
+  std::ifstream manifest(argv[3]);std::string source,first,second;json::Array rows;bool valid=true;
+  while(manifest>>source>>first>>second) {
+   auto *function=module->getFunction(source);if(!function)return 2;
+   if(!function->isWeakForLinker())continue;
+   bool selected=resolution.prevailing(source)&&resolution.prevailing(first)&&resolution.prevailing(second);
+   rows.push_back(json::Object{{"function",source},{"prevailing",selected}});valid&=selected;
+  }
+  if(!manifest.eof())return 2;
+  std::error_code error;raw_fd_ostream report(argv[5],error);if(error)return 1;
+  report<<formatv("{0:2}\n",json::Value(json::Object{{"input",resolution.input},
+    {"valid",valid},{"functions",std::move(rows)}}));
+  return valid?0:1;
+ }
  if(argc==6&&StringRef(argv[1])=="--callable-roots") {
   LLVMContext context;SMDiagnostic diagnostic;
   auto module=parseIRFile(argv[2],diagnostic,context);
@@ -34,32 +54,45 @@ int main(int argc,char **argv) {
    {"scope","source call-invariant diagnostic; no assertion is removed or bypassed"}}));
   return roots.eof()?0:2;
  }
- if(argc!=6){errs()<<"native-image-versions INPUT_IR ROOTS OUTPUT_IR MANIFEST REPORT\n";return 2;}
+ bool resolveWeak=argc==8&&StringRef(argv[6])=="--resolution";
+ if(argc!=6&&!resolveWeak){errs()<<"native-image-versions INPUT_IR ROOTS OUTPUT_IR MANIFEST REPORT [--resolution LLD_RESOLUTIONS]\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[1],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
+ ebpfos::native_set::NativeLinkResolution resolution;
+ if(resolveWeak&&!resolution.load(argv[7],argv[1])){errs()<<"source link resolution is absent or ambiguous\n";return 2;}
  std::ifstream roots(argv[2]);std::ofstream manifest(argv[4]);
  if(!roots||!manifest)return 2;
  std::set<std::string> names;std::string name;json::Array rows;
- SmallVector<GlobalValue *,64> retained;unsigned count=0;
+ SmallVector<GlobalValue *,64> retained;SmallVector<Function *,64> resolved;unsigned count=0;
  while(roots>>name) {
   if(!names.insert(name).second){errs()<<"duplicate source symbol\n";return 2;}
   auto *function=module->getFunction(name);
-  json::Object row{{"function",name}};std::string reason;
+  json::Object row{{"function",name}};std::string reason;bool resolvedWeak=false;
   if(!function||function->isDeclaration())reason="source_definition_absent";
   else {
+   if(resolveWeak&&function->isWeakForLinker()) {
+    if(!resolution.prevailing(name))reason="source_not_prevailing";
+    else {
+     reason=ebpfos::native_set::reserveNativeEntryPadding(*function,true);
+     if(reason.empty()){resolvedWeak=true;row["prevailing_weak_definition"]=true;}
+    }
+   }
    auto padding=function->getFnAttribute("patchable-function-entry");
+   if(reason.empty()) {
    if(!padding.isStringAttribute()||padding.getValueAsString()!="5")reason="source_entry_not_reserved";
    else if(!ebpfos::native_set::nativeEntryRegisterConvention(*function))reason="source_callable_abi";
-   else if(function->isWeakForLinker()||function->hasAvailableExternallyLinkage())reason="source_interposable";
+   else if((function->isWeakForLinker()&&!resolveWeak)||function->hasAvailableExternallyLinkage())reason="source_interposable";
    else if(function->hasFnAttribute(Attribute::Naked))reason="source_naked";
    // A static label table would still point into the old body. Sharing it
    // with a new frame is not an ordinary call to an unchanged kernel entry.
    else for(auto *user:function->users())if(isa<BlockAddress>(user)) {
     reason="source_block_address";break;
    }
+   }
   }
   if(!reason.empty()){row["status"]=reason;rows.push_back(std::move(row));continue;}
+  if(resolvedWeak)resolved.push_back(function);
   std::string targets[2];
   for(unsigned generation=0;generation<2;++generation) {
    auto target="__ebpfos_native_version"+std::to_string(generation+1)+"_"+std::to_string(count);
@@ -93,6 +126,7 @@ int main(int argc,char **argv) {
  if(!array||!number||!number->hasInitializer()){errs()<<"source reservation table absent\n";return 1;}
  SmallVector<Constant *,64> addresses,blacklist;
  for(auto &value:array->operands())addresses.push_back(cast<Constant>(value));
+ for(auto *value:resolved){addresses.push_back(value);blacklist.push_back(value);}
  for(auto *value:retained){addresses.push_back(value);blacklist.push_back(value);}
  auto *all=ArrayType::get(PointerType::getUnqual(context),addresses.size());
  auto *entries=new GlobalVariable(*module,all,true,GlobalValue::PrivateLinkage,

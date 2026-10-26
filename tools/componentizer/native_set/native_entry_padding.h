@@ -30,14 +30,19 @@ inline bool nativeEntryRegisterConvention(const llvm::Function &function) {
 // Reserve an entry instruction without adding function tracing. LLVM's two
 // attributes count padding AFTER and BEFORE the symbol independently. Kernel
 // call padding before the symbol must remain intact.
-inline std::string reserveNativeEntryPadding(llvm::Function &function) {
+inline std::string reserveNativeEntryPadding(llvm::Function &function,
+                                            bool prevailingDefinition=false) {
   using namespace llvm;
   auto &module=*function.getParent();
   if(!StringRef(module.getTargetTriple()).starts_with("x86_64") ||
      module.getDataLayout().getPointerSizeInBits()!=64)return "native_architecture";
   if(function.isDeclaration() || function.isIntrinsic())return "native_definition";
   if(!nativeEntryRegisterConvention(function) || function.getAddressSpace())return "native_calling_convention";
-  if(function.isWeakForLinker() || function.hasAvailableExternallyLinkage())return "replaceable_definition";
+  // Ordinary object preparation cannot choose a weak fallback. Whole-image
+  // compilation may retain the stock linker's prevailing final definition;
+  // its weak linkage is never changed, and the final link is checked again.
+  if((function.isWeakForLinker() && !prevailingDefinition) ||
+     function.hasAvailableExternallyLinkage())return "replaceable_definition";
   if(function.hasFnAttribute(Attribute::Naked))return "naked_body";
   // L1's reserved slot starts after ENDBR. nocf_check deliberately suppresses
   // that instruction, so publishing it would invalidate the entire table.

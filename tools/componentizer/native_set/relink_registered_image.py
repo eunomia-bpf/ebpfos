@@ -238,6 +238,10 @@ def main():
                         help="Describe non-struct VAR storage as a typed field at offset zero (default; --no-typed-globals reproduces legacy images)")
     parser.add_argument("--machine-object", type=Path,
                         help="Relink an unchanged aggregate machine object instead of rebuilding registrations")
+    parser.add_argument("--resolution-only", action="store_true",
+                        help="Emit stock whole-image LTO symbol resolutions and O0 IR, without a machine image")
+    parser.add_argument("--save-link-resolution", action="store_true",
+                        help="Retain the stock final LTO symbol resolutions with the native image")
     parser.add_argument("--inlining-record", type=Path, action="append", default=[],
                         help="Retain compiler inlining records with an unchanged machine object")
     parser.add_argument("--btf-source", type=Path,
@@ -470,12 +474,20 @@ def main():
         inlining.mkdir(exist_ok=True)
         for record in inlining.glob('*.yaml'):
             record.unlink()
+        lto_output="resolved.bc" if args.resolution_only else "vmlinux.o"
         run("lto-link", ["ld.lld-18", "--threads=1", "-m", "elf_x86_64", "-mllvm",
-                         "-import-instr-limit=5", "-z", "noexecstack", "-r", "-o", "vmlinux.o",
+                         "-import-instr-limit=5", "-z", "noexecstack", "-r", "-o", lto_output,
                          "-T", ".tmp_initcalls.lds", "--whole-archive", "vmlinux.a", "--no-whole-archive",
                          "--start-group", "--end-group", "--opt-remarks-filename",
                          inlining / "inline.yaml", "--opt-remarks-format", "yaml",
-                         "--opt-remarks-passes", "(inline|always-inline)"])
+                         "--opt-remarks-passes", "(inline|always-inline)",
+                         *(["--save-temps=resolution","--lto-O0","--plugin-opt=emit-llvm"] if args.resolution_only else
+                           ["--save-temps=resolution"] if args.save_link_resolution else [])])
+        if args.resolution_only or args.save_link_resolution:
+            (raw/"link-resolution.txt.gz").write_bytes(gzip.compress((output/(lto_output+".resolution.txt")).read_bytes()))
+        if args.resolution_only:
+            print("Stock link resolution ready; no machine image",flush=True)
+            return
         run("objtool", configured_objtool_command(base, "vmlinux.o"))
     retain_inlining_records(args.inlining_record, output, raw, replace=bool(args.machine_object))
     flags = {}

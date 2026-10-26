@@ -53,6 +53,8 @@ def main(arguments=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['prepared', 'functions', 'base', 'pahole', 'work', 'out']:
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--resolve-weak',action='store_true',
+                        help='Use stock whole-image symbol resolution for weak source bodies; check the final link again')
     args = parser.parse_args(arguments)
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -82,26 +84,35 @@ def main(arguments=None):
     reserved = [Path(member) for member in members if Path(member).name == 'reserved.bc']
     if len(reserved) != 1:
         raise ValueError('prepared image needs its one source reservation module')
+    def image_command(archive,image,raw):
+        command=['python3',ROOT/'tools/componentizer/native_set/relink_registered_image.py',
+            '--base',args.base.resolve(),'--source',context.get('source',reserved[0].parents[1]/'source'),
+            '--archive',archive,'--initcall-archive',context['initcall_archive'],
+            '--native-set',context['native_set'],'--typed-globals',
+            '--output',image,'--raw',raw,'--pahole',args.pahole.resolve()]
+        for replacement in context['replacements']:command+=['--replacement',replacement]
+        for extra in context['extra_objects']:command+=['--extra-object',extra]
+        for record in sorted((reserved[0].parents[1]/'inlining').glob('*.yaml')):
+            command+=['--inlining-record',record]
+        return command
+    resolution=[]
+    if args.resolve_weak:
+        probe=work/'source-link'
+        run('link-resolution',image_command(context['archive'],probe,out/'source-link')+['--resolution-only'])
+        resolution=['--resolution',probe/'resolved.bc.resolution.txt']
     versioned = work/'versions.bc'
     run('versions', [tool, reserved[0], args.functions.resolve(), versioned,
-                     out/'functions.tsv', out/'versions.json'])
+                     out/'functions.tsv', out/'versions.json',*resolution])
     archive = work/'native.a'
     archive.unlink(missing_ok=True)
     run('archive', ['llvm-ar-18', 'cDPrST', archive,
                     *[versioned if Path(member) == reserved[0] else member for member in members]])
-    command = ['python3', ROOT/'tools/componentizer/native_set/relink_registered_image.py',
-               '--base', args.base.resolve(), '--source', context['source'] if 'source' in context else reserved[0].parents[1]/'source',
-               '--archive', archive, '--initcall-archive', context['initcall_archive'],
-               '--native-set', context['native_set'], '--typed-globals',
-               '--output', work/'image', '--raw', out/'image', '--pahole', args.pahole.resolve()]
-    for replacement in context['replacements']:
-        command += ['--replacement', replacement]
-    for extra in context['extra_objects']:
-        command += ['--extra-object', extra]
-    records = reserved[0].parents[1]/'inlining'
-    for record in sorted(records.glob('*.yaml')):
-        command += ['--inlining-record', record]
+    command=image_command(archive,work/'image',out/'image')
+    if args.resolve_weak:command+=['--save-link-resolution']
     run('image', command)
+    if args.resolve_weak:
+        run('check-link-resolution',[tool,'--check-resolution',versioned,out/'functions.tsv',
+            work/'image/vmlinux.o.resolution.txt',out/'final-link-resolution.json'])
     source=Path(context['source']) if 'source' in context else reserved[0].parents[1]/'source'
     image=complete_contracts(args.base.resolve(),source,work,out,run)
     (out/'ready.json').write_text(json.dumps(dict(image=str(image/'arch/x86/boot/bzImage'),

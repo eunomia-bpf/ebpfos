@@ -18,6 +18,7 @@ def main(arguments=None):
     parser.add_argument('--csv',type=Path,required=True)
     args=parser.parse_args(arguments)
     config=json.loads(args.config.read_text());raw=args.raw.resolve()
+    inputs=ROOT/config['inputs_raw'] if config.get('inputs_raw') else raw
     versions=raw/config['versions'];run=raw/config['run']/'native-link'
     def unpack(path):return gzip.decompress(path.read_bytes()).decode()
     def table(name):return list(csv.DictReader(io.StringIO(unpack(run/(name+'.gz')))))
@@ -46,10 +47,10 @@ def main(arguments=None):
     assert len(receipts)==5 and all(not r.get('errno')for r in receipts)
     before=units(read(ROOT/config['before_inventory']));after=units(read(raw/config['after_inventory']))
     source_status={r['function']:r['status']for r in json.loads((versions/'versions.json').read_text())['functions']}
-    reservation=json.loads(gzip.decompress((raw/'image-build/native-entry-reservations.json.gz').read_bytes()))['reservations']
+    reservation=json.loads(gzip.decompress((inputs/'image-build/native-entry-reservations.json.gz').read_bytes()))['reservations']
     reserved={r['function']:r['status']for r in reservation['functions']}
-    intake={r['function']:r for r in json.loads(gzip.decompress((raw/'sources.json.gz').read_bytes()))}
-    closed={r['function']for r in json.loads((raw/'callable-roots.json').read_text())['functions']if r['status']!='candidate'}
+    intake={r['function']:r for r in json.loads(gzip.decompress((inputs/'sources.json.gz').read_bytes()))}
+    closed={r['function']for r in json.loads((inputs/'callable-roots.json').read_text())['functions']if r['status']!='candidate'}
     def refusal(name):
         if name in linked:return None
         if intake.get(name,{}).get('source_error'):return intake[name]['source_error']
@@ -71,14 +72,22 @@ def main(arguments=None):
     for label,value in [('minimum',min(elapsed)),('median',statistics.median(elapsed)),('maximum',max(elapsed))]:
         add('timing','image','switch_'+label,value,'ns','four kernel control intervals including text synchronization; no per-call timing claim')
     for r in switches:add('timing','image','switch_'+r['from']+'_to_'+r['to'],int(r['end_ns'])-int(r['begin_ns']),'ns','kernel control interval')
-    previous=raw/config['previous_run']/'native-link';old_count=int(next(csv.DictReader(io.StringIO(unpack(previous/'transactions.csv.gz'))))['count'])
-    add('execution','image','entries_before_prototype_copy',old_count,'entry bodies','separate successful KVM run; different-prototype candidates omitted')
-    add('execution','image','entries_gained_by_prototype_copy',len(linked)-old_count,'entry bodies','completed source prototypes retained on IR-identical native bodies')
+    previous=(ROOT/config['previous_raw'] if config.get('previous_raw') else raw)/config['previous_run']/'native-link'
+    old_count=int(next(csv.DictReader(io.StringIO(unpack(previous/'transactions.csv.gz'))))['count'])
+    comparison=config.get('comparison',{})
+    add('execution','image',comparison.get('before_metric','entries_before_prototype_copy'),old_count,'entry bodies',comparison.get('before_detail','separate successful KVM run; different-prototype candidates omitted'))
+    add('execution','image',comparison.get('gain_metric','entries_gained_by_prototype_copy'),len(linked)-old_count,'entry bodies',comparison.get('gain_detail','completed source prototypes retained on IR-identical native bodies'))
+    final_resolution=versions/'final-link-resolution.json'
+    if final_resolution.is_file():
+        resolved=json.loads(final_resolution.read_text());assert resolved['valid']
+        assert all(row['prevailing']for row in resolved['functions'])
+        add('compiler','image','resolved_weak_bodies',len(resolved['functions']),'IR bodies','stock linker selects the same final source definitions before and after native version generation; weak linkage retained')
+        add('execution','image','resolved_weak_entries',sum(row['function']in linked for row in resolved['functions']),'entry bodies','typed native bindings passed KVM publication and restore')
     add('scope','image','protected_admissions',0,'functions','all replacement bodies are native staged exceptions')
     text_comparison=json.loads((raw/'text-comparison.json').read_text())
     assert text_comparison['same_native_text']
     add('compiler','image','unchanged_native_text_bytes',text_comparison['text_bytes'],'bytes','BTF prototype completion changes no native text bytes')
-    for suite,count in [('native',109),('image',5)]:
+    for suite,count in config.get('host_controls',{'native':109,'image':5}).items():
         control=unpack(raw/'controls'/(suite+'.log.gz'))
         assert f'Ran {count} tests' in control and control.rstrip().endswith('OK')
         add('host_controls',suite,'passed',count,'tests','compiler diagnostics; execution claims use KVM evidence separately')

@@ -9,6 +9,52 @@ import struct
 
 
 class ImageVersions(unittest.TestCase):
+    def test_stock_resolution_selects_weak_bodies_without_making_them_strong(self):
+        tool=os.environ.get('RT_NATIVE_IMAGE_VERSIONS');reserve=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
+        if not tool or not reserve:self.skipTest('set native compiler tools')
+        for override in ['none','asm_reference','not_final','bitcode','native']:
+            with self.subTest(override=override),tempfile.TemporaryDirectory()as directory:
+                root=Path(directory)
+                def run(*args):return subprocess.run(list(map(str,args)),capture_output=True,check=True)
+                (root/'source.c').write_text('__attribute__((weak,noinline)) int entry(void){return 7;} int anchor(void){return entry();}'+
+                    (' __asm__(".pushsection .rodata.refs,\\\"a\\\"\\n.quad entry\\n.popsection");'if override=='asm_reference'else''))
+                (root/'roots').write_text('entry\nanchor\n')
+                flags=['clang-18','-O2','-g','-fno-pie','-fno-pic','-fcf-protection=branch',
+                       *([]if override=='not_final'else['-fvisibility=hidden'])]
+                run(*flags,'-emit-llvm','-c',root/'source.c','-o',root/'source.bc')
+                run(reserve,root/'source.bc',root/'roots',root/'reserved.bc')
+                inputs=[root/'reserved.bc']
+                (root/'strong.c').write_text('int entry(void){return 9;}')
+                if override in ['bitcode','native']:
+                    strong=root/('strong.bc'if override=='bitcode'else'strong.o')
+                    run(*flags,*(['-emit-llvm']if override=='bitcode'else[]),'-c',root/'strong.c','-o',strong);inputs.append(strong)
+                run('ld.lld-18','-r','--save-temps=resolution','--lto-O0','--plugin-opt=emit-llvm',*inputs,'-o',root/'link.bc')
+                run(tool,root/'reserved.bc',root/'roots',root/'versions.bc',root/'manifest',root/'report',
+                    '--resolution',root/'link.bc.resolution.txt')
+                rows={r['function']:r for r in json.loads((root/'report').read_text())['functions']}
+                accepted=override in ['none','asm_reference']
+                self.assertEqual(rows['entry']['status'],'compiled_ir'if accepted else'source_not_prevailing')
+                ir=run('llvm-dis-18',root/'versions.bc','-o','-').stdout.decode()
+                self.assertIn('define weak',ir)
+                if accepted:
+                    self.assertTrue(rows['entry']['prevailing_weak_definition'])
+                    expected=7;names=[rows['entry']['first'],rows['entry']['second']]
+                else:expected=7 if override=='not_final'else 9;names=[]
+                declarations=''.join('int '+n+'(void);'for n in names)
+                conditions='||'.join(n+'()!=7'for n in names)or'0'
+                (root/'main.c').write_text(declarations+'int entry(void),anchor(void);int main(void){return entry()!='+str(expected)+'||anchor()!='+str(expected)+'||'+conditions+';}')
+                run('clang-18','-no-pie',root/'versions.bc',*inputs[1:],root/'main.c','-o',root/'check');run(root/'check')
+                run('ld.lld-18','-r','--save-temps=resolution','--lto-O0','--plugin-opt=emit-llvm',root/'versions.bc',*inputs[1:],'-o',root/'final.bc')
+                run(tool,'--check-resolution',root/'versions.bc',root/'manifest',root/'final.bc.resolution.txt',root/'final-report')
+                if override=='none':
+                    # An overriding definition added after preparation changes
+                    # the winner; the final-link check must refuse that drift.
+                    run(*flags,'-emit-llvm','-c',root/'strong.c','-o',root/'strong.bc')
+                    run('ld.lld-18','-r','--save-temps=resolution','--lto-O0','--plugin-opt=emit-llvm',root/'versions.bc',root/'strong.bc','-o',root/'changed.bc')
+                    refused=subprocess.run([tool,'--check-resolution',str(root/'versions.bc'),str(root/'manifest'),str(root/'changed.bc.resolution.txt'),str(root/'changed-report')],capture_output=True)
+                    self.assertNotEqual(refused.returncode,0)
+                    self.assertFalse(json.loads((root/'changed-report').read_text())['valid'])
+
     def test_native_variadic_version_keeps_the_c_argument_registers(self):
         tool=os.environ.get('RT_NATIVE_IMAGE_VERSIONS');reserve=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
         if not tool or not reserve:self.skipTest('set native compiler tools')
