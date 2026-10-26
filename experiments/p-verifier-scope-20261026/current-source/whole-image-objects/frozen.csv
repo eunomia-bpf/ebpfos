@@ -1,0 +1,9 @@
+option,list,names,before_compiled,compiled,gains,losses,new_KVM_runs,verifier_binding_comparison
+A,old,3707,3359,3359,0,0,0,False
+A,new,1465,1465,1465,0,0,0,False
+B,old,3707,3359,3359,0,0,0,False
+B,new,1465,1465,1465,0,0,0,False
+C,old,3707,3359,3388,29,0,0,False
+C,new,1465,1465,1465,0,0,0,False
+D,old,3707,3359,3359,0,0,0,False
+D,new,1465,1465,1465,0,0,0,False

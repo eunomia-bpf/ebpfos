@@ -13,3 +13,5 @@ The complete register-layout retries and CSVs are [B step 13](B-registers/analys
 [Step 16 and CSVs](compiler-whole-image/analysis.md) account for every original/helper compiler result. Verifier gain order, default integration and final function tiers remain pending.
 
 [Step 17 and CSV](worker-recovery/analysis.md) recover absent workers with persistent process sessions. Earlier queued status was not a completed measurement; whole-image verifier gains remain pending.
+
+[Step 18 and CSV](whole-image-objects/analysis.md) compare every compiler object and retain all originals/helpers; these object differences do not replace the pending whole-image verifier comparisons.

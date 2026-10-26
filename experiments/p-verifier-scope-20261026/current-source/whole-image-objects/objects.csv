@@ -1,0 +1,9 @@
+option,scope,functions,before_compiled,compiled,common_compiled,ELF_equal,instructions_equal,instructions_changed,BTF_changed,new_KVM_runs,admission_gain_measured
+A,originals,20965,16539,16538,16538,13827,15550,988,2473,0,False
+A,helpers,629,487,487,487,368,456,31,105,0,False
+B,originals,20965,16539,16539,16539,15107,16008,531,1305,0,False
+B,helpers,629,487,487,487,439,477,10,41,0,False
+C,originals,20965,16539,16838,16539,16539,16539,0,0,0,False
+C,helpers,629,487,517,487,487,487,0,0,0,False
+D,originals,20965,16539,16539,16539,16539,16539,0,0,0,False
+D,helpers,629,487,487,487,487,487,0,0,0,False
