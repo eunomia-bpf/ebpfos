@@ -1,0 +1,170 @@
+{
+  "kernel_commit": "4acabd25277ae593360cdd60e7e7e1d5cc65d19d",
+  "kernel_release": "7.1.8",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "inputs": {
+    "image": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "bytes": 5067776,
+      "sha256": "ae8a243c25c7927bcbeb407666b5a5f5c43ba9af4279e8e91ad1ee9714c56740"
+    },
+    "native_ir": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc",
+      "bytes": 176613292,
+      "sha256": "5c6ec609908fd1b650f10b5b1973ea7f6b02a9e156f0566c27ba7ff06108b30e"
+    },
+    "vmlinux": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/vmlinux",
+      "bytes": 110683648,
+      "sha256": "f0a561cda1f117291b4f4ed313b533bd327f607c60c308f89853e6c0deb34c02"
+    },
+    "config": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/.config",
+      "bytes": 47974,
+      "sha256": "b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0"
+    },
+    "symbols": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/Module.symvers",
+      "bytes": 279401,
+      "sha256": "e21201d741cc8c62ece70ae35582a145f7272b9c3c349386c598079c2288fc6f"
+    },
+    "caller_ir": {
+      "path": "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "bytes": 148570972,
+      "sha256": "40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3"
+    },
+    "effects_reader": {
+      "path": "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+      "bytes": 674752,
+      "sha256": "98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173"
+    },
+    "module": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/private-imports/module-alias/rt_sched_private.ko",
+      "bytes": 358720,
+      "sha256": "029972954709181c22241041a5a4b3c1bc90a8473cc3efcd461198b31f0d4c5d"
+    },
+    "extractor": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/private-imports/native-version-alias",
+      "bytes": 206304,
+      "sha256": "f854512c7feb23a53836e87b1450dd0589f32e1a1a8d86ab0759518b7bbbf5ed"
+    },
+    "ownership_reader": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/private-imports/operations-owners",
+      "bytes": 125416,
+      "sha256": "177d0f2c3e5851fb171d0a571c1b10c50add9f6011a558304d486c93436f4d33"
+    },
+    "before_ownership_reader": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/private-imports/operations-owners-before",
+      "bytes": 125192,
+      "sha256": "2edbf25f077b87c1ecec10b31c685e31bbb9e728136c820f242c6cdcb395f6b8"
+    }
+  },
+  "source": "/var/tmp/ebpfos-rt-sockets/source",
+  "build": "/var/tmp/ebpfos-rt-sockets/build",
+  "source_unit": "kernel/sched/build_policy.c",
+  "roots": [
+    "balance_dl",
+    "balance_rt",
+    "dequeue_task_dl",
+    "get_prio_dl",
+    "put_prev_task_idle",
+    "task_tick_idle",
+    "task_woken_dl",
+    "task_woken_rt",
+    "yield_task_dl"
+  ],
+  "source_generations": 1,
+  "built_native_entries": 9,
+  "private_imports": 8,
+  "new_public_exports": 2,
+  "executed_native_bodies": 1,
+  "execution_roots": [
+    "get_prio_dl"
+  ],
+  "trust": "unchanged Linux native source; staged exception; no new eBPF admission",
+  "configuration": "unchanged; ORC reliable stack trace",
+  "class_scope": "all users of original shared dl_sched_class; no private task class or changed algorithm",
+  "native_oracle": "independent native boot of same export image without source module or journal",
+  "frozen_scope": "exact3707 and1465 unchanged-source contract comparisons; not admission or historical binding replay",
+  "isolated_comparison": "same image and other compiler headers; old versus new RT immutable-field lookup",
+  "guest": {
+    "cpus": 4,
+    "library_memory_mib": 2048,
+    "library_timeout_seconds": 180,
+    "command_memory_mib": 2048,
+    "command_timeout_seconds": 600,
+    "native_memory_mib": 2048,
+    "failed_memory_mib": 512,
+    "failed_transport_timeout_seconds": 180,
+    "verifier_limits": "unchanged"
+  },
+  "commands": {
+    "plan": "raw01 plan.log.gz argv; complete source-unit plan",
+    "native_build": "raw09 module.log.gz argv; native-version-alias; one complete source unit",
+    "library": [
+      "python3",
+      "-B",
+      "-m",
+      "runtime.process.scheduler_private_check",
+      "--source",
+      "/var/tmp/ebpfos-rt-sockets/source",
+      "--build",
+      "/var/tmp/ebpfos-rt-sockets/build",
+      "--image",
+      "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "--binding-ir",
+      "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "--binding-optimized-ir",
+      "/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc",
+      "--binding-elf",
+      "/var/tmp/ebpfos-rt-sockets/build/vmlinux",
+      "--effects-reader",
+      "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+      "--module",
+      "/var/tmp/ebpfos-rt-scheduler/private-imports/module-alias/rt_sched_private.ko",
+      "--units",
+      "/var/tmp/ebpfos-rt-scheduler/private-imports/version.json",
+      "--work",
+      "/var/tmp/ebpfos-rt-scheduler/private-imports/library-final",
+      "--out",
+      "/workspaces/repository/results/rt-scheduler-private-20261026-11"
+    ],
+    "command": [
+      "python3",
+      "-B",
+      "/workspaces/repository/tools/rt.py",
+      "session",
+      "--plan",
+      "/var/tmp/ebpfos-rt-scheduler/private-imports/library-final/session/session-plan.json",
+      "--sdk",
+      "/var/tmp/ebpfos-rt-sockets/source",
+      "--libbpf",
+      "/var/tmp/ebpfos-rt-sockets/build/tools/bpf/resolve_btfids/libbpf/libbpf.a",
+      "--image",
+      "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "--binding-ir",
+      "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "--binding-optimized-ir",
+      "/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc",
+      "--binding-elf",
+      "/var/tmp/ebpfos-rt-sockets/build/vmlinux",
+      "--effects-reader",
+      "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+      "--work",
+      "/var/tmp/ebpfos-rt-scheduler/private-imports/command-recovery/session",
+      "--out",
+      "/workspaces/repository/results/rt-scheduler-private-20261026-13/session",
+      "--memory-mib",
+      "2048",
+      "--mode",
+      "native-comparison",
+      "--differential-effects",
+      "--file",
+      "priority-workload=/var/tmp/ebpfos-rt-scheduler/private-imports/library-final/priority-workload",
+      "--file",
+      "rt_sched_private.ko=/var/tmp/ebpfos-rt-scheduler/private-imports/module-alias/rt_sched_private.ko",
+      "--timeout-seconds",
+      "600"
+    ]
+  }
+}

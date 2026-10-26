@@ -1,0 +1,16 @@
+attempt,status,completed_count,scope
+source_plan,0,9,complete dependency class; raw01
+module_before,1,0,preserved source C ABI refusal; raw02
+first_module,0,9,private imports bind; raw03
+retained_batch_before_alias_lookup,1,0,stops at update_curr_dl after alias canonicalization; raw03
+first_guest_512_mib,137,0,kernel confirms controller OOM; baseline event only; raw04
+type_record_guard_module,0,9,same generated code; retained batch still refuses alias; raw08
+final_host,0,147,no skips; raw09
+final_retained_batch,0,1484,all original preparation names; raw09
+frozen_source_contracts,0,5172,3707 and1465; no losses; raw09
+isolated_image_comparison,0,46,46 ABI rows recovered; all ownership-refused; raw10 versus09
+library_2048_mib,0,576,14 operations; nine observations; three native matches; raw11
+command_180s_transport,incomplete,0,watchdog cuts result archive; no completed comparison credit; raw12
+command_600s_transport,0,576,14 operations; nine observations; three native matches; raw13
+initial_negative_fixture,1,111,one fixture failure: did not rewrite canonical native function; corrected in final suite
+initial_planner_input_retention,incomplete,0,configured object rebuilt before exact bytes were archived; diagnostic replay limit

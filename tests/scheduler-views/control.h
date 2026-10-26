@@ -22,4 +22,10 @@ struct rt_sched_interval_observation {
  __u32 policy;
 };
 #define RT_SCHED_INTERVAL _IOWR('C', 0x78, struct rt_sched_interval_observation)
+struct rt_sched_priority_observation {
+ struct rt_sched_observation binding;
+ __u64 deadline, returned_deadline, configured_runtime, configured_period;
+ __u32 policy, deadline_matches, accounting_valid;
+};
+#define RT_SCHED_PRIORITY _IOWR('C', 0x79, struct rt_sched_priority_observation)
 #endif

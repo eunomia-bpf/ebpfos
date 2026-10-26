@@ -1,0 +1,5 @@
+reader,image,table_abi_rows,eligible_rows,scope
+retained,previous,2535,1428,only last two rows isolate this RT lookup change
+retained,export image,2533,1428,only last two rows isolate this RT lookup change
+current dependencies; old RT lookup,export image,2551,1428,only last two rows isolate this RT lookup change
+current dependencies; new RT lookup,export image,2597,1428,only last two rows isolate this RT lookup change

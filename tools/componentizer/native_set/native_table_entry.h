@@ -9,10 +9,18 @@ namespace ebpfos::native_set {
 inline bool tableNativeEntry(const llvm::Function &source,llvm::Module *image) {
  using namespace llvm;
  if (!image || source.getCallingConv()!=CallingConv::C || source.isVarArg() || source.getAddressSpace()) return false;
- auto *native=image->getFunction(source.getName());
+ auto compatible=[&](Function *native) {
  if (!native || native->getCallingConv()!=CallingConv::C ||
      source.getFunctionType()!=native->getFunctionType() ||
      !NativeEntryConvention::sourceSignature(*native)) return false;
+ // LLVM may retain the exported GNU alias as the function's IR name. The
+ // same immutable field and original C declaration still identify its body;
+ // an unrelated same-prototype method does not establish that identity.
+ if (native->getName()!=source.getName()) {
+  auto *a=source.getSubprogram(),*b=native->getSubprogram();
+  if (!a || !b || a->getName()!=b->getName() || a->getLine()!=b->getLine() ||
+      !a->getFile() || !b->getFile() || a->getFile()->getFilename()!=b->getFile()->getFilename()) return false;
+ }
  Triple target(source.getParent()->getTargetTriple());
  if (target.getArch()!=Triple::x86_64 || !target.isOSLinux() ||
      source.getParent()->getDataLayout().getPointerSizeInBits()!=64) return false;
@@ -26,6 +34,8 @@ inline bool tableNativeEntry(const llvm::Function &source,llvm::Module *image) {
        Attribute::InAlloca,Attribute::Preallocated,Attribute::Nest,Attribute::SwiftSelf,
        Attribute::SwiftError,Attribute::SwiftAsync})
    if (argument.hasAttribute(kind)) return false;
+ return true;
+ };
  // Require the same direct method field in both supplied images. Casts,
  // mutable function-pointer cells and computed addresses confer no contract.
  for (auto &table:source.getParent()->globals()) {
@@ -34,7 +44,7 @@ inline bool tableNativeEntry(const llvm::Function &source,llvm::Module *image) {
   auto *after=other&&other->isConstant()&&other->hasInitializer()?dyn_cast<ConstantStruct>(other->getInitializer()):nullptr;
   if (!before || !after || before->getNumOperands()!=after->getNumOperands()) continue;
   for (unsigned i=0;i<before->getNumOperands();++i)
-   if (before->getOperand(i)==&source && after->getOperand(i)==native) return true;
+   if (before->getOperand(i)==&source && compatible(dyn_cast<Function>(after->getOperand(i)))) return true;
  }
  return false;
 }

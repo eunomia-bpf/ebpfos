@@ -1,0 +1,7 @@
+input,retained,location,scope
+initial planner configured pre-LTO object,no,build/kernel/sched/build_policy.o was rebuilt for the exports,initial planner diagnostic lacks exact object replay
+initial planner frontend,yes,results/rt-scheduler-imports-20261026-01/build_policy.source.bc.gz,unchanged full configured source unit
+final module frontend and prepared/extracted code,yes,results/rt-scheduler-private-20261026-09/module-*.bc.gz,actual native build acceptance inputs
+final native IR/ELF/image/config/exports,yes,results/rt-scheduler-private-20261026-02/,actual import and table ABI checks and execution image
+before/after compiler sources,yes,results/rt-scheduler-private-20261026-09/compiler-after.tar.gz and -10/compiler-before.tar.gz,same-header comparison
+full source contracts and KVM output,yes,results/rt-scheduler-private-20261026-11/ and -13/,complete successful paired results

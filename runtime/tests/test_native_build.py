@@ -69,6 +69,46 @@ class NativeSource(unittest.TestCase):
         self.assertEqual(q.returncode,0,q.stderr)
         self.assertEqual(self.run_command(self.root/'check').returncode,0)
 
+    def exported_import_fixture(self, declaration='int x'):
+        source='static volatile int shared=7;void set_shared(int x){shared=x;}static __attribute__((noinline)) int helper('+declaration+'){return shared+x;}int entry(int x){return helper(x)*3;}extern typeof(helper) __ebpfos_native_import_helper __attribute__((alias("helper")));'
+        native=self.callback_image(source)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(function='helper',alias='__ebpfos_native_import_helper')])))
+        return source,native,imports
+
+    def test_exported_native_import_needs_no_entry_reservation(self):
+        source,native,imports=self.exported_import_fixture()
+        q,ir=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('@shared',ir)
+        self.assertIn('@__ebpfos_native_import_helper',ir)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['native_imports_bound'],1)
+        (self.root/'main.c').write_text('int entry(int),version_0(int);void set_shared(int);int main(void){if(entry(2)!=27||version_0(2)!=27)return 1;set_shared(11);return entry(2)!=39||version_0(2)!=39;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_exported_native_import_refuses_changed_signedness(self):
+        source,native,imports=self.exported_import_fixture()
+        q,_=self.extract(source.replace('helper(int x)','helper(unsigned int x)'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0)
+
+    def test_exported_native_import_refuses_changed_pointee(self):
+        source='struct data{int x;};static __attribute__((noinline)) int helper(struct data *p){return p->x;}int entry(struct data *p){return helper(p);}extern typeof(helper) __ebpfos_native_import_helper __attribute__((alias("helper")));'
+        native=self.callback_image(source)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(function='helper',alias='__ebpfos_native_import_helper')])))
+        q,_=self.extract(source.replace('struct data{int x;}','struct data{long x;}'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0)
+
+    def test_exported_native_import_refuses_non_c_calling_convention(self):
+        source,native,imports=self.exported_import_fixture()
+        q=self.run_command('llvm-dis-18',native,'-o',self.root/'native.ll');self.assertEqual(q.returncode,0,q.stderr)
+        text=(self.root/'native.ll').read_text()
+        self.assertIn('define dso_local i32 @__ebpfos_native_import_helper',text)
+        text=text.replace('define dso_local i32 @__ebpfos_native_import_helper','define dso_local fastcc i32 @__ebpfos_native_import_helper').replace('call i32 @__ebpfos_native_import_helper','call fastcc i32 @__ebpfos_native_import_helper')
+        (self.root/'native.ll').write_text(text)
+        q,_=self.extract(source,native=self.root/'native.ll',imports=imports)
+        self.assertNotEqual(q.returncode,0)
+
     def data_fixture(self):
         source='static int shared=7; void set_shared(int x){shared=x;} int read_shared(void){return shared;} int entry(int x){shared+=x;return shared;} extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
         native=self.native_reference(source)
@@ -486,6 +526,19 @@ class NativeSource(unittest.TestCase):
         q=self.run_command('clang-18','-O2','-g','-emit-llvm','-c',self.root/'image.c','-o',native)
         self.assertEqual(q.returncode,0,q.stderr)
         return native
+
+    def test_immutable_callback_keeps_abi_when_llvm_retains_exported_alias_name(self):
+        source='#line 1 "callback.c"\nstruct ops{int(*method)(int*);};static int entry(int *p){return *p+7;}const struct ops methods={entry};'
+        native=self.callback_image(source+'extern typeof(entry) public_entry __attribute__((alias("entry")));')
+        q,ir=self.extract(source,native=native)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['private_native_table_entries'],1)
+
+    def test_immutable_callback_refuses_another_declarations_exported_alias(self):
+        source='#line 1 "callback.c"\nstruct ops{int(*method)(int*);};static int entry(int *p){return *p+7;}const struct ops methods={entry};'
+        native=self.callback_image(source.replace('entry','other')+'extern typeof(other) public_other __attribute__((alias("other")));')
+        q,_=self.extract(source,native=native)
+        self.assertNotEqual(q.returncode,0)
 
     def test_static_constant_callback_needs_no_argument_transport(self):
         source='struct ops{int(*method)(int*);};static int entry(int*unused){return 7;}struct ops methods={entry};'

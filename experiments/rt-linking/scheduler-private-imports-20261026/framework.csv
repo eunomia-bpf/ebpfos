@@ -1,0 +1,4 @@
+check,before,after,losses,scope
+complete_native_module_methods,0,9,0,whole derived class; unchanged source native staged versions
+retained_native_preparation,1484,1484,0,same names after alias lookup repair; not eBPF admission
+host_controls,141,147,0,real LLVM source/import/ABI controls; final suite has no skips

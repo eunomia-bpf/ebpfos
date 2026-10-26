@@ -98,6 +98,15 @@ source builder keeps non-owning data declarations as ordinary imports and
 omits identical extra exports already present in Kbuild's symbol file.
 [Scheduler KVM steps and CSVs](../experiments/rt-linking/scheduler-20261026/analysis.md)
 record the measured method, identity/order, rollback and code lifetime.
+[Private native-import steps and CSVs](../experiments/rt-linking/scheduler-private-imports-20261026/analysis.md)
+cover a nine-method source class calling eight original private functions.
+Imports check the final C ABI and source types without reserving a callee's
+entry for patching. Immutable method fields retain their ABI when LLVM keeps
+an exported alias name. These checks do not grant exclusive table ownership.
+Session guest RAM is configurable with `memory_mib` in the library and
+`--memory-mib` in the command; complete source contracts can exceed 512 MiB.
+The guest watchdog, including result export, is configurable with
+`timeout_seconds` and `--timeout-seconds`.
 Private task classes, changed scheduler algorithms and whole-image F2 remain
 pending.
 

@@ -1,0 +1,3 @@
+table,function,eligible_before,eligible_after,abi_before,abi_after,barriers_before,barriers_after,reason
+dl_sched_class,update_curr_dl,False,False,True,False,inlined_into_callers,multiple_or_unresolved_owners;native_definition_unavailable;native_symbol_unavailable,LLVM retains exported alias name; these rows were already ownership-refused
+idle_sched_class,update_curr_idle,False,False,True,False,inlined_into_callers,multiple_or_unresolved_owners;native_definition_unavailable;native_symbol_unavailable,LLVM retains exported alias name; these rows were already ownership-refused

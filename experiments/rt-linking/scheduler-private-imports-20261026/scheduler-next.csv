@@ -1,0 +1,8 @@
+reason,method_rows,scope
+native_import_planner_refusals,46,original full67 cohort; overlapping assembly/storage classes
+ownership_refusal,14,no ownership check is relaxed
+native_module_built_not_selected,18,ten scalar/public-import and eight private-import methods
+further_import_plans_pending,3,current shared ABI reader prepares set_next_task_dl/fair/rt; source import plans still pending
+nonconstant_executed_previous_steps,6,four stop and two interval methods
+nonconstant_executed_this_step,1,get_prio_dl; unchanged source native
+constant_candidates_previous_rule,4,three executed previously

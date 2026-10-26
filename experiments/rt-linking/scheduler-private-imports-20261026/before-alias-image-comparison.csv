@@ -1,0 +1,4 @@
+metric,before,after,losses,scope
+table_method_rows,6754,6754,0,configured image scan
+eligible,1428,1428,0,not eBPF admissions
+table_native_entry,2535,2533,2,not eBPF admissions

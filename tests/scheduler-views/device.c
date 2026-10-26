@@ -57,6 +57,34 @@ static long interval(unsigned long argument)
  task_rq_unlock(rq,current,&flags);identity(result);
  return copy_to_user((void __user *)argument,&request,sizeof(request))?-EFAULT:0;
 }
+static long priority(unsigned long argument)
+{
+ struct rt_sched_priority_observation request = {};
+ struct rt_sched_observation *result=&request.binding;
+ struct rq *rq;struct rq_flags flags;unsigned int i;
+ u64 (*method)(struct rq *, struct task_struct *);
+ if (copy_from_user(&request,(void __user *)argument,sizeof(request))) return -EFAULT;
+ result->calls=result->errors=result->target=0;
+ request.deadline_matches=request.accounting_valid=0;
+ rq=task_rq_lock(current,&flags);
+ if (current->sched_class!=&dl_sched_class) {task_rq_unlock(rq,current,&flags);return -EINVAL;}
+ method=READ_ONCE(current->sched_class->get_prio);
+ result->method=(unsigned long)method;result->task_is_stop=0;
+ request.policy=current->policy;
+ request.configured_runtime=current->dl.dl_runtime;
+ request.configured_period=current->dl.dl_period;
+ entry_target(result);update_rq_clock(rq);
+ for (i=0;i<64;++i) {
+  s64 remaining=current->dl.runtime;u64 accounted=current->se.sum_exec_runtime;
+  request.returned_deadline=method(rq,current);
+  request.deadline=current->dl.deadline;
+  request.deadline_matches+=request.returned_deadline==request.deadline;
+  request.accounting_valid+=current->dl.runtime<=remaining && current->se.sum_exec_runtime>=accounted;
+  ++result->calls;
+ }
+ task_rq_unlock(rq,current,&flags);identity(result);
+ return copy_to_user((void __user *)argument,&request,sizeof(request))?-EFAULT:0;
+}
 static int inspect(void *argument)
 {
  struct observation *request = argument;
@@ -100,6 +128,7 @@ static long control(struct file *file,unsigned int command,unsigned long argumen
  struct observation request = {.operation = command};int error;
  if (!capable(CAP_SYS_ADMIN)) return -EPERM;
  if (command == RT_SCHED_INTERVAL) return interval(argument);
+ if (command == RT_SCHED_PRIORITY) return priority(argument);
  if (command != RT_SCHED_OBSERVE && command != RT_SCHED_OBSERVE_UPDATE && command != RT_SCHED_OBSERVE_WAKEUP &&
      command != RT_SCHED_OBSERVE_SELECT && command != RT_SCHED_OBSERVE_BALANCE &&
      command != RT_SCHED_OBSERVE_PICK && command != RT_SCHED_OBSERVE_NEXT) return -ENOTTY;

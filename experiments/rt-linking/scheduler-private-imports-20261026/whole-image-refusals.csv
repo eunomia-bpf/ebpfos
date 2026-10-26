@@ -1,0 +1,14 @@
+rank,class,method_rows,scope
+1,mutable_owner,3561,configured image ownership reader; overlapping; not verifier failures
+2,multiple_or_unresolved_owners,2852,configured image ownership reader; overlapping; not verifier failures
+3,externally_callable,2527,configured image ownership reader; overlapping; not verifier failures
+4,assembly_symbol_reference,1618,configured image ownership reader; overlapping; not verifier failures
+5,other_global_reference,995,configured image ownership reader; overlapping; not verifier failures
+6,native_definition_unavailable,443,configured image ownership reader; overlapping; not verifier failures
+7,source_definition_unavailable,379,configured image ownership reader; overlapping; not verifier failures
+8,direct_call,323,configured image ownership reader; overlapping; not verifier failures
+9,inlined_into_callers,238,configured image ownership reader; overlapping; not verifier failures
+10,native_symbol_unavailable,64,configured image ownership reader; overlapping; not verifier failures
+11,function_address_escape,31,configured image ownership reader; overlapping; not verifier failures
+12,function_alias,1,configured image ownership reader; overlapping; not verifier failures
+13,native_address_alias,1,configured image ownership reader; overlapping; not verifier failures

@@ -1,0 +1,10 @@
+function,private_functions,public_functions,status
+balance_dl,pull_dl_task,,prepared
+balance_rt,pull_rt_task,,prepared
+dequeue_task_dl,dequeue_dl_entity;dequeue_pushable_dl_task;update_curr_dl,,prepared
+get_prio_dl,update_curr_dl,,prepared
+put_prev_task_idle,update_curr_idle,update_rq_avg_idle,prepared
+task_tick_idle,update_curr_idle,,prepared
+task_woken_dl,push_dl_tasks,,prepared
+task_woken_rt,push_rt_tasks,,prepared
+yield_task_dl,update_curr_dl,update_rq_clock,prepared

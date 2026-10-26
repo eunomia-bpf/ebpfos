@@ -36,25 +36,13 @@ static bool privateNoArgumentEntry(const Function &function) {
   ebpfos::native_set::NativeEntryConvention::sourceRegister(result,
    dyn_cast_or_null<DIType>(signature->getTypeArray()[0]));
 }
-static bool preparedSourceABI(const Function &source,Module *native,StringRef name={}) {
- if(!native)return false;
+static bool nativeSourceCABI(const Function &source,Function *original) {
  Triple target(source.getParent()->getTargetTriple());
  if(target.getArch()!=Triple::x86_64||!target.isOSLinux()||source.getAddressSpace()||
     source.getParent()->getDataLayout().getPointerSizeInBits()!=64)return false;
- auto *original=native->getFunction(name.empty()?source.getName():name);
  if(!original||original->getCallingConv()!=CallingConv::C||
     original->getFunctionType()!=source.getFunctionType()||
     !ebpfos::native_set::NativeEntryConvention::sourceSignature(*original))return false;
- auto padding=original->getFnAttribute("patchable-function-entry");
- if(!padding.isStringAttribute()||padding.getValueAsString()!="5")return false;
- // This address escapes through the actual image reservation table, so LTO
- // must preserve the checked source signature and calling convention.
- auto *table=native->getGlobalVariable("ebpfos_native_entry_functions");
- auto *storage=table&&table->hasInitializer()?dyn_cast<GlobalVariable>(table->getInitializer()->stripPointerCasts()):nullptr;
- auto *array=storage&&storage->isConstant()&&storage->hasInitializer()?dyn_cast<ConstantArray>(storage->getInitializer()):nullptr;
- bool reserved=false;
- if(array)for(auto &value:array->operands())reserved|=value->stripPointerCasts()==original;
- if(!reserved)return false;
  for(auto kind:{Attribute::SExt,Attribute::ZExt,Attribute::InReg}) {
   if(source.hasRetAttribute(kind)!=original->hasRetAttribute(kind))return false;
   for(unsigned i=0;i<source.arg_size();++i)
@@ -66,6 +54,20 @@ static bool preparedSourceABI(const Function &source,Module *native,StringRef na
       Attribute::SwiftError,Attribute::SwiftAsync})
    if(argument.hasAttribute(kind))return false;
  return true;
+}
+static bool preparedSourceABI(const Function &source,Module *native,StringRef name={}) {
+ if(!native)return false;
+ auto *original=native->getFunction(name.empty()?source.getName():name);
+ if(!nativeSourceCABI(source,original))return false;
+ auto padding=original->getFnAttribute("patchable-function-entry");
+ if(!padding.isStringAttribute()||padding.getValueAsString()!="5")return false;
+ // A replaceable entry still requires its actual reservation. Imports only
+ // call original exported addresses and do not patch those entries.
+ auto *table=native->getGlobalVariable("ebpfos_native_entry_functions");
+ auto *storage=table&&table->hasInitializer()?dyn_cast<GlobalVariable>(table->getInitializer()->stripPointerCasts()):nullptr;
+ auto *array=storage&&storage->isConstant()&&storage->hasInitializer()?dyn_cast<ConstantArray>(storage->getInitializer()):nullptr;
+ if(array)for(auto &value:array->operands())if(value->stripPointerCasts()==original)return true;
+ return false;
 }
 int main(int argc,char **argv) {
  if(argc<7||argc>9){errs()<<"native-version prepare|extract|prepare-part|extract-part INPUT ROOTS PREFIX OUTPUT REPORT [PREPARED_NATIVE_IR [IMPORTS_JSON]]\n";return 2;}
@@ -140,7 +142,12 @@ int main(int argc,char **argv) {
    bool matching=bound&&(original?bound==original:
      bound->hasExternalLinkage()&&bound->getSubprogram()&&function->getSubprogram()&&
      bound->getSubprogram()->getName()==function->getSubprogram()->getName());
-   if(!matching||function->getCallingConv()!=CallingConv::C||!preparedSourceABI(*function,native.get(),bound->getName()))
+   // The ordinary export/alias preserves the native callee's address. Check
+   // its final C registers, source formal positions and complete source types;
+   // neither entry patch space nor an entry reservation is needed for a call.
+   if(!matching||function->getCallingConv()!=CallingConv::C||!function->getSubprogram()||
+      !function->getSubprogram()->getType()||!nativeSourceCABI(*function,bound)||
+      !component_link::sameUnitSourceTypes(*function,*bound))
     return fail("native import needs its preserved source C ABI: "+*name);
    if(auto *existing=module->getNamedValue(*alias);existing&&existing!=function){
     auto *sourceAlias=dyn_cast<GlobalAlias>(existing);

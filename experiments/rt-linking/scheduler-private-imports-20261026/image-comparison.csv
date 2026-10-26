@@ -1,0 +1,4 @@
+metric,before,after,gains,losses,scope
+table_method_rows,6754,6754,0,0,same export image; same other compiler headers
+eligible,1428,1428,0,0,same image/dependencies; only RT table lookup changes; no admission claim
+table_native_entry,2551,2597,46,0,same image/dependencies; only RT table lookup changes; no admission claim

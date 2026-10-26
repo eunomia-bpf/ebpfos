@@ -1,0 +1,15 @@
+step,op,errno,reason,code_units_alive,controller_journal_open
+1,baseline,0,,,
+2,exec,0,,,
+3,exec,0,,,
+4,prepare_global,-95,method_not_exclusive_to_shared_object,,
+5,prepare_global,-91,shared_state_effects_equal,,
+6,prepare_global,0,shared_state_effects_equal,,
+7,status,0,,1,True
+8,select,0,,,
+9,exec,0,,,
+10,exec,0,,,
+11,close_view,0,,,
+12,exec,0,,,
+13,status,0,,0,False
+14,exec,0,,,

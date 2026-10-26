@@ -1,0 +1,6 @@
+metric,count,scope
+source_generations,1,one complete configured scheduler translation unit
+native_entries,9,built unchanged bodies; not all executed
+private_imports_bound,8,original functions; private storage not copied
+planned_public_function_exports,2,update_rq_avg_idle and update_rq_clock
+copied_helper_mutable_allocations,0,original helper state remains in image

@@ -16,6 +16,8 @@ def main():
     input_group.add_argument('--session',type=Path,help='JSON-lines commands')
     input_group.add_argument('--plan',type=Path,help='JSON object with commands; expected errno may be keyed by mode')
     parser.add_argument('--file',action='append',default=[],help='Guest basename=host file')
+    parser.add_argument('--memory-mib',type=int,default=512,help='KVM guest RAM; verifier limits are unchanged')
+    parser.add_argument('--timeout-seconds',type=int,default=180,help='Guest watchdog including complete result export')
     parser.add_argument('--followup-plan',type=Path,action='append',default=[],help='Run another independent controller in the same boot after this plan')
     parser.add_argument('--effects-reader',type=Path,help='retained shared source-effects executable for a reproducible replay')
     parser.add_argument('--binding-ir',type=Path,help='complete original configured image IR, before binding hooks, for table address-use analysis')
@@ -30,7 +32,7 @@ def main():
 
 def run_session(*, sdk, libbpf, image, work, out, plan=None, session=None,
                 file=(), followup_plan=(), effects_reader=None, binding_ir=None, binding_optimized_ir=None, binding_elf=None,
-                differential_effects=False, mode="mixed-comparison"):
+                differential_effects=False, mode="mixed-comparison", memory_mib=512, timeout_seconds=180):
     """Run an object session through the same path as tools/rt.py.
 
     Source effects, compatibility and BTF/ABI checks remain in this path.
@@ -147,7 +149,7 @@ def run_session(*, sdk, libbpf, image, work, out, plan=None, session=None,
         launch+='RT_OBJECT_OUTPUT='+destination+' /controller /manager.o /session-'+str(index)+'.jsonl'+mode_argument+' > '+destination+'/controller.log 2>&1\n'
         launch+='rt_controller_result=$?\necho "$rt_controller_result" > '+destination+'/controller.rc\n[ "$rt_controller_result" = 0 ] || exit 1\n'
     launch+='cp /run/rt-object-contracts/state.json /output/source-registry.json\n'
-    guest(work,out,args.image.resolve(),files,launch,'object-link',memory_mib=512,timeout_seconds=180)
+    guest(work,out,args.image.resolve(),files,launch,'object-link',memory_mib=args.memory_mib,timeout_seconds=args.timeout_seconds)
     rc=int(gzip.decompress((out/'object-link/controller.rc.gz').read_bytes()))
     if rc:raise RuntimeError('object session failed: '+str(rc)+'; raw output retained')
     for index in range(1,len(lengths)):
