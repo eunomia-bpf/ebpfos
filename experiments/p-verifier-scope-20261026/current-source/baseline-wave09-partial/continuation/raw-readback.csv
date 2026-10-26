@@ -1,0 +1,3 @@
+option,id,function,raw_rc,raw_own_body_verdict,saved_rc,saved_own_body_verdict,outcomes_equal,saved_load_class,current_load_class,new_KVM_runs
+A,12772,build_open_flags,-13,rejected,-13,rejected,True,memory_write_authority,memory_write_authority,0
+B,13221,complete_getname,-13,not_checked,-13,not_checked,True,pointer_provenance,pointer_provenance,0

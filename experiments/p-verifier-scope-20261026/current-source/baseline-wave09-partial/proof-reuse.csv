@@ -1,0 +1,5 @@
+option,completed_baseline_loads,unchanged_load_candidates,successful_check_records,successful_checks_targeting_affected_functions,whole_image_gain_measured,new_KVM_runs
+A,8613,2809,3059,0,False,0
+B,8613,3034,3247,0,False,0
+C,8613,6525,4720,0,False,0
+D,8613,8613,4721,0,False,0

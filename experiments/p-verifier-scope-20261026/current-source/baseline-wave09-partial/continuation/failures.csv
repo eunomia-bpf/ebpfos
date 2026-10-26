@@ -1,0 +1,8 @@
+option,rank,failure_class,functions,whole_image
+A,1,unresolved_symbol,63,False
+A,2,pointer_provenance,2,False
+A,3,memory_write_authority,1,False
+B,1,unresolved_symbol,59,False
+B,2,btf_prototype,3,False
+B,3,pointer_provenance,3,False
+C,1,unresolved_symbol,32,False
