@@ -1,0 +1,15 @@
+{
+  "raw_base": "results/p-verifier-scope-20261026",
+  "batches": {
+    "A": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0000",
+    "B": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0000"
+  },
+  "saved_selections_complete": true,
+  "whole_image_gain_measured": false,
+  "transport": "WK QMP memory export after verification; KVM_EXPORT_TRANSPORT=ram",
+  "source": "results/wk-20261026T031352Z",
+  "matched_complete_baseline_available": false,
+  "compiler_or_verifier_settings_changed": false,
+  "source_execution": false,
+  "final_tiers_assigned": false
+}

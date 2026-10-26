@@ -47,3 +47,5 @@ The complete register-layout retries and CSVs are [B step 13](B-registers/analys
 [Step 33 and CSVs](serial-export/analysis.md) retain timed-out A/B result exports and five real KVM serial diagnostics; no faster setting is adopted, and exact selections continue through individual retries.
 
 [Step 34 and CSVs](memory-export/analysis.md) validate WK’s post-verification memory export with a 24 MiB payload, nine unchanged BPF load outcomes and the nine-GiB/frozen-name transport controls; exact A/B/C selections resume while compiler preparation continues.
+
+[Step 35 and CSVs](continuous-loading/AB-complete-0000/analysis.md) complete the exact A/B 128-root selections: 18/21 own-body admissions and 9/14 complete loads, with 212 reused verdicts and 44 fresh KVM records; full-image gains and final tiers remain pending.
