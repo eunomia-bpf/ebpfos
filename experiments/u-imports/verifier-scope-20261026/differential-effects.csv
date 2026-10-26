@@ -1,0 +1,12 @@
+metric,value,scope
+pairs,103,retained stable-fix IR; fresh host source checker and RT comparator
+checkable,23,retained stable-fix IR; fresh host source checker and RT comparator
+allowed,6,retained stable-fix IR; fresh host source checker and RT comparator
+unchanged,103,retained stable-fix IR; fresh host source checker and RT comparator
+new_verifier_runs,0,retained stable-fix IR; fresh host source checker and RT comparator
+known_refusals,17,affected effects or interface differ
+unresolved,80,not accepted
+host_controls,81,"independent read/write dependencies, pointers, protocols, residents"
+frozen_3707,3707,unchanged-source gate; no new compiler/KVM/link census
+frozen_1465,1465,unchanged-source gate; no new compiler/KVM/link census
+frozen_losses,0,unchanged-source gate

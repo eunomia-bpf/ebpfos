@@ -28,5 +28,15 @@
       "verifier_runs": 0
     },
     "frozen_scope": "exact original permission rows preserved, not fresh static admissions or links"
+  },
+  "differential_effects": {
+    "status": "fresh host replay; all existing outcomes reproduced",
+    "before": "results/u-source-memory-20261025/history",
+    "after": "results/u-verifier-scope-20261026/study",
+    "checker": "results/u-verifier-scope-20261026/checker.gz",
+    "reader": "results/u-verifier-scope-20261026/reader.gz",
+    "host": "results/u-verifier-scope-20261026/host.gz",
+    "frozen_names": "results/u-source-memory-20261025/frozen-names.json",
+    "scope": "source-effects containment only; neither guard correctness, memory safety, termination, runtime execution nor whole-image admission follows from this replay"
   }
 }
