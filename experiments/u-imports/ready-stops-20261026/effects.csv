@@ -1,0 +1,8 @@
+metric,value,scope
+pairs,103,WK confirmation of U module-assembly source replay; no additional replay by U
+source_descriptions,206,WK confirmation of U module-assembly source replay; no additional replay by U
+checkable_pairs,23,WK confirmation of U module-assembly source replay; no additional replay by U
+allowed_pairs,3,WK confirmation of U module-assembly source replay; no additional replay by U
+decision_changes,0,WK confirmation of U module-assembly source replay; no additional replay by U
+new_U_source_replays,0,WK confirmation of U module-assembly source replay; no additional replay by U
+new_KVM_runs,0,WK confirmation of U module-assembly source replay; no additional replay by U

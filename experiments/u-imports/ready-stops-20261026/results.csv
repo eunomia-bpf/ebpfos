@@ -1,0 +1,13 @@
+step,item,count,scope
+failure_table,selected_programs,32,selected direct snapshot; whole-image A-D table pending
+failure_table,load_unresolved_symbols,17,not verifier body rejections
+failure_table,body_memory_bounds_rejections,1,actual own-body rejection
+failure_table,selected_own_admissions,14,13 reused and one newly measured body; no whole-image gain established
+failure_table,reused_receipts,14,13 admissions and one unresolved-symbol failure
+failure_table,complete_load_admissions,13,saved complete-load outcomes; 14 own admissions
+failure_table,load_pointer_provenance_rejections,1,selected body admits; complete load fails in another subprogram
+E,observed_loop_first_stops,0,later barriers censored by first stop
+F,observed_authority_first_stops,0,no authority rows added
+effects,checkable_pairs_retained,23,103 pairs; WK confirms latest U replay unchanged
+effects,allowed_pairs_retained,3,no duplicate replay
+execution,new_U_KVM_runs,0,saved WK loads only

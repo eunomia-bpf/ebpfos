@@ -1,0 +1,6 @@
+scope,rank,stage,failure_class,functions,written_type_functions,unresolved_writer_functions,protocol_candidate_functions,recipe_policy,post_A_D,whole_image,examples
+own,1,body not checked,unresolved_symbol,17,1,4,0,direct recipe recorded,False,False,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+own,2,verifier or load preparation,memory_bounds,1,0,1,0,direct recipe recorded,False,False,set_init_arg
+load,1,verifier or load preparation,unresolved_symbol,17,1,4,0,direct recipe recorded,False,False,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+load,2,verifier or load preparation,memory_bounds,1,0,1,0,direct recipe recorded,False,False,set_init_arg
+load,3,verifier or load preparation,pointer_provenance,1,0,1,0,direct recipe recorded,False,False,loglevel

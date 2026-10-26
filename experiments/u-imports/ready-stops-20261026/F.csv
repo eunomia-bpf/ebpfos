@@ -1,0 +1,5 @@
+first_stop,functions,source_written_type_functions,source_unresolved_writer_functions,observed_F_first_stops,whole_image,post_A_D
+admitted,13,0,5,0,False,False
+unresolved_symbol,17,1,4,0,False,False
+memory_bounds,1,0,1,0,False,False
+pointer_provenance,1,0,1,0,False,False

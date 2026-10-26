@@ -1,0 +1,5 @@
+first_stop,functions,source_E_candidates,observed_E_first_stops,whole_image,post_A_D
+admitted,13,0,0,False,False
+unresolved_symbol,17,0,0,False,False
+memory_bounds,1,0,0,False,False
+pointer_provenance,1,0,0,False,False

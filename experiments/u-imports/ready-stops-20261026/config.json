@@ -1,0 +1,12 @@
+{
+  "outcomes": "results/u-ready-stops-20261026/per-function.jsonl.gz",
+  "applied_options": "",
+  "write_types": "results/u-written-types-20261026/final-types.tsv.gz",
+  "loop_contracts": "results/u-scope-composition-20261026/pipeline/E.jsonl.gz",
+  "raw": "results/u-ready-stops-20261026",
+  "source": "results/wk-ready-verification-20261026-pilot",
+  "scope": "completed selected direct-load snapshot only; not whole-image or post-A-D",
+  "compiler_changed": false,
+  "verifier_changed": false,
+  "new_KVM_runs": 0
+}
