@@ -1,0 +1,81 @@
+function,source_id,source_selection_class,E_candidate,loops,finite,observed,atomic,walks,unknown,call_exit_loops,assembly_exit_loops,unknown_call_exit_loops,unknown_assembly_exit_loops,verifier_message
+cpuhp_ap_sync_alive,2890,eligible,True,1,0,1,0,0,0,0,0,0,0,infinite loop detected at insn 12
+will_become_orphaned_pgrp,2926,eligible,True,1,0,1,0,0,0,0,0,0,0,infinite loop detected at insn 110
+tasklet_unlock_spin_wait,2985,eligible,True,1,0,1,0,0,0,0,0,0,0,infinite loop detected at insn 8
+__region_intersects,3035,all unknown loops have called exits,False,3,0,0,0,2,1,1,0,1,0,infinite loop detected at insn 264
+ns_tree_lookup_rcu,3927,eligible,True,6,0,6,0,0,0,0,0,0,0,infinite loop detected at insn 36
+is_rlimit_overlimit,4099,eligible,True,1,0,1,0,0,0,0,0,0,0,infinite loop detected at insn 39
+analyze_patch_site,1180,other unknown exit shapes,False,1,0,0,0,0,1,0,0,0,0,infinite loop detected at insn 96
+__cyc2ns_read,1246,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 9
+cyc2ns_read_begin,1247,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 29
+native_sched_clock,1249,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 8
+early_parse_cmdline,1741,all unknown loops have called exits,False,1,0,0,0,0,1,1,0,1,0,infinite loop detected at insn 46
+__acpi_acquire_global_lock,1844,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 32
+delay_with_tsc,2237,eligible,True,1,0,1,0,0,0,1,1,0,0,infinite loop detected at insn 9
+read_hpet,2293,eligible,True,1,0,1,0,0,0,0,0,0,0,infinite loop detected at insn 68
+do_kernel_range_flush,2532,other unknown exit shapes,False,1,0,0,0,0,1,0,0,0,0,infinite loop detected at insn 28
+panic_smp_self_stop,2788,other unknown exit shapes,False,1,0,0,0,0,1,0,0,0,0,infinite loop detected at insn 3
+pick_earliest_pushable_dl_task,4669,mixed unknown exit shapes,False,3,0,0,0,1,2,1,1,1,1,infinite loop detected at insn 65
+local_clock_noinstr,4803,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 30
+kmsg_dump_rewind,5179,eligible,True,1,0,1,0,0,0,0,0,0,0,infinite loop detected at insn 8
+__printk_cpu_sync_wait,5195,eligible,True,1,0,1,0,0,0,0,0,0,0,infinite loop detected at insn 5
+devkmsg_llseek,5238,eligible,True,1,0,1,0,0,0,0,0,0,0,infinite loop detected at insn 19
+prb_first_seq,5301,all unknown loops have called exits,False,1,0,0,0,0,1,1,0,1,0,infinite loop detected at insn 466
+ktime_real_to_base_clock,6399,eligible,True,2,0,2,0,0,0,1,1,0,0,infinite loop detected at insn 57
+ktime_get_resolution_ns,6409,eligible,True,2,0,2,0,0,0,0,0,0,0,infinite loop detected at insn 8
+ktime_get_coarse_with_offset,6416,eligible,True,2,0,2,0,0,0,0,0,0,0,infinite loop detected at insn 20
+ktime_get_coarse_real_ts64,6418,eligible,True,2,0,2,0,0,0,0,0,0,0,infinite loop detected at insn 20
+ktime_expiry_to_cycles,6438,eligible,True,2,0,2,0,0,0,0,0,0,0,infinite loop detected at insn 24
+ktime_get_coarse_real_ts64_mg,6451,eligible,True,2,0,2,0,0,0,0,0,0,0,infinite loop detected at insn 10
+trace_pid_list_is_set,7527,eligible,True,2,0,2,0,0,0,0,0,0,0,infinite loop detected at insn 78
+hash_contains_ip,6837,eligible,True,2,0,2,0,0,0,0,0,0,0,infinite loop detected at insn 151
+ops_references_ip,6829,eligible,True,1,0,1,0,0,0,0,0,0,0,infinite loop detected at insn 146
+ftrace_lookup_ip,6831,eligible,True,1,0,1,0,0,0,0,0,0,0,infinite loop detected at insn 60
+ftrace_find_tramp_ops_next,6912,eligible,True,1,0,1,0,0,0,1,0,0,0,infinite loop detected at insn 36
+rb_validate_buffer,7098,all unknown loops have called exits,False,1,0,0,0,0,1,1,0,1,0,infinite loop detected at insn 59
+llist_add,7848,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 25
+bpf_link_inc_not_zero,8532,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 14
+fill_from_stack,9085,other unqualified,False,1,1,0,0,0,0,0,0,0,0,infinite loop detected at insn 298
+__arg_track_join,9086,other unqualified,False,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 125
+arg_merge_offsets,9095,other unknown exit shapes,False,3,0,0,0,0,3,0,0,0,0,infinite loop detected at insn 92
+lookup_nulls_elem_raw,9192,eligible,True,2,0,2,0,0,0,2,0,0,0,infinite loop detected at insn 52
+lookup_elem_raw,9197,eligible,True,1,0,1,0,0,0,1,0,0,0,infinite loop detected at insn 48
+btf_type_skip_modifiers,9578,other unknown exit shapes,False,3,0,0,0,2,1,0,0,0,0,infinite loop detected at insn 186
+btf_is_dynptr_ptr,9729,other unknown exit shapes,False,4,0,0,0,3,1,0,0,0,0,infinite loop detected at insn 125
+is_range_tree_set,9863,other unknown exit shapes,False,1,0,0,0,0,1,0,0,0,0,infinite loop detected at insn 99
+ebpfos_binding_invocation_enter,9995,eligible,True,1,0,1,0,0,0,1,1,0,0,infinite loop detected at insn 7
+ebpfos_binding_invocation_exit,9996,eligible,True,1,0,1,0,0,0,1,1,0,0,infinite loop detected at insn 16
+ebpfos_binding_retire,10000,eligible,True,1,0,1,0,0,0,1,1,0,0,infinite loop detected at insn 11
+ebpfos_component_gate_try_enter,10020,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 9
+perf_event_groups_first,10386,other unknown exit shapes,False,1,0,0,0,0,1,0,0,0,0,infinite loop detected at insn 72
+task_clock_event_update,10664,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 21
+find_uprobe_rcu,10791,eligible,True,3,0,3,0,0,0,0,0,0,0,infinite loop detected at insn 18
+process_shares_mm,11016,eligible,True,1,0,1,0,0,0,0,0,0,0,infinite loop detected at insn 39
+vma_interval_tree_subtree_search,11824,other unknown exit shapes,False,1,0,0,0,0,1,0,0,0,0,infinite loop detected at insn 77
+vma_interval_tree_iter_next,11826,other unknown exit shapes,False,3,0,0,0,0,3,0,0,0,0,infinite loop detected at insn 61
+anon_vma_interval_tree_iter_first,11831,other unknown exit shapes,False,1,0,0,0,0,1,0,0,0,0,infinite loop detected at insn 131
+anon_vma_interval_tree_iter_next,11832,other unknown exit shapes,False,3,0,0,0,0,3,0,0,0,0,infinite loop detected at insn 39
+inode_set_flags,13465,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 32
+find_filesystem,13600,eligible,True,1,0,0,0,1,0,0,0,0,0,infinite loop detected at insn 32
+__lookup_mnt,13618,eligible,True,1,0,1,0,0,0,0,0,0,0,infinite loop detected at insn 76
+count_mounts,13693,other unknown exit shapes,False,2,0,0,0,1,1,0,0,0,0,infinite loop detected at insn 68
+tree_contains_unbindable,13720,other unknown exit shapes,False,2,0,0,0,1,1,0,0,0,0,infinite loop detected at insn 54
+inode_query_iversion,13923,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 9
+inode_maybe_inc_iversion,13924,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 32
+propagate_mount_busy,14139,eligible,True,3,0,1,0,2,0,1,0,0,0,infinite loop detected at insn 164
+pipe_clear_nowait,14169,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 16
+pde_subdir_find,14604,all unknown loops have called exits,False,1,0,0,0,0,1,1,0,1,0,infinite loop detected at insn 53
+kernfs_get_active,14821,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 17
+utf16s_to_utf8s,14985,all unknown loops have called exits,False,2,0,0,0,0,2,2,0,2,0,infinite loop detected at insn 41
+refcount_dec_not_one,15333,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 18
+errseq_set,15343,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 24
+__genradix_iter_peek_prev,15352,eligible,True,3,2,1,0,0,0,0,0,0,0,infinite loop detected at insn 58
+__genradix_iter_peek,15353,eligible,True,3,2,1,0,0,0,1,1,0,0,infinite loop detected at insn 81
+zlib_adler32,15536,mixed unknown exit shapes,False,3,1,0,0,0,2,1,0,1,0,infinite loop detected at insn 262
+ZSTD_findDecompressedSize,15622,all unknown loops have called exits,False,1,0,0,0,0,1,1,0,1,0,infinite loop detected at insn 18
+ZSTD_decompressBound,15626,other unknown exit shapes,False,1,0,0,0,0,1,0,0,0,0,infinite loop detected at insn 508
+acpi_map_vaddr_lookup,15936,eligible,True,1,0,1,0,0,0,0,0,0,0,infinite loop detected at insn 42
+acpi_data_get_property,16391,eligible,True,2,1,0,0,1,0,1,0,0,0,infinite loop detected at insn 78
+acpi_ps_get_depth_next,16905,eligible,True,2,0,0,0,2,0,1,0,0,0,infinite loop detected at insn 110
+pnp_possible_config,17486,eligible,True,1,0,0,0,1,0,1,1,0,0,infinite loop detected at insn 102
+ldsem_down_read_trylock,17794,all unknown loops have assembly exits,False,1,0,0,0,0,1,1,1,1,1,infinite loop detected at insn 17

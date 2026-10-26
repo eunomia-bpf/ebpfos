@@ -1,0 +1,5 @@
+image,source_id,function,variant,rc,own_body_verdict,load_verification,protocol_rule_used,stock_verifier_attempted,global_root_verified,load_verifier_class,load_verifier_message,load_instructions
+baseline,17486,pnp_possible_config,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 102,171
+baseline,17486,pnp_possible_config,E,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 102,171
+candidate,17486,pnp_possible_config,plain,-22,rejected,verifier_failure,False,True,False,loop_bound,infinite loop detected at insn 102,171
+candidate,17486,pnp_possible_config,E,0,admitted,admitted,True,True,True,,,171

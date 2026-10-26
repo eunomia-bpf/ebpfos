@@ -16,6 +16,9 @@
 namespace ebpfos::scope {
 struct ProtocolLoops {
   unsigned loops = 0, finite = 0, observed = 0, atomic = 0, walks = 0, unknown = 0;
+  // Reporting only; an exit in a known loop does not explain an unknown one.
+  unsigned callExits = 0, assemblyExits = 0;
+  unsigned unknownCallExits = 0, unknownAssemblyExits = 0;
   bool irreducible = false, debug = false, conflicting = false, existing = false;
   bool eligible() const {
     return loops && !unknown && !irreducible && debug && !conflicting &&
@@ -55,8 +58,13 @@ inline ProtocolLoops protocolLoops(llvm::Function &function) {
     SmallVector<BasicBlock *, 8> exits; loop->getExitingBlocks(exits);
     SmallPtrSet<Value *, 32> dependencies;
     SmallVector<Value *, 16> pending;
+    bool callExit = false, assemblyExit = false;
     for (auto *block : exits) {
       auto *terminator = block->getTerminator();
+      // asm goto has exit edges without a BranchInst condition to visit.
+      if (auto *call = dyn_cast<CallBrInst>(terminator)) {
+        callExit = true; assemblyExit |= call->isInlineAsm();
+      }
       if (auto *branch = dyn_cast<BranchInst>(terminator); branch && branch->isConditional())
         pending.push_back(branch->getCondition());
       else if (auto *choice = dyn_cast<SwitchInst>(terminator))
@@ -71,11 +79,16 @@ inline ProtocolLoops protocolLoops(llvm::Function &function) {
       if (auto *load = dyn_cast<LoadInst>(instruction))
         observed |= load->isVolatile() || load->isAtomic();
       atomic |= isa<AtomicCmpXchgInst>(instruction) || isa<AtomicRMWInst>(instruction);
+      if (auto *call = dyn_cast<CallBase>(instruction)) {
+        callExit = true; assemblyExit |= call->isInlineAsm();
+      }
       // A called function's result is opaque here. Its name/attributes do not
       // establish a fresh observation or the source protocol's behavior.
       if (!isa<CallBase>(instruction))
         for (auto &operand : instruction->operands()) pending.push_back(operand.get());
     }
+    result.callExits += callExit;
+    result.assemblyExits += assemblyExit;
     for (auto &phi : loop->getHeader()->phis()) {
       if (!phi.getType()->isPointerTy() || phi.getType()->getPointerAddressSpace() ||
           !dependencies.count(&phi)) continue;
@@ -101,7 +114,11 @@ inline ProtocolLoops protocolLoops(llvm::Function &function) {
     if (atomic) ++result.atomic;
     else if (observed) ++result.observed;
     else if (walk) ++result.walks;
-    else ++result.unknown;
+    else {
+      ++result.unknown;
+      result.unknownCallExits += callExit;
+      result.unknownAssemblyExits += assemblyExit;
+    }
   }
   return result;
 }

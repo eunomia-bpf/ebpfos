@@ -1,0 +1,3 @@
+function,comparison,affected_new_effects,affected_old_effects,allowed,checkable,differences,identical_ir,reason
+pnp_possible_config,unchanged_source,0,0,True,True,[],True,differential_effects_within_contract
+pnp_possible_config,tagged_preparation,,,False,True,[],,source_interface_differs

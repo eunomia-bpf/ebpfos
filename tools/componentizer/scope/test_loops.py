@@ -20,6 +20,9 @@ void forever(void){for(;;)__asm__ volatile("pause");}
 void mixed_unknown(volatile unsigned *p,unsigned n){while(*p){};while(n--)__asm__ volatile("pause");}
 unsigned mixed_finite(volatile unsigned *p,unsigned *q){while(*p){};unsigned n=0;for(unsigned i=0;i<8;++i)n+=q[i];return n;}
 void opaque(volatile unsigned *p){extern unsigned native(void);while(native()){} (void)p;}
+void assembly_exit(void){unsigned x;do {__asm__ volatile("" : "=r"(x));}while(x);}
+void assembly_branch_exit(void){again:__asm__ goto("" : : : : done);goto again;done:;}
+void mixed_exit_loops(volatile unsigned *p,unsigned n){while(*p){unsigned x;__asm__ volatile("" : "=r"(x));if(x)break;}while(n--)__asm__ volatile("pause");}
 __attribute__((btf_decl_tag("loop:other"))) void explicit_contract(volatile unsigned *p){while(*p){}}
 void irreducible(volatile unsigned *p,unsigned x){if(x)goto a;goto b;a:if(*p)goto b;return;b:if(*p)goto a;}
 '''
@@ -50,6 +53,8 @@ def main():
     expected = {'observed': True, 'kept': True, 'atomic_read': True, 'retry': True, 'walk': True,
                 'finite': False, 'counter': False, 'ordinary': False, 'forever': False,
                 'mixed_unknown': False, 'mixed_finite': True, 'opaque': False,
+                'assembly_exit': False, 'assembly_branch_exit': False,
+                'mixed_exit_loops': False,
                 'explicit_contract': False, 'irreducible': False}
     rows = []
     for name, selected in expected.items():
@@ -58,6 +63,17 @@ def main():
         assert data[name]['instructions_unchanged']
         rows.append(dict(case=name,expected_E=int(selected),passed=1))
     assert data['irreducible']['irreducible']
+    assert data['opaque']['call_exit_loops'] == 1
+    assert data['opaque']['assembly_exit_loops'] == 0
+    assert data['opaque']['unknown_call_exit_loops'] == 1
+    for name in ['assembly_exit', 'assembly_branch_exit']:
+        assert data[name]['call_exit_loops'] == 1, data[name]
+        assert data[name]['assembly_exit_loops'] == 1, data[name]
+        assert data[name]['unknown_assembly_exit_loops'] == 1, data[name]
+    rows.append(dict(case='opaque_and_assembly_exits_remain_unqualified',expected_E=0,passed=1))
+    assert data['mixed_exit_loops']['assembly_exit_loops'] == 1
+    assert data['mixed_exit_loops']['unknown_assembly_exit_loops'] == 0
+    rows.append(dict(case='known_loop_exit_does_not_explain_another_unknown_loop',expected_E=0,passed=1))
     run(['llvm-dis-18', out / 'E.bc', '-o', out / 'E.ll'])
     text = (out / 'E.ll').read_text()
     assert 'btf_decl_tag", !"source:kept"' in text

@@ -1,0 +1,2 @@
+function,plain_own,E_own,plain_load,E_load,own_gain,complete_gain,E_used,paired_loss,whole_image_gain_measured,body_executed
+pnp_possible_config,rejected,admitted,verifier_failure,admitted,1,1,True,False,False,False

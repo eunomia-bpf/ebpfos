@@ -1,0 +1,5 @@
+image,variant,function,source_id,ELF_equal_saved_WK,instructions_equal_saved_WK
+baseline,plain,pnp_possible_config,17486,True,True
+candidate,plain,pnp_possible_config,17486,True,True
+baseline,E,pnp_possible_config,17486,False,True
+candidate,E,pnp_possible_config,17486,False,True
