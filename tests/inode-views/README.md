@@ -1,0 +1,27 @@
+The anonymous-inode diagnostic uses Linux's own anonymous-file constructors
+and calls its captured method from a kernel worker, including the held RCU
+reader control. `runtime.process.inode_check` runs that fixture through
+`runtime.link.api.Session` and the saved plan runs through `tools/rt.py session`.
+
+The regular-file observation calls `setattr` and `getattr` through the actual
+inode's captured table fields, 64 times each, from a kernel worker. A file
+reference keeps the inode/path live. The worker owns a mount write reference
+and the inode lock, sets the existing mode and checks the returned attributes.
+The version bodies have no added instrumentation. These are explicit test
+calls, not counts of all VFS traffic or a concurrency proof.
+
+`runtime.process.ramfs_check` builds two pairs of unmodified Linux
+`simple_setattr`/`simple_getattr` bodies from full `fs/libfs.c`. `ramfs.c` checks
+mode changes, shrink/regrow data, holes, descriptor duplication, fork, hard
+links, symbolic links and rename. Reopening under another view must preserve
+the cached inode's original binding. An isolated cached-inode phase checks
+module retention after all creating processes and file descriptors exit;
+removing its final names releases code. A second phase checks coexisting
+views, revocation and unmount cleanup.
+
+The native oracle uses its own configured observer. The ORC and frame-pointer
+images have different `struct module` layouts, so rebuild external modules
+with each image's actual configuration. The native observer needs no module
+BTF registration; replacement modules keep BTF and use the ordinary binding
+checks. [Ramfs analysis and CSVs](../../experiments/rt-linking/ramfs-20261026/analysis.md)
+record both the initial mismatch and successful runs.

@@ -1,0 +1,8 @@
+symbol,storage
+__fentry__,original_kernel_import
+__mark_inode_dirty,original_kernel_import
+generic_fillattr,original_kernel_import
+nop_mnt_idmap,original_kernel_import
+setattr_copy,original_kernel_import
+setattr_prepare,original_kernel_import
+truncate_setsize,original_kernel_import

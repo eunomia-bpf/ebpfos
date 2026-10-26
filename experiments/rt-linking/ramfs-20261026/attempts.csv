@@ -1,0 +1,8 @@
+run,stage,result,worker_calls
+01,native_source_build,two_methods_two_versions_built,0
+02,first_library_and_native_pair,bound_39_ops_pass_native_observer_wrong_module_layout,4096
+03,native_observer_build,archived_native_configuration_no_module_BTF_needed,0
+04,final_library_and_native_pair,pass,4096
+05,command_and_native_pair,pass,4096
+06,anonymous_regression_and_native_pair,pass,1984
+07,frozen_source_checks,5172_allowed_zero_losses,0

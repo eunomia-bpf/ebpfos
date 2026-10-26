@@ -1,0 +1,2 @@
+symbol,type,eligible,target_methods,barriers
+ramfs_file_inode_operations,inode_operations,True,simple_getattr;simple_setattr,

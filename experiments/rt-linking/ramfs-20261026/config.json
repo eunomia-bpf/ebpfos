@@ -1,0 +1,53 @@
+{
+  "kernel_commit": "4acabd25277ae593360cdd60e7e7e1d5cc65d19d",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "inputs": {
+    "bound-image": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "sha256": "47e15a1abec1ff84410783c45f75c7e87f701ef8178856fb5c8bb04b095b67ac"
+    },
+    "native-image": {
+      "path": "/var/tmp/ebpfos-rt-inodes/native-bzImage",
+      "sha256": "847834ff68f287098a7043156a5c20ddcd80b2109f71008b3eee4130c864d1d6"
+    },
+    "binding-ir": {
+      "path": "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "sha256": "40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3"
+    },
+    "bound-config": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/.config",
+      "sha256": "b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0"
+    },
+    "native-config": {
+      "path": "/var/tmp/ebpfos-rt-ramfs/native-build/.config",
+      "sha256": "0feb6d97e1745b9f14794efa0254a2f88148278372e85d3d4712ed4026091295"
+    },
+    "effects-reader": {
+      "path": "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+      "sha256": "98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173"
+    }
+  },
+  "source": "/var/tmp/ebpfos-rt-sockets/source",
+  "build": "/var/tmp/ebpfos-rt-sockets/build",
+  "source_unit": "fs/libfs.c",
+  "recipe": "fs/.libfs.o.cmd",
+  "roots": [
+    "simple_setattr",
+    "simple_getattr"
+  ],
+  "native_source_versions": 2,
+  "executed_native_replacement_bodies": 4,
+  "native_trust": "unmodified C bodies compiled by shared native builder; no replacement BPF admission",
+  "native_oracle": "separate original-native image from inode step with archived frame-pointer config, no replacement module or selected view",
+  "bound_configuration": "ORC, reliable stack walk; unchanged kernel image from scheduler batch",
+  "native_observer": "fresh headers from archived native config; reuse export-name list with MODVERSIONS disabled; Kbuild skips module BTF without native vmlinux; diagnostic observer needs no BTF registration",
+  "kernel_evidence": "bound image/config/caller IR retained in results/rt-scheduler-batch-20261026-01; native image/config retained in results/rt-inode-bindings-20261026-01",
+  "kvm": "qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 512; real clock samples retained",
+  "scope": "one ramfs regular-file inode table; root credentials and default mount mapping; cache retention, aliases, data and attributes; other filesystems and later i_op changes unmeasured",
+  "commands": {
+    "native_prepare": "make -s -C SOURCE O=NATIVE_BUILD LLVM=-18 -j4 olddefconfig modules_prepare; native .config from archived native-config.gz",
+    "observer": "shared runtime.process.inode_check.observer with configured build directory",
+    "library": "python3 -m runtime.process.ramfs_check --source SOURCE --build BUILD --image BOUND --native-image NATIVE --native-observer NATIVE_OBSERVER --binding-ir ORIGINAL --effects-reader READER --work WORK --out OUT",
+    "command": "python3 tools/rt.py session --plan PLAN --sdk SOURCE --libbpf LIBBPF --image BOUND --binding-ir ORIGINAL --effects-reader READER --work WORK --out OUT --mode native-comparison --differential-effects --file ramfs-workload=CLIENT --file rt_ramfs_versions.ko=VERSIONS --file rt_inode_observer.ko=OBSERVER"
+  }
+}

@@ -56,8 +56,12 @@ binding. [Inode KVM steps and CSVs](../experiments/rt-linking/inodes-20261026/an
 exercise Linux anonymous inodes, descriptor sharing and a held RCU reader.
 The unchanged-source versions with an opaque prototype use the existing
 `differential_effects=True` option or `--differential-effects`; the comparison
-grants no access to opaque storage. Other filesystems and later changes to
-inode operations remain unmeasured.
+grants no access to opaque storage. [Ramfs KVM steps and CSVs](../experiments/rt-linking/ramfs-20261026/analysis.md)
+exercise unmodified `simple_setattr` and `simple_getattr` on regular files,
+including data truncation, hard links, renamed paths and cached inodes after
+the creator exits. Two views coexist; revocation restores one while the other
+keeps its binding, and final alias removal or unmount releases code. Other
+filesystems and later changes to inode operations remain unmeasured.
 
 Scheduler-class tables remain at their original addresses because Linux uses
 their identity and address order. For an immutable shared table, pass
