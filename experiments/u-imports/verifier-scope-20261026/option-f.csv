@@ -1,0 +1,8 @@
+metric,value,scope
+original_rows,3111102,offline permission-table candidate; no verifier verdict
+requested_rows,2,offline permission-table candidate; no verifier verdict
+eligible_requests,0,offline permission-table candidate; no verifier verdict
+added_rows,0,offline permission-table candidate; no verifier verdict
+verifier_runs,0,offline permission-table candidate; no verifier verdict
+host_controls,10,type set isolated per function; no value or lifetime authority
+candidate_status,withdrawn,the two exposed own-body writes have no original authority type to widen; whole-image gain unmeasured

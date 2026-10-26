@@ -13,5 +13,20 @@
     "contract": "loop protocol and per-function E reliance must be recorded by compiler metadata; this interface is not implemented",
     "blocked_on": "P/WK post-A-D whole-image rows; no first loop rejection is visible in the retained complete census",
     "new_verifier_runs": 0
+  },
+  "F": {
+    "status": "table-only candidate withdrawn; no product change",
+    "source_table": "results/wk-20261024T075947Z/field-authority.tsv.gz",
+    "requests": "results/u-verifier-scope-20261026/type-requests.tsv",
+    "candidate_source": "results/u-verifier-scope-20261026/withdrawn-type-candidate.tar.gz",
+    "rule": "a requested write is permitted only if its function and BTF type are in that original function's written-type set; stored-value and destination safety remain checked by the existing verifier",
+    "result": {
+      "original_rows": 3111102,
+      "requested_rows": 2,
+      "eligible_requests": 0,
+      "added_rows": 0,
+      "verifier_runs": 0
+    },
+    "frozen_scope": "exact original permission rows preserved, not fresh static admissions or links"
   }
 }
