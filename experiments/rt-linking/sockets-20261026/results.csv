@@ -1,0 +1,13 @@
+step,metric,value,scope
+address_analysis,canonical_tables_refused,49,44 inode; 5 scheduler; no protocol tables in this image
+address_analysis,test_image_socket_tables_eligible,4,Unix stream/dgram/seqpacket and netlink
+library_kvm,session_operations,26,all errno zero
+library_kvm,worker_calls,3584,60 observations; method addresses asserted; worker mm absent
+command_kvm,session_operations,26,same plan through tools/rt.py session
+command_kvm,worker_calls,3584,same socket lifecycle controls
+native_kvm,shared_observations,12,functional rows equal for each of four session actors
+old_image_kvm,session_operations,15,new manager; no new table kfunc in old kernel
+host,focused_tests_passed,59,154 discovered; 95 skipped because optional tools not selected
+host,address_controls_passed,7,Clang/LLVM source controls
+frozen_source,3707_losses,0,not verifier admission replay
+frozen_source,1465_losses,0,not verifier admission replay

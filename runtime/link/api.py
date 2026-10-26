@@ -17,8 +17,8 @@ class Session:
         self.commands.append(dict(op='baseline', function=function, source=str(source)))
         return self
 
-    def link(self, name, bindings, *, backend):
-        self.commands.append(dict(op='prepare', name=name, bindings=bindings, backend=backend))
+    def link(self, name, bindings, *, backend, **options):
+        self.commands.append(dict(op='prepare', name=name, bindings=bindings, backend=backend, **options))
         return self
 
     def select(self, name=None):
@@ -27,6 +27,18 @@ class Session:
 
     def execute(self, argv, **options):
         self.commands.append(dict(op='exec', argv=list(argv), **options))
+        return self
+
+    def spawn(self, name, argv, **options):
+        self.commands.append(dict(op='spawn', id=name, argv=list(argv), **options))
+        return self
+
+    def join(self, name):
+        self.commands.append(dict(op='join', id=name))
+        return self
+
+    def revoke(self, name):
+        self.commands.append(dict(op='revoke', name=name))
         return self
 
     def unlink(self, name):

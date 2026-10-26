@@ -115,6 +115,21 @@ int main(int argc,char **argv){
   std::map<std::string,std::vector<unsigned>> ids;
   for(unsigned id=1;id<btf__type_cnt(types);++id){auto *type=btf__type_by_id(types,id);if(btf_kind(type)==BTF_KIND_FUNC)ids[btf__name_by_offset(types,type->name_off)].push_back(id);}
   auto function_id=[&](const std::string &name){if(ids[name].size()!=1)throw std::runtime_error("missing or ambiguous native function: "+name);return ids[name][0];};
+  auto configure_tables=[&](int descriptor,const llvm::json::Object &command){
+   auto *tables=command.getArray("_tables");if(!tables)return 0;
+   for(size_t offset=0;offset<tables->size();){
+    rt_object_request request{};request.operation=6;request.descriptor=descriptor;
+    for(;offset<tables->size()&&request.count<RT_OBJECT_CAPACITY;++offset){
+     auto *table=(*tables)[offset].getAsObject();if(!table)throw std::runtime_error("invalid operations table");
+     auto name=string(*table,"symbol"),type=string(*table,"type");
+     auto id=btf__find_by_name_kind(types,type.c_str(),BTF_KIND_STRUCT);
+     if(id<=0||name.empty()||name.size()>=sizeof(request.tables[0].symbol))throw std::runtime_error("unresolved operations table");
+     auto &target=request.tables[request.count++];target.type=id;memcpy(target.symbol,name.c_str(),name.size()+1);
+    }
+    int error=policy.call(request);if(error)return error;
+   }
+   return 0;
+  };
   std::map<std::string,int> views;std::map<std::string,std::unique_ptr<ObjectJob>> jobs;
   std::string selected_view;
   using SourceLease=RtSourceLease;
@@ -281,7 +296,9 @@ int main(int argc,char **argv){
      }
     }
     if(error && source_allowed)reason=unsupported_fields?"source_field_authority_unsupported":"replacement_load_refused";
-    if(!error){error=policy.call(request);if(!error){
+    if(!error){error=policy.call(request);
+     if(!error){error=configure_tables(request.descriptor,*command);if(error){close(request.descriptor);request.descriptor=-1;--policy.publications;}}
+     if(!error){
      views[name]=request.descriptor;leases.push_back(request.descriptor);
      view_code.erase(name);view_members.erase(name);composed_views.erase(name);
      SourceLease lease{session_owner+std::to_string(index),name,verified_comparison ? "program" : "module_btf",{}};
@@ -308,6 +325,8 @@ int main(int argc,char **argv){
     }}
     result["reason"]=reason;result["compared_versions"]=compared;result["kernel_publications"]=policy.publications-before;
     result["resident_views"]=int64_t(views.size());result["descriptor"]=request.descriptor;result["name"]=name;
+    result["operations_tables"]=int64_t(error?0:command->getArray("_tables")?command->getArray("_tables")->size():0);
+    if(auto *refusals=command->get("_table_refusals"))result["table_refusals"]=*refusals;
     result["replacement_verified"]=verified_comparison&&!error;
     result["program_ids"]=std::move(program_ids);
     if(!program_sizes.empty())result["program_sizes"]=std::move(program_sizes);
@@ -328,6 +347,7 @@ int main(int argc,char **argv){
       members[function]=view_members.at(source).at(function);
      }
      error=policy.call(request);
+     if(!error){error=configure_tables(request.descriptor,*command);if(error){close(request.descriptor);request.descriptor=-1;--policy.publications;}}
      if(!error){views[name]=request.descriptor;leases.push_back(request.descriptor);view_code.erase(name);view_members[name]=std::move(members);composed_views.insert(name);result["kernel_publications"]=1;result["descriptor"]=request.descriptor;}
      result["reason"]="reuse_checked_members";result["functions"]=int64_t(error?0:view_members.at(name).size());
     }

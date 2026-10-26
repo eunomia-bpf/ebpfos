@@ -18,6 +18,7 @@ def main():
     parser.add_argument('--file',action='append',default=[],help='Guest basename=host file')
     parser.add_argument('--followup-plan',type=Path,action='append',default=[],help='Run another independent controller in the same boot after this plan')
     parser.add_argument('--effects-reader',type=Path,help='retained shared source-effects executable for a reproducible replay')
+    parser.add_argument('--binding-ir',type=Path,help='complete original configured image IR, before binding hooks, for table address-use analysis')
     parser.add_argument('--differential-effects',action='store_true',
                         help='compare change-dependent effects and retain complete original field authority')
     parser.add_argument('--mode',choices=['protected','native-comparison','verified-comparison','mixed-comparison'],default='mixed-comparison',
@@ -26,7 +27,7 @@ def main():
 
 
 def run_session(*, sdk, libbpf, image, work, out, plan=None, session=None,
-                file=(), followup_plan=(), effects_reader=None,
+                file=(), followup_plan=(), effects_reader=None, binding_ir=None,
                 differential_effects=False, mode="mixed-comparison"):
     """Run an object session through the same path as tools/rt.py.
 
@@ -39,7 +40,7 @@ def run_session(*, sdk, libbpf, image, work, out, plan=None, session=None,
     if (plan is None) == (session is None):
         raise ValueError('supply exactly one plan or session')
     args = SimpleNamespace(**locals())
-    for name in ['sdk', 'libbpf', 'image', 'work', 'out', 'plan', 'session', 'effects_reader']:
+    for name in ['sdk', 'libbpf', 'image', 'work', 'out', 'plan', 'session', 'effects_reader', 'binding_ir']:
         value = getattr(args, name)
         if value is not None:
             setattr(args, name, Path(value))
@@ -51,7 +52,7 @@ def run_session(*, sdk, libbpf, image, work, out, plan=None, session=None,
         (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=command,rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr))
         if q.returncode:raise RuntimeError(label+': '+q.stderr.decode(errors='replace')[-2000:])
         return q.stdout
-    for name in ['runtime/process/object_link.py','runtime/link/api.py','runtime/link/sdk.py','runtime/link/pipeline.py','runtime/link/host/object_link.cpp','runtime/link/host/native_btf.h','runtime/link/host/source_compatibility.h','runtime/link/host/source_registry.h','tools/componentizer/effects/contract.h','tools/componentizer/effects/field_authority.h','tools/componentizer/idioms/field_authority.c','runtime/link/host/object_views.bpf.c','runtime/link/include/object_views.h','runtime/link/host/native_policy.h','runtime/link/host/native_entries.bpf.c','runtime/link/include/native_entries.h']:
+    for name in ['runtime/process/object_link.py','runtime/link/api.py','runtime/link/sdk.py','runtime/link/operations.py','runtime/link/pipeline.py','runtime/link/host/object_link.cpp','runtime/link/host/native_btf.h','runtime/link/host/source_compatibility.h','runtime/link/host/source_registry.h','tools/componentizer/effects/contract.h','tools/componentizer/effects/field_authority.h','tools/componentizer/idioms/field_authority.c','runtime/link/host/object_views.bpf.c','runtime/link/include/object_views.h','runtime/link/host/native_policy.h','runtime/link/host/native_entries.bpf.c','runtime/link/include/native_entries.h']:
         (out/(name.replace('/','-')+'.gz')).write_bytes(gzip.compress((ROOT/name).read_bytes()))
     # Derive contracts in the framework, rather than trusting a caller-written
     # effects JSON. Native code and its source IR remain trusted build inputs.
@@ -68,6 +69,8 @@ def run_session(*, sdk, libbpf, image, work, out, plan=None, session=None,
     for index,path in enumerate(args.followup_plan,1):
         extra=json.loads(path.read_text())['commands'];lengths.append(len(extra));commands.extend(extra)
         (out/('input-plan-'+str(index)+'.json.gz')).write_bytes(gzip.compress(path.read_bytes()))
+    from runtime.link.operations import tables, attach
+    attach(commands, tables(args.binding_ir, work, out, run) if args.binding_ir else [])
     for command in commands:
         if isinstance(command.get('expect_errno'),dict):command['expect_errno']=command['expect_errno'][args.mode]
         members=[command] if command.get('op')=='baseline' else command.get('bindings',[]) if command.get('op') in ['prepare','prepare_global'] else []

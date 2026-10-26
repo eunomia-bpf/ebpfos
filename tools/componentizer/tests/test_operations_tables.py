@@ -1,0 +1,80 @@
+"""Copying operations must preserve native table equality and ordering."""
+import json
+from pathlib import Path
+import shlex
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+class OperationsTables(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.scratch = tempfile.TemporaryDirectory(prefix='rt-table-use-', dir='/var/tmp')
+        cls.work = Path(cls.scratch.name)
+        cls.tool = cls.work/'operations-tables'
+        flags = shlex.split(subprocess.check_output([
+            'llvm-config-18', '--cxxflags', '--ldflags', '--system-libs', '--libs', 'core', 'irreader'], text=True))
+        subprocess.run(['clang++-18', '-O2', ROOT/'tools/componentizer/operations_tables.cpp',
+                        *flags, '-std=c++17', '-o', cls.tool], check=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.scratch.cleanup()
+
+    def analyze(self, observation, debug=False):
+        source = self.work/'case.c'
+        source.write_text('''
+struct ops {int (*method)(void *);};
+struct object {long flags; const struct ops *ops;};
+int method(void *p) {return 3;}
+const struct ops first = {.method=method};
+const struct ops second = {.method=method};
+void create(struct object *p, int select) {p->ops=select?&first:&second;}
+int invoke(struct object *p) {return p->ops->method(p);}
+''' + observation)
+        ir = self.work/'case.bc'
+        subprocess.run(['clang-18', '-O1', '-fno-inline', *(['-g', '-fstandalone-debug'] if debug else []),
+                        '-emit-llvm', '-c', source, '-o', ir], check=True)
+        return {row['symbol']: row for row in json.loads(subprocess.check_output([self.tool, ir, 'ops']))['tables']}
+
+    def test_method_dispatch_keeps_both_tables_copyable(self):
+        self.assertTrue(all(row['eligible'] for row in self.analyze('').values()))
+
+    def test_inode_style_literal_identity_refuses_observed_table(self):
+        rows = self.analyze('int bad(struct object *p) {return p->ops == &first;}')
+        self.assertFalse(rows['first']['eligible'])
+        self.assertTrue(rows['second']['eligible'])
+
+    def test_scheduler_style_order_refuses_observed_table(self):
+        rows = self.analyze('int above(struct object *p) {return p->ops < &first;}')
+        self.assertIn('table_address_ordering', rows['first']['barriers'])
+
+    def test_dynamic_identity_cannot_hide_behind_method_dispatch(self):
+        rows = self.analyze('int same(struct object *a, struct object *b) {return a->ops == b->ops;}')
+        self.assertTrue(all(not row['eligible'] for row in rows.values()))
+
+    def test_null_test_preserves_native_meaning(self):
+        self.assertTrue(all(row['eligible'] for row in self.analyze('int absent(struct object *p) {return !p->ops;}').values()))
+
+    def test_external_pointer_consumer_is_not_assumed_to_dispatch(self):
+        rows = self.analyze('extern void consume(const struct ops *); void escape(struct object *p) {consume(p->ops);}')
+        self.assertTrue(all(not row['eligible'] for row in rows.values()))
+
+    def test_nontrivial_debug_expression_does_not_invent_an_owner(self):
+        code = '''
+struct embedded {long flags; const struct ops *ops; long inode;};
+long inode_value(struct embedded *p) {return p->inode;}
+void inherit(long *inode, struct object *parent) {
+ struct embedded *next = (void *)((char *)inode - __builtin_offsetof(struct embedded, inode));
+ next->ops = parent->ops;
+}
+'''
+        self.assertTrue(all(not row['eligible'] for row in self.analyze(code, debug=True).values()))
+        self.assertTrue(all(not row['eligible'] for row in self.analyze(code).values()))
+
+
+if __name__ == '__main__':
+    unittest.main()

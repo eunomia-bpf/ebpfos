@@ -1,0 +1,15 @@
+image,primary_failure,tables,all_barrier_incidence,scope
+canonical,dynamic_table_comparison,40,40,address-use analysis; not verifier failures
+canonical,table_address_escape,9,15,address-use analysis; not verifier failures
+canonical,table_address_comparison,0,8,address-use analysis; not verifier failures
+canonical,dynamic_table_ordering,0,5,address-use analysis; not verifier failures
+canonical,unresolved_table_address_use,0,5,address-use analysis; not verifier failures
+canonical,table_initializer_escape,0,3,address-use analysis; not verifier failures
+canonical,table_address_ordering,0,1,address-use analysis; not verifier failures
+native,dynamic_table_comparison,39,39,address-use analysis; not verifier failures
+native,table_address_escape,10,16,address-use analysis; not verifier failures
+native,table_address_comparison,0,8,address-use analysis; not verifier failures
+native,dynamic_table_ordering,0,5,address-use analysis; not verifier failures
+native,unresolved_table_address_use,0,5,address-use analysis; not verifier failures
+native,table_initializer_escape,0,3,address-use analysis; not verifier failures
+native,table_address_ordering,0,1,address-use analysis; not verifier failures

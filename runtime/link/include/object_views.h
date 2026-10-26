@@ -8,6 +8,7 @@
 struct rt_object_source { __u32 native_function, replacement; };
 struct rt_verified_object_source { __u32 program, native_function, compiled_function; };
 struct rt_object_import { __u32 view, native_function; };
+struct rt_object_table { __u32 type; char symbol[128]; };
 struct rt_object_request {
  __u32 operation, count, native_btf, program_type;
  __u64 generation;
@@ -15,5 +16,6 @@ struct rt_object_request {
  struct rt_object_source sources[RT_OBJECT_CAPACITY];
  struct rt_verified_object_source verified[RT_OBJECT_CAPACITY];
  struct rt_object_import imports[RT_OBJECT_CAPACITY];
+ struct rt_object_table tables[RT_OBJECT_CAPACITY];
 };
 #endif

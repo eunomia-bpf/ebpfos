@@ -34,11 +34,24 @@ session.write("plan.json")
 shared-state compatibility and BTF/ABI checks apply through the shared runner.
 Selection controls future object creation. Unlink clears that selection and
 closes the controller's lease; already-created objects retain their tables and
-code until their callbacks finish. The current automatic creation hook covers
-file operations. The common BTF table preparer also supports inode, socket and
-scheduler-class table shapes, but their general Linux publication paths are
-still pending. Scheduler table addresses encode identity and priority order;
-prepared copies must not replace those identity pointers.
+code until their callbacks finish. Automatic creation hooks cover file
+operations and socket protocol operations. Socket links also supply
+`binding_ir=Path("original-image.bc")` to `Session.run`, or
+`--binding-ir original-image.bc` to the command. This is the complete configured
+Linux image IR before the binding hooks; the linker analyzes table address
+uses and leaves refused tables global. Source-to-image correspondence remains
+a trusted build input. The socket hook runs after protocol creation, shares the
+listener's table lease with accepted sockets, and releases it at final inode
+free. Kernel-created sockets stay global. [Socket KVM steps and CSVs](../experiments/rt-linking/sockets-20261026/analysis.md)
+cover Unix stream, datagram and sequenced-packet tables plus netlink in the
+test configuration. Other protocols and later changes to socket operations
+remain unmeasured.
+
+The common BTF table preparer supports inode and scheduler-class shapes;
+their general Linux publication paths remain pending. Table address equality
+can encode inode identity; scheduler addresses also encode priority order.
+Prepared copies must preserve those meanings before installation. The
+current conservative image analysis refuses these tables.
 
 
 The shared entry point is `python3 tools/rt.py`: [source compilation andnamed linking](SOURCE.md), then [matched workload measurement](MEASUREMENT.md). Measurement uses the same public named controller andprepared objects;the client,builder,reader andfixed four-arm runner live here. The sections below retain the separately scoped compiled-runtime algorithms andtheir evidence.
