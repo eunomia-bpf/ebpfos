@@ -1,0 +1,35 @@
+copy,arm,metric,samples,median,unit,source
+1,sched_ext,attach_observed,6,75.9354655,ms,experiments/eval/sched-ext-switch-20261026/summary.csv
+1,sched_ext,signal_syscall,6,0.060011,ms,experiments/eval/sched-ext-switch-20261026/summary.csv
+1,sched_ext,detach_observed,6,50.0091865,ms,experiments/eval/sched-ext-switch-20261026/summary.csv
+1,sched_ext,loader_exit,6,50.026877,ms,experiments/eval/sched-ext-switch-20261026/summary.csv
+2,sched_ext,attach_observed,6,73.6069185,ms,experiments/eval/sched-ext-switch-20261026/summary.csv
+2,sched_ext,signal_syscall,6,0.058562,ms,experiments/eval/sched-ext-switch-20261026/summary.csv
+2,sched_ext,detach_observed,6,38.032566,ms,experiments/eval/sched-ext-switch-20261026/summary.csv
+2,sched_ext,loader_exit,6,38.0502665,ms,experiments/eval/sched-ext-switch-20261026/summary.csv
+initial,native,kernel_call_loop,9,45.17924118041992,ns/call,experiments/eval/baseline-replays-20261026/copies.csv
+initial,livepatch,kernel_call_loop,9,68.33014678955078,ns/call,experiments/eval/baseline-replays-20261026/copies.csv
+initial,trampoline,kernel_call_loop,9,72.45827102661133,ns/call,experiments/eval/baseline-replays-20261026/copies.csv
+initial,livepatch,TTY_worker_CPU_ratio,9,0.9079289984230021,ratio to native,experiments/eval/baseline-replays-20261026/copies.csv
+initial,livepatch,install_syscall,9,76.155515,ms,experiments/eval/baseline-replays-20261026/copies.csv
+initial,livepatch,install_completion,9,1492.549589,ms,experiments/eval/baseline-replays-20261026/copies.csv
+initial,livepatch,disable_syscall,9,0.380228,ms,experiments/eval/baseline-replays-20261026/copies.csv
+initial,livepatch,disable_completion,9,1783.78029,ms,experiments/eval/baseline-replays-20261026/copies.csv
+initial,livepatch,unload_syscall,9,27.21079,ms,experiments/eval/baseline-replays-20261026/copies.csv
+initial,trampoline,TTY_worker_CPU_ratio,9,0.9611115014403148,ratio to native,experiments/eval/baseline-replays-20261026/copies.csv
+initial,trampoline,load-trampoline_syscall,9,80.718241,ms,experiments/eval/baseline-replays-20261026/copies.csv
+initial,trampoline,unload_syscall,9,72.166302,ms,experiments/eval/baseline-replays-20261026/copies.csv
+initial,sched_ext,SHA256_workload_wall_ratio,6,1.0603482803385895,ratio to native,experiments/eval/baseline-replays-20261026/copies.csv
+replay,native,kernel_call_loop,9,46.576778411865234,ns/call,experiments/eval/baseline-replays-20261026/copies.csv
+replay,livepatch,kernel_call_loop,9,70.41865539550781,ns/call,experiments/eval/baseline-replays-20261026/copies.csv
+replay,trampoline,kernel_call_loop,9,76.05527114868164,ns/call,experiments/eval/baseline-replays-20261026/copies.csv
+replay,livepatch,TTY_worker_CPU_ratio,9,0.9953708531504042,ratio to native,experiments/eval/baseline-replays-20261026/copies.csv
+replay,livepatch,install_syscall,9,61.813208,ms,experiments/eval/baseline-replays-20261026/copies.csv
+replay,livepatch,install_completion,9,1672.871147,ms,experiments/eval/baseline-replays-20261026/copies.csv
+replay,livepatch,disable_syscall,9,0.237706,ms,experiments/eval/baseline-replays-20261026/copies.csv
+replay,livepatch,disable_completion,9,1781.873022,ms,experiments/eval/baseline-replays-20261026/copies.csv
+replay,livepatch,unload_syscall,9,22.034772,ms,experiments/eval/baseline-replays-20261026/copies.csv
+replay,trampoline,TTY_worker_CPU_ratio,9,0.9870678327065114,ratio to native,experiments/eval/baseline-replays-20261026/copies.csv
+replay,trampoline,load-trampoline_syscall,9,76.284648,ms,experiments/eval/baseline-replays-20261026/copies.csv
+replay,trampoline,unload_syscall,9,74.172099,ms,experiments/eval/baseline-replays-20261026/copies.csv
+replay,sched_ext,SHA256_workload_wall_ratio,6,1.0554486616893295,ratio to native,experiments/eval/baseline-replays-20261026/copies.csv

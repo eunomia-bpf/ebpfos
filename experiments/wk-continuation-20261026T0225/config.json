@@ -1,0 +1,8 @@
+{
+  "raw": "results/wk-continuation-20261026T0225",
+  "observation": "results/wk-continuation-20261026T0225/observation-20261026T022756.481492Z.json.gz",
+  "study": "experiments/wk-change-rerun-20261026/config.json",
+  "baseline_switch": "experiments/eval/sched-ext-switch-20261026/config.json",
+  "baseline_previous": "experiments/eval/baseline-replays-20261026/config.json",
+  "tier_source": "experiments/wk-census-tiers-20261026/results.csv"
+}

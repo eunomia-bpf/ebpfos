@@ -1,0 +1,9 @@
+metric,value,source
+census_supervisor_active,1,results/wk-continuation-20261026T0225/status-readback.json.gz
+census_worker_active,1,results/wk-continuation-20261026T0225/status-readback.json.gz
+regression_matrix_changed,0,results/wk-continuation-20261026T0225/status-readback.json.gz
+sched_ext_switch_KVM_copies,2,results/wk-continuation-20261026T0225/status-readback.json.gz
+sched_ext_switch_cycles,12,results/wk-continuation-20261026T0225/status-readback.json.gz
+sched_ext_switch_clean_exits,12,results/wk-continuation-20261026T0225/status-readback.json.gz
+new_policy_compiler_calls,0,results/wk-continuation-20261026T0225/status-readback.json.gz
+new_measurement_controller_builds,1,results/wk-continuation-20261026T0225/status-readback.json.gz
