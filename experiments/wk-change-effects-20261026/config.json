@@ -1,0 +1,20 @@
+{
+  "raw": "results/wk-change-effects-20261026",
+  "source_study": "results/wk-change-rerun-20261026/compile/study",
+  "previous_report": "experiments/wk-change-rerun-20261026/study/results.csv",
+  "effects_results": "results/u-callback-returns-20261026/study",
+  "effects_source_commit": "560e9c89af",
+  "effects_source_snapshot": "results/u-callback-returns-20261026/source-preparation.json",
+  "reader": "results/u-callback-returns-20261026/before-reader.gz",
+  "checker": "results/u-callback-returns-20261026/checker.gz",
+  "native_report": "experiments/v-linking/f1-table-types-20261026/results.csv",
+  "native_source_commit": "111d089856",
+  "scope": "join existing completed effects replay and native KVM output; no compiler or KVM rerun",
+  "compiler_identity": "results/wk-change-rerun-20261026/readback.json.gz",
+  "census_source": "results/wk-20261026T031352Z",
+  "STATUS": "not modified or submitted by WK; U latest commit 06:40:59 UTC; next eligible 07:10:59 UTC",
+  "reader_sha256": "124b08a23141f145ed19ca63cd56c72590449b7f9152f606eb8d3d610e75c9c2",
+  "checker_sha256": "2d95418972854738171279d0115a8e2e5c89e1c3bb566cbfda731550a0bb472d",
+  "reader_matches_retained": true,
+  "effects_source_archive": "results/u-callback-returns-20261026/source.tar.gz"
+}

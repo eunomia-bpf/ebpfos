@@ -1,0 +1,21 @@
+metric,before,after,unit,scope
+compiled,74,74,functions,compiler and verifier results unchanged
+direct_admitted,2,2,functions,compiler and verifier results unchanged
+checks_admitted,0,0,functions,compiler and verifier results unchanged
+verifier_reached,57,57,fixes,compiler and verifier results unchanged
+binding_failed,4,4,fixes,compiler and verifier results unchanged
+unreached_without_binding,41,41,fixes,compiler and verifier results unchanged
+effects_replay_tested,103,103,pairs,same retained source pairs; callback-return checker repair
+effects_replay_complete,23,23,pairs,same retained source pairs; callback-return checker repair
+effects_replay_allowed,6,3,pairs,same retained source pairs; callback-return checker repair
+effects_replay_unresolved,80,80,pairs,same retained source pairs; callback-return checker repair
+effects_replay_both_direct,1,0,pairs,same retained source pairs; callback-return checker repair
+whole_fix_source_effects_allowed,,3,fixes,source-effects gate alone; none also admitted directly
+changed_body_publications,0,0,publications,no publication attempted
+changed_body_execution_runs,0,0,runs,no changed-body execution attempted
+canonical_native_source_selections,14602,14607,source selections,V completed KVM run; native staged exceptions
+physical_native_entries,14636,14639,entry bodies,distinct from canonical source-selection count
+native_prepared_unsupported,33,28,source selections,recorded source plans; not the full denominator
+compiler_calls_this_join,0,0,calls,existing-output join only
+KVM_runs_this_join,0,0,runs,existing-output join only
+WK_STATUS_commits_this_step,0,0,commits,latest STATUS committed by U at 06:40:59 UTC; next eligible 07:10:59 UTC
