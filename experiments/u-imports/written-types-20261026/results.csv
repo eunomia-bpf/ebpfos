@@ -1,0 +1,12 @@
+metric,value
+source_functions,20965
+source_write_sites,69522
+type_rows,191837
+typed_write_rows,44504
+functions_with_written_types,7847
+function_type_pairs,12553
+unresolved_destinations,26934
+callee_or_opaque_effects,120399
+changed_default_output_files,0
+new_KVM_runs,0
+new_links,0

@@ -69,6 +69,8 @@ static cl::opt<std::string> WriterEffects("writer-effects", cl::init(""),
 static cl::opt<std::string> ArgumentBounds("argument-bounds", cl::init(""),
     cl::desc("whole-source integer call/return evidence; never unchecked contracts"));
 static cl::opt<std::string> ConstructionCalls("construction-calls", cl::init(""));
+static cl::opt<std::string> WriteTypes("write-types", cl::init(""),
+    cl::desc("source-written type inventory for option F; grants no field permission"));
 static cl::opt<bool> CompleteImage("complete-image", cl::init(false),
     cl::desc("close argument caller graphs only within this complete source image"));
 
@@ -1881,17 +1883,24 @@ int main(int argc,char **argv) {
     if (ec) { errs()<<ec.message()<<'\n';return 1; }
     *loadTable<<"function\tbtf_id\toffset\tsize\n";
   }
+  std::unique_ptr<raw_fd_ostream> writeTypes;
+  if(!WriteTypes.empty()) {
+    writeTypes=std::make_unique<raw_fd_ostream>(WriteTypes,ec);
+    if(ec) {errs()<<ec.message()<<'\n';return 1;}
+    *writeTypes<<"function\tinstruction\tbtf_id\ttype\tsource\n";
+  }
   table<<"function\tbtf_id\toffset\tsize\n";
   report<<"id\tfunction\tsite\torigin\targument\tbtf_id\ttype\toffset\tsize\tvolatile\tatomic\tstatus\tfield_or_reason\n";
   unsigned functions=0,sites=0,fields=0,globals=0,stack=0,unresolved=0;
   std::set<std::string> fieldFunctions;
   for (Function &function:*module) {
     if (function.isDeclaration() || function.isIntrinsic()) continue;
-    unsigned id=functions++,site=0;
+    unsigned id=functions++,site=0,instructionIndex=0;
     auto *signature=prototype(function,image);
     std::set<std::tuple<unsigned,uint64_t,unsigned>> declarations;
     std::set<std::tuple<unsigned,uint64_t,unsigned>> loadDeclarations;
     for (Instruction &instruction:instructions(function)) {
+      ++instructionIndex;
       // The existing MC decoder describes a source BTS/BTR/BTC without
       // lowering it. Register indices address signed bit strings; immediate
       // indices wrap inside one word. Name only scalar native word slots,
@@ -1961,7 +1970,44 @@ int main(int argc,char **argv) {
         destination=operation->address;value=operation->value;sourceBytes=operation->bytes;
         atomic=true;isVolatile=true;
       }
-      if (!destination) continue;
+      if (!destination) {
+        if(writeTypes && instruction.mayWriteToMemory())
+          *writeTypes<<function.getName()<<'\t'<<instructionIndex
+              <<"\t0\t\tcallee_or_opaque_effect\n";
+        continue;
+      }
+      if(writeTypes) {
+        std::map<unsigned,std::string> roots;
+        // Source GEP/debug layouts do not require a fixed offset or a BPF
+        // word-sized store. Existing bindings add declared argument/global,
+        // loaded-pointee and per-CPU views. Neither analysis supplies pointer
+        // trust, index bounds, stored-value facts or field permissions.
+        for(unsigned root:SourceAccesses->writeTypes(destination))
+          roots.emplace(root,"source_layout");
+        uint64_t writeBytes=sourceBytes;
+        if(!writeBytes && value) {
+          TypeSize width=module->getDataLayout().getTypeStoreSize(value->getType());
+          if(!width.isScalable())writeBytes=width.getFixedValue();
+        }
+        if(auto *memory=dyn_cast<MemIntrinsic>(&instruction))
+          if(auto *length=dyn_cast<ConstantInt>(memory->getLength());length && length->getValue().isIntN(64))
+            writeBytes=length->getZExtValue();
+        for(auto binding:loadingBindings(destination,function,signature,image,true))
+          if(binding.root && binding.offset>=0) {
+            auto *type=image.type(binding.root);
+            // A pointer to an embedded member is not the enclosing write
+            // type. Fixed byte offsets outside that leading object do not
+            // establish authority over either type; retain them unresolved.
+            if(type && btf_is_struct(type) && uint64_t(binding.offset)<type->size &&
+                writeBytes<=type->size-uint64_t(binding.offset))
+              roots.emplace(binding.loadRoot(),binding.origin);
+          }
+        if(roots.empty())
+          *writeTypes<<function.getName()<<'\t'<<instructionIndex<<"\t0\t\tunresolved\n";
+        for(const auto &[root,source]:roots)
+          *writeTypes<<function.getName()<<'\t'<<instructionIndex<<'\t'<<root<<'\t'
+              <<image.name(root)<<'\t'<<source<<'\n';
+      }
       // A fixed source zero-fill writes its complete span. Name only the
       // scalar bytes and whole pointer cells in that span; L1 still checks
       // the actual store's value, nullability, type and lifetime. Padding and

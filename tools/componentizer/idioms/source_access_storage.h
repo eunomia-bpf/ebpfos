@@ -54,6 +54,37 @@ public:
           !record->isForwardDecl() && !record->getName().empty())
         declarations[record->getName()].push_back(record);
   }
+  // Option F needs the types named by an actual source write even when its
+  // index or width has no exact field permission. This is a type inventory,
+  // not a memory-access proof. Do not follow a loaded pointer through its
+  // storage address: the containing object is not its pointee. The ordinary
+  // write resolver below still decides exact source coordinates separately.
+  std::set<unsigned> writeTypes(llvm::Value *address) {
+    using namespace llvm;
+    std::set<unsigned> result;
+    SmallPtrSet<Value *,32> seen;
+    SmallVector<Value *,16> pending{address};
+    while(!pending.empty()) {
+      Value *value=pending.pop_back_val();
+      if(!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace() ||
+          !seen.insert(value).second)continue;
+      if(auto *gep=dyn_cast<GEPOperator>(value)) {
+        Type *source=gep->getSourceElementType();
+        while(auto *array=dyn_cast<ArrayType>(source))source=array->getElementType();
+        if(auto *record=dyn_cast<StructType>(source))
+          if(unsigned id=root(record))result.insert(id);
+        pending.push_back(gep->getPointerOperand());
+      } else if(auto *cast=dyn_cast<BitCastOperator>(value))
+        pending.push_back(cast->getOperand(0));
+      else if(auto *phi=dyn_cast<PHINode>(value))
+        append_range(pending,phi->incoming_values());
+      else if(auto *select=dyn_cast<SelectInst>(value)) {
+        pending.push_back(select->getTrueValue());
+        pending.push_back(select->getFalseValue());
+      }
+    }
+    return result;
+  }
   llvm::SmallVector<Address,4> writes(llvm::Value *address,unsigned bytes) {
     using namespace llvm;
     SmallVector<Address,4> result;

@@ -1,0 +1,18 @@
+{
+  "census": "results/wk-20261024T075947Z",
+  "applied_options": "",
+  "scope": "pre-A-D saved failures joined to source-written type inventory; no admission-gain inference",
+  "raw": "results/u-written-types-20261026",
+  "scratch": "/var/tmp/ebpfos-u-written-types-20261026",
+  "source_ir": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+  "image_btf": ".build/wk-link-image/image/vmlinux",
+  "write_types": "results/u-written-types-20261026/final-types.tsv.gz",
+  "baseline_tool": "/var/tmp/ebpfos-u-written-types-20261026/before-field-tool",
+  "candidate_tool": "/var/tmp/ebpfos-u-written-types-20261026/field-tool",
+  "frozen_names": "results/u-source-memory-20261025/frozen-names.json",
+  "scope_E": "generic protocol contract and verifier rule pending; no option installed",
+  "scope_F": "source type collection only; no field permissions granted",
+  "regression_scope": "source scan and byte-identical default declaration tables, not an in-place KVM replay",
+  "rerun": "python3 tools/eval/whole_image/scope_failures.py --config experiments/u-imports/written-types-20261026/config.json --out results/u-written-types-20261026/failure-table",
+  "source_snapshot_revision": "1d8f30ff2d755900f0762c502fc1727ac03ae570"
+}

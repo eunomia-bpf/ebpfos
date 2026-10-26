@@ -28,6 +28,15 @@ and pass it to the loader; stock and older frozen snapshots retain their
 recorded interface. Verdict-cache inputs include the authority table.
 The admission delta remains pending.
 
+`--write-types FILE` additionally emits a type inventory with columns
+`function, instruction, btf_id, type, source` (tab-separated). It retains
+source-described record types for dynamic indices and wide copies independently
+of the exact field table. An unresolved destination has `btf_id=0`; calls and
+opaque memory effects are separate unresolved rows. A fixed span outside a
+leading object does not identify that object as the enclosing write owner.
+This is input collection for option F, without field grants, pointer facts or
+an F reliance record. [Whole-image comparison and CSV](../../../experiments/u-imports/written-types-20261026/analysis.md).
+
 `load.tsv` combines scalar and full-width pointer destinations, including
 precise original struct-global fields. Fixed-array indices enumerate only
 the source array's member spans, even without an LLVM `inbounds` flag; L1

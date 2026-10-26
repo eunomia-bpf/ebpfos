@@ -22,8 +22,20 @@ def observed_option(message):
     return ''
 
 
-def rank(rows):
+def writer_coverage(rows):
+    result = defaultdict(lambda: dict(typed=False, unresolved=False))
+    for row in rows:
+        if row['btf_id'] != '0':
+            result[row['function']]['typed'] = True
+        elif row['source'] == 'unresolved':
+            result[row['function']]['unresolved'] = True
+    return result
+
+
+def rank(rows, coverage=None):
     counts = Counter()
+    typed = Counter()
+    unresolved = Counter()
     examples = defaultdict(list)
     candidates = []
     totals = Counter()
@@ -51,6 +63,10 @@ def rank(rows):
                 message = row.get(prefix + 'verifier_message', row.get('verifier_message', ''))
             key = (scope, stage, category)
             counts[key] += 1
+            if coverage is not None:
+                writers = coverage.get(row['function'], {})
+                typed[key] += writers.get('typed', False)
+                unresolved[key] += writers.get('unresolved', False)
             if len(examples[key]) < 3:
                 examples[key].append(row['function'])
             option = observed_option(message)
@@ -64,6 +80,8 @@ def rank(rows):
         for position, key in enumerate(selected, 1):
             ranked.append(dict(scope=scope, rank=position, stage=key[1],
                 failure_class=key[2], functions=counts[key],
+                written_type_functions=typed[key] if coverage is not None else '',
+                unresolved_writer_functions=unresolved[key] if coverage is not None else '',
                 examples=';'.join(examples[key])))
     return ranked, candidates, dict(totals)
 
@@ -84,7 +102,13 @@ def main():
     run = Path(config['census'])
     with gzip.open(run / 'per-function.jsonl.gz', 'rt') as stream:
         rows = [json.loads(line) for line in stream]
-    ranked, candidates, totals = rank(rows)
+    coverage = None
+    if config.get('write_types'):
+        path = Path(config['write_types'])
+        opener = gzip.open if path.suffix == '.gz' else open
+        with opener(path, 'rt') as stream:
+            coverage = writer_coverage(csv.DictReader(stream, delimiter='\t'))
+    ranked, candidates, totals = rank(rows, coverage)
     # A partial saved run must not silently acquire a whole-image label.
     with gzip.open(run / 'summary.json.gz', 'rt') as stream:
         summary = json.load(stream)
@@ -92,11 +116,13 @@ def main():
         raise ValueError('census is incomplete; use its existing partial report')
     args.out.mkdir(parents=True, exist_ok=True)
     write(args.out / 'failure-classes.csv', ranked,
-          ['scope', 'rank', 'stage', 'failure_class', 'functions', 'examples'])
+          ['scope', 'rank', 'stage', 'failure_class', 'functions',
+           'written_type_functions', 'unresolved_writer_functions', 'examples'])
     write(args.out / 'observed-options.csv', candidates,
           ['function', 'scope', 'option', 'stage', 'failure_class', 'message'])
     totals.update(applied_options=config['applied_options'], census=str(run),
                   post_A_D=config['applied_options'] == 'ABCD',
+                  source_written_types_measured=coverage is not None,
                   new_verifier_runs=0, new_links=0)
     (args.out / 'counts.json').write_text(json.dumps(totals, indent=2) + '\n')
     print(json.dumps(totals))

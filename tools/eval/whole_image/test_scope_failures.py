@@ -1,6 +1,6 @@
 """Saved first stops do not establish unobserved E/F gains."""
 import unittest
-from scope_failures import observed_option, rank
+from scope_failures import observed_option, rank, writer_coverage
 
 
 class ScopeFailures(unittest.TestCase):
@@ -33,6 +33,17 @@ class ScopeFailures(unittest.TestCase):
         ranked, _, totals = rank(rows)
         self.assertEqual([r['functions'] for r in ranked], [2, 1, 2, 1])
         self.assertEqual(totals['compiled'], 0)
+
+    def test_type_coverage_counts_functions_and_preserves_unknown(self):
+        coverage = writer_coverage([
+            dict(function='f', btf_id='3', source='source_layout'),
+            dict(function='f', btf_id='4', source='source_layout'),
+            dict(function='f', btf_id='0', source='unresolved')])
+        rows = [dict(function='f', compiled=False, compiler_stage='codegen')]
+        ranked, _, _ = rank(rows, coverage)
+        self.assertEqual(ranked[0]['written_type_functions'], 1)
+        self.assertEqual(ranked[0]['unresolved_writer_functions'], 1)
+        self.assertEqual(rank(rows)[0][0]['written_type_functions'], '')
 
 
 if __name__ == '__main__':
