@@ -1,0 +1,5 @@
+function,id,control_matches_saved_WK,selected_instructions_equal_control,control_changed,selected_changed
+hrtimers_cpu_starting,6379,False,False,WIDTHS 0,WIDTHS 3
+hrtimers_init,6381,False,False,WIDTHS 0,WIDTHS 3
+x86_pmu_add,177,False,True,WIDTHS 0,WIDTHS 3
+cyc2ns_init_secondary_cpus,1266,True,True,WIDTHS 0,WIDTHS 0

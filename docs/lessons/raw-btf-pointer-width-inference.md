@@ -82,3 +82,5 @@ The October18 [P entry-pointee controls/CSVs](../../experiments/p-asm-files/entr
 
 
 The October19 [scalar-pointee controls/CSVs](../../experiments/p-asm-files/scalar-pointees-20261019/analysis.md) repeats the detached-BTF trap when the new fixture contains only32-bit custom word types. ImageTypes rejects unknown pointer storage width before any KVM. Adding fundamental unsigned long8 to the diagnostic BTF fixes serialization/reread;all55 controls pass. The product still requires the actual input width and exact source/native layout. Failed output remains in raw initial-expanded-controls.json.gz.
+
+The [U selector-width controls](../../experiments/u-imports/helper-closure-20261026/analysis.md) repeat the raw fixture trap: btf__set_pointer_size changes only the in-memory handle and a custom word does not preserve an inferable ABI after serialization. ImageTypes correctly aborts on reread. Adding the fixture's actual eight-byte fundamental long unsigned int repairs only that input; fifteen final controls pass and the real image-width check remains intact. The failed commands and original raw BTF remain under results/u-helper-closure-20261026/width-controls/.

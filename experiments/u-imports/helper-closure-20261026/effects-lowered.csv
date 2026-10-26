@@ -1,0 +1,5 @@
+function,checkable,allowed,reason,scope
+hrtimers_cpu_starting,False,False,unresolved_affected_effects,lowered-IR diagnostic with internal volatile flags; not changed-native-source publication
+hrtimers_init,False,False,unresolved_affected_effects,lowered-IR diagnostic with internal volatile flags; not changed-native-source publication
+x86_pmu_add,False,False,unresolved_affected_effects,lowered-IR diagnostic with internal volatile flags; not changed-native-source publication
+cyc2ns_init_secondary_cpus,True,True,differential_effects_within_contract,lowered-IR diagnostic with internal volatile flags; not changed-native-source publication

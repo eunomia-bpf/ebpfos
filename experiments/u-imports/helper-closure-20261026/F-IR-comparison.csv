@@ -1,0 +1,5 @@
+function,store_values_addresses_order_and_counts_equal,only_internal_volatile_flags_differ,control_matches_saved_WK,candidate_instructions_equal_control
+hrtimers_cpu_starting,True,True,False,False
+hrtimers_init,True,True,False,False
+x86_pmu_add,True,True,False,True
+cyc2ns_init_secondary_cpus,True,True,True,True

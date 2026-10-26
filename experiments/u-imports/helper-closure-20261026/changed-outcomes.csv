@@ -1,0 +1,206 @@
+option,function,id,before_kind,before_own,after_own,before_load,after_load,own_gain,own_loss,load_gain,load_loss,after_class,after_message,whole_image
+A,hybrid_td_is_visible,425,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,memory_bounds,access beyond struct attribute at off 48 size 8,False
+A,hybrid_events_is_visible,424,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,memory_bounds,access beyond struct attribute at off 48 size 8,False
+A,hybrid_format_is_visible,422,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,memory_bounds,access beyond struct attribute at off 32 size 8,False
+A,pt_topa_entry_for_page,671,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_70745f746f70615f656e7472795f666f725f70616765'),False
+A,pt_event_addr_filters_validate,659,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,pointer_provenance,R9 invalid mem access 'untrusted_ptr_or_null_',False
+A,clear_ti_thread_flag,801,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,e820__mapped_raw_any,1099,loaded,admitted,admitted,admitted,verifier_failure,False,False,False,True,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,False
+A,_e820__mapped_any,1096,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,False
+A,e820__mapped_any,1095,loaded,admitted,admitted,admitted,verifier_failure,False,False,False,True,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,False
+A,arch_remove_reservations,1282,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,ptrace_fill_bp_fields,1434,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_7074726163655f66696c6c5f62705f6669656c6473'),False
+A,amd_fill_cpuid4_info,1460,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_616d645f66696c6c5f6370756964345f696e666f'),False
+A,cacheinfo_hygon_init_llc_id,1461,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,parse_legacy,1479,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_70617273655f6c6567616379'),False
+A,load_fixmap_gdt,1492,loaded,rejected,admitted,verifier_failure,verifier_failure,True,False,False,False,offset_bounds,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,False
+A,cpu_detect_cache_sizes,1504,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,default_init,1506,loaded,rejected,admitted,verifier_failure,verifier_failure,True,False,False,False,other,pointer store: destination is not writable,False
+A,cpu_detect,1507,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,get_cpu_address_sizes,1509,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,x86_match_min_microcode_rev,1533,loaded,rejected,admitted,verifier_failure,verifier_failure,True,False,False,False,memory_bounds,"invalid access to map value, value_size=336 off=8232 size=8",False
+A,early_init_centaur,1727,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,early_init_zhaoxin,1729,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,intel_collect_cpu_info,1746,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,collect_cpu_info,1763,loaded,rejected,admitted,verifier_failure,verifier_failure,True,False,False,False,other,pointer store: destination is not writable,False
+A,find_equiv_id,1776,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_66696e645f65717569765f6964'),False
+A,acpi_parse_sbf,1816,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_616370695f70617273655f736266'),False
+A,branch_post_xol_op,2318,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,perf_reg_value,2329,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,memory_bounds,access beyond struct pt_regs at off 168 size 8,False
+A,spurious_kernel_fault_check,2446,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_73707572696f75735f6b65726e656c5f6661756c745f636865636b'),False
+A,is_early_ioremap_ptep,2464,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_69735f6561726c795f696f72656d61705f70746570'),False
+A,ptep_set_access_flags,2489,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_707465705f7365745f6163636573735f666c616773'),False
+A,ptep_test_and_clear_young,2490,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_707465705f746573745f616e645f636c6561725f796f756e67'),False
+A,pmdp_test_and_clear_young,2491,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_706d64705f746573745f616e645f636c6561725f796f756e67'),False
+A,ptep_clear_flush_young,2492,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_707465705f636c6561725f666c7573685f796f756e67'),False
+A,pud_set_huge,2498,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_7075645f7365745f68756765'),False
+A,pmd_set_huge,2499,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_706d645f7365745f68756765'),False
+A,pud_clear_huge,2500,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_7075645f636c6561725f68756765'),False
+A,pmd_clear_huge,2501,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_706d645f636c6561725f68756765'),False
+A,lookup_address_in_pgd_attr,2550,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6c6f6f6b75705f616464726573735f696e5f7067645f61747472'),False
+A,lookup_address_in_pgd,2588,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6c6f6f6b75705f616464726573735f696e5f706764'),False
+A,pagerange_is_ram_callback,2628,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_7061676572616e67655f69735f72616d5f63616c6c6261636b'),False
+A,restore_regs,2657,loaded,admitted,rejected,verifier_failure,verifier_failure,False,True,False,False,verifier_limit,The sequence of 8193 jumps is too complex.,False
+A,detect_insn_reg_usage,2671,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,memory_bounds,access beyond struct bpf_insn at off 9 size 1,False
+A,refcount_inc.3570,2936,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,next_signal,3201,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6e6578745f7369676e616c'),False
+A,post_copy_siginfo_from_user,3248,loaded,admitted,not_checked,verifier_failure,verifier_failure,False,True,False,False,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_706f73745f636f70795f736967696e666f5f66726f6d5f75736572'),False
+A,pid_table_root_set_ownership,3561,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_7069645f7461626c655f726f6f745f7365745f6f776e657273686970'),False
+A,ns_tree_node_init,3918,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,ns_tree_root_init,3919,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,ns_cmp,3924,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6e735f636d70'),False
+A,ns_cmp_unified,3925,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6e735f636d705f756e6966696564'),False
+A,ns_cmp_owner,3926,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6e735f636d705f6f776e6572'),False
+A,set_cpus_allowed_common,4378,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,__pick_root_entity,4454,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False
+A,__pick_first_entity,4455,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False
+A,__pick_last_entity,4456,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False
+A,init_entity_runnable_average,4458,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,entity_lag,4488,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,memory_bounds,access beyond struct rb_node at off 48 size 8,False
+A,min_vruntime_cb_rotate,4491,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,memory_bounds,access beyond struct rb_node at off 32 size 8,False
+A,update_protect_slice,4516,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,memory_bounds,access beyond struct rb_node at off 40 size 8,False
+A,init_cfs_rq,4531,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,init_dl_rq_bw_ratio,4570,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,init_dl_bw,4692,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,__init_waitqueue_head,4862,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,__init_swait_queue_head,4863,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,dattrs_equal,4928,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,False
+A,printk_get_console_flush_type,5148,loaded,admitted,not_checked,verifier_failure,verifier_failure,False,True,False,False,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_7072696e746b5f6765745f636f6e736f6c655f666c7573685f74797065'),False
+A,printk_get_console_flush_type.5635,5263,loaded,admitted,not_checked,verifier_failure,verifier_failure,False,True,False,False,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_7072696e746b5f6765745f636f6e736f6c655f666c7573685f747970652e35363335'),False
+A,desc_read,5290,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_646573635f72656164'),False
+A,prb_read_valid,5305,loaded,not_checked,admitted,verifier_failure,verifier_failure,True,False,False,False,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+A,prb_read_valid_info,5306,loaded,rejected,admitted,verifier_failure,verifier_failure,True,False,False,False,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+A,prb_first_valid_seq,5307,loaded,rejected,admitted,verifier_failure,verifier_failure,True,False,False,False,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+A,default_calc_sets,5606,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,rcu_sync_init,5741,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,rcu_gp_slow_register,5846,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_7263755f67705f736c6f775f7265676973746572'),False
+A,get_completed_synchronize_rcu_full,5859,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,rcu_cblist_init,5926,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,rcu_cblist_flush_enqueue,5928,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,rcu_segcblist_get_seglen,5930,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,False
+A,rcu_segcblist_add_len,5932,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,rcu_segcblist_inc_len,5933,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,rcu_segcblist_init,5934,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,rcu_segcblist_disable,5935,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,rcu_segcblist_first_cb,5938,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_),False
+A,rcu_segcblist_insert_count,5945,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,rcu_segcblist_accelerate,5949,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,timespec64_add_safe,6196,loaded,admitted,admitted,admitted,verifier_failure,False,False,False,True,other,pointer store: destination is not writable,False
+A,set_normalized_timespec64,6197,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,jiffies_to_timespec64,6207,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,get_timespec64,6212,loaded,admitted,rejected,verifier_failure,verifier_failure,False,True,False,False,other,pointer store: destination is not writable,False
+A,get_old_timespec32,6213,loaded,rejected,admitted,verifier_failure,verifier_failure,True,False,False,False,other,pointer store: destination is not writable,False
+A,__get_old_timespec32,6214,loaded,admitted,rejected,verifier_failure,verifier_failure,False,True,False,False,other,pointer store: destination is not writable,False
+A,get_old_itimerspec32,6215,loaded,rejected,admitted,verifier_failure,verifier_failure,True,False,False,False,other,pointer store: destination is not writable,False
+A,get_itimerspec64,6216,loaded,rejected,admitted,verifier_failure,verifier_failure,True,False,False,False,other,pointer store: destination is not writable,False
+A,hrtimer_bases_first,6346,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,"R1 is ptr_hrtimer_cpu_base invalid variable offset: off=120, var_off=(0x0; 0x40)",False
+A,remove_hrtimer,6351,loaded,not_checked,admitted,verifier_failure,verifier_failure,True,False,False,False,other,pointer store: destination is not writable,False
+A,hrtimer_forward,6363,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,getboottime64,6422,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,adjust_historical_crosststamp,6424,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_61646a7573745f686973746f726963616c5f63726f7373747374616d70'),False
+A,tk_set_wall_to_mono,6428,loaded,admitted,admitted,admitted,verifier_failure,False,False,False,True,other,pointer store: destination is not writable,False
+A,tk_xtime_add,6434,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_746b5f7874696d655f616464'),False
+A,ntp_adjtimex,6464,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,time64_to_tm,6522,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,alarm_forward,6546,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,ftrace_check_record,6838,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,ftrace_update_record,6915,loaded,rejected,admitted,verifier_failure,verifier_failure,True,False,False,False,other,pointer store: destination is not writable,False
+A,ftrace_test_record,6916,loaded,admitted,admitted,admitted,verifier_failure,False,False,False,True,other,pointer store: destination is not writable,False
+A,ftrace_rec_iter_record,6921,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+A,rb_range_buffer,7033,loaded,rejected,admitted,verifier_failure,verifier_failure,True,False,False,False,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,False
+A,trace_wake_hex,7454,loaded,not_checked,admitted,verifier_failure,verifier_failure,True,False,False,False,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+A,trace_ctx_hex,7461,loaded,not_checked,admitted,verifier_failure,verifier_failure,True,False,False,False,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+A,ftrace_traceoff_count,7598,loaded,admitted,not_checked,verifier_failure,verifier_failure,False,True,False,False,btf_prototype,arg#4 reference type('UNKNOWN ') size cannot be determined: -22,False
+A,ftrace_traceon_count,7602,loaded,admitted,not_checked,verifier_failure,verifier_failure,False,True,False,False,btf_prototype,arg#4 reference type('UNKNOWN ') size cannot be determined: -22,False
+A,pe_prog_convert_ctx_access,8051,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,bpf_adj_delta_to_imm,8320,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,bpf_tracing_link_fill_link_info,8482,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,pointer store: destination is not writable,False
+A,bpf_prog_get_stats,8487,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6270665f70726f675f6765745f7374617473'),False
+B,pt_topa_entry_for_page,671,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,e820__mapped_raw_any,1099,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_5f653832305f5f6d61707065645f616e79'),False
+B,_e820__mapped_any,1096,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,e820__mapped_any,1095,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_5f653832305f5f6d61707065645f616e79'),False
+B,arch_remove_reservations,1282,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,arch_check_bp_in_kernelspace,1220,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,get_topology_cpu_type_name,1475,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,parse_legacy,1479,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,load_fixmap_gdt,1492,loaded,rejected,admitted,verifier_failure,verifier_failure,True,False,False,False,offset_bounds,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,False
+B,intel_find_matching_signature,1745,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,intel_collect_cpu_info,1746,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,get_MP_intsrc_index,1973,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,x86_msi_msg_get_destid,2061,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,branch_post_xol_op,2318,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,ptep_set_access_flags,2489,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_707465705f7365745f6163636573735f666c616773'),False
+B,ptep_test_and_clear_young,2490,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_707465705f746573745f616e645f636c6561725f796f756e67'),False
+B,pmdp_test_and_clear_young,2491,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_706d64705f746573745f616e645f636c6561725f796f756e67'),False
+B,ptep_clear_flush_young,2492,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_707465705f636c6561725f666c7573685f796f756e67'),False
+B,pud_set_huge,2498,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_7075645f7365745f68756765'),False
+B,pmd_set_huge,2499,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_706d645f7365745f68756765'),False
+B,pud_clear_huge,2500,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_7075645f636c6561725f68756765'),False
+B,pmd_clear_huge,2501,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_706d645f636c6561725f68756765'),False
+B,lookup_address_in_pgd_attr,2550,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6c6f6f6b75705f616464726573735f696e5f7067645f61747472'),False
+B,lookup_address_in_pgd,2588,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6c6f6f6b75705f616464726573735f696e5f706764'),False
+B,pagerange_is_ram_callback,2628,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,restore_regs,2657,loaded,admitted,not_checked,verifier_failure,verifier_failure,False,True,False,False,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,resource_alignment,3076,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,next_signal,3201,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6e6578745f7369676e616c'),False
+B,wqattrs_equal,3382,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,get_work_pool,3408,loaded,admitted,rejected,verifier_failure,verifier_failure,False,True,False,False,pointer_provenance,R1 invalid mem access 'scalar',False
+B,find_pid_ns,3552,loaded,admitted,not_checked,verifier_failure,verifier_failure,False,True,False,False,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_66696e645f7069645f6e73'),False
+B,find_ge_pid,3554,loaded,admitted,rejected,verifier_failure,verifier_failure,False,True,False,False,other,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,pid_table_root_set_ownership,3561,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_7069645f7461626c655f726f6f745f7365745f6f776e657273686970'),False
+B,find_task_by_pid_ns,3574,loaded,admitted,not_checked,verifier_failure,verifier_failure,False,True,False,False,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_66696e645f7461736b5f62795f7069645f6e73'),False
+B,ns_tree_node_init,3918,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,ns_tree_root_init,3919,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,atomic_notifier_call_chain_is_empty,3974,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,set_cpus_allowed_common,4378,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,avg_vruntime,4451,loaded,rejected,admitted,verifier_failure,admitted,True,False,True,False,,,False
+B,entity_eligible,4452,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__pick_root_entity,4454,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False
+B,__pick_first_entity,4455,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False
+B,__pick_last_entity,4456,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False
+B,init_entity_runnable_average,4458,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,no_diagnostic_store,,False
+B,min_vruntime_cb_rotate,4491,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,memory_bounds,access beyond struct rb_node at off 32 size 8,False
+B,__setparam_fair,4521,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__checkparam_dl,4543,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__setparam_dl,4547,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,init_rt_rq,4577,loaded,not_checked,admitted,verifier_failure,admitted,True,False,True,False,,,False
+B,init_dl_bw,4692,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,init_dl_rq,4693,loaded,not_checked,admitted,not_global,admitted,True,False,True,False,,,False
+B,dl_param_changed,4712,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__init_waitqueue_head,4862,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,printk_get_console_flush_type,5148,loaded,admitted,not_checked,verifier_failure,verifier_failure,False,True,False,False,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,printk_get_console_flush_type.5635,5263,loaded,admitted,not_checked,verifier_failure,verifier_failure,False,True,False,False,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,desc_read,5290,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,prb_record_text_space,5310,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,default_calc_sets,5606,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,irq_calc_affinity_vectors,5607,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rcu_sync_init,5741,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,get_completed_synchronize_rcu_full,5859,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rcu_cblist_init,5926,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rcu_cblist_flush_enqueue,5928,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rcu_segcblist_init,5934,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,cannot access ptr member head with moff 0 in struct rcu_segcblist with off 0 size 1,False
+B,rcu_segcblist_first_cb,5938,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_),False
+B,rcu_segcblist_insert_count,5945,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rcu_segcblist_accelerate,5949,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,btf_metadata,pointer store: stored value is not a BTF pointer,False
+B,timespec64_to_jiffies,6195,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,timespec64_add_safe,6196,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,set_normalized_timespec64,6197,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,jiffies_to_timespec64,6207,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,getboottime64,6422,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,tk_set_wall_to_mono,6428,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,tk_xtime_add,6434,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,ntp_adjtimex,6464,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,time64_to_tm,6522,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,alarm_forward,6546,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__x64_sys_clock_getres,6558,loaded,admitted,rejected,verifier_failure,verifier_failure,False,True,False,False,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,ftrace_check_record,6838,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,ftrace_test_record,6916,loaded,admitted,rejected,admitted,verifier_failure,False,True,False,True,other,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,ftrace_rec_iter_record,6921,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,trace_handle_return,7152,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,regex_match_end,7828,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,regex_match_front,7830,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,pe_prog_convert_ctx_access,8051,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_adj_delta_to_imm,8320,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_tracing_link_fill_link_info,8482,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_prog_get_stats,8487,loaded,admitted,not_checked,admitted,verifier_failure,False,True,False,True,other,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False

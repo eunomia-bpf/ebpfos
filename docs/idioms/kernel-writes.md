@@ -99,3 +99,18 @@ not permit crossing the end of a one-byte BTF member. There is no new F
 admission or whole-image acceptance. Actual C/LLVM controls also show that a
 new field of the contained record can receive F permission while still
 failing the independent differential effects contract.
+
+The [helper and selector continuation](../../experiments/u-imports/helper-closure-20261026/analysis.md)
+finds that the hrtimer source IR already has separate byte stores and exact
+one-byte permissions. The backend merges them because the existing width
+pass lacks a layout root for the stock per-CPU selector result. An optional
+standalone selector-root adapter resolves the actual image VAR and reuses
+that pass; it changes 28 internal retention flags in eleven prepared-source
+functions, with no added source stores and no affected frozen-list member.
+It is not called by the default compiler. All three already-compiled class
+members are tested; eight others retain earlier compiler stops. A fresh
+hrtimers_cpu_starting pair gains admission with the original permission table,
+while F alone still reaches the member-bound refusal. The regenerated control
+has different instructions from the saved WK object, so this is a fresh-input
+result, not an exact WK repair or a whole-image gain. Stored-value checks,
+atomic/volatile exclusions and verifier budgets remain unchanged.

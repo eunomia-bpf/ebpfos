@@ -1,0 +1,21 @@
+image,function,variant,rc,stage,own,load,failure_class,message,protocol_rule_used,Linux_body_executed
+baseline,ktime_get_with_offset,C,-22,load,rejected,verifier_failure,loop_bound,infinite loop detected at insn 21,False,False
+baseline,ktime_get_with_offset,EC,-22,load,rejected,verifier_failure,loop_bound,infinite loop detected at insn 21,False,False
+baseline,ktime_get_snapshot,C,-22,load,rejected,verifier_failure,loop_bound,infinite loop detected at insn 21,False,False
+baseline,ktime_get_snapshot,EC,-22,load,rejected,verifier_failure,loop_bound,infinite loop detected at insn 21,False,False
+baseline,ktime_get_raw,C,-22,load,rejected,verifier_failure,loop_bound,infinite loop detected at insn 8,False,False
+baseline,ktime_get_raw,EC,-22,load,rejected,verifier_failure,loop_bound,infinite loop detected at insn 8,False,False
+baseline,ktime_get,C,-22,load,rejected,verifier_failure,loop_bound,infinite loop detected at insn 8,False,False
+baseline,ktime_get,EC,-22,load,rejected,verifier_failure,loop_bound,infinite loop detected at insn 8,False,False
+baseline,ktime_get_update_offsets_now,C,-22,load,rejected,verifier_failure,loop_bound,infinite loop detected at insn 16,False,False
+baseline,ktime_get_update_offsets_now,EC,-22,load,rejected,verifier_failure,loop_bound,infinite loop detected at insn 16,False,False
+candidate,ktime_get_with_offset,C,-22,load,rejected,verifier_failure,loop_bound,infinite loop detected at insn 21,False,False
+candidate,ktime_get_with_offset,EC,-22,load,rejected,verifier_failure,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",True,False
+candidate,ktime_get_snapshot,C,-22,load,rejected,verifier_failure,loop_bound,infinite loop detected at insn 21,False,False
+candidate,ktime_get_snapshot,EC,-22,load,rejected,verifier_failure,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",True,False
+candidate,ktime_get_raw,C,-22,load,rejected,verifier_failure,loop_bound,infinite loop detected at insn 8,False,False
+candidate,ktime_get_raw,EC,-22,load,rejected,verifier_failure,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",True,False
+candidate,ktime_get,C,-22,load,rejected,verifier_failure,loop_bound,infinite loop detected at insn 8,False,False
+candidate,ktime_get,EC,-22,load,rejected,verifier_failure,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",True,False
+candidate,ktime_get_update_offsets_now,C,-22,load,rejected,verifier_failure,loop_bound,infinite loop detected at insn 16,False,False
+candidate,ktime_get_update_offsets_now,EC,-22,load,rejected,verifier_failure,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",True,False

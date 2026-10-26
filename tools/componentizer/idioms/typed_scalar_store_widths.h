@@ -4,6 +4,8 @@
 #include "scalar_write_region.h"
 #include "union_representation_writes.h"
 #include "../native_set/global_storage_views.h"
+#include "percpu_area_types.h"
+#include "percpu_selection.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IRBuilder.h"
@@ -24,6 +26,35 @@ inline DenseMap<Value *,unsigned> scalarStoreSymbolRoots(Module &module,
     if(unsigned value=native_set::globalStorageValue(types.image.data,root))root=value;
     if(matches(global.getValueType(),root))roots[&global]=root;
   }
+  return roots;
+}
+// Optional layout roots for the existing stock per-CPU selectors. Resolve
+// the original symbol in image BTF; metadata alone supplies no layout. This
+// changes width retention only, never CPU bounds, pointer or write authority.
+inline DenseMap<Value *,unsigned> scalarStoreSelectedRoots(Module &module,
+    ImageTypes &types, DenseMap<Value *,unsigned> roots) {
+  auto area = cpuAreaView(types.image);
+  for (Function &function : module)
+    for (Instruction &instruction : instructions(function)) {
+      auto *call = dyn_cast<CallInst>(&instruction);
+      if (!call || call->isInlineAsm() || call->hasOperandBundles() ||
+          call->getCallingConv() != CallingConv::C ||
+          !call->getType()->isPointerTy() || call->getType()->getPointerAddressSpace() ||
+          (call->arg_size() != 1 && call->arg_size() != 2)) continue;
+      auto *callee = dyn_cast<ConstantExpr>(call->getCalledOperand());
+      auto *number = callee && callee->getOpcode() == Instruction::IntToPtr ?
+          dyn_cast<ConstantInt>(callee->getOperand(0)) : nullptr;
+      bool selector = number && number->getType()->isIntegerTy(64) &&
+          ((number->getZExtValue() == 154 && call->arg_size() == 1) ||
+           (number->getZExtValue() == 153 && call->arg_size() == 2 &&
+            call->getArgOperand(1)->getType()->isIntegerTy(32)));
+      auto *symbol = selector ? dyn_cast<GlobalVariable>(call->getArgOperand(0)) : nullptr;
+      if (!symbol || !cpuSelectionSymbol(*symbol)) continue;
+      unsigned root = roots.lookup(symbol);
+      if (!root && area && symbol->getMetadata("ebpfos.percpu.area.root") &&
+          symbol->getName() == types.image.name(area->variable)) root = area->type;
+      if (root) roots[call] = root;
+    }
   return roots;
 }
 // A short memset normally becomes eight-byte target stores. Retain native

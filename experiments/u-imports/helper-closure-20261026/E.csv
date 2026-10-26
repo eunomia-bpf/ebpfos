@@ -1,0 +1,6 @@
+function,source_loops,unknown_loops,within_image_C_EC_instructions_equal,across_image_instructions_equal,within_image_fields_equal,missing_delta_import_resolved,candidate_E_rule_used,candidate_admitted,whole_image_gain_measured
+ktime_get_with_offset,2,0,True,False,True,True,True,False,False
+ktime_get_snapshot,2,0,True,False,True,True,True,False,False
+ktime_get_raw,2,0,True,False,True,True,True,False,False
+ktime_get,2,0,True,False,True,True,True,False,False
+ktime_get_update_offsets_now,2,0,True,False,True,True,True,False,False

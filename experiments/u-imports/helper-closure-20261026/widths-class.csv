@@ -1,0 +1,12 @@
+function,control_stores,candidate_stores,control_volatile,candidate_volatile,new_volatile,id,baseline_compiled,baseline_compiler_stage,saved_own_verdict,saved_load_verdict,original_frozen,latest_frozen
+x86_pmu_add,4,4,0,3,3,177,True,compiled,not_checked,libbpf_failure,False,False
+mwait_play_dead,3,3,1,3,2,1946,False,assembly-requirements,pending,pending,False,False
+setup_APIC_timer,9,9,0,2,2,2007,False,types,pending,pending,False,False
+flush_tlb_mm_range,20,20,3,6,3,2527,False,assembly-requirements,pending,pending,False,False
+flush_tlb_kernel_range,8,8,0,3,3,2531,False,assembly-requirements,pending,pending,False,False
+arch_tlbbatch_flush,10,10,0,3,3,2536,False,assembly-requirements,pending,pending,False,False
+sched_change_begin,7,7,0,2,2,4316,False,types,pending,pending,False,False
+osq_lock,7,7,3,5,2,5059,False,assembly-requirements,pending,pending,False,False
+hrtimers_cpu_starting,9,9,0,3,3,6379,True,compiled,rejected,verifier_failure,False,False
+hrtimers_init,13,13,0,3,3,6381,True,compiled,not_checked,libbpf_failure,False,False
+bpf_send_signal_common,8,8,1,3,2,7941,False,assembly-requirements,pending,pending,False,False
