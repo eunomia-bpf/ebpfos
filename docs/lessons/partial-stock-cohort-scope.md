@@ -1,5 +1,14 @@
 # An early stock checkpoint was not a whole-image delta
 
+The [October26 census-reader repair/CSV](../../experiments/wk-census-reader-counts-20261026/analysis.md)
+finds the last periodic compiler sample (21,500 attempts, 16,953 emitted)
+still displayed after compilation completed (21,594 and 17,026). Read completed
+counts from the saved compiler checkpoint; if it is unavailable after loading
+starts, leave the sampled counts unreported. Preserve the stored controller
+state as raw evidence. Eight host controls cover the current and committed log
+parsers; both frozen report memberships remain unchanged. This repairs the
+reader, without a compiler, verifier, binding or running-process change.
+
 The [October19 STATUS cohort readback](../../experiments/wk-whole-kernel/open-image/wk-open-image-20261019T033119Z/delta/status-refresh-analysis.md)
 finds the current prefix and its own/load delta beside the previous completed
 cohort's normalized-cause table and BusyBox totals. Refresh those sections from

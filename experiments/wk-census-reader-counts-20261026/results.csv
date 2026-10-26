@@ -1,0 +1,13 @@
+metric,value,scope
+periodic_attempts_before,21500,completed host reporting repair; no new compiler or KVM execution
+completed_attempts_after,21594,completed host reporting repair; no new compiler or KVM execution
+periodic_emitted_before,16953,completed host reporting repair; no new compiler or KVM execution
+completed_emitted_after,17026,completed host reporting repair; no new compiler or KVM execution
+compiled_originals,16539,completed host reporting repair; no new compiler or KVM execution
+compiled_added_units,487,completed host reporting repair; no new compiler or KVM execution
+host_controls,8,completed host reporting repair; no new compiler or KVM execution
+failed_controls,0,completed host reporting repair; no new compiler or KVM execution
+compiler_calls,0,completed host reporting repair; no new compiler or KVM execution
+KVM_calls,0,completed host reporting repair; no new compiler or KVM execution
+controller_restarts,0,completed host reporting repair; no new compiler or KVM execution
+changed_input_files,0,completed host reporting repair; no new compiler or KVM execution
