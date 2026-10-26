@@ -1,0 +1,27 @@
+copy,arm,metric,samples,median,minimum,maximum,unit,scope,source
+initial,native,kernel_call_loop,9,45.17924118041992,45.06125259399414,51.68202209472656,ns/call,one KVM guest; 9 rotating cycles; common loop included,experiments/eval/call-baselines-20261026/results.csv
+initial,livepatch,kernel_call_loop,9,68.33014678955078,67.3422737121582,72.16178512573242,ns/call,one KVM guest; 9 rotating cycles; common loop included,experiments/eval/call-baselines-20261026/results.csv
+initial,trampoline,kernel_call_loop,9,72.45827102661133,72.14652252197266,73.98990249633789,ns/call,one KVM guest; 9 rotating cycles; common loop included,experiments/eval/call-baselines-20261026/results.csv
+initial,livepatch,TTY_worker_CPU_ratio,9,0.9079289984230021,0.8729125175119837,1.1189653263311081,ratio to native,whole worker; startup and ioctl validation included,experiments/eval/tty-baselines-20261026/results.csv
+initial,livepatch,install_syscall,9,76.155515,55.642196,235.450322,ms,module syscall; includes preparation,experiments/eval/tty-baselines-20261026/results.csv
+initial,livepatch,install_completion,9,1492.549589,1282.048571,1645.271739,ms,module operations; completion includes polling and scheduling,experiments/eval/tty-baselines-20261026/results.csv
+initial,livepatch,disable_syscall,9,0.380228,0.203605,1.662895,ms,module syscall; includes preparation,experiments/eval/tty-baselines-20261026/results.csv
+initial,livepatch,disable_completion,9,1783.78029,1736.644083,1811.540102,ms,module operations; completion includes polling and scheduling,experiments/eval/tty-baselines-20261026/results.csv
+initial,livepatch,unload_syscall,9,27.21079,20.646723,34.654706,ms,module syscall; includes preparation,experiments/eval/tty-baselines-20261026/results.csv
+initial,trampoline,TTY_worker_CPU_ratio,9,0.9611115014403148,0.9203422248027596,1.06912636356536,ratio to native,whole worker; startup and ioctl validation included,experiments/eval/tty-baselines-20261026/results.csv
+initial,trampoline,load-trampoline_syscall,9,80.718241,34.794909,101.190229,ms,module syscall; includes preparation,experiments/eval/tty-baselines-20261026/results.csv
+initial,trampoline,unload_syscall,9,72.166302,57.233489,83.134831,ms,module syscall; includes preparation,experiments/eval/tty-baselines-20261026/results.csv
+initial,sched_ext,SHA256_workload_wall_ratio,6,1.0603482803385895,0.8253773718156371,1.223802469292534,ratio to native,separate cgroup-enabled image; 8 workers; 32 hashes per arm,experiments/eval/sched-ext-baseline-20261026/results.csv
+replay,native,kernel_call_loop,9,46.576778411865234,44.96720504760742,49.436649322509766,ns/call,one KVM guest; 9 rotating cycles; common loop included,experiments/eval/baseline-replays-20261026/calls/results.csv
+replay,livepatch,kernel_call_loop,9,70.41865539550781,67.61093139648438,73.27863693237305,ns/call,one KVM guest; 9 rotating cycles; common loop included,experiments/eval/baseline-replays-20261026/calls/results.csv
+replay,trampoline,kernel_call_loop,9,76.05527114868164,72.169677734375,78.72939682006836,ns/call,one KVM guest; 9 rotating cycles; common loop included,experiments/eval/baseline-replays-20261026/calls/results.csv
+replay,livepatch,TTY_worker_CPU_ratio,9,0.9953708531504042,0.9281677652790714,1.085144298067091,ratio to native,whole worker; startup and ioctl validation included,experiments/eval/baseline-replays-20261026/tty/results.csv
+replay,livepatch,install_syscall,9,61.813208,33.874512,559.69861,ms,module syscall; includes preparation,experiments/eval/baseline-replays-20261026/tty/results.csv
+replay,livepatch,install_completion,9,1672.871147,1481.467888,1839.169156,ms,module operations; completion includes polling and scheduling,experiments/eval/baseline-replays-20261026/tty/results.csv
+replay,livepatch,disable_syscall,9,0.237706,0.197885,0.512662,ms,module syscall; includes preparation,experiments/eval/baseline-replays-20261026/tty/results.csv
+replay,livepatch,disable_completion,9,1781.873022,823.532951,1823.661053,ms,module operations; completion includes polling and scheduling,experiments/eval/baseline-replays-20261026/tty/results.csv
+replay,livepatch,unload_syscall,9,22.034772,19.460024,32.118782,ms,module syscall; includes preparation,experiments/eval/baseline-replays-20261026/tty/results.csv
+replay,trampoline,TTY_worker_CPU_ratio,9,0.9870678327065114,0.8431426634932144,1.1492320980055397,ratio to native,whole worker; startup and ioctl validation included,experiments/eval/baseline-replays-20261026/tty/results.csv
+replay,trampoline,load-trampoline_syscall,9,76.284648,12.595787,89.304194,ms,module syscall; includes preparation,experiments/eval/baseline-replays-20261026/tty/results.csv
+replay,trampoline,unload_syscall,9,74.172099,59.27764,77.375473,ms,module syscall; includes preparation,experiments/eval/baseline-replays-20261026/tty/results.csv
+replay,sched_ext,SHA256_workload_wall_ratio,6,1.0554486616893295,0.656342162885374,1.558798560911446,ratio to native,separate cgroup-enabled image; 8 workers; 32 hashes per arm,experiments/eval/baseline-replays-20261026/sched_ext/results.csv

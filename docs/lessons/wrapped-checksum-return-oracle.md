@@ -34,3 +34,7 @@ Both executions remain separate; only the corrected run supplies reported
 timings. A batch checksum can lose distinguishing behavior even without integer
 overflow. This is a fixture observation, with no measured wrong-target compiler
 execution and no verifier or product change.
+
+## Baseline batch checksums, 2026-10-26
+
+The [WK baseline copies/CSV](../../experiments/eval/baseline-replays-20261026/analysis.md) time 113,246,208 variable-input int_sqrt calls across two KVM guests and compare one XOR checksum per batch. STATUS previously said all calls agree, which overstated that observation; it now says batch checksums match. There is no retained return-by-return comparison, so equal checksums cannot establish equality of every result or distinguish every possible wrong-target execution. Both copies, their exact-source fixtures and the timing scopes stay visible; the correction adds no observer, runtime check or new kernel execution.
