@@ -163,6 +163,9 @@ def admit(arguments):
 
 def main(arguments=None):
     arguments=list(sys.argv[1:]if arguments is None else arguments)
+    if arguments and arguments[0]=='native-image-contracts':
+        from runtime.native.native_image_versions import complete
+        return complete(arguments[1:])
     if arguments and arguments[0]=='check-task-image':
         return dispatch('runtime.process.task_image',arguments[1:])
     if arguments and arguments[0]=='session':

@@ -84,9 +84,14 @@ def main(arguments=None):
         add('compiler','image','resolved_weak_bodies',len(resolved['functions']),'IR bodies','stock linker selects the same final source definitions before and after native version generation; weak linkage retained')
         add('execution','image','resolved_weak_entries',sum(row['function']in linked for row in resolved['functions']),'entry bodies','typed native bindings passed KVM publication and restore')
     add('scope','image','protected_admissions',0,'functions','all replacement bodies are native staged exceptions')
-    text_comparison=json.loads((raw/'text-comparison.json').read_text())
-    assert text_comparison['same_native_text']
-    add('compiler','image','unchanged_native_text_bytes',text_comparison['text_bytes'],'bytes','BTF prototype completion changes no native text bytes')
+    if config.get('machine_object_comparison'):
+        machine=json.loads((raw/config['machine_object_comparison']).read_text())
+        assert machine['same_machine_object']
+        add('compiler','image','unchanged_native_machine_object_bytes',machine['bytes'],'bytes','same aggregate native object; final symbol relocations may differ')
+    else:
+        text_comparison=json.loads((raw/'text-comparison.json').read_text())
+        assert text_comparison['same_native_text']
+        add('compiler','image','unchanged_native_text_bytes',text_comparison['text_bytes'],'bytes','BTF prototype completion changes no native text bytes')
     for suite,count in config.get('host_controls',{'native':109,'image':5}).items():
         control=unpack(raw/'controls'/(suite+'.log.gz'))
         assert f'Ran {count} tests' in control and control.rstrip().endswith('OK')
