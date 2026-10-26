@@ -1,0 +1,13 @@
+{
+  "source_report": "experiments/u-imports/wave04-protocol-20261026",
+  "source_report_commit": "cbdfbb9b70",
+  "raw_source": "results/u-wave04-protocol-20261026",
+  "effects_engine_commit": "9a189be5e0",
+  "retained_pairs": "results/u-callback-returns-20261026/study",
+  "previous_confirmation": "results/u-asm-callback-20261026/study-final",
+  "original_source_study": "results/wk-change-rerun-20261026/compile/study",
+  "current_name_membership": "experiments/v-linking/f1-closed-abi-20261026/reference-cohorts.csv",
+  "WK_compiler_calls": 0,
+  "WK_KVM_calls": 0,
+  "scope": "independent retained-result and source-input readback; source-effects checks remain separate from instruction semantics, verifier admission and bindings"
+}

@@ -1,0 +1,19 @@
+metric,value,scope
+source_pairs,103,readback of completed source comparisons; no new admission or binding replay
+source_inputs_matched,206,readback of completed source comparisons; no new admission or binding replay
+full_comparison_results_equal,103,readback of completed source comparisons; no new admission or binding replay
+effects_checkable,23,readback of completed source comparisons; no new admission or binding replay
+effects_allowed,3,readback of completed source comparisons; no new admission or binding replay
+effects_unresolved,80,readback of completed source comparisons; no new admission or binding replay
+new_allowances,0,readback of completed source comparisons; no new admission or binding replay
+saved_direct_admissions,2,readback of completed source comparisons; no new admission or binding replay
+effects_and_direct_admitted,0,readback of completed source comparisons; no new admission or binding replay
+fixes_reaching_verifier,57,readback of completed source comparisons; no new admission or binding replay
+frozen_3707_source_effects_losses,0,readback of completed source comparisons; no new admission or binding replay
+frozen_1465_source_effects_losses,0,readback of completed source comparisons; no new admission or binding replay
+initial_producer_name_path_failure_rc,2,readback of completed source comparisons; no new admission or binding replay
+completed_producer_name_path_rc,0,readback of completed source comparisons; no new admission or binding replay
+WK_compiler_calls,0,readback of completed source comparisons; no new admission or binding replay
+WK_KVM_calls,0,readback of completed source comparisons; no new admission or binding replay
+changed_body_publications,0,readback of completed source comparisons; no new admission or binding replay
+changed_body_execution_runs,0,readback of completed source comparisons; no new admission or binding replay
