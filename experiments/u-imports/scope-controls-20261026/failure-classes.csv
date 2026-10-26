@@ -1,0 +1,9 @@
+option,scope,rank,stage,failure_class,functions,written_type_functions,unresolved_writer_functions,protocol_candidate_functions,recipe_policy,post_A_D,whole_image,examples
+A,own,1,body not checked,unresolved_symbol,7,1,3,0,unrecorded,False,False,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+A,load,1,verifier or load preparation,unresolved_symbol,7,1,3,0,unrecorded,False,False,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+A,load,2,verifier or load preparation,pointer_provenance,1,0,1,0,unrecorded,False,False,loglevel
+B,own,1,body not checked,unresolved_symbol,7,1,3,0,unrecorded,False,False,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+B,load,1,verifier or load preparation,unresolved_symbol,7,1,3,0,unrecorded,False,False,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+B,load,2,verifier or load preparation,pointer_provenance,1,0,1,0,unrecorded,False,False,loglevel
+C,own,1,body not checked,unresolved_symbol,8,4,5,0,unrecorded,False,False,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+C,load,1,verifier or load preparation,unresolved_symbol,8,4,5,0,unrecorded,False,False,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish

@@ -1,0 +1,14 @@
+{
+  "sources": {
+    "A": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-control",
+    "B": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-control",
+    "C": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-control"
+  },
+  "raw": "results/u-scope-controls-20261026",
+  "source_loop_inventory": "results/u-scope-controls-20261026/E.jsonl.gz",
+  "source_written_types": "results/u-scope-controls-20261026/source-types.tsv.gz",
+  "scope": "24 completed separate-option control pairs; 12 distinct source functions; repeats excluded",
+  "post_A_D": false,
+  "new_U_compiler_calls": 0,
+  "new_U_KVM_runs": 0
+}

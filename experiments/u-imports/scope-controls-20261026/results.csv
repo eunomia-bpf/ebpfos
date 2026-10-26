@@ -1,0 +1,4 @@
+option,selected_programs,own_admissions,complete_loads,reused_verdicts,fresh_verdicts,post_A_D,whole_image
+A,8,1,0,2,6,False,False
+B,8,1,0,2,6,False,False
+C,8,0,0,0,8,False,False
