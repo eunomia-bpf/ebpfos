@@ -1,0 +1,13 @@
+image,function,variant,rc,own_body_verdict,load_verification,load_class,load_message,protocol_rule_used,load_instructions,original_exact_rows,linked_exact_rows,Linux_body_executed,whole_image_gain_measured
+baseline,cpuhp_ap_sync_alive,plain,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 12,False,14,8,8,False,False
+baseline,cpuhp_ap_sync_alive,E,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 12,False,14,8,8,False,False
+baseline,will_become_orphaned_pgrp,plain,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 110,False,161,0,0,False,False
+baseline,will_become_orphaned_pgrp,E,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 110,False,161,0,0,False,False
+baseline,tasklet_unlock_spin_wait,plain,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 8,False,12,0,0,False,False
+baseline,tasklet_unlock_spin_wait,E,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 8,False,12,0,0,False,False
+candidate,cpuhp_ap_sync_alive,plain,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 12,False,14,8,8,False,False
+candidate,cpuhp_ap_sync_alive,E,0,admitted,admitted,,,True,14,8,8,False,False
+candidate,will_become_orphaned_pgrp,plain,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 110,False,161,0,0,False,False
+candidate,will_become_orphaned_pgrp,E,0,admitted,admitted,,,True,161,0,0,False,False
+candidate,tasklet_unlock_spin_wait,plain,-22,rejected,verifier_failure,loop_bound,infinite loop detected at insn 8,False,12,0,0,False,False
+candidate,tasklet_unlock_spin_wait,E,0,admitted,admitted,,,True,12,0,0,False,False

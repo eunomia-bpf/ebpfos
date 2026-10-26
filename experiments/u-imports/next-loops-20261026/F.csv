@@ -1,0 +1,4 @@
+function,source_known_written_types,source_unresolved_destinations,opaque_callee_records,existing_exact_source_rows,linked_exact_rows,baseline_percpu_layout_type,candidate_percpu_layout_type,existing_generic_layout_relocation,new_F_permissions,F_required_by_load
+cpuhp_ap_sync_alive,0,0,4,8,8,23973,23974,True,0,False
+will_become_orphaned_pgrp,0,0,2,0,0,23973,23974,True,0,False
+tasklet_unlock_spin_wait,0,0,2,0,0,23973,23974,True,0,False

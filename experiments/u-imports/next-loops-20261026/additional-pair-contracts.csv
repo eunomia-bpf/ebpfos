@@ -1,0 +1,15 @@
+option,id,function,load_loss,own_gain,instructions_equal,root_prototype_summary_equal,root_tags_equal,before_tags,after_tags,common_authority_equal,local_authority_equal,baseline_local_rows,option_local_rows,isolated_rule_cause
+A,1282,arch_remove_reservations,1,0,True,True,False,"[{""component"": 0, ""value"": ""arg:nonnull""}]","[{""component"": 0, ""value"": ""arg:untrusted""}]",True,True,42,42,False
+A,1434,ptrace_fill_bp_fields,1,0,True,True,False,"[{""component"": 0, ""value"": ""arg:nonnull""}]","[{""component"": 0, ""value"": ""arg:nonnull""}, {""component"": 0, ""value"": ""arg:untrusted""}]",True,True,30,30,False
+A,1460,amd_fill_cpuid4_info,1,0,True,True,False,"[{""component"": 1, ""value"": ""arg:nonnull""}]","[{""component"": 1, ""value"": ""arg:nonnull""}, {""component"": 1, ""value"": ""arg:untrusted""}]",True,True,45,45,False
+A,1461,cacheinfo_hygon_init_llc_id,1,0,False,True,False,"[{""component"": 0, ""value"": ""arg:nonnull""}]","[{""component"": 0, ""value"": ""arg:untrusted""}]",True,True,8,8,False
+A,1479,parse_legacy,1,0,True,True,False,"[{""component"": 0, ""value"": ""arg:nonnull""}]","[{""component"": 0, ""value"": ""arg:nonnull""}, {""component"": 0, ""value"": ""arg:untrusted""}]",True,True,202,202,False
+A,1492,load_fixmap_gdt,0,1,False,True,True,[],[],True,True,0,0,False
+A,1504,cpu_detect_cache_sizes,1,0,False,True,False,"[{""component"": 0, ""value"": ""arg:nonnull""}]","[{""component"": 0, ""value"": ""arg:untrusted""}]",True,True,16,16,False
+A,1506,default_init,0,1,False,True,True,"[{""component"": 0, ""value"": ""arg:untrusted""}]","[{""component"": 0, ""value"": ""arg:untrusted""}]",True,False,48,16,False
+A,1507,cpu_detect,1,0,False,True,False,"[{""component"": 0, ""value"": ""arg:nonnull""}]","[{""component"": 0, ""value"": ""arg:untrusted""}]",True,True,60,60,False
+A,1509,get_cpu_address_sizes,1,0,False,True,False,"[{""component"": 0, ""value"": ""arg:nonnull""}]","[{""component"": 0, ""value"": ""arg:untrusted""}]",True,True,14,14,False
+A,1533,x86_match_min_microcode_rev,0,1,False,True,True,"[{""component"": 0, ""value"": ""arg:untrusted""}]","[{""component"": 0, ""value"": ""arg:untrusted""}]",True,True,0,0,False
+B,1475,get_topology_cpu_type_name,1,0,False,True,False,"[{""component"": 0, ""value"": ""arg:untrusted""}]","[{""component"": 0, ""value"": ""arg:nullable""}, {""component"": 0, ""value"": ""arg:trusted""}]",True,True,0,0,False
+B,1479,parse_legacy,1,0,True,True,False,"[{""component"": 0, ""value"": ""arg:nonnull""}]","[{""component"": 0, ""value"": ""arg:trusted""}]",True,True,202,202,False
+B,1492,load_fixmap_gdt,0,1,False,True,True,[],[],True,True,0,0,False

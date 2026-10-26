@@ -1,0 +1,4 @@
+option,failure_class,selected_pairs,whole_image,isolated_rule_cause
+A,pointer destination not writable,5,False,False
+A,argument contract,3,False,False
+B,argument contract,2,False,False

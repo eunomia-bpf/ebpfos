@@ -1,0 +1,4 @@
+function,prepared_id,native_id,loops,fresh_observation_loops,unknown_loops,baseline_plain,candidate_E,baseline_instructions_equal_WK,plain_E_instructions_equal,termination_proof,whole_image_gain_measured
+cpuhp_ap_sync_alive,2890,2887,1,1,0,-22,0,True,True,False,False
+will_become_orphaned_pgrp,2926,2923,1,1,0,-22,0,True,True,False,False
+tasklet_unlock_spin_wait,2985,2982,1,1,0,-22,0,True,True,False,False

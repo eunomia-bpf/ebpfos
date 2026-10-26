@@ -1,0 +1,10 @@
+metric,value,scope
+pairs,103,saved decisions and description headers; no new effects replay
+source_descriptions,206,saved decisions and description headers; no new effects replay
+checkable_pairs,23,saved decisions and description headers; no new effects replay
+allowed_pairs,3,saved decisions and description headers; no new effects replay
+unresolved_pairs,80,saved decisions and description headers; no new effects replay
+new_effects_replays,0,saved decisions and description headers; no new effects replay
+new_allowances,0,saved decisions and description headers; no new effects replay
+E_class_in_study,0,saved decisions and description headers; no new effects replay
+Linux_bodies_executed,0,saved decisions and description headers; no new effects replay
