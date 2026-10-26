@@ -1,0 +1,5 @@
+cohort,own_loop_failures,source_E_candidates,new_verifier_runs,verifier_rule_changed,whole_image_gain_measured
+WK,36,21,0,False,False
+A,10,4,0,False,False
+B,7,1,0,False,False
+C,10,5,0,False,False

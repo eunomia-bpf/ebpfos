@@ -114,3 +114,12 @@ while F alone still reaches the member-bound refusal. The regenerated control
 has different instructions from the saved WK object, so this is a fresh-input
 result, not an exact WK repair or a whole-image gain. Stored-value checks,
 atomic/volatile exclusions and verifier budgets remain unchanged.
+
+The [matched-input continuation](../../experiments/u-imports/matched-inputs-20261026/analysis.md)
+replays the original closure and driver placement with the frozen compiler.
+All four controls now match the saved WK ELF objects byte for byte. Width
+retention admits the hrtimer root with original permissions; F alone still
+fails the member bound, and the per-CPU offset control still rejects. The
+other two compiled class members keep their original unresolved imports.
+This removes the earlier input mismatch without establishing whole-image
+acceptance, changing default compilation or requiring a new F grant.

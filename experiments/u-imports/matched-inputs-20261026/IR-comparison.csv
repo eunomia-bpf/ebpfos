@@ -1,0 +1,5 @@
+function,id,only_added_volatile_flags,changed_store_flags,source_store_values_addresses_order_counts_equal,replay_matches_saved_ELF,equivalence_proof
+x86_pmu_add,177,True,3,True,True,False
+cyc2ns_init_secondary_cpus,1266,True,0,True,True,False
+hrtimers_cpu_starting,6379,True,3,True,True,False
+hrtimers_init,6381,True,3,True,True,False

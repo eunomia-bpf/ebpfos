@@ -115,3 +115,13 @@ compiler-output deltas are separate from whole-image admission deltas.
 The [registration and compiler steps](../../../experiments/p-verifier-scope-20261026/registration/analysis.md) retain the module/context/owner controls and both frozen-name joins.
 
 `tools/eval/whole_image/scope_follow.py` continues finite ready-object loads while the full affected preparation runs. It saves each selected batch before loading, excludes completed cohorts, resumes saved IDs after restart, and stops when the full affected measurement completes. Existing finite workers can finish first through `--after`; every completed batch gets a paragraph and CSV. It uses the existing offline verdict cache, loader and verifier settings. Its finite results do not establish whole-image gains or final function tiers.
+
+`tools/eval/whole_image/scope_input_replay.py` replays selected saved load
+preparations with their original closure, driver placement and frozen
+compiler. It retains the actual codegen input and compares the complete
+control ELF to the saved object before a separate optional store-width
+diagnostic. `--load-only` measures the prepared variants with the existing
+loader and original permissions, including separately supplied optional F
+rows. Its config names every input and selected function. This is a
+measurement controller; it changes no default compiler or census recipe.
+[Matched inputs and verdicts](../../../experiments/u-imports/matched-inputs-20261026/analysis.md).

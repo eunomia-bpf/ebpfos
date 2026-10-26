@@ -1,0 +1,21 @@
+function,image,variant,protocol_rule_used,own_body_verdict,load_verifier_class,load_verifier_message,new_KVM_run
+ktime_get_with_offset,baseline,plain,False,rejected,loop_bound,infinite loop detected at insn 21,False
+ktime_get_with_offset,baseline,E,False,rejected,loop_bound,infinite loop detected at insn 21,False
+ktime_get_snapshot,baseline,plain,False,rejected,loop_bound,infinite loop detected at insn 21,False
+ktime_get_snapshot,baseline,E,False,rejected,loop_bound,infinite loop detected at insn 21,False
+ktime_get_raw,baseline,plain,False,rejected,loop_bound,infinite loop detected at insn 8,False
+ktime_get_raw,baseline,E,False,rejected,loop_bound,infinite loop detected at insn 8,False
+ktime_get,baseline,plain,False,rejected,loop_bound,infinite loop detected at insn 8,False
+ktime_get,baseline,E,False,rejected,loop_bound,infinite loop detected at insn 8,False
+ktime_get_update_offsets_now,baseline,plain,False,rejected,loop_bound,infinite loop detected at insn 16,False
+ktime_get_update_offsets_now,baseline,E,False,rejected,loop_bound,infinite loop detected at insn 16,False
+ktime_get_with_offset,candidate,plain,False,rejected,loop_bound,infinite loop detected at insn 21,False
+ktime_get_with_offset,candidate,E,True,rejected,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",False
+ktime_get_snapshot,candidate,plain,False,rejected,loop_bound,infinite loop detected at insn 21,False
+ktime_get_snapshot,candidate,E,True,rejected,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",False
+ktime_get_raw,candidate,plain,False,rejected,loop_bound,infinite loop detected at insn 8,False
+ktime_get_raw,candidate,E,True,rejected,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",False
+ktime_get,candidate,plain,False,rejected,loop_bound,infinite loop detected at insn 8,False
+ktime_get,candidate,E,True,rejected,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",False
+ktime_get_update_offsets_now,candidate,plain,False,rejected,loop_bound,infinite loop detected at insn 16,False
+ktime_get_update_offsets_now,candidate,E,True,rejected,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",False

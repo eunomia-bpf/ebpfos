@@ -1,0 +1,784 @@
+{
+  "raw": "results/u-matched-inputs-20261026",
+  "prior": "results/u-helper-closure-20261026",
+  "source": "results/wk-20261026T031352Z",
+  "table": {
+    "prior": "results/u-helper-closure-20261026",
+    "frozen_names": "results/u-wave04-protocol-20261026/frozen-names.json",
+    "write_types": "results/u-written-types-20261026/final-types.tsv.gz",
+    "loops": "results/u-current-composition-20261026/pipeline/E.jsonl.gz",
+    "cohorts": {
+      "A": "results/u-matched-inputs-20261026/A-rows.jsonl.gz",
+      "B": "results/u-matched-inputs-20261026/B-rows.jsonl.gz",
+      "C": "results/u-matched-inputs-20261026/C-rows.jsonl.gz",
+      "WK": "results/u-matched-inputs-20261026/WK-rows.jsonl.gz"
+    },
+    "new_batches": [
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0064/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0065/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0066/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0067/summary.json.gz",
+        "records": 7
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0068/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0069/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0070/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0071/summary.json.gz",
+        "records": 12
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0072/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0073/summary.json.gz",
+        "records": 14
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0074/summary.json.gz",
+        "records": 11
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0075/summary.json.gz",
+        "records": 8
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0076/summary.json.gz",
+        "records": 10
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0077/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0078/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0079/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0080/summary.json.gz",
+        "records": 15
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0081/summary.json.gz",
+        "records": 13
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0082/summary.json.gz",
+        "records": 7
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0083/summary.json.gz",
+        "records": 6
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0084/summary.json.gz",
+        "records": 6
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0085/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0086/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0087/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0088/summary.json.gz",
+        "records": 7
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0089/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0090/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0091/summary.json.gz",
+        "records": 6
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0092/summary.json.gz",
+        "records": 17
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0093/summary.json.gz",
+        "records": 16
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0094/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0095/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0096/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0097/summary.json.gz",
+        "records": 8
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0098/summary.json.gz",
+        "records": 11
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0099/summary.json.gz",
+        "records": 9
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0100/summary.json.gz",
+        "records": 6
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0101/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0102/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0103/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0104/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0105/summary.json.gz",
+        "records": 6
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0106/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0107/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0108/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0109/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0110/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0111/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0112/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0113/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0114/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0115/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "A",
+        "summary": "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0116/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0046/summary.json.gz",
+        "records": 6
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0047/summary.json.gz",
+        "records": 9
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0048/summary.json.gz",
+        "records": 7
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0049/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0050/summary.json.gz",
+        "records": 7
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0051/summary.json.gz",
+        "records": 12
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0052/summary.json.gz",
+        "records": 13
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0053/summary.json.gz",
+        "records": 12
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0054/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0055/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0056/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0057/summary.json.gz",
+        "records": 8
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0058/summary.json.gz",
+        "records": 6
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0059/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0060/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0061/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0062/summary.json.gz",
+        "records": 13
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0063/summary.json.gz",
+        "records": 11
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0064/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0065/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0066/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0067/summary.json.gz",
+        "records": 6
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0068/summary.json.gz",
+        "records": 11
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0069/summary.json.gz",
+        "records": 8
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0070/summary.json.gz",
+        "records": 6
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0071/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0072/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0073/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0074/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0075/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0076/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0077/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0078/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0079/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0080/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0081/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0082/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0083/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0084/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0085/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0086/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0087/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0088/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0089/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0090/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0091/summary.json.gz",
+        "records": 7
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0092/summary.json.gz",
+        "records": 7
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0093/summary.json.gz",
+        "records": 9
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0094/summary.json.gz",
+        "records": 9
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0095/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0096/summary.json.gz",
+        "records": 10
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0097/summary.json.gz",
+        "records": 8
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0098/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0099/summary.json.gz",
+        "records": 8
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0100/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0101/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0102/summary.json.gz",
+        "records": 8
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0103/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0104/summary.json.gz",
+        "records": 6
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0105/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0106/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0107/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "B",
+        "summary": "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0108/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0306/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0307/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0308/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0309/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0310/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0311/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0312/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0313/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0314/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0315/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0316/summary.json.gz",
+        "records": 5
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0317/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0318/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0319/summary.json.gz",
+        "records": 6
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0320/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0321/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0322/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0323/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0324/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0325/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0326/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0327/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0328/summary.json.gz",
+        "records": 7
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0329/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0330/summary.json.gz",
+        "records": 4
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0331/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0332/summary.json.gz",
+        "records": 13
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0333/summary.json.gz",
+        "records": 1
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0334/summary.json.gz",
+        "records": 3
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0335/summary.json.gz",
+        "records": 2
+      },
+      {
+        "option": "C",
+        "summary": "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0336/summary.json.gz",
+        "records": 2
+      }
+    ]
+  },
+  "input_replay": {
+    "source": "results/wk-20261026T031352Z",
+    "kernel_build": ".build/wk-link-image/image",
+    "prepared": "/var/tmp/ebpfos-wk/work-20261026T031352Z/prepared/linked.bc",
+    "width_tool": "/var/tmp/ebpfos-u-matched-inputs-20261026/typed-cpu-widths",
+    "functions": [
+      "hrtimers_cpu_starting",
+      "hrtimers_init",
+      "x86_pmu_add",
+      "cyc2ns_init_secondary_cpus"
+    ],
+    "F_additions": "results/u-scope-embeddings-20261026/F-audit/added-fields.tsv.gz"
+  },
+  "candidate_rule": "existing optional typed selector store-width preservation; unchanged",
+  "new_KVM_guests": 1,
+  "new_loader_attempts": 12,
+  "new_verifier_attempts": 8,
+  "new_E_verifier_attempts": 0,
+  "E_rule": "unchanged candidate patch in tools/componentizer/tests/protocol_loops/verifier.patch",
+  "F_policy": "unchanged two legal contained-type grants",
+  "whole_image": false,
+  "post_A_D": false,
+  "subprogram_cap": 2048,
+  "cap_256_tested": false,
+  "instruction_budget": 1000000,
+  "LLVM": "18.1.3",
+  "Linux": "7.1.8",
+  "budgets_changed": false,
+  "default_pipeline_changed": false,
+  "Linux_bodies_executed": 0
+}
