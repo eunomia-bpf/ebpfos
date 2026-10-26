@@ -1,0 +1,18 @@
+{
+  "raw_base": "results/p-verifier-scope-20261026",
+  "raw_probes": [
+    "uart-export-probe",
+    "uart-export-probe-v2",
+    "uart-export-probe-v3",
+    "uart-export-probe-v4",
+    "uart-export-probe-v5"
+  ],
+  "raw_readback": "results/p-verifier-scope-20261026/serial-export-readback",
+  "image": ".build/wk-link-image/image/arch/x86/boot/bzImage",
+  "unchanged_image_sha256": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+  "raw_command_records": "kvm/uart-export-command.json.gz in each raw probe",
+  "test_payload": "deterministic random.Random(20261026) bytes",
+  "compiler_or_framework_change": false,
+  "new_transport_setting_landed": false,
+  "scope": "KVM control-plane serial diagnostics; no verifier or eBPF source-function execution"
+}

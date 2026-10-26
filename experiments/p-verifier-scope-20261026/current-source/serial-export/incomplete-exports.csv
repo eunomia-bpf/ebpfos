@@ -1,0 +1,3 @@
+option,raw_serial,serial_bytes,results_begin,results_end,component_complete,configured_guest_timeout_seconds,admission_gain_measured
+A,results/p-verifier-scope-20261026/A-whole-current/kvm/batch-5f9929fe2bf045d2af72f3f7ff92e1fa-0-0-serial.log.gz,21426079,True,False,False,1800,False
+B,results/p-verifier-scope-20261026/B-whole-current/kvm/batch-c17d0e6bd4d14572bbd2e2ea320c2fd5-0-0-serial.log.gz,21110118,True,False,False,1800,False

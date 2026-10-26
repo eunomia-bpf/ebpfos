@@ -1,0 +1,6 @@
+probe,setting,payload_bytes,elapsed_seconds,all_bytes_equal,outcome,BPF_programs_loaded,eBPF_components_executed,whole_image_gain_measured
+uart-export-probe,isa-serial baudbase 11520000,25165824,,unmeasured,no guest serial output beyond monitor greeting after more than 120 seconds; unmeasured,0,0,False
+uart-export-probe-v2,isa-serial baudbase 1152000,1048576,,unmeasured,no guest result frames; monitor records halted guest; altered UART base is not usable,0,0,False
+uart-export-probe-v3,stty 115200 on normal UART,1048576,128.96364333108068,True,complete; all bytes equal; stty reported inappropriate ioctl,0,0,False
+uart-export-probe-v4,serial child baudbase 11520000,1048576,141.11025108583272,True,complete; all bytes equal,0,0,False
+uart-export-probe-v5,"console=ttyS0,115200",1048576,143.58564961515367,True,complete; all bytes equal,0,0,False

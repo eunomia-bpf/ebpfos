@@ -43,3 +43,5 @@ The complete register-layout retries and CSVs are [B step 13](B-registers/analys
 [Step 31 and CSVs](packed-retries/analysis.md) retain every retry diagnostic and stream stderr, preserve the positive KVM outcome, and pass a nine-GiB synthetic storage test; the A/B selections stay unchanged and whole-image gains remain pending.
 
 [Step 32 and CSVs](continuous-loading/C-through-0117/analysis.md) retain 324 more completed disjoint C roots with zero own-body admissions or complete loads; full-image admission gains remain pending.
+
+[Step 33 and CSVs](serial-export/analysis.md) retain timed-out A/B result exports and five real KVM serial diagnostics; no faster setting is adopted, and exact selections continue through individual retries.
