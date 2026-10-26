@@ -1,0 +1,29 @@
+{
+  "recorded_at": 1793034550.9119368,
+  "raw": "results/p-verifier-scope-20261026/host-link-profile",
+  "comparison": "btf-graph-comparison.json.gz",
+  "controls_argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/eval/whole_image",
+    "-p",
+    "test_scope_btf_compare.py",
+    "-v"
+  ],
+  "controls_returncode": 0,
+  "source_hashes": {
+    "tools/eval/whole_image/scope_btf_compare.py": "4bf6c8712d0f3967188ce5e24ae7350856e190a795a231c6588d875992a50303",
+    "tools/eval/whole_image/test_scope_btf_compare.py": "8b2677e96b5db802ca7d6282944fb166e5f1cc776095e0feaa76b54ef28dabe5"
+  },
+  "scope": "one existing host linker trial; exact BTF type-graph comparison and host controls",
+  "compiler_prototype_default_enabled": false,
+  "compiler_prototype_committed": false,
+  "live_workers_changed": false,
+  "frozen_name_validation_complete": false,
+  "new_KVM_runs": 0,
+  "whole_image_gain_measured": false,
+  "final_tiers_assigned": false
+}
