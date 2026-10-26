@@ -1,5 +1,5 @@
 order,actor,pid_before,pid_after,closed_descriptors,inherited_descriptors
-inode,keep,276,276,3,7
+inode,keep,277,277,3,7
 inode,revoke,279,279,3,7
 socket,keep,1107,1107,3,7
 socket,revoke,1109,1109,3,7

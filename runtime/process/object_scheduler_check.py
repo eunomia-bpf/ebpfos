@@ -70,13 +70,13 @@ class Coexist:
     def partial(self, order):
         s = self.session
         for owner in ['dl_sched_class', 'fair_sched_class']:
-            s.unlink(self.name(order, owner)).status(self.name(order, owner))
+            s.unlink(self.name(order, owner), retirement_wait_ms=10000).status(self.name(order, owner))
         self.observe(order, 'rt-only')
         s.execute(['/priority-workload', 'pinned'])
 
     def finish(self, order):
         s = self.session
-        s.unlink(self.name(order, 'rt_sched_class')).status(self.name(order, 'rt_sched_class'))
+        s.unlink(self.name(order, 'rt_sched_class'), retirement_wait_ms=10000).status(self.name(order, 'rt_sched_class'))
         self.observe(order, 'restored')
         s.execute(['/bin/busybox', 'rmmod', 'rt_sched_trace']).execute(['/priority-workload', 'unload'])
         for owner in dict.fromkeys(COMPLETE_OWNERS): s.status(self.name(order, owner), release_wait_ms=5000)
@@ -129,6 +129,11 @@ class Coexist:
         statuses = [e for e in events if e['op'] == 'status' and e['name'].endswith('_sched_class')]
         if [e['code_units_alive'] for e in statuses] != ([1]*6+[0]*3)*2 or [e['controller_journal_open'] for e in statuses] != ([True]*3+[False]*6)*2:
             raise ValueError('scheduler lifetime differs')
+        plan = json.loads(read(raw/'session/input-plan.json'))['commands']
+        wait_requested = any(command.get('retirement_wait_ms', 0) for command in plan)
+        retired = [e for e in events if e['op'] == 'close_view' and e['name'].endswith('_sched_class')]
+        if wait_requested and (len(retired) != 6 or any(e.get('retirement_stage') != 'closed' or e.get('retirement_attempts', 0) < 1 for e in retired)):
+            raise ValueError('scheduler retirement audit did not complete')
         # Reconcile session ordering: scheduler code disappears while the inode
         # round still retains object code; the socket round tests the reverse.
         def step(op, name, **fields):
@@ -151,4 +156,4 @@ class Coexist:
                     scheduler_observations=len(tasks), scheduler_children=sum(int(r['children']) for r in tasks),
                     scheduler_pipe_exchanges=sum(int(r['wakeups']) for r in tasks), scheduler_probe_hits=sum(r['calls'] for r in methods),
                     scheduler_observed_names=len({r['function'] for r in methods if r['calls']}),
-                    independent_retirement_orders=len(lifetimes), new_ebpf_admissions=0)
+                    independent_retirement_orders=len(lifetimes), new_ebpf_admissions=0, **(dict(retirement_attempts=sum(e['retirement_attempts'] for e in retired)) if wait_requested else {}))

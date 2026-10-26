@@ -19,5 +19,12 @@
   ],
   "source_bodies": "unchanged Linux compilation units",
   "new_kernel_links": 0,
-  "new_ebpf_admissions": 0
+  "new_ebpf_admissions": 0,
+  "final_raw": [
+    "results/rt-object-scheduler-20261026-04",
+    "results/rt-object-scheduler-20261026-05",
+    "results/rt-object-scheduler-20261026-06"
+  ],
+  "retirement_wait_ms": 10000,
+  "earlier_command": "results/rt-object-scheduler-20261026-02/; refused, retained"
 }

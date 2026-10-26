@@ -1,0 +1,13 @@
+interface,name,attempts,busy_retries,stage,errno,requested_wait_ms
+library,inode-dl_sched_class,1,0,closed,0,10000
+library,inode-fair_sched_class,1,0,closed,0,10000
+library,inode-rt_sched_class,1,0,closed,0,10000
+library,socket-dl_sched_class,1,0,closed,0,10000
+library,socket-fair_sched_class,1,0,closed,0,10000
+library,socket-rt_sched_class,1,0,closed,0,10000
+command,inode-dl_sched_class,1,0,closed,0,10000
+command,inode-fair_sched_class,2,1,closed,0,10000
+command,inode-rt_sched_class,1,0,closed,0,10000
+command,socket-dl_sched_class,1,0,closed,0,10000
+command,socket-fair_sched_class,1,0,closed,0,10000
+command,socket-rt_sched_class,1,0,closed,0,10000

@@ -64,7 +64,7 @@ def report(raw, *, scheduler=False):
         raise ValueError('mixed code lifetime differs')
     extract = raw/'extract'; extract.mkdir(exist_ok=True)
     for name, rows in [('objects', observations), ('exec', summaries), ('native', references),
-                       ('sessions', [dict(step=e['step'], op=e['op'], errno=e['errno'], name=e.get('name', ''), operations_tables=e.get('operations_tables', ''), code_units_alive=e.get('code_units_alive', '')) for e in events])]:
+                       ('sessions', [dict(step=e['step'], op=e['op'], errno=e['errno'], name=e.get('name', ''), operations_tables=e.get('operations_tables', ''), code_units_alive=e.get('code_units_alive', ''), retirement_attempts=e.get('retirement_attempts', ''), retirement_stage=e.get('retirement_stage', '')) for e in events])]:
         with (extract/(name+'.csv')).open('w') as stream:
             writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n'); writer.writeheader(); writer.writerows(rows)
     return dict(operations=len(events), observations=len(observations), worker_calls=sum(int(r['worker_calls']) for r in observations),

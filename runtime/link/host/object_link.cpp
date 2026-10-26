@@ -177,6 +177,8 @@ int main(int argc,char **argv){
    const bool publication=op=="baseline"||op=="prepare"||op=="prepare_global"||op=="compose";
    if(!publication)shared.unlock();
    int error=0;
+   auto retirement_wait=command->getInteger("retirement_wait_ms").value_or(0);
+   if(retirement_wait<0 || retirement_wait>60000)throw std::runtime_error("invalid retirement wait");
    if(op=="baseline"){
     auto name=string(*command,"function");compatibility.baseline({name,RtSourceCompatibility::read(string(*command,"effects"))});
    }else if(op=="prepare"){
@@ -434,9 +436,11 @@ int main(int argc,char **argv){
      result["switch_ns"]=int64_t(global->request.end-global->request.begin);result["from"]=*from;result["to"]=*to;
     }else{
      // Restored calls have drained through the existing native stack audit.
-     global->request.generation=1;error=global->call(5);
-     if(!error)error=global->call(2);
-     if(!error){globals.erase(name);global_active.erase(name);}
+     result["retirement_stage"]="audit";
+     global->request.generation=1;error=global->call(5,retirement_wait);
+     result["retirement_attempts"]=int64_t(global->retirement_attempts);
+     if(!error){result["retirement_stage"]="close";error=global->call(2);}
+     if(!error){globals.erase(name);global_active.erase(name);result["retirement_stage"]="closed";}
     }
    }else if(op=="revoke"){
     auto name=string(*command,"name");if(!views.count(name))throw std::runtime_error("unknown object view");
@@ -461,10 +465,10 @@ int main(int argc,char **argv){
     if(shared_objects.count(name)){
      if(!globals.count(name))throw std::runtime_error("shared object journal is closed");
      auto &global=globals.at(name);
-     if(global_active.count(name)){global->request.from=1;global->request.to=0;error=global->call(1);if(!error)global_active.erase(name);}
-     if(!error){global->request.generation=1;error=global->call(5);}
-     if(!error)error=global->call(2);
-     if(!error)globals.erase(name);
+     if(global_active.count(name)){result["retirement_stage"]="restore";global->request.from=1;global->request.to=0;error=global->call(1);if(!error)global_active.erase(name);}
+     if(!error){result["retirement_stage"]="audit";global->request.generation=1;error=global->call(5,retirement_wait);result["retirement_attempts"]=int64_t(global->retirement_attempts);}
+     if(!error){result["retirement_stage"]="close";error=global->call(2);}
+     if(!error){globals.erase(name);result["retirement_stage"]="closed";}
      result["name"]=name;result["binding_scope"]="shared_object";result["object"]=shared_objects.at(name);
      result["controller_lease_closed"]=!error;
     }else{

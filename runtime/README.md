@@ -62,6 +62,14 @@ resource class first retains code for the other, and final object release
 allows module removal while the workload tasks remain alive. These are
 unchanged-source native diagnostics through the same library and command.
 
+[Combined object and scheduler KVM steps and CSVs](../experiments/rt-linking/object-scheduler-20261026/analysis.md)
+keep inode/socket objects alive across exec while deadline, real-time and fair
+class journals remain selected in the same Session. Separate rounds retire
+scheduler code before object code and object code before scheduler code.
+Revocation, retained asynchronous object work and class restoration use the
+same library and command. Scheduler selection still applies to every user of
+the shared class; it does not make a private scheduler for each object.
+
 Admitted image tables are allocated and BTF-checked at link time, before
 selection. Inodes reserve their creation view during allocation and resolve
 its table at the first dentry publication under the inode lock. Their code
@@ -95,7 +103,12 @@ with no direct callers, inline copies or native symbol aliases. These remain
 trusted corresponding build inputs. Current shared bindings accept native
 versions from the same complete source unit only; changed versions need a
 shared-state compatibility proof. Each named binding owns an independent
-journal, with several methods allowed in the same binding unit. Journals for
+journal, with several methods allowed in the same binding unit. An unlink may
+request `retirement_wait_ms=10000` in the library or command plan. This repeats
+the full cold retirement audit after `EBUSY` while the requested interval
+remains; an in-progress audit may run longer. A detected old frame and unsupported audits still refuse immediately. The
+default is one attempt, and replies report the audit attempt count and failing
+unlink stage. Journals for
 distinct entries may remain selected together; selecting or unlinking one
 leaves the others alone. The kernel retains its existing rejection of
 conflicting activation, including stock ftrace conflicts. The runner sizes its

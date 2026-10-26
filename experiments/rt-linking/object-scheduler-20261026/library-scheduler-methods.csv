@@ -3,7 +3,7 @@ inode,original,select_task_rq_dl,dl_sched_class,False,0
 inode,original,select_task_rq_rt,rt_sched_class,False,0
 inode,original,set_cpus_allowed_fair,fair_sched_class,False,0
 inode,original,task_fork_fair,fair_sched_class,False,0
-inode,selected,select_task_rq_dl,dl_sched_class,True,178
+inode,selected,select_task_rq_dl,dl_sched_class,True,186
 inode,selected,select_task_rq_rt,rt_sched_class,True,256
 inode,selected,set_cpus_allowed_fair,fair_sched_class,True,196
 inode,selected,task_fork_fair,fair_sched_class,True,192
@@ -19,7 +19,7 @@ socket,original,select_task_rq_dl,dl_sched_class,False,0
 socket,original,select_task_rq_rt,rt_sched_class,False,0
 socket,original,set_cpus_allowed_fair,fair_sched_class,False,0
 socket,original,task_fork_fair,fair_sched_class,False,0
-socket,selected,select_task_rq_dl,dl_sched_class,True,181
+socket,selected,select_task_rq_dl,dl_sched_class,True,196
 socket,selected,select_task_rq_rt,rt_sched_class,True,256
 socket,selected,set_cpus_allowed_fair,fair_sched_class,True,196
 socket,selected,task_fork_fair,fair_sched_class,True,192

@@ -1,0 +1,9 @@
+rank,barrier,method_rows,functions,types,scope
+1,multiple_or_unresolved_owners,118,41,inode_operations;proto_ops;sched_class,313 rows in three table types; overlapping barriers
+2,externally_callable,71,29,inode_operations;proto_ops;sched_class,313 rows in three table types; overlapping barriers
+3,assembly_symbol_reference,35,17,inode_operations;proto_ops;sched_class,313 rows in three table types; overlapping barriers
+4,other_global_reference,35,17,inode_operations;proto_ops;sched_class,313 rows in three table types; overlapping barriers
+5,direct_call,26,18,inode_operations;proto_ops;sched_class,313 rows in three table types; overlapping barriers
+6,inlined_into_callers,20,13,inode_operations;proto_ops;sched_class,313 rows in three table types; overlapping barriers
+7,native_definition_unavailable,2,2,sched_class,313 rows in three table types; overlapping barriers
+8,native_symbol_unavailable,2,2,sched_class,313 rows in three table types; overlapping barriers

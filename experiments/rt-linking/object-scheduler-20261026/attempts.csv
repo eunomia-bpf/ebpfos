@@ -1,0 +1,3 @@
+stage,result,effect,recovery,raw
+host checkpoint script import,ModuleNotFoundError: runtime,no commit or KVM execution,set PYTHONPATH=/workspaces/repository; checkpoint pushed,results/rt-object-scheduler-20261026-03/checkpoint-import-repeat.log.gz
+first command KVM replay,EBUSY at close_view step 39; cleanup release handshakes expire,39 operations; no accepted command/native pair,optional cold audit wait; both interfaces and native pairs pass; command repeats one busy audit,results/rt-object-scheduler-20261026-02/

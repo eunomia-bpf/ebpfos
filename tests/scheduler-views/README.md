@@ -49,3 +49,9 @@ makes each child yield once before exit. READ closes the observation window;
 RCU synchronization drains its readers before snapshot/reset. Counts have
 no per-process attribution or timing claim. The original parent-only mode
 retains its separate regression. [Lifecycle steps and CSVs](../../experiments/rt-linking/scheduler-lifecycle-20261026/analysis.md).
+
+The affinity diagnostic also accepts `group <method_count>` for a smaller
+prepared set without CPU hotplug. The [combined object and scheduler check](../../experiments/rt-linking/object-scheduler-20261026/analysis.md)
+uses four methods, three shared class journals and live mixed inode/socket
+views in one Session. Its two rounds reverse which code module retires first.
+The default 32-method group and lifecycle modes retain their earlier counts.

@@ -1,0 +1,3 @@
+interface,operations,observations,worker_calls,exec_tasks,inherited_objects,closed_on_exec,native_observations,native_worker_calls,new_executed_function_names,class_journals,scheduler_bindings,scheduler_observations,scheduler_children,scheduler_pipe_exchanges,scheduler_probe_hits,scheduler_observed_names,independent_retirement_orders,new_ebpf_admissions,retirement_attempts,verdict
+library,136,134,7808,4,28,12,67,3904,0,6,8,108,1728,6912,2438,4,2,0,6,pass
+command,136,134,7808,4,28,12,67,3904,0,6,8,108,1728,6912,2443,4,2,0,7,pass

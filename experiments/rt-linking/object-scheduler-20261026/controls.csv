@@ -1,3 +1,4 @@
 control,tests,verdict
-workload/source/object tests,37,pass
+workload/source/object tests,43,pass
 legacy mixed-object raw readback,1,pass
+both interface ownership records agree,313,pass

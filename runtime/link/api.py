@@ -42,8 +42,9 @@ class Session:
         self.commands.append(dict(op='revoke', name=name))
         return self
 
-    def unlink(self, name):
-        self.commands.append(dict(op='close_view', name=name))
+    def unlink(self, name, *, retirement_wait_ms=0):
+        self.commands.append(dict(op='close_view', name=name, **(
+            {'retirement_wait_ms': retirement_wait_ms} if retirement_wait_ms else {})))
         return self
 
     def status(self, name, **options):
