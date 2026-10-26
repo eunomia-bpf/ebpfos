@@ -287,5 +287,19 @@
   "admission_outcomes_changed": false,
   "actual_time_gain_measured": false,
   "whole_image_gain_measured": false,
-  "final_tiers_recorded": false
+  "final_tiers_recorded": false,
+  "first_real_batch": {
+    "option": "A",
+    "batch": "A-follow-0522",
+    "minimum_ready": 32,
+    "programs": 39,
+    "cached": 22,
+    "fresh_KVM_records": 17,
+    "fresh_KVM_guests": 1,
+    "own_body_admitted": 0,
+    "complete_loads": 0,
+    "raw_outcomes_equal": true,
+    "whole_image_gain_measured": false,
+    "final_tiers_recorded": false
+  }
 }
