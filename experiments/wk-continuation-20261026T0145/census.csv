@@ -1,9 +1,9 @@
 metric,value,scope,source
-compiler_attempts,3300,compilation units including generated helpers,results/wk-continuation-20261026T0145/observation-20261026T015521.922250Z.json.gz
-compiler_unit_total,21594,compilation units including generated helpers,results/wk-continuation-20261026T0145/observation-20261026T015521.922250Z.json.gz
-emitted_units,2652,not an original-function admission count,results/wk-continuation-20261026T0145/observation-20261026T015521.922250Z.json.gz
+compiler_attempts,4000,compilation units including generated helpers,results/wk-continuation-20261026T0145/observation-20261026T020018.751808Z.json.gz
+compiler_unit_total,21594,compilation units including generated helpers,results/wk-continuation-20261026T0145/observation-20261026T020018.751808Z.json.gz
+emitted_units,3180,not an original-function admission count,results/wk-continuation-20261026T0145/observation-20261026T020018.751808Z.json.gz
 image_originals,20965,image function denominator,results/wk-continuation-20261026T0145/observation-20261026T015521.922250Z.json.gz
 last_completed_verified_bindings,1465,retained prior census; current verdicts pending,experiments/wk-whole-kernel/link-census/current.csv
-observed_scratch_bytes,29439684608,below 40000000000 byte lane cap,results/wk-continuation-20261026T0145/observation-20261026T015521.922250Z.json.gz
+observed_scratch_bytes,29355724800,below 40000000000 byte lane cap,results/wk-continuation-20261026T0145/observation-20261026T020018.751808Z.json.gz
 new_compiler_calls,0,report projection only,results/wk-continuation-20261026T0145/observation-20261026T015521.922250Z.json.gz
 new_kvm_calls,0,report projection only,results/wk-continuation-20261026T0145/observation-20261026T015521.922250Z.json.gz
