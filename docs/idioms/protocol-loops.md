@@ -145,3 +145,16 @@ analysis is disabled by E's function annotation, including the two earlier hash
 walks. This is a generic compiler class, not 180 measured admission gains.
 Both full frozen lists retain their predicate results. No compiler rule,
 verifier rule, budget or default is changed by the diagnostic.
+
+The [result-contract comparison](../../experiments/u-imports/loop-results-20261026/analysis.md)
+repairs that compiler barrier by recognizing only the known function-only loop
+tag as unrelated to result authority. Unknown/mixed function tags and pointer
+type annotations stay excluded, and the emitted loop tag stays intact. All
+138 compiled class members and fourteen compiled frozen direct callers regain
+their saved WK instruction streams. Five of the six observed loop failures
+then admit independently and completely on the unchanged E kernel; the sixth
+uses E and still refuses a scalar-pointer access. Seventeen earlier own-body
+admissions also recover from the metadata regression. Complete whole-image
+acceptance and default E integration remain pending. The raw control for one
+old admission and the frozen caller import stops retain the limits of this
+particular image and load context; no target body executes.

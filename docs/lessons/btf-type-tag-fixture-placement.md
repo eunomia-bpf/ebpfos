@@ -1,5 +1,14 @@
 # A misplaced pointer-tag attribute made the recovery fixture test no tag
 
+The [October26 E result-contract controls/CSVs](../../experiments/u-imports/loop-results-20261026/analysis.md)
+repeat this with a typedef: placing btf_type_tag after the pointer emits no
+type annotation, on either the initial native target or BPF target. The expected
+exclusion therefore fails and is not counted as coverage. Putting the attribute
+on the pointee before the star emits the tag; the test retains the actual LLVM
+IR and verifies its presence before counting the result-type refusal. Both
+failed fixture forms and final before/after controls remain under
+`results/u-loop-results-20261026/`.
+
 A source attribute can be silently ignored when attached at the wrong C type position. A passing recovery fixture then establishes nothing about the metadata it intended to exercise.
 
 ## What happened

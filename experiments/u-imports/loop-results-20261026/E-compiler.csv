@@ -1,0 +1,2 @@
+class_functions,before_compiled,after_compiled,compiler_gains,compiler_losses,changed_instructions,equal_instructions,scope
+180,138,138,0,0,66,72,all source predicate changes; no whole-image gain

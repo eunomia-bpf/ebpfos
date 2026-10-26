@@ -40,3 +40,17 @@ The diagnostic emits no candidate and proves no admission gain. Preserved
 instruction hashes and use order cannot detect a metadata-dependent compiler
 analysis decision; the generic annotation distinction remains to be repaired
 and measured over the affected class.
+
+The [result-contract repair/CSVs](../../experiments/u-imports/loop-results-20261026/analysis.md)
+distinguishes that function-only loop tag from result annotations instead of
+deleting tags. Paired compilation of all 180 source matches retains 138 objects
+on each side, with no compiler loss. The candidate restores all 138 original
+WK instruction streams; fourteen compiled frozen direct callers also match
+WK. The finite KVM pair gains 22 own admissions/nineteen complete loads,
+including five newly admitted loop failures and seventeen recovered earlier
+own admissions. A sixth loop reaches an unchanged pointer refusal after E.
+Full frozen admissions remain unestablished: their caller loads stop at
+imports, and a saved WK ELF for one missing old admission refuses the same
+instruction check as both tagged variants on this image. Equal instruction
+bytes do not alone establish equal admission across load contexts. No
+whole-image gain, default E integration or execution equivalence is claimed.

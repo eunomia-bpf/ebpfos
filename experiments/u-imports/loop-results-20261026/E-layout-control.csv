@@ -1,0 +1,4 @@
+variant,function,own,load,class_,message,same_retained_image,header_loss_isolated
+before,pick_next_pushable_task,not_checked,verifier_failure,instruction,last insn is not an exit or jmp,True,False
+after,pick_next_pushable_task,not_checked,verifier_failure,instruction,last insn is not an exit or jmp,True,False
+WK,pick_next_pushable_task,not_checked,verifier_failure,instruction,last insn is not an exit or jmp,True,False

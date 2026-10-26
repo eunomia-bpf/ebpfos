@@ -1,0 +1,6 @@
+function,root,btf_id,offset,size,source_written_types,granted,owner
+cyc2ns_init_secondary_cpus,cyc2ns_init_secondary_cpus,23973,151712,4,33135;33137,True,original source root
+__wk_load_test,init_scattered_cpuid_features,23973,82136,8,,False,generated load entry; root not checked
+__wk_load_test,init_rt_rq,23973,156928,8,,False,generated load entry; root not checked
+hrtimers_cpu_starting,hrtimers_cpu_starting,23973,100820,2,36954,True,original source root
+get_callchain_entry,get_callchain_entry,23973,143852,1,,False,original source root; source-written types unresolved

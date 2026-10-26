@@ -1,0 +1,7 @@
+function,ELF_identical_across_images,baseline_own,baseline_load,baseline_message,candidate_own,candidate_load,candidate_E_used,candidate_message,budgets_changed,whole_image
+ns_tree_lookup_rcu,True,rejected,verifier_failure,infinite loop detected at insn 36,rejected,verifier_failure,True,R4 invalid mem access 'scalar',False,False
+ftrace_lookup_ip,True,rejected,verifier_failure,infinite loop detected at insn 60,admitted,admitted,True,,False,False
+ftrace_find_tramp_ops_next,True,rejected,verifier_failure,infinite loop detected at insn 36,admitted,admitted,True,,False,False
+lookup_nulls_elem_raw,True,rejected,verifier_failure,infinite loop detected at insn 52,admitted,admitted,True,,False,False
+lookup_elem_raw,True,rejected,verifier_failure,infinite loop detected at insn 48,admitted,admitted,True,,False,False
+find_uprobe_rcu,True,rejected,verifier_failure,infinite loop detected at insn 18,admitted,admitted,True,,False,False

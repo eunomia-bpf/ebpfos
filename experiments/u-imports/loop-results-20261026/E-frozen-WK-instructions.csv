@@ -1,0 +1,15 @@
+function,source_id,after_instructions_equal_saved_WK,after_ELF_equal_saved_WK
+kernel_text_address,3596,True,False
+is_ftrace_trampoline,6907,True,False
+is_bpf_text_address,8341,True,False
+bpf_has_frame_pointer,8343,True,False
+alloc_chrdev_region,12976,True,False
+bus_uevent_store,18640,True,False
+drivers_autoprobe_store,18645,True,False
+bus_unregister_notifier,18659,True,False
+bus_register_notifier,18663,True,False
+bus_put,18675,True,False
+bus_is_registered,18683,True,False
+class_is_registered,18754,True,False
+software_node_unregister,19073,True,False
+is_software_node,19083,True,True

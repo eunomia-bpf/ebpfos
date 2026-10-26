@@ -9,14 +9,28 @@ namespace ebpfos {
 // The compiled global ABI returns integral pointer representations as scalar
 // words and retains the logical source prototype for linking. A returned load
 // therefore observes address bits; it supplies no reference or memory authority.
-// Keep annotated or unidentified result contracts outside this analysis.
+// Keep annotated or unidentified result contracts outside this analysis. The
+// function-only protocol-loop tag describes progress, not the result value.
+inline bool ordinaryAddressResultAnnotations(const llvm::DISubprogram &scope) {
+  using namespace llvm;
+  if (scope.getAnnotations().empty()) return true;
+  for (const MDOperand &entry : scope.getAnnotations()->operands()) {
+    auto *tuple = dyn_cast_or_null<MDNode>(entry.get());
+    if (!tuple || tuple->getNumOperands() != 2) return false;
+    auto *kind = dyn_cast_or_null<MDString>(tuple->getOperand(0));
+    auto *value = dyn_cast_or_null<MDString>(tuple->getOperand(1));
+    if (!kind || !value || kind->getString() != "btf_decl_tag" ||
+        value->getString() != "loop:kernel_protocol") return false;
+  }
+  return true;
+}
 inline bool addressRepresentationResult(const llvm::Function &function) {
   using namespace llvm;
   auto *result = dyn_cast<PointerType>(function.getReturnType());
   const auto &layout = function.getParent()->getDataLayout();
   auto *scope = function.getSubprogram();
   if (!result || result->getAddressSpace() || layout.isNonIntegralPointerType(result) ||
-      layout.getPointerSizeInBits(0) != 64 || !scope || !scope->getAnnotations().empty()) return false;
+      layout.getPointerSizeInBits(0) != 64 || !scope || !ordinaryAddressResultAnnotations(*scope)) return false;
   auto *signature = scope->getType();
   if (auto *original = function.getMetadata("ebpfos.source.value-abi"))
     if (original->getNumOperands() == 1)

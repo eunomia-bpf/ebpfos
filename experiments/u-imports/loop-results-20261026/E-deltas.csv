@@ -1,0 +1,3 @@
+scope,paired_before,paired_after,paired_gains,paired_losses,saved_WK_reference,gains_over_WK_reference,losses_from_WK_reference,whole_image,causal_attribution_to_header_for_WK_loss
+own,0,22,22,0,18,5,1,False,False
+load,0,19,19,0,15,5,1,False,False

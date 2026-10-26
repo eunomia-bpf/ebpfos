@@ -1,5 +1,14 @@
 # An annotation iterator assumed the wrong LLVM metadata operand kind
 
+The [October26 E result-contract comparison/CSVs](../../experiments/u-imports/loop-results-20261026/analysis.md)
+repeats this in the new function-tag classifier. Iterating DISubprogram's typed
+annotation array asserts in the first host controls; no candidate reaches KVM.
+The corrected classifier traverses raw MDOperand tuples, accepts only the known
+function-only protocol tag and preserves unknown/mixed and result-type refusals.
+The stopped build, assertion, bad initial header and corrected twelve controls
+remain under `results/u-loop-results-20261026/`. This is a metadata traversal
+repair, not a new verifier rule.
+
 LLVM debug annotations must be traversed using their actual metadata representation. A typed iterator that assumes another node kind can assert before type recovery reaches BPF codegen.
 
 The [October26 E source-contract emitter/CSVs](../../experiments/u-imports/loop-contracts-20261026/analysis.md) repeats the same assertion on DISubprogram function annotations, before its first inventory completes. Iterate raw MDOperand tuples for both inspection and copying, then rebase retained variables and instruction scopes through the shared debug helper. The final 18 source controls preserve an unrelated function annotation, an argument contract and repeated-pass behavior; the assertion and corrected builds remain under `results/u-loop-contracts-20261026/`. Five emitted fixture objects match the actual KVM-tested objects byte for byte after the final compiler repairs. No annotation supplies a pointer or termination proof.

@@ -152,3 +152,18 @@ with saved separate WK/A/B/C cohorts, retains actual compiler failures in the
 before join and ranks first stops. Its output keeps incomplete before outcomes,
 losses, original/helper counts and frozen subsets explicit. It supplies no
 combined post-A–D whole-image result or final option order.
+
+The address-result analysis now distinguishes the function-only protocol tag
+from result annotations. Unknown/mixed function tags and annotated pointer
+types retain their exclusions; the loop tag remains in emitted BTF. This
+repairs E preparation without enabling E in the default pipeline.
+
+`scope_header_rebuild.py` rebuilds the consumers of a changed header from
+retained commands and two explicit source trees. `scope_class_compile.py`
+compares a complete selected source class, preserving every compiler stop.
+`scope_class_load.py` uses the saved source/compiled closures, original
+permissions and retained image for a separate KVM comparison; its config can
+select observed failures and prior admissions while retaining all class
+provider variants. Use an explicit kernel-build directory when the BTF file
+is a symlink to a separately named retained image. Compiler and source
+comparisons do not establish a whole-image gain.

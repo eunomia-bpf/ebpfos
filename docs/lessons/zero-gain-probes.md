@@ -1,5 +1,14 @@
 # Testing rules with no expected admission gain
 
+The [October26 E result-contract comparison/CSVs](../../experiments/u-imports/loop-results-20261026/analysis.md)
+retains paired compiler results for the complete 180-function source class,
+but derives the KVM selection from the saved WK outcomes: six own-loop
+refusals, eighteen previous own admissions and the compiled frozen direct
+callers. Initial broad load preparation is interrupted before any guest and
+retained separately, including its subsequent kernel-context diagnosis.
+The source predicate population is not a count of observed verifier failures
+or expected admissions; roots stopped by other classes remain distinct.
+
 The October23 [loop-refusal replay/CSV](../../experiments/p-asm-files/loop-entry-refresh-20261023/analysis.md)
 adds a C++ census of 429 pointer parameters in 197 nullable-stop owners. A
 variable-offset bounded-access prototype changes no entry requirement, so

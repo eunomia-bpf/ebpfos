@@ -1,0 +1,7 @@
+option,list,list_names,selected,known_before,known_compiler_stops,pending_before,own_gain,own_loss,load_gain,load_loss,whole_frozen_replay,in_place_binding
+A,3707,3707,625,622,0,3,2,86,0,87,False,False
+A,1465,1465,90,90,0,0,0,61,0,62,False,False
+B,3707,3707,575,559,0,16,3,74,3,73,False,False
+B,1465,1465,72,72,0,0,1,43,1,43,False,False
+C,3707,3707,165,129,25,36,0,0,0,0,False,False
+C,1465,1465,3,3,0,0,0,0,0,0,False,False

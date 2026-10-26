@@ -1,0 +1,84 @@
+group,mode,function,source_id,loader_rc,stock_verifier_attempted,own_body_verdict,load_verification,E_rule_used,load_class,load_message
+main,before,irqd_cfg,2100,-13,True,rejected,verifier_failure,False,pointer_provenance,R9 invalid mem access 'scalar'
+main,before,r_next,3059,-22,True,not_checked,verifier_failure,False,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_725f6e657874')
+main,before,ns_tree_lookup_rcu,3927,-13,True,rejected,verifier_failure,False,pointer_provenance,R0 invalid mem access 'scalar'
+main,before,__pick_last_entity,4456,-22,True,not_checked,verifier_failure,False,btf_prototype,arg#0 fixed memory cannot erase typed write authority
+main,before,pick_next_pushable_task,4584,-22,True,not_checked,verifier_failure,False,instruction,last insn is not an exit or jmp
+main,before,futex_top_waiter,6640,-13,True,rejected,verifier_failure,False,pointer_provenance,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+main,before,ftrace_lookup_ip,6831,-13,True,rejected,verifier_failure,False,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+main,before,ftrace_find_tramp_ops_next,6912,-13,True,rejected,verifier_failure,False,pointer_provenance,R7 invalid mem access 'scalar'
+main,before,t_next.7629,7305,-22,True,rejected,verifier_failure,False,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_)
+main,before,trace_array_find,7313,-13,True,rejected,verifier_failure,False,pointer_provenance,R6 invalid mem access 'scalar'
+main,before,__find_event_file,7687,-13,True,rejected,verifier_failure,False,pointer_provenance,R7 invalid mem access 'scalar'
+main,before,t_next.8193,7770,-22,True,not_checked,verifier_failure,False,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_745f6e6578742e38313933')
+main,before,find_named_trigger,7867,-13,True,rejected,verifier_failure,False,pointer_provenance,R6 invalid mem access 'scalar'
+main,before,trace_probe_get_file_link,8198,-13,True,rejected,verifier_failure,False,pointer_provenance,R6 invalid mem access 'scalar'
+main,before,find_prev_entry,8673,-13,True,rejected,verifier_failure,False,pointer_provenance,R9 invalid mem access 'scalar'
+main,before,btf_type_name,8760,-13,True,rejected,verifier_failure,False,pointer_provenance,R6 invalid mem access 'scalar'
+main,before,find_instance,9075,-13,True,rejected,verifier_failure,False,pointer_provenance,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
+main,before,lookup_nulls_elem_raw,9192,-13,True,rejected,verifier_failure,False,pointer_provenance,R6 invalid mem access 'scalar'
+main,before,lookup_elem_raw,9197,-13,True,rejected,verifier_failure,False,pointer_provenance,R9 invalid mem access 'scalar'
+main,before,btf_type_by_id,9589,-13,True,rejected,verifier_failure,False,pointer_provenance,R7 invalid mem access 'scalar'
+main,before,btf_name_by_offset,9606,-13,True,rejected,verifier_failure,False,pointer_provenance,R7 invalid mem access 'scalar'
+main,before,btf_str_by_offset,9610,-13,True,rejected,verifier_failure,False,pointer_provenance,R7 invalid mem access 'scalar'
+main,before,btf_type_id_resolve,9675,-13,True,rejected,verifier_failure,False,pointer_provenance,R6 invalid mem access 'scalar'
+main,before,find_uprobe_rcu,10791,-13,True,rejected,verifier_failure,False,pointer_provenance,R1 invalid mem access 'scalar'
+main,after,irqd_cfg,2100,0,True,admitted,admitted,False,,
+main,after,r_next,3059,0,True,admitted,admitted,False,,
+main,after,ns_tree_lookup_rcu,3927,-13,True,rejected,verifier_failure,True,pointer_provenance,R4 invalid mem access 'scalar'
+main,after,__pick_last_entity,4456,0,True,admitted,admitted,False,,
+main,after,pick_next_pushable_task,4584,-22,True,not_checked,verifier_failure,False,instruction,last insn is not an exit or jmp
+main,after,ftrace_lookup_ip,6831,0,True,admitted,admitted,True,,
+main,after,futex_top_waiter,6640,0,True,admitted,admitted,False,,
+main,after,ftrace_find_tramp_ops_next,6912,0,True,admitted,admitted,True,,
+main,after,t_next.7629,7305,0,True,admitted,admitted,False,,
+main,after,trace_array_find,7313,-22,True,admitted,verifier_failure,False,loop_bound,infinite loop detected at insn 119
+main,after,__find_event_file,7687,-22,True,admitted,verifier_failure,False,loop_bound,infinite loop detected at insn 188
+main,after,t_next.8193,7770,0,True,admitted,admitted,False,,
+main,after,find_named_trigger,7867,-22,True,admitted,verifier_failure,False,loop_bound,infinite loop detected at insn 129
+main,after,trace_probe_get_file_link,8198,0,True,admitted,admitted,False,,
+main,after,find_prev_entry,8673,0,True,admitted,admitted,False,,
+main,after,btf_type_name,8760,0,True,admitted,admitted,False,,
+main,after,find_instance,9075,0,True,admitted,admitted,False,,
+main,after,lookup_nulls_elem_raw,9192,0,True,admitted,admitted,True,,
+main,after,lookup_elem_raw,9197,0,True,admitted,admitted,True,,
+main,after,btf_type_by_id,9589,0,True,admitted,admitted,False,,
+main,after,btf_name_by_offset,9606,0,True,admitted,admitted,False,,
+main,after,btf_str_by_offset,9610,0,True,admitted,admitted,False,,
+main,after,btf_type_id_resolve,9675,0,True,admitted,admitted,False,,
+main,after,find_uprobe_rcu,10791,0,True,admitted,admitted,True,,
+frozen_callers,before,kernel_text_address,3596,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern '_stext' [59] section: -2
+frozen_callers,before,is_bpf_text_address,8341,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [13] section: -2
+frozen_callers,before,is_ftrace_trampoline,6907,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_notrace' [19] section: -2
+frozen_callers,before,bpf_has_frame_pointer,8343,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [13] section: -2
+frozen_callers,before,alloc_chrdev_region,12976,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern '__register_chrdev_region' [19] section: -2
+frozen_callers,before,bus_uevent_store,18640,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'kobject_put' [233] section: -2
+frozen_callers,before,drivers_autoprobe_store,18645,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'kobject_put' [234] section: -2
+frozen_callers,before,bus_register_notifier,18663,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'kobject_put' [240] section: -2
+frozen_callers,before,bus_unregister_notifier,18659,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'kobject_put' [240] section: -2
+frozen_callers,before,bus_put,18675,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'kobject_put' [233] section: -2
+frozen_callers,before,bus_is_registered,18683,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'kobject_put' [233] section: -2
+frozen_callers,before,class_is_registered,18754,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'kobject_put' [271] section: -2
+frozen_callers,before,software_node_unregister,19073,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'kobject_put' [31] section: -2
+frozen_callers,before,is_software_node,19083,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2
+frozen_callers,after,kernel_text_address,3596,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern '_stext' [59] section: -2
+frozen_callers,after,is_ftrace_trampoline,6907,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_notrace' [19] section: -2
+frozen_callers,after,is_bpf_text_address,8341,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [13] section: -2
+frozen_callers,after,bpf_has_frame_pointer,8343,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [23] section: -2
+frozen_callers,after,alloc_chrdev_region,12976,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern '__register_chrdev_region' [19] section: -2
+frozen_callers,after,bus_uevent_store,18640,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'kobject_put' [233] section: -2
+frozen_callers,after,drivers_autoprobe_store,18645,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'kobject_put' [234] section: -2
+frozen_callers,after,bus_unregister_notifier,18659,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'kobject_put' [240] section: -2
+frozen_callers,after,bus_register_notifier,18663,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'kobject_put' [240] section: -2
+frozen_callers,after,bus_put,18675,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'kobject_put' [233] section: -2
+frozen_callers,after,bus_is_registered,18683,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'kobject_put' [233] section: -2
+frozen_callers,after,class_is_registered,18754,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'kobject_put' [271] section: -2
+frozen_callers,after,software_node_unregister,19073,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern 'kobject_put' [31] section: -2
+frozen_callers,after,is_software_node,19083,-2,False,not_checked,libbpf_failure,False,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2
+saved_WK_control,WK,pick_next_pushable_task,4584,-22,True,not_checked,verifier_failure,False,instruction,last insn is not an exit or jmp
+baseline_rule_control,after,ns_tree_lookup_rcu,3927,-22,True,rejected,verifier_failure,False,loop_bound,infinite loop detected at insn 36
+baseline_rule_control,after,ftrace_lookup_ip,6831,-22,True,rejected,verifier_failure,False,loop_bound,infinite loop detected at insn 60
+baseline_rule_control,after,ftrace_find_tramp_ops_next,6912,-22,True,rejected,verifier_failure,False,loop_bound,infinite loop detected at insn 36
+baseline_rule_control,after,lookup_nulls_elem_raw,9192,-22,True,rejected,verifier_failure,False,loop_bound,infinite loop detected at insn 52
+baseline_rule_control,after,lookup_elem_raw,9197,-22,True,rejected,verifier_failure,False,loop_bound,infinite loop detected at insn 48
+baseline_rule_control,after,find_uprobe_rcu,10791,-22,True,rejected,verifier_failure,False,loop_bound,infinite loop detected at insn 18

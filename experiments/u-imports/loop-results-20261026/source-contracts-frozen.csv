@@ -1,0 +1,7 @@
+set,source,names,before_present,after_present,predicate_gains,predicate_losses,scope
+3707,plain,3707,3707,3707,0,0,source predicate only; no compiler or binding verdict
+3707,E,3707,3707,3707,0,0,source predicate only; no compiler or binding verdict
+1465,plain,1465,1465,1465,0,0,source predicate only; no compiler or binding verdict
+1465,E,1465,1465,1465,0,0,source predicate only; no compiler or binding verdict
+class180,plain,180,180,180,0,0,source predicate only; no compiler or binding verdict
+class180,E,180,180,180,180,0,source predicate only; no compiler or binding verdict

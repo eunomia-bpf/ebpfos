@@ -1,0 +1,25 @@
+function,WK_own,WK_load,WK_class,before_own,before_load,after_own,after_load,after_E_used,after_load_class,after_load_message,whole_image,default_enabled
+irqd_cfg,admitted,admitted,,rejected,verifier_failure,admitted,admitted,False,,,False,False
+r_next,admitted,admitted,,not_checked,verifier_failure,admitted,admitted,False,,,False,False
+ns_tree_lookup_rcu,rejected,verifier_failure,loop_bound,rejected,verifier_failure,rejected,verifier_failure,True,pointer_provenance,R4 invalid mem access 'scalar',False,False
+__pick_last_entity,admitted,admitted,,not_checked,verifier_failure,admitted,admitted,False,,,False,False
+pick_next_pushable_task,admitted,admitted,,not_checked,verifier_failure,not_checked,verifier_failure,False,instruction,last insn is not an exit or jmp,False,False
+futex_top_waiter,admitted,admitted,,rejected,verifier_failure,admitted,admitted,False,,,False,False
+ftrace_lookup_ip,rejected,verifier_failure,loop_bound,rejected,verifier_failure,admitted,admitted,True,,,False,False
+ftrace_find_tramp_ops_next,rejected,verifier_failure,loop_bound,rejected,verifier_failure,admitted,admitted,True,,,False,False
+t_next.7629,admitted,admitted,,rejected,verifier_failure,admitted,admitted,False,,,False,False
+trace_array_find,admitted,verifier_failure,,rejected,verifier_failure,admitted,verifier_failure,False,loop_bound,infinite loop detected at insn 119,False,False
+__find_event_file,admitted,verifier_failure,,rejected,verifier_failure,admitted,verifier_failure,False,loop_bound,infinite loop detected at insn 188,False,False
+t_next.8193,admitted,admitted,,not_checked,verifier_failure,admitted,admitted,False,,,False,False
+find_named_trigger,admitted,verifier_failure,,rejected,verifier_failure,admitted,verifier_failure,False,loop_bound,infinite loop detected at insn 129,False,False
+trace_probe_get_file_link,admitted,admitted,,rejected,verifier_failure,admitted,admitted,False,,,False,False
+find_prev_entry,admitted,admitted,,rejected,verifier_failure,admitted,admitted,False,,,False,False
+btf_type_name,admitted,admitted,,rejected,verifier_failure,admitted,admitted,False,,,False,False
+find_instance,admitted,admitted,,rejected,verifier_failure,admitted,admitted,False,,,False,False
+lookup_nulls_elem_raw,rejected,verifier_failure,loop_bound,rejected,verifier_failure,admitted,admitted,True,,,False,False
+lookup_elem_raw,rejected,verifier_failure,loop_bound,rejected,verifier_failure,admitted,admitted,True,,,False,False
+btf_type_by_id,admitted,admitted,,rejected,verifier_failure,admitted,admitted,False,,,False,False
+btf_name_by_offset,admitted,admitted,,rejected,verifier_failure,admitted,admitted,False,,,False,False
+btf_str_by_offset,admitted,admitted,,rejected,verifier_failure,admitted,admitted,False,,,False,False
+btf_type_id_resolve,admitted,admitted,,rejected,verifier_failure,admitted,admitted,False,,,False,False
+find_uprobe_rcu,rejected,verifier_failure,loop_bound,rejected,verifier_failure,admitted,admitted,True,,,False,False

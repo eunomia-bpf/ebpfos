@@ -1,0 +1,7 @@
+mode,rank,compiler_stage,functions,whole_image
+before,1,assembly-requirements,22,False
+before,2,types,19,False
+before,3,codegen,1,False
+after,1,assembly-requirements,22,False
+after,2,types,19,False
+after,3,codegen,1,False
