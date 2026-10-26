@@ -1,5 +1,11 @@
 """Saved first stops do not establish unobserved E/F gains."""
 import unittest
+import gzip
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 from scope_failures import observed_option, rank, writer_coverage, recipe_policy
 
 
@@ -10,7 +16,7 @@ class ScopeFailures(unittest.TestCase):
                      verifier_message='pointer store: field authority missing for func#0')]
         ranked, candidates, totals = rank(rows)
         self.assertEqual(ranked[0]['stage'], 'body not checked')
-        self.assertEqual({r['scope'] for r in candidates}, {'own', 'load'})
+        self.assertEqual({r['scope'] for r in candidates}, {'load'})
         self.assertEqual(totals['functions'], 1)
 
     def test_complete_object_failure_preserves_own_admission(self):
@@ -22,6 +28,41 @@ class ScopeFailures(unittest.TestCase):
         self.assertEqual([r['scope'] for r in ranked], ['load'])
         self.assertEqual(candidates[0]['option'], 'E')
         self.assertEqual(totals['own_admitted'], 1)
+
+    def test_unchecked_callee_message_does_not_declare_own_loop_reliance(self):
+        rows = [dict(function='f', compiled=True, own_body_verdict='not_checked',
+                     verifier_class='uncompiled_callee',
+                     verifier_message='infinite loop detected at insn 4')]
+        _, candidates, _ = rank(rows)
+        self.assertEqual([(r['scope'], r['option']) for r in candidates], [('load', 'E')])
+
+    def test_actual_own_field_rejection_retains_both_observations(self):
+        rows = [dict(function='f', compiled=True, own_body_verdict='rejected',
+                     verifier_class='field_authority',
+                     verifier_message='pointer store: field authority missing for func#1')]
+        _, candidates, _ = rank(rows)
+        self.assertEqual([(r['scope'], r['option']) for r in candidates], [('own', 'F'), ('load', 'F')])
+
+    def test_selected_outcomes_cannot_become_a_post_A_D_whole_image(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            outcomes = root / 'outcomes.jsonl.gz'
+            with gzip.open(outcomes, 'wt') as stream:
+                stream.write(json.dumps(dict(function='f', compiled=True,
+                    own_body_verdict='admitted', load_verification='admitted')) + '\n')
+            with gzip.open(root / 'identity.json.gz', 'wt') as stream:
+                json.dump(dict(lowering_stages=[['scope', [], 'ebpfos-check-scope<>,verify']]), stream)
+            config = root / 'config.json'
+            config.write_text(json.dumps(dict(outcomes=str(outcomes), applied_options='ABCD')))
+            subprocess.run([sys.executable, str(Path(__file__).with_name('scope_failures.py')),
+                            '--config', str(config), '--out', str(root / 'report')],
+                           capture_output=True, text=True, check=True)
+            counts = json.loads((root / 'report/counts.json').read_text())
+            self.assertTrue(counts['direct_recipe_recorded'])
+            self.assertTrue(counts['post_A_D_requested'])
+            self.assertFalse(counts['post_A_D'])
+            self.assertFalse(counts['whole_image'])
+            self.assertEqual(counts['own_admitted'], 1)
 
     def test_fixed_memory_contract_is_not_type_authority(self):
         self.assertEqual(observed_option('arg#0 fixed memory cannot erase typed write authority'), '')

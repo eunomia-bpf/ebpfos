@@ -116,3 +116,17 @@ WK's [145-regression attribution](../history/wk-runs/wk-module-cut-20261015T0441
 The scheduler module cut retained 204 original compiler refusals from its strict outside-body guard, after the native-boundary pass returned zero. The diagnostic reader replaced these refusals with that successful pass's JSON progress or nonterminal inline warnings, splitting one cause by function name. [The scheduler analysis](../history/wk-runs/wk-scheduler-cut-20261015T052501Z/analysis.md) now recovers the exact guard messages from `results/wk-scheduler-cut-20261015T052501Z/sched/root-compile-checkpoint.json.gz`; successful-pass logs and original final rows remain compressed alongside it. The reader preserves explicit post-pass guard stops, with controls for both a JSON-only log and a preceding nonterminal warning. This is a reporting correction: 518 compiled, 139 admitted and 92 closure-complete are unchanged. Future module controllers save the joined compiler checkpoint before enrichment.
 
 The following BusyBox publisher also exposed a reporting-only launch issue: `python3 -P` excludes the script directory, so the new sibling `first_stop` import failed after CSV extraction and before the analysis/STATUS write. Explicitly adding that sibling directory makes the same retained completed result publishable; it launches no compilation or KVM. The exception is retained in `results/wk-busybox-open-scope-20261015T035022Z/publisher-import-failure.log.gz`.
+
+## A load failure is not an observed own-body requirement, 2026-10-26
+
+The [U scope-stop reporting repair/CSVs](../../experiments/u-imports/scope-stops-20261026/analysis.md)
+finds two historical field-authority load-entry failures duplicated as own-body
+option observations, although `own_body_verdict` is `not_checked`. The class
+table already kept them under body-not-checked; only the observed-option
+extract attributed them incorrectly. Require an actual own-body rejection
+before reporting its observed E/F stop. All four load observations remain,
+while own observations reduce from four to two; all 51 class rows and saved
+admission verdicts are unchanged. Twelve host controls also keep selected
+load controls separate from a whole-image or post-A–D table. No compiler,
+verifier or execution change follows this attribution repair. Raw:
+`results/u-scope-stops-20261026/`.

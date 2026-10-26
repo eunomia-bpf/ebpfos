@@ -1,0 +1,6 @@
+{
+  "outcomes": "results/p-verifier-scope-20261026/current-C-leaf-controls/outcomes.jsonl.gz",
+  "applied_options": "C",
+  "raw": "results/u-scope-stops-20261026",
+  "scope": "60 selected C leaves only; no whole-image or post-A-D label"
+}

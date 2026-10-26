@@ -1,0 +1,8 @@
+{
+  "census": "results/wk-20261024T075947Z",
+  "applied_options": "",
+  "write_types": "results/u-written-types-20261026/final-types.tsv.gz",
+  "loop_contracts": "results/u-scope-composition-20261026/pipeline/E.jsonl.gz",
+  "raw": "results/u-scope-stops-20261026",
+  "scope": "saved historical whole-image first stops; corrected own/load option attribution; no new compiler, verifier or execution"
+}

@@ -1,0 +1,6 @@
+item,count,scope
+whole_image_observed_loop_stops,0,historical first stops; censored by earlier failures
+selected_C_leaf_observed_loop_stops,0,60 saved C leaf controls only
+selected_C_leaf_verifier_limit,1,8193-jump complexity refusal; not a termination refusal
+source_contracts_retained_through_C,1250,earlier source composition; not rerun
+new_KVM_loads,0,saved results only; generic E candidate unchanged

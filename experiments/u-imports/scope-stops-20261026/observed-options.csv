@@ -1,0 +1,7 @@
+function,scope,option,stage,failure_class,message
+init_scattered_cpuid_features,load,F,verifier or load preparation,field_authority,pointer store: field authority missing for func#0 type=23973 off=82136 size=8
+init_rt_rq,load,F,verifier or load preparation,field_authority,pointer store: field authority missing for func#0 type=23973 off=156928 size=8
+exact_lock,own,F,verifier or load preparation,field_authority,pointer store: field authority missing for func#2 type=31762 off=56 size=4
+exact_lock,load,F,verifier or load preparation,field_authority,pointer store: field authority missing for func#2 type=31762 off=56 size=4
+mnt_make_shortterm,own,F,verifier or load preparation,field_authority,pointer store: field authority missing for func#1 type=49644 off=200 size=8
+mnt_make_shortterm,load,F,verifier or load preparation,field_authority,pointer store: field authority missing for func#1 type=49644 off=200 size=8

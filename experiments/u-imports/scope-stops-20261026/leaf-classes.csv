@@ -1,0 +1,13 @@
+scope,rank,stage,failure_class,functions,written_type_functions,unresolved_writer_functions,protocol_candidate_functions,recipe_policy,post_A_D,whole_image,examples
+own,1,body not checked,unresolved_symbol,23,,,,unrecorded,False,False,get_data_src;irq_chip_unmask_parent;irq_chip_pre_redirect_parent
+own,2,verifier or load preparation,pointer_provenance,14,,,,unrecorded,False,False,x86_pmu_start_txn;x86_pmu_cancel_txn;handle_irq_desc
+own,3,body not checked,load_entry,11,,,,unrecorded,False,False,__ns_ref_active_put;__ns_ref_active_get;timecounter_read
+own,4,verifier or load preparation,btf_prototype,7,,,,unrecorded,False,False,is_visible;intel_pmu_check_period;timer_interrupt
+own,5,verifier or load preparation,ownership,4,,,,unrecorded,False,False,ns_owner;dynevent_create;serial8250_throttle
+own,6,verifier or load preparation,verifier_limit,1,,,,unrecorded,False,False,timekeeping_forward_now
+load,1,verifier or load preparation,unresolved_symbol,23,,,,unrecorded,False,False,get_data_src;irq_chip_unmask_parent;irq_chip_pre_redirect_parent
+load,2,verifier or load preparation,pointer_provenance,14,,,,unrecorded,False,False,x86_pmu_start_txn;x86_pmu_cancel_txn;handle_irq_desc
+load,3,verifier or load preparation,btf_prototype,10,,,,unrecorded,False,False,is_visible;intel_pmu_check_period;timer_interrupt
+load,4,verifier or load preparation,other,8,,,,unrecorded,False,False,__ns_ref_active_put;__ns_ref_active_get;timecounter_read
+load,5,verifier or load preparation,ownership,4,,,,unrecorded,False,False,ns_owner;dynevent_create;serial8250_throttle
+load,6,verifier or load preparation,verifier_limit,1,,,,unrecorded,False,False,timekeeping_forward_now

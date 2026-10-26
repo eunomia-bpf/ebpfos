@@ -1,0 +1,9 @@
+step,item,count,scope
+failure_table,class_rows_preserved,51,historical whole image; post-A-D pending
+failure_table,selected_C_leaf_outcomes,60,separate selected control table
+failure_table,report_controls_passed,12,host reporting tests only
+E,new_observed_loop_stops,0,selected C controls; no inferred gain
+F,removed_unchecked_own_observations,2,load stops and admissions unchanged
+effects,checkable_pairs,23,saved 103-pair study; not rerun
+effects,allowed_pairs,6,saved study; checker unchanged
+execution,new_KVM_loads,0,no new execution

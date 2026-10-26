@@ -1,0 +1,5 @@
+item,before,after,scope
+own_field_observations,4,2,remove two unchecked entry-body attributions
+load_field_observations,4,4,all actual load stops retain
+selected_C_leaf_field_observations,0,0,60 selected controls; first failures only
+new_authority_rows,0,0,no change to F or original source types

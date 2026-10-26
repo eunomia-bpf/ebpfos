@@ -1,0 +1,3 @@
+cohort,names,present_before,present_after,names_lost,own_admitted_before,own_admitted_after,scope
+3707,3707,3707,3707,0,1527,1527,saved census reporting only; no compiler/verifier/binding replay
+1465,1465,1465,1465,0,1394,1394,saved census reporting only; no compiler/verifier/binding replay

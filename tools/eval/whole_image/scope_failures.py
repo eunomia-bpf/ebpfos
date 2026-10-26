@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Rank saved whole-image first failures; never infer an option's gain.
 
-Reads the census's original rows only. An entry/closure failure and an
+Reads saved census rows or explicitly selected load outcomes. An entry/closure failure and an
 own-body failure remain separate. Earlier stops censor later loop and write
 checks, so observed E/F candidates are not estimates of all affected bodies.
+Selected outcomes always have whole_image=false and cannot supply post_A_D.
 """
 import argparse
 from collections import Counter, defaultdict
@@ -93,7 +94,10 @@ def rank(rows, coverage=None, loops=None):
             if len(examples[key]) < 3:
                 examples[key].append(row['function'])
             option = observed_option(message)
-            if option:
+            # Entry and callee failures can copy their message into the own
+            # row even when this body was never checked. They establish an
+            # observed load stop only, not an own-body option requirement.
+            if option and (scope == 'load' or row.get('own_body_verdict') == 'rejected'):
                 candidates.append(dict(function=row['function'], scope=scope,
                     option=option, stage=stage, failure_class=category, message=message))
     ranked = []
@@ -123,8 +127,9 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
-    run = Path(config['census'])
-    with gzip.open(run / 'per-function.jsonl.gz', 'rt') as stream:
+    selected = config.get('outcomes')
+    run = Path(selected).parent if selected else Path(config['census'])
+    with gzip.open(Path(selected) if selected else run / 'per-function.jsonl.gz', 'rt') as stream:
         rows = [json.loads(line) for line in stream]
     coverage = None
     if config.get('write_types'):
@@ -139,27 +144,32 @@ def main():
         with opener(path, 'rt') as stream:
             loops = {row['function']: row['E_candidate'] for row in map(json.loads, stream)}
     ranked, candidates, totals = rank(rows, coverage, loops)
-    # A partial saved run must not silently acquire a whole-image label.
-    with gzip.open(run / 'summary.json.gz', 'rt') as stream:
-        summary = json.load(stream)
-    if len(rows) != summary['denominator'] or summary['measured'] != len(rows):
-        raise ValueError('census is incomplete; use its existing partial report')
+    # Selected load controls are useful feedback but never a whole-image
+    # table. Census input still requires the complete recorded denominator.
+    whole_image = not selected
+    if whole_image:
+        with gzip.open(run / 'summary.json.gz', 'rt') as stream:
+            summary = json.load(stream)
+        if len(rows) != summary['denominator'] or summary['measured'] != len(rows):
+            raise ValueError('census is incomplete; use its existing partial report')
     identity = run / 'identity.json.gz'
     policy = recipe_policy({})
     if identity.exists():
         with gzip.open(identity, 'rt') as stream:
             policy = recipe_policy(json.load(stream))
-    post_A_D = config['applied_options'] == 'ABCD' and policy['direct_recipe_recorded']
+    post_A_D = whole_image and config['applied_options'] == 'ABCD' and policy['direct_recipe_recorded']
     for row in ranked:
-        row.update(recipe_policy=policy['recipe_policy'], post_A_D=post_A_D)
+        row.update(recipe_policy=policy['recipe_policy'], post_A_D=post_A_D,
+                   whole_image=whole_image)
     args.out.mkdir(parents=True, exist_ok=True)
     write(args.out / 'failure-classes.csv', ranked,
           ['scope', 'rank', 'stage', 'failure_class', 'functions',
            'written_type_functions', 'unresolved_writer_functions',
-           'protocol_candidate_functions', 'recipe_policy', 'post_A_D', 'examples'])
+           'protocol_candidate_functions', 'recipe_policy', 'post_A_D', 'whole_image', 'examples'])
     write(args.out / 'observed-options.csv', candidates,
           ['function', 'scope', 'option', 'stage', 'failure_class', 'message'])
     totals.update(applied_options=config['applied_options'], census=str(run),
+                  whole_image=whole_image, selected_outcomes=selected,
                   post_A_D=post_A_D,
                   post_A_D_requested=config['applied_options'] == 'ABCD',
                   **policy,
