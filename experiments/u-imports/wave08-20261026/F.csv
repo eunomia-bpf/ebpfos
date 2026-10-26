@@ -1,0 +1,2 @@
+original_rows,requested_rows,source_function_type_pairs,eligible_requests,added_rows,F_functions,verifier_runs,normalized_permissions_equal_prior,normalized_sha256,new_grants,F_dependent_admissions_measured,whole_image_gain_measured
+3110433,6,12553,2,2,2,0,True,0ac50e33e7d00f431910a10c4008669752417ad7b0b765f7e2c3ac47a127c99e,0,0,False

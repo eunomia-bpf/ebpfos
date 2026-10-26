@@ -1,7 +1,7 @@
 """Finite scope snapshots keep compiler stops, unknown loads and actual losses."""
 import unittest
 
-from scope_snapshot import admitted, delta, extend
+from scope_snapshot import admitted, before_rows, delta, extend
 
 
 def row(index, name, own='not_checked', load='pending', compiled=True, **extra):
@@ -10,6 +10,27 @@ def row(index, name, own='not_checked', load='pending', compiled=True, **extra):
 
 
 class Snapshot(unittest.TestCase):
+    def test_preparation_refusal_is_known_without_a_verifier_attempt(self):
+        receipt = dict(id=7, function='f', callees=['missing'], object_sha256='saved')
+        before = before_rows({}, [receipt], [])
+        self.assertEqual(before['f']['own_body_verdict'], 'not_checked')
+        self.assertFalse(before['f']['stock_verifier_attempted'])
+        self.assertEqual(before['f']['object_sha256'], 'saved')
+        self.assertEqual(before['f']['emitted_uncompiled_callees'], ['missing'])
+        result = delta([row(7, 'f', 'admitted', 'verifier_failure')], before)
+        self.assertEqual((result['known_compiler_stops'], result['known_preparation_stops'],
+                          result['pending_before'], result['own_gain'], result['load_gain']),
+                         (0, 1, 0, 1, 0))
+
+    def test_later_load_supersedes_preparation_without_changing_its_verdict(self):
+        receipt = dict(id=7, function='f', callees=['missing'])
+        load = row(7, 'f', 'admitted', 'admitted')
+        before = before_rows({}, [receipt], [load])
+        self.assertIs(before['f'], load)
+        result = delta([row(7, 'f', 'admitted', 'verifier_failure')], before)
+        self.assertEqual((result['known_preparation_stops'], result['own_gain'],
+                          result['load_loss']), (0, 0, 1))
+
     def test_compiler_stop_is_known_before_and_missing_load_is_pending(self):
         before = {'compiler_stop': row(1, 'compiler_stop', compiled=False)}
         after = [row(1, 'compiler_stop', 'admitted', 'verifier_failure'),

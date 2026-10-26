@@ -1,0 +1,5 @@
+function,comparison,affected_new_effects,affected_old_effects,allowed,checkable,differences,identical_ir,reason
+find_filesystem,unchanged_source,0,0,True,True,[],True,differential_effects_within_contract
+find_filesystem,tagged_preparation,,,False,True,[],,source_interface_differs
+__lookup_mnt,unchanged_source,0,0,True,True,[],True,differential_effects_within_contract
+__lookup_mnt,tagged_preparation,,,False,True,[],,source_interface_differs

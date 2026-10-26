@@ -1,0 +1,13 @@
+cohort,list,list_names,prior_observations,preserved_observations,changed_verdicts,compiler_inputs_changed,binding_replayed
+WK,all,6912,6912,6912,0,False,False
+WK,3707,3707,2087,2087,0,False,False
+WK,1465,1465,1067,1067,0,False,False
+A,all,4593,4593,4593,0,False,False
+A,3707,3707,625,625,0,False,False
+A,1465,1465,90,90,0,False,False
+B,all,4537,4537,4537,0,False,False
+B,3707,3707,575,575,0,False,False
+B,1465,1465,72,72,0,False,False
+C,all,1735,1735,1735,0,False,False
+C,3707,3707,165,165,0,False,False
+C,1465,1465,3,3,0,False,False

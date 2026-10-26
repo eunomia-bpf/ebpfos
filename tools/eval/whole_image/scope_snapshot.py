@@ -2,7 +2,7 @@
 """Snapshot finished, separate scope cohorts without assigning whole-image gains.
 
 The config lists immutable prior rows and completed additions explicitly. Before
-joins include actual compiler failures; an absent load remains pending. This
+joins include actual compiler and preparation failures; an absent load remains pending. This
 reader changes no compiler input, verifier outcome, option or function tier.
 """
 import argparse
@@ -14,6 +14,7 @@ from pathlib import Path
 
 from scope_failures import rank, writer_coverage
 from verifier_diagnostics import classify
+from compiled_calls import apply_missing_call_refusal
 
 
 def records(path):
@@ -36,10 +37,32 @@ def delta(rows, before):
     known = [row for row in rows if row['function'] in before]
     result = dict(selected=len(rows), known_before=len(known),
         known_compiler_stops=sum(not before[r['function']]['compiled'] for r in known),
+        known_preparation_stops=sum(before[r['function']].get('verification') ==
+            'dependency_not_compiled' for r in known),
         pending_before=len(rows)-len(known))
     for scope in ['own', 'load']:
         result[scope+'_gain'] = sum(admitted(r, scope) and not admitted(before[r['function']], scope) for r in known)
         result[scope+'_loss'] = sum(not admitted(r, scope) and admitted(before[r['function']], scope) for r in known)
+    return result
+
+
+def before_rows(compiler, preparation, loads):
+    """Keep observed preparation refusals, superseded by later actual loads."""
+    result = {name: dict(row) for name, row in compiler.items()}
+    if any(row['compiled'] for row in result.values()):
+        raise ValueError('compiler-before contains successful rows')
+    for receipt in preparation:
+        name = receipt['function']
+        if name in result:
+            raise ValueError('preparation refusal overlaps compiler failure: '+name)
+        row = dict(receipt, compiled=True)
+        apply_missing_call_refusal(row, receipt['callees'])
+        result[name] = row
+    for row in loads:
+        name = row['function']
+        if name in compiler:
+            raise ValueError('compiler failures overlap completed baseline loads')
+        result[name] = row
     return result
 
 
@@ -103,11 +126,12 @@ def main():
                            label+'_complete_loads': sum(admitted(r, 'load') for r in subset)})
         totals.append(counts)
     with gzip.open(config['compiler_before'], 'rt') as stream:
-        before = json.load(stream)
-    if any(r['compiled'] for r in before.values()): raise ValueError('compiler-before contains successful rows')
-    if before.keys() & {r['function'] for r in cohorts['WK']}:
-        raise ValueError('compiler failures overlap completed baseline loads')
-    before.update({r['function']: r for r in cohorts['WK']})
+        compiler = json.load(stream)
+    preparation = []
+    if config.get('before_preparation'):
+        with gzip.open(config['before_preparation'], 'rt') as stream:
+            preparation = json.load(stream)['rows']
+    before = before_rows(compiler, preparation, cohorts['WK'])
     deltas = []; subsets = []; changes = []
     for option in ['A', 'B', 'C']:
         rows = cohorts[option]
@@ -120,6 +144,9 @@ def main():
             old = before.get(row['function'])
             if old is not None and any(admitted(row, s) != admitted(old, s) for s in ['own', 'load']):
                 changes.append(dict(option=option, function=row['function'],
+                    before_verification=old.get('verification', ''),
+                    before_own_verdict=old.get('own_body_verdict', 'not_checked'),
+                    before_verifier_attempted=old.get('stock_verifier_attempted', False),
                     before_own=admitted(old, 'own'), after_own=admitted(row, 'own'),
                     before_load=admitted(old, 'load'), after_load=admitted(row, 'load')))
     with Path(config['compiler_classes']).open() as stream:

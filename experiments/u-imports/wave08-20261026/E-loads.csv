@@ -1,0 +1,9 @@
+image,source_id,function,variant,protocol_rule_used,rc,stock_verifier_attempted,own_body_verdict,load_verification,verifier_class,verifier_message,load_instructions,global_root_verified
+baseline,13600,find_filesystem,plain,False,-22,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 32,188,False
+baseline,13600,find_filesystem,E,False,-22,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 32,188,False
+baseline,13618,__lookup_mnt,plain,False,-22,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 76,86,False
+baseline,13618,__lookup_mnt,E,False,-22,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 76,86,False
+candidate,13600,find_filesystem,plain,False,-22,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 32,188,False
+candidate,13600,find_filesystem,E,True,-22,True,rejected,verifier_failure,return_abi,At subprogram exit the register R0 is not a scalar value (map_value),188,False
+candidate,13618,__lookup_mnt,plain,False,-22,True,rejected,verifier_failure,loop_bound,infinite loop detected at insn 76,86,False
+candidate,13618,__lookup_mnt,E,True,0,True,admitted,admitted,,,86,True
