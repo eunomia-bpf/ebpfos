@@ -1,0 +1,18 @@
+{
+  "raw": "results/u-wave06-loops-20261026",
+  "outcomes": [
+    "results/u-wave06-loops-20261026/WK-rows-before-labels.jsonl.gz",
+    "results/u-wave06-loops-20261026/A-rows-before-labels.jsonl.gz",
+    "results/u-wave06-loops-20261026/B-rows-before-labels.jsonl.gz",
+    "results/u-wave06-loops-20261026/C-rows-before-labels.jsonl.gz"
+  ],
+  "functions": 15331,
+  "cohorts_separate": true,
+  "new_verifier_runs": 0,
+  "new_compiler_runs": 0,
+  "whole_image": false,
+  "post_A_D": false,
+  "source": "results/wk-20261026T031352Z",
+  "controls": 27,
+  "admission_changes": 0
+}

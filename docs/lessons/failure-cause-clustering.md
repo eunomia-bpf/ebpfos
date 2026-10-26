@@ -444,3 +444,5 @@ earlier cause by function name or stage alone would hide those transitions.
 All option compiler counts retain, and 18 report controls plus the repeated
 whole-image/frozen-name tables pass without new compilation or KVM. Raw:
 `results/u-option-compiler-20261026/{report-before-reuse,report,comparison.json}`.
+
+The [October26 U diagnostic readback/CSVs](../../experiments/u-imports/diagnostic-classes-20261026/analysis.md) finds 623 complete-load messages hidden in other: 419 register-pointer requirements, 172 non-writable destinations and 32 variable-offset refusals. The generic parser names those families while preserving every outcome, message and instruction position across 15,331 separate variants. Both frozen observed subsets lose zero names or admissions, and 27 host controls pass. Keep destination writability separate from per-function field authority: option F cannot supply a writable destination. This relabeling is no admission or whole-image gain.

@@ -1,0 +1,907 @@
+cohort,function,field,before,after,message
+WK,__request_resource,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,__insert_resource,verifier_class,other,pointer_provenance,"R2 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,__insert_resource,load_verifier_class,other,pointer_provenance,"R2 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,copy_siginfo_to_user,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,copy_siginfo_to_user,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,post_copy_siginfo_from_user,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,__x64_sys_getcpu,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,install_unbound_pwq,load_verifier_class,other,pointer_provenance,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,set_worker_dying,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,wq_update_node_max_active,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,find_ge_pid,load_verifier_class,other,pointer_provenance,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,param_set_ushort,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+WK,param_set_ushort,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+WK,param_set_uint,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+WK,param_set_uint,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+WK,param_set_short,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+WK,param_set_short,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+WK,param_set_int,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+WK,param_set_int,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+WK,param_set_hexint,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+WK,param_set_hexint,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+WK,param_set_byte,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+WK,param_set_byte,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+WK,param_set_bool,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,param_set_bool,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,add_range_with_merge,verifier_class,other,offset_bounds,"R3 is ptr_range invalid variable offset: off=0, var_off=(0xf; 0x7fffffff0)"
+WK,add_range_with_merge,load_verifier_class,other,offset_bounds,"R3 is ptr_range invalid variable offset: off=0, var_off=(0xf; 0x7fffffff0)"
+WK,clean_sort_range,verifier_class,other,offset_bounds,"R2 is ptr_range invalid variable offset: off=8, var_off=(0x0; 0x7fffffff0)"
+WK,clean_sort_range,load_verifier_class,other,offset_bounds,"R2 is ptr_range invalid variable offset: off=8, var_off=(0x0; 0x7fffffff0)"
+WK,inc_rlimit_ucounts,verifier_class,other,offset_bounds,"R1 is ptr_ucounts invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+WK,inc_rlimit_ucounts,load_verifier_class,other,offset_bounds,"R1 is ptr_ucounts invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+WK,dec_rlimit_ucounts,verifier_class,other,offset_bounds,"R1 is ptr_ucounts invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+WK,dec_rlimit_ucounts,load_verifier_class,other,offset_bounds,"R1 is ptr_ucounts invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+WK,enqueue_pushable_task,verifier_class,other,pointer_provenance,"R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,enqueue_pushable_task,load_verifier_class,other,pointer_provenance,"R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,cpudl_heapify_up,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,split_fs_names,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,split_fs_names,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,init_rootfs,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,init_rootfs,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,decode_branch_type,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,pt_event_addr_filters_sync,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,pt_buffer_reset_offsets,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,pt_buffer_reset_markers,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,topo_set_ids,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,cpu_topology_fixup_amd,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,default_init,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+WK,default_init,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+WK,copy_uabi_from_kernel_to_xstate,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,load_ucode_intel_ap,verifier_class,other,pointer_provenance,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,load_ucode_intel_ap,load_verifier_class,other,pointer_provenance,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,reload_ucode_intel,verifier_class,other,pointer_provenance,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,reload_ucode_intel,load_verifier_class,other,pointer_provenance,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,collect_cpu_info,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+WK,collect_cpu_info,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+WK,emulate_push_stack,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,push_emulate_op,verifier_class,other,offset_bounds,"R2 is ptr_pt_regs invalid variable offset: off=0, var_off=(0x0; 0xff)"
+WK,push_emulate_op,load_verifier_class,other,offset_bounds,"R2 is ptr_pt_regs invalid variable offset: off=0, var_off=(0x0; 0xff)"
+WK,exit_task_stack_account,verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,exit_task_stack_account,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,copy_clone_args_from_user,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,execdomains_proc_show,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,cpupri_set,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,__mutex_remove_waiter,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,nbcon_context_try_acquire_requested,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,nbcon_exit_unsafe,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,nbcon_exit_unsafe,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,__nbcon_context_update_unsafe,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,nbcon_context_can_proceed,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,nbcon_enter_unsafe,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,nbcon_enter_unsafe,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,nbcon_can_proceed,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,data_push_tail,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,desc_make_final,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,desc_update_last_finalized,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,prb_read_valid,load_verifier_class,other,pointer_provenance,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,irq_chip_redirect_set_affinity,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,irq_fixup_move_pending,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,srcu_get_delay,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,__srcu_read_unlock,verifier_class,other,pointer_provenance,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+WK,__srcu_read_unlock,load_verifier_class,other,pointer_provenance,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+WK,__srcu_read_lock,verifier_class,other,pointer_provenance,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+WK,__srcu_read_lock,load_verifier_class,other,pointer_provenance,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+WK,rcu_cblist_enqueue,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,rcu_cblist_dequeue,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,rcu_segcblist_enqueue,verifier_class,other,memory_write_authority,R3 cannot write into rdonly_untrusted_mem
+WK,rcu_segcblist_enqueue,load_verifier_class,other,memory_write_authority,R3 cannot write into rdonly_untrusted_mem
+WK,rcu_segcblist_merge,verifier_class,other,pointer_provenance,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,rcu_segcblist_merge,load_verifier_class,other,pointer_provenance,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,dma_set_mask,verifier_class,other,memory_write_authority,R9 cannot write into rdonly_untrusted_mem
+WK,dma_set_mask,load_verifier_class,other,memory_write_authority,R9 cannot write into rdonly_untrusted_mem
+WK,task_set_syscall_user_dispatch,load_verifier_class,other,pointer_provenance,R5 type=scalar expected=fp
+WK,syscall_user_dispatch_set_config,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,stack_trace_consume_entry,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,put_timespec64,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,put_timespec64,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,put_old_timespec32,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,put_old_timespec32,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,put_old_itimerspec32,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,put_old_itimerspec32,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,put_itimerspec64,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,put_itimerspec64,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,get_timespec64,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,__get_old_timespec32,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,remove_hrtimer,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,nanosleep_copyout,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,ktime_get_coarse_ts64,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+WK,ktime_get_coarse_ts64,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+WK,timer_list_next,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,alarmtimer_enqueue,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,__x64_sys_clock_getres,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,__add_hash_entry,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,tracing_on,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,tracing_on,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,tracing_off,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,tracing_off,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,trace_seq_putc,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,trace_seq_acquire,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,dynevent_arg_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,dynevent_arg_pair_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,__futex_unqueue,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,trace_ctx_hex,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,trace_ctxwake_hex,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,trace_ctxwake_bin,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,trace_wake_hex,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,trace_fn_bin,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,trace_fn_hex,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,t_next,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,ftrace_update_record,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+WK,ftrace_update_record,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+WK,rb_range_buffer,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,rb_range_buffer,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,rb_iter_reset,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,rb_update_meta_page,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,trace_print_printk_msg_only,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,trace_print_bputs_msg_only,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,err_pos,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,err_pos,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,tracing_nsecs_write,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,filter_assign_type,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,filter_assign_type,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,filter_build_regex,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,event_enable_trigger,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,get_func_arg,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+WK,get_func_ret,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,dynevent_cmd_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,bpf_get_linfo_file_line,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,bpf_get_linfo_file_line,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,bpf_prog_get_file_line,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,token_get_info_by_fd,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,__bpf_map_inc_not_zero,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,bpf_map_inc_not_zero,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,mark_ptr_or_null_regs,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,release_reference_nomark,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,bpf_list_pop_back,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+WK,bpf_list_pop_back,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+WK,bpf_list_pop_front,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+WK,bpf_list_pop_front,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+WK,bpf_rbtree_remove,verifier_class,other,pointer_provenance,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,bpf_rbtree_remove,load_verifier_class,other,pointer_provenance,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,bpf_strtol,load_verifier_class,other,pointer_provenance,R4 type=scalar expected=fp
+WK,bpf_strtoul,load_verifier_class,other,pointer_provenance,R4 type=scalar expected=fp
+WK,bpf_ktime_get_coarse_ns,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+WK,bpf_dynptr_set_null,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,bpf_vlog_reset,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,bpf_token_get_info_by_fd,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,bpf_token_get_info_by_fd,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+WK,bpf_array_map_seq_next,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,__bpf_lru_node_move,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,__bpf_lru_node_move_to_free,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,bpf_selem_link_storage_nolock,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,check_ids,verifier_class,other,offset_bounds,"R2 is ptr_bpf_idmap invalid variable offset: off=4, var_off=(0x0; 0x1ff8)"
+WK,check_ids,load_verifier_class,other,offset_bounds,"R2 is ptr_bpf_idmap invalid variable offset: off=4, var_off=(0x0; 0x1ff8)"
+WK,regsafe,load_verifier_class,other,offset_bounds,"R2 is ptr_bpf_idmap invalid variable offset: off=4, var_off=(0x0; 0x1ff8)"
+WK,regs_exact,load_verifier_class,other,offset_bounds,"R2 is ptr_bpf_idmap invalid variable offset: off=4, var_off=(0x0; 0x1ff8)"
+WK,check_scalar_ids,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+WK,check_scalar_ids,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+WK,btf_check_sorted,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,env_stack_push,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,btf_type_ids_nocast_alias,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,btf_type_ids_nocast_alias,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+WK,check_deadlock_AA,verifier_class,other,offset_bounds,"R2 is ptr___percpu_layout invalid variable offset: off=8, var_off=(0x0; 0xffffffff8)"
+WK,check_deadlock_AA,load_verifier_class,other,offset_bounds,"R2 is ptr___percpu_layout invalid variable offset: off=8, var_off=(0x0; 0xffffffff8)"
+WK,arena_vm_open,verifier_class,other,memory_write_authority,R1 cannot write into rdonly_untrusted_mem
+WK,arena_vm_open,load_verifier_class,other,memory_write_authority,R1 cannot write into rdonly_untrusted_mem
+WK,range_it_insert,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,btf_field_iter_next,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,bpf_iter_kmem_cache_show_fdinfo,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+WK,ebpfos_admission_binding_get,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+WK,ebpfos_admission_binding_get,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,init_rootfs,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+A,init_rootfs,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+A,split_fs_names,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,split_fs_names,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,__cyc2ns_read,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__cyc2ns_read,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,cyc2ns_read_begin,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,cyc2ns_read_begin,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,hw_breakpoint_arch_parse,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,hw_breakpoint_arch_parse,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,x86_perf_get_lbr,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,x86_perf_get_lbr,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,in_entry_stack,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,in_entry_stack,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,in_task_stack,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,in_task_stack,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,clear_ti_thread_flag,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,clear_ti_thread_flag,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,arch_remove_reservations,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,arch_remove_reservations,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,copy_uabi_from_kernel_to_xstate,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+A,cacheinfo_amd_init_llc_id,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,cacheinfo_amd_init_llc_id,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,cacheinfo_hygon_init_llc_id,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,cacheinfo_hygon_init_llc_id,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,init_scattered_cpuid_features,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,init_scattered_cpuid_features,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,topology_set_dom,verifier_class,other,offset_bounds,"R0 is ptr_topo_scan invalid variable offset: off=36, var_off=(0x0; 0x3fffffffc)"
+A,topology_set_dom,load_verifier_class,other,offset_bounds,"R0 is ptr_topo_scan invalid variable offset: off=36, var_off=(0x0; 0x3fffffffc)"
+A,cpu_detect_cache_sizes,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,cpu_detect_cache_sizes,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,default_init,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,cpu_detect,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,cpu_detect,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,get_cpu_address_sizes,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,get_cpu_address_sizes,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,early_init_centaur,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,early_init_centaur,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,early_init_zhaoxin,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,early_init_zhaoxin,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,intel_collect_cpu_info,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,intel_collect_cpu_info,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,collect_cpu_info,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,collect_cpu_info_amd,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,collect_cpu_info_amd,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,acpi_processor_power_init_bm_check,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,acpi_processor_power_init_bm_check,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,io_apic_modify_irq,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,io_apic_modify_irq,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,emulate_push_stack,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,emulate_push_stack,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,branch_emulate_op,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,branch_emulate_op,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,branch_post_xol_op,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,branch_post_xol_op,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,push_emulate_op,verifier_class,other,offset_bounds,"R2 is ptr_pt_regs invalid variable offset: off=0, var_off=(0x0; 0xff)"
+A,push_emulate_op,load_verifier_class,other,offset_bounds,"R2 is ptr_pt_regs invalid variable offset: off=0, var_off=(0x0; 0xff)"
+A,refcount_inc.3570,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,refcount_inc.3570,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__request_resource,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__request_resource,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,copy_siginfo_to_user,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,copy_siginfo_to_user,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,__x64_sys_getcpu,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,set_worker_dying,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+A,find_ge_pid,load_verifier_class,other,pointer_provenance,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_"
+A,param_set_ushort,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+A,param_set_ushort,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+A,param_set_uint,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+A,param_set_uint,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+A,param_set_short,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+A,param_set_short,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+A,param_set_int,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+A,param_set_int,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+A,param_set_hexint,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+A,param_set_hexint,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+A,param_set_byte,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+A,param_set_byte,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+A,ns_tree_node_init,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ns_tree_node_init,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ns_tree_root_init,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ns_tree_root_init,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ns_tree_node_del,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ns_tree_node_del,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,add_range_with_merge,verifier_class,other,offset_bounds,"R3 is ptr_range invalid variable offset: off=0, var_off=(0xf; 0x7fffffff0)"
+A,add_range_with_merge,load_verifier_class,other,offset_bounds,"R3 is ptr_range invalid variable offset: off=0, var_off=(0xf; 0x7fffffff0)"
+A,clean_sort_range,verifier_class,other,offset_bounds,"R2 is ptr_range invalid variable offset: off=8, var_off=(0x0; 0x7fffffff0)"
+A,clean_sort_range,load_verifier_class,other,offset_bounds,"R2 is ptr_range invalid variable offset: off=8, var_off=(0x0; 0x7fffffff0)"
+A,set_cpus_allowed_common,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,set_cpus_allowed_common,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,avg_vruntime,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,avg_vruntime,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,init_entity_runnable_average,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,init_entity_runnable_average,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,update_deadline,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,update_deadline,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__dequeue_entity,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__dequeue_entity,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,place_entity,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,place_entity,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,init_cfs_rq,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,init_cfs_rq,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,init_dl_rq_bw_ratio,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,init_dl_rq_bw_ratio,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,init_rt_rq,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,init_rt_rq,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,cpudl_find,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,cpudl_find,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,init_dl_bw,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,init_dl_bw,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,init_dl_rq,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,init_dl_rq,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__init_waitqueue_head,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__init_waitqueue_head,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__init_swait_queue_head,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__init_swait_queue_head,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,cpupri_find,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,cpupri_find,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,cpupri_set,verifier_class,other,offset_bounds,"R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+A,cpupri_set,load_verifier_class,other,offset_bounds,"R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+A,rb_erase_cached,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rb_erase_cached,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,kmsg_dump_rewind,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,kmsg_dump_rewind,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,nbcon_context_try_acquire_requested,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+A,data_alloc,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,data_alloc,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,desc_update_last_finalized,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,desc_update_last_finalized,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,prb_init,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,prb_init,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,irq_chip_redirect_set_affinity,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+A,default_calc_sets,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,default_calc_sets,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_sync_init,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_sync_init,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,get_completed_synchronize_rcu_full,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,get_completed_synchronize_rcu_full,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_cblist_init,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_cblist_init,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_cblist_enqueue,verifier_class,other,memory_write_authority,R3 cannot write into rdonly_untrusted_mem
+A,rcu_cblist_enqueue,load_verifier_class,other,memory_write_authority,R3 cannot write into rdonly_untrusted_mem
+A,rcu_cblist_flush_enqueue,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_cblist_flush_enqueue,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_cblist_dequeue,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_cblist_dequeue,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_add_len,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_add_len,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_inc_len,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_inc_len,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_init,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_init,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_disable,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_disable,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_enqueue,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_enqueue,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_entrain,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_entrain,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_extract_done_cbs,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_extract_done_cbs,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_extract_pend_cbs,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_extract_pend_cbs,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_insert_count,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_insert_count,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_insert_done_cbs,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_insert_done_cbs,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_insert_pend_cbs,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_insert_pend_cbs,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_advance,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_advance,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_accelerate,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_accelerate,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_merge,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,rcu_segcblist_merge,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,dma_set_mask,verifier_class,other,memory_write_authority,R9 cannot write into rdonly_untrusted_mem
+A,dma_set_mask,load_verifier_class,other,memory_write_authority,R9 cannot write into rdonly_untrusted_mem
+A,syscall_user_dispatch_set_config,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+A,timespec64_add_safe,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,set_normalized_timespec64,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,set_normalized_timespec64,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,put_timespec64,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,put_timespec64,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,put_old_timespec32,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,put_old_timespec32,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,put_old_itimerspec32,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,put_old_itimerspec32,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,put_itimerspec64,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,put_itimerspec64,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,jiffies_to_timespec64,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,jiffies_to_timespec64,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,get_timespec64,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,get_timespec64,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,get_old_timespec32,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__get_old_timespec32,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__get_old_timespec32,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,get_old_itimerspec32,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,get_itimerspec64,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__remove_hrtimer,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__remove_hrtimer,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,hrtimer_update_next_event,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,hrtimer_update_next_event,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__hrtimer_get_next_event,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__hrtimer_get_next_event,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,hrtimer_bases_first,verifier_class,other,offset_bounds,"R1 is ptr_hrtimer_cpu_base invalid variable offset: off=120, var_off=(0x0; 0x40)"
+A,hrtimer_bases_first,load_verifier_class,other,offset_bounds,"R1 is ptr_hrtimer_cpu_base invalid variable offset: off=120, var_off=(0x0; 0x40)"
+A,remove_hrtimer,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__hrtimer_setup,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__hrtimer_setup,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,hrtimer_forward,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,hrtimer_forward,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ktime_get_coarse_real_ts64,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ktime_get_coarse_real_ts64,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,getboottime64,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,getboottime64,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,tk_set_wall_to_mono,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ktime_get_coarse_real_ts64_mg,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ktime_get_coarse_real_ts64_mg,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ntp_adjtimex,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ntp_adjtimex,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,time64_to_tm,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,time64_to_tm,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,alarmtimer_enqueue,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,alarmtimer_enqueue,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,alarm_forward,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,alarm_forward,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__x64_sys_clock_getres,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,__futex_unqueue,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+A,ftrace_check_record,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ftrace_check_record,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ftrace_update_record,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ftrace_test_record,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ftrace_rec_iter_next,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ftrace_rec_iter_next,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,t_next,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+A,tracing_nsecs_write,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+A,err_pos,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+A,err_pos,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+A,trace_seq_to_user,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,trace_seq_to_user,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,trace_seq_puts,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,trace_seq_puts,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,trace_seq_putmem_hex,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,trace_seq_putmem_hex,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,trace_seq_putmem,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,trace_seq_putmem,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,trace_seq_putc,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,trace_seq_putc,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,trace_seq_acquire,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,trace_seq_acquire,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,filter_assign_type,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+A,filter_assign_type,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+A,llist_add,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,llist_add,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,pe_prog_convert_ctx_access,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,pe_prog_convert_ctx_access,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,dynevent_cmd_init,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,dynevent_cmd_init,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,dynevent_arg_init,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,dynevent_arg_init,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,dynevent_arg_pair_init,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,dynevent_arg_pair_init,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_adj_delta_to_imm,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_adj_delta_to_imm,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_get_linfo_file_line,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+A,bpf_get_linfo_file_line,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+A,bpf_prog_get_file_line,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+A,bpf_tracing_link_fill_link_info,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_tracing_link_fill_link_info,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,token_get_info_by_fd,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+A,mark_ptr_or_null_regs,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+A,release_reference_nomark,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+A,bpf_iter_bits_next,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_iter_bits_next,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_list_pop_back,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_list_pop_front,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_rbtree_remove,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_rbtree_remove,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__bpf_list_del,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__bpf_list_del,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__bpf_dynptr_write,verifier_class,other,memory_write_authority,R1 cannot write into rdonly_untrusted_mem
+A,__bpf_dynptr_write,load_verifier_class,other,memory_write_authority,R1 cannot write into rdonly_untrusted_mem
+A,bpf_strtol,load_verifier_class,other,pointer_provenance,R4 type=scalar expected=fp
+A,bpf_strtoul,load_verifier_class,other,pointer_provenance,R4 type=scalar expected=fp
+A,bpf_dynptr_write,load_verifier_class,other,memory_write_authority,R1 cannot write into rdonly_untrusted_mem
+A,bpf_dynptr_set_rdonly,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_dynptr_set_rdonly,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_dynptr_set_null,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_dynptr_set_null,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_vlog_init,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_vlog_init,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_vlog_reset,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_vlog_reset,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_token_get_info_by_fd,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,bpf_token_get_info_by_fd,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+A,fill_from_stack,verifier_class,other,offset_bounds,"R4 is ptr_arg_track invalid variable offset: off=0, var_off=(0x0; 0x1fffffffe)"
+A,fill_from_stack,load_verifier_class,other,offset_bounds,"R4 is ptr_arg_track invalid variable offset: off=0, var_off=(0x0; 0x1fffffffe)"
+A,bpf_iter_num_destroy,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_iter_num_destroy,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_iter_num_new,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_iter_num_new,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_iter_num_next,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_iter_num_next,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_iter_fill_link_info,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_iter_fill_link_info,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,array_map_gen_lookup,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,array_map_gen_lookup,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,percpu_array_map_gen_lookup,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,percpu_array_map_gen_lookup,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,array_of_map_gen_lookup,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,array_of_map_gen_lookup,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__bpf_lru_node_move,verifier_class,other,offset_bounds,"R3 is ptr_bpf_lru_list invalid variable offset: off=48, var_off=(0x0; 0x4)"
+A,__bpf_lru_node_move,load_verifier_class,other,offset_bounds,"R3 is ptr_bpf_lru_list invalid variable offset: off=48, var_off=(0x0; 0x4)"
+A,__bpf_lru_node_move_to_free,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,__bpf_lru_node_move_to_free,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,compute_scc_callchain,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,compute_scc_callchain,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,check_ids,verifier_class,other,offset_bounds,"R2 is ptr_bpf_idmap invalid variable offset: off=4, var_off=(0x0; 0x1ff8)"
+A,check_ids,load_verifier_class,other,offset_bounds,"R2 is ptr_bpf_idmap invalid variable offset: off=4, var_off=(0x0; 0x1ff8)"
+A,regsafe,load_verifier_class,other,offset_bounds,"R2 is ptr_bpf_idmap invalid variable offset: off=4, var_off=(0x0; 0x1ff8)"
+A,regs_exact,load_verifier_class,other,offset_bounds,"R2 is ptr_bpf_idmap invalid variable offset: off=4, var_off=(0x0; 0x1ff8)"
+A,check_scalar_ids,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,check_scalar_ids,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,btf_repeat_fields,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,btf_repeat_fields,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,btf_find_kptr,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,btf_find_kptr,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,btf_check_sorted,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+A,env_stack_push,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+A,btf_type_ids_nocast_alias,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+A,btf_type_ids_nocast_alias,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+A,bpf_stream_stage_init,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_stream_stage_init,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,check_deadlock_AA,verifier_class,other,offset_bounds,"R2 is ptr___percpu_layout invalid variable offset: off=8, var_off=(0x0; 0xffffffff8)"
+A,check_deadlock_AA,load_verifier_class,other,offset_bounds,"R2 is ptr___percpu_layout invalid variable offset: off=8, var_off=(0x0; 0xffffffff8)"
+A,range_it_remove,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,range_it_remove,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,range_tree_init,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,range_tree_init,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_map_struct_ops_info_fill,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_map_struct_ops_info_fill,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_cpumask_acquire,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_cpumask_acquire,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_cpumask_and,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_cpumask_and,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_cpumask_clear,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_cpumask_clear,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_cpumask_clear_cpu,verifier_class,other,offset_bounds,"R3 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+A,bpf_cpumask_clear_cpu,load_verifier_class,other,offset_bounds,"R3 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+A,bpf_cpumask_copy,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_cpumask_copy,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_cpumask_or,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_cpumask_or,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_cpumask_set_cpu,verifier_class,other,offset_bounds,"R3 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+A,bpf_cpumask_set_cpu,load_verifier_class,other,offset_bounds,"R3 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+A,bpf_cpumask_setall,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_cpumask_setall,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_cpumask_test_and_clear_cpu,verifier_class,other,offset_bounds,"R3 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+A,bpf_cpumask_test_and_clear_cpu,load_verifier_class,other,offset_bounds,"R3 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+A,bpf_cpumask_test_and_set_cpu,verifier_class,other,offset_bounds,"R3 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+A,bpf_cpumask_test_and_set_cpu,load_verifier_class,other,offset_bounds,"R3 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+A,bpf_cpumask_test_cpu,verifier_class,other,offset_bounds,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+A,bpf_cpumask_test_cpu,load_verifier_class,other,offset_bounds,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+A,bpf_cpumask_xor,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_cpumask_xor,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_cpumask_populate,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_cpumask_populate,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,btf_field_iter_init,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,btf_field_iter_init,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,btf_field_iter_next,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,btf_field_iter_next,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_iter_kmem_cache_new,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,bpf_iter_kmem_cache_new,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ebpfos_component_gate_init,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ebpfos_component_gate_init,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ebpfos_component_gate_try_enter,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ebpfos_component_gate_try_enter,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ebpfos_executor_root_lease_try_begin_slot_rcu,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,ebpfos_executor_root_lease_try_begin_slot_rcu,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,perf_event__output_id_sample,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+A,perf_event__output_id_sample,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+A,rotate_ctx,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+A,refcount_inc_not_zero,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,refcount_inc_not_zero,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,perf_addr_filter_vma_adjust,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,perf_addr_filter_vma_adjust,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,perf_prepare_header,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,perf_prepare_header,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+A,perf_output_copy,verifier_class,other,memory_write_authority,R1 cannot write into rdonly_untrusted_mem
+A,perf_output_copy,load_verifier_class,other,memory_write_authority,R1 cannot write into rdonly_untrusted_mem
+A,perf_output_copy_aux,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+A,perf_output_copy_aux,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,cpu_topology_fixup_amd,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,init_rootfs,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,init_rootfs,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,split_fs_names,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+B,split_fs_names,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+B,decode_branch_type,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,x86_perf_get_lbr,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,pt_topa_entry_for_page,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,pt_buffer_reset_markers,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,pt_buffer_reset_offsets,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,_e820__mapped_any,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,arch_remove_reservations,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,cyc2ns_read_begin,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__cyc2ns_read,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,hw_breakpoint_arch_parse,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,arch_check_bp_in_kernelspace,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,analyze_patch_site,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,copy_uabi_from_kernel_to_xstate,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,get_topology_cpu_type_name,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,get_topology_cpu_type_name,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,topo_set_ids,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,parse_legacy,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,default_init,verifier_class,other,pointer_provenance,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,default_init,load_verifier_class,other,pointer_provenance,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,x86_match_min_microcode_rev,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,x86_match_min_microcode_rev,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,x86_match_cpu,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,intel_find_matching_signature,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,intel_collect_cpu_info,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,collect_cpu_info,verifier_class,other,pointer_provenance,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,collect_cpu_info,load_verifier_class,other,pointer_provenance,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,collect_cpu_info_amd,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,acpi_processor_power_init_bm_check,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,get_MP_intsrc_index,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,x86_msi_msg_get_destid,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,io_apic_modify_irq,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,emulate_push_stack,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+B,emulate_push_stack,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+B,branch_emulate_op,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,branch_post_xol_op,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,push_emulate_op,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,pagerange_is_ram_callback,load_verifier_class,other,pointer_provenance,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,save_args,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,restore_regs,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,copy_clone_args_from_user,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,tasklet_unlock_spin_wait,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__request_resource,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__insert_resource,verifier_class,other,pointer_provenance,"R2 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__insert_resource,load_verifier_class,other,pointer_provenance,"R2 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,resource_alignment,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,copy_siginfo_to_user,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+B,copy_siginfo_to_user,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+B,post_copy_siginfo_from_user,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,__x64_sys_getcpu,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+B,wq_calc_pod_cpumask,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,wqattrs_equal,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,find_ge_pid,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,find_ge_pid,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,param_set_ushort,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+B,param_set_ushort,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+B,param_set_uint,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+B,param_set_uint,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+B,param_set_short,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+B,param_set_short,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+B,param_set_int,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+B,param_set_int,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+B,param_set_hexint,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+B,param_set_hexint,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+B,param_set_byte,verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+B,param_set_byte,load_verifier_class,other,pointer_provenance,R3 type=scalar expected=fp
+B,ns_tree_node_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ns_tree_root_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ns_tree_node_del,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,atomic_notifier_call_chain_is_empty,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,add_range_with_merge,verifier_class,other,offset_bounds,"R3 is ptr_range invalid variable offset: off=0, var_off=(0xf; 0x7fffffff0)"
+B,add_range_with_merge,load_verifier_class,other,offset_bounds,"R3 is ptr_range invalid variable offset: off=0, var_off=(0xf; 0x7fffffff0)"
+B,clean_sort_range,verifier_class,other,offset_bounds,"R2 is ptr_range invalid variable offset: off=8, var_off=(0x0; 0x7fffffff0)"
+B,clean_sort_range,load_verifier_class,other,offset_bounds,"R2 is ptr_range invalid variable offset: off=8, var_off=(0x0; 0x7fffffff0)"
+B,set_cpus_allowed_common,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,entity_eligible,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,entity_eligible,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,update_deadline,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,update_deadline,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,place_entity,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,place_entity,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__setparam_fair,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__checkparam_dl,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__setparam_dl,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,enqueue_pushable_task,verifier_class,other,pointer_provenance,"R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,enqueue_pushable_task,load_verifier_class,other,pointer_provenance,"R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,cpudl_find,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,cpudl_heapify,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,cpudl_heapify_up,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,init_dl_bw,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,dl_param_changed,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__init_waitqueue_head,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,cpupri_set,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,printk_get_console_flush_type,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,kmsg_dump_rewind,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,printk_get_console_flush_type.5635,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,desc_read,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,data_alloc,load_verifier_class,other,pointer_provenance,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,get_data,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,desc_make_final,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,desc_update_last_finalized,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,_prb_read_valid,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,prb_first_seq,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,prb_next_reserve_seq,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,prb_read_valid,load_verifier_class,other,pointer_provenance,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,prb_read_valid_info,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,prb_read_valid_info,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,prb_first_valid_seq,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,prb_first_valid_seq,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,prb_next_seq,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,prb_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,prb_record_text_space,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,irq_chip_redirect_set_affinity,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,default_calc_sets,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,irq_calc_affinity_vectors,load_verifier_class,other,pointer_provenance,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,rcu_sync_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,get_completed_synchronize_rcu_full,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,rcu_cblist_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,rcu_cblist_enqueue,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,rcu_cblist_flush_enqueue,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,rcu_cblist_dequeue,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,rcu_segcblist_enqueue,verifier_class,other,memory_write_authority,R3 cannot write into rdonly_untrusted_mem
+B,rcu_segcblist_enqueue,load_verifier_class,other,memory_write_authority,R3 cannot write into rdonly_untrusted_mem
+B,rcu_segcblist_insert_count,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,rcu_segcblist_insert_done_cbs,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,rcu_segcblist_insert_pend_cbs,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,rcu_segcblist_merge,verifier_class,other,pointer_provenance,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,rcu_segcblist_merge,load_verifier_class,other,pointer_provenance,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,dma_vmap_noncontiguous,load_verifier_class,other,pointer_provenance,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,dma_set_mask,verifier_class,other,memory_write_authority,R9 cannot write into rdonly_untrusted_mem
+B,dma_set_mask,load_verifier_class,other,memory_write_authority,R9 cannot write into rdonly_untrusted_mem
+B,swiotlb_bounce,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,syscall_user_dispatch_set_config,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,timespec64_to_jiffies,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,timespec64_add_safe,verifier_class,other,pointer_provenance,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,timespec64_add_safe,load_verifier_class,other,pointer_provenance,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,set_normalized_timespec64,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,put_timespec64,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,put_old_timespec32,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,put_old_itimerspec32,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,put_itimerspec64,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,jiffies_to_timespec64,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,get_timespec64,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,__get_old_timespec32,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,ktime_get_coarse_ts64,verifier_class,other,pointer_provenance,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ktime_get_coarse_ts64,load_verifier_class,other,pointer_provenance,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ktime_get_coarse_real_ts64,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,getboottime64,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,tk_set_wall_to_mono,verifier_class,other,pointer_provenance,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,tk_set_wall_to_mono,load_verifier_class,other,pointer_provenance,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,tk_xtime_add,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ktime_get_coarse_real_ts64_mg,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ntp_adjtimex,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,time64_to_tm,load_verifier_class,other,pointer_provenance,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,alarmtimer_enqueue,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,alarm_forward,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__x64_sys_clock_getres,verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__x64_sys_clock_getres,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ftrace_check_record,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__add_hash_entry,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ftrace_match,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ftrace_find_tramp_ops_any,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ftrace_find_tramp_ops_next,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ftrace_update_record,verifier_class,other,pointer_provenance,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ftrace_update_record,load_verifier_class,other,pointer_provenance,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ftrace_test_record,verifier_class,other,pointer_provenance,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ftrace_test_record,load_verifier_class,other,pointer_provenance,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ftrace_find_unique_ops,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ftrace_rec_iter_next,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ftrace_rec_iter_record,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,trace_handle_return,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,tracing_nsecs_write,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,err_pos,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,err_pos,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,trace_wake_hex,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,trace_wake_hex,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,trace_ctx_hex,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,trace_ctx_hex,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,trace_seq_to_user,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,trace_seq_puts,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,trace_seq_putmem_hex,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,trace_seq_putmem,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,trace_seq_putc,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,trace_seq_acquire,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,filter_assign_type,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,filter_assign_type,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,filter_build_regex,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,regex_match_end,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,regex_match_front,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,pe_prog_convert_ctx_access,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,dynevent_cmd_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,dynevent_arg_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,dynevent_arg_pair_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_adj_delta_to_imm,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_jit_get_func_addr,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_get_linfo_file_line,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,bpf_get_linfo_file_line,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,bpf_prog_get_file_line,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,bpf_raw_tp_link_fill_link_info,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_tracing_link_fill_link_info,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_prog_get_stats,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,token_get_info_by_fd,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,bpf_is_may_goto_insn,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_is_reg64,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,linked_regs_pack,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,sync_linked_regs,load_verifier_class,other,pointer_provenance,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,mark_ptr_or_null_regs,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,try_match_pkt_pointers,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,release_reference_nomark,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,is_kfunc_arg_scalar_with_name,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,is_kfunc_arg_const_mem_size,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_iter_bits_next,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_list_back,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_list_front,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_list_pop_back,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_list_pop_back,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_list_pop_front,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_list_pop_front,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_rbtree_first,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_rbtree_left,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_rbtree_remove,verifier_class,other,pointer_provenance,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_rbtree_remove,load_verifier_class,other,pointer_provenance,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_rbtree_right,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_rbtree_root,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__bpf_list_del,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__bpf_dynptr_write,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_strtol,load_verifier_class,other,pointer_provenance,R4 type=scalar expected=fp
+B,bpf_strtoul,load_verifier_class,other,pointer_provenance,R4 type=scalar expected=fp
+B,bpf_ktime_get_coarse_ns,load_verifier_class,other,pointer_provenance,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__bpf_dynptr_is_rdonly,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_dynptr_set_rdonly,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__bpf_dynptr_size,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_dynptr_set_null,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_vlog_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_token_get_info_by_fd,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+B,bpf_token_get_info_by_fd,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+B,bpf_jmp_offset,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,arg_track_eq,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_iter_num_destroy,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_iter_num_new,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_iter_num_next,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_iter_map_fill_link_info,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,lookup_nulls_elem_raw,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,lookup_elem_raw,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,htab_map_gen_lookup,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,htab_lru_map_gen_lookup,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,htab_percpu_map_gen_lookup,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,htab_of_map_gen_lookup,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__bpf_lru_list_rotate,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__bpf_lru_node_move,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,__bpf_lru_node_move_to_free,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,trie_check_btf,load_verifier_class,other,pointer_provenance,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,insn_array_check_btf,load_verifier_class,other,pointer_provenance,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_local_storage_map_check_btf,load_verifier_class,other,pointer_provenance,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_jit_find_kfunc_model,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,insn_has_def32,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,insn_has_def32,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,insn_def_regno,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,compute_scc_callchain,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,scc_visit_lookup,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,check_ids,verifier_class,other,offset_bounds,"R2 is ptr_bpf_idmap invalid variable offset: off=4, var_off=(0x0; 0x1ff8)"
+B,check_ids,load_verifier_class,other,offset_bounds,"R2 is ptr_bpf_idmap invalid variable offset: off=4, var_off=(0x0; 0x1ff8)"
+B,regsafe,load_verifier_class,other,offset_bounds,"R2 is ptr_bpf_idmap invalid variable offset: off=4, var_off=(0x0; 0x1ff8)"
+B,regs_exact,load_verifier_class,other,offset_bounds,"R2 is ptr_bpf_idmap invalid variable offset: off=4, var_off=(0x0; 0x1ff8)"
+B,check_scalar_ids,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+B,check_scalar_ids,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+B,btf_check_iter_arg,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,btf_type_is_struct_ptr.10428,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,btf_param_match_suffix,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,btf_type_str,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,btf_type_is_i32,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,btf_type_is_i64,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,btf_type_is_primitive,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,btf_member_is_reg_int,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,btf_parse_graph_root,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,btf_find_kptr,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,btf_check_sorted,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,btf_type_ids_nocast_alias,verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,btf_type_ids_nocast_alias,load_verifier_class,other,pointer_provenance,R1 type=scalar expected=fp
+B,bpf_stream_stage_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,check_deadlock_AA,verifier_class,other,offset_bounds,"R2 is ptr___percpu_layout invalid variable offset: off=8, var_off=(0x0; 0xffffffff8)"
+B,check_deadlock_AA,load_verifier_class,other,offset_bounds,"R2 is ptr___percpu_layout invalid variable offset: off=8, var_off=(0x0; 0xffffffff8)"
+B,is_range_tree_set,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,range_tree_find,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,range_it_remove,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,range_it_insert,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,range_tree_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_map_struct_ops_info_fill,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_cpumask_and,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_cpumask_clear,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_cpumask_copy,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,check_zero_holes,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_cpumask_or,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_cpumask_setall,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_cpumask_xor,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,is_flex_arr,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,btf_field_iter_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,btf_field_iter_next,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,bpf_iter_kmem_cache_new,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ebpfos_component_gate_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,ebpfos_component_gate_try_enter,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,perf_event__output_id_sample,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,perf_event__output_id_sample,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,rotate_ctx,load_verifier_class,other,pointer_provenance,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,perf_output_sample_regs,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,perf_output_sample_regs,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,perf_prepare_header,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,perf_instruction_pointer,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,perf_instruction_pointer,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,perf_output_copy,verifier_class,other,memory_write_authority,R1 cannot write into rdonly_untrusted_mem
+B,perf_output_copy,load_verifier_class,other,memory_write_authority,R1 cannot write into rdonly_untrusted_mem
+B,perf_output_copy_aux,verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,perf_output_copy_aux,load_verifier_class,other,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+B,file_ra_state_init,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+C,__x64_sys_sysinfo,verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+C,__x64_sys_sysinfo,load_verifier_class,other,pointer_provenance,R2 type=scalar expected=fp
+C,switch_cred_namespaces,verifier_class,other,memory_write_authority,pointer store: destination is not writable
+C,switch_cred_namespaces,load_verifier_class,other,memory_write_authority,pointer store: destination is not writable
+C,__ns_ref_active_put,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+C,__ns_ref_active_get,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+C,print_hex_fmt,load_verifier_class,other,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"

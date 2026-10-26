@@ -37,6 +37,14 @@ def classify(text):
         return 'program_context'
     if re.search(r'^R\d+ tried to subtract pointer from scalar\b',text):
         return 'pointer_provenance'
+    register_type = re.fullmatch(r'R\d+ type=\S+ expected=(.+)', text.strip())
+    if register_type and any(re.fullmatch(r'fp|\w*ptr\w*', kind.strip())
+                             for kind in register_type[1].split(',')):
+        return 'pointer_provenance'
+    if re.search(r'^pointer store: destination is not writable$|^R\d+ cannot write into rdonly_\w+$', text):
+        return 'memory_write_authority'
+    if re.search(r'^R\d+ is \S+ invalid variable offset:', text):
+        return 'offset_bounds'
     if re.search(r'^kernel btf_id\s*\d+ is not a function\b', text):
         return 'native_catalog'
     if work:=re.search(r'^processed (\d+) insns \(limit (\d+)\)',text,re.I):
