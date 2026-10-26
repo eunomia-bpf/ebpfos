@@ -1,0 +1,16 @@
+option,id,function,raw_rc,raw_own_body_verdict,saved_rc,saved_own_body_verdict,outcomes_equal,saved_load_class,current_load_class,new_verifier_runs
+A,10572,perf_addr_filter_vma_adjust,-13,rejected,-13,rejected,True,other,memory_write_authority,0
+A,10577,perf_prepare_header,-13,rejected,-13,rejected,True,other,memory_write_authority,0
+A,11143,file_ra_state_init,-13,rejected,-13,rejected,True,other,memory_write_authority,0
+A,11499,folio_pte_batch,-22,not_checked,-22,not_checked,True,btf_prototype,btf_prototype,0
+A,11503,__next_zones_zonelist,-22,not_checked,-22,not_checked,True,btf_prototype,btf_prototype,0
+A,11504,lruvec_init,-13,rejected,-13,rejected,True,memory_write_authority,memory_write_authority,0
+A,11679,pcpu_block_update,-13,rejected,-13,rejected,True,memory_write_authority,memory_write_authority,0
+B,11504,lruvec_init,-13,not_checked,-13,not_checked,True,other,pointer_provenance,0
+B,11679,pcpu_block_update,-13,not_checked,-13,not_checked,True,pointer_provenance,pointer_provenance,0
+B,11818,si_meminfo,-13,not_checked,-13,not_checked,True,pointer_provenance,pointer_provenance,0
+B,11822,vma_interval_tree_augment_rotate,0,admitted,0,admitted,True,admitted,,0
+B,11842,list_lru_count_node,-13,not_checked,-13,not_checked,True,pointer_provenance,pointer_provenance,0
+C,10618,ktime_get_boottime_ns,-22,admitted,-22,admitted,True,loop_bound,loop_bound,0
+C,10619,ktime_get_clocktai_ns,-22,admitted,-22,admitted,True,loop_bound,loop_bound,0
+C,10620,ktime_get_real_ns,-22,admitted,-22,admitted,True,loop_bound,loop_bound,0

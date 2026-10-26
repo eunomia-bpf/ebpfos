@@ -1,0 +1,5 @@
+option,completed_baseline_loads,affected_functions,eligible_unchanged_loads,successful_global_checks,proofs_targeting_affected,whole_image
+A,6912,15247,2372,2537,0,False
+B,6912,13977,2557,2704,0,False
+C,6912,6140,5408,3932,0,False
+D,6912,0,6912,3933,0,False
