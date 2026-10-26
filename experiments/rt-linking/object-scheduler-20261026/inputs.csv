@@ -1,0 +1,7 @@
+kind,path,bytes,sha256,verdict
+image,/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage,5067776,c777e6969f28b42bf17901f9c68894b355b08e3db75b946df7c3e00257173c60,match
+native-ir,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc,176639688,bdefb9baef88eb953a46ff0261e2300468dee98d7b5e0cee82cf37af4e219cee,match
+native-elf,/var/tmp/ebpfos-rt-sockets/build/vmlinux,110698360,e7741863641fd559e8d70a05a354fa9b43f43a66228ac223e682990e61cd85df,match
+binding-ir,/var/tmp/ebpfos-rt-inodes/binding-image.bc,148570972,40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3,match
+scheduler-module,/var/tmp/ebpfos-rt-scheduler/callee-closure/module/rt_sched_private.ko,855624,32826bccac2117dc2a06b3411d791d8301654a7672482dc9d1f95e5ca8cc3f8f,match
+object-module,/var/tmp/ebpfos-rt-exec/module-final/rt_object_versions.ko,1108504,74011a29c12524d77c5e764c4612dd9217e6688ae15c2e2a743ad87062434b35,recorded

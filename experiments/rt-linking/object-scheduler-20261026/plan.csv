@@ -1,0 +1,12 @@
+name,binding_kind,methods,backend,expected_errno,shared_object
+inode-dl_sched_class,scheduler-class,1,native,0,dl_sched_class
+inode-rt_sched_class,scheduler-class,1,native,0,rt_sched_class
+inode-fair_sched_class,scheduler-class,2,native,0,fair_sched_class
+abi,inode-and-socket,2,native,-91,
+inode-keep,inode-and-socket,2,native,0,
+inode-revoke,inode-and-socket,2,native,0,
+socket-dl_sched_class,scheduler-class,1,native,0,dl_sched_class
+socket-rt_sched_class,scheduler-class,1,native,0,rt_sched_class
+socket-fair_sched_class,scheduler-class,2,native,0,fair_sched_class
+socket-keep,inode-and-socket,2,native,0,
+socket-revoke,inode-and-socket,2,native,0,

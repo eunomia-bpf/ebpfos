@@ -1,0 +1,4 @@
+path,archive,verdict
+runtime/process/object_exec_check.py,results/rt-object-scheduler-20261026-01/object_exec_check.py.gz,matches executed source
+runtime/process/object_scheduler_check.py,results/rt-object-scheduler-20261026-01/object_scheduler_check.py.gz,matches executed source
+tests/scheduler-views/affinity.c,results/rt-object-scheduler-20261026-01/scheduler-affinity.c.gz,matches executed source

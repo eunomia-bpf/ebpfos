@@ -33,10 +33,11 @@ static int cpu_online(int state)
 }
 int main(int argc,char **argv)
 {
- int lifecycle=argc==4&&!strcmp(argv[2],"lifecycle");
- if(argc!=2&&argc!=3&&!lifecycle)return 2;
- int group=lifecycle||(argc==3&&!strcmp(argv[2],"group"));
- unsigned expected=lifecycle?strtoul(argv[3],NULL,10):RT_SCHED_TRACE_METHODS;
+ int counted=argc==4&&(!strcmp(argv[2],"lifecycle")||!strcmp(argv[2],"group"));
+ int lifecycle=counted&&!strcmp(argv[2],"lifecycle");
+ if(argc!=2&&argc!=3&&!counted)return 2;
+ int group=lifecycle||((argc==3||counted)&&!strcmp(argv[2],"group"));
+ unsigned expected=counted?strtoul(argv[3],NULL,10):RT_SCHED_TRACE_METHODS;
  require(expected&&expected<=RT_SCHED_TRACE_METHODS,"method count");
  int complete=group||(argc==3&&!strcmp(argv[2],"all")),native=!strcmp(argv[1],"native"),fd=-1;
  unsigned selected=complete?(!strcmp(argv[1],"dl")?1:!strcmp(argv[1],"rt")?2:!strcmp(argv[1],"fair")?12:0):!strcmp(argv[1],"selected");

@@ -17,7 +17,7 @@ from tools.kvm_guest import guest
 FUNCTIONS = ['anon_inode_setattr', 'sock_no_mmap']
 
 
-def report(raw):
+def report(raw, *, scheduler=False):
     def read(path): return gzip.decompress(path.with_name(path.name+'.gz').read_bytes()).decode()
     def table(path): return list(csv.DictReader(io.StringIO(read(path))))
     output = raw/'session/object-link'; native = raw/'native/native'
@@ -60,7 +60,7 @@ def report(raw):
         raise ValueError('mixed prototype refusal differs')
     if [e['operations_tables'] for e in events if e['op'] == 'prepare' and not e['errno']] != [5]*4:
         raise ValueError('mixed operations tables were not prepared')
-    if [e['code_units_alive'] for e in events if e['op'] == 'status'] != [1, 1, 1, 1, 0, 0]*2:
+    if [e['code_units_alive'] for e in events if e['op'] == 'status' and (not scheduler or e['name'].endswith(('-keep', '-revoke')))] != [1, 1, 1, 1, 0, 0]*2:
         raise ValueError('mixed code lifetime differs')
     extract = raw/'extract'; extract.mkdir(exist_ok=True)
     for name, rows in [('objects', observations), ('exec', summaries), ('native', references),
@@ -77,7 +77,14 @@ def main():
     for name in ['source', 'build', 'image', 'binding-ir', 'effects-reader', 'module', 'work', 'out']:
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--interface', choices=['library', 'command'], default='library')
-    a = p.parse_args(); work = a.work.resolve(); out = a.out.resolve(); source = a.source.resolve(); build = a.build.resolve()
+    p.add_argument('--scheduler-module', type=Path, help='also exercise three shared class journals while object views retain code')
+    p.add_argument('--binding-optimized-ir', type=Path)
+    p.add_argument('--binding-elf', type=Path)
+    p.add_argument('--memory-mib', type=int, default=2048)
+    p.add_argument('--timeout-seconds', type=int, default=1800)
+    a = p.parse_args()
+    if a.scheduler_module and not (a.binding_optimized_ir and a.binding_elf): p.error('--scheduler-module requires optimized IR and ELF')
+    work = a.work.resolve(); out = a.out.resolve(); source = a.source.resolve(); build = a.build.resolve()
     work.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
     def run(label, command, cwd=None):
         command = list(map(str, command)); q = subprocess.run(command, cwd=cwd, capture_output=True)
@@ -109,7 +116,12 @@ def main():
     s = Session()
     for f in FUNCTIONS: s.baseline(f, effects[f])
     for name in observers: s.execute(['/bin/busybox', 'insmod', '/'+name])
+    scheduler = None
+    if a.scheduler_module:
+        from runtime.process.object_scheduler_check import Coexist
+        scheduler = Coexist(a, work, out, run, s)
     for round_index, order in enumerate(['inode', 'socket']):
+        if scheduler: scheduler.start(order)
         s.execute(['/bin/busybox', 'insmod', '/rt_object_versions.ko'])
         if not round_index:
             wrong = bindings(0); wrong[1]['replacement'] = targets[0][FUNCTIONS[0]]
@@ -118,19 +130,28 @@ def main():
             name = order+'-'+actor; after = targets[index] if actor == 'keep' else {f: f for f in FUNCTIONS}
             s.link(name, bindings(index), backend='native', module='rt_object_versions')
             s.spawn(name, ['/object-exec-workload', 'create', *[targets[index][f] for f in FUNCTIONS], *[after[f] for f in FUNCTIONS], '/output/'+name, order, 'bound'], view=name, ready=True, stdout='/output/'+name+'.csv')
+        if scheduler: scheduler.observe(order, 'selected')
         keep, revoke = order+'-keep', order+'-revoke'
         s.revoke(revoke).unlink(keep).unlink(revoke).status(keep).status(revoke).execute(['/object-exec-workload', 'pinned'])
+        if scheduler: scheduler.partial(order)
         for suffix, action in [('release', 'first'), ('last', 'closed')]:
             paths = ['/output/'+name+'.'+suffix for name in [keep, revoke]]
             s.execute(['/bin/busybox', 'touch', *paths]).execute(['/object-exec-workload', 'wait', *['/output/'+name+'.'+action for name in [keep, revoke]]])
-            if suffix == 'release': s.status(keep).status(revoke).execute(['/object-exec-workload', 'pinned'])
+            if suffix == 'release':
+                s.status(keep).status(revoke).execute(['/object-exec-workload', 'pinned'])
+                if scheduler and order == 'inode': scheduler.finish(order)
         s.execute(['/object-exec-workload', 'unload']).status(keep, release_wait_ms=5000).status(revoke, release_wait_ms=5000)
+        if scheduler and order == 'socket':
+            scheduler.observe(order, 'objects-retired')
+            scheduler.finish(order)
         s.execute(['/object-exec-workload', 'alive', '/output/'+keep+'.closed', '/output/'+revoke+'.closed'])
         s.execute(['/bin/busybox', 'touch', '/output/'+keep+'.finish', '/output/'+revoke+'.finish']).join(keep).join(revoke)
     for name in observers: s.execute(['/bin/busybox', 'rmmod', name[:-3]])
     files = ['object-exec-workload='+str(client), 'rt_object_versions.ko='+str(a.module.resolve())]+[name+'='+str(path) for name, path in observers.items()]
+    if scheduler: files += scheduler.files
     configuration = dict(sdk=source, libbpf=libbpf, image=a.image.resolve(), binding_ir=a.binding_ir.resolve(), effects_reader=a.effects_reader.resolve(),
-                         differential_effects=True, mode='native-comparison', memory_mib=2048, timeout_seconds=1800, file=files)
+                         differential_effects=True, mode='native-comparison', memory_mib=a.memory_mib, timeout_seconds=a.timeout_seconds, file=files)
+    if scheduler: configuration.update(binding_optimized_ir=a.binding_optimized_ir, binding_elf=a.binding_elf)
     if a.interface == 'library': s.run(work=work/'session', out=out/'session', **configuration)
     else:
         plan = s.write(work/'plan.json'); command = ['python3', '-B', ROOT/'tools/rt.py', 'session', '--plan', plan, '--work', work/'session', '--out', out/'session']
@@ -148,9 +169,12 @@ def main():
         for marker, release in [('ready', 'release'), ('first', 'last'), ('closed', 'finish')]:
             launch += '/object-exec-workload wait '+prefix+'.'+marker+'\n/bin/busybox touch '+prefix+'.'+release+'\n'
         launch += 'wait "$rt_exec_pid"\necho $? > /output/'+order+'.rc\n'
+    if scheduler: launch += '/affinity-workload native group 4 > /output/affinity.csv 2> /output/affinity.log\necho $? > /output/affinity.rc\n'
     for name in observers: launch += '/bin/busybox rmmod '+name[:-3]+'\n'
-    guest(work/'native', native, a.image.resolve(), {'object-exec-workload': client, **observers}, launch, 'native', memory_mib=512, timeout_seconds=180)
-    result = report(out); (out/'report.json').write_text(json.dumps(result, indent=2)+'\n'); print(json.dumps(result), flush=True)
+    guest(work/'native', native, a.image.resolve(), {'object-exec-workload': client, **observers, **({'affinity-workload': scheduler.affinity} if scheduler else {})}, launch, 'native', memory_mib=512, timeout_seconds=180)
+    result = report(out, scheduler=bool(scheduler))
+    if scheduler: result.update(scheduler.report(out))
+    (out/'report.json').write_text(json.dumps(result, indent=2)+'\n'); print(json.dumps(result), flush=True)
 
 
 if __name__ == '__main__': main()

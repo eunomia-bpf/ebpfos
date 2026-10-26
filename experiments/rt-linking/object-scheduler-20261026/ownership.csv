@@ -1,0 +1,4 @@
+type,methods,shared_entry_eligible,shared_entry_refused,scope
+inode_operations,157,73,84,shared entry analysis; private object views separate
+proto_ops,64,19,45,shared entry analysis; private object views separate
+sched_class,92,78,14,shared entry analysis; private object views separate
