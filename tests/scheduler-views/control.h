@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+#ifndef RT_SCHED_CONTROL_H
+#define RT_SCHED_CONTROL_H
+#include <linux/types.h>
+#include <linux/ioctl.h>
+struct rt_sched_observation {
+ __u64 expected_target, target, method;
+ __u64 classes[5];
+ __u32 calls, errors, order, tables_unchanged, task_is_stop;
+ __u8 instruction[5];
+};
+#define RT_SCHED_OBSERVE _IOWR('C', 0x71, struct rt_sched_observation)
+#endif

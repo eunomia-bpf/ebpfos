@@ -1,7 +1,8 @@
 """The object-linking library used by the rt command and experiments.
 
 Selections affect objects created by subsequent workloads. Existing objects
-keep their operations and code leases. Native versions remain staged exceptions.
+keep their operations and code leases. Shared-object selections affect all
+users of that object and are restored by unlink. Native versions remain staged exceptions.
 """
 import json
 from pathlib import Path

@@ -1,0 +1,19 @@
+This diagnostic observes the original five Linux scheduler-class objects. It
+runs `task_tick` on the real CPU stopper under its runqueue lock, reads the
+entry jump and checks that all class addresses and table bytes stay unchanged.
+It then exercises ordinary and real-time task policies. The 64 method calls
+per observation are explicit diagnostic calls; they are not counts of timer
+interrupt traffic or a performance measurement.
+
+Build `device.c` into the diagnostic kernel as
+`kernel/ebpfos/scheduler_test.c`, copy `control.h` alongside it and add
+`obj-y += scheduler_test.o` to that scratch tree's ebpfos Makefile. The observer
+needs the internal scheduler header, so it is built in. The product kernel
+checkout is unchanged. Use the existing reliable stack-walking configuration
+(for x86-64, ORC) for entry-journal retirement.
+
+`python3 -m runtime.process.scheduler_check` builds the workload and native
+source versions, calls `runtime.link.api.Session`, and boots a separate native
+oracle. The saved session plan also runs through `python3 tools/rt.py session`.
+The experimental record is
+[the scheduler binding analysis](../../experiments/rt-linking/scheduler-20261026/analysis.md).

@@ -110,6 +110,9 @@ int main(int argc,char **argv){
  try{
   ObjectPolicy policy(argv[1]);RtSourceCompatibility compatibility;
   std::unique_ptr<RtNativePolicy> global;
+  std::string global_name;
+  bool global_active=false;
+  std::map<std::string,std::string> shared_objects;
   auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);
   if(libbpf_get_error(types))throw std::runtime_error("native BTF unavailable");
   std::map<std::string,std::vector<unsigned>> ids;
@@ -360,8 +363,29 @@ int main(int argc,char **argv){
      auto *extension=member->get("effects_extension");
      effects.push_back({string(*member,"function"),RtSourceCompatibility::read(string(*member,"effects")),extension ? *extension : llvm::json::Value(nullptr)});
     }
-    if(mode=="protected"){error=-EOPNOTSUPP;reason="native_global_comparison_required";}
-    else error=compatibility.check(effects,reason,compared);
+    auto shared_object=command->getString("_shared_object");
+    if(auto refused=command->getString("_shared_refused")) {
+     error=-EOPNOTSUPP;reason=refused->str();
+    }else if(shared_object && (command->getString("backend")!="native" || mode=="verified-comparison")){
+     error=-EOPNOTSUPP;reason="shared_object_native_backend_required";
+    }else if(shared_object){
+     // A shared scheduler object has one implementation for all of its
+     // users. Without an interleaving proof, accept only the same complete
+     // source unit, including its return values, helpers and initializers.
+     for(auto &member:effects){
+      auto *old=compatibility.original(member.function).getAsObject();
+      auto *next=member.effects.getAsObject();
+      if(!old||!next||old->getInteger("format")!=2||next->getInteger("format")!=2||
+         !old->getString("ir")||old->getString("ir")!=next->getString("ir")||
+         old->getString("function")!=next->getString("function")){
+       error=-EOPNOTSUPP;reason="shared_object_requires_unchanged_source";break;
+      }
+     }
+    }
+    if(!error){
+     if(mode=="protected"){error=-EOPNOTSUPP;reason="native_global_comparison_required";}
+     else error=compatibility.check(effects,reason,compared);
+    }
     result["kernel_publications"]=0;result["descriptor"]=-1;
     if(!error){
      int module_fd=-1;auto module=string(*command,"module");
@@ -386,12 +410,17 @@ int main(int argc,char **argv){
       if(bpf_obj_get_info_by_fd(module_fd,&info,&length) || !info.id)throw std::runtime_error("query global module BTF");
       auto owner=session_owner+std::to_string(index);compatibility.published(std::move(effects),owner);
       source_leases.push_back({owner,name,"module_btf",{info.id}});
+      if(shared_object){
+       shared_objects[name]=shared_object->str();global_name=name;global_active=false;
+       view_code[name]={owner,name,"module_btf",{info.id}};view_members[name]={};
+      }
       result["kernel_publications"]=1;result["descriptor"]=prepared->request.descriptor;
       global=std::move(prepared);
      }
     }
     result["name"]=name;result["reason"]=reason;result["compared_versions"]=compared;
     result["replacement_verified"]=false;result["trust"]="trusted native module";
+    if(shared_object){result["binding_scope"]="shared_object";result["object"]=*shared_object;result["affects_all_object_users"]=true;}
    }else if(op=="switch_global" || op=="close_global"){
     if(!global)throw std::runtime_error("global native journal is not prepared");
     if(op=="switch_global"){
@@ -411,16 +440,34 @@ int main(int argc,char **argv){
     result["name"]=name;result["binding_revoked"]=!error;
    }else if(op=="select"){
     auto name=command->getString("name");
+    if(name&&shared_objects.count(name->str())){
+     if(!global||global_name!=name->str())throw std::runtime_error("shared object journal is closed");
+     if(!global_active){global->request.from=0;global->request.to=1;error=global->call(1);if(!error)global_active=true;}
+     result["name"]=*name;result["object"]=shared_objects.at(name->str());result["selection_scope"]="shared_object";
+     result["affects_all_object_users"]=true;
+    }else{
     if(name&&!views.count(name->str()))throw std::runtime_error("unknown object view");
     error=policy.select(name?views.at(name->str()):-1);
     if(!error)selected_view=name?name->str():"";
     result["name"]=selected_view;result["selection_scope"]="future_objects";
+    }
    }else if(op=="close_view"){
-    auto name=string(*command,"name");auto found=views.find(name);if(found==views.end())throw std::runtime_error("unknown object view");
+    auto name=string(*command,"name");
+    if(shared_objects.count(name)){
+     if(!global||global_name!=name)throw std::runtime_error("shared object journal is closed");
+     if(global_active){global->request.from=1;global->request.to=0;error=global->call(1);if(!error)global_active=false;}
+     if(!error){global->request.generation=1;error=global->call(5);}
+     if(!error)error=global->call(2);
+     if(!error){global.reset();global_name.clear();}
+     result["name"]=name;result["binding_scope"]="shared_object";result["object"]=shared_objects.at(name);
+     result["controller_lease_closed"]=!error;
+    }else{
+    auto found=views.find(name);if(found==views.end())throw std::runtime_error("unknown object view");
     if(selected_view==name){error=policy.select(-1);if(error)throw std::runtime_error("clear selected object view");selected_view.clear();}
     auto lease=std::find(leases.begin(),leases.end(),found->second);if(lease==leases.end())throw std::runtime_error("object lease missing");
     if(close(found->second))error=-errno;else{leases.erase(lease);views.erase(found);}
     result["name"]=name;result["controller_lease_closed"]=!error;
+    }
    }else if(op=="status"){
     auto name=string(*command,"name");if(!view_members.count(name))throw std::runtime_error("unknown object view");
     auto remaining=command->getInteger("release_wait_ms").value_or(0);if(remaining<0||remaining>10000)throw std::runtime_error("invalid release wait");
@@ -442,6 +489,11 @@ int main(int argc,char **argv){
     }
     result["name"]=name;result["code_units_alive"]=int64_t(count);
     result["controller_view_open"]=bool(views.count(name));
+    if(shared_objects.count(name)){
+     result["binding_scope"]="shared_object";result["object"]=shared_objects.at(name);
+     result["controller_journal_open"]=bool(global)&&global_name==name;
+     result["binding_active"]=bool(global)&&global_name==name&&global_active;
+    }
     shared.lock();shared.load(compatibility,source_leases);
     auto later=collect_sources();for(auto &entry:later)retired.push_back(std::move(entry));
     shared.save(compatibility,source_leases);shared.unlock();

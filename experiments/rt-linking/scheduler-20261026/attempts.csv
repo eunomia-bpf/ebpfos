@@ -1,0 +1,14 @@
+run,stage,result,replacement_calls
+01,host_and_image_analysis,94_final_host_passes_68_skips,0
+02,native_prepare,static_source_abi_refused,0
+03,inode_regression,pass,1984
+04,socket_regression,pass,3584
+05,native_prepare,static_source_abi_refused,0
+06,scheduler_guest,unused_probe_read_helper_refused,0
+07,scheduler_command,selected_then_retirement_refused_no_reliable_unwinder,64
+08,scheduler_library,selected_then_retirement_refused_no_reliable_unwinder,64
+09,orc_rebuild_and_analysis,pass_17_unmatched_local_names_reported,0
+10,scheduler_library_orc,pass,64
+11,scheduler_command_orc,pass,64
+12,inode_regression_orc,pass,1984
+13,socket_regression_orc,pass,3584

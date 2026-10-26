@@ -1,0 +1,6 @@
+table,methods,exclusive,constant_native_entries
+dl_sched_class,22,18,1
+fair_sched_class,24,21,0
+idle_sched_class,12,9,0
+rt_sched_class,20,17,0
+stop_sched_class,14,13,3

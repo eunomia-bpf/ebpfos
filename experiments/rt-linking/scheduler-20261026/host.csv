@@ -1,0 +1,4 @@
+suite,run,passed,skipped
+ownership_and_table_analysis,15,15,0
+native_builder,98,30,68
+object_and_source_framework,49,49,0

@@ -36,3 +36,31 @@ def attach(commands, records):
                               for table in relevant if table['eligible']]
         command['_table_refusals'] = [dict(symbol=table['symbol'], barriers=table['barriers'])
                                       for table in relevant if not table['eligible']]
+
+
+def shared_owners(ir, optimized, elf, work, out, run):
+    tool = work/'operations-owners'
+    source = ROOT/'tools/componentizer/operations_owners.cpp'
+    flags = shlex.split(subprocess.check_output(
+        ['llvm-config-18', '--cxxflags', '--ldflags', '--system-libs', '--libs', 'core', 'irreader', 'object'], text=True))
+    run('operations-owners-build', ['clang++-18', '-O2', source, *flags, '-std=c++17', '-o', tool])
+    data = run('operations-owners', [tool, ir, optimized, elf, 'inode_operations', 'proto_ops', 'sched_class'])
+    (out/'operations-owners.json.gz').write_bytes(gzip.compress(data))
+    (out/'operations-owners.cpp.gz').write_bytes(gzip.compress(source.read_bytes()))
+    for name in ['native_constant_entry.h', 'native_entry_convention.h']:
+        (out/(name+'.gz')).write_bytes(gzip.compress((ROOT/'tools/componentizer/native_set'/name).read_bytes()))
+    return json.loads(data)['methods']
+
+
+def attach_shared(commands, records):
+    for command in commands:
+        command.pop('_shared_object', None)
+        command.pop('_shared_refused', None)
+        if command.get('op') != 'prepare' or 'shared_object' not in command:
+            continue
+        table = command.pop('shared_object')
+        command['op'] = 'prepare_global'
+        command['_shared_object'] = table
+        eligible = {row['function'] for row in records if row['table'] == table and row['eligible']}
+        if not command.get('bindings') or any(member['function'] not in eligible for member in command['bindings']):
+            command['_shared_refused'] = 'method_not_exclusive_to_shared_object'

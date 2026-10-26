@@ -1,0 +1,5 @@
+run,names,checked,allowed,losses,scope
+frozen,3707,3707,3707,0,unchanged_source_contract_not_admission_replay
+frozen,1465,1465,1465,0,unchanged_source_contract_not_admission_replay
+frozen-final,3707,3707,3707,0,unchanged_source_contract_not_admission_replay
+frozen-final,1465,1465,1465,0,unchanged_source_contract_not_admission_replay

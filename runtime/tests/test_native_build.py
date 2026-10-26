@@ -469,6 +469,33 @@ class NativeSource(unittest.TestCase):
         self.assertNotEqual(q.returncode,0)
         self.assertIn(b'both changed and imported',q.stderr)
 
+    def constant_callback_image(self, source):
+        (self.root/'image.c').write_text(source)
+        native=self.root/'constant-image.bc'
+        q=self.run_command('clang-18','-O2','-g','-emit-llvm','-c',self.root/'image.c','-o',native)
+        self.assertEqual(q.returncode,0,q.stderr)
+        return native
+
+    def test_static_constant_callback_needs_no_argument_transport(self):
+        source='struct ops{int(*method)(int*);};static int entry(int*unused){return 7;}const struct ops methods={entry};'
+        native=self.constant_callback_image(source)
+        q,ir=self.extract(source,native=native)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['private_native_constant_entries'],1)
+        (self.root/'main.c').write_text('int version_0(int*);int main(void){return version_0((void*)0)!=7;}')
+        self.assertEqual(self.run_command('clang-18',self.root/'main.c',self.root/'final.ll','-o',self.root/'check').returncode,0)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_static_constant_callback_cannot_change_its_result(self):
+        source='struct ops{int(*method)(int*);};static int entry(int*unused){return 7;}const struct ops methods={entry};'
+        q,_=self.extract(source.replace('return 7;','return 8;'),native=self.constant_callback_image(source))
+        self.assertNotEqual(q.returncode,0)
+
+    def test_static_constant_callback_cannot_start_reading_arguments(self):
+        source='struct ops{int(*method)(int*);};static int entry(int*unused){return 7;}const struct ops methods={entry};'
+        q,_=self.extract(source.replace('return 7;','return *unused;'),native=self.constant_callback_image(source))
+        self.assertNotEqual(q.returncode,0)
+
     def test_static_parameters_follow_the_prepared_native_source_abi(self):
         source='static __attribute__((used,noinline)) int entry(int a,int b){return a*17+b;}'
         native=self.native_reference(source)

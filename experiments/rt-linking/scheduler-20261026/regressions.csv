@@ -1,0 +1,5 @@
+run,kind,operations,worker_calls,native_functional_rows,errors
+03,inode,38,1984,7,0
+04,socket,26,3584,12,0
+12,inode_orc,38,1984,7,0
+13,socket_orc,26,3584,12,0

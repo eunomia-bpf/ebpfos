@@ -15,6 +15,7 @@
 #include <llvm/Object/ELFObjectFile.h>
 #include "../native_set/native_entry_convention.h"
 #include "../native_set/native_alias.h"
+#include "../native_set/native_constant_entry.h"
 #include <fstream>
 #include <set>
 using namespace llvm;
@@ -146,7 +147,7 @@ int main(int argc,char **argv) {
    function->deleteBody();function->setSubprogram(nullptr);++importsBound;
   }
  }
- unsigned privateSourceABIs=0;
+ unsigned privateSourceABIs=0,constantEntries=0;
  for(unsigned i=0;i<source.size();++i){
   std::string target=std::string(argv[4])+"_"+std::to_string(i);
   auto *function=module->getFunction(prepare?source[i]:target);
@@ -159,7 +160,9 @@ int main(int argc,char **argv) {
    continue;
   }
   bool privateEntry=function->hasLocalLinkage();
-  bool checkedABI=privateEntry&&preparedSourceABI(*function,native.get());
+  bool constantABI=privateEntry&&ebpfos::native_set::constantNativeEntry(*function,native.get());
+  bool checkedABI=privateEntry&&(preparedSourceABI(*function,native.get())||constantABI);
+  constantEntries+=constantABI;
   if((privateEntry&&!privateNoArgumentEntry(*function)&&!checkedABI)||function->getCallingConv()!=CallingConv::C||function->isVarArg())
    return fail("native source entry needs an external, fixed C ABI: "+source[i]);
   privateSourceABIs+=checkedABI;
@@ -172,7 +175,7 @@ int main(int argc,char **argv) {
   selected.insert(function);entries.push_back(json::Object{{"source",source[i]},{"target",target}});
  }
  json::Object report{{"entries",std::move(entries)},{"trust","native module"},
-  {"private_native_source_abis",privateSourceABIs},{"native_imports_bound",importsBound}};
+  {"private_native_source_abis",privateSourceABIs},{"private_native_constant_entries",constantEntries},{"native_imports_bound",importsBound}};
  if(!prepare){
   // Constants used by these bodies belong to the new module. Mutable Linux
   // objects remain imports, so this cannot silently create private kernel state.

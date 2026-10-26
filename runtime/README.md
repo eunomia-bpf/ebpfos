@@ -59,10 +59,27 @@ The unchanged-source versions with an opaque prototype use the existing
 grants no access to opaque storage. Other filesystems and later changes to
 inode operations remain unmeasured.
 
-The common BTF table preparer supports scheduler-class shapes, but live
-scheduler installation remains pending. Table address equality can encode
-identity; scheduler addresses also encode priority order. The image analysis
-refuses tables with unresolved identity or ordering uses.
+Scheduler-class tables remain at their original addresses because Linux uses
+their identity and address order. For an immutable shared table, pass
+`shared_object="stop_sched_class"` to `Session.link` (the same field in a
+command plan). `select(name)` switches the method entry for every user of that
+class; `unlink(name)` restores it and retires its code through the existing
+journal. This selection does not create a private task class. `select()` with
+no name still clears only the future-object selection.
+
+Shared binding requires `binding_ir`, `binding_optimized_ir` and `binding_elf`
+in `Session.run`, or `--binding-ir`, `--binding-optimized-ir` and `--binding-elf`
+in the command. Use `differential_effects=True` or `--differential-effects`
+for the complete-unit source comparison. The compiler checks that each method belongs exclusively to
+that immutable table in the complete supplied source and optimized image,
+with no direct callers, inline copies or native symbol aliases. These remain
+trusted corresponding build inputs. Current shared bindings accept native
+versions from the same complete source unit only; changed versions need a
+shared-state compatibility proof. One journal is available per controller.
+[Scheduler KVM steps and CSVs](../experiments/rt-linking/scheduler-20261026/analysis.md)
+record the measured method, identity/order, rollback and code lifetime.
+Private task classes, changed scheduler algorithms and whole-image F2 remain
+pending.
 
 
 The shared entry point is `python3 tools/rt.py`: [source compilation andnamed linking](SOURCE.md), then [matched workload measurement](MEASUREMENT.md). Measurement uses the same public named controller andprepared objects;the client,builder,reader andfixed four-arm runner live here. The sections below retain the separately scoped compiled-runtime algorithms andtheir evidence.

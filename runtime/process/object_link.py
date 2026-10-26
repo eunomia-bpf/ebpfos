@@ -19,6 +19,8 @@ def main():
     parser.add_argument('--followup-plan',type=Path,action='append',default=[],help='Run another independent controller in the same boot after this plan')
     parser.add_argument('--effects-reader',type=Path,help='retained shared source-effects executable for a reproducible replay')
     parser.add_argument('--binding-ir',type=Path,help='complete original configured image IR, before binding hooks, for table address-use analysis')
+    parser.add_argument('--binding-optimized-ir',type=Path,help='optimized native image IR for shared table ownership and inline-use analysis')
+    parser.add_argument('--binding-elf',type=Path,help='native ELF for shared table function-address alias analysis')
     parser.add_argument('--differential-effects',action='store_true',
                         help='compare change-dependent effects and retain complete original field authority')
     parser.add_argument('--mode',choices=['protected','native-comparison','verified-comparison','mixed-comparison'],default='mixed-comparison',
@@ -27,7 +29,7 @@ def main():
 
 
 def run_session(*, sdk, libbpf, image, work, out, plan=None, session=None,
-                file=(), followup_plan=(), effects_reader=None, binding_ir=None,
+                file=(), followup_plan=(), effects_reader=None, binding_ir=None, binding_optimized_ir=None, binding_elf=None,
                 differential_effects=False, mode="mixed-comparison"):
     """Run an object session through the same path as tools/rt.py.
 
@@ -40,7 +42,7 @@ def run_session(*, sdk, libbpf, image, work, out, plan=None, session=None,
     if (plan is None) == (session is None):
         raise ValueError('supply exactly one plan or session')
     args = SimpleNamespace(**locals())
-    for name in ['sdk', 'libbpf', 'image', 'work', 'out', 'plan', 'session', 'effects_reader', 'binding_ir']:
+    for name in ['sdk', 'libbpf', 'image', 'work', 'out', 'plan', 'session', 'effects_reader', 'binding_ir', 'binding_optimized_ir', 'binding_elf']:
         value = getattr(args, name)
         if value is not None:
             setattr(args, name, Path(value))
@@ -69,8 +71,16 @@ def run_session(*, sdk, libbpf, image, work, out, plan=None, session=None,
     for index,path in enumerate(args.followup_plan,1):
         extra=json.loads(path.read_text())['commands'];lengths.append(len(extra));commands.extend(extra)
         (out/('input-plan-'+str(index)+'.json.gz')).write_bytes(gzip.compress(path.read_bytes()))
-    from runtime.link.operations import tables, attach
+    from runtime.link.operations import tables, attach, shared_owners, attach_shared
     attach(commands, tables(args.binding_ir, work, out, run) if args.binding_ir else [])
+    if any('shared_object' in command for command in commands):
+        if not all([args.binding_ir, args.binding_optimized_ir, args.binding_elf]):
+            raise ValueError('shared objects require original IR, optimized IR and native ELF')
+        owners = shared_owners(args.binding_ir.resolve(), args.binding_optimized_ir.resolve(),
+                              args.binding_elf.resolve(), work, out, run)
+    else:
+        owners = []
+    attach_shared(commands, owners)
     for command in commands:
         if isinstance(command.get('expect_errno'),dict):command['expect_errno']=command['expect_errno'][args.mode]
         members=[command] if command.get('op')=='baseline' else command.get('bindings',[]) if command.get('op') in ['prepare','prepare_global'] else []
@@ -109,7 +119,7 @@ def run_session(*, sdk, libbpf, image, work, out, plan=None, session=None,
     includes=sdk_includes(args.sdk.resolve(),work,run)
     run('object-manager-build',['clang-18','-target','bpf','-mcpu=v3','-g','-O2',*includes,'-I/usr/include/x86_64-linux-gnu','-c',ROOT/'runtime/link/host/object_views.bpf.c','-o',work/'manager.o'])
     if any(command['op']=='prepare_global' for command in session):
-        run('native-manager-build',['clang-18','-target','bpf','-mcpu=v3','-g','-O2',*includes,'-I/usr/include/x86_64-linux-gnu','-c',ROOT/'runtime/link/host/native_entries.bpf.c','-o',work/'native-manager.o'])
+        run('native-manager-build',['clang-18','-target','bpf','-mcpu=v3','-g','-O2','-DRT_NATIVE_READBACK=0',*includes,'-I/usr/include/x86_64-linux-gnu','-c',ROOT/'runtime/link/host/native_entries.bpf.c','-o',work/'native-manager.o'])
     libraries=static_link_flags()
     run('field-binder-build',['clang-18','-O2',*includes,'-c',ROOT/'tools/componentizer/idioms/field_authority.c','-o',work/'field-binder.o'])
     run('object-controller-build',['clang++-18','-static','-O2','-pthread','-std=c++17',*includes,'-I/usr/lib/llvm-18/include',ROOT/'runtime/link/host/object_link.cpp',work/'field-binder.o',args.libbpf.resolve(),*libraries,'-lelf','-lz','-lzstd','-o',work/'controller'])

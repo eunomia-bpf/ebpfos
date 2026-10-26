@@ -1,0 +1,119 @@
+{
+  "kernel_commit": "deaacd5dd29ddbcc40145cb81ad6696b797ccbb6",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "executed_root": "task_tick_stop",
+  "source_unit": "kernel/sched/stop_task.c",
+  "recipe": "kernel/sched/.build_policy.o.cmd",
+  "source": "/var/tmp/ebpfos-rt-sockets/source",
+  "build": "/var/tmp/ebpfos-rt-sockets/build",
+  "original_ir": "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+  "native_ir": "/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc",
+  "elf": "/var/tmp/ebpfos-rt-sockets/build/vmlinux",
+  "effects_reader": "/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects",
+  "effects_reader_sha256": "98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173",
+  "initial_inputs": {
+    "kernel.config": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/.config",
+      "sha256": "0feb6d97e1745b9f14794efa0254a2f88148278372e85d3d4712ed4026091295",
+      "bytes": 48034
+    },
+    "bzImage": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "sha256": "4df497d20fad6dfd563122e72b9294c900ba9784a7497a2bd78bdb890b11fc6f",
+      "bytes": 4789248
+    },
+    "original-caller-ir.bc": {
+      "path": "/var/tmp/ebpfos-rt-inodes/binding-image.bc",
+      "sha256": "40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3",
+      "bytes": 148570972
+    },
+    "optimized-native-ir.bc": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc",
+      "sha256": "919160d36437a72a2a2d6c26a6252ca1677aedc932f16e50150e824c52000126",
+      "bytes": 176172144
+    },
+    "vmlinux": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/vmlinux",
+      "sha256": "46f2d4d1b210d31dea945a98ef19adacba536598e865e579335e6393ce096e8f",
+      "bytes": 108617208
+    },
+    "frozen-names.json": {
+      "path": "/var/tmp/ebpfos-rt-sockets/frozen-names.json",
+      "sha256": "e9612ab2b3713873cd83c260d6a7928d65086afc90288efea0bfb8a3e434e13f",
+      "bytes": 127228
+    },
+    "scheduler-build.log": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/build.log",
+      "sha256": "05f51b13438d36fc65f36653db58fb1766e87b7fe84206f0caa45f4f428f2551",
+      "bytes": 368897
+    },
+    "native-tool-build.log": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/native-tool-constant.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "diagnostic_overlay": "tests/scheduler-views/device.c built in as kernel/ebpfos/scheduler_test.c; control.h copied alongside; obj-y Makefile entry; product kernel unchanged",
+  "native_oracle": "separate KVM boot of same image without any version module or entry journal",
+  "replacement_trust": "trusted native source compilation; management BPF programs verified by actual project kernel; replacement not BPF",
+  "shared_scope": "one immutable class object, all users; no private per-task class",
+  "unchanged_source_only": true,
+  "journals_per_controller": 1,
+  "scope_options": "replacement native; A-F do not supply a verified replacement result",
+  "native_abi_class": "private argument-independent constant bodies with equal C signatures and equal source/image constants",
+  "frozen_scope": "exact 3707 and 1465 unchanged-source contract checks, not admission/binding replay",
+  "kvm": "qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 512; actual clock samples retained",
+  "commands": {
+    "build": "make -s -C SOURCE O=BUILD LLVM=-18 -j4 'KBUILD_LDFLAGS=--threads=1 --save-temps' bzImage modules",
+    "library": "python3 -m runtime.process.scheduler_check --source SOURCE --build BUILD --image IMAGE --binding-ir ORIGINAL --binding-optimized-ir OPTIMIZED --binding-elf VMLINUX --work WORK --out OUT --effects-reader READER",
+    "command": "python3 tools/rt.py session --plan PLAN --sdk SOURCE --libbpf LIBBPF --image IMAGE --binding-ir ORIGINAL --binding-optimized-ir OPTIMIZED --binding-elf VMLINUX --effects-reader READER --work WORK --out OUT --mode native-comparison --differential-effects --file sched-workload=CLIENT --file rt_sched_versions.ko=MODULE"
+  },
+  "pending": [
+    "changed scheduler algorithms and shared-runqueue compatibility proof",
+    "private per-task classes",
+    "additional filesystems and protocol lifecycles",
+    "later operations-table replacement",
+    "whole-image F2",
+    "performance measurement"
+  ],
+  "final_inputs": {
+    "kernel.config": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/.config",
+      "sha256": "b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0",
+      "bytes": 47974
+    },
+    "bzImage": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage",
+      "sha256": "105f7cbc864309fe3b71d6d8bbd38d4f4b0927dd7138598359fc0594f1db35f3",
+      "bytes": 5063680
+    },
+    "optimized-native-ir.bc": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc",
+      "sha256": "55a10e3c502fd0f79da493982a2c8764657e46fda438bec48fb88b183fb32177",
+      "bytes": 176572732
+    },
+    "vmlinux": {
+      "path": "/var/tmp/ebpfos-rt-sockets/build/vmlinux",
+      "sha256": "180221976c5a1f0d005982befb05b2bb35feaac83520b7014f4856f115cedb3b",
+      "bytes": 110662304
+    },
+    "orc-build.log": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/orc-build.log",
+      "sha256": "8f77937b644288dd34711d4071343412a16b062e0111a3f543028dcf17cbd94c",
+      "bytes": 106550266
+    },
+    "orc-config.log": {
+      "path": "/var/tmp/ebpfos-rt-scheduler/orc-config.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "final_image_configuration": "UNWINDER_ORC=y HAVE_RELIABLE_STACKTRACE=y TASKS_RCU=y",
+  "initial_configuration": "UNWINDER_FRAME_POINTER=y HAVE_RELIABLE_STACKTRACE disabled",
+  "final_library_raw": "results/rt-scheduler-bindings-20261026-10",
+  "final_command_raw": "results/rt-scheduler-bindings-20261026-11",
+  "final_inode_raw": "results/rt-scheduler-bindings-20261026-12",
+  "final_socket_raw": "results/rt-scheduler-bindings-20261026-13",
+  "executed_native_replacement_bodies": 1,
+  "native_source_versions_built": 2
+}
