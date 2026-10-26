@@ -1,0 +1,5 @@
+option,completed_baseline_loads,emitted_affected,source_linked_extra,actual_affected,source_affected_reconstructed,closed_roots_reconstructed,candidate_unchanged_loads,saved_successful_global_checks,old_proofs_targeting_affected,new_KVM_runs,whole_image_gain_measured
+A,4864,15246,1,15247,17744,5298,1740,1788,0,0,False
+B,4864,13976,1,13977,17467,5298,1847,1884,0,0,False
+C,4864,6140,0,6140,,,3806,2512,0,0,False
+D,4864,0,0,0,,,4864,2513,0,0,False
