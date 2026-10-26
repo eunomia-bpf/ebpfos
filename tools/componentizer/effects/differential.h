@@ -93,20 +93,13 @@ struct Graph {
   std::set<unsigned> effects;
   std::map<const GlobalValue *,std::string> symbolCache;
   bool addressEscapes() {
-    std::set<const Value *> seen;std::vector<const Value *> todo{&function};
-    while(!todo.empty()) {
-      auto *value=todo.back();todo.pop_back();if(!seen.insert(value).second)continue;
-      if(auto *target=dyn_cast<Function>(value)) {
-        for(auto &instruction:instructions(target))if(!ignored(instruction))for(auto &operand:instruction.operands()) {
-          auto *call=dyn_cast<CallBase>(&instruction);bool direct=call && &operand==&call->getCalledOperandUse() && call->getCalledFunction();
-          if(operand.get()==&function && !direct)return true;
-          if(isa<Constant>(operand))todo.push_back(operand);
-        }
-      } else if(auto *global=dyn_cast<GlobalVariable>(value)) {if(global->hasInitializer())todo.push_back(global->getInitializer());}
-      else if(auto *constant=dyn_cast<Constant>(value))for(auto &operand:constant->operands()) {
-        if(operand.get()==&function)return true;
-        todo.push_back(operand);
-      }
+    // Address publication can occur outside this body's operand graph: an
+    // ops-table initializer, another function's registration or an alias.
+    // Only a direct callee operand is known not to expose the address.
+    for(auto &use:function.uses()) {
+      auto *call=dyn_cast<CallBase>(use.getUser());
+      if(call && &use==&call->getCalledOperandUse() && call->getCalledFunction()==&function)continue;
+      return true;
     }
     return false;
   }

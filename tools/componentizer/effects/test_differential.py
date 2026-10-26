@@ -31,6 +31,19 @@ ESCAPE='''struct ops {int(*callback)(unsigned);};
 struct ops *shared;
 int entry(unsigned x){shared->callback=entry;return 1;}
 '''
+GLOBAL_CALLBACK='''struct ops {int (*callback)(unsigned);};
+int entry(unsigned x);
+struct ops published_ops={entry};
+int entry(unsigned x){return 1;}
+'''
+REGISTERED_CALLBACK='''int entry(unsigned x);
+extern void register_callback(int (*callback)(unsigned));
+void initialize(void){register_callback(entry);}
+int entry(unsigned x){return 1;}
+'''
+DIRECT_CALLER='''int entry(unsigned x){return 1;}
+int caller(unsigned x){return entry(x);}
+'''
 READ='''struct state {unsigned value,other;};
 int entry(struct state *p,unsigned x){p->value=p->other&7;return 1;}
 '''
@@ -127,6 +140,12 @@ def main():
  ('atomic-added','atomic',ATOMIC.replace('return 1;','__atomic_fetch_add(&p->value,1,5);return 1;'),False),
  ('loop-original','loop',LOOP,True),('loop-bound','loop',LOOP.replace('j<n;','j<=n;'),False),
  ('escaped-original','escaped',ESCAPE,True),('escaped-return','escaped',ESCAPE.replace('return 1;','return 9;'),False),
+ ('global-callback-original','global-callback',GLOBAL_CALLBACK,True),
+ ('global-callback-return','global-callback',GLOBAL_CALLBACK.replace('return 1;','return 9;'),False),
+ ('registered-callback-original','registered-callback',REGISTERED_CALLBACK,True),
+ ('registered-callback-return','registered-callback',REGISTERED_CALLBACK.replace('return 1;','return 9;'),False),
+ ('direct-caller-original','direct-caller',DIRECT_CALLER,True),
+ ('direct-caller-return','direct-caller',DIRECT_CALLER.replace('return 1;','return 9;'),True),
  ('read-original','read',READ,True),('read-field','read',READ.replace('p->other&7','p->value&7'),False),
  ('read-narrow','read',READ.replace('&7','&3'),False),
  ('phi-original','phi',PHI,True),('phi-condition','phi',PHI.replace('if(x)','if(x==3)'),True),

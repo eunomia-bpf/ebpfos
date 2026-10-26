@@ -25,3 +25,20 @@ Include assembly-installed data pointers and address materialization in negative
 ## Related lessons
 
 [Narrow asm inputs](narrow-asm-input-upper-register-bits.md), [inline alternative input facts](inline-alternative-input-facts.md), [indirect callx](indirect-callx.md).
+
+## Supplied IR address uses and callback returns, 2026-10-26
+
+The [U callback-return repair/CSVs](../../experiments/u-imports/callback-returns-20261026/analysis.md)
+finds a related omission in the source-effects checker: following operands
+from the selected body missed its address in a global ops initializer and
+another function's registration. Both synthetic return changes were allowed
+with zero affected effects. The shared checker now scans the function's IR
+uses; only a direct callee operand is known not to expose its address.
+The host preflight shares this decision. Ninety-three host controls pass,
+and fresh identical-source gates retain all 5,172 frozen names. Across the
+103 saved source pairs, checkability remains 23 while allowances fall from
+six to three. The third withdrawn allowance has only a discard-addressability
+marker: this is a recorded conservative refusal, not evidence of runtime
+publication. Raw: `results/u-callback-returns-20261026/`. This scan covers the
+supplied IR only; it does not discharge this lesson's separate native-image
+and external-use obligations, or establish general semantic equivalence.

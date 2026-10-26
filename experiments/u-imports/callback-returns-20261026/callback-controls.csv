@@ -1,0 +1,7 @@
+case,allowed,checkable,reason,affected_old,affected_new,passed,kvm_runs,before_allowed,before_checkable
+global-callback-original,1,1,differential_effects_within_contract,0,0,1,0,1,1
+global-callback-return,0,1,affected_effects_differ,1,1,1,0,1,1
+registered-callback-original,1,1,differential_effects_within_contract,0,0,1,0,1,1
+registered-callback-return,0,1,affected_effects_differ,1,1,1,0,1,1
+direct-caller-original,1,1,differential_effects_within_contract,0,0,1,0,1,1
+direct-caller-return,1,1,differential_effects_within_contract,0,0,1,0,1,1

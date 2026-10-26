@@ -1,0 +1,10 @@
+step,item,count,scope
+failure_table,post_A_D_admissions_complete,0,pending matched A-D and final direct census
+failure_table,compiler_failure_classes_retained,42,earlier completed direct compiler checkpoint; not rerun
+E,new_verifier_changes,0,generic loop candidate unchanged
+F,new_authority_rows,0,original type inventory and optional builder unchanged
+effects,controls_passed,93,host C/LLVM controls and shared host preflight
+effects,frozen_source_gates_passed,5172,3707 plus 1465; zero source-gate losses
+effects,checkable_pairs,23,103-pair replay; unchanged count
+effects,allowed_pairs,3,three prior allowances withdrawn; see decision changes
+execution,new_KVM_runs,0,no kernel execution or publication

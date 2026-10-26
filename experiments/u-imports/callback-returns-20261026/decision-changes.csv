@@ -1,0 +1,4 @@
+index,function,before_allowed,after_allowed,before_checkable,after_checkable,reason,address_use
+28,regex_match_full,1,0,1,1,affected_effects_differ,function pointer stored outside selected body
+44,proc_ns_readlink,1,0,1,1,affected_effects_differ,global operations-table initializer
+87,ring_buffer_iter_dropped,1,0,1,1,affected_effects_differ,discard-addressability marker; conservative refusal; runtime publication not established
