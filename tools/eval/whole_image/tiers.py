@@ -21,7 +21,7 @@ def tier(row):
     return '+'.join(sorted(set(value))) or 'no_scope_options'
 
 
-def project(source, entries, out):
+def project(source, entries, out, frozen=None):
     out.mkdir(parents=True, exist_ok=True)
     links = {}
     if entries is not None:
@@ -64,6 +64,22 @@ def project(source, entries, out):
             writer.writerow(record)
     for path in parts:
         if path.stat().st_size > 1_000_000:raise ValueError('CSV exceeds repository limit: ' + str(path))
+    if frozen is not None and entries is not None:
+        cohorts=json.loads(gzip.decompress(frozen.read_bytes()))
+        summary=[]
+        for label,names in cohorts.items():
+            retained=0
+            with (out/('frozen-'+label+'.csv')).open('w') as stream:
+                writer=csv.writer(stream,lineterminator='\n')
+                writer.writerow(['function','present_in_census','verified_linked'])
+                for name in names:
+                    retained+=int(links.get(name,False))
+                    writer.writerow([name,int(name in seen),int(links.get(name,False))])
+            summary.append([label,len(names),retained,len(names)-retained,len(set(names)-seen)])
+        with (out/'frozen.csv').open('w') as stream:
+            writer=csv.writer(stream,lineterminator='\n')
+            writer.writerow(['cohort','names','retained_bindings','lost_bindings','absent_names'])
+            writer.writerows(summary)
     return dict(functions=len(seen), groups={key:dict(value) for key,value in groups.items()},
         entries_supplied=entries is not None, source=str(source), entries=str(entries) if entries else None,
         fully_proven='not inferred from option metadata; retains the original proof definition')
@@ -74,8 +90,9 @@ def main():
     parser.add_argument('--source', type=Path, required=True)
     parser.add_argument('--entries', type=Path)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--frozen',type=Path,help='saved JSON old/new name lists; report both without changing the cohort')
     args = parser.parse_args()
-    print(json.dumps(project(args.source, args.entries, args.out), sort_keys=True))
+    print(json.dumps(project(args.source, args.entries, args.out,args.frozen), sort_keys=True))
 
 
 if __name__ == '__main__':

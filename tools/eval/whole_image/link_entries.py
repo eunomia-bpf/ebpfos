@@ -187,7 +187,9 @@ def finish(args,source_rows,prepared,outcomes):
                 writer.writerow(['idiom',cluster['cause'],count,cluster['owner'],'',candidate,str(args.out/'clusters.json.gz')])
     (args.report/'analysis.md').write_text(f"The {'diagnostic'if args.diagnostic else'whole-image'} link census retains {counts['total']:,} originals: {counts['compiled']:,} compiled, {counts['source_admitted']:,} source-admitted ({counts['source_closure_complete']:,} source closures complete), {counts['entry_prepared']:,} entries prepared and {counts['verified_linked']:,} verified bindings checked in real KVM. The shared service checks loads, entry bytes, native-equal workload windows and restoration; incomplete cuts split and retry, with failures excluded. Callees remain compiled providers. This is a union of checked cuts, without simultaneous whole-image residency or a positive call witness for every function. The CSV ranks 20 causes and their non-exclusive idiom candidates; raw retains exact combinations. Coverage deltas across images and recipes do not establish compiler causality. Raw `{args.out}/per-function.jsonl.gz` retains every compiler, preparation and runtime stop. {'The diagnostic does not change the headline.'if args.diagnostic else'The new census replaces the previous dated headline.'if not counts['runtime_unmeasured']else'Incomplete runtime measurements keep the previous dated headline.'} [CSV](results.csv).\n")
     from tools.eval.whole_image.tiers import project
-    project(args.source_run/'per-function.jsonl.gz',args.out/'per-function.jsonl.gz',args.report/'tiers')
+    frozen=ROOT/'results/p-preserve-native-imports-20261025/frozen-names.json.gz'
+    project(args.source_run/'per-function.jsonl.gz',args.out/'per-function.jsonl.gz',args.report/'tiers',
+            frozen if not args.diagnostic and frozen.exists() else None)
     with (args.report/'analysis.md').open('a') as stream:
         stream.write('Verifier options are reported separately in [tier CSV](tiers/results.csv); missing records stay unrecorded and do not establish the fully proven count.\n')
     if not args.diagnostic and not counts['runtime_unmeasured']:

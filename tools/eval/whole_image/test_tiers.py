@@ -28,6 +28,13 @@ class TiersTest(unittest.TestCase):
             self.assertEqual(result['groups']['A']['verified_linked'], 0)
             self.assertEqual(result['groups']['unrecorded']['verified_linked'], 1)
             self.assertEqual(result['groups']['no_scope_options']['compiled'], 0)
+            frozen=root/'frozen.gz'
+            frozen.write_bytes(gzip.compress(json.dumps(dict(old=['historical','scoped'],new=['historical'])).encode()))
+            project(source,entries,root/'frozen-report',frozen)
+            with (root/'frozen-report/frozen.csv').open()as stream:
+                cohorts=list(csv.DictReader(stream))
+            self.assertEqual(cohorts[0]['lost_bindings'],'1')
+            self.assertEqual(cohorts[1]['retained_bindings'],'1')
             with (root/'out/functions-01.csv').open() as stream:
                 self.assertEqual(len(list(csv.DictReader(stream))), 3)
             missing=project(source, None, root/'unmeasured')

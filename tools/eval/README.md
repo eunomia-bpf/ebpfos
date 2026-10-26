@@ -38,3 +38,7 @@ A standalone projection is:
 python3 -m tools.eval.whole_image.tiers --source RUN/per-function.jsonl.gz \
   --entries ENTRY_RUN/per-function.jsonl.gz --out REPORT/tiers
 ```
+
+Pass `--frozen results/p-preserve-native-imports-20261025/frozen-names.json.gz`
+to project retained and lost bindings for both saved in-place name lists.
+The full entry census includes those tables automatically; diagnostics do not.
