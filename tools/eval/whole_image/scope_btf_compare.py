@@ -112,14 +112,67 @@ def compare(before, after):
                 mapping=mapping if exact else None)
 
 
+def extensions(data, btf, mapping=None):
+    """Resolve BTF.ext type/string references; retain record and section order."""
+    if data is None:
+        return None
+    magic, version, flags, header = struct.unpack_from('<HBBI', data)
+    if (magic, version, flags) != (0xeb9f, 1, 0) or header not in (24, 32):
+        raise ValueError('unsupported BTF.ext header')
+    btf_header = struct.unpack_from('<I', btf, 4)[0]
+    strings_offset, strings_length = struct.unpack_from('<II', btf, 16)
+    strings = btf[btf_header+strings_offset:btf_header+strings_offset+strings_length]
+    def name(offset):
+        return strings[offset:strings.index(0, offset)].hex()
+    rows = []
+    for index, (kind, size) in enumerate([('func', 8), ('line', 16), ('core', 16)]):
+        if 8+8*index >= header:
+            break
+        offset, length = struct.unpack_from('<II', data, 8+8*index)
+        if not length:
+            continue
+        position, end = header+offset, header+offset+length
+        stride = struct.unpack_from('<I', data, position)[0]
+        position += 4
+        if stride != size:
+            raise ValueError('unsupported BTF.ext record size')
+        while position < end:
+            section, count = struct.unpack_from('<II', data, position)
+            position += 8
+            records = []
+            for _ in range(count):
+                values = list(struct.unpack_from('<'+'I'*(size//4), data, position))
+                position += size
+                if kind in ('func', 'core') and mapping is not None:
+                    values[1] = mapping[values[1]]
+                if kind == 'line':
+                    values[1], values[2] = name(values[1]), name(values[2])
+                elif kind == 'core':
+                    values[2] = name(values[2])
+                records.append(values)
+            rows.append((kind, name(section), records))
+        if position != end:
+            raise ValueError('invalid BTF.ext record range')
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--before', type=Path, required=True)
     parser.add_argument('--after', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
-    data = [sections(path.read_bytes())['.BTF'] for path in (args.before, args.after)]
+    elf = [sections(path.read_bytes()) for path in (args.before, args.after)]
+    data = [value['.BTF'] for value in elf]
     result = compare(*(types(value) for value in data))
+    if result['exact_bijection']:
+        before_ext = extensions(elf[0].get('.BTF.ext'), data[0], result['mapping'])
+        after_ext = extensions(elf[1].get('.BTF.ext'), data[1])
+        result.update(BTF_extensions_equal=before_ext == after_ext,
+                      BTF_extension_records={kind: sum(len(records) for label, _, records in (before_ext or []) if label == kind)
+                                             for kind in ['func', 'line', 'core']})
+    else:
+        result['BTF_extensions_equal'] = None
     result.update(before=str(args.before), after=str(args.after),
                   BTF_SHA256=[hashlib.sha256(value).hexdigest() for value in data],
                   raw_BTF_equal=data[0] == data[1], verifier_outcomes_compared=False)

@@ -4,7 +4,7 @@ import copy
 import struct
 import unittest
 
-from scope_btf_compare import compare, types
+from scope_btf_compare import compare, extensions, types
 
 
 class BtfComparisonTests(unittest.TestCase):
@@ -60,6 +60,36 @@ class BtfComparisonTests(unittest.TestCase):
         self.assertTrue(result['partition_counts_equal'])
         self.assertFalse(result['exact_bijection'])
         self.assertEqual(result['status'], 'unknown')
+
+
+class BtfExtensionTests(unittest.TestCase):
+    @staticmethod
+    def fixture(shift=0, type_id=9, line_column=123, core_kind=2):
+        strings = b'\0.text\0file.c\0value\0' + b'0:1\0'
+        if shift:
+            strings = b'\0' + b'x'*(shift-1) + b'\0' + strings[1:]
+        btf = struct.pack('<HBBIIIII', 0xeb9f, 1, 0, 24, 0, 0, 0, len(strings)) + strings
+        functions = struct.pack('<IIIII', 8, 1+shift, 1, 8, type_id)
+        lines = struct.pack('<IIIIIII', 16, 1+shift, 1, 8, 7+shift, 14+shift, line_column)
+        relocations = struct.pack('<IIIIIII', 16, 1+shift, 1, 8, type_id, 20+shift, core_kind)
+        header = struct.pack('<HBBIIIIIII', 0xeb9f, 1, 0, 32, 0, len(functions),
+                             len(functions), len(lines), len(functions)+len(lines), len(relocations))
+        return header+functions+lines+relocations, btf
+
+    def test_rebased_type_and_string_references(self):
+        before, old_btf = self.fixture()
+        after, new_btf = self.fixture(shift=7, type_id=17)
+        self.assertEqual(extensions(before, old_btf, {9:17}), extensions(after, new_btf))
+
+    def test_changed_line_column(self):
+        before, btf = self.fixture()
+        after, _ = self.fixture(line_column=124)
+        self.assertNotEqual(extensions(before, btf), extensions(after, btf))
+
+    def test_changed_core_relocation_kind(self):
+        before, btf = self.fixture()
+        after, _ = self.fixture(core_kind=3)
+        self.assertNotEqual(extensions(before, btf), extensions(after, btf))
 
 
 if __name__ == '__main__':

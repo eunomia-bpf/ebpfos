@@ -1,0 +1,9 @@
+case,passed,scope
+recursive_type_renumbering,True,synthetic host metadata control; no verifier verdict
+changed_type_tag,True,synthetic host metadata control; no verifier verdict
+changed_member_offset,True,synthetic host metadata control; no verifier verdict
+changed_pointer_target,True,synthetic host metadata control; no verifier verdict
+partition_equality_insufficient,True,synthetic host metadata control; no verifier verdict
+rebased_extension_references,True,synthetic host metadata control; no verifier verdict
+changed_line_column,True,synthetic host metadata control; no verifier verdict
+changed_core_relocation_kind,True,synthetic host metadata control; no verifier verdict

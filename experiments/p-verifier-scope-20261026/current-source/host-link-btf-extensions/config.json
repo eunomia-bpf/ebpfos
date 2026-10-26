@@ -1,0 +1,44 @@
+{
+  "raw": "results/p-verifier-scope-20261026/host-link-profile",
+  "comparison": "btf-extended-comparison.json.gz",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/eval/whole_image",
+        "-p",
+        "test_scope_btf_compare.py",
+        "-v"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "tools/eval/whole_image/scope_btf_compare.py",
+        "--before",
+        "/var/tmp/ebpfos-p/verifier-scope-20261026/host-link-profile/fresh-linker.o",
+        "--after",
+        "/var/tmp/ebpfos-p/verifier-scope-20261026/host-link-profile/reused-linker.o",
+        "--out",
+        "results/p-verifier-scope-20261026/host-link-profile/btf-extended-comparison.json.gz"
+      ],
+      "returncode": 0
+    }
+  ],
+  "source_SHA256": {
+    "tools/eval/whole_image/scope_btf_compare.py": "82df92143a0bba77489fe5cc11901e204f73cb26bc3807c779e1e259f284a72f",
+    "tools/eval/whole_image/test_scope_btf_compare.py": "4a76846a12ae114ebcf793ebed8c0d4755b6af23d75dd7d263961055e6f0a8d4"
+  },
+  "recorded_at": 1793036029.9780364,
+  "new_compiler_runs": 0,
+  "new_KVM_runs": 0,
+  "compiler_default_changed": false,
+  "live_workers_changed": false,
+  "whole_image_gain_measured": false,
+  "final_tiers_assigned": false
+}
