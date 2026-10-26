@@ -1,0 +1,2 @@
+function,requested_btf_id,offset,size,original_source_type_ids,original_exact_rows,eligible_requests,added_rows,F_functions,verifier_runs,scope
+cyc2ns_init_secondary_cpus,23973,151712,4,33135;33137,8,0,0,0,0,observed own-body request; unchanged generic F builder; selected original rows only

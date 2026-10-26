@@ -1,0 +1,8 @@
+selected_function,selected_body,failed_subprogram,verifier_message,source_loop_inventory_found,source_loops,source_unknown_loops,source_E_candidate,new_contract_emitted,scope
+vsyscall_setup,admitted,strcmp,infinite loop detected at insn 39,True,1,1,False,False,observed load loop failure; original source unknown loop remains withheld
+analyze_patch_site,rejected,analyze_patch_site,infinite loop detected at insn 96,True,1,1,False,False,observed load loop failure; original source unknown loop remains withheld
+tsc_read_refs,admitted,acpi_pm_read_verified,infinite loop detected at insn 84,True,1,1,False,False,observed load loop failure; original source unknown loop remains withheld
+__cyc2ns_read,rejected,__cyc2ns_read,infinite loop detected at insn 9,True,1,1,False,False,observed load loop failure; original source unknown loop remains withheld
+cyc2ns_read_begin,rejected,cyc2ns_read_begin,infinite loop detected at insn 29,True,1,1,False,False,observed load loop failure; original source unknown loop remains withheld
+native_sched_clock,rejected,native_sched_clock,infinite loop detected at insn 8,True,1,1,False,False,observed load loop failure; original source unknown loop remains withheld
+io_delay_param,admitted,strcmp,infinite loop detected at insn 45,True,1,1,False,False,observed load loop failure; original source unknown loop remains withheld

@@ -1,0 +1,14 @@
+step,item,count,scope
+failure_table,selected_programs,864,32 plus 64 plus 256 plus 512 disjoint saved results; not whole image
+failure_table,own_admitted,346,selected own-body admissions; not complete loads
+failure_table,complete_load_admitted,337,saved complete-load outcomes
+failure_table,unresolved_symbol_load_failures,438,body not checked in 438 selected functions
+failure_table,whole_image_post_A_D_complete,0,matched A-D admission table remains pending
+E,observed_load_loop_first_stops,7,four own failures plus three callee failures
+E,observed_own_loop_first_stops,4,four actual selected-body rejections
+E,new_loop_contracts,0,callee unknown loop remains withheld
+F,observed_authority_first_stops,2,one own and one load observation of same exact request
+F,eligible_requests,0,unchanged host builder rejects type outside original source writes
+F,host_authority_tool_builds,1,unchanged C++ utility; no BPF compilation
+effects,checkable_pairs_retained,23,103 pairs; three allowed
+execution,new_U_KVM_runs,0,saved WK results only

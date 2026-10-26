@@ -1,0 +1,9 @@
+wave,receipts,programs,own_admitted,complete_load_admitted,load_failures,load_classes
+pilot,reused,14,13,13,1,"{""unresolved_symbol"": 1}"
+pilot,newly_measured_by_WK,18,1,0,18,"{""memory_bounds"": 1, ""pointer_provenance"": 1, ""unresolved_symbol"": 16}"
+wave01,reused,12,11,11,1,"{""return_abi"": 1}"
+wave01,newly_measured_by_WK,52,14,11,41,"{""btf_prototype"": 2, ""loop_bound"": 1, ""memory_bounds"": 1, ""offset_bounds"": 1, ""other"": 2, ""pointer_provenance"": 6, ""unresolved_symbol"": 28}"
+wave02,reused,68,60,60,8,"{""unresolved_symbol"": 8}"
+wave02,newly_measured_by_WK,188,42,41,147,"{""btf_prototype"": 3, ""global_linkage"": 1, ""memory_bounds"": 1, ""offset_bounds"": 4, ""other"": 1, ""pointer_provenance"": 20, ""return_abi"": 3, ""unresolved_symbol"": 114}"
+wave03,reused,186,172,172,14,"{""memory_write_authority"": 1, ""other"": 1, ""pointer_provenance"": 1, ""unresolved_symbol"": 11}"
+wave03,newly_measured_by_WK,326,33,29,297,"{""btf_prototype"": 7, ""field_authority"": 1, ""loop_bound"": 6, ""memory_bounds"": 1, ""no_diagnostic"": 1, ""offset_bounds"": 4, ""other"": 3, ""pointer_provenance"": 11, ""return_abi"": 1, ""stack"": 1, ""unresolved_symbol"": 260, ""verifier_limit"": 1}"

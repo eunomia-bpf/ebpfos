@@ -1,0 +1,16 @@
+load_first_stop,functions,source_inventory_unmeasured,source_E_candidates,whole_image,post_A_D
+admitted,337,3,1,False,False
+unresolved_symbol,438,0,3,False,False
+pointer_provenance,39,0,1,False,False
+btf_prototype,12,1,0,False,False
+offset_bounds,9,0,0,False,False
+other,7,0,1,False,False
+loop_bound,7,0,0,False,False
+return_abi,5,0,0,False,False
+memory_bounds,4,0,0,False,False
+global_linkage,1,0,0,False,False
+verifier_limit,1,0,0,False,False
+stack,1,0,0,False,False
+memory_write_authority,1,0,0,False,False
+no_diagnostic,1,0,0,False,False
+field_authority,1,0,0,False,False

@@ -1,0 +1,14 @@
+function,scope,option,stage,failure_class,message
+vsyscall_setup,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 39
+analyze_patch_site,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 96
+analyze_patch_site,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 96
+tsc_read_refs,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 84
+__cyc2ns_read,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 9
+__cyc2ns_read,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 9
+cyc2ns_read_begin,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 29
+cyc2ns_read_begin,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 29
+native_sched_clock,own,E,verifier or load preparation,loop_bound,infinite loop detected at insn 8
+native_sched_clock,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 8
+cyc2ns_init_secondary_cpus,own,F,verifier or load preparation,field_authority,pointer store: field authority missing for func#1 type=23973 off=151712 size=4
+cyc2ns_init_secondary_cpus,load,F,verifier or load preparation,field_authority,pointer store: field authority missing for func#1 type=23973 off=151712 size=4
+io_delay_param,load,E,verifier or load preparation,loop_bound,infinite loop detected at insn 45

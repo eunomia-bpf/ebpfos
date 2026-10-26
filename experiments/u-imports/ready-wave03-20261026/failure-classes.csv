@@ -1,0 +1,27 @@
+scope,rank,stage,failure_class,functions,written_type_functions,unresolved_writer_functions,protocol_candidate_functions,recipe_policy,post_A_D,whole_image,examples
+own,1,body not checked,unresolved_symbol,438,131,103,3,direct recipe recorded,False,False,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+own,2,verifier or load preparation,pointer_provenance,35,23,14,1,direct recipe recorded,False,False,early_initrdmem;do_collect;do_header
+own,3,body not checked,load_entry,13,7,3,1,direct recipe recorded,False,False,decode_branch_type;intel_pmu_filter;bts_update
+own,4,verifier or load preparation,offset_bounds,9,7,4,0,direct recipe recorded,False,False,perf_assign_events;collect_event;perf_arch_instruction_pointer
+own,5,verifier or load preparation,btf_prototype,5,1,1,0,direct recipe recorded,False,False,lpj_setup;hybrid_tsx_is_visible;arch_irq_stat_cpu
+own,6,verifier or load preparation,return_abi,5,0,0,0,direct recipe recorded,False,False,gate_vma_name;amd_get_event_constraints_f15h;amd_get_event_constraints_f17h
+own,7,verifier or load preparation,loop_bound,4,3,0,0,direct recipe recorded,False,False,analyze_patch_site;__cyc2ns_read;cyc2ns_read_begin
+own,8,verifier or load preparation,memory_bounds,4,1,4,0,direct recipe recorded,False,False,set_init_arg;repair_env_string;intel_guest_get_msrs
+own,9,verifier or load preparation,other,2,0,2,0,direct recipe recorded,False,False,split_fs_names;init_rootfs
+own,10,verifier or load preparation,field_authority,1,1,1,0,direct recipe recorded,False,False,cyc2ns_init_secondary_cpus
+own,11,verifier or load preparation,global_linkage,1,1,0,0,direct recipe recorded,False,False,intel_pebs_isolation_quirk
+own,12,verifier or load preparation,memory_write_authority,1,0,0,0,direct recipe recorded,False,False,idt_invalidate
+load,1,verifier or load preparation,unresolved_symbol,438,131,103,3,direct recipe recorded,False,False,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+load,2,verifier or load preparation,pointer_provenance,39,24,15,1,direct recipe recorded,False,False,loglevel;early_initrdmem;early_initrd
+load,3,verifier or load preparation,btf_prototype,12,3,2,0,direct recipe recorded,False,False,root_delay_setup;lpj_setup;intel_pmu_filter
+load,4,verifier or load preparation,offset_bounds,9,7,4,0,direct recipe recorded,False,False,perf_assign_events;collect_event;perf_arch_instruction_pointer
+load,5,verifier or load preparation,loop_bound,7,3,3,0,direct recipe recorded,False,False,vsyscall_setup;analyze_patch_site;tsc_read_refs
+load,6,verifier or load preparation,other,7,3,3,1,direct recipe recorded,False,False,split_fs_names;init_rootfs;decode_branch_type
+load,7,verifier or load preparation,return_abi,5,0,0,0,direct recipe recorded,False,False,gate_vma_name;amd_get_event_constraints_f15h;amd_get_event_constraints_f17h
+load,8,verifier or load preparation,memory_bounds,4,1,4,0,direct recipe recorded,False,False,set_init_arg;repair_env_string;intel_guest_get_msrs
+load,9,verifier or load preparation,field_authority,1,1,1,0,direct recipe recorded,False,False,cyc2ns_init_secondary_cpus
+load,10,verifier or load preparation,global_linkage,1,1,0,0,direct recipe recorded,False,False,intel_pebs_isolation_quirk
+load,11,verifier or load preparation,memory_write_authority,1,0,0,0,direct recipe recorded,False,False,idt_invalidate
+load,12,verifier or load preparation,no_diagnostic,1,0,1,0,direct recipe recorded,False,False,__apply_relocation
+load,13,verifier or load preparation,stack,1,1,0,0,direct recipe recorded,False,False,sync_regs
+load,14,verifier or load preparation,verifier_limit,1,0,0,0,direct recipe recorded,False,False,__native_tlb_flush_global

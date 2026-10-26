@@ -1,0 +1,2 @@
+function,own_body_verdict,failure_class,message,scope
+idt_invalidate,rejected,memory_write_authority,"write into map forbidden, value_size=10 off=0 size=10",read-only map rejection; distinct from missing field authority; no F request inferred

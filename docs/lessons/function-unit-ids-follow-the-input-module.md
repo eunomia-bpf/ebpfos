@@ -122,6 +122,14 @@ the 487 compiled helpers remain separate. The failed report receipt and the
 retained original inventory are under `results/u-direct-compiler-20261026/`.
 This is a host reporting repair, with no new compilation or admission.
 
+The [later 864-program U snapshot/CSVs](../../experiments/u-imports/ready-wave03-20261026/analysis.md)
+contains four prepared-only functions absent from the original E/F source
+inventories. Its all-original assertion stops the first projection. The final
+report measures 860 source names and leaves the other four explicitly
+unmeasured; missing source rows do not mean no loop or no written type.
+Exact field-authority eligibility stays a separate selected request check.
+Raw: `results/u-ready-wave03-20261026/{initial-source-join.json,prepared-only.json}`.
+
 ## Component export positions are not function identities, 2026-10-16
 
 The [PP export-order run](../../experiments/pp-process-versions/exports-analysis.md)
