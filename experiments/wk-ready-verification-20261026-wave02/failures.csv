@@ -1,0 +1,9 @@
+stage,class,programs
+libbpf_failure,unresolved_symbol,122
+verifier_failure,pointer_provenance,18
+verifier_failure,offset_bounds,4
+not_checked,load_entry,4
+verifier_failure,return_abi,3
+verifier_failure,btf_prototype,1
+verifier_failure,global_linkage,1
+verifier_failure,memory_bounds,1

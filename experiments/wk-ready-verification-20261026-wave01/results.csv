@@ -1,0 +1,16 @@
+metric,value,scope
+programs,64,completed finite ready-object wave
+global_admitted,25,completed finite ready-object wave
+own_body_admitted,25,completed finite ready-object wave
+verdicts_reused,12,completed finite ready-object wave
+reused_global_admissions,11,completed finite ready-object wave
+fresh_global_admissions,14,completed finite ready-object wave
+new_KVM_programs,52,completed finite ready-object wave
+new_KVM_guests,2,completed finite ready-object wave
+cached_for_source,64,completed finite ready-object wave
+compiler_calls,0,completed finite ready-object wave
+whole_census_complete,False,completed finite ready-object wave
+pilot_and_wave_unique_programs,96,completed finite ready-object wave
+pilot_and_wave_global_admitted,39,completed finite ready-object wave
+unrecorded_tier_programs,64,missing A-F records; no fully proven count inferred
+regression_matrix_changes,0,matrix remains stopped
