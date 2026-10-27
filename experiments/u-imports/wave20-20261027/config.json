@@ -81,7 +81,7 @@
     "new_KVM_guests": 2,
     "own_gains": 7,
     "own_losses": 0,
-    "complete_gains": 7,
+    "complete_gains": 6,
     "complete_losses": 0,
     "within_image_instruction_pairs_equal": 18,
     "permission_pairs_equal": 18,
@@ -553,5 +553,6 @@
   "final_tiers": false,
   "in_place_binding_replay": false,
   "target_body_execution": false,
-  "scratch_KiB": 10409628
+  "scratch_KiB": 10409628,
+  "complete_load_correction": "experiments/u-imports/wave21-20261027/historical-complete-load-corrections.csv; raw rc==0, not own-body admitted flag"
 }

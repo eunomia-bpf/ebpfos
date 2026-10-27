@@ -1,0 +1,2 @@
+original_rows,sorted_rows,ordered_rows,removed_rows,added_rows,original_bytes_prefix_retained,sorted_first,original_first,unbound_projection_row_changed,initial_refusal,first_row_BTF_checks
+3110433,3110434,3110434,0,1,True,BIT_initDStream	9592	0	1,trace_event_raw_event_initcall_start	23973	81964	1,True,results/u-wave21-20261027/F-B-replay-command.json,results/u-wave21-20261027/F-B-unbound-first-row.json

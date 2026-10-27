@@ -1,0 +1,7 @@
+option,function,source_id,recorded_scope_options,plain_own,E_own,plain_complete,E_complete,own_gain,own_loss,complete_gain,complete_loss,E_rule_used,instructions_equal,exact_saved_instructions,after_failure_class,after_load_failure_class,in_3707,in_1465,whole_image_gain,combined_A_D
+A,native_write_cr4,1495,E,rejected,admitted,False,True,1,0,1,0,True,True,False,,,True,False,False,False
+A,tasklet_unlock_spin_wait,2985,A+E,rejected,admitted,False,True,1,0,1,0,True,True,True,,,True,False,False,False
+A,devkmsg_llseek,5238,E,rejected,rejected,False,False,0,0,0,0,True,True,False,pointer_provenance,pointer_provenance,False,False,False,False
+A,ktime_get_coarse_ts64,6417,A+E,rejected,admitted,False,False,1,0,0,0,True,True,True,,memory_write_authority,True,False,False,False
+A,ops_references_ip,6829,unrecorded,rejected,admitted,False,False,1,0,0,0,True,True,True,,pointer_provenance,False,False,False,False
+A,find_filesystem,13600,E,rejected,rejected,False,False,0,0,0,0,True,True,True,return_abi,return_abi,False,False,False,False

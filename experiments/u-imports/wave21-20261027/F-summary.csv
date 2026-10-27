@@ -1,0 +1,2 @@
+class_functions,own_gains,own_losses,complete_gains,complete_losses,authority_rows_added,original_common_rows_retained,new_KVM_guests,load_objects,objects_with_verifier_attempts,field_failure_cleared,pointer_member_failure_remains,terminal_scope_record,new_authority_option_record,final_tier_assigned,whole_image_gain
+1,0,0,0,0,1,3110433,1,2,2,True,True,absent,F,False,False

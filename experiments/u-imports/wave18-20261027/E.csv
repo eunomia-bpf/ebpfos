@@ -1,7 +1,7 @@
 function,source_id,before_own,after_own,before_complete,after_complete,own_gain,own_loss,complete_gain,complete_loss,protocol_rule_used,exact_WK_instructions,in_3707,in_1465,after_failure_class,whole_image_gain_measured,native_progress_proved
 __acpi_acquire_global_lock,1844,rejected,admitted,False,True,1,0,1,0,True,True,True,True,,False,False
 __acpi_release_global_lock,1845,admitted,admitted,True,True,0,0,0,0,False,True,True,True,,False,False
-local_clock_noinstr,4803,rejected,admitted,False,True,1,0,1,0,True,False,False,False,,False,False
+local_clock_noinstr,4803,rejected,admitted,False,False,1,0,0,0,True,False,False,False,,False,False
 data_alloc,5291,rejected,rejected,False,False,0,0,0,0,False,False,False,False,pointer_provenance,False,False
 ring_buffer_record_on,7045,admitted,admitted,True,True,0,0,0,0,False,True,True,False,,False,False
 ring_buffer_record_off,7046,admitted,admitted,True,True,0,0,0,0,False,True,True,False,,False,False
@@ -15,7 +15,7 @@ refcount_inc_not_zero,10533,rejected,admitted,False,True,1,0,1,0,True,True,False
 __set_pfnblock_flags_mask,12433,rejected,rejected,False,False,0,0,0,0,False,True,False,False,pointer_provenance,False,False
 set_dumpable,13036,rejected,rejected,False,False,0,0,0,0,False,True,True,False,pointer_provenance,False,False
 inode_set_flags,13465,rejected,admitted,False,True,1,0,1,0,True,True,True,True,,False,False
-inode_set_ctime_deleg,13466,admitted,admitted,True,True,0,0,0,0,True,True,False,False,,False,False
+inode_set_ctime_deleg,13466,admitted,admitted,False,True,0,0,1,0,True,True,False,False,,False,False
 inode_query_iversion,13923,rejected,admitted,False,True,1,0,1,0,True,True,True,True,,False,False
 inode_maybe_inc_iversion,13924,rejected,admitted,False,True,1,0,1,0,True,True,True,True,,False,False
 pipe_clear_nowait,14169,rejected,admitted,False,True,1,0,1,0,True,True,True,False,,False,False

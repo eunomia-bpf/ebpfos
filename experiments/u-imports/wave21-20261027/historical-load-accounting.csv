@@ -1,0 +1,13 @@
+wave,image,variant,loads,own_body_admitted,complete_loads,own_admissions_without_complete_loads,new_KVM_runs
+18,baseline,plain,29,5,4,1,0
+18,baseline,E,29,5,4,1,0
+18,candidate,plain,29,5,4,1,0
+18,candidate,E,29,23,22,1,0
+19,baseline,plain,11,0,0,0,0
+19,baseline,E,11,0,0,0,0
+19,candidate,plain,11,0,0,0,0
+19,candidate,E,11,10,10,0,0
+20,baseline,plain,9,0,0,0,0
+20,baseline,E,9,0,0,0,0
+20,candidate,plain,9,0,0,0,0
+20,candidate,E,9,7,6,1,0

@@ -1,0 +1,13 @@
+image,function,option_E_instructions_equal,plain_instructions_equal_saved_option
+baseline,native_write_cr4,True,True
+baseline,tasklet_unlock_spin_wait,True,True
+baseline,devkmsg_llseek,True,True
+baseline,ktime_get_coarse_ts64,True,True
+baseline,ops_references_ip,True,True
+baseline,find_filesystem,True,True
+candidate,native_write_cr4,True,False
+candidate,tasklet_unlock_spin_wait,True,True
+candidate,devkmsg_llseek,True,False
+candidate,ktime_get_coarse_ts64,True,True
+candidate,ops_references_ip,True,True
+candidate,find_filesystem,True,True

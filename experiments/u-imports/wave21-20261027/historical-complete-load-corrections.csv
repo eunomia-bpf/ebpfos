@@ -1,0 +1,4 @@
+wave,function,before_complete_previously,before_complete_corrected,after_complete_previously,after_complete_corrected,complete_gain_previously,complete_gain_corrected,own_body_verdict_unchanged,after_load_failure_class,after_failed_subprogram,raw_loads,new_KVM_runs
+18,local_clock_noinstr,False,False,True,False,1,0,True,loop_bound,native_sched_clock,results/u-wave18-20261027/E/loads.json,0
+18,inode_set_ctime_deleg,True,False,True,True,0,1,True,,,results/u-wave18-20261027/E/loads.json,0
+20,acpi_data_get_property,False,False,True,False,1,0,True,loop_bound,strcmp,results/u-wave20-20261027/BE/loads.json,0

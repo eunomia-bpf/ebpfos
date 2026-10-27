@@ -1,0 +1,7 @@
+id,function,unit_kind,scope_record_status,recorded_options,final_tier_recorded,admission_measured,binding_measured
+1495,native_write_cr4,original,recorded,E,False,False,False
+2985,tasklet_unlock_spin_wait,original,recorded,A+E,False,False,False
+5238,devkmsg_llseek,original,recorded,E,False,False,False
+6417,ktime_get_coarse_ts64,original,recorded,A+E,False,False,False
+6829,ops_references_ip,original,absent,unrecorded,False,False,False
+13600,find_filesystem,original,recorded,E,False,False,False

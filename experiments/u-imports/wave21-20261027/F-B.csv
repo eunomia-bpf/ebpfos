@@ -1,0 +1,3 @@
+function,variant,saved_ELF_equal,transport_rows,transport_rows_added,transport_rows_removed,own_body_verdict,complete_load,rc,verifier_class,verifier_message,verifier_instruction,field_SHA256
+acpi_resource_to_address64,before,True,183,0,0,rejected,False,-13,field_authority,pointer store: field authority missing for func#1 type=27017 off=52 size=1,193,c4831b2362332c7d1a3ca50c6a11ead00501ca4023a8336ebe29085c038578ad
+acpi_resource_to_address64,after,True,184,1,0,rejected,False,-13,pointer_member_access,cannot access ptr member string_ptr with moff 3 in struct acpi_resource_source with off 3 size 1,193,66d9e9e0afecbea30256d2970f297bb77c636afd7dce7d7397c8f8c1f367ac3c

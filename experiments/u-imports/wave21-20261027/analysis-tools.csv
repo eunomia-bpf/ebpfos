@@ -1,0 +1,8 @@
+role,path,SHA256
+A producer,/var/tmp/ebpfos-p/verifier-scope-20261026/scope-arguments-registers-both,4383640c707d8736d77c6858d6d3c4dbb3d8b07ed13e6130203d8d88de0c2e20
+native E selector,/var/tmp/ebpfos-u-wave18-20261027/loops,94ba0739c3e029d56a845a1ba30260a1cfb1d78483df32632d8dbe8865f18e2a
+type authority,/var/tmp/ebpfos-u-wave08-20261026/type-authority,c9ea5857f4d6d365ca8ed8ed7ae0b60faa6f28af581aa20990950cbd48e7b9bf
+source reader,/var/tmp/ebpfos-u-wave08-20261026/reader,124b08a23141f145ed19ca63cd56c72590449b7f9152f606eb8d3d610e75c9c2
+effects checker,/var/tmp/ebpfos-u-wave08-20261026/checker,e099825bc80df393a8478ad8187f7ef4da150a9a79cb6d760ff9d543e09812d5
+terminal scope reader,/var/tmp/ebpfos-p/verifier-scope-20261026/scope-record-reader-20261027/scope-arguments,80cacef9eafe266b3647828acc63bce9af60d08870c19ff0d67dabc4edc5067f
+IR comparison diagnostic,/var/tmp/ebpfos-u-wave21-20261027/roundtrip,85690b29eee7f8204319d7fee0c8b243a73f2cb3c0805f8a65f68ab17987667e

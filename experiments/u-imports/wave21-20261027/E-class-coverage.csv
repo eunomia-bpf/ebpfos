@@ -1,0 +1,4 @@
+option,source_eligible_first_stop_functions,previously_measured_option_functions,newly_measured_option_functions,option_comparisons_pending,own_gains_in_retained_class,complete_gains_in_retained_class,whole_image_gain
+A,6,0,6,0,4,2,False
+B,10,9,1,0,8,6,False
+C,5,0,0,5,,,False

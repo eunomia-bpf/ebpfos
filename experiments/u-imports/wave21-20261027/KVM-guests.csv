@@ -1,0 +1,6 @@
+measurement,guest,KVM,CPUs,memory_MiB,image_SHA256,diagnostic_retry_records,archive
+AE,baseline,True,4,2048,57888cbeca9c2d132547d23bdbc0c4a189f5a4dea817e9349823d5e0b861f119,2,results/u-wave21-20261027/AE/baseline-output.tar.gz
+AE,candidate,True,4,2048,3d7f49626b880bcf0bb3880375b04c0e04145fb24f53753204524ed97887d303,1,results/u-wave21-20261027/AE/candidate-output.tar.gz
+BE,baseline,True,4,2048,57888cbeca9c2d132547d23bdbc0c4a189f5a4dea817e9349823d5e0b861f119,0,results/u-wave21-20261027/BE/baseline-output.tar.gz
+BE,candidate,True,4,2048,3d7f49626b880bcf0bb3880375b04c0e04145fb24f53753204524ed97887d303,0,results/u-wave21-20261027/BE/candidate-output.tar.gz
+F,authority,True,4,2048,f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3,0,results/u-wave21-20261027/F-B-ordered-replay/authority-output.tar.gz

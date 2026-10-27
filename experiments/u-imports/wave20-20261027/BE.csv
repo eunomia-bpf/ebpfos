@@ -7,4 +7,4 @@ find_filesystem,13600,E,rejected,rejected,False,False,0,0,0,0,True,True,True,ret
 refcount_inc_not_zero.15179,14258,B+E,rejected,admitted,False,True,1,0,1,0,True,True,True,,False,False,False,False
 refcount_inc_not_zero.15343,14359,B+E,rejected,admitted,False,True,1,0,1,0,True,True,True,,False,False,False,False
 refcount_dec_not_one,15333,B+E,rejected,admitted,False,True,1,0,1,0,True,True,True,,True,False,False,False
-acpi_data_get_property,16391,E,rejected,admitted,False,True,1,0,1,0,True,True,True,,False,False,False,False
+acpi_data_get_property,16391,E,rejected,admitted,False,False,1,0,0,0,True,True,True,,False,False,False,False

@@ -1,0 +1,25 @@
+image,function,source_id,variant,rc,load_verification,load_verifier_class,load_verifier_message,admitted,own_body_verdict,protocol_rule_used,stock_verifier_attempted,verifier_class,verifier_message,verifier_log_full
+baseline,native_write_cr4,1495,plain,-7,verifier_failure,verifier_limit,The sequence of 8193 jumps is too complex.,False,rejected,False,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,native_write_cr4,1495,E,-7,verifier_failure,verifier_limit,The sequence of 8193 jumps is too complex.,False,rejected,False,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,tasklet_unlock_spin_wait,2985,plain,-22,verifier_failure,loop_bound,infinite loop detected at insn 8,False,rejected,False,True,loop_bound,infinite loop detected at insn 8,False
+baseline,tasklet_unlock_spin_wait,2985,E,-22,verifier_failure,loop_bound,infinite loop detected at insn 8,False,rejected,False,True,loop_bound,infinite loop detected at insn 8,False
+baseline,devkmsg_llseek,5238,plain,-22,verifier_failure,loop_bound,infinite loop detected at insn 19,False,rejected,False,True,loop_bound,infinite loop detected at insn 19,False
+baseline,devkmsg_llseek,5238,E,-22,verifier_failure,loop_bound,infinite loop detected at insn 19,False,rejected,False,True,loop_bound,infinite loop detected at insn 19,False
+baseline,ktime_get_coarse_ts64,6417,plain,-22,verifier_failure,loop_bound,infinite loop detected at insn 11,False,rejected,False,True,loop_bound,infinite loop detected at insn 11,False
+baseline,ktime_get_coarse_ts64,6417,E,-22,verifier_failure,loop_bound,infinite loop detected at insn 11,False,rejected,False,True,loop_bound,infinite loop detected at insn 11,False
+baseline,ops_references_ip,6829,plain,-22,verifier_failure,loop_bound,infinite loop detected at insn 146,False,rejected,False,True,loop_bound,infinite loop detected at insn 146,False
+baseline,ops_references_ip,6829,E,-22,verifier_failure,loop_bound,infinite loop detected at insn 146,False,rejected,False,True,loop_bound,infinite loop detected at insn 146,False
+baseline,find_filesystem,13600,plain,-22,verifier_failure,loop_bound,infinite loop detected at insn 32,False,rejected,False,True,loop_bound,infinite loop detected at insn 32,False
+baseline,find_filesystem,13600,E,-22,verifier_failure,loop_bound,infinite loop detected at insn 32,False,rejected,False,True,loop_bound,infinite loop detected at insn 32,False
+candidate,native_write_cr4,1495,plain,-7,verifier_failure,verifier_limit,The sequence of 8193 jumps is too complex.,False,rejected,False,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+candidate,native_write_cr4,1495,E,0,admitted,,,True,admitted,True,True,,,False
+candidate,tasklet_unlock_spin_wait,2985,plain,-22,verifier_failure,loop_bound,infinite loop detected at insn 8,False,rejected,False,True,loop_bound,infinite loop detected at insn 8,False
+candidate,tasklet_unlock_spin_wait,2985,E,0,admitted,,,True,admitted,True,True,,,False
+candidate,devkmsg_llseek,5238,plain,-22,verifier_failure,loop_bound,infinite loop detected at insn 19,False,rejected,False,True,loop_bound,infinite loop detected at insn 19,False
+candidate,devkmsg_llseek,5238,E,-13,verifier_failure,pointer_provenance,R6 invalid mem access 'scalar',False,rejected,True,True,pointer_provenance,R6 invalid mem access 'scalar',False
+candidate,ktime_get_coarse_ts64,6417,plain,-22,verifier_failure,loop_bound,infinite loop detected at insn 11,False,rejected,False,True,loop_bound,infinite loop detected at insn 11,False
+candidate,ktime_get_coarse_ts64,6417,E,-13,verifier_failure,memory_write_authority,pointer store: destination is not writable,True,admitted,True,True,,,False
+candidate,ops_references_ip,6829,plain,-22,verifier_failure,loop_bound,infinite loop detected at insn 146,False,rejected,False,True,loop_bound,infinite loop detected at insn 146,False
+candidate,ops_references_ip,6829,E,-13,verifier_failure,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",True,admitted,True,True,,,False
+candidate,find_filesystem,13600,plain,-22,verifier_failure,loop_bound,infinite loop detected at insn 32,False,rejected,False,True,loop_bound,infinite loop detected at insn 32,False
+candidate,find_filesystem,13600,E,-22,verifier_failure,return_abi,At subprogram exit the register R0 is not a scalar value (map_value),False,rejected,True,True,return_abi,At subprogram exit the register R0 is not a scalar value (map_value),False
