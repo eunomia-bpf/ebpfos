@@ -29,14 +29,19 @@ class Coexist:
         (observer/'Makefile').write_text('obj-m := rt_sched_trace.o\nrt_sched_trace-y := trace.o\n')
         run('scheduler-observer-build', ['make', '-s', '-C', args.source, 'O='+str(args.build.resolve()), 'M='+str(observer), 'LLVM=-18', 'modules'])
         version = json.loads((args.scheduler_module.parent/'versions.json').read_text())['versions'][0]
+        from runtime.process import retained_sources
+        retained = retained_sources.inputs(args, 'scheduler')
         for i, unit in enumerate(version['translation_units']):
             used = [e['source'] for e in unit['entries'] if e['source'] in COMPLETE_ROOTS]
             if not used: continue
             unit_work = work/('scheduler-'+str(i)); unit_out = out/('scheduler-'+str(i))
             unit_work.mkdir(exist_ok=True); unit_out.mkdir(exist_ok=True)
             def unit_run(label, command, cwd=None): return run('scheduler-'+str(i)+'-'+label, command, cwd)
-            _, bodies = compile_units(build=args.build.resolve(), recipe=Path(unit['recipe']),
-                units=[('original', Path(unit['source_file']).read_text())], work=unit_work, out=unit_out, run=unit_run)
+            if retained is not None:
+                bodies = [retained_sources.prepare(retained[i], unit_work, unit_out, unit_run)]
+            else:
+                _, bodies = compile_units(build=args.build.resolve(), recipe=Path(unit['recipe']),
+                    units=[('original', Path(unit['source_file']).read_text())], work=unit_work, out=unit_out, run=unit_run)
             self.effects.update({root: str(bodies[0]) for root in used})
         for root in COMPLETE_ROOTS: session.baseline(root, self.effects[root])
         self.files = ['rt_sched_private.ko='+str(args.scheduler_module.resolve()),

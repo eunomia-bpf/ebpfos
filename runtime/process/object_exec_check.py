@@ -82,6 +82,7 @@ def main():
     p.add_argument('--binding-elf', type=Path)
     p.add_argument('--memory-mib', type=int, default=2048)
     p.add_argument('--timeout-seconds', type=int, default=1800)
+    p.add_argument('--source-inputs', type=Path, help='Original native-builder source IR lists for objects and scheduler')
     a = p.parse_args()
     if a.scheduler_module and not (a.binding_optimized_ir and a.binding_elf): p.error('--scheduler-module requires optimized IR and ELF')
     work = a.work.resolve(); out = a.out.resolve(); source = a.source.resolve(); build = a.build.resolve()
@@ -106,10 +107,15 @@ def main():
         observers['rt_'+kind+'_observer.ko'] = directory/('rt_'+kind+'_observer.ko')
         for name in ['device.c', 'control.h']:(out/(kind+'-'+name+'.gz')).write_bytes(gzip.compress((directory/name).read_bytes()))
     versions = json.loads((a.module.parent/'versions.json').read_text())['versions']; effects = {}
+    from runtime.process import retained_sources
+    retained = retained_sources.inputs(a, 'objects')
     for i, unit in enumerate(versions[0]['translation_units']):
         unit_work = work/str(i); unit_out = out/str(i); unit_work.mkdir(exist_ok=True); unit_out.mkdir(exist_ok=True)
         def unit_run(label, command, cwd=None): return run(str(i)+'-'+label, command, cwd)
-        _, compiled = compile_units(build=build, recipe=Path(unit['recipe']), units=[('original', Path(unit['source_file']).read_text())], work=unit_work, out=unit_out, run=unit_run)
+        if retained is not None:
+            compiled = [retained_sources.prepare(retained[i], unit_work, unit_out, unit_run)]
+        else:
+            _, compiled = compile_units(build=build, recipe=Path(unit['recipe']), units=[('original', Path(unit['source_file']).read_text())], work=unit_work, out=unit_out, run=unit_run)
         for e in unit['entries']: effects[e['source']] = str(compiled[0])
     targets = [{e['source']: e['target'] for e in version['entries']} for version in versions]
     def bindings(index): return [dict(function=f, replacement=targets[index][f], source=effects[f], source_function=f) for f in FUNCTIONS]

@@ -1,6 +1,6 @@
 {
   "lane": "RT",
-  "phase": "host compiler and SDK/module preflight verified; complete selected-view KVM replay pending",
+  "phase": "both public-interface proc lookup replays and combined inode/socket/shared-class regression complete",
   "public_interface": [
     "runtime.link.api.Session",
     "python3 tools/rt.py session"
@@ -9,7 +9,7 @@
   "kernel_links": 1,
   "completed_kvm_controls": 2,
   "incomplete_kvm_attempts": 2,
-  "principal_kvm_runs": "ongoing",
+  "principal_kvm_runs": "both pass with separate native boots",
   "new_linux_source_ebpf_admissions": 0,
   "raw": [
     "results/rt-proc-base-bindings-20261027-01/",
@@ -39,7 +39,23 @@
     "results/rt-proc-base-bindings-20261027-25/",
     "results/rt-proc-base-bindings-20261027-26/",
     "results/rt-proc-base-bindings-20261027-27/",
-    "results/rt-proc-base-bindings-20261027-28/"
+    "results/rt-proc-base-bindings-20261027-28/",
+    "results/rt-proc-base-bindings-20261027-29/",
+    "results/rt-proc-base-bindings-20261027-31/",
+    "results/rt-proc-base-bindings-20261027-32/",
+    "results/rt-proc-base-bindings-20261027-33/",
+    "results/rt-proc-base-bindings-20261027-34/",
+    "results/rt-proc-base-bindings-20261027-35/",
+    "results/rt-proc-base-bindings-20261027-36/"
   ],
-  "scope": "initializer comparisons and source/ownership plans are not installed whole-image binding counts"
+  "scope": "initializer comparisons and source/ownership plans are not installed whole-image binding counts",
+  "kvm_guests": 12,
+  "completed_kvm_guests": 10,
+  "incomplete_kvm_guests": 2,
+  "successful_final_replay_guests": 6,
+  "failed_lifetime_test_guests": 2,
+  "new_linux_source_names_executed": 2,
+  "new_running_native_generations": 2,
+  "retirement_scope": "creator jobs drain before stock waiting module removal; both source leases then retire",
+  "whole_image_installed_binding_count": "pending"
 }

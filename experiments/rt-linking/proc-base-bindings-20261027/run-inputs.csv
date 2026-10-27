@@ -12,3 +12,7 @@ image_names,/var/tmp/ebpfos-rt-scheduler/symbolic-operands/image-roots,450173,64
 3707_names,/var/tmp/ebpfos-rt-scheduler/symbolic-operands/3707-roots,78747,11a12d3bd213ee61c478889b8900a92e52fae8dd6230a998ea8c7eade354b196
 1997_names,/var/tmp/ebpfos-rt-scheduler/private-values/1997-roots,43789,5a6bc9875f24cba5efa59cd3472fa03c870a9477e5a98892bd82518a20cdd8fa
 1465_names,/var/tmp/ebpfos-rt-scheduler/symbolic-operands/1465-roots,32945,5f89066675fa7e415a030a551254fc5097ad72ab77b89de70e0914b24230ba6e
+restored_binding_ir,/var/tmp/ebpfos-rt-inodes/binding-image.bc,148570972,40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3
+final_effects_reader,/var/tmp/ebpfos-rt-scheduler/proc-base-bindings/source-effects,674752,98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173
+original_effects_ir,/var/tmp/ebpfos-rt-scheduler/proc-base-bindings/original-effects.bc,413056,d0abc0a90300defb373c4664c093963721d42edc4f1338a16dbb952a0666491c
+regression_source_inputs,/var/tmp/ebpfos-rt-scheduler/proc-base-bindings/retained-inputs.json,646,8403fdaa773620117c25ff21bccbd090a2a6672b8fc7bd8ffaea9811be869edb

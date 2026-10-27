@@ -1,0 +1,8 @@
+asset,action,bytes,sha256
+/var/tmp/ebpfos-rt-scheduler/proc-base-bindings/source-effects,restored host tool,674752,98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173
+/var/tmp/ebpfos-rt-scheduler/proc-base-bindings/original-effects.bc,reused unchanged saved input,413056,d0abc0a90300defb373c4664c093963721d42edc4f1338a16dbb952a0666491c
+/var/tmp/ebpfos-rt-scheduler/proc-base-bindings/library-final/proc-base-workload,reused unchanged saved input,3426248,9b6ca7556000c4b3029011fa90adaafafc9aae8e92931d8f36aae3ddd68c8ef7
+/var/tmp/ebpfos-rt-scheduler/proc-base-bindings/library-final/observer/rt_proc_base_observer.ko,reused unchanged saved input,207288,d65a8f9899bec7f9e320eb6c55ca8c8fefe778458249ab93c6fcc9cb20df0b85
+/var/tmp/ebpfos-rt-scheduler/proc-base-bindings/library-final/trace/rt_proc_base_trace.ko,reused unchanged saved input,220072,9eae2e0ecce91debf5212f22139842033e43fc55d1266a92d130e5642de20f34
+/var/tmp/ebpfos-rt-sockets/build/tools/bpf/resolve_btfids/libbpf/libbpf.a,restored host tool,2391342,33f2f2de5d9df302af0dc192e47069f479050238edf81bbc26fa9984d4592412
+/var/tmp/ebpfos-rt-inodes/binding-image.bc,recovered exact original caller IR from existing raw archive,148570972,40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3

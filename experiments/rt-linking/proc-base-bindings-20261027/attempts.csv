@@ -19,11 +19,18 @@ run,raw,step,result
 18,results/rt-proc-base-bindings-20261027-18/,final host controls,340 pass; no skips
 19,results/rt-proc-base-bindings-20261027-19/,complete paired initializer after,SDK+30;canonical+0;zero losses
 20,results/rt-proc-base-bindings-20261027-20/,post-image source plans and ownership,all prepared records identical;zero losses
-21,results/rt-proc-base-bindings-20261027-21/,quiet library guest,incomplete; manually stopped for monitored diagnosis
-22,results/rt-proc-base-bindings-20261027-22/,normal command retry,in progress; no completion claim
-23,results/rt-proc-base-bindings-20261027-23/,same-image regression providers,fresh inode/socket/shared-class modules built;guest pending
-24,results/rt-proc-base-bindings-20261027-24/,evidence extraction/publication,verified host extract; selected replay pending
+21,results/rt-proc-base-bindings-20261027-21/,quiet library guest,quiet guest stopped without completion; monitored replay later demonstrated progress
+22,results/rt-proc-base-bindings-20261027-22/,normal command retry,complete command guest; 48 rows/3072 workers pass; premature unload before creator drain returns EBUSY
+23,results/rt-proc-base-bindings-20261027-23/,same-image regression providers,fresh SDK22 providers; combined replay passes136 operations; separate native boot matches
+24,results/rt-proc-base-bindings-20261027-24/,evidence extraction/publication,host and final execution extracts/publication
 25,results/rt-proc-base-bindings-20261027-25/,SDK22 boot-only control,complete
 26,results/rt-proc-base-bindings-20261027-26/,native observer control,complete;512 worker calls;no replacement
 27,results/rt-proc-base-bindings-20261027-27/,monitored diagnostic guest,300-second watchdog;no completed output archive
-28,results/rt-proc-base-bindings-20261027-28/,normal library retry,in progress;no completion claim
+28,results/rt-proc-base-bindings-20261027-28/,normal library retry,complete library guest; 48 rows/3072 workers pass; premature unload before creator drain returns EBUSY
+29,results/rt-proc-base-bindings-20261027-29/,first corrected-lifetime launch,host fails on disappeared SDK header; no guest
+31,results/rt-proc-base-bindings-20261027-31/,SDK/tool recovery,90306 missing source files restored; exact config/image/IR/symbols preserved; rebuilt reader models identical
+32,results/rt-proc-base-bindings-20261027-32/,first recovered library host setup,missing original caller IR; no guest; recovered from earlier raw archive
+33,results/rt-proc-base-bindings-20261027-33/,first recovered command host setup,same missing original caller IR; no guest
+34,results/rt-proc-base-bindings-20261027-34/,corrected library replay,37 operations;48 native rows;3072 worker calls;full code/source retirement
+35,results/rt-proc-base-bindings-20261027-35/,corrected command replay,same complete outcome through rt session
+36,results/rt-proc-base-bindings-20261027-36/,retained-source name preservation,whole canonical source normalized;3707/1997/1465 names preserved;zero losses;no admission replay
