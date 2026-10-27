@@ -1263,6 +1263,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [Empty BPF info arrays](lessons/zero-length-bpf-info-tail.md) — A zero count still carried a nonzero appended pointer and older kernels returned E2BIG; preserve the zero-tail contract.
+
 - [A syscall observer already owned the tracing child](lessons/nested-ptrace-observation.md) — Explicit TRACEME releases the task from the outer observer; detached syscalls receive no observation credit.
 - [Repeated line splits copied the remaining serial buffer](lessons/serial-line-suffix-copy.md) — Splitting a completed batch once preserves readiness events and partial tails while avoiding repeated suffix copies; paired timings remain host diagnostics.
 - [Completion preceded archive closure](lessons/archive-completion-before-close.md) — A consumer observed a completed trial before its compressed archive was readable.

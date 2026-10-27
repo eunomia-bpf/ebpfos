@@ -1,0 +1,7 @@
+section,btf_id,name,offset,size,previous_name,previous_offset,previous_size
+.data,44988,init_uts_ns,918208,704,init_uts_ns,918208,704
+.data,38396,debug_non_panic_cpus,989193,1,keep_bootcon,989192,4
+.init.data,45009,initramfs_async,297609,1,do_retain_initrd,297608,4
+.init.data,47989,mirrored_kernelcore,348061,1,memblock_debug,348060,4
+.rodata,47202,linux_banner,710352,192,linux_banner,710352,163
+.rodata,60935,vmap_allow_huge,756733,1,ioremap_max_page_shift,756732,4

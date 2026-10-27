@@ -1,0 +1,7 @@
+run,checks,failed_checks,observations,jit_calls,module_rc,controller_rc,complete,failure
+kvm01/oracle,0,0,0,0,22,,0,module insertion EINVAL; no library or replacement program executed
+kvm02/oracle,0,0,0,0,22,,0,module insertion EINVAL; no library or replacement program executed
+global01/objects,15,0,10,0,0,1,0,client map-info query E2BIG; zero-length appended pointer corrected
+cgroup01/objects,8,0,3,0,,1,0,client map-info query E2BIG; zero-length appended pointer corrected
+global02/objects,93,0,60,70,0,0,1,
+cgroup02/objects,55,0,27,30,,0,1,

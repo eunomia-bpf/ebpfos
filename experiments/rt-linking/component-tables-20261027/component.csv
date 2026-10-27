@@ -1,0 +1,3 @@
+component,table,slot,function
+operations:rt_component_file_ops,rt_component_file_ops,2,rt_component_seek
+operations:rt_component_file_ops,rt_component_file_ops,10,rt_component_ioctl
