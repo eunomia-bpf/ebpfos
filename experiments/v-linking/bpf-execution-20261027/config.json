@@ -89,7 +89,7 @@
     "before": 1473,
     "after": 1343
   },
-  "coverage_attribution": "same image, binaries except workload and trace settings; actual retained observations under different scheduling, not an isolated compiler gain",
+  "coverage_attribution": "same image and native binaries; only the userspace workload changes; trace settings stay fixed; scheduling differs, so no isolated compiler gain is claimed",
   "epoch_cycles": 8,
   "changed_tasks": 64,
   "changed_source_units": 1,
