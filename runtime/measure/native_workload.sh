@@ -5,8 +5,11 @@ if [ -x /syscall-observer ] && [ "$#" -eq 0 ]; then
  exec /syscall-observer /bin/busybox sh /workload traced
 fi
 $bb mkdir -p /dev/pts
-$bb mount -t devpts devpts /dev/pts 2>/dev/null || true
+if ! $bb awk '$5=="/dev/pts" && / - devpts / {found=1} END {exit !found}' /proc/self/mountinfo; then
+ $bb mount -t devpts devpts /dev/pts
+fi
 generation=${RT_NATIVE_GENERATION:-0}
+$bb awk '$5=="/dev/pts" {print}' /proc/self/mountinfo >> "/output/devpts-mounts-$generation.txt"
 traced=0
 $bb mkdir -p /sys/kernel/tracing
 $bb mount -t tracefs tracefs /sys/kernel/tracing 2>/dev/null || true

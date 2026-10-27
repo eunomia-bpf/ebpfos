@@ -1,0 +1,16 @@
+raw_snapshot,available_gb,required_gb,scope
+epoch/epoch-memory.txt,18,6,actual host available GB before one KVM start
+epoch/oracle-memory.txt,19,6,actual host available GB before one KVM start
+epoch-before-mount-reader/epoch-memory.txt,18,6,actual host available GB before one KVM start
+epoch-before-mount-reader/oracle-memory.txt,16,6,actual host available GB before one KVM start
+f1-devpts-remount/f1-memory.txt,15,6,actual host available GB before one KVM start
+f1-memory.txt,17,6,actual host available GB before one KVM start
+f1-missing-mountpoint/f1-memory.txt,16,6,actual host available GB before one KVM start
+f1-packet-diagnostic/f1-memory.txt,13,6,actual host available GB before one KVM start
+f1-short-read/f1-memory.txt,16,6,actual host available GB before one KVM start
+memory-oracle.txt,17,6,actual host available GB before one KVM start
+oracle-before-devpts-fix/memory.txt,13,6,actual host available GB before one KVM start
+oracle-missing-mountpoint/memory.txt,15,6,actual host available GB before one KVM start
+pty-diagnostic/memory.txt,17,6,actual host available GB before one KVM start
+task/native-memory.txt,18,6,actual host available GB before one KVM start
+task/task-memory.txt,18,6,actual host available GB before one KVM start

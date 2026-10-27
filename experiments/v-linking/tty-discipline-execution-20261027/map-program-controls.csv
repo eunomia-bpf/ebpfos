@@ -1,0 +1,19 @@
+arm,raw_log,control,load_result,errno,processed_instructions,budget,diagnostic,scope
+oracle,native-bpf-113.log.gz,map-value-positive,5,0,10,1000000,accepted and JIT info checked,API control; no Linux-source proof
+oracle,native-bpf-113.log.gz,map-value-nullable,-1,13,7,1000000,map_value_or_null,API control; no Linux-source proof
+oracle,native-bpf-113.log.gz,map-value-bounds,-1,13,7,1000000,value_size=8 off=8 size=4,API control; no Linux-source proof
+F1,native-bpf-1258.log.gz,map-value-positive,5,0,10,1000000,accepted and JIT info checked,API control; no Linux-source proof
+F1,native-bpf-1258.log.gz,map-value-nullable,-1,13,7,1000000,map_value_or_null,API control; no Linux-source proof
+F1,native-bpf-1258.log.gz,map-value-bounds,-1,13,7,1000000,value_size=8 off=8 size=4,API control; no Linux-source proof
+F1,native-bpf-173.log.gz,map-value-positive,5,0,10,1000000,accepted and JIT info checked,API control; no Linux-source proof
+F1,native-bpf-173.log.gz,map-value-nullable,-1,13,7,1000000,map_value_or_null,API control; no Linux-source proof
+F1,native-bpf-173.log.gz,map-value-bounds,-1,13,7,1000000,value_size=8 off=8 size=4,API control; no Linux-source proof
+F1,native-bpf-1784.log.gz,map-value-positive,5,0,10,1000000,accepted and JIT info checked,API control; no Linux-source proof
+F1,native-bpf-1784.log.gz,map-value-nullable,-1,13,7,1000000,map_value_or_null,API control; no Linux-source proof
+F1,native-bpf-1784.log.gz,map-value-bounds,-1,13,7,1000000,value_size=8 off=8 size=4,API control; no Linux-source proof
+F1,native-bpf-265.log.gz,map-value-positive,5,0,10,1000000,accepted and JIT info checked,API control; no Linux-source proof
+F1,native-bpf-265.log.gz,map-value-nullable,-1,13,7,1000000,map_value_or_null,API control; no Linux-source proof
+F1,native-bpf-265.log.gz,map-value-bounds,-1,13,7,1000000,value_size=8 off=8 size=4,API control; no Linux-source proof
+F1,native-bpf-746.log.gz,map-value-positive,5,0,10,1000000,accepted and JIT info checked,API control; no Linux-source proof
+F1,native-bpf-746.log.gz,map-value-nullable,-1,13,7,1000000,map_value_or_null,API control; no Linux-source proof
+F1,native-bpf-746.log.gz,map-value-bounds,-1,13,7,1000000,value_size=8 off=8 size=4,API control; no Linux-source proof

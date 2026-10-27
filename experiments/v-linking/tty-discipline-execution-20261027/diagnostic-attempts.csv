@@ -1,0 +1,12 @@
+attempt,controller_rc,completed_pressure_rounds,observed_bytes,expected_bytes,scope
+oracle-before-packet-reader,0,,,,successful original foreground; source/binary retained
+f1-short-read,1,,,,background comparison failed; first unlabelled mismatch not isolated
+pty-diagnostic,0,88,,,separate native background diagnostic did not reproduce mismatch
+f1-packet-diagnostic,1,,11,13,exact DATA prefix plus tty-output returned; CR/LF not in first read; stale errno38
+f1-devpts-remount,1,,,,locked slave pathname reopen ENOENT; old descriptor remains open; wrappers repeatedly mount new devpts
+oracle-before-devpts-fix,0,,12,12,packet consumer passes before wrapper repair
+f1-missing-mountpoint,0,,,,bindings pass but mount-reuse control fails; BusyBox mountpoint applet absent; not accepted as fixed fixture
+oracle-missing-mountpoint,0,,12,12,successful foreground before final mount-reader repair
+epoch-before-mount-reader,0,,,,earlier completed 16-cycle epoch/native pair retained; final ordered pair repeated
+final-oracle,0,,12,12,complete payload across framed reads
+final-F1,0,282,12,12,all bindings restored and callers drained

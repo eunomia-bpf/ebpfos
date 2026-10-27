@@ -1,0 +1,7 @@
+arm,visit,data_reads,complete_payload_bytes,maximum_read_bytes_including_header,scope
+oracle,0,3,12,5,every read DATA header checked; all 12 output bytes compared across deliberately short reads
+F1,0,3,12,5,every read DATA header checked; all 12 output bytes compared across deliberately short reads
+F1,1,3,12,5,every read DATA header checked; all 12 output bytes compared across deliberately short reads
+F1,2,3,12,5,every read DATA header checked; all 12 output bytes compared across deliberately short reads
+F1,3,3,12,5,every read DATA header checked; all 12 output bytes compared across deliberately short reads
+F1,4,3,12,5,every read DATA header checked; all 12 output bytes compared across deliberately short reads

@@ -214,6 +214,73 @@ static void terminal_calls(void)
  require(sigaction(SIGUSR2,&action,&previous)==0,"signal action");delivered=0;
  require(raise(SIGUSR2)==0&&delivered==SIGUSR2,"signal delivery");require(sigaction(SIGUSR2,&previous,NULL)==0,"restore signal action");result("signals",0);
 }
+static void terminal_read(int fd,const void *expected,size_t length,const char *operation)
+{
+ struct pollfd ready={.fd=fd,.events=POLLIN};
+ require(poll(&ready,1,2000)==1&&(ready.revents&POLLIN),"line discipline readiness");
+ unsigned char bytes[64];
+ ssize_t count=read(fd,bytes,sizeof(bytes));
+ if(count!=(ssize_t)length||memcmp(bytes,expected,length)){
+  fprintf(stderr,"native-tty-mismatch,%s,expected=%zu,actual=%zd,bytes=",operation,length,count);
+  for(ssize_t i=0;i<count;++i)fprintf(stderr,"%02x",bytes[i]);
+  fprintf(stderr,"\n");
+ }
+ require(count==(ssize_t)length&&!memcmp(bytes,expected,length),operation);
+}
+static void terminal_packet_read(int fd,const unsigned char *expected,size_t length)
+{
+ /* Packet mode adds a DATA byte to every read, including short reads. */
+ size_t copied=0,frames=0;int readable=1,valid=1;
+ while(copied<length){
+  struct pollfd ready={.fd=fd,.events=POLLIN};
+  if(poll(&ready,1,2000)!=1||!(ready.revents&POLLIN)){readable=0;break;}
+  unsigned char bytes[5];size_t wanted=length-copied+1;if(wanted>sizeof(bytes))wanted=sizeof(bytes);
+  ssize_t count=read(fd,bytes,wanted);
+  if(count<2||bytes[0]!=TIOCPKT_DATA||memcmp(bytes+1,expected+copied,count-1)){valid=0;break;}
+  copied+=count-1;++frames;
+ }
+ require(readable,"PTY packet fragment readiness");
+ require(valid&&copied==length&&frames>=3,"PTY complete packet payload");
+ if(!background)fprintf(stderr,"native-tty-packets,%zu,%zu\n",frames,copied);
+}
+static void terminal_discipline_calls(void)
+{
+ int master=posix_openpt(O_RDWR|O_NOCTTY|O_CLOEXEC);require(master>=0,"discipline master open");
+ require(grantpt(master)==0&&unlockpt(master)==0,"discipline master unlock");
+ char name[128];require(ptsname_r(master,name,sizeof(name))==0,"discipline slave name");
+ int slave=open(name,O_RDWR|O_NOCTTY|O_CLOEXEC);require(slave>=0,"discipline slave open");
+ struct termios attributes;require(tcgetattr(slave,&attributes)==0,"discipline attributes");
+ attributes.c_iflag=ICRNL|IXON;attributes.c_oflag=OPOST|ONLCR;attributes.c_lflag=ICANON|IEXTEN;
+ attributes.c_cc[VERASE]=127;attributes.c_cc[VKILL]=21;attributes.c_cc[VWERASE]=23;attributes.c_cc[VEOF]=4;
+ attributes.c_cc[VSTART]=17;attributes.c_cc[VSTOP]=19;
+ require(tcsetattr(slave,TCSANOW,&attributes)==0,"canonical discipline without echo");
+ require(write(master,"ab\177c\n",5)==5,"canonical erase input");terminal_read(slave,"ac\n",3,"erase");
+ require(write(master,"old\025new\n",8)==8,"canonical kill input");terminal_read(slave,"new\n",4,"kill");
+ require(write(master,"first second\027last\n",18)==18,"canonical word erase input");terminal_read(slave,"first last\n",11,"word-erase");
+ require(write(master,"end\004",4)==4,"canonical EOF after bytes");terminal_read(slave,"end",3,"EOF-data");
+ require(write(master,"\004",1)==1,"canonical empty EOF input");terminal_read(slave,"",0,"EOF-empty");
+ require(write(master,"pending",7)==7,"canonical incomplete input");
+ struct pollfd pending={.fd=slave,.events=POLLIN};require(poll(&pending,1,0)==0,"canonical input waits for delimiter");
+ require(tcflush(slave,TCIFLUSH)==0,"canonical pending input flush");
+ int enabled=1;require(ioctl(master,TIOCPKT,&enabled)==0,"PTY packet mode enable");
+ enabled=0;require(ioctl(master,TIOCGPKT,&enabled)==0&&enabled==1,"PTY packet mode readback");
+ require(tcflow(slave,TCOOFF)==0,"PTY output stop");unsigned char packet=TIOCPKT_STOP;terminal_read(master,&packet,1,"packet-control");
+ require(tcflow(slave,TCOON)==0,"PTY output restart");packet=TIOCPKT_START;terminal_read(master,&packet,1,"packet-control");
+ require(tcflush(slave,TCIOFLUSH)==0,"PTY packet flush");packet=TIOCPKT_FLUSHREAD|TIOCPKT_FLUSHWRITE;terminal_read(master,&packet,1,"packet-control");
+ require(write(slave,"tty-output\n",11)==11,"PTY converted output");
+ const unsigned char output[]="tty-output\r\n";terminal_packet_read(master,output,sizeof(output)-1);
+ enabled=0;require(ioctl(master,TIOCPKT,&enabled)==0,"PTY packet mode disable");
+ require(ioctl(master,TIOCGPKT,&enabled)==0&&enabled==0,"PTY packet mode disabled readback");
+ int locked=1;require(ioctl(master,TIOCSPTLCK,&locked)==0,"PTY slave lock");
+ locked=0;require(ioctl(master,TIOCGPTLCK,&locked)==0&&locked==1,"PTY slave lock readback");
+ int refused=open(name,O_RDWR|O_NOCTTY|O_CLOEXEC);require(refused==-1&&errno==EIO,"locked PTY reopen refused");
+ locked=0;require(ioctl(master,TIOCSPTLCK,&locked)==0,"PTY slave unlock");
+ int peer=ioctl(master,TIOCGPTPEER,O_RDWR|O_NOCTTY|O_CLOEXEC);require(peer>=0,"PTY peer open without path");
+ struct stat a,b;require(fstat(slave,&a)==0&&fstat(peer,&b)==0&&a.st_dev==b.st_dev&&a.st_ino==b.st_ino,"PTY peer identity");
+ close_fd(peer);close_fd(slave);close_fd(master);
+ if(!background)printf("native-tty-discipline,5,15,12,1\n");
+ result("terminal-discipline",0);
+}
 static void sparse_file_calls(void)
 {
  size_t page=(size_t)sysconf(_SC_PAGESIZE),length=page*3;
@@ -614,7 +681,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_program_calls();bpf_map_program_calls();console_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
+  terminal_discipline_calls();sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_program_calls();bpf_map_program_calls();console_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);

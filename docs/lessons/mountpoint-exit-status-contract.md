@@ -25,3 +25,5 @@ Test the exact utility/version against mounted, unmounted and missing paths befo
 ## Related lessons
 
 [ext4 lost found cleanup](ext4-lost-found-cleanup.md), [workload oracle boundaries](workload-oracle-boundaries.md).
+
+The [October27 V devpts control/CSVs](../../experiments/v-linking/tty-discipline-execution-20261027/analysis.md) observes the same error-class distinction in BusyBox. A negated mountpoint command takes the mount branch because the applet is absent, not because the directory lacks a mount. The full binding and background checks pass, but retained mountinfo shows repeated devpts mounts and rejects the intended setup repair. Reading the exact devpts mount from /proc/self/mountinfo with the already available awk replaces that unavailable utility; final readbacks require one shared mount ID across the background caller and all five foreground windows. The passing-binding/failed-setup run and its earlier completed epoch pair are retained separately. Kernel bodies and verifier semantics do not change, and these userspace diagnostics are not per-call costs.
