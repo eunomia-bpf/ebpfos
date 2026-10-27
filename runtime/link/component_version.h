@@ -5,7 +5,10 @@
 #include <stdint.h>
 struct rt_component_version;
 /* Members and entries come from the compiler catalog, never a per-table C API.
- * Every program section is component/<member>. All entries are sorted once,
+ * Program sections are component/<member> or
+ * component.native/<member>/<module:function>. Native descriptors name
+ * resident source-built code and remain staged, unverified exceptions.
+ * All entries are sorted once,
  * so create, update and expected-program arrays have the same ordering.
  * This cold object API adds nothing to a replaced function's call path.
  */

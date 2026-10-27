@@ -7,8 +7,9 @@ subsystems. See [components](../../docs/design/components.md) and
 [linking](../../docs/design/linking.md) for the complete target interface.
 
 The BPF-object loader implements global entry links and cgroup attachments
-for syscall entry points. Object binding returns EOPNOTSUPP; native program
-descriptors and automatically generated operations-table objects are pending.
+for syscall entry points. Native descriptors and verified members can share
+one object. Object binding and generated operations-table integration are
+being tested separately.
 The [execution report and CSVs](../../experiments/rt-linking/component-objects-20261027/analysis.md)
 cover an automatically discovered, two-method scalar fixture. The Linux catalog
 continues to report zero replaceable components until owned types and final
@@ -20,9 +21,9 @@ One ELF object contains one program per catalog member. Its program sections
 are `component/<source member symbol>`. Root program names and ELF order may
 vary. The library opens a dynamic libbpf skeleton, requires the complete member
 set, and records entries in sorted source-name order. Internal subprograms are
-ordinary direct BPF calls. `load()` invokes the upstream verifier/JIT; it does
-not activate the version. All members carry the existing component-program
-flag and BTF target information. This adds nothing to the version's call path.
+ordinary direct BPF calls. `load()` invokes the upstream verifier/JIT for
+verified members; it does not activate the version. Verified members carry
+the existing component-program flag and BTF target information. This adds nothing to the version's call path.
 
 Linux source compilation, the existing differential contracts, closure and
 shared/owned-type checks, and final inline-unit preparation must precede
@@ -99,3 +100,25 @@ partial directory and preserves any existing directory.
 
 The earlier `Session` API remains for frozen historical image replays. New
 component versions use the BPF API above.
+
+## Native members
+
+A `component.native/<member>/<module:function>` program section is a descriptor
+of resident native code built from source. Use `vmlinux:function` for a core
+function. The actual native program is loaded by libbpf with its source BTF and
+zero bytecode instructions; its ELF root is not an invocation adapter. The
+kernel requires privilege and retains references to the source code and BTF.
+Native members remain unverified staged exceptions, reported by
+`programs()[i]['staged']` and the command's `staged_native` count. A component
+object may mix native descriptors with verified `component/<member>` programs.
+All entries still create/update as one link transaction.
+
+Build and install the separate source-built resident version before loading
+its descriptor object. Automatic source build/installation is not yet
+integrated into the component command. The original implementation is restored
+by detach or final close. Existing source, ABI, closure and shared-type
+obligations still precede publication; a native descriptor is not verifier or
+source-contract evidence. The [native/mixed fixture report and CSVs](../../experiments/rt-linking/component-native-20261027/analysis.md)
+include the actual differential-checker interface refusal, bounded execution
+evidence and staged program counts. Libbpf support is in kernel commit
+`249f9678d023b284ea496e497259633b0aeca620`.

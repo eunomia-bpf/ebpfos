@@ -1,0 +1,7 @@
+id,type,staged,bytes_xlated,jited,bytes_jited,native_btf_obj_id,native_btf_id
+3,native,True,0,False,,3,51524
+4,native,True,0,False,,3,51525
+6,native,True,0,False,,3,51524
+7,tracing,,48,True,60,,
+9,tracing,,48,True,60,,
+10,tracing,,48,True,60,,

@@ -1,0 +1,3 @@
+function,source_effects_equal,source_effects_within_contract,batch_allowed,reason,differences
+rt_component_a,0,0,0,source_interface_differs,0
+rt_component_b,0,0,0,source_interface_differs,0

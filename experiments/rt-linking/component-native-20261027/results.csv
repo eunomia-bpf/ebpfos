@@ -1,0 +1,4 @@
+run,checks,failed_checks,observations,observed_native_calls,observed_jit_calls,provider_removal_rc,complete
+kvm01/oracle,5,0,5,0,0,0,True
+kvm01/objects,72,0,45,30,15,0,True
+kvm02/objects,72,0,45,30,15,0,True

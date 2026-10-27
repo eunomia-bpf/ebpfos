@@ -179,8 +179,9 @@ def main(arguments=None):
                     version.unpin(args.version_pin)
                     print(json.dumps(dict(unpinned=True)))
                     return
+                programs = version.programs()
                 print(json.dumps(dict(component=component['id'], libbpf=version.libbpf_version,
-                                     programs=version.programs())))
+                                     staged_native=sum(p['staged'] for p in programs), programs=programs)))
         except OSError as error:
             print(json.dumps(dict(errno=error.errno, error=str(error))), file=sys.stderr)
             raise SystemExit(1) from error

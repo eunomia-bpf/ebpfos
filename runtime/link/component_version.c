@@ -14,7 +14,7 @@
 #include <unistd.h>
 
 struct member {
- char *name;
+ char *name, *target;
  struct bpf_program *program;
  int fd, entry;
  char *log;
@@ -32,6 +32,9 @@ static void handlers(void)
 {
  int id = libbpf_register_prog_handler("component/", BPF_PROG_TYPE_TRACING,
                                        BPF_TRACE_REPLACE, NULL);
+ if (id < 0) {handler_error = id;return;}
+ id = libbpf_register_prog_handler("component.native/", BPF_PROG_TYPE_NATIVE,
+                                   BPF_TRACE_ENTRY, NULL);
  handler_error = id < 0 ? id : 0;
 }
 static int compare_member(const void *left, const void *right)
@@ -47,7 +50,7 @@ void rt_component_version_close(struct rt_component_version *version)
  if (version->skeleton) bpf_object__destroy_skeleton(version->skeleton);
  for (size_t i = 0; i < version->count; ++i) {
   if (!version->skeleton && version->members[i].fd >= 0) close(version->members[i].fd);
-  free(version->members[i].name);free(version->members[i].log);
+  free(version->members[i].name);free(version->members[i].target);free(version->members[i].log);
  }
  free(version->data);free(version->members);free(version);
 }
@@ -104,12 +107,22 @@ int rt_component_version_open(const char *path, const char *const *members, size
  error = bpf_object__open_skeleton(v->skeleton,NULL);if (error) goto fail;
  bpf_object__for_each_program(program,v->object) {
   const char *section = bpf_program__section_name(program);
-  if (strncmp(section,"component/",10)) {error = -EPROTO;goto fail;}
-  struct member *member = find_member(v,section+10);
+  struct member *member;const char *target;int native = !strncmp(section,"component.native/",17);
+  if (native) {
+   const char *split = strchr(section+17,'/');
+   if (!split || split == section+17 || !split[1]) {error = -EINVAL;goto fail;}
+   char *name = strndup(section+17,split-(section+17));
+   if (!name) {error = -ENOMEM;goto fail;}
+   member = find_member(v,name);free(name);target = split+1;
+  } else {
+   if (strncmp(section,"component/",10)) {error = -EPROTO;goto fail;}
+   member = find_member(v,section+10);target = section+10;
+  }
   if (!member) {error = -E2BIG;goto fail;}
   if (member->program) {error = -EEXIST;goto fail;}
+  member->target = strdup(target);if (!member->target) {error = -ENOMEM;goto fail;}
   member->program = program;
-  bpf_program__set_flags(program,bpf_program__flags(program)|BPF_F_EBPFOS_COMPONENT);
+  if (!native) bpf_program__set_flags(program,bpf_program__flags(program)|BPF_F_EBPFOS_COMPONENT);
  }
  for (size_t i = 0; i < count; ++i)
   if (!v->members[i].program) {error = -ENOENT;goto fail;}
@@ -139,7 +152,7 @@ int rt_component_version_load(struct rt_component_version *v, const char *logs)
  int error;char path[PATH_MAX];
  if (!v->skeleton) return -EINVAL;
  for (size_t i = 0; i < v->count; ++i) {
-  error = bpf_program__set_attach_target(v->members[i].program,0,v->members[i].name);
+  error = bpf_program__set_attach_target(v->members[i].program,0,v->members[i].target);
   if (error) return error;
  }
  if (logs) {

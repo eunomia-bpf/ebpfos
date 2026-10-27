@@ -150,6 +150,7 @@ class ComponentVersion:
                 _check(self.lib.rt_component_program_info(fd, C.byref(identity), C.byref(kind)))
                 row.update(id=identity.value, type=kind.value)
                 row['type_name'] = self.lib.rt_component_program_type(kind.value).decode()
+                row['staged'] = row['type_name'] == 'native'
             result.append(row)
         return result
 

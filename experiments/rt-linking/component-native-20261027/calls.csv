@@ -1,0 +1,5 @@
+phase,counts,total
+native_provider,10;5,15
+mixed_bpf,5,5
+verified_bpf,5;5,10
+command_native_provider,10;5,15

@@ -18,7 +18,7 @@ CASES = [(-(1 << 40), -(1 << 39)), (-1, 0), (0, 7), (7, 9), ((1 << 40)-1, (1 << 
 
 
 class Observer:
-    def __init__(self, version, tag):
+    def __init__(self, version, tag, *, native_module=None):
         self.lib = C.CDLL('/libobserver.so')
         self.lib.component_observer_open.argtypes = [C.c_int, C.c_char_p, C.c_char_p, C.c_char_p, C.POINTER(C.c_void_p)]
         self.lib.component_observer_close.argtypes = [C.c_void_p]
@@ -26,7 +26,13 @@ class Observer:
         self.handles = []
         for row in version.programs():
             handle = C.c_void_p()
-            result = self.lib.component_observer_open(row['fd'], row['member'].encode(), b'/observer.o',
+            target = row['member']
+            fd = row['fd']
+            if row.get('staged'):
+                if not native_module:
+                    raise ValueError('native observation requires its resident module')
+                target, fd = native_module+':'+target, 0
+            result = self.lib.component_observer_open(fd, target.encode(), b'/observer.o',
                 ('/output/observer-'+tag+'-'+row['member']+'.log').encode(), C.byref(handle))
             if result < 0:
                 self.close()
