@@ -1,0 +1,7 @@
+arm,raw_output,initial,updated,missing_key,after_map_fd_close,scope
+oracle,workload.stdout.gz,42,73,0,91,"actual results: initial, updated, missing key, userspace map FD closed"
+F1,workload0.stdout.gz,42,73,0,91,"actual results: initial, updated, missing key, userspace map FD closed"
+F1,workload1.stdout.gz,42,73,0,91,"actual results: initial, updated, missing key, userspace map FD closed"
+F1,workload2.stdout.gz,42,73,0,91,"actual results: initial, updated, missing key, userspace map FD closed"
+F1,workload3.stdout.gz,42,73,0,91,"actual results: initial, updated, missing key, userspace map FD closed"
+F1,workload4.stdout.gz,42,73,0,91,"actual results: initial, updated, missing key, userspace map FD closed"

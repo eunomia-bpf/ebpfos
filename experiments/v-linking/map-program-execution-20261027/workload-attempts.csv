@@ -1,0 +1,6 @@
+attempt,controller_rc,errno,diagnostic,repair,scope
+oracle-unreachable-negative,2,22,unreachable insn 9,The nullable negative program ends at its first EXIT (nine instructions); the positive and bounds controls keep eleven instructions,failed separate-native diagnostic; no F1 or migration/task claim
+oracle-delete-attributes,2,22,BPF program missing map key: EINVAL,Use a fresh zero-initialized delete attribute containing only map_fd and key,failed separate-native diagnostic; no F1 or migration/task claim
+f1-console-busy,1,16,console release: EBUSY after third journal switch; final restore not reached,Userspace workload retries only EBUSY within a one-second nominal bound and records attempts; no kernel/version change,incomplete F1; final restore not reached
+oracle-before-console-wait,0,0,all 282 foreground assertions pass,map fixture corrected; console still used immediate deallocation,completed separate-native diagnostic before the F1 console failure
+oracle,0,0,all 282 foreground assertions pass,fresh native control with bounded console cleanup wait,corrected fixture; raw failures retained

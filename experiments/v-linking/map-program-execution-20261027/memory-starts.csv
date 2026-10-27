@@ -1,0 +1,11 @@
+raw_snapshot,available_gb,required_gb,scope
+epoch/epoch-memory.txt,21,6,actual host available GB before one KVM start
+epoch/oracle-memory.txt,21,6,actual host available GB before one KVM start
+f1-console-busy/f1-memory.txt,22,6,actual host available GB before one KVM start
+f1-memory.txt,18,6,actual host available GB before one KVM start
+memory-oracle.txt,21,6,actual host available GB before one KVM start
+oracle-before-console-wait/memory-oracle.txt,23,6,actual host available GB before one KVM start
+oracle-delete-attributes/memory-oracle.txt,24,6,actual host available GB before one KVM start
+oracle-unreachable-negative/memory-oracle.txt,22,6,actual host available GB before one KVM start
+task/native-memory.txt,23,6,actual host available GB before one KVM start
+task/task-memory.txt,22,6,actual host available GB before one KVM start

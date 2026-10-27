@@ -348,6 +348,60 @@ static void bpf_program_calls(void)
  int invalid=bpf_call(BPF_PROG_LOAD,&attributes);error=invalid<0?errno:0;bpf_log("uninitialized-return",invalid,error,log);errno=error;
  require(invalid==-1&&error==EACCES,"BPF uninitialized return refused");result("bpf-programs",0);
 }
+static void bpf_map_program_calls(void)
+{
+ int map=map_create(BPF_MAP_TYPE_HASH,4);uint32_t key=0;uint64_t value=42;
+ union bpf_attr element={.map_fd=map,.key=user_pointer(&key),.value=user_pointer(&value),.flags=BPF_ANY};
+ require(bpf_call(BPF_MAP_UPDATE_ELEM,&element)==0,"BPF program initial map value");
+ struct bpf_map_info map_info={0};union bpf_attr query={.info={.bpf_fd=map,.info_len=sizeof(map_info),.info=user_pointer(&map_info)}};
+ require(bpf_call(BPF_OBJ_GET_INFO_BY_FD,&query)==0&&map_info.id>0,"BPF program map identity");
+ struct bpf_insn instructions[]={
+  {.code=BPF_ST|BPF_MEM|BPF_W,.dst_reg=BPF_REG_10,.off=-4,.imm=0},
+  {.code=BPF_LD|BPF_IMM|BPF_DW,.dst_reg=BPF_REG_1,.src_reg=BPF_PSEUDO_MAP_FD,.imm=map},{0},
+  {.code=BPF_ALU64|BPF_MOV|BPF_X,.dst_reg=BPF_REG_2,.src_reg=BPF_REG_10},
+  {.code=BPF_ALU64|BPF_ADD|BPF_K,.dst_reg=BPF_REG_2,.imm=-4},
+  {.code=BPF_JMP|BPF_CALL,.imm=BPF_FUNC_map_lookup_elem},
+  {.code=BPF_JMP|BPF_JEQ|BPF_K,.dst_reg=BPF_REG_0,.off=2,.imm=0},
+  {.code=BPF_LDX|BPF_MEM|BPF_W,.dst_reg=BPF_REG_0,.src_reg=BPF_REG_0},
+  {.code=BPF_JMP|BPF_EXIT},
+  {.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=BPF_REG_0,.imm=0},
+  {.code=BPF_JMP|BPF_EXIT}
+ };
+ const char license[]="GPL";char log[65536]={0};
+ union bpf_attr attributes={.prog_type=BPF_PROG_TYPE_SYSCALL,.insn_cnt=sizeof(instructions)/sizeof(instructions[0]),.insns=user_pointer(instructions),.license=user_pointer(license),.log_level=1,.log_size=sizeof(log),.log_buf=user_pointer(log),.prog_flags=BPF_F_SLEEPABLE};
+ int fd=bpf_call(BPF_PROG_LOAD,&attributes),error=fd<0?errno:0;
+ bpf_log("map-value-positive",fd,error,log);errno=error;require(fd>=0,"BPF map-value program load");
+ uint32_t map_id=0;struct bpf_prog_info info={.nr_map_ids=1,.map_ids=user_pointer(&map_id)};
+ query=(union bpf_attr){.info={.bpf_fd=fd,.info_len=sizeof(info),.info=user_pointer(&info)}};
+ require(bpf_call(BPF_OBJ_GET_INFO_BY_FD,&query)==0&&info.type==BPF_PROG_TYPE_SYSCALL&&info.jited_prog_len>0&&info.nr_map_ids==1&&map_id==map_info.id,"BPF program retained map and JIT info");
+ uint32_t observed[4];const uint32_t expected[]={42,73,0,91};
+ for(unsigned i=0;i<4;++i){
+  if(i==1||i==3){value=expected[i];require(bpf_call(BPF_MAP_UPDATE_ELEM,&element)==0,"BPF program changed map value");}
+  if(i==2){
+   union bpf_attr remove={.map_fd=map,.key=user_pointer(&key)};
+   require(bpf_call(BPF_MAP_DELETE_ELEM,&remove)==0,"BPF program missing map key");
+  }
+  if(i==3)close_fd(map); /* The loaded program keeps the map alive. */
+  union bpf_attr run={.test={.prog_fd=fd}};
+  require(bpf_call(BPF_PROG_TEST_RUN,&run)==0&&run.test.retval==expected[i],"BPF program map result");observed[i]=run.test.retval;
+  if(i==0){
+   struct bpf_insn invalid[sizeof(instructions)/sizeof(instructions[0])];
+   const char *labels[]={"map-value-nullable","map-value-bounds"};
+   for(unsigned variant=0;variant<2;++variant){
+    memcpy(invalid,instructions,sizeof(invalid));
+    if(variant)invalid[7].off=sizeof(value);
+    else invalid[6]=(struct bpf_insn){.code=BPF_JMP|BPF_JA};
+    memset(log,0,sizeof(log));attributes.insns=user_pointer(invalid);
+    attributes.insn_cnt=variant?sizeof(instructions)/sizeof(instructions[0]):9;
+    int refused=bpf_call(BPF_PROG_LOAD,&attributes);error=refused<0?errno:0;
+    bpf_log(labels[variant],refused,error,log);errno=error;require(refused==-1&&error==EACCES,"BPF unsafe map-value access refused");
+   }
+  }
+ }
+ close_fd(fd);
+ if(!background)printf("native-map-program,%u,%u,%u,%u\n",observed[0],observed[1],observed[2],observed[3]);
+ result("bpf-map-programs",0);
+}
 static void console_write(int fd,const char *text)
 {size_t length=strlen(text);require(write(fd,text,length)==(ssize_t)length,"virtual console write");}
 static void console_calls(void)
@@ -380,7 +434,13 @@ static void console_calls(void)
  require(pread(screen,bytes,5,(rows-2)*columns)==5&&!memcmp(bytes,"line1",5),"console scrolled line");
  require(pread(screen,bytes,5,(rows-1)*columns)==5&&!memcmp(bytes,"line2",5),"console bottom line");
  close_fd(unicode);close_fd(screen);close_fd(attributes);close_fd(terminal);
- require(ioctl(control,VT_DISALLOCATE,number)==0,"console release");
+ /* TTY cleanup runs on a work queue after the last descriptor closes. */
+ int released;unsigned retries=0;
+ while((released=ioctl(control,VT_DISALLOCATE,number))<0&&errno==EBUSY&&retries<100){
+  struct timespec pause={.tv_nsec=10000000};nanosleep(&pause,NULL);++retries;
+ }
+ fprintf(stderr,"native-console-release,%u,%d\n",retries,released<0?errno:0);
+ require(released==0,"console release");
  require(ioctl(control,VT_GETSTATE,&after)==0&&after.v_active==before.v_active&&after.v_state==before.v_state,"active console unchanged");
  snprintf(path,sizeof(path),"/dev/vcs%d",number);require(access(path,F_OK)==-1&&errno==ENOENT,"released screen removed");
  close_fd(control);result("virtual-console",0);
@@ -429,7 +489,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_program_calls();console_calls();mount_calls();++rounds;
+  sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_program_calls();bpf_map_program_calls();console_calls();mount_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);
