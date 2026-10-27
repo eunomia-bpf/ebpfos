@@ -1,0 +1,7 @@
+option,cohort,names,inventory_names_present,compiled_names,saved_proven_names,additional_body_gains,source_or_input_changes,binding_replayed,final_tiers_recorded
+A,old,3707,3707,3359,140,0,0,False,False
+A,new,1465,1465,1465,21,0,0,False,False
+B,old,3707,3707,3359,110,0,0,False,False
+B,new,1465,1465,1465,17,0,0,False,False
+C,old,3707,3707,3388,11,0,0,False,False
+C,new,1465,1465,1465,0,0,0,False,False

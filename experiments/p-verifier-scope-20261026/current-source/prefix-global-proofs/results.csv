@@ -1,0 +1,4 @@
+option,root_observations,saved_global_success_records,distinct_success_names,inventory_proven_names,original_proven_names,helper_proven_names,non_inventory_names_excluded,root_body_admissions,inventory_proofs_without_root_observation,extra_proofs_already_admitted_before,additional_observed_root_admissions,additional_body_gains,observed_body_gains,observed_body_losses,whole_image_gain_measured,compiler_calls,new_KVM_runs,final_tiers_recorded
+A,5925,1054,453,407,407,0,46,391,16,16,0,0,23,216,False,0,0,False
+B,6009,967,396,348,347,1,48,333,15,15,0,0,4,212,False,0,0,False
+C,2566,21,20,11,11,0,9,11,0,0,0,0,11,0,False,0,0,False
