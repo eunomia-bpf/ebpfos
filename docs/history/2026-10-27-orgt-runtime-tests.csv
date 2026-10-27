@@ -38,3 +38,4 @@ runtime/tests/test_image_support.py,repair,Select entry-link support through the
 runtime/tests/test_compatibility_batch.py,repair,Use current differential refusal names and instruction-based range-extension paths.
 tests/arena-pointer-storage/run.sh,delete,Arena probe is now a pytest guest case using the shared KVM runner; prepared instruction bytes are supplied through GUEST_CONFIG.
 scripts/run-busybox-kvm.sh,delete,BusyBox pipeline and file smoke test now runs through make kvm-test in runtime/tests/test_busybox_guest.py.
+runtime/tests/test_memory_owner_open.py,delete,Tests the retired ebpfos_file_view_open binding hook and its injected bind/release failures; the memory device dispatcher now returns the original Linux open result.

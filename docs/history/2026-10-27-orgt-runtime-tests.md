@@ -109,3 +109,12 @@ names. There are zero changed outputs. The 319 saved earlier-stage failures
 remain failures and are not recompiled or promoted. This is final-stage
 routing equality, not a fresh whole-image compilation, admission or binding
 result. The test framework changes no production compiler source.
+
+
+The later unified host run found one more retired runtime control:
+`test_memory_owner_open.py` extracts `memory_open` but supplies an
+`ebpfos_file_view_open` stub and requires its binding-failure unwind. The
+current kernel edit removes that hook and its include from `drivers/char/mem.c`,
+leaving the original Linux dispatcher. The test is deleted and its reason is
+added to the deletion CSV. This is a host-fixture retirement, with no new KVM
+claim; the earlier execution counts above describe the earlier runtime step.
