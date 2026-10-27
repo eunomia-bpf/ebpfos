@@ -143,6 +143,13 @@ compiler diagnostics and absent syscall returns. They are not verifier
 rejections. The flag completes only the before comparison; the selected
 after batches still establish no whole-image option order.
 
+`scope_failures.py` accepts `include_helpers: true` for a completed census.
+It checks every prepared function has an outcome, then ranks original,
+helper and combined first stops separately. Root load success follows the
+actual syscall return; an independent body proof does not imply a root load,
+and a zero return without a root proof does not admit the body. Missing load
+records, preparation stops and actual body rejections remain distinct.
+
 `tools/eval/whole_image/scope_input_replay.py` replays selected saved load
 preparations with their original closure, driver placement and frozen
 compiler. It retains the actual codegen input and compares the complete

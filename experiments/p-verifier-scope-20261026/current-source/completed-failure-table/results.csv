@@ -1,0 +1,4 @@
+unit_scope,functions,compiled,compiler_failures,own_body_admitted,own_body_rejected,own_body_not_checked,successful_root_loads,whole_image,post_A_D
+originals,20965,16539,4426,3318,1145,12076,3122,True,False
+helpers,629,487,142,58,31,398,58,True,False
+all,21594,17026,4568,3376,1176,12474,3180,True,False

@@ -5,6 +5,8 @@ Reads saved census rows or explicitly selected load outcomes. An entry/closure f
 own-body failure remain separate. Earlier stops censor later loop and write
 checks, so observed E/F candidates are not estimates of all affected bodies.
 Selected outcomes always have whole_image=false and cannot supply post_A_D.
+include_helpers reads the complete prepared inventory and reports originals,
+compiler helpers and their combined failure ranking separately.
 """
 import argparse
 from collections import Counter, defaultdict
@@ -65,8 +67,12 @@ def rank(rows, coverage=None, loops=None):
         totals['functions'] += 1
         totals['compiled'] += bool(row['compiled'])
         for scope in ('own', 'load'):
-            admitted = (row.get('own_body_verdict') == 'admitted' if scope == 'own'
-                        else row.get('load_verification', row.get('verification')) == 'admitted')
+            if scope == 'own':
+                admitted = row.get('own_body_verdict') == 'admitted'
+            elif 'rc' in row:
+                admitted = row['rc'] == 0
+            else:
+                admitted = row.get('load_verification', row.get('verification')) == 'admitted'
             if admitted:
                 totals[scope + '_admitted'] += 1
                 continue
@@ -74,6 +80,11 @@ def rank(rows, coverage=None, loops=None):
                 stage = 'compiler'
                 category = row.get('compiler_stage') or 'unknown'
                 message = row.get('compiler_message', '')
+            elif scope == 'load' and 'rc' in row and row['rc'] is None and \
+                    not row.get('load_verification') and row.get('verification') == 'admitted':
+                stage = 'root load not recorded'
+                category = 'independent_body_proof'
+                message = ''
             elif scope == 'own' and row.get('own_body_verdict') != 'rejected':
                 stage = 'body not checked'
                 category = row.get('verifier_class') or row.get('verification') or 'unknown'
@@ -121,6 +132,37 @@ def write(path, rows, fields):
         writer.writerows(rows)
 
 
+def census_rows(run, include_helpers=False):
+    """Read only diagnostic fields; transitive closure lists are not needed."""
+    keys = {'id', 'function', 'compiled', 'compiler_stage', 'compiler_message', 'rc',
+            'own_body_verdict', 'verification', 'verifier_class', 'verifier_message',
+            'load_verification', 'load_verifier_class', 'load_verifier_message'}
+    def read(path):
+        with gzip.open(path, 'rt') as stream:
+            result = []
+            for line in stream:
+                row = json.loads(line)
+                value = {key: item for key, item in row.items() if key in keys}
+                # A source-wide body proof can exist without a root load;
+                # its verification label is not a successful load return.
+                value['rc'] = row.get('rc')
+                result.append(value)
+            return result
+    originals = read(run/'per-function.jsonl.gz')
+    rows = originals + read(run/'auxiliary-functions.jsonl.gz') if include_helpers else originals
+    with gzip.open(run/'summary.json.gz', 'rt') as stream:
+        summary = json.load(stream)
+    if summary.get('diagnostic') or len(originals) != summary['denominator'] or summary['measured'] != len(originals):
+        raise ValueError('census is incomplete; use its existing partial report')
+    if include_helpers:
+        with gzip.open(run/'functions.tsv.gz', 'rt') as stream:
+            inventory = {row['function'] for row in csv.DictReader(stream, delimiter='\t')}
+        names = [row['function'] for row in rows]
+        if len(set(names)) != len(names) or set(names) != inventory:
+            raise ValueError('census lacks original or helper outcomes')
+    return rows, {row['function'] for row in originals}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True)
@@ -129,8 +171,14 @@ def main():
     config = json.loads(args.config.read_text())
     selected = config.get('outcomes')
     run = Path(selected).parent if selected else Path(config['census'])
-    with gzip.open(Path(selected) if selected else run / 'per-function.jsonl.gz', 'rt') as stream:
-        rows = [json.loads(line) for line in stream]
+    include_helpers = bool(config.get('include_helpers'))
+    if selected:
+        if include_helpers:
+            parser.error('include_helpers requires a completed census')
+        with gzip.open(Path(selected), 'rt') as stream:
+            rows = [json.loads(line) for line in stream]
+    else:
+        rows, originals = census_rows(run, include_helpers)
     coverage = None
     if config.get('write_types'):
         path = Path(config['write_types'])
@@ -147,11 +195,6 @@ def main():
     # Selected load controls are useful feedback but never a whole-image
     # table. Census input still requires the complete recorded denominator.
     whole_image = not selected
-    if whole_image:
-        with gzip.open(run / 'summary.json.gz', 'rt') as stream:
-            summary = json.load(stream)
-        if len(rows) != summary['denominator'] or summary['measured'] != len(rows):
-            raise ValueError('census is incomplete; use its existing partial report')
     identity = run / 'identity.json.gz'
     policy = recipe_policy({})
     if identity.exists():
@@ -162,13 +205,27 @@ def main():
         row.update(recipe_policy=policy['recipe_policy'], post_A_D=post_A_D,
                    whole_image=whole_image)
     args.out.mkdir(parents=True, exist_ok=True)
+    unit_counts = []
+    if include_helpers:
+        ranked = []
+        for unit_scope, subset in [('originals', [row for row in rows if row['function'] in originals]),
+                                   ('helpers', [row for row in rows if row['function'] not in originals]),
+                                   ('all', rows)]:
+            classes, _, counts = rank(subset, coverage, loops)
+            ranked.extend(dict(unit_scope=unit_scope, **row, recipe_policy=policy['recipe_policy'],
+                               post_A_D=post_A_D, whole_image=True) for row in classes)
+            unit_counts.append(dict(unit_scope=unit_scope, **{key: counts.get(key, 0) for key in
+                ['functions', 'compiled', 'own_admitted', 'load_admitted']}))
+        write(args.out/'unit-counts.csv', unit_counts,
+              ['unit_scope', 'functions', 'compiled', 'own_admitted', 'load_admitted'])
     write(args.out / 'failure-classes.csv', ranked,
-          ['scope', 'rank', 'stage', 'failure_class', 'functions',
+          (['unit_scope'] if include_helpers else []) + ['scope', 'rank', 'stage', 'failure_class', 'functions',
            'written_type_functions', 'unresolved_writer_functions',
            'protocol_candidate_functions', 'recipe_policy', 'post_A_D', 'whole_image', 'examples'])
     write(args.out / 'observed-options.csv', candidates,
           ['function', 'scope', 'option', 'stage', 'failure_class', 'message'])
     totals.update(applied_options=config['applied_options'], census=str(run),
+                  include_helpers=include_helpers,
                   whole_image=whole_image, selected_outcomes=selected,
                   post_A_D=post_A_D,
                   post_A_D_requested=config['applied_options'] == 'ABCD',

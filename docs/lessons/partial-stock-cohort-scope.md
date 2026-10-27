@@ -1,5 +1,16 @@
 # An early stock checkpoint was not a whole-image delta
 
+The October27 [complete failure-table readback/CSV](../../experiments/p-verifier-scope-20261026/current-source/completed-failure-table/results.csv)
+finds the first-failure reader omitting compiler helpers and deriving successful
+root loads from admission labels. One body has an independent proof without
+a root load; two zero-return loads have no root-body proof. Reading all 21,594
+prepared outcomes and actual syscall returns yields 3,180 successful root loads
+while preserving 3,376 body admissions. The 12,474 unchecked bodies remain
+separate from 1,176 rejected bodies and 4,568 compiler failures. Fourteen controls
+and both frozen name lists pass. The fixed option losses remain 391 observations;
+179 stale diagnostic labels normalize without changing verdicts, so these
+finite classes still cannot rank whole-image option gains.
+
 The October27 [completed-baseline comparison/CSVs](../../experiments/p-verifier-scope-20261026/current-source/completed-before-census/analysis.md)
 finds 73 before comparisons still pending after the sole census finished.
 The finite reader was joining only earlier ready-load batches. An explicit

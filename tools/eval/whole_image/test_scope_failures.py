@@ -6,10 +6,57 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from scope_failures import observed_option, rank, writer_coverage, recipe_policy
+from scope_failures import observed_option, rank, writer_coverage, recipe_policy, census_rows
 
 
 class ScopeFailures(unittest.TestCase):
+    def test_actual_load_return_is_separate_from_independent_body_proof(self):
+        rows = [dict(function='other_load', compiled=True, rc=None,
+                     own_body_verdict='admitted', verification='admitted'),
+                dict(function='not_global', compiled=True, rc=0,
+                     own_body_verdict='not_checked', verification='not_global',
+                     load_verification='not_global', verifier_class='global_linkage')]
+        ranked, _, totals = rank(rows)
+        self.assertEqual(totals['own_admitted'], 1)
+        self.assertEqual(totals['load_admitted'], 1)
+        self.assertEqual([r['examples'] for r in ranked if r['scope']=='own'], ['not_global'])
+        self.assertEqual([r['examples'] for r in ranked if r['scope']=='load'], ['other_load'])
+
+    def test_helper_census_preserves_independent_body_and_failed_load(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def packed(leaf, value):
+                with gzip.open(root/leaf, 'wt') as stream:
+                    json.dump(value, stream)
+            def rows(leaf, values):
+                with gzip.open(root/leaf, 'wt') as stream:
+                    stream.writelines(json.dumps(row)+'\n' for row in values)
+            packed('summary.json.gz', dict(denominator=1, measured=1))
+            rows('per-function.jsonl.gz', [dict(function='f', compiled=False, compiler_stage='types')])
+            helper = dict(function='helper', compiled=True, own_body_verdict='admitted',
+                          load_verification='verifier_failure', load_verifier_class='loop_bound',
+                          load_verifier_message='infinite loop detected', blocking_callees=['f'])
+            rows('auxiliary-functions.jsonl.gz', [helper])
+            with gzip.open(root/'functions.tsv.gz', 'wt') as stream:
+                stream.write('function\nf\nhelper\n')
+            measured, originals = census_rows(root, True)
+            self.assertEqual(originals, {'f'})
+            self.assertEqual(len(measured), 2)
+            self.assertNotIn('blocking_callees', measured[1])
+            ranked, _, totals = rank(measured)
+            self.assertEqual(totals['own_admitted'], 1)
+            self.assertEqual(sum(row['functions'] for row in ranked if row['scope']=='own'), 1)
+            self.assertEqual(sum(row['functions'] for row in ranked if row['scope']=='load'), 2)
+            rows('auxiliary-functions.jsonl.gz', [])
+            with self.assertRaisesRegex(ValueError, 'lacks original or helper'):
+                census_rows(root, True)
+            rows('auxiliary-functions.jsonl.gz', [helper, helper])
+            with self.assertRaisesRegex(ValueError, 'lacks original or helper'):
+                census_rows(root, True)
+            packed('summary.json.gz', dict(denominator=1, measured=0))
+            with self.assertRaisesRegex(ValueError, 'incomplete'):
+                census_rows(root, True)
+
     def test_entry_stop_does_not_become_an_own_body_rejection(self):
         rows = [dict(function='f', compiled=True, own_body_verdict='not_checked',
                      verification='not_checked', verifier_class='load_entry',
