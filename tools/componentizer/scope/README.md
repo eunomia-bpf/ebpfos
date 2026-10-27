@@ -5,6 +5,21 @@ trusted argument only for an inferred interface with a mandatory source
 access. Explicit source contracts and NULL-sensitive paths remain intact.
 The ordinary verifier still has to accept every access, call and store.
 
+`read_uses.cpp` inspects the prepared source from the separate A experiment.
+It reports how the existing A parameters use pointers, using the compiler's
+shared `chainReads` analysis, including loaded pointers and known callees.
+It writes JSON lines and emits no IR. Its address-result conventions and
+source classifications do not establish write authority, admission gains or
+final function tiers.
+
+```sh
+clang++-18 tools/componentizer/scope/read_uses.cpp \
+  $(llvm-config-18 --cxxflags --ldflags --system-libs --libs core irreader analysis) \
+  -std=c++17 -O1 -o /var/tmp/ebpfos-p/scope-read-uses
+python3 tools/componentizer/scope/test_read_uses.py \
+  --tool /var/tmp/ebpfos-p/scope-read-uses
+```
+
 Build and check it on node disk:
 
 ```sh

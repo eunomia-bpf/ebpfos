@@ -1,0 +1,13 @@
+observation,use_class,functions,whole_image
+gain,all_closed_read_uses,1,False
+gain,mixed_uses,1,False
+gain,no_closed_read_parameters,12,False
+gain,no_local_A_parameters,7,False
+loss,all_closed_read_uses,60,False
+loss,mixed_uses,14,False
+loss,no_closed_read_parameters,130,False
+loss,no_local_A_parameters,2,False
+unchanged,all_closed_read_uses,265,False
+unchanged,mixed_uses,45,False
+unchanged,no_closed_read_parameters,1026,False
+unchanged,no_local_A_parameters,4024,False

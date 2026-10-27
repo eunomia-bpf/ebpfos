@@ -1,5 +1,17 @@
 # Testing rules with no expected admission gain
 
+The October27 [A source-use diagnostic/CSV](../../experiments/p-verifier-scope-20261026/current-source/A-read-use-diagnostic/results.csv)
+checks all 21,594 source definitions before proposing a filter for writable
+interfaces. The existing read-use predicate classifies all selected parameters
+in 694 A-compiled functions, but that class still contains sixty observed
+body-admission losses and only one of fourteen gains with local A parameters.
+Seven other gains have no local A parameter and can depend on provider changes.
+Sixteen fixture definitions and both frozen lists pass with unchanged source;
+the compiler’s address-result conventions remain part of this classification.
+It proves neither write authority nor the admission gain of an uncompiled
+selection rule. Keep the full option comparison and its recorded losses; a
+source-use inventory cannot justify accepting a generic compiler fix.
+
 The [October26 E result-contract comparison/CSVs](../../experiments/u-imports/loop-results-20261026/analysis.md)
 retains paired compiler results for the complete 180-function source class,
 but derives the KVM selection from the saved WK outcomes: six own-loop

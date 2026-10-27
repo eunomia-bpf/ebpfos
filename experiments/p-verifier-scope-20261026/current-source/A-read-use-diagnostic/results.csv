@@ -1,0 +1,10 @@
+source_state,unit_kind,functions,A_recorded_functions,A_parameters,closed_read_parameters,other_parameters,all_read_functions,mixed_functions,no_closed_read_functions,no_local_A_functions,admission_gain_measured
+all_source,originals,20965,4081,4569,958,3611,794,113,3174,16884,False
+all_source,helpers,629,158,193,21,172,21,0,137,471,False
+all_source,all,21594,4239,4762,979,3783,815,113,3311,17355,False
+baseline_compiled,originals,16539,3188,3558,811,2747,678,86,2424,13351,False
+baseline_compiled,helpers,487,103,123,17,106,17,0,86,384,False
+baseline_compiled,all,17026,3291,3681,828,2853,695,86,2510,13735,False
+A_compiled,originals,16538,3187,3557,810,2747,677,86,2424,13351,False
+A_compiled,helpers,487,103,123,17,106,17,0,86,384,False
+A_compiled,all,17025,3290,3680,827,2853,694,86,2510,13735,False

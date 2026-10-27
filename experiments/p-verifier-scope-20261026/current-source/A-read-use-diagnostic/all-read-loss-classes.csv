@@ -1,0 +1,9 @@
+rank,own_body_verdict,load_class,observations,whole_image
+1,rejected,memory_bounds,21,False
+2,not_checked,btf_prototype,16,False
+3,rejected,return_abi,11,False
+4,rejected,offset_bounds,5,False
+5,rejected,pointer_provenance,4,False
+6,rejected,verifier_limit,1,False
+7,rejected,btf_prototype,1,False
+8,rejected,no_diagnostic,1,False
