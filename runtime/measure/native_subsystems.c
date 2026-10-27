@@ -6,6 +6,8 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/bpf.h>
+#include <linux/kd.h>
+#include <linux/vt.h>
 #include <net/if.h>
 #include <poll.h>
 #include <pthread.h>
@@ -343,6 +345,43 @@ static void bpf_program_calls(void)
  int invalid=bpf_call(BPF_PROG_LOAD,&attributes);error=invalid<0?errno:0;bpf_log("uninitialized-return",invalid,error,log);errno=error;
  require(invalid==-1&&error==EACCES,"BPF uninitialized return refused");result("bpf-programs",0);
 }
+static void console_write(int fd,const char *text)
+{size_t length=strlen(text);require(write(fd,text,length)==(ssize_t)length,"virtual console write");}
+static void console_calls(void)
+{
+ /* One foreground owner allocates a separate VT; pressure callers use PTYs. */
+ if(background)return;
+ int control=open("/dev/tty0",O_RDWR|O_NOCTTY|O_CLOEXEC);require(control>=0,"virtual console control");
+ struct vt_stat before,after;require(ioctl(control,VT_GETSTATE,&before)==0,"active console state");
+ int number=0;require(ioctl(control,VT_OPENQRY,&number)==0&&number>0&&number!=before.v_active,"unused console");
+ char path[64];snprintf(path,sizeof(path),"/dev/tty%d",number);int terminal=open(path,O_RDWR|O_NOCTTY|O_CLOEXEC);require(terminal>=0,"unused console open");
+ int mode=-1;require(ioctl(terminal,KDGETMODE,&mode)==0&&mode==KD_TEXT,"console text mode");
+ snprintf(path,sizeof(path),"/dev/vcsa%d",number);int attributes=open(path,O_RDONLY|O_CLOEXEC);require(attributes>=0,"console attributes open");
+ unsigned char header[4];require(pread(attributes,header,sizeof(header),0)==sizeof(header)&&header[0]>=4&&header[1]>=16,"console geometry");
+ unsigned rows=header[0],columns=header[1];struct winsize window;
+ require(ioctl(terminal,TIOCGWINSZ,&window)==0&&window.ws_row==rows&&window.ws_col==columns,"console window geometry");
+ snprintf(path,sizeof(path),"/dev/vcs%d",number);int screen=open(path,O_RDONLY|O_CLOEXEC);require(screen>=0,"console screen open");
+ snprintf(path,sizeof(path),"/dev/vcsu%d",number);int unicode=open(path,O_RDONLY|O_CLOEXEC);require(unicode>=0,"Unicode console open");
+ console_write(terminal,"\033%G");uint32_t codepoint;
+ require(pread(unicode,&codepoint,sizeof(codepoint),0)==sizeof(codepoint),"Unicode screen initialization");
+ console_write(terminal,"\033[2J\033[HF1-console\033[2;5HXY\033[31mR\033[0m");
+ char bytes[16]={0};require(pread(screen,bytes,10,0)==10&&!memcmp(bytes,"F1-console",10),"console first line");
+ require(pread(screen,bytes,3,columns+4)==3&&!memcmp(bytes,"XYR",3),"console cursor positioning");
+ unsigned char color;require(pread(attributes,&color,1,4+2*(columns+6)+1)==1&&(color&7)==4,"console color attribute");
+ require(pread(attributes,header,sizeof(header),0)==sizeof(header)&&header[2]==7&&header[3]==1,"console cursor readback");
+ console_write(terminal,"\033[2;5H\033[3X");
+ require(pread(screen,bytes,3,columns+4)==3&&!memcmp(bytes,"   ",3),"console erase characters");
+ console_write(terminal,"\033[3;1H\342\230\203");
+ require(pread(unicode,&codepoint,sizeof(codepoint),2*columns*sizeof(codepoint))==sizeof(codepoint)&&codepoint==0x2603,"console UTF-8 codepoint");
+ char scroll[64];snprintf(scroll,sizeof(scroll),"\033[%u;1Hline1\r\nline2",rows);console_write(terminal,scroll);
+ require(pread(screen,bytes,5,(rows-2)*columns)==5&&!memcmp(bytes,"line1",5),"console scrolled line");
+ require(pread(screen,bytes,5,(rows-1)*columns)==5&&!memcmp(bytes,"line2",5),"console bottom line");
+ close_fd(unicode);close_fd(screen);close_fd(attributes);close_fd(terminal);
+ require(ioctl(control,VT_DISALLOCATE,number)==0,"console release");
+ require(ioctl(control,VT_GETSTATE,&after)==0&&after.v_active==before.v_active&&after.v_state==before.v_state,"active console unchanged");
+ snprintf(path,sizeof(path),"/dev/vcs%d",number);require(access(path,F_OK)==-1&&errno==ENOENT,"released screen removed");
+ close_fd(control);result("virtual-console",0);
+}
 int main(void)
 {
  const char *ready=getenv("RT_WORKLOAD_READY_FD");background=ready!=NULL;long descriptor=-1;
@@ -350,7 +389,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_program_calls();++rounds;
+  sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_program_calls();console_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);

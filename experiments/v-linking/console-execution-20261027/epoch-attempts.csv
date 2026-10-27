@@ -1,0 +1,3 @@
+attempt,cycles,kernel_log_parameter,controller_rc,policy_rows,retained_assertions,getter_progress_rows,complete_evidence,scope
+epoch-short-log,16,default 128 KiB,0,64,2683,50,0,kernel log begins inside the run; missing prefix not reconstructed
+epoch,16,log_buf_len=1M,0,64,5270,98,1,complete retained assertions

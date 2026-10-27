@@ -95,3 +95,5 @@ without filling them from summary counters. [Retained loss row and complete repe
 
 [CMPXCHG16B results](cmpxchg16b-alignment-versus-comparison.md), [interleaved serial records](interleaved-serial-records.md),
 [bounded previews](bounded-log-previews.md), [verifier log capacity](px2-verifier-log-capacity.md).
+
+The [October27 V sixteen-cycle migration run/CSVs](../../experiments/v-linking/console-execution-20261027/analysis.md) repeats this loss with a 128-KiB image ring. All 64 controller-policy rows survive, but the kernel log begins inside the run: only 2,683 assertions and 50 of the expected 98 getter-progress rows remain. Preserve that attempt as incomplete, without reconstructing its prefix from controller success. The same modules/controller repeat on the same image with `log_buf_len=1M`, retaining the full boot/setup prefix, all 5,270 assertions and all 98 progress rows. Only the complete repeat supplies the published assertion/iteration totals; the observer buffer changes no verifier limit or Linux-body semantics.
