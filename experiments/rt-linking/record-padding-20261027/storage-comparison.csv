@@ -1,0 +1,4 @@
+source,total,before,after,gains,losses,readonly_total,readonly_before,readonly_after
+configured,2174,2086,2103,17,0,411,323,340
+policy,8,8,8,0,0,3,3,3
+canonical,2064,827,827,0,0,353,112,112

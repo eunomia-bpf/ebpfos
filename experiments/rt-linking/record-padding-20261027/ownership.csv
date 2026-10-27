@@ -1,0 +1,4 @@
+type,total,eligible
+inode_operations,157,75
+proto_ops,64,19
+sched_class,92,79

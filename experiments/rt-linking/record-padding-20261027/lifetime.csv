@@ -1,0 +1,13 @@
+interface,name,code_alive,journal_open
+library,first,1,True
+library,first,1,False
+library,second,1,True
+library,second,1,False
+library,first,0,False
+library,second,0,False
+command,first,1,True
+command,first,1,False
+command,second,1,True
+command,second,1,False
+command,first,0,False
+command,second,0,False

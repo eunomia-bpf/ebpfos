@@ -1,0 +1,6 @@
+attempt,verdict,scope
+raw06 native control,archive absent,RAM export open failed; no retained workload verdict
+raw07 native control,pass,serial; 256 symlinks created/read/removed across four CPUs
+host wrapper startup,failed before guest,missing repository import path; repaired before raw08
+raw08 library,pass,30 operations; 1280 symlinks; 512 replacement entries; separate native
+raw09 command,pass,30 operations; 1280 symlinks; 512 replacement entries; separate native

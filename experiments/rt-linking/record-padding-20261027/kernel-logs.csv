@@ -1,0 +1,5 @@
+interface,guest,markers,kernel18
+library,session/object-link,0,1
+library,native/native,0,1
+command,session/object-link,0,1
+command,native/native,0,1

@@ -115,6 +115,78 @@ class NativeSource(unittest.TestCase):
         return ('const char *const shared="'+value+'";'
                 'const char *entry(void){return *(const char *volatile const *)&shared;}')
 
+    def public_padding_text(self):
+        return ('static volatile int value=7;'
+                'static __attribute__((noinline)) int callback(int x){return value+x;}'
+                'struct __attribute__((aligned(64))) item {int (*run)(int);int tag;};'
+                'const struct item shared={callback,3};'
+                'void set(int x){value=x;}'
+                'int entry(int x){return ((const volatile struct item *)&shared)->run(x)+shared.tag;}')
+
+    def test_public_record_padding_keeps_original_code_and_state(self):
+        q,ir=self.public_data_fixture(self.public_padding_text())
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertRegex(ir,r'@shared = external')
+        self.assertNotIn('@callback',ir)
+        (self.root/'main.c').write_text('void set(int);int version_0(int);int main(void){if(version_0(2)!=12)return 1;set(31);return version_0(2)!=36;}')
+        q=self.run_command('clang-18',self.root/'native.bc',self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_public_record_interior_padding(self):
+        text=('struct item {char first;char second __attribute__((aligned(8)));};'
+              'const struct item shared={1,2};'
+              'int entry(void){return ((const volatile struct item *)&shared)->first+shared.second;}')
+        q,_=self.public_data_fixture(text)
+        self.assertEqual(q.returncode,0,q.stderr)
+
+    def test_public_record_padding_keeps_changed_fields(self):
+        text=self.public_padding_text()
+        q,_=self.public_data_fixture(text,text.replace('{callback,3}','{callback,4}'))
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def prepare_padding_ir(self,text,edit):
+        native=self.native_reference(text)
+        source=self.root/'input.c';source.write_text(text)
+        q=self.run_command('clang-18','-O2','-g','-Xclang','-disable-llvm-passes','-S','-emit-llvm','-c',source,'-o',self.root/'source.ll')
+        self.assertEqual(q.returncode,0,q.stderr)
+        q=self.run_command('llvm-dis-18',native,'-o',self.root/'native.ll')
+        self.assertEqual(q.returncode,0,q.stderr)
+        for name in ['source','native']:
+            p=self.root/(name+'.ll');ir=p.read_text();line=next(l for l in ir.splitlines()if l.startswith('@shared ='))
+            changed=edit(line)
+            self.assertNotEqual(changed,line)
+            p.write_text(ir.replace(line,changed))
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='shared')])))
+        return self.run_command(self.tool,'prepare',self.root/'source.ll',self.root/'roots','version',self.root/'prepared.bc',self.root/'prepare.json',self.root/'native.ll',imports)
+
+    def test_public_padding_refuses_poison(self):
+        q=self.prepare_padding_ir(self.public_padding_text(),lambda line:line.replace(' undef',' poison'))
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_padding_refuses_live_undefined_bytes(self):
+        text=('struct item {unsigned char bytes[64];};const struct item shared={{0}};'
+              'int entry(void){return ((const volatile struct item *)&shared)->bytes[0];}')
+        def change(line):
+            prefix,value=line.split('constant %struct.item ',1)
+            _,suffix=value.rsplit(', align ',1)
+            return prefix+'constant %struct.item { [64 x i8] undef }, align '+suffix
+        q=self.prepare_padding_ir(text,change)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_padding_keeps_union_and_nested_member_extents(self):
+        for text in [
+            'union item {unsigned char byte;unsigned long word;};const union item shared={.byte=7};int entry(void){return ((const volatile union item *)&shared)->byte;}',
+            'struct __attribute__((aligned(16))) inner {char byte;};struct item {struct inner nested;};const struct item shared={{7}};int entry(void){return ((const volatile struct item *)&shared)->nested.byte;}'
+        ]:
+            with self.subTest(text=text):
+                q,_=self.public_data_fixture(text)
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
+
     def test_public_mergeable_bytes_use_original_storage(self):
         for value in ['sample', 'a\\0b', '']:
             with self.subTest(value=value):

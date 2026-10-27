@@ -1,0 +1,4 @@
+cohort,names,conditional_plans,before_public_storage_pass,after_public_storage_pass,gains,losses,plan_json_identical
+image,20965,14672,14639,14647,8,0,True
+3707,3707,3038,3038,3038,0,0,True
+1465,1465,1350,1350,1350,0,0,True

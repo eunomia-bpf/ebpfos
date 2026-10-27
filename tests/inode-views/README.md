@@ -99,3 +99,5 @@ The original/restored windows have zero replacement hits. Native comparison
 keeps absolute process/link counts and checks their source-defined relation;
 separate boots need not have equal process totals. This is shared method
 binding; proc root private copying still refuses. [Steps and CSVs](../../experiments/rt-linking/proc-root-data-20261027/analysis.md).
+
+The [record-padding execution/CSVs](../../experiments/rt-linking/record-padding-20261027/analysis.md) add symlink.c: a normal bpffs mount exercises creation, readlink, attributes and removal on four CPUs, with existing generation probes used only for diagnostics. The two native source generations import the original public symlink operations object after its complete initializer and padding comparison. Both Session and rt session match separate native boots and retire. The first missing RAM archive and successful serial control stay separate; no performance or general interleaving proof is claimed.

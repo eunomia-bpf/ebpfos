@@ -1,0 +1,9 @@
+cohort,function
+image,bpf_symlink
+image,copy_tree
+image,mnt_ns_from_dentry
+image,nsfs_init_fs_context
+image,pidfs_init_fs_context
+image,proc_pident_instantiate
+image,proc_symlink
+image,simple_fill_super

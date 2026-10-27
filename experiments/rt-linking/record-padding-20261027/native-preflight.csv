@@ -1,0 +1,3 @@
+phase,returncode,public_definitions_bound,scope
+before,1,,complete libfs C unit; original simple_symlink_inode_operations definition
+after,0,1,complete libfs C unit; original simple_symlink_inode_operations definition

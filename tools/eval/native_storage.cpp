@@ -38,8 +38,9 @@ static json::Object dataSource(const Constant *value) {
   {"initializer",global->hasInitializer()?spelling(global->getInitializer()):""}};
 }
 static void leaves(const Constant *left,const Constant *right,std::string path,json::Array &rows,
- const GlobalVariable &sourceObject,const GlobalVariable &originalObject) {
- if(sameNativePublicConstant(left,right,sourceObject,originalObject))return;
+ const GlobalVariable &sourceObject,const GlobalVariable &originalObject,
+ uint64_t sourceOffset=0,uint64_t originalOffset=0) {
+ if(sameNativePublicConstant(left,right,sourceObject,originalObject,sourceOffset,originalOffset))return;
  unsigned count=0;
  if(left&&right&&left->getType()->getTypeID()==right->getType()->getTypeID()) {
   if(auto *a=dyn_cast<ArrayType>(left->getType())) {
@@ -51,7 +52,13 @@ static void leaves(const Constant *left,const Constant *right,std::string path,j
   }
  }
  if(count) {
-  for(unsigned i=0;i<count;++i)leaves(left->getAggregateElement(i),right->getAggregateElement(i),path+"."+std::to_string(i),rows,sourceObject,originalObject);
+  for(unsigned i=0;i<count;++i) {
+   auto a=nativeInitializerElementOffset(*left,i,sourceObject.getParent()->getDataLayout());
+   auto b=nativeInitializerElementOffset(*right,i,originalObject.getParent()->getDataLayout());
+   if(!a || !b)return;
+   leaves(left->getAggregateElement(i),right->getAggregateElement(i),path+"."+std::to_string(i),rows,
+    sourceObject,originalObject,sourceOffset+*a,originalOffset+*b);
+  }
   return;
  }
  auto kind=[](const Constant *value) {
@@ -68,6 +75,8 @@ static void leaves(const Constant *left,const Constant *right,std::string path,j
   {"native_kind",kind(right)},{"source",spelling(left)},{"native",spelling(right)},
   {"source_data",dataSource(left)},{"native_data",dataSource(right)},
   {"mergeable_bytes_equal",sameNativeMergeableBytes(left,right)},
+  {"source_offset",sourceOffset},{"native_offset",originalOffset},
+  {"padding_undef_equal",sameNativePublicPaddingByte(left,right,sourceObject,originalObject,sourceOffset,originalOffset)},
   {"source_function",functionSource(left)},{"native_function",functionSource(right)}});
 }
 int main(int argc,char **argv) {

@@ -1,0 +1,6 @@
+variable,before,after
+simple_dir_operations,1,1
+simple_dir_inode_operations,0,1
+simple_offset_dir_operations,0,0
+ram_aops,1,1
+simple_symlink_inode_operations,0,1

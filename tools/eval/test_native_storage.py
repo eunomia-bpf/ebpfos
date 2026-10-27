@@ -63,6 +63,15 @@ class NativeStorage(unittest.TestCase):
         self.assertTrue(leaf['source_data']['global_unnamed_address'])
         self.assertTrue(leaf['native_data']['constant'])
 
+    def test_record_padding_and_union_storage(self):
+        record='struct __attribute__((aligned(64))) item {int value;};const struct item shared={7};'
+        self.assertTrue(self.compare(record)['shared']['accepted'])
+        union='union item {char byte;unsigned long word;};const union item shared={.byte=7};'
+        row=self.compare(union)['shared']
+        self.assertFalse(row['accepted'])
+        self.assertTrue(row['initializer_refusals'])
+        self.assertTrue(all(not x['padding_undef_equal']for x in row['initializer_refusals']))
+
     def test_mutable_initializer_is_not_live_state(self):
         row = self.compare('volatile int shared=19;', 'volatile int shared=7;')['shared']
         self.assertTrue(row['accepted'])

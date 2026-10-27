@@ -1,0 +1,8 @@
+input,path,sha256,retained
+library_workload,/var/tmp/ebpfos-rt-scheduler/record-padding/library-final/symlink-workload,abac4ec70d789b08559c8f0310eefa3d7b20e651303c9e31e1288a77e798e592,results/rt-record-padding-20261027-08/workload.gz
+library_tracer,/var/tmp/ebpfos-rt-scheduler/record-padding/library-final/observer/rt_symlink_trace.ko,4d4c0965d1bd171a7edd85235b7872bf2b15a4580cbdcf4f2ddb53345652f769,results/rt-record-padding-20261027-08/tracer.gz
+command_workload,/var/tmp/ebpfos-rt-scheduler/record-padding/command-final/symlink-workload,abac4ec70d789b08559c8f0310eefa3d7b20e651303c9e31e1288a77e798e592,results/rt-record-padding-20261027-09/workload.gz
+command_tracer,/var/tmp/ebpfos-rt-scheduler/record-padding/command-final/observer/rt_symlink_trace.ko,4cb0786bb67f54b9fb7d1c430474a2e46c0cd16c6466644f362d28cbb06d441a,results/rt-record-padding-20261027-09/tracer.gz
+module,/var/tmp/ebpfos-rt-scheduler/record-padding/module/rt_symlink_versions.ko,0f03612b25bc8d2f6dc844d3152604111d585b9caebcdc6255514ddfc6fc837e,results/rt-record-padding-20261027-05/rt_symlink_versions.ko.gz
+binding_ir,/var/tmp/ebpfos-rt-inodes/binding-image.bc,40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3,results/rt-object-exec-20261026-06/binding-IR.gz
+effects_reader,/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects,98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173,results/rt-object-exec-20261026-06/effects-reader.gz

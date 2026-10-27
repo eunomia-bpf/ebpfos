@@ -2,6 +2,7 @@
 #pragma once
 #include "native_data.h"
 #include "native_alias.h"
+#include "native_public_padding.h"
 
 namespace ebpfos::native_set {
 // LLVM permits a global unnamed_addr constant to be merged with equal bytes:
@@ -73,10 +74,12 @@ inline bool sameNativePublicFunctionAddress(const llvm::Function &source,
 }
 
 inline bool sameNativePublicConstant(const llvm::Constant *source,const llvm::Constant *original,
- const llvm::GlobalVariable &sourceObject,const llvm::GlobalVariable &originalObject) {
+ const llvm::GlobalVariable &sourceObject,const llvm::GlobalVariable &originalObject,
+ uint64_t sourceOffset=0,uint64_t originalOffset=0) {
  using namespace llvm;
  if(sameNativeConstant(source,original))return true;
  if(!source || !original)return false;
+ if(sameNativePublicPaddingByte(source,original,sourceObject,originalObject,sourceOffset,originalOffset))return true;
  if(sameNativeMergeableBytes(source,original))return true;
  if(isa<ConstantPointerNull>(source))
   return isa<ConstantPointerNull>(original) && source->getType()==original->getType();
@@ -94,9 +97,13 @@ inline bool sameNativePublicConstant(const llvm::Constant *source,const llvm::Co
   if(!other || record->getNumElements()!=other->getNumElements())return false;
   count=record->getNumElements();
  }else return false;
- for(uint64_t i=0;i<count;++i)
+ for(uint64_t i=0;i<count;++i) {
+  auto a=nativeInitializerElementOffset(*source,i,sourceObject.getParent()->getDataLayout());
+  auto b=nativeInitializerElementOffset(*original,i,originalObject.getParent()->getDataLayout());
+  if(!a || !b || *a>UINT64_MAX-sourceOffset || *b>UINT64_MAX-originalOffset)return false;
   if(!sameNativePublicConstant(source->getAggregateElement(i),original->getAggregateElement(i),
-      sourceObject,originalObject))return false;
+      sourceObject,originalObject,sourceOffset+*a,originalOffset+*b))return false;
+ }
  return true;
 }
 } // namespace ebpfos::native_set
