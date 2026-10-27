@@ -2233,3 +2233,31 @@ completed isolated A-D source ranking,B_helper_body_proofs,58,P/WK,,experiments/
 completed isolated A-D source ranking,B_default_enabled,False,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
 completed isolated A-D source ranking,B_final_tiers_recorded,False,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
 completed isolated A-D source ranking,B_entry_bindings_replayed,False,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_compiled_records_checked,17026,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_D_reliances,1867,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_C_preparation_records,0,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_absent_preparation_records,17026,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_published_function_rows_matched,17026,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_matches_saved_before_and_after,True,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_final_tiers_complete,False,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_new_WK_compiler_calls,0,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_new_WK_KVM_runs,0,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_compiled_records_checked,17355,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_D_reliances,1950,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_C_preparation_records,294,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_absent_preparation_records,17061,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_published_function_rows_matched,17355,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_matches_saved_before_and_after,True,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_final_tiers_complete,False,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_new_WK_compiler_calls,0,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_new_WK_KVM_runs,0,P/WK,,experiments/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_calls,895,P/WK,,experiments/wk-CD-integration-20261027/config.json
+completed shared C-D compiler integration readback,C_source_functions,531,P/WK,,experiments/wk-CD-integration-20261027/config.json
+completed shared C-D compiler integration readback,C_native_interfaces,315,P/WK,,experiments/wk-CD-integration-20261027/config.json
+completed shared C-D compiler integration readback,C_actual_artifacts_matched,3,P/WK,,experiments/wk-CD-integration-20261027/config.json
+completed shared C-D compiler integration readback,C_inventory_names_retained,21594,P/WK,,experiments/wk-CD-integration-20261027/config.json
+completed shared C-D compiler integration readback,C_guest_root_rc,-22,P/WK,,experiments/wk-CD-integration-20261027/guest.csv
+completed shared C-D compiler integration readback,C_guest_independent_body_proof,True,P/WK,,experiments/wk-CD-integration-20261027/guest.csv
+completed shared C-D compiler integration readback,C_guest_complete_load,False,P/WK,,experiments/wk-CD-integration-20261027/guest.csv
+completed shared C-D compiler integration readback,entry_bindings_replayed,False,P/WK,,experiments/wk-CD-integration-20261027/config.json
+completed shared C-D compiler integration readback,defaults_changed,False,P/WK,,experiments/wk-CD-integration-20261027/config.json

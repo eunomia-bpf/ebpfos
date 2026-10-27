@@ -1,0 +1,17 @@
+{
+  "raw": "results/wk-CD-integration-20261027",
+  "producer_raw": [
+    "results/p-verifier-scope-20261026/C-compiler-integration",
+    "results/p-verifier-scope-20261026/D-compiler-integration"
+  ],
+  "producer_commits": {
+    "C": "f1c71ad965",
+    "D": "397af268ae"
+  },
+  "new_WK_compiler_calls": 0,
+  "new_WK_KVM_runs": 0,
+  "readback_scope": "all D raw context records and published rows; current input compressed-byte aggregate versus saved before/after; C actual source/native/registration artifact hashes; retained literal KVM proof",
+  "defaults_changed": false,
+  "entry_bindings_replayed": false,
+  "final_tiers_complete": false
+}

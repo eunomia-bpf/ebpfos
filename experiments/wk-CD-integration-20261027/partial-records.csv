@@ -1,0 +1,13 @@
+input,scope,partial_record,compiled_functions,final_tier_complete,fully_proven,in_place_bindings_replayed
+baseline,helpers,D,69,False,unknown,False
+baseline,helpers,unrecorded,424,False,unknown,False
+baseline,originals,D,1798,False,unknown,False
+baseline,originals,unrecorded,14735,False,unknown,False
+C,helpers,C,3,False,unknown,False
+C,helpers,C+D,3,False,unknown,False
+C,helpers,D,94,False,unknown,False
+C,helpers,unrecorded,424,False,unknown,False
+C,originals,C,235,False,unknown,False
+C,originals,C+D,53,False,unknown,False
+C,originals,D,1800,False,unknown,False
+C,originals,unrecorded,14743,False,unknown,False
