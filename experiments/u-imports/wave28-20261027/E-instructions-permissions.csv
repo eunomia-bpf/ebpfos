@@ -1,0 +1,15 @@
+image,function,plain_ELF_equal_saved,plain_E_instructions_equal,plain_E_permissions_equal,new_F_grants
+baseline,__native_tlb_flush_global,True,True,True,0
+baseline,enable_lass,True,True,True,0
+baseline,cr4_update_irqsoff,True,True,True,0
+baseline,cr4_init,True,True,True,0
+baseline,do_flush_tlb_all,True,True,True,0
+baseline,__flush_tlb_all,True,True,True,0
+baseline,__cpa_flush_all,True,True,True,0
+candidate,__native_tlb_flush_global,False,True,True,0
+candidate,enable_lass,False,True,True,0
+candidate,cr4_update_irqsoff,False,True,True,0
+candidate,cr4_init,False,True,True,0
+candidate,do_flush_tlb_all,False,True,True,0
+candidate,__flush_tlb_all,False,True,True,0
+candidate,__cpa_flush_all,False,True,True,0

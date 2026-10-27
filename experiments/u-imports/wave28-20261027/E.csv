@@ -1,0 +1,15 @@
+image,function,before_body,after_body,before_rc,after_rc,body_gain,complete_load_gain,protocol_rule_used,before_failure,after_failure,after_failure_message,before_load_failure,after_load_failure,before_failed_subprogram,after_failed_subprogram,instructions_equal,permissions_equal,whole_image_gain,final_tier_assigned
+baseline,__native_tlb_flush_global,admitted,admitted,-7,-7,0,0,False,,,,verifier_limit,verifier_limit,native_write_cr4,native_write_cr4,True,True,False,False
+baseline,enable_lass,admitted,admitted,-7,-7,0,0,False,,,,verifier_limit,verifier_limit,native_write_cr4,native_write_cr4,True,True,False,False
+baseline,cr4_update_irqsoff,admitted,admitted,-7,-7,0,0,False,,,,verifier_limit,verifier_limit,native_write_cr4,native_write_cr4,True,True,False,False
+baseline,cr4_init,admitted,admitted,-7,-7,0,0,False,,,,verifier_limit,verifier_limit,native_write_cr4,native_write_cr4,True,True,False,False
+baseline,do_flush_tlb_all,admitted,admitted,-7,-7,0,0,False,,,,verifier_limit,verifier_limit,native_write_cr4,native_write_cr4,True,True,False,False
+baseline,__flush_tlb_all,admitted,admitted,-7,-7,0,0,False,,,,verifier_limit,verifier_limit,native_write_cr4,native_write_cr4,True,True,False,False
+baseline,__cpa_flush_all,admitted,admitted,-7,-7,0,0,False,,,,verifier_limit,verifier_limit,native_write_cr4,native_write_cr4,True,True,False,False
+candidate,__native_tlb_flush_global,admitted,admitted,-7,0,0,1,True,,,,verifier_limit,,native_write_cr4,,True,True,False,False
+candidate,enable_lass,admitted,admitted,-7,0,0,1,True,,,,verifier_limit,,native_write_cr4,,True,True,False,False
+candidate,cr4_update_irqsoff,admitted,admitted,-7,0,0,1,True,,,,verifier_limit,,native_write_cr4,,True,True,False,False
+candidate,cr4_init,admitted,admitted,-7,0,0,1,True,,,,verifier_limit,,native_write_cr4,,True,True,False,False
+candidate,do_flush_tlb_all,admitted,admitted,-7,0,0,1,True,,,,verifier_limit,,native_write_cr4,,True,True,False,False
+candidate,__flush_tlb_all,admitted,admitted,-7,0,0,1,True,,,,verifier_limit,,native_write_cr4,,True,True,False,False
+candidate,__cpa_flush_all,admitted,admitted,-7,0,0,1,True,,,,verifier_limit,,native_write_cr4,,True,True,False,False

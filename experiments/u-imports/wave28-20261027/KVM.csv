@@ -1,0 +1,3 @@
+image,KVM,CPUs,memory_MiB,loads,extra_diagnostic_retry_attempts,total_verifier_attempts,kernel_SHA256,inherited_subprogram_cap,inherited_instruction_budget,stock_256_tested,target_body_execution
+baseline,True,4,2048,14,14,28,57888cbeca9c2d132547d23bdbc0c4a189f5a4dea817e9349823d5e0b861f119,2048,1000000,False,False
+candidate,True,4,2048,14,7,21,3d7f49626b880bcf0bb3880375b04c0e04145fb24f53753204524ed97887d303,2048,1000000,False,False

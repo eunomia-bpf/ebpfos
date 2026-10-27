@@ -1,0 +1,9 @@
+function,image_prepared_id,role,loops,finite,volatile_or_atomic_load_exit_loops,atomic_loops,pointer_walk_loops,unknown_loops,E_eligible,prepared_E_present,new_E_declaration,target_body_execution
+native_write_cr4,1495,provider,1,0,1,0,0,0,True,True,False,False
+__native_tlb_flush_global,723,caller,0,0,0,0,0,0,False,False,False,False
+enable_lass,1494,caller,0,0,0,0,0,0,False,False,False,False
+cr4_update_irqsoff,1496,caller,0,0,0,0,0,0,False,False,False,False
+cr4_init,1498,caller,0,0,0,0,0,0,False,False,False,False
+do_flush_tlb_all,2529,caller,0,0,0,0,0,0,False,False,False,False
+__flush_tlb_all,2530,caller,0,0,0,0,0,0,False,False,False,False
+__cpa_flush_all,2559,caller,0,0,0,0,0,0,False,False,False,False

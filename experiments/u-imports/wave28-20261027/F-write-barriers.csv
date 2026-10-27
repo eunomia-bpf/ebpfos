@@ -1,0 +1,7 @@
+option,function,source_types,positive_source_types,unresolved_source_rows,existing_common_authority_rows,first_stop,field_lookup_reached,type_level_field_grant_clears_stop,new_F_grant,new_KVM_load
+A,minmax_running_min,minmax#39894;vdso_exception_table_entry#49531,2,4,48,destination is not writable,False,False,False,False
+A,minmax_running_max,minmax#39894;vdso_exception_table_entry#49531,2,4,48,destination is not writable,False,False,False,False
+A,__get_immptr,insn#37612,1,0,21,destination is not writable,False,False,False,False
+A,__get_immv32,insn#37612,1,0,10,destination is not writable,False,False,False,False
+A,__get_immv,insn#37612,1,0,21,destination is not writable,False,False,False,False
+A,move_iter,timer_list_iter#47022,1,0,9,destination is not writable,False,False,False,False

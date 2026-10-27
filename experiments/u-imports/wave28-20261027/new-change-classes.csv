@@ -1,0 +1,7 @@
+option,body_change,own_failure,load_failure,functions
+A,True->False,load_entry,btf_prototype,14
+A,True->False,memory_write_authority,memory_write_authority,6
+A,True->False,return_abi,return_abi,5
+A,False->True,,memory_write_authority,4
+A,False->True,,pointer_provenance,1
+A,True->False,btf_prototype,btf_prototype,1

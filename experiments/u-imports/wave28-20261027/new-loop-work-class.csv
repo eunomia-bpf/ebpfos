@@ -1,0 +1,4 @@
+option,function,source_id,failure_class,E_candidate,unknown_loops,unknown_calls,unknown_assembly
+A,strlen,20735,verifier_limit,False,1,0,0
+A,sys_info_parse_param,20753,loop_bound,False,1,1,0
+A,cmdline_find_option_bool,20872,verifier_limit,False,0,0,0
