@@ -487,6 +487,46 @@ The operator approved all six options below on 2026-10-25, with no inserted chec
 - **E. Loops bounded by a kernel protocol** (lock retry, sequence-counter retry, list walk). These are accepted without a termination proof by one generic, upstreamable verifier rule; such a loop terminates whenever the native one does.
 - **F. Write authority.** This widens from the fields the function's own source writes to the fields of the types it writes.
 
+### Components (2026-10-27)
+
+This section builds on "Components, data and versions" above. The function stays the unit of compilation and verification. The component is the unit a user replaces.
+
+- **What a component is.** A named set of functions, formed automatically from what Linux declares:
+  - the implementation of an operations table, meaning every static instance of an `*_operations`, `*_ops` or `sched_class` structure together with the functions stored in it;
+  - a syscall group;
+  - the object files of one Kconfig feature or driver;
+  - a subsystem directory.
+
+  Hot call edges are kept inside a component. A component also lists the types whose fields its functions own.
+- **Component version.** For each member function, one of three versions: the original native one, a verified eBPF one, or a staged native one built from changed source. Each owned type carries its layout version.
+- **Operations.**
+  - list components;
+  - load a version (compile and verify, or a native build);
+  - link it, which is one transaction over every member entry and its operations-table bindings;
+  - bind it globally, per process (a cgroup) or per object (at creation);
+  - update it atomically;
+  - unlink it;
+  - change a layout through the migration epoch for its owned types.
+- **Aligned with eBPF.** A component version is one BPF object with one program per member, opened through a libbpf skeleton.
+  - Linking creates one multi-target bpf_link, like `kprobe_multi`, that wraps the journal. Its update is `BPF_LINK_UPDATE`, it detaches like any link, and it can be pinned in bpffs.
+  - Per-process selection is a cgroup attachment.
+  - Per-object binding is an operations-table object typed automatically from the Linux structure's BTF, in the style of struct_ops but with no hand-written interface.
+  - bpftool lists components, versions and bindings.
+  - Native versions use the same interface, are marked as staged exceptions and need privilege.
+- **Checks at link time.**
+  - Each member gets the existing checks.
+  - The component as a whole must have its closure complete or bound to native code.
+  - Co-running versions must be compatible on the types they share.
+  - Owned layouts must match, unless a migration epoch runs.
+
+### No construct blocks compilation (2026-10-27)
+
+A site the compiler cannot lower does not stop its function from compiling. Examples are an indirect call whose target set is not closed, a `%gs` per-CPU access in assembly, or an assembly instruction with no KOperation. Such a site becomes a call across the native boundary:
+- for an indirect call, native dispatch typed by the field prototype;
+- for assembly, an automatically generated native kfunc stub, one per assembly template.
+
+Each such site is counted as a native exception. Translating assembly into KOperations is deferred (operator, 2026-10-12).
+
 ### Shared data
 
 Shared data is unchanged from the design ("Components, data and versions", "Per-process kernels"):
@@ -530,6 +570,7 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
 - **2026-10-25:** fixing function by function is forbidden. The verified tier scales only through a whole-image failure table ranked by class, one generic compiler rule or one generic, upstreamable verifier rule per class, and acceptance by whole-image gain (rule in AGENTS.md).
 - **2026-10-25:** the layout-change epoch with migration ("Components, data and versions") must be implemented as part of dyn link, after the organization pass.
 - **2026-10-25** (operator: "放宽都可以放宽, 其他设计不要动"): the verifier guarantee scope narrows by options A–F (Verifier guarantee scope), with no inserted checks. Each function records its tier. Nothing else in the design changes.
+- **2026-10-27** (operator: "组件这个现在就要设计好, 并且确保实施"; "这几个禁止 block? 干嘛 block?"): components are designed and aligned with eBPF links, cgroups and bpftool (Components). No construct blocks compilation; unlowerable sites cross the native boundary (No construct blocks compilation).
 
 - **2026-10-25 (organization):** operator: "One guest module." The shared guest implementation is now `tools/kvm_guest.py`; the earlier code-map paths record the pre-organization layout. [Organization record](repo-layout.md#current-organization-2026-10-25).
 

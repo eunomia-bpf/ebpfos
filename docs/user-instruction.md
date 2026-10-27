@@ -733,3 +733,9 @@ Coordinator actions, 2026-10-27:
 - P stops translating new assembly into KOperations. Assembly sites with no existing KOperation call automatically generated native kfunc stubs, counted as native exceptions (operator, 2026-10-12).
 - RT makes components first-class in the library and command, following the design. The function is the compile and verify unit; the component is the unit a user replaces.
 - Aligning dyn link with eBPF (a bpf_link type, per-cgroup selection, standard tooling) is proposed to the operator as a design change.
+
+> 这些问题是不是优先推进? 组件这个现在就要设计好, 并且确保实施? 间接调用的目标集合列不全 2,205; 汇编里的每 CPU 存储 1,901; 汇编指令还没处理 CLI、STI、PUSH、POP 等 约 150 这几个禁止 block? 干嘛 block?
+
+Recorded 2026-10-27:
+- Components are designed now (design.md, Components) and aligned with eBPF links, cgroups and bpftool. RT and V implement them.
+- No construct may block compilation. Unlowerable sites cross the native boundary as counted exceptions (design.md, AGENTS.md). P and U do this first.
