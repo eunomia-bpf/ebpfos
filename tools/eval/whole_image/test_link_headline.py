@@ -7,17 +7,29 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'tools/eval/whole_imag
 from tools.eval.whole_image import link_headline
 import closed_status
 class HeadlineTest(unittest.TestCase):
- def test_entry_refresh_preserves_the_separate_completed_source_headline(self):
+ def test_entry_refresh_keeps_binding_headline_first_and_source_below(self):
   with tempfile.TemporaryDirectory()as directory:
    root=Path(directory);status=root/'STATUS.md';report=root/'run';report.mkdir()
    source='Source census complete: 3318 independent bodies; 3070 source closures.'
    text=source+'\n\nWhole image: old bindings\n\nLatest completed census: stale.\n\nStudy retained.\n'
    counts=dict(total=20965,compiled=16539,source_admitted=3318,source_closure_complete=3070,verified_linked=1465)
    updated=link_headline.completed_status(text,'Whole image: current bindings',counts,report,status)
-   self.assertEqual(updated.split('\n\n')[:2],[source,'Whole image: current bindings'])
+   self.assertEqual(updated.split('\n\n')[:2],['Whole image: current bindings',source])
    self.assertNotIn('old bindings',updated)
    self.assertEqual(updated.count('Latest completed census:'),1)
    self.assertTrue(updated.endswith('Study retained.\n'))
+
+ def test_source_tier_remains_below_line_one_on_repeated_refresh(self):
+  source='Source tier: 3318 independent bodies; 3070 source closures.'
+  for blocks in [[source,'Whole image: old bindings'],['Whole image: old bindings',source],[source]]:
+   with self.subTest(blocks=blocks):
+    text='\n\n'.join([*blocks,'Baseline retained.'])+'\n'
+    updated=link_headline.headline_blocks(text,'Whole image: current bindings')
+    self.assertEqual(updated[:2],['Whole image: current bindings',source])
+    self.assertEqual(updated[-1],'Baseline retained.')
+    repeated=link_headline.headline_blocks('\n\n'.join(updated),'Whole image: next bindings')
+    self.assertEqual(repeated[:2],['Whole image: next bindings',source])
+    self.assertEqual(repeated.count(source),1)
 
  def test_native_coverage_uses_canonical_complete_entry_sets(self):
   with tempfile.TemporaryDirectory()as directory:

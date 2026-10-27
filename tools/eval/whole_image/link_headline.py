@@ -4,6 +4,17 @@ import os
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
 
+def headline_blocks(text, current_headline):
+    """Keep measured in-place/native coverage first and the source tier below."""
+    blocks=text.strip().split('\n\n')if text.strip()else[]
+    source_prefixes=('Source census complete:','Source tier:')
+    if any(block.startswith('Whole image:')for block in blocks):
+        blocks=[block for block in blocks if not block.startswith('Whole image:')]
+    elif blocks and not blocks[0].startswith(source_prefixes):
+        blocks.pop(0)
+    sources=[block for block in blocks if block.startswith(source_prefixes)]
+    return [current_headline,*sources,*[block for block in blocks if not block.startswith(source_prefixes)]]
+
 def completed_status(text, current_headline, counts, report, status):
     """Replace the completed census paragraph while preserving other lane reports."""
     link=os.path.relpath(report,status.parent)
@@ -16,13 +27,11 @@ def completed_status(text, current_headline, counts, report, status):
         "Missing option records stay unrecorded; no fully proven count is inferred from them.")
     if (report/'tiers/frozen.csv').exists():
         paragraph+=f" [Frozen-name CSV]({link}/tiers/frozen.csv)."
-    blocks=text.strip().split('\n\n')if text.strip()else[current_headline]
-    position=next((i for i,block in enumerate(blocks) if block.startswith('Whole image:')),None)
-    if position is not None:blocks[position]=current_headline
-    elif blocks[0].startswith('Source census complete:'):blocks.insert(1,current_headline)
-    else:blocks[0]=current_headline
+    blocks=headline_blocks(text,current_headline)
     blocks=[b for b in blocks if not b.startswith(('Latest completed census:','Latest census progress ('))]
-    blocks.insert(blocks.index(current_headline)+1,paragraph)
+    position=1
+    while position<len(blocks)and blocks[position].startswith(('Source census complete:','Source tier:')):position+=1
+    blocks.insert(position,paragraph)
     return '\n\n'.join(blocks)+'\n'
 
 def headline(root=ROOT):

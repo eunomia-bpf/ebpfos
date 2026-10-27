@@ -25,6 +25,8 @@
     "frozen-source-3707.csv",
     "frozen-source.csv"
   ],
-  "headline_controls_passed": 5,
-  "final_entry_frozen_files_match_reported_lists": true
+  "headline_controls_passed": 6,
+  "final_entry_frozen_files_match_reported_lists": true,
+  "status_line_one": "fixed in-place/native headline",
+  "source_tier_position": "immediately below fixed headline"
 }

@@ -1,6 +1,6 @@
-Source census complete: 3,318/20,965 independently verified original bodies; 3,070/20,965 complete source call closures. Tier: unrecorded; fully proven: unknown.
-
 Whole image: 1465/20,965 functions running in place as verified eBPF (census 2026-10-24); 14646/20,965 relinkable with native versions (V; SYSTEM_RUNNING)
+
+Source tier: 3,318/20,965 independently verified original bodies; 3,070/20,965 complete source call closures. Verifier tier: unrecorded; fully proven: unknown.
 
 Completed host compilation (20261026T031352Z): 16,539/20,965 originals and 487/629 helpers emit BPF. All 17,026 compiled units have final field metadata. The retained compiler-output baseline loses con_unify_unimap at the compiler stack limit; the compiler and recipe differ, so this is a coverage difference without causal attribution. Frozen compile coverage is 3,359/3,707 older names and 1,465/1,465 latest names, with no absent names. These counts exclude verifier and entry results, and all scope tiers remain unrecorded. Compiler and entry-linking changes remain uncommitted until full whole-image gain and both frozen binding lists are measured. [Completed compiler CSV](../wk-compiler-checkpoint-20261026/results.csv), [tiers](../wk-compiler-checkpoint-20261026/tiers.csv), [loss](../wk-compiler-checkpoint-20261026/losses.csv), [frozen compilation](../wk-compiler-checkpoint-20261026/frozen.csv).
 
