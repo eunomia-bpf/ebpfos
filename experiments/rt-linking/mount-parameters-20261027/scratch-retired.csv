@@ -1,0 +1,4 @@
+path,files,bytes,retained,readback,scope
+/var/tmp/ebpfos-rt-scheduler/group/library-checked/session/object-link-guest/fs,43,198541187,results/rt-mount-parameters-20261027-08/retired-guest-fs-0.tar.gz,all regular bytes match,expanded old RT guest cache only; source/module inputs and raw results retained
+/var/tmp/ebpfos-rt-scheduler/group/library-retry/session/object-link-guest/fs,43,198540306,results/rt-mount-parameters-20261027-08/retired-guest-fs-1.tar.gz,all regular bytes match,expanded old RT guest cache only; source/module inputs and raw results retained
+/var/tmp/ebpfos-rt-scheduler/group/library-identity/session/object-link-guest/fs,43,198541309,results/rt-mount-parameters-20261027-08/retired-guest-fs-2.tar.gz,all regular bytes match,expanded old RT guest cache only; source/module inputs and raw results retained

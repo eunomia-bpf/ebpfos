@@ -1,0 +1,3 @@
+name,source,original,bytes,sha256,root,recipe,retained_original
+ramfs,fs/ramfs/inode.c,/var/tmp/ebpfos-rt-sockets/source/fs/ramfs/inode.c,7676,7845bc456c48654103732a97b31d18a55d24c21e7550a376c04c296cfa3a2395,ramfs_parse_param,/var/tmp/ebpfos-rt-sockets/build/fs/ramfs/.inode.o.cmd,/var/tmp/ebpfos-rt-sockets/source/fs/ramfs/inode.native-original.c
+shmem,mm/shmem.c,/var/tmp/ebpfos-rt-sockets/source/mm/shmem.c,161642,b6462a0834cce236b13d6ba0357550f2d41f344590cb463579d208cfad1b9605,shmem_parse_one,/var/tmp/ebpfos-rt-sockets/build/mm/.shmem.o.cmd,/var/tmp/ebpfos-rt-sockets/source/mm/shmem.native-original.c

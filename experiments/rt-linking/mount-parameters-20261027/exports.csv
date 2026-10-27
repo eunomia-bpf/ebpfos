@@ -1,0 +1,3 @@
+symbol,stage
+__ebpfos_native_import_ramfs_fs_parameters,linked original export; execution separate
+__ebpfos_native_import_shmem_fs_parameters,linked original export; execution separate

@@ -1,0 +1,5 @@
+generation,unit,entries,original_imports,public_definitions,original_method_abis,original_method_tables,source_file,trust
+1,1,1,1,0,1,1,/var/tmp/ebpfos-rt-scheduler/mount-parameters/ramfs.c,native module
+1,2,1,1,0,1,1,/var/tmp/ebpfos-rt-scheduler/mount-parameters/shmem.c,native module
+2,1,1,1,0,1,1,/var/tmp/ebpfos-rt-scheduler/mount-parameters/ramfs.c,native module
+2,2,1,1,0,1,1,/var/tmp/ebpfos-rt-scheduler/mount-parameters/shmem.c,native module

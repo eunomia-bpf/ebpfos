@@ -1,0 +1,3 @@
+alias,variable,owner
+__ebpfos_native_import_ramfs_fs_parameters,ramfs_fs_parameters,ramfs_parse_param
+__ebpfos_native_import_shmem_fs_parameters,shmem_fs_parameters,shmem_parse_one

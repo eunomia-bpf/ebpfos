@@ -1,0 +1,14 @@
+rank,reason,occurrences
+1,mutable_owner,3561
+2,multiple_or_unresolved_owners,2852
+3,externally_callable,2527
+4,assembly_symbol_reference,1621
+5,other_global_reference,998
+6,native_definition_unavailable,443
+7,source_definition_unavailable,379
+8,direct_call,311
+9,inlined_into_callers,238
+10,native_symbol_unavailable,64
+11,function_address_escape,31
+12,function_alias,1
+13,native_address_alias,1

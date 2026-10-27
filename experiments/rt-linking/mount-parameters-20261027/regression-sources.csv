@@ -1,0 +1,6 @@
+module,unit,source,bytes,sha256,same_original
+objects,0,/var/tmp/ebpfos-rt-sockets/source/fs/anon_inodes.c,11229,a64ba9782cddf905c33912ab58186b2b1d82a7da3b81c1df271a99b5b0ec8037,True
+objects,1,/var/tmp/ebpfos-rt-sockets/source/net/core/sock.c,114845,6e612481c271162474de29585e79b9b6ff1b4ed273989595104797e4bfb62e70,True
+scheduler,0,/var/tmp/ebpfos-rt-sockets/source/kernel/sched/build_policy.native-original.c,1514,8f9373fc49588434e968d32177382d3afe8ad46048642e9cfbce0360dcbee89e,True
+scheduler,1,/var/tmp/ebpfos-rt-sockets/source/kernel/sched/build_utility.native-original.c,2325,68ce6efa2b92e6d7f85047a9bc95426a89f2c5fc67334571537ec81e2258e61a,True
+scheduler,2,/var/tmp/ebpfos-rt-sockets/source/kernel/sched/fair.native-original.c,395006,43629933dde4cf8cfef226f6f28803466ed3fd32c4e03071e854558ebd4850c2,True

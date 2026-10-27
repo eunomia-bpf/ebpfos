@@ -1,0 +1,9 @@
+run,kind,result,kvm_guests
+1,two full unchanged source-unit plans,pass; one original table import per unit,0
+2,SDK export installation and single kernel link,initial raw-directory setup failed before exports; retry linked once; two added aliases; no export losses,0
+3,normal native-build,pass; two generations and two unchanged source units each,0
+4,whole-image and frozen source/ownership/table comparison,pass; exact source plans and no eligibility/ABI losses,0
+5,library session plus separate native boot,both guests pass; initial host report assumes two comparisons for each journal; corrected counts two/four; no guest rerun,2
+6,command session plus separate native boot,pass,2
+7,rebuilt combined inode/socket/shared-class regression plus native boot,unused scheduler provider build stopped for wrong internal name; correction script first failed syntax; corrected providers/guests pass; no earlier guest,2
+8,evidence collection and expanded old guest-cache retirement,initial collector used pre-export wrapper path; corrected retained-original source path and preserved exact byte check; all regular archived bytes read back before retiring three old expanded caches,0

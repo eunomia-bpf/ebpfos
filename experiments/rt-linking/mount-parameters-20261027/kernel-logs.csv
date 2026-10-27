@@ -1,0 +1,7 @@
+run,role,signals,lines,scope
+5,session,0,,raw kernel log scan; finite diagnostic only
+5,native,0,,raw kernel log scan; finite diagnostic only
+6,session,0,,raw kernel log scan; finite diagnostic only
+6,native,0,,raw kernel log scan; finite diagnostic only
+7,session,0,,raw kernel log scan; finite diagnostic only
+7,native,0,,raw kernel log scan; finite diagnostic only

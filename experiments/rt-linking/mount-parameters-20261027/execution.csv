@@ -1,0 +1,3 @@
+interface,run,operations,observations,native_comparisons,mount_attempts,mounted,rejected,files_checked,replacement_probe_hits,cpus,executed_replacement_bodies,new_linux_source_names_executed,original_array_addresses_stable,retired_source_leases,new_ebpf_admissions,session_rc,native_rc,initial_host_report_rc,corrected_host_report_rc
+library,5,28,240,240,1920,1152,768,1152,1920,4,4,2,True,2,0,0,0,1,0
+command,6,28,240,240,1920,1152,768,1152,1920,4,4,2,True,2,0,0,0,0,0
