@@ -1,0 +1,4 @@
+option,scope,functions,before_compiled,compiled,own_before,own_after,own_gains,own_losses,own_net_gain,closure_before,closure_after,closure_gains,closure_losses,closure_net_gain,D_context_functions,rechecked_compiled_objects,changed_verifier_inputs,method,default_enabled,final_tiers_recorded,whole_image_relative_gain_measured
+D,originals,20965,16539,16539,3318,3318,0,0,0,3070,3070,0,0,0,1798,16539,0,reuse completed baseline; report-only option; identical compiled objects,False,False,True
+D,helpers,629,487,487,58,58,0,0,0,58,58,0,0,0,69,487,0,reuse completed baseline; report-only option; identical compiled objects,False,False,True
+D,all,21594,17026,17026,3376,3376,0,0,0,3128,3128,0,0,0,1867,17026,0,reuse completed baseline; report-only option; identical compiled objects,False,False,True

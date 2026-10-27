@@ -1,0 +1,3 @@
+list,names,matched_names,before_compiled,D_compiled,before_own_body_admitted,D_own_body_admitted,own_gains,own_losses,changed_verifier_inputs,new_binding_replay
+old,3707,3707,3359,3359,2065,2065,0,0,0,False
+new,1465,1465,1465,1465,1435,1435,0,0,0,False
