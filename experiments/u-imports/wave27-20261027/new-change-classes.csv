@@ -1,0 +1,11 @@
+option,scope,change,failure_class,functions
+A,load,loss,memory_write_authority,2
+A,load,loss,offset_bounds,2
+A,load,loss,pointer_provenance,1
+A,own,loss,memory_write_authority,2
+A,own,loss,offset_bounds,1
+A,own,loss,pointer_provenance,1
+B,load,loss,pointer_provenance,11
+B,load,loss,btf_prototype,2
+B,own,loss,load_entry,12
+B,own,loss,btf_prototype,1

@@ -1,0 +1,9 @@
+function,comparison,full_result_equal_previous_checker,checkable,allowed,reason,new_allowance,source_pair_changed
+hid_ignore,unchanged_source,True,True,True,differential_effects_within_contract,False,False
+hid_ignore,E_prepared_source,True,True,True,differential_effects_within_contract,False,False
+__radix_tree_lookup,unchanged_source,True,True,True,differential_effects_within_contract,False,False
+__radix_tree_lookup,E_prepared_source,True,True,False,source_interface_differs,False,False
+rb_next_postorder,unchanged_source,True,True,True,differential_effects_within_contract,False,False
+rb_next_postorder,E_prepared_source,True,True,False,source_interface_differs,False,False
+cmdline_find_option_bool,unchanged_source,True,True,True,differential_effects_within_contract,False,False
+cmdline_find_option_bool,E_prepared_source,True,True,True,differential_effects_within_contract,False,False

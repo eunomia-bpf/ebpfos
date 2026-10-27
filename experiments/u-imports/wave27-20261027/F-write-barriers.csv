@@ -1,0 +1,3 @@
+option,function,source_types,positive_source_types,unresolved_source_rows,existing_common_authority_rows,first_stop,field_lookup_reached,type_level_field_grant_clears_stop,new_F_grant,new_KVM_load
+A,hidinput_getkeycode,input_keymap_entry#37549,1,4,20,destination is not writable,False,False,False,False
+A,klist_iter_init,klist_iter#38700,1,0,2,destination is not writable,False,False,False,False

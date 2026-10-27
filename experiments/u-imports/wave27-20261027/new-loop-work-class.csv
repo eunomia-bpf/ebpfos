@@ -1,0 +1,5 @@
+option,function,source_id,failure_class,E_candidate,unknown_loops,unknown_calls,unknown_assembly
+A,hid_ignore,20354,verifier_limit,False,2,2,0
+A,__radix_tree_lookup,20665,loop_bound,True,0,0,0
+A,rb_next_postorder,20690,loop_bound,True,0,0,0
+B,cmdline_find_option_bool,20872,verifier_limit,False,0,0,0

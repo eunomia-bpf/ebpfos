@@ -1,0 +1,295 @@
+cohort,scope,rank,stage,failure_class,functions,written_type_functions,unresolved_writer_functions,protocol_candidate_functions,examples,whole_image,post_A_D
+A,compiler,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2205,1037,842,231,__traceiter_initcall_start;__traceiter_initcall_level;__traceiter_initcall_finish,False,False
+A,compiler,2,compiler,assembly: typed CPU/context storage binding required,1901,1277,1136,263,trace_initcall_start_cb;do_mount_root;ptrace_report_syscall_entry,False,False
+A,compiler,3,compiler,assembly: opcode=CLI; effect instruction requires its lowering: CLI,81,51,41,6,intel_pmu_snapshot_arch_branch_stack;intel_pmu_snapshot_branch_stack;cond_local_irq_disable,False,False
+A,compiler,4,compiler,codegen: BPF stack limit exceeded,37,21,35,3,initcall_blacklisted;perf_ibs_handle_irq;intel_pmu_drain_bts_buffer,False,False
+A,compiler,5,compiler,codegen: unsupported argument ABI,32,15,26,2,__arch_prepare_bpf_trampoline;proc_get_long;rt_mutex_adjust_prio_chain,False,False
+A,compiler,6,compiler,assembly: opcode=STI; effect instruction requires its lowering: STI,31,20,9,4,do_syscall_64;__intel_pmu_snapshot_branch_stack;do_error_trap,False,False
+A,compiler,7,compiler,codegen: only small returns supported,18,10,10,0,genregs_set;__x64_sys_sched_setattr;unwind_user_next_common,False,False
+A,compiler,8,compiler,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,14,6,5,6,coredump_task_exit;osq_unlock;bpf_async_update_prog_callback,False,False
+A,compiler,9,compiler,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,13,0,0,common_interrupt;sysvec_x86_platform_ipi;sysvec_thermal,False,False
+A,compiler,10,compiler,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,12,6,4,0,amd_get_event_constraints;amd_put_event_constraints;wake_q_add,False,False
+A,compiler,11,compiler,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,8,4,7,2,fpu_xstate_prctl;ptrace_request;generic_ptrace_peekdata,False,False
+A,compiler,12,compiler,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,7,0,6,0,patch_site;poison_endbr;text_poke_early,False,False
+A,compiler,13,compiler,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,6,2,5,0,__emulate_vsyscall;amd_ibs_init;flush_tlb_kernel_range,False,False
+A,compiler,14,compiler,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,5,2,1,0,__show_regs;exc_debug;exc_debug_kernel,False,False
+A,compiler,15,compiler,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",4,2,4,0,generic_map_update_batch;btf_get_info_by_fd;vt_do_diacrit,False,False
+A,compiler,16,compiler,assembly: opcode=MOV64cr; control-register transfer lacks its reviewed full-width operation,4,3,2,0,load_trampoline_pgtable;__early_make_pgtable;x86_64_start_kernel,False,False
+A,compiler,17,compiler,assembly: opcode=STAC; effect instruction requires its lowering: STAC,4,1,1,0,_copy_from_iter_nocache;csum_and_copy_from_user;csum_and_copy_to_user,False,False
+A,compiler,18,compiler,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,4,0,0,0,default_idle;hlt_play_dead;early_fixup_exception,False,False
+A,compiler,19,compiler,codegen: aggregate returns are not supported,4,2,4,1,find_microcode_in_initrd;next_tgid;find_cpio_data,False,False
+A,compiler,20,compiler,codegen: unsupported LLVM opcode,4,0,4,0,bpf_ebpfos_effect_atomic_fetch_add16;bpf_ebpfos_effect_atomic_xchg16;bpf_ebpfos_effect_atomic_xor8_sign,False,False
+A,compiler,21,compiler,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,1,2,0,arch_install_hw_breakpoint;arch_uninstall_hw_breakpoint;hw_breakpoint_restore,False,False
+A,compiler,22,compiler,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,2,0,0,x86_perf_event_update;icl_update_topdown_event;intel_pmu_save_and_restart_reload,False,False
+A,compiler,23,compiler,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,2,1,1,1,fpu__init_cpu;fpu__init_check_bugs,False,False
+A,compiler,24,compiler,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,0,1,1,tracing_mark_write;disable_trace_on_warning,False,False
+A,compiler,25,compiler,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",2,1,0,0,check_null_seg_clears_base;mm_release,False,False
+A,compiler,26,compiler,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,0,0,0,__rdgsbase_inactive;__wrgsbase_inactive,False,False
+A,compiler,27,compiler,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,1,0,0,setup_init_fpu_buf;xrstors,False,False
+A,compiler,28,compiler,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",2,2,0,0,restore_fpregs_from_fpstate;fpu__clear_user_states,False,False
+A,compiler,29,compiler,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,1,0,0,fpu__init_cpu_xstate;fpu__resume_cpu,False,False
+A,compiler,30,compiler,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,1,1,0,refill_sheaf,False,False
+A,compiler,31,compiler,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,1,1,0,fpu__init_system_generic,False,False
+A,compiler,32,compiler,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,0,1,0,native_machine_emergency_restart,False,False
+A,compiler,33,compiler,assembly: opcode=LTRr; effect instruction requires its lowering: LTRr,1,1,1,0,cpu_init_exception_handling,False,False
+A,compiler,34,compiler,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,1,1,0,mwait_play_dead,False,False
+A,compiler,35,compiler,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,0,0,0,delay_halt_mwaitx,False,False
+A,compiler,36,compiler,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,1,1,0,__switch_to,False,False
+A,compiler,37,compiler,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,0,0,0,native_io_delay,False,False
+A,compiler,38,compiler,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,0,0,0,delay_halt_tpause,False,False
+A,compiler,39,compiler,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,0,0,0,bpf_ebpfos_effect_fpu_wait,False,False
+A,compiler,40,compiler,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,0,0,0,xsaves,False,False
+A,compiler,41,compiler,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,1,0,0,save_fpregs_to_fpstate,False,False
+A,compiler,42,compiler,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,1,1,0,sha256_blocks_phe,False,False
+A,load,1,verifier or load preparation,unresolved_symbol,6233,1978,1991,305,try_to_run_init_process;__do_trace_initcall_level;__do_trace_initcall_start,False,False
+A,load,2,verifier or load preparation,pointer_provenance,415,132,223,29,do_reset;do_header;do_collect,False,False
+A,load,3,verifier or load preparation,btf_prototype,372,188,181,18,bts_update;lpj_setup;root_delay_setup,False,False
+A,load,4,verifier or load preparation,memory_write_authority,253,221,63,18,__cyc2ns_read;cyc2ns_read_begin;hw_breakpoint_arch_parse,False,False
+A,load,5,verifier or load preparation,memory_bounds,77,13,23,4,hybrid_td_is_visible;hybrid_events_is_visible;hybrid_tsx_is_visible,False,False
+A,load,6,verifier or load preparation,offset_bounds,73,30,31,4,load_direct_gdt;perf_arch_instruction_pointer;perf_assign_events,False,False
+A,load,7,verifier or load preparation,verifier_limit,61,6,9,5,native_write_cr4;__native_tlb_flush_global;xfeature_get_offset,False,False
+A,load,8,verifier or load preparation,loop_bound,41,0,15,8,vsyscall_setup;tsc_read_refs;regs_query_register_offset,False,False
+A,load,9,verifier or load preparation,return_abi,28,0,8,15,zhaoxin_get_event_constraints;strict_iomem;__pick_root_entity,False,False
+A,load,10,verifier or load preparation,call_structure,15,3,6,3,get_cpu_cap;clear_cpu_cap;do_clear_cpu_cap,False,False
+A,load,11,verifier or load preparation,no_diagnostic,9,4,6,0,bpf_vlog_finalize;bpf_vlog_reverse_ubuf;bpf_mprog_query,False,False
+A,load,12,verifier or load preparation,global_linkage,6,5,1,0,intel_pebs_isolation_quirk;bpf_jit_get_func_addr;htab_map_gen_lookup,False,False
+A,load,13,verifier or load preparation,other,5,1,2,0,lruvec_lru_size;insert_vmap_area_augment;acpi_ut_check_and_repair_ascii,False,False
+A,load,14,verifier or load preparation,btf_metadata,2,2,0,0,enqueue_pushable_dl_task;perf_output_skip,False,False
+A,load,15,verifier or load preparation,stack,2,2,1,0,sync_regs;zlib_inflate_table,False,False
+A,own,1,body not checked,unresolved_symbol,6233,1978,1991,305,try_to_run_init_process;__do_trace_initcall_level;__do_trace_initcall_start,False,False
+A,own,2,body not checked,load_entry,369,219,174,20,bts_update;decode_branch_type;set_vsyscall_pgtable_user_bits,False,False
+A,own,3,verifier or load preparation,pointer_provenance,323,106,185,27,do_reset;do_header;do_collect,False,False
+A,own,4,verifier or load preparation,memory_write_authority,234,218,58,17,__cyc2ns_read;cyc2ns_read_begin;hw_breakpoint_arch_parse,False,False
+A,own,5,verifier or load preparation,memory_bounds,68,11,19,4,hybrid_td_is_visible;hybrid_events_is_visible;hybrid_tsx_is_visible,False,False
+A,own,6,verifier or load preparation,offset_bounds,63,28,30,4,load_direct_gdt;perf_arch_instruction_pointer;perf_assign_events,False,False
+A,own,7,verifier or load preparation,btf_prototype,62,5,29,3,lpj_setup;fixup_bad_iret;load_ucode_intel_ap,False,False
+A,own,8,verifier or load preparation,return_abi,22,0,4,13,zhaoxin_get_event_constraints;__pick_root_entity;__pick_first_entity,False,False
+A,own,9,verifier or load preparation,verifier_limit,22,2,5,1,native_write_cr4;xfeature_get_offset;ioperm_get,False,False
+A,own,10,verifier or load preparation,loop_bound,21,0,9,8,early_parse_cmdline;tasklet_unlock_spin_wait;__region_intersects,False,False
+A,own,11,verifier or load preparation,global_linkage,6,5,1,0,intel_pebs_isolation_quirk;bpf_jit_get_func_addr;htab_map_gen_lookup,False,False
+A,own,12,body not checked,blocked_subprogram,4,0,0,0,xstate_calculate_size;get_xsave_addr;__raw_xsave_addr,False,False
+A,own,13,verifier or load preparation,other,4,1,1,0,lruvec_lru_size;insert_vmap_area_augment;tty_termios_input_baud_rate,False,False
+A,own,14,verifier or load preparation,no_diagnostic,2,0,1,0,match_number;xxh64_digest,False,False
+A,own,15,body not checked,global_linkage,1,1,0,0,clockevents_config,False,False
+A,own,16,body not checked,other,1,0,1,0,acpi_ut_check_and_repair_ascii,False,False
+A,own,17,verifier or load preparation,btf_metadata,1,1,0,0,enqueue_pushable_dl_task,False,False
+A,own,18,verifier or load preparation,stack,1,1,1,0,zlib_inflate_table,False,False
+B,compiler,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2205,1037,842,231,__traceiter_initcall_start;__traceiter_initcall_level;__traceiter_initcall_finish,False,False
+B,compiler,2,compiler,assembly: typed CPU/context storage binding required,1901,1277,1136,263,trace_initcall_start_cb;do_mount_root;ptrace_report_syscall_entry,False,False
+B,compiler,3,compiler,assembly: opcode=CLI; effect instruction requires its lowering: CLI,81,51,41,6,intel_pmu_snapshot_arch_branch_stack;intel_pmu_snapshot_branch_stack;cond_local_irq_disable,False,False
+B,compiler,4,compiler,codegen: BPF stack limit exceeded,36,20,34,3,initcall_blacklisted;perf_ibs_handle_irq;intel_pmu_drain_bts_buffer,False,False
+B,compiler,5,compiler,codegen: unsupported argument ABI,32,15,26,2,__arch_prepare_bpf_trampoline;proc_get_long;rt_mutex_adjust_prio_chain,False,False
+B,compiler,6,compiler,assembly: opcode=STI; effect instruction requires its lowering: STI,31,20,9,4,do_syscall_64;__intel_pmu_snapshot_branch_stack;do_error_trap,False,False
+B,compiler,7,compiler,codegen: only small returns supported,18,10,10,0,genregs_set;__x64_sys_sched_setattr;unwind_user_next_common,False,False
+B,compiler,8,compiler,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,14,6,5,6,coredump_task_exit;osq_unlock;bpf_async_update_prog_callback,False,False
+B,compiler,9,compiler,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,13,0,0,common_interrupt;sysvec_x86_platform_ipi;sysvec_thermal,False,False
+B,compiler,10,compiler,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,12,6,4,0,amd_get_event_constraints;amd_put_event_constraints;wake_q_add,False,False
+B,compiler,11,compiler,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,8,4,7,2,fpu_xstate_prctl;ptrace_request;generic_ptrace_peekdata,False,False
+B,compiler,12,compiler,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,7,0,6,0,patch_site;poison_endbr;text_poke_early,False,False
+B,compiler,13,compiler,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,6,2,5,0,__emulate_vsyscall;amd_ibs_init;flush_tlb_kernel_range,False,False
+B,compiler,14,compiler,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,5,2,1,0,__show_regs;exc_debug;exc_debug_kernel,False,False
+B,compiler,15,compiler,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",4,2,4,0,generic_map_update_batch;btf_get_info_by_fd;vt_do_diacrit,False,False
+B,compiler,16,compiler,assembly: opcode=MOV64cr; control-register transfer lacks its reviewed full-width operation,4,3,2,0,load_trampoline_pgtable;__early_make_pgtable;x86_64_start_kernel,False,False
+B,compiler,17,compiler,assembly: opcode=STAC; effect instruction requires its lowering: STAC,4,1,1,0,_copy_from_iter_nocache;csum_and_copy_from_user;csum_and_copy_to_user,False,False
+B,compiler,18,compiler,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,4,0,0,0,default_idle;hlt_play_dead;early_fixup_exception,False,False
+B,compiler,19,compiler,codegen: aggregate returns are not supported,4,2,4,1,find_microcode_in_initrd;next_tgid;find_cpio_data,False,False
+B,compiler,20,compiler,codegen: unsupported LLVM opcode,4,0,4,0,bpf_ebpfos_effect_atomic_fetch_add16;bpf_ebpfos_effect_atomic_xchg16;bpf_ebpfos_effect_atomic_xor8_sign,False,False
+B,compiler,21,compiler,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,1,2,0,arch_install_hw_breakpoint;arch_uninstall_hw_breakpoint;hw_breakpoint_restore,False,False
+B,compiler,22,compiler,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,2,0,0,x86_perf_event_update;icl_update_topdown_event;intel_pmu_save_and_restart_reload,False,False
+B,compiler,23,compiler,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,2,1,1,1,fpu__init_cpu;fpu__init_check_bugs,False,False
+B,compiler,24,compiler,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,0,1,1,tracing_mark_write;disable_trace_on_warning,False,False
+B,compiler,25,compiler,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",2,1,0,0,check_null_seg_clears_base;mm_release,False,False
+B,compiler,26,compiler,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,0,0,0,__rdgsbase_inactive;__wrgsbase_inactive,False,False
+B,compiler,27,compiler,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,1,0,0,setup_init_fpu_buf;xrstors,False,False
+B,compiler,28,compiler,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",2,2,0,0,restore_fpregs_from_fpstate;fpu__clear_user_states,False,False
+B,compiler,29,compiler,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,1,0,0,fpu__init_cpu_xstate;fpu__resume_cpu,False,False
+B,compiler,30,compiler,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,1,1,0,refill_sheaf,False,False
+B,compiler,31,compiler,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,1,1,0,fpu__init_system_generic,False,False
+B,compiler,32,compiler,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,0,1,0,native_machine_emergency_restart,False,False
+B,compiler,33,compiler,assembly: opcode=LTRr; effect instruction requires its lowering: LTRr,1,1,1,0,cpu_init_exception_handling,False,False
+B,compiler,34,compiler,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,1,1,0,mwait_play_dead,False,False
+B,compiler,35,compiler,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,0,0,0,delay_halt_mwaitx,False,False
+B,compiler,36,compiler,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,1,1,0,__switch_to,False,False
+B,compiler,37,compiler,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,0,0,0,native_io_delay,False,False
+B,compiler,38,compiler,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,0,0,0,delay_halt_tpause,False,False
+B,compiler,39,compiler,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,0,0,0,bpf_ebpfos_effect_fpu_wait,False,False
+B,compiler,40,compiler,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,0,0,0,xsaves,False,False
+B,compiler,41,compiler,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,1,0,0,save_fpregs_to_fpstate,False,False
+B,compiler,42,compiler,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,1,1,0,sha256_blocks_phe,False,False
+B,load,1,verifier or load preparation,unresolved_symbol,6173,1912,1966,301,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish,False,False
+B,load,2,verifier or load preparation,pointer_provenance,813,358,346,50,loglevel;cpu_topology_fixup_amd;do_reset,False,False
+B,load,3,verifier or load preparation,btf_prototype,326,129,143,12,bts_update;lpj_setup;root_delay_setup,False,False
+B,load,4,verifier or load preparation,verifier_limit,60,7,10,4,native_write_cr4;__native_tlb_flush_global;xfeature_get_offset,False,False
+B,load,5,verifier or load preparation,offset_bounds,49,22,27,2,load_direct_gdt;perf_arch_instruction_pointer;perf_assign_events,False,False
+B,load,6,verifier or load preparation,memory_bounds,41,8,14,0,debug_alt;x86_fwspec_is_ioapic;x86_fwspec_is_hpet,False,False
+B,load,7,verifier or load preparation,loop_bound,35,4,13,9,tsc_read_refs;regs_query_register_offset;early_parse_cmdline,False,False
+B,load,8,verifier or load preparation,return_abi,20,0,2,8,zhaoxin_get_event_constraints;strict_iomem;__pick_root_entity,False,False
+B,load,9,verifier or load preparation,memory_write_authority,12,11,6,2,idt_invalidate;rcu_segcblist_enqueue;dma_set_mask,False,False
+B,load,10,verifier or load preparation,no_diagnostic,10,4,8,0,bpf_vlog_finalize;bpf_vlog_reverse_ubuf;bpf_mprog_query,False,False
+B,load,11,verifier or load preparation,call_structure,9,3,3,3,get_cpu_cap;parse_lapic;btf_find_by_name_kind,False,False
+B,load,12,verifier or load preparation,btf_metadata,7,5,3,0,enqueue_pushable_dl_task;rcu_segcblist_advance;rcu_segcblist_accelerate,False,False
+B,load,13,verifier or load preparation,other,4,1,1,0,hrtimer_update_next_event;llist_del_first_this;llist_del_first,False,False
+B,load,14,verifier or load preparation,stack,3,2,2,0,sync_regs;zlib_inflate_table;ip6_addr_string,False,False
+B,load,15,verifier or load preparation,field_authority,2,1,1,0,init_scattered_cpuid_features;acpi_resource_to_address64,False,False
+B,load,16,verifier or load preparation,no_diagnostic_store,2,2,0,0,init_entity_runnable_average;__hrtimer_setup,False,False
+B,load,17,verifier or load preparation,global_linkage,1,1,0,0,intel_pebs_isolation_quirk,False,False
+B,load,18,verifier or load preparation,pointer_member_access,1,1,0,0,rcu_segcblist_init,False,False
+B,own,1,body not checked,unresolved_symbol,6173,1912,1966,301,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish,False,False
+B,own,2,body not checked,load_entry,689,385,242,42,bts_update;cpu_topology_fixup_amd;decode_branch_type,False,False
+B,own,3,verifier or load preparation,pointer_provenance,365,109,212,20,do_reset;do_header;do_collect,False,False
+B,own,4,verifier or load preparation,btf_prototype,52,1,17,3,lpj_setup;fixup_bad_iret;e820__mapped_raw_any,False,False
+B,own,5,verifier or load preparation,offset_bounds,43,21,25,2,load_direct_gdt;perf_arch_instruction_pointer;perf_assign_events,False,False
+B,own,6,verifier or load preparation,memory_bounds,35,6,11,0,debug_alt;x86_fwspec_is_ioapic;x86_fwspec_is_hpet,False,False
+B,own,7,verifier or load preparation,verifier_limit,26,3,7,2,native_write_cr4;xfeature_get_offset;ioperm_get,False,False
+B,own,8,verifier or load preparation,loop_bound,22,4,10,9,early_parse_cmdline;__region_intersects;pick_earliest_pushable_dl_task,False,False
+B,own,9,verifier or load preparation,return_abi,17,0,0,8,zhaoxin_get_event_constraints;__pick_root_entity;__pick_first_entity,False,False
+B,own,10,verifier or load preparation,memory_write_authority,12,11,6,2,idt_invalidate;rcu_segcblist_enqueue;dma_set_mask,False,False
+B,own,11,verifier or load preparation,btf_metadata,6,4,3,0,enqueue_pushable_dl_task;rcu_segcblist_advance;rcu_segcblist_accelerate,False,False
+B,own,12,body not checked,blocked_subprogram,4,0,0,0,xstate_calculate_size;get_xsave_addr;__raw_xsave_addr,False,False
+B,own,13,verifier or load preparation,no_diagnostic,3,0,3,0,match_number;ip4_addr_string;ip4_addr_string_sa,False,False
+B,own,14,verifier or load preparation,other,3,1,0,0,hrtimer_update_next_event;llist_del_first_this;llist_del_first,False,False
+B,own,15,verifier or load preparation,no_diagnostic_store,2,2,0,0,init_entity_runnable_average;__hrtimer_setup,False,False
+B,own,16,verifier or load preparation,stack,2,1,2,0,zlib_inflate_table;ip6_addr_string,False,False
+B,own,17,body not checked,global_linkage,1,1,0,0,clockevents_config,False,False
+B,own,18,body not checked,other,1,0,1,0,acpi_ut_check_and_repair_ascii,False,False
+B,own,19,verifier or load preparation,field_authority,1,1,0,0,acpi_resource_to_address64,False,False
+B,own,20,verifier or load preparation,global_linkage,1,1,0,0,intel_pebs_isolation_quirk,False,False
+B,own,21,verifier or load preparation,pointer_member_access,1,1,0,0,rcu_segcblist_init,False,False
+C,compiler,1,compiler,assembly: typed CPU/context storage binding required,1963,1329,1174,273,kernel_init_freeable;trace_initcall_start_cb;do_mount_root,False,False
+C,compiler,2,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1836,825,713,189,__traceiter_initcall_start;__traceiter_initcall_level;__traceiter_initcall_finish,False,False
+C,compiler,3,compiler,assembly: opcode=CLI; effect instruction requires its lowering: CLI,84,52,42,7,intel_pmu_snapshot_arch_branch_stack;intel_pmu_snapshot_branch_stack;cond_local_irq_disable,False,False
+C,compiler,4,compiler,codegen: BPF stack limit exceeded,37,21,35,4,initcall_blacklisted;perf_ibs_handle_irq;intel_pmu_drain_bts_buffer,False,False
+C,compiler,5,compiler,assembly: opcode=STI; effect instruction requires its lowering: STI,32,20,9,4,do_syscall_64;__intel_pmu_snapshot_branch_stack;do_error_trap,False,False
+C,compiler,6,compiler,codegen: unsupported argument ABI,32,15,26,2,__arch_prepare_bpf_trampoline;proc_get_long;rt_mutex_adjust_prio_chain,False,False
+C,compiler,7,compiler,codegen: only small returns supported,19,11,11,0,genregs_set;__x64_sys_sched_setattr;unwind_user_next_common,False,False
+C,compiler,8,compiler,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,14,6,5,6,coredump_task_exit;osq_unlock;bpf_async_update_prog_callback,False,False
+C,compiler,9,compiler,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,13,0,0,common_interrupt;sysvec_x86_platform_ipi;sysvec_thermal,False,False
+C,compiler,10,compiler,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,12,6,4,0,amd_get_event_constraints;amd_put_event_constraints;wake_q_add,False,False
+C,compiler,11,compiler,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,8,3,6,0,__emulate_vsyscall;amd_ibs_init;intel_pmu_lbr_sched_task,False,False
+C,compiler,12,compiler,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,8,4,7,2,fpu_xstate_prctl;ptrace_request;generic_ptrace_peekdata,False,False
+C,compiler,13,compiler,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,7,0,6,0,patch_site;poison_endbr;text_poke_early,False,False
+C,compiler,14,compiler,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,5,2,1,0,__show_regs;exc_debug;exc_debug_kernel,False,False
+C,compiler,15,compiler,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",4,2,4,0,generic_map_update_batch;btf_get_info_by_fd;vt_do_diacrit,False,False
+C,compiler,16,compiler,assembly: opcode=MOV64cr; control-register transfer lacks its reviewed full-width operation,4,3,2,0,load_trampoline_pgtable;__early_make_pgtable;x86_64_start_kernel,False,False
+C,compiler,17,compiler,assembly: opcode=STAC; effect instruction requires its lowering: STAC,4,1,1,0,_copy_from_iter_nocache;csum_and_copy_from_user;csum_and_copy_to_user,False,False
+C,compiler,18,compiler,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,4,0,0,0,default_idle;hlt_play_dead;early_fixup_exception,False,False
+C,compiler,19,compiler,codegen: aggregate returns are not supported,4,2,4,1,find_microcode_in_initrd;next_tgid;find_cpio_data,False,False
+C,compiler,20,compiler,codegen: unsupported LLVM opcode,4,0,4,0,bpf_ebpfos_effect_atomic_fetch_add16;bpf_ebpfos_effect_atomic_xchg16;bpf_ebpfos_effect_atomic_xor8_sign,False,False
+C,compiler,21,compiler,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,1,2,0,arch_install_hw_breakpoint;arch_uninstall_hw_breakpoint;hw_breakpoint_restore,False,False
+C,compiler,22,compiler,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,2,0,0,x86_perf_event_update;icl_update_topdown_event;intel_pmu_save_and_restart_reload,False,False
+C,compiler,23,compiler,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,2,1,1,1,fpu__init_cpu;fpu__init_check_bugs,False,False
+C,compiler,24,compiler,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,0,1,1,tracing_mark_write;disable_trace_on_warning,False,False
+C,compiler,25,compiler,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",2,1,0,0,check_null_seg_clears_base;mm_release,False,False
+C,compiler,26,compiler,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,0,0,0,__rdgsbase_inactive;__wrgsbase_inactive,False,False
+C,compiler,27,compiler,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,1,0,0,setup_init_fpu_buf;xrstors,False,False
+C,compiler,28,compiler,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",2,2,0,0,restore_fpregs_from_fpstate;fpu__clear_user_states,False,False
+C,compiler,29,compiler,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,1,0,0,fpu__init_cpu_xstate;fpu__resume_cpu,False,False
+C,compiler,30,compiler,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,1,1,0,refill_sheaf,False,False
+C,compiler,31,compiler,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,1,1,0,fpu__init_system_generic,False,False
+C,compiler,32,compiler,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,0,1,0,native_machine_emergency_restart,False,False
+C,compiler,33,compiler,assembly: opcode=LTRr; effect instruction requires its lowering: LTRr,1,1,1,0,cpu_init_exception_handling,False,False
+C,compiler,34,compiler,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,1,1,0,mwait_play_dead,False,False
+C,compiler,35,compiler,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,0,0,0,delay_halt_mwaitx,False,False
+C,compiler,36,compiler,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,1,1,0,__switch_to,False,False
+C,compiler,37,compiler,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,0,0,0,native_io_delay,False,False
+C,compiler,38,compiler,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,0,0,0,delay_halt_tpause,False,False
+C,compiler,39,compiler,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,0,0,0,bpf_ebpfos_effect_fpu_wait,False,False
+C,compiler,40,compiler,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,0,0,0,xsaves,False,False
+C,compiler,41,compiler,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,1,0,0,save_fpregs_to_fpstate,False,False
+C,compiler,42,compiler,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,1,1,0,sha256_blocks_phe,False,False
+C,load,1,verifier or load preparation,unresolved_symbol,3109,1214,1149,163,print_unknown_bootoptions;do_initcalls;trace_initcall_finish_cb,False,False
+C,load,2,verifier or load preparation,pointer_provenance,39,14,10,7,x86_pmu_start_txn;x86_pmu_cancel_txn;__x64_sys_sysinfo,False,False
+C,load,3,verifier or load preparation,btf_prototype,38,23,6,3,is_visible;x86_setup_perfctr;intel_pmu_check_period,False,False
+C,load,4,verifier or load preparation,loop_bound,21,8,8,5,__hrtimer_cb_get_time;ktime_get_with_offset;ktime_get_ts64,False,False
+C,load,5,verifier or load preparation,ownership,7,0,0,0,ns_owner;event_trigger_register;event_trigger_unregister,False,False
+C,load,6,verifier or load preparation,memory_write_authority,4,0,0,0,switch_cred_namespaces;btf_df_show;nsproxy_ns_active_get,False,False
+C,load,7,verifier or load preparation,verifier_limit,1,1,0,0,timekeeping_forward_now,False,False
+C,own,1,body not checked,unresolved_symbol,3109,1214,1149,163,print_unknown_bootoptions;do_initcalls;trace_initcall_finish_cb,False,False
+C,own,2,verifier or load preparation,pointer_provenance,32,12,7,4,x86_pmu_start_txn;x86_pmu_cancel_txn;__x64_sys_sysinfo,False,False
+C,own,3,body not checked,load_entry,30,22,8,5,x86_setup_perfctr;bts_update;ioapic_configure_entry,False,False
+C,own,4,verifier or load preparation,btf_prototype,14,2,0,1,is_visible;intel_pmu_check_period;get_data_src,False,False
+C,own,5,verifier or load preparation,loop_bound,11,5,7,5,ktime_get_with_offset;ktime_get_ts64;ktime_get_snapshot,False,False
+C,own,6,verifier or load preparation,ownership,7,0,0,0,ns_owner;event_trigger_register;event_trigger_unregister,False,False
+C,own,7,verifier or load preparation,memory_write_authority,4,0,0,0,switch_cred_namespaces;btf_df_show;nsproxy_ns_active_get,False,False
+C,own,8,verifier or load preparation,verifier_limit,1,1,0,0,timekeeping_forward_now,False,False
+D,compiler,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2205,1037,842,231,__traceiter_initcall_start;__traceiter_initcall_level;__traceiter_initcall_finish,False,False
+D,compiler,2,compiler,assembly: typed CPU/context storage binding required,1901,1277,1136,263,trace_initcall_start_cb;do_mount_root;ptrace_report_syscall_entry,False,False
+D,compiler,3,compiler,assembly: opcode=CLI; effect instruction requires its lowering: CLI,81,51,41,6,intel_pmu_snapshot_arch_branch_stack;intel_pmu_snapshot_branch_stack;cond_local_irq_disable,False,False
+D,compiler,4,compiler,codegen: BPF stack limit exceeded,36,20,34,3,initcall_blacklisted;perf_ibs_handle_irq;intel_pmu_drain_bts_buffer,False,False
+D,compiler,5,compiler,codegen: unsupported argument ABI,32,15,26,2,__arch_prepare_bpf_trampoline;proc_get_long;rt_mutex_adjust_prio_chain,False,False
+D,compiler,6,compiler,assembly: opcode=STI; effect instruction requires its lowering: STI,31,20,9,4,do_syscall_64;__intel_pmu_snapshot_branch_stack;do_error_trap,False,False
+D,compiler,7,compiler,codegen: only small returns supported,18,10,10,0,genregs_set;__x64_sys_sched_setattr;unwind_user_next_common,False,False
+D,compiler,8,compiler,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,14,6,5,6,coredump_task_exit;osq_unlock;bpf_async_update_prog_callback,False,False
+D,compiler,9,compiler,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,13,0,0,common_interrupt;sysvec_x86_platform_ipi;sysvec_thermal,False,False
+D,compiler,10,compiler,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,12,6,4,0,amd_get_event_constraints;amd_put_event_constraints;wake_q_add,False,False
+D,compiler,11,compiler,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,8,4,7,2,fpu_xstate_prctl;ptrace_request;generic_ptrace_peekdata,False,False
+D,compiler,12,compiler,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,7,0,6,0,patch_site;poison_endbr;text_poke_early,False,False
+D,compiler,13,compiler,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,6,2,5,0,__emulate_vsyscall;amd_ibs_init;flush_tlb_kernel_range,False,False
+D,compiler,14,compiler,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,5,2,1,0,__show_regs;exc_debug;exc_debug_kernel,False,False
+D,compiler,15,compiler,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",4,2,4,0,generic_map_update_batch;btf_get_info_by_fd;vt_do_diacrit,False,False
+D,compiler,16,compiler,assembly: opcode=MOV64cr; control-register transfer lacks its reviewed full-width operation,4,3,2,0,load_trampoline_pgtable;__early_make_pgtable;x86_64_start_kernel,False,False
+D,compiler,17,compiler,assembly: opcode=STAC; effect instruction requires its lowering: STAC,4,1,1,0,_copy_from_iter_nocache;csum_and_copy_from_user;csum_and_copy_to_user,False,False
+D,compiler,18,compiler,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,4,0,0,0,default_idle;hlt_play_dead;early_fixup_exception,False,False
+D,compiler,19,compiler,codegen: aggregate returns are not supported,4,2,4,1,find_microcode_in_initrd;next_tgid;find_cpio_data,False,False
+D,compiler,20,compiler,codegen: unsupported LLVM opcode,4,0,4,0,bpf_ebpfos_effect_atomic_fetch_add16;bpf_ebpfos_effect_atomic_xchg16;bpf_ebpfos_effect_atomic_xor8_sign,False,False
+D,compiler,21,compiler,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,1,2,0,arch_install_hw_breakpoint;arch_uninstall_hw_breakpoint;hw_breakpoint_restore,False,False
+D,compiler,22,compiler,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,2,0,0,x86_perf_event_update;icl_update_topdown_event;intel_pmu_save_and_restart_reload,False,False
+D,compiler,23,compiler,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,2,1,1,1,fpu__init_cpu;fpu__init_check_bugs,False,False
+D,compiler,24,compiler,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,0,1,1,tracing_mark_write;disable_trace_on_warning,False,False
+D,compiler,25,compiler,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",2,1,0,0,check_null_seg_clears_base;mm_release,False,False
+D,compiler,26,compiler,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,0,0,0,__rdgsbase_inactive;__wrgsbase_inactive,False,False
+D,compiler,27,compiler,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,1,0,0,setup_init_fpu_buf;xrstors,False,False
+D,compiler,28,compiler,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",2,2,0,0,restore_fpregs_from_fpstate;fpu__clear_user_states,False,False
+D,compiler,29,compiler,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,1,0,0,fpu__init_cpu_xstate;fpu__resume_cpu,False,False
+D,compiler,30,compiler,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,1,1,0,refill_sheaf,False,False
+D,compiler,31,compiler,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,1,1,0,fpu__init_system_generic,False,False
+D,compiler,32,compiler,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,0,1,0,native_machine_emergency_restart,False,False
+D,compiler,33,compiler,assembly: opcode=LTRr; effect instruction requires its lowering: LTRr,1,1,1,0,cpu_init_exception_handling,False,False
+D,compiler,34,compiler,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,1,1,0,mwait_play_dead,False,False
+D,compiler,35,compiler,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,0,0,0,delay_halt_mwaitx,False,False
+D,compiler,36,compiler,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,1,1,0,__switch_to,False,False
+D,compiler,37,compiler,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,0,0,0,native_io_delay,False,False
+D,compiler,38,compiler,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,0,0,0,delay_halt_tpause,False,False
+D,compiler,39,compiler,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,0,0,0,bpf_ebpfos_effect_fpu_wait,False,False
+D,compiler,40,compiler,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,0,0,0,xsaves,False,False
+D,compiler,41,compiler,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,1,0,0,save_fpregs_to_fpstate,False,False
+D,compiler,42,compiler,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,1,1,0,sha256_blocks_phe,False,False
+WK,load,1,verifier or load preparation,unresolved_symbol,6651,2021,2096,314,sysctl_panic_print_handler;check_panic_on_warn;print_tainted,False,False
+WK,load,2,verifier or load preparation,pointer_provenance,892,371,437,50,__request_resource;__insert_resource;do_proc_uint_conv_minmax,False,False
+WK,load,3,verifier or load preparation,btf_prototype,469,191,196,24,tasklet_setup;tasklet_init;copy_siginfo_from_user,False,False
+WK,load,4,verifier or load preparation,loop_bound,163,28,48,63,cpuhp_ap_sync_alive;will_become_orphaned_pgrp;tasklet_unlock_spin_wait,False,False
+WK,load,5,verifier or load preparation,offset_bounds,111,52,52,3,cpuhp_init_state;add_range;add_range_with_merge,False,False
+WK,load,6,verifier or load preparation,verifier_limit,83,18,13,15,parameq;__native_tlb_flush_global;xfeature_get_offset,False,False
+WK,load,7,verifier or load preparation,memory_bounds,66,13,26,3,cpudl_find;set_init_arg;repair_env_string,False,False
+WK,load,8,verifier or load preparation,return_abi,63,6,9,5,strict_iomem;set_lookup;gate_vma_name,False,False
+WK,load,9,verifier or load preparation,memory_write_authority,23,14,8,3,idt_invalidate;default_init;collect_cpu_info,False,False
+WK,load,10,verifier or load preparation,no_diagnostic,16,4,10,0,__apply_relocation;bpf_local_irq_restore;bpf_local_irq_save,False,False
+WK,load,11,verifier or load preparation,call_structure,15,3,6,3,get_cpu_cap;clear_cpu_cap;do_clear_cpu_cap,False,False
+WK,load,12,verifier or load preparation,btf_metadata,9,9,1,0,sched_idle_set_state;enqueue_pushable_dl_task;rcu_segcblist_advance,False,False
+WK,load,13,verifier or load preparation,global_linkage,8,6,2,0,intel_pebs_isolation_quirk;ftrace_kill;ftrace_reset_array_ops,False,False
+WK,load,14,verifier or load preparation,other,8,3,3,0,i8259A_suspend;l1d_flush_parse_cmdline;hrtimer_update_next_event,False,False
+WK,load,15,verifier or load preparation,field_authority,7,4,4,0,init_rt_rq;cyc2ns_init_secondary_cpus;init_scattered_cpuid_features,False,False
+WK,load,16,verifier or load preparation,memory_alignment,7,2,0,1,bpf_prog_sub;tracer_tracing_enable;tracer_tracing_disable,False,False
+WK,load,17,verifier or load preparation,stack,3,2,2,0,sync_regs;zlib_inflate_table;ip6_addr_string,False,False
+WK,load,18,verifier or load preparation,no_diagnostic_store,1,1,0,0,__hrtimer_setup,False,False
+WK,own,1,body not checked,unresolved_symbol,6651,2021,2096,314,sysctl_panic_print_handler;check_panic_on_warn;print_tainted,False,False
+WK,own,2,verifier or load preparation,pointer_provenance,654,245,337,37,__insert_resource;do_proc_uint_conv_minmax;do_proc_uint_conv,False,False
+WK,own,3,body not checked,load_entry,568,321,255,35,tasklet_setup;tasklet_init;__request_resource,False,False
+WK,own,4,verifier or load preparation,btf_prototype,111,8,29,5,copy_siginfo_from_user;cpus_share_smt;cpus_share_cache_shard,False,False
+WK,own,5,verifier or load preparation,offset_bounds,102,51,49,3,cpuhp_init_state;add_range;add_range_with_merge,False,False
+WK,own,6,verifier or load preparation,loop_bound,88,25,18,55,cpuhp_ap_sync_alive;will_become_orphaned_pgrp;tasklet_unlock_spin_wait,False,False
+WK,own,7,verifier or load preparation,memory_bounds,57,9,22,3,cpudl_find;set_init_arg;repair_env_string,False,False
+WK,own,8,verifier or load preparation,return_abi,57,4,7,5,set_lookup;gate_vma_name;amd_get_event_constraints_f15h,False,False
+WK,own,9,verifier or load preparation,verifier_limit,45,13,9,11,xfeature_get_offset;init_amd_cacheinfo;native_write_cr4,False,False
+WK,own,10,verifier or load preparation,memory_write_authority,22,14,7,3,idt_invalidate;default_init;collect_cpu_info,False,False
+WK,own,11,verifier or load preparation,global_linkage,8,6,2,0,intel_pebs_isolation_quirk;ftrace_kill;ftrace_reset_array_ops,False,False
+WK,own,12,verifier or load preparation,btf_metadata,7,7,1,0,sched_idle_set_state;enqueue_pushable_dl_task;swiotlb_dev_init,False,False
+WK,own,13,verifier or load preparation,memory_alignment,7,2,0,1,bpf_prog_sub;tracer_tracing_enable;tracer_tracing_disable,False,False
+WK,own,14,verifier or load preparation,field_authority,5,3,3,0,cyc2ns_init_secondary_cpus;hrtimers_cpu_starting;get_callchain_entry,False,False
+WK,own,15,verifier or load preparation,no_diagnostic,5,0,4,0,bpf_local_irq_restore;bpf_local_irq_save;match_number,False,False
+WK,own,16,verifier or load preparation,other,5,3,0,0,hrtimer_update_next_event;llist_del_first_this;llist_del_first,False,False
+WK,own,17,body not checked,blocked_subprogram,4,0,0,0,xstate_calculate_size;get_xsave_addr;__raw_xsave_addr,False,False
+WK,own,18,body not checked,global_linkage,2,2,0,0,init_dl_rq;clockevents_config,False,False
+WK,own,19,verifier or load preparation,stack,2,1,2,0,zlib_inflate_table;ip6_addr_string,False,False
+WK,own,20,body not checked,other,1,0,1,0,acpi_ut_check_and_repair_ascii,False,False
+WK,own,21,verifier or load preparation,no_diagnostic_store,1,1,0,0,__hrtimer_setup,False,False

@@ -1,0 +1,2 @@
+function,source_id,A_bytes,B_bytes,whole_ELF_equal,instructions_equal,BTF_equal,permissions_compared,B_verdict_reused_for_A
+__radix_tree_lookup,20665,14656,14648,False,True,False,False,False

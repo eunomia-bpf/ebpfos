@@ -1,0 +1,9 @@
+image,index,function,variant,rc,own_body_verdict,protocol_rule_used,verifier_class,verifier_message,load_verifier_class,load_verifier_message,failed_subprogram
+baseline,0,__radix_tree_lookup,plain,-22,rejected,False,loop_bound,infinite loop detected at insn 50,loop_bound,infinite loop detected at insn 50,__radix_tree_lookup
+baseline,1,__radix_tree_lookup,E,-22,rejected,False,loop_bound,infinite loop detected at insn 50,loop_bound,infinite loop detected at insn 50,__radix_tree_lookup
+baseline,2,rb_next_postorder,plain,-22,rejected,False,loop_bound,infinite loop detected at insn 27,loop_bound,infinite loop detected at insn 27,rb_next_postorder
+baseline,3,rb_next_postorder,E,-22,rejected,False,loop_bound,infinite loop detected at insn 27,loop_bound,infinite loop detected at insn 27,rb_next_postorder
+candidate,0,__radix_tree_lookup,plain,-22,rejected,False,loop_bound,infinite loop detected at insn 50,loop_bound,infinite loop detected at insn 50,__radix_tree_lookup
+candidate,1,__radix_tree_lookup,E,-22,rejected,True,return_abi,At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem),return_abi,At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem),__radix_tree_lookup
+candidate,2,rb_next_postorder,plain,-22,rejected,False,loop_bound,infinite loop detected at insn 27,loop_bound,infinite loop detected at insn 27,rb_next_postorder
+candidate,3,rb_next_postorder,E,0,admitted,True,,,,,

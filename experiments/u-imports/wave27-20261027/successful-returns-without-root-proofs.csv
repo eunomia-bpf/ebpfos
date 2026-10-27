@@ -1,0 +1,5 @@
+cohort,function,id,rc,own_body_verdict,load_verification,verification,counted_as_independent_admission
+WK,init_dl_rq,4693,0,not_checked,not_global,not_global,False
+WK,clockevents_config,6564,0,not_checked,not_global,not_global,False
+A,clockevents_config,6564,0,not_checked,not_global,not_global,False
+B,clockevents_config,6564,0,not_checked,not_global,not_global,False
