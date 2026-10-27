@@ -2261,3 +2261,13 @@ completed shared C-D compiler integration readback,C_guest_independent_body_proo
 completed shared C-D compiler integration readback,C_guest_complete_load,False,P/WK,,experiments/wk-CD-integration-20261027/guest.csv
 completed shared C-D compiler integration readback,entry_bindings_replayed,False,P/WK,,experiments/wk-CD-integration-20261027/config.json
 completed shared C-D compiler integration readback,defaults_changed,False,P/WK,,experiments/wk-CD-integration-20261027/config.json
+completed entry module preload control,actual_KVM_guests,4,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,valid_module_guests,2,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,invalid_module_guests,2,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,retained_existing_bindings,1,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,new_census_bindings,0,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,native_equal_compiled_workloads,5,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,entry_byte_checks,5,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,host_controls,9,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,whole_image_frozen_replay,False,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,framework_changes_committed,False,WK,,experiments/wk-entry-module-preload-20261027/summary.csv

@@ -1,0 +1,3 @@
+control,elapsed_seconds,returncode,scope
+valid-module,41.68250391725451,0,includes runtime preparation and both guest boots; no per-call speed claim
+invalid-module,23.45506999734789,1,includes runtime preparation and both guest boots; no per-call speed claim
