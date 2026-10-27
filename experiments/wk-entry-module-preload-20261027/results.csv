@@ -1,5 +1,5 @@
 control,arm,module_load_rc,commands,workloads,native_equal,entry_binding,controller_started,new_census_binding
-valid-module,native,0,0,1,True,none,True,False
+valid-module,native,0,0,1,True,none,False,False
 valid-module,compiled,0,4,5,True,retained existing int_sqrt,True,False
 invalid-module,native,8,0,0,not run,none,False,False
 invalid-module,compiled,8,0,0,not run,none,False,False
