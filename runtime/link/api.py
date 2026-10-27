@@ -1,12 +1,13 @@
-"""The object-linking library used by the rt command and experiments.
+"""The component library used by the RT command and experiments.
 
-Selections affect objects created by subsequent workloads. Existing objects
-keep their operations and code leases. Shared-object selections affect all
-users of that object and are restored by unlink. Native versions remain staged exceptions.
+Components discovers Linux declarations. ComponentVersion and ComponentLink
+use BPF objects, libbpf skeletons, program fds and entry links. Session retains
+the object-view interface for replay on its recorded older kernel images.
 """
 import json
 from pathlib import Path
 from runtime.link.components import Components
+from runtime.link.component_version import ComponentVersion, ComponentLink
 
 
 class Session:

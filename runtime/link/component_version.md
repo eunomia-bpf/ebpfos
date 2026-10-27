@@ -1,0 +1,88 @@
+# Component versions
+
+`runtime.link.api` exposes `Components`, `ComponentVersion` and `ComponentLink`.
+`tools/rt.py components` is their command interface. Discovery forms the catalog
+from Linux operations tables, syscall groups, configured Kbuild objects and
+subsystems. See [components](../../docs/design/components.md) and
+[linking](../../docs/design/linking.md) for the complete target interface.
+
+This first BPF-object loader implements global entry links. Cgroup and object
+binding return EOPNOTSUPP; their integration is pending. Native program
+descriptors and automatically generated operations-table objects are pending.
+The [execution report and CSVs](../../experiments/rt-linking/component-objects-20261027/analysis.md)
+cover an automatically discovered, two-method scalar fixture. The Linux catalog
+continues to report zero replaceable components until owned types and final
+entry/inline coverage are complete.
+
+## Object and library
+
+One ELF object contains one program per catalog member. Its program sections
+are `component/<source member symbol>`. Root program names and ELF order may
+vary. The library opens a dynamic libbpf skeleton, requires the complete member
+set, and records entries in sorted source-name order. Internal subprograms are
+ordinary direct BPF calls. `load()` invokes the upstream verifier/JIT; it does
+not activate the version. All members carry the existing component-program
+flag and BTF target information. This adds nothing to the version's call path.
+
+Linux source compilation, the existing differential contracts, closure and
+shared/owned-type checks, and final inline-unit preparation must precede
+publication. The scalar fixture's source contracts are checked before the KVM
+run. These checks are not yet integrated into the general object-loading API;
+an arbitrary ELF object and catalog are not sufficient evidence of a safe
+Linux component replacement. The kernel retains its BTF/ABI, permission and
+context checks on link creation/update.
+
+```python
+from runtime.link.api import Components, ComponentVersion
+
+component = Components.open('catalog.json.gz').get('operations:example_ops')
+with ComponentVersion(component, 'version.o') as version:
+    version.load(logs='/var/tmp/component-logs')
+    version.pin('/sys/fs/bpf/example_v1')
+    with version.bind(scope='global', module='example_provider') as link:
+        link.pin('/sys/fs/bpf/example_link')
+        print(link.info())
+```
+
+Omit `module` for vmlinux targets. A version owns its program fds; a link owns
+one multi-target `bpf_link` fd. Closing Python/C owners closes those fds. Pins
+retain them independently. Reopen a version with `pinned=True`, or a link with
+`ComponentLink.open(pin)`. `link.update(version, expected=previous)` passes the
+complete ordered program arrays through BPF_LINK_UPDATE. A stale expected
+version refuses without changing the active generation. `unlink(pin=...)`
+detaches the link and removes its pin. Closing the last unpinned link also
+restores the original native targets. BPF retirement can outlive the creator;
+module cleanup must wait for stock reference retirement.
+
+The C API is [component_version.h](component_version.h), implemented with
+upstream libbpf in [component_version.c](component_version.c). Functions return
+negative errno values (or a nonnegative fd); owners must call close. Build
+with `build_library(work, kernel_source=...)` against the matching kernel SDK,
+or supply an already built library using `RT_COMPONENT_LIBRARY` or `--library`.
+Rebuilding atomically replaces the shared library file so existing mappings
+remain valid. The libbpf changes are in kernel commit
+`0c22eaa5c537fcd7f02548e9c27b3c49866fefa6`.
+
+## Command
+
+The existing command discovers/lists components and manages versions and
+links. All examples use the same catalog component. Mount bpffs first.
+
+```sh
+python3 tools/rt.py components list --catalog catalog.json.gz
+python3 tools/rt.py components load --catalog catalog.json.gz --component operations:example_ops --object version.o --pin /sys/fs/bpf/example_v1
+python3 tools/rt.py components bind --catalog catalog.json.gz --component operations:example_ops --version-pin /sys/fs/bpf/example_v1 --scope global --module example_provider --pin /sys/fs/bpf/example_link
+python3 tools/rt.py components list --link-pin /sys/fs/bpf/example_link
+python3 tools/rt.py components update --catalog catalog.json.gz --component operations:example_ops --version-pin /sys/fs/bpf/example_v2 --expected-version-pin /sys/fs/bpf/example_v1 --link-pin /sys/fs/bpf/example_link
+python3 tools/rt.py components unlink --link-pin /sys/fs/bpf/example_link
+python3 tools/rt.py components unload --catalog catalog.json.gz --component operations:example_ops --version-pin /sys/fs/bpf/example_v1
+```
+
+Load `example_v2` before update. `link` is the global spelling of `bind`.
+`list --catalog ... --component ... --version-pin ...` inspects pinned programs.
+Commands return JSON, including real program/link IDs and libbpf version;
+errors retain errno in stderr JSON. Failed pin creation removes only the new
+partial directory and preserves any existing directory.
+
+The earlier `Session` API remains for frozen historical image replays. New
+component versions use the BPF API above.

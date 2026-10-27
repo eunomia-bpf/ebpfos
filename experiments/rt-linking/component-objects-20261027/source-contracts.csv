@@ -1,0 +1,7 @@
+version,function,source_effects_equal,source_effects_within_contract,batch_allowed,reason,differences
+same,rt_component_a,0,1,1,differential_effects_within_contract,0
+same,rt_component_b,0,1,1,differential_effects_within_contract,0
+second,rt_component_a,0,1,1,differential_effects_within_contract,0
+second,rt_component_b,0,1,1,differential_effects_within_contract,0
+changed,rt_component_a,0,0,0,affected_effects_differ,1
+changed,rt_component_b,0,0,0,affected_effects_differ,1

@@ -1,0 +1,37 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+#ifndef RT_COMPONENT_VERSION_H
+#define RT_COMPONENT_VERSION_H
+#include <stddef.h>
+#include <stdint.h>
+struct rt_component_version;
+/* Members and entries come from the compiler catalog, never a per-table C API.
+ * Every program section is component/<member>. All entries are sorted once,
+ * so create, update and expected-program arrays have the same ordering.
+ * This cold object API adds nothing to a replaced function's call path.
+ */
+int rt_component_version_open(const char *object, const char *const *members,
+                             size_t count, const char *const *entries, size_t entry_count,
+                             struct rt_component_version **out);
+int rt_component_version_reopen(const char *directory, const char *const *members,
+                               size_t count, const char *const *entries, size_t entry_count,
+                               struct rt_component_version **out);
+int rt_component_version_load(struct rt_component_version *version, const char *log_directory);
+int rt_component_version_pin(struct rt_component_version *version, const char *directory);
+int rt_component_version_unpin(struct rt_component_version *version, const char *directory);
+void rt_component_version_close(struct rt_component_version *version);
+size_t rt_component_version_count(const struct rt_component_version *version);
+const char *rt_component_version_member(const struct rt_component_version *version, size_t index);
+int rt_component_version_program(const struct rt_component_version *version, size_t index);
+int rt_component_version_link(struct rt_component_version *version, const char *module);
+int rt_component_version_update(struct rt_component_version *version, int link,
+                                const struct rt_component_version *expected);
+int rt_component_link_open(const char *pin);
+int rt_component_link_pin(int link, const char *pin);
+int rt_component_link_detach(int link);
+int rt_component_link_info(int link, uint32_t *targets, uint32_t *programs,
+                           uint32_t *count, uint32_t *revision, uint32_t *detached,
+                           uint32_t *btf_object_id);
+int rt_component_program_info(int fd, uint32_t *id, uint32_t *type);
+const char *rt_component_program_type(uint32_t type);
+const char *rt_component_libbpf_version(void);
+#endif
