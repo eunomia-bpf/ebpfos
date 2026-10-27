@@ -1,0 +1,143 @@
+rank,cause,functions,owner,examples
+1,dependency not compiled,10916,P/U/V/SC (callees),IO_APIC_get_PCI_irq_vector; MP_bus_info; MP_ioapic_info
+2,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2205,SC,ZSTD_DCtx_loadDictionary_advanced; ZSTD_DCtx_refDDict; ZSTD_DCtx_reset
+3,assembly: typed CPU/context storage binding required,1901,U,___migrate_enable; __acpi_probe_device_table; __alloc_frozen_pages_noprof
+4,component_link: component unit ABI mismatch: <symbol>,470,V,__acpi_dev_get_resources; __acpi_power_on; __bpf_dynptr_data
+5,btf_prototype: Caller passes invalid args into func## ('<symbol>'),275,V,FSE_readNCount_bmi2; ZSTD_decompressBegin_usingDict; __anon_vma_interval_tree_augment_rotate
+6,pointer_provenance: # invalid mem access 'scalar',228,V,__bpf_list_del; __find_governor; __ftrace_hash_rec_update
+7,"pointer_provenance: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",178,V,__add_hash_entry; __bpf_lru_node_move; __bpf_lru_node_move_to_free
+8,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,126,V,FSE_buildDTable_internal; FSE_buildDTable_wksp; FSE_decompress_wksp_bmi2
+9,pointer_provenance: # invalid mem access '<symbol>',101,V,__destroy_inode; __device_links_supplier_defer_sync; __isolate_free_page
+10,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",90,V,FSE_readNCount_body_bmi2; HUF_fillDTableX2ForWeight; HUF_readDTableX1_wksp
+11,loop_bound: infinite loop detected at insn #,88,U,ZSTD_decompressBound; ZSTD_findDecompressedSize; __acpi_acquire_global_lock
+12,batch_process: load preparation process killed by signal #,86,WK,__bpf_async_init; __initstub__kmod_8250__343_351_serial8250_init6; __initstub__kmod_amd_pstate__732_2322_amd_pstate_init6
+13,assembly: opcode=CLI; effect instruction requires its lowering: CLI,81,P,___ratelimit; ___slab_alloc; __folio_batch_add_and_move
+14,pointer_provenance: # invalid mem access 'mem_or_null',70,V,HUF_readDTableX2_wksp; ZSTD_buildSeqTable; __ioread64_hi_lo
+15,pointer_provenance: # type=scalar expected=fp,52,V,acpi_ps_init_op; auxiliary_match_id; bitmap_list_string
+16,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,42,V,__initstub__kmod_core__1269_8858_migration_initearly; account_system_index_time; acpi_processor_power_init_bm_check
+17,codegen: BPF stack limit exceeded,37,U,HUF_readStats; ZSTD_decompressBlock_internal; ZSTD_decompressSequencesLong_bmi2
+18,verifier_limit: The sequence of # jumps is too complex.,36,U,ZSTD_decompressionMargin; ZSTD_findFrameCompressedSize; __absent_pages_in_range
+19,"memory_bounds: invalid access to map value, value_size=# off=# size=#",34,V,ZSTD_findFrameSizeInfo; __add_preferred_console; __control_devkmsg
+20,codegen: unsupported argument ABI,33,V,HUF_readStats_body_bmi2; HUF_readStats_wksp; ZSTD_decompressMultiFrame
+21,assembly: opcode=STI; effect instruction requires its lowering: STI,31,P,__cancel_work; __intel_pmu_snapshot_branch_stack; _prb_commit
+22,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,30,V,ZSTD_DDictHashSet_emplaceDDict; ZSTD_decompressBegin_usingDDict; __g_next
+23,assembly: pointer exchange requires source alignment and typed pointer storage,26,V,__bpf_list_add; __free_rcu; __genradix_free
+24,return_abi: At subprogram exit the register # is not a scalar value (map_value),24,V,ZSTD_getErrorName; acpi_device_hid; acpi_ut_get_region_name
+25,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",22,V,ZSTD_copyDCtx; __dequeue_entity; __remove_shared_vm_struct
+26,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",19,V,__rht_bucket_nested; acpi_ut_strlwr; acpi_ut_strupr
+27,btf_prototype: arg## fixed memory cannot erase typed write authority,18,V,__enqueue_entity; __execute_only_pkey; __file_ref_put
+28,call_structure: recursive call,15,SC,bpf_core_match_member; btf_find_by_name_kind; btf_integer_return
+29,codegen: only small returns supported,14,V,__getname_maybe_null; __x64_sys_sched_setattr; __x64_sys_settimeofday
+30,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P,common_interrupt; do_softirq; fred_sysvec_reboot
+31,memory_write_authority: pointer store: destination is not writable,13,V,bpf_list_pop_back; bpf_list_pop_front; check_scalar_ids
+32,"pointer_provenance: # type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",12,V,__xa_clear_mark; __xa_set_mark; acpi_dev_resource_address_space
+33,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",11,V,__device_links_queue_sync_state; folio_batch_remove_exceptionals; nvl_latency_data
+34,return_abi: At subprogram exit the register # is not a scalar value (mem),11,V,bdi_dev_name; bpf_iter_bits_next; devinfo_next
+35,batch_timeout: load preparation exceeded compiler timeout,10,WK,__initstub__kmod_trace__601_9253_tracer_init_tracefs5; __x64_sys_bpf; acpi_boot_init
+36,verifier_limit: BPF program is too large. Processed # insn,10,U,__cpa_flush_tlb; acpi_os_name_setup; cacheinfo_amd_init_llc_id
+37,btf_metadata: pointer store: stored value is not a BTF pointer,9,V,__hrtimer_get_next_event; acpi_scan_add_handler; device_set_of_node_from_dev
+38,component_link: component unit duplicate state needs binding: pmu,9,SC,__initstub__kmod_bts__425_646_bts_initearly; amd_pmu_init; bts_event_add
+39,no_diagnostic,9,V,HUF_decompress1X_DCtx_wksp; ZSTD_decodeLiteralsBlock; ZSTD_decodeLiteralsBlock_wrapper
+40,"offset_bounds: # is ptr_<type> invalid variable offset: off=#, var_off=(#; #)",9,V,add_range_with_merge; check_deadlock_AA; check_ids
+41,pointer_provenance: # bitwise operator |= on pointer prohibited,9,V,ip6_addr_string_sa; kstrtoint_from_user; kstrtoll_from_user
+42,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,8,V,__x64_sys_getdents; __x64_sys_getdents64; __x64_sys_gettimeofday
+43,global_linkage: callback function not static,8,V,bpf_jit_get_func_addr; ftrace_kill; ftrace_reset_array_ops
+44,memory_write_authority: # cannot write into rdonly_untrusted_mem,8,V,arena_vm_open; dma_set_mask; perf_output_copy
+45,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,8,V,ZSTD_estimateDStreamSize_fromFrame; ZSTD_getDecompressedSize; ZSTD_getDictID_fromFrame
+46,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,8,V,boot_params_data_read; copy_bootdata; hw_breakpoint_arch_parse
+47,"pointer_provenance: # pointer arithmetic on ptr_or_null_ prohibited, null-check it first",8,V,clear_nlink; drop_nlink; inc_nlink
+48,"pointer_provenance: # type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",8,V,__free_one_page; __insert_resource; nbcon_enter_unsafe
+49,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,7,P,__static_call_transform; __static_call_update_early; do_sync_core
+50,component_link: component unit duplicate state needs binding: init_uts_ns,7,SC,__initstub__kmod_pid__670_877_pid_namespace_sysctl_init4; __initstub__kmod_syscall_common__445_42_trace_init_flags_sys_enterearly; __initstub__kmod_syscall_common__447_66_trace_init_flags_sys_exitearly
+51,field_authority: pointer store: field authority missing for func## type=# off=# size=#,7,U,acpi_resource_to_address64; cyc2ns_init_secondary_cpus; get_callchain_entry
+52,memory_alignment: misaligned access off (#; #)+# size #,7,V,bpf_kptr_xchg; bpf_prog_add; bpf_prog_inc
+53,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",7,V,bpf_remove_insns; check_fastcall_stack_contract; compute_scc_callchain
+54,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,6,P,__emulate_vsyscall; __x64_sys_sendfile; amd_ibs_init
+55,"pointer_provenance: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",6,V,__srcu_read_lock; __srcu_read_unlock; dec_node_page_state
+56,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),6,V,seq_list_start_head; seq_list_start_head_rcu; sg_last
+57,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,5,P,__show_regs; exc_debug; exc_debug_kernel
+58,btf_prototype: arg## byte buffer cannot erase untrusted provenance,5,V,copy_siginfo_from_user; input_event_from_user; input_ff_effect_from_user
+59,memory_bounds: access beyond BTF type bounds,5,V,first_usable_entry; intel_guest_get_msrs; timerqueue_linked_add
+60,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'",5,V,bpf_copy_from_user; bpf_copy_to_user; kfifo_copy_from_user
+61,offset_bounds: value -# makes map_value pointer be out of bounds,5,V,btf_find_decl_tag_value; microcode_fini_cpu_amd; mouse_reporting
+62,pointer_provenance: Possibly NULL pointer passed to trusted arg0,5,V,bpf_ebpfos_x86_clflush; bpf_ebpfos_x86_clflushopt; bpf_ebpfos_x86_clwb
+63,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",4,P,btf_get_info_by_fd; generic_map_update_batch; vt_do_diacrit
+64,assembly: opcode=MOV64cr; control-register transfer lacks its reviewed full-width operation,4,P,__early_make_pgtable; initialize_tlbstate_and_flush; load_trampoline_pgtable
+65,assembly: opcode=STAC; effect instruction requires its lowering: STAC,4,P,_copy_from_iter_nocache; copy_user_flushcache; csum_and_copy_from_user
+66,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,4,P,acpi_idle_play_dead; default_idle; early_fixup_exception
+67,blocked_subprogram: verifier_limit,4,U,__raw_xsave_addr; get_xsave_addr; iov_iter_alignment
+68,codegen: unimplemented opcode,4,U,bpf_ebpfos_effect_atomic_cmpxchg8; bpf_ebpfos_effect_atomic_fetch_add16; bpf_ebpfos_effect_atomic_xchg16
+69,no_diagnostic: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,4,V,bpf_mprog_query; bpf_vlog_finalize; bpf_vlog_reverse_ubuf
+70,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,4,V,collect_event; cpuidle_poll_time; intel_commit_scheduling
+71,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,4,V,add_range; find_entry; sort_extable
+72,return_abi: At subprogram exit the register # is not a scalar value (mem_or_null),4,V,finish_no_open; rtc_str; strnstr
+73,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_or_null_),4,V,__dev_fwnode; __dev_fwnode_const; kernfs_root_to_node
+74,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P,arch_install_hw_breakpoint; arch_uninstall_hw_breakpoint; hw_breakpoint_restore
+75,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P,icl_update_topdown_event; intel_pmu_save_and_restart_reload; x86_perf_event_update
+76,codegen: aggregate returns are not supported,3,V,find_microcode_in_initrd; format_decode; next_tgid
+77,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",3,V,insert_vmap_area_augment; repair_env_string; set_init_arg
+78,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,3,V,bpf_adj_branches; perf_assign_events; rb_range_meta
+79,other: pointer store: immediate is not a nullable null pointer,3,V,llist_del_first; llist_del_first_this; set_secondary_fwnode
+80,"pointer_provenance: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",3,V,__put_unused_fd; vm_area_add_early; vm_area_register_early
+81,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),3,V,get_device; kobject_get; llist_reverse_order
+82,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,2,P,fpu__init_check_bugs; fpu__init_cpu
+83,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,P,disable_trace_on_warning; tracing_mark_write
+84,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",2,P,check_null_seg_clears_base; mm_release
+85,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P,__rdgsbase_inactive; __wrgsbase_inactive
+86,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,P,setup_init_fpu_buf; xrstors
+87,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",2,P,fpu__clear_user_states; restore_fpregs_from_fpstate
+88,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,P,fpu__init_cpu_xstate; fpu__resume_cpu
+89,btf_prototype: arg## has invalid combination of tags,2,V,bpf_dynptr_adjust; bpf_dynptr_clone
+90,global_linkage: load succeeded without independent global-root prototype verification,2,V,clockevents_config; init_dl_rq
+91,offset_bounds: value -# makes mem pointer be out of bounds,2,V,__collect_linked_regs; groups_sort
+92,offset_bounds: value -# makes ptr_ pointer be out of bounds,2,V,acpi_idle_lpi_enter; update_saved_topdown_regs
+93,other: pointer store: stored value is untrusted or expired,2,V,hrtimer_update_next_event; set_primary_fwnode
+94,other: type_id=# offset=# size=# Invalid size,2,V,i8259A_suspend; l1d_flush_parse_cmdline
+95,"pointer_provenance: # pointer arithmetic on rdonly_mem_or_null prohibited, null-check it first",2,V,memcpy_fromio; sysfs_get_uname
+96,pointer_provenance: nonzero byte count requires a non-NULL buffer,2,V,__copy_siginfo_from_user; acpi_ut_safe_strncat
+97,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),2,V,power_supply_get_drvdata; thermal_zone_device_priv
+98,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,P,refill_sheaf
+99,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,P,fpu__init_system_generic
+100,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P,native_machine_emergency_restart
+101,assembly: opcode=LTRr; effect instruction requires its lowering: LTRr,1,P,cpu_init_exception_handling
+102,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,P,mwait_play_dead
+103,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,P,delay_halt_mwaitx
+104,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,P,__switch_to
+105,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,V,native_io_delay
+106,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,P,delay_halt_tpause
+107,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,P,bpf_ebpfos_effect_fpu_wait
+108,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P,xsaves
+109,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,P,save_fpregs_to_fpstate
+110,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,P,sha256_blocks_phe
+111,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,1,V,bpf_check_uarg_tail_zero
+112,btf_prototype: arg## probe-only provenance cannot establish nonnull,1,V,ebpfos_step_program_needs_scope
+113,"codegen: aggregate returns are not supported
+
+bpf_natural_spills find_cpio_data slots=#",1,V,find_cpio_data
+114,"codegen: only small returns supported
+
+bpf_natural_spills __x64_sys_mount slots=#",1,V,__x64_sys_mount
+115,"codegen: only small returns supported
+
+bpf_natural_spills copy_mnt_id_req slots=#",1,V,copy_mnt_id_req
+116,"codegen: only small returns supported
+
+bpf_natural_spills exit_robust_list slots=#",1,V,exit_robust_list
+117,"codegen: only small returns supported
+
+bpf_natural_spills genregs_set slots=#",1,V,genregs_set
+118,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",1,V,idt_invalidate
+119,no_diagnostic_store,1,U,__hrtimer_setup
+120,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,1,V,ladder_select_state
+121,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,1,V,sort_range
+122,other: libbpf: failed to alloc map '<symbol>' content buffer: -EINVAL,1,V,acpi_ut_check_and_repair_ascii
+123,"pointer_provenance: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",1,V,enqueue_pushable_task
+124,"pointer_provenance: # type=ptr_ expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted",1,V,power_supply_match_device_by_name
+125,"pointer_provenance: # type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",1,V,radix_tree_tag_clear
+126,"pointer_provenance: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,V,bpf_rbtree_remove
+127,return_abi: At subprogram exit the register # is not a scalar value (ptr_),1,V,nbcon_get_cpu_emergency_nesting
+128,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),1,V,perf_cpu_task_ctx
+129,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),1,V,exact_match
+130,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,1,U,sync_regs
+131,stack: invalid variable-offset write to stack # var_off=(#; #) off=# size=#,1,U,zlib_inflate_table
+132,stack: invalid write to stack # off=# size=#,1,U,ip6_addr_string

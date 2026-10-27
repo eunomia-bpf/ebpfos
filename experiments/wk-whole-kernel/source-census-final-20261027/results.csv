@@ -1,0 +1,24 @@
+metric,value
+original_functions,20965
+added_units,629
+compiled_originals,16539
+compiled_added_units,487
+original_body_verified_in_own_load,3315
+original_body_verified_in_any_load,3318
+original_complete_loads,3120
+original_source_call_closures_complete,3070
+added_body_verified_in_own_load,58
+added_complete_loads,58
+real_KVM_load_records,11775
+exact_reused_KVM_records,11771
+fresh_KVM_load_records,4
+source_preparations_remaining,0
+source_preparation_original_timeouts,111
+source_preparation_recovered,4
+source_preparation_repeated_timeout,10
+source_preparation_ABI_mismatch,11
+source_preparation_class_repeat_cancelled,86
+fully_proven_originals,unknown
+kernel_booting_as_verified_eBPF,not demonstrated
+new_entry_binding_count,pending
+historical_verified_in_place,1465
