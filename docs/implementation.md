@@ -25,6 +25,11 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
      - the linker library and command on libbpf (RT);
      - the guest package (WK).
      Experiment directories keep only config, CSV and analysis.
+   - **Temporary lanes**, which stop themselves when their task is done:
+     - ORGE: one census and evaluation command, and the guest package;
+     - ORGC: one compiler driver;
+     - ORGD: `acceptance-pocs.md` rewritten as current claims, lessons merged, leftover experiment code slimmed;
+     - ORGT: one test framework (pytest, LLVM lit, one `make test` and one `make kvm-test`), with obsolete tests deleted and the failing tests fixed or deleted, each with its reason recorded.
 1. **Unblock callers.**
    - A function with an unlowerable construct stays native as a whole, and its callers compile against it (P).
    - Unclosed indirect calls follow option C (P).
@@ -32,10 +37,21 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
 3. **Dyn link in eBPF form** ([design/linking.md](design/linking.md)):
    - an entry-replacement bpf_link, the native program type, cgroup selection, generated operations-table objects and bpftool (V);
    - component discovery, and the library and command (RT, [design/components.md](design/components.md)).
+   - Switch points are component entry points ([design/components.md](design/components.md)):
+     - make every entry point switchable, using call-site switching for `noinstr` entry points (V);
+     - draw component boundaries and entry points automatically, including callers that inline across components (RT);
+     - report coverage as replaceable components and the functions they cover.
 4. **LLVM and verifier.**
    - Frames over 512 bytes and the x86 calling convention, through the LLVM BPF backend, the JIT and the verifier (P).
    - Raised verifier budgets and field-range facts for loop bounds (U after the PoC; [design/verifier-scope.md](design/verifier-scope.md)).
 5. **Census after each step**, reported by tier (WK).
+   - **Make it fast.** It currently takes 24 hours or more: compilation about 3 hours, verifier loads about 20 hours with preparation retries, entry checks about 4 hours.
+     - Run three to four guests in parallel, within the memory rule; today it runs one.
+     - Use larger batches per guest boot, with a persistent guest.
+     - Reuse results for units whose inputs did not change, whether compile, verifier or entry results.
+     - Record functions that fail the same way, rather than retrying them.
+
+     Targets: a full census in under 6 hours, and an incremental one in under 2 hours.
 6. **Then:**
    - land options A–D (P);
    - E, F and the differential check (U);

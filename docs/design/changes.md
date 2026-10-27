@@ -23,3 +23,10 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
   - verifier budgets are raised where the whole image needs it, and the verifier is modified with generic rules;
   - the LLVM BPF backend, the JIT and the verifier gain frames larger than 512 bytes and the x86 calling convention (a sixth argument, aggregates by value);
   - loop bounds that come from struct fields reach the verifier as field-range facts proven at every write ([compilation.md](compilation.md), [verifier-scope.md](verifier-scope.md)).
+- **2026-10-27** (operator: "我们现在的方案是什么? 为啥这些做不到?"): there is now a plan for each coverage limit ([linking.md](linking.md), Coverage limits):
+  - every function gets an entry NOP in the link's own section;
+  - `noinstr` functions switch at their call sites;
+  - init code is counted as boot only;
+  - inline units are completed transitively;
+  - per-process internal calls use the caller chain up to the nearest binding point.
+- **2026-10-27** (operator: "我们的切换点应该不需要任意函数, 而是 component 吧? 不需要强迫所有都能切换?"): switch points are component entry points (operations-table methods, syscall entries, functions called directly from outside the component). Internal functions are part of a component version and are not switched individually. Coverage is reported per component, with the function-level count kept as a secondary number ([components.md](components.md)).

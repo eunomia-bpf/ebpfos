@@ -772,3 +772,26 @@ Recorded 2026-10-27:
 > 我们这样改完是不是可以编译任意的? 编译的时候具体数据结构啥的怎么处理?
 
 Recorded 2026-10-27. Organization item added: one command per product replaces the 244 standalone scripts in tools/ and runtime/ (implementation.md, priority 0).
+
+> 原生可重链接	14,646	没有可改写入口的函数（带 notrace、noinstr 标记）、初始化代码、内联副本不全
+> 按进程和按对象绑定	只覆盖系统调用和操作表	函数内部的直接调用只能全局切换 我们现在的方案是什么? 为啥这些做不到?
+
+Recorded 2026-10-27. The plan for each limit is in docs/design/linking.md (Coverage limits). V and RT are assigned in implementation.md.
+
+> 统计速度	跑一次全镜像要 24 小时以上	准备阶段慢、虚拟机导出慢、内存只有 31 GB 干嘛这么慢? 为啥要统计? 怎么统计的?
+
+Recorded 2026-10-27. Census speed targets were added to implementation.md, priority 5 (WK): parallel guests, larger batches, incremental reuse, no repeated retries; under 6 hours full and under 2 hours incremental.
+
+> 你先把2. 项目组织：是不是一堆脚本 … 3. 规则和待办清不清楚 … 还没理干净的有两处：acceptance-pocs.md 部分过时；docs/lessons/ 条目很多，需要合并。 这些先整理好, 可以启动 临时 lane, 现在就做, 不是永久 lane, 这个任务结束就停
+
+> 测试	编译器的 40 个测试脚本里 25 个一直失败；主机测试 701/712 通过	还没人专门修 为啥是测试脚本? 不是真正的测试框架? 是不是没必要的测试可以删掉?
+
+Recorded 2026-10-27. Temporary lanes ORGE, ORGC, ORGD and ORGT started. Each stops itself when its task is done (implementation.md, priority 0).
+
+> 没有可改写入口的函数（带 notrace 标记）… 方案：给所有函数都留一个入口 NOP，放在我们自己的段里，和 ftrace 分开。这个会影响性能吗?
+
+Recorded 2026-10-27. The cost is measured against the current build before adoption; if it is measurable, the hottest notrace functions switch at call sites instead (docs/design/linking.md).
+
+> 我们的切换点应该不需要任意函数, 而是 component 吧? 不需要强迫所有都能切换?
+
+Recorded 2026-10-27. Switch points are component entry points. Internal functions are part of a component version (docs/design/components.md, changes.md). The plan for entry NOPs on every function and for per-process caller chains is narrowed to component entry points only.
