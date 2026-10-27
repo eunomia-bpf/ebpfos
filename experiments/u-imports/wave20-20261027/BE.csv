@@ -1,0 +1,10 @@
+function,source_id,recorded_scope_options,B_own,BE_own,B_complete,BE_complete,own_gain,own_loss,complete_gain,complete_loss,E_rule_used,B_BE_instructions_equal,exact_saved_B_instructions,after_failure_class,in_3707,in_1465,whole_image_gain,combined_A_D
+native_write_cr4,1495,E,rejected,admitted,False,True,1,0,1,0,True,True,False,,True,False,False,False
+devkmsg_llseek,5238,E,rejected,rejected,False,False,0,0,0,0,True,True,False,pointer_provenance,False,False,False,False
+ops_equal,6880,E,rejected,admitted,False,True,1,0,1,0,True,True,True,,False,False,False,False
+refcount_inc_not_zero,10533,B+E,rejected,admitted,False,True,1,0,1,0,True,True,True,,False,False,False,False
+find_filesystem,13600,E,rejected,rejected,False,False,0,0,0,0,True,True,True,return_abi,False,False,False,False
+refcount_inc_not_zero.15179,14258,B+E,rejected,admitted,False,True,1,0,1,0,True,True,True,,False,False,False,False
+refcount_inc_not_zero.15343,14359,B+E,rejected,admitted,False,True,1,0,1,0,True,True,True,,False,False,False,False
+refcount_dec_not_one,15333,B+E,rejected,admitted,False,True,1,0,1,0,True,True,True,,True,False,False,False
+acpi_data_get_property,16391,E,rejected,admitted,False,True,1,0,1,0,True,True,True,,False,False,False,False

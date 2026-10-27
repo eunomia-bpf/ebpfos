@@ -1,0 +1,9 @@
+label,unit_kind,scope_record_status,recorded_options,functions,input_bytes_unchanged,final_tier_recorded,admission_measured,binding_measured
+baseline-plain,original,absent,unrecorded,5,True,False,False,False
+baseline-plain,original,recorded,B,4,True,False,False,False
+candidate-plain,original,absent,unrecorded,5,True,False,False,False
+candidate-plain,original,recorded,B,4,True,False,False,False
+baseline-E,original,recorded,B+E,4,True,False,False,False
+baseline-E,original,recorded,E,5,True,False,False,False
+candidate-E,original,recorded,B+E,4,True,False,False,False
+candidate-E,original,recorded,E,5,True,False,False,False

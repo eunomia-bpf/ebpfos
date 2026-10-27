@@ -1,0 +1,10 @@
+id,function,unit_kind,scope_record_status,recorded_options,final_tier_recorded,admission_measured,binding_measured
+1495,native_write_cr4,original,recorded,E,False,False,False
+5238,devkmsg_llseek,original,recorded,E,False,False,False
+6880,ops_equal,original,recorded,E,False,False,False
+10533,refcount_inc_not_zero,original,recorded,B+E,False,False,False
+13600,find_filesystem,original,recorded,E,False,False,False
+14258,refcount_inc_not_zero.15179,original,recorded,B+E,False,False,False
+14359,refcount_inc_not_zero.15343,original,recorded,B+E,False,False,False
+15333,refcount_dec_not_one,original,recorded,B+E,False,False,False
+16391,acpi_data_get_property,original,recorded,E,False,False,False

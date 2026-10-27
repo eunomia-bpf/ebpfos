@@ -1,0 +1,37 @@
+image,function,source_id,variant,admitted,own_body_verdict,protocol_rule_used,stock_verifier_attempted,verifier_class,verifier_message,verifier_log_full
+baseline,native_write_cr4,1495,plain,False,rejected,False,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,native_write_cr4,1495,E,False,rejected,False,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,devkmsg_llseek,5238,plain,False,rejected,False,True,loop_bound,infinite loop detected at insn 19,False
+baseline,devkmsg_llseek,5238,E,False,rejected,False,True,loop_bound,infinite loop detected at insn 19,False
+baseline,ops_equal,6880,plain,False,rejected,False,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,ops_equal,6880,E,False,rejected,False,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,refcount_inc_not_zero,10533,plain,False,rejected,False,True,loop_bound,infinite loop detected at insn 15,False
+baseline,refcount_inc_not_zero,10533,E,False,rejected,False,True,loop_bound,infinite loop detected at insn 15,False
+baseline,find_filesystem,13600,plain,False,rejected,False,True,loop_bound,infinite loop detected at insn 32,False
+baseline,find_filesystem,13600,E,False,rejected,False,True,loop_bound,infinite loop detected at insn 32,False
+baseline,refcount_inc_not_zero.15179,14258,plain,False,rejected,False,True,loop_bound,infinite loop detected at insn 15,False
+baseline,refcount_inc_not_zero.15179,14258,E,False,rejected,False,True,loop_bound,infinite loop detected at insn 15,False
+baseline,refcount_inc_not_zero.15343,14359,plain,False,rejected,False,True,loop_bound,infinite loop detected at insn 15,False
+baseline,refcount_inc_not_zero.15343,14359,E,False,rejected,False,True,loop_bound,infinite loop detected at insn 15,False
+baseline,refcount_dec_not_one,15333,plain,False,rejected,False,True,loop_bound,infinite loop detected at insn 8,False
+baseline,refcount_dec_not_one,15333,E,False,rejected,False,True,loop_bound,infinite loop detected at insn 8,False
+baseline,acpi_data_get_property,16391,plain,False,rejected,False,True,loop_bound,infinite loop detected at insn 78,False
+baseline,acpi_data_get_property,16391,E,False,rejected,False,True,loop_bound,infinite loop detected at insn 78,False
+candidate,native_write_cr4,1495,plain,False,rejected,False,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+candidate,native_write_cr4,1495,E,True,admitted,True,True,,,False
+candidate,devkmsg_llseek,5238,plain,False,rejected,False,True,loop_bound,infinite loop detected at insn 19,False
+candidate,devkmsg_llseek,5238,E,False,rejected,True,True,pointer_provenance,R6 invalid mem access 'scalar',False
+candidate,ops_equal,6880,plain,False,rejected,False,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+candidate,ops_equal,6880,E,True,admitted,True,True,,,False
+candidate,refcount_inc_not_zero,10533,plain,False,rejected,False,True,loop_bound,infinite loop detected at insn 15,False
+candidate,refcount_inc_not_zero,10533,E,True,admitted,True,True,,,False
+candidate,find_filesystem,13600,plain,False,rejected,False,True,loop_bound,infinite loop detected at insn 32,False
+candidate,find_filesystem,13600,E,False,rejected,True,True,return_abi,At subprogram exit the register R0 is not a scalar value (map_value),False
+candidate,refcount_inc_not_zero.15179,14258,plain,False,rejected,False,True,loop_bound,infinite loop detected at insn 15,False
+candidate,refcount_inc_not_zero.15179,14258,E,True,admitted,True,True,,,False
+candidate,refcount_inc_not_zero.15343,14359,plain,False,rejected,False,True,loop_bound,infinite loop detected at insn 15,False
+candidate,refcount_inc_not_zero.15343,14359,E,True,admitted,True,True,,,False
+candidate,refcount_dec_not_one,15333,plain,False,rejected,False,True,loop_bound,infinite loop detected at insn 8,False
+candidate,refcount_dec_not_one,15333,E,True,admitted,True,True,,,False
+candidate,acpi_data_get_property,16391,plain,False,rejected,False,True,loop_bound,infinite loop detected at insn 78,False
+candidate,acpi_data_get_property,16391,E,True,admitted,True,True,,,False

@@ -3,6 +3,8 @@
 
 The source contract and verifier rule are inputs, not changes made by this
 controller. Keep tagged/untagged code and permissions separately comparable.
+An optional reference directory supplies an option's saved units, callees,
+load objects and fields; the source census still supplies inventory identities.
 """
 import argparse
 import csv
@@ -48,6 +50,7 @@ def main():
         parser.error('scratch belongs on node disk')
     work.mkdir(parents=True, exist_ok=True); raw.mkdir(parents=True, exist_ok=True)
     source, images = Path(config['source']), Path(config['images'])
+    reference = Path(config.get('reference', source))
     canonical, build = Path(config['canonical']), work / 'compiler'
     selected = json.loads(Path(config['selection']).read_text())
     identity = json.load(gzip.open(source / 'identity.json.gz', 'rt'))
@@ -178,7 +181,7 @@ def main():
                          '--select', ','.join(map(str, indices))])
             unit_folder, object_folder = work / ('units-' + mode), work / ('objects-' + mode)
             unit_folder.mkdir(exist_ok=True); object_folder.mkdir(exist_ok=True)
-            for folder, original in [(unit_folder, source / 'units'), (object_folder, source / 'objects')]:
+            for folder, original in [(unit_folder, reference / 'units'), (object_folder, reference / 'objects')]:
                 for old in original.glob('*.gz'):
                     target = folder / old.name
                     if not target.exists(): target.symlink_to(old.resolve())
@@ -202,8 +205,8 @@ def main():
                     # than reuse or edit packets emitted for another image.
                     unit_folder = work / (arm + '-units-' + mode)
                     object_folder = work / (arm + '-objects-' + mode)
-                    for folder, original in [(unit_folder, source / 'units'),
-                                             (object_folder, source / 'objects')]:
+                    for folder, original in [(unit_folder, reference / 'units'),
+                                             (object_folder, reference / 'objects')]:
                         folder.mkdir(exist_ok=True)
                         for old in original.glob('*.gz'):
                             target = folder / old.name
@@ -223,7 +226,7 @@ def main():
                 (run / 'units').symlink_to(unit_folder)
                 (run / 'objects').symlink_to(object_folder)
                 for leaf in ['field-authority.tsv.gz', 'functions.tsv.gz']:
-                    shutil.copyfile(source / leaf, run / leaf)
+                    shutil.copyfile((source if leaf == 'functions.tsv.gz' else reference) / leaf, run / leaf)
                 rows = {i: dict(r, verification='pending') for i, r in original_rows.items()}
                 original_command = runner.cached_command
                 def capture(kind, argv, log, inputs, outputs, *extra, **kwargs):
@@ -247,7 +250,7 @@ def main():
                     name = rows[index]['function']
                     obj = work / (arm + '-' + name + '-' + mode) / 'load.o'
                     if not obj.exists(): raise RuntimeError('matched preparation failed: ' + str(rows[index]))
-                    old = gzip.decompress((source / 'load-objects' / (str(index) + '.o.gz')).read_bytes())
+                    old = gzip.decompress((reference / 'load-objects' / (str(index) + '.o.gz')).read_bytes())
                     facts.append(dict(image=arm, variant=mode, function=name, source_id=index,
                         ELF_equal_saved_WK=obj.read_bytes() == old,
                         instructions_equal_saved_WK=code_sections(obj.read_bytes()) == code_sections(old)))
@@ -296,7 +299,7 @@ def main():
                     print(arm, name, variant, stage, flush=True)
         return
     if args.phase == 'fields':
-        tables, protocols = FieldTables(source), VerdictProtocols(source, {})
+        tables, protocols = FieldTables(reference), VerdictProtocols(reference, {})
         entries, comparisons = [], []
         for arm in ['baseline', 'candidate']:
             runner.KERNEL_BUILD = work / (arm + '-image')
@@ -304,7 +307,7 @@ def main():
                 name, index = row['function'], row['image_id']
                 objects = [(work / (arm + '-' + name + '-' + mode) / 'load.o').read_bytes()
                            for mode in ['plain', 'E']]
-                saved = gzip.decompress((source / 'load-objects' / (str(index) + '.o.gz')).read_bytes())
+                saved = gzip.decompress((reference / 'load-objects' / (str(index) + '.o.gz')).read_bytes())
                 comparisons.append(dict(image=arm, function=name,
                     plain_E_instructions_equal=code_sections(objects[0]) == code_sections(objects[1]),
                     instructions_equal_saved_WK=code_sections(objects[0]) == code_sections(saved)))
