@@ -1,0 +1,4 @@
+verification,body_verdict,functions
+not_checked,not_checked,243
+verifier_failure,rejected,34
+link_failure,,7

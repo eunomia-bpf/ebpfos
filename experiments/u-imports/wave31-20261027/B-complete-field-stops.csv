@@ -1,0 +1,7 @@
+function,id,own_verdict,message,load_message
+cyc2ns_init_secondary_cpus,1266,rejected,pointer store: field authority missing for func#1 type=23973 off=151712 size=4,pointer store: field authority missing for func#1 type=23973 off=151712 size=4
+init_scattered_cpuid_features,1472,not_checked,pointer store: field authority missing for func#0 type=23973 off=82136 size=8,pointer store: field authority missing for func#0 type=23973 off=82136 size=8
+hrtimers_cpu_starting,6379,rejected,pointer store: field authority missing for func#1 type=23973 off=100820 size=2,pointer store: field authority missing for func#1 type=23973 off=100820 size=2
+get_callchain_entry,10710,rejected,pointer store: field authority missing for func#1 type=23973 off=143852 size=1,pointer store: field authority missing for func#1 type=23973 off=143852 size=1
+mnt_make_shortterm,13676,rejected,pointer store: field authority missing for func#1 type=49644 off=200 size=8,pointer store: field authority missing for func#1 type=49644 off=200 size=8
+acpi_resource_to_address64,16948,rejected,pointer store: field authority missing for func#1 type=27017 off=52 size=1,pointer store: field authority missing for func#1 type=27017 off=52 size=1

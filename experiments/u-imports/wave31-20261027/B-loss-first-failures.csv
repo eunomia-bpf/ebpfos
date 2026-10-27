@@ -1,0 +1,10 @@
+body_verdict,first_failure,functions,eligible_E_first_loop_stop,missing_field_authority_first_stop,new_rule_accepted
+not_checked,load_entry,243,False,False,False
+rejected,pointer_provenance,19,False,False,False
+not_checked,linked_assembly-requirements,7,False,False,False
+rejected,return_abi,6,False,False,False
+rejected,btf_prototype,4,False,False,False
+rejected,memory_bounds,2,False,False,False
+rejected,no_diagnostic_store,1,False,False,False
+rejected,pointer_member_access,1,False,False,False
+rejected,btf_metadata,1,False,False,False
