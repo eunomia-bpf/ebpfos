@@ -1,0 +1,8 @@
+kind,files,bytes,source_bytes_unchanged,primary_storage
+units,17354,3839364368,True,workspace; original raw paths
+objects,17354,1584231041,True,workspace; original raw paths
+compiler_input,44,39380096,True,workspace; results/wk-20261027T160117Z/reused-inputs
+entry_tool_input,9,3189376,True,workspace; results/wk-20261027T160117Z/reused-inputs
+frozen_lists,1,205757,True,workspace; results/wk-20261027T160117Z/reused-inputs
+native_interface_module,1,833312,True,workspace; results/wk-20261027T160117Z/reused-inputs
+prepared_input,8,609118194,True,workspace; results/wk-20261027T160117Z/reused-inputs
