@@ -1,0 +1,11 @@
+function,roots,members,scope
+mmap_read_unlock.10897,__x64_sys_remap_file_pages,__x64_sys_remap_file_pages mmap_read_unlock.10897,structural path only; source contracts and final routing still required
+mmap_write_lock_killable,__x64_sys_remap_file_pages,__x64_sys_remap_file_pages mmap_write_lock_killable,structural path only; source contracts and final routing still required
+prctl_set_mdwe,__x64_sys_prctl,__x64_sys_prctl prctl_set_mdwe,structural path only; source contracts and final routing still required
+__do_trace_task_prctl_unknown,__x64_sys_prctl,__do_trace_task_prctl_unknown __x64_sys_prctl,structural path only; source contracts and final routing still required
+put_task_struct.8992,__x64_sys_perf_event_open,__x64_sys_perf_event_open put_task_struct.8992,structural path only; source contracts and final routing still required
+vfs_move_mount,__x64_sys_move_mount,__x64_sys_move_mount vfs_move_mount,structural path only; source contracts and final routing still required
+class_fd_prepare_destructor.12042,__x64_sys_fsmount,__x64_sys_fsmount class_fd_prepare_destructor.12042,structural path only; source contracts and final routing still required
+getname_maybe_null,__x64_sys_file_setattr,__x64_sys_file_setattr getname_maybe_null,structural path only; source contracts and final routing still required
+__fget_files_rcu,__x64_sys_dup2,__fget_files_rcu __x64_sys_dup2,structural path only; source contracts and final routing still required
+try_stop_module,__x64_sys_delete_module,__x64_sys_delete_module try_stop_module,structural path only; source contracts and final routing still required

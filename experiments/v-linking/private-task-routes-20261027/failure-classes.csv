@@ -1,0 +1,7 @@
+rank,failure_class,functions,scope
+1,no_syscall_root,21782,overlapping reasons; 22474 native definitions; preparation only
+2,open_external_callers,15313,overlapping reasons; 22474 native definitions; preparation only
+3,address_escape,9446,overlapping reasons; 22474 native definitions; preparation only
+4,no_closed_caller,7412,overlapping reasons; 22474 native definitions; preparation only
+5,assembly_caller,6748,overlapping reasons; 22474 native definitions; preparation only
+6,address_or_bundle_use,1185,overlapping reasons; 22474 native definitions; preparation only

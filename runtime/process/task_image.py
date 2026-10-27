@@ -23,13 +23,25 @@ def main(arguments=None):
                         help='Existing resident source/provider mappings for this image')
     parser.add_argument('--pressure-workload', type=Path,
                         help='Ready-acknowledged userspace integrity workload held across transitions')
+    parser.add_argument('--route-plan', type=Path,
+                        help='Two compiler caller-path receipts and actual helper contracts')
+    parser.add_argument('--stack-functions', nargs=2,
+                        help='Expected separate helper bodies during the blocking calls')
     args=parser.parse_args(arguments)
     work,out=args.work.resolve(),args.out.resolve()
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     # This observer handles one syscall root. The optional task planner also
     # accounts for every containing body of a fully inlined source change.
     source='__x64_sys_wait4'
-    if args.changed_function:
+    if args.route_plan:
+        from runtime.process.task_units import prepare_routes
+        document=json.loads(args.route_plan.read_text())
+        plan=prepare_routes(read(args.inventory),args.changed_function,
+            document['generations'],document['contracts'],
+            [args.manifest.read_text(),*[p.read_text() for p in args.resident_manifest]])
+        if plan['status']!='prepared' or plan['roots']!=[source]:
+            raise ValueError('wait4 observation does not cover the private route: '+json.dumps(plan))
+    elif args.changed_function:
         from runtime.process.task_units import prepare
         plan=prepare(read(args.inventory),args.changed_function,
                      [args.manifest.read_text(),*[p.read_text() for p in args.resident_manifest]])
@@ -57,6 +69,9 @@ def main(arguments=None):
     task_files={'controller':work/'controller','manager.o':work/'manager.o','unit.tsv':work/'unit.tsv'}
     native_files={'controller':work/'controller'}
     task_command='/controller /manager.o /unit.tsv '+' '.join(map(str,args.return_deltas))+' > /output/task.csv 2> /output/task.err\necho $? > /output/controller.rc\n'
+    if args.stack_functions:
+        import shlex
+        task_command=task_command.replace(' > /output/task.csv', ' '+' '.join(map(shlex.quote,args.stack_functions))+' > /output/task.csv')
     native_command='/controller native > /output/native.csv 2> /output/native.err\necho $? > /output/controller.rc\n'
     if args.pressure_workload:
         from runtime.measure.native_pressure import launch
@@ -105,11 +120,13 @@ def report(out,destination,*,return_deltas=(0,0)):
         ['stack_observations',len(stacks),'observations','old version before/after queue; next version at next wait; isolated peers'],
         ['control_assertions',len(checks),'checks','real KVM stock manager load and existing task-view API'],
         ['stale_requests_refused',3,'requests','each refusal keeps active and pending views unchanged'],
-        ['fully_inlined_internal_units',len(unit['functions']) if internal else 0,'source units',
+        ['fully_inlined_internal_units',len(unit['functions']) if internal and not unit.get('out_of_line_private_routes') else 0,'source units',
          'all containing native bodies map to the selected syscall root; no out-of-line internal routing'],
         ['containing_native_bodies',len(unit.get('containing_bodies',[])),'bodies',
          'original and resident providers accounted at cold preparation'],
-        ['general_out_of_line_internal_unit_coverage',0,'units','task table selects syscall roots; unmapped internal entries remain refused']]
+        ['closed_private_out_of_line_routes',int(bool(unit.get('out_of_line_private_routes'))),'units',
+         'actual separate changed helpers; unchanged read-only callers and accepted helper contracts'],
+        ['general_out_of_line_internal_unit_coverage',0,'units','public or indirect callers remain refused']]
     for index,delta in enumerate(return_deltas,1):
         records.append(['source_return_delta_'+str(index),delta,'integer return','declared source change; child/status effects remain unchanged'])
     for row in waits:

@@ -1,0 +1,3 @@
+generation,allowed,checkable,affected_old_effects,affected_new_effects,unaffected_old_effects,unaffected_new_effects,checked_write_ranges,extension_used,reason
+1,1,1,0,0,3,3,0,0,differential_effects_within_contract
+2,1,1,0,0,3,3,0,0,differential_effects_within_contract

@@ -1,0 +1,4 @@
+cohort,function,reason,scope
+census-3707,release_thread,no_surviving_native_copy,additional exit.c declaration shadows surviving process_64.c function; unmatched source inputs; not an ELF entry loss
+census-1465,release_thread,no_surviving_native_copy,additional exit.c declaration shadows surviving process_64.c function; unmatched source inputs; not an ELF entry loss
+canonical-20965,release_thread,no_surviving_native_copy,additional exit.c declaration shadows surviving process_64.c function; unmatched source inputs; not an ELF entry loss
