@@ -1,0 +1,5 @@
+metric,value,unit,scope
+host_tests,13,tests,native protected-route refusals; task-unit preparation; body-entry classification
+kernel_links,0,links,all frozen images reused
+new_function_body_checks,0,checks,only stock diagnostic tracer controls change
+frozen_source_plan_losses,0,selections,"twelve source-plan replays, including latest 1,997 WK names"

@@ -1,0 +1,11 @@
+sample,generation,window,retained_entries,written_entries,overwritten_entries,scope
+all,0,0,0,0,0,stock counters; omitted records unavailable
+all,0,1,0,0,0,stock counters; omitted records unavailable
+all,1,0,309713,789518,479805,stock counters; omitted records unavailable
+all,1,1,307132,711102,403970,stock counters; omitted records unavailable
+all,2,0,304124,596879,292755,stock counters; omitted records unavailable
+foreground,0,0,0,0,0,stock counters; omitted records unavailable
+foreground,0,1,0,0,0,stock counters; omitted records unavailable
+foreground,1,0,298170,326445,28275,stock counters; omitted records unavailable
+foreground,1,1,298232,328102,29870,stock counters; omitted records unavailable
+foreground,2,0,298155,345570,47415,stock counters; omitted records unavailable

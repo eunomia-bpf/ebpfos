@@ -1,0 +1,19 @@
+metric,value,unit,scope
+complete_cycles,8,cycles,0/1/2/0 over one complete private 12-byte population
+committed_transitions,24,operations,joint migration and accessor publication
+partial_write_undos,8,failures,observed partial writes with exact restoration
+stale_epochs_refused,8,requests,before data write
+kernel_record_types,1,types,actual private Linux global
+live_objects,1,objects,complete closed population
+migrated_fields,4,fields,two bool and two int fields; int positions change
+layout_accessors,19,functions,"all optimized users, including resident generations"
+journal_entries,57,entries,joint publication
+epoch_assertions,2638,checks,all actual/expected values agree
+stock_bpf_controls,32,checks,text-only switch refused and generation unchanged
+separate_native_assertions,3,checks,fresh original-binding boot
+observer_threads,2,threads,unchanged original getters
+stable_phase_observer_iterations,1690350,iterations,zero value errors
+quiescence_scan_refusals,118,requests,combined old-frame and stack-busy refusals before snapshot/write
+pressure_epoch_integrity_rounds,77,rounds,unchanged expanded caller acknowledged and drained
+pressure_oracle_integrity_rounds,3,rounds,same caller under original binding
+general_layout_admission,0,types,general populations/type versions and active hardware remain open

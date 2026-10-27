@@ -1,0 +1,111 @@
+{
+  "raw": "results/v-foreground-trace-20261027",
+  "order": [
+    "fresh separate native oracle",
+    "F1 all tracing",
+    "F1 foreground tracing",
+    "layout epoch and native control",
+    "changed tasks and native control"
+  ],
+  "prior_experiment": "experiments/v-linking/context-execution-20261027/config.json",
+  "F1_source_image_reference": "experiments/v-linking/f1-no-cf-entries-20261026/config.json",
+  "F1_kernel_base": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0 plus recorded generic entry-offset header",
+  "epoch_task_kernel_base": "ecf32b0ce3f74628198eb9aaa82337b9909ca04a plus recorded cold journal overlay",
+  "full_current_kernel_executed": false,
+  "F1_launches": [
+    "results/v-foreground-trace-20261027/all/replay-config.json",
+    "results/v-foreground-trace-20261027/foreground/replay-config.json"
+  ],
+  "F1_reports": [
+    "results/v-foreground-trace-20261027/all-report-config.json",
+    "results/v-foreground-trace-20261027/foreground-report-config.json"
+  ],
+  "oracle_launch": "results/v-foreground-trace-20261027/oracle-config.json",
+  "epoch_launch": "results/v-foreground-trace-20261027/epoch/launch-config.json",
+  "task_launch": "results/v-foreground-trace-20261027/task/launch-config.json",
+  "epoch_source_reference": "experiments/v-linking/private-record-epoch-20261027/config.json",
+  "task_source_reference": "experiments/v-linking/private-task-routes-20261027/config.json",
+  "controller_reference": "experiments/v-linking/repeated-execution-20261027/config.json",
+  "source_change": "runtime/measure/native_workload.sh adds optional RT_NATIVE_TRACE_SCOPE=foreground, stock set_ftrace_pid/function-fork controls, raw control readbacks and cleanup; default scope stays all",
+  "same_sample_inputs": [
+    "native image",
+    "native source versions",
+    "manager and controller binaries",
+    "userspace workload binary",
+    "background caller",
+    "trace capacity 8192 KiB per CPU",
+    "generation order 0/1/2/1/0",
+    "full manifest and entry checks"
+  ],
+  "trace_modes": [
+    "all",
+    "foreground"
+  ],
+  "stock_trace_documentation": "kernel/Documentation/trace/ftrace.rst: set_ftrace_pid and function-fork",
+  "trace_retention": {
+    "all": {
+      "written": 2097499,
+      "retained": 920969,
+      "overwritten": 1176530,
+      "source_bodies": 1010
+    },
+    "foreground": {
+      "written": 1000117,
+      "retained": 894557,
+      "overwritten": 105560,
+      "source_bodies": 951
+    }
+  },
+  "scope_tradeoff": "foreground excludes other tasks and idle contexts; fewer distinct observed bodies is not a compiler or binding loss",
+  "source_body_union": 1013,
+  "historical_selection_union": {
+    "own_native_body_observed": 1009,
+    "only_containing_body_observed": 85,
+    "no_retained_body_entry": 13541
+  },
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "minimum_available_gb": 6,
+  "scratch_cap_bytes": 40000000000,
+  "native_version_compiler": "retained Ubuntu Clang/LLVM 18.1.3",
+  "F1_manager_controller_compiler": "retained Ubuntu Clang/LLVM 18.1.3",
+  "epoch_task_controller_compiler": "retained Ubuntu cc 13.3.0",
+  "workload_compiler": "retained Ubuntu cc 13.3.0; source and binary unchanged from prior experiment",
+  "workload_binary": "/var/tmp/ebpfos-v-f1/context-execution/native-subsystems",
+  "new_workload_compiles": 0,
+  "new_kernel_links": 0,
+  "new_compiler_rules": 0,
+  "new_native_bindings": 0,
+  "new_ebpf_admissions": 0,
+  "new_function_body_checks": 0,
+  "native_staged_exceptions": true,
+  "epoch_cycles": 8,
+  "changed_tasks": 64,
+  "changed_source_units": 1,
+  "source_return_deltas": [
+    1,
+    2
+  ],
+  "host_tests": 13,
+  "historical_frozen_lists": "experiments/v-linking/f1-closed-abi-20261026/reference-cohorts.csv",
+  "latest_frozen_lists": "experiments/wk-whole-kernel/link-census/20261026T031352Z/next-frozen-names.json",
+  "frozen_scope": "native source planning on unchanged images; not verifier replay or current verified-entry installation",
+  "latest_source_prepared": {
+    "F1": 1993,
+    "epoch": 1954,
+    "task": 1960
+  },
+  "latest_source_refusals": "latest-refusals.csv records all unchanged stops; no new loss",
+  "replay": "results/v-foreground-trace-20261027/replay",
+  "scope": "one serial KVM sample per tracer mode on loaded host; task filtering changes observed contexts; no causal source-coverage gain or function-call cost claim",
+  "open": [
+    "invocation of every historical selection",
+    "general type-version admission and populations",
+    "active Intel hardware contexts; no NMI/MCE injection",
+    "general public or indirect task routes",
+    "mapped-control module append/retirement coverage",
+    "per-call baseline comparison"
+  ],
+  "failures": [],
+  "latest_frozen_lists_replay": "results/v-foreground-trace-20261027/replay/next-frozen-names.json.gz"
+}

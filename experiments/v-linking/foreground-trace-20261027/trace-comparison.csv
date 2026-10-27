@@ -1,0 +1,3 @@
+sample,retained_entries,written_entries,overwritten_entries,observed_pids,idle_pid_observed,background_pid,background_pid_observed,distinct_source_bodies,scope
+all,920969,2097499,1176530,161,1,60,1,1010,one serial KVM sample per mode; different trace scopes; no call-cost or causal source-coverage gain
+foreground,894557,1000117,105560,148,0,60,0,951,one serial KVM sample per mode; different trace scopes; no call-cost or causal source-coverage gain

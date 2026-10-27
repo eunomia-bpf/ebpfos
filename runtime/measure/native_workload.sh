@@ -16,6 +16,16 @@ if [ -f "$trace/available_filter_functions" ] && $bb grep -q '__ebpfos_native_ve
  echo 8192 > "$trace/buffer_size_kb"
  echo function > "$trace/current_tracer"
  echo '__ebpfos_native_version*' > "$trace/set_ftrace_filter"
+ echo > "$trace/set_ftrace_pid"
+ echo 0 > "$trace/options/function-fork"
+ if [ "${RT_NATIVE_TRACE_SCOPE:-all}" = foreground ]; then
+  echo 1 > "$trace/options/function-fork"
+  echo "$$" > "$trace/set_ftrace_pid"
+ fi
+ {
+  echo "scope=${RT_NATIVE_TRACE_SCOPE:-all} root_pid=$$"
+  $bb cat "$trace/set_ftrace_pid" "$trace/options/function-fork"
+ } >> "/output/trace-settings-$generation.txt"
  echo > "$trace/trace"
  echo 1 > "$trace/tracing_on"
  traced=1
@@ -46,6 +56,8 @@ $bb rm -rf /tmp/rt-image-work
 if [ "$traced" -eq 1 ]; then
  echo 0 > "$trace/tracing_on"
  $bb cat "$trace/trace" >> "/output/executed-generation-$generation.trace"
+ echo 0 > "$trace/options/function-fork"
+ echo > "$trace/set_ftrace_pid"
  echo nop > "$trace/current_tracer"
 fi
 echo workload-ok

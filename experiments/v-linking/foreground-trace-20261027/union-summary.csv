@@ -1,0 +1,5 @@
+metric,value,scope
+distinct_source_bodies,1013,union of all and foreground native body observations
+no_retained_body_entry,13541,"historical 14,635 selections; own body differs from containing body"
+own_native_body_observed,1009,"historical 14,635 selections; own body differs from containing body"
+only_containing_body_observed,85,"historical 14,635 selections; own body differs from containing body"

@@ -1,0 +1,11 @@
+sample,generation,window,root_pid,function_fork,selected_pids,scope
+all,0,0,199,0,,actual tracefs PID/fork controls before tracing
+all,0,1,4434,0,,actual tracefs PID/fork controls before tracing
+all,1,0,803,0,,actual tracefs PID/fork controls before tracing
+all,1,1,3324,0,,actual tracefs PID/fork controls before tracing
+all,2,0,2243,0,,actual tracefs PID/fork controls before tracing
+foreground,0,0,182,1,182|481,actual tracefs PID/fork controls before tracing
+foreground,0,1,4839,1,4839|4949,actual tracefs PID/fork controls before tracing
+foreground,1,0,775,1,775|862,actual tracefs PID/fork controls before tracing
+foreground,1,1,3618,1,3618|3696,actual tracefs PID/fork controls before tracing
+foreground,2,0,2255,1,2255|2368,actual tracefs PID/fork controls before tracing
