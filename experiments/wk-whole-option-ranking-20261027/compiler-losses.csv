@@ -1,0 +1,9 @@
+option,id,function,before_body_admitted,stage,message
+A,10718,modify_user_hw_breakpoint_check,False,codegen,"kernel-src/kernel/events/hw_breakpoint.c:777:7: in function modify_user_hw_breakpoint_check i32 (ptr, ptr, i1): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
+
+
+kernel-src/kernel/events/hw_breakpoint.c:775:18: in function modify_user_hw_breakpoint_check i32 (ptr, ptr, i1): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
+
+
+bpf_natural_spills modify_user_hw_breakpoint_check slots=4
+"
