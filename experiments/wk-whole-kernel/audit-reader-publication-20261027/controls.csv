@@ -1,0 +1,5 @@
+control,result,scope
+retained_stock_message_reader,PASS,host reader control; no guest
+existing_verdict_reader,PASS,host reader control; no guest
+original_full_audit,EXPECTED_FAILURE_RETAINED,original real-run audit ignored retained stock successes
+repaired_full_audit,PASS_RETAINED,all 11775 KVM load records; identical audited source bytes

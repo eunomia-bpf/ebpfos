@@ -1,0 +1,3 @@
+cohort,names,absent,compiled,independent_source_bodies,source_call_closures,retained_bindings,historical_not_retained,new_reader_binding_losses,binding_replay
+old,3707,0,3359,2065,2029,1778,1929,0,False
+new,1997,0,1997,1962,1929,1997,0,0,False

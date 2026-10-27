@@ -15,6 +15,20 @@ from retention import RawDirectory, load_records
 ROOT = Path(__file__).resolve().parents[3]
 
 
+def saved_successes(measured, text, decode):
+    """Read stock messages from the final log and same-ELF log retries."""
+    pattern = re.compile(r"^Func#(\d+) \('([^']+)'\) is safe for any args that match its prototype", re.M)
+    names = {decode(match[2]) for match in pattern.finditer(text)}
+    retained = measured.get('retained_global_successes', [])
+    assert isinstance(retained, list), 'invalid retained verifier message list'
+    for line in retained:
+        assert isinstance(line, str), 'invalid retained verifier message'
+        match = pattern.fullmatch(line)
+        assert match is not None, 'retained message is not a stock global success'
+        names.add(decode(match[2]))
+    return names - {None}
+
+
 def previous_value(previous, name, table=False):
     """Read the audit's baseline without unpacking externally compressed history."""
     previous = Path(previous)
@@ -32,7 +46,7 @@ def previous_value(previous, name, table=False):
     raise FileNotFoundError(path)
 
 
-def audit(run):
+def audit(run, summary_name='summary.json.gz'):
     run = Path(run).resolve()
 
     def read(name):
@@ -43,7 +57,7 @@ def audit(run):
         with gzip.open(run / name, 'rt') as stream:
             return [json.loads(line) for line in stream]
 
-    summary = read('summary.json.gz')
+    summary = read(summary_name)
     identity = read('identity.json.gz')
     original = rows('per-function.jsonl.gz')
     auxiliary = rows('auxiliary-functions.jsonl.gz')
@@ -84,7 +98,6 @@ def audit(run):
         return name
 
     # Read the stock messages independently of the report's verdict join.
-    safe_rx = re.compile(r"^Func#(\d+) \('([^']+)'\) is safe for any args that match its prototype", re.M)
     start_rx = re.compile(r'^Validating (.*?)\(\) func#(\d+)\.\.\.$', re.M)
     own_rejections = defaultdict(list)
     for row in allrows:
@@ -116,7 +129,7 @@ def audit(run):
             assert index not in loadids and index in byid
             loadids.add(index)
             text = log['verifier'].decode(errors='replace')
-            successes = {decode(match[2]) for match in safe_rx.finditer(text)} - {None}
+            successes = saved_successes(measured, text, decode)
             safe.update(successes)
             if measured['rc'] and successes:
                 retained += 1
@@ -140,7 +153,8 @@ def audit(run):
     admitted = {row['function'] for row in allrows if row['admitted']}
     assert all(row['load_id'] in loadids for row in incomplete_records), 'missing completed retries'
     assert loadids == {row['id'] for row in allrows if 'rc' in row}, 'missing complete raw load records'
-    assert safe & compiled == admitted, 'own-body verdicts differ from named stock successes'
+    assert safe & compiled == admitted, ('own-body verdicts differ from named stock successes',
+        dict(report_only=sorted(admitted - safe), raw_only=sorted((safe & compiled) - admitted)))
     assert rejected == sum(row.get('own_body_evidence', {}).get('verdict') == 'rejected' for row in allrows)
 
     with gzip.open(run / 'functions.tsv.gz', 'rt') as stream:
