@@ -39,6 +39,13 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
    - Frames over 512 bytes and the x86 calling convention, through the LLVM BPF backend, the JIT and the verifier (P).
    - Raised verifier budgets and field-range facts for loop bounds (U after the PoC; [design/verifier-scope.md](design/verifier-scope.md)).
 5. **Census after each step**, reported by tier (WK).
+   - **Make it fast.** It currently takes 24 hours or more: compilation about 3 hours, verifier loads about 20 hours with preparation retries, entry checks about 4 hours.
+     - Run three to four guests in parallel, within the memory rule; today it runs one.
+     - Use larger batches per guest boot, with a persistent guest.
+     - Reuse results for units whose inputs did not change, whether compile, verifier or entry results.
+     - Record functions that fail the same way, rather than retrying them.
+
+     Targets: a full census in under 6 hours, and an incremental one in under 2 hours.
 6. **Then:**
    - land options A–D (P);
    - E, F and the differential check (U);

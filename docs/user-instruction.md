@@ -777,3 +777,7 @@ Recorded 2026-10-27. Organization item added: one command per product replaces t
 > 按进程和按对象绑定	只覆盖系统调用和操作表	函数内部的直接调用只能全局切换 我们现在的方案是什么? 为啥这些做不到?
 
 Recorded 2026-10-27. The plan for each limit is in docs/design/linking.md (Coverage limits). V and RT are assigned in implementation.md.
+
+> 统计速度	跑一次全镜像要 24 小时以上	准备阶段慢、虚拟机导出慢、内存只有 31 GB 干嘛这么慢? 为啥要统计? 怎么统计的?
+
+Recorded 2026-10-27. Census speed targets were added to implementation.md, priority 5 (WK): parallel guests, larger batches, incremental reuse, no repeated retries; under 6 hours full and under 2 hours incremental.
