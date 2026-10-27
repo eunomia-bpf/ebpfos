@@ -1,0 +1,16 @@
+step,value,unit,scope
+cgroup_final_assertions,284,passed,KVM kvm05
+cgroup_native_assertions,235,passed,KVM kvm02
+global_regression_assertions,196,passed,KVM global01
+actual_kvm_starts,6,guests,5 cgroup attempts and 1 global regression
+successful_kvm_runs,3,guests,kvm02 kvm05 global01
+failed_kvm_runs,3,guests,kvm01 kvm03 kvm04; raw refusal outputs retained
+cgroup_targets,2,syscall entries,__x64_sys_getpgid and __x64_sys_getsid
+cgroup_native_programs,5,staged,4 changed versions and 1 wrong-prototype control
+cgroup_bpf_programs,2,verified fixtures,ordinary tracing component programs; no Linux source
+host_source_controls,37,passed,source-unit preparation only
+frozen_source_rows,12,retained,3707-name and latest 1997-name controls included
+frozen_name_losses,0,names,source-plan membership only
+new_Linux_source_BPF_admissions,0,functions,no compiler/verifier rule change
+old_public_task_kfuncs_removed,8,functions,only internal task table mechanism remains
+new_entry_NOPs,0,functions,component entry points only; no NOP cost study

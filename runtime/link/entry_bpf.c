@@ -39,3 +39,15 @@ int rt_entry_link_update(int link, const int *programs,
  attr.link_update.entry.old_prog_fds = (uintptr_t)expected;
  return command(BPF_LINK_UPDATE, &attr);
 }
+
+int rt_entry_link_create_cgroup(int cgroup_fd, const uint32_t *targets,
+                               const int *programs, uint32_t count)
+{
+ union bpf_attr attr = {};
+ attr.link_create.attach_type = BPF_CGROUP_ENTRY;
+ attr.link_create.target_fd = cgroup_fd;
+ attr.link_create.entry.count = count;
+ attr.link_create.entry.target_btf_ids = (uintptr_t)targets;
+ attr.link_create.entry.prog_fds = (uintptr_t)programs;
+ return command(BPF_LINK_CREATE, &attr);
+}

@@ -1,0 +1,9 @@
+boundary,before,after,new_coverage,scope
+cgroup syscall selection through bpf_link,0,2,2,two retained-BTF syscall entry points exercised; no global text patch
+tested diagnostic component discovery,0,0,0,RT automatic component counts not rerun; no invented component count
+canonical frozen F1 source plans,15163,15163,0,20965-name unchanged image inputs; historical gain over 14635 predates this change
+new verified Linux source functions,0,0,0,two verified BPF fixture bodies only
+extra entry NOPs,0,0,0,no blanket padding or measurement
+noinstr call-site switching,0,0,0,pending component entry-point coverage work
+generated operations-table objects,0,0,0,pending next interface step
+owned-layout migration through bpf_link,0,0,0,prior frozen journal migration remains separate

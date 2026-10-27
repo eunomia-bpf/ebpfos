@@ -1,0 +1,5 @@
+check,expected,actual,passed
+base_btf,0,0,1
+module_btf,0,0,1
+module_fd,1,1,1
+pid_target,1,0,0

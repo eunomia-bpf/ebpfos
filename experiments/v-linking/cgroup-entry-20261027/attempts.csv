@@ -1,0 +1,7 @@
+attempt,test,available_gib,cpus,memory_mib,passed_assertions,failed_assertions,controller_rc,result,explanation,owned_transport_raw
+kvm01,cgroup,22,4,2048,3,1,1,fail,intake refusal: getpid/getppid ELF wrappers lack BTF FUNC; no link created,/workspaces/repository/results/kvm-fast-export-20261027/215430-1414277
+kvm02,cgroup,21,4,2048,235,0,0,pass,235 native cgroup assertions passed,/workspaces/repository/results/kvm-fast-export-20261027/215616-1421192
+kvm03,cgroup,22,4,2048,108,1,1,fail,mixed update EPROTOTYPE: constant-return BPF calls were folded out of the load graph,/workspaces/repository/results/kvm-fast-export-20261027/215749-1426806
+kvm04,cgroup,22,4,2048,101,1,1,fail,verifier EINVAL: retained scalar export was called with ptr_pt_regs from tracing context,/workspaces/repository/results/kvm-fast-export-20261027/215836-1428968
+kvm05,cgroup,21,4,2048,284,0,0,pass,284 cgroup assertions passed; roots pass scalar zero to body that ignores register bits,/workspaces/repository/results/kvm-fast-export-20261027/215922-1430709
+global01,entry,22,4,2048,196,0,0,pass,196 global entry-link assertions passed on the same image,/workspaces/repository/results/kvm-fast-export-20261027/215641-1422580

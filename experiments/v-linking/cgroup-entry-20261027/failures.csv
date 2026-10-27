@@ -1,0 +1,5 @@
+phase,raw,failure,resolution
+host,objects01.log,implicit declaration ebpfos_cgroup_task_move,added missing task-view header in cgroup.c; objects and image then built
+KVM,kvm01,missing BTF for zero-argument syscall aliases,final fixture uses existing getpgid/getsid FUNC records; missing-alias class remains a coverage limitation
+KVM,kvm03,BPF constant-return calls folded away,optnone retained actual fixture call and export
+KVM,kvm04,R1 is not a scalar,load root supplies zero to unused scalar argument; no verifier change or pointer-access grant
