@@ -1,0 +1,2 @@
+id,function,load_id,load_function,load_rc,evidence_line,archive,raw_JSON_retained_proof,source_body_invoked,new_KVM_guests
+19963,cpufreq_frequency_table_verify,19962,cpufreq_generic_frequency_table_verify,0,Func#2 ('__wk_btf_637075667265715f6672657175656e63795f7461626c655f766572696679') is safe for any args that match its prototype,results/wk-ready-shared-fields-20261026-wave27/kvm/batch-68f2bcb1e2294124928666f88af2dfd5-0-0-output.tar.gz,True,False,0
