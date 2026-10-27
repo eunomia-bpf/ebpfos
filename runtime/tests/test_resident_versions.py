@@ -39,5 +39,3 @@ class ResidentTransactions(unittest.TestCase):
   c=[dict(op='link',functions=['body']),dict(op='link',functions=['body','body'],candidates={'body':999})]
   refusal=self.reply(1,False,-22);refusal['functions'].append(dict(function='body',reason='duplicate_request',errno=0,applied=False))
   self.assertEqual(check_replies(c,[self.reply(1,True),refusal])['active'],{'body':1})
-
-if __name__=='__main__':unittest.main()

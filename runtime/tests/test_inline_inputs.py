@@ -53,7 +53,3 @@ class InlineInputs(unittest.TestCase):
                                     for number in [0, 1]])
             (root/'1.bc').unlink()
             self.assertEqual(record_inputs([copied], logs, selected), rows[:1])
-
-
-if __name__ == '__main__':
-    unittest.main()

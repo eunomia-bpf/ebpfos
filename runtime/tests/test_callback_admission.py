@@ -20,6 +20,3 @@ class AdmissionEvidence(unittest.TestCase):
             self.assertEqual(row['stock_verifier_attempted'], 0)
             self.assertEqual(row['failure_class'], 'unresolved_symbol')
             self.assertEqual(row['published'], 0)
-
-
-if __name__ == '__main__': unittest.main()

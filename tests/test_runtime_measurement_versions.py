@@ -42,4 +42,3 @@ class Versions(unittest.TestCase):
  def test_wrong_cost_sum_is_refused(self):
   self.mutate('measurement-decision.csv','charged_cost_ns','20')
   with self.assertRaises(AssertionError):report(self.raw,self.root/'out')
-if __name__=='__main__':unittest.main()

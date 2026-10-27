@@ -28,5 +28,3 @@ class MeasurementTables(unittest.TestCase):
   with tempfile.TemporaryDirectory()as temporary:
    out=Path(temporary);data=[dict(result='x'*200_000)]
    table(out,'jobs',data);self.assertEqual(table_rows(out,'jobs'),data)
-
-if __name__=='__main__':unittest.main()

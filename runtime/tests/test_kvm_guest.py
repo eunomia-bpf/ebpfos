@@ -149,7 +149,3 @@ class GuestLifecycle(unittest.TestCase):
             finally:
                 if child.poll() is None:
                     child.kill(); child.wait()
-
-
-if __name__ == '__main__':
-    unittest.main()

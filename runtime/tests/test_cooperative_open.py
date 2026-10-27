@@ -5,8 +5,8 @@ ROOT=Path(__file__).resolve().parents[2]
 
 class FailedOpen(unittest.TestCase):
  def test_actual_public_api_preserves_handoff_on_all_preparation_failures(self):
-  sdk=ROOT/'.build/rt-distinct-components-image-20261018-01/source'
-  libbpf=ROOT/'.build/kernel-x86_64/tools/bpf/resolve_btfids/libbpf/libbpf.a'
+  sdk=Path(os.environ['RT_TEST_SDK'])
+  libbpf=Path(os.environ['RT_TEST_LIBBPF'])
   if not(sdk/'tools/lib/bpf/bpf.h').exists()or not libbpf.exists():self.skipTest('restore the retained SDK/libbpf for this C API control')
   with tempfile.TemporaryDirectory()as temporary:
    root=Path(temporary);manager=root/'wrong.o';bpf=root/'wrong.c'
@@ -19,5 +19,3 @@ class FailedOpen(unittest.TestCase):
    env=dict(os.environ,RT_WORKLOAD_VIEW_FDS='untouched',RT_WORKLOAD_VIEW_CHANNEL='also untouched')
    p=subprocess.run([str(binary),str(manager)],env=env,capture_output=True,text=True);self.assertEqual(p.returncode,0,p.stderr+'\n'+p.stdout)
    self.assertEqual(len(p.stdout.splitlines()),17)
-
-if __name__=='__main__':unittest.main()

@@ -66,4 +66,3 @@ class ActualOracleReceipts(unittest.TestCase):
    command=json.loads(next(r for r in records if r['run']=='mismatch'and r['session']==negative['session']and r['command']==negative['command'])['request'])
    packed(target/(command['expected_stdout'].removeprefix('/')+'.gz'),bytes.fromhex(negative['actual_hex']))
    with self.assertRaisesRegex(RuntimeError,'exported bytes'):check_plan(plan,target)
-if __name__=='__main__':unittest.main()

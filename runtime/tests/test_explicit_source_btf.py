@@ -15,5 +15,3 @@ class ExplicitSourceBTF(unittest.TestCase):
        callsite_types=None,image=root/'boot-image',native_inline_ir=None,native_build=None)
    compiler=source.configure(args)
    self.assertEqual(compiler.environment()['EBPFOS_TYPE_BTF'],str(chosen))
-
-if __name__=='__main__':unittest.main()

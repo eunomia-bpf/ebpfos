@@ -43,5 +43,3 @@ class GuestPoolTests(unittest.TestCase):
     def test_worker_limit_is_explicit(self):
         with self.assertRaisesRegex(ValueError,'jobs'):
             run_guests(['native'],lambda arm:None,jobs=4,receipt=Path('/unused'))
-
-if __name__=='__main__':unittest.main()

@@ -1,6 +1,7 @@
 /.build/
 /results/
 __pycache__/
+.pytest_cache/
 *.o
 *.a
 *.so

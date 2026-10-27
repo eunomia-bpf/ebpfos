@@ -11,11 +11,13 @@ sys.path.insert(0, str(ROOT))
 from runtime.link.compatibility_batch import SourceBatches
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--reader', type=Path, required=True)
-    p.add_argument('--out', type=Path, required=True)
-    a = p.parse_args()
+import os
+from types import SimpleNamespace
+
+
+def test_compatibility_batch(tmp_path):
+    a=SimpleNamespace(reader=Path(os.environ['RT_SOURCE_EFFECTS_READER']),
+                      work=tmp_path/'work',out=tmp_path/'out',shared=True)
     out = a.out.resolve(); out.mkdir(parents=True, exist_ok=False)
     commands, rows = [], []
     def run(argv, expected=0):
@@ -54,14 +56,14 @@ def main():
     check('separate-units', ['first', 'second'], [first, other], True)
     r = check('missing-sibling', ['first', 'second'], [first], False, 'source_pair_unavailable')
     assert r['functions'][0]['allowed']  # A successful member cannot publish a partial fix.
-    check('refused-sibling', ['first', 'second'], [first, member('second', second, bad)], False, 'source_effects_differ')
+    check('refused-sibling', ['first', 'second'], [first, member('second', second, bad)], False, 'affected_effects_differ')
     conflicted = dict(first, old=[old, resident])
-    r = check('resident-conflict', ['first'], [conflicted], False, 'source_effects_differ')
+    r = check('resident-conflict', ['first'], [conflicted], False, 'affected_effects_differ')
     assert [r['allowed'] for r in r['functions'][0]['co_running']] == [True, False]
     check('missing-baseline', ['first'], [dict(first, old=[])], False, 'source_pair_unavailable')
     check('empty-changed-functions', [], [], False)
     check('wrong-source-root', ['first'], [dict(first, new=dict(narrow, function='absent'))], False, 'source_reader_failed')
-    extension = dict(format=1, write_ranges=[dict(path='/definitions/$entry/blocks/0/events/0', bits=32, minimum='0', maximum='15')])
+    extension = dict(format=1, write_ranges=[dict(path='/instructions/2/effect/0', bits=32, minimum='0', maximum='15')])
     check('declared-range', ['first'], [dict(member('first', old, wide), extensions=extension)], True)
     for label, names, members in [
         ('duplicate-member', ['first'], [first, first]),
@@ -94,7 +96,3 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n')
         writer.writeheader(); writer.writerows(rows)
     print(json.dumps(dict(controls=len(rows), passed=len(rows), kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

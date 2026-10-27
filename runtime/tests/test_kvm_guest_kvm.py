@@ -15,13 +15,21 @@ from tools.kvm_guest import GuestProcess
 from runtime.tests.test_kvm_guest import alive, until
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--image', type=Path, required=True)
-    parser.add_argument('--build', type=Path, required=True)
-    parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--modes', nargs='+', choices=('poweroff', 'timeout', 'controller-death'), default=('poweroff', 'timeout', 'controller-death'))
-    args = parser.parse_args()
+import pytest
+from types import SimpleNamespace
+
+
+@pytest.mark.guest
+@pytest.mark.parametrize('mode', ['poweroff', 'timeout', 'controller-death'])
+def test_guest_lifecycle(request, tmp_path, mode):
+    image = request.config.getoption('--kernel-image')
+    out = request.config.getoption('--guest-results')
+    if image is None or not image.is_file():
+        pytest.fail('provide an existing bzImage with --kernel-image')
+    if out is None:
+        pytest.fail('provide --guest-results for raw KVM evidence')
+    args = SimpleNamespace(image=image, build=tmp_path / mode,
+                           out=out / mode, modes=[mode])
     args.build.mkdir(parents=True, exist_ok=True)
     args.out.mkdir(parents=True, exist_ok=True)
     observations_path = args.out / 'observations.json'
@@ -92,7 +100,3 @@ echo LIFECYCLE_READY
                 except subprocess.TimeoutExpired:
                     process.kill(); process.wait()
             (args.out / 'observations.json').write_text(json.dumps(observations, indent=2)+'\n')
-
-
-if __name__ == '__main__':
-    main()

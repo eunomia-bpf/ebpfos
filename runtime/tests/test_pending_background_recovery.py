@@ -17,4 +17,3 @@ class PendingBackgroundRecovery(unittest.TestCase):
   for update in [dict(selection_known=True),dict(recovery_pending=False)]:
    commands,replies=self.sequence();replies[2].update(update)
    with self.assertRaises(RuntimeError):self.check(commands,replies)
-if __name__=='__main__':unittest.main()

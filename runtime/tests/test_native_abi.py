@@ -234,6 +234,3 @@ __attribute__((noinline)) struct pair record(unsigned x){return (struct pair){x,
        base=base,source=source,work=root/'carried',out=out,helper=helper,replacements=fresh,run=run)
    self.assertEqual(carried.read_text(),refreshed.read_text())
    self.assertEqual(reuse,fresh)
-
-
-if __name__=='__main__':unittest.main()

@@ -1,0 +1,6 @@
+check,passed,failed,skipped,scope
+make test host,862,0,1,runtime and kernel host tests; 15 guest cases deselected
+make test lit,1,0,0,"FileCheck, llvm-diff and 4096 native arithmetic comparisons"
+make kvm-test,6,0,9,real KVM; prepared tests skipped without inputs
+BusyBox migrated case,1,0,0,real KVM; separate final case after migration
+initial runtime baseline,232,3,21,interrupted diagnostic; 37 additional missing-tool setup errors; later repaired

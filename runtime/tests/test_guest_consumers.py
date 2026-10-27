@@ -137,7 +137,3 @@ class PrototypeCleanup(unittest.TestCase):
 
     def test_source_load_collection_error(self):
         self.check_collection_error('experiments/proto/archive/native-abi/zone-order-call-boundary/run.py')
-
-
-if __name__ == '__main__':
-    unittest.main()

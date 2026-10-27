@@ -39,6 +39,3 @@ class PrandomOracle(unittest.TestCase):
         for broken in [rows[:-1],rows[:9]+[rows[9][:-1]+[1]]+rows[10:]]:
             text=io.StringIO();csv.writer(text).writerows(broken)
             with self.assertRaises(AssertionError):PrandomReference(text.getvalue())
-
-
-if __name__=='__main__':unittest.main()

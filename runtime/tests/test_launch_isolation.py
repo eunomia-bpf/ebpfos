@@ -19,4 +19,3 @@ class LaunchIsolationTests(unittest.TestCase):
  def test_recorded_inner_failure_survives_successful_shell(self):self.run_launch('/bin/busybox true',9,initial=9)
  def test_real_failure_overrides_stale_success(self):self.run_launch('exit 4',4,initial=0)
  def test_success_records_zero(self):self.run_launch('/bin/busybox true',0)
-if __name__=='__main__':unittest.main()

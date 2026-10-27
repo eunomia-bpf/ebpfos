@@ -42,4 +42,3 @@ class Retirement(unittest.TestCase):
   commands=[dict(op='retire',functions=['f'],candidates={'f':0})]
   with self.assertRaisesRegex(RuntimeError,'invalid retired resident candidate'):
    check_replies(commands,[state('retire',{},0,retired=[dict(function='f',candidate=0)])],scope='global')
-if __name__=='__main__':unittest.main()

@@ -164,7 +164,3 @@ class SourcePrototypes(unittest.TestCase):
 
     def test_a_changed_body_cannot_borrow_the_source_prototype(self):
         self.invoke(True)
-
-
-if __name__ == '__main__':
-    unittest.main()

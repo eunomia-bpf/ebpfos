@@ -60,6 +60,3 @@ class ObjectRetirementReport(unittest.TestCase):
  def test_revoked_view_reuse_refuses(self):
   self.replies[1]['errno']=0
   with self.assertRaisesRegex(ValueError,'was reused'):self.report()
-
-
-if __name__=='__main__':unittest.main()

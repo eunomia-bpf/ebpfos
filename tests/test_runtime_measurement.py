@@ -61,4 +61,3 @@ class Measurement(unittest.TestCase):
   with patch('runtime.link.pipeline.guest')as guest,self.assertRaisesRegex(ValueError,'first actual'):
    run_plan(self.plan,self.root,self.root/'work',self.root/'raw','native-before')
   guest.assert_not_called()
-if __name__=='__main__':unittest.main()

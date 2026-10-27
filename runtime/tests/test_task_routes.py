@@ -128,7 +128,3 @@ void set(int value){shared=value;}
                 _,result=self.package(original=original,new_flags=flags)
                 self.assertNotEqual(result.returncode,0)
                 self.assertIn(reason,result.stderr)
-
-
-if __name__=='__main__':
-    unittest.main()

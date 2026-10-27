@@ -88,5 +88,3 @@ class BatchReportTests(unittest.TestCase):
   self.assertEqual(report['new_linked_per_hour'],0)
  def test_failed_pair_cannot_report_successful_throughput(self):
   with self.assertRaises(ValueError):throughput(dict(jobs=2,arms=[dict(ok=False)],wall_seconds=60,scope='guest interval'),100,80,40,3)
-
-if __name__=='__main__':unittest.main()

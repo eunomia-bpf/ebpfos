@@ -38,5 +38,3 @@ class NestedSessions(unittest.TestCase):
     def test_missing_output_is_failure(self):
         root,source,plan=self.fixture(expected=True);(root/'compiled/inner.jsonl.gz').unlink()
         with self.assertRaises(FileNotFoundError):check_plan(plan,root)
-
-if __name__=='__main__':unittest.main()

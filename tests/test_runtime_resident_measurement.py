@@ -43,5 +43,3 @@ class ResidentMeasurement(unittest.TestCase):
  def test_multiple_phase_versions_refuse_resident_reuse(self):
   self.plan['phases']=[dict(name='native'),dict(name='compiled',catalog='/other'),dict(name='native')];self.archive()
   with self.assertRaisesRegex(ValueError,'single-candidate'):report(self.raw,self.out)
-
-if __name__=='__main__':unittest.main()

@@ -36,5 +36,3 @@ class TaskReceipts(unittest.TestCase):
    path=Path(tmp);self.fixture(path)
    write(path/'task-differentials.csv',[dict(equal=True,native_sha256='abc',compiled_sha256='def')])
    with self.assertRaises(AssertionError):checked_tables(path)
-
-if __name__=='__main__':unittest.main()

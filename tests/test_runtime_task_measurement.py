@@ -97,4 +97,3 @@ class TaskMeasurement(unittest.TestCase):
   self.offered_versions()
   self.pack('command-replies.jsonl',json.dumps(dict(op='link',errno=0,bindings=[dict(function='body',version=1)]))+'\n{}\n'+json.dumps(dict(op='link',errno=0,bindings=[dict(function='body')]))+'\n{}\n')
   with self.assertRaises(AssertionError):checked_task_measurement_boot(self.root,self.plan)
-if __name__=='__main__':unittest.main()

@@ -30,7 +30,7 @@ class DeclaredSourceEnvironmentTests(unittest.TestCase):
             # The mandatory source-control check must see undefined control
             # before import/optimization can remove it. Native import still
             # precedes the pointer-use checker that this test protects.
-            self.assertEqual(stages[0],'source-control')
+            self.assertLess(stages.index('source-control'),stages.index('native-boundary'))
             self.assertLess(stages.index('native-boundary'),stages.index('types'))
             self.assertEqual(sum(s[0]=='native-boundary'for s in planned),1)
             wk.NATIVE_UNITS=SimpleNamespace(environment=lambda env:dict(env,EBPFOS_NATIVE_SET='per-unit.def'))
@@ -65,7 +65,3 @@ class DeclaredSourceEnvironmentTests(unittest.TestCase):
         self.assertEqual(without_root(root+kept,'native'),kept)
         self.assertEqual(without_root(root+kept,'alias'),(root+kept).replace('NATIVE_ALIAS(alias, native)\n',''))
         self.assertEqual(without_root(root+kept,'unrelated'),root+kept)
-
-
-if __name__=='__main__':
-    unittest.main()

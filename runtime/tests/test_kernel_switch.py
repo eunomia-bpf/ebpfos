@@ -25,5 +25,3 @@ class KernelSwitch(unittest.TestCase):
   self.save([dict(self.row,requested_to='2')]);self.assertRaisesRegex(AssertionError,'operands',self.report)
  def test_reversed_clock_refused(self):
   self.save([dict(self.row,end_ns='109')]);self.assertRaisesRegex(AssertionError,'bracket',self.report)
-
-if __name__=='__main__':unittest.main()

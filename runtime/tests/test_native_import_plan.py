@@ -465,7 +465,3 @@ class NativeImportPlan(unittest.TestCase):
         plan = merge_plans([('one', part), ('two', second)], ['root', 'second'])
         self.assertEqual(plan['status'], 'blocked')
         self.assertIn('ambiguous_import_storage', [r['reason'] for r in plan['refusals']])
-
-
-if __name__ == '__main__':
-    unittest.main()

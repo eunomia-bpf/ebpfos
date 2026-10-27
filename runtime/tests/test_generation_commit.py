@@ -55,5 +55,3 @@ class GlobalGenerationCommit(unittest.TestCase):
  def test_old_handle_cannot_be_resurrected(self):
   self.commands.insert(4,dict(op='link'));row=state('link',{'f':1},1);row['functions']=[dict(function='f',candidate=1,errno=0,applied=True)];self.replies.insert(4,row)
   with self.assertRaisesRegex(RuntimeError,'selected a retired'):self.check()
-
-if __name__=='__main__':unittest.main()

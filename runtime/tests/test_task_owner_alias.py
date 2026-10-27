@@ -37,5 +37,3 @@ int main(void){
    built=subprocess.run(['clang-18','-O2','-I'+str(ROOT),'-I'+str(sdk/'include/uapi'),'-I'+str(sdk/'tools/include'),'-I'+str(sdk/'tools/lib'),str(source),str(lib),'-lelf','-lz','-lzstd','-o',str(binary)],capture_output=True,text=True)
    self.assertEqual(built.returncode,0,built.stderr)
    result=subprocess.run([str(binary)],capture_output=True,text=True);self.assertEqual(result.returncode,0,result.stderr)
-
-if __name__=='__main__':unittest.main()

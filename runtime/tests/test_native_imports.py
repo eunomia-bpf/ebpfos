@@ -124,6 +124,3 @@ class PublicExports(unittest.TestCase):
         self.assertEqual(len(dest.read_text().splitlines()),3)
         symbols.write_text('0 public_alias vmlinux EXPORT_SYMBOL_GPL\n')
         with self.assertRaisesRegex(ValueError,'missing from stock modpost'):extra_symbols(manifest,symbols,dest)
-
-
-if __name__=='__main__':unittest.main()

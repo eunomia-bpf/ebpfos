@@ -31,7 +31,3 @@ class RetainedAggregate(unittest.TestCase):
                     self.assertEqual(result.exception.code, 2)
                     self.assertIn('unchanged machine-object mode cannot replace native objects', error.getvalue())
                     self.assertFalse((Path(directory)/'output').exists())
-
-
-if __name__=='__main__':
-    unittest.main()

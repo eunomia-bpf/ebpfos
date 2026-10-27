@@ -26,4 +26,3 @@ class MeasurementPeers(unittest.TestCase):
   out,rows=self.run_plan(False)
   for r in rows:
    tag='job-'+r['job'];self.assertEqual((out/(tag+'-peer.log')).read_text().strip(),'selected|'+tag+'|'+str(out/(tag+'-peer')))
-if __name__=='__main__':unittest.main()

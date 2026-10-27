@@ -46,6 +46,3 @@ class TypeWitnesses(unittest.TestCase):
                     self.assertNotIn('\ndefine ',text)
                     self.assertIn('__ebpfos_source_function_type_',text)
                     self.assertIn('!DISubroutineType',text)
-
-
-if __name__=='__main__':unittest.main()

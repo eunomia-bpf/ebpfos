@@ -42,5 +42,3 @@ class ThreadObservations(unittest.TestCase):
 
     def test_zero_tid_is_not_an_observed_thread(self):
         self.refuses(lambda r,c,p:r.update(pid='0'))
-
-if __name__=='__main__':unittest.main()

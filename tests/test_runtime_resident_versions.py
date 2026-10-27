@@ -24,5 +24,3 @@ class ResidentVersions(unittest.TestCase):
   self.assertIn(14,checked_resident_versions(self.commands,self.replies,self.plan,True))
   self.replies[14]['bindings'][0]['candidate']=7
   with self.assertRaisesRegex(AssertionError,'preflight candidate'):checked_resident_versions(self.commands,self.replies,self.plan,True)
-
-if __name__=='__main__':unittest.main()

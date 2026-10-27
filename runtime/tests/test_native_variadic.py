@@ -72,6 +72,3 @@ class NativeVariadic(unittest.TestCase):
             self.assertEqual(native.read_text().strip(),registry.read_text().strip())
             self.assertEqual(replacements,[])
             self.assertEqual(catalog.read_text(),original)
-
-
-if __name__=='__main__':unittest.main()

@@ -60,5 +60,3 @@ class RefusedCatalogReadbackTests(unittest.TestCase):
    for row in data:row.pop('request');row.pop('reply')
    write(path,data)
    with self.assertRaises(AssertionError):checked_tables(out)
-
-if __name__=='__main__':unittest.main()

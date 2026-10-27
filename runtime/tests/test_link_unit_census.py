@@ -78,7 +78,3 @@ class LinkUnitCensus(unittest.TestCase):
                 counts = {(r['cohort'], r['metric']): r['value'] for r in csv.DictReader(stream)}
             self.assertEqual(counts['old', 'lost'], '0')
             self.assertEqual(counts['old', 'after_prepared'], '1')
-
-
-if __name__ == '__main__':
-    unittest.main()

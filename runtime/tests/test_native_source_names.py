@@ -97,6 +97,3 @@ class NativeSourceNames(unittest.TestCase):
             bad=subprocess.run([tool,'--restore',str(root/'current.bc'),
                 str(root/'bad-identities.json'),str(root/'bad.bc'),str(root/'bad-report.json')],capture_output=True)
             self.assertNotEqual(bad.returncode,0);self.assertFalse((root/'bad.bc').exists())
-
-
-if __name__=='__main__':unittest.main()

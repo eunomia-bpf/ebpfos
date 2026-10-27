@@ -34,4 +34,3 @@ class CompleteSelection(unittest.TestCase):
   c=dict(op='link',functions=['read','write'])
   r=self.reply();r.update(partial=True,active=['read'],bindings=[dict(function='read',candidate=1)],functions=[dict(function='read',errno=0,applied=True,candidate=1),dict(function='write',errno=-2,applied=False)])
   self.assertEqual(self.check(c,r)['active'],{'read':1})
-if __name__=='__main__':unittest.main()

@@ -32,4 +32,3 @@ class RealDescendants(unittest.TestCase):
  def test_conflicting_kernel_parent_has_no_credit(self):self.mutate(lambda r:r.update(parent=0))
  def test_unrelated_parent_has_no_credit(self):self.mutate(lambda r:r.update(parent=999999))
  def test_parent_cycle_has_no_credit(self):self.mutate(lambda r:r.update(parent=r['pid']))
-if __name__=='__main__':unittest.main()

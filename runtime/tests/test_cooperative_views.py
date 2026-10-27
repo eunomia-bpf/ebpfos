@@ -191,5 +191,3 @@ class LateOfferReceipts(unittest.TestCase):
  def test_missing_drain_lease_receipt_refuses(self):self.refuses(lambda c,r:r[13].pop('retained_offer_leases'))
  def test_lost_ack_cannot_claim_selection(self):self.refuses(lambda c,r:r[4].update(acknowledged=True))
  def test_uncertain_offer_cannot_borrow_another_workload(self):self.refuses(lambda c,r:r[4].update(pid=999999))
-
-if __name__=='__main__':unittest.main()

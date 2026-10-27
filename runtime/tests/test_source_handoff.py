@@ -91,5 +91,3 @@ class SourceHandoff(unittest.TestCase):
    self.assertEqual(byname['layout_stop']['reason'],'unmatched source storage type')
    self.assertEqual(byname['verifier_stop']['reason'],'pointer store: field authority missing')
    summary=source.read(out/'summary.json.gz');self.assertEqual(summary['runtime']['linked_here'],1)
-
-if __name__=='__main__':unittest.main()

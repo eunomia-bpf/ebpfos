@@ -632,7 +632,3 @@ const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));
         for row in same:
             plan = transaction(prepared, [row['function']], reserve_entries=True)
             self.assertEqual(plan['symbols'], row['native_copies'])
-
-
-if __name__ == '__main__':
-    unittest.main()

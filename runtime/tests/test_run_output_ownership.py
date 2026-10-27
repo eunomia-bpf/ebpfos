@@ -21,4 +21,3 @@ class RunOutputOwnership(unittest.TestCase):
     with patch('runtime.link.catalogs.stage_sessions',side_effect=RuntimeError('stop before guest'))as stage:
      with self.assertRaisesRegex(RuntimeError,'stop before guest'):run_plan(self.invoke(root))
     stage.assert_called_once();self.assertTrue((root/'work').is_dir());self.assertEqual(list((root/'output').iterdir()),[])
-if __name__=='__main__':unittest.main()

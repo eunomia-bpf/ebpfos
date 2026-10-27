@@ -66,5 +66,3 @@ class SessionOwnership(unittest.TestCase):
         self.assertEqual(metrics['positive_compiled_calls'],56)
         self.assertEqual(metrics['selected_workload_processes'],2)
         self.assertEqual(metrics['workload_differentials'],2)
-
-if __name__=='__main__':unittest.main()

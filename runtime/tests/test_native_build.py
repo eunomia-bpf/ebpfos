@@ -1856,7 +1856,3 @@ int entry(int x){return boot(x);}
         recipe.write_text('savedcmd_x.o := clang-18 -c -o x.o /source/x.c ; ./objtool --orc x.o\n')
         self.assertEqual(objtool_command(recipe, 'version.o', self.root),
                          ['./objtool', '--orc', '--module', 'version.o'])
-
-
-if __name__ == '__main__':
-    unittest.main()

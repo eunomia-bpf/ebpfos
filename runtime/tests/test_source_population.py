@@ -148,7 +148,3 @@ class SourceUsers(unittest.TestCase):
         result = user_units(record, dict(functions=[], entries=[]), Path('/frozen'), Path('/original'))
         self.assertFalse(result['source_users_closed'])
         self.assertEqual(result['source_user_failures'][0]['reason'], 'missing_source_user')
-
-
-if __name__ == '__main__':
-    unittest.main()

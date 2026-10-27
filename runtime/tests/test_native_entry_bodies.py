@@ -77,6 +77,3 @@ class EntryBodies(unittest.TestCase):
             self.assertNotEqual(refused.returncode,0)
             self.assertIn('body alias differs',refused.stderr.decode())
             self.assertFalse((r/'bad.json').exists())
-
-
-if __name__=='__main__':unittest.main()

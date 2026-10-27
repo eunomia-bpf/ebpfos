@@ -348,5 +348,3 @@ class SourcePipelineTests(unittest.TestCase):
             self.assertTrue(row['ready'])
             self.assertEqual(set(Path(row['fields']).read_text().splitlines()[1:]),{'f\t9\t176\t8','f\t9\t512\t8'})
             self.assertTrue(any('--published-contracts'in c for c in commands))
-
-if __name__=='__main__':unittest.main()

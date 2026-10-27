@@ -141,7 +141,3 @@ const void *__stop_mcount_loc[0] __attribute__((section(".sites"),used));
                 outputs.append(output.read_bytes())
             self.check_record(record)
             self.assertEqual(*outputs)
-
-
-if __name__ == '__main__':
-    unittest.main()

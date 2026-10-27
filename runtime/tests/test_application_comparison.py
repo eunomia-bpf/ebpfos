@@ -56,5 +56,3 @@ class CompletePolicyControls(unittest.TestCase):
     def test_refuses_duplicate_windows(self):
         duplicate=next(row for row in self.overlap if row['run']=='cost')
         with self.assertRaises(AssertionError):self.compare(overlap=self.overlap+[duplicate])
-
-if __name__=='__main__':unittest.main()

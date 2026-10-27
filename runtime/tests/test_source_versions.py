@@ -62,6 +62,3 @@ class SourceVersions(unittest.TestCase):
             self.assertEqual(json.loads((work/'catalog-0-0.json').read_text())[0]['reason'],'a')
             self.assertEqual(json.loads((work/'catalog-0-1.json').read_text())[0]['reason'],'b')
             self.assertEqual(json.loads((work/'commands-0.jsonl').read_text())['catalog'],'/catalog-0-1.json')
-
-
-if __name__=='__main__':unittest.main()

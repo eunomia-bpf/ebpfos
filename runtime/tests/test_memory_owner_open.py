@@ -3,10 +3,12 @@ import argparse,csv,gzip,json,subprocess
 from pathlib import Path
 
 
-def main():
- p=argparse.ArgumentParser(description=__doc__)
- for name in ['work','out']:p.add_argument('--'+name,type=Path,required=True)
- a=p.parse_args();w=a.work.resolve();out=a.out.resolve();w.mkdir();out.mkdir(parents=True)
+from types import SimpleNamespace
+
+
+def test_memory_owner_open(tmp_path):
+ a=SimpleNamespace(work=tmp_path/'work',out=tmp_path/'out')
+ w=a.work.resolve();out=a.out.resolve();w.mkdir();out.mkdir(parents=True)
  root=Path(__file__).resolve().parents[2]
  source=(root/'kernel/drivers/char/mem.c').read_text()
  body=source[source.index('static int memory_open('):source.index('static const struct file_operations memory_fops')]
@@ -52,6 +54,3 @@ int main(void){
   argv=list(map(str,argv));q=subprocess.run(argv,capture_output=True);commands.append(dict(argv=argv,rc=q.returncode,stdout=q.stdout.decode(),stderr=q.stderr.decode()));(out/'commands.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()));q.check_returncode()
  (out/'owner.c.gz').write_bytes(gzip.compress(code.read_bytes()));(out/'memory_open.c.gz').write_bytes(gzip.compress(body.encode()));(out/'results.csv').write_bytes(q.stdout)
  print(json.dumps(dict(controls=len(list(csv.DictReader(q.stdout.decode().splitlines()))),kvm_runs=0)))
-
-
-if __name__=='__main__':main()

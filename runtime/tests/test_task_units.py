@@ -91,7 +91,3 @@ class PrivateRoutes(unittest.TestCase):
                 plan=self.plan(**arguments)
                 self.assertEqual(plan['status'],'blocked')
                 self.assertIn(reason,{r['reason']for r in plan['refusals']})
-
-
-if __name__ == '__main__':
-    unittest.main()

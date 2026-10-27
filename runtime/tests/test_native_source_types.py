@@ -129,6 +129,3 @@ int main(int argc,char **argv){
         bad=subprocess.run(list(map(str,[contracts,r/'bad.ll',r/'source-types.btf',r/'manifest',
             r/'bad.btf',r/'bad.json','--native-image',image])),capture_output=True)
         self.assertNotEqual(bad.returncode,0);self.assertFalse((r/'bad.btf').exists())
-
-
-if __name__=='__main__':unittest.main()

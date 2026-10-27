@@ -53,7 +53,3 @@ class NativeKeyboard(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'unknown guest keyboard mode'):
                     observer.serial(None, b'\n')
             qmp.assert_not_called()
-
-
-if __name__ == '__main__':
-    unittest.main()

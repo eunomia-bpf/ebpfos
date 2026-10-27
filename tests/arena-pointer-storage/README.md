@@ -3,10 +3,19 @@
 Compile the typed operation with clang 19 or newer, then run from the repository root:
 
 ```sh
-clang-19 -target bpf -O2 -c tests/arena-pointer-storage/operation.bpf.c -o /tmp/operation.o
-llvm-objcopy --dump-section .text=/tmp/operation.bin /tmp/operation.o
-BPF_OPERATION=/tmp/operation.bin tests/arena-pointer-storage/run.sh .build/kernel-x86_64-arena-storage results/<new-run>
+mkdir -p /workspaces/prepared/arena-storage
+clang-19 -target bpf -O2 -c tests/arena-pointer-storage/operation.bpf.c -o /workspaces/prepared/arena-storage/operation.o
+llvm-objcopy --dump-section .text=/workspaces/prepared/arena-storage/operation.bin /workspaces/prepared/arena-storage/operation.o
 ```
+
+Add the prepared input to the shared guest configuration:
+
+```json
+{"tests/arena-pointer-storage": ["--operation", "/workspaces/prepared/arena-storage/operation.bin"]}
+```
+
+Run `make kvm-test KERNEL_IMAGE=<bzImage> GUEST_CONFIG=<cases.json>`.
+
 
 The binary must be named `operation.bin`; the guest loads its exact instructions. The operation has no relocations or calls. Clang 18 cannot lower the explicit LLVM arena address-space cast. The recorded run uses isolated clang 19 packages from the signed apt.llvm.org noble-19 repository, extracted under `.build/llvm19`, with its library directory in `LD_LIBRARY_PATH`; system clang and existing artifacts are preserved. The kernel must enable `CONFIG_NET=y`, which upstream requires for `BPF_PROG_TEST_RUN`, as well as the existing compiler configuration. Preserve the original compiler image: copy its build directory to a separate output, run `kernel/scripts/config --file <output>/.config -e NET`, then `make -C kernel O=<absolute-output> olddefconfig` and `make -C kernel O=<absolute-output> -j8 bzImage`. This uses the pinned upstream verifier/JIT, real KVM and four vCPUs; it is not the canonical workload gate.
 
@@ -14,4 +23,4 @@ The explicit BPF instructions exercise the pinned upstream arena address-space c
 
 This is a storage mechanism diagnostic, not production compiler output, application continuity, or proof of object identity/lifetime. Arena containment alone cannot justify applying a cast to an arbitrary loaded Linux pointer. Production lowering still needs LLVM-derived object authority and a consistent arena representation across pointer stores and loads.
 
-The runner also accepts `PROBE_SOURCE` and `EXPECTED_MARKER` for the production per-CPU store regression in `tests/percpu-memory-store/`; the default remains this arena experiment.
+The pytest case also accepts `--probe-source` and `--expected-marker` in its guest configuration for a prepared variant of the probe.

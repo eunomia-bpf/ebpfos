@@ -255,7 +255,3 @@ class ProviderSelection(unittest.TestCase):
         self.assertFalse(source_providers.admitted(result[0]))
         self.assertEqual(result[0]['component_imports'], ['provider'])
         self.assertNotEqual(result[0]['terminal'], rows[0]['terminal'])
-
-
-if __name__ == '__main__':
-    unittest.main()

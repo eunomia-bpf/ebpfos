@@ -3,11 +3,13 @@ import argparse,csv,gzip,json,resource,shlex,shutil,subprocess
 from pathlib import Path
 
 
-def main():
- p=argparse.ArgumentParser(description=__doc__)
- for name in ['reader','work','out']:p.add_argument('--'+name,type=Path,required=True)
- p.add_argument('--shared',action='store_true',help='also check persistence, independent processes and serialized publications')
- a=p.parse_args();resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+import os
+from types import SimpleNamespace
+
+
+def test_source_retirement(tmp_path):
+ a=SimpleNamespace(reader=Path(os.environ['RT_SOURCE_EFFECTS_READER']),
+                   work=tmp_path/'work',out=tmp_path/'out',shared=True)
  w=a.work.resolve();out=a.out.resolve();w.mkdir();out.mkdir(parents=True)
  root=Path(__file__).resolve().parents[2];commands=[]
  include=w/'include'
@@ -146,6 +148,3 @@ int main(int argc,char **argv){
  for path in w.iterdir():
   if path.suffix in ['.c','.bc','.cpp','.json']:(out/(path.name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
  print(json.dumps(dict(controls=len(list(csv.DictReader(result.splitlines()))),shared_controls=len(list(csv.DictReader(shared_result.splitlines()))) if a.shared else 0,kvm_runs=0)))
-
-
-if __name__=='__main__':main()

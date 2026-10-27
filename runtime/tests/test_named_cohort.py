@@ -56,4 +56,3 @@ class NamedCohort(unittest.TestCase):
     out=Path(temporary)/'data';shutil.copytree(SOURCE,out)
     file=out/filename;data=rows(file);change(data);write(file,data)
     with self.assertRaises(AssertionError):checked_tables(out)
-if __name__=='__main__':unittest.main()

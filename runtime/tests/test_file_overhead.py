@@ -28,6 +28,3 @@ class Scaling(unittest.TestCase):
             collect(out, root/'report')
             slopes = json.loads(gzip.decompress((out/'call-slopes.json.gz').read_bytes()))
             self.assertEqual(slopes, dict(native=[0.0], verified=[3.0]))
-
-
-if __name__ == '__main__': unittest.main()

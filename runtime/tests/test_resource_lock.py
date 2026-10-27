@@ -19,7 +19,3 @@ class ResourceLockTest(unittest.TestCase):
                         pass
                     raise RuntimeError('diagnostic')
             self.assertEqual(subprocess.run(command).returncode, 0)
-
-
-if __name__ == '__main__':
-    unittest.main()

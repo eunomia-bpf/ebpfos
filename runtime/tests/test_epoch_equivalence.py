@@ -126,7 +126,3 @@ int other(void){return flag+3;}
         result = self.compare(lambda text: text.replace('values.left*7', 'values.left*8'), native=True)
         self.assertFalse(result['allowed'])
         self.assertEqual(result['reason'], 'body_differs')
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -12,13 +12,12 @@ of BusyBox continuity.
 ## Run
 
 ```sh
-tests/may-goto-loop-bound/run.sh <kernel-out> <new-result-dir>
-tests/may-goto-loop-bound/run.sh <kernel-out> <new-result-dir> \
-    tests/may-goto-loop-bound/probe_may_goto.c
+make kvm-test KERNEL_IMAGE=<kernel-out>/arch/x86/boot/bzImage
 ```
 
-The kernel needs `CONFIG_BPF_SYSCALL`, `CONFIG_BPF_JIT` and `CONFIG_NET`
-(upstream requires `NET` for `BPF_PROG_TEST_RUN`). The eBPFOS KOperations are not
+Both probes are discovered by pytest. The kernel needs `CONFIG_BPF_SYSCALL`,
+`CONFIG_BPF_JIT` and the upstream arena support used by the second probe.
+The eBPFOS KOperations are not
 needed, so `kernel-x86_64-arena-storage` works.
 
 ## What each probe establishes

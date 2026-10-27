@@ -1,0 +1,4 @@
+mode,rc,seconds,ready,guest_memory_mb,host_reclaimed,survivors
+poweroff,0,7.865,True,512,True,
+timeout,124,20.109,True,512,False,
+controller-death,-9,2.276,True,512,False,0

@@ -20,4 +20,3 @@ class GuestOutput(unittest.TestCase):
    self.assertEqual(gzip.decompress(data),b'')
    prefix=transcript.split(b'RT_COMPONENT_RESULTS_BEGIN',1)[0]
    self.assertIn(b'tar:',prefix);self.assertIn(b'RT_COMPONENT_ARCHIVE_ERROR ',prefix)
-if __name__=='__main__':unittest.main()

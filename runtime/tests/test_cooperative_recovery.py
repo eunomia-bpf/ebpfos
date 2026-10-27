@@ -41,5 +41,3 @@ int main(void){
             self.assertEqual(built.returncode,0,built.stderr)
             result=subprocess.run([str(binary)],capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stderr)
-
-if __name__=='__main__':unittest.main()

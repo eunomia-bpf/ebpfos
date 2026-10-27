@@ -1,0 +1,40 @@
+path,action,reason
+runtime/tests/test_source_checks.py,delete,Checked compile mode and run-time retry checks were retired on 2026-10-25.
+tests/component-call-execution/README.md,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-call-execution/caller.bpf.c,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-call-execution/init.sh,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-call-execution/package.c,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-call-execution/provider-noop.bpf.c,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-call-execution/provider.bpf.c,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-call-execution/run-kvm.sh,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-call-execution/runner.c,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-multimap-lease/provider.bpf.c,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-multimap-lease/run-kvm.sh,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-multimap-lease/runner.c,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-runtime-replace/run-kvm.sh,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-runtime-replace/runner.c,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-closure-entrypoints/runner-dispatch.c,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-closure-entrypoints/run-dispatch-kvm.sh,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-closure-entrypoints/run-kvm.sh,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-closure-entrypoints/dispatch.bpf.c,delete,Uses removed root publication ioctl or executor-root call interface; current kernel UAPI has no EBPFOS_IOC_ROOT_PUBLISH.
+tests/component-runtime/test-control.c,delete,Superseded handle-runtime control; journals are the current switching path.
+tests/component-runtime/run-kvm.sh,delete,Superseded handle-runtime control; journals are the current switching path.
+tests/component-runtime/check.sh,delete,Superseded handle-runtime control; journals are the current switching path.
+tests/elf-program-set/check.sh,delete,ELF host coverage moved to pytest tests/test_elf.py.
+tests/component-closure-entrypoints/check.sh,delete,ELF host coverage moved to pytest tests/test_elf.py.
+tests/native-source/run.py,move,Guest test moved to tests/native-source/test_guest.py; pytest supplies prepared inputs through GUEST_CONFIG.
+tests/percpu-section-base/run.py,move,Guest test moved to tests/percpu-section-base/test_guest.py; pytest supplies prepared inputs through GUEST_CONFIG.
+tests/record-copy-regression/run.py,move,Guest test moved to tests/record-copy-regression/test_guest.py; pytest supplies prepared inputs through GUEST_CONFIG.
+tests/constant-scalar-switches/run.py,move,Guest test moved to tests/constant-scalar-switches/test_guest.py; pytest supplies prepared inputs through GUEST_CONFIG.
+tests/typed-kernel-memory/run.py,move,Guest test moved to tests/typed-kernel-memory/test_guest.py; pytest supplies prepared inputs through GUEST_CONFIG.
+tests/typed-pointer-stores/run.py,move,Guest test moved to tests/typed-pointer-stores/test_guest.py; pytest supplies prepared inputs through GUEST_CONFIG.
+tests/subtraction-loops/run.py,move,Guest test moved to tests/subtraction-loops/test_guest.py; pytest supplies prepared inputs through GUEST_CONFIG.
+tests/subtraction-loops/test_guards.py,move,Host semantic comparison moved to tests/compiler/subtraction_semantics.py and run by LLVM lit with FileCheck.
+tests/may-goto-loop-bound/run.sh,delete,Both kernel probes are now pytest guest cases in test_guest.py using the shared KVM runner.
+runtime/tests/test_inlining_records.py,repair,Shared pytest tool setup supplies both required readers instead of missing environment variables.
+runtime/tests/test_link_units.py,repair,Shared pytest tool setup supplies the link-unit reader instead of a missing environment variable.
+runtime/tests/test_source_declared_environment.py,repair,Check source-control before native import while allowing the check-scope metadata stage first.
+runtime/tests/test_image_support.py,repair,Select entry-link support through the current EBPFOS_ENTRY_LINK Kconfig option.
+runtime/tests/test_compatibility_batch.py,repair,Use current differential refusal names and instruction-based range-extension paths.
+tests/arena-pointer-storage/run.sh,delete,Arena probe is now a pytest guest case using the shared KVM runner; prepared instruction bytes are supplied through GUEST_CONFIG.
+scripts/run-busybox-kvm.sh,delete,BusyBox pipeline and file smoke test now runs through make kvm-test in runtime/tests/test_busybox_guest.py.

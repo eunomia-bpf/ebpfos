@@ -20,5 +20,3 @@ class NativeMode(unittest.TestCase):
                 self.assertEqual(result.exception.code,2)
                 self.assertIn('no verifier proof',error.getvalue())
                 self.assertEqual(list(root.iterdir()),[])
-
-if __name__=='__main__':unittest.main()

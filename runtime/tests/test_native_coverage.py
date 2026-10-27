@@ -47,7 +47,3 @@ class NativeCoverage(unittest.TestCase):
             result = observed(directory, {'alias_original':'p0', 'alias_one':'p1', 'alias_two':'p2'},
                               {'p0':'original_only', 'p1':'first', 'p2':'second'})
             self.assertEqual(result, {'first', 'second'})
-
-
-if __name__ == '__main__':
-    unittest.main()

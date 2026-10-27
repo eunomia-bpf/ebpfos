@@ -26,5 +26,3 @@ int main(){
    flags=subprocess.check_output(['llvm-config-18','--ldflags','--system-libs','--libs','support'],text=True).split()
    p=subprocess.run(['clang++-18','-std=c++17','-O2','-I'+str(ROOT),'-I/usr/lib/llvm-18/include',str(source),*flags,'-o',str(binary)],capture_output=True,text=True)
    self.assertEqual(p.returncode,0,p.stderr);p=subprocess.run([str(binary)],capture_output=True,text=True);self.assertEqual(p.returncode,0,p.stderr)
-
-if __name__=='__main__':unittest.main()

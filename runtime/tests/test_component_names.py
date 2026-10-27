@@ -35,5 +35,3 @@ class ComponentPlan(unittest.TestCase):
    self.assertEqual([r['functions']for r in commands[:2]],[['map','unmap']]*2)
    self.assertTrue(all(r['require_all']for r in commands[:2]))
    sample=json.loads((work/'plan/sample.json').read_text());self.assertEqual([(r['function'],r['slot'])for r in sample],[('map',0),('unmap',1)])
-
-if __name__=='__main__':unittest.main()

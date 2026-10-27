@@ -61,7 +61,3 @@ class PerfCallbackLogs(unittest.TestCase):
         self.save_jobs()
         with self.assertRaisesRegex(ValueError, 'unsuccessful'):
             callback_rows(self.raw, windows=2)
-
-
-if __name__ == '__main__':
-    unittest.main()

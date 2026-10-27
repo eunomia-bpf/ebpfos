@@ -23,5 +23,3 @@ class EmptyHistory(unittest.TestCase):
   for command in [dict(op='link',allow_empty_history=True),dict(op='rollback',allow_empty_history='true'),dict(op='rollback',allow_empty_history=True,expect_errno=-2)]:
    with self.assertRaisesRegex(RuntimeError,'invalid conditional rollback'):
     check_replies([command],[self.reply(command['op'],-2)])
-
-if __name__=='__main__':unittest.main()

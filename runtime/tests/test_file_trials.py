@@ -79,6 +79,3 @@ class FileTrialReport(unittest.TestCase):
  def test_incompatible_source_loaded_before_check_refuses(self):
   self.verified();self.replies[1]['program_ids']=[7]
   with self.assertRaisesRegex(ValueError,'callback loading'):self.report()
-
-
-if __name__=='__main__':unittest.main()

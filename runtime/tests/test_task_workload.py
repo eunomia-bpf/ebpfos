@@ -121,5 +121,3 @@ class TaskBirthVersions(unittest.TestCase):
    row=next(x for x in data if int(x['pid'])==spawn['pid']and int(x['calls'])>0);row['version']='3'
    write(target/'task-counts.csv',data)
    with self.assertRaises(AssertionError):checked_tables(target)
-
-if __name__=='__main__':unittest.main()

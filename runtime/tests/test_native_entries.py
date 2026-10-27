@@ -281,7 +281,3 @@ class EntryArchives(unittest.TestCase):
             command('relink', ['clang-18', '-fuse-ld=lld', '-flto', driver,
                 '-Wl,--whole-archive', native, '-Wl,--no-whole-archive', '-o', root/'check'])
             command('execute-host-resumed', [root/'check'])
-
-
-if __name__ == '__main__':
-    unittest.main()

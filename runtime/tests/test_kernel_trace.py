@@ -34,4 +34,3 @@ class GraphEvents(unittest.TestCase):
     with self.assertRaises(ValueError):report_switch_trace(directory,self.make(directory,clock,overrun))
    events=self.make(directory)
    with self.assertRaisesRegex(ValueError,'complete stopper'):report_switch_trace(directory,[x for x in events if x['cpu']!='3'])
-if __name__=='__main__':unittest.main()

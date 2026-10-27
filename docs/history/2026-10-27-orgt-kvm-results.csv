@@ -1,0 +1,26 @@
+raw,case,rc,passed,seconds,detail
+results/orgt-busybox-20261027,test_busybox,0,0,,serial receipt; one CPU; 512 MiB; semantic assertion failed on terminal prefix
+results/orgt-busybox-fixed-20261027,test_busybox,0,1,,serial receipt; one CPU; 512 MiB
+results/orgt-final-guest-20261027,controller-death,-9,1,2.31,ready=True;survivors=0
+results/orgt-final-guest-20261027,poweroff,0,1,7.074,ready=True;survivors=not_recorded
+results/orgt-final-guest-20261027,timeout,124,1,20.096,ready=True;survivors=not_recorded
+results/orgt-final-guest-20261027,test_kernel_bpf,0,1,,serial receipt; one CPU; 512 MiB
+results/orgt-final-guest-20261027,test_may_goto-probe_may_goto.c-MAY_GOTO_BOUND_PROBE_PASS,0,1,,serial receipt; one CPU; 512 MiB
+results/orgt-final-guest-20261027,test_may_goto-probe_may_goto_loop.c-MAY_GOTO_LOOP_PROBE_DONE,0,1,,serial receipt; one CPU; 512 MiB
+results/orgt-final-kvm-20261027,controller-death,-9,1,2.134,ready=True;survivors=0
+results/orgt-final-kvm-20261027,poweroff,0,1,7.349,ready=True;survivors=not_recorded
+results/orgt-final-kvm-20261027,timeout,124,1,20.084,ready=True;survivors=not_recorded
+results/orgt-final-kvm-20261027,test_kernel_bpf,0,1,,serial receipt; one CPU; 512 MiB
+results/orgt-final-kvm-20261027,test_may_goto-probe_may_goto.c-MAY_GOTO_BOUND_PROBE_PASS,0,1,,serial receipt; one CPU; 512 MiB
+results/orgt-final-kvm-20261027,test_may_goto-probe_may_goto_loop.c-MAY_GOTO_LOOP_PROBE_DONE,0,1,,serial receipt; one CPU; 512 MiB
+results/orgt-guest-20261027,controller-death,-9,1,2.276,ready=True;survivors=0
+results/orgt-guest-20261027,poweroff,0,1,7.865,ready=True;survivors=not_recorded
+results/orgt-guest-20261027,timeout,124,1,20.109,ready=True;survivors=not_recorded
+results/orgt-guest-framework-20261027,controller-death,-9,1,2.387,ready=True;survivors=0
+results/orgt-guest-framework-20261027,poweroff,0,1,7.032,ready=True;survivors=not_recorded
+results/orgt-guest-framework-20261027,timeout,124,1,20.154,ready=True;survivors=not_recorded
+results/orgt-kernel-bpf-20261027,test_kernel_bpf,124,0,,serial receipt; one CPU; 512 MiB
+results/orgt-kernel-bpf-fixed-20261027,test_kernel_bpf,124,0,,serial receipt; one CPU; 512 MiB
+results/orgt-kernel-tests-20261027,test_kernel_bpf,0,1,,serial receipt; one CPU; 512 MiB
+results/orgt-kernel-tests-20261027,test_may_goto-probe_may_goto.c-MAY_GOTO_BOUND_PROBE_PASS,0,1,,serial receipt; one CPU; 512 MiB
+results/orgt-kernel-tests-20261027,test_may_goto-probe_may_goto_loop.c-MAY_GOTO_LOOP_PROBE_DONE,0,1,,serial receipt; one CPU; 512 MiB

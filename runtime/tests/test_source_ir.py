@@ -133,6 +133,3 @@ class SourceIRTests(unittest.TestCase):
     def test_failed_extractor(self): self.run_case(rc=1)
     def test_missing_definition(self): self.run_case(missing=True)
     def test_missing_artifact(self): self.run_case(emitted=False)
-
-
-if __name__ == '__main__': unittest.main()

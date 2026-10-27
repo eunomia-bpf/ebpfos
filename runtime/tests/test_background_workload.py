@@ -28,4 +28,3 @@ class BackgroundWorkload(unittest.TestCase):
  def test_background_error_is_not_a_successful_runtime(self):
   root,out=self.run_guest_shell_on_host('exit 7\n');self.assertEqual((out/'background.rc').read_text().strip(),'7')
   with self.assertRaisesRegex(RuntimeError,'continuous workload failed'):check_named(root,'native',[],background=True)
-if __name__=='__main__':unittest.main()

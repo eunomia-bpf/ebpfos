@@ -40,5 +40,3 @@ class FailedLeaderDrain(unittest.TestCase):
    events=list(csv.reader((root/'workload-lifecycle.csv').read_text().splitlines()))
    self.assertTrue(any(v[0]=='cancel-group'for v in events))
    self.assertTrue(any(v[0]=='descendant-reaped'and v[2]=='9'for v in events))
-
-if __name__=='__main__':unittest.main()

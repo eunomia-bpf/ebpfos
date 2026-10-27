@@ -87,4 +87,3 @@ int main(int argc,char**argv){
  def test_closed_peer_is_error_not_sigpipe(self):self.run_case(6)
  def test_same_thread_copy_cannot_release_original_or_reused_descriptor(self):self.run_case(7)
  def test_same_thread_copy_cannot_consume_original_acknowledgement(self):self.run_case(8)
-if __name__=='__main__':unittest.main()

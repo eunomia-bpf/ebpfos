@@ -80,4 +80,3 @@ class ActualPendingRollback(unittest.TestCase):
     recovered=next(i for i,r in enumerate(replies)if r.get('recovered_pending'))
     altered=copy.deepcopy(replies);altered[recovered]['history_depth']=1
     with self.assertRaisesRegex(RuntimeError,'history depth'):check_replies(commands,altered,require_bindings=True,scope='task')
-if __name__=='__main__':unittest.main()

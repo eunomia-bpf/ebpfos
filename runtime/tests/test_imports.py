@@ -181,4 +181,3 @@ class Imports(unittest.TestCase):
   result,rows=select_imports('',catalog,self.failures('internal'),{'internal','outside'},dict(outside={'caller'},internal={'caller'}),{'internal','caller'})
   self.assertNotIn('NATIVE_FUNCTION(internal',result);self.assertIn('NATIVE_FUNCTION(outside',result)
   self.assertEqual({r['function']:r['status']for r in rows},{'internal':'component_body_required','outside':'selected'})
-if __name__=='__main__':unittest.main()

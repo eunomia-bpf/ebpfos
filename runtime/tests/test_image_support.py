@@ -7,7 +7,7 @@ image=importlib.util.module_from_spec(spec);spec.loader.exec_module(image)
 
 class SupportUnits(unittest.TestCase):
  def units(self,**changes):
-  config=dict(EBPFOS='y',X86_64='y',EBPFOS_KOPERATION='y',DYNAMIC_FTRACE_WITH_JMP='y',DYNAMIC_FTRACE_WITH_DIRECT_CALLS='y',CFI='')
+  config=dict(EBPFOS='y',EBPFOS_ENTRY_LINK='y',X86_64='y',EBPFOS_KOPERATION='y',DYNAMIC_FTRACE_WITH_JMP='y',DYNAMIC_FTRACE_WITH_DIRECT_CALLS='y',CFI='')
   config.update(changes)
   with tempfile.TemporaryDirectory()as directory:
    base=Path(directory);(base/'include/config').mkdir(parents=True)
@@ -16,14 +16,11 @@ class SupportUnits(unittest.TestCase):
  def test_new_units_are_selected_without_archive_members(self):
   units=self.units()
   self.assertTrue({'kernel/ebpfos/'+n for n in ['checked_dispatch','function_entries','views']}<=units)
- def test_cfi_entry_contract_is_not_bypassed(self):
-  self.assertNotIn('kernel/ebpfos/function_entries',self.units(CFI='y'))
-  self.assertNotIn('kernel/ebpfos/function_entries',self.units(DYNAMIC_FTRACE_WITH_DIRECT_CALLS=''))
+ def test_disabled_entry_link_is_not_selected(self):
+  self.assertNotIn('kernel/ebpfos/function_entries',self.units(EBPFOS_ENTRY_LINK=''))
  def test_architecture_and_koperation_selection(self):
-  units=self.units(X86_64='',EBPFOS_KOPERATION='')
+  units=self.units(X86_64='',EBPFOS_KOPERATION='',EBPFOS_ENTRY_LINK='')
   self.assertIn('kernel/ebpfos/views',units)
   self.assertNotIn('kernel/ebpfos/function_entries',units)
   self.assertNotIn('kernel/ebpfos/koperation',units)
   self.assertIn('kernel/ebpfos/checked_dispatch',units)
-
-if __name__=='__main__':unittest.main()

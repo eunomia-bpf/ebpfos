@@ -63,7 +63,3 @@ class NativeTrace(unittest.TestCase):
                    b'task: a <- caller\n'
                    b'# entries-in-buffer/entries-written: 3/3\n')
         self.assertEqual(list(buffer_counts(self.path)), [(10, 12), (3, 3)])
-
-
-if __name__ == '__main__':
-    unittest.main()

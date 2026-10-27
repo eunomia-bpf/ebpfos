@@ -116,6 +116,3 @@ class ObjectAdmission(unittest.TestCase):
         self.commands=[dict(op='compose',expect_errno=0)]
         self.reply.update(op='compose',errno=0,descriptor=9,kernel_publications=1,functions=2)
         with self.assertRaisesRegex(ValueError,'invalid composed publication'):self.report()
-
-
-if __name__=='__main__':unittest.main()

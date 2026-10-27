@@ -29,4 +29,3 @@ int main(void){
    subprocess.run(['cc','-std=c11','-O2','-Wall','-Wextra','-Werror','-I'+str(ROOT),str(d/'test.c'),'-o',str(d/'test')],check=True,capture_output=True)
    result=subprocess.run([str(d/'test')],check=True,capture_output=True,text=True)
    self.assertEqual(result.stdout,'policy-selection,8,0-errors\n')
-if __name__=='__main__':unittest.main()

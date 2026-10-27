@@ -67,7 +67,3 @@ asm(".text\\n.globl other\\n.type other,@function\\nother:\\nretq\\n.size other,
             for row in result['records']:
                 if len(row['objects']) > 1:
                     self.assertIn('distinct_source_record_declarations', row['refusals'])
-
-
-if __name__ == '__main__':
-    unittest.main()

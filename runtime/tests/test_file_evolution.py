@@ -48,6 +48,3 @@ class Collection(unittest.TestCase):
    root=Path(temporary);self.fixture(root)
    with self.assertRaisesRegex(RuntimeError,'duplicate application group'):
     collect([root/'data',root/'data'],dict(comparisons=[['same','candidate']]),root/'report',root)
-
-
-if __name__=='__main__':unittest.main()

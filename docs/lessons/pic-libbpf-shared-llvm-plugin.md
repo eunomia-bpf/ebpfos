@@ -23,6 +23,13 @@ The 2026-10-10 withheld local-XOR trial repeated this host-only failure when its
 
 The older [C++ caller-context retry](../history/data/lk-caller-context-cpp-20261005.tar.gz.md) retained `R_X86_64_PC32` against `values` while linking previously compiled LLVM IR into a shared host oracle. Its [attempt extract](../history/data/lk-caller-context-cpp-20261005.tar.gz.attempts.csv) shows that passing `-fPIC` at that link did not repair the input's relocation assumptions. The completed archived host commands use `-Wl,-Bsymbolic`, binding references to definitions within that controlled shared object. That changes symbol interposition and is suitable only where the fixture intends local binding; it is not a general replacement for compiling position-independent inputs. The [current host fixture](../../tools/componentizer/component_link/test-caller-context.py) instead requests `-fPIC` when producing its source bitcode. Keep this host packaging failure separate from the later stock guest admission and avoid attributing its repair to the BPF linkage retry.
 
+The October 27 [test consolidation](../history/2026-10-27-orgt-runtime-tests.md)
+repeats both preparation failures: missing `bpf/btf.h`, followed by a non-PIC
+static libbpf relocation in the LLVM loop plugin. The shared pytest/lit tool
+fixture now builds PIC libbpf from the current kernel source on the node disk;
+FileCheck and the retained host semantic comparisons pass. No compiler or
+verifier change is attributed to this build repair.
+
 ## Root cause
 
 The [October 12 void-boundary checks/CSV](../../experiments/sc-static-calls/NATIVE-VOID-20261012.md)
@@ -119,6 +126,13 @@ plugin; `results/p-idtr-20261012/bindings-live-build.log` retains the failures
 separately from KVM. No canonical library is copied.
 
 The October 13 [Forwarded buffers/CSV](../../experiments/v-verifier/FORWARDED-BUFFERS-20261013.md) repeats the executable-archive relocation failure and missing `-lbpf` alias. `-l:libbpf.so.1` repairs host plugin linking. Compressed preparation notes distinguish the terminal-only first diagnostics from the later KVM results; no guest starts in those failed builds.
+
+The [October 13 stock CPU-read check/CSV](../../experiments/sc-static-calls/STOCK-CPU-20261013.md)
+links its standalone executor against static libelf and initially omits
+libzstd, producing unresolved `ZSTD_*` symbols. Adding `-lzstd` after libelf
+repairs that host link. `cpu-build-retry-3.log.gz` and `cpu-link-final.log.gz`
+retain both outcomes in `results/sc-stock-cpu-20261013/`; neither is a verifier
+verdict. Shared compiler plugins continue using the existing shared libbpf.
 
 The [October14 formatted binding report/CSVs](../../experiments/p-asm-files/formatted-bindings-20261014.md)
 repeats this trap: shared-plugin linking against the retained non-PIC archive

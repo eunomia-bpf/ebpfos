@@ -36,6 +36,3 @@ class KernelSelection(unittest.TestCase):
   self.save([dict(self.row,control_result='-22',kernel_result='-22')]);self.report()
   self.assertEqual(table_rows(self.out,'measurement-kernel-selections')[0]['control_result'],'-22')
   self.assertFalse((self.out/'measurement-kernel-selection-costs.csv').exists())
-
-
-if __name__=='__main__':unittest.main()

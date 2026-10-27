@@ -204,7 +204,3 @@ class SourceNameTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'empty function-name list'):
                 source_manifest([], Path('.'), Path('.'))
             nm.assert_not_called()
-
-
-if __name__ == '__main__':
-    unittest.main()
