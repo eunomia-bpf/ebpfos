@@ -87,3 +87,14 @@ fresh library and command work roots pass their complete native comparisons
 in -09/ and -10/. Initial weaker-scope pairs remain separately in -04/ and
 -05/. Keep the work namespace distinct per attempt; overwriting a previous
 successful guest is neither needed nor authorized by a new output name.
+
+The same October27 publication catches a basename collision in its owned
+patch dictionary: runtime/README.md and tests/inode-views/README.md both map
+to README.md.pidfs.patch. The latter overwrites the former, so the first
+commit includes the test README but leaves the runtime paragraph uncommitted.
+A post-commit path check finds it before this lane pushes. Key patches by
+their complete relative paths; publish the missing paragraph and this record
+in a following commit without rewriting shared history. Original scripts,
+the missing-file diff and corrected producer remain in the experiment's
+results/rt-public-definitions-20261027-08/. Code, CSV observations and KVM
+outcomes are unchanged; no guest rerun is needed for this documentation fix.

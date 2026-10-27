@@ -200,6 +200,15 @@ image, then removes their source initializer before optimization. Mutable
 state stays live in the original object; read-only values must match. Private
 aliases retain their narrower rules. [Steps and CSVs](../experiments/rt-linking/public-definitions-20261027/analysis.md).
 
+[Pidfd inode and public-data steps and CSVs](../experiments/rt-linking/pidfs-data-20261027/analysis.md)
+exercise two unchanged-source pidfs getattr generations and their ordinary
+anon-inode callees. A duplicate and a second pidfd_open after clearing selection
+retain the existing inode binding. Worker calls survive view unlink; revocation
+restores the other inode. Closing the pidfds releases code while both creators
+and children remain alive. Two native mapping-helper generations also use the
+original exported sentinel objects, whose reference counts remain unchanged.
+Both public interfaces match separate native boots.
+
 [CPU-hotplug steps and CSVs](../experiments/rt-linking/scheduler-hotplug-20261027/analysis.md)
 exercise two unchanged-source generations of the deadline and RT runqueue
 online/offline methods through the same library and command. Real CPU
