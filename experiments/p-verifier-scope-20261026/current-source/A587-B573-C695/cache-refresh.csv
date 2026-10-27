@@ -1,0 +1,4 @@
+option,id,function,old_rc,fresh_rc,old_own,fresh_own,outcome_equal,compact_fields,fresh_KVM,cache_reads,pre_load_available_GB,old_cache_ZIPs_retained,historical_archives_restored
+B,19893,cpufreq_notifier_min,-2,-2,not_checked,not_checked,True,False,True,False,19,True,False
+B,20096,intel_pstate_disable_hwp_interrupt,0,0,admitted,admitted,True,False,True,False,19,True,False
+B,20169,notify_hwp_interrupt,0,0,admitted,admitted,True,False,True,False,19,True,False
