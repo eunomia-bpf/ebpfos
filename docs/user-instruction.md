@@ -815,3 +815,7 @@ Recorded 2026-10-27. Hybrid object access is adopted (docs/design/shared-data.md
 > 然后编译成 ebpf 是不是先确保都能编译, 除非是有手写汇编的部分? 现在这个进展如何? 是不是不要加各种复杂的 check? 我们之前说的问题解决了吗
 
 Recorded 2026-10-27. P moves to priority 1 now: everything compiles except functions whose assembly has no KOperation, and compiler refusals that repeat later checks are removed. V moves to the bpf_link work.
+
+> 间接调用的目标集合列不全，约 2,200 个，用 C 方案处理? C 是什么?? 为啥列不全就 block? 拒绝规则和审计（调用约定、原型、外部符号、非法访问等），会在编译阶段就把函数挡下来 这些你去派一个新的立刻检查并且都删掉?
+
+Recorded 2026-10-27. Temporary lane ORGR started: inventory and delete compiler-side refusals that repeat verifier or link-time checks, measuring the whole-image gain.
