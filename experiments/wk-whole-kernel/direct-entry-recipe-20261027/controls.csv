@@ -1,0 +1,4 @@
+variant,host_cases,errors,assertion_failures,result
+before,1,0,1,expected retired-pass request
+selected_candidate,1,0,0,PASS
+working,1,0,0,PASS

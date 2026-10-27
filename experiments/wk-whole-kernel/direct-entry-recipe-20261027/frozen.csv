@@ -1,0 +1,3 @@
+cohort,names,compiled_preparation_commands,commands_requesting_retired_passes,verified_bindings,not_retained,absent_names,scope
+old,3707,3359,0,1778,1929,0,completed same-recipe whole-image run; no new compiler or KVM execution
+new,1997,1997,0,1997,0,0,completed same-recipe whole-image run; no new compiler or KVM execution

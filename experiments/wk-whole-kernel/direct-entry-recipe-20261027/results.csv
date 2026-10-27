@@ -1,0 +1,13 @@
+metric,value
+original_functions,20965
+compiled_originals,16539
+preparation_commands_audited,16539
+commands_requesting_retired_passes,0
+emitted_entries,3000
+verified_bindings,1997
+source_body_proofs,3318
+source_call_closures,3070
+source_tier,unrecorded
+fully_proven,unknown
+new_compiler_calls,0
+new_KVM_calls,0

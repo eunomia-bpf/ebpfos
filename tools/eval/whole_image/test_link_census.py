@@ -6,14 +6,36 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import subprocess
 from types import SimpleNamespace
 from unittest.mock import patch
 
 from tools.eval.whole_image import link_census as census
+from tools.eval.whole_image import link_entries
 from tools.eval.whole_image.link_entries import completed_runtime_failure, candidate_counts, failure_clusters
 
 
 class CompletedFailure(unittest.TestCase):
+    def test_entry_preparation_does_not_request_retired_check_passes(self):
+        base=Path('/var/tmp/ebpfos-wk/direct-entry-control');base.mkdir(parents=True,exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=base) as temporary:
+            root=Path(temporary);work=root/'work';out=root/'out'
+            work.mkdir();out.mkdir();provider=root/'provider';provider.mkdir()
+            (provider/'component-final.bc').write_bytes(b'retained direct IR')
+            (provider/'compiled.o.gz').write_bytes(gzip.compress(b'\x7fELF retained compiler output'))
+            args=SimpleNamespace(work=work,out=out,framework=root,kernel_build=root/'image')
+            commands=[]
+            def command(path,argv,**kwargs):
+                commands.append(argv)
+                target=out/'prepare/7/component/entry-sites.json.gz';target.parent.mkdir(parents=True)
+                target.write_bytes(gzip.compress(json.dumps(dict(entries=[dict(function='body',status='prepared')])).encode()))
+                return subprocess.CompletedProcess(argv,0,b'',b'')
+            with patch.object(link_entries,'command',side_effect=command),patch.object(link_entries,'instruction_count',return_value=12):
+                result=link_entries.prepare_one(dict(id=7,function='body',compiled=True),args,root/'tools',
+                    {'body':dict(status='compiled',object=str(provider/'compiled.o.gz'),fields='source-fields.tsv')},root/'fields.tsv',root/'image/vmlinux')
+            self.assertEqual(result['status'],'emitted')
+            self.assertFalse({'--null-pass','--global-bounds-pass','--percpu-bounds-pass'} & set(commands[0]))
+
     def test_provider_positions_do_not_split_the_same_binding_failure(self):
         rows=[dict(function=name,compiled=True,admitted=False,verification='link_failure',verifier_class='linked_prepare',preparation_cause='provider-imports-'+position+': incompatible logical source prototype: bpf_iter_num_next',idiom_candidates=[])
               for name,position in [('caller_a','0-0'),('caller_b','0-2')]]
