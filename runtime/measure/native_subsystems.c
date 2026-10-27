@@ -1,0 +1,216 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Userspace callers for functional coverage across native entry switches. */
+#define _GNU_SOURCE
+#include <arpa/inet.h>
+#include <dirent.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <net/if.h>
+#include <poll.h>
+#include <pthread.h>
+#include <signal.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/epoll.h>
+#include <sys/eventfd.h>
+#include <sys/ioctl.h>
+#include <sys/mman.h>
+#include <sys/signalfd.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/timerfd.h>
+#include <sys/uio.h>
+#include <sys/wait.h>
+#include <termios.h>
+#include <unistd.h>
+
+static unsigned checks;
+static int background;
+static void require(int condition,const char *operation)
+{
+ if(!condition){fprintf(stderr,"%s: errno=%d (%s)\n",operation,errno,strerror(errno));exit(2);}
+ ++checks;
+}
+static void close_fd(int fd){require(close(fd)==0,"close");}
+static void result(const char *name,int unsupported)
+{
+ if(!background)printf("native-subsystems,%s,%u,%d\n",name,checks,unsupported);
+ checks=0;
+}
+static void file_calls(void)
+{
+ char directory[]="/tmp/rt-subsystems-XXXXXX",path[256],other[256],symbolic[256],renamed[256];
+ require(mkdtemp(directory)!=NULL,"mkdtemp");
+ snprintf(path,sizeof(path),"%s/data",directory);snprintf(other,sizeof(other),"%s/link",directory);
+ snprintf(symbolic,sizeof(symbolic),"%s/symbolic",directory);snprintf(renamed,sizeof(renamed),"%s/renamed",directory);
+ int fd=open(path,O_CREAT|O_EXCL|O_RDWR|O_CLOEXEC,0600);require(fd>=0,"open file");
+ char bytes[8192],copy[8192];for(unsigned i=0;i<sizeof(bytes);++i)bytes[i]=(char)(i*31+7);
+ struct iovec vectors[]={{bytes,4096},{bytes+4096,4096}};
+ require(writev(fd,vectors,2)==sizeof(bytes),"writev");require(lseek(fd,0,SEEK_SET)==0,"lseek");
+ vectors[0].iov_base=copy;vectors[1].iov_base=copy+4096;
+ require(readv(fd,vectors,2)==sizeof(copy)&&!memcmp(bytes,copy,sizeof(bytes)),"readv bytes");
+ require(fsync(fd)==0,"fsync");require(fchmod(fd,0640)==0,"fchmod");
+ require(link(path,other)==0,"link");require(symlink("data",symbolic)==0,"symlink");
+ char target[32];require(readlink(symbolic,target,sizeof(target))==4&&!memcmp(target,"data",4),"readlink");
+ struct stat status;require(stat(other,&status)==0&&status.st_size==sizeof(bytes)&&status.st_nlink==2&&(status.st_mode&0777)==0640,"stat hardlink");
+ require(rename(other,renamed)==0,"rename");
+ DIR *stream=opendir(directory);require(stream!=NULL,"opendir");unsigned names=0;
+ for(struct dirent *entry;(entry=readdir(stream));)if(!strcmp(entry->d_name,"data")||!strcmp(entry->d_name,"symbolic")||!strcmp(entry->d_name,"renamed"))++names;
+ require(names==3,"directory entries");require(closedir(stream)==0,"closedir");
+ void *mapping=mmap(NULL,sizeof(bytes),PROT_READ|PROT_WRITE,MAP_SHARED,fd,0);require(mapping!=MAP_FAILED,"file mmap");
+ require(!memcmp(mapping,bytes,sizeof(bytes)),"file mapping bytes");((char *)mapping)[17]=42;bytes[17]=42;
+ require(msync(mapping,sizeof(bytes),MS_SYNC)==0,"msync");require(munmap(mapping,sizeof(bytes))==0,"file munmap");
+ require(pread(fd,copy,sizeof(copy),0)==sizeof(copy)&&!memcmp(copy,bytes,sizeof(copy)),"shared mapping write");
+ require(ftruncate(fd,4096)==0,"truncate");require(fstat(fd,&status)==0&&status.st_size==4096,"truncated extent");
+ close_fd(fd);require(unlink(symbolic)==0&&unlink(renamed)==0&&unlink(path)==0,"unlink files");require(rmdir(directory)==0,"rmdir");
+ result("files",0);
+}
+static void memory_calls(void)
+{
+ size_t page=(size_t)sysconf(_SC_PAGESIZE),length=page*4;
+ unsigned char *mapping=mmap(NULL,length,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
+ require(mapping!=MAP_FAILED,"anonymous mmap");memset(mapping,0x53,length);
+ require(mprotect(mapping,length,PROT_READ)==0,"mprotect read");unsigned total=0;
+ for(size_t i=0;i<length;++i)total+=mapping[i];
+ require(total==length*0x53,"protected bytes");
+ unsigned char resident[4];require(mincore(mapping,length,resident)==0,"mincore");
+ for(unsigned i=0;i<4;++i)require(resident[i]&1,"resident page");
+ require(mprotect(mapping,length,PROT_READ|PROT_WRITE)==0,"mprotect write");
+ int discarded=madvise(mapping,length,MADV_DONTNEED);
+ if(discarded<0&&errno==ENOSYS){
+  if(!background)printf("native-subsystems,madvise-unavailable,0,%d\n",ENOSYS);
+ }else{
+  require(discarded==0,"madvise");require(mapping[0]==0&&mapping[length-1]==0,"discarded anonymous bytes");
+ }
+ mapping=mremap(mapping,length,length*2,MREMAP_MAYMOVE);require(mapping!=MAP_FAILED,"mremap");
+ mapping[length*2-1]=19;require(mapping[length*2-1]==19,"expanded mapping");require(munmap(mapping,length*2)==0,"anonymous munmap");
+ result("memory",0);
+}
+static void pipe_calls(void)
+{
+ int channel[2],duplicate[2];require(pipe2(channel,O_CLOEXEC)==0&&pipe2(duplicate,O_CLOEXEC)==0,"pipe2");
+ const char message[]="source bytes through pipe tee and splice";char copy[sizeof(message)];
+ require(write(channel[1],message,sizeof(message))==sizeof(message),"pipe write");
+ require(tee(channel[0],duplicate[1],sizeof(message),0)==sizeof(message),"tee");
+ require(read(duplicate[0],copy,sizeof(copy))==sizeof(copy)&&!memcmp(copy,message,sizeof(copy)),"tee bytes");
+ int fd=memfd_create("native-subsystems",MFD_CLOEXEC|MFD_ALLOW_SEALING);require(fd>=0,"memfd");
+ require(splice(channel[0],NULL,fd,NULL,sizeof(message),0)==sizeof(message),"splice");
+ require(pread(fd,copy,sizeof(copy),0)==sizeof(copy)&&!memcmp(copy,message,sizeof(copy)),"splice bytes");
+ require(fcntl(fd,F_ADD_SEALS,F_SEAL_WRITE|F_SEAL_GROW|F_SEAL_SHRINK)==0,"seal memfd");
+ require(pwrite(fd,message,1,0)==-1&&errno==EPERM,"sealed write refused");
+ close_fd(fd);for(unsigned i=0;i<2;++i){close_fd(channel[i]);close_fd(duplicate[i]);}result("pipes-memfd",0);
+}
+static void unix_calls(void)
+{
+ int pair[2],opened=socketpair(AF_UNIX,SOCK_SEQPACKET|SOCK_CLOEXEC,0,pair);
+ if(opened<0&&errno==ENOSYS){result("unix-descriptors",ENOSYS);return;}
+ require(opened==0,"Unix socketpair");
+ int original[2];require(pipe2(original,O_CLOEXEC)==0,"passed descriptor");
+ char payload[]="descriptor payload",copy[sizeof(payload)];struct iovec vector={payload,sizeof(payload)};
+ union {struct cmsghdr align;char bytes[CMSG_SPACE(sizeof(int))];} control={0};
+ struct msghdr message={.msg_iov=&vector,.msg_iovlen=1,.msg_control=control.bytes,.msg_controllen=sizeof(control)};
+ struct cmsghdr *header=CMSG_FIRSTHDR(&message);header->cmsg_level=SOL_SOCKET;header->cmsg_type=SCM_RIGHTS;header->cmsg_len=CMSG_LEN(sizeof(int));memcpy(CMSG_DATA(header),&original[1],sizeof(int));
+ require(sendmsg(pair[0],&message,MSG_NOSIGNAL)==sizeof(payload),"send descriptor");
+ memset(&control,0,sizeof(control));vector.iov_base=copy;
+ require(recvmsg(pair[1],&message,MSG_CMSG_CLOEXEC)==sizeof(copy)&&!memcmp(copy,payload,sizeof(copy)),"receive bytes");
+ header=CMSG_FIRSTHDR(&message);require(header&&header->cmsg_level==SOL_SOCKET&&header->cmsg_type==SCM_RIGHTS&&header->cmsg_len==CMSG_LEN(sizeof(int)),"receive descriptor");
+ int received;memcpy(&received,CMSG_DATA(header),sizeof(received));uint64_t number=7,value;
+ require(write(received,&number,sizeof(number))==sizeof(number),"passed event write");
+ require(read(original[0],&value,sizeof(value))==sizeof(value)&&value==number,"passed pipe identity");
+ require(fcntl(received,F_GETFD)&FD_CLOEXEC,"received close-on-exec");
+ close_fd(received);close_fd(original[0]);close_fd(original[1]);close_fd(pair[0]);close_fd(pair[1]);result("unix-descriptors",0);
+}
+static void internet_calls(void)
+{
+ int receiver=socket(AF_INET,SOCK_DGRAM|SOCK_CLOEXEC,0);
+ if(receiver<0){require(errno==ENOSYS||errno==EAFNOSUPPORT||errno==EPROTONOSUPPORT,"IPv4 unavailable reason");result("ipv4",errno);return;}
+ struct ifreq interface={0};strcpy(interface.ifr_name,"lo");
+ require(ioctl(receiver,SIOCGIFFLAGS,&interface)==0,"loopback flags");
+ int up=0;if(!(interface.ifr_flags&IFF_UP)){interface.ifr_flags|=IFF_UP;up=ioctl(receiver,SIOCSIFFLAGS,&interface);}
+ require(up==0,"loopback up");
+ struct sockaddr_in address={.sin_family=AF_INET,.sin_addr.s_addr=htonl(INADDR_LOOPBACK)};
+ require(bind(receiver,(void *)&address,sizeof(address))==0,"UDP bind");socklen_t size=sizeof(address);
+ require(getsockname(receiver,(void *)&address,&size)==0,"UDP address");
+ int sender=socket(AF_INET,SOCK_DGRAM|SOCK_CLOEXEC,0);require(sender>=0,"UDP sender");
+ const char message[]="loopback UDP bytes";char copy[sizeof(message)];
+ require(sendto(sender,message,sizeof(message),0,(void *)&address,sizeof(address))==sizeof(message),"UDP send");
+ struct pollfd poller={receiver,POLLIN,0};require(poll(&poller,1,2000)==1&&(poller.revents&POLLIN),"UDP readiness");
+ require(recv(receiver,copy,sizeof(copy),0)==sizeof(copy)&&!memcmp(copy,message,sizeof(copy)),"UDP bytes");
+ close_fd(sender);close_fd(receiver);result("ipv4",0);
+}
+static void event_calls(void)
+{
+ int event=eventfd(0,EFD_CLOEXEC);
+ if(event<0&&errno==ENOSYS){result("events-signals",ENOSYS);return;}
+ int timer=timerfd_create(CLOCK_MONOTONIC,TFD_CLOEXEC),epoll=epoll_create1(EPOLL_CLOEXEC);
+ require(event>=0&&timer>=0&&epoll>=0,"event descriptors");
+ struct epoll_event interest={.events=EPOLLIN,.data.u64=19},ready;
+ require(epoll_ctl(epoll,EPOLL_CTL_ADD,event,&interest)==0,"epoll add");uint64_t number=11,value;
+ require(write(event,&number,sizeof(number))==sizeof(number),"eventfd write");
+ require(epoll_wait(epoll,&ready,1,2000)==1&&ready.data.u64==19&&(ready.events&EPOLLIN),"epoll readiness");
+ require(read(event,&value,sizeof(value))==sizeof(value)&&value==number,"eventfd read");
+ struct itimerspec timeout={.it_value={.tv_nsec=1000000}};require(timerfd_settime(timer,0,&timeout,NULL)==0,"timer arm");
+ require(read(timer,&value,sizeof(value))==sizeof(value)&&value>=1,"timer expiry");
+ sigset_t signals,previous;sigemptyset(&signals);sigaddset(&signals,SIGUSR1);
+ require(pthread_sigmask(SIG_BLOCK,&signals,&previous)==0,"block signal");int signal=signalfd(-1,&signals,SFD_CLOEXEC);require(signal>=0,"signalfd");
+ require(kill(getpid(),SIGUSR1)==0,"send signal");struct signalfd_siginfo info;
+ require(read(signal,&info,sizeof(info))==sizeof(info)&&info.ssi_signo==SIGUSR1&&info.ssi_pid==(unsigned)getpid(),"signal identity");
+ close_fd(signal);require(pthread_sigmask(SIG_SETMASK,&previous,NULL)==0,"restore signal mask");
+ close_fd(event);close_fd(timer);close_fd(epoll);result("events-signals",0);
+}
+struct threaded {pthread_mutex_t lock;pthread_cond_t condition;unsigned ready,total;};
+static volatile sig_atomic_t delivered;
+static void signal_handler(int number){delivered=number;}
+static void *thread(void *argument)
+{
+ struct threaded *state=argument;pthread_mutex_lock(&state->lock);state->ready=1;pthread_cond_signal(&state->condition);
+ for(unsigned i=0;i<1000;++i)++state->total;
+ pthread_mutex_unlock(&state->lock);return NULL;
+}
+static void process_calls(void)
+{
+ struct threaded state={.lock=PTHREAD_MUTEX_INITIALIZER,.condition=PTHREAD_COND_INITIALIZER};pthread_t worker;
+ require(pthread_create(&worker,NULL,thread,&state)==0,"thread create");require(pthread_mutex_lock(&state.lock)==0,"mutex lock");
+ while(!state.ready){int error=pthread_cond_wait(&state.condition,&state.lock);if(error){errno=error;require(0,"condition wait");}}
+ require(state.ready==1,"condition ready");
+ require(pthread_mutex_unlock(&state.lock)==0,"mutex unlock");require(pthread_join(worker,NULL)==0&&state.total==1000,"thread state");
+ require(pthread_cond_destroy(&state.condition)==0&&pthread_mutex_destroy(&state.lock)==0,"thread cleanup");
+ pid_t child=fork();require(child>=0,"fork");if(!child)_exit(37);
+ int status;pid_t waited;do{waited=waitpid(child,&status,0);}while(waited<0&&errno==EINTR);
+ require(waited==child&&WIFEXITED(status)&&WEXITSTATUS(status)==37,"wait status");result("process-threads",0);
+}
+static void terminal_calls(void)
+{
+ int master=posix_openpt(O_RDWR|O_NOCTTY|O_CLOEXEC);require(master>=0,"open pty master");
+ require(grantpt(master)==0&&unlockpt(master)==0,"unlock pty");char name[128];
+ require(ptsname_r(master,name,sizeof(name))==0,"pty name");int slave=open(name,O_RDWR|O_NOCTTY|O_CLOEXEC);require(slave>=0,"open pty slave");
+ struct termios attributes;require(tcgetattr(slave,&attributes)==0,"terminal attributes");cfmakeraw(&attributes);
+ require(tcsetattr(slave,TCSANOW,&attributes)==0,"raw terminal");
+ const char message[]="terminal bytes";char copy[sizeof(message)];
+ require(write(master,message,sizeof(message))==sizeof(message),"pty master write");
+ struct pollfd poller={slave,POLLIN,0};require(poll(&poller,1,2000)==1&&(poller.revents&POLLIN),"pty slave readiness");
+ require(read(slave,copy,sizeof(copy))==sizeof(copy)&&!memcmp(copy,message,sizeof(copy)),"pty slave bytes");
+ require(write(slave,message,sizeof(message))==sizeof(message),"pty slave write");poller.fd=master;poller.revents=0;
+ require(poll(&poller,1,2000)==1&&(poller.revents&POLLIN),"pty master readiness");
+ require(read(master,copy,sizeof(copy))==sizeof(copy)&&!memcmp(copy,message,sizeof(copy)),"pty master bytes");
+ struct winsize wanted={.ws_row=37,.ws_col=83},actual;
+ require(ioctl(slave,TIOCSWINSZ,&wanted)==0&&ioctl(master,TIOCGWINSZ,&actual)==0&&actual.ws_row==37&&actual.ws_col==83,"terminal window");
+ close_fd(slave);close_fd(master);result("terminals",0);
+ struct sigaction action={.sa_handler=signal_handler},previous;sigemptyset(&action.sa_mask);
+ require(sigaction(SIGUSR2,&action,&previous)==0,"signal action");delivered=0;
+ require(raise(SIGUSR2)==0&&delivered==SIGUSR2,"signal delivery");require(sigaction(SIGUSR2,&previous,NULL)==0,"restore signal action");result("signals",0);
+}
+int main(void)
+{
+ const char *ready=getenv("RT_WORKLOAD_READY_FD");background=ready!=NULL;long descriptor=-1;
+ if(ready){char *end;descriptor=strtol(ready,&end,10);require(!*end&&descriptor>=0&&descriptor<=INT32_MAX,"ready descriptor");checks=0;}
+ unsigned long rounds=0;
+ do{
+  file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();++rounds;
+  if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
+ }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
+ if(background)printf("native-pressure,%lu,0\n",rounds);
+ return 0;
+}

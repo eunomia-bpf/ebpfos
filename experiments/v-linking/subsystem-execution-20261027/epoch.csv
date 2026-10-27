@@ -1,0 +1,16 @@
+metric,value,unit,scope
+kernel_record_types,1,types,controlled private Linux global; actual source layout and contracts retained
+live_objects,1,objects,entire static population; 12 bytes
+migrated_fields,4,fields,two int fields move; logical values retained
+layout_accessors,19,functions,all optimized users with both resident generations
+journal_entries,57,entries,joint publication with migration and undo
+epoch_assertions,335,checks,real KVM; every raw actual/expected value agrees
+stock_bpf_controls,4,checks,text-only publication refused before and after migration
+separate_native_assertions,3,checks,separate original-binding native Linux boot
+observer_threads,2,threads,original Linux getters; diagnostic buffers outside replaced functions
+stable_phase_observer_iterations,356239,iterations,generations 0/1/2/0; zero value errors
+quiescence_scan_refusals,17,requests,combined old-frame and busy-stack retries; snapshot flag false before each retry
+pressure_epoch_integrity_rounds,47,rounds,userspace file/memory/pipe/memfd/thread/process/terminal/signal checks; ready PID and drain verified
+pressure_oracle_integrity_rounds,7,rounds,same caller in separate original-binding boot
+general_layout_admission,0,types,active Intel hardware and arbitrary future populations remain open
+new_ebpf_admissions,0,functions,native source-built staged exceptions

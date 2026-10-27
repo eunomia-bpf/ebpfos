@@ -1,0 +1,21 @@
+metric,value,unit,scope
+source_unit_entries,1,entries,complete recorded wait4 task root
+native_generations,2,generations,source-built native staged exceptions; no inserted hold or counter
+boundary_transitions,3,operations,first to second; rollback to first; restore original
+completed_wait_calls,6,calls,four changing-task calls; unchanged selected peer; original native peer
+separate_native_wait_calls,4,calls,separate original native Linux boot; returned child and exit status agree
+stack_observations,17,observations,old version before/after queue; next version at next wait; isolated peers
+control_assertions,61,checks,real KVM stock manager load and existing task-view API
+stale_requests_refused,3,requests,each refusal keeps active and pending views unchanged
+fully_inlined_internal_units,0,source units,all containing native bodies map to the selected syscall root; no out-of-line internal routing
+containing_native_bodies,7,bodies,original and resident providers accounted at cold preparation
+closed_private_out_of_line_routes,1,units,actual separate changed helpers; unchanged read-only callers and accepted helper contracts
+general_out_of_line_internal_unit_coverage,0,units,public or indirect callers remain refused
+source_return_delta_1,1,integer return,declared source change; child/status effects remain unchanged
+source_return_delta_2,2,integer return,declared source change; child/status effects remain unchanged
+wait_elapsed_generation_1,17242628,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,9636074,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,315408,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,292558,ns,includes fixture coordination; not per-call cost
+pressure_task_integrity_rounds,28,rounds,multi-subsystem userspace checks; ready PID and drain checked
+pressure_native_integrity_rounds,5,rounds,multi-subsystem userspace checks; ready PID and drain checked
