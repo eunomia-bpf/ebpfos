@@ -1,4 +1,4 @@
-16,13,0:13,/,/dev/pts,"rw,relatime",-,devpts,devpts,"rw,mode=600,ptmxmode=000"
+section,cohort,metric,value,unit,detail
 execution,image,canonical_functions,20965,functions,fixed denominator; generated versions are excluded
 lifecycle,image,system_running,3,kernel enum value,actual kernel state equals CO-RE-resolved SYSTEM_RUNNING; checked again before journal preparation
 execution,image,native_entries_switched,44088,entry bodies,same-source native code; not eBPF admissions

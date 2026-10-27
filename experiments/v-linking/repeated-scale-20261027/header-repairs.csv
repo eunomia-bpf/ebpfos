@@ -1,0 +1,6 @@
+path,unchanged_data_rows,previous_header_columns,corrected_header_columns,header_repaired,data_value_changes
+experiments/v-linking/tty-discipline-execution-20261027/f1.csv,103,10,6,1,0
+experiments/v-linking/keyboard-execution-20261027/f1.csv,111,10,6,1,0
+experiments/v-linking/robust-pi-execution-20261027/f1.csv,111,10,6,1,0
+experiments/v-linking/map-variants-execution-20261027/f1.csv,103,10,6,1,0
+experiments/v-linking/pi-futex-execution-20261027/f1.csv,111,10,6,1,0

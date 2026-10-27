@@ -1,0 +1,9 @@
+phase,guest_memory_mib,complete_results,scope
+oracle,2048,1,934 userspace assertions and complete output
+F1-incomplete,2048,0,guest ENOSPC; archive failed; no complete state or execution claim
+F1,8192,1,same four-cycle job with more trace storage
+epoch,2048,1,64 cycles; 4-MiB printk ring
+epoch-native,2048,1,fresh original-binding control
+task-default-fd,2048,0,complete archive but controller startup report-pipe fails; zero transitions
+task,2048,1,512 changing tasks; userspace descriptor limit raised and read back
+task-native,2048,1,fresh original-binding control
