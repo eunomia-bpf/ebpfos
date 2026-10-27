@@ -19,6 +19,7 @@ two historical guest archives are absent repeat identically in one uncached,
 full-field KVM guest. Old ZIPs survive and cache origins refresh only after
 all three stable outcomes match; the absent historical archives are not restored.
 The [following 409-observation readback/CSV](../../experiments/p-verifier-scope-20261026/current-source/A557-B541-C686/cache-refresh.csv) finds five more cached observations with four absent historical archives. Two uncached full-field KVM guests start with ten and thirteen GB available and repeat all five missing-symbol, unchecked-body outcomes. Preserve the five old ZIPs and update cache origins only after all outcomes match; these fresh records supply current raw evidence and do not recreate the historical archives.
+The [next 235-observation readback/CSV](../../experiments/p-verifier-scope-20261026/current-source/A559-B545-C687/cache-refresh.csv) repeats the same recovery for `acpi_trace_point`: one absent-origin A record repeats identically in an uncached full-field guest starting with thirteen GB available. Its old ZIP remains and only its cache origin refreshes; no body gain or historical archive is created.
 
 The October27 [completed-baseline comparison/CSVs](../../experiments/p-verifier-scope-20261026/current-source/completed-before-census/analysis.md)
 finds 73 before comparisons still pending after the sole census finished.

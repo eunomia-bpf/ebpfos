@@ -1,0 +1,5 @@
+option,batch,id,function,unit_kind,before_compiled,before_state,before_own_known,before_load_known,before_own_admitted,own_admitted,before_complete_load,complete_load,before_rc,rc,own_body_verdict,load_class,before_message,message,tier,whole_image,old_frozen,new_frozen
+B,B-follow-0542,18062,rgb_foreground,original,True,loaded,True,True,True,False,True,False,0,-13,not_checked,pointer_provenance,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",unrecorded,False,True,False
+B,B-follow-0542,18064,rgb_background,original,True,loaded,True,True,True,False,True,False,0,-13,not_checked,pointer_provenance,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",unrecorded,False,True,False
+B,B-follow-0543,18173,uart_get_baud_rate,original,True,loaded,True,True,True,False,True,False,0,-13,not_checked,pointer_provenance,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",unrecorded,False,False,False
+B,B-follow-0543,18324,serial8250_verify_port,original,True,loaded,True,True,True,False,True,False,0,-13,not_checked,pointer_provenance,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",unrecorded,False,True,False

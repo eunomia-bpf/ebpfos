@@ -1,0 +1,2 @@
+option,id,function,old_rc,fresh_rc,old_own,fresh_own,outcome_equal,compact_fields,fresh_KVM,cache_reads
+A,17042,acpi_trace_point,-2,-2,not_checked,not_checked,True,False,True,False
