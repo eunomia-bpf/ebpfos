@@ -107,3 +107,12 @@ Follow-up: five additional planner trial directories (18 files) archived; V’s 
 |---|---|
 | Abandoned paths since 10-02 | [2026-10-24-abandoned-paths.md](2026-10-24-abandoned-paths.md) |
 | Experiment families, cleanup and catalog of all studies | [2026-10-24-experiment-record.md](2026-10-24-experiment-record.md), [catalog](experiments-catalog-2026-10-24.csv) |
+
+## 2026-10-27 organization
+
+| Record | File |
+|---|---|
+| Acceptance table before the current-claims refresh | [Previous table](2026-10-27-acceptance-before-refresh.md) |
+| Related lessons merged into twelve topics | [Merge record](2026-10-27-lessons-by-topic.md), [source mapping](2026-10-27-lessons-by-topic.csv) |
+| Remaining one-off experiment code retired | [Cleanup record](2026-10-27-experiment-record.md), [every removal](2026-10-27-experiment-removals.csv) |
+| ORGD completion counts and checks | [Summary CSV](2026-10-27-ORGD.csv) |

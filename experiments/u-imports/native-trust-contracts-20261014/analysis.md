@@ -37,7 +37,7 @@ Raw evidence is `results/u-native-trust-contracts-20261014/`:
 `selection.json.gz`, `prefixes.json.gz`, `objects.json.gz`, `identity.json.gz`,
 `scope-0-*`, `scope-1-*`, `scope-2-*`, `scoped-object-hashes.json.gz` and
 `readback.json.gz`. [Every verdict, contract and differential record](data.csv)
-is extracted by [report.py](report.py). All 58 paired KVM loads finish with
+is extracted by [report.py](https://github.com/eunomia-bpf/ebpfos/blob/a85dde165e013b205246faf1bc4bf9b3369ffe9d/experiments/u-imports/native-trust-contracts-20261014/report.py). All 58 paired KVM loads finish with
 complete terminal receipts. Thirty-six unchanged objects retain the same
 paired behavior; the eleven changed objects reject their callers before their
 own bodies are checked, so they receive no own-body credit.

@@ -1,0 +1,16 @@
+area,metric,value,unit,status
+acceptance,claims_with_test_owner_status,18,claims,complete
+lessons,source_records_preserved,73,records,complete
+lessons,topic_files,12,files,complete
+lessons,section_links_checked,518,links,complete
+lessons,index_entries_preserved,1391,entries,complete
+lessons,must_read_entries_preserved,28,entries,complete
+experiments,studies_cleaned,50,studies,complete
+experiments,source_files_removed,124,files,complete
+experiments,source_bytes_removed,764437,bytes,complete
+experiments,retained_files_checked,202,files,complete
+experiments,retained_csvs_unchanged,107,files,complete
+experiments,restorable_git_blobs,124,blobs,complete
+verification,host_tests_before,64,tests,complete
+verification,host_tests_after,64,tests,complete
+verification,new_kvm_runs,0,runs,complete
