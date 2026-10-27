@@ -1,0 +1,5 @@
+input,id,function,initial_tier_complete,final_tier_complete,body_admitted,new_verifier_rejection,reason
+baseline,9041,tnum_step,True,False,True,False,intrinsic outside the listed integer class
+C,9041,tnum_step,True,False,True,False,intrinsic outside the listed integer class
+A,9041,tnum_step,True,False,True,False,intrinsic outside the listed integer class
+B,9041,tnum_step,True,False,True,False,intrinsic outside the listed integer class

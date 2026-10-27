@@ -91,6 +91,37 @@ class SourcePreparation(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'does not match'):
             context_records([record(1, 'wrong', None, True)], rows)
 
+    def test_complete_scope_needs_a_positive_body_observation(self):
+        row = dict(function='scalar', compiled=True, admitted=False)
+        preparation = dict(scope_record_status='absent', verifier_scope_options=None,
+                           scope_body_without_narrowing=True)
+        record = dict(id=1, function='scalar', D_candidate=False, D_context_sources=[],
+                      preparation_scope_record=preparation)
+        context_records([record], {1: row})
+        self.assertIsNone(row['scope_preparation_options'])
+        self.assertEqual(row['verifier_scope_options'], [])
+        self.assertEqual(row['verifier_tier'], 'no_scope_options')
+        self.assertTrue(row['verifier_tier_complete'])
+        self.assertFalse(row['admitted'])
+        stale = dict(row)
+        weakened = dict(record, preparation_scope_record=dict(preparation,
+                       scope_body_without_narrowing=False))
+        context_records([weakened], {1: stale})
+        self.assertIsNone(stale['verifier_scope_options'])
+        self.assertFalse(stale['verifier_tier_complete'])
+        for change in ('invalid', 'context', 'known_option'):
+            candidate = dict(record, preparation_scope_record=dict(preparation))
+            if change == 'invalid':
+                candidate['preparation_scope_record']['scope_record_status'] = 'invalid'
+            elif change == 'context':
+                candidate.update(D_candidate=True, D_context_sources=['bpf_this_cpu_ptr'])
+            else:
+                candidate['preparation_scope_record'].update(scope_record_status='recorded',
+                                                            verifier_scope_options=['C'])
+            result = dict(function='scalar', compiled=True, admitted=False)
+            context_records([candidate], {1: result})
+            self.assertFalse(result['verifier_tier_complete'])
+
     def test_native_imports_require_a_registered_image_and_module(self):
         for option in ('A', 'B', 'D'):
             validate_options(SimpleNamespace(verifier_scope=[option], scope_native_module=None))

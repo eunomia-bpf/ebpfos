@@ -293,3 +293,18 @@ exactly matches that experiment. If several options are requested, source
 transformations run C, A, B in measured gain order, and the read-only D/context
 recording follows compilation. No composition gain is inferred from the
 separate results. [Routing and complete measured losses](../../../experiments/p-verifier-scope-20261026/current-source/B-compiler-integration/analysis.md).
+
+Every new whole-image batch now records emitted-unit scope information,
+including when no source transformation option is requested. The read-only
+compiler observer can establish an explicit empty tier for a small complete
+class: integer arguments, an integer or void result, no memory operations or
+external calls, no inline assembly or function annotations, and only listed
+integer intrinsics/debug records. LLVM memory effects alone do not establish
+context independence; `llvm.thread.pointer` is excluded. The original
+preparation record remains absent where it was absent. A new body observation
+is stored separately in `scope_derived_options`; only that positive observation
+can produce an empty `verifier_scope_options` record and a complete tier.
+A changed observation clears an older derived tier. Verifier admission,
+source equivalence, execution and entry bindings remain separate. Unknown
+records outside this class remain unknown, so the fully proven total is still
+unknown. [Whole-image coverage and frozen/current source counts](../../../experiments/p-verifier-scope-20261026/current-source/scalar-tier-records/analysis.md).

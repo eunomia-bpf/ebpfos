@@ -37,10 +37,47 @@ static std::set<std::string> tags(DILocalVariable &variable) {
   }
   return result;
 }
+// This complete emitted-body test proves that no memory, indirect-call or
+// CPU/context narrowing is used. It does not establish verifier admission.
+static bool scalarBodyWithoutNarrowing(Function &function) {
+  if(function.isVarArg() || (!function.getReturnType()->isVoidTy() &&
+      !function.getReturnType()->isIntegerTy()))return false;
+  if(auto *scope=function.getSubprogram())
+    if(!scope->getAnnotations().empty())return false;
+  for(auto &argument:function.args())if(!argument.getType()->isIntegerTy())return false;
+  for(auto &instruction:instructions(function)) {
+    if(instruction.mayReadOrWriteMemory())return false;
+    if(auto *call=dyn_cast<CallBase>(&instruction)) {
+      auto *callee=call->getCalledFunction();
+      if(!callee || !callee->isIntrinsic() || call->mayHaveSideEffects())return false;
+      // Memory effects alone do not exclude context observations such as
+      // llvm.thread.pointer. Admit only integer operations and debug records.
+      if(callee->getName().starts_with("llvm.dbg."))continue;
+      switch(callee->getIntrinsicID()) {
+      case Intrinsic::bswap: case Intrinsic::bitreverse:
+      case Intrinsic::ctpop: case Intrinsic::ctlz: case Intrinsic::cttz:
+      case Intrinsic::abs: case Intrinsic::smax: case Intrinsic::smin:
+      case Intrinsic::umax: case Intrinsic::umin:
+      case Intrinsic::fshl: case Intrinsic::fshr:
+      case Intrinsic::sadd_with_overflow: case Intrinsic::uadd_with_overflow:
+      case Intrinsic::ssub_with_overflow: case Intrinsic::usub_with_overflow:
+      case Intrinsic::smul_with_overflow: case Intrinsic::umul_with_overflow:
+      case Intrinsic::sadd_sat: case Intrinsic::uadd_sat:
+      case Intrinsic::ssub_sat: case Intrinsic::usub_sat:
+      case Intrinsic::sshl_sat: case Intrinsic::ushl_sat:
+      case Intrinsic::expect: case Intrinsic::expect_with_probability:
+        break;
+      default:return false;
+      }
+    }
+  }
+  return true;
+}
 static json::Object scopeRecord(Function &function) {
   auto *metadata=function.getMetadata("ebpfos.verifier.scope");
   json::Object report{{"function",function.getName()},
       {"scope_record_status",metadata?"recorded":"absent"},
+      {"scope_body_without_narrowing",scalarBodyWithoutNarrowing(function)},
       {"verifier_scope_options",nullptr}};
   if(!metadata)return report;
   std::set<std::string> options;

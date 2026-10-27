@@ -110,6 +110,19 @@ def context_records(report, rows):
         # Partial historical metadata cannot become a fully proven tier.
         row['verifier_tier'] = '+'.join(sorted(set((options or []) + context))) or 'unrecorded'
         row['verifier_tier_complete'] = False
+        # A tighter observation can invalidate an earlier derived empty tier.
+        # Do not leave that cached value visible to the ordinary tier reader.
+        row['verifier_scope_options'] = None
+        # This is a new complete emitted-body observation, independent of
+        # whether the historical preparation metadata was written.
+        derived = (preparation.get('scope_body_without_narrowing', False)
+                   and preparation['scope_record_status'] in ('absent', 'recorded')
+                   and not options and not context)
+        row['scope_derived_options'] = [] if derived else None
+        if derived:
+            row['verifier_scope_options'] = []
+            row['verifier_tier'] = 'no_scope_options'
+            row['verifier_tier_complete'] = True
     if seen != {index for index, row in rows.items() if row['compiled']}:
         raise ValueError('scope context report omitted compiled functions')
 

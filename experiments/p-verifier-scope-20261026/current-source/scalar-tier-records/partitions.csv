@@ -1,0 +1,9 @@
+input,scope,compiled,complete_tiers,known_no_narrowing_body_proofs
+baseline,originals,16539,492,483
+baseline,helpers,487,48,48
+C,originals,16838,492,483
+C,helpers,517,48,48
+A,originals,16538,490,481
+A,helpers,487,48,48
+B,originals,16539,492,483
+B,helpers,487,48,48

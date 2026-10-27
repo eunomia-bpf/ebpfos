@@ -89,5 +89,34 @@ define i64 @ordinary() { ret i64 0 }
             [str(a.tool),str(a.btf),str(manifest),'D-record',str(target)],text=True).splitlines()]
         assert [r['D_candidate']for r in records]==[True,False],records
         assert not any(target.iterdir())
+        scalar=w/'scalar-scopes.ll';scalar.write_text("""
+declare i64 @native(i64) nounwind willreturn memory(none)
+@cell = global i64 0
+declare i64 @llvm.bswap.i64(i64) nounwind willreturn memory(none)
+define i64 @byte_swap(i64 %x) { %y = call i64 @llvm.bswap.i64(i64 %x)
+  ret i64 %y }
+define i64 @read_global() { %y = load i64, ptr @cell
+  ret i64 %y }
+define i64 @write_global(i64 %x) { store i64 %x, ptr @cell
+  ret i64 0 }
+declare ptr @llvm.thread.pointer() nounwind willreturn memory(none)
+define i64 @thread_word() { %p = call ptr @llvm.thread.pointer()
+  %word = ptrtoint ptr %p to i64
+  ret i64 %word }
+define i64 @arithmetic(i64 %x) { %y = add i64 %x, 1
+  ret i64 %y }
+define i64 @external_call(i64 %x) { %y = call i64 @native(i64 %x)
+  ret i64 %y }
+define i64 @pointer_read(ptr %p) { %y = load i64, ptr %p
+  ret i64 %y }
+define i64 @assembly(i64 %x) { %y = call i64 asm "", "=r,0"(i64 %x)
+  ret i64 %y }
+""")
+        names=['arithmetic','external_call','pointer_read','assembly','thread_word','byte_swap','read_global','write_global']
+        manifest.write_text(''.join(f'{i}\t{name}\t{scalar}\n'for i,name in enumerate(names)))
+        records=[json.loads(line)for line in subprocess.check_output(
+            [str(a.tool),'--records',str(manifest)],text=True).splitlines()]
+        assert [r['scope_body_without_narrowing']for r in records]==[True,False,False,False,False,True,False,False],records
+        assert all(r['scope_record_status']=='absent'and r['verifier_scope_options']is None for r in records),records
     print('source NULL and conditional paths retained; scalar excluded; all candidate instructions unchanged; LLVM validation passed')
 if __name__=='__main__':main()

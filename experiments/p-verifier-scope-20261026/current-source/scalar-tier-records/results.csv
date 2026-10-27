@@ -1,0 +1,5 @@
+input,compiled,complete_tiers_before,complete_tiers_after,known_no_narrowing_body_proofs,incomplete_tiers,input_bytes_unchanged,programs_rewritten,new_KVM_runs,new_admissions,fully_proven_total,in_place_bindings_replayed
+baseline,17026,0,540,531,16486,True,0,0,0,unknown,False
+C,17355,0,540,531,16815,True,0,0,0,unknown,False
+A,17025,0,538,529,16487,True,0,0,0,unknown,False
+B,17026,0,540,531,16486,True,0,0,0,unknown,False

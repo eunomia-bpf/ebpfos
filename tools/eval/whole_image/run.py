@@ -1660,22 +1660,25 @@ def run_once(args):
     return finish_run(args, run, build, prepared, original, inventory, rows, key)
 
 
+def record_scope_inputs(build, run, rows):
+    from componentizer.scope.prepare import record_context
+    def scope_command(label, argv):
+        rc, output = invoke(argv, run/'scope'/(label+'.gz'), timeout=1800)
+        if rc: raise RuntimeError('verifier scope D: '+output[-2000:])
+        return output
+    if not (build/'scope-arguments').is_file():
+        scope_command('build-scope-arguments', ['sh', TOOLS/'scope/build.sh', build/'scope-arguments'])
+    packed(run/'compiler/scope-arguments.gz', (build/'scope-arguments').read_bytes())
+    packed(run/'scope/arguments-compiler.json.gz', json.dumps(dict(
+        tool='scope-arguments', sha256=digest(build/'scope-arguments'))).encode())
+    records = record_context(build, run, image_btf(), rows, scope_command)
+    packed_rows(run/'scope/context-records.jsonl.gz', records)
+    for index, row in rows.items():
+        packed(run/'rows'/f'{index}.json.gz', json.dumps(row).encode())
+
+
 def finish_run(args, run, build, prepared, original, inventory, rows, key):
-    if getattr(args, 'verifier_scope', []):
-        from componentizer.scope.prepare import record_context
-        def scope_command(label, argv):
-            rc, output = invoke(argv, run/'scope'/(label+'.gz'), timeout=1800)
-            if rc: raise RuntimeError('verifier scope D: '+output[-2000:])
-            return output
-        if not (build/'scope-arguments').is_file():
-            scope_command('build-scope-arguments', ['sh', TOOLS/'scope/build.sh', build/'scope-arguments'])
-        packed(run/'compiler/scope-arguments.gz', (build/'scope-arguments').read_bytes())
-        packed(run/'scope/arguments-compiler.json.gz', json.dumps(dict(
-            tool='scope-arguments', sha256=digest(build/'scope-arguments'))).encode())
-        records = record_context(build, run, image_btf(), rows, scope_command)
-        packed_rows(run/'scope/context-records.jsonl.gz', records)
-        for index, row in rows.items():
-            packed(run/'rows'/f'{index}.json.gz', json.dumps(row).encode())
+    record_scope_inputs(build, run, rows)
     if NATIVE_UNITS:
         NATIVE_UNITS.names = {int(row['id']):row['function'] for row in inventory}
     from compiled_calls import retain
