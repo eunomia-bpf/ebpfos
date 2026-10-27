@@ -1,0 +1,52 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "raw": "results/p-verifier-scope-20261026/retry-command-classes-20261027",
+  "options": {
+    "A": "A-whole-current",
+    "B": "B-whole-current",
+    "C": "C-whole-width"
+  },
+  "fixed_retry_members": 680,
+  "frozen": "results/p-verifier-scope-20261026/A602-B577-C698-20261027/frozen-with-current.json.gz",
+  "sample_times": [
+    {
+      "option": "A",
+      "at": 1793104249.7271557
+    },
+    {
+      "option": "B",
+      "at": 1793104250.1676576
+    },
+    {
+      "option": "C",
+      "at": 1793104250.5460892
+    }
+  ],
+  "stage": "compiled-dependencies only; success is not complete preparation or verifier admission",
+  "new_compiler_calls": 0,
+  "new_KVM_runs": 0,
+  "whole_image_gain_measured": false,
+  "final_tiers_recorded": false,
+  "totals": {
+    "recorded_first_pass_timeouts": 680,
+    "dependency_links_accepted": 120,
+    "retry_timeouts": 134,
+    "retry_kills": 0,
+    "ABI_refusals": 49,
+    "other_nonzero_commands": 0,
+    "unfinished_commands": 377
+  },
+  "validation": {
+    "records": 680,
+    "finished_command_logs": 303,
+    "unfinished_commands": 377,
+    "ABI_refusals": 49,
+    "ABI_roots_with_before_body_proof": 0,
+    "frozen_ABI_observations": 2,
+    "compiler_calls": 0,
+    "new_KVM_runs": 0,
+    "whole_image_gain_measured": false,
+    "final_tiers_recorded": false
+  },
+  "source_body_loss_in_ABI_subset": 0
+}

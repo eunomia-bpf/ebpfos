@@ -1,0 +1,4 @@
+option,recorded_first_pass_timeouts,retained_retry_outcomes_at_start,resumed_members_at_start,dependency_links_accepted,retry_timeouts,retry_kills,ABI_refusals,other_nonzero_commands,unfinished_commands,verifier_calls_in_reader,new_compiler_calls,new_KVM_runs,whole_image_gain_measured,final_tiers_recorded
+A,239,10,229,21,62,0,16,0,140,0,0,0,False,False
+B,101,33,68,30,17,0,28,0,26,0,0,0,False,False
+C,340,6,334,69,55,0,5,0,211,0,0,0,False,False

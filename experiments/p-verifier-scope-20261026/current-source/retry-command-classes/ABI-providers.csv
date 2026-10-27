@@ -1,0 +1,13 @@
+option,provider,roots,old_frozen,historical_1465,current_1997,command_stage,return_code,verifier_rejection
+B,mt_destroy_walk,11,0,0,0,compiled-dependencies,1,False
+A,verbose,6,0,0,0,compiled-dependencies,1,False
+B,shmem_write_begin,6,0,0,0,compiled-dependencies,1,False
+B,acpi_ex_store_object_to_index,5,0,0,0,compiled-dependencies,1,False
+B,verbose,4,0,0,0,compiled-dependencies,1,False
+A,__probestub_devres_log,3,0,0,0,compiled-dependencies,1,False
+A,mt_destroy_walk,3,0,0,0,compiled-dependencies,1,False
+C,verbose,3,0,0,0,compiled-dependencies,1,False
+A,shmem_create,2,1,0,0,compiled-dependencies,1,False
+A,shmem_write_begin,2,0,0,0,compiled-dependencies,1,False
+B,shmem_create,2,1,0,0,compiled-dependencies,1,False
+C,may_delete_dentry,2,0,0,0,compiled-dependencies,1,False
