@@ -13,5 +13,18 @@
   "readback_scope": "all D raw context records and published rows; current input compressed-byte aggregate versus saved before/after; C actual source/native/registration artifact hashes; retained literal KVM proof",
   "defaults_changed": false,
   "entry_bindings_replayed": false,
-  "final_tiers_complete": false
+  "final_tiers_complete": false,
+  "C": {
+    "changed_calls": 895,
+    "source_functions": 531,
+    "native_interfaces": 315,
+    "actual_artifacts_matched": 3,
+    "inventory_names_retained": 21594
+  },
+  "partition": "canonical original-function names; prepared IDs interleave helpers",
+  "partition_correction": {
+    "initial_commit": "a4a5ee6748de9a9afd363267f0e4c4ffbfd0f824",
+    "aggregate_context_counts_changed": false,
+    "STATUS_changed": false
+  }
 }
