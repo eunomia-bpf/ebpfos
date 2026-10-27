@@ -13,7 +13,7 @@ $bb mount -t tracefs tracefs /sys/kernel/tracing 2>/dev/null || true
 trace=/sys/kernel/tracing
 if [ -f "$trace/available_filter_functions" ] && $bb grep -q '__ebpfos_native_version' "$trace/available_filter_functions"; then
  echo 0 > "$trace/tracing_on"
- echo 8192 > "$trace/buffer_size_kb"
+ echo "${RT_NATIVE_TRACE_BUFFER_KB:-8192}" > "$trace/buffer_size_kb"
  echo function > "$trace/current_tracer"
  echo '__ebpfos_native_version*' > "$trace/set_ftrace_filter"
  echo > "$trace/set_ftrace_pid"
@@ -24,6 +24,8 @@ if [ -f "$trace/available_filter_functions" ] && $bb grep -q '__ebpfos_native_ve
  fi
  {
   echo "scope=${RT_NATIVE_TRACE_SCOPE:-all} root_pid=$$"
+  echo "buffer_size_kb=$($bb cat "$trace/buffer_size_kb")"
+  echo "buffer_total_size_kb=$($bb cat "$trace/buffer_total_size_kb")"
   $bb cat "$trace/set_ftrace_pid" "$trace/options/function-fork"
  } >> "/output/trace-settings-$generation.txt"
  echo > "$trace/trace"
