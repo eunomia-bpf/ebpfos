@@ -1,0 +1,15 @@
+{
+  "raw": "results/wk-cache-record-durability-20261027",
+  "run": "results/wk-20261027T160117Z",
+  "reason": "observed cache capacity at 24 GB slows active compilation; preserve old record bytes before removing only their cache copies",
+  "record_cutoff_utc": "2026-10-27T16:01:17Z",
+  "cache": "/var/tmp/ebpfos-wk/cache",
+  "selected_order": "old records by descending payload size, at least 1.6 GB",
+  "selected_records": 99039,
+  "archive": "results/wk-cache-record-durability-20261027/old-records.tar",
+  "archive_sha256": "a8d6e3e828a33fd6a88b9a254d16afe15902335d0eb144f4e45e2c753840e68f",
+  "method": "archive every selected record; read every payload back; under existing gc/budget locks retire identical stamped cache copies and subtract only their known bytes from conservative accounting",
+  "cache_limit_bytes": 24000000000,
+  "source_restarted": false,
+  "framework_sources_changed": false
+}
