@@ -1,0 +1,5 @@
+option,gain_rank,measured_body_gains,measured_body_losses,measured_body_net_gain,compiler_option_available,default_enabled,emitted_unit_records,final_tiers_complete,in_place_bindings_replayed
+C,1,11,0,11,True,False,partial,False,False
+D,2,0,0,0,True,False,partial,False,False
+A,3,34,304,-270,True,False,partial,False,False
+B,4,5,284,-279,True,False,partial,False,False

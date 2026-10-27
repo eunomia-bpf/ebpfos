@@ -284,3 +284,12 @@ actual source context assumptions used by the emitted code. It still preserves
 missing historical metadata and withholds a complete tier. Combining flags is
 explicit; the separate-option gains do not establish a composition gain.
 [Source routing, complete loss report and frozen/current comparisons](../../../experiments/p-verifier-scope-20261026/current-source/A-compiler-integration/analysis.md).
+
+`--verifier-scope B` applies the measured mandatory source-invariant argument
+rule at the same image stage as A. It is explicit and off by default: the
+separate whole-image measurement gained five body proofs and lost 284, net
+−279, while retaining every compiled function. The normal source output
+exactly matches that experiment. If several options are requested, source
+transformations run C, A, B in measured gain order, and the read-only D/context
+recording follows compilation. No composition gain is inferred from the
+separate results. [Routing and complete measured losses](../../../experiments/p-verifier-scope-20261026/current-source/B-compiler-integration/analysis.md).

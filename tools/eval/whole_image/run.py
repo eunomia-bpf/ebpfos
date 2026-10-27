@@ -526,7 +526,7 @@ def prepare_scope_arguments(args, build, run, source):
         rc, output = invoke(argv, run/'scope'/(label+'.gz'), timeout=1800)
         if rc: raise RuntimeError('verifier scope arguments: '+output[-2000:])
         return output
-    for option in ('A',):
+    for option in ('A', 'B'):
         if option not in getattr(args, 'verifier_scope', []): continue
         if not (build/'scope-arguments').is_file():
             command('build-scope-arguments', ['sh', TOOLS/'scope/build.sh', build/'scope-arguments'])
@@ -2026,8 +2026,8 @@ def main():
     p.add_argument('--native-preparation-set', type=Path, help='measured baseline imports for global preparation; open imports are marked per function')
     p.add_argument('--preserve-source-bodies',action='store_true',default=None,help='replay independent-body preparation; retain source bodies until their per-root native boundary')
     p.add_argument('--preparation-linker-map',type=Path,help='replay an explicitly recorded linker-map preparation input')
-    p.add_argument('--verifier-scope', action='append', choices=['C', 'D', 'A'], default=[],
-                   help='C: open field calls; D: source context records; A: fault-handled typed pointer reads')
+    p.add_argument('--verifier-scope', action='append', choices=['C', 'D', 'A', 'B'], default=[],
+                   help='C: open field calls; D: source context records; A: typed reads; B: mandatory source pointer invariants')
     p.add_argument('--scope-native-module', type=Path,
                    help='ordinary kfunc module built from the C native bitcode and registrations; load before verification')
     p.add_argument('--source-callsite-types', type=Path, help='captured C call types before optimization; retained as a compiler input')

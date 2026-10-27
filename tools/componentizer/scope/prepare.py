@@ -37,8 +37,8 @@ def validate_options(args):
         if module is not None:
             raise ValueError('--scope-native-module requires --verifier-scope C')
         return
-    if not set(options) <= {'A', 'C', 'D'}:
-        raise ValueError('only the measured C, D and A rules are available here')
+    if not set(options) <= {'A', 'B', 'C', 'D'}:
+        raise ValueError('only the measured A-D rules are available here')
     if 'C' in options:
         if getattr(args, 'compiler_snapshot', None):
             raise ValueError('C requires the current compiler: historical snapshots lack the measured native scalar return ABI repair')
