@@ -1,0 +1,7 @@
+{
+  "area": "btf",
+  "raw": "results/orgc-driver-20261027/btf",
+  "before": "/workspaces/ebpfos-orgc-inputs/before",
+  "common_frozen_check": "../whole-kernel/frozen.csv",
+  "new_kvm_runs": 0
+}

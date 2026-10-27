@@ -1,0 +1,4 @@
+area,command,check,before_rc,after_rc,identical
+btf,build-btf-container,compiler_arguments,0,0,1
+btf,build-source-return-types,compiler_arguments,0,0,1
+btf,build-btf-types,compiler_arguments,0,0,1

@@ -1,4 +1,5 @@
-#!/bin/sh
+# Sourced by tools/compiler.py; arguments and $0 retain the original recipe.
+compiler_command() {
 # SPDX-License-Identifier: GPL-2.0-only
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
@@ -10,3 +11,4 @@ clang++ -O2 -shared -fPIC $(llvm-config --cxxflags) -std=c++17 \
   -L "$libbpf_build" -lbpf -Wl,-rpath,"$(realpath "$libbpf_build")" \
   $(llvm-config --ldflags --system-libs --libs core passes) \
   -Wl,-z,defs -o "$build/btf-types.so"
+}
