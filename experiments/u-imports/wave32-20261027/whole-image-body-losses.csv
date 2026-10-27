@@ -1,0 +1,589 @@
+option,function,id,own_verdict,failure,message,source_E_eligible
+A,hybrid_format_is_visible,422,rejected,memory_bounds,access beyond struct attribute at off 32 size 8,False
+A,hybrid_events_is_visible,424,rejected,memory_bounds,access beyond struct attribute at off 48 size 8,False
+A,hybrid_td_is_visible,425,rejected,memory_bounds,access beyond struct attribute at off 48 size 8,False
+A,pt_event_addr_filters_validate,659,rejected,pointer_provenance,R9 invalid mem access 'untrusted_ptr_or_null_',False
+A,pt_topa_entry_for_page,671,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_70745f746f70615f656e7472795f666f725f70616765'),False
+A,clear_ti_thread_flag,801,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,_e820__mapped_any,1096,rejected,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,False
+A,arch_remove_reservations,1282,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,ptrace_fill_bp_fields,1434,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_7074726163655f66696c6c5f62705f6669656c6473'),False
+A,amd_fill_cpuid4_info,1460,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_616d645f66696c6c5f6370756964345f696e666f'),False
+A,cacheinfo_hygon_init_llc_id,1461,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,parse_legacy,1479,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_70617273655f6c6567616379'),False
+A,cpu_detect_cache_sizes,1504,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,cpu_detect,1507,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,get_cpu_address_sizes,1509,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,early_init_centaur,1727,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,early_init_zhaoxin,1729,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,intel_collect_cpu_info,1746,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,find_equiv_id,1776,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_66696e645f65717569765f6964'),False
+A,acpi_parse_sbf,1816,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_616370695f70617273655f736266'),False
+A,branch_post_xol_op,2318,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,perf_reg_value,2329,rejected,memory_bounds,access beyond struct pt_regs at off 168 size 8,False
+A,spurious_kernel_fault_check,2446,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_73707572696f75735f6b65726e656c5f6661756c745f636865636b'),False
+A,is_early_ioremap_ptep,2464,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_69735f6561726c795f696f72656d61705f70746570'),False
+A,__early_set_fixmap,2467,not_checked,linked_assembly-requirements,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in __early_set_fixmap at line 2157086265,False
+A,ptep_set_access_flags,2489,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_707465705f7365745f6163636573735f666c616773'),False
+A,ptep_test_and_clear_young,2490,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_707465705f746573745f616e645f636c6561725f796f756e67'),False
+A,pmdp_test_and_clear_young,2491,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_706d64705f746573745f616e645f636c6561725f796f756e67'),False
+A,ptep_clear_flush_young,2492,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_707465705f636c6561725f666c7573685f796f756e67'),False
+A,pud_set_huge,2498,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_7075645f7365745f68756765'),False
+A,pmd_set_huge,2499,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_706d645f7365745f68756765'),False
+A,pud_clear_huge,2500,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_7075645f636c6561725f68756765'),False
+A,pmd_clear_huge,2501,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_706d645f636c6561725f68756765'),False
+A,lookup_address_in_pgd_attr,2550,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6c6f6f6b75705f616464726573735f696e5f7067645f61747472'),False
+A,lookup_address_in_pgd,2588,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6c6f6f6b75705f616464726573735f696e5f706764'),False
+A,pagerange_is_ram_callback,2628,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_7061676572616e67655f69735f72616d5f63616c6c6261636b'),False
+A,restore_regs,2657,rejected,verifier_limit,The sequence of 8193 jumps is too complex.,False
+A,detect_insn_reg_usage,2671,rejected,memory_bounds,access beyond struct bpf_insn at off 9 size 1,False
+A,refcount_inc.3570,2936,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,next_signal,3201,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6e6578745f7369676e616c'),False
+A,post_copy_siginfo_from_user,3248,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_706f73745f636f70795f736967696e666f5f66726f6d5f75736572'),False
+A,pid_table_root_set_ownership,3561,not_checked,load_entry,Caller passes invalid args into func#2 ('__wk_btf_7069645f7461626c655f726f6f745f7365745f6f776e657273686970'),False
+A,ns_tree_node_init,3918,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,ns_tree_root_init,3919,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,ns_cmp,3924,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6e735f636d70'),False
+A,ns_cmp_unified,3925,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6e735f636d705f756e6966696564'),False
+A,ns_cmp_owner,3926,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6e735f636d705f6f776e6572'),False
+A,set_cpus_allowed_common,4378,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,__pick_root_entity,4454,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False
+A,__pick_first_entity,4455,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False
+A,__pick_last_entity,4456,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),True
+A,init_entity_runnable_average,4458,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,entity_lag,4488,rejected,memory_bounds,access beyond struct rb_node at off 48 size 8,False
+A,min_vruntime_cb_rotate,4491,rejected,memory_bounds,access beyond struct rb_node at off 32 size 8,False
+A,update_protect_slice,4516,rejected,memory_bounds,access beyond struct rb_node at off 40 size 8,False
+A,init_cfs_rq,4531,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,init_dl_rq_bw_ratio,4570,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,init_dl_bw,4692,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,__init_waitqueue_head,4862,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,__init_swait_queue_head,4863,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,dattrs_equal,4928,rejected,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,False
+A,printk_get_console_flush_type,5148,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_7072696e746b5f6765745f636f6e736f6c655f666c7573685f74797065'),False
+A,printk_get_console_flush_type.5635,5263,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_7072696e746b5f6765745f636f6e736f6c655f666c7573685f747970652e35363335'),False
+A,desc_read,5290,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_646573635f72656164'),False
+A,default_calc_sets,5606,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,rcu_sync_init,5741,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,rcu_gp_slow_register,5846,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_7263755f67705f736c6f775f7265676973746572'),False
+A,get_completed_synchronize_rcu_full,5859,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,rcu_cblist_init,5926,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,rcu_cblist_flush_enqueue,5928,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,rcu_segcblist_get_seglen,5930,rejected,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,False
+A,rcu_segcblist_add_len,5932,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,rcu_segcblist_inc_len,5933,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,rcu_segcblist_init,5934,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,rcu_segcblist_disable,5935,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,rcu_segcblist_first_cb,5938,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_),False
+A,rcu_segcblist_insert_count,5945,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,rcu_segcblist_accelerate,5949,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,irqentry_nmi_enter,6149,not_checked,linked_assembly-requirements,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in irqentry_nmi_enter at line 2158095013,False
+A,irqentry_nmi_exit,6150,not_checked,linked_assembly-requirements,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in irqentry_nmi_exit at line 2158096669,False
+A,set_normalized_timespec64,6197,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,jiffies_to_timespec64,6207,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,get_timespec64,6212,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,__get_old_timespec32,6214,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,hrtimer_bases_first,6346,rejected,offset_bounds,"R1 is ptr_hrtimer_cpu_base invalid variable offset: off=120, var_off=(0x0; 0x40)",False
+A,hrtimer_forward,6363,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,nanosleep_copyout,6373,not_checked,linked_assembly-requirements,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in nanosleep_copyout at line 2158713056,False
+A,getboottime64,6422,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,adjust_historical_crosststamp,6424,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_61646a7573745f686973746f726963616c5f63726f7373747374616d70'),False
+A,tk_xtime_add,6434,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_746b5f7874696d655f616464'),False
+A,ntp_adjtimex,6464,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,time64_to_tm,6522,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,alarm_forward,6546,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,ftrace_check_record,6838,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,ftrace_rec_iter_record,6921,rejected,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+A,ftrace_traceoff_count,7598,not_checked,load_entry,arg#4 reference type('UNKNOWN ') size cannot be determined: -22,False
+A,ftrace_traceon_count,7602,not_checked,load_entry,arg#4 reference type('UNKNOWN ') size cannot be determined: -22,False
+A,pe_prog_convert_ctx_access,8051,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_adj_delta_to_imm,8320,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_tracing_link_fill_link_info,8482,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_prog_get_stats,8487,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6270665f70726f675f6765745f7374617473'),False
+A,linked_regs_pack,8678,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6c696e6b65645f726567735f7061636b'),False
+A,bpf_dynptr_is_null,8857,not_checked,load_entry,arg#0 has invalid combination of tags,False
+A,bpf_dynptr_is_rdonly,8858,not_checked,load_entry,arg#0 has invalid combination of tags,False
+A,bpf_dynptr_size,8860,not_checked,load_entry,arg#0 has invalid combination of tags,False
+A,bpf_dynptr_set_rdonly,9004,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_dynptr_init,9007,not_checked,load_entry,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,False
+A,bpf_vlog_init,9046,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_vlog_reset,9047,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,is_live_before,9078,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_69735f6c6976655f6265666f7265'),False
+A,arg_track_eq,9088,rejected,memory_bounds,access beyond the end of member frame (mend:9) in struct arg_track with off 8 size 2,False
+A,bpf_iter_num_destroy,9099,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_iter_num_new,9100,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_iter_num_next,9101,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_iter_fill_link_info,9150,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,array_map_gen_lookup,9283,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,array_map_check_btf,9285,rejected,memory_bounds,access beyond struct btf_type at off 12 size 4,False
+A,percpu_array_map_gen_lookup,9301,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,array_of_map_gen_lookup,9328,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,insn_array_check_btf,9426,rejected,memory_bounds,access beyond struct btf_type at off 12 size 4,False
+A,bpf_local_storage_map_check_btf,9443,rejected,memory_bounds,access beyond struct btf_type at off 12 size 4,False
+A,bpf_jit_get_kop_payload,9463,rejected,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,False
+A,bpf_image_ksym_init,9540,not_checked,load_entry,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,False
+A,btf_ctx_arg_idx,9591,rejected,memory_bounds,access beyond struct btf_type at off 16 size 4,False
+A,btf_type_is_i32,9611,rejected,memory_bounds,access beyond struct btf_type at off 12 size 4,False
+A,btf_type_is_i64,9613,rejected,memory_bounds,access beyond struct btf_type at off 12 size 4,False
+A,btf_type_is_primitive,9614,rejected,memory_bounds,access beyond struct btf_type at off 12 size 4,False
+A,btf_parse_graph_root,9629,rejected,memory_bounds,access beyond struct (anon) at off 0 size 8,True
+A,btf_find_kptr,9632,rejected,memory_write_authority,pointer store: destination is not writable,True
+A,env_type_is_resolve_sink,9660,not_checked,linked_assembly-requirements,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in env_type_is_resolve_sink at line 2162994605,False
+A,btf_ctx_arg_offset,9717,rejected,memory_bounds,access beyond struct btf_type at off 16 size 4,True
+A,bpf_stream_stage_init,9819,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,range_tree_find,9859,rejected,memory_bounds,access beyond struct rb_node at off 24 size 4,False
+A,__range_it_augment_rotate,9862,rejected,memory_bounds,access beyond struct rb_node at off 56 size 4,False
+A,range_tree_init,9867,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_map_struct_ops_info_fill,9913,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_cpumask_acquire,9932,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_cpumask_and,9933,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_cpumask_clear,9936,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_cpumask_clear_cpu,9937,rejected,offset_bounds,"R3 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",False
+A,bpf_cpumask_copy,9938,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_cpumask_full,9945,rejected,memory_bounds,access beyond struct cpumask at off 8 size 8,False
+A,bpf_cpumask_or,9947,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_cpumask_set_cpu,9951,rejected,offset_bounds,"R3 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",False
+A,bpf_cpumask_setall,9952,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_cpumask_test_and_clear_cpu,9954,rejected,offset_bounds,"R3 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",False
+A,bpf_cpumask_test_and_set_cpu,9955,rejected,offset_bounds,"R3 is ptr_bpf_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",False
+A,bpf_cpumask_test_cpu,9956,rejected,offset_bounds,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",False
+A,bpf_cpumask_xor,9958,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,btf_field_iter_init,9976,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,bpf_iter_kmem_cache_new,9981,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,ebpfos_component_gate_init,10018,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,ebpfos_executor_root_lease_try_begin_slot_rcu,10038,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,perf_addr_filter_vma_adjust,10572,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,perf_prepare_header,10577,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,file_ra_state_init,11143,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,folio_pte_batch,11499,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_666f6c696f5f7074655f6261746368'),False
+A,__next_zones_zonelist,11503,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_5f5f6e6578745f7a6f6e65735f7a6f6e656c697374'),False
+A,lruvec_init,11504,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,pcpu_block_update,11679,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,si_meminfo,11818,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,list_lru_count_node,11842,rejected,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+A,workingset_age_nonresident,11853,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,follow_pfn_pte,11875,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_666f6c6c6f775f70666e5f707465'),False
+A,mprotect_folio_pte_batch,12126,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6d70726f746563745f666f6c696f5f7074655f6261746368'),False
+A,memblock_overlaps_region,12557,rejected,pointer_provenance,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+A,build_open_flags,12772,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,generic_fill_statx_attr,12994,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,generic_fill_statx_atomic_writes,12995,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,account_pipe_buffers,13069,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,complete_getname,13221,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,__file_ref_put_badval,13573,not_checked,load_entry,Caller passes invalid args into func#2 ('__wk_btf_5f5f66696c655f7265665f7075745f62616476616c'),False
+A,seq_list_start_rcu,13778,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_),True
+A,seq_list_start,13781,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_),True
+A,seq_hlist_start_rcu,13784,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),True
+A,seq_hlist_start_head_rcu,13786,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),True
+A,seq_hlist_start_head,13787,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),True
+A,seq_hlist_start,13788,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),True
+A,simple_offset_init,13937,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,lookup_constant,14283,rejected,memory_bounds,access beyond struct constant_table at off 16 size 8,False
+A,fileattr_fill_xflags,14381,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,fileattr_fill_flags,14382,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,total_mapping_size,14431,rejected,offset_bounds,"R2 is ptr_elf64_phdr invalid variable offset: off=0, var_off=(0x0; 0x1ffffffff8)",False
+A,maximum_alignment,14432,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6d6178696d756d5f616c69676e6d656e74'),False
+A,smaps_page_accumulate,14465,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,make_uffd_wp_pte,14481,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6d616b655f756666645f77705f707465'),False
+A,kernfs_statfs,14775,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,lockref_put_return,15076,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,lockref_mark_dead,15078,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,match_uint,15091,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6d617463685f75696e74'),False
+A,match_u64,15092,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6d617463685f753634'),False
+A,match_octal,15096,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6d617463685f6f6374616c'),False
+A,match_int,15098,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6d617463685f696e74'),False
+A,match_hex,15099,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6d617463685f686578'),False
+A,prandom_u32_state,15101,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,sg_nents_for_len,15150,rejected,memory_bounds,access beyond struct scatterlist at off 32 size 8,False
+A,sg_nents_for_dma,15151,rejected,memory_bounds,access beyond struct scatterlist at off 32 size 8,False
+A,sg_nents,15152,rejected,memory_bounds,access beyond struct scatterlist at off 32 size 8,False
+A,__sg_page_iter_start,15167,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,first_iovec_segment,15191,not_checked,linked_assembly-requirements,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in first_iovec_segment at line 2155857997,False
+A,memweight,15258,not_checked,linked_assembly-requirements,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in memweight at line 2148779068,False
+A,refcount_warn_saturate,15332,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,refcount_dec_if_one,15334,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,rcuref_put_slowpath,15338,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_7263757265665f7075745f736c6f7770617468'),False
+A,rcuref_get_slowpath,15339,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_7263757265665f6765745f736c6f7770617468'),False
+A,__genradix_ptr,15350,rejected,pointer_provenance,R6 invalid mem access 'scalar',False
+A,hchacha_block_generic,15436,rejected,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_6368616368615f7065726d757465'),False
+A,chacha_permute,15437,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6368616368615f7065726d757465'),False
+A,chacha_block_generic,15438,rejected,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_6368616368615f7065726d757465'),False
+A,sha256_init,15441,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,sha224_init,15449,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,__hmac_sha256_init,15475,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,xxh64_reset,15527,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,xxh64_digest,15528,rejected,no_diagnostic,,False
+A,zstd_get_frame_header,15559,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_7a7374645f6765745f6672616d655f686561646572'),False
+A,BIT_initDStream,15588,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_4249545f696e69744453747265616d'),False
+A,HUF_DecompressFastArgs_init,15590,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_4855465f4465636f6d707265737346617374417267735f696e6974'),False
+A,ZSTD_DDict_dictContent,15594,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem),False
+A,ZSTD_copyDDictParameters,15596,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,ZSTD_getFrameHeader,15619,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_5a5354445f6765744672616d65486561646572'),False
+A,ZSTD_getcBlockSize,15676,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_5a5354445f67657463426c6f636b53697a65'),False
+A,ZSTD_initFseState,15687,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_5a5354445f696e69744673655374617465'),False
+A,FSE_initDState,15713,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_4653455f696e6974445374617465'),False
+A,BIT_initDStream.16695,15714,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_4249545f696e69744453747265616d2e3136363935'),False
+A,acpi_of_match_device,16058,rejected,memory_bounds,access beyond struct of_device_id at off 264 size 1,False
+A,acpi_dev_resource_memory,16200,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,acpi_dev_ioresource_flags,16202,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,map_lsapic_id,16240,rejected,memory_bounds,access beyond struct acpi_subtable_header at off 8 size 1,False
+A,acpi_lpat_temp_to_raw,16410,rejected,pointer_provenance,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+A,acpi_lpat_raw_to_temp,16411,rejected,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+A,acpi_ev_low_get_gpe_info,16518,rejected,pointer_provenance,"R0 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+A,acpi_ev_get_gpe_device,16533,rejected,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+A,acpi_hw_get_gpe_register_bit,16731,rejected,pointer_provenance,R2 invalid mem access 'untrusted_ptr_or_null_',False
+A,acpi_ns_get_next_node,16858,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_),False
+A,acpi_ns_get_next_node_typed,16859,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),True
+A,acpi_ps_get_parent_scope,16897,rejected,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_',False
+A,acpi_ps_has_completed_scope,16898,rejected,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_',False
+A,acpi_tb_init_table_descriptor,16963,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,thermal_get_trend,17325,rejected,pointer_provenance,R1 invalid mem access 'scalar',False
+A,_aggregate_choices,17341,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,_remove_hidden_choices,17345,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,tty_termios_copy_hw,17690,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,user_termio_to_kernel_termios,17701,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,__init_ldsem,17790,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,tty_termios_input_baud_rate,17799,rejected,other,same insn cannot be used with different pointers,False
+A,tty_termios_encode_baud_rate,17800,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,tty_termios_baud_rate,17801,rejected,other,same insn cannot be used with different pointers,False
+A,rgb_foreground,18062,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_7267625f666f726567726f756e64'),False
+A,rgb_background,18064,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_7267625f6261636b67726f756e64'),False
+A,ucs_is_zero_width,18102,rejected,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_63705f696e5f72616e67653136'),False
+A,cp_in_range16,18103,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_63705f696e5f72616e67653136'),False
+A,cp_in_range32,18104,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_63705f696e5f72616e67653332'),False
+A,uart_get_baud_rate,18173,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,internal_container_klist_get,18904,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_696e7465726e616c5f636f6e7461696e65725f6b6c6973745f676574'),False
+A,property_entry_get,19068,rejected,memory_bounds,access beyond struct property_entry at off 32 size 8,False
+A,input_default_getkeycode,19282,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,touchscreen_set_mt_pos,19381,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,touch_overlay_mapped_touchscreen,19387,rejected,pointer_provenance,R9 invalid mem access 'untrusted_ptr_or_null_',True
+A,touch_overlay_get_touchscreen_abs,19389,rejected,pointer_provenance,R8 invalid mem access 'untrusted_ptr_or_null_',True
+A,alps_decode_pinnacle,19538,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,alps_decode_rushmore,19541,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,alps_decode_dolphin,19546,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,alps_decode_packet_v7,19552,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,alps_decode_ss4_v2,19556,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,alps_decode_buttons_v3,19571,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,rtc_time64_to_tm,19621,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,power_supply_temp2resist_simple,19636,rejected,offset_bounds,"R3 is ptr_power_supply_resistance_temp_table invalid variable offset: off=4, var_off=(0x0; 0x3fffffff8)",False
+A,power_supply_ocv2cap_simple,19659,rejected,offset_bounds,"R3 is ptr_power_supply_battery_ocv_table invalid variable offset: off=4, var_off=(0x0; 0x3fffffff8)",False
+A,power_supply_get_maintenance_charging_setting,19666,rejected,pointer_provenance,"R0 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+A,power_supply_find_ocv2cap_table,19673,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_),False
+A,thermal_zone_trip_id,19818,rejected,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,False
+A,__thermal_thresholds_cmp,19835,rejected,memory_bounds,access beyond struct list_head at off 16 size 4,False
+A,cpufreq_frequency_table_verify,19963,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,gov_attr_set_init,19977,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+A,hidinput_getkeycode,20341,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,peek_old_byte,20441,rejected,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+A,search_extable,20462,rejected,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,False
+A,klist_iter_init,20493,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,rb_prev,20689,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False
+A,rb_next,20691,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False
+A,siphash_4u64,20710,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_736970686173685f34753634'),False
+A,siphash_3u64,20711,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_736970686173685f33753634'),False
+A,siphash_3u32,20712,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_736970686173685f33753332'),False
+A,siphash_2u64,20713,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_736970686173685f32753634'),False
+A,siphash_1u64,20714,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_736970686173685f31753634'),False
+A,siphash_1u32,20715,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_736970686173685f31753332'),False
+A,hsiphash_4u32,20716,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_68736970686173685f34753332'),False
+A,hsiphash_3u32,20717,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_68736970686173685f33753332'),False
+A,hsiphash_2u32,20718,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_68736970686173685f32753332'),False
+A,hsiphash_1u32,20719,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_68736970686173685f31753332'),False
+A,timerqueue_iterate_next,20756,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False
+A,ptr_to_hashval,20828,rejected,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_736970686173685f31753634'),False
+A,minmax_running_min,20830,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,minmax_subwin_update,20831,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6d696e6d61785f73756277696e5f757064617465'),False
+A,minmax_running_max,20832,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,insn_get_modrm_reg_ptr,20912,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False
+A,get_reg_offset,20918,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6765745f7265675f6f6666736574'),False
+A,is_string_insn,20919,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_69735f737472696e675f696e736e'),False
+A,insn_init,20926,not_checked,load_entry,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,False
+A,__get_immptr,20934,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,__get_immv32,20935,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,__get_immv,20936,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,move_iter,21455,rejected,memory_write_authority,pointer store: destination is not writable,False
+A,__ebpfos_null_args___btf_resolve_size_3_4_5_6,21503,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False
+B,pt_topa_entry_for_page,671,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,e820__mapped_any,1095,rejected,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_5f653832305f5f6d61707065645f616e79'),False
+B,_e820__mapped_any,1096,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,e820__mapped_raw_any,1099,rejected,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_5f653832305f5f6d61707065645f616e79'),False
+B,arch_check_bp_in_kernelspace,1220,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,arch_remove_reservations,1282,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,get_topology_cpu_type_name,1475,rejected,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,parse_legacy,1479,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,intel_find_matching_signature,1745,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,intel_collect_cpu_info,1746,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,get_MP_intsrc_index,1973,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,x86_msi_msg_get_destid,2061,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,branch_post_xol_op,2318,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__early_set_fixmap,2467,not_checked,linked_assembly-requirements,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in __early_set_fixmap at line 2157086265,False
+B,ptep_set_access_flags,2489,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_707465705f7365745f6163636573735f666c616773'),False
+B,ptep_test_and_clear_young,2490,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_707465705f746573745f616e645f636c6561725f796f756e67'),False
+B,pmdp_test_and_clear_young,2491,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_706d64705f746573745f616e645f636c6561725f796f756e67'),False
+B,ptep_clear_flush_young,2492,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_707465705f636c6561725f666c7573685f796f756e67'),False
+B,pud_set_huge,2498,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_7075645f7365745f68756765'),False
+B,pmd_set_huge,2499,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_706d645f7365745f68756765'),False
+B,pud_clear_huge,2500,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_7075645f636c6561725f68756765'),False
+B,pmd_clear_huge,2501,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_706d645f636c6561725f68756765'),False
+B,lookup_address_in_pgd_attr,2550,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6c6f6f6b75705f616464726573735f696e5f7067645f61747472'),False
+B,lookup_address_in_pgd,2588,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6c6f6f6b75705f616464726573735f696e5f706764'),False
+B,pagerange_is_ram_callback,2628,not_checked,load_entry,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,restore_regs,2657,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,resource_alignment,3076,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,next_signal,3201,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6e6578745f7369676e616c'),False
+B,wqattrs_equal,3382,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,get_work_pool,3408,rejected,pointer_provenance,R1 invalid mem access 'scalar',False
+B,find_pid_ns,3552,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_66696e645f7069645f6e73'),False
+B,find_ge_pid,3554,rejected,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,pid_table_root_set_ownership,3561,not_checked,load_entry,Caller passes invalid args into func#2 ('__wk_btf_7069645f7461626c655f726f6f745f7365745f6f776e657273686970'),False
+B,find_task_by_pid_ns,3574,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_66696e645f7461736b5f62795f7069645f6e73'),False
+B,ns_tree_node_init,3918,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,ns_tree_root_init,3919,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,atomic_notifier_call_chain_is_empty,3974,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,set_cpus_allowed_common,4378,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,entity_eligible,4452,rejected,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__pick_root_entity,4454,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False
+B,__pick_first_entity,4455,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),False
+B,__pick_last_entity,4456,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),True
+B,init_entity_runnable_average,4458,rejected,no_diagnostic_store,,False
+B,min_vruntime_cb_rotate,4491,rejected,memory_bounds,access beyond struct rb_node at off 32 size 8,False
+B,__setparam_fair,4521,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__checkparam_dl,4543,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__setparam_dl,4547,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,init_dl_bw,4692,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,dl_param_changed,4712,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__init_waitqueue_head,4862,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,printk_get_console_flush_type,5148,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,printk_get_console_flush_type.5635,5263,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,desc_read,5290,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,prb_record_text_space,5310,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,default_calc_sets,5606,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,irq_calc_affinity_vectors,5607,not_checked,load_entry,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rcu_sync_init,5741,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,get_completed_synchronize_rcu_full,5859,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rcu_cblist_init,5926,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rcu_cblist_flush_enqueue,5928,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rcu_segcblist_init,5934,rejected,pointer_member_access,cannot access ptr member head with moff 0 in struct rcu_segcblist with off 0 size 1,False
+B,rcu_segcblist_first_cb,5938,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_),False
+B,rcu_segcblist_insert_count,5945,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rcu_segcblist_accelerate,5949,rejected,btf_metadata,pointer store: stored value is not a BTF pointer,False
+B,irqentry_nmi_enter,6149,not_checked,linked_assembly-requirements,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in irqentry_nmi_enter at line 2158095013,False
+B,irqentry_nmi_exit,6150,not_checked,linked_assembly-requirements,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in irqentry_nmi_exit at line 2158096669,False
+B,timespec64_to_jiffies,6195,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,timespec64_add_safe,6196,rejected,pointer_provenance,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,set_normalized_timespec64,6197,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,jiffies_to_timespec64,6207,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,nanosleep_copyout,6373,not_checked,linked_assembly-requirements,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in nanosleep_copyout at line 2158713056,False
+B,getboottime64,6422,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,tk_set_wall_to_mono,6428,rejected,pointer_provenance,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,tk_xtime_add,6434,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,ntp_adjtimex,6464,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,time64_to_tm,6522,not_checked,load_entry,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,alarm_forward,6546,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__x64_sys_clock_getres,6558,rejected,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,ftrace_check_record,6838,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,ftrace_test_record,6916,rejected,pointer_provenance,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,ftrace_rec_iter_record,6921,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,trace_handle_return,7152,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,regex_match_end,7828,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,regex_match_front,7830,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,pe_prog_convert_ctx_access,8051,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_adj_delta_to_imm,8320,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_tracing_link_fill_link_info,8482,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_prog_get_stats,8487,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_is_may_goto_insn,8581,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_is_reg64,8604,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,linked_regs_pack,8678,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,is_kfunc_arg_scalar_with_name,8761,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True
+B,is_kfunc_arg_const_mem_size,8762,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_dynptr_is_null,8857,not_checked,load_entry,arg#0 has invalid combination of tags,False
+B,bpf_dynptr_is_rdonly,8858,not_checked,load_entry,arg#0 has invalid combination of tags,False
+B,bpf_dynptr_size,8860,not_checked,load_entry,arg#0 has invalid combination of tags,False
+B,bpf_list_back,8866,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_list_front,8867,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_rbtree_first,8888,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_rbtree_left,8889,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_rbtree_right,8891,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_rbtree_root,8892,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__bpf_dynptr_is_rdonly,9003,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_dynptr_set_rdonly,9004,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__bpf_dynptr_size,9005,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_dynptr_init,9007,not_checked,load_entry,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,False
+B,bpf_vlog_init,9046,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_jmp_offset,9072,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,arg_track_eq,9088,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_iter_num_destroy,9099,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_iter_num_new,9100,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_iter_num_next,9101,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__htab_map_lookup_elem,9190,rejected,btf_prototype,Caller passes invalid args into func#11 ('__wk_btf_6c6f6f6b75705f6e756c6c735f656c656d5f726177'),False
+B,trie_check_btf,9351,not_checked,load_entry,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,insn_array_check_btf,9426,not_checked,load_entry,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_local_storage_map_check_btf,9443,not_checked,load_entry,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_jit_find_kfunc_model,9461,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,insn_has_def32,9467,rejected,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,insn_def_regno,9468,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,scc_visit_lookup,9503,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_image_ksym_init,9540,not_checked,load_entry,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,False
+B,btf_type_is_struct_ptr.10428,9592,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,btf_param_match_suffix,9593,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True
+B,btf_type_str,9600,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,btf_type_is_i32,9611,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,btf_type_is_i64,9613,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,btf_type_is_primitive,9614,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,btf_parse_graph_root,9629,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True
+B,btf_find_kptr,9632,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True
+B,env_type_is_resolve_sink,9660,not_checked,linked_assembly-requirements,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in env_type_is_resolve_sink at line 2162994605,False
+B,bpf_stream_stage_init,9819,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,range_tree_find,9859,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__range_it_augment_rotate,9862,rejected,memory_bounds,access beyond struct rb_node at off 56 size 4,False
+B,range_tree_init,9867,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_map_struct_ops_info_fill,9913,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_cpumask_and,9933,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_cpumask_clear,9936,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_cpumask_copy,9938,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_cpumask_or,9947,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_cpumask_setall,9952,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_cpumask_xor,9958,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,is_flex_arr,9964,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True
+B,btf_field_iter_init,9976,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,bpf_iter_kmem_cache_new,9981,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,ebpfos_component_gate_init,10018,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,perf_instruction_pointer,10575,rejected,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,perf_prepare_header,10577,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,file_ra_state_init,11143,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,lruvec_init,11504,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,pcpu_block_update,11679,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,si_meminfo,11818,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,list_lru_count_node,11842,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,memblock_overlaps_region,12557,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,memblock_is_region_reserved,12596,rejected,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,build_open_flags,12772,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,generic_fill_statx_attr,12994,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,generic_fill_statx_atomic_writes,12995,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,complete_getname,13221,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,inode_set_ctime_deleg,13466,rejected,pointer_provenance,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",True
+B,seq_list_start_rcu,13778,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_),True
+B,seq_list_start,13781,rejected,return_abi,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_),True
+B,simple_offset_init,13937,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,fileattr_fill_xflags,14381,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,fileattr_fill_flags,14382,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,smaps_page_accumulate,14465,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,make_uffd_wp_pte,14481,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6d616b655f756666645f77705f707465'),False
+B,name_to_int,14703,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,retire_sysctl_set,14737,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,kernfs_statfs,14775,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,lockref_put_return,15076,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,lockref_mark_dead,15078,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,match_uint,15091,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6d617463685f75696e74'),False
+B,match_u64,15092,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6d617463685f753634'),False
+B,match_octal,15096,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6d617463685f6f6374616c'),False
+B,match_int,15098,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6d617463685f696e74'),False
+B,match_hex,15099,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6d617463685f686578'),False
+B,__sg_page_iter_start,15167,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,first_iovec_segment,15191,not_checked,linked_assembly-requirements,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in first_iovec_segment at line 2155857997,False
+B,memweight,15258,not_checked,linked_assembly-requirements,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in memweight at line 2148779068,False
+B,__kfifo_out_linear_r,15267,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__kfifo_out_linear,15268,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__kfifo_len_r,15271,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rcuref_get_slowpath,15339,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_7263757265665f6765745f736c6f7770617468'),False
+B,__genradix_ptr,15350,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,chacha_block_generic,15438,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,sha256_init,15441,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,sha224_init,15449,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__hmac_sha256_init,15475,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,xxh64_reset,15527,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,xxh64_digest,15528,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,BIT_initDStream,15588,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_4249545f696e69744453747265616d'),False
+B,ZSTD_DDict_dictContent,15594,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,ZSTD_DDict_dictSize,15595,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,ZSTD_copyDDictParameters,15596,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,ZSTD_initFseState,15687,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_5a5354445f696e69744673655374617465'),False
+B,FSE_initDState,15713,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_4653455f696e6974445374617465'),False
+B,BIT_initDStream.16695,15714,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_4249545f696e69744453747265616d2e3136363935'),False
+B,acpi_handle_list_equal,15971,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,acpi_get_resource_memory,16141,rejected,pointer_provenance,"R2 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,acpi_dev_resource_memory,16200,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,acpi_dev_ioresource_flags,16202,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,is_memory,16214,rejected,pointer_provenance,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,acpi_lpat_temp_to_raw,16410,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,acpi_lpat_raw_to_temp,16411,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,acpi_ev_get_gpe_device,16533,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,acpi_ev_is_notify_object,16547,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,acpi_hw_get_gpe_register_bit,16731,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,acpi_hw_get_access_bit_width,16745,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,acpi_ps_peek_opcode,16893,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,acpi_ps_get_parent_scope,16897,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,acpi_ps_has_completed_scope,16898,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,acpi_tb_init_table_descriptor,16963,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,_aggregate_choices,17341,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,_remove_hidden_choices,17345,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,cppc_perf_to_khz,17394,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,cppc_khz_to_perf,17397,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,pnp_resource_type,17499,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,pnp_resource_type_name,17517,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,pnp_option_priority_name,17519,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,tty_termios_hw_change,17689,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,tty_termios_copy_hw,17690,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__init_ldsem,17790,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,tty_termios_input_baud_rate,17799,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,tty_termios_encode_baud_rate,17800,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,tty_termios_baud_rate,17801,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,vc_font_size,17967,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,vc_font_pitch,17968,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rgb_foreground,18062,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rgb_background,18064,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,uart_get_baud_rate,18173,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,serial8250_verify_port,18324,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,input_scancode_to_scalar,19268,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,input_match_device_id,19275,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,touchscreen_set_mt_pos,19381,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,alps_decode_pinnacle,19538,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,alps_decode_rushmore,19541,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,alps_decode_dolphin,19546,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,alps_decode_ss4_v2,19556,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,alps_decode_buttons_v3,19571,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rtc_valid_tm,19618,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rtc_tm_to_time64,19619,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rtc_time64_to_tm,19621,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,rtc_ktime_to_tm,19623,rejected,pointer_provenance,"R2 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,power_supply_vbat2ri,19630,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,power_supply_get_maintenance_charging_setting,19666,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,power_supply_find_ocv2cap_table,19673,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,power_supply_battery_bti_in_range,19675,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,power_supply_batinfo_ocv2cap,19676,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,cpufreq_generic_frequency_table_verify,19962,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,cpufreq_frequency_table_verify,19963,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,gov_attr_set_init,19977,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,hid_match_one_id,20275,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,hidinput_getkeycode,20341,rejected,pointer_provenance,"R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,hidinput_locate_usage,20346,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True
+B,peek_old_byte,20441,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,idr_get_next,20475,rejected,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,idr_find,20477,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,klist_node_attached,20490,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,klist_iter_init,20493,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,radix_tree_lookup_slot,20664,rejected,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,radix_tree_lookup,20666,rejected,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,siphash_4u64,20710,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_736970686173685f34753634'),False
+B,siphash_3u64,20711,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_736970686173685f33753634'),False
+B,siphash_3u32,20712,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_736970686173685f33753332'),False
+B,siphash_2u64,20713,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_736970686173685f32753634'),False
+B,siphash_1u64,20714,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_736970686173685f31753634'),False
+B,siphash_1u32,20715,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_736970686173685f31753332'),False
+B,hsiphash_4u32,20716,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_68736970686173685f34753332'),False
+B,hsiphash_3u32,20717,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_68736970686173685f33753332'),False
+B,hsiphash_2u32,20718,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_68736970686173685f32753332'),False
+B,hsiphash_1u32,20719,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_68736970686173685f31753332'),False
+B,ptr_to_hashval,20828,rejected,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_736970686173685f31753634'),False
+B,minmax_running_min,20830,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,minmax_subwin_update,20831,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,minmax_running_max,20832,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,insn_get_modrm_rm_off,20910,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,insn_get_modrm_reg_off,20911,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,insn_get_modrm_reg_ptr,20912,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,get_reg_offset,20918,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,is_string_insn,20919,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,insn_init,20926,not_checked,load_entry,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,False
+B,__get_immptr,20934,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__get_immv32,20935,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+B,__get_immv,20936,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False

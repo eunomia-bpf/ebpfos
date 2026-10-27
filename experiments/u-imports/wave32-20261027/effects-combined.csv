@@ -1,0 +1,145 @@
+measurement_group,function,comparison,checkable,allowed,reason,differences,new_E_grant,target_body_execution,source_models_measured_in,source_reader_rerun,checker_rerun_here,compared_sources,current_B_verifier_replay
+retained_B_class,native_write_cr4,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,native_write_cr4,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,__acpi_acquire_global_lock,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,__acpi_acquire_global_lock,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,delay_with_tsc,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,delay_with_tsc,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,read_hpet,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,read_hpet,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,cpuhp_ap_sync_alive,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,cpuhp_ap_sync_alive,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,will_become_orphaned_pgrp,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,will_become_orphaned_pgrp,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ns_tree_lookup_rcu,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ns_tree_lookup_rcu,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,is_rlimit_overlimit,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,is_rlimit_overlimit,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,local_clock_noinstr,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,local_clock_noinstr,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,__printk_cpu_sync_wait,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,__printk_cpu_sync_wait,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,devkmsg_llseek,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,devkmsg_llseek,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ktime_real_to_base_clock,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ktime_real_to_base_clock,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ktime_get_resolution_ns,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ktime_get_resolution_ns,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ktime_get_coarse_with_offset,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ktime_get_coarse_with_offset,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ktime_expiry_to_cycles,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ktime_expiry_to_cycles,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,get_pi_state,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,get_pi_state,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ops_references_ip,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ops_references_ip,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ftrace_lookup_ip,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ftrace_lookup_ip,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,hash_contains_ip,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,hash_contains_ip,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ops_equal,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ops_equal,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,trace_pid_list_is_set,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,trace_pid_list_is_set,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,bpf_link_inc_not_zero,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,bpf_link_inc_not_zero,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,bpf_task_acquire,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,bpf_task_acquire,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ebpfos_binding_invocation_enter,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ebpfos_binding_invocation_enter,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ebpfos_binding_invocation_exit,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ebpfos_binding_invocation_exit,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ebpfos_binding_retire,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,ebpfos_binding_retire,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,refcount_inc_not_zero,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,refcount_inc_not_zero,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,find_uprobe_rcu,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,find_uprobe_rcu,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,process_shares_mm,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,process_shares_mm,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,inode_set_flags,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,inode_set_flags,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,find_filesystem,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,find_filesystem,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,__lookup_mnt,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,__lookup_mnt,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,inode_query_iversion,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,inode_query_iversion,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,inode_maybe_inc_iversion,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,inode_maybe_inc_iversion,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,propagate_mount_busy,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,propagate_mount_busy,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,pipe_clear_nowait,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,pipe_clear_nowait,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,refcount_inc_not_zero.15179,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,refcount_inc_not_zero.15179,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,refcount_inc_not_zero.15343,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,refcount_inc_not_zero.15343,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,kernfs_get_active,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,kernfs_get_active,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,refcount_dec_not_one,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,refcount_dec_not_one,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,errseq_set,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,errseq_set,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,acpi_map_vaddr_lookup,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,acpi_map_vaddr_lookup,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,acpi_data_get_property,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,acpi_data_get_property,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,acpi_ps_get_depth_next,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,acpi_ps_get_depth_next,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,pnp_possible_config,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,pnp_possible_config,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,kobject_get_unless_zero,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,kobject_get_unless_zero,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,__radix_tree_lookup,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,__radix_tree_lookup,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,rb_next_postorder,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,rb_next_postorder,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,try_get_uprobe,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+retained_B_class,try_get_uprobe,E_prepared_source,True,False,source_interface_differs,0,False,False,wave31-20261027,False,False,canonical native and E-tagged canonical,False
+new_union_members,tasklet_unlock_spin_wait,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,tasklet_unlock_spin_wait,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,kmsg_dump_rewind,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,kmsg_dump_rewind,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,ktime_get_coarse_real_ts64,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,ktime_get_coarse_real_ts64,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,ktime_get_coarse_real_ts64_mg,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,ktime_get_coarse_real_ts64_mg,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,ftrace_find_tramp_ops_next,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,ftrace_find_tramp_ops_next,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,lookup_nulls_elem_raw,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,lookup_nulls_elem_raw,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,lookup_elem_raw,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,lookup_elem_raw,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,is_range_tree_set,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,is_range_tree_set,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,ebpfos_component_gate_try_enter,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,ebpfos_component_gate_try_enter,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,vma_interval_tree_iter_first,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,vma_interval_tree_iter_first,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,anon_vma_interval_tree_iter_first,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,anon_vma_interval_tree_iter_first,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,__genradix_iter_peek_prev,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,__genradix_iter_peek_prev,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,__genradix_iter_peek,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,__genradix_iter_peek,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,ldsem_down_read_trylock,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,ldsem_down_read_trylock,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,klist_iter_init_node,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,klist_iter_init_node,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,radix_tree_tag_get,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,radix_tree_tag_get,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,rb_first_postorder,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,rb_first_postorder,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,ktime_get_coarse_ts64,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,ktime_get_coarse_ts64,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,ktime_get_with_offset,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,ktime_get_with_offset,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,ktime_get_snapshot,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,ktime_get_snapshot,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,ktime_get_raw,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,ktime_get_raw,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,ktime_get,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,ktime_get,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,
+new_union_members,ktime_get_update_offsets_now,unchanged_source,True,True,differential_effects_within_contract,0,False,False,wave32-20261027,True,True,,
+new_union_members,ktime_get_update_offsets_now,E_prepared_source,True,False,source_interface_differs,0,False,False,wave32-20261027,True,True,,

@@ -1,0 +1,5 @@
+option,loop_work_failures,source_E_eligible,field_span_failures,body_losses,E_first_stop_body_losses,F_first_stop_body_losses,single_protocol_rule_unchanged,new_E_verifier_loads,new_E_gains_claimed,whole_image_E_gain_measured
+WK,133,66,7,0,0,0,True,0,0,False
+A,98,44,4,304,0,0,True,0,0,False
+B,109,49,6,284,0,0,True,0,0,False
+C,145,71,7,0,0,0,True,0,0,False
