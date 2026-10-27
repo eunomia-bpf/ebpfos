@@ -1,0 +1,5 @@
+input,compiled,observed_A_functions,observed_B_functions,observed_A_or_B_functions,newly_observed_option_functions,new_nonempty_partial_tiers,complete_tiers_before,complete_tiers_after,historical_body_before,historical_body_after,programs_rewritten,new_KVM_runs,new_admissions,tier_rule_enabled,fully_proven_total,in_place_bindings_replayed
+baseline,17026,2272,2010,4172,4172,0,544,544,3376,3376,0,0,0,False,unknown,False
+C,17355,2343,2079,4305,4305,0,544,544,3387,3387,0,0,0,False,unknown,False
+A,17025,1684,1662,3272,3113,0,542,542,3106,3106,0,0,0,False,unknown,False
+B,17026,2192,1670,3771,3739,0,544,544,3097,3097,0,0,0,False,unknown,False

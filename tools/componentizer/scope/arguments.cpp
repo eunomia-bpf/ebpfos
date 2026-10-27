@@ -4,6 +4,7 @@
 #include "../btf_object_layout.h"
 #include "../idioms/image_nonnull_arguments.h"
 #include "../idioms/scalar_packet_layout.h"
+#include "../idioms/writable_source_record_arguments.h"
 #include "tiers.h"
 #include "source_context.h"
 #include "body_scope.h"
@@ -37,6 +38,50 @@ static std::set<std::string> tags(DILocalVariable &variable) {
     else result.insert(value->getString().str());
   }
   return result;
+}
+// Observe only compiler-owned nominal object profiles. Explicit source tags,
+// nullable or mixed profiles and erased physical interfaces remain distinct.
+// These facts add known assumptions; they never complete a historical tier.
+static json::Object argumentContracts(Function &function) {
+  json::Object report{{"status","observed"},{"options",nullptr},{"arguments",json::Array()}};
+  auto *scope=function.getSubprogram();
+  if(!scope || !scope->getType()) {report["status"]="missing_debug_signature";return report;}
+  auto signature=scope->getType()->getTypeArray();
+  if(signature.size()!=function.arg_size()+1) {report["status"]="physical_signature_mismatch";return report;}
+  std::set<std::string> options;json::Array arguments;
+  for(auto &argument:function.args()) {
+    unsigned index=argument.getArgNo();
+    if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
+        !function.getAttributes().hasParamAttr(index,"ebpfos.typed.object"))continue;
+    auto *source=dyn_cast_or_null<DIType>(signature[index+1]);
+    auto *record=ebpfos::readonlySourceRecordType(argument,source);
+    if(!record || !llvm::any_of(argument.users(),[](User *user){return !isa<DbgInfoIntrinsic>(user);}))continue;
+    SmallPtrSet<DILocalVariable *,8> variables;
+    auto collect=[&](DILocalVariable *variable) {
+      if(variable && variable->getScope()==scope && variable->getArg()==index+1)variables.insert(variable);
+    };
+    for(auto *node:scope->getRetainedNodes())collect(dyn_cast<DILocalVariable>(node));
+    for(auto &instruction:instructions(function)) {
+      if(auto *debug=dyn_cast<DbgVariableIntrinsic>(&instruction))collect(debug->getVariable());
+      for(auto &debug:instruction.getDbgValueRange())collect(debug.getVariable());
+    }
+    if(variables.empty())continue;
+    auto profile=tags(**variables.begin());
+    if(!llvm::all_of(variables,[&](DILocalVariable *variable){return variable->getType()==source && tags(*variable)==profile;}))continue;
+    std::string option;
+    bool mandatory=false;
+    if(profile==std::set<std::string>{"arg:untrusted"} &&
+        function.getAttributes().hasParamAttr(index,"ebpfos.inferred.read.object"))option="A";
+    else if(profile==std::set<std::string>{"arg:trusted"} &&
+        (mandatory=ebpfos::requiresIncomingMemoryObject(argument,record->getSizeInBits()/8)))option="B";
+    if(option.empty())continue;
+    options.insert(option);
+    arguments.push_back(json::Object{{"argument",index},{"option",option},
+        {"profile",option=="A"?"arg:untrusted":"arg:trusted"},
+        {"record_bytes",record->getSizeInBits()/8},{"mandatory_source_access",mandatory}});
+  }
+  json::Array values;for(auto &option:options)values.push_back(option);
+  report["options"]=std::move(values);report["arguments"]=std::move(arguments);return report;
 }
 // This complete emitted-body test proves that no memory, indirect-call or
 // CPU/context narrowing is used. It does not establish verifier admission.
@@ -79,6 +124,7 @@ static json::Object scopeRecord(Function &function, ebpfos::scope::BodyScope &bo
   json::Object report{{"function",function.getName()},
       {"scope_record_status",metadata?"recorded":"absent"},
       {"scope_body_without_narrowing",scalarBodyWithoutNarrowing(function)},
+      {"scope_argument_contracts",argumentContracts(function)},
       {"verifier_scope_options",nullptr}};
   auto &body=bodies.facts.at(&function);
   report["scope_closed_scalar_candidate"]=body.complete();

@@ -325,3 +325,15 @@ add four complete records each, with no changed bytes, new admissions or
 entry bindings; no private-stack candidate occurs in the measured images.
 [Whole-image candidates](../../../experiments/p-verifier-scope-20261026/current-source/closed-scalar-inventory/analysis.md)
 and [tier records](../../../experiments/p-verifier-scope-20261026/current-source/closed-scalar-tiers/analysis.md).
+
+The read-only `scope_argument_contracts` record observes compiler-owned
+nominal object interfaces after lowering. The physical pointer, retained
+source record and all parameter debug tags must agree. A requires the typed
+object and inferred-read markers with exactly `arg:untrusted`; B requires the
+typed object marker, exactly `arg:trusted` and the shared analysis of
+mandatory source accesses. Explicit source-only, nullable, mixed, unused and erased
+interfaces remain distinct. These are interface observations; they neither
+prove a caller supplies the object nor complete the function's scope.
+The shared `scope_argument_records.py` reports every compiled input and all
+frozen lists without changing program bytes or verifier verdicts.
+[Complete observation measurement](../../../experiments/p-verifier-scope-20261026/current-source/argument-contract-inventory/analysis.md).
