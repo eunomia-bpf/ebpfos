@@ -27,5 +27,39 @@
     "native-export.json.gz": "e056b43478898c8fcd2bdec0b2d3c075775b64b9351065a4b29efbed523412b9",
     "native-output.tar.gz": "8f2e9ae926abd95be1861ee4cc7b6f89020e8ad3e390160aabfe47bc46b313cb",
     "native-serial.log.gz": "6107a9b012f0ce53f3ab7cf4f230c2cc8426c431c21149d199b8725ab6872689"
+  },
+  "journal_readback": {
+    "source_commit": "a581e3d5a0",
+    "source_raw": "results/v-journal-epoch-20261027/run03",
+    "raw": "results/wk-native-layout-intake-20261027/journal",
+    "kernel_base": "ecf32b0ce3f74628198eb9aaa82337b9909ca04a",
+    "full_current_kernel_executed": false,
+    "images": {
+      "test": {
+        "sha256": "4c4afa84a21d47f8f592d5eb068ffdbe0bbb4c83f5623c24e3e8e1e4e7a5bce2",
+        "checked_file": "/var/tmp/ebpfos-v-f1/journal-epoch/image04/arch/x86/boot/bzImage"
+      },
+      "native": {
+        "sha256": "984367b72847133823d865bb3f262f9ad60939c6c88496eb41b230ab02b4934b",
+        "checked_file": "/var/tmp/ebpfos-v-f1/changed-task/native-bzImage"
+      }
+    },
+    "guest_cpus": 4,
+    "guest_memory_mib": 2048,
+    "source_files": {
+      "test-command.json.gz": "b44fa3feaab4b4fa442a230f25ebd52d14754560592a8652eb2b7b85a36d1a9d",
+      "test-export.json.gz": "b750e513cbd0088dd7b08e3c3cc88253ef05c5ee5c801e3d3eb5634b50a7c501",
+      "test-output.tar.gz": "c8fcd884a56f73d47c4cb1f0da15ab6bdee3b7efd196c54ab2a70b03334ee262",
+      "test-serial.log.gz": "8da0a758a289d86bcbd292122e18cfd3829b051757d5e0d99d84683535adcef3",
+      "native-command.json.gz": "47fe5014a99790950c836aa6b9489061ec6383ab7e12341aa3359cdf5b56f346",
+      "native-export.json.gz": "9bc94b3e584c87ee88c4f7317298a30d474e81f8433f36080c052105f7c5d7ee",
+      "native-output.tar.gz": "46630a6b9b3c469ea36a2c8837360c302789f3a4bf44ee3ebaff291de2dc24a4",
+      "native-serial.log.gz": "09ae981bfbd69e7305dcf11bd5566db30e0b0bbb905ca4e6909fc5fad0612576"
+    },
+    "production_layout_types": 0,
+    "fixture_epochs": 3,
+    "fixture_frozen_loss": "__do_softirq; recorded by producer, not a new WK plan replay",
+    "new_WK_compiler_calls": 0,
+    "new_WK_KVM_guests": 0
   }
 }

@@ -1,0 +1,16 @@
+metric,value,scope
+journal_control_assertions,112,retained native fixture KVM run
+journal_lifetime_controls,5,four policy result/state checks and one active module retention
+journal_fixture_epochs,3,forward; reverse; forward before active close
+migrated_fixture_objects,8,fixture-owned static population
+typed_native_entry_bindings,2,native staged exceptions
+separate_native_observations,16,two stages of eight original-native values
+retained_KVM_archives,2,four CPUs and 2048 MiB each
+expanded_raw_files_equal,25,each saved archive member equals retained expanded output
+complete_production_layout_types,0,automatic complete object/user discovery remains open
+complete_kernel_layout_epochs,0,fixture epochs are not production kernel epochs
+fixture_3707_preparation_losses,1,V saved fixture plan; __do_softirq lacks ftrace record; no new WK plan replay
+fixture_1465_preparation_losses,0,V saved fixture plan; no new WK plan replay
+new_WK_compiler_calls,0,raw readback only
+new_WK_KVM_guests,0,raw readback only
+new_eBPF_function_admissions,0,native fixture result; stock BPF manager is a control
