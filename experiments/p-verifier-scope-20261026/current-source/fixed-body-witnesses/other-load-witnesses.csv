@@ -1,0 +1,5 @@
+option,id,function,own_root_verdict,collected_body_verdict,witness_load_id,witness_function,witness_verdict,message
+A,6197,set_normalized_timespec64,rejected,rejected,6196,timespec64_add_safe,rejected,pointer store: destination is not writable
+A,6214,__get_old_timespec32,rejected,rejected,6213,get_old_timespec32,rejected,pointer store: destination is not writable
+A,13857,sx_hashfn,admitted,admitted,13855,simple_xattr_hashfn,admitted,
+A,19963,cpufreq_frequency_table_verify,rejected,rejected,19962,cpufreq_generic_frequency_table_verify,rejected,pointer store: destination is not writable

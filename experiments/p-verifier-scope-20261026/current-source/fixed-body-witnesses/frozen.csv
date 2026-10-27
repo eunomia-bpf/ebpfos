@@ -1,0 +1,10 @@
+option,cohort,names,observed,body_gains,body_losses,bindings_replayed
+A,old,3707,820,4,129,False
+A,new,1465,98,0,69,False
+A,current_1997,1997,347,4,141,False
+B,old,3707,738,3,128,False
+B,new,1465,73,1,53,False
+B,current_1997,1997,298,2,148,False
+C,old,3707,209,11,0,False
+C,new,1465,0,0,0,False
+C,current_1997,1997,0,0,0,False
