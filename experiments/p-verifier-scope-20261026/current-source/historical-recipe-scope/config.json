@@ -1,0 +1,13 @@
+{
+  "source_commit": "01e7734aa9",
+  "sources": [
+    "experiments/u-imports/wave36-20261027/guard-audit-coverage.csv",
+    "experiments/u-imports/wave36-20261027/runtime-check-coverage.csv",
+    "experiments/u-imports/wave36-20261027/option-gains.csv",
+    "experiments/u-imports/wave36-20261027/class-losses.csv"
+  ],
+  "raw": "results/p-verifier-scope-20261026/historical-recipe-scope",
+  "new_KVM_runs": 0,
+  "new_compiler_calls": 0,
+  "method": "read the committed U mandatory guard-removal results; retain historical option measurements without transferring them to the corrected compiler"
+}

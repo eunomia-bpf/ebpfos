@@ -1,0 +1,5 @@
+option,gain_rank,historical_body_gain,historical,observed_type_logs,guarded_observations,complete_option_log_audit,current_corrected_whole_image_gain,source_transform_default,new_compiler_calls,new_KVM_runs,new_admissions
+C,1,11,True,117,5,False,unmeasured,False,0,0,0
+D,2,0,True,baseline_identity,baseline_identity,False,unmeasured,False,0,0,0
+A,3,-270,True,1583,53,False,unmeasured,False,0,0,0
+B,4,-279,True,1501,59,False,unmeasured,False,0,0,0
