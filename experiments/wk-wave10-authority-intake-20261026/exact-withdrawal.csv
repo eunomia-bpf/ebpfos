@@ -1,0 +1,15 @@
+function,before_loader_rows,candidate_loader_rows,removed_rows,in_3707,in_1465,observed_in_11771_roots,saved_own_body_verdict,saved_complete_load_verdict,saved_complete_failure_class,candidate_loaded
+__bpf_list_add,57,56,1,False,False,False,not_observed,not_observed,,False
+__free_slab,30,30,0,False,False,False,not_observed,not_observed,,False
+bpf_selem_unlink_nofail,84,76,8,False,False,False,not_observed,not_observed,,False
+copy_iovec_from_user,21,0,21,False,False,True,rejected,verifier_failure,pointer_provenance,False
+format_decode,11,0,11,False,False,False,not_observed,not_observed,,False
+init_header,21,20,1,False,False,True,not_checked,verifier_failure,pointer_provenance,False
+pagerange_is_ram_callback,16,0,16,False,False,True,admitted,admitted,,False
+plist_add,13,12,1,False,False,True,rejected,verifier_failure,pointer_provenance,False
+plist_requeue,3,2,1,False,False,True,rejected,verifier_failure,pointer_provenance,False
+rt_mutex_slowlock_block,10,10,0,False,False,False,not_observed,not_observed,,False
+smaps_page_accumulate,210,210,0,False,False,True,admitted,admitted,,False
+software_node_graph_get_next_endpoint,8,0,8,False,False,False,not_observed,not_observed,,False
+split_mem_range,50,50,0,False,False,True,not_checked,libbpf_failure,unresolved_symbol,False
+task_blocks_on_rt_mutex,149,149,0,False,False,False,not_observed,not_observed,,False

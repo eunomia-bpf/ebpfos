@@ -1,0 +1,26 @@
+metric,value,scope
+canonical_declarations_removed,302,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+prepared_declarations_removed,68,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+candidate_loader_declarations_removed,68,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+declarations_added,0,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+class_functions,14,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+compiled_class_units,9,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+prepared_class_objects_loaded_per_arm,7,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+new_KVM_guests,2,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+new_verifier_loads,14,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+new_compiler_calls,0,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+frozen_3707_declaration_losses,0,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+frozen_1465_declaration_losses,0,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+whole_terminal_replay,False,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+whole_image_gain_measured,False,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+in_place_bindings_replayed,False,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+finite_census_counts_added,0,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+initial_host_audit_failures,3,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+own_body_verdict_before,2,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+own_body_verdict_after,2,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+own_body_verdict_gains,0,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+own_body_verdict_losses,0,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+load_verification_before,2,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+load_verification_after,2,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+load_verification_gains,0,complete observed metadata class; seven prepared objects; no whole-image or binding replay
+load_verification_losses,0,complete observed metadata class; seven prepared objects; no whole-image or binding replay

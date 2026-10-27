@@ -21,5 +21,21 @@
   "whole_image_gain_measured": false,
   "subprogram_cap": 2048,
   "upstream_256_tested": false,
-  "instruction_budget": 1000000
+  "instruction_budget": 1000000,
+  "exact_authority_withdrawal": {
+    "producer_commit": "a9734d5701",
+    "raw": "results/wk-wave10-authority-intake-20261026/exact-withdrawal-20261027",
+    "guest_cpus": 4,
+    "guest_memory_mib": 4096,
+    "new_KVM_guests": 2,
+    "new_verifier_loads": 14,
+    "new_compiler_calls": 0,
+    "full_collector_replay": false,
+    "whole_terminal_replay": false,
+    "whole_image_gain": false,
+    "finite_counts_added": 0,
+    "known_withdrawn_coordinates": 68,
+    "compiled_units": 9,
+    "prepared_objects": 7
+  }
 }
