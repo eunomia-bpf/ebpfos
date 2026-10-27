@@ -211,7 +211,7 @@ class TerminalCompilation(unittest.TestCase):
         self.assertTrue(actual['compilation_cached'])
         self.assertEqual(gzip.decompress((self.root/'restored/objects/7.o.gz').read_bytes()),
                          b'ELF body')
-        for name, data in logs.items():
+        for name, data in self.logs().items():
             self.assertEqual((self.root/'restored/compile/7'/name).read_bytes(), data)
         for field in ('btf', 'llvm'):
             with self.subTest(field=field):
@@ -223,8 +223,8 @@ class TerminalCompilation(unittest.TestCase):
 
     def test_legacy_receipt_migrates_without_recompiling_or_changing_logs(self):
         self.cache.context.update(image='current image', libbpf='current loader library')
-        plan = self.plan(); row = self.row(); logs = self.logs()
-        self.assertTrue(plan.save(row, b'ELF body', b'typed IR', logs))
+        plan = self.plan(); row = self.row()
+        self.assertTrue(plan.save(row, b'ELF body', b'typed IR', self.logs()))
         identity = plan.identity(row['input_ir_hash'], plan.prefixes[-1])
         legacy = plan.identity(row['input_ir_hash'], plan.legacy_prefixes[-1])
         self.assertNotEqual(identity, legacy)
@@ -242,8 +242,8 @@ class TerminalCompilation(unittest.TestCase):
         row = self.row(False)
         for rc in [-9, 124]:
             self.assertFalse(self.plan().save(row, None, None, self.logs(False, rc)))
-        plan = self.plan(); row = self.row(); logs = self.logs()
-        self.assertTrue(plan.save(row, b'ELF body', b'typed IR', logs))
+        plan = self.plan(); row = self.row()
+        self.assertTrue(plan.save(row, b'ELF body', b'typed IR', self.logs()))
         blob = self.cache.path('blobs', content(b'ELF body'), '.gz')
         blob.write_bytes(b'')
         self.assertIsNone(plan.restore(row['input_ir_hash'], 7, 'body', self.root/'restored'))
@@ -253,8 +253,8 @@ class TerminalCompilation(unittest.TestCase):
         self.assertIsNone(plan.restore(row['input_ir_hash'], 7, 'body', self.root/'restored'))
 
     def test_settings_and_midrun_binary_changes_invalidate_results(self):
-        plan = self.plan(); row = self.row(); logs = self.logs()
-        self.assertTrue(plan.save(row, b'ELF body', b'typed IR', logs))
+        plan = self.plan(); row = self.row()
+        self.assertTrue(plan.save(row, b'ELF body', b'typed IR', self.logs()))
         (self.root/'btf').write_bytes(b'changed actual BTF')
         self.assertIsNone(self.plan().restore(row['input_ir_hash'], 7, 'body', self.root/'restored'))
         self.assertIsNone(plan.restore(row['input_ir_hash'], 7, 'body', self.root/'restored'))
