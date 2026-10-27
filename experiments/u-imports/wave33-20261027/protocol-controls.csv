@@ -1,0 +1,17 @@
+case,before_allowed,after_allowed,host_allowed,reason,passed,target_body_execution
+E-record-only,False,True,True,differential_effects_within_contract,True,False
+remove-E-record-only,False,True,True,differential_effects_within_contract,True,False
+changed-helper,False,False,False,source_interface_differs,True,False
+changed-global,False,False,False,source_interface_differs,True,False
+changed-loop,False,False,False,source_interface_differs,True,False
+changed-argument-contract,False,False,False,source_interface_differs,True,False
+unknown-loop-contract,False,False,False,source_interface_differs,True,False
+mixed-scope-record,False,False,False,source_interface_differs,True,False
+malformed-scope-record,False,False,False,source_interface_differs,True,False
+changed-loop-hint,False,False,False,source_interface_differs,True,False
+missing-scope-record,False,False,False,source_interface_differs,True,False
+duplicate-loop-contract,False,False,False,source_interface_differs,True,False
+changed-source-layout,False,False,False,source_interface_differs,True,False
+changed-source-location,False,False,False,source_interface_differs,True,False
+removed-retained-variables,False,False,False,source_interface_differs,True,False
+invalid-extension,False,False,False,invalid_effect_extension,True,False

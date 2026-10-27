@@ -1,0 +1,4 @@
+option,field_span_failures,proposed_source_justified_rows,withheld_requests,source_positive_function_type_pairs,installed_rows,new_verifier_loads,new_F_admissions_claimed,host_materialization_only,whole_image_F_gain_measured
+A,4,2,2,12370,0,0,0,True,False
+B,6,3,3,12370,0,0,0,True,False
+C,7,3,4,12370,0,0,0,True,False

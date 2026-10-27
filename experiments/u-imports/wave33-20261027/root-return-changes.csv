@@ -1,0 +1,5 @@
+option,before_loads,after_loads,before_zero_returns,after_zero_returns,root_gains,root_losses,after_zero_without_body_proof,entry_binding_replayed
+A,11775,11892,3180,2889,6,297,1,False
+B,11775,11769,3180,2927,3,256,1,False
+C,11775,12366,3180,3180,0,0,2,False
+D,11775,11775,3180,3180,0,0,2,False

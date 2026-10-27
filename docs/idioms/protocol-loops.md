@@ -7,6 +7,17 @@ against kernel `973cde00bcc0432a6754c41b9aa6c5e178bcf8a1`.
 It is a candidate for upstream review, not an upstream-reviewed rule or a
 landed default. Whole-image acceptance remains unmeasured.
 
+The [source-effects record comparison](../../experiments/u-imports/wave33-20261027/analysis.md)
+recognizes the complete function-only E declaration in comparison copies when
+the complete supplied source units otherwise match. It retains instructions,
+globals, source types, argument attributes, other contracts, source-location
+values and loop-hint values. Debug-node sharing and empty retained-node lists
+may have equivalent representations after scope rebasing. Supplied sources
+and emitted programs retain their declarations. Callee declarations without
+the definition and complete E record remain outside this comparison. A match
+establishes no native progress premise or execution proof, and grants no
+pointer, field or stored-value authority.
+
 ## Contract and state comparison
 
 A BTF function declaration tag, `loop:kernel_protocol`, supplies the external

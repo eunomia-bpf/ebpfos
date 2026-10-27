@@ -1,0 +1,4 @@
+function,comparison_copies_equal,remaining_reason,diff,new_verifier_load
+ops_references_ip,False,source_interface_differs,results/u-wave33-20261027/residual-source/ops_references_ip.diff.gz,False
+ftrace_find_tramp_ops_next,False,source_interface_differs,results/u-wave33-20261027/residual-source/ftrace_find_tramp_ops_next.diff.gz,False
+propagate_mount_busy,False,source_interface_differs,results/u-wave33-20261027/residual-source/propagate_mount_busy.diff.gz,False

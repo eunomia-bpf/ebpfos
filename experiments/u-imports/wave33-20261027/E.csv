@@ -1,0 +1,5 @@
+option,loop_work_failures,source_E_eligible,field_span_failures,body_losses,E_first_stop_body_losses,F_first_stop_body_losses,class_measured_in,verifier_rule_changed,new_verifier_loads,whole_image_E_gain_measured
+WK,133,66,7,0,0,0,wave32-20261027,False,0,False
+A,98,44,4,304,0,0,wave32-20261027,False,0,False
+B,109,49,6,284,0,0,wave32-20261027,False,0,False
+C,145,71,7,0,0,0,wave32-20261027,False,0,False

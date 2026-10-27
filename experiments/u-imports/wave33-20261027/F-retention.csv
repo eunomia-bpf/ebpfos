@@ -1,0 +1,4 @@
+option,field_span_failures,proposed_rows,withheld,measured_in,materializer_rerun,installed_rows,new_F_loads
+A,4,2,2,wave32-20261027,False,0,0
+B,6,3,3,wave32-20261027,False,0,0
+C,7,3,4,wave32-20261027,False,0,0

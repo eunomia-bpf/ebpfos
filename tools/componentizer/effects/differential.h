@@ -529,6 +529,91 @@ inline json::Object identicalUnit(Module &module,StringRef name,const json::Valu
     {"differences",json::Array{}},{"identical_ir",true},{"affected_old_effects",0},{"affected_new_effects",0}};
 }
 
+// E records a verification premise, not a change to the native source. Only
+// recognize the complete, function-only protocol declaration emitted by the
+// source compiler. Unknown, mixed, partial and type-level contracts stay in
+// the comparison. Nothing in the supplied source or emitted program is edited.
+inline bool protocolRecord(const Function &function) {
+  auto *record=function.getMetadata("ebpfos.verifier.scope");
+  auto *scope=function.getSubprogram();
+  if(function.isDeclaration() || !record || record->getNumOperands()!=1 ||
+      !scope || !scope->isDistinct())return false;
+  auto *option=dyn_cast_or_null<MDString>(record->getOperand(0));
+  auto *annotations=dyn_cast_or_null<MDNode>(scope->getRawAnnotations());
+  if(!option || option->getString()!="E" || !annotations ||
+      annotations->getNumOperands()!=1)return false;
+  auto *tag=dyn_cast_or_null<MDNode>(annotations->getOperand(0));
+  if(!tag || tag->getNumOperands()!=2)return false;
+  auto *kind=dyn_cast_or_null<MDString>(tag->getOperand(0));
+  auto *value=dyn_cast_or_null<MDString>(tag->getOperand(1));
+  return kind && value && kind->getString()=="btf_decl_tag" &&
+      value->getString()=="loop:kernel_protocol";
+}
+
+inline std::string protocolComparisonCopy(MemoryBufferRef source) {
+  LLVMContext context;SMDiagnostic diagnostic;
+  auto copy=parseIR(source,diagnostic,context);
+  if(!copy)return {};
+  copy->setModuleIdentifier("source-effects-comparison");
+  for(auto &function:*copy)if(protocolRecord(function)) {
+    auto *scope=function.getSubprogram();
+    auto *annotations=scope->getRawAnnotations();
+    for(unsigned i=0;i<scope->getNumOperands();++i)
+      if(scope->getOperand(i)==annotations)scope->replaceOperandWith(i,nullptr);
+    // The compiler's scope rebase materializes an empty retained-node list.
+    // It carries the same information as the original absent list.
+    if(scope->getRetainedNodes().empty())scope->replaceRetainedNodes(DINodeArray());
+    function.setMetadata("ebpfos.verifier.scope",nullptr);
+  }
+  // Debug-scope rebasing also uniques source locations. Their storage identity
+  // is not an instruction change; retain coordinates, scopes, inlining chains
+  // and the implicit-code bit when comparing their values.
+  DenseMap<const DILocation *,DILocation *> locations;
+  bool valid=true;
+  auto location=[&](const DILocation *old) -> DILocation * {
+    SmallVector<const DILocation *,8> chain;SmallPtrSet<const DILocation *,8> active;
+    auto *next=old;
+    while(next && !locations.count(next)) {
+      if(!active.insert(next).second){valid=false;return nullptr;}
+      chain.push_back(next);next=next->getInlinedAt();
+    }
+    auto *value=next ? locations.lookup(next) : nullptr;
+    for(auto *item:llvm::reverse(chain)) {
+      value=DILocation::get(context,item->getLine(),item->getColumn(),item->getScope(),
+                            value,item->isImplicitCode());
+      locations[item]=value;
+    }
+    return value;
+  };
+  for(auto &function:*copy)for(auto &instruction:instructions(function))
+    if(auto where=instruction.getDebugLoc())instruction.setDebugLoc(DebugLoc(location(where.get())));
+  if(!valid)return {};
+  // Rebasing a debug scope can duplicate literal loop hints as distinct
+  // tuples. Keep every hint value and every scope-bearing operand, while
+  // giving equivalent literal hints their usual uniqued representation.
+  for(auto &function:*copy)for(auto &instruction:instructions(function)) {
+    auto *loop=instruction.getMetadata(LLVMContext::MD_loop);
+    if(!loop || !loop->isDistinct() || !loop->getNumOperands() ||
+        loop->getOperand(0)!=loop)continue;
+    for(unsigned i=1;i<loop->getNumOperands();++i) {
+      if(auto *where=dyn_cast_or_null<DILocation>(loop->getOperand(i))) {
+        loop->replaceOperandWith(i,location(where));continue;
+      }
+      auto *hint=dyn_cast_or_null<MDTuple>(loop->getOperand(i));
+      auto *tag=hint && hint->getNumOperands() ? dyn_cast_or_null<MDString>(hint->getOperand(0)) : nullptr;
+      if(!tag || !tag->getString().starts_with("llvm.loop."))continue;
+      SmallVector<Metadata *,4> values;bool literal=true;
+      for(const auto &operand:hint->operands()) {
+        values.push_back(operand.get());literal &= !isa_and_nonnull<MDNode>(operand.get());
+      }
+      if(literal)loop->replaceOperandWith(i,MDTuple::get(context,values));
+    }
+  }
+  if(!valid)return {};
+  std::string text;raw_string_ostream stream(text);copy->print(stream,nullptr);
+  return text;
+}
+
 inline json::Object compare(const json::Value &before,const json::Value &after,const json::Value &extensions) {
   auto refuse=[](StringRef reason,bool checkable=false) {return json::Object{{"allowed",false},{"checkable",checkable},{"reason",reason},{"differences",json::Array{}}};};
   auto *a=before.getAsObject(),*b=after.getAsObject();
@@ -551,6 +636,16 @@ inline json::Object compare(const json::Value &before,const json::Value &after,c
   if(!moduleA || !moduleB)return refuse("invalid_source_ir");
   auto *functionA=moduleA->getFunction(*nameA),*functionB=moduleB->getFunction(*nameB);
   if(!functionA || !functionB || functionA->isDeclaration() || functionB->isDeclaration())return refuse("source_definition_unavailable");
+  if(*nameA==*nameB && (llvm::any_of(*moduleA,protocolRecord) || llvm::any_of(*moduleB,protocolRecord))) {
+    auto original=protocolComparisonCopy(bufferA->getMemBufferRef());
+    if(!original.empty() && original==protocolComparisonCopy(bufferB->getMemBufferRef())) {
+      auto result=identicalUnit(*moduleA,*nameA,extensions);
+      result["identical_ir"]=false;
+      result["identical_source_except_protocol_record"]=true;
+      result["protocol_progress_proved"]=false;
+      return result;
+    }
+  }
   if(moduleA->getTargetTriple()!=moduleB->getTargetTriple() || moduleA->getDataLayoutStr()!=moduleB->getDataLayoutStr() ||
       json::Value(interface(*functionA))!=json::Value(interface(*functionB)))return refuse("source_interface_differs",true);
   ContractComparison declarations;

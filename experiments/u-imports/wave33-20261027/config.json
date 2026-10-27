@@ -1,0 +1,137 @@
+{
+  "raw": "results/u-wave33-20261027",
+  "prior": "experiments/u-imports/wave32-20261027/analysis.md",
+  "source_checker": {
+    "binary": "/var/tmp/ebpfos-u-wave33-20261027/effects-cache/contract/8c78e4a313b673dc8da220083744eea381e5db1a64612c52e050b3309f713aa0",
+    "SHA256": "1c80f54c9ab89c72cca5c6532384db9a41c228f439b99583bf2e0cdf3d6af3cf",
+    "seconds": 29.05711041111499
+  },
+  "host_SHA256": "abaa019b5bbc225f1982759f3465a73a1d5bff4f1931e309c180c4ba71fb6fdb",
+  "source_hashes": {
+    "tools/componentizer/effects/differential.h": "5684610f89fb1e7798863b9fd002414ae2c56211e7398a6d2f6fb60c9862e37c",
+    "tools/componentizer/effects/test_protocol_records.py": "a5b0ed0ee44bc1d6f511b24d4a5ebbb5458067f9727550b693210d64e3bcc05a"
+  },
+  "effects": {
+    "source_pairs": 72,
+    "checker_comparisons": 144,
+    "before_allowed": 72,
+    "after_allowed": 141,
+    "source_check_gains": 69,
+    "source_check_losses": 0,
+    "tagged_allowed": 69,
+    "tagged_refused": 3,
+    "unresolved": 0,
+    "new_kernel_body_gains": 0,
+    "new_verifier_loads": 0,
+    "new_KVM_runs": 0,
+    "target_body_execution": false,
+    "whole_image_E_gain_measured": false
+  },
+  "frozen_source_checks": [
+    {
+      "name_list": "original3707",
+      "names": "3707",
+      "source_effects_allowed": "3707",
+      "losses": "0",
+      "checker_rerun_here": "True",
+      "verifier_admission_replayed": "False",
+      "in_place_binding_replayed": "False"
+    },
+    {
+      "name_list": "current1997",
+      "names": "1997",
+      "source_effects_allowed": "1997",
+      "losses": "0",
+      "checker_rerun_here": "True",
+      "verifier_admission_replayed": "False",
+      "in_place_binding_replayed": "False"
+    }
+  ],
+  "E_class_frozen_subsets": [
+    {
+      "name_list": "old",
+      "names": 3707,
+      "E_class_members": 31,
+      "before_allowed": 0,
+      "after_allowed": 31,
+      "gains": 31,
+      "losses": 0,
+      "in_place_binding_replayed": false
+    },
+    {
+      "name_list": "new",
+      "names": 1997,
+      "E_class_members": 0,
+      "before_allowed": 0,
+      "after_allowed": 0,
+      "gains": 0,
+      "losses": 0,
+      "in_place_binding_replayed": false
+    }
+  ],
+  "real_study_pairs": 103,
+  "real_study_checkable": 23,
+  "real_study_allowed": 3,
+  "real_study_full_JSON_unchanged": true,
+  "controls": [
+    {
+      "label": "protocol-final",
+      "argv": [
+        "python3",
+        "tools/componentizer/effects/test_protocol_records.py",
+        "--reader",
+        "/var/tmp/ebpfos-u-wave08-20261026/reader",
+        "--checker",
+        "/var/tmp/ebpfos-u-wave33-20261027/effects-cache/contract/8c78e4a313b673dc8da220083744eea381e5db1a64612c52e050b3309f713aa0",
+        "--before-checker",
+        "/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a",
+        "--host",
+        "/var/tmp/ebpfos-u-wave33-20261027/host",
+        "--loops",
+        "/var/tmp/ebpfos-u-wave18-20261027/loops-final",
+        "--out",
+        "/var/tmp/ebpfos-u-wave33-20261027/protocol-controls-final"
+      ],
+      "rc": 0,
+      "seconds": 1.8078100234270096
+    },
+    {
+      "label": "differential",
+      "argv": [
+        "python3",
+        "tools/componentizer/effects/test_differential.py",
+        "--reader",
+        "/var/tmp/ebpfos-u-wave08-20261026/reader",
+        "--checker",
+        "/var/tmp/ebpfos-u-wave33-20261027/effects-cache/contract/8c78e4a313b673dc8da220083744eea381e5db1a64612c52e050b3309f713aa0",
+        "--before-checker",
+        "/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a",
+        "--host",
+        "/var/tmp/ebpfos-u-wave33-20261027/host",
+        "--out",
+        "/var/tmp/ebpfos-u-wave33-20261027/differential-controls-final2"
+      ],
+      "rc": 0,
+      "seconds": 16.867509612813592
+    }
+  ],
+  "retained_whole_image_table": "wave32-20261027",
+  "source_models_reused_from": [
+    "wave31-20261027",
+    "wave32-20261027"
+  ],
+  "source_extraction_rerun": false,
+  "new_framework_code": true,
+  "new_compiler_binary": false,
+  "new_kernel_build": false,
+  "new_verifier_rule": false,
+  "new_verifier_budget": false,
+  "new_default": false,
+  "new_F_grant": false,
+  "new_KVM_runs": 0,
+  "target_body_execution": false,
+  "final_tiers_assigned": false,
+  "composed_A_D": false,
+  "in_place_binding_replayed": false,
+  "whole_image_E_gain_measured": false
+}

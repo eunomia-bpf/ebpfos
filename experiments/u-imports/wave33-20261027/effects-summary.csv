@@ -1,0 +1,2 @@
+source_pairs,checker_comparisons,before_allowed,after_allowed,source_check_gains,source_check_losses,tagged_allowed,tagged_refused,unresolved,new_kernel_body_gains,new_verifier_loads,new_KVM_runs,target_body_execution,whole_image_E_gain_measured
+72,144,72,141,69,0,69,3,0,0,0,0,False,False
