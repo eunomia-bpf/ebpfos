@@ -32,5 +32,22 @@
   "first_dropping_pass_traced": false,
   "compiler_repair_landed": false,
   "compiler_changes": 0,
-  "recorded_at": 1793071131.1085296
+  "recorded_at": 1793071131.1085296,
+  "function_CSVs": [
+    "A-functions-00.csv",
+    "A-functions-01.csv",
+    "A-functions-02.csv",
+    "A-functions-03.csv",
+    "A-functions-04.csv",
+    "B-functions-00.csv",
+    "B-functions-01.csv",
+    "B-functions-02.csv",
+    "B-functions-03.csv",
+    "B-functions-04.csv",
+    "C-functions-00.csv",
+    "C-functions-01.csv",
+    "C-functions-02.csv",
+    "C-functions-03.csv",
+    "C-functions-04.csv"
+  ]
 }
