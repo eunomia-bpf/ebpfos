@@ -1,0 +1,13 @@
+option,list,names,matched_names,before_compiled,compiled,compiler_gains,compiler_losses,own_gains,own_losses,entry_bindings_replayed,final_tiers_recorded,measurement,added_check_audit
+A,old_3707,3707,3707,3359,3359,0,0,5,139,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+A,frozen_1465,1465,1465,1465,1465,0,0,0,73,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+A,current,1997,1997,1997,1997,0,0,4,151,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+B,old_3707,3707,3707,3359,3359,0,0,3,132,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+B,frozen_1465,1465,1465,1465,1465,0,0,1,54,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+B,current,1997,1997,1997,1997,0,0,2,154,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+C,old_3707,3707,3707,3359,3388,29,0,11,0,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+C,frozen_1465,1465,1465,1465,1465,0,0,0,0,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+C,current,1997,1997,1997,1997,0,0,0,0,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+D,old_3707,3707,3707,3359,3359,0,0,0,0,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+D,frozen_1465,1465,1465,1465,1465,0,0,0,0,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+D,current,1997,1997,1997,1997,0,0,0,0,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun

@@ -1,0 +1,18 @@
+option,id,function,object_source,object_SHA256,source_justified_F,observed_inserted_checks,loaded,withheld_reason
+A,1266,cyc2ns_init_secondary_cpus,results/wk-20261026T031352Z/load-objects/1266.o.gz,c1b0b6720bf1a88ca910fe796dab3c397dd38a579e15da726b00ad678a563899,True,0,True,
+A,6379,hrtimers_cpu_starting,results/wk-20261026T031352Z/load-objects/6379.o.gz,316a7119672747c62b5c55c965309bd8de0e1c649c30400b8024de12c10c2edd,True,0,True,
+A,10710,get_callchain_entry,results/wk-20261026T031352Z/load-objects/10710.o.gz,47fbcc202aa03cab674d34ca0e8dee8e722867ad850f8665926427b04b89e7e7,False,0,True,no source-justified requested type
+A,13676,mnt_make_shortterm,results/wk-20261026T031352Z/load-objects/13676.o.gz,e67deb2403b9316058f7b4415bb0012183718ebdc9344f6e4c465544cc55eb8a,False,0,True,no source-justified requested type
+B,1266,cyc2ns_init_secondary_cpus,results/wk-20261026T031352Z/load-objects/1266.o.gz,c1b0b6720bf1a88ca910fe796dab3c397dd38a579e15da726b00ad678a563899,True,0,True,
+B,1472,init_scattered_cpuid_features,results/p-verifier-scope-20261026/B-whole-current/load-objects/1472.o.gz,251070b79354492ad6ad6821e269de33d115d5b45ce8c5bf9abfa488f25fc411,False,1,False,guarded historical input; generated entry has no source write authority
+B,6379,hrtimers_cpu_starting,results/wk-20261026T031352Z/load-objects/6379.o.gz,316a7119672747c62b5c55c965309bd8de0e1c649c30400b8024de12c10c2edd,True,0,True,
+B,10710,get_callchain_entry,results/wk-20261026T031352Z/load-objects/10710.o.gz,47fbcc202aa03cab674d34ca0e8dee8e722867ad850f8665926427b04b89e7e7,False,0,True,no source-justified requested type
+B,13676,mnt_make_shortterm,results/wk-20261026T031352Z/load-objects/13676.o.gz,e67deb2403b9316058f7b4415bb0012183718ebdc9344f6e4c465544cc55eb8a,False,0,True,no source-justified requested type
+B,16948,acpi_resource_to_address64,results/p-verifier-scope-20261026/B-whole-current/load-objects/16948.o.gz,7aaaa03c60d6a98758fae03851b3e096606d075bb4c28d141ad7f5fb6efb49aa,True,0,True,
+C,1266,cyc2ns_init_secondary_cpus,results/wk-20261026T031352Z/load-objects/1266.o.gz,c1b0b6720bf1a88ca910fe796dab3c397dd38a579e15da726b00ad678a563899,True,0,True,
+C,1472,init_scattered_cpuid_features,results/wk-20261026T031352Z/load-objects/1472.o.gz,9ff24df0ba6d6ee663af39c8ffc244deecbf52409c2192eff01d23e1f7420e1d,False,1,False,guarded historical input; generated entry has no source write authority
+C,4577,init_rt_rq,results/wk-20261026T031352Z/load-objects/4577.o.gz,6d877b484b84f0b2aab21a1d71104313cbdf658950eb2b9dd475bc9db892a7cc,False,1,False,guarded historical input; generated entry has no source write authority
+C,6379,hrtimers_cpu_starting,results/wk-20261026T031352Z/load-objects/6379.o.gz,316a7119672747c62b5c55c965309bd8de0e1c649c30400b8024de12c10c2edd,True,0,True,
+C,10710,get_callchain_entry,results/wk-20261026T031352Z/load-objects/10710.o.gz,47fbcc202aa03cab674d34ca0e8dee8e722867ad850f8665926427b04b89e7e7,False,0,True,no source-justified requested type
+C,13676,mnt_make_shortterm,results/wk-20261026T031352Z/load-objects/13676.o.gz,e67deb2403b9316058f7b4415bb0012183718ebdc9344f6e4c465544cc55eb8a,False,0,True,no source-justified requested type
+C,16948,acpi_resource_to_address64,results/wk-20261026T031352Z/load-objects/16948.o.gz,c6a28e69d297a718a62e393077858487af195950bbee96ca4abe0b848049cd2f,True,0,True,

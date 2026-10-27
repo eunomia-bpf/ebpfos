@@ -1,0 +1,3 @@
+name_list,names,compiled,unchanged_uncompiled,before_prepared,after_prepared,preparation_gains,preparation_losses,preexisting_preparation_refusals,ELF_equal,instructions_equal,permissions_equal,verifier_replayed,in_place_binding_replayed,measured_in,rerun_here
+old,3707,3359,348,3336,3336,0,0,23,3302,3336,3336,False,False,wave36-20261027,False
+new,1997,1997,0,1997,1997,0,0,0,1997,1997,1997,False,False,wave36-20261027,False

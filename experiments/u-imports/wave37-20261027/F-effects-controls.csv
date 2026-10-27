@@ -1,0 +1,4 @@
+case,retained_source_IR_reread,authority_rows_added,F_permission,effects_allowed,effects_reason,target_body_execution
+unchanged,True,0,False,True,differential_effects_within_contract,False
+new_field_same_type,True,8,True,False,affected_effects_differ,False
+dynamic_original,True,8,True,False,affected_effects_differ,False

@@ -1,0 +1,3 @@
+cohort,names,source_comparisons_checkable,source_effects_allowed,identical_source,source_effects_losses,verifier_admission_replayed,entry_binding_replayed,measured_in,rerun_here
+old,3707,3707,3707,3707,0,False,False,wk-change-protocol-checker-20261027,False
+new,1997,1997,1997,1997,0,False,False,wk-change-protocol-checker-20261027,False

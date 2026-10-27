@@ -1,0 +1,4 @@
+option,historical_field_stops,fresh_plain_controls,fresh_F_candidates,source_justified_rows,withheld_requests,guarded_inputs_withheld,plain_historical_messages_reproduced,F_field_refusals_cleared,body_gains,complete_gains,default_integration
+A,4,4,2,2,2,0,4,2,0,0,False
+B,6,5,3,3,3,1,5,3,0,0,False
+C,7,5,3,3,4,2,5,3,0,0,False

@@ -1,0 +1,5 @@
+variant,rank,failure_class,functions,scope
+plain,1,field_authority,8,eight source-justified paired F candidates
+F,1,offset_bounds,3,eight source-justified paired F candidates
+F,2,memory_bounds,3,eight source-justified paired F candidates
+F,3,pointer_member_access,2,eight source-justified paired F candidates

@@ -1,0 +1,23 @@
+option,index,id,function,variant,rc,own_body_verdict,global_root_verified,load_verifier_class,load_verifier_message,load_verifier_instruction
+A,0,1266,cyc2ns_init_secondary_cpus,plain,-13,rejected,False,field_authority,pointer store: field authority missing for func#1 type=23973 off=151712 size=4,63
+A,1,1266,cyc2ns_init_secondary_cpus,F,-22,rejected,False,offset_bounds,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,73
+A,2,6379,hrtimers_cpu_starting,plain,-13,rejected,False,field_authority,pointer store: field authority missing for func#1 type=23973 off=100820 size=2,34
+A,3,6379,hrtimers_cpu_starting,F,-13,rejected,False,memory_bounds,access beyond the end of member softirq_activated (mend:21) in struct hrtimer_cpu_base with off 20 size 2,34
+A,4,10710,get_callchain_entry,plain,-13,rejected,False,field_authority,pointer store: field authority missing for func#1 type=23973 off=143852 size=1,37
+A,5,13676,mnt_make_shortterm,plain,-13,rejected,False,field_authority,pointer store: field authority missing for func#1 type=49644 off=200 size=8,5
+B,6,1266,cyc2ns_init_secondary_cpus,plain,-13,rejected,False,field_authority,pointer store: field authority missing for func#1 type=23973 off=151712 size=4,63
+B,7,1266,cyc2ns_init_secondary_cpus,F,-22,rejected,False,offset_bounds,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,73
+B,8,6379,hrtimers_cpu_starting,plain,-13,rejected,False,field_authority,pointer store: field authority missing for func#1 type=23973 off=100820 size=2,34
+B,9,6379,hrtimers_cpu_starting,F,-13,rejected,False,memory_bounds,access beyond the end of member softirq_activated (mend:21) in struct hrtimer_cpu_base with off 20 size 2,34
+B,10,10710,get_callchain_entry,plain,-13,rejected,False,field_authority,pointer store: field authority missing for func#1 type=23973 off=143852 size=1,37
+B,11,13676,mnt_make_shortterm,plain,-13,rejected,False,field_authority,pointer store: field authority missing for func#1 type=49644 off=200 size=8,5
+B,12,16948,acpi_resource_to_address64,plain,-13,rejected,False,field_authority,pointer store: field authority missing for func#1 type=27017 off=52 size=1,193
+B,13,16948,acpi_resource_to_address64,F,-13,rejected,False,pointer_member_access,cannot access ptr member string_ptr with moff 3 in struct acpi_resource_source with off 3 size 1,193
+C,14,1266,cyc2ns_init_secondary_cpus,plain,-13,rejected,False,field_authority,pointer store: field authority missing for func#1 type=23973 off=151712 size=4,63
+C,15,1266,cyc2ns_init_secondary_cpus,F,-22,rejected,False,offset_bounds,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,73
+C,16,6379,hrtimers_cpu_starting,plain,-13,rejected,False,field_authority,pointer store: field authority missing for func#1 type=23973 off=100820 size=2,34
+C,17,6379,hrtimers_cpu_starting,F,-13,rejected,False,memory_bounds,access beyond the end of member softirq_activated (mend:21) in struct hrtimer_cpu_base with off 20 size 2,34
+C,18,10710,get_callchain_entry,plain,-13,rejected,False,field_authority,pointer store: field authority missing for func#1 type=23973 off=143852 size=1,37
+C,19,13676,mnt_make_shortterm,plain,-13,rejected,False,field_authority,pointer store: field authority missing for func#1 type=49644 off=200 size=8,5
+C,20,16948,acpi_resource_to_address64,plain,-13,rejected,False,field_authority,pointer store: field authority missing for func#1 type=27017 off=52 size=1,193
+C,21,16948,acpi_resource_to_address64,F,-13,rejected,False,pointer_member_access,cannot access ptr member string_ptr with moff 3 in struct acpi_resource_source with off 3 size 1,193

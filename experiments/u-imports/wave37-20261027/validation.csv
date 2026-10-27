@@ -1,0 +1,144 @@
+check,passed
+E-binding-audit/E-object-bindings.csv rectangular under1MB,True
+E-corrected-cohort.csv rectangular under1MB,True
+E-instructions-permissions.csv rectangular under1MB,True
+E-loads.csv rectangular under1MB,True
+E-metadata.csv rectangular under1MB,True
+E-observed-frozen.csv rectangular under1MB,True
+E-reference-comparison.csv rectangular under1MB,True
+E.csv rectangular under1MB,True
+F-effects-controls.csv rectangular under1MB,True
+F-first-failures.csv rectangular under1MB,True
+F-input-coverage.csv rectangular under1MB,True
+F-inputs.csv rectangular under1MB,True
+F-loads.csv rectangular under1MB,True
+F-runtime-check-audit.csv rectangular under1MB,True
+F-summary.csv rectangular under1MB,True
+F.csv rectangular under1MB,True
+KVM.csv rectangular under1MB,True
+class-losses.csv rectangular under1MB,True
+class-summary.csv rectangular under1MB,True
+compiler-retention.csv rectangular under1MB,True
+effects-summary.csv rectangular under1MB,True
+effects.csv rectangular under1MB,True
+option-gains.csv rectangular under1MB,True
+raw-readback.csv rectangular under1MB,True
+retained-frozen-changed.csv rectangular under1MB,True
+retained-frozen-preparation.csv rectangular under1MB,True
+retained-study-frozen.csv rectangular under1MB,True
+retained-study-results.csv rectangular under1MB,True
+verifier-option-frozen.csv rectangular under1MB,True
+whole-image-counts.csv rectangular under1MB,True
+whole-image-failure-classes.csv rectangular under1MB,True
+four paragraphs each with CSV,True
+analysis target whole-image-failure-classes.csv,True
+analysis target whole-image-counts.csv,True
+analysis target option-gains.csv,True
+analysis target verifier-option-frozen.csv,True
+analysis target class-summary.csv,True
+analysis target class-losses.csv,True
+analysis target compiler-retention.csv,True
+analysis target config.json,True
+analysis target E.csv,True
+analysis target E-corrected-cohort.csv,True
+analysis target E-loads.csv,True
+analysis target E-instructions-permissions.csv,True
+analysis target E-reference-comparison.csv,True
+analysis target E-metadata.csv,True
+analysis target E-binding-audit/E-object-bindings.csv,True
+analysis target E-observed-frozen.csv,True
+analysis target KVM.csv,True
+analysis target F.csv,True
+analysis target F-summary.csv,True
+analysis target F-input-coverage.csv,True
+analysis target F-inputs.csv,True
+analysis target F-loads.csv,True
+analysis target F-first-failures.csv,True
+analysis target F-runtime-check-audit.csv,True
+analysis target F-effects-controls.csv,True
+analysis target effects.csv,True
+analysis target effects-summary.csv,True
+analysis target F-effects-controls.csv,True
+analysis target raw-readback.csv,True
+analysis target retained-study-results.csv,True
+analysis target retained-study-frozen.csv,True
+analysis target retained-frozen-preparation.csv,True
+analysis target retained-frozen-changed.csv,True
+analysis target validation.csv,True
+historical retained bytes whole-image-failure-classes.csv,True
+historical retained bytes whole-image-counts.csv,True
+historical retained bytes option-gains.csv,True
+historical retained bytes verifier-option-frozen.csv,True
+historical retained bytes class-summary.csv,True
+historical retained bytes class-losses.csv,True
+all58 raw triplets complete and matched,True
+four actual KVM guests58 requests58 attempts,True
+no named diagnostic retries,True
+nine old E gains reproduced,True
+baselineE still fails loops,True
+18 matched complete instruction permission pairs,True
+36 streams match saved WK,True
+actual36 root records,True
+36 actual KOperation scans0 calls0 mismatches,True
+dated corrected ten-root class,True
+no new E names this step,True
+all8 F pairs preserve ELF and permissions,True
+all8 field refusals clear zero body/load gain,True
+three offset three member two pointer-member stops,True
+all17 source requests disposition retained,True
+14 historical messages actually reproduce,True
+all14 loaded inputs no guard trap,True
+three guarded inputs have no F proposal,True
+original C native module module,True
+original C native module unload,True
+32 fresh canonical source decisions allow,True
+three fresh F source controls one allow two effects refusals,True
+no canonical complete-callee retry,True
+compiler unchanged field_authority_load.o,True
+compiler unchanged bpf-codegen,True
+compiler unchanged driver,True
+compiler unchanged fences.so,True
+compiler unchanged scaled.so,True
+compiler unchanged returns.so,True
+compiler unchanged bounds.so,True
+compiler unchanged null-checks.so,True
+compiler unchanged types.so,True
+compiler unchanged induction.so,True
+compiler unchanged global-bounds.so,True
+compiler unchanged field_authority.o,True
+compiler unchanged clamp.so,True
+compiler unchanged field-tool,True
+compiler unchanged linker,True
+compiler unchanged percpu-bounds.so,True
+compiler unchanged subprograms.so,True
+compiler unchanged scalar-switches.so,True
+compiler unchanged cttz.so,True
+compiler unchanged asm-files.so,True
+compiler unchanged bindings.so,True
+compiler unchanged field-relocate,True
+compiler unchanged sections.so,True
+compiler unchanged memory.so,True
+compiler unchanged result-codec,True
+compiler unchanged kernel-globals.so,True
+compiler unchanged abi.so,True
+compiler unchanged tables.so,True
+compiler unchanged loop-counts.so,True
+compiler unchanged units,True
+compiler unchanged assembly.so,True
+compiler unchanged offsets.so,True
+compiler unchanged arg-packets.so,True
+compiler unchanged source-reader,True
+compiler unchanged identities.so,True
+compiler unchanged roundtrips.so,True
+compiler unchanged loader,True
+compiler unchanged source-callsite-types.json,True
+compiler unchanged stack-records.so,True
+compiler unchanged rounded.so,True
+compiler unchanged source-control.so,True
+compiler unchanged kop-bindings.so,True
+compiler unchanged wide-integers.so,True
+compiler unchanged compiled-calls,True
+shared checker identity unchanged,True
+F materializer identity unchanged,True
+C native interface actual identity retained,True
+no new default rule budget kernel binding or body execution,True
