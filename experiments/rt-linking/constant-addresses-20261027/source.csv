@@ -1,0 +1,2 @@
+source,bytes,sha256,same_original,scope
+kernel/time/timekeeping.c,95003,7ad602297df80c3ca6d887eb1c4771681688dabdb818ecfbc529dacb9138a592,True,host original-allocation preflight; genuine C alias; no kernel publication

@@ -4,6 +4,8 @@
 #include "native_alias.h"
 #include "native_public_padding.h"
 #include "native_public_storage.h"
+#include <llvm/IR/Operator.h>
+#include <llvm/IR/GetElementPtrTypeIterator.h>
 
 namespace ebpfos::native_set {
 // LLVM permits a global unnamed_addr constant to be merged with equal bytes:
@@ -150,6 +152,56 @@ inline bool sameNativePrivateDataAddress(const llvm::GlobalVariable &source,
  active.erase(pair);return equal;
 }
 
+// Evaluate every typed index without wrapping the target's index width.
+// Each intermediate address stays within the original allocation, including
+// one-past. This also discharges inbounds when LLVM changes a byte GEP into
+// an array/record GEP. An inrange subobject promise remains unsupported.
+inline std::optional<uint64_t> nativeDataOffset(const llvm::GEPOperator &gep,
+ const llvm::DataLayout &layout,uint64_t bytes) {
+ using namespace llvm;
+ unsigned bits=layout.getIndexTypeSizeInBits(gep.getType());
+ if(bits>64||gep.getInRangeIndex())return {};
+ APInt offset(128,0),limit(128,bytes);
+ for(auto it=gep_type_begin(&gep),end=gep_type_end(&gep);it!=end;++it) {
+  auto *index=dyn_cast<ConstantInt>(it.getOperand());
+  if(!index||!index->getValue().isSignedIntN(bits)||it.isVector())return {};
+  APInt delta(128,0);bool overflow=false;
+  if(auto *record=it.getStructTypeOrNull()) {
+   if(index->isNegative()||index->getValue().getActiveBits()>32||
+      index->getZExtValue()>=record->getNumElements())return {};
+   delta=APInt(128,layout.getStructLayout(record)->getElementOffset(index->getZExtValue()));
+  }else {
+   auto *type=it.getIndexedType();if(!type->isSized())return {};
+   auto stride=layout.getTypeAllocSize(type);if(stride.isScalable())return {};
+   delta=index->getValue().sextOrTrunc(128).smul_ov(APInt(128,stride.getFixedValue()),overflow);
+  }
+  if(overflow||!delta.isSignedIntN(bits))return {};
+  offset=offset.sadd_ov(delta,overflow);
+  if(overflow||!offset.isSignedIntN(bits)||offset.isNegative()||offset.ugt(limit))return {};
+ }
+ return offset.getZExtValue();
+}
+
+// Compare addresses in the checked original allocation, not GEP spellings.
+// This grants no access to the addressed bytes and emits no arithmetic.
+inline bool sameNativeDataOffset(const llvm::ConstantExpr &source,
+ const llvm::ConstantExpr &original,const llvm::GlobalVariable &sourceObject,
+ const llvm::GlobalVariable &originalObject,NativeInitializerPairs &active) {
+ using namespace llvm;
+ auto *a=dyn_cast<GEPOperator>(&source),*b=dyn_cast<GEPOperator>(&original);
+ if(!a||!b||a->getType()!=b->getType()||
+    sourceObject.getParent()->getDataLayoutStr()!=originalObject.getParent()->getDataLayoutStr())return false;
+ auto &layout=sourceObject.getParent()->getDataLayout();
+ auto *left=dyn_cast<GlobalVariable>(a->getPointerOperand());
+ auto *right=dyn_cast<GlobalVariable>(b->getPointerOperand());
+ if(!left||!right||!left->getValueType()->isSized()||!right->getValueType()->isSized())return false;
+ auto size=layout.getTypeAllocSize(left->getValueType()),otherSize=layout.getTypeAllocSize(right->getValueType());
+ if(size.isScalable()||otherSize!=size)return false;
+ auto x=nativeDataOffset(*a,layout,size.getFixedValue()),y=nativeDataOffset(*b,layout,size.getFixedValue());
+ if(!x||!y||*x!=*y)return false;
+ return sameNativePublicConstantImpl(left,right,sourceObject,originalObject,0,0,active);
+}
+
 inline bool sameNativePublicConstantImpl(const llvm::Constant *source,const llvm::Constant *original,
  const llvm::GlobalVariable &sourceObject,const llvm::GlobalVariable &originalObject,
  uint64_t sourceOffset,uint64_t originalOffset,NativeInitializerPairs &active) {
@@ -158,6 +210,10 @@ inline bool sameNativePublicConstantImpl(const llvm::Constant *source,const llvm
  if(!source || !original)return false;
  if(sameNativePublicPaddingByte(source,original,sourceObject,originalObject,sourceOffset,originalOffset))return true;
  if(sameNativeMergeableBytes(source,original))return true;
+ if(auto *expression=dyn_cast<ConstantExpr>(source)) {
+  auto *other=dyn_cast<ConstantExpr>(original);
+  return other&&sameNativeDataOffset(*expression,*other,sourceObject,originalObject,active);
+ }
  if(auto *global=dyn_cast<GlobalVariable>(source)) {
   auto *other=dyn_cast<GlobalVariable>(original);
   return other&&(sameNativePublicDataAddress(*global,*other,active)||

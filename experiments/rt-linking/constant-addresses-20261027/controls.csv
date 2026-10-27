@@ -1,0 +1,4 @@
+run,tests,returncode,result
+03,317,1,five new controls expose byte versus typed GEP forms; inbounds expectation also assumes the wrong retained form
+04,319,1,one fixture expects an intermediate recipe already normalized by LLVM; actual wrapping recipe refusal passes
+05,319,0,pass; no skips

@@ -5,6 +5,7 @@
 #include <llvm/Support/JSON.h>
 #include <llvm/Support/SourceMgr.h>
 #include <llvm/Support/FileSystem.h>
+#include <llvm/IR/Operator.h>
 using namespace llvm;
 using namespace ebpfos::native_set;
 static json::Object address(const Constant *value) {
@@ -15,6 +16,27 @@ static json::Object address(const Constant *value) {
   {"declaration",global->isDeclaration()},{"external",global->hasExternalLinkage()},
   {"interposable",global->isInterposable()},{"constant",global->isConstant()},
   {"c_name",source?source->getName().str():""}};
+}
+static json::Object expression(const Constant *value,const DataLayout &layout) {
+ auto *op=dyn_cast_or_null<ConstantExpr>(value);if(!op)return {};
+ json::Object row{{"opcode",op->getOpcodeName()},
+  {"result_integer_bits",op->getType()->isIntegerTy()?op->getType()->getIntegerBitWidth():0},
+  {"base",address(dyn_cast<Constant>(op->getOperand(0)))}};
+ if(auto *function=dyn_cast<Function>(op->getOperand(0)))row["function"]=function->getName().str();
+ auto *pointer=dyn_cast<PointerType>(op->getOperand(0)->getType());
+ row["pointer_bits"]=pointer?layout.getPointerSizeInBits(pointer->getAddressSpace()):0;
+ if(auto *gep=dyn_cast<GEPOperator>(op)) {
+  json::Array indices;
+  for(auto &index:gep->indices()) {
+   auto *integer=dyn_cast<ConstantInt>(index.get());SmallString<40> text;
+   if(integer)integer->getValue().toString(text,10,true);
+   indices.push_back(json::Object{{"bits",integer?integer->getBitWidth():0},{"value",text.str().str()}});
+  }
+  APInt offset(layout.getIndexTypeSizeInBits(gep->getType()),0);SmallString<40> text;
+  if(gep->accumulateConstantOffset(layout,offset))offset.toString(text,10,true);
+  row["indices"]=std::move(indices);row["offset"]=text.str().str();row["inbounds"]=gep->isInBounds();
+ }
+ return row;
 }
 static void refusals(const Constant *a,const Constant *b,const GlobalVariable &source,
  const GlobalVariable &original,json::Array &rows,uint64_t left=0,uint64_t right=0) {
@@ -47,8 +69,16 @@ static void refusals(const Constant *a,const Constant *b,const GlobalVariable &s
   if(isa<UndefValue>(v))return "undefined";
   return "other";
  };
- rows.push_back(json::Object{{"source_kind",kind(a)},{"original_kind",kind(b)},
-  {"source_address",address(a)},{"original_address",address(b)}});
+ json::Object row{{"source_kind",kind(a)},{"original_kind",kind(b)},
+  {"source_address",address(a)},{"original_address",address(b)}};
+ if(isa_and_nonnull<ConstantExpr>(a)||isa_and_nonnull<ConstantExpr>(b)) {
+  row["source_expression"]=expression(a,source.getParent()->getDataLayout());
+  row["original_expression"]=expression(b,original.getParent()->getDataLayout());
+  auto *x=dyn_cast_or_null<ConstantExpr>(a),*y=dyn_cast_or_null<ConstantExpr>(b);
+  row["base_matches"]=x&&y&&sameNativePublicConstant(dyn_cast<Constant>(x->getOperand(0)),
+   dyn_cast<Constant>(y->getOperand(0)),source,original);
+ }
+ rows.push_back(std::move(row));
 }
 int main(int argc,char **argv) {
  bool addresses=argc==5&&StringRef(argv[4])=="--addresses";

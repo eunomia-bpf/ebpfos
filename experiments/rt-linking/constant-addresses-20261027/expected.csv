@@ -1,0 +1,3 @@
+source,direct_candidate_objects,scope
+canonical,26,"all refusal leaves are GEPs with previously matched direct bases; typed indices, flags and bounds still required"
+configured,2,"all refusal leaves are GEPs with previously matched direct bases; typed indices, flags and bounds still required"

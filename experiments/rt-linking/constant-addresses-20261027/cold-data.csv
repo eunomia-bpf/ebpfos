@@ -1,0 +1,2 @@
+selected_root,entries,original_private_imports,public_definitions,before,after,extract,cleanup,object,executable_definitions,data_definitions,undefined_original_symbols,original_export_installed,scope
+ktime_mono_to_any,1,1,0,1,0,0,0,0,1,0,1,False,unchanged full-source host preflight; original C alias is isolated; no kernel publication

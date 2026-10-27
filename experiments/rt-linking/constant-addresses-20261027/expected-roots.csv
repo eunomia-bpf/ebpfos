@@ -1,0 +1,5 @@
+cohort,names,before,upper_bound_gain,scope
+image,20965,14654,21,direct-leaf candidate upper bound; actual complete predicate and source-plan reruns pending
+3707,3707,3039,1,direct-leaf candidate upper bound; actual complete predicate and source-plan reruns pending
+1997,1997,1831,1,direct-leaf candidate upper bound; actual complete predicate and source-plan reruns pending
+1465,1465,1349,1,direct-leaf candidate upper bound; actual complete predicate and source-plan reruns pending

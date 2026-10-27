@@ -1,0 +1,2 @@
+variable,alias,scope
+offsets,__ebpfos_native_import_offsets,original offsets allocation; timekeeper fields not copied
