@@ -9,6 +9,7 @@ from pathlib import Path
 import statistics
 from runtime.link.link_units import read, units, transactions
 from runtime.link.pipeline import ROOT
+from runtime.measure.native_trace import body_counts
 
 
 def main(arguments=None):
@@ -301,13 +302,9 @@ def main(arguments=None):
         all_bodies=set();all_sources=set()
         for path in sorted(run.glob('executed-generation-*.trace.gz')):
             generation=path.name.split('-')[-1].split('.')[0]
-            records=[]
-            for line in unpack(path).splitlines():
-                if line.startswith('#')or ': ' not in line:continue
-                event=line.split(': ',1)[1].split(' <-',1)[0].strip()
-                if event in aliases:records.append(aliases[event])
-            bodies=set(records);sources={origins[name]for name in bodies}
-            for metric,value in [('retained_body_entry_records',len(records)),
+            records,bodies=body_counts(path,aliases)
+            sources={origins[name]for name in bodies}
+            for metric,value in [('retained_body_entry_records',records),
                                  ('distinct_native_bodies',len(bodies)),
                                  ('distinct_source_function_bodies',len(sources))]:
                 add('stock_function_trace',generation,metric,value,'observations',

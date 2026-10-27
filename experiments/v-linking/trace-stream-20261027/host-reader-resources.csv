@@ -1,0 +1,3 @@
+host_command,elapsed_seconds,max_RSS_KiB,user_seconds,system_seconds,scope
+report,62.178564094007015,1315232,59.257673,2.057634,"unpaired host diagnostic; child process peak RSS, not isolated trace-parser or kernel cost"
+coverage,98.66526160109788,243832,97.802847,0.72697,"unpaired host diagnostic; child process peak RSS, not isolated trace-parser or kernel cost"

@@ -1,0 +1,2 @@
+stage,guest_started,error,repair,raw
+host replay resource launcher,0,FileNotFoundError: /usr/bin/time is absent; no replay child started,Use Python subprocess/resource.getrusage in a fresh measurement child; no KVM rerun,results/v-trace-stream-20261027/host-reader-replay/failure01

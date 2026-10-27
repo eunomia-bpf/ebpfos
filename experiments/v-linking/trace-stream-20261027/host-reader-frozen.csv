@@ -1,0 +1,5 @@
+cohort,names,legacy_invocation_rows,streamed_invocation_rows,lost,gained,changed,outside_prepared_reference,scope
+census-3707,3707,3156,3156,0,0,0,551,"exact saved invocation rows; absent prepared selections retained as absent, not admissions"
+census-1465,1465,1381,1381,0,0,0,84,"exact saved invocation rows; absent prepared selections retained as absent, not admissions"
+canonical-20965,20965,14635,14635,0,0,0,6330,"exact saved invocation rows; absent prepared selections retained as absent, not admissions"
+latest-census-1997,1997,1895,1895,0,0,0,102,"exact saved invocation rows; absent prepared selections retained as absent, not admissions"

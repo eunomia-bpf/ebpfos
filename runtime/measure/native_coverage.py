@@ -2,11 +2,11 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
-import gzip
 import json
 from pathlib import Path
 
 from runtime.link.link_units import read
+from runtime.measure.native_trace import body_entries
 
 
 def observed(directory, aliases, providers):
@@ -14,12 +14,8 @@ def observed(directory, aliases, providers):
     for path in sorted(directory.glob('executed-generation-*.trace.gz')):
         if path.name == 'executed-generation-0.trace.gz':
             continue
-        for line in gzip.decompress(path.read_bytes()).decode().splitlines():
-            if line.startswith('#') or ': ' not in line:
-                continue
-            event = line.split(': ', 1)[1].split(' <-', 1)[0].strip()
-            if event in aliases:
-                sources.add(providers[aliases[event]])
+        for provider in body_entries(path, aliases):
+            sources.add(providers[provider])
     return sources
 
 

@@ -1,0 +1,7 @@
+arm,raw_transport_directory,return_code,stop_reason,archive_bytes,transport_elapsed_seconds,export_seconds,KVM_enabled,raw_metadata
+oracle,results/kvm-fast-export-20261027/185314-1071096,0,guest completion marker,18170,5.759505118243396,0.006012249737977982,1,oracle-export.json.gz
+F1,results/kvm-fast-export-20261027/185323-1071599,0,guest completion marker,208603547,590.6818683985621,0.9184248140081763,1,f1/native-link-export.json.gz
+epoch,results/kvm-fast-export-20261027/190644-1101006,0,guest completion marker,30847,29.02213362045586,0.020511195063591003,1,epoch/epoch-export.json.gz
+epoch-native,results/kvm-fast-export-20261027/190714-1101193,0,guest completion marker,5758,10.687619137577713,0.006957811303436756,1,epoch/oracle-export.json.gz
+task,results/kvm-fast-export-20261027/190728-1101238,0,guest completion marker,250859,35.273252912797034,0.12461333628743887,1,task/task-export.json.gz
+task-native,results/kvm-fast-export-20261027/190805-1101307,0,guest completion marker,6067,8.191929871216416,0.008411863818764687,1,task/native-export.json.gz

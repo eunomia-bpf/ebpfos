@@ -1,0 +1,7 @@
+arm,actual_kernel_path,currently_exists,completed_guest_returncode,completed_receipt,scope
+native oracle,/var/tmp/ebpfos-v-f1/changed-task/native-bzImage,0,0,oracle-export.json.gz,completed KVM output retained; current path check is post-run only
+F1,/var/tmp/ebpfos-v-f1/no-cf-versions/body-image/arch/x86/boot/bzImage,0,0,f1/native-link-export.json.gz,completed KVM output retained; current path check is post-run only
+epoch,/var/tmp/ebpfos-v-f1/epoch-contract/matched/bodies/body-image/arch/x86/boot/bzImage,0,0,epoch/epoch-export.json.gz,completed KVM output retained; current path check is post-run only
+epoch native,/var/tmp/ebpfos-v-f1/journal-epoch/image04/arch/x86/boot/bzImage,0,0,epoch/oracle-export.json.gz,completed KVM output retained; current path check is post-run only
+task,/var/tmp/ebpfos-v-f1/task-routes/image02/arch/x86/boot/bzImage,0,0,task/task-export.json.gz,completed KVM output retained; current path check is post-run only
+task native,/var/tmp/ebpfos-v-f1/changed-task/native-bzImage,0,0,task/native-export.json.gz,completed KVM output retained; current path check is post-run only

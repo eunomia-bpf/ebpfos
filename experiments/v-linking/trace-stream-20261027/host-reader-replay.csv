@@ -1,0 +1,8 @@
+legacy_table,streamed_table,data_rows,byte_equal,scope
+results/v-transition-scale-20261027/f1-full.csv,results/v-trace-stream-20261027/host-reader-replay/f1-full.csv,133,1,actual retained full F1 data; exact saved legacy table bytes; host readback only
+results/v-transition-scale-20261027/coverage/coverage-summary.csv,results/v-trace-stream-20261027/host-reader-replay/coverage/coverage-summary.csv,8,1,actual retained full F1 data; exact saved legacy table bytes; host readback only
+results/v-transition-scale-20261027/coverage/invocation-evidence-1.csv,results/v-trace-stream-20261027/host-reader-replay/coverage/invocation-evidence-1.csv,5000,1,actual retained full F1 data; exact saved legacy table bytes; host readback only
+results/v-transition-scale-20261027/coverage/invocation-evidence-2.csv,results/v-trace-stream-20261027/host-reader-replay/coverage/invocation-evidence-2.csv,5000,1,actual retained full F1 data; exact saved legacy table bytes; host readback only
+results/v-transition-scale-20261027/coverage/invocation-evidence-3.csv,results/v-trace-stream-20261027/host-reader-replay/coverage/invocation-evidence-3.csv,4635,1,actual retained full F1 data; exact saved legacy table bytes; host readback only
+results/v-transition-scale-20261027/coverage/observed-bodies.csv,results/v-trace-stream-20261027/host-reader-replay/coverage/observed-bodies.csv,1967,1,actual retained full F1 data; exact saved legacy table bytes; host readback only
+results/v-transition-scale-20261027/coverage/unobserved-classes.csv,results/v-trace-stream-20261027/host-reader-replay/coverage/unobserved-classes.csv,254,1,actual retained full F1 data; exact saved legacy table bytes; host readback only
