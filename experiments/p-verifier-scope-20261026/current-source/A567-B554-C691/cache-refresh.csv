@@ -1,0 +1,2 @@
+option,id,function,old_rc,fresh_rc,old_own,fresh_own,outcome_equal,compact_fields,fresh_KVM,cache_reads,start_available_GB,old_cache_ZIP_retained,historical_archive_restored
+A,17749,tty_buffer_init,-2,-2,not_checked,not_checked,True,False,True,False,16,True,False
