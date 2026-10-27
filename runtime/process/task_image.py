@@ -17,15 +17,26 @@ def main(arguments=None):
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--return-deltas',type=int,nargs=2,default=[0,0],
                         help='Declared integer-return changes of the two source versions')
+    parser.add_argument('--changed-function', action='append', default=[],
+                        help='Source change whose entire task unit must be covered')
+    parser.add_argument('--resident-manifest', type=Path, action='append', default=[],
+                        help='Existing resident source/provider mappings for this image')
     args=parser.parse_args(arguments)
     work,out=args.work.resolve(),args.out.resolve()
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
-    # The fixture observes one syscall. Refuse a larger recorded unit rather
-    # than claiming a task view contains internal or inlined changed members.
+    # This observer handles one syscall root. The optional task planner also
+    # accounts for every containing body of a fully inlined source change.
     source='__x64_sys_wait4'
-    plan,=transactions(units(read(args.inventory)),[[source]])
-    if plan['status']!='prepared' or plan['symbols']!=[source]:
-        raise ValueError('wait4 is not a complete singleton source unit: '+json.dumps(plan))
+    if args.changed_function:
+        from runtime.process.task_units import prepare
+        plan=prepare(read(args.inventory),args.changed_function,
+                     [args.manifest.read_text(),*[p.read_text() for p in args.resident_manifest]])
+        if plan['status']!='prepared' or plan['roots']!=[source]:
+            raise ValueError('wait4 observation does not cover the changed task unit: '+json.dumps(plan))
+    else:
+        plan,=transactions(units(read(args.inventory)),[[source]])
+        if plan['status']!='prepared' or plan['symbols']!=[source]:
+            raise ValueError('wait4 is not a complete singleton source unit: '+json.dumps(plan))
     rows=[line for line in args.manifest.read_text().splitlines()if line.split()[0]==source]
     if len(rows)!=1:raise ValueError('need one resident source/version manifest row')
     (work/'unit.tsv').write_text(rows[0]+'\n')
@@ -68,7 +79,9 @@ def report(out,destination,*,return_deltas=(0,0)):
     waits=[r for r in data if r[0]=='wait'];assert [int(r[2])for r in waits]==[1,2,1,0]
     stacks=[r for r in data if r[0]=='stack'];assert len(stacks)==17
     for row in waits[:3]:assert int(row[3])<int(row[4])<int(row[5])
-    records=[['source_unit_entries',1,'entries','complete recorded wait4 source unit'],
+    unit=json.loads((out/'unit.json').read_text())
+    internal=bool(unit.get('containing_bodies'))
+    records=[['source_unit_entries',1,'entries','complete recorded wait4 task root'],
         ['native_generations',2,'generations','source-built native staged exceptions; no inserted hold or counter'],
         ['boundary_transitions',3,'operations','first to second; rollback to first; restore original'],
         ['completed_wait_calls',6,'calls','four changing-task calls; unchanged selected peer; original native peer'],
@@ -76,7 +89,11 @@ def report(out,destination,*,return_deltas=(0,0)):
         ['stack_observations',len(stacks),'observations','old version before/after queue; next version at next wait; isolated peers'],
         ['control_assertions',len(checks),'checks','real KVM stock manager load and existing task-view API'],
         ['stale_requests_refused',3,'requests','each refusal keeps active and pending views unchanged'],
-        ['general_internal_unit_coverage',0,'units','current task table accepts syscall entries only; no general changed-unit claim']]
+        ['fully_inlined_internal_units',len(unit['functions']) if internal else 0,'source units',
+         'all containing native bodies map to the selected syscall root; no out-of-line internal routing'],
+        ['containing_native_bodies',len(unit.get('containing_bodies',[])),'bodies',
+         'original and resident providers accounted at cold preparation'],
+        ['general_out_of_line_internal_unit_coverage',0,'units','task table selects syscall roots; unmapped internal entries remain refused']]
     for index,delta in enumerate(return_deltas,1):
         records.append(['source_return_delta_'+str(index),delta,'integer return','declared source change; child/status effects remain unchanged'])
     for row in waits:

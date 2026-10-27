@@ -1,0 +1,3 @@
+class,source_units,scope
+outside_recorded_syscall_roots,35351,one recorded syscall root; whole image inventory
+out_of_line_internal_entry,5,one recorded syscall root; whole image inventory

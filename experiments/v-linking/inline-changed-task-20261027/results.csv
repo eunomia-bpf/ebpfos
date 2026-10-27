@@ -1,0 +1,22 @@
+metric,value,unit,scope
+source_unit_entries,1,entries,complete recorded wait4 task root
+native_generations,2,generations,source-built native staged exceptions; no inserted hold or counter
+boundary_transitions,3,operations,first to second; rollback to first; restore original
+completed_wait_calls,6,calls,four changing-task calls; unchanged selected peer; original native peer
+separate_native_wait_calls,4,calls,separate original native Linux boot; returned child and exit status agree
+stack_observations,17,observations,old version before/after queue; next version at next wait; isolated peers
+control_assertions,61,checks,real KVM stock manager load and existing task-view API
+stale_requests_refused,3,requests,each refusal keeps active and pending views unchanged
+fully_inlined_internal_units,1,source units,all containing native bodies map to the selected syscall root; no out-of-line internal routing
+containing_native_bodies,5,bodies,original and resident providers accounted at cold preparation
+general_out_of_line_internal_unit_coverage,0,units,task table selects syscall roots; unmapped internal entries remain refused
+source_return_delta_1,1,integer return,declared source change; child/status effects remain unchanged
+source_return_delta_2,2,integer return,declared source change; child/status effects remain unchanged
+wait_elapsed_generation_1,16310541,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,711576,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,5698589,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,9270701,ns,includes fixture coordination; not per-call cost
+whole_image_recorded_units,35358,source units,unchanged fixture image; one recorded task syscall root
+fully_inlined_prepared_before,0,source units,prior task observer accepted syscall source entry only
+fully_inlined_prepared_after,2,source units,complete internal helper and sign-extension caller; not general out-of-line routing
+host_controls,5,tests,missing callers; omitted provider; out-of-line definition; unresolved ranges; ambiguous mappings

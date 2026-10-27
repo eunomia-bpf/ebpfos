@@ -1,0 +1,22 @@
+{
+  "driver": "python3 -m runtime.process.task_image --changed-function __do_sys_wait4 --resident-manifest results/v-task-image-20261026/versions/functions-ready.tsv --return-deltas 1 2",
+  "raw": "results/v-inline-changed-task-20261027",
+  "accepted_run": "run01",
+  "kernel_base": "ecf32b0ce3f74628198eb9aaa82337b9909ca04a",
+  "image": "results/v-changed-task-20261027/replay",
+  "image_config": "experiments/v-linking/changed-task-20261027/config.json",
+  "source_versions": "results/v-changed-task-20261027/replay/sources-and-compiler-inputs.tar.gz",
+  "source_contracts": "experiments/v-linking/changed-task-20261027/source-contracts.csv",
+  "inventory": "results/v-changed-task-20261027/after-units/inventory.json.gz",
+  "selected_manifest": "results/v-inline-changed-task-20261027/replay/selected-manifest.tsv",
+  "resident_manifest": "results/v-inline-changed-task-20261027/replay/resident-manifest.tsv",
+  "native_oracle": "results/v-task-image-20261026/replay/native-bzImage.gz",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3; cc Ubuntu 13.3.0 controller",
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "timeout_seconds": 180,
+  "source_change": "original Linux wait4 final return err becomes err+1 or err+2; early EFAULT return unchanged",
+  "new_body_instructions": 0,
+  "new_body_checks": 0,
+  "scope": "one executed fully inlined internal task source unit; two prepared inline units; out-of-line internal routing unimplemented"
+}
