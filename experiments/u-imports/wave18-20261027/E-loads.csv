@@ -1,0 +1,117 @@
+image,function,source_id,variant,admitted,own_body_verdict,protocol_rule_used,rc,stock_verifier_attempted,verifier_class,verifier_message,verifier_log_full
+baseline,__acpi_acquire_global_lock,1844,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 32,False
+baseline,__acpi_acquire_global_lock,1844,E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 32,False
+baseline,__acpi_release_global_lock,1845,plain,True,admitted,False,0,True,,,False
+baseline,__acpi_release_global_lock,1845,E,True,admitted,False,0,True,,,False
+baseline,local_clock_noinstr,4803,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 30,False
+baseline,local_clock_noinstr,4803,E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 30,False
+baseline,data_alloc,5291,plain,False,rejected,False,-13,True,pointer_provenance,R8 invalid mem access 'trusted_ptr_or_null_',False
+baseline,data_alloc,5291,E,False,rejected,False,-13,True,pointer_provenance,R8 invalid mem access 'trusted_ptr_or_null_',False
+baseline,ring_buffer_record_on,7045,plain,True,admitted,False,0,True,,,False
+baseline,ring_buffer_record_on,7045,E,True,admitted,False,0,True,,,False
+baseline,ring_buffer_record_off,7046,plain,True,admitted,False,0,True,,,False
+baseline,ring_buffer_record_off,7046,E,True,admitted,False,0,True,,,False
+baseline,irq_work_claim,8247,plain,True,admitted,False,0,True,,,False
+baseline,irq_work_claim,8247,E,True,admitted,False,0,True,,,False
+baseline,get_pi_state,6675,plain,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,get_pi_state,6675,E,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,bpf_prog_inc_not_zero,8494,plain,False,rejected,False,-13,True,memory_alignment,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,False
+baseline,bpf_prog_inc_not_zero,8494,E,False,rejected,False,-13,True,memory_alignment,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,False
+baseline,bpf_link_inc_not_zero,8532,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 14,False
+baseline,bpf_link_inc_not_zero,8532,E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 14,False
+baseline,bpf_task_acquire,8913,plain,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,bpf_task_acquire,8913,E,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,ebpfos_component_gate_try_enter,10020,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 9,False
+baseline,ebpfos_component_gate_try_enter,10020,E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 9,False
+baseline,refcount_inc_not_zero,10533,plain,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,refcount_inc_not_zero,10533,E,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,__set_pfnblock_flags_mask,12433,plain,False,rejected,False,-13,True,pointer_provenance,R4 invalid mem access 'scalar',False
+baseline,__set_pfnblock_flags_mask,12433,E,False,rejected,False,-13,True,pointer_provenance,R4 invalid mem access 'scalar',False
+baseline,set_dumpable,13036,plain,False,rejected,False,-13,True,pointer_provenance,R1 invalid mem access 'trusted_ptr_or_null_',False
+baseline,set_dumpable,13036,E,False,rejected,False,-13,True,pointer_provenance,R1 invalid mem access 'trusted_ptr_or_null_',False
+baseline,inode_set_flags,13465,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 32,False
+baseline,inode_set_flags,13465,E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 32,False
+baseline,inode_set_ctime_deleg,13466,plain,True,admitted,False,-22,True,,,False
+baseline,inode_set_ctime_deleg,13466,E,True,admitted,False,-22,True,,,False
+baseline,inode_query_iversion,13923,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 9,False
+baseline,inode_query_iversion,13923,E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 9,False
+baseline,inode_maybe_inc_iversion,13924,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 32,False
+baseline,inode_maybe_inc_iversion,13924,E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 32,False
+baseline,pipe_clear_nowait,14169,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 16,False
+baseline,pipe_clear_nowait,14169,E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 16,False
+baseline,refcount_inc_not_zero.15179,14258,plain,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,refcount_inc_not_zero.15179,14258,E,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,refcount_inc_not_zero.15343,14359,plain,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,refcount_inc_not_zero.15343,14359,E,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,kernfs_get_active,14821,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 17,False
+baseline,kernfs_get_active,14821,E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 17,False
+baseline,refcount_dec_not_one,15333,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 18,False
+baseline,refcount_dec_not_one,15333,E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 18,False
+baseline,errseq_set,15343,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 24,False
+baseline,errseq_set,15343,E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 24,False
+baseline,ldsem_down_read_trylock,17794,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 17,False
+baseline,ldsem_down_read_trylock,17794,E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 17,False
+baseline,klist_iter_init_node,20492,plain,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,klist_iter_init_node,20492,E,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,kobject_get_unless_zero,20511,plain,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,kobject_get_unless_zero,20511,E,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,try_get_uprobe,21462,plain,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,try_get_uprobe,21462,E,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+candidate,__acpi_acquire_global_lock,1844,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 32,False
+candidate,__acpi_acquire_global_lock,1844,E,True,admitted,True,0,True,,,False
+candidate,__acpi_release_global_lock,1845,plain,True,admitted,False,0,True,,,False
+candidate,__acpi_release_global_lock,1845,E,True,admitted,False,0,True,,,False
+candidate,local_clock_noinstr,4803,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 30,False
+candidate,local_clock_noinstr,4803,E,True,admitted,True,-22,True,,,False
+candidate,data_alloc,5291,plain,False,rejected,False,-13,True,pointer_provenance,R8 invalid mem access 'trusted_ptr_or_null_',False
+candidate,data_alloc,5291,E,False,rejected,False,-13,True,pointer_provenance,R8 invalid mem access 'trusted_ptr_or_null_',False
+candidate,ring_buffer_record_on,7045,plain,True,admitted,False,0,True,,,False
+candidate,ring_buffer_record_on,7045,E,True,admitted,False,0,True,,,False
+candidate,ring_buffer_record_off,7046,plain,True,admitted,False,0,True,,,False
+candidate,ring_buffer_record_off,7046,E,True,admitted,False,0,True,,,False
+candidate,irq_work_claim,8247,plain,True,admitted,False,0,True,,,False
+candidate,irq_work_claim,8247,E,True,admitted,False,0,True,,,False
+candidate,get_pi_state,6675,plain,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+candidate,get_pi_state,6675,E,True,admitted,True,0,True,,,False
+candidate,bpf_prog_inc_not_zero,8494,plain,False,rejected,False,-13,True,memory_alignment,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,False
+candidate,bpf_prog_inc_not_zero,8494,E,False,rejected,False,-13,True,memory_alignment,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,False
+candidate,bpf_link_inc_not_zero,8532,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 14,False
+candidate,bpf_link_inc_not_zero,8532,E,False,rejected,True,-22,True,return_abi,At subprogram exit the register R0 is not a scalar value (mem),False
+candidate,bpf_task_acquire,8913,plain,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+candidate,bpf_task_acquire,8913,E,True,admitted,True,0,True,,,False
+candidate,ebpfos_component_gate_try_enter,10020,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 9,False
+candidate,ebpfos_component_gate_try_enter,10020,E,True,admitted,True,0,True,,,False
+candidate,refcount_inc_not_zero,10533,plain,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+candidate,refcount_inc_not_zero,10533,E,True,admitted,True,0,True,,,False
+candidate,__set_pfnblock_flags_mask,12433,plain,False,rejected,False,-13,True,pointer_provenance,R4 invalid mem access 'scalar',False
+candidate,__set_pfnblock_flags_mask,12433,E,False,rejected,False,-13,True,pointer_provenance,R4 invalid mem access 'scalar',False
+candidate,set_dumpable,13036,plain,False,rejected,False,-13,True,pointer_provenance,R1 invalid mem access 'trusted_ptr_or_null_',False
+candidate,set_dumpable,13036,E,False,rejected,False,-13,True,pointer_provenance,R1 invalid mem access 'trusted_ptr_or_null_',False
+candidate,inode_set_flags,13465,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 32,False
+candidate,inode_set_flags,13465,E,True,admitted,True,0,True,,,False
+candidate,inode_set_ctime_deleg,13466,plain,True,admitted,False,-22,True,,,False
+candidate,inode_set_ctime_deleg,13466,E,True,admitted,True,0,True,,,False
+candidate,inode_query_iversion,13923,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 9,False
+candidate,inode_query_iversion,13923,E,True,admitted,True,0,True,,,False
+candidate,inode_maybe_inc_iversion,13924,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 32,False
+candidate,inode_maybe_inc_iversion,13924,E,True,admitted,True,0,True,,,False
+candidate,pipe_clear_nowait,14169,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 16,False
+candidate,pipe_clear_nowait,14169,E,True,admitted,True,0,True,,,False
+candidate,refcount_inc_not_zero.15179,14258,plain,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+candidate,refcount_inc_not_zero.15179,14258,E,True,admitted,True,0,True,,,False
+candidate,refcount_inc_not_zero.15343,14359,plain,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+candidate,refcount_inc_not_zero.15343,14359,E,True,admitted,True,0,True,,,False
+candidate,kernfs_get_active,14821,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 17,False
+candidate,kernfs_get_active,14821,E,True,admitted,True,0,True,,,False
+candidate,refcount_dec_not_one,15333,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 18,False
+candidate,refcount_dec_not_one,15333,E,True,admitted,True,0,True,,,False
+candidate,errseq_set,15343,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 24,False
+candidate,errseq_set,15343,E,True,admitted,True,0,True,,,False
+candidate,ldsem_down_read_trylock,17794,plain,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 17,False
+candidate,ldsem_down_read_trylock,17794,E,True,admitted,True,0,True,,,False
+candidate,klist_iter_init_node,20492,plain,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+candidate,klist_iter_init_node,20492,E,True,admitted,True,0,True,,,False
+candidate,kobject_get_unless_zero,20511,plain,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+candidate,kobject_get_unless_zero,20511,E,False,rejected,True,-22,True,return_abi,At subprogram exit the register R0 is not a scalar value (trusted_ptr_),False
+candidate,try_get_uprobe,21462,plain,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+candidate,try_get_uprobe,21462,E,True,admitted,True,0,True,,,False

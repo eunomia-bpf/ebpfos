@@ -1,0 +1,5 @@
+before_id,after_id,function,before_reachable_types,after_reachable_types,status,exact_bijection
+28986,28987,bpf_ebpfos_kop_rdtsc,7,7,equal_type_graph,True
+28916,28917,bpf_ebpfos_kop_percpu_area_read32,8,8,equal_type_graph,True
+28917,28918,bpf_ebpfos_kop_percpu_area_read64,8,8,equal_type_graph,True
+28798,28799,bpf_ebpfos_kop_atomic64,8,8,equal_type_graph,True

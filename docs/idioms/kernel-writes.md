@@ -72,6 +72,15 @@ nominal type or field is inferred by this filter. The
 record the conservative losses and distinguish canonical source tables from
 the prepared and terminal tables actually supplied to the loader.
 
+A complete source struct with exactly one full-sized record member at offset
+zero supplies positive identity for that child record. Typedefs can name the
+child, but unions, bitfields, arrays, incomplete records and additional members
+do not qualify. The child still needs the ordinary matching BTF layout; this
+neither infers an enclosing object nor supplies pointer trust or bounds. The
+[member-identity controls and whole-source comparison](../../experiments/u-imports/wave18-20261027/analysis.md)
+retain arbitrary-cast counterexamples and show that recovered F authority does
+not override differential effects containment.
+
 The existing binder maps each function's rows to the final BTF `func_info`
 index before `BPF_PROG_LOAD`; a missing function supplies no authority and
 ambiguous ownership fails. At a store the kernel still checks the active

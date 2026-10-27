@@ -1,0 +1,5 @@
+scope,name_list,names,before_declarations,after_declarations,restored_declarations,removed_declarations,admission_replayed,binding_replayed,before_type_pairs,after_type_pairs,restored_type_pairs,removed_type_pairs
+canonical,3707,3707,24330,24330,0,0,False,False,804,807,3,0
+canonical,1465,1465,7607,7607,0,0,False,False,218,221,3,0
+prepared,3707,3707,25134,25134,0,0,False,False,938,943,5,0
+prepared,1465,1465,7771,7771,0,0,False,False,227,230,3,0

@@ -25,6 +25,16 @@ void mixed_unknown(volatile unsigned *p,unsigned n){while(*p){};while(n--)__asm_
 unsigned mixed_finite(volatile unsigned *p,unsigned *q){while(*p){};unsigned n=0;for(unsigned i=0;i<8;++i)n+=q[i];return n;}
 void opaque(volatile unsigned *p){extern unsigned native(void);while(native()){} (void)p;}
 void assembly_exit(void){unsigned x;do {__asm__ volatile("" : "=r"(x));}while(x);}
+unsigned asm_retry32(unsigned *p){unsigned old=0;for(;;){unsigned expected=old;__asm__ volatile("lock; cmpxchgl %2,%1":"+a"(old),"+m"(*p):"r"(1):"memory","cc");if(old==expected)return old;}}
+unsigned long asm_retry64(unsigned long *p){unsigned long old=0;for(;;){unsigned long expected=old;__asm__ volatile("lock; cmpxchgq %2,%1":"+a"(old),"+m"(*p):"r"(1UL):"memory","cc");if(old==expected)return old;}}
+void asm_flag_retry(unsigned *p){unsigned old=0;for(;;){_Bool success;__asm__ volatile("lock; cmpxchgl %3,%2":"=@ccz"(success),"+a"(old),"+m"(*p):"r"(1):"memory");if(success)return;}}
+void asm_xadd32(unsigned *p){unsigned old;do{old=1;__asm__ volatile("lock; xaddl %0,%1":"+r"(old),"+m"(*p)::"memory","cc");}while(old);}
+void asm_local_retry(unsigned *p){unsigned old=0;for(;;){unsigned expected=old;__asm__ volatile("cmpxchgl %2,%1":"+a"(old),"+m"(*p):"r"(1):"memory","cc");if(old==expected)return;}}
+void asm_local_xadd(unsigned *p){unsigned old;do{old=1;__asm__ volatile("xaddl %0,%1":"+r"(old),"+m"(*p)::"memory","cc");}while(old);}
+void asm_multi_retry(unsigned *p){unsigned old=0;for(;;){unsigned expected=old;__asm__ volatile("lock; cmpxchgl %2,%1; xorl %%eax,%%eax":"+a"(old),"+m"(*p):"r"(1):"memory","cc");if(old==expected)return;}}
+void asm_narrow_retry(unsigned short *p){unsigned short old=0;for(;;){unsigned short expected=old;__asm__ volatile("lock; cmpxchgw %2,%1":"+a"(old),"+m"(*p):"r"((unsigned short)1):"memory","cc");if(old==expected)return;}}
+void asm_gs_retry(unsigned *p){unsigned old=0;for(;;){unsigned expected=old;__asm__ volatile("lock; cmpxchgl %2,%%gs:%1":"+a"(old),"+m"(*p):"r"(1):"memory","cc");if(old==expected)return;}}
+void asm_unrelated_atomic(unsigned *p,unsigned *n){while(*n){unsigned old=0;__asm__ volatile("lock; cmpxchgl %2,%1":"+a"(old),"+m"(*p):"r"(1):"memory","cc");}}
 void assembly_branch_exit(void){again:__asm__ goto("" : : : : done);goto again;done:;}
 void mixed_exit_loops(volatile unsigned *p,unsigned n){while(*p){unsigned x;__asm__ volatile("" : "=r"(x));if(x)break;}while(n--)__asm__ volatile("pause");}
 __attribute__((btf_decl_tag("loop:other"))) void explicit_contract(volatile unsigned *p){while(*p){}}
@@ -59,6 +69,10 @@ def main():
                 'finite': False, 'counter': False, 'ordinary': False, 'forever': False,
                 'mixed_unknown': False, 'mixed_finite': True, 'opaque': False,
                 'assembly_exit': False, 'assembly_branch_exit': False,
+                'asm_retry32': True, 'asm_retry64': True, 'asm_flag_retry': True,
+                'asm_xadd32': True, 'asm_local_retry': False, 'asm_local_xadd': False,
+                'asm_multi_retry': False, 'asm_narrow_retry': False, 'asm_gs_retry': False,
+                'asm_unrelated_atomic': False,
                 'mixed_exit_loops': False,
                 'explicit_contract': False, 'irreducible': False}
     rows = []
@@ -68,6 +82,10 @@ def main():
         assert data[name]['instructions_unchanged']
         rows.append(dict(case=name,expected_E=int(selected),passed=1))
     assert data['irreducible']['irreducible']
+    for name in ['asm_retry32', 'asm_retry64', 'asm_flag_retry', 'asm_xadd32']:
+        assert data[name]['assembly_atomic_loops'] == 1, data[name]
+        assert data[name]['atomic'] == 1, data[name]
+    assert data['asm_unrelated_atomic']['assembly_atomic_loops'] == 0
     assert data['opaque']['call_exit_loops'] == 1
     assert data['opaque']['assembly_exit_loops'] == 0
     assert data['opaque']['unknown_call_exit_loops'] == 1

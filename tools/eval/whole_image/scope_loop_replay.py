@@ -163,7 +163,7 @@ def main():
             gzip.open(source / 'compilation-only.jsonl.gz', 'rt'))}
         indices = [int(r['image_id']) for r in selected]
         facts = []
-        for mode in ['plain', 'E']:
+        for mode in config.get('matched_modes', ['plain', 'E']):
             prepared = Path(config['prepared_' + mode])
             if mode == 'plain':
                 saved = json.load(gzip.open(source / 'prepared-image.json.gz', 'rt'))
@@ -192,7 +192,7 @@ def main():
                     for target, data in [(unit_folder / (str(index) + '.bc.gz'), final.read_bytes()),
                                          (object_folder / (str(index) + '.o.gz'), obj.read_bytes())]:
                         target.unlink(missing_ok=True); target.write_bytes(gzip.compress(data))
-            for arm in ['baseline', 'candidate']:
+            for arm in config.get('matched_images', ['baseline', 'candidate']):
                 runner.KERNEL_BUILD = work / (arm + '-image')
                 memory(raw, arm + '-' + mode + '-matched')
                 run = raw / (arm + '-' + mode); run.mkdir(exist_ok=True)

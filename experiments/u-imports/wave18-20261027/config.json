@@ -1,0 +1,244 @@
+{
+  "raw": "results/u-wave18-20261027",
+  "table": {
+    "frozen_names": "results/u-wave04-protocol-20261026/frozen-names.json",
+    "source_names": "results/wk-20261026T031352Z/source-names.gz",
+    "write_types": "results/u-wave15-20261027/after-types.tsv.gz",
+    "loops": "results/u-wave16-20261027/E-class/inventory.jsonl.gz",
+    "compiler_before": "results/u-helper-closure-20261026/compiler-before.json.gz",
+    "compiler_classes": "experiments/u-imports/wave06-loops-20261026/compiler-classes.csv",
+    "whole_image": false,
+    "post_A_D": false,
+    "cohorts": {
+      "WK": {
+        "prior": "results/u-wave17-20261027/WK-rows.jsonl.gz",
+        "additions": [
+          "results/wk-ready-shared-fields-20261026-wave36/per-function.jsonl.gz",
+          "results/wk-ready-shared-fields-20261026-wave37/per-function.jsonl.gz",
+          "results/wk-ready-shared-fields-20261026-wave38/per-function.jsonl.gz"
+        ]
+      },
+      "A": {
+        "prior": "results/u-wave17-20261027/A-rows.jsonl.gz",
+        "additions": [
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0531/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0532/functions.jsonl.gz"
+        ]
+      },
+      "B": {
+        "prior": "results/u-wave17-20261027/B-rows.jsonl.gz",
+        "additions": [
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0509/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0510/functions.jsonl.gz"
+        ]
+      },
+      "C": {
+        "prior": "results/u-wave17-20261027/C-rows.jsonl.gz",
+        "additions": [
+          "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0670/functions.jsonl.gz"
+        ]
+      }
+    },
+    "before_preparation": "results/u-wave08-20261026/baseline-preparation-refusals.json.gz"
+  },
+  "E_measurement": {
+    "source": "results/wk-20261026T031352Z",
+    "canonical": "/workspaces/canonical/20261006-2d3e88d9f",
+    "images": "results/u-l1-loop-20261026",
+    "selection": "results/u-wave18-20261027/E-selection.json",
+    "plain_source": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+    "tagged_source": "/var/tmp/ebpfos-u-wave18-20261027/source-E.bc",
+    "source_image_BTF": ".build/wk-link-image/image/vmlinux",
+    "whole_image": false,
+    "post_A_D": false,
+    "compiler_changed": false,
+    "verifier_changed": false,
+    "default_changed": false,
+    "assembly_catalog": "/workspaces/repository/.build/wk-whole-kernel/20261026T011808Z/assembly-catalog.json",
+    "prepared_plain": "/var/tmp/ebpfos-u-wave08-20261026/prepared-plain.bc",
+    "prepared_E": "/var/tmp/ebpfos-u-wave18-20261027/global-E/prepared/linked.bc",
+    "reader": "/var/tmp/ebpfos-u-wave08-20261026/reader",
+    "checker": "/var/tmp/ebpfos-u-wave08-20261026/checker"
+  },
+  "E_resume": {
+    "source": "results/wk-20261026T031352Z",
+    "canonical": "/workspaces/canonical/20261006-2d3e88d9f",
+    "images": "results/u-l1-loop-20261026",
+    "selection": "results/u-wave18-20261027/E-selection.json",
+    "plain_source": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+    "tagged_source": "/var/tmp/ebpfos-u-wave18-20261027/source-E.bc",
+    "source_image_BTF": ".build/wk-link-image/image/vmlinux",
+    "whole_image": false,
+    "post_A_D": false,
+    "compiler_changed": false,
+    "verifier_changed": false,
+    "default_changed": false,
+    "assembly_catalog": "/workspaces/repository/.build/wk-whole-kernel/20261026T011808Z/assembly-catalog.json",
+    "prepared_plain": "/var/tmp/ebpfos-u-wave08-20261026/prepared-plain.bc",
+    "prepared_E": "/var/tmp/ebpfos-u-wave18-20261027/global-E/prepared/linked.bc",
+    "reader": "/var/tmp/ebpfos-u-wave08-20261026/reader",
+    "checker": "/var/tmp/ebpfos-u-wave08-20261026/checker",
+    "matched_modes": [
+      "E"
+    ],
+    "matched_images": [
+      "candidate"
+    ]
+  },
+  "E_summary": {
+    "class_functions": 29,
+    "loop_or_work_limit_refusals": 20,
+    "other_refusals": 4,
+    "admitted_controls": 5,
+    "own_gains": 18,
+    "complete_gains": 18,
+    "paired_losses": 0,
+    "exact_WK_gains": 17,
+    "same_image_rebased_gains": 1,
+    "verifier_attempts": 116,
+    "plain_ELFs_equal_saved_WK": 56,
+    "instruction_streams_equal_saved_WK": 112,
+    "instruction_pairs_equal": 58,
+    "permission_pairs_equal": 58,
+    "effects_self_allowances": 29,
+    "effects_tagged_refusals": 29
+  },
+  "E_native_source": "results/u-wave18-20261027/source-E.bc.gz",
+  "E_selector_source": "results/u-wave18-20261027/E-source-after.tar.gz",
+  "E_selector_executable": "results/u-wave18-20261027/loops.gz",
+  "E_selector_sha256": "94ba0739c3e029d56a845a1ba30260a1cfb1d78483df32632d8dbe8865f18e2a",
+  "E_new_eligible_functions": "results/u-wave18-20261027/E-new-eligible.json",
+  "E_interruption": "results/u-wave18-20261027/E-interruption.json",
+  "E_binding_interfaces": "results/u-wave18-20261027/E-image-binding-types.json",
+  "F_replay": {
+    "source": "results/wk-20261026T031352Z",
+    "kernel_build": ".build/wk-link-image/image",
+    "before": "results/wk-20261026T031352Z/field-authority.tsv.gz",
+    "after": "results/u-wave17-20261027/retained-class-after.tsv.gz",
+    "loader": "/var/tmp/ebpfos-u-wave16-20261027/compiler/loader",
+    "functions": [
+      "__bpf_list_add",
+      "__free_slab",
+      "bpf_selem_unlink_nofail",
+      "copy_iovec_from_user",
+      "format_decode",
+      "init_header",
+      "pagerange_is_ram_callback",
+      "plist_add",
+      "plist_requeue",
+      "rt_mutex_slowlock_block",
+      "smaps_page_accumulate",
+      "software_node_graph_get_next_endpoint",
+      "split_mem_range",
+      "task_blocks_on_rt_mutex"
+    ],
+    "whole_image": false,
+    "post_A_D": false
+  },
+  "F_member_source": "results/u-wave18-20261027/F-source-after.tar.gz",
+  "F_member_executable": "results/u-wave18-20261027/field-after.gz",
+  "F_member_sha256": "af4d1926dd0bdd7e1e481f906646200e1a4c5953c58334c810239396a1a91ff4",
+  "F_member_summary": [
+    {
+      "scope": "canonical",
+      "before_rows": 3123709,
+      "after_rows": 3123711,
+      "restored_rows": 2,
+      "removed_rows": 0,
+      "changed_functions": 2,
+      "before_typed_rows": 44057,
+      "after_typed_rows": 44110,
+      "before_type_pairs": 12352,
+      "after_type_pairs": 12370,
+      "restored_type_pairs": 18,
+      "removed_type_pairs": 0
+    },
+    {
+      "scope": "prepared",
+      "before_rows": 3084082,
+      "after_rows": 3084084,
+      "restored_rows": 2,
+      "removed_rows": 0,
+      "changed_functions": 2,
+      "before_typed_rows": 51620,
+      "after_typed_rows": 51681,
+      "before_type_pairs": 14680,
+      "after_type_pairs": 14700,
+      "restored_type_pairs": 20,
+      "removed_type_pairs": 0
+    }
+  ],
+  "F_member_scans": "results/u-wave18-20261027/F-member-source-commands.json",
+  "F_policy": "results/u-wave18-20261027/F-policy-results.json",
+  "F_KVM_scope": "wave17 corrected common table on saved objects with original per-object additional rows; new member recovery tested separately on host",
+  "new_KVM_guests": 3,
+  "new_loads": 130,
+  "new_verifier_attempts": 128,
+  "whole_image": false,
+  "post_A_D": false,
+  "E_default": false,
+  "F_default": false,
+  "kernel_verifier_changed": false,
+  "BPF_backend_changed": false,
+  "source_selection_changed": true,
+  "nominal_source_member_rule_changed": true,
+  "target_body_execution": false,
+  "frozen_binding_replay": false,
+  "completed_baseline_readback": {
+    "source": "experiments/p-verifier-scope-20261026/current-source/completed-baseline",
+    "source_commit": "fd9d17b9b679d29ecf8ffe5b4f8d798a4abe4a61",
+    "files": {
+      "results.csv": "0582ba024fcbc135757e348f6a08b3abaef70a3f3b20a1f347e5b7d8d939fe34",
+      "failures.csv": "cdd47324f627745625e0e9427fc79f1c15da48b05e98326a4a3128ef36f73d8e",
+      "config.json": "b9c0ca93d7ef70f2b08c5bae567f845eeca5e37451b9d6c819e9bb967dc5a779"
+    },
+    "source_config": {
+      "source": "results/wk-20261026T031352Z",
+      "raw": "results/p-verifier-scope-20261026/completed-baseline-20261027",
+      "recorded_at": 1793072731.4142292,
+      "source_audit": {
+        "original": 20965,
+        "auxiliary": 629,
+        "compiled": 16539,
+        "own_body_admitted": 3318,
+        "closure_complete": 3070,
+        "kvm_archives": 2,
+        "kvm_loads": 11775,
+        "failed_body_evidence": 1176,
+        "compiler_failures_matching_raw_logs": 4568,
+        "failed_loads_retaining_global_success": 202,
+        "closure_fixed_point_rounds": 4,
+        "cluster_partition_and_rank": true,
+        "blocking_callee_rank": true,
+        "compiled_binding_rank": true,
+        "comparison_inputs": {
+          "linked-ir.bc": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+          "vmlinux.btf": "53549ce880af17d498f15da9b5873a7d259ff2f6e236dc8f348bf1595fb5938f",
+          "image.bzImage": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3"
+        },
+        "first_image_baseline": true,
+        "cached_load_records": 11771
+      },
+      "source_summary_SHA256": "c9ea60f63b60d097f6a56010ea34b7119cd82717d81f713e01db7429bc310296",
+      "source_audit_SHA256": "c31da3720b13dd08e118b8e3bada0cd9b16aa92bb8d22f24835f0ce921c6a56a",
+      "function_CSVs": [
+        "functions-00.csv",
+        "functions-01.csv",
+        "functions-02.csv",
+        "functions-03.csv",
+        "functions-04.csv",
+        "functions-05.csv"
+      ],
+      "previous_partial_baseline_roots": 11771,
+      "new_root_loads": 4,
+      "compiler_calls": 0,
+      "new_KVM_runs": 0,
+      "whole_image_gain_measured": false,
+      "option_landing": false,
+      "final_tiers_recorded": false
+    },
+    "new_KVM_runs": 0,
+    "post_A_D": false,
+    "failure_class_rule": "prefix before first colon, preserving the source first failure and its masking scope"
+  }
+}

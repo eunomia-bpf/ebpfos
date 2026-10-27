@@ -1,0 +1,15 @@
+function,source_id,variant,admitted,own_body_verdict,stock_verifier_attempted,ELF_equal_saved,removed_bound_rows,verifier_class,verifier_message,verifier_log_full
+copy_iovec_from_user,15216,before,False,rejected,True,True,0,pointer_provenance,R1 type=scalar expected=fp,False
+copy_iovec_from_user,15216,after,False,rejected,True,True,21,pointer_provenance,R1 type=scalar expected=fp,False
+init_header,14729,before,False,not_checked,True,True,0,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+init_header,14729,after,False,not_checked,True,True,1,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",False
+pagerange_is_ram_callback,2628,before,True,admitted,True,True,0,,,False
+pagerange_is_ram_callback,2628,after,True,admitted,True,True,16,,,False
+plist_add,20648,before,False,rejected,True,True,0,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_',False
+plist_add,20648,after,False,rejected,True,True,0,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_',False
+plist_requeue,20650,before,False,rejected,True,True,0,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+plist_requeue,20650,after,False,rejected,True,True,0,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False
+smaps_page_accumulate,14465,before,True,admitted,True,True,0,,,False
+smaps_page_accumulate,14465,after,True,admitted,True,True,0,,,False
+split_mem_range,2360,before,False,not_checked,False,True,0,unresolved_symbol,libbpf: failed to find BTF for extern 'vpanic' [34] section: -2,False
+split_mem_range,2360,after,False,not_checked,False,True,0,unresolved_symbol,libbpf: failed to find BTF for extern 'vpanic' [34] section: -2,False

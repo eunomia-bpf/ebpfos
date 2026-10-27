@@ -1,0 +1,9 @@
+cohort,path,records
+WK,results/wk-ready-shared-fields-20261026-wave36/per-function.jsonl.gz,225
+WK,results/wk-ready-shared-fields-20261026-wave37/per-function.jsonl.gz,101
+WK,results/wk-ready-shared-fields-20261026-wave38/per-function.jsonl.gz,33
+A,results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0531/functions.jsonl.gz,32
+A,results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0532/functions.jsonl.gz,36
+B,results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0509/functions.jsonl.gz,32
+B,results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0510/functions.jsonl.gz,35
+C,results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0670/functions.jsonl.gz,32

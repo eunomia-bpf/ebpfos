@@ -1,0 +1,15 @@
+function,id,original_load_object_available,reason,saved_ELF_sha256
+__bpf_list_add,8948,False,no saved complete load object,
+__free_slab,12625,False,no saved complete load object,
+bpf_selem_unlink_nofail,9445,False,no saved complete load object,
+copy_iovec_from_user,15216,True,,66b02ea4b693f49dfa4d981c0b511dc00d0bfd7d6aea5639fdeeb441bd8e58b5
+format_decode,20767,False,no saved complete load object,
+init_header,14729,True,,cae1e5701fa6d9070a63fa66533adf8e8a0aa4454ca4062faf62fc9876c6c939
+pagerange_is_ram_callback,2628,True,,0153a9f148e6e3b8054745c65155008cff371c238c253a594a8836317e3cdca1
+plist_add,20648,True,,a42b0d3237f204dad4804b3e059ff492f8dfd90e0d08945f2c058d4989de5dc3
+plist_requeue,20650,True,,1c6d65897188ae9bd93f516c332d01508b49ac82afee7f4bf15b9b3ea56228f7
+rt_mutex_slowlock_block,5075,False,no saved complete load object,
+smaps_page_accumulate,14465,True,,073dba3d3ce05e0ab7357c34e9ae33036f64f00306298d3f47eed5edb6187931
+software_node_graph_get_next_endpoint,19064,False,no saved complete load object,
+split_mem_range,2360,True,,a72624f55cd7ee57f796ecda5dc0c4408a294e50dbbe6313ad499f0035c7614d
+task_blocks_on_rt_mutex,5074,False,no saved complete load object,

@@ -1,0 +1,15 @@
+function,saved_load_available,before_own,after_own,before_complete,after_complete,removed_bound_rows,own_gain,own_loss,complete_gain,complete_loss
+__bpf_list_add,False,,,,,,0,0,0,0
+__free_slab,False,,,,,,0,0,0,0
+bpf_selem_unlink_nofail,False,,,,,,0,0,0,0
+copy_iovec_from_user,True,rejected,rejected,False,False,21,0,0,0,0
+format_decode,False,,,,,,0,0,0,0
+init_header,True,not_checked,not_checked,False,False,1,0,0,0,0
+pagerange_is_ram_callback,True,admitted,admitted,True,True,16,0,0,0,0
+plist_add,True,rejected,rejected,False,False,0,0,0,0,0
+plist_requeue,True,rejected,rejected,False,False,0,0,0,0,0
+rt_mutex_slowlock_block,False,,,,,,0,0,0,0
+smaps_page_accumulate,True,admitted,admitted,True,True,0,0,0,0,0
+software_node_graph_get_next_endpoint,False,,,,,,0,0,0,0
+split_mem_range,True,not_checked,not_checked,False,False,0,0,0,0,0
+task_blocks_on_rt_mutex,False,,,,,,0,0,0,0

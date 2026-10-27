@@ -1,0 +1,4 @@
+scope,compiled_functions,D_context_functions,D_context_originals,D_context_helpers,rewritten_units,verifier_inputs_changed,D_admission_delta_by_same_input,new_kernel_body_compilations,new_KVM_runs,final_tiers_recorded
+baseline,17026,1867,1798,69,0,0,0,0,0,False
+C_variant,17355,1950,1853,97,0,0,0,0,0,False
+C_newly_compiled,329,83,55,28,0,0,0,0,0,False

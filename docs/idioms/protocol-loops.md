@@ -74,6 +74,15 @@ base, ordinary cursor arithmetic or opaque called result stays unqualified.
 This recognizes compiler joins without changing an instruction or establishing
 the native progress premise. [Whole-source and matched measurements](../../experiments/u-imports/wave16-20261027/analysis.md).
 
+An exit can also depend on a locked scalar compare-exchange or fetch-add
+written as inline assembly. The selector queries the existing MC decoder's
+read-only footprint interface and requires one exact locked 32- or 64-bit
+memory instruction, with its result in the loop's exit dependencies. It
+does not lower the assembly. Unlocked, GS, narrow, multi-instruction and
+unrelated atomic operations remain unqualified by this rule; ordinary calls
+remain opaque. The [whole-source class and KVM comparison](../../experiments/u-imports/wave18-20261027/analysis.md)
+separate exact WK inputs from image-specific KOperation ID bindings.
+
 The compiler requires an explicit native-original input and compares the
 complete supplied source module before assigning E. This includes global
 initializers and helper/producer bodies, rather than only the loop body.

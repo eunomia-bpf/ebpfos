@@ -1,0 +1,5 @@
+original_rows,requested_rows,source_function_type_pairs,eligible_requests,added_rows,F_functions,verifier_runs,type_inventory,request_set,common_table,normalized_sha256,new_KVM_runs
+3110365,7,12352,3,3,3,0,strict,real,fixed wave17 corrected class; member rule not applied to W,a4517f6099d31f48a5c044ef11c3cfe0ce783ad93378ef7672fdeca98d1d8041,0
+3110365,7,12370,3,3,3,0,member,real,fixed wave17 corrected class; member rule not applied to W,a4517f6099d31f48a5c044ef11c3cfe0ce783ad93378ef7672fdeca98d1d8041,0
+3110365,8,12352,3,3,3,0,strict,diagnostic,fixed wave17 corrected class; member rule not applied to W,a4517f6099d31f48a5c044ef11c3cfe0ce783ad93378ef7672fdeca98d1d8041,0
+3110365,8,12370,3,3,3,0,member,diagnostic,fixed wave17 corrected class; member rule not applied to W,a4517f6099d31f48a5c044ef11c3cfe0ce783ad93378ef7672fdeca98d1d8041,0

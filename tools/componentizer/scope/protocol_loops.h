@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../debug_linkage.h"
+#include "../plan/asm_lifter.h"
 #include <llvm/ADT/PostOrderIterator.h>
 #include <llvm/Analysis/AssumptionCache.h>
 #include <llvm/Analysis/CFG.h>
@@ -17,6 +18,7 @@
 namespace ebpfos::scope {
 struct ProtocolLoops {
   unsigned loops = 0, finite = 0, observed = 0, atomic = 0, walks = 0, unknown = 0;
+  unsigned assemblyAtomic = 0;
   // Reporting only; an exit in a known loop does not explain an unknown one.
   unsigned callExits = 0, assemblyExits = 0;
   unsigned unknownCallExits = 0, unknownAssemblyExits = 0;
@@ -71,7 +73,7 @@ inline ProtocolLoops protocolLoops(llvm::Function &function) {
       else if (auto *choice = dyn_cast<SwitchInst>(terminator))
         pending.push_back(choice->getCondition());
     }
-    bool observed = false, atomic = false, walk = false;
+    bool observed = false, atomic = false, assemblyAtomic = false, walk = false;
     while (!pending.empty()) {
       auto *value = pending.pop_back_val();
       auto *instruction = dyn_cast<Instruction>(value);
@@ -82,6 +84,15 @@ inline ProtocolLoops protocolLoops(llvm::Function &function) {
       atomic |= isa<AtomicCmpXchgInst>(instruction) || isa<AtomicRMWInst>(instruction);
       if (auto *call = dyn_cast<CallBase>(instruction)) {
         callExit = true; assemblyExit |= call->isInlineAsm();
+        if (auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand())) {
+          // Query the existing MC decoder without lowering the instruction.
+          // Only an exact locked scalar CMPXCHG/XADD memory operation counts
+          // as a fresh atomic result. Opaque calls and other assembly stay so.
+          asm_lifter::AtomicWriteFootprint footprint;
+          if ((asm_lifter::liftCmpxchg(call, assembly, nullptr, nullptr, &footprint) ||
+               asm_lifter::liftXadd(call, assembly, nullptr, nullptr, &footprint)) &&
+              footprint.locked) assemblyAtomic = true;
+        }
       }
       // A called function's result is opaque here. Its name/attributes do not
       // establish a fresh observation or the source protocol's behavior.
@@ -128,7 +139,8 @@ inline ProtocolLoops protocolLoops(llvm::Function &function) {
       }
       walk |= advanced && complete;
     }
-    if (atomic) ++result.atomic;
+    if (assemblyAtomic) ++result.assemblyAtomic;
+    if (atomic || assemblyAtomic) ++result.atomic;
     else if (observed) ++result.observed;
     else if (walk) ++result.walks;
     else {

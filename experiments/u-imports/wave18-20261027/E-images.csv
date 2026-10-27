@@ -1,0 +1,3 @@
+image,sha256,KVM_enabled,new_guest_runs,loads,target_body_executed
+baseline,57888cbeca9c2d132547d23bdbc0c4a189f5a4dea817e9349823d5e0b861f119,True,1,58,False
+candidate,3d7f49626b880bcf0bb3880375b04c0e04145fb24f53753204524ed97887d303,True,1,58,False

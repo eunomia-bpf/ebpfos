@@ -34,6 +34,22 @@ class SourceWriteIdentity {
     return record && record->getTag() == dwarf::DW_TAG_structure_type &&
         !record->isForwardDecl() && !record->getName().empty() ? record : nullptr;
   }
+  static bool wholeRecordMember(llvm::DICompositeType *parent,
+                                llvm::StringRef name) {
+    using namespace llvm;
+    // A one-member struct's complete zero-offset record is also its actual
+    // source subobject. This is nominal evidence, not a layout-name guess or
+    // a pointer/bounds fact. Unions, bitfields and other members stay excluded.
+    if (parent->getElements().size() != 1) return false;
+    auto *member = dyn_cast_or_null<DIDerivedType>(parent->getElements()[0]);
+    if (!member || member->getTag() != dwarf::DW_TAG_member ||
+        member->isBitField() || member->getOffsetInBits() ||
+        member->getSizeInBits() != parent->getSizeInBits()) return false;
+    auto *child = dyn_cast_or_null<DICompositeType>(unqualified(member->getBaseType()));
+    return child && child->getTag() == dwarf::DW_TAG_structure_type &&
+        !child->isForwardDecl() && child->getName() == name &&
+        child->getSizeInBits() == parent->getSizeInBits();
+  }
 public:
   explicit SourceWriteIdentity(llvm::Module &module) {
     using namespace llvm;
@@ -79,7 +95,8 @@ public:
       if (found == arguments.end() || found->second.size() != 1) continue;
       auto *source = *found->second.begin();
       if (size.getFixedValue() == source->getSizeInBits() &&
-          recordName(record->getName()) != source->getName()) return source;
+          recordName(record->getName()) != source->getName() &&
+          !wholeRecordMember(source, recordName(record->getName()))) return source;
     }
     return nullptr;
   }

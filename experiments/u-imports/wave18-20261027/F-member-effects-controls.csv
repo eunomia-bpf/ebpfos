@@ -1,0 +1,3 @@
+case,source_child_F_eligible,F_added_rows,effects_allowed,reason,passed,verifier_runs
+same_source,True,1,True,differential_effects_within_contract,True,0
+new_child_field,True,1,False,affected_effects_differ,True,0

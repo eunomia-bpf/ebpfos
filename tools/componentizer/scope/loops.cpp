@@ -116,6 +116,7 @@ int main(int argc, char **argv) {
     report << json::Value(json::Object{{"function", function.getName()},
         {"loops", loops.loops}, {"finite", loops.finite},
         {"observed", loops.observed}, {"atomic", loops.atomic}, {"walks", loops.walks},
+        {"assembly_atomic_loops", loops.assemblyAtomic},
         {"call_exit_loops", loops.callExits}, {"assembly_exit_loops", loops.assemblyExits},
         {"unknown_call_exit_loops", loops.unknownCallExits},
         {"unknown_assembly_exit_loops", loops.unknownAssemblyExits},

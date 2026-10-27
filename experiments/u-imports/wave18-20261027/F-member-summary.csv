@@ -1,0 +1,3 @@
+scope,before_rows,after_rows,restored_rows,removed_rows,changed_functions,before_typed_rows,after_typed_rows,before_type_pairs,after_type_pairs,restored_type_pairs,removed_type_pairs
+canonical,3123709,3123711,2,0,2,44057,44110,12352,12370,18,0
+prepared,3084082,3084084,2,0,2,51620,51681,14680,14700,20,0
