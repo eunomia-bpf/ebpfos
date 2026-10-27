@@ -1,0 +1,7 @@
+arm,raw_output,assertions,possible_cpu_slots,per_cpu_maps,lru_inserts,lru_capacity,prefix16_value,prefix8_value,prefix0_value,scope
+oracle,workload.stdout.gz,44,4,2,8,4,402,401,400,"per-CPU values compared in every slot; LRU capacity and key/value checks; /16, /8, /0 and delete fallbacks; syscall API, no Linux-source admission"
+F1,workload0.stdout.gz,44,4,2,8,4,402,401,400,"per-CPU values compared in every slot; LRU capacity and key/value checks; /16, /8, /0 and delete fallbacks; syscall API, no Linux-source admission"
+F1,workload1.stdout.gz,44,4,2,8,4,402,401,400,"per-CPU values compared in every slot; LRU capacity and key/value checks; /16, /8, /0 and delete fallbacks; syscall API, no Linux-source admission"
+F1,workload2.stdout.gz,44,4,2,8,4,402,401,400,"per-CPU values compared in every slot; LRU capacity and key/value checks; /16, /8, /0 and delete fallbacks; syscall API, no Linux-source admission"
+F1,workload3.stdout.gz,44,4,2,8,4,402,401,400,"per-CPU values compared in every slot; LRU capacity and key/value checks; /16, /8, /0 and delete fallbacks; syscall API, no Linux-source admission"
+F1,workload4.stdout.gz,44,4,2,8,4,402,401,400,"per-CPU values compared in every slot; LRU capacity and key/value checks; /16, /8, /0 and delete fallbacks; syscall API, no Linux-source admission"

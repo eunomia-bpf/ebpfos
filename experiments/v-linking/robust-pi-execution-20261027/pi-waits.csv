@@ -1,0 +1,13 @@
+arm,visit,mode,retry_sleeps,observed_owner_flags,scope
+oracle,0,0,1,2147483648,successful predicate observes /proc task syscall matching word/op and stat S; WAITERS bit alone is not the predicate
+oracle,0,1,1,2147483648,successful predicate observes /proc task syscall matching word/op and stat S; WAITERS bit alone is not the predicate
+F1,0,0,1,2147483648,successful predicate observes /proc task syscall matching word/op and stat S; WAITERS bit alone is not the predicate
+F1,0,1,1,2147483648,successful predicate observes /proc task syscall matching word/op and stat S; WAITERS bit alone is not the predicate
+F1,1,0,0,2147483648,successful predicate observes /proc task syscall matching word/op and stat S; WAITERS bit alone is not the predicate
+F1,1,1,1,2147483648,successful predicate observes /proc task syscall matching word/op and stat S; WAITERS bit alone is not the predicate
+F1,2,0,1,2147483648,successful predicate observes /proc task syscall matching word/op and stat S; WAITERS bit alone is not the predicate
+F1,2,1,1,2147483648,successful predicate observes /proc task syscall matching word/op and stat S; WAITERS bit alone is not the predicate
+F1,3,0,1,2147483648,successful predicate observes /proc task syscall matching word/op and stat S; WAITERS bit alone is not the predicate
+F1,3,1,1,2147483648,successful predicate observes /proc task syscall matching word/op and stat S; WAITERS bit alone is not the predicate
+F1,4,0,1,2147483648,successful predicate observes /proc task syscall matching word/op and stat S; WAITERS bit alone is not the predicate
+F1,4,1,1,2147483648,successful predicate observes /proc task syscall matching word/op and stat S; WAITERS bit alone is not the predicate

@@ -1,0 +1,13 @@
+arm,raw_output,mode,first_owner_death,second_owner_death,not_recoverable,final_payload,sharing,scope
+oracle,workload.stdout.gz,0,130,130,131,37,private thread,four owner exits per round; consistent recovery preserves 11 then 23; second owner writes 37; unlocking without consistency makes later locking not recoverable
+oracle,workload.stdout.gz,1,130,130,131,37,shared mapping across fork,four owner exits per round; consistent recovery preserves 11 then 23; second owner writes 37; unlocking without consistency makes later locking not recoverable
+F1,workload0.stdout.gz,0,130,130,131,37,private thread,four owner exits per round; consistent recovery preserves 11 then 23; second owner writes 37; unlocking without consistency makes later locking not recoverable
+F1,workload0.stdout.gz,1,130,130,131,37,shared mapping across fork,four owner exits per round; consistent recovery preserves 11 then 23; second owner writes 37; unlocking without consistency makes later locking not recoverable
+F1,workload1.stdout.gz,0,130,130,131,37,private thread,four owner exits per round; consistent recovery preserves 11 then 23; second owner writes 37; unlocking without consistency makes later locking not recoverable
+F1,workload1.stdout.gz,1,130,130,131,37,shared mapping across fork,four owner exits per round; consistent recovery preserves 11 then 23; second owner writes 37; unlocking without consistency makes later locking not recoverable
+F1,workload2.stdout.gz,0,130,130,131,37,private thread,four owner exits per round; consistent recovery preserves 11 then 23; second owner writes 37; unlocking without consistency makes later locking not recoverable
+F1,workload2.stdout.gz,1,130,130,131,37,shared mapping across fork,four owner exits per round; consistent recovery preserves 11 then 23; second owner writes 37; unlocking without consistency makes later locking not recoverable
+F1,workload3.stdout.gz,0,130,130,131,37,private thread,four owner exits per round; consistent recovery preserves 11 then 23; second owner writes 37; unlocking without consistency makes later locking not recoverable
+F1,workload3.stdout.gz,1,130,130,131,37,shared mapping across fork,four owner exits per round; consistent recovery preserves 11 then 23; second owner writes 37; unlocking without consistency makes later locking not recoverable
+F1,workload4.stdout.gz,0,130,130,131,37,private thread,four owner exits per round; consistent recovery preserves 11 then 23; second owner writes 37; unlocking without consistency makes later locking not recoverable
+F1,workload4.stdout.gz,1,130,130,131,37,shared mapping across fork,four owner exits per round; consistent recovery preserves 11 then 23; second owner writes 37; unlocking without consistency makes later locking not recoverable

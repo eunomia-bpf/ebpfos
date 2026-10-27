@@ -391,6 +391,64 @@ static void pi_futex_calls(void)
  }
  require(munmap(alias,page)==0&&munmap(shared,page)==0,"PI shared aliases close");result("pi-futex",0);
 }
+struct robust_pi_state {pthread_mutex_t lock;int payload;};
+struct robust_pi_owner {struct robust_pi_state *state;int value;};
+static void *robust_pi_exit(void *argument)
+{
+ struct robust_pi_owner *owner=argument;int error=pthread_mutex_lock(&owner->state->lock);
+ if(!error)__atomic_store_n(&owner->state->payload,owner->value,__ATOMIC_RELEASE);
+ return (void *)(intptr_t)error; /* Exit while owning the robust mutex. */
+}
+static void robust_pi_owner_exit(struct robust_pi_state *state,int value,int shared)
+{
+ struct robust_pi_owner argument={state,value};
+ if(shared){
+  pid_t child=fork();require(child>=0,"shared robust PI owner fork");
+  if(!child)_exit((int)(intptr_t)robust_pi_exit(&argument));
+  int status;pid_t waited;do{waited=waitpid(child,&status,0);}while(waited<0&&errno==EINTR);
+  if(waited==child&&WIFEXITED(status)&&WEXITSTATUS(status))fprintf(stderr,"native-robust-pi-child,%d\n",WEXITSTATUS(status));
+  require(waited==child&&WIFEXITED(status)&&WEXITSTATUS(status)==0,"shared robust PI owner exit");
+ }else{
+  pthread_t owner;void *returned;
+  require(pthread_create(&owner,NULL,robust_pi_exit,&argument)==0,"private robust PI owner thread");
+  require(pthread_join(owner,&returned)==0&&returned==NULL,"private robust PI owner exit");
+ }
+}
+static int robust_pi_lock(struct robust_pi_state *state,int expected)
+{
+ int error=pthread_mutex_lock(&state->lock);
+ if(error!=expected)fprintf(stderr,"native-robust-pi-lock,expected=%d,actual=%d\n",expected,error);
+ require(error==expected,"robust PI lock result");return error;
+}
+static void robust_pi_calls(void)
+{
+ pthread_mutexattr_t attributes;
+ require(pthread_mutexattr_init(&attributes)==0&&pthread_mutexattr_setrobust(&attributes,PTHREAD_MUTEX_ROBUST)==0&&pthread_mutexattr_setprotocol(&attributes,PTHREAD_PRIO_INHERIT)==0,"robust PI attributes");
+ int fd=memfd_create("native-robust-pi",MFD_CLOEXEC);require(fd>=0,"robust PI shared file");
+ require(ftruncate(fd,sizeof(struct robust_pi_state))==0,"robust PI shared extent");
+ struct robust_pi_state *shared=mmap(NULL,sizeof(*shared),PROT_READ|PROT_WRITE,MAP_SHARED,fd,0);
+ require(shared!=MAP_FAILED,"robust PI shared mapping");close_fd(fd);
+ struct robust_pi_state local={0};
+ for(unsigned mode=0;mode<2;++mode){
+  struct robust_pi_state *state=mode?shared:&local;
+  require(pthread_mutexattr_setpshared(&attributes,mode?PTHREAD_PROCESS_SHARED:PTHREAD_PROCESS_PRIVATE)==0,"robust PI sharing mode");
+  require(pthread_mutex_init(&state->lock,&attributes)==0,"robust PI mutex init");
+  robust_pi_owner_exit(state,11,mode);int first=robust_pi_lock(state,EOWNERDEAD);
+  require(__atomic_load_n(&state->payload,__ATOMIC_ACQUIRE)==11,"robust PI dead owner data");
+  require(pthread_mutex_consistent(&state->lock)==0,"robust PI consistent recovery");
+  __atomic_store_n(&state->payload,23,__ATOMIC_RELEASE);require(pthread_mutex_unlock(&state->lock)==0,"robust PI recovered unlock");
+  robust_pi_lock(state,0);require(__atomic_load_n(&state->payload,__ATOMIC_ACQUIRE)==23,"robust PI recovered data");
+  require(pthread_mutex_unlock(&state->lock)==0,"robust PI healthy unlock");
+  robust_pi_owner_exit(state,37,mode);int second=robust_pi_lock(state,EOWNERDEAD);
+  require(__atomic_load_n(&state->payload,__ATOMIC_ACQUIRE)==37,"robust PI second dead owner data");
+  require(pthread_mutex_unlock(&state->lock)==0,"robust PI unlock without recovery");
+  int refused=robust_pi_lock(state,ENOTRECOVERABLE);
+  require(pthread_mutex_destroy(&state->lock)==0,"robust PI mutex destroy");
+  if(!background)printf("native-robust-pi,%u,%d,%d,%d,%d\n",mode,first,second,refused,__atomic_load_n(&state->payload,__ATOMIC_ACQUIRE));
+ }
+ require(pthread_mutexattr_destroy(&attributes)==0,"robust PI attribute cleanup");
+ require(munmap(shared,sizeof(*shared))==0,"robust PI mapping cleanup");result("robust-pi",0);
+}
 static void proc_system_calls(void)
 {
  const char *paths[]={"/proc/self/maps","/proc/self/status","/proc/self/stat","/proc/self/statm","/proc/self/limits","/proc/self/mountinfo","/proc/meminfo","/proc/vmstat","/proc/stat","/proc/uptime","/proc/loadavg","/proc/filesystems"};
@@ -815,7 +873,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  terminal_discipline_calls();sparse_file_calls();task_context_calls();pi_futex_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
+  terminal_discipline_calls();sparse_file_calls();task_context_calls();pi_futex_calls();robust_pi_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);

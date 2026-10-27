@@ -1,0 +1,2 @@
+attempt,controller_rc,errno,diagnostic,repair,scope
+oracle,0,0,all 912 foreground assertions pass,fresh native control complete,"robust PI recovery with retained PI handoff, maps, PTY, perf, sysfs and CPU lifecycle"

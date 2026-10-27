@@ -1,0 +1,112 @@
+16,13,0:13,/,/dev/pts,"rw,relatime",-,devpts,devpts,"rw,mode=600,ptmxmode=000"
+execution,image,canonical_functions,20965,functions,fixed denominator; generated versions are excluded
+lifecycle,image,system_running,3,kernel enum value,actual kernel state equals CO-RE-resolved SYSTEM_RUNNING; checked again before journal preparation
+execution,image,native_entries_switched,44088,entry bodies,same-source native code; not eBPF admissions
+execution,image,source_native_generations,2,generations,compiled IR bodies share original globals and call original entries
+execution,image,switches_and_restores,4,operations,one journal; stock text patcher; all results zero
+execution,image,entry_states_checked,220440,entry states,all JMP targets decoded independently; originals restored exactly
+execution,image,workload_matches,5,windows,all five outputs equal separate native Linux
+execution,image,stale_requests_refused,2,requests,active generation remains one
+execution,image,indirect_body_binding_refused,1,requests,ordinary native-view control succeeds; direct-only body alias is refused before an indirect task/object binding can be created
+execution,image,indirect_no_landing_pad_provider_refused,1,requests,first generation provider of each recorded direct-only source keeps its ABI and has a distinct prototype; indirect view creation refuses it
+execution,image,resolved_weak_entries,238,entry bodies,typed native bindings passed KVM publication and restore
+syscall_observation,0,completed_syscalls,3101,returns,stock ptrace; registers are never modified
+syscall_observation,0,paths_with_complete_patched_entry_sets,59,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,1,completed_syscalls,65608,returns,stock ptrace; registers are never modified
+syscall_observation,1,paths_with_complete_patched_entry_sets,59,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,2,completed_syscalls,63374,returns,stock ptrace; registers are never modified
+syscall_observation,2,paths_with_complete_patched_entry_sets,59,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,replaced,distinct_paths,59,syscall handlers,completed syscall paths in generations one and two; each recorded entry is patched
+stock_function_trace,0,retained_body_entry_records,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,0,distinct_native_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,0,distinct_source_function_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,1,retained_body_entry_records,1870997,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,1,distinct_native_bodies,1190,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,1,distinct_source_function_bodies,1190,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,2,retained_body_entry_records,896911,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,2,distinct_native_bodies,1204,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,2,distinct_source_function_bodies,1204,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,replaced,distinct_native_bodies,2394,native bodies,observed resident generation bodies; aliases verified against actual ELF entry instructions
+stock_function_trace,replaced,distinct_source_function_bodies,1803,source bodies,actual retained native entry observations; invocation of every prepared body is not established
+concurrent_workload,image,integrity_rounds,274,rounds,"file bytes/extent, pipe bytes, mapped bytes and child status checked while the full journal switches"
+concurrent_workload,image,children_drained,1,process tree,ready-acknowledged workload joined after original entries were restored
+cold_control_transport,mapped,capacity,44088,count,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+cold_control_transport,mapped,request_size,529144,bytes,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+cold_control_transport,mapped,header_size,88,bytes,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+cold_control_transport,mapped,manager_calls,264541,count,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+cold_control_transport,mapped,request_payload_bytes,25924888,bytes,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+cold_control_transport,mapped,response_payload_bytes,25924888,bytes,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+cold_control_transport,mapped,readback_ns,1267201924,ns,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+cold_control_transport,mapped,controller_ns,62379298986,ns,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+scope,image,historical_prepared_selections,14635,source selections,all complete source units supplied
+scope,image,new_Linux_source_ebpf_admissions,0,functions,native staged exceptions
+scope,image,new_native_bindings,0,entries,unchanged image and manifests
+scope,workload,additional_assertions_per_round,43,assertions,"robust PI private-thread/process-shared owner death, consistent recovery, preserved data and not-recoverable refusal"
+invocation_evidence,image,previous_distinct_source_bodies,1808,observations,stock retained entry observations; no claim of every call or inline branch
+invocation_evidence,image,current_distinct_source_bodies,1803,observations,stock retained entry observations; no claim of every call or inline branch
+invocation_evidence,image,newly_observed_source_bodies,2,observations,stock retained entry observations; no claim of every call or inline branch
+invocation_evidence,image,previous_bodies_not_retained,7,observations,stock retained entry observations; no claim of every call or inline branch
+invocation_evidence,image,union_distinct_source_bodies,1810,observations,stock retained entry observations; no claim of every call or inline branch
+invocation_evidence,image,no_retained_body_entry,12682,observations,stock retained entry observations; no claim of every call or inline branch
+invocation_evidence,image,own_native_body_observed,1798,observations,stock retained entry observations; no claim of every call or inline branch
+invocation_evidence,image,only_containing_body_observed,155,observations,stock retained entry observations; no claim of every call or inline branch
+invocation_evidence,arch/x86,no_retained_body_entry_before,1513,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,arch/x86,only_containing_body_observed_before,9,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,arch/x86,no_retained_body_entry_after,1515,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,arch/x86,only_containing_body_observed_after,9,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/events,no_retained_body_entry_before,290,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/events,only_containing_body_observed_before,12,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/events,no_retained_body_entry_after,290,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/events,only_containing_body_observed_after,12,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,drivers/acpi,no_retained_body_entry_before,1408,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,drivers/acpi,only_containing_body_observed_before,0,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,drivers/acpi,no_retained_body_entry_after,1408,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,drivers/acpi,only_containing_body_observed_after,0,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,drivers/base,no_retained_body_entry_before,592,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,drivers/base,only_containing_body_observed_before,4,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,drivers/base,no_retained_body_entry_after,592,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,drivers/base,only_containing_body_observed_after,4,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,drivers/input,no_retained_body_entry_before,436,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,drivers/input,only_containing_body_observed_before,0,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,drivers/input,no_retained_body_entry_after,436,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,drivers/input,only_containing_body_observed_after,0,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/sched,no_retained_body_entry_before,363,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/sched,only_containing_body_observed_before,11,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/sched,no_retained_body_entry_after,362,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/sched,only_containing_body_observed_after,11,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/futex,no_retained_body_entry_before,43,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/futex,only_containing_body_observed_before,1,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/futex,no_retained_body_entry_after,43,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/futex,only_containing_body_observed_after,1,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/locking,no_retained_body_entry_before,92,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/locking,only_containing_body_observed_before,0,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/locking,no_retained_body_entry_after,94,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/locking,only_containing_body_observed_after,0,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/cpu.c,no_retained_body_entry_before,38,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/cpu.c,only_containing_body_observed_before,4,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/cpu.c,no_retained_body_entry_after,38,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/cpu.c,only_containing_body_observed_after,4,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/bpf,no_retained_body_entry_before,1269,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/bpf,only_containing_body_observed_before,27,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/bpf,no_retained_body_entry_after,1269,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,kernel/bpf,only_containing_body_observed_after,27,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,drivers/tty,no_retained_body_entry_before,605,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,drivers/tty,only_containing_body_observed_before,11,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,drivers/tty,no_retained_body_entry_after,605,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,drivers/tty,only_containing_body_observed_after,11,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,fs/namespace.c,no_retained_body_entry_before,90,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,fs/namespace.c,only_containing_body_observed_before,4,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,fs/namespace.c,no_retained_body_entry_after,90,source selections,exact retained source-body evidence; no proof of nonexecution
+invocation_evidence,fs/namespace.c,only_containing_body_observed_after,4,source selections,exact retained source-body evidence; no proof of nonexecution
+BPF_controls,F1,foreground_scalar_positive_loads,5,fixture programs,"API diagnostics, not Linux-source admissions"
+BPF_controls,F1,foreground_uninitialized_return_refusals,5,fixture programs,uninitialized return; EACCES; actual raw logs retained
+BPF_controls,oracle,scalar_positive_negative_pairs,1,fixture pair,fresh separate native boot
+BPF_controls,F1,foreground_map_positive_loads,5,fixture programs,map lookup; JIT and retained map identity checked
+BPF_controls,F1,foreground_map_nullable_refusals,5,fixture programs,EACCES; map_value_or_null
+BPF_controls,F1,foreground_map_bounds_refusals,5,fixture programs,EACCES; value_size=8 off=8 size=4
+trace_retention,image,requested_per_cpu_kib,65536,KiB,stock observer buffer; default remains 8192 KiB
+trace_retention,image,actual_per_cpu_kib,65538,KiB,all five actual readbacks agree
+trace_retention,image,actual_total_kib,262152,KiB,four CPUs; stock allocation rounding
+trace_retention,image,written_entries,2767908,records,sum of stock per-window counters
+trace_retention,image,retained_entries,2767908,records,all written entries retained
+trace_retention,image,overwritten_entries,0,records,"no claim of every call, completed call or inline branch"

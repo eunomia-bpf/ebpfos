@@ -1,0 +1,8 @@
+phase,caller,cpu,completed_offline_online_cycles,scope
+F1,foreground,3,5,state 1/0/1 and execution on restarted CPU; each window matches native
+oracle,foreground,3,1,fresh separate native boot
+F1,background,2,274,completed integrity rounds; ready acknowledged and drained
+epoch,background,2,23,concurrent migration; ready acknowledged and drained
+epoch-native,background,2,2,original binding
+task,background,2,10,concurrent task transitions; ready acknowledged and drained
+task-native,background,2,2,original binding

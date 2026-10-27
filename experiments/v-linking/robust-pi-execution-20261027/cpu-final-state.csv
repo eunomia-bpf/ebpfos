@@ -1,0 +1,7 @@
+arm,online_cpu_count,online_cpus,scope
+oracle,4,0 1 2 3,actual /proc/cpuinfo after callers drain; all CPUs restored
+F1,4,0 1 2 3,actual /proc/cpuinfo after callers drain; all CPUs restored
+epoch,4,0 1 2 3,actual /proc/cpuinfo after callers drain; all CPUs restored
+epoch-native,4,0 1 2 3,actual /proc/cpuinfo after callers drain; all CPUs restored
+task,4,0 1 2 3,actual /proc/cpuinfo after callers drain; all CPUs restored
+task-native,4,0 1 2 3,actual /proc/cpuinfo after callers drain; all CPUs restored
