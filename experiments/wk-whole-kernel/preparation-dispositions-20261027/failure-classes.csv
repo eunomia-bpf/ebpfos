@@ -1,0 +1,5 @@
+stage,class,programs,scope
+dependency link,cancelled_retry,86,host preparation only; not verifier rejections
+dependency link,ABI_mismatch,11,host preparation only; not verifier rejections
+dependency link,repeated_timeout,10,host preparation only; not verifier rejections
+dependency link,prepared,4,host preparation only; not verifier rejections

@@ -1,0 +1,12 @@
+{
+  "raw": "results/wk-link-census-20261026T031352Z/preparation-dispositions-20261027",
+  "source": "results/wk-20261026T031352Z",
+  "first_failure_archive": "results/wk-20261026T031352Z/preparation-retries/014336429656/failures.json.gz",
+  "source_worker_pid": 3954492,
+  "controller_restarted": false,
+  "first_and_retry_logs_retained": true,
+  "admin_signal": "SIGKILL; actual -9 avoids poisoning the deterministic command-failure cache",
+  "compiler_and_verifier_limits_changed": false,
+  "initial_failures_have_been_finalized": true,
+  "remaining_entry_work": "all whole-image entry preparation and KVM checks still follow; no final headline yet"
+}

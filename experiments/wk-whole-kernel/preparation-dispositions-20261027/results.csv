@@ -1,0 +1,15 @@
+metric,value
+initial_dependency_link_timeouts,111
+host_command_timeout_seconds,180
+prepared_after_retry,4
+same_timeout_after_retry,10
+ABI_mismatch_after_retry,11
+cancelled_timeout_class_retries,86
+preparations_remaining,0
+prepared_load_candidates,11775
+finished_finite_loads,11771
+additional_verifier_results_needed_at_most,4
+source_worker_pid,3954492
+source_worker_restarted,False
+verifier_limits_changed,False
+kernel_body_compilations_added,0
