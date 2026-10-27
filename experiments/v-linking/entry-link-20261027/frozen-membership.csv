@@ -1,0 +1,4 @@
+cohort,names,paired_names,old_reference_prepared,current_frozen_prepared,lost,historical_gained,unpaired,scope
+3707,3707,3707,3156,3354,0,198,0,Older closed-ABI reference versus unchanged frozen source plans; gains predate this API step; no binding/verifier replay
+1997,1997,1997,1895,1993,0,98,0,Older closed-ABI reference versus unchanged frozen source plans; gains predate this API step; no binding/verifier replay
+20965,20965,20965,14635,15163,0,528,0,Older closed-ABI reference versus unchanged frozen source plans; gains predate this API step; no binding/verifier replay

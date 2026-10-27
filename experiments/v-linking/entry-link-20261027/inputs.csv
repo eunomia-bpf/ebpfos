@@ -1,0 +1,12 @@
+path,bytes,role
+/workspaces/v-inputs/entry-link-20261027/bzImage,3257344,regular reusable workspace input
+/workspaces/v-inputs/entry-link-20261027/vmlinux,78260104,regular reusable workspace input
+/workspaces/v-inputs/entry-link-20261027/config,52410,regular reusable workspace input
+/workspaces/v-inputs/entry-link-20261027/base.config,51923,regular reusable workspace input
+/workspaces/v-inputs/entry-link-20261027/Module.symvers,249479,regular reusable workspace input
+/workspaces/v-inputs/entry-link-20261027/controller,3816880,regular reusable workspace input
+/workspaces/v-inputs/entry-link-20261027/bpftool,9133008,regular reusable workspace input
+/workspaces/v-inputs/entry-link-20261027/versions.o,5856,regular reusable workspace input
+/workspaces/v-inputs/entry-link-20261027/module/entry_link_fixture.ko,200160,regular reusable workspace input
+/workspaces/v-inputs/entry-link-20261027/module/entry_link_fixture.c,2442,regular reusable workspace input
+/workspaces/v-inputs/entry-link-20261027/module/Makefile,52,regular reusable workspace input

@@ -1,0 +1,10 @@
+stage,raw_under_results/v-entry-link-20261027,failure_and_repair,guest_started
+host native-load object build,objects01.log,LSM load hook requires non-const bpf_attr; corrected function parameter,0
+host module fixture compile,module-object01.log,Linux noinline macro expands inside attribute; use __noinline__,0
+host source-unit controls,host-controls.log,RT_NATIVE_VERSION_EXTRACTOR unset; rerun with actual existing tool path: 37 pass,0
+host module modpost,module-build01.log,bzImage target did not generate Module.symvers; standard make modules supplies it,0
+host test invocation,host-no-pytest.log,system Python lacks pytest; use /var/tmp/orgt-venv/bin/python,0
+KVM boot,kvm01,decompressor halts: LOAD alignment not a multiple of 2MB; LDFLAGS_vmlinux assignment erased x86 defaults; preserve defaults with LD thread option,1
+KVM native descriptor,kvm02,positive bpf_obj_name_cpy length returned as fd; fixed the negative-error test and checked named/unnamed descriptors,1
+KVM BPF fixture preparation,kvm03,private .bss map refused by existing component ownership rule; fixture uses the typed tracing scalar argument; rule unchanged,1
+host publication preflight,publication-preflight,git whitespace check refuses CRLF CSV lines; normalize LF with identical parsed rows; no commit or guest preceded the repair,0
