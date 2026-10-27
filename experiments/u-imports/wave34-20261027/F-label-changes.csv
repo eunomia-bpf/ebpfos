@@ -1,0 +1,5 @@
+origin,index,function,field,before,after,admission_changed
+results/u-wave10-20261026/F-load,2,acpi_resource_to_address64,verifier_class,other,pointer_member_access,False
+results/u-wave10-20261026/F-load,2,acpi_resource_to_address64,load_verifier_class,other,pointer_member_access,False
+results/u-wave10-20261026/F-load,3,acpi_resource_to_address64,verifier_class,other,pointer_member_access,False
+results/u-wave10-20261026/F-load,3,acpi_resource_to_address64,load_verifier_class,other,pointer_member_access,False

@@ -1,0 +1,364 @@
+check,passed
+four paragraphs,True
+small rectangular CSV F-proposals.csv,True
+small rectangular CSV F-historical-loads.csv,True
+small rectangular CSV effects-summary.csv,True
+small rectangular CSV F-whole-field-stops.csv,True
+small rectangular CSV E-source-union.csv,True
+small rectangular CSV verifier-option-frozen.csv,True
+small rectangular CSV automatic-effects.csv,True
+small rectangular CSV E-source-frozen-subsets.csv,True
+small rectangular CSV preparation-controls.csv,True
+small rectangular CSV root-return-changes.csv,True
+small rectangular CSV frozen.csv,True
+small rectangular CSV F-historical-inputs.csv,True
+small rectangular CSV F-destination-barriers.csv,True
+small rectangular CSV F-retention.csv,True
+small rectangular CSV runtime-effects.csv,True
+small rectangular CSV whole-image-counts.csv,True
+small rectangular CSV F-remaining-barriers.csv,True
+small rectangular CSV whole-image-failure-classes.csv,True
+small rectangular CSV effects.csv,True
+small rectangular CSV study.csv,True
+small rectangular CSV source-controls.csv,True
+small rectangular CSV option-gains.csv,True
+small rectangular CSV complete-source-units.csv,True
+small rectangular CSV F-label-changes.csv,True
+small rectangular CSV E-whole-class.csv,True
+small rectangular CSV validation.csv,True
+small rectangular CSV source-inputs.csv,True
+linked evidence whole-image-failure-classes.csv,True
+linked evidence whole-image-counts.csv,True
+linked evidence option-gains.csv,True
+linked evidence root-return-changes.csv,True
+linked evidence verifier-option-frozen.csv,True
+linked evidence config.json,True
+linked evidence E-whole-class.csv,True
+linked evidence automatic-effects.csv,True
+linked evidence effects-summary.csv,True
+linked evidence complete-source-units.csv,True
+linked evidence preparation-controls.csv,True
+linked evidence E-source-frozen-subsets.csv,True
+linked evidence F-proposals.csv,True
+linked evidence F-retention.csv,True
+linked evidence F-historical-loads.csv,True
+linked evidence F-historical-inputs.csv,True
+linked evidence F-remaining-barriers.csv,True
+linked evidence F-label-changes.csv,True
+linked evidence F-destination-barriers.csv,True
+linked evidence runtime-effects.csv,True
+linked evidence source-controls.csv,True
+linked evidence source-inputs.csv,True
+linked evidence frozen.csv,True
+linked evidence study.csv,True
+linked evidence preparation-controls.csv,True
+retained measured table whole-image-failure-classes.csv,True
+retained measured table whole-image-counts.csv,True
+retained measured table option-gains.csv,True
+retained measured table root-return-changes.csv,True
+retained measured table verifier-option-frozen.csv,True
+retained measured table E-whole-class.csv,True
+retained measured table E-source-union.csv,True
+retained measured table F-proposals.csv,True
+retained measured table F-retention.csv,True
+retained measured table F-whole-field-stops.csv,True
+retained measured table F-destination-barriers.csv,True
+published complete failure classes A,True
+published complete failure classes B,True
+published complete failure classes C,True
+all 144 final source decisions pass,True
+three source gains zero losses,True
+all 72 E allowances retain limited proof,True
+only the residual class is completed,True
+150 actual checker calls completed,True
+four extraction calls,True
+two extraction calls request real direct callees,True
+retain initial plainops_references_ipsource.bc,True
+retain initial plainops_references_ipmodel.json,True
+actual stock root comparison plainops_references_ip,True
+retain initial plainftrace_find_tramp_ops_nextsource.bc,True
+retain initial plainftrace_find_tramp_ops_nextmodel.json,True
+actual stock root comparison plainftrace_find_tramp_ops_next,True
+retain initial plainpropagate_mount_busysource.bc,True
+retain initial plainpropagate_mount_busymodel.json,True
+actual stock root comparison plainpropagate_mount_busy,True
+retain initial Eops_references_ipsource.bc,True
+retain initial Eops_references_ipmodel.json,True
+actual stock root comparison Eops_references_ip,True
+retain initial Eftrace_find_tramp_ops_nextsource.bc,True
+retain initial Eftrace_find_tramp_ops_nextmodel.json,True
+actual stock root comparison Eftrace_find_tramp_ops_next,True
+retain initial Epropagate_mount_busysource.bc,True
+retain initial Epropagate_mount_busymodel.json,True
+actual stock root comparison Epropagate_mount_busy,True
+five end-to-end source-preparation controls,True
+changed callee field/contract and unknown tag still refuse,True
+ten source controls,True
+whole batch refuses incomplete member,True
+actual SourceBatches 144 decisions all pass,True
+144 actual captured input files,True
+captured source plainnative_write_cr4,True
+captured source Enative_write_cr4,True
+captured source plain__acpi_acquire_global_lock,True
+captured source E__acpi_acquire_global_lock,True
+captured source plaindelay_with_tsc,True
+captured source Edelay_with_tsc,True
+captured source plainread_hpet,True
+captured source Eread_hpet,True
+captured source plaincpuhp_ap_sync_alive,True
+captured source Ecpuhp_ap_sync_alive,True
+captured source plainwill_become_orphaned_pgrp,True
+captured source Ewill_become_orphaned_pgrp,True
+captured source plaintasklet_unlock_spin_wait,True
+captured source Etasklet_unlock_spin_wait,True
+captured source plainns_tree_lookup_rcu,True
+captured source Ens_tree_lookup_rcu,True
+captured source plainis_rlimit_overlimit,True
+captured source Eis_rlimit_overlimit,True
+captured source plainlocal_clock_noinstr,True
+captured source Elocal_clock_noinstr,True
+captured source plainkmsg_dump_rewind,True
+captured source Ekmsg_dump_rewind,True
+captured source plain__printk_cpu_sync_wait,True
+captured source E__printk_cpu_sync_wait,True
+captured source plaindevkmsg_llseek,True
+captured source Edevkmsg_llseek,True
+captured source plainktime_real_to_base_clock,True
+captured source Ektime_real_to_base_clock,True
+captured source plainktime_get_resolution_ns,True
+captured source Ektime_get_resolution_ns,True
+captured source plainktime_get_coarse_with_offset,True
+captured source Ektime_get_coarse_with_offset,True
+captured source plainktime_get_coarse_real_ts64,True
+captured source Ektime_get_coarse_real_ts64,True
+captured source plainktime_expiry_to_cycles,True
+captured source Ektime_expiry_to_cycles,True
+captured source plainktime_get_coarse_real_ts64_mg,True
+captured source Ektime_get_coarse_real_ts64_mg,True
+captured source plainget_pi_state,True
+captured source Eget_pi_state,True
+captured source plainops_references_ip,True
+captured source Eops_references_ip,True
+captured source plainftrace_lookup_ip,True
+captured source Eftrace_lookup_ip,True
+captured source plainhash_contains_ip,True
+captured source Ehash_contains_ip,True
+captured source plainops_equal,True
+captured source Eops_equal,True
+captured source plainftrace_find_tramp_ops_next,True
+captured source Eftrace_find_tramp_ops_next,True
+captured source plaintrace_pid_list_is_set,True
+captured source Etrace_pid_list_is_set,True
+captured source plainbpf_link_inc_not_zero,True
+captured source Ebpf_link_inc_not_zero,True
+captured source plainbpf_task_acquire,True
+captured source Ebpf_task_acquire,True
+captured source plainlookup_nulls_elem_raw,True
+captured source Elookup_nulls_elem_raw,True
+captured source plainlookup_elem_raw,True
+captured source Elookup_elem_raw,True
+captured source plainis_range_tree_set,True
+captured source Eis_range_tree_set,True
+captured source plainebpfos_binding_invocation_enter,True
+captured source Eebpfos_binding_invocation_enter,True
+captured source plainebpfos_binding_invocation_exit,True
+captured source Eebpfos_binding_invocation_exit,True
+captured source plainebpfos_binding_retire,True
+captured source Eebpfos_binding_retire,True
+captured source plainebpfos_component_gate_try_enter,True
+captured source Eebpfos_component_gate_try_enter,True
+captured source plainrefcount_inc_not_zero,True
+captured source Erefcount_inc_not_zero,True
+captured source plainfind_uprobe_rcu,True
+captured source Efind_uprobe_rcu,True
+captured source plainprocess_shares_mm,True
+captured source Eprocess_shares_mm,True
+captured source plainvma_interval_tree_iter_first,True
+captured source Evma_interval_tree_iter_first,True
+captured source plainanon_vma_interval_tree_iter_first,True
+captured source Eanon_vma_interval_tree_iter_first,True
+captured source plaininode_set_flags,True
+captured source Einode_set_flags,True
+captured source plainfind_filesystem,True
+captured source Efind_filesystem,True
+captured source plain__lookup_mnt,True
+captured source E__lookup_mnt,True
+captured source plaininode_query_iversion,True
+captured source Einode_query_iversion,True
+captured source plaininode_maybe_inc_iversion,True
+captured source Einode_maybe_inc_iversion,True
+captured source plainpropagate_mount_busy,True
+captured source Epropagate_mount_busy,True
+captured source plainpipe_clear_nowait,True
+captured source Epipe_clear_nowait,True
+captured source plainrefcount_inc_not_zero.15179,True
+captured source Erefcount_inc_not_zero.15179,True
+captured source plainrefcount_inc_not_zero.15343,True
+captured source Erefcount_inc_not_zero.15343,True
+captured source plainkernfs_get_active,True
+captured source Ekernfs_get_active,True
+captured source plainrefcount_dec_not_one,True
+captured source Erefcount_dec_not_one,True
+captured source plainerrseq_set,True
+captured source Eerrseq_set,True
+captured source plain__genradix_iter_peek_prev,True
+captured source E__genradix_iter_peek_prev,True
+captured source plain__genradix_iter_peek,True
+captured source E__genradix_iter_peek,True
+captured source plainacpi_map_vaddr_lookup,True
+captured source Eacpi_map_vaddr_lookup,True
+captured source plainacpi_data_get_property,True
+captured source Eacpi_data_get_property,True
+captured source plainacpi_ps_get_depth_next,True
+captured source Eacpi_ps_get_depth_next,True
+captured source plainpnp_possible_config,True
+captured source Epnp_possible_config,True
+captured source plainldsem_down_read_trylock,True
+captured source Eldsem_down_read_trylock,True
+captured source plainklist_iter_init_node,True
+captured source Eklist_iter_init_node,True
+captured source plainkobject_get_unless_zero,True
+captured source Ekobject_get_unless_zero,True
+captured source plainradix_tree_tag_get,True
+captured source Eradix_tree_tag_get,True
+captured source plain__radix_tree_lookup,True
+captured source E__radix_tree_lookup,True
+captured source plainrb_next_postorder,True
+captured source Erb_next_postorder,True
+captured source plainrb_first_postorder,True
+captured source Erb_first_postorder,True
+captured source plaintry_get_uprobe,True
+captured source Etry_get_uprobe,True
+captured source plainktime_get_coarse_ts64,True
+captured source Ektime_get_coarse_ts64,True
+captured source plainktime_get_with_offset,True
+captured source Ektime_get_with_offset,True
+captured source plainktime_get_snapshot,True
+captured source Ektime_get_snapshot,True
+captured source plainktime_get_raw,True
+captured source Ektime_get_raw,True
+captured source plainktime_get,True
+captured source Ektime_get,True
+captured source plainktime_get_update_offsets_now,True
+captured source Ektime_get_update_offsets_now,True
+no verifier or execution changes,True
+measured framework source tools/eval/whole_image/scope_loop_replay.py,True
+measured framework source tools/eval/whole_image/test_scope_source_effects.py,True
+fresh complete source name list original3707,True
+fresh complete source name list current1997,True
+5704 actual frozen source decisions,True
+complete study result 0,True
+complete study result 1,True
+complete study result 2,True
+complete study result 3,True
+complete study result 4,True
+complete study result 5,True
+complete study result 6,True
+complete study result 7,True
+complete study result 8,True
+complete study result 9,True
+complete study result 10,True
+complete study result 11,True
+complete study result 12,True
+complete study result 13,True
+complete study result 14,True
+complete study result 15,True
+complete study result 16,True
+complete study result 17,True
+complete study result 18,True
+complete study result 19,True
+complete study result 20,True
+complete study result 21,True
+complete study result 22,True
+complete study result 23,True
+complete study result 24,True
+complete study result 25,True
+complete study result 26,True
+complete study result 27,True
+complete study result 28,True
+complete study result 29,True
+complete study result 30,True
+complete study result 31,True
+complete study result 32,True
+complete study result 33,True
+complete study result 34,True
+complete study result 35,True
+complete study result 36,True
+complete study result 37,True
+complete study result 38,True
+complete study result 39,True
+complete study result 40,True
+complete study result 41,True
+complete study result 42,True
+complete study result 43,True
+complete study result 44,True
+complete study result 45,True
+complete study result 46,True
+complete study result 47,True
+complete study result 48,True
+complete study result 49,True
+complete study result 50,True
+complete study result 51,True
+complete study result 52,True
+complete study result 53,True
+complete study result 54,True
+complete study result 55,True
+complete study result 56,True
+complete study result 57,True
+complete study result 58,True
+complete study result 59,True
+complete study result 60,True
+complete study result 61,True
+complete study result 62,True
+complete study result 63,True
+complete study result 64,True
+complete study result 65,True
+complete study result 66,True
+complete study result 67,True
+complete study result 68,True
+complete study result 69,True
+complete study result 70,True
+complete study result 71,True
+complete study result 72,True
+complete study result 73,True
+complete study result 74,True
+complete study result 75,True
+complete study result 76,True
+complete study result 77,True
+complete study result 78,True
+complete study result 79,True
+complete study result 80,True
+complete study result 81,True
+complete study result 82,True
+complete study result 83,True
+complete study result 84,True
+complete study result 85,True
+complete study result 86,True
+complete study result 87,True
+complete study result 88,True
+complete study result 89,True
+complete study result 90,True
+complete study result 91,True
+complete study result 92,True
+complete study result 93,True
+complete study result 94,True
+complete study result 95,True
+complete study result 96,True
+complete study result 97,True
+complete study result 98,True
+complete study result 99,True
+complete study result 100,True
+complete study result 101,True
+complete study result 102,True
+study retains 103/23/3,True
+sixteen historical raw F-class requests reparsed,True
+all five historical controls equal current WK ELF,True
+three plain-F pairs remain rejected,True
+four diagnostic labels change without verdict changes,True
+current F proposals remain uninstalled A,True
+current F proposals remain uninstalled B,True
+current F proposals remain uninstalled C,True
+retained host diagnostics measurement-sources.tar.gz,True
+retained host diagnostics source-batches.tar.gz,True
+retained host diagnostics partial-batch.tar.gz,True
+retained host diagnostics preparation-controls-final3.tar.gz,True

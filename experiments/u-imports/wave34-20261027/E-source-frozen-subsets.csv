@@ -1,0 +1,3 @@
+name_list,names,class_members,initial_tagged_allowed,final_tagged_allowed,source_losses,full_frozen_source_checks,verifier_admission_replayed,in_place_binding_replayed
+old,3707,31,31,31,0,True,False,False
+new,1997,0,0,0,0,True,False,False

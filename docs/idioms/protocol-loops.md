@@ -14,9 +14,15 @@ globals, source types, argument attributes, other contracts, source-location
 values and loop-hint values. Debug-node sharing and empty retained-node lists
 may have equivalent representations after scope rebasing. Supplied sources
 and emitted programs retain their declarations. Callee declarations without
-the definition and complete E record remain outside this comparison. A match
-establishes no native progress premise or execution proof, and grants no
-pointer, field or stored-value authority.
+the definition and complete E record remain outside this comparison. The
+[complete-source preparation](../../experiments/u-imports/wave34-20261027/analysis.md)
+retries an interface refusal with the source unit reader's existing
+`--direct-call-closure` option, retaining the initial inputs and decisions.
+It supplies the actual definitions from each original source image only to
+the source checker; compiled calls and verifier inputs are unchanged. Unknown
+contracts and changed callee effects still refuse. A match establishes no
+native progress premise or execution proof, and grants no pointer, field or
+stored-value authority.
 
 ## Contract and state comparison
 

@@ -100,25 +100,46 @@ def main():
         return
     if args.phase == 'effects':
         names = [row['function'] for row in selected]; models = {}; decisions = []
-        for mode, key in [('plain', 'plain_source'), ('E', 'tagged_source')]:
-            memory(raw, mode + '-effects-extract')
-            folder = work / ('effects-native-' + mode)
+        def derive(mode, key, roots, *, closure=False):
+            label = mode + ('-complete' if closure else '')
+            memory(raw, label + '-effects-extract')
+            folder = work / ('effects-native-' + label)
             command([build / 'units', '--input', config[key], '--out', folder,
-                     '--select-function', ','.join(names), '--preserve-root-inlining',
+                     '--select-function', ','.join(roots), '--preserve-root-inlining',
+                     *(['--direct-call-closure'] if closure else []),
                      '--linker-map', canonical / 'linker.map'])
             inventory = {row['function']: row['id'] for row in
                          csv.DictReader((folder / 'functions-0.tsv').open(), delimiter='\t')}
-            for name in names:
-                unit = folder / (inventory[name] + '.bc'); model = work / (mode + '-' + name + '-model.json')
+            for name in roots:
+                unit = folder / (inventory[name] + '.bc'); model = work / (label + '-' + name + '-model.json')
                 command([config['reader'], '--input', unit, '--function', name,
                          '--shared-state', '--differential', '--output', model])
                 models[mode, name] = json.loads(model.read_text())
                 for leaf, data in [('source.bc', unit.read_bytes()), ('model.json', model.read_bytes())]:
+                    if closure:
+                        previous = raw / (mode + '-' + name + '-' + leaf + '.gz')
+                        shutil.copyfile(previous, raw / (mode + '-' + name + '-initial-' + leaf + '.gz'))
                     (raw / (mode + '-' + name + '-' + leaf + '.gz')).write_bytes(gzip.compress(data))
-        for name in names:
-            decisions.append(dict(function=name, **{label: json.loads(command([config['checker']],
+        def check(name):
+            return dict(function=name, **{label: json.loads(command([config['checker']],
                 json.dumps(dict(old=models['plain', name], new=models[mode, name]))))
-                for label, mode in [('unchanged_source', 'plain'), ('tagged_preparation', 'E')]}))
+                for label, mode in [('unchanged_source', 'plain'), ('tagged_preparation', 'E')]})
+        for mode, key in [('plain', 'plain_source'), ('E', 'tagged_source')]:
+            derive(mode, key, names)
+        decisions = [check(name) for name in names]
+        save(raw / 'effects-initial.json', decisions)
+        # An extracted declaration cannot justify normalizing its definition's
+        # progress record. Supply the real callees from the same source image;
+        # the unchanged checker still checks their code and every contract.
+        retry = [row['function'] for row in decisions
+                 if row['unchanged_source']['allowed'] and
+                 row['tagged_preparation'].get('reason') == 'source_interface_differs']
+        if retry:
+            for mode, key in [('plain', 'plain_source'), ('E', 'tagged_source')]:
+                derive(mode, key, retry, closure=True)
+            complete = {name: check(name) for name in retry}
+            decisions = [complete.get(row['function'], row) for row in decisions]
+        save(raw / 'effects-source-preparation.json', dict(direct_call_closure=retry))
         save(raw / 'effects.json', decisions)
         return
     if args.phase == 'recompile':

@@ -1,0 +1,6 @@
+function,source_id,origin,control_ELF_equal_current_WK,control_instructions_equal_current_WK,new_code_generation,new_verdict_transfer
+x86_pmu_add,177,results/u-matched-inputs-20261026/replay,True,True,False,False
+cyc2ns_init_secondary_cpus,1266,results/u-matched-inputs-20261026/replay,True,True,False,False
+hrtimers_cpu_starting,6379,results/u-matched-inputs-20261026/replay,True,True,False,False
+hrtimers_init,6381,results/u-matched-inputs-20261026/replay,True,True,False,False
+acpi_resource_to_address64,16948,results/u-wave10-20261026/F-load,True,True,False,False

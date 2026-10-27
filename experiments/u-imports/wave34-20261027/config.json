@@ -1,0 +1,79 @@
+{
+  "raw": "results/u-wave34-20261027",
+  "prior": "experiments/u-imports/wave33-20261027/analysis.md",
+  "scope": "source comparison input preparation for the complete 72-member E source class",
+  "automatic_effects": {
+    "source_functions": 72,
+    "initial_decisions": 144,
+    "initial_allowed": 141,
+    "retry_functions": 3,
+    "additional_checker_calls": 6,
+    "final_decisions": 144,
+    "final_allowed": 144,
+    "source_check_gains": 3,
+    "source_check_losses": 0,
+    "new_kernel_body_gains": 0,
+    "new_verifier_loads": 0,
+    "new_KVM_runs": 0
+  },
+  "runtime_source_batch": {
+    "comparisons": 144,
+    "allowed": 144,
+    "source_functions": 72,
+    "seconds": 16.309033431112766,
+    "checker": "/var/tmp/ebpfos-u-wave33-20261027/effects-cache/contract/8c78e4a313b673dc8da220083744eea381e5db1a64612c52e050b3309f713aa0",
+    "checker_SHA256": "1c80f54c9ab89c72cca5c6532384db9a41c228f439b99583bf2e0cdf3d6af3cf"
+  },
+  "source_controls": 10,
+  "preparation_controls": 5,
+  "fresh_frozen_names": 5704,
+  "fresh_real_study_pairs": 103,
+  "fresh_real_study_checkable": 23,
+  "fresh_real_study_allowed": 3,
+  "real_study_full_JSON_unchanged": true,
+  "source_checker_changed": false,
+  "source_checker": {
+    "binary": "/var/tmp/ebpfos-u-wave33-20261027/effects-cache/contract/8c78e4a313b673dc8da220083744eea381e5db1a64612c52e050b3309f713aa0",
+    "SHA256": "1c80f54c9ab89c72cca5c6532384db9a41c228f439b99583bf2e0cdf3d6af3cf",
+    "seconds": 29.05711041111499
+  },
+  "new_framework_code": true,
+  "source_hashes": {
+    "tools/eval/whole_image/scope_loop_replay.py": "4ee7da8ee585c9957d51977ccd777861a5f19ab1013e4a3265c9215b6c2b3c07",
+    "tools/eval/whole_image/test_scope_source_effects.py": "7795fd127166cd2e7e3dd9659cd98c9378f1f92d26b0b7126acc5181c8d64fe4"
+  },
+  "frozen_units_SHA256": "a241ee4726dbb153446b81a47183a639a3561502f3d659b0cf7f93c397b0a60c",
+  "reader_SHA256": "124b08a23141f145ed19ca63cd56c72590449b7f9152f606eb8d3d610e75c9c2",
+  "tools": {
+    "llvm_version": "18.1.3",
+    "compiler": "frozen wave24 tools; not rebuilt",
+    "verifier": "existing Linux 7.1.8 generic E patch; no new load",
+    "inherited_subprogram_limit": 2048,
+    "inherited_instruction_limit": 1000000,
+    "stock_256_tested": false
+  },
+  "F": {
+    "field_stops": 17,
+    "proposals": 8,
+    "original_writers": 3,
+    "withheld": 9,
+    "materializer_rerun": false,
+    "installed_here": 0,
+    "historical_raw_requests_reparsed": 16,
+    "historical_original_pairs": 3,
+    "historical_F_dependent_gains": 0,
+    "new_F_loads": 0,
+    "new_verdict_transfer": false
+  },
+  "new_compiler": false,
+  "new_kernel": false,
+  "new_verifier_rule": false,
+  "new_verifier_budget": false,
+  "new_default": false,
+  "new_KVM_runs": 0,
+  "target_body_execution": false,
+  "whole_image_E_gain_measured": false,
+  "composed_A_D": false,
+  "final_tiers_assigned": false,
+  "in_place_binding_replayed": false
+}

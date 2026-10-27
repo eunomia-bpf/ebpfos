@@ -1,0 +1,4 @@
+function,origin,before_body,after_F_body,before_failure,after_F_failure,after_F_message,added_rows,removed_rows,body_gain,complete_gain,new_KVM_run,whole_image_gain
+cyc2ns_init_secondary_cpus,results/u-matched-inputs-20261026/replay,rejected,rejected,field_authority,offset_bounds,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,0,0,0,False,False
+hrtimers_cpu_starting,results/u-matched-inputs-20261026/replay,rejected,rejected,field_authority,memory_bounds,access beyond the end of member softirq_activated (mend:21) in struct hrtimer_cpu_base with off 20 size 2,1,0,0,0,False,False
+acpi_resource_to_address64,results/u-wave10-20261026/F-load,rejected,rejected,field_authority,pointer_member_access,cannot access ptr member string_ptr with moff 3 in struct acpi_resource_source with off 3 size 1,1,0,0,0,False,False

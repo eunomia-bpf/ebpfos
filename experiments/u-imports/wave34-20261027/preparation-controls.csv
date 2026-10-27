@@ -1,0 +1,6 @@
+case,initial_allowed,allowed,expected_allowed,direct_call_closure,passed
+unchanged,True,True,True,False,True
+E-callee-record,False,True,True,True,True
+changed-callee-field,False,False,False,True,True
+unknown-loop-contract,False,False,False,True,True
+changed-callee-contract,False,False,False,True,True

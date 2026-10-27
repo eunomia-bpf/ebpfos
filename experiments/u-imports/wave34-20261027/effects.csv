@@ -1,0 +1,7 @@
+function,comparison,checkable,allowed,reason,protocol_record_only,identical_ir,protocol_progress_proved,new_verifier_load,target_body_execution
+ops_references_ip,unchanged_source,True,True,differential_effects_within_contract,False,True,False,False,False
+ops_references_ip,E_complete_direct_source,True,True,differential_effects_within_contract,True,False,False,False,False
+ftrace_find_tramp_ops_next,unchanged_source,True,True,differential_effects_within_contract,False,True,False,False,False
+ftrace_find_tramp_ops_next,E_complete_direct_source,True,True,differential_effects_within_contract,True,False,False,False,False
+propagate_mount_busy,unchanged_source,True,True,differential_effects_within_contract,False,True,False,False,False
+propagate_mount_busy,E_complete_direct_source,True,True,differential_effects_within_contract,True,False,False,False,False

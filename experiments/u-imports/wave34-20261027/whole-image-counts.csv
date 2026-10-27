@@ -1,0 +1,16 @@
+option,inventory,functions,compiled,independent_body_proofs,own_body_verdict_admitted,root_loads,root_zero_returns,zero_without_body_proof,whole_image,composed_A_D
+WK,all,21594,17026,3376,3376,11775,3180,2,True,False
+WK,originals,20965,16539,3318,3318,11527,3122,2,True,False
+WK,helpers,629,487,58,58,248,58,0,True,False
+A,all,21594,17025,3106,3106,11892,2889,1,True,False
+A,originals,20965,16538,3048,3048,11628,2832,1,True,False
+A,helpers,629,487,58,58,264,57,0,True,False
+B,all,21594,17026,3097,3097,11769,2927,1,True,False
+B,originals,20965,16539,3039,3039,11520,2869,1,True,False
+B,helpers,629,487,58,58,249,58,0,True,False
+C,all,21594,17355,3387,3387,12366,3180,2,True,False
+C,originals,20965,16838,3329,3329,12070,3122,2,True,False
+C,helpers,629,517,58,58,296,58,0,True,False
+D,all,21594,17026,3376,3376,11775,3180,2,True,False
+D,originals,20965,16539,3318,3318,11527,3122,2,True,False
+D,helpers,629,487,58,58,248,58,0,True,False
