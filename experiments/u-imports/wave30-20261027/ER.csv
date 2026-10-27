@@ -1,0 +1,7 @@
+image,function,before_body,after_body,before_rc,after_rc,body_gain,complete_load_gain,protocol_rule_used,before_failure,after_failure,after_failure_message,before_load_failure,after_load_failure,before_failed_subprogram,after_failed_subprogram,instructions_equal,permissions_equal,whole_image_gain,final_tier_assigned
+baseline,exact_lock,admitted,admitted,-7,-7,0,0,False,,,,verifier_limit,verifier_limit,kobject_get_unless_zero,kobject_get_unless_zero,True,True,False,False
+baseline,inode_set_ctime_deleg,admitted,admitted,-22,-22,0,0,False,,,,loop_bound,loop_bound,ktime_get_coarse_real_ts64_mg,ktime_get_coarse_real_ts64_mg,True,True,False,False
+baseline,acpi_dev_get_property,admitted,admitted,-22,-22,0,0,False,,,,loop_bound,loop_bound,acpi_data_get_property,acpi_data_get_property,True,True,False,False
+candidate,exact_lock,admitted,admitted,-7,-22,0,0,True,,,,verifier_limit,return_abi,kobject_get_unless_zero,kobject_get_unless_zero,True,True,False,False
+candidate,inode_set_ctime_deleg,admitted,admitted,-22,0,0,1,True,,,,loop_bound,,ktime_get_coarse_real_ts64_mg,,True,True,False,False
+candidate,acpi_dev_get_property,admitted,admitted,-22,-22,0,0,True,,,,loop_bound,loop_bound,acpi_data_get_property,strcmp,True,True,False,False

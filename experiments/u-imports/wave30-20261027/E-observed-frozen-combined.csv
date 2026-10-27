@@ -1,0 +1,7 @@
+experiment_group,name_list,names,selected,body_gains,complete_gains,whole_frozen_replay,binding_replay
+native_write_cr4,old,3707,3,0,3,False,False
+native_write_cr4,new,1997,0,0,0,False,False
+native_write_cr4,previous1465,1465,0,0,0,False,False
+residual_WK_callers,old,3707,0,0,0,False,False
+residual_WK_callers,new,1997,0,0,0,False,False
+residual_WK_callers,previous1465,1465,0,0,0,False,False

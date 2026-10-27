@@ -1,0 +1,9 @@
+source_facts_measured_in,source_inventory_rerun,option,function,image_prepared_id,role,plain_eligible,prepared_E_present,loops,finite_loops,volatile_or_atomic_load_exit_loops,atomic_loops,pointer_walk_loops,unknown_loops,unknown_call_exit_loops,native_progress_assumed,new_verifier_rule
+wave28-20261027,False,WK,native_write_cr4,1495,provider,True,True,1,0,1,0,0,0,0,True,False
+wave28-20261027,False,WK,__native_tlb_flush_global,723,caller,False,False,0,0,0,0,0,0,0,False,False
+wave28-20261027,False,WK,enable_lass,1494,caller,False,False,0,0,0,0,0,0,0,False,False
+wave28-20261027,False,WK,cr4_update_irqsoff,1496,caller,False,False,0,0,0,0,0,0,0,False,False
+wave28-20261027,False,WK,cr4_init,1498,caller,False,False,0,0,0,0,0,0,0,False,False
+wave28-20261027,False,WK,do_flush_tlb_all,2529,caller,False,False,0,0,0,0,0,0,0,False,False
+wave28-20261027,False,WK,__flush_tlb_all,2530,caller,False,False,0,0,0,0,0,0,0,False,False
+wave28-20261027,False,WK,__cpa_flush_all,2559,caller,False,False,0,0,0,0,0,0,0,False,False

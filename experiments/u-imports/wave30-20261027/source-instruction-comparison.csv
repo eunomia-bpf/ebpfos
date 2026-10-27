@@ -1,0 +1,9 @@
+function,llvm_diff_rc,llvm_diff_empty,plain_E_eligible,prepared_E_present,new_declaration_by_inventory,native_plain_id,native_prepared_id,image_prepared_id,compiler_or_execution_proof,measured_in,rerun_here
+native_write_cr4,0,True,True,True,False,1493,1493,1495,False,wave28-20261027,False
+__native_tlb_flush_global,0,True,False,False,False,723,723,723,False,wave28-20261027,False
+enable_lass,0,True,False,False,False,1492,1492,1494,False,wave28-20261027,False
+cr4_update_irqsoff,0,True,False,False,False,1494,1494,1496,False,wave28-20261027,False
+cr4_init,0,True,False,False,False,1496,1496,1498,False,wave28-20261027,False
+do_flush_tlb_all,0,True,False,False,False,2524,2524,2529,False,wave28-20261027,False
+__flush_tlb_all,0,True,False,False,False,2525,2525,2530,False,wave28-20261027,False
+__cpa_flush_all,0,True,False,False,False,2554,2554,2559,False,wave28-20261027,False

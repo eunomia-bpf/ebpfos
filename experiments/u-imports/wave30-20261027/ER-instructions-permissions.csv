@@ -1,0 +1,7 @@
+image,function,plain_ELF_equal_saved,plain_E_instructions_equal,plain_E_permissions_equal,new_F_grants
+baseline,exact_lock,True,True,True,0
+baseline,inode_set_ctime_deleg,True,True,True,0
+baseline,acpi_dev_get_property,True,True,True,0
+candidate,exact_lock,True,True,True,0
+candidate,inode_set_ctime_deleg,True,True,True,0
+candidate,acpi_dev_get_property,True,True,True,0

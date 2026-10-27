@@ -1,0 +1,3 @@
+validation,checks,passed,raw_report
+primary-validation.json,215,True,results/u-wave30-20261027/primary-validation.json
+combined-validation.json,167,True,results/u-wave30-20261027/combined-validation.json

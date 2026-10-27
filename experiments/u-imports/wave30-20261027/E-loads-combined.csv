@@ -1,0 +1,41 @@
+experiment_group,image,index,function,variant,rc,own_body_verdict,protocol_rule_used,verifier_class,verifier_message,load_verifier_class,load_verifier_message,failed_subprogram
+native_write_cr4,baseline,0,__native_tlb_flush_global,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,baseline,1,__native_tlb_flush_global,E,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,baseline,2,enable_lass,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,baseline,3,enable_lass,E,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,baseline,4,cr4_update_irqsoff,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,baseline,5,cr4_update_irqsoff,E,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,baseline,6,cr4_init,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,baseline,7,cr4_init,E,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,baseline,8,do_flush_tlb_all,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,baseline,9,do_flush_tlb_all,E,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,baseline,10,__flush_tlb_all,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,baseline,11,__flush_tlb_all,E,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,baseline,12,__cpa_flush_all,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,baseline,13,__cpa_flush_all,E,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,candidate,0,__native_tlb_flush_global,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,candidate,1,__native_tlb_flush_global,E,0,admitted,True,,,,,
+native_write_cr4,candidate,2,enable_lass,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,candidate,3,enable_lass,E,0,admitted,True,,,,,
+native_write_cr4,candidate,4,cr4_update_irqsoff,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,candidate,5,cr4_update_irqsoff,E,0,admitted,True,,,,,
+native_write_cr4,candidate,6,cr4_init,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,candidate,7,cr4_init,E,0,admitted,True,,,,,
+native_write_cr4,candidate,8,do_flush_tlb_all,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,candidate,9,do_flush_tlb_all,E,0,admitted,True,,,,,
+native_write_cr4,candidate,10,__flush_tlb_all,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,candidate,11,__flush_tlb_all,E,0,admitted,True,,,,,
+native_write_cr4,candidate,12,__cpa_flush_all,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,native_write_cr4
+native_write_cr4,candidate,13,__cpa_flush_all,E,0,admitted,True,,,,,
+residual_WK_callers,baseline,0,exact_lock,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,kobject_get_unless_zero
+residual_WK_callers,baseline,1,exact_lock,E,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,kobject_get_unless_zero
+residual_WK_callers,baseline,2,inode_set_ctime_deleg,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 97,ktime_get_coarse_real_ts64_mg
+residual_WK_callers,baseline,3,inode_set_ctime_deleg,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 97,ktime_get_coarse_real_ts64_mg
+residual_WK_callers,baseline,4,acpi_dev_get_property,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 83,acpi_data_get_property
+residual_WK_callers,baseline,5,acpi_dev_get_property,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 83,acpi_data_get_property
+residual_WK_callers,candidate,0,exact_lock,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,kobject_get_unless_zero
+residual_WK_callers,candidate,1,exact_lock,E,-22,admitted,True,,,return_abi,At subprogram exit the register R0 is not a scalar value (trusted_ptr_),kobject_get_unless_zero
+residual_WK_callers,candidate,2,inode_set_ctime_deleg,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 97,ktime_get_coarse_real_ts64_mg
+residual_WK_callers,candidate,3,inode_set_ctime_deleg,E,0,admitted,True,,,,,
+residual_WK_callers,candidate,4,acpi_dev_get_property,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 83,acpi_data_get_property
+residual_WK_callers,candidate,5,acpi_dev_get_property,E,-22,admitted,True,,,loop_bound,infinite loop detected at insn 201,strcmp

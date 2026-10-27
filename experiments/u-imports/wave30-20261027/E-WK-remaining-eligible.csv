@@ -1,0 +1,3 @@
+function,measured_in,actual_rule_used,after_body,after_rc,failed_subprogram,failure,complete_load_gain,source_of_verdict,whole_image_gain
+exact_lock,wave30-20261027,True,admitted,-22,kobject_get_unless_zero,return_abi,0,fresh caller-context KVM load,False
+acpi_dev_get_property,wave30-20261027,True,admitted,-22,strcmp,loop_bound,0,fresh caller-context KVM load,False

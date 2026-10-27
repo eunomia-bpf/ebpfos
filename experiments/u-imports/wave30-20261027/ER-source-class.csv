@@ -1,0 +1,7 @@
+source_facts_measured_in,source_inventory_rerun,option,function,image_prepared_id,role,plain_eligible,prepared_E_present,loops,finite_loops,volatile_or_atomic_load_exit_loops,atomic_loops,pointer_walk_loops,unknown_loops,unknown_call_exit_loops,native_progress_assumed,new_verifier_rule
+wave30-20261027,True,WK,acpi_data_get_property,16391,provider,True,True,2,1,0,0,1,0,0,True,False
+wave30-20261027,True,WK,kobject_get_unless_zero,20511,provider,True,True,1,0,0,1,0,0,0,True,False
+wave30-20261027,True,WK,ktime_get_coarse_real_ts64_mg,6451,provider,True,True,2,0,2,0,0,0,0,True,False
+wave30-20261027,True,WK,exact_lock,12972,caller,False,False,0,0,0,0,0,0,0,False,False
+wave30-20261027,True,WK,inode_set_ctime_deleg,13466,caller,True,True,1,0,0,1,0,0,0,True,False
+wave30-20261027,True,WK,acpi_dev_get_property,16398,caller,False,False,0,0,0,0,0,0,0,False,False

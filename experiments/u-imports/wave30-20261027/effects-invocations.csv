@@ -1,0 +1,17 @@
+label,executable,rc,host_seconds,source_reader_rerun,target_body_execution
+native_write_cr4-plain,/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a,0,0.03309094812721014,False,False
+native_write_cr4-E,/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a,0,0.024595104157924652,False,False
+__native_tlb_flush_global-plain,/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a,0,0.03437497653067112,False,False
+__native_tlb_flush_global-E,/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a,0,0.027050896547734737,False,False
+enable_lass-plain,/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a,0,0.06888346467167139,False,False
+enable_lass-E,/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a,0,0.0828770101070404,False,False
+cr4_update_irqsoff-plain,/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a,0,0.050661119632422924,False,False
+cr4_update_irqsoff-E,/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a,0,0.07832041010260582,False,False
+cr4_init-plain,/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a,0,0.045799823477864265,False,False
+cr4_init-E,/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a,0,0.0854967562481761,False,False
+do_flush_tlb_all-plain,/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a,0,0.02119981963187456,False,False
+do_flush_tlb_all-E,/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a,0,0.020586506463587284,False,False
+__flush_tlb_all-plain,/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a,0,0.04668381344527006,False,False
+__flush_tlb_all-E,/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a,0,0.08052891865372658,False,False
+__cpa_flush_all-plain,/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a,0,0.03173734899610281,False,False
+__cpa_flush_all-E,/var/tmp/ebpfos-wk/change-current-frozen-20261027/effects-cache/contract/f8ca4b0d35e998c61939286f440cf706b6aee19ac9a16eed0fef09944a14ff2a,0,0.023876377381384373,False,False

@@ -1,0 +1,17 @@
+function,comparison,checkable,allowed,reason,differences,full_result_equal_wave28,source_models_measured_in,source_reader_rerun,target_body_execution
+native_write_cr4,unchanged_source,True,True,differential_effects_within_contract,0,True,wave28-20261027,False,False
+native_write_cr4,E_prepared_source,True,False,source_interface_differs,0,True,wave28-20261027,False,False
+__native_tlb_flush_global,unchanged_source,True,True,differential_effects_within_contract,0,True,wave28-20261027,False,False
+__native_tlb_flush_global,E_prepared_source,True,False,affected_effects_differ,2,True,wave28-20261027,False,False
+enable_lass,unchanged_source,True,True,differential_effects_within_contract,0,True,wave28-20261027,False,False
+enable_lass,E_prepared_source,True,False,affected_effects_differ,1,True,wave28-20261027,False,False
+cr4_update_irqsoff,unchanged_source,True,True,differential_effects_within_contract,0,True,wave28-20261027,False,False
+cr4_update_irqsoff,E_prepared_source,True,False,affected_effects_differ,1,True,wave28-20261027,False,False
+cr4_init,unchanged_source,True,True,differential_effects_within_contract,0,True,wave28-20261027,False,False
+cr4_init,E_prepared_source,True,False,affected_effects_differ,1,True,wave28-20261027,False,False
+do_flush_tlb_all,unchanged_source,True,True,differential_effects_within_contract,0,True,wave28-20261027,False,False
+do_flush_tlb_all,E_prepared_source,True,True,differential_effects_within_contract,0,True,wave28-20261027,False,False
+__flush_tlb_all,unchanged_source,True,True,differential_effects_within_contract,0,True,wave28-20261027,False,False
+__flush_tlb_all,E_prepared_source,True,False,affected_effects_differ,2,True,wave28-20261027,False,False
+__cpa_flush_all,unchanged_source,True,True,differential_effects_within_contract,0,True,wave28-20261027,False,False
+__cpa_flush_all,E_prepared_source,True,True,differential_effects_within_contract,0,True,wave28-20261027,False,False

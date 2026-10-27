@@ -1,0 +1,7 @@
+function,llvm_diff_rc,llvm_diff_empty,plain_E_eligible,prepared_E_present,new_declaration_by_inventory,native_plain_id,native_prepared_id,image_prepared_id,compiler_or_execution_proof
+acpi_data_get_property,0,True,True,True,False,16404,16404,16391,False
+kobject_get_unless_zero,0,True,True,True,False,20530,20530,20511,False
+ktime_get_coarse_real_ts64_mg,0,True,True,True,False,6453,6453,6451,False
+exact_lock,0,True,False,False,False,12990,12990,12972,False
+inode_set_ctime_deleg,0,True,True,True,False,13484,13484,13466,False
+acpi_dev_get_property,0,True,False,False,False,16411,16411,16398,False

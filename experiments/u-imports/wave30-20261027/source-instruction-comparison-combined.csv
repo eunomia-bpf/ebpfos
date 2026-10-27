@@ -1,0 +1,15 @@
+experiment_group,function,llvm_diff_rc,llvm_diff_empty,plain_E_eligible,prepared_E_present,new_declaration_by_inventory,native_plain_id,native_prepared_id,image_prepared_id,compiler_or_execution_proof,measured_in,rerun_here
+native_write_cr4,native_write_cr4,0,True,True,True,False,1493,1493,1495,False,wave28-20261027,False
+native_write_cr4,__native_tlb_flush_global,0,True,False,False,False,723,723,723,False,wave28-20261027,False
+native_write_cr4,enable_lass,0,True,False,False,False,1492,1492,1494,False,wave28-20261027,False
+native_write_cr4,cr4_update_irqsoff,0,True,False,False,False,1494,1494,1496,False,wave28-20261027,False
+native_write_cr4,cr4_init,0,True,False,False,False,1496,1496,1498,False,wave28-20261027,False
+native_write_cr4,do_flush_tlb_all,0,True,False,False,False,2524,2524,2529,False,wave28-20261027,False
+native_write_cr4,__flush_tlb_all,0,True,False,False,False,2525,2525,2530,False,wave28-20261027,False
+native_write_cr4,__cpa_flush_all,0,True,False,False,False,2554,2554,2559,False,wave28-20261027,False
+residual_WK_callers,acpi_data_get_property,0,True,True,True,False,16404,16404,16391,False,wave30-20261027,True
+residual_WK_callers,kobject_get_unless_zero,0,True,True,True,False,20530,20530,20511,False,wave30-20261027,True
+residual_WK_callers,ktime_get_coarse_real_ts64_mg,0,True,True,True,False,6453,6453,6451,False,wave30-20261027,True
+residual_WK_callers,exact_lock,0,True,False,False,False,12990,12990,12972,False,wave30-20261027,True
+residual_WK_callers,inode_set_ctime_deleg,0,True,True,True,False,13484,13484,13466,False,wave30-20261027,True
+residual_WK_callers,acpi_dev_get_property,0,True,False,False,False,16411,16411,16398,False,wave30-20261027,True

@@ -1,0 +1,2 @@
+option,function,before_verification,before_own_verdict,before_verifier_attempted,before_own,after_own,before_load,after_load
+A,__ebpfos_direct_varargs_sscanf,verifier_failure,rejected,True,False,True,False,False

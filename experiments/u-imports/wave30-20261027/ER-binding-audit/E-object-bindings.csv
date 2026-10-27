@@ -1,0 +1,13 @@
+image,variant,function,source_id,KOperation_calls,mismatched_calls
+baseline,plain,exact_lock,12972,0,0
+baseline,E,exact_lock,12972,0,0
+baseline,plain,inode_set_ctime_deleg,13466,0,0
+baseline,E,inode_set_ctime_deleg,13466,0,0
+baseline,plain,acpi_dev_get_property,16398,0,0
+baseline,E,acpi_dev_get_property,16398,0,0
+candidate,plain,exact_lock,12972,0,0
+candidate,E,exact_lock,12972,0,0
+candidate,plain,inode_set_ctime_deleg,13466,0,0
+candidate,E,inode_set_ctime_deleg,13466,0,0
+candidate,plain,acpi_dev_get_property,16398,0,0
+candidate,E,acpi_dev_get_property,16398,0,0

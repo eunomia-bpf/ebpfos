@@ -1,0 +1,13 @@
+image,index,function,variant,rc,own_body_verdict,protocol_rule_used,verifier_class,verifier_message,load_verifier_class,load_verifier_message,failed_subprogram
+baseline,0,exact_lock,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,kobject_get_unless_zero
+baseline,1,exact_lock,E,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,kobject_get_unless_zero
+baseline,2,inode_set_ctime_deleg,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 97,ktime_get_coarse_real_ts64_mg
+baseline,3,inode_set_ctime_deleg,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 97,ktime_get_coarse_real_ts64_mg
+baseline,4,acpi_dev_get_property,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 83,acpi_data_get_property
+baseline,5,acpi_dev_get_property,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 83,acpi_data_get_property
+candidate,0,exact_lock,plain,-7,admitted,False,,,verifier_limit,The sequence of 8193 jumps is too complex.,kobject_get_unless_zero
+candidate,1,exact_lock,E,-22,admitted,True,,,return_abi,At subprogram exit the register R0 is not a scalar value (trusted_ptr_),kobject_get_unless_zero
+candidate,2,inode_set_ctime_deleg,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 97,ktime_get_coarse_real_ts64_mg
+candidate,3,inode_set_ctime_deleg,E,0,admitted,True,,,,,
+candidate,4,acpi_dev_get_property,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 83,acpi_data_get_property
+candidate,5,acpi_dev_get_property,E,-22,admitted,True,,,loop_bound,infinite loop detected at insn 201,strcmp

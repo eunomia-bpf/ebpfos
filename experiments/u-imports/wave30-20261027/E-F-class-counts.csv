@@ -1,0 +1,5 @@
+option,observed_body_loop_or_work_failures,source_E_eligible,not_eligible,field_authority_stops,body_field_authority_stops,whole_image,post_A_D
+WK,133,66,67,7,5,False,False
+A,46,9,37,0,0,False,False
+B,48,11,37,2,1,False,False
+C,12,5,7,0,0,False,False
