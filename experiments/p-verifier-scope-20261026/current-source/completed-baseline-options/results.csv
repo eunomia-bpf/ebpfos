@@ -1,0 +1,4 @@
+option,batches,programs,original_functions,helpers,own_body_admitted,complete_loads,reused,fresh_verdicts,newly_compiled_roots,own_before_known,own_before_pending,load_before_known,load_before_pending,own_gains,own_losses,complete_load_gains,complete_load_losses,rc0_without_root_proof,whole_image_gain_measured
+A,544,5489,5483,6,374,266,560,4929,0,5448,41,5448,41,21,202,3,192,1,False
+B,523,5397,5392,5,309,232,395,5002,0,5366,31,5365,32,4,189,3,167,1,False
+C,676,2243,2243,0,11,0,0,2243,120,2242,1,2242,1,11,0,0,0,0,False

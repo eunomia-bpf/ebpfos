@@ -1,0 +1,10 @@
+option,id,function,old_rc,fresh_rc,old_own,fresh_own,outcome_equal,compact_fields,fresh_KVM,cache_reads
+A,15187,iov_iter_kvec,-13,-13,not_checked,not_checked,True,False,True,False
+A,15188,iov_iter_init,-13,-13,not_checked,not_checked,True,False,True,False
+B,15940,acpi_queue_hotplug_work,-2,-2,not_checked,not_checked,True,False,True,False
+B,15923,__initstub__kmod_acpi__414_147_acpi_reserve_resources5s,-2,-2,not_checked,not_checked,True,False,True,False
+B,15924,acpi_reserve_resources,-2,-2,not_checked,not_checked,True,False,True,False
+B,15790,wbnoinvd_on_all_cpus,-2,-2,not_checked,not_checked,True,False,True,False
+B,15792,wbnoinvd_on_cpus_mask,-2,-2,not_checked,not_checked,True,False,True,False
+B,15786,wbinvd_on_all_cpus,-2,-2,not_checked,not_checked,True,False,True,False
+B,15789,wbinvd_on_cpus_mask,-2,-2,not_checked,not_checked,True,False,True,False
