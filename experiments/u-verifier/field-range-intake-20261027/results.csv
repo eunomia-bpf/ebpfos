@@ -1,0 +1,9 @@
+measure,count,scope
+fields recorded,4328,source scalar writer and initializer observations
+fields with candidate maxima,3043,observations rather than live object invariants
+closed writer graphs,0,every writer must be accounted for
+promoted field reads,0,no field range can be activated from this input
+all-field unresolved effects,195708,shared count; do not sum over fields
+scalar unresolved spans,17147,shared count; do not sum over fields
+new verifier or KVM runs,0,readback of retained source output
+Linux admission gain measured here,0,no compiler or rule change

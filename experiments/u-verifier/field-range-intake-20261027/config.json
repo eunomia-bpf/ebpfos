@@ -1,0 +1,9 @@
+{
+  "input": "results/wk-20261026T031352Z/field-bound-writers.tsv.fields.tsv.gz",
+  "input_sha256": "6085d647b4b07b5a276036bc7b78319f4958f4d720e13f541ffaeed55fa45b62",
+  "original_functions": 20965,
+  "combined_A_D": false,
+  "new_compiler_run": false,
+  "new_KVM_run": false,
+  "active_field_ranges": false
+}
