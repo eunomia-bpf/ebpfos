@@ -823,3 +823,7 @@ Recorded 2026-10-27. Temporary lane ORGR started: inventory and delete compiler-
 > 按这个字段的函数原型检查参数类型???? 那是不是变成 runtime check??? 不应该不改写吗, 这个就留着? BPF 程序本身不支持跳到一个任意地址去调用, 那我们就让它支持这样, 运行时不需要任何额外的检查`1? 就还是走我们的 dyn link 或者 bpf 的框架, 就等于是原本的调用一样的?
 
 Recorded 2026-10-27. Adopted: indirect calls stay indirect calls (LLVM `callx`, JIT emits the native indirect call, verifier checks the prototype at load time). P implements it.
+
+> 汇编里通过 %gs 访问每 CPU 变量的，约 1,900 个 … 汇编里还没处理的指令，约 150 个，整体保持原生；这个是不是一整个函数保持原生? 还是咋地?
+
+Recorded 2026-10-27. Yes, the whole function stays native and its callers compile. For %gs, the existing per-CPU KOperations and stock BPF inlined per-CPU pointers are tried first (docs/design/compilation.md).

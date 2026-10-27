@@ -20,3 +20,10 @@ Operator: "BPF 程序本身不支持跳到一个任意地址去调用, 那我们
 - **The verifier** accepts `callx` when the pointer was loaded from a field whose BTF type is a function prototype. At load time it checks the argument registers against that prototype and types the result from it.
 - **Nothing is added at run time.** The target is whatever the original call would reach: native code, a linked version, or a staged native version.
 - This replaces the native dispatcher described for option C in [verifier-scope.md](verifier-scope.md). Closed target sets no longer need to be enumerated for the call to compile.
+
+**Per-CPU `%gs` accesses (supplement, 2026-10-27).** In order:
+1. Use an existing per-CPU KOperation. These are single instructions emitted inline.
+2. Otherwise use stock BPF's per-CPU pointer path (`bpf_this_cpu_ptr` with typed per-CPU BTF pointers). The JIT inlines it to the same `%gs`-relative address computation, so no call is added.
+3. Otherwise the whole function stays native, in place, and its callers compile against it.
+
+No new KOperation is written. The same whole-function rule applies to every other assembly instruction that has no KOperation (CLI, STI, PUSH, POP and so on).
