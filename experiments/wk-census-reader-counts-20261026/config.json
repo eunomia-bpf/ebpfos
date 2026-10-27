@@ -14,5 +14,53 @@
   "raw": "results/wk-census-reader-counts-20261026",
   "reader_before": "results/wk-census-reader-counts-20261026/reader-before.py.gz",
   "reader_after": "results/wk-census-reader-counts-20261026/reader-after.py.gz",
-  "test_source": "results/wk-census-reader-counts-20261026/test-source.py.gz"
+  "test_source": "results/wk-census-reader-counts-20261026/test-source.py.gz",
+  "completed_source_repair": {
+    "raw": "results/wk-census-reader-counts-20261026/completed-source-20261027",
+    "controls": [
+      [
+        "current-completed-source",
+        7,
+        7,
+        0
+      ],
+      [
+        "committed-completed-source",
+        7,
+        7,
+        0
+      ]
+    ],
+    "inputs_sha256": {
+      "results/wk-20261026T031352Z/summary.json.gz": "c9ea60f63b60d097f6a56010ea34b7119cd82717d81f713e01db7429bc310296",
+      "results/wk-20261026T031352Z/per-function.jsonl.gz": "aea2a43aa7ecf05d4304591454cf0fae1352d5b1828ca9fcd224bd0b3119fe67",
+      "results/wk-20261026T031352Z/compilation-only.jsonl.gz": "77c40263cce7d0634f4770a014212958891df3bad12268631e2823fb27cec2eb",
+      "results/wk-20261026T031352Z/compiler-checkpoint.json.gz": "7c746db2c7a3bffc33f7e4bbcd387799fa5a54468f7da6825d9c0c25e5c59a23",
+      "results/p-preserve-native-imports-20261025/frozen-names.json.gz": "1879e317287a829e41604ce4a161ff055160f9871d19fde4215549d90464901e",
+      "experiments/wk-census-reader-counts-20261026/frozen.csv": "c95946b45584d4e327ac1ef5274564a5508c4e6888d0d3ca6f428d8d414a8036",
+      "results/wk-census-reader-counts-20261026/completed-source-20261027/state.json": "0c2fc1cca4fa381d4e8d503efc974b38bbe276236e178eb0dcf62aa993ac9d29"
+    },
+    "compiled_inventory": 21594,
+    "compiled_outputs": 17026,
+    "frozen": [
+      {
+        "cohort": "old",
+        "names": 3707,
+        "present": 3707,
+        "compiled": 3359,
+        "compiler_failed": 348,
+        "report_membership_losses": 0
+      },
+      {
+        "cohort": "new",
+        "names": 1465,
+        "present": 1465,
+        "compiled": 1465,
+        "compiler_failed": 0,
+        "report_membership_losses": 0
+      }
+    ],
+    "source_counts": "final saved summary, matched to published tier CSV",
+    "scope": "read-only source completion; no controller, compiler, verifier or binding change"
+  }
 }

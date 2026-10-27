@@ -1,0 +1,15 @@
+metric,before,after
+phase,source global verification in KVM,source results complete
+independent_original_bodies,unreported,3318
+complete_source_call_closures,unreported,3070
+added_body_proofs,unreported,58
+active_retry_sample,111,historical only
+active_KVM_pending_sample,4,historical only
+ambiguous_admission_sample,3373,historical only
+measured_originals,unreported,20965
+current_parser_host_controls,7,7
+committed_parser_host_controls,7,7
+changed_saved_inputs,0,0
+new_compiler_calls,0,0
+new_KVM_calls,0,0
+controller_restarts,0,0

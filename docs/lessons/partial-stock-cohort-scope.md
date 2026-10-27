@@ -51,6 +51,11 @@ starts, leave the sampled counts unreported. Preserve the stored controller
 state as raw evidence. Eight host controls cover the current and committed log
 parsers; both frozen report memberships remain unchanged. This repairs the
 reader, without a compiler, verifier, binding or running-process change.
+The October27 completion repair also finds old retry and pending-KVM samples
+after the source census finishes. Read the final source summary, and retain
+earlier load counters only as historical samples; a completed source tier
+does not complete entry bindings. Fourteen controls cover both parsers,
+with both frozen report memberships and saved input hashes unchanged.
 
 The [October19 STATUS cohort readback](../../experiments/wk-whole-kernel/open-image/wk-open-image-20261019T033119Z/delta/status-refresh-analysis.md)
 finds the current prefix and its own/load delta beside the previous completed

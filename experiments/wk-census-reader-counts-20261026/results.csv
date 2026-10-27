@@ -11,3 +11,10 @@ compiler_calls,0,completed host reporting repair; no new compiler or KVM executi
 KVM_calls,0,completed host reporting repair; no new compiler or KVM execution
 controller_restarts,0,completed host reporting repair; no new compiler or KVM execution
 changed_input_files,0,completed host reporting repair; no new compiler or KVM execution
+completed_source_host_controls,14,completed source reader repair; no new compiler or KVM execution
+completed_source_failed_controls,0,completed source reader repair; no new compiler or KVM execution
+completed_source_originals,20965,completed source reader repair; no new compiler or KVM execution
+completed_source_body_proofs,3318,completed source reader repair; no new compiler or KVM execution
+completed_source_call_closures,3070,completed source reader repair; no new compiler or KVM execution
+completed_source_added_body_proofs,58,completed source reader repair; no new compiler or KVM execution
+completed_source_changed_inputs,0,completed source reader repair; no new compiler or KVM execution

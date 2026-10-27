@@ -40,6 +40,35 @@ def observation(state_path):
             # are unavailable, even if the log has advanced to loading.
             progress.pop('source_compile_attempts',None)
             progress.pop('source_emitted_units',None)
+        summary=Path(source)/'summary.json.gz'
+        if summary.is_file():
+            with gzip.open(summary,'rt')as stream:completed=json.load(stream)
+            if (not completed.get('diagnostic') and completed.get('denominator',0)>0
+                    and completed.get('measured')==completed['denominator']):
+                # Earlier retry/load lines remain historical observations;
+                # they do not describe work pending after the final report.
+                sampled={key:progress.pop(key)for key in (
+                    'source_load_prepared','source_preparation_total',
+                    'source_resource_retries','source_load_candidates','source_compiled_units',
+                    'source_verdicts_reused','source_need_kvm',
+                    'source_admitted_programs')if key in progress}
+                if not checkpoint.is_file():
+                    sampled.update({key:progress.pop(key)for key in (
+                        'source_compile_attempts','source_compile_total',
+                        'source_emitted_units')if key in progress})
+                if sampled:
+                    sampled['phase']=progress.get('phase')
+                    progress['source_last_log_sample']=sampled
+                progress.update(phase='source results complete',source_results_complete=True,
+                    source_compilation_complete=True,
+                    source_originals_total=completed['denominator'],
+                    source_originals_measured=completed['measured'],
+                    source_originals_compiled=completed['compiled'],
+                    source_independent_original_bodies=completed['admitted'],
+                    source_complete_call_closures=completed['closure_complete'],
+                    source_summary_counts_source=str(summary))
+                if 'auxiliary'in completed:
+                    progress['source_added_units']=completed['auxiliary']
     return dict(observed_at=datetime.now(timezone.utc).isoformat(),
         state=state,source_progress=progress,compiler_calls=0,kvm_calls=0)
 
