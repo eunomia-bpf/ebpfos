@@ -1,0 +1,4 @@
+option,supervisor_PID,supervisor_PPID,measurement_PID,workers,guest_jobs,start_available_GB,state,serial_resource_retry
+A,3928864,1,3929276,7,1,20,preparation running,True
+B,3928865,1,3931155,5,1,19,preparation running,True
+C,3928866,1,3939471,2,1,14,preparation running,True

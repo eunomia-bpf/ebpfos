@@ -1,0 +1,4 @@
+option,workers_before,workers_after,files_checked,load_objects_preserved,compiler_units_preserved,field_tables_preserved,differences,identity_unchanged,whole_image_gain_measured,final_tiers_recorded,reader_new_KVM_runs,total_workers_before,total_workers_after,guest_jobs,serial_resource_retry,start_available_GB,time_gain_measured,compiler_rebuilds,kernel_links_started,option_defaults_changed
+A,4,7,49320,6763,17025,6763,0,True,False,False,0,14,14,1,True,20,False,0,0,False
+B,4,5,49783,7011,17026,7011,0,True,False,False,0,14,14,1,True,19,False,0,0,False
+C,6,2,42952,3051,17355,3051,0,True,False,False,0,14,14,1,True,14,False,0,0,False

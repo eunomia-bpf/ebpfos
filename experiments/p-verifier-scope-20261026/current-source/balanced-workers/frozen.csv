@@ -1,0 +1,7 @@
+option,cohort,names,inventory_names_present,compiled_before,compiled_after,additional_compiler_losses,admission_replayed,binding_replayed,final_tiers_recorded
+A,old,3707,3707,3359,3359,0,False,False,False
+A,new,1465,1465,1465,1465,0,False,False,False
+B,old,3707,3707,3359,3359,0,False,False,False
+B,new,1465,1465,1465,1465,0,False,False,False
+C,old,3707,3707,3388,3388,0,False,False,False
+C,new,1465,1465,1465,1465,0,False,False,False

@@ -1,0 +1,69 @@
+{
+  "raw": "results/p-verifier-scope-20261026/balanced-workers-20261027",
+  "source": "results/wk-20261026T031352Z",
+  "workers_before": {
+    "A": 4,
+    "B": 4,
+    "C": 6
+  },
+  "workers_after": {
+    "A": 7,
+    "B": 5,
+    "C": 2
+  },
+  "total_workers_before": 14,
+  "total_workers_after": 14,
+  "guest_jobs_per_option": 1,
+  "serial_resource_retry": true,
+  "startup_policy": "A then B then C; parent warmup and 60-second settling intervals; each supervisor checks 6 GB available",
+  "files_preserved": 142055,
+  "compiled_unit_versions_preserved": 51406,
+  "unchanged_critical_source_comparisons": 63,
+  "qualified_reporting_repair_comparisons": 3,
+  "reporting_repair_commit": "49b3d3da1b5a134ae1838c4efc57f956e9820ad1",
+  "compiler_identities_unchanged": true,
+  "compiler_rebuilds": 0,
+  "reader_new_KVM_runs": 0,
+  "kernel_links_started": 0,
+  "time_gain_measured": false,
+  "whole_image_gain_measured": false,
+  "admission_gain_measured": false,
+  "option_defaults_changed": false,
+  "final_tiers_recorded": false,
+  "active_processes": [
+    {
+      "option": "A",
+      "supervisor_PID": 3928864,
+      "supervisor_PPID": 1,
+      "measurement_PID": 3929276,
+      "workers": 7,
+      "guest_jobs": 1,
+      "start_available_GB": 20,
+      "state": "preparation running",
+      "serial_resource_retry": true
+    },
+    {
+      "option": "B",
+      "supervisor_PID": 3928865,
+      "supervisor_PPID": 1,
+      "measurement_PID": 3931155,
+      "workers": 5,
+      "guest_jobs": 1,
+      "start_available_GB": 19,
+      "state": "preparation running",
+      "serial_resource_retry": true
+    },
+    {
+      "option": "C",
+      "supervisor_PID": 3928866,
+      "supervisor_PPID": 1,
+      "measurement_PID": 3939471,
+      "workers": 2,
+      "guest_jobs": 1,
+      "start_available_GB": 14,
+      "state": "preparation running",
+      "serial_resource_retry": true
+    }
+  ],
+  "recorded_at": 1793092218.820585
+}

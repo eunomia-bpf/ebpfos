@@ -1,0 +1,4 @@
+option,total,last_logged_prepared,remaining_upper_bound,workers_before,workers_after
+A,15247,12100,3147,4,7
+B,13977,12100,1877,4,5
+C,6140,5500,640,6,2
