@@ -1,0 +1,7 @@
+fact,value,scope
+CONFIG_ACPI,y,actual frozen F1 image config
+CONFIG_PCI,n,actual frozen F1 image config
+default_handler_spaces,system memory;system IO;PCI config;data table,source from actual frozen base 91f9296423e3dcafacfb03f3cb4b9347f45d45b0
+PCI_space_default_handler,case excluded without CONFIG_PCI,ACPI_PCI_CONFIGURED controls the case; default returns AE_BAD_PARAMETER
+preceding_native_boot_failure,AE_BAD_PARAMETER during region initialization,retained prior native KVM log; exact failing call not traced
+scope,source-level explanation,no kernel change or namespace recovery; not a newly observed runtime return site

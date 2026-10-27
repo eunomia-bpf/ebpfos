@@ -1,0 +1,20 @@
+path,repair
+experiments/v-linking/repeated-scale-20261027/coverage-summary.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/epoch-progress.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/epoch.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/f1-transitions.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/f1.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/invocation-evidence-1.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/invocation-evidence-2.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/invocation-evidence-3.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/keyboard-inputs.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/memory-starts.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/observed-bodies.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/task-limits.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/task-stacks.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/task.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/trace-retention.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/unobserved-classes.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/workload.csv,restored committed bytes
+experiments/v-linking/repeated-scale-20261027/scheduler-readback.csv,retired owned unintended new file
+experiments/v-linking/repeated-scale-20261027/class-evidence.csv,retired owned unintended new file

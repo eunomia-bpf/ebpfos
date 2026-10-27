@@ -328,6 +328,72 @@ static void task_context_calls(void)
  do{reaped=waitpid(child,&status,0);}while(reaped<0&&errno==EINTR);
  require(reaped==child&&WIFEXITED(status)&&WEXITSTATUS(status)==0,"ELF exec status");result("task-contexts",0);
 }
+struct native_sched_attr {
+ uint32_t size,policy;uint64_t flags;int32_t nice;uint32_t priority;
+ uint64_t runtime,deadline,period;uint32_t util_min,util_max;
+};
+static void scheduler_calls(void)
+{
+ int original_policy=sched_getscheduler(0);require(original_policy>=0,"original scheduling policy");
+ struct sched_param original;require(sched_getparam(0,&original)==0,"original scheduling priority");
+ errno=0;int original_nice=getpriority(PRIO_PROCESS,0);require(errno==0,"original nice value");
+ cpu_set_t original_affinity;require(sched_getaffinity(0,sizeof(original_affinity),&original_affinity)==0,"original scheduler affinity");
+ const int policies[]={SCHED_BATCH,SCHED_IDLE,SCHED_FIFO,SCHED_RR};
+ for(unsigned i=0;i<sizeof(policies)/sizeof(policies[0]);++i){
+  int policy=policies[i],realtime=policy==SCHED_FIFO||policy==SCHED_RR;
+  require(sched_get_priority_min(policy)==(realtime?1:0)&&sched_get_priority_max(policy)==(realtime?99:0),"policy priority range");
+  struct sched_param selected={.sched_priority=realtime?1:0},observed;
+  require(sched_setscheduler(0,policy,&selected)==0,"select scheduling policy");
+  require(sched_getscheduler(0)==policy,"selected policy readback");
+  require(sched_getparam(0,&observed)==0&&observed.sched_priority==selected.sched_priority,"selected priority readback");
+  require(sched_yield()==0,"selected policy yield");
+  struct timespec pause={.tv_nsec=1000000};require(nanosleep(&pause,NULL)==0,"selected policy sleep");
+  if(policy==SCHED_RR){struct timespec interval;require(sched_rr_get_interval(0,&interval)==0&&(interval.tv_sec>0||interval.tv_nsec>0),"round robin interval");}
+  require(sched_setscheduler(0,original_policy,&original)==0,"restore scheduling policy");
+ }
+ require(setpriority(PRIO_PROCESS,0,5)==0,"set nice value");
+ errno=0;require(getpriority(PRIO_PROCESS,0)==5&&errno==0,"nice value readback");
+ require(setpriority(PRIO_PROCESS,0,original_nice)==0,"restore nice value");
+ errno=0;require(getpriority(PRIO_PROCESS,0)==original_nice&&errno==0,"restored nice readback");
+ cpu_set_t selected_affinity,restored_affinity;CPU_ZERO(&selected_affinity);CPU_SET(1,&selected_affinity);
+ require(sched_setaffinity(0,sizeof(selected_affinity),&selected_affinity)==0,"select scheduler CPU");
+ require(sched_getcpu()==1,"scheduler CPU execution");
+ require(sched_setaffinity(0,sizeof(original_affinity),&original_affinity)==0,"restore scheduler affinity");
+ require(sched_getaffinity(0,sizeof(restored_affinity),&restored_affinity)==0&&CPU_EQUAL(&original_affinity,&restored_affinity),"restored scheduler affinity readback");
+ int report[2];require(pipe2(report,O_CLOEXEC)==0,"reset-on-fork report pipe");
+ struct sched_param realtime={.sched_priority=1};
+ require(sched_setscheduler(0,SCHED_FIFO|SCHED_RESET_ON_FORK,&realtime)==0,"select reset-on-fork policy");
+ require(sched_getscheduler(0)==(SCHED_FIFO|SCHED_RESET_ON_FORK),"reset-on-fork flag readback");
+ pid_t child=fork();require(child>=0,"scheduler inheritance child");
+ if(!child){
+  close(report[0]);struct sched_param parameter;errno=0;
+  int observed[]={sched_getscheduler(0),-1,-1,0};
+  observed[1]=sched_getparam(0,&parameter);if(!observed[1])observed[1]=parameter.sched_priority;
+  observed[2]=getpriority(PRIO_PROCESS,0);observed[3]=errno;
+  ssize_t sent=write(report[1],observed,sizeof(observed));_exit(sent==sizeof(observed)?0:3);
+ }
+ require(sched_setscheduler(0,original_policy,&original)==0,"restore parent after scheduler fork");
+ close_fd(report[1]);
+ int observed[4];require(read(report[0],observed,sizeof(observed))==sizeof(observed),"scheduler inheritance readback");
+ int status;pid_t waited;do{waited=waitpid(child,&status,0);}while(waited<0&&errno==EINTR);
+ require(waited==child&&WIFEXITED(status)&&WEXITSTATUS(status)==0,"scheduler inheritance child status");
+ require(observed[0]==SCHED_OTHER&&observed[1]==0&&observed[2]==original_nice&&observed[3]==0,"reset child scheduling state");
+ close_fd(report[0]);
+ struct sched_param invalid={.sched_priority=0};
+ require(sched_setscheduler(0,SCHED_RR,&invalid)==-1&&errno==EINVAL,"invalid realtime priority refused");
+ require(sched_getscheduler(0)==original_policy,"refused policy keeps original");
+ struct native_sched_attr initial={.size=sizeof(initial)},changed={.size=sizeof(changed),.policy=SCHED_BATCH,.nice=5},attributes={.size=sizeof(attributes)};
+ require(syscall(SYS_sched_getattr,0,&initial,sizeof(initial),0)==0,"get scheduling attributes");
+ require(initial.policy==(uint32_t)original_policy&&initial.priority==(uint32_t)original.sched_priority&&initial.nice==original_nice,"original scheduling attributes");
+ require(syscall(SYS_sched_setattr,0,&changed,0)==0,"set batch scheduling attributes");
+ require(syscall(SYS_sched_getattr,0,&attributes,sizeof(attributes),0)==0,"batch attribute readback");
+ require(attributes.policy==SCHED_BATCH&&attributes.nice==5&&attributes.priority==0,"batch scheduling attribute values");
+ require(syscall(SYS_sched_setattr,0,&initial,0)==0,"restore scheduling attributes");
+ require(syscall(SYS_sched_getattr,0,&attributes,sizeof(attributes),0)==0,"restored attribute readback");
+ require(attributes.policy==initial.policy&&attributes.nice==initial.nice&&attributes.priority==initial.priority,"restored scheduling attribute values");
+ if(!background)printf("native-scheduler,4,1,2,3,5,1,0\n");
+ result("scheduler-policies",0);
+}
 struct pi_waiter {
  uint32_t *word;int private_flag;pid_t tid;
  int try_result,try_error,foreign_unlock,foreign_error,lock_result,unlock_result;
@@ -923,7 +989,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  terminal_discipline_calls();sparse_file_calls();task_context_calls();pi_futex_calls();robust_pi_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();keyboard_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
+  terminal_discipline_calls();sparse_file_calls();task_context_calls();scheduler_calls();pi_futex_calls();robust_pi_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();keyboard_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);
