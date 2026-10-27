@@ -1,0 +1,10 @@
+name,path,sha256,retained
+image,/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage,b3b70a6874417b6129215b101b3e3627ad3cecea5ae4d55bf6a4f8eaaa996dd8,results/rt-owned-callers-20261027-02/image.gz
+native_ir,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc,d63309c44fff947287428b5ffece2a5cddd70213553aac03c260383913db4baa,results/rt-owned-callers-20261027-02/native-ir.gz
+native_elf,/var/tmp/ebpfos-rt-sockets/build/vmlinux,7a102fe8969953fd4cf9314ec93f9d5d701bf9e1cf6ea6dc205dda93e60bbac0,results/rt-owned-callers-20261027-02/vmlinux.gz
+config,/var/tmp/ebpfos-rt-sockets/build/.config,b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0,results/rt-owned-callers-20261027-02/config.gz
+exports,/var/tmp/ebpfos-rt-sockets/build/Module.symvers,d6e23c9226eed08718d53a2c74db82e9217c289059f9fd4510a9740887f876fe,results/rt-owned-callers-20261027-02/Module.symvers.gz
+native_versions,/var/tmp/ebpfos-rt-operations/callers/module/rt_owned_versions.ko,0f5e3c1ef71c3f6f5e5239528e79dc48cf5315d737ba7dad0af2d2286c5683f6,results/rt-owned-callers-20261027-03/rt_owned_versions.ko.gz
+source_unit,/var/tmp/ebpfos-rt-operations/callers/shmem/shmem.c,b6462a0834cce236b13d6ba0357550f2d41f344590cb463579d208cfad1b9605,results/rt-owned-callers-20261027-01/shmem.c.gz
+binding_ir,/var/tmp/ebpfos-rt-inodes/binding-image.bc,40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3,results/rt-object-exec-20261026-06/binding-IR.gz
+effects_reader,/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects,98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173,results/rt-object-exec-20261026-06/effects-reader.gz

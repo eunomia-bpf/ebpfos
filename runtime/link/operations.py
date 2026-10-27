@@ -3,6 +3,7 @@ import gzip
 import json
 import shlex
 import subprocess
+import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -43,8 +44,19 @@ def shared_owners(ir, optimized, elf, work, out, run):
     source = ROOT/'tools/componentizer/operations_owners.cpp'
     flags = shlex.split(subprocess.check_output(
         ['llvm-config-18', '--cxxflags', '--ldflags', '--system-libs', '--libs', 'core', 'irreader', 'object'], text=True))
-    run('operations-owners-build', ['clang++-18', '-O2', source, *flags, '-std=c++17', '-o', tool])
-    data = run('operations-owners', [tool, ir, optimized, elf, 'inode_operations', 'proto_ops', 'sched_class'])
+    dependencies = work/'operations-owners.d'
+    run('operations-owners-build', ['clang++-18', '-O2', '-MMD', '-MF', dependencies, source,
+                                   *flags, '-std=c++17', '-o', tool])
+    with tarfile.open(out/'operations-owners-inputs.tar.gz', 'w:gz') as archive:
+        for name in shlex.split(dependencies.read_text().replace('\\\n', ' '))[1:]:
+            path = Path(name).resolve()
+            if path.is_relative_to(ROOT): archive.add(path, arcname=str(path.relative_to(ROOT)))
+    # Use the stock decoder for native call edges, including inline assembly
+    # absent from the LLVM call graph. Keep every decoded byte in scratch.
+    callers = work/'native-callers.dis'
+    callers.write_bytes(run('native-callers', ['objdump', '-d', '-z', '--no-show-raw-insn', elf]))
+    data = run('operations-owners', [tool, ir, optimized, elf, '--native-calls', callers,
+                                    'inode_operations', 'proto_ops', 'sched_class'])
     (out/'operations-owners.json.gz').write_bytes(gzip.compress(data))
     (out/'operations-owners.cpp.gz').write_bytes(gzip.compress(source.read_bytes()))
     for name in ['native_constant_entry.h', 'native_entry_convention.h', 'native_table_entry.h']:

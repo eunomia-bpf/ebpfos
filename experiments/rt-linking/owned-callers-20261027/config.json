@@ -1,0 +1,32 @@
+{
+  "interfaces": ["runtime.link.api.Session", "python3 tools/rt.py session"],
+  "kernel": "Linux 7.1.8 #15",
+  "compiler": "Ubuntu Clang/LLD 18.1.3",
+  "native_decoder": "GNU objdump 2.42",
+  "mode": "native-comparison",
+  "source_units": ["kernel/sched/fair.c", "mm/shmem.c"],
+  "executed_method": "shmem_unlink",
+  "source_versions": 2,
+  "differential_effects": true,
+  "memory_mib": 2048,
+  "native_memory_mib": 512,
+  "cpus": 4,
+  "timeout_seconds": 1200,
+  "native_timeout_seconds": 600,
+  "export_transport": "serial",
+  "new_kernel_image_links": 1,
+  "new_ebpf_admissions": 0,
+  "kernel_function_body_changes": 0,
+  "raw": [
+    "results/rt-owned-callers-20261027-01/",
+    "results/rt-owned-callers-20261027-02/",
+    "results/rt-owned-callers-20261027-03/",
+    "results/rt-owned-callers-20261027-04/",
+    "results/rt-owned-callers-20261027-05/",
+    "results/rt-owned-callers-20261027-06/",
+    "results/rt-owned-callers-20261027-07/",
+    "results/rt-owned-callers-20261027-08/",
+    "results/rt-owned-callers-20261027-09/",
+    "results/rt-owned-callers-20261027-10/"
+  ]
+}

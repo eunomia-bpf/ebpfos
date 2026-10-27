@@ -1,0 +1,4 @@
+case,ir_only,final
+native_inline_call,1,0
+native_address_lea,1,0
+native_address_immediate,1,0

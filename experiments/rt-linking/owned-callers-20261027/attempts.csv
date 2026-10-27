@@ -1,0 +1,13 @@
+attempt,status,detail
+ir-only,withheld,native inline-assembly call invisible in LLVM uses
+LLVM18-MC,withheld,LKGS undecoded in five native functions; zero gains
+strict GNU extents,withheld,12 gains and 40 existing losses from unresolved auxiliary text
+three-state GNU,superseded,12 gains and zero losses; later address-escape counterexample
+empty additional symbols,host failure,modpost parse error; generic blank-line filtering fixed
+observer ftrace_location,host failure,unexported diagnostic helper; no guest
+library initial report,reader failure,"second preparation compares two resident versions, not one"
+native observation path,reader failure,native output name includes .csv
+assembly address escape,withheld,LEA or absolute immediate returned a method address; final rule refuses
+final GNU ownership,accepted,exact counts in coverage.csv; all new allowances need complete owned callers
+library retained KVM,pass,32 operations; source and final reader delta archived
+command retained KVM,pass,32 operations; source and final reader delta archived

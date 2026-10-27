@@ -70,3 +70,16 @@ The [public-data preparation and CSVs](../../experiments/rt-linking/scheduler-pu
 The [exported-assembly preparation and CSVs](../../experiments/rt-linking/scheduler-assembly-20261026/analysis.md) distinguish a genuinely missing thunk from an existing module export. The configured image already defines and exports `preempt_schedule_thunk`; the native planner still refused every raw assembly reference. Resolving only actual exported image functions through the ordinary module linker preserves the source template and its own calling convention. Record those imports separately from C prototype checks. Raw data references, unexported functions, symbolic operands and directive templates keep their refusals. An old configured object can also lack newly retained helper aliases, so hold both source and configured-object inputs fixed against the same image when measuring the rule. None of this admits eBPF assembly or proves execution of every branch that contains a thunk call.
 
 The [original-callee closure step/CSVs](../../experiments/rt-linking/scheduler-callees-20261026/analysis.md) completes that prepared group through the existing exporter: two private function aliases and one ordinary export increase the built generation from 29 to 32 methods. Sixteen private callees and four private data objects stay in the original image; no helper state is copied into the version. A fresh configured-source plan, final module ABI checks, both frozen lists and the whole-image ownership reader retain their separate scopes. Rebuild modules after the image changes, even when the kernel configuration and source layouts are unchanged, because the split BTF base belongs to that actual image.
+
+The [RT shared-inode step/CSVs](../../experiments/rt-linking/owned-callers-20261027/analysis.md)
+exposes another extra-export-file case: after the needed helper is an ordinary
+image export, an empty request serializes as a blank line. Modpost rejects
+that line with a symbol-dump parse error. The generic builder drops blank
+records and omits KBUILD_EXTRA_SYMBOLS when no records remain, while preserving
+all nonidentical records for ordinary conflict checks. A focused blank-file
+control and the existing identical/conflicting-record control pass; the
+successful module supplies two unchanged-source shmem_unlink generations.
+A separate observer attempt references unexported ftrace_location and stops at
+host modpost. The corrected diagnostic reads the reserved entry confirmed in
+the retained ELF, without exporting that helper or changing runtime entry
+checks. Both host failures remain raw; neither failed attempt ran a guest.

@@ -1,0 +1,13 @@
+change,type,table,function
+gain,cpu_dev,amd_cpu_dev,early_init_amd
+gain,bpf_link_ops,bpf_xdp_link_lops,bpf_xdp_link_release
+gain,sched_class,fair_sched_class,yield_task_fair
+gain,cpu_dev,hygon_cpu_dev,early_init_hygon
+gain,cpu_dev,intel_cpu_dev,early_init_intel
+gain,inode_operations,shmem_dir_inode_operations,shmem_mknod
+gain,inode_operations,shmem_dir_inode_operations,shmem_unlink
+gain,bpf_link_ops,tcx_link_lops,tcx_link_release
+gain,tty_operations,uart_ops,uart_flush_buffer
+gain,tty_operations,uart_ops,uart_send_xchar
+gain,tty_operations,uart_ops,uart_start
+gain,irq_domain_ops,x86_vector_domain_ops,x86_vector_free_irqs

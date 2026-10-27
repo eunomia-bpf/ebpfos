@@ -876,6 +876,12 @@ int entry(int x){return boot(x);}
         existing.unlink();additional_symbols(requested,existing,out)
         self.assertEqual(out.read_text(),requested.read_text())
 
+    def test_blank_additional_export_file_has_no_records(self):
+        requested=self.root/'requested';existing=self.root/'Module.symvers';out=self.root/'additional'
+        requested.write_text('\n  \n');existing.write_text('0x00 same vmlinux EXPORT_SYMBOL_GPL\n')
+        additional_symbols(requested,existing,out)
+        self.assertEqual(out.read_bytes(),b'')
+
     def test_delayed_objtool_requires_saved_final_link_recipe(self):
         recipe = self.root/'cmd'
         recipe.write_text('savedcmd_x.o := clang-18 -flto -c -o x.o /source/x.c\n')

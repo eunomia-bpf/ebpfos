@@ -1,0 +1,5 @@
+scope,rows,before,after,gains,losses
+all,6754,1428,1440,12,0
+inode_operations,157,73,75,2,0
+proto_ops,64,19,19,0,0
+sched_class,92,78,79,1,0

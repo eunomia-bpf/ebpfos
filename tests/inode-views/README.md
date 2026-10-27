@@ -59,3 +59,17 @@ The boot task's pre-existing namespace directory stays global under selected
 clients. Both clients remain alive after closing their descriptors to test
 cached inode ownership; exit flushes their procfs inodes and permits stock
 module removal. [Steps and CSVs](../../experiments/rt-linking/table-records-20261027/analysis.md).
+
+`runtime.process.shared_inode_check` tests a shared immutable inode table
+through the same library and command. `shared-client.c` uses normal tmpfs
+unlink and overwrite-rename syscalls while keeping the replaced target open.
+`shared-device.c` compares the retained directory inode, full operations table
+and original method address before and after each window. Its entry observer
+uses the reserved offset zero confirmed for this actual ELF. The existing
+PID-scoped scheduler tracer counts calls to both unchanged-source native
+shmem_unlink versions and to the original shmem_rename2 parent; it adds no
+instrumentation to those bodies. Two selections, restoration, wrong-owner
+refusal, module removal and separate native boots are recorded in the
+[steps and CSVs](../../experiments/rt-linking/owned-callers-20261027/analysis.md).
+The shared method switch applies to all users of that original table; it does
+not create another inode table or a private scheduler class.

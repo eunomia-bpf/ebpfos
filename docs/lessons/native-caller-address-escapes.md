@@ -54,3 +54,21 @@ host controls and 5,172 frozen identical-source gates pass. The final 103-pair
 replay retains every prior source decision: 23 checkable and three allowed.
 Raw: `results/u-asm-callback-20261026/`. Module assembly coverage still does not
 establish complete native-image or instruction-inline-assembly address use.
+
+## Shared table entry ownership, 2026-10-27
+
+The [RT caller-ownership analysis and CSVs](../../experiments/rt-linking/owned-callers-20261027/analysis.md)
+reproduces the same gap for immutable operations tables. An IR-only caller
+closure accepts f when its table sibling g calls f, even when outside inline
+assembly calls g. Decoded native transfers expose that outside caller.
+A later counterexample instead returns g's address with RIP-relative LEA or
+an absolute immediate, creating neither an LLVM use nor a direct call.
+The final native reader refuses those materializations too. All new direct-call
+allowances require closed incoming source and native callers; external roots,
+other tables, escaped helpers and unknown native contexts cannot justify them.
+The KVM tmpfs workload exercises both a table call to shmem_unlink and the
+existing shmem_rename2 direct call into it, with complete unchanged Linux
+source versions. This is scoped native binding evidence, not a register-fact,
+memory-safety or general concurrent-switching proof. Retained pre-correction
+reader code and output remain raw; the final decision replay records any
+changed rows separately from execution.

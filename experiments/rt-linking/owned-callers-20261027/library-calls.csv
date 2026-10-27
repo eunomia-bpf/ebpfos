@@ -1,0 +1,11 @@
+stage,mode,first_calls,second_calls,rename_calls
+original,unlink,0,0,32
+first,unlink,64,0,32
+restored-first,unlink,0,0,32
+second,unlink,0,64,32
+restored-second,unlink,0,0,32
+original,rename,0,0,32
+first,rename,64,0,32
+restored-first,rename,0,0,32
+second,rename,0,64,32
+restored-second,rename,0,0,32

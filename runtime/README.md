@@ -135,9 +135,15 @@ Shared binding requires `binding_ir`, `binding_optimized_ir` and `binding_elf`
 in `Session.run`, or `--binding-ir`, `--binding-optimized-ir` and `--binding-elf`
 in the command. Use `differential_effects=True` or `--differential-effects`
 for the complete-unit source comparison. The compiler checks that each method belongs exclusively to
-that immutable table in the complete supplied source and optimized image,
-with no direct callers, inline copies or native symbol aliases. These remain
-trusted corresponding build inputs. Current shared bindings accept native
+that immutable table in the complete supplied source and optimized image.
+A direct caller is allowed when its entire incoming graph closes on that same
+owner in both IRs and the native image. Stock GNU objdump supplies decoded
+native calls and branches; a materialized native entry address prevents binding.
+ELF function extents and Linux alternative records identify their owners.
+Unclassified auxiliary text cannot justify a new direct-call allowance;
+previous IR-only eligibility remains unless the native scan contradicts it.
+Inline copies, native aliases, external entries and other owners still refuse.
+These remain trusted corresponding build inputs. Current shared bindings accept native
 versions from the same complete source unit only; changed versions need a
 shared-state compatibility proof. Each named binding owns an independent
 journal, with several methods allowed in the same binding unit. An unlink may

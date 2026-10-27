@@ -1,0 +1,14 @@
+rank,reason,before,after,sole_before,sole_after
+1,mutable_owner,3561,3561,1620,1620
+2,multiple_or_unresolved_owners,2852,2852,444,444
+3,externally_callable,2527,2527,180,180
+4,assembly_symbol_reference,1621,1621,0,0
+5,other_global_reference,998,998,0,0
+6,native_definition_unavailable,443,443,0,0
+7,source_definition_unavailable,379,379,0,0
+8,direct_call,323,311,31,19
+9,inlined_into_callers,238,238,59,59
+10,native_symbol_unavailable,64,64,0,0
+11,function_address_escape,31,31,2,2
+12,function_alias,1,1,0,0
+13,native_address_alias,1,1,0,0

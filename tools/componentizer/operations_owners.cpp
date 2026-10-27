@@ -8,14 +8,18 @@
 #include "llvm/IR/Module.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Object/ObjectFile.h"
+#include "llvm/Object/ELFObjectFile.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
 #include "native_set/native_constant_entry.h"
 #include "native_set/native_table_entry.h"
+#include "plan/asm_object.h"
 #include <cctype>
 #include <map>
 #include <set>
+#include <fstream>
+#include <sstream>
 using namespace llvm;
 using Names = std::set<std::string>;
 static std::string recordName(StructType *type) {
@@ -50,7 +54,7 @@ static bool mentions(StringRef text,StringRef name) {
  }
  return false;
 }
-static void uses(Function &function,const Owners &tables,Names &found,Names &barriers) {
+static void uses(Function &function,const Owners &tables,Names &found,Names &barriers,std::set<Function *> *callers=nullptr) {
  std::set<Value *> seen;std::vector<Value *> pending{&function};
  while (!pending.empty()) {
   auto *value=pending.back();pending.pop_back();if (!seen.insert(value).second) continue;
@@ -62,7 +66,9 @@ static void uses(Function &function,const Owners &tables,Names &found,Names &bar
     else {found.insert(it->first);if (!global->isConstant()) barriers.insert("mutable_owner");}
    } else if (isa<GlobalAlias>(user)) barriers.insert("function_alias");
    else if (auto *call=dyn_cast<CallBase>(user)) {
-    barriers.insert(call->getCalledOperand()->stripPointerCasts()==&function?"direct_call":"function_address_escape");
+    bool direct=call->getCalledOperand()->stripPointerCasts()==&function;
+    barriers.insert(direct?"direct_call":"function_address_escape");
+    if(direct && callers)callers->insert(call->getFunction());
    } else if (isa<ConstantStruct>(user) || isa<ConstantArray>(user)) pending.push_back(cast<Value>(user));
    else if (auto *cast=dyn_cast<ConstantExpr>(user);cast && cast->isCast()) pending.push_back(cast);
    else barriers.insert("function_address_escape");
@@ -70,8 +76,115 @@ static void uses(Function &function,const Owners &tables,Names &found,Names &bar
  }
  if (mentions(function.getParent()->getModuleInlineAsm(),function.getName())) barriers.insert("assembly_symbol_reference");
 }
+// The native compiler may introduce callers which have no LLVM call edge.
+// Read the stock disassembler's decoded instructions, not source templates.
+// Resolve decoded transfers by ELF function extents. A displayed nearest
+// symbol plus an out-of-range displacement is not a call to that function.
+struct NativeCalls {
+ bool valid=false;
+ std::map<std::string,Names> callers;
+ Names addressEscapes;
+ struct Extent {uint64_t size=0;Names names;};
+ std::map<uint64_t,Extent> functions,alternatives;
+ Names at(uint64_t address) {
+  auto it=functions.upper_bound(address);
+  if(it!=functions.begin()) {--it;if(address-it->first<it->second.size)return it->second.names;}
+  auto replacement=alternatives.upper_bound(address);
+  if(replacement==alternatives.begin())return {};
+  --replacement;return address-replacement->first<replacement->second.size ? replacement->second.names : Names{};
+ }
+ NativeCalls(const char *path,const object::ObjectFile &image) {
+  for(auto symbol:image.symbols()) {
+   auto section=symbol.getSection();auto name=symbol.getName();auto address=symbol.getAddress();
+   if(!section || !name || !address) {if(!section)consumeError(section.takeError());if(!name)consumeError(name.takeError());if(!address)consumeError(address.takeError());return;}
+   if(*section==image.section_end() || !(object::ELFSectionRef(**section).getFlags()&ELF::SHF_EXECINSTR))continue;
+   unsigned type=object::ELFSymbolRef(symbol).getELFType();uint64_t size=object::ELFSymbolRef(symbol).getSize();
+   if((type!=ELF::STT_FUNC && type!=ELF::STT_NOTYPE) || !size || name->empty())continue;
+   auto &range=functions[*address];range.size=std::max(range.size,size);range.names.insert(name->str());
+  }
+  // An alternative body is copied into its original instruction site.
+  // It inherits that site's function owner, including nested alternatives.
+  auto records=asm_lifter::readSectionRecords(image);bool changed=true;
+  while(changed) {
+   changed=false;
+   for(auto &record:records)if(record.section==".altinstructions" && record.replacementLength) {
+    Names owners=at(record.address);if(owners.empty())continue;
+    auto &replacement=alternatives[record.target];replacement.size=std::max<uint64_t>(replacement.size,record.replacementLength);
+    auto before=replacement.names.size();replacement.names.insert(owners.begin(),owners.end());
+    changed|=replacement.names.size()!=before;
+   }
+  }
+  std::ifstream file(path);if(!file || functions.empty())return;
+  valid=true;std::string line;unsigned instructions=0;
+  while(std::getline(file,line)) {
+   if(line.find("(bad)")!=std::string::npos || line.find("<unknown>")!=std::string::npos || line.find(".byte")!=std::string::npos)valid=false;
+   auto colon=line.find(':');if(colon==std::string::npos)continue;
+   StringRef address(line.data(),colon);address=address.trim();uint64_t pc;
+   if(address.empty() || address.getAsInteger(16,pc))continue;
+   std::istringstream instruction(line.substr(colon+1));std::string word;bool branch=false;
+   while(instruction>>word) {
+    if(StringRef(word).starts_with("call") || word=="lcall" || StringRef(word).starts_with("j") ||
+       StringRef(word).starts_with("loop") || word=="xbegin") {branch=true;break;}
+    if(word=="bnd" || word=="notrack" || word=="data16" || word=="addr32" || word=="addr16" || word=="rep" || word=="repz" || word=="repnz" || word=="repe" || word=="repne" || word=="cs" || word=="ds" || word=="es" || word=="ss" || word=="fs" || word=="gs" || StringRef(word).starts_with("rex"))continue;
+    break;
+   }
+   ++instructions;
+   if(!branch) {
+    // objdump resolves RIP-relative operands after '#'; absolute code
+    // addresses appear as immediates. Neither is an LLVM use when assembly
+    // materializes the address. A native entry address can then escape.
+    auto escaped=[&](StringRef value) {
+     value=value.trim();value.consume_front("0x");uint64_t destination;
+     auto end=value.find_first_not_of("0123456789abcdefABCDEF");
+     if(end!=StringRef::npos)value=value.take_front(end);
+     if(value.empty() || value.getAsInteger(16,destination))return;
+     auto target=functions.find(destination);
+     if(target!=functions.end())addressEscapes.insert(target->second.names.begin(),target->second.names.end());
+    };
+    auto comment=line.find('#',colon);if(comment!=std::string::npos)escaped(StringRef(line).drop_front(comment+1));
+    size_t immediate=colon;
+    while((immediate=line.find("$0x",immediate))!=std::string::npos) {escaped(StringRef(line).drop_front(immediate+3));immediate+=3;}
+    continue;
+   }
+   if(!(instruction>>word))continue;
+   uint64_t destination;StringRef operand(word);operand.consume_front("0x");
+   if(operand.empty() || operand.getAsInteger(16,destination))continue;
+   Names targets=at(destination);if(targets.empty())continue;
+   Names sources=at(pc);if(sources.empty())sources.insert("<unowned native code>");
+   for(auto &target:targets)for(auto &source:sources)if(target!=source)callers[target].insert(source);
+  }
+  valid=valid && !file.bad() && instructions;
+ }
+};
+// All incoming entries must remain within this immutable table's owner
+// graph in both IRs and the native image. A private recursive component can
+// close; an exported entry, another owner or an escaped address cannot.
+enum class CallerScope {Owned,Contradicted,Unresolved};
+static CallerScope callersOwned(Function &root,const Owners &tables,const std::string &owner,NativeCalls *machine=nullptr) {
+ std::set<Function *> seen;std::vector<Function *> pending{&root};bool unresolved=false;
+ while(!pending.empty()) {
+  auto *function=pending.back();pending.pop_back();
+  if(!seen.insert(function).second)continue;
+  if(!function->hasLocalLinkage() || function->isDeclaration())return CallerScope::Contradicted;
+  Names found,barriers;std::set<Function *> callers;
+  uses(*function,tables,found,barriers,&callers);
+  for(auto &table:found)if(table!=owner)return CallerScope::Contradicted;
+  for(auto &barrier:barriers)if(barrier!="direct_call")return CallerScope::Contradicted;
+  if(machine) {
+   if(!machine->valid)return CallerScope::Contradicted;
+   if(machine->addressEscapes.count(function->getName().str()))return CallerScope::Contradicted;
+   for(auto &name:machine->callers[function->getName().str()]) {
+    if(name=="<unowned native code>") {unresolved=true;continue;}
+    auto *caller=function->getParent()->getFunction(name);if(!caller)return CallerScope::Contradicted;
+    callers.insert(caller);
+   }
+  }
+  pending.insert(pending.end(),callers.begin(),callers.end());
+ }
+ return unresolved ? CallerScope::Unresolved : CallerScope::Owned;
+}
 int main(int argc,char **argv) {
- if (argc<4) {errs()<<"usage: operations-owners ORIGINAL.bc OPTIMIZED.bc VMLINUX [TABLE_TYPE ...]\n";return 2;}
+ if (argc<4) {errs()<<"usage: operations-owners ORIGINAL.bc OPTIMIZED.bc VMLINUX [--native-calls DISASSEMBLY] [TABLE_TYPE ...]\n";return 2;}
  LLVMContext a;SMDiagnostic diagnostic;
  auto original=parseIRFile(argv[1],diagnostic,a),optimized=parseIRFile(argv[2],diagnostic,a);
  if (!original || !optimized) {diagnostic.print(argv[0],errs());return 2;}
@@ -86,7 +199,11 @@ int main(int argc,char **argv) {
   addresses[name->str()]=*address;aliases[*address].insert(name->str());
  }
  auto first=owners(*original),last=owners(*optimized);
- Names requested;for (int i=4;i<argc;++i) requested.insert(argv[i]);
+ Names requested;std::unique_ptr<NativeCalls> machine;
+ for(int i=4;i<argc;++i) {
+  if(StringRef(argv[i])=="--native-calls" && i+1<argc)machine=std::make_unique<NativeCalls>(argv[++i],*binary->getBinary());
+  else requested.insert(argv[i]);
+ }
  std::map<DISubprogram *,Names> debug;
  for (auto &function:*optimized) if (auto *scope=function.getSubprogram()) debug[scope].insert(function.getName().str());
  Names inlined;
@@ -110,6 +227,15 @@ int main(int argc,char **argv) {
    auto address=addresses.find(name);
    if (address==addresses.end()) barriers.insert("native_symbol_unavailable");
    else if (aliases[address->second]!=Names{name}) barriers.insert("native_address_alias");
+   if(machine && (barriers.empty() || barriers==Names{"direct_call"})) {
+    auto source=callersOwned(*function,first,table);
+    auto nativeCallers=callersOwned(*native,last,table,machine.get());
+    if(source==CallerScope::Owned && nativeCallers==CallerScope::Owned)barriers.erase("direct_call");
+    else if(barriers.empty() && (source==CallerScope::Contradicted || nativeCallers==CallerScope::Contradicted))
+     barriers.insert("native_caller_not_owned");
+    // Unclassified auxiliary text cannot justify a new direct-call allowance.
+    // Existing IR-only eligibility is retained unless native code contradicts it.
+   }
    json::Array reasons,all;
    found.insert(after.begin(),after.end());for (auto &item:found) all.push_back(item);
    for (auto &item:barriers) reasons.push_back(item);

@@ -1,0 +1,4 @@
+function,status,refusals,executed_native_generations
+yield_task_fair,blocked,native assembly directives need binding;native assembly symbolic immediate needs binding,0
+shmem_mknod,blocked,native assembly directives need binding;unsupported_source_storage,0
+shmem_unlink,prepared,,2
