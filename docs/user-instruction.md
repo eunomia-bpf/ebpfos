@@ -819,3 +819,7 @@ Recorded 2026-10-27. P moves to priority 1 now: everything compiles except funct
 > 间接调用的目标集合列不全，约 2,200 个，用 C 方案处理? C 是什么?? 为啥列不全就 block? 拒绝规则和审计（调用约定、原型、外部符号、非法访问等），会在编译阶段就把函数挡下来 这些你去派一个新的立刻检查并且都删掉?
 
 Recorded 2026-10-27. Temporary lane ORGR started: inventory and delete compiler-side refusals that repeat verifier or link-time checks, measuring the whole-image gain.
+
+> 按这个字段的函数原型检查参数类型???? 那是不是变成 runtime check??? 不应该不改写吗, 这个就留着? BPF 程序本身不支持跳到一个任意地址去调用, 那我们就让它支持这样, 运行时不需要任何额外的检查`1? 就还是走我们的 dyn link 或者 bpf 的框架, 就等于是原本的调用一样的?
+
+Recorded 2026-10-27. Adopted: indirect calls stay indirect calls (LLVM `callx`, JIT emits the native indirect call, verifier checks the prototype at load time). P implements it.

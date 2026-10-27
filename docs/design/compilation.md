@@ -10,3 +10,13 @@ A function the compiler cannot fully lower stays native as a whole and stays in 
 - **Frames over 512 bytes (37 functions).** The LLVM BPF backend, the JIT and the verifier get a larger, configurable frame limit. Large locals stay on the stack with their source layout.
 - **The x86 calling convention (33 functions).** Native callers can pass six register arguments and aggregates by value. The LLVM BPF backend, the x86 JIT and the verifier gain a sixth argument register and aggregate arguments and returns, so a compiled function keeps the original ABI at its entry.
 - Until these land, such functions stay native as a whole and their callers compile against them.
+
+## Indirect calls stay indirect calls (supplement, 2026-10-27)
+
+Operator: "BPF 程序本身不支持跳到一个任意地址去调用, 那我们就让它支持这样, 运行时不需要任何额外的检查 … 就等于是原本的调用一样的".
+
+- **The call is kept.** An indirect call through a function-pointer field is not rewritten into a dispatch over its targets, and it does not go through a native dispatcher. LLVM's BPF backend emits it as BPF's indirect call (`callx`).
+- **The JIT** emits exactly the indirect call the native kernel emits for that site, a plain `call *%reg` in this configuration, with no added instruction.
+- **The verifier** accepts `callx` when the pointer was loaded from a field whose BTF type is a function prototype. At load time it checks the argument registers against that prototype and types the result from it.
+- **Nothing is added at run time.** The target is whatever the original call would reach: native code, a linked version, or a staged native version.
+- This replaces the native dispatcher described for option C in [verifier-scope.md](verifier-scope.md). Closed target sets no longer need to be enumerated for the call to compile.

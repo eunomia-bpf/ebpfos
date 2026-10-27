@@ -32,7 +32,7 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
      - ORGT: one test framework (pytest, LLVM lit, one `make test` and one `make kvm-test`), with obsolete tests deleted and the failing tests fixed or deleted, each with its reason recorded.
 1. **Unblock callers.**
    - A function with an unlowerable construct stays native as a whole, and its callers compile against it (P).
-   - Unclosed indirect calls follow option C (P).
+   - Indirect calls stay indirect calls: LLVM BPF `callx`, the native call emitted unchanged by the JIT, and the field prototype checked by the verifier at load time (P; [design/compilation.md](design/compilation.md)).
 2. **Low-level dyn-link PoC, now** (U): syscall entry, page fault, `__switch_to` and virtio-blk, relinked live with native versions in the eBPF link form. Assembly stays native, and no KOperation work is done.
 3. **Dyn link in eBPF form** ([design/linking.md](design/linking.md)):
    - an entry-replacement bpf_link, the native program type, cgroup selection, generated operations-table objects and bpftool (V);

@@ -14,3 +14,5 @@ The operator approved all six options below on 2026-10-25, with no inserted chec
 - **Budgets** are raised where whole-image results need it: stack size, the instruction and state limits ("the sequence of jumps is too complex"), and call depth. Every raise is recorded with the whole-image gain it produced.
 - **Field-range facts.** A struct field's value range, inferred from every writer and proven at every write site, is carried as a BTF tag. The verifier reads it when the field is loaded, so loops bounded by a field verify by ordinary bounded-loop analysis, with nothing added at run time.
 - **Open-coded iterators** call a kfunc on every iteration. They are used only where measured necessary.
+
+**Option C, refined (2026-10-27).** An indirect call whose target set is not closed is compiled as the original indirect call: `callx`, with the argument types checked against the field prototype at load time and nothing checked at run time. The targets are not verified. See [compilation.md](compilation.md).
