@@ -1,7 +1,8 @@
 """Exercise stopped code/data publication with a BTF-generated fixture migration.
 
-This diagnoses the L1 transaction. It does not establish a whole-kernel object
-population, all layout users, or integration with the native entry journal.
+The optional journal mode publishes a closed static fixture through the native
+entry journal. Production kernel object and layout-user discovery is not
+established by these controls.
 """
 import argparse
 import csv
@@ -23,7 +24,15 @@ def main(arguments=None):
     for name in ['source', 'base', 'headers', 'image', 'native-image', 'pahole',
                  'exports', 'work', 'out', 'csv']:
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--journal', action='store_true',
+                        help='Publish through the native entry journal with a module source')
+    parser.add_argument('--exact-btf-base', action='store_true',
+                        help='Keep full split BTF IDs for the test image instead of distilling base types')
+    parser.add_argument('--libbpf', type=Path)
+    parser.add_argument('--sdk', type=Path)
     args = parser.parse_args(arguments)
+    if args.journal and (not args.libbpf or not args.sdk):
+        parser.error('--journal requires --libbpf and --sdk')
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
@@ -60,13 +69,16 @@ def main(arguments=None):
         target.symlink_to(args.exports.resolve().parent/'vmlinux')
     fixtures = ROOT/'tests/layout-transaction'
     for destination, source in [('old.c', 'versions.c'), ('new.c', 'versions.c'),
-                                ('driver.c', 'driver.c'), ('oracle.c', 'oracle.c')]:
+                                ('driver.c', 'driver.c'), ('oracle.c', 'oracle.c'), ('journal.h', 'journal.h')]:
         shutil.copyfile(fixtures/source, module/destination)
+    required = ['smp_text_poke_quiescent_transaction', 'ebpfos_code_stopped_ranges']
+    if args.journal:
+        required += ['ebpfos_function_entries_open_epoch', 'ebpfos_function_entries_epoch']
     exports = [line for line in args.exports.read_text().splitlines()
                if len(line.split()) > 1 and line.split()[1] in
-               ['smp_text_poke_quiescent_transaction', 'ebpfos_code_stopped_ranges']]
-    if len(exports) != 2:
-        raise ValueError('the built kernel must export both actual L1 operations')
+               required]
+    if len(exports) != len(required):
+        raise ValueError('the built kernel must export the actual L1 operations')
     (module/'l1.symvers').write_text('\n'.join(exports)+'\n')
     makefile = (
         'obj-m += epoch_transaction.o epoch_oracle.o\n'
@@ -76,6 +88,8 @@ def main(arguments=None):
         ' -include linux/cache.h -include '+str(args.headers.resolve()/'arch/x86/include/asm/text-patching.h')+'\n'
         'CFLAGS_old.o += -DEPOCH_READ=epoch_read_old -DEPOCH_WRITE=epoch_write_old\n'
         'CFLAGS_new.o += -DEPOCH_NEW -DEPOCH_READ=epoch_read_new -DEPOCH_WRITE=epoch_write_new\n')
+    if args.journal:
+        makefile += 'CFLAGS_driver.o += -DEPOCH_JOURNAL\n'
     (module/'Makefile').write_text(makefile)
     make = ['make', '-s', '-C', args.source.resolve(), 'O='+str(build),
             'LLVM=-18', 'PAHOLE='+str(args.pahole.resolve()), 'M='+str(module),
@@ -117,28 +131,69 @@ def main(arguments=None):
         makefile += 'CFLAGS_driver.o += -D'+macro+'='+str(size)+'\n'
     (module/'Makefile').write_text(makefile)
     run('modules', [*make, 'modules'])
+    native_module = module/'epoch_oracle.ko'
+    if args.exact_btf_base:
+        # Keep the separate native oracle's relocatable distilled BTF. The
+        # test module instead retains its exact current kernel's base IDs.
+        native_module = work/'epoch_oracle-native.ko'
+        shutil.copyfile(module/'epoch_oracle.ko', native_module)
+        original = work/'epoch_transaction-distilled.ko'
+        shutil.copyfile(module/'epoch_transaction.ko', original)
+        (module/'epoch_transaction.ko').unlink()
+        configuration = (build/'include/config/auto.conf').read_text().splitlines()
+        flags = '--fatal_warnings' if 'CONFIG_WERROR=y' in configuration else ''
+        run('exact-base-module', [*make, 'RESOLVE_BTFIDS_FLAGS='+flags, 'modules'])
+        checker = work/'native-type-witnesses'
+        run('metadata-checker', ['clang++-18', '-O1', *shlex.split(subprocess.check_output(
+            ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', '--system-libs'], text=True)),
+            '-std=c++17', '-fexceptions', ROOT/'tools/componentizer/native_set/native_type_witnesses.cpp',
+            '-o', checker])
+        run('metadata-machine-check', [checker, '--check-machine', original,
+            module/'epoch_transaction.ko', out/'metadata-machine-check.json'])
+        assert json.loads((out/'metadata-machine-check.json').read_text())['additional_allocated_bytes'] == 0
     replay = out/'replay'
     replay.mkdir(exist_ok=True)
-    for source in [module/'epoch_transaction.ko', module/'epoch_oracle.ko',
+    for source in [module/'epoch_transaction.ko', native_module,
                    work/'schema-old.o', work/'schema-new.o', work/'forward.bc', work/'reverse.bc']:
         with source.open('rb') as original, gzip.open(replay/(source.name+'.gz'), 'wb') as target:
             shutil.copyfileobj(original, target)
+    files = {'test.ko': module/'epoch_transaction.ko'}
+    if args.journal:
+        from runtime.link.sdk import sdk_includes
+        includes = sdk_includes(args.sdk.resolve(), work, run)
+        run('controller', ['cc', '-static', '-O2', '-Wall', '-Wextra', *includes,
+            ROOT/'runtime/link/host/layout_journal.c', args.libbpf.resolve(),
+            '-lelf', '-lz', '-lzstd', '-o', work/'epoch-controller'])
+        files['epoch-controller'] = work/'epoch-controller'
+        run('policy', ['clang-18', '-target', 'bpf', '-mcpu=v3', '-g', '-O2',
+            *includes, '-I/usr/include/x86_64-linux-gnu', '-c',
+            fixtures/'journal.bpf.c', '-o', work/'policy.o'])
+        files['policy.o'] = work/'policy.o'
     execution = Path(tempfile.mkdtemp(prefix='guest-', dir=work))
     script = ('/bin/busybox insmod /test.ko > /output/module.stdout 2> /output/module.stderr\n'
               'echo $? > /output/module.rc\n'
               '/bin/busybox dmesg > /output/kernel.log\n')
-    guest(execution/'test', out, args.image.resolve(), {'test.ko': module/'epoch_transaction.ko'},
-          script, 'test', memory_mib=2048, timeout_seconds=180, retire_staging=True)
-    guest(execution/'native', out, args.native_image.resolve(), {'test.ko': module/'epoch_oracle.ko'},
+    test_script = script
+    if args.journal:
+        test_script = script.replace('/bin/busybox dmesg',
+            '/epoch-controller /policy.o > /output/controller.stdout 2> /output/controller.stderr\n'
+            'echo $? > /output/controller.rc\n/bin/busybox dmesg')
+    guest(execution/'test', out, args.image.resolve(), files,
+          test_script, 'test', memory_mib=2048, timeout_seconds=180, retire_staging=True)
+    guest(execution/'native', out, args.native_image.resolve(), {'test.ko': native_module},
           script, 'native', memory_mib=2048, timeout_seconds=180, retire_staging=True)
-    report(out, args.csv)
+    report(out, args.csv, journal=args.journal)
 
 
-def report(out, destination):
+def report(out, destination, *, journal=False):
     def unpack(run, name):
         return gzip.decompress((out/run/(name+'.gz')).read_bytes()).decode()
     for run in ['test', 'native']:
         assert unpack(run, 'module.rc').strip() == '0'
+    if journal:
+        assert unpack('test', 'controller.rc').strip() == '0'
+        policy = list(csv.reader(unpack('test', 'controller.stdout').splitlines()))
+        assert len(policy) == 5 and all(row[0] == 'journal-policy' and row[2] == row[3] for row in policy)
     checks = [line.split('layout-transaction,', 1)[1].split(',')
               for line in unpack('test', 'kernel.log').splitlines() if 'layout-transaction,' in line]
     assert checks and all(row[1] == row[2] for row in checks)
@@ -149,12 +204,14 @@ def report(out, destination):
             observed[stage].append((int(index), int(value)))
     assert all(len(values) == 8 for values in observed.values())
     for label, stage in [('old-value-after-undo', 'initial'), ('new-value', 'initial'),
-                         ('retained-progress', 'progress')]:
+                         ('retained-progress', 'progress'),
+                         *([('after-active-close', 'progress')] if journal else [])]:
         actual = [int(row[1]) for row in checks if row[0] == label]
         assert actual == [value for index, value in sorted(observed[stage])]
     rows = [['control_assertions', len(checks), 'checks'], ['migrated_fixture_objects', 8, 'objects'],
             ['code_entry_bindings', 2, 'entries'], ['separate_native_observations', 16, 'returns'],
-            ['complete_kernel_layout_epochs', 0, 'epochs']]
+            ['complete_kernel_layout_epochs', 0, 'epochs'],
+            ['journal_fixture_layout_epochs', 3 if journal else 0, 'epochs']]
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open('w') as stream:
         writer = csv.writer(stream, lineterminator='\n')

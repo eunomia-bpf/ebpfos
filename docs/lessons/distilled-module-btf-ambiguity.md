@@ -23,3 +23,5 @@ The ambiguous attempt stayed failed; the supported diagnostic used a separately 
 ## Notice it early
 
 Retain dmesg and separate module load, program admission and fixture execution. Check compiler/module preparation and base-BTF resolution before assigning an IRQ test's failure or success to its gate logic.
+
+The [October27 V journal epochs/CSVs](../../experiments/v-linking/journal-epoch-20261027/analysis.md) repeat this before any migration: distilled `attribute_group` finds two same-sized base candidates and the module load returns -22. Rebuilding the test module through stock Kbuild without `--distill_base` retains full split BTF IDs against the exact executed image; all BTF remains enabled and validated. The existing machine checker confirms all 3,529 instruction bytes and allocated data are unchanged. The module then passes 112 assertions and five lifetime controls, including stock-loaded BPF switch checks; the separate native oracle retains its portable distilled metadata. This avoids lossy relocation for this exact base and does not fix portable cross-kernel distilled matching or grant authority from a name/size match.

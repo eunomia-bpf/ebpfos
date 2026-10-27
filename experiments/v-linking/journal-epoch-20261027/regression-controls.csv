@@ -1,0 +1,7 @@
+control,value,unit,scope
+ordinary_switches,4,operations,existing native journal; same image04
+ordinary_entry_states,5,states,exact five instruction checks
+ordinary_stale_refusals,2,requests,-116; active generation unchanged
+ordinary_invalid_last_refusal,1,requests,-91; no journal
+ordinary_separate_native_workload_matches,5,outputs,retained separate-native oracle
+default_primitive_assertions,84,checks,two further real KVM boots

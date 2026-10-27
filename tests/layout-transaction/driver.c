@@ -9,6 +9,14 @@
 #include <linux/sort.h>
 #include <asm/text-patching.h>
 #include "code_quiescence.h"
+#ifdef EPOCH_JOURNAL
+#include <linux/miscdevice.h>
+#include <linux/fs.h>
+#include <linux/uaccess.h>
+#include "function_entries.h"
+#include "journal.h"
+static int journal_fd;
+#endif
 
 struct epoch_record { u64 left, right; };
 struct epoch_record epoch_records[8];
@@ -17,6 +25,14 @@ extern u64 epoch_read_old(unsigned int);
 extern u64 epoch_read_new(unsigned int);
 extern void epoch_write_old(unsigned int, u64);
 extern void epoch_write_new(unsigned int, u64);
+#ifdef EPOCH_JOURNAL
+static const void *const epoch_entry_storage[] = { epoch_read_old, epoch_write_old };
+static const u8 epoch_entry_offset_storage[] = {4,4};
+const void *const *const ebpfos_native_entry_functions = epoch_entry_storage;
+const u8 *const ebpfos_native_entry_offsets = epoch_entry_offset_storage;
+const u32 ebpfos_native_entry_function_count = 2;
+#endif
+
 extern int gm_migrate_generated(const void *, size_t, void *, size_t);
 extern int gm_migrate_reverse_generated(const void *, size_t, void *, size_t);
 
@@ -28,6 +44,19 @@ static void expect(const char *name, long actual, long wanted)
 {
  pr_info("layout-transaction,%s,%ld,%ld\n",name,actual,wanted);
  if (actual != wanted) ++failures;
+}
+/* Cold observations read both retained fields; the weighted reader alone
+ * could hide compensating field corruption. No version calls this helper.
+ */
+static void check_fields(const char *stage, bool new_layout, u64 progress)
+{
+ unsigned int i;
+ for (i=0;i<8;++i) {
+  u64 fields[2];
+  memcpy(fields,&epoch_records[i],sizeof(fields));
+  expect(stage,fields[new_layout ? 1 : 0],11+i+progress);
+  expect(stage,fields[new_layout ? 0 : 1],7+i);
+ }
 }
 static int reader(void *unused)
 {
@@ -49,7 +78,8 @@ static const struct ebpfos_code_range ranges[] = {
 };
 struct change {
  bool reverse, inject, saved;
- struct epoch_record before[8], next[8];
+ u8 before[sizeof(epoch_records)] __aligned(__alignof__(struct epoch_record));
+ u8 next[sizeof(epoch_records)] __aligned(__alignof__(struct epoch_record));
 };
 static int migrate(void *opaque)
 {
@@ -62,13 +92,13 @@ static int migrate(void *opaque)
  for (i = 0; i < ARRAY_SIZE(epoch_records); ++i) {
   error = change->reverse ?
    gm_migrate_reverse_generated(&epoch_records[i], sizeof(epoch_records[i]),
-    &change->next[i], sizeof(change->next[i])) :
+    change->next+i*sizeof(struct epoch_record), sizeof(struct epoch_record)) :
    gm_migrate_generated(&epoch_records[i], sizeof(epoch_records[i]),
-    &change->next[i], sizeof(change->next[i]));
+    change->next+i*sizeof(struct epoch_record), sizeof(struct epoch_record));
   if (error) return error;
  }
  for (i = 0; i < ARRAY_SIZE(epoch_records); ++i) {
-  memcpy(&epoch_records[i], &change->next[i], sizeof(epoch_records[i]));
+  memcpy(&epoch_records[i], change->next+i*sizeof(struct epoch_record), sizeof(epoch_records[i]));
   if (change->inject && i == ARRAY_SIZE(epoch_records)/2) return -ECANCELED;
  }
  return 0;
@@ -106,13 +136,18 @@ static int run_epoch(struct text_poke_pair *pairs, bool reverse, bool inject)
  struct change change = { .reverse = reverse, .inject = inject };
  int error, retry;
  for (retry = 0; retry < 100; ++retry) {
+#ifdef EPOCH_JOURNAL
+  error = ebpfos_function_entries_epoch(journal_fd, reverse ? 1 : 0,
+   reverse ? 0 : 1, migrate, undo, &change);
+#else
   error = smp_text_poke_quiescent_transaction(pairs, 2, migrate, undo, &change);
+#endif
   if (error != -EADDRINUSE && error != -EBUSY) return error;
   usleep_range(1000,2000);
  }
  return error;
 }
-static int __init epoch_test_init(void)
+static int epoch_test(void)
 {
  struct text_poke_pair pairs[2], reverse[2], stale[2];
  struct task_struct *worker;
@@ -131,20 +166,30 @@ static int __init epoch_test_init(void)
  memcpy(stale,pairs,sizeof(stale));stale[1].before[0] ^= 1;
  expect("stale-pair-no-update",smp_text_poke_quiescent_transaction(stale,2,migrate,undo,&change),-ESTALE);
  expect("stale-data-not-touched",change.saved,0);
+#ifdef EPOCH_JOURNAL
+ expect("journal-stale-generation",ebpfos_function_entries_epoch(journal_fd,1,0,migrate,undo,&change),-ESTALE);
+ expect("journal-stale-data-not-touched",change.saved,0);
+#endif
  mutex_lock(&epoch_mutex);
  worker = kthread_run(reader,NULL,"epoch-reader");
  if (IS_ERR(worker)) {mutex_unlock(&epoch_mutex);return PTR_ERR(worker);}
  for (attempt=0;attempt<5000 && READ_ONCE(worker->__state)!=TASK_UNINTERRUPTIBLE;++attempt)
   usleep_range(1000,2000);
  expect("ordinary-mutex-wait-observed",READ_ONCE(worker->__state)==TASK_UNINTERRUPTIBLE,1);
+#ifdef EPOCH_JOURNAL
+ expect("old-frame-refused",ebpfos_function_entries_epoch(journal_fd,0,1,migrate,undo,&change),-EADDRINUSE);
+#else
  expect("old-frame-refused",smp_text_poke_quiescent_transaction(pairs,2,migrate,undo,&change),-EADDRINUSE);
+#endif
  expect("old-frame-no-data-write",change.saved,0);
  mutex_unlock(&epoch_mutex);
  expect("partial-data-write-undone",run_epoch(pairs,false,true),-ECANCELED);
  for (i=0;i<8;++i) expect("old-value-after-undo",epoch_read_old(i),expected[i]);
+ check_fields("fields-after-undo",false,0);
  error=run_epoch(pairs,false,false);expect("forward-publication",error,0);
  if (!error) {
   for (i=0;i<8;++i) expect("new-value",epoch_read_old(i),expected[i]);
+  check_fields("fields-after-forward",true,0);
   kthread_stop(worker);worker=NULL;
   for (i=0;i<8;++i) {epoch_write_old(i,13);expected[i]+=39;}
   worker=kthread_run(reader,NULL,"epoch-reader");
@@ -156,6 +201,7 @@ static int __init epoch_test_init(void)
   }
   expect("reverse-current-values",run_epoch(reverse,true,false),0);
   for (i=0;i<8;++i) expect("retained-progress",epoch_read_old(i),expected[i]);
+  check_fields("fields-after-reverse",false,13);
  }
  if (worker) kthread_stop(worker);
  expect("concurrent-read-errors",atomic_read(&bad_reads),0);
@@ -163,7 +209,48 @@ static int __init epoch_test_init(void)
  expect("failures",failures,0);
  return failures ? -EINVAL : 0;
 }
+#ifdef EPOCH_JOURNAL
+static long epoch_ioctl(struct file *file, unsigned int command, unsigned long argument)
+{
+ struct epoch_journal_request request;
+ struct ebpfos_function_link entries[2];
+ unsigned int i;
+ int error;
+ if (command == EPOCH_JOURNAL_FORWARD) {
+  error = run_epoch(NULL,false,false);
+  expect("forward-before-active-close",error,0);
+  return error;
+ }
+ if (command == EPOCH_JOURNAL_READ) {
+  for (i=0;i<8;++i) expect("after-active-close",epoch_read_old(i),expected[i]);
+  check_fields("fields-after-active-close",true,13);
+  return failures ? -EINVAL : 0;
+ }
+ if (command == EPOCH_JOURNAL_RUN) return epoch_test();
+ if (command != EPOCH_JOURNAL_OPEN) return -ENOTTY;
+ if (copy_from_user(&request,(void __user *)argument,sizeof(request))) return -EFAULT;
+ for (i=0;i<2;++i) entries[i] = (struct ebpfos_function_link){request.sources[i],
+  request.btf_fd + 1,request.targets[i],request.targets[i]};
+ journal_fd = ebpfos_function_entries_open_epoch(request.btf_fd,entries,2);
+ expect("journal-open-native-module",journal_fd>=0,1);
+ if (journal_fd < 0) return journal_fd;
+ request.journal_fd = journal_fd;
+ /* Return the retained journal even if a diagnostic assertion fails, so the
+  * controller owns its descriptor and can report/restore before unloading.
+  */
+ if (copy_to_user((void __user *)argument,&request,sizeof(request))) return -EFAULT;
+ return 0;
+}
+static const struct file_operations epoch_operations = { .owner=THIS_MODULE,
+ .unlocked_ioctl=epoch_ioctl, .llseek=noop_llseek };
+static struct miscdevice epoch_device = { .minor=MISC_DYNAMIC_MINOR,
+ .name="epoch-journal", .fops=&epoch_operations, .mode=0600 };
+static int __init epoch_test_init(void) {return misc_register(&epoch_device);}
+static void __exit epoch_test_exit(void) {misc_deregister(&epoch_device);}
+#else
+static int __init epoch_test_init(void) {return epoch_test();}
 static void __exit epoch_test_exit(void) {}
+#endif
 module_init(epoch_test_init);
 module_exit(epoch_test_exit);
 MODULE_LICENSE("GPL");

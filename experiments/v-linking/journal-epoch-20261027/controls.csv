@@ -1,0 +1,10 @@
+control,value,unit,scope
+journal_assertions,112,checks,actual KVM
+journal_policy_assertions,4,checks,two stock-loaded BPF manager calls; result and state
+exact_base_unchanged_machine_code,3529,bytes,three code sections; all allocated data unchanged
+additional_allocated_bytes,0,bytes,metadata-only exact-base rebuild
+complete_production_layout_types,0,types,kernel object discovery still pending
+fixture_layout_types,1,types,two u64 fields; exactly eight static fixture objects
+successful_fixture_epochs,3,epochs,forward; reverse preserving writes; forward before active close
+whole_image_frozen_losses,1,names,__do_softirq entry has a NOP but no ftrace record in the rebuilt fixture image
+active_close_retention,1,check,native module unload refused after descriptor/device/BTF leases close

@@ -1,0 +1,44 @@
+{
+  "driver": "python3 -m runtime.link.layout_transaction --journal --exact-btf-base",
+  "raw": "results/v-journal-epoch-20261027",
+  "accepted_run": "run03",
+  "executed_image": "image04",
+  "kernel_base": "ecf32b0ce3f74628198eb9aaa82337b9909ca04a",
+  "source_overlay": "results/v-journal-epoch-20261027/source-overlay03.tar.gz",
+  "frozen_contract_headers": "ecf32b0ce native contract headers; current journal source and headers, which match the committed files; current configured-header host compile separately passes",
+  "kernel_full_current_tree_executed": false,
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "pahole": "v1.31",
+  "native_oracle": "results/v-task-image-20261026/replay/native-bzImage.gz",
+  "replay": "results/v-journal-epoch-20261027/replay",
+  "source_inputs": "results/v-journal-epoch-20261027/replay/source-and-build-inputs.tar.gz",
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "source_population": "fixture-owned static array of eight records; callback scratch is aligned byte storage, not extra typed objects",
+  "source_functions": [
+    "epoch_read_old",
+    "epoch_write_old",
+    "epoch_read_new",
+    "epoch_write_new"
+  ],
+  "source_context": "fixture functions are notrace; private kthread and synchronous cold controller are the only callers; no NMI/MCE caller or export",
+  "stock_module_btf": "test retains full split base IDs by rebuilding through Kbuild without --distill_base; separate native oracle retains its existing distilled BTF",
+  "failures": [
+    "first image has unresolved newer native-result ABI helper against the frozen base; no boot",
+    "second and third images retain stale source initcall selectors; not used as execution evidence",
+    "run01 module load refuses ambiguous distilled attribute_group; no epoch executed",
+    "run02 host metadata checker lacks -fexceptions; no guest; fixed using the existing compiler flag"
+  ],
+  "initcall_repair": "updated the source initcall archive with the same rebuilt object as the machine archive; source order preserved",
+  "frozen_loss": {
+    "function": "__do_softirq",
+    "reason": "fresh fixture image keeps identical ENDBR/NOP entry bytes but lacks its stock ftrace record; no function-specific padding added"
+  },
+  "complete_production_layout_types": 0,
+  "scope": "native staged exception; generic journal epoch implementation with one complete fixture population, not automatic production kernel layout closure",
+  "default_control": "default-control",
+  "ordinary_journal_control": "legacy-control",
+  "ordinary_workload_oracle": "results/v-f1-source-closure-20261026/oracle-reference",
+  "archive_inputs": "results/v-journal-epoch-20261027/replay/archive-inputs.tar.gz",
+  "archive_input_index": "results/v-journal-epoch-20261027/replay/archive-inputs.json"
+}
