@@ -803,3 +803,7 @@ Recorded 2026-10-27. The design is supplemented in docs/design/components.md (de
 > 是不是类似 mincut / maxcut 之类的? 旁表和迁移是什么? 内核对象： 编出来的代码用带 BTF 类型的指针原地读写真正的内核对象。… 这个为啥不是放在 map 里面? 直接读写会不会容易出问题? 导致验证很难??? 你想想? 读写怎么办?
 
 Recorded 2026-10-27. The design is supplemented in components.md (boundary refinement as a constrained minimum cut) and shared-data.md (why access is in place and not through maps, and how reads and writes are made safe).
+
+> 放进 map 就等于复制一份 … 是不是应该验证的时候把它当作在 map 里面? 但是实际上它是直接访问的? 也就是我们改内核的 runtime, 而不是 verifier 去 enable write 更好? 不需要复制?
+
+Recorded 2026-10-27. The coordinator answered with a hybrid proposal: scalar fields of owned types are verified as a bounded region with nothing copied, and pointer fields and lifetime keep the typed rules. It awaits the operator's decision before going into docs/design/changes.md.
