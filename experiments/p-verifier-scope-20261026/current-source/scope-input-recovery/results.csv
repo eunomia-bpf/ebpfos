@@ -1,0 +1,5 @@
+input,compiled,readable_initial,readable_before,readable_after,missing_inputs_restored,missing_after,cache_links_before,cache_links_after,all_inputs_recovered,matches_published_input_aggregate,input_aggregate,new_compiler_calls,new_KVM_runs,new_admissions
+baseline,17026,7820,7820,16181,8361,845,9206,845,False,,,0,0,0
+C,17355,8162,8162,16510,8348,845,9193,845,False,,,0,0,0
+A,17025,15376,15376,16910,1534,115,1649,115,False,,,0,0,0
+B,17026,13297,13297,16804,3507,222,3729,222,False,,,0,0,0

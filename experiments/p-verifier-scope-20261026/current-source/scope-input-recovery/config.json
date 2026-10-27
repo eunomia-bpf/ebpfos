@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "baseline": {
+      "units": "/workspaces/repository/results/wk-20261026T031352Z/units",
+      "rows": "/workspaces/repository/results/p-verifier-scope-20261026/argument-contract-records/baseline/rows.json.gz",
+      "context_records": "/workspaces/repository/results/p-verifier-scope-20261026/argument-contract-records/baseline/context-records.jsonl.gz",
+      "input_aggregate_sha256": "8a6dc48813f6f5cc8b312074ced8becfcdfa87710e6d31fec9dbd2809a331143"
+    },
+    "C": {
+      "units": "/workspaces/repository/results/p-verifier-scope-20261026/C-whole-width/units",
+      "rows": "/workspaces/repository/results/p-verifier-scope-20261026/argument-contract-records/C/rows.json.gz",
+      "context_records": "/workspaces/repository/results/p-verifier-scope-20261026/argument-contract-records/C/context-records.jsonl.gz",
+      "input_aggregate_sha256": "6da409367eddc861ae6c0da73085c85b91460bad3c4d2a998f6e44707a5cdd4c"
+    },
+    "A": {
+      "units": "/workspaces/repository/results/p-verifier-scope-20261026/A-whole-current/units",
+      "rows": "/workspaces/repository/results/p-verifier-scope-20261026/argument-contract-records/A/rows.json.gz",
+      "context_records": "/workspaces/repository/results/p-verifier-scope-20261026/argument-contract-records/A/context-records.jsonl.gz",
+      "input_aggregate_sha256": "554ec2fa641b062532f8cfb9a32050abf9aa1bd2f6d6c039ea585ae6635344ce"
+    },
+    "B": {
+      "units": "/workspaces/repository/results/p-verifier-scope-20261026/B-whole-current/units",
+      "rows": "/workspaces/repository/results/p-verifier-scope-20261026/argument-contract-records/B/rows.json.gz",
+      "context_records": "/workspaces/repository/results/p-verifier-scope-20261026/argument-contract-records/B/context-records.jsonl.gz",
+      "input_aggregate_sha256": "5e7845c53dde56415288c7d66800aa8f3da80397a4b6e62451d544f2758cb8ac"
+    }
+  },
+  "frozen_file": "/workspaces/repository/results/p-verifier-scope-20261026/A602-B577-C698-20261027/frozen-with-current.json.gz",
+  "source_archive": "results/wk-next-census-inputs-20261027/completed-entry-providers.tar.gz",
+  "archive_manifest": "results/wk-next-census-inputs-20261027/provider-manifest.json.gz",
+  "rule": "Restore only by original uncompressed content hash; retain existing exact inputs as regular files; report all unmatched inputs without substitution",
+  "initial_failure": "dangling offline-cache unit symlinks; archive IDs alone do not establish identical inputs",
+  "repair_scope": "retained compiled LLVM units only; no source ELF recovery or compiler/verifier replay",
+  "new_compiler_calls": 0,
+  "new_KVM_runs": 0,
+  "archive_member_selection": "original uncompressed SHA256, never a coincident function ID",
+  "incomplete_inputs": "retain dangling paths and report per-function missing identities; do not substitute a different serialization"
+}
