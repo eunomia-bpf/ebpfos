@@ -42,8 +42,7 @@ problem. Merge records of the same problem while preserving their content.
   kfunc-style argument contracts for compiled global functions (operator,
   2026-10-12), both in `docs/idioms/memory-model.md`; they only add checks and
   change no budget. On 2026-10-25 the operator also approved narrowing what
-  the verifier proves, by options A–F in `docs/design.md` (Verifier guarantee
-  scope). Option E, the protocol-bounded loop rule, is the only rule that
+  the verifier proves, by options A–F in `docs/design/verifier-scope.md`. Option E, the protocol-bounded loop rule, is the only rule that
   accepts more programs. Narrowing never inserts checks, and each function
   records the options it relies on. Other
   kernel changes are limited to the
@@ -59,13 +58,13 @@ problem. Merge records of the same problem while preserving their content.
 
 ## Product architecture
 
-The architecture is `docs/design.md`. Its end state is fixed: all kernel code is compiled, statically verified eBPF, except single-instruction KOperations (operator, 2026-10-25). The design's "Current staged plan" section is the current plan. Dyn link of the running kernel comes first. Until a function's verified eBPF version exists, the function may run a native version built from source, which is counted as a staged exception. Native Linux also runs separately as the differential oracle.
+The architecture is `docs/design.md`. Its end state is fixed: all kernel code is compiled, statically verified eBPF, except single-instruction KOperations (operator, 2026-10-25). The documents in `docs/design/` record the current staged plan (index: `docs/design/README.md`). Dyn link of the running kernel comes first. Until a function's verified eBPF version exists, the function may run a native version built from source, which is counted as a staged exception. Native Linux also runs separately as the differential oracle.
 
-The design is the frozen baseline. Change it only through a dated entry in its "Design changes" list, recording the operator's words. Never rewrite its original text. Implement only what it states.
+The design is the frozen baseline. Change it only through a dated entry in `docs/design/changes.md`, recording the operator's words. Never rewrite the original text of `docs/design.md`. Implement only what it states.
 
 ## Work rules
 
-- An unlowerable construct must not block other functions. A function the compiler cannot fully lower stays native as a whole, in place, called across the native boundary and counted in the declared native set. Never add a call per site (design.md, No construct blocks compilation; P6).
+- An unlowerable construct must not block other functions. A function the compiler cannot fully lower stays native as a whole, in place, called across the native boundary and counted in the declared native set. Never add a call per site (`docs/design/compilation.md`; P6).
 - Fixing function by function is forbidden (operator, 2026-10-15, 2026-10-25). Work in three steps:
   1. Rank all whole-image failures by class, largest first, in one table.
   2. Fix each class with one generic compiler rule, or with one generic, upstreamable verifier rule.

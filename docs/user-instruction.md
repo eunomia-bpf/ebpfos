@@ -743,3 +743,11 @@ Recorded 2026-10-27:
 > 每种汇编写法自动生成一个原生 kfunc 小函数，按操作数定好类型，在原处调用它，并计入原生例外。???? 不是这样吧???? 应该说整个函数留在那里被调用? 我们的设计约束有没有性能接近原生? 不应该每一个 asm 一个 kfunc?
 
 Recorded 2026-10-27. Corrected: a function with unlowerable assembly stays native as a whole and is called across the native boundary. There are no per-site stubs, because P6 requires performance close to native. design.md, AGENTS.md, implementation.md and the P and U tasks are updated.
+
+> dyn link 怎么和 eBPF 的方式对齐 … 原生版本： 走同一个 link 接口，标成需要特权的阶段性例外，到终态归零。这个必须变成同一个形态, 确保同一个形态. 设计文档需要补充. 设计文档可以拆分成好几个, 确保清晰
+
+Recorded 2026-10-27. Dyn link takes eBPF's form for both eBPF and native versions (docs/design/linking.md). The design supplement is split into docs/design/; the original design.md text is unchanged. RT and V implement it.
+
+> KOperation 先不做. … 也不需要等验证, 现在就可以做? 现在确保先做 poc?
+
+Recorded 2026-10-27. No KOperation work for now. U starts the low-level dyn-link PoC now (syscall entry, page fault, context switch, virtio-blk) with native versions and without waiting for verification (docs/design/changes.md).
