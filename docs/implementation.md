@@ -16,25 +16,33 @@ out of the image's IR functions (the gradient), and closure-complete
 functions (every member of the call closure admitted, no external native
 dependency); then whether the kernel boots and runs BusyBox as eBPF.
 
-## Current phase
+## Priorities (ordered, 2026-10-27)
 
-1. **Organization pass: done 2026-10-25** (ORG).
-2. **Dyn link completion**, following [the staged design](design/README.md):
-   - Whole-image relinkability (F1) and bindability (F2) measurements.
-   - Per-object binding for more operations tables: inode, socket and scheduler class.
-   - The layout-change epoch with migration from [Components, data and versions](design.md#components-data-and-versions).
-   - Per-task transition for changed units.
-   - One library and one command as the user interface.
-   - Evaluate switch time and per-call cost against livepatch and a trampoline baseline, and per-process benefit on real workloads.
-3. **The verified tier's whole-image failure table**, ranked by class, with the verifier-scope options A–F applied first ([design](design/verifier-scope.md)), with one generic compiler rule or one generic, upstreamable verifier rule per class, accepted by whole-image gain ([AGENTS.md](../AGENTS.md#work-rules)).
-4. **Restore the census to at least 3,707**, using the frozen lists and reporting losses. The current measured count remains in [WK STATUS](../experiments/wk-whole-kernel/STATUS.md) until a complete rerun replaces it.
+0. **Organization.** Design documents are supplemented and split (`docs/design/`). The code layout follows the code map: guest files go into one package and stale directories are removed. The operator's words are recorded verbatim. This list is current.
+1. **Unblock callers.**
+   - A function with an unlowerable construct stays native as a whole, and its callers compile against it (P).
+   - Unclosed indirect calls follow option C (P).
+2. **Low-level dyn-link PoC, now** (U): syscall entry, page fault, `__switch_to` and virtio-blk, relinked live with native versions in the eBPF link form. Assembly stays native, and no KOperation work is done.
+3. **Dyn link in eBPF form** ([design/linking.md](design/linking.md)):
+   - an entry-replacement bpf_link, the native program type, cgroup selection, generated operations-table objects and bpftool (V);
+   - component discovery, and the library and command (RT, [design/components.md](design/components.md)).
+4. **LLVM and verifier.**
+   - Frames over 512 bytes and the x86 calling convention, through the LLVM BPF backend, the JIT and the verifier (P).
+   - Raised verifier budgets and field-range facts for loop bounds (U after the PoC; [design/verifier-scope.md](design/verifier-scope.md)).
+5. **Census after each step**, reported by tier (WK).
+6. **Then:**
+   - land options A–D (P);
+   - E, F and the differential check (U);
+   - the migration epoch for owned types (V);
+   - the `%gs` per-CPU class (U);
+   - component evaluation against livepatch and sched_ext (WK).
 
 ## Lanes
 
 | Lane | Current work (priority order, 2026-10-27) |
 |---|---|
-| P | Unblock callers: a function with assembly that has no KOperation (CLI, STI, PUSH, POP and others, about 150) stays native as a whole, joins the declared native set, and its callers compile against it through the native boundary. Unclosed indirect calls follow option C (2,205). Then options A–D. |
-| U | First the low-level PoC: relink, live and in place, the syscall entry C path (`do_syscall_64`), the page-fault handler (`exc_page_fault` → `do_user_addr_fault`), the context-switch C part (`__switch_to`) and the virtio-blk request path, each with a native version built from source, through the same link form. Assembly stays native. Run a workload, compare with native, then restore. Then `%gs` per-CPU (existing inline per-CPU KOperations only; otherwise the function stays native). No new KOperation work. |
-| RT | Components: automatic discovery (operations tables, syscall groups, Kconfig objects, subsystems), component versions, and the library and command (list, load, link, bind, update, unlink). |
-| V | Components in the kernel: a multi-target component bpf_link over journals (create, `BPF_LINK_UPDATE`, detach, pin), per-process selection by cgroup, bpftool listing, then the migration epoch for owned types. |
-| WK | Census reported by tier, after each unblocking step; component-level evaluation (scheduler class, ramfs, socket protocol) against livepatch and sched_ext. |
+| P | 1, then 4 (LLVM BPF backend, JIT and verifier support for frames over 512 bytes and for the x86 calling convention), then 6 (options A–D). |
+| U | 2 (low-level PoC), then 4 (verifier budgets and field-range facts), then 6 (E, F, differential check, per-CPU). |
+| RT | 3: component discovery, component versions as BPF objects, and the libbpf-based library and command. |
+| V | 3: entry-replacement bpf_link over journals, native program type, cgroup selection, generated operations-table objects and bpftool; then 6 (migration epoch). |
+| WK | 0 (guest files into one package), 5 (census by tier after each step), then 6 (component evaluation). |

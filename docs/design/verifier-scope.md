@@ -8,3 +8,9 @@ The operator approved all six options below on 2026-10-25, with no inserted chec
 - **D. Per-CPU and execution context.** These follow the source's own discipline. Accesses stay typed through the per-CPU KOperations, but the current CPU and the preemption state are not proven.
 - **E. Loops bounded by a kernel protocol** (lock retry, sequence-counter retry, list walk). These are accepted without a termination proof by one generic, upstreamable verifier rule; such a loop terminates whenever the native one does.
 - **F. Write authority.** This widens from the fields the function's own source writes to the fields of the types it writes.
+
+## Budgets and rules (supplement, 2026-10-27)
+
+- **Budgets** are raised where whole-image results need it: stack size, the instruction and state limits ("the sequence of jumps is too complex"), and call depth. Every raise is recorded with the whole-image gain it produced.
+- **Field-range facts.** A struct field's value range, inferred from every writer and proven at every write site, is carried as a BTF tag. The verifier reads it when the field is loaded, so loops bounded by a field verify by ordinary bounded-loop analysis, with nothing added at run time.
+- **Open-coded iterators** call a kfunc on every iteration. They are used only where measured necessary.

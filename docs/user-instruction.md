@@ -751,3 +751,15 @@ Recorded 2026-10-27. Dyn link takes eBPF's form for both eBPF and native version
 > KOperation 先不做. … 也不需要等验证, 现在就可以做? 现在确保先做 poc?
 
 Recorded 2026-10-27. No KOperation work for now. U starts the low-level dyn-link PoC now (syscall entry, page fault, context switch, virtio-blk) with native versions and without waiting for verification (docs/design/changes.md).
+
+> BPF 栈超过 512 字节	37
+> 不支持的参数调用约定	33 这两个要通过改 llvm 解决?
+
+> 办法一：编译器把这类循环改写成验证器原生支持的有界形式，用开放编码的迭代器，上限从源码字段推出，可以结合 B、F 方案。 这个这样做? 改编译器?
+
+> 你先把设计文档和代码整理好, 优先级的 list 也整理好, 我说的原话也都要记录下来, 设计文档不是推翻重写而是补充. 栈超 512 字节（37 个）和不支持的调用约定（33 个），要改 LLVM. AGENTS.md 禁止提高验证器的预算??? 不是说可以改编译器吗, 删掉这个莫名其妙的规则, 我们可以增加预算, 必须增加预算, 验证器也需要修改
+
+Recorded 2026-10-27:
+- AGENTS.md: the rule against raising verifier budgets is removed. Budgets may and must be raised, and the upstream verifier, JIT and LLVM may be changed; a separate project-specific verifier is still not built.
+- Design supplemented, not rewritten: docs/design/changes.md, compilation.md (frames and calling convention through LLVM, JIT and verifier) and verifier-scope.md (budgets, field-range facts).
+- docs/implementation.md now opens with one ordered priority list.
