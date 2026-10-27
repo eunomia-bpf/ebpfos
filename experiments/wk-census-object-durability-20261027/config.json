@@ -1,0 +1,16 @@
+{
+  "raw": "results/wk-census-object-durability-20261027",
+  "source_run": "results/wk-20261026T031352Z",
+  "source_objects": "results/wk-20261026T031352Z/load-objects",
+  "scope": "durable compressed evidence and offline cache capacity; saved frozen metadata readback only",
+  "executor": "results/wk-census-object-durability-20261027/executor.py.gz",
+  "method": "write and hash a temporary compressed copy, atomically replace the old symlink, hash the retained file, then use the existing collector",
+  "new_compiler_calls": 0,
+  "new_KVM_guests": 0,
+  "compiler_framework_sources_changed": false,
+  "STATUS_changed": false,
+  "parallel_copy_workers": 4,
+  "ordinary_cache_limit_bytes": 24000000000,
+  "collection_requested_limit_bytes": 20000000000,
+  "regression_matrix_restarted": false
+}
