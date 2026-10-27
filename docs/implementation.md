@@ -44,6 +44,7 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
 4. **LLVM and verifier.**
    - Frames over 512 bytes and the x86 calling convention, through the LLVM BPF backend, the JIT and the verifier (P).
    - Raised verifier budgets and field-range facts for loop bounds (U after the PoC; [design/verifier-scope.md](design/verifier-scope.md)).
+   - Hybrid object access: one verifier rule treating owned-type objects as bounded regions for scalar fields (U), and the owned-type BTF tag emitted by the compiler (P) ([design/shared-data.md](design/shared-data.md)).
 5. **Census after each step**, reported by tier (WK).
    - **Make it fast.** It currently takes 24 hours or more: compilation about 3 hours, verifier loads about 20 hours with preparation retries, entry checks about 4 hours.
      - Run three to four guests in parallel, within the memory rule; today it runs one.

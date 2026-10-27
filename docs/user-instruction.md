@@ -807,3 +807,7 @@ Recorded 2026-10-27. The design is supplemented in components.md (boundary refin
 > 放进 map 就等于复制一份 … 是不是应该验证的时候把它当作在 map 里面? 但是实际上它是直接访问的? 也就是我们改内核的 runtime, 而不是 verifier 去 enable write 更好? 不需要复制?
 
 Recorded 2026-10-27. The coordinator answered with a hybrid proposal: scalar fields of owned types are verified as a bounded region with nothing copied, and pointer fields and lifetime keep the typed rules. It awaits the operator's decision before going into docs/design/changes.md.
+
+> 那就混合方案, 尽量保证最小修改?
+
+Recorded 2026-10-27. Hybrid object access is adopted (docs/design/shared-data.md, changes.md). U writes the verifier rule and P emits the BTF tag.

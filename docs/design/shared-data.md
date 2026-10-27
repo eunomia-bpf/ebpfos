@@ -44,3 +44,17 @@ So access is in place, and the verifier carries the safety:
 - **Atomics and ordering** keep the source memory model.
 
 Proving pointer origin, nullness, lifetime and write authority is what makes verification hard. This is the research problem; it cannot be avoided without giving up in-place replacement. Maps are used only for side tables that hold added fields.
+
+## Hybrid object access (decision, 2026-10-27)
+
+Operator: "那就混合方案, 尽量保证最小修改".
+
+- **Scalar fields of owned types.**
+  - The rule applies to the types a component owns (components.md, Defining a component).
+  - The verifier treats a trusted pointer to such an object as a bounded region of `sizeof(type)`, and scalar loads and stores anywhere inside it are allowed. No per-field type match and no copy are needed; access stays direct.
+  - Write authority for these fields is type-level (option F).
+- **Pointer fields** keep the typed rules:
+  - a load yields a typed pointer;
+  - a store must write a pointer of the field's type, or NULL.
+- **Object lifetime** keeps the existing RCU and reference-count rules.
+- **The change is minimal.** It adds one generic verifier rule that reuses the existing bounded-memory checking, keyed by a BTF tag on owned types that the compiler emits. Nothing is added at run time, and no other verifier logic changes.
