@@ -1,0 +1,3 @@
+attempt,tool,tests,errors,scope
+declaration-only native control added,native-storage-final,4,1,diagnostic SIGABRT on getInitializer for declaration; raw02
+complete diagnostic,native-storage-built,4,0,includes absent name and declaration-only native allocation; raw03

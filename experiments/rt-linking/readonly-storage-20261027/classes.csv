@@ -1,0 +1,7 @@
+source,rank,first_stop,objects,readonly
+configured,1,initializer,289,289
+canonical,1,source_type,999,182
+canonical,2,native_present,198,33
+canonical,3,initializer,29,29
+canonical,4,physical_storage,16,2
+canonical,5,native_public,12,12

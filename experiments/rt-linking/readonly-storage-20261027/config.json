@@ -1,0 +1,30 @@
+{
+  "mode": "host-only native storage diagnosis; no accepted compiler rule",
+  "kernel": "Linux 7.1.8 #17",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "interfaces": [
+    "runtime.link.api.Session",
+    "python3 tools/rt.py session"
+  ],
+  "source_inputs": [
+    "same-image pre-LTO IR",
+    "canonical IR as a deliberately separate comparison",
+    "retained complete configured scheduler C-unit frontend IR"
+  ],
+  "whole_image_names": 20965,
+  "frozen_names": [
+    3707,
+    1465
+  ],
+  "storage_scope": "ordinary public definitions only; private aliases, declarations and other link obligations are outside this audit",
+  "new_kernel_links": 0,
+  "new_kvm_runs": 0,
+  "new_bindings": 0,
+  "new_ebpf_admissions": 0,
+  "pointer_candidate_scope": "upper bound before function-address identity checks; not a measured gain",
+  "raw": [
+    "results/rt-readonly-storage-20261027-01/",
+    "results/rt-readonly-storage-20261027-02/",
+    "results/rt-readonly-storage-20261027-03/"
+  ]
+}

@@ -1,0 +1,7 @@
+source,cohort,planned,public_storage_checks_pass,public_storage_checks_refuse,source_allocations_missing,public_allocations_requested,native_present,native_public,data_layout,constness,alignment,section,physical_storage,source_type,initializer
+configured,image,14672,14538,134,0,784,0,0,0,0,0,0,0,0,134
+configured,3707,3038,3032,6,0,181,0,0,0,0,0,0,0,0,6
+configured,1465,1350,1350,0,0,45,0,0,0,0,0,0,0,0,0
+canonical,image,14672,12621,2051,0,784,0,0,0,0,0,0,579,1581,9
+canonical,3707,3038,2819,219,0,181,0,0,0,0,0,0,75,155,0
+canonical,1465,1350,1342,8,0,45,0,0,0,0,0,0,2,6,0

@@ -1,0 +1,5 @@
+attempt,result,raw
+initial report without function source records,completed,results/rt-readonly-storage-20261027-01/
+function source record build,explicit JSON constructor error; corrected before audit,results/rt-readonly-storage-20261027-02/build-attempt.txt
+complete records,all three reports complete; extended declaration control aborts,results/rt-readonly-storage-20261027-02/
+declaration-safe records,all three reports equal prior records and all controls pass,results/rt-readonly-storage-20261027-03/

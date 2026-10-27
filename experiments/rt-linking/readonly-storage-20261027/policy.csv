@@ -1,0 +1,9 @@
+variable,readonly,first_stop,accepted,source_type,physical_storage,initializer_refusals
+arch_needs_tick_broadcast,0,pass,1,1,1,0
+idle_sched_class,1,initializer,0,1,1,29
+sched_rr_timeslice,0,pass,1,1,1,0
+sysctl_sched_rt_period,0,pass,1,1,1,0
+sysctl_sched_rt_runtime,0,pass,1,1,1,0
+rt_sched_class,1,initializer,0,1,1,29
+dl_sched_class,1,initializer,0,1,1,29
+dl_cookie,0,pass,1,1,1,0

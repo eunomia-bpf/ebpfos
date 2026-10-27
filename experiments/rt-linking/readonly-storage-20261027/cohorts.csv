@@ -1,0 +1,4 @@
+cohort,names,plan_rows,prepared,missing_names,duplicate_names,scope
+image,20965,20965,14672,0,0,retained plan readback; no new compile or binding replay
+3707,3707,3707,3038,0,0,retained plan readback; no new compile or binding replay
+1465,1465,1465,1350,0,0,retained plan readback; no new compile or binding replay

@@ -1,0 +1,14 @@
+source,table,first_stop,source_type,physical_storage,function_addresses,null_pointers
+configured,stop_sched_class,initializer,1,1,14,15
+configured,dl_sched_class,initializer,1,1,22,7
+configured,rt_sched_class,initializer,1,1,20,9
+configured,fair_sched_class,initializer,1,1,24,5
+configured,idle_sched_class,initializer,1,1,12,17
+canonical,fair_sched_class,source_type,0,1,24,5
+canonical,idle_sched_class,source_type,0,1,12,17
+canonical,rt_sched_class,source_type,0,1,20,9
+canonical,dl_sched_class,source_type,0,1,22,7
+canonical,stop_sched_class,source_type,0,1,14,15
+policy,idle_sched_class,initializer,1,1,12,17
+policy,rt_sched_class,initializer,1,1,20,9
+policy,dl_sched_class,initializer,1,1,22,7

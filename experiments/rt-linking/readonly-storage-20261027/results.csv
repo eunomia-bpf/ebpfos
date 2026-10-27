@@ -1,0 +1,3 @@
+scope,total,storage_matches,initializer_refusals,new_bindings,new_ebpf_admissions
+configured image public allocations,2174,1885,289,0,0
+configured read-only allocations,411,122,289,0,0

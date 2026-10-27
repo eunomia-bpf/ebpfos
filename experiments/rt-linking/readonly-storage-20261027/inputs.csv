@@ -1,0 +1,11 @@
+name,path,sha256,retained
+configured_preopt,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.0.preopt.bc,0f2a3536d6f9e78b385cd5da98e0bd534fe01f6deec8ee22707de7417763f253,results/rt-readonly-storage-20261027-03/configured-preopt.bc.gz
+policy_frontend,/var/tmp/ebpfos-rt-scheduler/public-owner/preflight-policy/policy.frontend.bc,1f263f48299cab36bf90835f7033ce275bb97f292dfed37fdf61150bbf5de358,results/rt-readonly-storage-20261027-03/policy.frontend.bc.gz
+policy_source,/var/tmp/ebpfos-rt-scheduler/public-owner/preflight-policy/policy.c,8f9373fc49588434e968d32177382d3afe8ad46048642e9cfbce0360dcbee89e,results/rt-readonly-storage-20261027-03/policy.c.gz
+native_ir,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc,c6f9fc46c4ef4a7bf19d8159da150ff19e4084e98f379b4f6326c858558ed1f7,results/rt-proc-root-20261027-01/native-ir.gz
+canonical_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,canonical input; borrowed in place
+diagnostic,/var/tmp/ebpfos-rt-scheduler/readonly/native-storage-built,c60a68de1ee1807c512202f28ddbda018b6900c90f93d754efc352280fb3f304,results/rt-readonly-storage-20261027-03/native-storage-built.gz
+image_plans,/var/tmp/ebpfos-rt-scheduler/proc-root/image.json,b237a5a3e28dd1ab6391223f2cab9d25f048c29e489b70d34311bbcf3e7e2c5e,results/rt-proc-root-20261027-05/image.json.gz
+3707_plans,/var/tmp/ebpfos-rt-scheduler/proc-root/3707.json,d5ba984fe55b0e6e8d1029fb2001f0f189a90777420a5fe652525dd5ff69c489,results/rt-proc-root-20261027-05/3707.json.gz
+1465_plans,/var/tmp/ebpfos-rt-scheduler/proc-root/1465.json,4bf9ff16ea349993a60473e5e4f26ebbfaffeb28e8da4f5a2912f8fa1c11c060,results/rt-proc-root-20261027-05/1465.json.gz
+owners,/var/tmp/ebpfos-rt-scheduler/proc-root/owners.json,506dc30457b3f088d64cc7a271da9d89cd40d74dcfd891d68c122d91bc295301,results/rt-proc-root-20261027-05/ownership.json.gz

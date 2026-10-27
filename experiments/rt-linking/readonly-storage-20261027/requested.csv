@@ -1,0 +1,11 @@
+type,table,function,ownership_eligible,initializer_variables,function_null_only
+inode_operations,bpf_dir_iops,bpf_symlink,1,simple_symlink_inode_operations,0
+sched_class,dl_sched_class,wakeup_preempt_dl,0,dl_sched_class,1
+sched_class,fair_sched_class,pick_next_task_fair,0,fair_sched_class,1
+sched_class,fair_sched_class,wakeup_preempt_fair,1,fair_sched_class,1
+inode_operations,proc_ns_dir_inode_operations,proc_ns_dir_lookup,1,mntns_operations,0
+sched_class,rt_sched_class,dequeue_task_rt,1,rt_sched_class,1
+sched_class,rt_sched_class,put_prev_task_rt,1,rt_sched_class,1
+sched_class,rt_sched_class,task_tick_rt,1,rt_sched_class,1
+sched_class,rt_sched_class,update_curr_rt,0,rt_sched_class,1
+sched_class,rt_sched_class,wakeup_preempt_rt,1,rt_sched_class,1
