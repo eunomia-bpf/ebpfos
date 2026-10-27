@@ -772,3 +772,8 @@ Recorded 2026-10-27:
 > 我们这样改完是不是可以编译任意的? 编译的时候具体数据结构啥的怎么处理?
 
 Recorded 2026-10-27. Organization item added: one command per product replaces the 244 standalone scripts in tools/ and runtime/ (implementation.md, priority 0).
+
+> 原生可重链接	14,646	没有可改写入口的函数（带 notrace、noinstr 标记）、初始化代码、内联副本不全
+> 按进程和按对象绑定	只覆盖系统调用和操作表	函数内部的直接调用只能全局切换 我们现在的方案是什么? 为啥这些做不到?
+
+Recorded 2026-10-27. The plan for each limit is in docs/design/linking.md (Coverage limits). V and RT are assigned in implementation.md.
