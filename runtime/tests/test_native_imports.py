@@ -43,6 +43,19 @@ class PublicExports(unittest.TestCase):
         self.assertEqual(q.returncode,0,q.stderr)
         self.assertEqual(subprocess.run([self.root/'check']).returncode,0)
 
+    def test_private_union_and_bitfield_export_preserves_original_state(self):
+        source=('union value {unsigned long word;void *pointer;};'
+                'struct record {union value value;unsigned enabled:1,count:7;};'
+                'static struct record shared={.value.word=7,.enabled=1,.count=5};'
+                'unsigned long entry(void){return shared.value.word+shared.enabled+shared.count;}')
+        q=self.export(source,'','shared\n',frontend=True)
+        self.assertEqual(q.returncode,0,q.stderr)
+        header=self.root/'linux';header.mkdir();(header/'export.h').write_text('#define EXPORT_SYMBOL_GPL(name)\n')
+        (self.root/'main.c').write_text('union value {unsigned long word;void *pointer;};struct record {union value value;unsigned enabled:1,count:7;};extern struct record __ebpfos_native_import_shared;unsigned long entry(void);int main(void){if(entry()!=13)return 1;__ebpfos_native_import_shared.value.word=31;__ebpfos_native_import_shared.count=9;return entry()!=41;}')
+        q=subprocess.run(['clang-18','-O2','-I'+str(self.root),self.root/'wrapper.c',self.root/'main.c','-o',self.root/'check'],capture_output=True)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(subprocess.run([self.root/'check']).returncode,0)
+
     def test_public_function_and_array_share_original_storage(self):
         q=self.export('int shared[2]={7,9};int entry(int x){return shared[0]+x;}','shared\nentry\n')
         self.assertEqual(q.returncode,0,q.stderr)

@@ -1,0 +1,11 @@
+run,kind,result,kvm_guests
+1,baseline compiler and complete source snapshot,unchanged baseline retained,0
+2,first compiler build,imports/values build; extractor namespace qualification fails,0
+3,provisional complete source-plan comparison,570/110/20/17 gains; zero losses; weak guard not yet retained,0
+4,provisional host controls,331 tests; two superseded unsupported-union fixtures and one weak-definition failure,0
+5,corrected complete source-plan comparison,570/110/20/17 gains; zero losses; prior prepared records identical,0
+6,same-header wrong-unit counterexample,provisional comparator accepts the wrong allocation; no body executed,0
+7,final extractor build,record-only owning-unit guard first; final generic guard also covers existing scalar imports; pass,0
+8,final host controls,333 pass before generalizing unit guard; final general guard 334 pass; no skips,0
+9,full-source lock pair cold preflight,old exporter/preparer refuse; new typed alias and both entries compile; no installed export,0
+10,evidence extraction,host only,0

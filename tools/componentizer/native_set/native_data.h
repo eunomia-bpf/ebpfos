@@ -13,6 +13,7 @@
 #include <string>
 #include <vector>
 #include "../component_link/unit_types.h"
+#include "object_formals.h"
 namespace ebpfos::native_set {
 inline llvm::DIGlobalVariable *nativeDataSource(llvm::GlobalVariable &global) {
  using namespace llvm;
@@ -174,6 +175,57 @@ inline std::optional<std::string> nativeDataRecordPadding(llvm::GlobalVariable &
  return result;
 }
 
+// A union or a bitfield need not have one LLVM cell per C member. Its
+// original C allocation can still be imported: retain complete physical
+// storage and compare the entire source type at binding, including every
+// union alternative and bitfield position. This marker is not a type
+// fingerprint and must never replace that comparison.
+inline constexpr char nativeDataRecordContract[]="source-record";
+inline bool nativeDataRecordStorage(llvm::GlobalVariable &global) {
+ using namespace llvm;
+ auto *source=nativeDataSource(global);
+ if(!source || global.isInterposable() ||
+    (!global.hasLocalLinkage()&&!global.hasExternalLinkage()) ||
+    global.isThreadLocal() || global.getAddressSpace() ||
+    global.isExternallyInitialized() || !global.getValueType()->isSized() ||
+    (global.hasSection()&&global.getSection()!=".data..read_mostly"))return false;
+ DIType *type=source->getType();std::set<DIType *> qualifiers;
+ while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+  auto tag=derived->getTag();
+  if(!qualifiers.insert(type).second || !derived->getAnnotations().empty() ||
+     (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+      tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type))return false;
+  type=derived->getBaseType();
+ }
+ auto *record=dyn_cast_or_null<DICompositeType>(type);
+ auto &layout=global.getParent()->getDataLayout();
+ auto bytes=layout.getTypeAllocSize(global.getValueType());
+ if(!record || record->isForwardDecl() || !record->getAnnotations().empty() ||
+    (record->getFlags()&DINode::FlagVector) || bytes.isScalable() ||
+    bytes.getFixedValue()>UINT64_MAX/8 || !bytes.getFixedValue() ||
+    record->getSizeInBits()!=bytes.getFixedValue()*8 ||
+    !sameObjectStorage(global.getValueType(),global.getValueType(),layout))return false;
+ std::set<DIType *> seen;
+ auto contains=[&](DIType *value,auto &self)->bool {
+  if(!value || !seen.insert(value).second)return false;
+  if(auto *derived=dyn_cast<DIDerivedType>(value)) {
+   // Pointees do not occupy this allocation. Their full types are checked
+   // separately at binding, as they are for ordinary public definitions.
+   if(derived->getTag()==dwarf::DW_TAG_pointer_type)return false;
+   return derived->isBitField() || self(derived->getBaseType(),self);
+  }
+  auto *aggregate=dyn_cast<DICompositeType>(value);
+  if(!aggregate)return false;
+  if(aggregate->getTag()==dwarf::DW_TAG_union_type)return true;
+  if(aggregate->getTag()==dwarf::DW_TAG_array_type)return self(aggregate->getBaseType(),self);
+  if(aggregate->getTag()!=dwarf::DW_TAG_structure_type)return false;
+  for(auto *member:aggregate->getElements())
+   if(self(dyn_cast<DIType>(member),self))return true;
+  return false;
+ };
+ return contains(type,contains);
+}
+
 inline std::optional<std::string> nativeDataStorage(llvm::GlobalVariable &global) {
  auto *source=nativeDataSource(global);
  if(!source || global.isThreadLocal() || global.getAddressSpace() ||
@@ -181,7 +233,9 @@ inline std::optional<std::string> nativeDataStorage(llvm::GlobalVariable &global
     (global.hasSection()&&global.getSection()!=".data..read_mostly"))return {};
  std::set<llvm::DIType *> active;
  if(auto known=nativeDataType(source->getType(),global.getValueType(),global.getParent()->getDataLayout(),active))return known;
- return nativeDataRecordPadding(global);
+ if(auto known=nativeDataRecordPadding(global))return known;
+ if(nativeDataRecordStorage(global))return nativeDataRecordContract;
+ return {};
 }
 // Opaque LLVM pointers cannot distinguish int *, char *, a changed record or
 // callback prototype. Reuse the shared recursive source-type comparison; this

@@ -1,0 +1,2 @@
+entries,original_private_data_imports,export_before,export_after,prepare_before,prepare_after,extract,cleanup,object,executable_definitions,data_definitions,undefined_original_symbols,export_installed,scope
+2,1,1,0,1,0,0,0,0,2,0,3,False,full unchanged Linux C isolated reference; host only; no original-kernel alias publication or guest

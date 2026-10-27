@@ -1,0 +1,4 @@
+run,tests,returncode,result
+4,331,1,two fixtures still treat unions as unsupported; new weak-definition route incorrectly prepares
+8,333,0,pass; no skips; seven added controls plus strengthened prior union/bitfield tests
+8/generic-unit,334,0,334 pass; general private-data owning-unit guard; no skips

@@ -1,0 +1,2 @@
+source,bytes,sha256,same_original,scope
+arch/x86/kernel/apic/vector.c,37615,2037ae00f9fc2059c27bcc408b48dcba52558246bb261e4d51a53f44d6b48772,True,isolated full-source typed-alias host preflight; no installed export or KVM

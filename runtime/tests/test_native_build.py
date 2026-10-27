@@ -1299,15 +1299,117 @@ class NativeSource(unittest.TestCase):
         q,_=self.extract(source.replace('shared=&a','shared=&b'),native=native,imports=imports)
         self.assertNotEqual(q.returncode,0);self.assertIn(b'original initializer',q.stderr)
 
-    def test_native_record_import_rejects_union_field(self):
+    def test_native_record_import_keeps_union_field_contract(self):
         source,native,imports=self.record_fixture('struct record{union{int a,b;}value;};static struct record shared;int entry(void){return shared.value.a;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
         q,_=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        q,_=self.extract(source.replace('int a,b','unsigned a,b'),native=native,imports=imports)
         self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
 
-    def test_native_record_import_rejects_bitfields(self):
+    def test_native_record_import_keeps_bitfield_contract(self):
         source,native,imports=self.record_fixture('struct record{unsigned a:3;};static struct record shared;int entry(void){return shared.a;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
         q,_=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        q,_=self.extract(source.replace('a:3','a:4'),native=native,imports=imports)
         self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
+
+    def private_aggregate_text(self):
+        return ('struct item {int left,right;};union value {unsigned long word;struct item *pointer;};'
+                'struct state {union value value;unsigned enabled:1,count:7;};'
+                'static struct state shared={.value.word=7,.enabled=1,.count=5};'
+                'void set_shared(unsigned long x){shared.value.word=x;shared.count=9;}'
+                'unsigned long entry(void){return shared.value.word+shared.enabled+shared.count;}'
+                'extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+
+    def test_private_aggregate_import_uses_original_live_state(self):
+        source,native,imports=self.record_fixture(self.private_aggregate_text())
+        q,ir=self.extract(source.replace('.value.word=7','.value.word=99'),native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertIn('@__ebpfos_native_import_shared = external',ir)
+        self.assertNotIn('@shared =',ir)
+        (self.root/'main.c').write_text('unsigned long entry(void),version_0(void);void set_shared(unsigned long);int main(void){if(entry()!=13||version_0()!=13)return 1;set_shared(31);return entry()!=41||version_0()!=41;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_private_aggregate_import_checks_all_union_pointees(self):
+        source,native,imports=self.record_fixture(self.private_aggregate_text())
+        q,_=self.extract(source.replace('left,right','right,left'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_private_aggregate_import_refuses_a_weak_definition(self):
+        text=self.private_aggregate_text().replace('static struct state shared=',
+                                                 'struct state shared __attribute__((weak))=')
+        source,native,imports=self.record_fixture(text)
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def check_private_data_compilation_unit(self,text):
+        text='#line 1 "shared-record.h"\n'+text
+        source,native,imports=self.record_fixture(text)
+        q=self.run_command('llvm-dis-18',native,'-o',self.root/'native.ll')
+        self.assertEqual(q.returncode,0,q.stderr)
+        # Preserve the first unit's definition and source declaration while
+        # moving its linker names out of the way for a second header instance.
+        ir=(self.root/'native.ll').read_text().replace('@__ebpfos_native_import_shared','@right_alias')
+        ir=re.sub(r'@shared(?=[\s,)])','@right_storage',ir)
+        (self.root/'right.ll').write_text(ir)
+        other=text.replace('entry(void)','other_entry(void)').replace('set_shared(unsigned long','other_set(unsigned long')
+        (self.root/'other.c').write_text(other)
+        q=self.run_command('clang-18','-g','-O2','-emit-llvm','-c',self.root/'other.c','-o',self.root/'other.bc')
+        self.assertEqual(q.returncode,0,q.stderr)
+        q=self.run_command('llvm-link-18',self.root/'right.ll',self.root/'other.bc','-o',self.root/'wrong-unit.bc')
+        self.assertEqual(q.returncode,0,q.stderr)
+        q,_=self.extract(source,native=self.root/'wrong-unit.bc',imports=imports)
+        evidence=os.environ.get('RT_NATIVE_AGGREGATE_UNIT_EVIDENCE')
+        if evidence:
+            destination=Path(evidence);destination.mkdir(parents=True,exist_ok=True)
+            for path in self.root.iterdir():
+                if path.is_file(): (destination/path.name).write_bytes(path.read_bytes())
+            (destination/'verdict.json').write_text(json.dumps(dict(returncode=q.returncode,
+                stdout=q.stdout.decode(errors='replace'),stderr=q.stderr.decode(errors='replace'))))
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_private_aggregate_import_requires_its_owning_compilation_unit(self):
+        self.check_private_data_compilation_unit(self.private_aggregate_text())
+
+    def test_private_scalar_import_requires_its_owning_compilation_unit(self):
+        self.check_private_data_compilation_unit('static unsigned long shared=7;void set_shared(unsigned long x){shared=x;}unsigned long entry(void){return shared;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+
+    def test_private_aggregate_import_keeps_bit_positions_and_qualifiers(self):
+        source,native,imports=self.record_fixture(self.private_aggregate_text())
+        for changed in [source.replace('enabled:1,count:7','enabled:2,count:6'),
+                        source.replace('unsigned enabled:1','signed enabled:1'),
+                        source.replace('static struct state shared','static volatile struct state shared')]:
+            with self.subTest(changed=changed):
+                q,_=self.extract(changed,native=native,imports=imports)
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
+
+    def test_private_readonly_union_import_keeps_values(self):
+        text=('union value {unsigned long word;void *pointer;};'
+              'static const union value shared={.word=7};'
+              'unsigned long entry(void){return *(const volatile unsigned long *)&shared.word;}'
+              'extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        source,native,imports=self.record_fixture(text)
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        q,_=self.extract(source.replace('.word=7','.word=9'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original initializer',q.stderr)
+
+    def test_private_aggregate_import_keeps_lifetime_and_alignment(self):
+        source,native,imports=self.record_fixture(self.private_aggregate_text())
+        for changed in [source.replace('static struct state shared','static struct state __attribute__((section(".init.data"))) shared'),
+                        source.replace('static struct state shared','static _Thread_local struct state shared').replace('extern typeof(shared)','extern _Thread_local typeof(shared)'),
+                        source.replace('static struct state shared','static struct state __attribute__((aligned(64))) shared')]:
+            with self.subTest(changed=changed):
+                q,_=self.extract(changed,native=native,imports=imports)
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
 
     def test_native_import_without_exported_alias_refuses(self):
         source,native,imports=self.import_fixture(alias=False)

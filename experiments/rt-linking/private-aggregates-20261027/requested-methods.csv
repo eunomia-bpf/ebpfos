@@ -1,0 +1,3 @@
+type,table,function,source_plan_gain,prior_ownership_eligible,scope
+inode_operations,proc_tgid_base_inode_operations,proc_tgid_base_lookup,True,True,source-plan gain only; private data export and final binding unmeasured
+inode_operations,proc_tid_base_inode_operations,proc_tid_base_lookup,True,True,source-plan gain only; private data export and final binding unmeasured

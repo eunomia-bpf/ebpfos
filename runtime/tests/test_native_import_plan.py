@@ -61,12 +61,12 @@ class NativeImportPlan(unittest.TestCase):
         self.assertNotIn('helper',part['inline_helpers'])
 
     def test_unexported_alias_does_not_supply_an_import(self):
-        part=self.fixture('static union {int value;char bytes[4];} hidden;static __attribute__((noinline)) int helper(int x){return hidden.value+x;}int root(int x){return helper(x);}extern typeof(helper) __ebpfos_native_import_helper __attribute__((alias("helper")));')
+        part=self.fixture('static union {int value;char bytes[4];} hidden __attribute__((section(".init.data")));static __attribute__((noinline)) int helper(int x){return hidden.value+x;}int root(int x){return helper(x);}extern typeof(helper) __ebpfos_native_import_helper __attribute__((alias("helper")));')
         self.assertEqual(part['status'],'blocked')
         self.assertEqual(part['functions'],[])
 
     def test_another_declarations_alias_cannot_hide_private_storage(self):
-        part=self.fixture('static union {int value;char bytes[4];} hidden;static int helper(int x){return hidden.value+x;}int root(int x){return helper(x);}static int other(int x){return x+1;}extern typeof(other) __ebpfos_native_import_helper __attribute__((alias("other")));',exports='__ebpfos_native_import_helper')
+        part=self.fixture('static union {int value;char bytes[4];} hidden __attribute__((section(".init.data")));static int helper(int x){return hidden.value+x;}int root(int x){return helper(x);}static int other(int x){return x+1;}extern typeof(other) __ebpfos_native_import_helper __attribute__((alias("other")));',exports='__ebpfos_native_import_helper')
         self.assertEqual(part['status'],'blocked')
         self.assertEqual(part['functions'],[])
 
@@ -80,7 +80,7 @@ class NativeImportPlan(unittest.TestCase):
         self.assertEqual(roots['second']['selected_functions'], [])
 
     def test_each_root_keeps_shared_imports_and_its_own_refusals(self):
-        part=self.fixture('extern int old(int);static union {int value;char bytes[4];} shared;int first(int x){return old(x);}int second(int x){return old(x)+shared.value;}', roots='first second', exports='old', other='int old(int x){return x+1;}')
+        part=self.fixture('extern int old(int);static union {int value;char bytes[4];} shared __attribute__((section(".init.data")));int first(int x){return old(x);}int second(int x){return old(x)+shared.value;}', roots='first second', exports='old', other='int old(int x){return x+1;}')
         roots={row['function']:row for row in part['root_plans']}
         self.assertEqual(roots['first']['ordinary_functions'], ['old'])
         self.assertEqual(roots['second']['ordinary_functions'], ['old'])
@@ -143,7 +143,7 @@ class NativeImportPlan(unittest.TestCase):
         self.assertEqual(part['status'], 'prepared')
 
     def test_unsupported_storage_still_refuses_with_symbol_free_asm(self):
-        part = self.fixture('static union {int value;char bytes[4];} shared;void set(int x){shared.value=x;}int root(void){asm volatile("nop");return shared.value;}')
+        part = self.fixture('static union {int value;char bytes[4];} shared __attribute__((section(".init.data")));void set(int x){shared.value=x;}int root(void){asm volatile("nop");return shared.value;}')
         self.assertEqual(part['status'], 'blocked')
         self.assertEqual({r['reason'] for r in part['refusals']}, {'unsupported_source_storage'})
 

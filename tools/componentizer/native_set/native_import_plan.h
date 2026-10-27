@@ -136,7 +136,8 @@ static int planNativeImports(char **argv,int argc) {
         // The extra private shapes must not turn an existing public-data
         // request into a private alias with a different initializer contract.
         !(ebpfos::native_set::nativePublicData(*const_cast<GlobalVariable *>(global)) &&
-          ebpfos::native_set::nativeDataRecordPadding(*const_cast<GlobalVariable *>(global))))
+          (ebpfos::native_set::nativeDataRecordPadding(*const_cast<GlobalVariable *>(global)) ||
+           ebpfos::native_set::nativeDataRecordStorage(*const_cast<GlobalVariable *>(global)))))
       data.emplace(global->getName().str(),root);
      else if(auto *owner=nativeData.count(global->getName().str())&&
                 ebpfos::native_set::nativePublicData(*const_cast<GlobalVariable *>(global))?

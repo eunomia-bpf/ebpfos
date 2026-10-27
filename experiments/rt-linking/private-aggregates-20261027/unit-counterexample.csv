@@ -1,0 +1,5 @@
+storage,stage,prepare_returncode,correct_allocation,result
+record,provisional,0,False,same header/type/name in another C unit accepted; host counterexample; no execution
+scalar,unchanged_baseline,0,False,baseline also accepts the wrong original allocation; no execution
+scalar,record_only_unit_guard,0,False,record-only guard leaves scalar case open; no execution
+record_and_scalar,final_generic_guard,1,False,both refused by final general private-data unit control; all 334 controls pass

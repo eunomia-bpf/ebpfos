@@ -134,7 +134,23 @@ int main(int argc,char **argv) {
     auto *nativeDebug=bound?ebpfos::native_set::nativeDataSource(*bound):nullptr;
     auto sourceType=ebpfos::native_set::nativeDataStorage(*global);
     auto nativeType=bound?ebpfos::native_set::nativeDataStorage(*bound):std::nullopt;
+    // The same header can instantiate a private object in several units.
+    // A matching name and type must still denote this owner's allocation.
+    auto *sourceUnit=sourceDebug?dyn_cast_or_null<DICompileUnit>(sourceDebug->getScope()):nullptr;
+    auto *nativeUnit=nativeDebug?dyn_cast_or_null<DICompileUnit>(nativeDebug->getScope()):nullptr;
+    bool ownerUnits=sourceUnit && nativeUnit && sourceOwner && nativeOwner &&
+     sourceOwner->getSubprogram() && nativeOwner->getSubprogram() &&
+     sourceOwner->getSubprogram()->getUnit()==sourceUnit &&
+     nativeOwner->getSubprogram()->getUnit()==nativeUnit;
+    bool recordType=true;
+    if(sourceType && *sourceType==ebpfos::native_set::nativeDataRecordContract) {
+     std::set<std::pair<DIType *,DIType *>> seen;
+     recordType=sourceDebug && nativeDebug &&
+      module->getDataLayoutStr()==native->getDataLayoutStr() &&
+      component_link::sameSourceType(sourceDebug->getType(),nativeDebug->getType(),seen,true,true);
+    }
     if(!bound || (original&&bound!=original) || !sourceType || !nativeType || !(*sourceType==*nativeType) ||
+       !ownerUnits || !recordType ||
        !ebpfos::native_set::sameObjectStorage(global->getValueType(),bound->getValueType(),module->getDataLayout()) || global->getAlign()!=bound->getAlign() ||
        global->getSection()!=bound->getSection() ||
        !sourceDebug || !nativeDebug || sourceDebug->getName()!=variable || nativeDebug->getName()!=variable ||

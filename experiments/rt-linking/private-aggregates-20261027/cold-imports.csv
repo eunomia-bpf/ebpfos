@@ -1,0 +1,4 @@
+symbol,ordinary_image_export
+__ebpfos_native_import_vector_lock,False
+_raw_spin_lock,True
+_raw_spin_unlock,True

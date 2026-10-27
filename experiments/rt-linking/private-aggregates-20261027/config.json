@@ -1,0 +1,40 @@
+{
+  "lane": "RT",
+  "rule": "original private union/bitfield storage with complete physical/source type and owning compilation-unit checks",
+  "public_interface": [
+    "runtime.link.api.Session",
+    "python3 tools/rt.py session"
+  ],
+  "image": "SDK Linux 7.1.8 #21; unchanged",
+  "toolchains": [
+    {
+      "tool": "clang",
+      "identity": "Ubuntu clang version 18.1.3 (1ubuntu1)"
+    },
+    {
+      "tool": "llvm",
+      "identity": "18.1.3"
+    },
+    {
+      "tool": "linker",
+      "identity": "Ubuntu LLD 18.1.3 (compatible with GNU linkers)"
+    }
+  ],
+  "raw": [
+    "results/rt-private-aggregates-20261027-01/",
+    "results/rt-private-aggregates-20261027-02/",
+    "results/rt-private-aggregates-20261027-03/",
+    "results/rt-private-aggregates-20261027-04/",
+    "results/rt-private-aggregates-20261027-05/",
+    "results/rt-private-aggregates-20261027-06/",
+    "results/rt-private-aggregates-20261027-07/",
+    "results/rt-private-aggregates-20261027-08/",
+    "results/rt-private-aggregates-20261027-09/",
+    "results/rt-private-aggregates-20261027-10/"
+  ],
+  "new_linux_ebpf_admissions": 0,
+  "new_running_native_versions": 0,
+  "kernel_links": 0,
+  "kvm_guests": 0,
+  "scope": "native source preparation and full-source host cold preflight; actual installed whole-image binding remains open"
+}
