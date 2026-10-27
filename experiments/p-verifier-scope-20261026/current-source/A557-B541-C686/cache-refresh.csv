@@ -1,0 +1,6 @@
+option,id,function,old_rc,fresh_rc,old_own,fresh_own,outcome_equal,compact_fields,fresh_KVM,cache_reads
+A,16965,acpi_tb_release_table,-2,-2,not_checked,not_checked,True,False,True,False
+B,18020,schedule_console_callback,-2,-2,not_checked,not_checked,True,False,True,False
+B,17936,fn_SAK,-2,-2,not_checked,not_checked,True,False,True,False
+B,17988,blank_screen_t,-2,-2,not_checked,not_checked,True,False,True,False
+B,17752,tty_buffer_restart_work,-2,-2,not_checked,not_checked,True,False,True,False
