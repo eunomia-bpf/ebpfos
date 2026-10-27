@@ -1,0 +1,20 @@
+{
+  "source_run": "results/wk-20261026T031352Z",
+  "raw": "results/wk-link-census-20261026T031352Z/report-audit-repair-20261027",
+  "actual_image_sha256": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+  "compiler_snapshot": "results/wk-20261026T011808Z",
+  "compiler_source_revision": "1d8f30ff2d755900f0762c502fc1727ac03ae570",
+  "LLVM": "18.1.3",
+  "inherited_subprogram_cap": 2048,
+  "upstream_256_tested": false,
+  "guest_cpus": 4,
+  "guest_memory_mib": 4096,
+  "audit_source_sha256": "d41d6f375aa43698c31b47ec4c76a7a88c6b4d6857c0d5e2b067641d1ab71f4d",
+  "audit_code_uncommitted": true,
+  "source_audit_passed": true,
+  "entry_measurements_pending": true,
+  "scratch_limit_bytes": 40000000000,
+  "reserve_bytes": 4000000000,
+  "source_inputs_and_objects_retained": 17026,
+  "load_objects_retained": 11775
+}
