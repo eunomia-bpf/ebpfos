@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "current": {
+      "rows": "/workspaces/repository/results/wk-20261027T160117Z/compilation-only.jsonl.gz",
+      "units": "/workspaces/repository/results/wk-20261027T160117Z/units",
+      "context_records": "/workspaces/repository/results/wk-20261027T160117Z/current-scope-readback/context-records.jsonl.gz",
+      "input_aggregate_sha256": "34f03bc80aed257d589a5baf2c7a2176af7dc851ca9ee5202955bdcc74b364c8"
+    }
+  },
+  "frozen_file": "/workspaces/repository/results/p-verifier-scope-20261026/A602-B577-C698-20261027/frozen-with-current.json.gz",
+  "source_run": "results/wk-20261027T160117Z",
+  "rule": "positive CPU/task helper and retained KOperation observations; complete candidate only for closed integer/private-stack bodies whose known options are covered",
+  "body_admissions_measured": false,
+  "entry_bindings_replayed": false,
+  "new_KVM_runs": 0,
+  "read_only": true,
+  "LLVM": "18.1.3 modified source compiler; host scope reader uses LLVM 18.1.3",
+  "compiler_scope": "current joint A-D prepared source; mandatory load-helper guard removal retained; historical admission deltas are not transferred",
+  "jobs": 2,
+  "decision": "No gain across all 17354 current compiled functions; draft C++ and formatter changes removed, not landed",
+  "tool_sha256": "f55c0c48011c294b455362ab904fe445ea88406b3ff67685ff793b1f1a66011f",
+  "tool_retained": "results/p-verifier-scope-20261026/current-context-inventory/scope-arguments.gz",
+  "experimental_sources": "results/p-verifier-scope-20261026/current-context-inventory/experimental-sources.tar.gz"
+}

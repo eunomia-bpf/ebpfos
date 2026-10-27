@@ -1,0 +1,5 @@
+check,cases,result,scope
+experimental_CPU_task_body_LLVM,16,pass,"host LLVM controls, no verifier execution"
+prior_closed_body_LLVM,26,pass,"host LLVM controls, no verifier execution"
+argument_profile_LLVM,14,pass,"host LLVM controls, no verifier execution"
+repository_and_reader_host_tests,75,pass,69 existing controls plus 3 recovery and 3 context-inventory tests; final compiler draft removed

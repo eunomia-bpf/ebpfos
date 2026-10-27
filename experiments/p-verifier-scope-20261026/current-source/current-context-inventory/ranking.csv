@@ -1,0 +1,10 @@
+input,rank,remaining_class,functions
+current,1,non_integer_interface,14165
+current,2,nonprivate_memory,1181
+current,3,external_call,937
+current,4,inline_assembly,338
+current,5,indirect_or_numeric_call,70
+current,6,unlisted_intrinsic,64
+current,7,nonempty_scope_metadata,44
+current,8,unsupported_defined_callee,7
+current,9,function_annotations,6
