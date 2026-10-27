@@ -1,0 +1,43 @@
+section,cohort,metric,value,unit,detail
+execution,image,canonical_functions,20965,functions,fixed denominator; generated versions are excluded
+lifecycle,image,system_running,3,kernel enum value,actual kernel state equals CO-RE-resolved SYSTEM_RUNNING; checked again before journal preparation
+execution,image,native_entries_switched,44088,entry bodies,same-source native code; not eBPF admissions
+execution,image,source_native_generations,2,generations,compiled IR bodies share original globals and call original entries
+execution,image,switches_and_restores,12,operations,one journal; stock text patcher; all results zero
+execution,image,entry_states_checked,573144,entry states,all JMP targets decoded independently; originals restored exactly
+execution,image,workload_matches,13,windows,every output equals separate native Linux
+execution,image,stale_requests_refused,6,requests,active generation remains one
+execution,image,indirect_body_binding_refused,1,requests,ordinary native-view control succeeds; direct-only body alias is refused before an indirect task/object binding can be created
+execution,image,indirect_no_landing_pad_provider_refused,1,requests,first generation provider of each recorded direct-only source keeps its ABI and has a distinct prototype; indirect view creation refuses it
+execution,image,verified_entry_bindings_before_entry_offset_change,44082,entry bodies,preceding accepted post-init F1 KVM run
+execution,image,additional_entry_bindings,6,entry bodies,whole-image gain after complete source intake and compiler-recorded entry offsets
+execution,image,resolved_weak_entries,238,entry bodies,typed native bindings passed KVM publication and restore
+native_coverage,census-3707,complete_recorded_entry_sets,3158,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,census-3707,historical_prepared_selections_rechecked_complete,3156,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,census-3707,prepared_selections_not_covered,196,source selections,at least one native entry remains unsupported
+native_coverage,census-1465,complete_recorded_entry_sets,1382,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,census-1465,historical_prepared_selections_rechecked_complete,1381,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,census-1465,prepared_selections_not_covered,82,source selections,at least one native entry remains unsupported
+native_coverage,canonical-20965,complete_recorded_entry_sets,14646,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,canonical-20965,historical_prepared_selections_rechecked_complete,14635,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,canonical-20965,prepared_selections_not_covered,517,source selections,at least one native entry remains unsupported
+syscall_observation,0,completed_syscalls,1989,returns,stock ptrace; registers are never modified
+syscall_observation,0,paths_with_complete_patched_entry_sets,48,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,1,completed_syscalls,2000,returns,stock ptrace; registers are never modified
+syscall_observation,1,paths_with_complete_patched_entry_sets,48,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,2,completed_syscalls,1974,returns,stock ptrace; registers are never modified
+syscall_observation,2,paths_with_complete_patched_entry_sets,48,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,replaced,distinct_paths,48,syscall handlers,completed syscall paths in generations one and two; each recorded entry is patched
+stock_function_trace,0,retained_body_entry_records,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,0,distinct_native_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,0,distinct_source_function_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,1,retained_body_entry_records,66014,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,1,distinct_native_bodies,546,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,1,distinct_source_function_bodies,546,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,2,retained_body_entry_records,58717,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,2,distinct_native_bodies,592,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,2,distinct_source_function_bodies,592,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,replaced,distinct_native_bodies,1138,native bodies,observed resident generation bodies; aliases verified against actual ELF entry instructions
+stock_function_trace,replaced,distinct_source_function_bodies,861,source bodies,actual retained native entry observations; invocation of every prepared body is not established
+concurrent_workload,image,integrity_rounds,53395,rounds,"file bytes/extent, pipe bytes, mapped bytes and child status checked while the full journal switches"
+concurrent_workload,image,children_drained,1,process tree,ready-acknowledged workload joined after original entries were restored

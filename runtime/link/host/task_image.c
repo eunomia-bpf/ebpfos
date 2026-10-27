@@ -4,6 +4,7 @@
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
 #include <errno.h>
+#include <limits.h>
 #include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -92,9 +93,12 @@ int main(int argc,char **argv)
   finish(&worker);return 0;
  }
  if(argc!=3&&argc!=5&&argc!=7)return 1;
+ unsigned long workers=1;const char *count=getenv("RT_TASK_WORKERS");
+ if(count){char *end;workers=strtoul(count,&end,10);if(*end||!workers||workers>UINT_MAX)return 1;}
  long deltas[2]={0,0};
  if(argc>=5){char *end;for(int i=0;i<2;++i){deltas[i]=strtol(argv[3+i],&end,10);if(*end)return 1;}}
  printf("source-return-deltas,%ld,%ld\n",deltas[0],deltas[1]);
+ if(workers!=1)printf("changing-tasks,%lu\n",workers);
  struct bpf_object *manager=bpf_object__open_file(argv[1],NULL);check(libbpf_get_error(manager),0,"manager-open");
  struct bpf_program *program;bpf_object__for_each_program(program,manager)bpf_program__set_flags(program,BPF_F_SLEEPABLE);
  check(bpf_object__load(manager),0,"manager-stock-load");
@@ -105,26 +109,38 @@ int main(int argc,char **argv)
  const char *stack_names[]={argc==7?argv[5]:targets[0],argc==7?argv[6]:targets[1]};
  int views[2]={prepare(manager,types,source,targets[0],1),prepare(manager,types,source,targets[1],2)};
  check(rt_task_view_select(manager,views[0]),0,"select-first");
- struct worker changing=start(4),peer=start(1);
+ struct worker *changing=calloc(workers,sizeof(*changing));
+ struct message *began=calloc(workers,sizeof(*began));
+ uint64_t *queued=calloc(workers,sizeof(*queued));
+ if(!changing||!began||!queued){perror("workers");return 3;}
+ for(unsigned long i=0;i<workers;++i)changing[i]=start(4);
+ struct worker peer=start(1);
  check(rt_task_view_select(manager,-1),0,"parent-native");struct worker native=start(1);
  ready(&peer);ready(&native);stack(&peer,stack_names[0],"peer",0);stack(&native,source,"native",0);
  int generations[]={1,2,1,0},next[]={views[1],views[0],-1},previous=views[0];
  for(unsigned round=0;round<4;++round){
-  struct message began=ready(&changing);const char *expected=generations[round]?stack_names[generations[round]-1]:source;
-  stack(&changing,expected,"before",round);uint64_t queued=0;
-  if(round<3){
-   check(rt_task_view_queue(manager,changing.pidfd,-1,next[round]),-ESTALE,"stale-view");
-   queued=now();check(rt_task_view_queue(manager,changing.pidfd,previous,next[round]),0,"queue-while-waiting");
-   check(rt_task_view_pending(manager,changing.pidfd,0),1,"old-wait-pending");
-   stack(&changing,expected,"after-queue",round);
+  const char *expected=generations[round]?stack_names[generations[round]-1]:source;
+  for(unsigned long i=0;i<workers;++i){
+   began[i]=ready(&changing[i]);stack(&changing[i],expected,"before",round);queued[i]=0;
+   if(round<3){
+    check(rt_task_view_queue(manager,changing[i].pidfd,-1,next[round]),-ESTALE,"stale-view");
+    queued[i]=now();check(rt_task_view_queue(manager,changing[i].pidfd,previous,next[round]),0,"queue-while-waiting");
+    check(rt_task_view_pending(manager,changing[i].pidfd,0),1,"old-wait-pending");
+    stack(&changing[i],expected,"after-queue",round);
+   }
   }
   stack(&peer,stack_names[0],"peer",round+1);stack(&native,source,"native",round+1);
-  struct message ended=release(&changing,round,generations[round]?deltas[generations[round]-1]:0);
-  check(rt_task_view_pending(manager,changing.pidfd,0),0,"published-at-return");
-  printf("wait,%u,%d,%llu,%llu,%llu\n",round,generations[round],(unsigned long long)began.begin,(unsigned long long)queued,(unsigned long long)ended.end);
+  for(unsigned long i=0;i<workers;++i){
+   struct message ended=release(&changing[i],round,generations[round]?deltas[generations[round]-1]:0);
+   check(rt_task_view_pending(manager,changing[i].pidfd,0),0,"published-at-return");
+   printf("wait,%u,%d,%llu,%llu,%llu\n",round,generations[round],(unsigned long long)began[i].begin,(unsigned long long)queued[i],(unsigned long long)ended.end);
+  }
   if(round<3)previous=next[round];
  }
- release(&peer,0,deltas[0]);release(&native,0,0);finish(&changing);finish(&peer);finish(&native);
- check(rt_task_view_queue(manager,changing.pidfd,-1,views[0]),-EBADF,"closed-target");
+ release(&peer,0,deltas[0]);release(&native,0,0);
+ for(unsigned long i=0;i<workers;++i)finish(&changing[i]);
+ finish(&peer);finish(&native);
+ for(unsigned long i=0;i<workers;++i)check(rt_task_view_queue(manager,changing[i].pidfd,-1,views[0]),-EBADF,"closed-target");
+ free(changing);free(began);free(queued);
  close(views[0]);close(views[1]);btf__free(types);bpf_object__close(manager);return 0;
 }

@@ -24,7 +24,10 @@ def main(arguments=None):
                  'old-btf', 'new-btf', 'base', 'source', 'sdk', 'headers', 'image',
                  'oracle-image', 'libbpf', 'pahole', 'work', 'out']:
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--cycles', type=int, default=1,
+                        help='Complete migration and rollback cycles on the same journal')
     args = parser.parse_args(arguments)
+    if args.cycles<1:parser.error('positive cycle count required')
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
@@ -113,7 +116,7 @@ def main(arguments=None):
                   'echo $? > /output/module.rc\n')
         if arm=='epoch':
             files.update({'controller': work/'controller', 'policy.o': work/'policy.o'})
-            script += '/controller /policy.o > /output/controller.stdout 2> /output/controller.stderr\necho $? > /output/controller.rc\n'
+            script += '/controller /policy.o'+(' '+str(args.cycles) if args.cycles!=1 else '')+' > /output/controller.stdout 2> /output/controller.stderr\necho $? > /output/controller.rc\n'
         memory = subprocess.check_output(['free', '-g'], text=True)
         (out/(arm+'-memory.txt')).write_text(memory)
         if int(memory.splitlines()[1].split()[-1])<6:
@@ -121,10 +124,10 @@ def main(arguments=None):
         guest(work/arm/'guest', out, image.resolve()/'arch/x86/boot/bzImage', files, script, arm,
               extra_qemu_args=['-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init nokaslr nmi_watchdog=0'],
               timeout_seconds=180, retire_staging=True)
-    report(out)
+    report(out,cycles=args.cycles)
 
 
-def report(out):
+def report(out, *, cycles=1):
     def read(arm, name):
         return gzip.decompress((out/arm/(name+'.gz')).read_bytes()).decode()
     for arm in ['epoch', 'oracle']:
@@ -140,7 +143,7 @@ def report(out):
             writer.writerow(['check', 'actual', 'expected'])
             writer.writerows(rows)
     policies = list(csv.reader(read('epoch', 'controller.stdout').splitlines()))
-    assert len(policies)==4 and all(row[2]==row[3] for row in policies)
+    assert len(policies)==4*cycles and all(row[2]==row[3] for row in policies)
     print(json.dumps(counts))
 
 

@@ -1,0 +1,4 @@
+metric,value,unit,scope
+host_tests,12,tests,task-unit planning and body-entry classification
+default_reports_byte_identical,3,reports,"F1, epoch and one-task reports agree exactly with saved results"
+single_task_as_sixteen_refused,1,claim,actual saved single-task data cannot satisfy the sixteen-task report

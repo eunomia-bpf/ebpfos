@@ -31,12 +31,14 @@ def main(arguments=None):
     linked={row[0]for row in manifest};assert len(linked)==len(manifest)
     providers={name for line in (versions/'functions.tsv').read_text().splitlines()
                for name in line.split()[1:]}
+    rounds=config.get('rounds',1)
+    assert isinstance(rounds,int) and rounds>0
     operations=table('transactions.csv');switches=[r for r in operations if r['step'].startswith('switch-')]
-    assert [(int(r['from']),int(r['to']))for r in switches]==[(0,1),(1,2),(2,1),(1,0)]
+    assert [(int(r['from']),int(r['to']))for r in switches]==[(0,1),(1,2),(2,1),(1,0)]*rounds
     assert all(int(r['result'])==0 and r['state']==r['to']for r in switches)
     assert any(r['step']=='invalid-last-member'and int(r['result'])<0 and r['state']=='-1'for r in operations)
     stale=[r for r in operations if r['step']=='stale-from']
-    assert len(stale)==2 and all(r['result']=='-116'and r['state']=='1'for r in stale)
+    assert len(stale)==2*rounds and all(r['result']=='-116'and r['state']=='1'for r in stale)
     if config.get('require_direct_target_refusal'):
         assert any(r['step']=='ordinary-native-view'and int(r['result'])>=0 for r in operations)
         assert any(r['step']=='direct-body-view-refused'and r['result']=='-91'and r['state']=='0'for r in operations)
@@ -51,7 +53,7 @@ def main(arguments=None):
         assert {(r['source'],r['target']) for r in view_refusals} == {
             (row[0],row[1]) for row in requested}
     entries=table('entry-bytes.csv');original={r['function']:r for r in entries if r['round']=='-1'}
-    assert set(original)==linked and len(entries)==len(linked)*5
+    assert set(original)==linked and len(entries)==len(linked)*(1+4*rounds)
     for r in entries:
         assert r['matched']=='1'
         if r['generation']=='0':assert r['actual']==original[r['function']]['actual']
@@ -60,11 +62,11 @@ def main(arguments=None):
             assert int(r['site'],16)+5+int.from_bytes(instruction[1:],'little',signed=True)==int(r['expected_target'],16)
     oracle=raw/config['oracle'];assert unpack(oracle/'controller.rc.gz').strip()=='0'
     expected=gzip.decompress((oracle/'workload.stdout.gz').read_bytes())
-    outputs=sorted(run.glob('workload*.stdout.gz'));assert len(outputs)==5
+    outputs=sorted(run.glob('workload*.stdout.gz'));assert len(outputs)==1+4*rounds
     assert all(gzip.decompress(path.read_bytes())==expected for path in outputs)
     receipts=[json.loads(line)for line in unpack(run/'workloads.jsonl.gz').splitlines()]
     background = config.get('background_workload', False)
-    assert len(receipts)==(7 if background else 5) and all(not r.get('errno')for r in receipts)
+    assert len(receipts)==1+4*rounds+(2 if background else 0) and all(not r.get('errno')for r in receipts)
     pressure_rounds = 0
     if background:
         assert receipts[0]['op']=='spawn' and receipts[0]['ready']
@@ -123,7 +125,8 @@ def main(arguments=None):
     add('execution','image','source_native_generations',2,'generations','compiled IR bodies share original globals and call original entries')
     add('execution','image','switches_and_restores',len(switches),'operations','one journal; stock text patcher; all results zero')
     add('execution','image','entry_states_checked',len(entries),'entry states','all JMP targets decoded independently; originals restored exactly')
-    add('execution','image','workload_matches',len(outputs),'windows','all five outputs equal separate native Linux')
+    add('execution','image','workload_matches',len(outputs),'windows',
+        'all five outputs equal separate native Linux' if rounds==1 else 'every output equals separate native Linux')
     add('execution','image','stale_requests_refused',len(stale),'requests','active generation remains one')
     if config.get('require_direct_target_refusal'):
         add('execution','image','indirect_body_binding_refused',1,'requests',
@@ -133,7 +136,9 @@ def main(arguments=None):
             'first generation provider of each recorded direct-only source keeps its ABI and has a distinct prototype; indirect view creation refuses it')
     elapsed=[int(r['end_ns'])-int(r['begin_ns'])for r in switches]
     for label,value in [('minimum',min(elapsed)),('median',statistics.median(elapsed)),('maximum',max(elapsed))]:
-        add('timing','image','switch_'+label,value,'ns','four kernel control intervals including text synchronization; no per-call timing claim')
+        add('timing','image','switch_'+label,value,'ns',
+            'four kernel control intervals including text synchronization; no per-call timing claim' if rounds==1 else
+            'all kernel control intervals including text synchronization; no per-call timing claim')
     for r in switches:add('timing','image','switch_'+r['from']+'_to_'+r['to'],int(r['end_ns'])-int(r['begin_ns']),'ns','kernel control interval')
     previous=(ROOT/config['previous_raw'] if config.get('previous_raw') else raw)/config['previous_run']/'native-link'
     old_count=int(next(csv.DictReader(io.StringIO(unpack(previous/'transactions.csv.gz'))))['count'])

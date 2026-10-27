@@ -1,0 +1,20 @@
+metric,value,unit,scope
+complete_cycles,8,cycles,same journal and actual private global; 0/1/2/0 each cycle
+committed_transitions,24,operations,"forward migration, second source version, reverse migration"
+rollback_injections_observed,8,failures,partial data write observed and exact undo checked each cycle
+stale_epochs_refused,8,requests,callback has not written data
+kernel_record_types,1,types,controlled private Linux global; native source contract retained
+live_objects,1,objects,entire static population; 12 bytes
+migrated_fields,4,fields,two int fields move; logical values retained
+layout_accessors,19,functions,all optimized users with both resident generations
+journal_entries,57,entries,joint publication
+epoch_assertions,2638,checks,real KVM; every actual/expected field agrees
+stock_bpf_controls,32,checks,text-only switch/state controls before and after migration in each cycle
+separate_native_assertions,3,checks,fresh original-binding native Linux boot
+observer_threads,2,threads,unchanged original Linux getters with private diagnostic buffers
+stable_phase_observer_iterations,2420114,iterations,initial phase and 24 publications; zero value errors
+quiescence_scan_refusals,142,requests,combined old-frame/stack-busy refusals; no snapshot or data write before retry
+pressure_epoch_integrity_rounds,212,rounds,userspace file/memory/pipe/memfd/thread/process/terminal/signal checks; exact ready PID and drain
+pressure_oracle_integrity_rounds,6,rounds,same caller in separate native control
+general_layout_admission,0,types,active Intel hardware and arbitrary populations remain open
+new_ebpf_admissions,0,functions,native source-built staged exceptions
