@@ -1,0 +1,4 @@
+metric,value,unit,scope
+host_tests,13,tests,native protected-route refusal with both transport flags; task-unit planning; body-entry classification
+manager_instructions_unchanged,1512,bytes,stock compiler program section identical; map metadata flag differs
+shared_cli_option,1,option,tools/rt.py native-link --mapped-control

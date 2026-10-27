@@ -1,0 +1,8 @@
+metric,value,unit,scope
+historical_selections_per_run,14635,source selections,all complete native entry sets supplied in every sample
+native_bindings_per_run,44088,entry bodies,same frozen image and source-built generations
+KVM_runs,4,guests,two mapped and two map-syscall samples
+switches_and_restores,16,operations,four per guest
+entry_states_checked,881760,states,220440 per guest
+native_output_matches,20,windows,all outputs equal the retained separate-native control
+new_ebpf_admissions,0,functions,native staged exceptions

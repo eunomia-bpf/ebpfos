@@ -21,3 +21,5 @@ The historical plan added a maximum-population capacity probe. [Design Component
 ## Notice it early
 
 Compute the population from all simultaneous actions, then insert and verify that many distinct decisions before timing. Confirm cleanup restores empty occupancy.
+
+The [October27 V mapped cold-control comparison/CSVs](../../experiments/v-linking/mapped-control-20261027/analysis.md) finds the related cost failure when a sufficiently large table is copied for every scalar operation. At 44,088 native entries, the request is 529,144 bytes and each run makes 264,541 manager calls; 264,536 do not consume the entry array. A stock memory-mapped BPF array with 88-byte scalar prefixes retains complete copies for preparation/native-view operations. Four matched KVM samples preserve all 14,635 source selections and entry checks while logical request/response payload copies fall from 279.96 GB to 51.85 MB/run. The 1,512 BPF instruction bytes are unchanged. This changes only optional cold control transport, not capacities, function semantics or verifier budgets.

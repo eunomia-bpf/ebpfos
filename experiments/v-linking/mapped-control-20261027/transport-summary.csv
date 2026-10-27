@@ -1,0 +1,15 @@
+metric,mode,statistic,value,unit,scope
+readback_ns,map-syscalls,minimum,94559813122,ns,four serial KVM samples in mapped/legacy/legacy/mapped order; no per-call timing claim
+readback_ns,map-syscalls,median,119738526923.5,ns,four serial KVM samples in mapped/legacy/legacy/mapped order; no per-call timing claim
+readback_ns,map-syscalls,maximum,144917240725,ns,four serial KVM samples in mapped/legacy/legacy/mapped order; no per-call timing claim
+readback_ns,mapped,minimum,1300537119,ns,four serial KVM samples in mapped/legacy/legacy/mapped order; no per-call timing claim
+readback_ns,mapped,median,1463178647.5,ns,four serial KVM samples in mapped/legacy/legacy/mapped order; no per-call timing claim
+readback_ns,mapped,maximum,1625820176,ns,four serial KVM samples in mapped/legacy/legacy/mapped order; no per-call timing claim
+readback_ns,legacy/mapped,median_ratio,81.8345231650874,ratio,observed cold diagnostic intervals under continuous integrity work
+controller_ns,map-syscalls,minimum,109018451197,ns,four serial KVM samples in mapped/legacy/legacy/mapped order; no per-call timing claim
+controller_ns,map-syscalls,median,136416966851.5,ns,four serial KVM samples in mapped/legacy/legacy/mapped order; no per-call timing claim
+controller_ns,map-syscalls,maximum,163815482506,ns,four serial KVM samples in mapped/legacy/legacy/mapped order; no per-call timing claim
+controller_ns,mapped,minimum,18969994696,ns,four serial KVM samples in mapped/legacy/legacy/mapped order; no per-call timing claim
+controller_ns,mapped,median,19830791704.0,ns,four serial KVM samples in mapped/legacy/legacy/mapped order; no per-call timing claim
+controller_ns,mapped,maximum,20691588712,ns,four serial KVM samples in mapped/legacy/legacy/mapped order; no per-call timing claim
+controller_ns,legacy/mapped,median_ratio,6.879047941589937,ratio,observed cold diagnostic intervals under continuous integrity work

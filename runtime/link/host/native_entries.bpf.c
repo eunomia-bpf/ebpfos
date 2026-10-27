@@ -30,6 +30,9 @@ extern int bpf_ebpfos_function_view_open_native(
  const struct ebpfos_function_view_native_source *,__u32 sources__sz,__u64 generation) __ksym;
 #endif
 struct { __uint(type,BPF_MAP_TYPE_ARRAY); __uint(max_entries,1);
+#ifdef RT_NATIVE_MAPPED_CONTROL
+ __uint(map_flags,BPF_F_MMAPABLE);
+#endif
  __type(key,__u32); __type(value,struct rt_native_request); } requests SEC(".maps");
 /* Object sessions do not read kernel text; keep that diagnostic optional on
  * configurations without tracing probe-read helpers. */

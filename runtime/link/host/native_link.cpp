@@ -60,6 +60,8 @@ struct NativeWorkloads {
 int main(int argc,char **argv){
  if(argc<7||argc>10)return 2;
  try{
+  auto now=[](){timespec t{};clock_gettime(CLOCK_MONOTONIC,&t);return uint64_t(t.tv_sec)*1000000000+t.tv_nsec;};
+  uint64_t controller_begin=now(),readback_ns=0,readback_begin=0;
   auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);
   if(libbpf_get_error(types))throw std::runtime_error("native BTF unavailable");
   bool source_module=argc==10&&std::string(argv[9])!="-";
@@ -171,6 +173,7 @@ int main(int argc,char **argv){
    for(auto byte:policy.request.bytes)bytes<<hex[byte>>4]<<hex[byte&15];
    bytes<<','<<target<<std::dec<<','<<matched<<'\n';
   };
+  readback_begin=now();
   for(auto &name:selected){policy.request.address=addresses.at(name);
    if(policy.call(3))throw std::runtime_error("native entry prefix readback");
    if(policy.request.bytes[0]==0xf3&&policy.request.bytes[1]==0x0f&&policy.request.bytes[2]==0x1e&&policy.request.bytes[3]==0xfa)policy.request.address+=4;
@@ -178,6 +181,7 @@ int main(int argc,char **argv){
    if(policy.call(3))throw std::runtime_error("native entry readback");
    baseline.emplace_back(policy.request.bytes,policy.request.bytes+5);
    readback(-1,0,baseline.size()-1,0,true);}
+  readback_ns+=now()-readback_begin;
   workload(0);unsigned rounds=std::stoul(argv[3]);
   unsigned paired=getenv("RT_NATIVE_PAIRED_STOP_ROUNDS")?std::stoul(getenv("RT_NATIVE_PAIRED_STOP_ROUNDS")):0;
   unsigned ordinary_atomic=policy.request.atomic;
@@ -189,6 +193,7 @@ int main(int argc,char **argv){
     int rc=policy.call(1);record(std::string(paired_round?"paired-":"switch-")+std::to_string(round),rc);
     if(rc||policy.request.state!=int(to))throw std::runtime_error("native switch");
     workload(to);
+    readback_begin=now();
     for(unsigned i=0;i<selected.size();++i){policy.request.address=sites[i];
      if(policy.call(3))throw std::runtime_error("published entry readback");
      bool matched=to||std::equal(baseline[i].begin(),baseline[i].end(),policy.request.bytes);
@@ -202,7 +207,7 @@ int main(int argc,char **argv){
      }
      readback(round,to,i,expected,matched);
      if(!matched)throw std::runtime_error("native entry bytes");
-    }bytes.flush();
+    }bytes.flush();readback_ns+=now()-readback_begin;
     if(to==1){
      if(source_module){policy.request.generation=1;int active=policy.call(5);record("retire-active-source",active);
       if(active!=-EBUSY)throw std::runtime_error("retired active source version");}
@@ -348,6 +353,16 @@ int main(int argc,char **argv){
    btf__free(initial_types);
   }
   int rc=policy.call(2);record("close",rc);if(rc)throw std::runtime_error("native close");
+  std::ofstream transport("/output/control-transport.csv");
+  transport<<"mode,capacity,request_size,header_size,manager_calls,request_payload_bytes,response_payload_bytes,readback_ns,controller_ns\n";
+#ifdef RT_NATIVE_MAPPED_CONTROL
+  transport<<"mapped";
+#else
+  transport<<"map-syscalls";
+#endif
+  transport<<','<<RT_NATIVE_CAPACITY<<','<<sizeof(policy.request)<<','<<offsetof(rt_native_request,entries)
+   <<','<<policy.manager_calls<<','<<policy.request_bytes<<','<<policy.response_bytes
+   <<','<<readback_ns<<','<<now()-controller_begin<<'\n';
   btf__free(types);return 0;
  }catch(const std::exception &e){std::cerr<<e.what()<<'\n';return 1;}
 }

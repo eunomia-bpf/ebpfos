@@ -323,6 +323,13 @@ def main(arguments=None):
             'file bytes/extent, pipe bytes, mapped bytes and child status checked while the full journal switches')
         add('concurrent_workload','image','children_drained',1,'process tree',
             'ready-acknowledged workload joined after original entries were restored')
+    if (run/'control-transport.csv.gz').is_file():
+        transport, = table('control-transport.csv')
+        for metric in ['capacity','request_size','header_size','manager_calls',
+                       'request_payload_bytes','response_payload_bytes','readback_ns','controller_ns']:
+            add('cold_control_transport',transport['mode'],metric,int(transport[metric]),
+                'ns' if metric.endswith('_ns') else 'bytes' if metric.endswith(('size','bytes')) else 'count',
+                'host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost')
     with args.csv.open('w')as stream:
         writer=csv.writer(stream,lineterminator='\n');writer.writerow(['section','cohort','metric','value','unit','detail']);writer.writerows(rows)
     print(json.dumps(dict(entries=len(linked),entry_checks=len(entries),workload_matches=len(outputs),observed_syscall_paths=len(witnessed))))

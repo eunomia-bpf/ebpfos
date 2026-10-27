@@ -1,0 +1,193 @@
+sample,section,cohort,metric,value,unit,detail
+mapped,execution,image,canonical_functions,20965,functions,fixed denominator; generated versions are excluded
+mapped,lifecycle,image,system_running,3,kernel enum value,actual kernel state equals CO-RE-resolved SYSTEM_RUNNING; checked again before journal preparation
+mapped,execution,image,native_entries_switched,44088,entry bodies,same-source native code; not eBPF admissions
+mapped,execution,image,source_native_generations,2,generations,compiled IR bodies share original globals and call original entries
+mapped,execution,image,switches_and_restores,4,operations,one journal; stock text patcher; all results zero
+mapped,execution,image,entry_states_checked,220440,entry states,all JMP targets decoded independently; originals restored exactly
+mapped,execution,image,workload_matches,5,windows,all five outputs equal separate native Linux
+mapped,execution,image,stale_requests_refused,2,requests,active generation remains one
+mapped,execution,image,indirect_body_binding_refused,1,requests,ordinary native-view control succeeds; direct-only body alias is refused before an indirect task/object binding can be created
+mapped,execution,image,indirect_no_landing_pad_provider_refused,1,requests,first generation provider of each recorded direct-only source keeps its ABI and has a distinct prototype; indirect view creation refuses it
+mapped,execution,image,verified_entry_bindings_before_entry_offset_change,44082,entry bodies,preceding accepted post-init F1 KVM run
+mapped,execution,image,additional_entry_bindings,6,entry bodies,whole-image gain after complete source intake and compiler-recorded entry offsets
+mapped,execution,image,resolved_weak_entries,238,entry bodies,typed native bindings passed KVM publication and restore
+mapped,native_coverage,census-3707,complete_recorded_entry_sets,3158,source selections,every entry in the current source unit was switched; invocation of every body is not established
+mapped,native_coverage,census-3707,historical_prepared_selections_rechecked_complete,3156,source selections,fixed earlier prepared selections checked against current complete units
+mapped,native_coverage,census-3707,prepared_selections_not_covered,196,source selections,at least one native entry remains unsupported
+mapped,native_coverage,census-1465,complete_recorded_entry_sets,1382,source selections,every entry in the current source unit was switched; invocation of every body is not established
+mapped,native_coverage,census-1465,historical_prepared_selections_rechecked_complete,1381,source selections,fixed earlier prepared selections checked against current complete units
+mapped,native_coverage,census-1465,prepared_selections_not_covered,82,source selections,at least one native entry remains unsupported
+mapped,native_coverage,canonical-20965,complete_recorded_entry_sets,14646,source selections,every entry in the current source unit was switched; invocation of every body is not established
+mapped,native_coverage,canonical-20965,historical_prepared_selections_rechecked_complete,14635,source selections,fixed earlier prepared selections checked against current complete units
+mapped,native_coverage,canonical-20965,prepared_selections_not_covered,517,source selections,at least one native entry remains unsupported
+mapped,syscall_observation,0,completed_syscalls,1965,returns,stock ptrace; registers are never modified
+mapped,syscall_observation,0,paths_with_complete_patched_entry_sets,47,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+mapped,syscall_observation,1,completed_syscalls,1980,returns,stock ptrace; registers are never modified
+mapped,syscall_observation,1,paths_with_complete_patched_entry_sets,48,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+mapped,syscall_observation,2,completed_syscalls,1943,returns,stock ptrace; registers are never modified
+mapped,syscall_observation,2,paths_with_complete_patched_entry_sets,48,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+mapped,syscall_observation,replaced,distinct_paths,48,syscall handlers,completed syscall paths in generations one and two; each recorded entry is patched
+mapped,stock_function_trace,0,retained_body_entry_records,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped,stock_function_trace,0,distinct_native_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped,stock_function_trace,0,distinct_source_function_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped,stock_function_trace,1,retained_body_entry_records,62944,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped,stock_function_trace,1,distinct_native_bodies,539,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped,stock_function_trace,1,distinct_source_function_bodies,539,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped,stock_function_trace,2,retained_body_entry_records,72452,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped,stock_function_trace,2,distinct_native_bodies,540,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped,stock_function_trace,2,distinct_source_function_bodies,540,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped,stock_function_trace,replaced,distinct_native_bodies,1079,native bodies,observed resident generation bodies; aliases verified against actual ELF entry instructions
+mapped,stock_function_trace,replaced,distinct_source_function_bodies,806,source bodies,actual retained native entry observations; invocation of every prepared body is not established
+mapped,concurrent_workload,image,integrity_rounds,1709,rounds,"file bytes/extent, pipe bytes, mapped bytes and child status checked while the full journal switches"
+mapped,concurrent_workload,image,children_drained,1,process tree,ready-acknowledged workload joined after original entries were restored
+mapped,cold_control_transport,mapped,capacity,44088,count,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+mapped,cold_control_transport,mapped,request_size,529144,bytes,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+mapped,cold_control_transport,mapped,header_size,88,bytes,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+mapped,cold_control_transport,mapped,manager_calls,264541,count,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+mapped,cold_control_transport,mapped,request_payload_bytes,25924888,bytes,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+mapped,cold_control_transport,mapped,response_payload_bytes,25924888,bytes,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+mapped,cold_control_transport,mapped,readback_ns,1300537119,ns,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+mapped,cold_control_transport,mapped,controller_ns,18969994696,ns,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+legacy,execution,image,canonical_functions,20965,functions,fixed denominator; generated versions are excluded
+legacy,lifecycle,image,system_running,3,kernel enum value,actual kernel state equals CO-RE-resolved SYSTEM_RUNNING; checked again before journal preparation
+legacy,execution,image,native_entries_switched,44088,entry bodies,same-source native code; not eBPF admissions
+legacy,execution,image,source_native_generations,2,generations,compiled IR bodies share original globals and call original entries
+legacy,execution,image,switches_and_restores,4,operations,one journal; stock text patcher; all results zero
+legacy,execution,image,entry_states_checked,220440,entry states,all JMP targets decoded independently; originals restored exactly
+legacy,execution,image,workload_matches,5,windows,all five outputs equal separate native Linux
+legacy,execution,image,stale_requests_refused,2,requests,active generation remains one
+legacy,execution,image,indirect_body_binding_refused,1,requests,ordinary native-view control succeeds; direct-only body alias is refused before an indirect task/object binding can be created
+legacy,execution,image,indirect_no_landing_pad_provider_refused,1,requests,first generation provider of each recorded direct-only source keeps its ABI and has a distinct prototype; indirect view creation refuses it
+legacy,execution,image,verified_entry_bindings_before_entry_offset_change,44082,entry bodies,preceding accepted post-init F1 KVM run
+legacy,execution,image,additional_entry_bindings,6,entry bodies,whole-image gain after complete source intake and compiler-recorded entry offsets
+legacy,execution,image,resolved_weak_entries,238,entry bodies,typed native bindings passed KVM publication and restore
+legacy,native_coverage,census-3707,complete_recorded_entry_sets,3158,source selections,every entry in the current source unit was switched; invocation of every body is not established
+legacy,native_coverage,census-3707,historical_prepared_selections_rechecked_complete,3156,source selections,fixed earlier prepared selections checked against current complete units
+legacy,native_coverage,census-3707,prepared_selections_not_covered,196,source selections,at least one native entry remains unsupported
+legacy,native_coverage,census-1465,complete_recorded_entry_sets,1382,source selections,every entry in the current source unit was switched; invocation of every body is not established
+legacy,native_coverage,census-1465,historical_prepared_selections_rechecked_complete,1381,source selections,fixed earlier prepared selections checked against current complete units
+legacy,native_coverage,census-1465,prepared_selections_not_covered,82,source selections,at least one native entry remains unsupported
+legacy,native_coverage,canonical-20965,complete_recorded_entry_sets,14646,source selections,every entry in the current source unit was switched; invocation of every body is not established
+legacy,native_coverage,canonical-20965,historical_prepared_selections_rechecked_complete,14635,source selections,fixed earlier prepared selections checked against current complete units
+legacy,native_coverage,canonical-20965,prepared_selections_not_covered,517,source selections,at least one native entry remains unsupported
+legacy,syscall_observation,0,completed_syscalls,2019,returns,stock ptrace; registers are never modified
+legacy,syscall_observation,0,paths_with_complete_patched_entry_sets,48,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+legacy,syscall_observation,1,completed_syscalls,2100,returns,stock ptrace; registers are never modified
+legacy,syscall_observation,1,paths_with_complete_patched_entry_sets,48,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+legacy,syscall_observation,2,completed_syscalls,1967,returns,stock ptrace; registers are never modified
+legacy,syscall_observation,2,paths_with_complete_patched_entry_sets,48,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+legacy,syscall_observation,replaced,distinct_paths,48,syscall handlers,completed syscall paths in generations one and two; each recorded entry is patched
+legacy,stock_function_trace,0,retained_body_entry_records,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy,stock_function_trace,0,distinct_native_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy,stock_function_trace,0,distinct_source_function_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy,stock_function_trace,1,retained_body_entry_records,63938,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy,stock_function_trace,1,distinct_native_bodies,537,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy,stock_function_trace,1,distinct_source_function_bodies,537,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy,stock_function_trace,2,retained_body_entry_records,60960,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy,stock_function_trace,2,distinct_native_bodies,536,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy,stock_function_trace,2,distinct_source_function_bodies,536,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy,stock_function_trace,replaced,distinct_native_bodies,1073,native bodies,observed resident generation bodies; aliases verified against actual ELF entry instructions
+legacy,stock_function_trace,replaced,distinct_source_function_bodies,803,source bodies,actual retained native entry observations; invocation of every prepared body is not established
+legacy,concurrent_workload,image,integrity_rounds,86369,rounds,"file bytes/extent, pipe bytes, mapped bytes and child status checked while the full journal switches"
+legacy,concurrent_workload,image,children_drained,1,process tree,ready-acknowledged workload joined after original entries were restored
+legacy02,execution,image,canonical_functions,20965,functions,fixed denominator; generated versions are excluded
+legacy02,lifecycle,image,system_running,3,kernel enum value,actual kernel state equals CO-RE-resolved SYSTEM_RUNNING; checked again before journal preparation
+legacy02,execution,image,native_entries_switched,44088,entry bodies,same-source native code; not eBPF admissions
+legacy02,execution,image,source_native_generations,2,generations,compiled IR bodies share original globals and call original entries
+legacy02,execution,image,switches_and_restores,4,operations,one journal; stock text patcher; all results zero
+legacy02,execution,image,entry_states_checked,220440,entry states,all JMP targets decoded independently; originals restored exactly
+legacy02,execution,image,workload_matches,5,windows,all five outputs equal separate native Linux
+legacy02,execution,image,stale_requests_refused,2,requests,active generation remains one
+legacy02,execution,image,indirect_body_binding_refused,1,requests,ordinary native-view control succeeds; direct-only body alias is refused before an indirect task/object binding can be created
+legacy02,execution,image,indirect_no_landing_pad_provider_refused,1,requests,first generation provider of each recorded direct-only source keeps its ABI and has a distinct prototype; indirect view creation refuses it
+legacy02,execution,image,verified_entry_bindings_before_entry_offset_change,44082,entry bodies,preceding accepted post-init F1 KVM run
+legacy02,execution,image,additional_entry_bindings,6,entry bodies,whole-image gain after complete source intake and compiler-recorded entry offsets
+legacy02,execution,image,resolved_weak_entries,238,entry bodies,typed native bindings passed KVM publication and restore
+legacy02,native_coverage,census-3707,complete_recorded_entry_sets,3158,source selections,every entry in the current source unit was switched; invocation of every body is not established
+legacy02,native_coverage,census-3707,historical_prepared_selections_rechecked_complete,3156,source selections,fixed earlier prepared selections checked against current complete units
+legacy02,native_coverage,census-3707,prepared_selections_not_covered,196,source selections,at least one native entry remains unsupported
+legacy02,native_coverage,census-1465,complete_recorded_entry_sets,1382,source selections,every entry in the current source unit was switched; invocation of every body is not established
+legacy02,native_coverage,census-1465,historical_prepared_selections_rechecked_complete,1381,source selections,fixed earlier prepared selections checked against current complete units
+legacy02,native_coverage,census-1465,prepared_selections_not_covered,82,source selections,at least one native entry remains unsupported
+legacy02,native_coverage,canonical-20965,complete_recorded_entry_sets,14646,source selections,every entry in the current source unit was switched; invocation of every body is not established
+legacy02,native_coverage,canonical-20965,historical_prepared_selections_rechecked_complete,14635,source selections,fixed earlier prepared selections checked against current complete units
+legacy02,native_coverage,canonical-20965,prepared_selections_not_covered,517,source selections,at least one native entry remains unsupported
+legacy02,syscall_observation,0,completed_syscalls,1962,returns,stock ptrace; registers are never modified
+legacy02,syscall_observation,0,paths_with_complete_patched_entry_sets,48,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+legacy02,syscall_observation,1,completed_syscalls,1972,returns,stock ptrace; registers are never modified
+legacy02,syscall_observation,1,paths_with_complete_patched_entry_sets,48,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+legacy02,syscall_observation,2,completed_syscalls,2063,returns,stock ptrace; registers are never modified
+legacy02,syscall_observation,2,paths_with_complete_patched_entry_sets,47,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+legacy02,syscall_observation,replaced,distinct_paths,48,syscall handlers,completed syscall paths in generations one and two; each recorded entry is patched
+legacy02,stock_function_trace,0,retained_body_entry_records,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy02,stock_function_trace,0,distinct_native_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy02,stock_function_trace,0,distinct_source_function_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy02,stock_function_trace,1,retained_body_entry_records,59728,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy02,stock_function_trace,1,distinct_native_bodies,594,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy02,stock_function_trace,1,distinct_source_function_bodies,594,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy02,stock_function_trace,2,retained_body_entry_records,61849,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy02,stock_function_trace,2,distinct_native_bodies,538,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy02,stock_function_trace,2,distinct_source_function_bodies,538,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+legacy02,stock_function_trace,replaced,distinct_native_bodies,1132,native bodies,observed resident generation bodies; aliases verified against actual ELF entry instructions
+legacy02,stock_function_trace,replaced,distinct_source_function_bodies,858,source bodies,actual retained native entry observations; invocation of every prepared body is not established
+legacy02,concurrent_workload,image,integrity_rounds,26405,rounds,"file bytes/extent, pipe bytes, mapped bytes and child status checked while the full journal switches"
+legacy02,concurrent_workload,image,children_drained,1,process tree,ready-acknowledged workload joined after original entries were restored
+legacy02,cold_control_transport,map-syscalls,capacity,44088,count,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+legacy02,cold_control_transport,map-syscalls,request_size,529144,bytes,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+legacy02,cold_control_transport,map-syscalls,header_size,88,bytes,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+legacy02,cold_control_transport,map-syscalls,manager_calls,264541,count,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+legacy02,cold_control_transport,map-syscalls,request_payload_bytes,139980282904,bytes,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+legacy02,cold_control_transport,map-syscalls,response_payload_bytes,139980282904,bytes,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+legacy02,cold_control_transport,map-syscalls,readback_ns,144917240725,ns,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+legacy02,cold_control_transport,map-syscalls,controller_ns,163815482506,ns,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+mapped02,execution,image,canonical_functions,20965,functions,fixed denominator; generated versions are excluded
+mapped02,lifecycle,image,system_running,3,kernel enum value,actual kernel state equals CO-RE-resolved SYSTEM_RUNNING; checked again before journal preparation
+mapped02,execution,image,native_entries_switched,44088,entry bodies,same-source native code; not eBPF admissions
+mapped02,execution,image,source_native_generations,2,generations,compiled IR bodies share original globals and call original entries
+mapped02,execution,image,switches_and_restores,4,operations,one journal; stock text patcher; all results zero
+mapped02,execution,image,entry_states_checked,220440,entry states,all JMP targets decoded independently; originals restored exactly
+mapped02,execution,image,workload_matches,5,windows,all five outputs equal separate native Linux
+mapped02,execution,image,stale_requests_refused,2,requests,active generation remains one
+mapped02,execution,image,indirect_body_binding_refused,1,requests,ordinary native-view control succeeds; direct-only body alias is refused before an indirect task/object binding can be created
+mapped02,execution,image,indirect_no_landing_pad_provider_refused,1,requests,first generation provider of each recorded direct-only source keeps its ABI and has a distinct prototype; indirect view creation refuses it
+mapped02,execution,image,verified_entry_bindings_before_entry_offset_change,44082,entry bodies,preceding accepted post-init F1 KVM run
+mapped02,execution,image,additional_entry_bindings,6,entry bodies,whole-image gain after complete source intake and compiler-recorded entry offsets
+mapped02,execution,image,resolved_weak_entries,238,entry bodies,typed native bindings passed KVM publication and restore
+mapped02,native_coverage,census-3707,complete_recorded_entry_sets,3158,source selections,every entry in the current source unit was switched; invocation of every body is not established
+mapped02,native_coverage,census-3707,historical_prepared_selections_rechecked_complete,3156,source selections,fixed earlier prepared selections checked against current complete units
+mapped02,native_coverage,census-3707,prepared_selections_not_covered,196,source selections,at least one native entry remains unsupported
+mapped02,native_coverage,census-1465,complete_recorded_entry_sets,1382,source selections,every entry in the current source unit was switched; invocation of every body is not established
+mapped02,native_coverage,census-1465,historical_prepared_selections_rechecked_complete,1381,source selections,fixed earlier prepared selections checked against current complete units
+mapped02,native_coverage,census-1465,prepared_selections_not_covered,82,source selections,at least one native entry remains unsupported
+mapped02,native_coverage,canonical-20965,complete_recorded_entry_sets,14646,source selections,every entry in the current source unit was switched; invocation of every body is not established
+mapped02,native_coverage,canonical-20965,historical_prepared_selections_rechecked_complete,14635,source selections,fixed earlier prepared selections checked against current complete units
+mapped02,native_coverage,canonical-20965,prepared_selections_not_covered,517,source selections,at least one native entry remains unsupported
+mapped02,syscall_observation,0,completed_syscalls,1959,returns,stock ptrace; registers are never modified
+mapped02,syscall_observation,0,paths_with_complete_patched_entry_sets,48,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+mapped02,syscall_observation,1,completed_syscalls,2009,returns,stock ptrace; registers are never modified
+mapped02,syscall_observation,1,paths_with_complete_patched_entry_sets,48,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+mapped02,syscall_observation,2,completed_syscalls,1974,returns,stock ptrace; registers are never modified
+mapped02,syscall_observation,2,paths_with_complete_patched_entry_sets,47,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+mapped02,syscall_observation,replaced,distinct_paths,48,syscall handlers,completed syscall paths in generations one and two; each recorded entry is patched
+mapped02,stock_function_trace,0,retained_body_entry_records,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped02,stock_function_trace,0,distinct_native_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped02,stock_function_trace,0,distinct_source_function_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped02,stock_function_trace,1,retained_body_entry_records,59329,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped02,stock_function_trace,1,distinct_native_bodies,594,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped02,stock_function_trace,1,distinct_source_function_bodies,594,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped02,stock_function_trace,2,retained_body_entry_records,57200,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped02,stock_function_trace,2,distinct_native_bodies,586,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped02,stock_function_trace,2,distinct_source_function_bodies,586,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+mapped02,stock_function_trace,replaced,distinct_native_bodies,1180,native bodies,observed resident generation bodies; aliases verified against actual ELF entry instructions
+mapped02,stock_function_trace,replaced,distinct_source_function_bodies,879,source bodies,actual retained native entry observations; invocation of every prepared body is not established
+mapped02,concurrent_workload,image,integrity_rounds,988,rounds,"file bytes/extent, pipe bytes, mapped bytes and child status checked while the full journal switches"
+mapped02,concurrent_workload,image,children_drained,1,process tree,ready-acknowledged workload joined after original entries were restored
+mapped02,cold_control_transport,mapped,capacity,44088,count,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+mapped02,cold_control_transport,mapped,request_size,529144,bytes,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+mapped02,cold_control_transport,mapped,header_size,88,bytes,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+mapped02,cold_control_transport,mapped,manager_calls,264541,count,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+mapped02,cold_control_transport,mapped,request_payload_bytes,25924888,bytes,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+mapped02,cold_control_transport,mapped,response_payload_bytes,25924888,bytes,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+mapped02,cold_control_transport,mapped,readback_ns,1625820176,ns,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"
+mapped02,cold_control_transport,mapped,controller_ns,20691588712,ns,"host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost"

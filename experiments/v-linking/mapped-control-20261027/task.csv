@@ -1,0 +1,82 @@
+metric,value,unit,scope
+source_unit_entries,1,entries,complete recorded wait4 task root
+native_generations,2,generations,source-built native staged exceptions; no inserted hold or counter
+boundary_transitions,48,operations,first to second; rollback to first; restore original
+completed_wait_calls,66,calls,four calls per changing task; unchanged selected peer; original native peer
+separate_native_wait_calls,4,calls,separate original native Linux boot; returned child and exit status agree
+stack_observations,122,observations,old version before/after queue; next version at next wait; isolated peers
+control_assertions,526,checks,real KVM stock manager load and existing task-view API
+stale_requests_refused,48,requests,each refusal keeps active and pending views unchanged
+fully_inlined_internal_units,0,source units,all containing native bodies map to the selected syscall root; no out-of-line internal routing
+containing_native_bodies,7,bodies,original and resident providers accounted at cold preparation
+closed_private_out_of_line_routes,1,units,actual separate changed helpers; unchanged read-only callers and accepted helper contracts
+general_out_of_line_internal_unit_coverage,0,units,public or indirect callers remain refused
+changing_tasks,16,tasks,distinct tasks observed in their blocked helper stacks
+source_return_delta_1,1,integer return,declared source change; child/status effects remain unchanged
+source_return_delta_2,2,integer return,declared source change; child/status effects remain unchanged
+wait_elapsed_generation_1,114016658,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,126018060,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,95101886,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,122836938,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,109356671,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,34806293,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,120276230,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,67435036,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,113348782,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,68131572,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,116017443,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,82387226,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,105505974,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,128190200,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,131596588,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,111121201,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,136556661,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,146223761,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,155031352,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,151140434,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,139554809,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,145932744,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,147355117,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,146508728,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,146723473,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,140167203,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,140118412,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,146462317,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,151082612,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,144218695,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,144688586,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,87836631,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,88595888,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,67286313,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,79772547,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,70672120,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,76940063,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,69688658,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,74577409,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,72505062,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,69792090,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,67505588,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,67916087,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,75556291,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,73921954,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,67044977,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,65126364,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,63016425,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,51169776,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,57604272,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,48732541,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,48892574,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,48754490,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,43463051,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,30850893,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,37104775,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,41044035,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,35828796,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,36482001,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,37789701,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,34248290,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,30318511,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,33784550,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,35001737,ns,includes fixture coordination; not per-call cost
+pressure_task_integrity_rounds,35,rounds,multi-subsystem userspace checks; ready PID and drain checked
+pressure_native_integrity_rounds,4,rounds,multi-subsystem userspace checks; ready PID and drain checked

@@ -1,0 +1,3 @@
+rank,class,calls_per_run,before_payload_bytes,after_payload_bytes,scope
+1,scalar control with whole entry array,264536,279955274368,46558336,switch/state/text/lifecycle headers; entry array not consumed
+2,array control,5,5291440,5291440,prepare and native-view operations retain complete array copies

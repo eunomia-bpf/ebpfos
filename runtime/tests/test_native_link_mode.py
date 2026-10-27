@@ -13,11 +13,12 @@ class NativeMode(unittest.TestCase):
             arguments=[]
             for name in ['manifest','sdk','libbpf','image','work','out','workload']:
                 arguments+=['--'+name,str(root/name)]
-            with contextlib.redirect_stderr(io.StringIO()) as error:
-                with self.assertRaises(SystemExit) as result:
-                    main(arguments)
-            self.assertEqual(result.exception.code,2)
-            self.assertIn('no verifier proof',error.getvalue())
-            self.assertEqual(list(root.iterdir()),[])
+            for extra in [[], ['--mapped-control']]:
+                with self.subTest(extra=extra), contextlib.redirect_stderr(io.StringIO()) as error:
+                    with self.assertRaises(SystemExit) as result:
+                        main(arguments+extra)
+                self.assertEqual(result.exception.code,2)
+                self.assertIn('no verifier proof',error.getvalue())
+                self.assertEqual(list(root.iterdir()),[])
 
 if __name__=='__main__':unittest.main()

@@ -25,6 +25,8 @@ def main(arguments=None):
     parser.add_argument('--units', type=Path, help='Require the complete computed source unit before loading native code')
     parser.add_argument('--functions', type=Path, help='Changed source functions selected from --units')
     parser.add_argument('--controller-source', type=Path, help='Optional frozen C++ controller source for replay in a shared checkout')
+    parser.add_argument('--mapped-control',action='store_true',
+                        help='Use a stock memory-mapped array for cold request/response transport')
     parser.add_argument('--check-direct-targets',action='store_true',
                         help='Exercise the native-view refusal for direct-only body targets before publication')
     parser.add_argument('--require-system-running',action='store_true',
@@ -85,7 +87,8 @@ def main(arguments=None):
     includes = sdk_includes(args.sdk.resolve(), work, run)
     define = '-DRT_NATIVE_CAPACITY='+str(max(len(rows), 1))
     defines=[define,*(['-DRT_NATIVE_DIRECT_TARGETS']if args.check_direct_targets or args.view_refusals else[]),
-             *(['-DRT_NATIVE_REQUIRE_RUNNING']if running else[])]
+             *(['-DRT_NATIVE_REQUIRE_RUNNING']if running else[]),
+             *(['-DRT_NATIVE_MAPPED_CONTROL']if args.mapped_control else[])]
     if running:
         reader=work/'kernel-lifecycle-types'
         run('lifecycle-type-tool',['clang++-18','-std=c++17','-O2',*includes,

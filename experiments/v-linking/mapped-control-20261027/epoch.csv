@@ -1,0 +1,19 @@
+metric,value,unit,scope
+complete_cycles,8,cycles,same private Linux global and journal; 0/1/2/0 each cycle
+committed_transitions,24,operations,"forward migration, second generation, reverse migration"
+partial_write_undos,8,failures,observed partial writes and exact restoration
+stale_epochs_refused,8,requests,no data write
+kernel_record_types,1,types,one complete private population
+live_objects,1,objects,actual 12-byte global
+migrated_fields,4,fields,two int fields move; logical values retained
+layout_accessors,19,functions,"all optimized users, including both resident generations"
+journal_entries,57,entries,joint publication
+epoch_assertions,2638,checks,real KVM; every actual/expected field matches
+stock_bpf_controls,32,checks,text-only switch refused and generation unchanged
+separate_native_assertions,3,checks,fresh original-binding native control
+observer_threads,2,threads,unchanged original getters with private diagnostic buffers
+stable_phase_observer_iterations,2253706,iterations,zero value errors
+quiescence_scan_refusals,90,requests,combined old-frame/busy-stack refusals before snapshot or migration write
+pressure_epoch_integrity_rounds,167,rounds,ready-acknowledged and drained userspace work
+pressure_oracle_integrity_rounds,10,rounds,same caller in original-binding control
+general_layout_admission,0,types,active hardware contexts and arbitrary populations remain open
