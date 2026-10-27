@@ -519,6 +519,76 @@ static void bpf_map_calls(void)
  }
  result("bpf-maps",0);
 }
+static void bpf_map_variants(void)
+{
+ long cpus=sysconf(_SC_NPROCESSORS_CONF);require(cpus>0&&cpus<=CPU_SETSIZE,"configured CPU slots");
+ uint64_t *values=calloc(cpus,sizeof(*values)),*copy=calloc(cpus,sizeof(*copy));
+ require(values&&copy,"per-CPU value buffers");
+ for(unsigned variant=0;variant<2;++variant){
+  unsigned type=variant?BPF_MAP_TYPE_PERCPU_HASH:BPF_MAP_TYPE_PERCPU_ARRAY;int fd=map_create(type,4);
+  uint32_t key=1;for(long i=0;i<cpus;++i)values[i]=100+i;
+  union bpf_attr element={.map_fd=fd,.key=user_pointer(&key),.value=user_pointer(values),.flags=BPF_ANY};
+  require(bpf_call(BPF_MAP_UPDATE_ELEM,&element)==0,"per-CPU map update");
+  element.value=user_pointer(copy);require(bpf_call(BPF_MAP_LOOKUP_ELEM,&element)==0&&!memcmp(copy,values,cpus*sizeof(*copy)),"all per-CPU values");
+  for(long i=0;i<cpus;++i)values[i]=200+i;
+  element.value=user_pointer(values);element.flags=BPF_EXIST;
+  require(bpf_call(BPF_MAP_UPDATE_ELEM,&element)==0,"per-CPU map replace existing");
+  memset(copy,0,cpus*sizeof(*copy));element.value=user_pointer(copy);element.flags=0;
+  require(bpf_call(BPF_MAP_LOOKUP_ELEM,&element)==0&&!memcmp(copy,values,cpus*sizeof(*copy)),"all replaced per-CPU values");
+  struct bpf_map_info info={0};union bpf_attr query={.info={.bpf_fd=fd,.info_len=sizeof(info),.info=user_pointer(&info)}};
+  require(bpf_call(BPF_OBJ_GET_INFO_BY_FD,&query)==0&&info.type==type&&info.value_size==8&&info.max_entries==4,"per-CPU map dimensions");
+  element=(union bpf_attr){.map_fd=fd,.key=user_pointer(&key),.value=user_pointer(copy)};
+  if(variant){
+   require(bpf_call(BPF_MAP_LOOKUP_AND_DELETE_ELEM,&element)==0&&!memcmp(copy,values,cpus*sizeof(*copy)),"per-CPU hash take all slots");
+   require(bpf_call(BPF_MAP_LOOKUP_ELEM,&element)==-1&&errno==ENOENT,"per-CPU hash removed key");
+  }else{
+   union bpf_attr remove={.map_fd=fd,.key=user_pointer(&key)};
+   require(bpf_call(BPF_MAP_DELETE_ELEM,&remove)==-1&&errno==EINVAL,"per-CPU array delete refused");
+   key=4;require(bpf_call(BPF_MAP_LOOKUP_ELEM,&element)==-1&&errno==ENOENT,"per-CPU array bounds");
+  }
+  close_fd(fd);
+ }
+ free(copy);free(values);
+ int lru=map_create(BPF_MAP_TYPE_LRU_HASH,4);uint32_t key;uint64_t value,observed;
+ for(key=0;key<8;++key){
+  value=300+key;union bpf_attr element={.map_fd=lru,.key=user_pointer(&key),.value=user_pointer(&value),.flags=BPF_ANY};
+  require(bpf_call(BPF_MAP_UPDATE_ELEM,&element)==0,"LRU bounded insert");
+ }
+ key=7;union bpf_attr element={.map_fd=lru,.key=user_pointer(&key),.value=user_pointer(&observed)};
+ require(bpf_call(BPF_MAP_LOOKUP_ELEM,&element)==0&&observed==307,"LRU newest value");
+ uint32_t previous=0,next=0;unsigned retained=0;int ended=0,valid=1;
+ for(unsigned i=0;i<5;++i){
+  union bpf_attr walk={.map_fd=lru,.key=retained?user_pointer(&previous):0,.next_key=user_pointer(&next)};
+  if(bpf_call(BPF_MAP_GET_NEXT_KEY,&walk)<0){ended=errno==ENOENT;break;}
+  if(next>=8||retained==4){valid=0;break;}
+  element=(union bpf_attr){.map_fd=lru,.key=user_pointer(&next),.value=user_pointer(&observed)};
+  if(bpf_call(BPF_MAP_LOOKUP_ELEM,&element)<0||observed!=300+next){valid=0;break;}
+  previous=next;++retained;
+ }
+ require(valid&&ended&&retained>0&&retained<=4,"LRU retained keys and values within capacity");
+ close_fd(lru);
+ union bpf_attr create={.map_type=BPF_MAP_TYPE_LPM_TRIE,.key_size=8,.value_size=8,.max_entries=4,.map_flags=BPF_F_NO_PREALLOC};
+ int trie=bpf_call(BPF_MAP_CREATE,&create);require(trie>=0,"prefix trie create");
+ struct {uint32_t prefix;unsigned char address[4];} prefixes[]={{0,{0,0,0,0}},{8,{10,0,0,0}},{16,{10,20,0,0}}};
+ for(unsigned i=0;i<3;++i){
+  value=400+i;union bpf_attr entry={.map_fd=trie,.key=user_pointer(&prefixes[i]),.value=user_pointer(&value),.flags=BPF_ANY};
+  require(bpf_call(BPF_MAP_UPDATE_ELEM,&entry)==0,"prefix trie insert");
+ }
+ struct {uint32_t prefix;unsigned char address[4];} addresses[]={{32,{10,20,30,40}},{32,{10,21,30,40}},{32,{11,20,30,40}}};
+ for(unsigned i=0;i<3;++i){
+  union bpf_attr entry={.map_fd=trie,.key=user_pointer(&addresses[i]),.value=user_pointer(&observed)};
+  require(bpf_call(BPF_MAP_LOOKUP_ELEM,&entry)==0&&observed==402-i,"longest prefix value");
+ }
+ element=(union bpf_attr){.map_fd=trie,.key=user_pointer(&prefixes[2])};require(bpf_call(BPF_MAP_DELETE_ELEM,&element)==0,"prefix remove specific");
+ element=(union bpf_attr){.map_fd=trie,.key=user_pointer(&addresses[0]),.value=user_pointer(&observed)};
+ require(bpf_call(BPF_MAP_LOOKUP_ELEM,&element)==0&&observed==401,"prefix fallback after deletion");
+ element=(union bpf_attr){.map_fd=trie,.key=user_pointer(&prefixes[1])};require(bpf_call(BPF_MAP_DELETE_ELEM,&element)==0,"prefix remove subnet");
+ element=(union bpf_attr){.map_fd=trie,.key=user_pointer(&addresses[0]),.value=user_pointer(&observed)};
+ require(bpf_call(BPF_MAP_LOOKUP_ELEM,&element)==0&&observed==400,"prefix default fallback");
+ close_fd(trie);
+ if(!background){printf("native-map-variants,%ld,2,8,4,402,401,400\n",cpus);fprintf(stderr,"native-map-lru,%u\n",retained);}
+ result("bpf-map-variants",0);
+}
 static void bpf_log(const char *label,int loaded,int error,const char *log)
 {
  if(background)return;
@@ -681,7 +751,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  terminal_discipline_calls();sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_program_calls();bpf_map_program_calls();console_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
+  terminal_discipline_calls();sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);

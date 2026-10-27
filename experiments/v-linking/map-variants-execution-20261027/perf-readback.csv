@@ -1,0 +1,7 @@
+arm,visit,page_faults,context_switches,enabled_ns,running_ns,samples,retained_ring_bytes,group_events,target_pages,observed_page_mask,scope
+oracle,0,16,7,2016229,2016229,16,512,2,16,65535,software counters; no hardware PMU or per-call-cost claim
+F1,0,16,7,1250298,1250298,16,512,2,16,65535,software counters; no hardware PMU or per-call-cost claim
+F1,1,16,7,1117725,1117725,16,512,2,16,65535,software counters; no hardware PMU or per-call-cost claim
+F1,2,16,7,1243947,1243947,16,512,2,16,65535,software counters; no hardware PMU or per-call-cost claim
+F1,3,16,7,1104785,1104785,16,512,2,16,65535,software counters; no hardware PMU or per-call-cost claim
+F1,4,16,7,1110345,1110345,16,512,2,16,65535,software counters; no hardware PMU or per-call-cost claim

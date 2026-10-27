@@ -1,0 +1,7 @@
+arm,raw_output,assertions,canonical_cases,observed_packet_flags_union,converted_output_bytes,locked_open_refusals,scope
+oracle,workload.stdout.gz,49,5,15,12,1,all input/output bytes compared; canonical erase/kill/word erase and two EOF cases; packet STOP/START/flush; locked reopen EIO and same-inode peer
+F1,workload0.stdout.gz,49,5,15,12,1,all input/output bytes compared; canonical erase/kill/word erase and two EOF cases; packet STOP/START/flush; locked reopen EIO and same-inode peer
+F1,workload1.stdout.gz,49,5,15,12,1,all input/output bytes compared; canonical erase/kill/word erase and two EOF cases; packet STOP/START/flush; locked reopen EIO and same-inode peer
+F1,workload2.stdout.gz,49,5,15,12,1,all input/output bytes compared; canonical erase/kill/word erase and two EOF cases; packet STOP/START/flush; locked reopen EIO and same-inode peer
+F1,workload3.stdout.gz,49,5,15,12,1,all input/output bytes compared; canonical erase/kill/word erase and two EOF cases; packet STOP/START/flush; locked reopen EIO and same-inode peer
+F1,workload4.stdout.gz,49,5,15,12,1,all input/output bytes compared; canonical erase/kill/word erase and two EOF cases; packet STOP/START/flush; locked reopen EIO and same-inode peer

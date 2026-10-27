@@ -1,0 +1,13 @@
+step,cohort,names,before_prepared,after_prepared,lost,gained,scope
+F1,census-3707,3707,3354,3354,0,0,"unchanged image and source inputs; source preparation, not verifier replay"
+F1,census-1465,1465,1464,1464,0,0,"unchanged image and source inputs; source preparation, not verifier replay"
+F1,canonical-20965,20965,15163,15163,0,0,"unchanged image and source inputs; source preparation, not verifier replay"
+epoch,census-3707,3707,3249,3249,0,0,"unchanged image and source inputs; source preparation, not verifier replay"
+epoch,census-1465,1465,1431,1431,0,0,"unchanged image and source inputs; source preparation, not verifier replay"
+epoch,canonical-20965,20965,14853,14853,0,0,"unchanged image and source inputs; source preparation, not verifier replay"
+task,census-3707,3707,3251,3251,0,0,"unchanged image and source inputs; source preparation, not verifier replay"
+task,census-1465,1465,1437,1437,0,0,"unchanged image and source inputs; source preparation, not verifier replay"
+task,canonical-20965,20965,14856,14856,0,0,"unchanged image and source inputs; source preparation, not verifier replay"
+F1,latest-census-1997,1997,1993,1993,0,0,latest WK union names; unchanged native source preparation; not verified binding replay
+epoch,latest-census-1997,1997,1954,1954,0,0,latest WK union names; unchanged native source preparation; not verified binding replay
+task,latest-census-1997,1997,1960,1960,0,0,latest WK union names; unchanged native source preparation; not verified binding replay

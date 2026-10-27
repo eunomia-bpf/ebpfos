@@ -1,0 +1,2 @@
+attempt,controller_rc,errno,diagnostic,repair,scope
+oracle,0,0,all 836 foreground assertions pass,fresh native control complete,"map variants with retained PTY, perf, sysfs and CPU lifecycle"
