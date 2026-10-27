@@ -1,0 +1,3 @@
+file,sha256,headline,changed
+experiments/wk-whole-kernel/STATUS.md,25aac0fa13daa055d38cc3d40775c21d1f9ac69a29f55670c896d8eee9fa554e,"Whole image: 1997/20,965 functions running in place as verified eBPF (census 2026-10-27); 14646/20,965 relinkable with native versions (V)",False
+experiments/wk-whole-kernel/STATUS.csv,7e01260e26f8a45dc9c5089d7af806f5675a98ecdadfef39f2510678369bc2df,,False

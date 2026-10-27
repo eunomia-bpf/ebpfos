@@ -1,0 +1,18 @@
+component,workload,round,checks,unsupported_errno,fixed_work,elapsed_ns,exit_status
+ramfs,files,0,25,0,,,0
+scheduler policies,scheduler,0,61,0,,,0
+scheduler class,context-switch,0,6156,0,2048,7852105,0
+ramfs,files,1,25,0,,,0
+scheduler policies,scheduler,1,61,0,,,0
+scheduler class,context-switch,1,6156,0,2048,35952640,0
+ramfs,files,2,25,0,,,0
+scheduler policies,scheduler,2,61,0,,,0
+scheduler class,context-switch,2,6156,0,2048,5199786,0
+ramfs,files,3,25,0,,,0
+scheduler policies,scheduler,3,61,0,,,0
+scheduler class,context-switch,3,6156,0,2048,9351928,0
+ramfs,files,4,25,0,,,0
+scheduler policies,scheduler,4,61,0,,,0
+scheduler class,context-switch,4,6156,0,2048,15178568,0
+socket protocol,unix,0,0,38,,,0
+socket protocol,internet,0,1,38,,,0

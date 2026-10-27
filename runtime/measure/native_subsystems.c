@@ -1262,8 +1262,20 @@ static void mount_calls(void)
  require(statx(AT_FDCWD,mounted,0,STATX_MNT_ID,&target)==0&&target.stx_mnt_id==original.stx_mnt_id,"source mount ID restored");
  require(rmdir(moved)==0&&rmdir(bound)==0&&rmdir(mounted)==0&&rmdir(directory)==0,"mount directory cleanup");result("mount-lifecycle",0);
 }
-int main(void)
+int main(int argc,char **argv)
 {
+ /* Select existing workloads for matched component controls.  With no
+  * arguments the complete native regression workload remains unchanged. */
+ if(argc>1){
+  for(int i=1;i<argc;++i){
+   if(!strcmp(argv[i],"files"))file_calls();
+   else if(!strcmp(argv[i],"scheduler"))scheduler_calls();
+   else if(!strcmp(argv[i],"unix"))unix_calls();
+   else if(!strcmp(argv[i],"internet"))internet_calls();
+   else{fprintf(stderr,"unknown workload: %s\n",argv[i]);return 2;}
+  }
+  return 0;
+ }
  const char *ready=getenv("RT_WORKLOAD_READY_FD");background=ready!=NULL;long descriptor=-1;
  if(ready){char *end;descriptor=strtol(ready,&end,10);require(!*end&&descriptor>=0&&descriptor<=INT32_MAX,"ready descriptor");checks=0;}
  unsigned long rounds=0;

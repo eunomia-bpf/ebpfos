@@ -1,0 +1,7 @@
+component,baseline,applicable,matched_measurement,reason
+scheduler class,livepatch,True,pending,complete matching component/source versions and workloads needed
+scheduler class,sched_ext,True,pending,CONFIG_SCHED_CLASS_EXT disabled in frozen image
+ramfs,livepatch,True,pending,complete matching component/source versions and workloads needed
+ramfs,sched_ext,False,not applicable,scheduler policy API does not replace filesystem or protocol
+socket protocol,livepatch,True,pending,complete matching component/source versions and workloads needed
+socket protocol,sched_ext,False,not applicable,scheduler policy API does not replace filesystem or protocol

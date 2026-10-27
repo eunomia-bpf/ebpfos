@@ -1,0 +1,25 @@
+case,id,function,complete,rc,independent_body_admitted,verification,cause,message,object_sha256
+before,11864,unpin_user_folio,True,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_mm_page_free': -2,2fe1001f8ed1da0ff966e4202553ca48b23c4c269ef453146b3664f86eb078ab
+before,16371,acpi_fwnode_device_dma_supported,True,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [32] section: -2,ae1ab9fa3b9ade6c3a7bae996dff89b4910de6971aaae61e411af1e6b468464e
+before,16751,acpi_hw_read_multiple,True,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_alloc_vmap_area': -2,55fc6438d46ca08000e4e8c6e70c358104c3f98fae8279339f211892d743e967
+before,18832,arch_register_cpu,True,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [20] section: -2,af840616eee98474ec4da14c99434c866ffe79f9d9304d302113c7af8ef1cc71
+before,2677,emit_spectre_bhb_barrier,True,0,True,admitted,,,5735f12ab2d856c35dfd1e7369ae0e1748d60c056ccbda3208ddecb70650bdd0
+before,4933,yield_task_stop,True,0,True,admitted,,,38c1b4befef2563b01cba66258ff7593790d7cc3834ea54f4b59a44d40785f8b
+before,2517,mm_free_global_asid,True,0,True,admitted,,,bfacebc7ef5ac231ca0bcbb828072d649ed55ffb423f4054c98f9c90dd38a88b
+before,140,vsyscall_setup,True,-22,True,admitted,,,0f779cc8bf702ac8f7742d040d7339d35978ed1d0859ddb2bc00b138c425c807
+after,11864,unpin_user_folio,True,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_mm_page_free': -2,2fe1001f8ed1da0ff966e4202553ca48b23c4c269ef453146b3664f86eb078ab
+after,16371,acpi_fwnode_device_dma_supported,True,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [32] section: -2,248a34d9514aaa0a99d0eaa40814dc36d6fa292ad28f19ce4f6b426bcc8b07bf
+after,16751,acpi_hw_read_multiple,True,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_alloc_vmap_area': -2,55fc6438d46ca08000e4e8c6e70c358104c3f98fae8279339f211892d743e967
+after,18832,arch_register_cpu,True,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [20] section: -2,0af7da5f5e33efba6ba8f716a76dca8b9319bc3b46b3be1c6e6ee084dbf86101
+after,2677,emit_spectre_bhb_barrier,True,0,True,admitted,,,5735f12ab2d856c35dfd1e7369ae0e1748d60c056ccbda3208ddecb70650bdd0
+after,4933,yield_task_stop,True,0,True,admitted,,,38c1b4befef2563b01cba66258ff7593790d7cc3834ea54f4b59a44d40785f8b
+after,2517,mm_free_global_asid,True,0,True,admitted,,,bfacebc7ef5ac231ca0bcbb828072d649ed55ffb423f4054c98f9c90dd38a88b
+after,140,vsyscall_setup,True,-22,True,admitted,,,0f779cc8bf702ac8f7742d040d7339d35978ed1d0859ddb2bc00b138c425c807
+disabled,11864,unpin_user_folio,True,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_mm_page_free': -2,2fe1001f8ed1da0ff966e4202553ca48b23c4c269ef453146b3664f86eb078ab
+disabled,16371,acpi_fwnode_device_dma_supported,True,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [32] section: -2,248a34d9514aaa0a99d0eaa40814dc36d6fa292ad28f19ce4f6b426bcc8b07bf
+disabled,16751,acpi_hw_read_multiple,True,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_alloc_vmap_area': -2,55fc6438d46ca08000e4e8c6e70c358104c3f98fae8279339f211892d743e967
+disabled,18832,arch_register_cpu,True,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [20] section: -2,29c047107de3a06e1c1cb086f22427be7694448bd71ffbd210eccf0971e4454c
+disabled,2677,emit_spectre_bhb_barrier,True,0,True,admitted,,,5735f12ab2d856c35dfd1e7369ae0e1748d60c056ccbda3208ddecb70650bdd0
+disabled,4933,yield_task_stop,True,0,True,admitted,,,38c1b4befef2563b01cba66258ff7593790d7cc3834ea54f4b59a44d40785f8b
+disabled,2517,mm_free_global_asid,True,0,True,admitted,,,bfacebc7ef5ac231ca0bcbb828072d649ed55ffb423f4054c98f9c90dd38a88b
+disabled,140,vsyscall_setup,True,-22,True,admitted,,,0f779cc8bf702ac8f7742d040d7339d35978ed1d0859ddb2bc00b138c425c807

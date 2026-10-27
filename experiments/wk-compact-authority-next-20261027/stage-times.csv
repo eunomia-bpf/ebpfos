@@ -1,0 +1,7 @@
+stage,label,seconds
+guest staging/boot/verifier/export,batch-parallel-0,137.08869902882725
+complete batch including input/output staging,parallel-0,144.57144876290113
+guest staging/boot/verifier/export,batch-parallel-1,168.24665620550513
+complete batch including input/output staging,parallel-1,177.08133074548095
+guest staging/boot/verifier/export,batch-parallel-2,187.2034234693274
+complete batch including input/output staging,parallel-2,197.86427111551166

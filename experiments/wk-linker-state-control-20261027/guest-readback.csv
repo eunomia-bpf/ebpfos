@@ -1,0 +1,4 @@
+case,requests,reused,new_loads,complete,wall_seconds
+before,8,4,4,8,31.32509762234986
+after,8,6,2,8,32.554612232372165
+disabled,8,7,1,8,24.208410837687552

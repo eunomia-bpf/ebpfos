@@ -1,0 +1,3 @@
+step,state,package,reference,WK_protected_product_edits
+priority0,completed by ORGE; STOP absent,tools/kvm_guest,experiments/org-20261027/guest/results.csv,0
+priority0 evaluation command,completed by ORGE; existing API used,python3 -m tools.eval,experiments/org-20261027/evaluation/results.csv,0

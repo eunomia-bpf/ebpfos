@@ -1,0 +1,17 @@
+metric,value
+started_utc,2026-10-27T22:50:34.449226+00:00
+finished_utc,2026-10-27T22:55:38.723294+00:00
+requested,384
+complete_records,384
+own_global_root_admitted,123
+cold_guest_phase_seconds,243.596976833418
+cache_lookup_seconds,46.63385408278555
+warm_lookup_seconds,12.936565881595016
+warm_reused,384
+total_seconds,304.274316592142
+guest_jobs,3
+batch_size,128
+program_bytes_changed,False
+compiler_invocations,0
+identical_failure_retries,0
+scope,bounded early source-verification stage of same census; final join reuses by actual content; not a whole-image or entry result

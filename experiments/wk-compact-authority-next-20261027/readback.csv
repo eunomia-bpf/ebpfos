@@ -1,0 +1,10 @@
+check,value
+verdict,PASS
+actual_raw_records,384
+independent_body_admissions,123
+matched_before_ELF_hashes,384
+earlier895_roots_disjoint,True
+distinct_roots_in_reported_early_batches,1279
+bound_permission_comparisons,384
+preparation_artifacts_unchanged,44
+whole_image_or_entry_acceptance_claim,False

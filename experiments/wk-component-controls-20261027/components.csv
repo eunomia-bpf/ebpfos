@@ -1,0 +1,4 @@
+component,catalog_id,present,source_identities,defined_members,inline_identities,entry_points,compiled_definitions,compiler_stops,final_scope_unrecorded,replaceable,reason
+scheduler class,operations:fair_sched_class,True,143,53,90,24,42,11,53,False,source contracts/owned types/full inline and entry integration pending
+ramfs,subsystem:kernel-src/fs/ramfs,True,40,22,18,1125,22,0,22,False,source contracts/owned types/full inline and entry integration pending
+socket protocol,operations:unix_stream_ops,False,0,0,0,0,0,0,0,False,CONFIG_NET=n

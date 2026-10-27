@@ -1,0 +1,3 @@
+metric,value
+maximum_simultaneous_QEMU,3
+minimum_observed_available_bytes,12134010880

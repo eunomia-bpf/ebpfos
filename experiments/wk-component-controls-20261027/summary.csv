@@ -1,0 +1,8 @@
+metric,value,scope
+KVM_guests,1,native controls only
+ramfs_successful_runs,5,25 assertions each; actual RAMFS_MAGIC 858458f6
+scheduler_policy_successful_runs,5,61 assertions each
+context_switch_successful_runs,5,6156 assertions and 2048 pipe round trips each
+socket_unsupported_errno,38,both Unix and IPv4; CONFIG_NET=n
+context_switch_median_ns,9351928,"full native userspace workload, not replacement overhead"
+Linux_components_replaced,0,component source/type and complete entry integration pending

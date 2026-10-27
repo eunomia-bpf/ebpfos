@@ -1,0 +1,7 @@
+arm,unit_kind,tier,measured_roots,body_admissions,root_load_successes,new_entry_checks,whole_image_count
+before,original,no_scope_options,1,1,1,0,unmeasured
+before,original,unrecorded,7,3,2,0,unmeasured
+after,original,no_scope_options,1,1,1,0,unmeasured
+after,original,unrecorded,7,3,2,0,unmeasured
+disabled,original,no_scope_options,1,1,1,0,unmeasured
+disabled,original,unrecorded,7,3,2,0,unmeasured
