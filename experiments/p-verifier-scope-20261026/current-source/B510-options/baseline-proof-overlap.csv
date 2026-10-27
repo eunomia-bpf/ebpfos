@@ -1,0 +1,7 @@
+id,function,previous_proof,new_direct_body_admission
+20818,simple_strtoull,True,True
+20723,memcmp,True,True
+20731,strncmp,True,True
+20743,strcasecmp,True,True
+20764,simple_strntoull,True,True
+21503,__ebpfos_null_args___btf_resolve_size_3_4_5_6,True,True
