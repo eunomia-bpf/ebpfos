@@ -1,6 +1,8 @@
 Whole image: 1997/20,965 functions running in place as verified eBPF (census 2026-10-27); 14646/20,965 relinkable with native versions (V)
 
-Source tier: 3,318/20,965 independently verified original bodies; 3,070/20,965 complete source call closures. Verifier tier: unrecorded; fully proven: unknown.
+Source tier: 3,318/20,965 independently verified original bodies; 3,070/20,965 complete source call closures. Verifier scope records: 492 originals explicitly use no scope options; 20,473 remain unrecorded. Fully proven total: unknown.
+
+The completed scalar scope readback matches all 17,026 retained compiled inputs and all original producer records. Of the 492 originals with explicit empty scope records, 483 already have body proofs, 468 complete source closures and 350 saved checked bindings; 48 helpers separately have explicit empty records and existing body proofs. This adds scope observations with no new proof, binding, compiler call or guest. All original counts and all three saved frozen comparisons are unchanged; unrecorded functions do not establish a fully proven total. The earlier census tier table remains its original metadata snapshot. [Current scope tier CSV](../wk-census-scope-records-20261027/results.csv), [helper CSV](../wk-census-scope-records-20261027/helpers.csv), [frozen CSV](../wk-census-scope-records-20261027/frozen.csv).
 
 Latest completed census: 20,965 originals, 16,539 compiled, 3,318 independently verified source bodies, 3,070 source closures complete and 1,997 verified bindings checked across KVM cuts. These cuts do not establish simultaneous residency or a call witness for every function. [Counts CSV](link-census/20261026T031352Z/results.csv); [tier CSV](link-census/20261026T031352Z/tiers/results.csv). Missing option records stay unrecorded; no fully proven count is inferred from them. [Frozen-name CSV](link-census/20261026T031352Z/tiers/frozen.csv).
 

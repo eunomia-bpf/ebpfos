@@ -10,11 +10,11 @@ whole-image link census,current_compiler_link_census,completed,WK,,experiments/w
 whole-image link census,entry_prepared,3000,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/results.csv
 whole-image link census,runtime_unmeasured,0,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/results.csv
 whole-image link census,binding_scope,union across checked KVM cuts; simultaneous residency and every-body invocation not established,WK,,experiments/wk-whole-kernel/link-census/current.csv
-verifier tier: unrecorded,functions,20965,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
-verifier tier: unrecorded,compiled,16539,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
-verifier tier: unrecorded,own_body_admitted,3318,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
-verifier tier: unrecorded,closure_complete,3070,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
-verifier tier: unrecorded,verified_linked,1997,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
+historical verifier tier before scalar records: unrecorded,functions,20965,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
+historical verifier tier before scalar records: unrecorded,compiled,16539,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
+historical verifier tier before scalar records: unrecorded,own_body_admitted,3318,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
+historical verifier tier before scalar records: unrecorded,closure_complete,3070,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
+historical verifier tier before scalar records: unrecorded,verified_linked,1997,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
 verifier guarantee scope,fully_proven,unknown,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
 current change-study rerun,source_pairs,103,WK,,experiments/wk-change-frozen-intake-20261026/results.csv
 current change-study rerun,fixes_reaching_verifier,57,WK,,experiments/wk-change-frozen-intake-20261026/results.csv
@@ -2271,3 +2271,30 @@ completed entry module preload control,entry_byte_checks,5,WK,,experiments/wk-en
 completed entry module preload control,host_controls,9,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
 completed entry module preload control,whole_image_frozen_replay,False,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
 completed entry module preload control,framework_changes_committed,False,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
+verifier tier: no_scope_options,functions,492,WK,,experiments/wk-census-scope-records-20261027/results.csv
+verifier tier: no_scope_options,compiled,492,WK,,experiments/wk-census-scope-records-20261027/results.csv
+verifier tier: no_scope_options,own_body_admitted,483,WK,,experiments/wk-census-scope-records-20261027/results.csv
+verifier tier: no_scope_options,closure_complete,468,WK,,experiments/wk-census-scope-records-20261027/results.csv
+verifier tier: no_scope_options,verified_linked,350,WK,,experiments/wk-census-scope-records-20261027/results.csv
+verifier tier: unrecorded,functions,20473,WK,,experiments/wk-census-scope-records-20261027/results.csv
+verifier tier: unrecorded,compiled,16047,WK,,experiments/wk-census-scope-records-20261027/results.csv
+verifier tier: unrecorded,own_body_admitted,2835,WK,,experiments/wk-census-scope-records-20261027/results.csv
+verifier tier: unrecorded,closure_complete,2602,WK,,experiments/wk-census-scope-records-20261027/results.csv
+verifier tier: unrecorded,verified_linked,1647,WK,,experiments/wk-census-scope-records-20261027/results.csv
+completed scalar scope readback,originals,20965,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed scalar scope readback,helpers,629,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed scalar scope readback,compiled_units_read_back,17026,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed scalar scope readback,strict_facts_matched,17026,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed scalar scope readback,original_complete_empty_scope_records,492,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed scalar scope readback,original_existing_body_proofs_in_empty_scope,483,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed scalar scope readback,original_existing_closures_in_empty_scope,468,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed scalar scope readback,original_existing_bindings_in_empty_scope,350,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed scalar scope readback,helper_complete_empty_scope_records,48,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed scalar scope readback,helper_existing_body_proofs_in_empty_scope,48,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed scalar scope readback,originals_unrecorded,20473,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed scalar scope readback,fully_proven_total,unknown,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed scalar scope readback,new_Linux_BPF_compiler_calls,0,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed scalar scope readback,new_scope_reader_invocations,0,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed scalar scope readback,new_KVM_guests,0,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed scalar scope readback,new_admissions,0,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed scalar scope readback,new_bindings,0,WK,,experiments/wk-census-scope-records-20261027/observations.csv
