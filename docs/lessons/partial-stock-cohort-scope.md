@@ -1,5 +1,16 @@
 # An early stock checkpoint was not a whole-image delta
 
+The October27 [completed-baseline comparison/CSVs](../../experiments/p-verifier-scope-20261026/current-source/completed-before-census/analysis.md)
+finds 73 before comparisons still pending after the sole census finished.
+The finite reader was joining only earlier ready-load batches. An explicit
+completed-baseline mode now reads all original/helper outcomes and independent
+body proofs while preserving the actual root load return. Completed compiler
+and link preparation failures remain unavailable versions with no syscall
+return; they are not verifier rejections. All 13,129 fixed after observations
+and 436 raw-checked changes stay unchanged. Nine controls and both complete
+frozen name lists pass. Completing the before table does not complete the
+remaining after measurements or establish an option order or final tier.
+
 The [October26 preparation-receipt readback/CSV](../../experiments/p-verifier-scope-20261026/current-source/C-before-preparation/analysis.md)
 resolves eight C comparisons whose before state was reported as pending even
 though the baseline already retained missing-callee preparation refusals.

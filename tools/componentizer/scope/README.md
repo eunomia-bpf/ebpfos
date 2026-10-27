@@ -135,6 +135,14 @@ The [registration and compiler steps](../../../experiments/p-verifier-scope-2026
 
 `tools/eval/whole_image/scope_follow.py` continues finite ready-object loads while the full affected preparation runs. It saves each selected batch before loading, excludes completed cohorts, resumes saved IDs after restart, and stops when the full affected measurement completes. Existing finite workers can finish first through `--after`; every completed batch gets a paragraph and CSV. It uses the existing offline verdict cache, loader and verifier settings. Its finite results do not establish whole-image gains or final function tiers.
 
+`scope_interval.py` accepts `completed_baseline: true` in its config after the
+source census finishes. It then uses that census's independent body proofs
+and actual successful loads, including functions proved in another load.
+Completed preparation failures count as unavailable versions and retain their
+compiler diagnostics and absent syscall returns. They are not verifier
+rejections. The flag completes only the before comparison; the selected
+after batches still establish no whole-image option order.
+
 `tools/eval/whole_image/scope_input_replay.py` replays selected saved load
 preparations with their original closure, driver placement and frozen
 compiler. It retains the actual codegen input and compares the complete

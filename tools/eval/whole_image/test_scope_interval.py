@@ -4,10 +4,48 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scope_interval import before_state, load_baseline
+from scope_interval import before_state, load_baseline, load_completed_baseline
 
 
 class IntervalTests(unittest.TestCase):
+    def test_completed_preparation_failure_is_not_a_body_rejection(self):
+        actual = before_state(1, {1: dict(compiled=True)}, {}, {}, {},
+            {1: dict(compiled=True, admitted=False, verification='link_failure',
+                     verifier_message='nonnull ABI cannot establish an object')})
+        self.assertTrue(actual['own_known'])
+        self.assertTrue(actual['load_known'])
+        self.assertFalse(actual['own'])
+        self.assertFalse(actual['complete'])
+        self.assertIsNone(actual['rc'])
+        self.assertEqual(actual['state'], 'completed_link_failure')
+
+    def test_completed_census_uses_independent_body_proof_and_actual_load(self):
+        actual = before_state(1, {1: dict(compiled=True)},
+            {1: dict(rc=-13, own_body_verdict='not_checked')}, {}, {},
+            {1: dict(compiled=True, admitted=True, rc=-13,
+                     own_body_evidence=dict(load_id=2),
+                     load_verifier_message='entry refused')})
+        self.assertTrue(actual['own'])
+        self.assertFalse(actual['complete'])
+        self.assertEqual(actual['rc'], -13)
+        self.assertEqual(actual['state'], 'loaded_with_other_body_proof')
+
+    def test_completed_census_requires_finished_matching_inventory(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp)
+            def packed(name, value):
+                (source/name).write_bytes(gzip.compress(json.dumps(value).encode()))
+            packed('summary.json.gz', dict(measured=1, denominator=2))
+            with self.assertRaisesRegex(ValueError, 'finished census'):
+                load_completed_baseline(source, {})
+            packed('summary.json.gz', dict(measured=1, denominator=1))
+            row = dict(id=1, function='original', compiled=True, admitted=False)
+            (source/'per-function.jsonl.gz').write_bytes(gzip.compress((json.dumps(row)+'\n').encode()))
+            (source/'auxiliary-functions.jsonl.gz').write_bytes(gzip.compress(b''))
+            self.assertEqual(load_completed_baseline(source, {1: row})[1]['function'], 'original')
+            with self.assertRaisesRegex(ValueError, 'compiled inventory'):
+                load_completed_baseline(source, {1: dict(row, function='another')})
+
     def test_rejected_root_is_separate_from_other_load_success(self):
         compiled = {1: dict(compiled=True)}
         loaded = {1: dict(rc=-13, own_body_verdict='rejected')}

@@ -3,6 +3,8 @@
 
 Own-body results and complete-load results have separate before availability.
 Missing root loads may have named global proofs, but no complete-load outcome.
+With completed_baseline enabled, the finished census supplies body admissions;
+preparation refusals and missing successful loads stay distinct from rejections.
 The report is a finite observation, never a whole-image gain ranking.
 """
 import argparse
@@ -63,10 +65,50 @@ def load_baseline(paths):
     return result, duplicates
 
 
-def before_state(index, compiled, loaded, refusals, proofs):
+def load_completed_baseline(source, compiled):
+    """Read the finished census, including bodies proved in other loads."""
+    summary = read(source/'summary.json.gz')
+    if summary.get('diagnostic') or not summary.get('denominator') or summary.get('measured') != summary['denominator']:
+        raise ValueError('completed baseline requires a finished census')
+    result = {}
+    keys = ['id', 'function', 'compiled', 'admitted', 'verification', 'rc',
+            'load_verifier_message', 'verifier_message', 'own_body_evidence']
+    for leaf in ['per-function.jsonl.gz', 'auxiliary-functions.jsonl.gz']:
+        with gzip.open(source/leaf, 'rt') as stream:
+            for line in stream:
+                row = json.loads(line); index = int(row['id'])
+                if index in result:
+                    raise ValueError('duplicate completed baseline function')
+                result[index] = {key: row[key] for key in keys if key in row}
+    if result.keys() != compiled.keys() or any(
+            row['function'] != compiled[index]['function'] or
+            row['compiled'] != compiled[index]['compiled'] for index, row in result.items()):
+        raise ValueError('completed baseline differs from compiled inventory')
+    return result
+
+
+def before_state(index, compiled, loaded, refusals, proofs, completed=None):
     if not compiled[index]['compiled']:
         return dict(own_known=True, load_known=True, own=False, complete=False,
                     state='not_compiled', rc=None, message=compiled[index].get('error', ''))
+    if completed is not None:
+        row = completed[index]
+        if 'rc' in row:
+            state = 'loaded'
+            if row['admitted'] and loaded.get(index, {}).get('own_body_verdict') != 'admitted' and \
+                    (row.get('own_body_evidence') or {}).get('load_id', index) != index:
+                state = 'loaded_with_other_body_proof'
+        elif row['admitted']:
+            state = 'other_load_body_check'
+        elif index in refusals:
+            state = 'dependency_not_compiled'
+        else:
+            state = 'completed_'+row['verification']
+        message = (','.join(refusals[index]['callees']) if state == 'dependency_not_compiled'
+                   else row.get('load_verifier_message', row.get('verifier_message', '')))
+        return dict(own_known=True, load_known=True, own=bool(row['admitted']),
+                    complete=row.get('rc') == 0, state=state, rc=row.get('rc'),
+                    message=message)
     if index in loaded:
         row = loaded[index]
         return dict(own_known=True, load_known=True, own=row.get('own_body_verdict') == 'admitted',
@@ -160,6 +202,7 @@ def main():
     with gzip.open(source/'function-debug-names.tsv.gz', 'rt') as stream:
         configure_names(list(csv.reader(stream, delimiter='\t')))
     compiled = {int(row['id']): row for row in rows(source/'compilation-only.jsonl.gz')}
+    completed = load_completed_baseline(source, compiled) if config.get('completed_baseline') else None
     loaded, duplicate = load_baseline(config['baseline_inputs'])
     refusals = {int(row['id']): row for row in read(source/'load-dependency-refusals.json.gz')['rows']}
     if loaded.keys() & refusals.keys():
@@ -173,7 +216,11 @@ def main():
     with gzip.open(source/'source-names.gz', 'rt') as stream:
         originals = {line.split('\t', 1)[0] for line in stream if '\t' in line}
     records = []; summaries = []; batches = []; inputs = []
-    for path in [Path(p) for p in config['baseline_inputs']]:
+    baseline_paths = [Path(p) for p in config['baseline_inputs']]
+    if completed is not None:
+        baseline_paths += [source/leaf for leaf in
+                           ['summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jsonl.gz']]
+    for path in baseline_paths:
         inputs.append(dict(path=str(path), SHA256=hashlib.sha256(path.read_bytes()).hexdigest()))
     for option, case in config['options'].items():
         directory = Path(case['raw']); start, end = case['first'], case['last']
@@ -200,7 +247,7 @@ def main():
                 path = folder/leaf
                 inputs.append(dict(path=str(path), SHA256=hashlib.sha256(path.read_bytes()).hexdigest()))
             for row in outcome:
-                index = int(row['id']); before = before_state(index, compiled, loaded, refusals, proofs)
+                index = int(row['id']); before = before_state(index, compiled, loaded, refusals, proofs, completed)
                 if row['function'] != compiled[index]['function']:
                     raise ValueError('function name changed')
                 record = dict(option=option, batch=batch, id=index, function=row['function'],
