@@ -1,0 +1,5 @@
+image,variant,function,actual_preload_record,record_present,final_tier_assigned
+baseline,plain,__radix_tree_lookup,B,True,False
+candidate,plain,__radix_tree_lookup,B,True,False
+baseline,E,__radix_tree_lookup,E+B,True,False
+candidate,E,__radix_tree_lookup,E+B,True,False

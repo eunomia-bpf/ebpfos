@@ -1,0 +1,5 @@
+image,variant,function,source_id,KOperation_calls,mismatched_calls
+baseline,plain,__radix_tree_lookup,20665,0,0
+baseline,E,__radix_tree_lookup,20665,0,0
+candidate,plain,__radix_tree_lookup,20665,0,0
+candidate,E,__radix_tree_lookup,20665,0,0

@@ -1,0 +1,3 @@
+image,plain_ELF_equal_saved,plain_E_instructions_equal,plain_E_permissions_equal,new_F_grants
+baseline,True,True,True,0
+candidate,True,True,True,0

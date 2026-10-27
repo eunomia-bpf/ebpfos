@@ -1,0 +1,3 @@
+image,function,before_body,after_body,before_rc,after_rc,body_gain,complete_load_gain,protocol_rule_used,before_failure,after_failure,after_failure_message,instructions_equal,permissions_equal,whole_image_gain,final_tier_assigned
+baseline,__radix_tree_lookup,rejected,rejected,-22,-22,0,0,False,loop_bound,loop_bound,infinite loop detected at insn 50,True,True,False,False
+candidate,__radix_tree_lookup,rejected,rejected,-22,-22,0,0,True,loop_bound,return_abi,At subprogram exit the register R0 is not a scalar value (rdonly_untrusted_mem),True,True,False,False

@@ -1,0 +1,5 @@
+cohort,records,successful_syscall_returns,complete_loads_with_independent_root_proof,successful_returns_without_root_proof,whole_image_gain
+WK,11775,3180,3178,2,False
+A,7662,370,369,1,False
+B,7738,336,335,1,False
+C,3156,1,1,0,False

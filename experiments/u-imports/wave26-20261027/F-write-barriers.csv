@@ -1,0 +1,9 @@
+option,function,source_types,positive_source_types,unresolved_source_rows,existing_common_authority_rows,first_stop,field_lookup_reached,type_level_field_grant_clears_stop,new_F_grant,new_KVM_load
+A,touchscreen_set_mt_pos,input_mt_pos#37557,1,0,6,destination is not writable,False,False,False,False
+A,alps_decode_pinnacle,alps_fields#27621,1,1,39,destination is not writable,False,False,False,False
+A,alps_decode_rushmore,alps_fields#27621,1,1,39,destination is not writable,False,False,False,False
+A,alps_decode_dolphin,alps_fields#27621,1,1,39,destination is not writable,False,False,False,False
+A,alps_decode_packet_v7,alps_fields#27621,1,0,21,destination is not writable,False,False,False,False
+A,alps_decode_ss4_v2,alps_fields#27621,1,0,76,destination is not writable,False,False,False,False
+A,alps_decode_buttons_v3,alps_fields#27621,1,0,1,destination is not writable,False,False,False,False
+A,rtc_time64_to_tm,rtc_time#44624,1,0,72,destination is not writable,False,False,False,False

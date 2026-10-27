@@ -1,0 +1,4 @@
+option,function,image_prepared_id,plain_eligible,prepared_E_present,loops,volatile_or_atomic_load_exit_loops,atomic_loops,pointer_walk_loops,unknown_loops,unknown_call_exit_loops,native_progress_assumed,new_verifier_rule
+B,__radix_tree_lookup,20665,True,True,2,2,0,0,0,0,True,False
+B,strlen,20735,False,False,1,0,0,0,1,0,False,False
+B,sys_info_parse_param,20753,False,False,2,0,0,0,1,1,False,False

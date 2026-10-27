@@ -1,0 +1,7 @@
+function,comparison,checkable,allowed,reason,differences,new_E_grant,target_body_execution
+__radix_tree_lookup,unchanged_source,True,True,differential_effects_within_contract,0,False,False
+__radix_tree_lookup,E_prepared_source,True,False,source_interface_differs,0,False,False
+strlen,unchanged_source,True,True,differential_effects_within_contract,0,False,False
+strlen,E_prepared_source,True,True,differential_effects_within_contract,0,False,False
+sys_info_parse_param,unchanged_source,True,True,differential_effects_within_contract,0,False,False
+sys_info_parse_param,E_prepared_source,True,True,differential_effects_within_contract,0,False,False
