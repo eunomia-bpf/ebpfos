@@ -1,0 +1,12 @@
+run,checks,passed_checks,insmod_rc,controller_rc,launch_rc,complete,finding,raw_KVM_command
+kvm01,5,4,0,1,1,0,ordinary table VARs absent with default pahole features,results/v-operations-entry-20261027/kvm01/operations-command.json.gz
+kvm02,0,0,22,not reached,22,0,module BTF load EINVAL: duplicate and stale DATASEC extents in native base,results/v-operations-entry-20261027/kvm02/operations-command.json.gz
+kvm03,43,42,0,1,1,0,helper refusal control assumed verifier log for unsupported SOCKET_FILTER type,results/v-operations-entry-20261027/kvm03/operations-command.json.gz
+kvm04,44,43,0,1,1,0,positive ARRAY baseline also refused unsupported SOCKET_FILTER before verification,results/v-operations-entry-20261027/kvm04/operations-command.json.gz
+kvm05,72,71,0,1,1,0,custom table remained native: module distilled type ID not relocated,results/v-operations-entry-20261027/kvm05/operations-command.json.gz
+kvm06,110,109,0,1,1,0,bpftool dump EINVAL: split module BTF loaded without native base,results/v-operations-entry-20261027/kvm06/operations-command.json.gz
+kvm07,188,188,0,0,0,1,all checks pass; module unload on first attempt,results/v-operations-entry-20261027/kvm07/operations-command.json.gz
+global-regression,196,196,0,0,0,1,all checks pass,results/v-operations-entry-20261027/global-regression/entry-command.json.gz
+cgroup-regression,284,284,0,0,1,0,284 controller checks pass; unload EAGAIN after fixed one-second sleep,results/v-operations-entry-20261027/cgroup-regression/cgroup-command.json.gz
+cgroup-regression02,284,284,0,0,0,1,all checks pass; asynchronous unload completes on attempt 12,results/v-operations-entry-20261027/cgroup-regression02/cgroup-command.json.gz
+component-regression/objects,93,93,0,0,0,1,all checks pass; source-equivalent scalar fixture,results/v-operations-entry-20261027/component-regression/objects/run-command.json.gz

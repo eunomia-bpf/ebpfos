@@ -10,4 +10,19 @@ int rt_entry_link_update(int link, const int *programs,
                         const int *expected, uint32_t count);
 int rt_entry_link_create_cgroup(int cgroup_fd, const uint32_t *targets,
                                const int *programs, uint32_t count);
+/* Complete program and operations arrays for one BPF link transaction.
+ * target_fd is source BTF for a global link, or cgroup v2 for a cgroup link.
+ */
+struct rt_entry_objects {
+ int target_fd, cgroup;
+ const uint32_t *targets;
+ const int *programs;
+ uint32_t count;
+ const int *operations;
+ uint32_t operations_count;
+};
+int rt_entry_objects_link(const struct rt_entry_objects *);
+int rt_entry_objects_update(int link, const struct rt_entry_objects *, const struct rt_entry_objects *expected);
+int rt_operations_map_create(int source_btf_fd, uint32_t type, uint32_t variable,
+                             uint32_t size, const char *name);
 #endif

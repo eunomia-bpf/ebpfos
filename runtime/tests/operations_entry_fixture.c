@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Source-built object lifetime controls; not Linux-source admissions. */
+#include <linux/module.h>
+#include <linux/fs.h>
+#include <linux/miscdevice.h>
+#include <linux/slab.h>
+#include <linux/delay.h>
+#include <linux/atomic.h>
+#include <linux/btf_ids.h>
+#include <linux/bpf_operations.h>
+#include <linux/ebpfos_operations.h>
+#define BODY __attribute__((__noinline__,optnone)) __visible
+#define STEP 0x400
+#define OTHER 0x401
+static int hold;
+static atomic_t ready = ATOMIC_INIT(0);
+module_param(hold, int, 0600);
+struct v_operations { long (*step)(long); long (*other)(long); };
+BODY long v_ops_step(long value) { return value + 30; }
+BODY long v_ops_other(long value) { return value + 40; }
+BODY long v_ops_step_v1(long value) { return value + 330; }
+BODY long v_ops_other_v1(long value) { return value + 440; }
+BODY long v_ops_step_v2(long value) { return value + 3330; }
+BODY long v_ops_other_v2(long value) { return value + 4440; }
+static const struct v_operations v_ops_callbacks = {.step=v_ops_step,.other=v_ops_other};
+BTF_ID_LIST_SINGLE(v_ops_type, struct, v_operations)
+static u32 live_type;
+struct object { struct ebpfos_operations *lease; const struct v_operations *methods; };
+static int fixture_open(struct inode *inode, struct file *file)
+{
+ struct object *object = kzalloc(sizeof(*object), GFP_KERNEL);
+ if (!object) return -ENOMEM;
+ object->lease = ebpfos_operations_current(&v_ops_callbacks, live_type, sizeof(v_ops_callbacks), THIS_MODULE);
+ if (IS_ERR(object->lease)) {int error=PTR_ERR(object->lease);kfree(object);return error;}
+ object->methods = object->lease ? ebpfos_operations_table(object->lease) : &v_ops_callbacks;
+ file->private_data = object;return 0;
+}
+static int fixture_release(struct inode *inode, struct file *file)
+{
+ struct object *object = file->private_data;
+ ebpfos_operations_put(object->lease);kfree(object);return 0;
+}
+BODY loff_t v_ops_seek(struct file *file, loff_t offset, int whence) { return offset + 10; }
+BODY loff_t v_ops_seek_v1(struct file *file, loff_t offset, int whence)
+{
+ if (READ_ONCE(hold)) {
+  atomic_set(&ready, 1);while (READ_ONCE(hold)) msleep(10);atomic_set(&ready, 0);
+ }
+ return offset + 110;
+}
+BODY loff_t v_ops_seek_v2(struct file *file, loff_t offset, int whence) { return offset + 1110; }
+static long command(struct file *file, unsigned int number, long tag)
+{
+ struct object *object = file->private_data;
+ if (number == STEP) return object->methods->step(7);
+ if (number == OTHER) return object->methods->other(9);
+ return number + tag;
+}
+BODY long v_ops_ioctl(struct file *file, unsigned int number, unsigned long argument) { return command(file, number, 20); }
+BODY long v_ops_ioctl_v1(struct file *file, unsigned int number, unsigned long argument) { return command(file, number, 220); }
+BODY long v_ops_ioctl_v2(struct file *file, unsigned int number, unsigned long argument) { return command(file, number, 2220); }
+BODY long v_ops_bad(void) { return 0; }
+static const struct file_operations v_ops_files = {
+ .owner=THIS_MODULE,.open=fixture_open,.release=fixture_release,
+ .llseek=v_ops_seek,.unlocked_ioctl=v_ops_ioctl,
+};
+static struct miscdevice device = {.minor=MISC_DYNAMIC_MINOR,.name="v-operations",.fops=&v_ops_files};
+static int ready_get(char *buffer, const struct kernel_param *unused)
+{ return scnprintf(buffer, PAGE_SIZE, "%d\n", atomic_read(&ready)); }
+static const struct kernel_param_ops ready_ops = {.get=ready_get};
+module_param_cb(ready, &ready_ops, NULL, 0400);
+static int __init start(void)
+{ live_type = btf_module_type_id(THIS_MODULE, v_ops_type[0]);return live_type ? misc_register(&device) : -ENOENT; }
+static void __exit finish(void) { misc_deregister(&device); }
+module_init(start);module_exit(finish);
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("BTF-generated operations map and object lifetime controls");

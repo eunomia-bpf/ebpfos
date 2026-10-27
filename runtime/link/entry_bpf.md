@@ -39,11 +39,61 @@ through old calls. The former public per-task kfunc interface is removed.
 
 This step supports syscall roots and code leases for private members. A
 component's source-built caller chain must already call its private members;
-cgroup attachment does not rewrite shared direct calls. Per-object selection,
-BTF-generated operations-table objects and owned-layout migration through
-`BPF_LINK_UPDATE` remain pending. The source differential contract, complete source-unit and
+cgroup attachment does not rewrite shared direct calls. Owned-layout migration through
+`BPF_LINK_UPDATE` remains pending. The source differential contract, complete source-unit and
 shared-type checks still need integration with the component linker; native
 programs are trusted source-built exceptions, not verifier admissions. The old
 entry-journal ioctl, entry-journal kfuncs and exported fd-based epoch interface
 are removed from this kernel. Historical frozen-image replay sources target
 their recorded older kernels and do not provide an alternate interface here.
+
+Generated operations tables use `BPF_MAP_TYPE_OPERATIONS`. Creation takes the
+Linux structure ID in `btf_vmlinux_value_type_id`, its actual native table VAR
+ID in `map_extra`, key size 4, value size equal to the structure's BTF size,
+and one entry. BTF fd zero means vmlinux; module tables use
+`BPF_F_VTYPE_BTF_OBJ_FD` and `value_type_btf_obj_fd`. The kernel resolves the
+VAR's persistent storage and derives every direct method slot from BTF.
+No per-structure kernel interface or hand-written member list is registered.
+
+Populate key zero with one structure-sized zeroed value. Each selected method
+slot contains its program fd as a 64-bit integer; zero keeps the native method.
+All other bytes must be zero: owner pointers, flags, locks and other data stay
+native. Every selected member passes the same cold ABI and execution-context
+checks as an entry replacement. A failed population leaves the object empty.
+A populated map is immutable; a new version uses new maps. Lookup returns
+program IDs in those slots, and never exposes kernel code addresses. BPF
+program helpers cannot read the private table or populate it. The C helper
+`rt_operations_map_create` creates this ordinary map object; libbpf handles
+update, lookup, pin and reopen.
+
+`rt_entry_objects_link` and `rt_entry_objects_update` carry complete ordered
+program and operations arrays through the existing BPF link commands. The
+kernel checks expected map identities and preserves the original ordered
+VAR/type targets during update. `bpf_link_info.entry.operations_ids` and
+bpftool list the selected map IDs; bpftool map listing and dump expose the
+native structure, BTF object and VAR IDs and each selected program ID.
+Global table-only links and cgroup links publish their table arrays together.
+A cgroup link may include both syscall roots and operations tables. Global
+links containing both patched text and table objects are currently refused:
+the two backends do not yet have a common publication point. Each scope
+currently has one complete operations selection, rather than independent
+composition of disjoint table links.
+
+The existing inode and socket creation consumers resolve the generated map
+once and keep their ordinary object references. File creation now resolves
+all BTF-described methods after its final native open, including pseudo-file
+creation, and releases its map reference after the final native release.
+Cloning a bound file retains that same map. No release wrapper or per-method
+selector is installed. New objects use the creator's published cgroup
+selection, falling back to the global selection. Existing objects retain
+their creation version across moves, updates and detach; detach restores
+native selection for future objects. Code and original table modules remain
+held through the existing reliable stack scan. The old private function-view
+and object-view constructors and their kfunc interface are removed.
+
+The image encoder must retain ordinary native VARs (`global_var` with pahole
+1.31). Before publishing BTF, resolve_btfids matches each DATASEC cell to its
+actual ELF allocation and removes stale or overlapping declarations. Module
+creation consumers resolve compiler-generated `.BTF_ids` once with
+`btf_module_type_id` after module BTF relocation; an original distilled ID is
+not a live module type number. These are build/load operations.

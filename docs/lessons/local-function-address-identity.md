@@ -146,3 +146,5 @@ links and the separate native/compiled guests pass. Do not resolve this sort
 of collision by choosing an arbitrary same-named local function or dropping
 an existing registration. This is diagnostic translation-unit naming, not a
 change to the compiled policy or a verifier relaxation.
+
+The [V operations-map execution and CSVs](../../experiments/v-linking/operations-entry-20261027/analysis.md) find the same namespace distinction in distilled module BTF: a compiled .BTF_ids custom-structure value of 80 is not its live module type number. File methods switch, while the custom table stays native. The shared btf_module_type_id helper reuses the kernel module BTF relocation once at initialization, as kfunc/struct_ops registration already does. The final guest switches both table types; no numeric equality between compiled and live IDs is assumed and no selector is added to method calls.

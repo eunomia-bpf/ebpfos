@@ -1,0 +1,10 @@
+id,name,type,staged
+1,v_ops_seek_v1,native,True
+2,v_ops_ioctl_v1,native,True
+3,v_ops_step_v1,native,True
+4,v_ops_other_v1,native,True
+5,v_ops_seek_v2,native,True
+6,v_ops_ioctl_v2,native,True
+7,v_ops_step_v2,native,True
+8,v_ops_other_v2,native,True
+9,v_ops_bad,native,True

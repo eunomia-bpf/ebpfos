@@ -1319,3 +1319,5 @@ compiler still uses its original frontend; a separately captured host adapter
 catalog must not advertise new command interfaces for its old modules. Six
 host driver/snapshot tests cover current bundles and old or partly converted
 sources. Compiler C++ inputs and all recorded ELF bytes stay unchanged.
+
+The [V operations-map execution and CSVs](../../experiments/v-linking/operations-entry-20261027/analysis.md) show that changing Makefile.btf encoder flags alone does not invalidate a cached final BTF target in the reused build directory. Touching the frozen link script, with no content change, forces the stock BTF regeneration; both the cached and regenerated images are retained. A networking-disabled guest also refuses SOCKET_FILTER programs before verifier output: use a supported SYSCALL sleepable positive ARRAY helper control before attributing a private-map refusal to helper restrictions. Rebuild external modules after native BTF changes and resolve compiler-generated module type IDs in the live numbering.

@@ -1,0 +1,11 @@
+metric,before,after,scope
+native_VARs,239,10069,build04 versus build09 BTF
+VARs_of_structures_with_direct_methods,12,3275,metadata candidates; not replaceable components
+production_DATASEC_cells_retained,,10068,pahole input ELF allocation check
+invalid_cells_and_declarations_omitted,,582,duplicate or stale actual allocation
+old_frozen_names_present,3693,3693,3707-name cohort; fourteen absent in both images
+latest_frozen_names_present,1996,1996,1997-name cohort; one absent in both images
+normalizer_changed_or_lost_frozen_interfaces,,0,build04 versus build09
+framework_changed_unique_interfaces,,301,cgroup kernel versus build09; rebuild versions against changed types
+new_Linux_source_admissions,,0,diagnostic methods only
+replaceable_component_coverage,unmeasured,unmeasured,full component entry-point census pending

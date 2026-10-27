@@ -1,0 +1,8 @@
+id,name,structure_btf_id,source_btf_id,original_variable_btf_id,value_size,max_entries
+1,files_v1,41763,2,61408,272,1
+2,methods_v1,61405,2,61407,16,1
+3,files_v2,41763,2,61408,272,1
+4,methods_v2,61405,2,61407,16,1
+5,files_mixed,41763,2,61408,272,1
+6,files_bpf,41763,2,61408,272,1
+7,unready,41763,2,61408,272,1

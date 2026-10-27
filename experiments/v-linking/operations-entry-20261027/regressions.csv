@@ -1,0 +1,8 @@
+control,checks,passed,scope,raw
+operations_KVM,188,188,native/mixed/BPF two-structure operations tables,results/v-operations-entry-20261027/kvm07/
+global_KVM,196,196,existing entry link,results/v-operations-entry-20261027/global-regression/
+cgroup_KVM,284,284,existing cgroup entry link,results/v-operations-entry-20261027/cgroup-regression02/
+component_KVM,93,93,existing scalar component object API and CLI,results/v-operations-entry-20261027/component-regression/objects/
+host_source_controls,37,37,source plans only,results/v-operations-entry-20261027/host-controls.log
+frozen_source_plan_rows,12,12,unchanged frozen inputs; no new verifier or binding replay,experiments/v-linking/operations-entry-20261027/frozen.csv
+final_KVM_starts,4,4,four separate successful guests out of eleven total starts,experiments/v-linking/operations-entry-20261027/runs.csv

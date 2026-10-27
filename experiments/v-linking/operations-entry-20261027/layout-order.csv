@@ -1,0 +1,5 @@
+order,case,status,scope
+1,same fields with different offsets,unchanged-layout native fixtures rebuilt against current headers,no changed-layout CO-RE execution in this step
+2,added fields,not executed,side-table integration through these links pending
+3,changed representation,not executed,owned-type migration epoch through BPF_LINK_UPDATE pending
+4,unsupported layout,refusal remains required,this step adds no general changed-layout admission

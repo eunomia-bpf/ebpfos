@@ -4,6 +4,7 @@
 #include <unistd.h>
 #include <sys/syscall.h>
 #include <string.h>
+#include <errno.h>
 #include "entry_bpf.h"
 static int command(enum bpf_cmd operation, union bpf_attr *attr)
 { return syscall(__NR_bpf, operation, attr, sizeof(*attr)); }
@@ -50,4 +51,49 @@ int rt_entry_link_create_cgroup(int cgroup_fd, const uint32_t *targets,
  attr.link_create.entry.target_btf_ids = (uintptr_t)targets;
  attr.link_create.entry.prog_fds = (uintptr_t)programs;
  return command(BPF_LINK_CREATE, &attr);
+}
+
+int rt_operations_map_create(int source_btf_fd, uint32_t type, uint32_t variable,
+                             uint32_t size, const char *name)
+{
+ union bpf_attr attr = {};
+ attr.map_type = BPF_MAP_TYPE_OPERATIONS;
+ attr.key_size = sizeof(uint32_t);attr.value_size = size;attr.max_entries = 1;
+ attr.btf_vmlinux_value_type_id = type;attr.map_extra = variable;
+ if (source_btf_fd) {
+  attr.map_flags = BPF_F_VTYPE_BTF_OBJ_FD;
+  attr.value_type_btf_obj_fd = source_btf_fd;
+ }
+ if (name) strncpy(attr.map_name, name, sizeof(attr.map_name) - 1);
+ return command(BPF_MAP_CREATE, &attr);
+}
+int rt_entry_objects_link(const struct rt_entry_objects *objects)
+{
+ union bpf_attr attr = {};
+ attr.link_create.attach_type = objects->cgroup ? BPF_CGROUP_ENTRY : BPF_TRACE_ENTRY;
+ attr.link_create.target_fd = objects->target_fd;
+ attr.link_create.entry.count = objects->count;
+ attr.link_create.entry.target_btf_ids = (uintptr_t)objects->targets;
+ attr.link_create.entry.prog_fds = (uintptr_t)objects->programs;
+ attr.link_create.entry.operations_count = objects->operations_count;
+ attr.link_create.entry.operations_fds = (uintptr_t)objects->operations;
+ return command(BPF_LINK_CREATE, &attr);
+}
+int rt_entry_objects_update(int link, const struct rt_entry_objects *objects,
+                           const struct rt_entry_objects *expected)
+{
+ union bpf_attr attr = {};
+ if (expected && (objects->count != expected->count ||
+                  objects->operations_count != expected->operations_count)) {errno = EINVAL;return -1;}
+ attr.link_update.link_fd = link;
+ attr.link_update.flags = expected ? BPF_F_REPLACE : 0;
+ attr.link_update.entry.count = objects->count;
+ attr.link_update.entry.prog_fds = (uintptr_t)objects->programs;
+ attr.link_update.entry.operations_count = objects->operations_count;
+ attr.link_update.entry.operations_fds = (uintptr_t)objects->operations;
+ if (expected) {
+  attr.link_update.entry.old_prog_fds = (uintptr_t)expected->programs;
+  attr.link_update.entry.old_operations_fds = (uintptr_t)expected->operations;
+ }
+ return command(BPF_LINK_UPDATE, &attr);
 }

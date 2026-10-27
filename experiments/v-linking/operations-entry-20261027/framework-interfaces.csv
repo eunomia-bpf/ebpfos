@@ -1,0 +1,3 @@
+cohort,names,before_present,after_present,unchanged_interfaces,lost,changed,gained,scope
+latest-1997,1997,1996,1996,1837,0,159,0,native BTF metadata only; no verifier or binding replay
+old-3707,3707,3693,3693,3401,0,292,0,native BTF metadata only; no verifier or binding replay

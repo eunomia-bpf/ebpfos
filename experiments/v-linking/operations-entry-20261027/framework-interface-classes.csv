@@ -1,0 +1,15 @@
+cohort,difference,records
+latest-1997,absent in both input images,1
+latest-1997,differs: bpf_arena,2
+latest-1997,differs: bpf_link_info,1
+latest-1997,differs: bpf_map,43
+latest-1997,differs: file,38
+latest-1997,differs: prototype,3
+latest-1997,differs: task_struct,72
+old-3707,absent in both input images,14
+old-3707,differs: bpf_arena,2
+old-3707,differs: bpf_link_info,4
+old-3707,differs: bpf_map,51
+old-3707,differs: file,49
+old-3707,differs: prototype,3
+old-3707,differs: task_struct,183

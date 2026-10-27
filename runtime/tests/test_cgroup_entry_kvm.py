@@ -28,7 +28,7 @@ def test_cgroup_entry_transactions(request, tmp_path):
     memory = subprocess.check_output(['free', '-g'], text=True)
     (output / 'memory-kvm.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1]) >= 6
-    launch = '/bin/busybox ln -s busybox /bin/sh\n/bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr\nmodule_rc=$?\necho "$module_rc" > /output/insmod.rc\nif [ "$module_rc" != 0 ]; then exit "$module_rc"; fi\n/controller > /output/controller.stdout 2> /output/controller.stderr\ncontroller_rc=$?\necho "$controller_rc" > /output/controller.rc\nif [ "$controller_rc" != 0 ]; then exit "$controller_rc"; fi\n/bin/busybox sleep 1\n/bin/busybox rmmod cgroup_entry_fixture > /output/rmmod.stdout 2> /output/rmmod.stderr\n'
+    launch = '/bin/busybox ln -s busybox /bin/sh\n/bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr\nmodule_rc=$?\necho "$module_rc" > /output/insmod.rc\nif [ "$module_rc" != 0 ]; then exit "$module_rc"; fi\n/controller > /output/controller.stdout 2> /output/controller.stderr\ncontroller_rc=$?\necho "$controller_rc" > /output/controller.rc\nif [ "$controller_rc" != 0 ]; then exit "$controller_rc"; fi\necho "attempt,rc" > /output/rmmod-attempts.csv\ni=0\nwhile [ "$i" -lt 100 ]; do\n /bin/busybox rmmod cgroup_entry_fixture > /output/rmmod.stdout 2> /output/rmmod.stderr\n module_rc=$?\n echo "$i,$module_rc" >> /output/rmmod-attempts.csv\n if [ "$module_rc" = 0 ]; then exit 0; fi\n i=$((i+1))\n /bin/busybox sleep 0.1\ndone\nexit "$module_rc"\n'
     (output / 'config.json').write_text(json.dumps(dict(
         image=str(image), files={k: str(v) for k, v in files.items()},
         launch=launch.splitlines(), memory_mib=2048, cpus=4,
@@ -57,7 +57,10 @@ def test_cgroup_entry_transactions(request, tmp_path):
     assert entries[0]['cgroup_id'] > 0
     assert entries[0]['count'] == len(entries[0]['members']) == 2
     assert all(m['prog_id'] and m['target_btf_id'] for m in entries[0]['members'])
+    unload = list(csv.DictReader(io.StringIO(read('rmmod-attempts.csv'))))
+    assert unload[-1]['rc'] == '0'
     assert not read('rmmod.stderr').strip()
     (output / 'readback.json').write_text(json.dumps(dict(
         assertions=len(rows), cgroup_links=len(entries), targets=2,
-        native_programs=5, bpf_programs=2, kvm_runs=1, complete=True), indent=2) + '\n')
+        native_programs=5, bpf_programs=2, kvm_runs=1,
+        module_unload_attempts=len(unload), complete=True), indent=2) + '\n')
