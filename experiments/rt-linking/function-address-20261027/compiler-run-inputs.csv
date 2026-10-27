@@ -1,0 +1,11 @@
+name,path,sha256,retained
+canonical_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,canonical input; borrowed in place
+native_ir_17,retained #17 input,c6f9fc46c4ef4a7bf19d8159da150ff19e4084e98f379b4f6326c858558ed1f7,results/rt-proc-root-20261027-01/native-ir.gz
+native_elf_17,retained #17 input,d54d957d648e30a374d3104b810705152c90b73025d4010b21bfdcd4701a7752,results/rt-proc-root-20261027-01/vmlinux.gz
+source_preopt_17,retained #17 input,0f2a3536d6f9e78b385cd5da98e0bd534fe01f6deec8ee22707de7417763f253,results/rt-readonly-storage-20261027-03/configured-preopt.bc.gz
+imports_tool,/var/tmp/ebpfos-rt-scheduler/function-address/imports-after,8978153abf913a00caf61da2f1d379da1e61f06227aa067bcd52cd4116d651e3,results/rt-function-address-20261027-02/imports-after.gz
+storage_tool,/var/tmp/ebpfos-rt-scheduler/function-address/storage-after,781a4fd1dae37bcb8b404489bdcfac4f265e0abd50a819b6e5ed9053cdd8caff,results/rt-function-address-20261027-02/storage-after.gz
+extractor_final,/var/tmp/ebpfos-rt-scheduler/function-address/extractor-final,ddeba3d42a50f33c3360ede7906ac099be162eb0154911abd55af7c9fe29e59f,results/rt-function-address-20261027-04/extractor-final.gz
+image_roots,/var/tmp/ebpfos-rt-scheduler/symbolic-operands/image-roots,64ca085ecc4361185fc64ff9210b58d6d182b12e8ada769c93ad8d8dfb98c106,results/rt-public-owners-20261027-04/image-roots.gz
+3707_roots,/var/tmp/ebpfos-rt-scheduler/symbolic-operands/3707-roots,11a12d3bd213ee61c478889b8900a92e52fae8dd6230a998ea8c7eade354b196,results/rt-public-owners-20261027-04/3707-roots.gz
+1465_roots,/var/tmp/ebpfos-rt-scheduler/symbolic-operands/1465-roots,5f89066675fa7e415a030a551254fc5097ad72ab77b89de70e0914b24230ba6e,results/rt-public-owners-20261027-04/1465-roots.gz

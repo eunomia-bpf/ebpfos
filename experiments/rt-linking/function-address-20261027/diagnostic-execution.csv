@@ -1,0 +1,6 @@
+actor,priority_exchanges,immediate_preemptions,first_hits,second_hits
+original,256,256,0,0
+first,256,256,264,0
+restored-first,256,256,0,0
+second,256,256,0,264
+restored-second,256,256,0,0

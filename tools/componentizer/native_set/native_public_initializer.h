@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "native_data.h"
+#include "native_alias.h"
+
+namespace ebpfos::native_set {
+// Compare address values in an original public allocation, not callable
+// imports. Its complete storage and C type are checked by sameNativePublicData.
+// This neither publishes a callback nor grants a function-call contract.
+inline bool sameNativePublicFunctionAddress(const llvm::Function &source,
+ const llvm::Function &original,const llvm::GlobalVariable &sourceObject,
+ const llvm::GlobalVariable &originalObject) {
+ using namespace llvm;
+ if(source.isInterposable() || original.isInterposable() || original.isDeclaration() ||
+    source.getAddressSpace()!=original.getAddressSpace())return false;
+ auto *a=source.getSubprogram(),*b=original.getSubprogram();
+ if(!b || !b->isDefinition())return false;
+ auto named=[&](StringRef name) {
+  auto *value=original.getParent()->getNamedValue(name);
+  if(auto *alias=dyn_cast_or_null<GlobalAlias>(value))return nativeAliasTarget(*alias);
+  return dyn_cast_or_null<Function>(value);
+ };
+ // Strong public C symbols retain their exact linker identity, including
+ // explicit assembler names. A source declaration needs no invented debug
+ // prototype: only its address is compared, and the table's C type is intact.
+ if(source.hasExternalLinkage() && (!a || !a->isLocalToUnit()) && !b->isLocalToUnit())
+  return named(source.getName())==&original;
+ // Private names alone are ambiguous across C units. A strong public object
+ // anchors each private definition to its actual owning unit, even when the
+ // replacement source file has a different name. Never remove LTO suffixes.
+ auto *x=nativeDataSource(const_cast<GlobalVariable &>(sourceObject));
+ auto *y=nativeDataSource(const_cast<GlobalVariable &>(originalObject));
+ auto *unitX=x?dyn_cast_or_null<DICompileUnit>(x->getScope()):nullptr;
+ auto *unitY=y?dyn_cast_or_null<DICompileUnit>(y->getScope()):nullptr;
+ auto sameFile=[](const DIFile *left,const DIFile *right) {
+  return left && right && left->getFilename()==right->getFilename() &&
+   left->getDirectory()==right->getDirectory();
+ };
+ if(!a || !a->isDefinition() || !a->isLocalToUnit() || !b->isLocalToUnit() ||
+    !unitX || !unitY || a->getUnit()!=unitX || b->getUnit()!=unitY ||
+    a->getName().empty() || a->getName()!=b->getName() ||
+    !a->getLine() || a->getLine()!=b->getLine() ||
+    !(sameFile(a->getFile(),b->getFile()) ||
+      (sameFile(a->getFile(),x->getFile()) && sameFile(b->getFile(),y->getFile()))))return false;
+ // The existing ordinary export may be the definition's retained IR name.
+ // Follow the actual typed alias/body, not a guessed shortened symbol.
+ return named(source.getName())==&original ||
+  named("__ebpfos_native_import_"+source.getName().str())==&original;
+}
+
+inline bool sameNativePublicConstant(const llvm::Constant *source,const llvm::Constant *original,
+ const llvm::GlobalVariable &sourceObject,const llvm::GlobalVariable &originalObject) {
+ using namespace llvm;
+ if(sameNativeConstant(source,original))return true;
+ if(!source || !original)return false;
+ if(isa<ConstantPointerNull>(source))
+  return isa<ConstantPointerNull>(original) && source->getType()==original->getType();
+ if(auto *function=dyn_cast<Function>(source)) {
+  auto *other=dyn_cast<Function>(original);
+  return other && sameNativePublicFunctionAddress(*function,*other,sourceObject,originalObject);
+ }
+ uint64_t count=0;
+ if(auto *array=dyn_cast<ArrayType>(source->getType())) {
+  auto *other=dyn_cast<ArrayType>(original->getType());
+  if(!other || array->getNumElements()!=other->getNumElements())return false;
+  count=array->getNumElements();
+ }else if(auto *record=dyn_cast<StructType>(source->getType())) {
+  auto *other=dyn_cast<StructType>(original->getType());
+  if(!other || record->getNumElements()!=other->getNumElements())return false;
+  count=record->getNumElements();
+ }else return false;
+ for(uint64_t i=0;i<count;++i)
+  if(!sameNativePublicConstant(source->getAggregateElement(i),original->getAggregateElement(i),
+      sourceObject,originalObject))return false;
+ return true;
+}
+} // namespace ebpfos::native_set

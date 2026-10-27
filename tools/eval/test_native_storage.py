@@ -27,16 +27,19 @@ class NativeStorage(unittest.TestCase):
                         report], check=True, capture_output=True)
         return {r['variable']: r for r in json.loads(report.read_text())}
 
-    def test_unchanged_callback_table_is_a_value_refusal(self):
+    def test_unchanged_callback_table_uses_original_allocation(self):
         text = ('static __attribute__((noinline)) int callback(int x){return x+1;}'
                 'struct ops {int (*run)(int);void *next;};'
                 'const struct ops shared={callback,0};')
         row = self.compare(text)['shared']
         self.assertTrue(all(row[k] for k in ['native_present', 'native_public',
                         'source_type', 'physical_storage', 'section', 'alignment']))
+        self.assertTrue(row['accepted'])
+        self.assertEqual(row['initializer_refusals'], [])
+        other = 'static __attribute__((noinline)) int other(int x){return x+2;}'
+        row = self.compare(text, other + text.replace('shared={callback,0}', 'shared={other,0}'))['shared']
         self.assertFalse(row['accepted'])
-        self.assertEqual([r['source_kind'] for r in row['initializer_refusals']],
-                         ['function_address', 'null_pointer'])
+        self.assertEqual([r['source_kind'] for r in row['initializer_refusals']], ['function_address'])
         function = row['initializer_refusals'][0]
         self.assertEqual(function['source_function']['c_name'], 'callback')
         self.assertNotEqual(function['source_function']['unit'], function['native_function']['unit'])

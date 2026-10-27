@@ -1,0 +1,9 @@
+attempt,result,priority_exchanges,scope
+library initial,guest incomplete,,no exported binding verdict; raw09
+separate native control,pass,256,"four CPUs, 64 immediate RT preemptions each; raw11"
+binding phase diagnosis,controller setup refused,,diagnostic omitted /run setup; raw12
+binding phase diagnosis corrected,short guest incomplete,,reaches first prepare_global before selecting a generation; raw13
+instrumented short replay,short guest incomplete,,preparation phase diagnostics; raw14
+instrumented longer replay,pass,1280,"instrumented controller, 70 operations, 528 replacement entries; raw15"
+final library,pass,1280,"35 operations, 528 replacement entries, separate native comparison; raw16"
+final command,pass,1280,"35 operations, 528 replacement entries, separate native comparison; raw17"

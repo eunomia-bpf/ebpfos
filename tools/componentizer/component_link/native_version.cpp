@@ -85,6 +85,17 @@ int main(int argc,char **argv) {
  bool partial=operation.ends_with("-part");
  bool prepare=operation=="prepare"||operation=="prepare-part";
  if(!prepare&&operation!="extract"&&operation!="extract-part")return fail("unknown native version operation");
+ // Binding an original public table removes its source initializer before
+ // optimization. Preserve the existing ABI check while its direct method
+ // fields are still available; importing data changes no function's ABI.
+ std::set<const Function *> sourceTableEntries;
+ if(prepare)for(auto &root:source) {
+  auto *function=module->getFunction(root);
+  if(!function)if(auto *alias=module->getNamedAlias(root))
+   function=ebpfos::native_set::nativeAliasTarget(*alias);
+  if(function && function->hasLocalLinkage() &&
+     ebpfos::native_set::tableNativeEntry(*function,native.get()))sourceTableEntries.insert(function);
+ }
  unsigned importsBound=0,publicDataBound=0;
  if(prepare&&argc==9){
   auto bytes=MemoryBuffer::getFile(argv[8]);if(!bytes)return fail("native imports cannot be read");
@@ -186,7 +197,7 @@ int main(int argc,char **argv) {
   }
   bool privateEntry=function->hasLocalLinkage();
   bool constantABI=privateEntry&&ebpfos::native_set::constantNativeEntry(*function,native.get());
-  bool tableABI=privateEntry&&ebpfos::native_set::tableNativeEntry(*function,native.get());
+  bool tableABI=privateEntry&&sourceTableEntries.count(function);
   bool checkedABI=privateEntry&&(preparedSourceABI(*function,native.get())||constantABI||tableABI);
   constantEntries+=constantABI;
   tableEntries+=tableABI;

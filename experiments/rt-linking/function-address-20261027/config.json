@@ -1,0 +1,39 @@
+{
+  "mode": "native staged versions; public read-only data binding and shared RT method execution",
+  "kernel": "Linux 7.1.8 #18 SMP PREEMPT",
+  "compiler": "Ubuntu Clang/LLVM/LLD 18.1.3",
+  "interfaces": [
+    "runtime.link.api.Session",
+    "python3 tools/rt.py session"
+  ],
+  "source_function": "wakeup_preempt_rt",
+  "owner": "rt_sched_class",
+  "generations": 2,
+  "guest_cpus": 4,
+  "binding_guest_memory_mib": 4096,
+  "binding_watchdog_seconds": 1800,
+  "native_guest_memory_mib": 512,
+  "native_watchdog_seconds": 120,
+  "export_transport": "serial",
+  "new_kernel_image_links": 1,
+  "new_target_ebpf_admissions": 0,
+  "raw": [
+    "results/rt-function-address-20261027-01/",
+    "results/rt-function-address-20261027-02/",
+    "results/rt-function-address-20261027-03/",
+    "results/rt-function-address-20261027-04/",
+    "results/rt-function-address-20261027-05/",
+    "results/rt-function-address-20261027-06/",
+    "results/rt-function-address-20261027-07/",
+    "results/rt-function-address-20261027-08/",
+    "results/rt-function-address-20261027-09/",
+    "results/rt-function-address-20261027-11/",
+    "results/rt-function-address-20261027-12/",
+    "results/rt-function-address-20261027-13/",
+    "results/rt-function-address-20261027-14/",
+    "results/rt-function-address-20261027-15/",
+    "results/rt-function-address-20261027-16/",
+    "results/rt-function-address-20261027-17/",
+    "results/rt-function-address-20261027-18/"
+  ]
+}

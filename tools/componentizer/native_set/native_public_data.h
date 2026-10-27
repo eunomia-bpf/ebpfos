@@ -2,6 +2,7 @@
 #pragma once
 #include "native_data.h"
 #include "object_formals.h"
+#include "native_public_initializer.h"
 
 namespace ebpfos::native_set {
 // An ordinary export names the original C allocation. It neither copies nor
@@ -29,7 +30,7 @@ inline bool sameNativePublicData(llvm::GlobalVariable &source,llvm::GlobalVariab
  std::set<std::pair<llvm::DIType *,llvm::DIType *>> seen;
  if(!component_link::sameSourceType(nativeDataSource(source)->getType(),
      nativeDataSource(original)->getType(),seen,true,true))return false;
- return !source.isConstant()||sameNativeConstant(source.getInitializer(),original.getInitializer());
+ return !source.isConstant()||sameNativePublicConstant(source.getInitializer(),original.getInitializer(),source,original);
 }
 
 // The configured archive maps this real C definition to its owning source

@@ -30,8 +30,9 @@ static json::Object functionSource(const Constant *value) {
   {"file",file(scope?scope->getFile():nullptr)},
   {"unit",file(scope&&scope->getUnit()?scope->getUnit()->getFile():nullptr)}};
 }
-static void leaves(const Constant *left,const Constant *right,std::string path,json::Array &rows) {
- if(sameNativeConstant(left,right))return;
+static void leaves(const Constant *left,const Constant *right,std::string path,json::Array &rows,
+ const GlobalVariable &sourceObject,const GlobalVariable &originalObject) {
+ if(sameNativePublicConstant(left,right,sourceObject,originalObject))return;
  unsigned count=0;
  if(left&&right&&left->getType()->getTypeID()==right->getType()->getTypeID()) {
   if(auto *a=dyn_cast<ArrayType>(left->getType())) {
@@ -43,7 +44,7 @@ static void leaves(const Constant *left,const Constant *right,std::string path,j
   }
  }
  if(count) {
-  for(unsigned i=0;i<count;++i)leaves(left->getAggregateElement(i),right->getAggregateElement(i),path+"."+std::to_string(i),rows);
+  for(unsigned i=0;i<count;++i)leaves(left->getAggregateElement(i),right->getAggregateElement(i),path+"."+std::to_string(i),rows,sourceObject,originalObject);
   return;
  }
  auto kind=[](const Constant *value) {
@@ -78,7 +79,7 @@ int main(int argc,char **argv) {
   auto *a=nativeDataSource(global),*b=nativeDataSource(*original);
   bool type=a&&b&&component_link::sameSourceType(a->getType(),b->getType(),seen,true,true);
   json::Array failures;
-  if(global.isConstant())leaves(global.getInitializer(),original->getInitializer(),"",failures);
+  if(global.isConstant())leaves(global.getInitializer(),original->getInitializer(),"",failures,global,*original);
   rows.push_back(json::Object{{"variable",global.getName().str()},
    {"native_present",true},
    {"readonly",global.isConstant()},{"native_public",nativePublicData(*original)},

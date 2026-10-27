@@ -930,3 +930,5 @@ and a kernel worker. Both public interfaces restore the original method and
 release code after journal/module removal. The inode table stays unchanged;
 its mutable descriptor still prevents private copying. Separate native boots
 retain their own process totals and check the same Linux link-count relation.
+
+The [read-only function-address/RT execution step](../experiments/rt-linking/function-address-20261027/analysis.md) binds the original scheduler-class object before native optimization and records the existing method ABI result before removing that initializer. Internal scheduler_preempt_check diagnostics use the same Session and rt session interfaces for two unchanged-source generations. Each interface checks 1,280 immediate RT preemptions, 528 replacement entries and original class identity, then restores and retires both journals. Native staged exceptions only; shared class methods retain the original table.

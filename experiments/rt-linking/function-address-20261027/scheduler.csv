@@ -1,0 +1,14 @@
+source,table,before,after,source_type,physical_storage
+configured,stop_sched_class,False,True,True,True
+configured,dl_sched_class,False,True,True,True
+configured,rt_sched_class,False,True,True,True
+configured,fair_sched_class,False,True,True,True
+configured,idle_sched_class,False,True,True,True
+policy,idle_sched_class,False,True,True,True
+policy,rt_sched_class,False,True,True,True
+policy,dl_sched_class,False,True,True,True
+canonical,fair_sched_class,False,False,False,True
+canonical,idle_sched_class,False,False,False,True
+canonical,rt_sched_class,False,False,False,True
+canonical,dl_sched_class,False,False,False,True
+canonical,stop_sched_class,False,False,False,True

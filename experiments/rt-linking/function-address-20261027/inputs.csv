@@ -1,0 +1,13 @@
+name,path,sha256,retained
+library_workload,/var/tmp/ebpfos-rt-scheduler/function-address/library-final/preempt-workload,950ae03fda7de59230b658838cfa18a866c325d8e6e4dd7eda0a6f62d10edb65,results/rt-function-address-20261027-16/workload.gz
+library_tracer,/var/tmp/ebpfos-rt-scheduler/function-address/library-final/observer/rt_sched_trace.ko,06f11dee3897b68aef252ed3fecfc686af7c9aab47e64fdcb93c9df0113c2378,results/rt-function-address-20261027-16/tracer.gz
+command_workload,/var/tmp/ebpfos-rt-scheduler/function-address/command-final/preempt-workload,950ae03fda7de59230b658838cfa18a866c325d8e6e4dd7eda0a6f62d10edb65,results/rt-function-address-20261027-17/workload.gz
+command_tracer,/var/tmp/ebpfos-rt-scheduler/function-address/command-final/observer/rt_sched_trace.ko,ec393f70ee2499257a306b818517681b1c80aee6aa7076d79b51ea93c177ed9c,results/rt-function-address-20261027-17/tracer.gz
+image,/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage,283c40427a50f88d3561858b5e80f9d0fc3152f060db852ed60119e3e07aa67e,results/rt-function-address-20261027-06/image.gz
+native_ir,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc,4aae2e04b228d92f3b3bb470c68958f0a61a85098d10532c65b657587698e335,results/rt-function-address-20261027-06/native-ir.gz
+native_elf,/var/tmp/ebpfos-rt-sockets/build/vmlinux,aa23486e62c5300d904da736d30766521b377ba36fbda4572eee56e867eab493,results/rt-function-address-20261027-06/vmlinux.gz
+config,/var/tmp/ebpfos-rt-sockets/build/.config,b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0,results/rt-function-address-20261027-06/config.gz
+symbols,/var/tmp/ebpfos-rt-sockets/build/Module.symvers,88b110b88c1db80528587e684f5cc47cec4135349a04ff29a3007271ec7953d9,results/rt-function-address-20261027-06/Module.symvers.gz
+module,/var/tmp/ebpfos-rt-scheduler/function-address/module/rt_sched_private.ko,224cc4ef81a906dc91678c27e9334cd6a7cd3ffd4b30fe5aa5d4a963152dcf60,results/rt-function-address-20261027-07/rt_sched_private.ko.gz
+binding_ir,/var/tmp/ebpfos-rt-inodes/binding-image.bc,40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3,results/rt-object-exec-20261026-06/binding-IR.gz
+effects_reader,/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects,98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173,results/rt-object-exec-20261026-06/effects-reader.gz

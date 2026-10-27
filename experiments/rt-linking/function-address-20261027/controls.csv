@@ -1,0 +1,4 @@
+attempt,tests,failures,scope
+initial address rule,213,2,fixtures: incompatible C callback declaration; assumed LLVM numeric suffix
+corrected address controls,213,0,same address implementation
+preserve ABI result before table import,214,0,final extractor including private-method/table regression

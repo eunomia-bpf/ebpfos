@@ -66,3 +66,5 @@ select and restore each unchanged-source generation. Separate native boots
 match both functional observations and each callback's per-CPU counts. The
 module retains its ordinary .smp_locks records; no instrumentation is added
 to the version bodies and no timing claim follows. [Steps and CSVs](../../experiments/rt-linking/scheduler-hotplug-20261027/analysis.md).
+
+The [read-only class execution/CSVs](../../experiments/rt-linking/function-address-20261027/analysis.md) add preempt.c: a lower-priority FIFO parent wakes a higher-priority child on each CPU and requires completion before write returns. The Session/rt session runner exercises two unchanged-source wakeup_preempt_rt generations against the exported original rt_sched_class. Both generations preserve class tables and runqueues, match separate native preemptions and retire. The initial short guests, diagnostic progress and final four-GiB watchdog settings are retained; probes supply execution counts, not performance.

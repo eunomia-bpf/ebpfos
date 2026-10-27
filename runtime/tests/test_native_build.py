@@ -1,6 +1,7 @@
 """Real Clang/LLVM controls for native source entry extraction (host diagnostics)."""
 import json
 import os
+import re
 import subprocess
 import tempfile
 import unittest
@@ -99,6 +100,113 @@ class NativeSource(unittest.TestCase):
     def test_public_readonly_initializer_change_refuses(self):
         text='const int shared=7;int entry(void){return *(volatile const int *)&shared;}'
         q,_=self.public_data_fixture(text,text.replace('shared=7','shared=19'))
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def public_callback_text(self):
+        return ('static volatile int value=7;'
+                'static __attribute__((noinline)) int callback(int x){return value+x;}'
+                'struct ops {int (*run)(int);void *next;};'
+                'const struct ops shared={callback,0};'
+                'void set(int x){value=x;}'
+                'int entry(int x){return ((const volatile struct ops *)&shared)->run(x);}')
+
+    def test_public_callback_initializer_uses_original_code_and_state(self):
+        q,ir=self.public_data_fixture(self.public_callback_text())
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertRegex(ir,r'@shared = external')
+        self.assertNotIn('@callback',ir)
+        self.assertNotIn('@value',ir)
+        (self.root/'main.c').write_text('void set(int);int version_0(int);int main(void){if(version_0(2)!=9)return 1;set(31);return version_0(2)!=33;}')
+        q=self.run_command('clang-18',self.root/'native.bc',self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_public_table_import_retains_its_private_method_abi(self):
+        text=('struct ops {int (*run)(int);void *next;};'
+              'static int callback(int);const struct ops shared={callback,0};'
+              'static __attribute__((noinline)) int callback(int x){return '
+              '((const volatile struct ops *)&shared)->next?x:x+7;}'
+              'int entry(int x){return shared.run(x);}')
+        native=self.native_reference(text)
+        imports=self.root/'imports.json'
+        imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='shared')])))
+        q,ir=self.extract(text,root='callback',native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertRegex(ir,r'@shared = external')
+        receipt=json.loads((self.root/'prepare.json').read_text())
+        self.assertEqual(receipt['private_native_table_entries'],1)
+        self.assertEqual(receipt['native_public_definitions_bound'],1)
+
+    def test_public_callback_initializer_accepts_original_public_declaration(self):
+        text=self.public_callback_text().replace('static __attribute__((noinline)) int callback','__attribute__((noinline)) int callback')
+        candidate=text.replace('__attribute__((noinline)) int callback(int x){return value+x;}','int callback(int);')
+        q,ir=self.public_data_fixture(text,candidate)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('@callback',ir)
+
+    def test_public_callback_initializer_refuses_changed_target_or_null(self):
+        text=self.public_callback_text()
+        text=text.replace('struct ops {','static __attribute__((used,noinline)) int other(int x){return value-x;}struct ops {')
+        for initializer in ['{other,0}','{0,0}']:
+            with self.subTest(initializer=initializer):
+                q,_=self.public_data_fixture(text,text.replace('{callback,0}',initializer))
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_callback_initializer_preserves_literal_assembler_name(self):
+        text=self.public_callback_text().replace('static __attribute__((noinline)) int callback',
+            'static int callback(int) __asm__("callback.73");static __attribute__((noinline)) int callback')
+        q,_=self.public_data_fixture(text)
+        self.assertEqual(q.returncode,0,q.stderr)
+
+    def test_public_callback_initializer_follows_actual_native_export_alias(self):
+        text=self.public_callback_text()+'extern typeof(callback) __ebpfos_native_import_callback __attribute__((alias("callback")));'
+        q,_=self.public_data_fixture(text,self.public_callback_text())
+        self.assertEqual(q.returncode,0,q.stderr)
+
+    def test_public_callback_initializer_refuses_weak_target(self):
+        text=self.public_callback_text().replace('static __attribute__((noinline)) int callback','__attribute__((weak,noinline)) int callback')
+        q,_=self.public_data_fixture(text)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_callback_initializer_refuses_data_addresses_and_offsets(self):
+        text=self.public_callback_text().replace('struct ops {','static int cells[2];struct ops {')
+        for initializer in ['{callback,cells}','{callback,cells+1}']:
+            with self.subTest(initializer=initializer):
+                q,_=self.public_data_fixture(text.replace('{callback,0}',initializer))
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_callback_initializer_keeps_complete_table_type(self):
+        text=self.public_callback_text()
+        candidate=text.replace('(*run)(int)','(*run)(unsigned int)').replace('callback(int x)','callback(unsigned int x)')
+        q,_=self.public_data_fixture(text,candidate)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_callback_initializer_refuses_another_owning_unit(self):
+        text='#line 1 "callback.h"\n'+self.public_callback_text()
+        native=self.native_reference(text)
+        (self.root/'other.c').write_text('#line 1 "callback.h"\nstatic volatile int value=99;static __attribute__((used,noinline)) int callback(int x){return value+x;}')
+        q=self.run_command('clang-18','-g','-O2','-emit-llvm','-c',self.root/'other.c','-o',self.root/'other.bc')
+        self.assertEqual(q.returncode,0,q.stderr)
+        q=self.run_command('llvm-link-18',native,self.root/'other.bc','-S','-o',self.root/'linked.ll')
+        self.assertEqual(q.returncode,0,q.stderr)
+        ir=(self.root/'linked.ll').read_text()
+        names=re.findall(r'^define [^\n]* @(callback(?:\.[0-9]+)?)\(',ir,re.M)
+        self.assertEqual(len(names),2)
+        other=next(n for n in names if n!='callback')
+        ir=ir.replace('@'+other,'@wrong_callback').replace('@callback','@right_callback').replace('@wrong_callback','@callback')
+        # The initializer now names the same literal symbol/C declaration in
+        # the other unit. Its public object's unit must still reject it.
+        line=next(l for l in ir.splitlines()if l.startswith('@shared ='))
+        self.assertIn('@right_callback',line)
+        ir=ir.replace(line,line.replace('@right_callback','@callback'))
+        (self.root/'wrong-unit.ll').write_text(ir)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='shared')])))
+        q,_=self.extract(text,native=self.root/'wrong-unit.ll',imports=imports)
         self.assertNotEqual(q.returncode,0)
         self.assertIn(b'original source storage',q.stderr)
 

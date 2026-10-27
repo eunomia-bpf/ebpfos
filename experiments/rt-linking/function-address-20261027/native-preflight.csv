@@ -1,0 +1,4 @@
+phase,function,result,public_definitions_bound,private_table_abis
+before,wakeup_preempt_rt,native public data import needs its original source storage: rt_sched_class,,
+address rule before ABI-order repair,wakeup_preempt_rt,"native source entry needs an external, fixed C ABI: wakeup_preempt_rt",,
+final,wakeup_preempt_rt,"native prepare, optimization, extraction and object compile pass",1,1
