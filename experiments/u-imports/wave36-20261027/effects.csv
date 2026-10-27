@@ -1,0 +1,3 @@
+function,comparison,allowed,checkable,reason,identical_ir,record_only,progress_proved
+kmsg_dump_rewind,unchanged_source,True,True,differential_effects_within_contract,True,False,False
+kmsg_dump_rewind,tagged_preparation,True,True,differential_effects_within_contract,False,True,False

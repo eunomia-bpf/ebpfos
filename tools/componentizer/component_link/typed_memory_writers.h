@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "memory_call_contracts.h"
-#include "exception_paths.h"
-#include "../plan/asm_terminal_trap.h"
-#include "llvm/Transforms/Utils/BasicBlockUtils.h"
 #include "../idioms/image_nonnull_arguments.h"
 #include "../idioms/readonly_argument_contracts.h"
 #include "llvm/Analysis/InlineCost.h"
@@ -185,9 +182,6 @@ inline unsigned inlineTypedMemoryWriters(llvm::Module &module,bool includeMinimu
   using namespace llvm;
   struct Candidate {CallInst *call;SmallVector<unsigned,2> checks;};
   SmallVector<Candidate,16> selected;
-  std::unique_ptr<ebpfos::BTF> image;
-  unsigned terminal=0;
-  bool resolvedTerminal=false;
   auto acyclic=[](Function *root) {
     SmallPtrSet<Function *,16> active,complete;
     std::function<bool(Function *)> visit=[&](Function *function) {
@@ -244,40 +238,15 @@ inline unsigned inlineTypedMemoryWriters(llvm::Module &module,bool includeMinimu
     }
     if(!writer)continue;
     Candidate candidate{call,{}};
-    if(!memoryInlineContracts(*call,candidate.checks))continue;
-    if(!candidate.checks.empty()) {
-      // Add an explicit failure edge only after checked input composition.
-      // Missing matching-image trap bindings preserve the original boundary.
-      if(!includeMinimumMemory)continue;
-      if(!resolvedTerminal) {
-        if(const char *path=std::getenv("EBPFOS_TYPE_BTF")) {
-          image=std::make_unique<ebpfos::BTF>(path);
-          terminal=terminalTrapDescriptor(module,*image);
-        }
-        resolvedTerminal=true;
-      }
-      if(!terminal)continue;
-    }
+    // Missing source proofs retain the checked call boundary. Inlining may
+    // neither assume its precondition nor insert a run-time failure edge.
+    if(!memoryInlineContracts(*call,candidate.checks) || !candidate.checks.empty())continue;
     selected.push_back(std::move(candidate));
   }
   unsigned count=0;
-  SmallPtrSet<Function *,16> failureFunctions;
   for(auto &candidate:selected) {
     CallInst *call=candidate.call;
     auto *callee=call->getCalledFunction();
-    SmallPtrSet<Value *,4> guarded;
-    for(unsigned index:candidate.checks) {
-      Value *actual=call->getArgOperand(index);
-      if(!guarded.insert(actual).second)continue;
-      IRBuilder<> before(call);
-      auto *null=before.CreateICmpEQ(actual,ConstantPointerNull::get(
-          cast<PointerType>(actual->getType())),"memory.contract.null");
-      auto *end=SplitBlockAndInsertIfThen(null,call,true);
-      IRBuilder<> failure(end);failure.SetCurrentDebugLocation(call->getDebugLoc());
-      asm_lifter::emitTerminalTrap(failure,terminal);
-      failureFunctions.insert(call->getFunction());
-      errs()<<"TYPED_MEMORY_NONNULL_CHECK "<<callee->getName()<<" argument="<<index<<'\n';
-    }
     // Retain existing declarations on writes that lose their function's
     // metadata container. Never invent or merge another function's authority.
     if(auto *fields=callee->getMetadata("ebpfos.source.write.fields")) {
@@ -293,14 +262,10 @@ inline unsigned inlineTypedMemoryWriters(llvm::Module &module,bool includeMinimu
           operation.setMetadata("ebpfos.source.write.function",declaration);
     }
     auto name=callee->getName().str();InlineFunctionInfo information;
-    auto *caller=call->getFunction();
-    bool inheritsFailure=failureFunctions.contains(callee);
     if(InlineFunction(*call,information).isSuccess()) {
-      if(inheritsFailure)failureFunctions.insert(caller);
       errs()<<"TYPED_MEMORY_WRITER_INLINE "<<name<<'\n';++count;
     }
   }
-  if(!failureFunctions.empty())invalidateFailureEffects(module,failureFunctions);
   return count;
 }
 } // namespace component_link

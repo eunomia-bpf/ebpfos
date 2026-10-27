@@ -1,0 +1,5 @@
+image,variant,rc,body,root_proved,E_rule_used,load_failure,load_message,failed_subprogram,complete_raw_triplet,target_body_execution
+baseline,plain,-22,rejected,False,False,loop_bound,infinite loop detected at insn 8,kmsg_dump_rewind,True,False
+baseline,E,-22,rejected,False,False,loop_bound,infinite loop detected at insn 8,kmsg_dump_rewind,True,False
+candidate,plain,-22,rejected,False,False,loop_bound,infinite loop detected at insn 8,kmsg_dump_rewind,True,False
+candidate,E,-13,admitted,True,True,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",prb_next_seq,True,False

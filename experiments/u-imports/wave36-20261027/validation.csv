@@ -1,0 +1,102 @@
+check,passed
+E-instructions-permissions.csv rectangular and under 1 MB,True
+E-stage-differences.csv rectangular and under 1 MB,True
+E.csv rectangular and under 1 MB,True
+F-after-E.csv rectangular and under 1 MB,True
+F-destination-barriers.csv rectangular and under 1 MB,True
+F-proposals.csv rectangular and under 1 MB,True
+F-retention.csv rectangular and under 1 MB,True
+F-whole-field-stops.csv rectangular and under 1 MB,True
+KVM.csv rectangular and under 1 MB,True
+before-crossing-readback.csv rectangular and under 1 MB,True
+class-first-failures.csv rectangular and under 1 MB,True
+class-losses.csv rectangular and under 1 MB,True
+class-results.csv rectangular and under 1 MB,True
+class-summary.csv rectangular and under 1 MB,True
+compiler-source.csv rectangular and under 1 MB,True
+compiler.csv rectangular and under 1 MB,True
+contract-controls.csv rectangular and under 1 MB,True
+effects.csv rectangular and under 1 MB,True
+frozen-BTF.csv rectangular and under 1 MB,True
+frozen-ELF-changes.csv rectangular and under 1 MB,True
+frozen-changed.csv rectangular and under 1 MB,True
+frozen-names.csv rectangular and under 1 MB,True
+frozen-preparation.csv rectangular and under 1 MB,True
+frozen-refusals.csv rectangular and under 1 MB,True
+frozen-source-retention.csv rectangular and under 1 MB,True
+guard-audit-coverage.csv rectangular and under 1 MB,True
+guard-control-change.csv rectangular and under 1 MB,True
+guard-controls.csv rectangular and under 1 MB,True
+kmsg-binding-audit/E-call-bindings.csv rectangular and under 1 MB,True
+kmsg-binding-audit/E-object-bindings.csv rectangular and under 1 MB,True
+option-gains.csv rectangular and under 1 MB,True
+owned-source.csv rectangular and under 1 MB,True
+repaired-class-checks.csv rectangular and under 1 MB,True
+root-return-changes.csv rectangular and under 1 MB,True
+runtime-check-class.csv rectangular and under 1 MB,True
+runtime-check-coverage.csv rectangular and under 1 MB,True
+study-retention.csv rectangular and under 1 MB,True
+verifier-option-frozen.csv rectangular and under 1 MB,True
+whole-image-counts.csv rectangular and under 1 MB,True
+whole-image-failure-classes.csv rectangular and under 1 MB,True
+four paragraphs each linking a CSV,True
+analysis target whole-image-failure-classes.csv,True
+analysis target whole-image-counts.csv,True
+analysis target option-gains.csv,True
+analysis target guard-audit-coverage.csv,True
+analysis target runtime-check-coverage.csv,True
+analysis target runtime-check-class.csv,True
+analysis target class-results.csv,True
+analysis target class-first-failures.csv,True
+analysis target class-losses.csv,True
+analysis target before-crossing-readback.csv,True
+analysis target repaired-class-checks.csv,True
+analysis target compiler.csv,True
+analysis target compiler-source.csv,True
+analysis target config.json,True
+analysis target E.csv,True
+analysis target E-instructions-permissions.csv,True
+analysis target E-stage-differences.csv,True
+analysis target kmsg-binding-audit/E-object-bindings.csv,True
+analysis target KVM.csv,True
+analysis target F-after-E.csv,True
+analysis target F-retention.csv,True
+analysis target F-proposals.csv,True
+analysis target F-whole-field-stops.csv,True
+analysis target F-destination-barriers.csv,True
+analysis target effects.csv,True
+analysis target frozen-preparation.csv,True
+analysis target frozen-names.csv,True
+analysis target frozen-refusals.csv,True
+analysis target frozen-changed.csv,True
+analysis target frozen-ELF-changes.csv,True
+analysis target frozen-BTF.csv,True
+analysis target contract-controls.csv,True
+analysis target guard-controls.csv,True
+analysis target guard-control-change.csv,True
+analysis target frozen-source-retention.csv,True
+analysis target study-retention.csv,True
+analysis target validation.csv,True
+118 actual stock verifier attempts,True
+no named diagnostic retries,True
+114 clean corrected type logs,True
+114 raw complete triplets reparsed,True
+all three lost old zero returns actually reparsed,True
+one genuine root and complete loss reported,True
+no class field-span refusal,True
+matched repaired kmsg inputs,True
+one conditional E root gain zero complete,True
+four numeric call objects eight matched calls,True
+2 fresh effects allowances no progress proof,True
+34 plus17 controls,True
+source checker identity unchanged,True
+two actual rebuilt consumers only,True
+one shared compiler header source difference,True
+tested owned source unchanged tools/componentizer/component_link/typed_memory_writers.h,True
+tested owned source unchanged tools/componentizer/component_link/test_memory_inline_guards.py,True
+full frozen before after completed,True
+both frozen lists complete,True
+34 BTF encoding changes preserve complete type graphs and extensions,True
+all unique frozen names,True
+compiler losses have mandatory invariant reason,True
+no verifier budget default kernel or binding changes,True

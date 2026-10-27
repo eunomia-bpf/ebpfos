@@ -1,0 +1,2 @@
+observed_guarded_closed_units,after_prepared,before_body_proofs,after_body_proofs,body_gains,body_losses,before_raw_zero_returns,after_raw_zero_returns,before_complete_root_proofs,after_complete_root_proofs,after_verifier_attempts,after_field_span_failures,new_F_grants,target_body_execution,admission_improvement_accepted,compiler_correction_reason
+114,114,2,1,0,1,3,0,1,0,114,0,0,False,False,remove forbidden added runtime checks; retain actual checked calls

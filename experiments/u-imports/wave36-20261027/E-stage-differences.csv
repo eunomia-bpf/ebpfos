@@ -1,0 +1,20 @@
+stage,llvm_diff_rc,first_difference
+source,0,
+driver,0,
+check-scope,0,
+source-control,0,
+idioms,0,
+assembly,0,
+constant-data,0,
+kernel-globals,0,
+optimize,0,
+stack-records,0,
+memory-lowering,0,
+object-arguments,0,
+read-chains,0,
+refine,0,
+types,1,in function prb_next_seq:
+assembly-requirements,1,in function prb_next_seq:
+loop-checks,1,in function prb_next_seq:
+global-bounds,1,in function prb_next_seq:
+percpu-bounds,1,in function prb_next_seq:

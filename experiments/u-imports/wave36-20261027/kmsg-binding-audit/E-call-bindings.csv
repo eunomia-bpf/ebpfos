@@ -1,0 +1,9 @@
+image,variant,function,source_id,section,instruction,source_id_at_call,source_function,actual_id_at_call,actual_function,source_call_position_aligned,same_function_and_interface
+baseline,plain,kmsg_dump_rewind,5179,.text,214,28916,bpf_ebpfos_kop_percpu_area_read32,28916,bpf_ebpfos_kop_percpu_area_read32,True,True
+baseline,plain,kmsg_dump_rewind,5179,.text,347,28916,bpf_ebpfos_kop_percpu_area_read32,28916,bpf_ebpfos_kop_percpu_area_read32,True,True
+baseline,E,kmsg_dump_rewind,5179,.text,214,28916,bpf_ebpfos_kop_percpu_area_read32,28916,bpf_ebpfos_kop_percpu_area_read32,True,True
+baseline,E,kmsg_dump_rewind,5179,.text,347,28916,bpf_ebpfos_kop_percpu_area_read32,28916,bpf_ebpfos_kop_percpu_area_read32,True,True
+candidate,plain,kmsg_dump_rewind,5179,.text,214,28916,bpf_ebpfos_kop_percpu_area_read32,28917,bpf_ebpfos_kop_percpu_area_read32,True,True
+candidate,plain,kmsg_dump_rewind,5179,.text,347,28916,bpf_ebpfos_kop_percpu_area_read32,28917,bpf_ebpfos_kop_percpu_area_read32,True,True
+candidate,E,kmsg_dump_rewind,5179,.text,214,28916,bpf_ebpfos_kop_percpu_area_read32,28917,bpf_ebpfos_kop_percpu_area_read32,True,True
+candidate,E,kmsg_dump_rewind,5179,.text,347,28916,bpf_ebpfos_kop_percpu_area_read32,28917,bpf_ebpfos_kop_percpu_area_read32,True,True

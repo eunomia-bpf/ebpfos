@@ -1,0 +1,4 @@
+image,KVM,cpus,memory_MiB,load_requests,diagnostic_retry_attempts,verifier_attempts,kernel_SHA256,target_body_execution
+baseline,True,4,2048,2,0,2,57888cbeca9c2d132547d23bdbc0c4a189f5a4dea817e9349823d5e0b861f119,False
+candidate,True,4,2048,2,0,2,3d7f49626b880bcf0bb3880375b04c0e04145fb24f53753204524ed97887d303,False
+original-WK-class,True,4,2048,114,0,114,f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3,False

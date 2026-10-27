@@ -1,0 +1,4 @@
+function,id,archive,load_id,raw_rc,body,independent_root,raw_triplet_reparsed,new_KVM_run
+init_dl_rq,4693,/workspaces/repository/results/wk-ready-shared-fields-20261026-wave04/kvm/batch-f08d65ef84344e41bb9be7fbce18a265-0-0-output.tar.gz,4693,0,not_checked,False,True,False
+clockevents_config,6564,/workspaces/repository/results/wk-ready-shared-fields-20261026-wave04/kvm/batch-f08d65ef84344e41bb9be7fbce18a265-0-22-output.tar.gz,6564,0,not_checked,False,True,False
+ftrace_test_record,6916,/workspaces/repository/results/wk-ready-shared-fields-20261026-wave05/kvm/batch-ba7eb537144a40e283cd20e804bd5260-0-3-output.tar.gz,6916,0,admitted,True,True,False

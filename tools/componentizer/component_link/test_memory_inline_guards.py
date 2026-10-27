@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Explicit NULL checks preserve memory contracts when inlining needs a guard."""
+"""Missing source NULL proofs retain calls without adding a failure edge."""
 from pathlib import Path
 import argparse,gzip,json,os,re,subprocess
 p=argparse.ArgumentParser(description=__doc__)
@@ -11,12 +11,10 @@ run('join',['llvm-link-18',a.bindings,a.input,'-o',a.out/'input.bc']);run('guard
 def body(n):
  m=re.search(r'^define[^\n]*@'+n+r'\([^\n]*\{\n(.*?)^}',s,re.M|re.S);assert m,n;return m[1]
 for n,target in {'unchecked':'writer','assumed':'writer','stale':'writer','partial':'writer','nullable_input':'writer','nonnull_other':'two','unchecked_other':'two','ephemeral':'writer'}.items():
- b=body(n);assert '@'+target+'('not in b,n;assert re.search(r'%memory.contract.null\S* = icmp eq ptr',b),n;rows.append(dict(case=n,inlined=True,explicit_check=True))
+ b=body(n);assert '@'+target+'('in b,n;assert 'memory.contract.null'not in b,n;rows.append(dict(case=n,inlined=False,explicit_check=False,contract_retained=True))
 for n in ['guarded','returned','selected','each_arm','checked_input','guarded_input','inferred_other']:
  assert 'memory.contract.null'not in body(n),n;rows.append(dict(case=n,explicit_check=False,source_proof_reused=True))
 for n,target in [('typed_other','typed'),('scope_contract','contextual')]:assert '@'+target+'('in body(n),n;rows.append(dict(case=n,contract_retained=True))
-assert '.ebpfos.exceptions'in s and 'asm_exc_invalid_op'in s
-# New terminal edges invalidate optimization promises through source callers.
-for n in ['unchecked','ephemeral','ephemeral_helper']:
- definition=next(l for l in s.splitlines()if l.startswith('define ')and '@'+n+'('in l);idx=re.search(r'#(\d+)',definition);attrs=dict(re.findall(r'^attributes #(\d+) = (.*)$',s,re.M));assert not idx or all(t not in attrs[idx[1]]for t in ['willreturn','speculatable','memory(none)']),n
+assert 'memory.contract.null'not in s
+assert b'TYPED_MEMORY_NONNULL_CHECK'not in gzip.decompress((a.out/'guards.log.gz').read_bytes())
 run('repeat',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/'after.ll','-o',a.out/'repeat.bc']);run('repeat-equal',['llvm-diff-18',a.out/'after.ll',a.out/'repeat.bc']);(a.out/'summary.json').write_text(json.dumps(rows,indent=2));print('guard controls',len(rows),flush=True)

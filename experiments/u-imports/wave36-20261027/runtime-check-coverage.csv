@@ -1,0 +1,4 @@
+option,observed_type_logs,guarded_observations,complete_log_coverage,after_recompiled
+A,1583,53,False,False
+B,1501,59,False,False
+C,117,5,False,False

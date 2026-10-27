@@ -1,0 +1,115 @@
+id,function,before_body,after_body,before_rc,after_rc,before_root,after_root,body_gain,raw_zero_return_gain,complete_with_root_gain,before_failure,after_failure,after_message,after_stock_verifier_attempted,raw_triplet_complete,new_F_grant,target_body_execution
+10456,perf_event_set_state,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_706572665f6576656e745f7365745f7374617465'),True,True,False,False
+10499,add_event_to_ctx,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6164645f6576656e745f746f5f637478'),True,True,False,False
+10697,perf_output_skip,not_checked,not_checked,-13,-22,False,False,0,0,0,btf_metadata,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+10865,page_cache_prev_miss,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+10866,page_cache_next_miss,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+11497,snapshot_page,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_736e617073686f745f70616765'),True,True,False,False
+11580,read_ahead_kb_store,rejected,rejected,-13,-22,False,False,0,0,0,memory_write_authority,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_6b737472746f756c6c'),True,True,False,False
+11671,pcpu_alloc_area,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_706370755f616c6c6f635f61726561'),True,True,False,False
+11676,pcpu_free_area,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_706370755f667265655f61726561'),True,True,False,False
+11680,pcpu_chunk_refresh_hint,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_706370755f6368756e6b5f726566726573685f68696e74'),True,True,False,False
+11693,pcpu_block_update_hint_alloc,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_706370755f626c6f636b5f7570646174655f68696e745f616c6c6f63'),True,True,False,False
+11821,vma_interval_tree_insert,rejected,rejected,-13,-13,False,False,0,0,0,memory_bounds,memory_bounds,access beyond struct rb_node at off 24 size 8,True,True,False,False
+11823,vma_interval_tree_remove,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",True,True,False,False
+11827,vma_interval_tree_insert_after,rejected,rejected,-13,-13,False,False,0,0,0,memory_write_authority,memory_write_authority,pointer store: destination is not writable,True,True,False,False
+11828,anon_vma_interval_tree_insert,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_616e6f6e5f766d615f696e74657276616c5f747265655f696e73657274'),True,True,False,False
+11830,anon_vma_interval_tree_remove,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",True,True,False,False
+12080,find_vma_prev,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+12371,__remove_shared_vm_struct,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",True,True,False,False
+12372,__vma_link_file,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",True,True,False,False
+12395,find_mergeable_anon_vma,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+1459,cacheinfo_amd_init_llc_id,not_checked,not_checked,-7,-22,False,False,0,0,0,verifier_limit,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+1464,init_intel_cacheinfo,not_checked,not_checked,-22,-22,False,False,0,0,0,offset_bounds,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+1472,init_scattered_cpuid_features,not_checked,not_checked,-13,-22,False,False,0,0,0,field_authority,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+14768,stable_page_flags,rejected,rejected,-22,-22,False,False,0,0,0,offset_bounds,offset_bounds,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,True,True,False,False
+1506,default_init,rejected,rejected,-13,-22,False,False,0,0,0,memory_write_authority,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+15093,match_token,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,R7 invalid mem access 'scalar',True,True,False,False
+15103,prandom_bytes_state,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,True,True,False,False
+15180,xas_next_entry,not_checked,not_checked,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+15301,rht_bucket_nested,rejected,rejected,-13,-22,False,False,0,0,0,pointer_provenance,memory_bounds,"invalid access to memory, mem_size=0 off=0 size=64",True,True,False,False
+1533,x86_match_min_microcode_rev,rejected,rejected,-13,-22,False,False,0,0,0,memory_bounds,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+15535,zlib_inflate,rejected,rejected,-13,-13,False,False,0,0,0,memory_write_authority,memory_write_authority,R5 cannot write into rdonly_untrusted_mem,True,True,False,False
+15681,ZSTD_decodeSeqHeaders,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first",True,True,False,False
+15728,xz_dec_lzma2_run,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_787a5f6465635f6c7a6d61325f72756e'),True,True,False,False
+15729,lzma_main,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6c7a6d615f6d61696e'),True,True,False,False
+15735,xz_dec_bcj_run,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_787a5f6465635f62636a5f72756e'),True,True,False,False
+16053,acpi_set_modalias,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,R1 invalid mem access 'scalar',True,True,False,False
+1763,collect_cpu_info,rejected,rejected,-13,-22,False,False,0,0,0,memory_write_authority,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+17802,tty_encode_baud_rate,rejected,rejected,-13,-22,False,False,0,0,0,memory_write_authority,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+18354,early_serial8250_rs2_setup,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6561726c795f73657269616c383235305f7273325f7365747570'),True,True,False,False
+18355,early_serial8250_setup,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6561726c795f73657269616c383235305f7365747570'),True,True,False,False
+18358,init_port,not_checked,not_checked,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+18359,early_serial8250_write,rejected,rejected,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#3 ('__wk_btf_73657269616c5f70757463'),True,True,False,False
+18360,serial_putc,not_checked,not_checked,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+18498,device_store_ulong,not_checked,not_checked,-13,-13,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6465766963655f73746f72655f756c6f6e67'),True,True,False,False
+18499,device_store_int,not_checked,not_checked,-13,-13,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6465766963655f73746f72655f696e74'),True,True,False,False
+20415,get_options,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,R7 invalid mem access 'scalar',True,True,False,False
+20614,mas_prev,not_checked,not_checked,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+20615,mas_prev_setup,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6d61735f707265765f7365747570'),True,True,False,False
+20616,mas_prev_slot,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6d61735f707265765f736c6f74'),True,True,False,False
+20619,mas_walk,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6d61735f77616c6b'),True,True,False,False
+20621,mas_next,not_checked,not_checked,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+20622,mas_next_setup,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6d61735f6e6578745f7365747570'),True,True,False,False
+20623,mas_next_slot,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6d61735f6e6578745f736c6f74'),True,True,False,False
+20629,mas_prev_range,not_checked,not_checked,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+20632,mas_next_range,not_checked,not_checked,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+20633,mas_find_rev,not_checked,not_checked,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+20634,mas_find_rev_setup,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6d61735f66696e645f7265765f7365747570'),True,True,False,False
+20635,mas_find_range_rev,not_checked,not_checked,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+20636,mas_find_range,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6d61735f66696e645f72616e6765'),True,True,False,False
+20637,mas_find,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_6d61735f66696e64'),True,True,False,False
+20835,xas_load,rejected,rejected,-13,-22,False,False,0,0,0,pointer_provenance,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+20847,xas_find,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_7861735f66696e64'),True,True,False,False
+20854,__xa_set_mark,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+20865,__xa_clear_mark,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+20866,__xas_prev,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_5f5f7861735f70726576'),True,True,False,False
+20867,__xas_next,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_5f5f7861735f6e657874'),True,True,False,False
+20933,insn_get_immediate,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_696e736e5f6765745f696d6d656469617465'),True,True,False,False
+20937,insn_get_length,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_696e736e5f6765745f6c656e677468'),True,True,False,False
+20938,insn_decode,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_696e736e5f6465636f6465'),True,True,False,False
+21096,__ebpfos_callback_64,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,R8 invalid mem access 'scalar',True,True,False,False
+2112,x86_fwspec_is_ioapic,rejected,rejected,-13,-22,False,False,0,0,0,memory_bounds,pointer_provenance,R1 type=scalar expected=fp,True,True,False,False
+2113,x86_fwspec_is_hpet,rejected,rejected,-13,-22,False,False,0,0,0,memory_bounds,pointer_provenance,R1 type=scalar expected=fp,True,True,False,False
+21140,__ebpfos_callback_108,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,R8 invalid mem access 'scalar',True,True,False,False
+2316,emulate_push_stack,not_checked,not_checked,-13,-22,False,False,0,0,0,pointer_provenance,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+2319,push_emulate_op,rejected,rejected,-13,-13,False,False,0,0,0,offset_bounds,offset_bounds,"R2 is ptr_pt_regs invalid variable offset: off=0, var_off=(0x0; 0xff)",True,True,False,False
+235,decode_branch_type,not_checked,not_checked,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+289,amd_pmu_lbr_del,rejected,rejected,-13,-22,False,False,0,0,0,pointer_provenance,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+3599,param_set_ulong,rejected,rejected,-13,-22,False,False,0,0,0,pointer_provenance,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_6b737472746f756c6c'),True,True,False,False
+3604,param_set_long,rejected,rejected,-13,-22,False,False,0,0,0,pointer_provenance,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_6b737472746f6c6c'),True,True,False,False
+4486,update_deadline,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,arg#1 fixed memory cannot erase typed write authority,True,True,False,False
+4489,__dequeue_entity,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R5 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",True,True,False,False
+4519,place_entity,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,arg#1 fixed memory cannot erase typed write authority,True,True,False,False
+4577,init_rt_rq,not_checked,not_checked,-13,-22,False,False,0,0,0,field_authority,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+4591,yield_task_rt,not_checked,not_checked,-22,-22,False,False,0,0,0,offset_bounds,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+4693,init_dl_rq,not_checked,not_checked,0,-22,False,False,0,-1,0,global_linkage,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+5179,kmsg_dump_rewind,rejected,rejected,-22,-22,False,False,0,0,0,loop_bound,loop_bound,infinite loop detected at insn 8,True,True,False,False
+5238,devkmsg_llseek,rejected,rejected,-22,-22,False,False,0,0,0,loop_bound,loop_bound,infinite loop detected at insn 19,True,True,False,False
+5297,desc_make_final,not_checked,not_checked,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+5298,desc_update_last_finalized,not_checked,not_checked,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+5305,prb_read_valid,not_checked,not_checked,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+5306,prb_read_valid_info,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",True,True,False,False
+5307,prb_first_valid_seq,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",True,True,False,False
+5308,prb_next_seq,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",True,True,False,False
+542,intel_pmu_pebs_add,rejected,rejected,-13,-22,False,False,0,0,0,pointer_provenance,btf_prototype,arg#1 fixed memory cannot erase typed write authority,True,True,False,False
+543,pebs_update_state,not_checked,not_checked,-13,-22,False,False,0,0,0,pointer_provenance,btf_prototype,arg#1 fixed memory cannot erase typed write authority,True,True,False,False
+545,intel_pmu_pebs_del,rejected,rejected,-13,-22,False,False,0,0,0,pointer_provenance,btf_prototype,arg#1 fixed memory cannot erase typed write authority,True,True,False,False
+5886,rcu_watching_snap_save,rejected,rejected,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f726561645f72656c61746976655f33325f61345f766f6c6174696c65'),True,True,False,False
+5948,rcu_segcblist_advance,not_checked,not_checked,-13,-22,False,False,0,0,0,btf_metadata,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+6417,ktime_get_coarse_ts64,rejected,rejected,-13,-22,False,False,0,0,0,memory_write_authority,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+6564,clockevents_config,not_checked,not_checked,0,-22,False,False,0,-1,0,global_linkage,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+6834,__ftrace_hash_rec_update,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,R2 invalid mem access 'scalar',True,True,False,False
+6875,ftrace_hash_rec_update_modify,rejected,rejected,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,R9 invalid mem access 'scalar',True,True,False,False
+6915,ftrace_update_record,rejected,rejected,-13,-22,False,False,0,0,0,memory_write_authority,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+6916,ftrace_test_record,admitted,rejected,0,-22,True,False,-1,-1,-1,,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+7096,rb_flush_buffer_cb,not_checked,not_checked,-13,-13,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_72625f666c7573685f6275666665725f6362'),True,True,False,False
+7826,filter_build_regex,not_checked,not_checked,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False
+7861,event_trigger_parse_num,rejected,rejected,-13,-22,False,False,0,0,0,pointer_provenance,pointer_provenance,R1 type=scalar expected=fp,True,True,False,False
+8677,collect_linked_regs,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_636f6c6c6563745f6c696e6b65645f72656773'),True,True,False,False
+8868,bpf_list_pop_back,rejected,rejected,-13,-22,False,False,0,0,0,memory_write_authority,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+8869,bpf_list_pop_front,rejected,rejected,-13,-22,False,False,0,0,0,memory_write_authority,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+8997,bpf_ktime_get_coarse_ns,admitted,admitted,-13,-22,True,True,0,0,0,memory_write_authority,btf_prototype,arg#0 fixed memory cannot erase typed write authority,True,True,False,False
+9615,btf_member_is_reg_int,rejected,rejected,-13,-22,False,False,0,0,0,pointer_provenance,memory_bounds,"invalid access to memory, mem_size=0 off=0 size=248",True,True,False,False
+9861,range_it_remove,not_checked,not_checked,-22,-22,False,False,0,0,0,btf_prototype,btf_prototype,Caller passes invalid args into func#1 ('__wk_btf_72616e67655f69745f72656d6f7665'),True,True,False,False
+9865,range_it_insert,not_checked,not_checked,-13,-13,False,False,0,0,0,pointer_provenance,pointer_provenance,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",True,True,False,False

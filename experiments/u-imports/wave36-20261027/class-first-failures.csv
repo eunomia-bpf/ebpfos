@@ -1,0 +1,18 @@
+variant,rank,failure_class,functions,scope
+before,1,pointer_provenance,46,114 observed guarded closed-load preparations
+before,2,btf_prototype,39,114 observed guarded closed-load preparations
+before,3,memory_write_authority,11,114 observed guarded closed-load preparations
+before,4,memory_bounds,4,114 observed guarded closed-load preparations
+before,5,offset_bounds,4,114 observed guarded closed-load preparations
+before,6,btf_metadata,2,114 observed guarded closed-load preparations
+before,7,field_authority,2,114 observed guarded closed-load preparations
+before,8,global_linkage,2,114 observed guarded closed-load preparations
+before,9,loop_bound,2,114 observed guarded closed-load preparations
+before,10,verifier_limit,1,114 observed guarded closed-load preparations
+before,11,complete load,1,114 observed guarded closed-load preparations
+after,1,btf_prototype,67,114 observed guarded closed-load preparations
+after,2,pointer_provenance,38,114 observed guarded closed-load preparations
+after,3,memory_bounds,3,114 observed guarded closed-load preparations
+after,4,memory_write_authority,2,114 observed guarded closed-load preparations
+after,5,offset_bounds,2,114 observed guarded closed-load preparations
+after,6,loop_bound,2,114 observed guarded closed-load preparations

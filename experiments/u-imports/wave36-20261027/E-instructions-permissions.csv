@@ -1,0 +1,3 @@
+image,function,complete_plain_E_instructions_equal,plain_E_permissions_equal,instruction_bytes,unchanged_from_saved_WK,new_inserted_checks
+baseline,kmsg_dump_rewind,True,True,13000,False,0
+candidate,kmsg_dump_rewind,True,True,13000,False,0
