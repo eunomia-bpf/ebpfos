@@ -1,0 +1,3 @@
+run,tests,returncode,result
+03,249,1,fixture wrongly expected no direct target reference after Clang constant folding
+05,249,0,pass; no skips

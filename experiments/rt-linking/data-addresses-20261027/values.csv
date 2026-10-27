@@ -1,0 +1,5 @@
+cohort,names,before,after,gains,losses,scope
+image,20965,14582,14592,10,0,conditional private initializer subcheck; other link checks required
+3707,3707,3035,3035,0,0,conditional private initializer subcheck; other link checks required
+1465,1465,1349,1349,0,0,conditional private initializer subcheck; other link checks required
+1997,1997,1831,1831,0,0,conditional private initializer subcheck; other link checks required

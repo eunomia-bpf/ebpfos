@@ -1,0 +1,5 @@
+variable
+inat_avx_tables
+inat_escape_tables
+inat_group_tables
+inat_xop_tables

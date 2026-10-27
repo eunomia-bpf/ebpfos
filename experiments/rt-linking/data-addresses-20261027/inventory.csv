@@ -1,0 +1,3 @@
+source,readonly_records,before,after,gains,private_gains,losses,scope
+canonical,13589,13313,13336,23,19,0,value predicate only; original alias/owner/storage checks not granted
+configured,15559,12504,12514,10,6,0,value predicate only; original alias/owner/storage checks not granted

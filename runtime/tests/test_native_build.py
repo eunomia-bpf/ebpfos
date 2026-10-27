@@ -242,6 +242,91 @@ class NativeSource(unittest.TestCase):
         self.assertNotEqual(q.returncode,0)
         self.assertIn(b'original source storage',q.stderr)
 
+    def public_address_text(self):
+        return ('volatile int target=7;volatile int other=7;'
+                'volatile int *const shared=&target;'
+                'int entry(void){return **(volatile int *volatile const *)&shared;}void set_target(int x){target=x;}')
+
+    def test_public_data_address_keeps_original_live_allocation(self):
+        text=self.public_address_text()
+        q,ir=self.public_data_fixture(text,text.replace('target=7','target=99'))
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('@target',ir)
+        (self.root/'main.c').write_text('void set_target(int);int entry(void),version_0(void);int main(void){if(version_0()!=7)return 1;set_target(31);return entry()!=31||version_0()!=31;}')
+        q=self.run_command('clang-18',self.root/'native.bc',self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_public_data_address_accepts_declaration_of_original(self):
+        text=self.public_address_text()
+        q,_=self.public_data_fixture(text,text.replace('volatile int target=7;','extern volatile int target;'))
+        self.assertEqual(q.returncode,0,q.stderr)
+
+    def test_public_data_address_refuses_changed_allocation_and_weak_target(self):
+        text=self.public_address_text()
+        q,_=self.public_data_fixture(text,text.replace('shared=&target','shared=&other'))
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+        weak=text.replace('volatile int target=7','__attribute__((weak)) volatile int target=7')
+        q,_=self.public_data_fixture(weak)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_data_address_requires_original_definition(self):
+        text=self.public_address_text().replace('volatile int target=7;','extern volatile int target;')
+        q,_=self.public_data_fixture(text)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_data_address_preserves_readonly_target_values_and_types(self):
+        text=('const int target=7;const void *const shared=&target;'
+              'int entry(void){return *(const volatile int *)shared;}')
+        q,_=self.public_data_fixture(text)
+        self.assertEqual(q.returncode,0,q.stderr)
+        for changed in [text.replace('target=7','target=8'),text.replace('const int target','const unsigned int target')]:
+            with self.subTest(changed=changed):
+                q,_=self.public_data_fixture(text,changed)
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_data_address_keeps_opaque_pointer_target_fields(self):
+        text=('struct item {int left,right;};const struct item target={7,9};'
+              'const void *const shared=&target;int entry(void){return ((const volatile struct item *)shared)->left;}')
+        q,_=self.public_data_fixture(text,text.replace('left,right','right,left'))
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_data_address_cycles_compare_every_value(self):
+        text=('struct node {const struct node *next;int value;};extern const struct node b;'
+              'const struct node a={&b,7};const struct node b={&a,9};'
+              'const struct node *const shared=&a;int entry(void){return shared->next->value;}')
+        q,ir=self.public_data_fixture(text)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('@a =',ir)
+        self.assertNotIn('@b =',ir)
+        (self.root/'main.c').write_text('int entry(void),version_0(void);int main(void){return entry()!=9||version_0()!=9;}')
+        q=self.run_command('clang-18',self.root/'native.bc',self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+        for changed in [text.replace('b={&a,9}','b={&a,10}'),text.replace('b={&a,9}','b={&b,9}')]:
+            with self.subTest(changed=changed):
+                q,_=self.public_data_fixture(text,changed)
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
+
+    def test_private_data_address_preserves_original_target_identity(self):
+        text=('int target=7;static int *const shared=&target;'
+              'int *entry(void){return *(int *volatile const *)&shared;}'
+              'extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        source,native,imports=self.record_fixture(text)
+        q,ir=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('@target',ir)
+        (self.root/'main.c').write_text('extern int target;int *version_0(void);int main(void){return version_0()!=&target;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
     def test_public_callback_initializer_uses_original_code_and_state(self):
         q,ir=self.public_data_fixture(self.public_callback_text())
         self.assertEqual(q.returncode,0,q.stderr)

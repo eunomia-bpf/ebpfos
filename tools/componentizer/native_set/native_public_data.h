@@ -5,31 +5,11 @@
 #include "native_public_initializer.h"
 
 namespace ebpfos::native_set {
-// An ordinary export names the original C allocation. It neither copies nor
-// renames storage, so records, unions and per-CPU sections use normal Kbuild
-// relocation handling rather than the narrower private-data alias contract.
-inline bool nativePublicData(llvm::GlobalVariable &global) {
- auto *source=nativeDataSource(global);
- return source && source->getName()==global.getName() &&
-  !global.isDeclaration() && global.hasExternalLinkage() &&
-  !global.isInterposable() && !global.isThreadLocal() &&
-  !global.getAddressSpace() && !global.isExternallyInitialized() &&
-  global.getValueType()->isSized();
-}
-
 // Import an existing ordinary definition before optimization. This compares
 // both physical storage and the complete C type, including union alternatives,
 // bitfields and opaque-pointer pointees. It grants no new memory authority.
 inline bool sameNativePublicData(llvm::GlobalVariable &source,llvm::GlobalVariable &original) {
- if(!nativePublicData(source)||!nativePublicData(original)||
-    source.getName()!=original.getName()||
-    source.getParent()->getDataLayoutStr()!=original.getParent()->getDataLayoutStr()||
-    source.isConstant()!=original.isConstant()||source.getAlign()!=original.getAlign()||
-    source.getSection()!=original.getSection()||
-    !sameObjectStorage(source.getValueType(),original.getValueType(),source.getParent()->getDataLayout()))return false;
- std::set<std::pair<llvm::DIType *,llvm::DIType *>> seen;
- if(!component_link::sameSourceType(nativeDataSource(source)->getType(),
-     nativeDataSource(original)->getType(),seen,true,true))return false;
+ if(!sameNativePublicDataStorage(source,original))return false;
  return !source.isConstant()||sameNativePublicConstant(source.getInitializer(),original.getInitializer(),source,original);
 }
 

@@ -1,0 +1,8 @@
+stage,returncode,result,scope
+export-aliases,0,pass,host cold check; real C aliases; no kernel publication
+wrapper-frontend,0,pass,host cold check; real C aliases; no kernel publication
+original-definitions,0,pass,host cold check; real C aliases; no kernel publication
+original-link,0,pass,host cold check; real C aliases; no kernel publication
+original-optimize,0,pass,host cold check; real C aliases; no kernel publication
+before,1,native read-only import needs its original initializer: ns_entries,host cold check; real C aliases; no kernel publication
+after,0,pass,host cold check; real C aliases; no kernel publication

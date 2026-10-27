@@ -3,6 +3,7 @@
 #include "native_data.h"
 #include "native_alias.h"
 #include "native_public_padding.h"
+#include "native_public_storage.h"
 
 namespace ebpfos::native_set {
 // LLVM permits a global unnamed_addr constant to be merged with equal bytes:
@@ -74,14 +75,49 @@ inline bool sameNativePublicFunctionAddress(const llvm::Function &source,
   named("__ebpfos_native_import_"+source.getName().str())==&original;
 }
 
-inline bool sameNativePublicConstant(const llvm::Constant *source,const llvm::Constant *original,
+using NativeInitializerPairs=std::set<std::pair<const llvm::GlobalVariable *,const llvm::GlobalVariable *>>;
+inline bool sameNativePublicConstantImpl(const llvm::Constant *,const llvm::Constant *,
+ const llvm::GlobalVariable &,const llvm::GlobalVariable &,uint64_t,uint64_t,NativeInitializerPairs &);
+
+// A direct strong public symbol denotes the same original allocation. A
+// declaration contributes no new initializer. Definitions retain the complete
+// storage contract and, for read-only data, their entire initializer graph.
+inline bool sameNativePublicDataAddress(const llvm::GlobalVariable &source,
+ const llvm::GlobalVariable &original,NativeInitializerPairs &active) {
+ using namespace llvm;
+ auto &a=const_cast<GlobalVariable &>(source),&b=const_cast<GlobalVariable &>(original);
+ if(!nativePublicData(b)||!source.hasExternalLinkage()||source.isInterposable()||
+    source.isThreadLocal()||source.getAddressSpace()||source.isExternallyInitialized()||
+    source.getName()!=original.getName()||source.isConstant()!=original.isConstant()||
+    source.getParent()->getDataLayoutStr()!=original.getParent()->getDataLayoutStr())return false;
+ if(source.isDeclaration())
+  return (!source.getAlign()||source.getAlign()==original.getAlign())&&
+   (source.getSection().empty()||source.getSection()==original.getSection())&&
+   sameObjectStorage(source.getValueType(),original.getValueType(),source.getParent()->getDataLayout());
+ if(!sameNativePublicDataStorage(a,b))return false;
+ if(!source.isConstant())return true;
+ auto pair=std::make_pair(&source,&original);
+ // Revisiting an active pair closes a cycle of already checked original
+ // symbols/types. Every remaining field is still compared by its first visit;
+ // failed branches leave no cached success for another path.
+ if(!active.insert(pair).second)return true;
+ bool equal=sameNativePublicConstantImpl(source.getInitializer(),original.getInitializer(),
+  source,original,0,0,active);
+ active.erase(pair);return equal;
+}
+
+inline bool sameNativePublicConstantImpl(const llvm::Constant *source,const llvm::Constant *original,
  const llvm::GlobalVariable &sourceObject,const llvm::GlobalVariable &originalObject,
- uint64_t sourceOffset=0,uint64_t originalOffset=0) {
+ uint64_t sourceOffset,uint64_t originalOffset,NativeInitializerPairs &active) {
  using namespace llvm;
  if(sameNativeConstant(source,original))return true;
  if(!source || !original)return false;
  if(sameNativePublicPaddingByte(source,original,sourceObject,originalObject,sourceOffset,originalOffset))return true;
  if(sameNativeMergeableBytes(source,original))return true;
+ if(auto *global=dyn_cast<GlobalVariable>(source)) {
+  auto *other=dyn_cast<GlobalVariable>(original);
+  return other&&sameNativePublicDataAddress(*global,*other,active);
+ }
  if(isa<ConstantPointerNull>(source))
   return isa<ConstantPointerNull>(original) && source->getType()==original->getType();
  if(auto *function=dyn_cast<Function>(source)) {
@@ -102,9 +138,15 @@ inline bool sameNativePublicConstant(const llvm::Constant *source,const llvm::Co
   auto a=nativeInitializerElementOffset(*source,i,sourceObject.getParent()->getDataLayout());
   auto b=nativeInitializerElementOffset(*original,i,originalObject.getParent()->getDataLayout());
   if(!a || !b || *a>UINT64_MAX-sourceOffset || *b>UINT64_MAX-originalOffset)return false;
-  if(!sameNativePublicConstant(source->getAggregateElement(i),original->getAggregateElement(i),
-      sourceObject,originalObject,sourceOffset+*a,originalOffset+*b))return false;
+  if(!sameNativePublicConstantImpl(source->getAggregateElement(i),original->getAggregateElement(i),
+      sourceObject,originalObject,sourceOffset+*a,originalOffset+*b,active))return false;
  }
  return true;
+}
+inline bool sameNativePublicConstant(const llvm::Constant *source,const llvm::Constant *original,
+ const llvm::GlobalVariable &sourceObject,const llvm::GlobalVariable &originalObject,
+ uint64_t sourceOffset=0,uint64_t originalOffset=0) {
+ NativeInitializerPairs active;
+ return sameNativePublicConstantImpl(source,original,sourceObject,originalObject,sourceOffset,originalOffset,active);
 }
 } // namespace ebpfos::native_set

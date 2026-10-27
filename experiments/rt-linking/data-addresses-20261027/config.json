@@ -1,0 +1,29 @@
+{
+  "mode": "exact public data addresses in original allocation initializers",
+  "kernel": "retained Linux 7.1.8 #18 SMP PREEMPT",
+  "compiler": "Ubuntu Clang/LLVM/LLD 18.1.3",
+  "interfaces": [
+    "runtime.link.api.Session",
+    "python3 tools/rt.py session"
+  ],
+  "original_names": 20965,
+  "frozen_names": [
+    3707,
+    1997,
+    1465
+  ],
+  "kernel_links": 0,
+  "kvm_runs": 0,
+  "new_installed_bindings": 0,
+  "new_target_ebpf_admissions": 0,
+  "raw": [
+    "results/rt-data-addresses-20261027-01/",
+    "results/rt-data-addresses-20261027-02/",
+    "results/rt-data-addresses-20261027-03/",
+    "results/rt-data-addresses-20261027-04/",
+    "results/rt-data-addresses-20261027-05/",
+    "results/rt-data-addresses-20261027-06/",
+    "results/rt-data-addresses-20261027-07/"
+  ],
+  "scope": "link-time value checks and complete unchanged-source host preflight"
+}
