@@ -1,0 +1,8 @@
+arm,raw_output,visit,mount_id,device,path
+oracle,devpts-mounts-0.txt.gz,0,16,0:13,/dev/pts
+F1,devpts-background.txt.gz,0,16,0:13,/dev/pts
+F1,devpts-mounts-0.txt.gz,0,16,0:13,/dev/pts
+F1,devpts-mounts-0.txt.gz,1,16,0:13,/dev/pts
+F1,devpts-mounts-1.txt.gz,0,16,0:13,/dev/pts
+F1,devpts-mounts-1.txt.gz,1,16,0:13,/dev/pts
+F1,devpts-mounts-2.txt.gz,0,16,0:13,/dev/pts

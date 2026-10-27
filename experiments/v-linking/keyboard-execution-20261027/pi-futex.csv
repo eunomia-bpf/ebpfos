@@ -1,0 +1,13 @@
+arm,raw_output,mode,trylock_errno,foreign_unlock_errno,recursive_errno,final_payload,final_word,binding,scope
+oracle,workload.stdout.gz,0,11,1,35,23,0,private,matching futex address/op and sleeping S state are tested in userspace before owner release; no priority-boost proof
+oracle,workload.stdout.gz,1,11,1,35,23,0,shared file aliases,matching futex address/op and sleeping S state are tested in userspace before owner release; no priority-boost proof
+F1,workload0.stdout.gz,0,11,1,35,23,0,private,matching futex address/op and sleeping S state are tested in userspace before owner release; no priority-boost proof
+F1,workload0.stdout.gz,1,11,1,35,23,0,shared file aliases,matching futex address/op and sleeping S state are tested in userspace before owner release; no priority-boost proof
+F1,workload1.stdout.gz,0,11,1,35,23,0,private,matching futex address/op and sleeping S state are tested in userspace before owner release; no priority-boost proof
+F1,workload1.stdout.gz,1,11,1,35,23,0,shared file aliases,matching futex address/op and sleeping S state are tested in userspace before owner release; no priority-boost proof
+F1,workload2.stdout.gz,0,11,1,35,23,0,private,matching futex address/op and sleeping S state are tested in userspace before owner release; no priority-boost proof
+F1,workload2.stdout.gz,1,11,1,35,23,0,shared file aliases,matching futex address/op and sleeping S state are tested in userspace before owner release; no priority-boost proof
+F1,workload3.stdout.gz,0,11,1,35,23,0,private,matching futex address/op and sleeping S state are tested in userspace before owner release; no priority-boost proof
+F1,workload3.stdout.gz,1,11,1,35,23,0,shared file aliases,matching futex address/op and sleeping S state are tested in userspace before owner release; no priority-boost proof
+F1,workload4.stdout.gz,0,11,1,35,23,0,private,matching futex address/op and sleeping S state are tested in userspace before owner release; no priority-boost proof
+F1,workload4.stdout.gz,1,11,1,35,23,0,shared file aliases,matching futex address/op and sleeping S state are tested in userspace before owner release; no priority-boost proof

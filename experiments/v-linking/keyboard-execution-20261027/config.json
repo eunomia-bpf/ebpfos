@@ -1,0 +1,472 @@
+{
+  "raw": "results/v-keyboard-execution-20261027",
+  "order": [
+    "fresh separate native oracle",
+    "full F1",
+    "16-cycle layout epoch and native control",
+    "128 changing tasks and native control"
+  ],
+  "prior_experiment": "experiments/v-linking/robust-pi-execution-20261027/config.json",
+  "F1_source_image_reference": "experiments/v-linking/f1-no-cf-entries-20261026/config.json",
+  "F1_launch": "results/v-keyboard-execution-20261027/f1/replay-config.json",
+  "F1_report": "results/v-keyboard-execution-20261027/f1-report-config.json",
+  "oracle_launch": "results/v-keyboard-execution-20261027/oracle-config.json",
+  "epoch_launch": "results/v-keyboard-execution-20261027/epoch/launch-config.json",
+  "task_launch": "results/v-keyboard-execution-20261027/task/launch-config.json",
+  "epoch_source_reference": "experiments/v-linking/private-record-epoch-20261027/config.json",
+  "task_source_reference": "experiments/v-linking/private-task-routes-20261027/config.json",
+  "controller_reference": "experiments/v-linking/repeated-execution-20261027/config.json",
+  "F1_kernel_base": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0 plus recorded generic entry-offset header",
+  "epoch_task_kernel_base": "ecf32b0ce3f74628198eb9aaa82337b9909ca04a plus recorded cold journal overlay",
+  "full_current_kernel_executed": false,
+  "source_change": "runtime/measure/native_subsystems.c adds raw/translated emulated keyboard input and console restoration; runtime/measure/native_keyboard.py supplies existing QMP input events at guest ready messages; no Linux body changes",
+  "workload_compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "native_version_compiler": "retained Ubuntu Clang/LLVM 18.1.3",
+  "F1_manager_controller_compiler": "retained Ubuntu Clang/LLVM 18.1.3",
+  "epoch_task_controller_compiler": "retained Ubuntu cc 13.3.0",
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "minimum_available_gb": 6,
+  "scratch_cap_bytes": 40000000000,
+  "trace_scope": "all",
+  "baseline_trace": "results/v-robust-pi-execution-20261027/f1/native-link",
+  "mount_operations": [
+    "new tmpfs mount",
+    "MS_PRIVATE propagation",
+    "new and restored mount IDs",
+    "create shared file",
+    "bind mount",
+    "move mount",
+    "shared file inode/device and bytes",
+    "read-only bind remount",
+    "EROFS write refusal",
+    "original mount remains writable",
+    "changed bytes visible through read-only bind",
+    "syncfs",
+    "unmount both mounts",
+    "restore underlying mount IDs and remove temporary directories"
+  ],
+  "mount_namespace_scope": "existing shared guest mount namespace; no new namespace or per-task mount view; MS_PRIVATE only controls propagation",
+  "mount_assertions_per_round": 31,
+  "mount_calls_background": true,
+  "foreground_assertions_per_window": 934,
+  "background_assertions_per_round": 870,
+  "coverage_attribution": "same images, versions, controller and trace settings; additional emulated keyboard workload, host ready/response waits and different scheduling; no isolated compiler gain or per-call-cost result",
+  "epoch_cycles": 16,
+  "epoch_kernel_log_parameter": "log_buf_len=1M",
+  "complete_epoch_assertions": 5270,
+  "complete_getter_progress_rows": 98,
+  "changed_tasks": 128,
+  "changed_source_units": 1,
+  "source_return_deltas": [
+    1,
+    2
+  ],
+  "native_staged_exceptions": true,
+  "new_Linux_source_ebpf_admissions": 0,
+  "new_native_bindings": 0,
+  "new_kernel_links": 0,
+  "new_compiler_rules": 0,
+  "new_function_body_checks": 0,
+  "host_tests": 13,
+  "frozen_scope": "twelve unchanged native source-plan comparisons; not verified-entry installation or replay",
+  "frozen_historical_names": "experiments/v-linking/f1-closed-abi-20261026/reference-cohorts.csv",
+  "frozen_latest_names": "experiments/wk-whole-kernel/link-census/20261026T031352Z/next-frozen-names.json",
+  "latest_refusals": "latest-refusals.csv preserves existing refusals with zero new source-plan losses",
+  "replay": "results/v-keyboard-execution-20261027/replay",
+  "open": [
+    "invocation of every historical selection",
+    "general type-version admission and populations",
+    "active Intel hardware contexts and NMI/MCE injection",
+    "general public or indirect task routes",
+    "mapped-control module append/retirement coverage",
+    "per-call baseline comparison"
+  ],
+  "failures": [
+    {
+      "attempt": "oracle-marker-prefix",
+      "controller_rc": 2,
+      "errno": "stale errno2 is not the timeout cause",
+      "diagnostic": "guest ready marker follows BIOS ANSI bytes on the same serial line; startswith parser sends zero QMP commands; input read times out with zero bytes",
+      "repair": "find the ready marker within the completed serial line; preserve exact command and guest-byte validation"
+    }
+  ],
+  "previous_trace_buffer_kib_per_cpu": 8192,
+  "scope": "Emulated PS2 keyboard input during foreground F1 and single-owner epoch/task background pressure, with all existing API callers; frozen native versions, migration and task routes",
+  "trace_buffer_kib_per_cpu_requested": 65536,
+  "trace_buffer_kib_per_cpu_actual": 65538,
+  "trace_buffer_kib_total_actual": 262152,
+  "full_body_invocation_proven": false,
+  "additional_foreground_assertions_per_round": 22,
+  "additional_background_assertions_per_round": 22,
+  "map_program_results": [
+    42,
+    73,
+    0,
+    91
+  ],
+  "map_program_positive_instructions": 11,
+  "map_program_positive_processed_instructions": 10,
+  "map_program_negative_processed_instructions": 7,
+  "map_program_verifier_budget": 1000000,
+  "map_program_negative_errno": 13,
+  "map_program_scope": "handwritten API fixtures; no original Linux-source eBPF admission",
+  "workload_build": {
+    "command": [
+      "cc",
+      "-static",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-pthread",
+      "runtime/measure/native_subsystems.c",
+      "-o",
+      "/var/tmp/ebpfos-v-f1/keyboard-execution/native-subsystems"
+    ],
+    "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "console_cleanup_max_sleeps": 100,
+  "console_cleanup_sleep_ns": 10000000,
+  "measured_source_snapshot": "results/v-keyboard-execution-20261027/measured-source.c.gz",
+  "measured_binary_snapshot": "results/v-keyboard-execution-20261027/measured-native-subsystems.gz",
+  "cpu_lifecycle_foreground_cpu": 3,
+  "cpu_lifecycle_background_cpu": 2,
+  "cpu_lifecycle_steps": [
+    "read online 1",
+    "write offline 0",
+    "read offline 0",
+    "write online 1",
+    "read online 1",
+    "save observed affinity",
+    "bind caller to restarted CPU",
+    "sched_getcpu equals restarted CPU",
+    "restore observed affinity"
+  ],
+  "cpu_scope": "OS offline/online of existing QEMU CPUs; no physical CPU addition/removal or QMP device hotplug; foreground and background have distinct CPU owners",
+  "F1_foreground_cpu3_cycles": 5,
+  "all_guest_final_online_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "sysfs_objects": 11,
+  "sysfs_read_attributes_per_round": 103,
+  "sysfs_evaluated_acpi_statuses": 0,
+  "ACPI_namespace_available": false,
+  "ACPI_boot_error": "AE_BAD_PARAMETER during region initialization; unable to load System Description Tables",
+  "ACPI_failure_cause_isolated": false,
+  "sysfs_scope": "Count/completion readbacks are compared; dynamic attribute values are not compared byte for byte; no state-changing sysfs writes added",
+  "perf_group_events": [
+    "PERF_COUNT_SW_PAGE_FAULTS",
+    "PERF_COUNT_SW_CONTEXT_SWITCHES"
+  ],
+  "perf_sample_period": 1,
+  "perf_sample_fields": [
+    "TID",
+    "ADDR",
+    "PERIOD"
+  ],
+  "perf_target_pages": 16,
+  "perf_expected_page_mask": 65535,
+  "perf_data_pages": 8,
+  "perf_scope": "software events only; samples match caller PID/TID and all target page addresses; counter values/times are diagnostic, not per-call costs",
+  "tty_assertions_per_round": 49,
+  "tty_canonical_cases": [
+    "erase ab-DEL-c-newline to ac-newline",
+    "kill old-CTRL-U-new-newline to new-newline",
+    "word erase first second-CTRL-W-last-newline to first last-newline",
+    "end-CTRL-D returns three bytes without newline",
+    "empty CTRL-D returns zero bytes"
+  ],
+  "tty_packet_observations": [
+    "STOP=4",
+    "START=8",
+    "FLUSHREAD|FLUSHWRITE=3",
+    "DATA=0 followed by tty-output-CR-LF"
+  ],
+  "tty_packet_flags_union": 15,
+  "tty_converted_output_bytes": 12,
+  "tty_slave_lock_errno": 5,
+  "tty_peer_scope": "TIOCGPTPEER opens the same device/inode without pathname lookup; existing open slave remains available during the lock",
+  "tty_scope": "userspace checks on fresh private PTYs in foreground and background; no hardware input injection, controlling-terminal job-control or new namespace claim",
+  "trace_written_entries": 5384093,
+  "trace_retained_entries": 5384093,
+  "trace_overwritten_entries": 0,
+  "source_body_observations": 1878,
+  "newly_retained_source_bodies": 76,
+  "previous_bodies_absent": 1,
+  "historical_selection_evidence": {
+    "own_native_body_observed": 1873,
+    "only_containing_body_observed": 166,
+    "no_retained_body_entry": 12596
+  },
+  "F1_background_rounds": 562,
+  "epoch_background_rounds": 5,
+  "epoch_native_background_rounds": 2,
+  "epoch_getter_iterations": 2612895,
+  "epoch_quiescence_refusals": 236,
+  "task_background_rounds": 3,
+  "task_native_background_rounds": 2,
+  "console_cleanup_observed_F1_retries": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "console_cleanup_observed_oracle_retries": 0,
+  "all_guest_completed_first_attempt": false,
+  "final_six_guests_completed_first_attempt": true,
+  "tty_packet_max_read_bytes": 5,
+  "tty_packet_data_reads": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "tty_complete_payload_bytes": 12,
+  "total_KVM_guests": 7,
+  "devpts_scope": "one unchanged mount ID shared by background and all five final foreground windows; source explains observed ENOENT, exact failed lookup not independently traced",
+  "devpts_wrappers": [
+    "runtime/measure/native_workload.sh",
+    "runtime/measure/native_background.sh"
+  ],
+  "fixed_read_scope": "all 12 known output bytes checked across per-read DATA headers; five-byte buffers deliberately require >=3 frames; no generic message-boundary or arbitrary trailing-stream proof",
+  "perf_foreground_page_faults": [
+    16,
+    16,
+    16,
+    16,
+    16
+  ],
+  "perf_foreground_context_switches": [
+    7,
+    8,
+    7,
+    7,
+    7
+  ],
+  "perf_foreground_samples": [
+    16,
+    16,
+    16,
+    16,
+    16
+  ],
+  "perf_foreground_retained_ring_bytes": [
+    512,
+    512,
+    512,
+    512,
+    512
+  ],
+  "memory_snapshot_scope": "seven retained pre-launch free -g snapshots, all >=6 GB available, including the failed initial native marker control",
+  "per_cpu_slots": 4,
+  "per_cpu_initial_values": [
+    100,
+    101,
+    102,
+    103
+  ],
+  "per_cpu_replacement_values": [
+    200,
+    201,
+    202,
+    203
+  ],
+  "per_cpu_scope": "all syscall-visible slots checked; no per-CPU program helper or Linux-source body admission claimed",
+  "lru_inserted_keys": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "lru_capacity": 4,
+  "lru_retained_count_bounds": [
+    1,
+    4
+  ],
+  "lru_newest_key": 7,
+  "lru_newest_value": 307,
+  "lru_actual_retained_counts": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "lru_scope": "Linux approximate LRU victim choice is not fixed; checks bounded occupancy, retained key/value pairs and newest inserted key",
+  "prefix_bits": [
+    0,
+    8,
+    16
+  ],
+  "prefix_values": [
+    400,
+    401,
+    402
+  ],
+  "prefix_lookup_values": [
+    402,
+    401,
+    400
+  ],
+  "prefix_delete_fallbacks": [
+    401,
+    400
+  ],
+  "map_scope": "syscall API coverage only; existing tiny program controls remain separate; no new Linux-source eBPF proof or admission",
+  "retained_map_families": [
+    "PERCPU_ARRAY",
+    "PERCPU_HASH",
+    "LRU_HASH",
+    "LPM_TRIE"
+  ],
+  "map_variants_assertions_per_round": 44,
+  "pi_assertions_per_round": 33,
+  "pi_handoffs_per_round": 2,
+  "pi_modes": [
+    "private stack word",
+    "same shared memfd word through two distinct mappings"
+  ],
+  "pi_closed_file_descriptor": true,
+  "pi_wait_predicate": "proc task syscall number, argument address and operation match blocking LOCK_PI; proc task stat state is S; checked before owner release",
+  "pi_waiter_flag": 2147483648,
+  "pi_trylock_errno": 11,
+  "pi_foreign_unlock_errno": 1,
+  "pi_recursive_errno": 35,
+  "pi_initial_payload": 11,
+  "pi_final_payload": 23,
+  "pi_final_word": 0,
+  "pi_retry_sleep_ns": 1000000,
+  "pi_max_retry_sleeps": 2000,
+  "pi_observed_retry_sleeps": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "pi_scope": "two threads in one process; shared file aliases have the same backing word; no cross-process, effective priority-boost or real-time latency claim; WAITERS bit alone does not establish a sleeping call",
+  "kernel_futex_entry_evidence": {
+    "before_no_entry": 43,
+    "after_no_entry": 43,
+    "before_containing_only": 1,
+    "after_containing_only": 1
+  },
+  "kernel_locking_entry_evidence": {
+    "before_no_entry": 94,
+    "after_no_entry": 91,
+    "before_containing_only": 0,
+    "after_containing_only": 0
+  },
+  "kernel_sched_entry_evidence": {
+    "before_no_entry": 362,
+    "after_no_entry": 358,
+    "before_containing_only": 11,
+    "after_containing_only": 13
+  },
+  "kernel_bpf_entry_evidence": {
+    "before_no_entry": 1269,
+    "after_no_entry": 1269,
+    "before_containing_only": 27,
+    "after_containing_only": 27
+  },
+  "robust_pi_assertions_per_round": 43,
+  "robust_pi_owner_exits_per_round": 4,
+  "robust_pi_modes": [
+    "private thread",
+    "process-shared file mapping across fork"
+  ],
+  "robust_pi_mutex_attributes": [
+    "PTHREAD_MUTEX_ROBUST",
+    "PTHREAD_PRIO_INHERIT"
+  ],
+  "robust_pi_first_owner_value": 11,
+  "robust_pi_recovered_value": 23,
+  "robust_pi_second_owner_value": 37,
+  "robust_pi_owner_death_return": 130,
+  "robust_pi_not_recoverable_return": 131,
+  "robust_pi_file_descriptor_closed": true,
+  "robust_pi_scope": "uncontended owner exit before recovery; ordinary-priority threads/processes; no queued-owner-death, priority-boost, arbitrary dead-owner cleanup or real-time latency proof",
+  "keyboard_assertions_per_round": 22,
+  "F1_background_keyboard": false,
+  "F1_background_assertions_per_round": 870,
+  "epoch_task_background_assertions_per_round": 892,
+  "epoch_task_keyboard_environment": "RT_NATIVE_KEYBOARD_BACKGROUND=1",
+  "keyboard_host_source": "runtime/measure/native_keyboard.py",
+  "keyboard_ready_source": "/dev/ttyS0",
+  "keyboard_qmp_receipts": [
+    "oracle-keyboard-input.json",
+    "f1-keyboard-input.json",
+    "epoch/epoch-keyboard-input.json",
+    "epoch/oracle-keyboard-input.json",
+    "task/task-keyboard-input.json",
+    "task/native-keyboard-input.json"
+  ],
+  "keyboard_guest_raw_hex": "1e9e2a30b0aa1c9c",
+  "keyboard_guest_translated_hex": "41620a",
+  "keyboard_input_modes": [
+    "K_MEDIUMRAW",
+    "K_UNICODE with canonical no-echo termios"
+  ],
+  "keyboard_source": "existing QEMU PC keyboard input events; PS2/i8042/atkbd and VT configured; evdev disabled",
+  "keyboard_restore_scope": "mode/termios restoration requests succeed; active console readback matches; temporary console deallocation succeeds",
+  "keyboard_owner_scope": "foreground only in F1, single background owner in epoch/task and native controls; no host keyboard or display input",
+  "keyboard_failed_control": "results/v-keyboard-execution-20261027/oracle-marker-prefix",
+  "keyboard_failed_control_scope": "zero QMP requests and zero input bytes because the first ready marker followed BIOS control bytes; stale errno2 was not a failed pathname lookup",
+  "keyboard_accepted_qmp_commands": 36,
+  "keyboard_events": 288,
+  "keyboard_source_body_classes": {
+    "drivers/input": {
+      "before_no_entry": 436,
+      "after_no_entry": 429,
+      "before_containing_only": 0,
+      "after_containing_only": 0
+    },
+    "drivers/tty": {
+      "before_no_entry": 605,
+      "after_no_entry": 562,
+      "before_containing_only": 11,
+      "after_containing_only": 17
+    },
+    "arch/x86": {
+      "before_no_entry": 1515,
+      "after_no_entry": 1509,
+      "before_containing_only": 9,
+      "after_containing_only": 10
+    },
+    "kernel/irq": {
+      "before_no_entry": 274,
+      "after_no_entry": 272,
+      "before_containing_only": 0,
+      "after_containing_only": 0
+    }
+  },
+  "keyboard_actual_command_records": [
+    "oracle-command.json.gz",
+    "f1/native-link-command.json.gz",
+    "epoch/epoch-command.json.gz",
+    "epoch/oracle-command.json.gz",
+    "task/task-command.json.gz",
+    "task/native-command.json.gz"
+  ]
+}

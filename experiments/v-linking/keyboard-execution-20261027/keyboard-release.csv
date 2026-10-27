@@ -1,0 +1,7 @@
+arm,visit,busy_retries,final_errno,scope
+oracle,0,0,0,at most 100 ten-millisecond sleeps for EBUSY; original active console restored first
+F1,0,1,0,at most 100 ten-millisecond sleeps for EBUSY; original active console restored first
+F1,1,1,0,at most 100 ten-millisecond sleeps for EBUSY; original active console restored first
+F1,2,1,0,at most 100 ten-millisecond sleeps for EBUSY; original active console restored first
+F1,3,1,0,at most 100 ten-millisecond sleeps for EBUSY; original active console restored first
+F1,4,1,0,at most 100 ten-millisecond sleeps for EBUSY; original active console restored first

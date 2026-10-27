@@ -1,0 +1,3 @@
+attempt,controller_rc,errno,diagnostic,repair,scope
+oracle-marker-prefix,2,stale errno2 is not the timeout cause,guest ready marker follows BIOS ANSI bytes on the same serial line; startswith parser sends zero QMP commands; input read times out with zero bytes,find the ready marker within the completed serial line; preserve exact command and guest-byte validation,failed diagnostic; raw retained
+oracle,0,0,all 934 foreground assertions pass,fresh native control complete,"emulated keyboard input with retained robust PI, maps, PTY, perf, sysfs and CPU lifecycle"

@@ -829,6 +829,56 @@ static void console_calls(void)
  snprintf(path,sizeof(path),"/dev/vcs%d",number);require(access(path,F_OK)==-1&&errno==ENOENT,"released screen removed");
  close_fd(control);result("virtual-console",0);
 }
+static void keyboard_read(int fd,const unsigned char *expected,size_t length)
+{
+ unsigned char bytes[32];size_t copied=0;int valid=1;
+ while(copied<length){
+  struct pollfd ready={.fd=fd,.events=POLLIN};
+  if(poll(&ready,1,5000)!=1||!(ready.revents&POLLIN)){valid=0;break;}
+  ssize_t count=read(fd,bytes+copied,length-copied);
+  if(count<=0){valid=0;break;}copied+=count;
+ }
+ if(!valid||copied!=length||memcmp(bytes,expected,length)){
+  fprintf(stderr,"native-keyboard-bytes,%zu,",copied);
+  for(size_t i=0;i<copied;++i)fprintf(stderr,"%02x",bytes[i]);
+  fprintf(stderr,"\n");
+ }
+ require(valid&&copied==length&&!memcmp(bytes,expected,length),"keyboard input bytes");
+}
+static void keyboard_calls(void)
+{
+ if(background&&!getenv("RT_NATIVE_KEYBOARD_BACKGROUND"))return;
+ int control=open("/dev/tty0",O_RDWR|O_NOCTTY|O_CLOEXEC);require(control>=0,"keyboard console control");
+ struct vt_stat before,after;require(ioctl(control,VT_GETSTATE,&before)==0,"keyboard original console");
+ int number=0;require(ioctl(control,VT_OPENQRY,&number)==0&&number>0&&number!=before.v_active,"keyboard unused console");
+ char path[64];snprintf(path,sizeof(path),"/dev/tty%d",number);
+ int terminal=open(path,O_RDWR|O_NOCTTY|O_CLOEXEC);require(terminal>=0,"keyboard terminal open");
+ int original_mode;struct termios original,attributes;
+ require(ioctl(terminal,KDGKBMODE,&original_mode)==0&&tcgetattr(terminal,&original)==0,"keyboard original modes");
+ attributes=original;cfmakeraw(&attributes);require(tcsetattr(terminal,TCSANOW,&attributes)==0,"keyboard raw terminal");
+ require(ioctl(terminal,KDSKBMODE,K_MEDIUMRAW)==0,"keyboard medium raw mode");
+ require(ioctl(control,VT_ACTIVATE,number)==0&&ioctl(control,VT_WAITACTIVE,number)==0,"keyboard activate reader console");
+ int serial=open("/dev/ttyS0",O_WRONLY|O_NOCTTY|O_CLOEXEC);require(serial>=0,"keyboard ready serial channel");
+ const char raw_ready[]="native-keyboard-ready,0\n";
+ require(write(serial,raw_ready,sizeof(raw_ready)-1)==sizeof(raw_ready)-1,"keyboard raw ready");
+ const unsigned char raw[]={30,158,42,48,176,170,28,156};keyboard_read(terminal,raw,sizeof(raw));
+ require(ioctl(terminal,KDSKBMODE,K_UNICODE)==0,"keyboard Unicode mode");
+ attributes=original;attributes.c_iflag=ICRNL;attributes.c_oflag=0;attributes.c_lflag=ICANON;
+ require(tcsetattr(terminal,TCSANOW,&attributes)==0,"keyboard canonical terminal without echo");
+ const char text_ready[]="native-keyboard-ready,1\n";
+ require(write(serial,text_ready,sizeof(text_ready)-1)==sizeof(text_ready)-1,"keyboard text ready");
+ const unsigned char text[]="Ab\n";keyboard_read(terminal,text,sizeof(text)-1);
+ require(ioctl(terminal,KDSKBMODE,original_mode)==0&&tcsetattr(terminal,TCSANOW,&original)==0,"keyboard modes restored");
+ require(ioctl(control,VT_ACTIVATE,before.v_active)==0&&ioctl(control,VT_WAITACTIVE,before.v_active)==0,"keyboard original console restored");
+ require(ioctl(control,VT_GETSTATE,&after)==0&&after.v_active==before.v_active,"keyboard active console readback");
+ close_fd(serial);close_fd(terminal);
+ int released;unsigned retries=0;
+ while((released=ioctl(control,VT_DISALLOCATE,number))<0&&errno==EBUSY&&retries<100){struct timespec pause={.tv_nsec=10000000};nanosleep(&pause,NULL);++retries;}
+ if(!background)fprintf(stderr,"native-keyboard-release,%u,%d\n",retries,released<0?errno:0);
+ require(released==0,"keyboard console release");close_fd(control);
+ if(!background)printf("native-keyboard,1e9e2a30b0aa1c9c,41620a\n");
+ result("keyboard-input",0);
+}
 static void mount_calls(void)
 {
  char directory[]="/tmp/rt-mount-XXXXXX",mounted[256],bound[256],moved[256],path[512],alias[512];
@@ -873,7 +923,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  terminal_discipline_calls();sparse_file_calls();task_context_calls();pi_futex_calls();robust_pi_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
+  terminal_discipline_calls();sparse_file_calls();task_context_calls();pi_futex_calls();robust_pi_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();keyboard_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);
