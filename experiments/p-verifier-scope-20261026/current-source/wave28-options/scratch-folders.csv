@@ -1,0 +1,5 @@
+folder,removed_scratch_paths,all_files_archived_byte_equal,archive,compiler_input_changed,new_compiler_calls,new_KVM_runs
+A-register-units/before,12365,True,/var/tmp/ebpfos-p/verifier-scope-20261026/retained-before-A.tar.gz,False,0,0
+B-register-units/before,8771,True,/var/tmp/ebpfos-p/verifier-scope-20261026/retained-before-A.tar.gz,False,0,0
+current-A-units/before,12380,True,/var/tmp/ebpfos-p/verifier-scope-20261026/retained-before-A.tar.gz,False,0,0
+current-B-units/before,8781,True,/var/tmp/ebpfos-p/verifier-scope-20261026/retained-before-A.tar.gz,False,0,0
