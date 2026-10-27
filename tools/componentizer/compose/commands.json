@@ -1,0 +1,7 @@
+{
+  "build": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build.sh"
+  }
+}
