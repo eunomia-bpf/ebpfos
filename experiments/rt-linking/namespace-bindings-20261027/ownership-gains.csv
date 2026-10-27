@@ -1,0 +1,3 @@
+type,table,function,before,after
+inode_operations,proc_ns_link_inode_operations,proc_ns_get_link,False,True
+inode_operations,proc_ns_link_inode_operations,proc_ns_readlink,False,True

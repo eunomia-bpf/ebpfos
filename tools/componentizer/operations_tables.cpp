@@ -15,6 +15,7 @@
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
+#include "native_set/native_table_entry.h"
 #include <deque>
 #include <map>
 #include <set>
@@ -290,7 +291,7 @@ class Tables {
  }
 public:
  explicit Tables(Module &input) : module(input), layout(input.getDataLayout()) {}
- json::Value run(const Names &types) {
+ json::Value run(const Names &types,Module *native=nullptr) {
   for (auto *record : module.getIdentifiedStructTypes())
    if (record->isSized()) records[typeName(record)].push_back(record);
   for (auto &global : module.globals()) {
@@ -340,8 +341,11 @@ public:
    auto &table = entry.second;json::Array methods, barriers;
    for (auto &method : table.methods) methods.push_back(method);
    for (auto &barrier : table.barriers) barriers.push_back(barrier);
-   output.push_back(json::Object{{"symbol", entry.first}, {"type", typeName(table.type)},
-    {"eligible", table.barriers.empty()}, {"methods", std::move(methods)}, {"barriers", std::move(barriers)}});
+   json::Object row{{"symbol", entry.first}, {"type", typeName(table.type)},
+    {"eligible", table.barriers.empty()}, {"methods", std::move(methods)}, {"barriers", std::move(barriers)}};
+   if(native)if(auto *bound=ebpfos::native_set::nativeTableDefinition(*table.global,*native))
+    if(bound->getName()!=entry.first)row["native_symbol"]=bound->getName().str();
+   output.push_back(std::move(row));
   }
   return json::Object{{"format", 1}, {"tables", std::move(output)},
    {"scope", "complete supplied IR; conservative refusal of unresolved address uses; source-to-image correspondence is trusted"}};
@@ -349,10 +353,17 @@ public:
 };
 
 int main(int argc, char **argv) {
- if (argc < 2) {errs() << "usage: operations-tables IMAGE.bc [TABLE_TYPE ...]\n";return 2;}
+ if (argc < 2) {errs() << "usage: operations-tables IMAGE.bc [--native-ir ORIGINAL.bc] [TABLE_TYPE ...]\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;
  auto module = parseIRFile(argv[1], diagnostic, context);
  if (!module) {diagnostic.print(argv[0], errs());return 2;}
- Names types;for (int i = 2; i < argc; ++i) types.insert(argv[i]);
- outs() << Tables(*module).run(types) << '\n';
+ Names types;std::unique_ptr<Module> native;
+ for (int i = 2; i < argc; ++i) {
+  if(StringRef(argv[i])=="--native-ir") {
+   if(++i==argc){errs()<<"missing native IR\n";return 2;}
+   native=parseIRFile(argv[i],diagnostic,context);
+   if(!native){diagnostic.print(argv[0],errs());return 2;}
+  }else types.insert(argv[i]);
+ }
+ outs() << Tables(*module).run(types,native.get()) << '\n';
 }

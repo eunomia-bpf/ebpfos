@@ -74,7 +74,7 @@ def run_session(*, sdk, libbpf, image, work, out, plan=None, session=None,
         extra=json.loads(path.read_text())['commands'];lengths.append(len(extra));commands.extend(extra)
         (out/('input-plan-'+str(index)+'.json.gz')).write_bytes(gzip.compress(path.read_bytes()))
     from runtime.link.operations import tables, attach, shared_owners, attach_shared
-    attach(commands, tables(args.binding_ir, work, out, run) if args.binding_ir else [])
+    attach(commands, tables(args.binding_ir, work, out, run, optimized=args.binding_optimized_ir) if args.binding_ir else [])
     if any('shared_object' in command for command in commands):
         if not all([args.binding_ir, args.binding_optimized_ir, args.binding_elf]):
             raise ValueError('shared objects require original IR, optimized IR and native ELF')

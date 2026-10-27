@@ -1,0 +1,47 @@
+{
+  "mode": "unchanged-source native per-object namespace lookup with original private allocations",
+  "kernel": "Linux 7.1.8 #19 SMP PREEMPT Tue Oct 27 11:52:32 UTC 2026",
+  "compiler": "Ubuntu Clang/LLVM/LLD 18.1.3",
+  "interfaces": [
+    "runtime.link.api.Session",
+    "python3 tools/rt.py session"
+  ],
+  "original_names": 20965,
+  "frozen_names": [
+    3707,
+    1997,
+    1465
+  ],
+  "kernel_links": 1,
+  "new_original_exports": 6,
+  "target": "proc_ns_dir_lookup",
+  "primary_generations": 2,
+  "primary_source_units_per_generation": 2,
+  "guest_cpus": 4,
+  "session_memory_mib": 4096,
+  "native_control_memory_mib": 512,
+  "transport": "serial",
+  "primary_successful_session_boots": 2,
+  "primary_native_boots": 2,
+  "earlier_partial_boots": 3,
+  "proc_regression_boots": 2,
+  "new_target_ebpf_admissions": 0,
+  "raw": [
+    "results/rt-namespace-bindings-20261027-01/",
+    "results/rt-namespace-bindings-20261027-02/",
+    "results/rt-namespace-bindings-20261027-03/",
+    "results/rt-namespace-bindings-20261027-04/",
+    "results/rt-namespace-bindings-20261027-05/",
+    "results/rt-namespace-bindings-20261027-07/",
+    "results/rt-namespace-bindings-20261027-08/",
+    "results/rt-namespace-bindings-20261027-09/",
+    "results/rt-namespace-bindings-20261027-10/",
+    "results/rt-namespace-bindings-20261027-12/",
+    "results/rt-namespace-bindings-20261027-13/",
+    "results/rt-namespace-bindings-20261027-14/",
+    "results/rt-namespace-bindings-20261027-16/",
+    "results/rt-namespace-bindings-20261027-17/",
+    "results/rt-namespace-bindings-20261027-18/",
+    "results/rt-namespace-bindings-20261027-19/"
+  ]
+}

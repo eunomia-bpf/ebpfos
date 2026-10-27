@@ -1,0 +1,5 @@
+cohort,names,copyable_source_tables,source_symbols_found,retained_symbols_found,source_symbols_missing,retained_symbols_missing,scope
+image,20965,36,35,36,proc_ns_link_inode_operations,,original table address subcheck only; no eBPF binding replay
+3707,3707,5,5,5,,,original table address subcheck only; no eBPF binding replay
+1997,1997,2,2,2,,,original table address subcheck only; no eBPF binding replay
+1465,1465,2,2,2,,,original table address subcheck only; no eBPF binding replay

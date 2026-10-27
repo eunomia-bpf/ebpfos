@@ -24,7 +24,7 @@ class OperationsTables(unittest.TestCase):
     def tearDownClass(cls):
         cls.scratch.cleanup()
 
-    def analyze(self, observation, debug=False):
+    def analyze(self, observation, debug=False, native_export=False):
         source = self.work/'case.c'
         source.write_text('''
 struct ops {int (*method)(void *);};
@@ -35,10 +35,30 @@ const struct ops second = {.method=method};
 void create(struct object *p, int select) {p->ops=select?&first:&second;}
 int invoke(struct object *p) {return p->ops->method(p);}
 ''' + observation)
+        if native_export:
+            source.write_text(source.read_text().replace('const struct ops first', 'static const struct ops first')
+                              .replace('const struct ops second = {.method=method};',
+                                       'int other(void *p){return 4;} const struct ops second = {.method=other};'))
         ir = self.work/'case.bc'
-        subprocess.run(['clang-18', '-O1', '-fno-inline', *(['-g', '-fstandalone-debug'] if debug else []),
+        subprocess.run(['clang-18', '-O1', '-fno-inline', *(['-g', '-fstandalone-debug'] if debug or native_export else []),
                         '-emit-llvm', '-c', source, '-o', ir], check=True)
-        return {row['symbol']: row for row in json.loads(subprocess.check_output([self.tool, ir, 'ops']))['tables']}
+        extra=[]
+        if native_export:
+            source.write_text(source.read_text()+'\nextern typeof(first) __ebpfos_native_import_first __attribute__((alias("first")));\n')
+            native=self.work/'native.bc'
+            subprocess.run(['clang-18','-O1','-fno-inline','-g','-fstandalone-debug','-emit-llvm','-c',source,'-o',native],check=True)
+            extra=['--native-ir',native]
+        return {row['symbol']: row for row in json.loads(subprocess.check_output([self.tool, ir, *extra, 'ops']))['tables']}
+
+    def test_original_export_retains_source_proof_and_actual_symbol(self):
+        rows=self.analyze('',native_export=True)
+        self.assertTrue(rows['first']['eligible'])
+        self.assertEqual(rows['first']['native_symbol'],'__ebpfos_native_import_first')
+
+    def test_original_export_does_not_waive_identity_refusal(self):
+        rows=self.analyze('int bad(struct object *p){return p->ops==&first;}',native_export=True)
+        self.assertFalse(rows['first']['eligible'])
+        self.assertIn('table_address_comparison',rows['first']['barriers'])
 
     def test_method_dispatch_keeps_both_tables_copyable(self):
         self.assertTrue(all(row['eligible'] for row in self.analyze('').values()))

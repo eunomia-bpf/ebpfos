@@ -1,0 +1,4 @@
+run,tests,returncode,result
+07,271,0,pass; no skips
+12,301,1,fixture expected a nonexistent barrier label; actual refusal retained
+13,301,0,pass; no skips

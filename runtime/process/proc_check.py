@@ -66,6 +66,8 @@ def main():
     for name in ['source', 'build', 'image', 'binding-ir', 'effects-reader', 'module', 'work', 'out']:
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--interface', choices=['library', 'command'], default='library')
+    parser.add_argument('--binding-optimized-ir', type=Path)
+    parser.add_argument('--binding-elf', type=Path)
     args = parser.parse_args(); source = args.source.resolve(); build = args.build.resolve(); work = args.work.resolve(); out = args.out.resolve()
     work.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
     def run(label, argv, cwd=None):
@@ -96,6 +98,8 @@ def main():
     s.execute(['/proc-workload', 'unload']).status('keep', release_wait_ms=5000).status('revoke', release_wait_ms=5000).execute(['/bin/busybox', 'rmmod', 'rt_proc_observer'])
     files = ['proc-workload='+str(client), 'rt_proc_versions.ko='+str(args.module.resolve()), 'rt_proc_observer.ko='+str(observer/'rt_proc_observer.ko')]
     configuration = dict(sdk=source, libbpf=libbpf, image=args.image.resolve(), binding_ir=args.binding_ir.resolve(), effects_reader=args.effects_reader.resolve(), differential_effects=True, mode='native-comparison', memory_mib=2048, timeout_seconds=1200, file=files)
+    if args.binding_optimized_ir: configuration['binding_optimized_ir'] = args.binding_optimized_ir.resolve()
+    if args.binding_elf: configuration['binding_elf'] = args.binding_elf.resolve()
     if args.interface == 'library': s.run(work=work/'session', out=out/'session', **configuration)
     else:
         command = ['python3', '-B', ROOT/'tools/rt.py', 'session', '--plan', s.write(work/'plan.json'), '--work', work/'session', '--out', out/'session']

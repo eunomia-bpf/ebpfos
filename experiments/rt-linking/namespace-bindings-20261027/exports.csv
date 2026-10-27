@@ -1,0 +1,7 @@
+symbol,stage
+__ebpfos_native_import_ns_entries,linked original export; no execution claim
+__ebpfos_native_import_proc_ns_link_inode_operations,linked original export; no execution claim
+d_splice_alias_ops,linked original export; no execution claim
+pid_dentry_operations,linked original export; no execution claim
+pid_update_inode,linked original export; no execution claim
+proc_pid_make_inode,linked original export; no execution claim

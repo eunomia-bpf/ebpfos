@@ -9,13 +9,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def tables(ir, work, out, run):
+def tables(ir, work, out, run, optimized=None):
     tool = work/'operations-tables'
     source = ROOT/'tools/componentizer/operations_tables.cpp'
     flags = shlex.split(subprocess.check_output(
         ['llvm-config-18', '--cxxflags', '--ldflags', '--system-libs', '--libs', 'core', 'irreader'], text=True))
     run('operations-reader-build', ['clang++-18', '-O2', source, *flags, '-std=c++17', '-o', tool])
-    data = run('operations-reader', [tool, Path(ir).resolve(), 'inode_operations', 'proto_ops', 'sched_class'])
+    data = run('operations-reader', [tool, Path(ir).resolve(),
+                                    *(['--native-ir', Path(optimized).resolve()] if optimized else []),
+                                    'inode_operations', 'proto_ops', 'sched_class'])
     (out/'operations-tables.json.gz').write_bytes(gzip.compress(data))
     (out/'operations-reader.cpp.gz').write_bytes(gzip.compress(source.read_bytes()))
     return json.loads(data)['tables']
@@ -33,8 +35,11 @@ def attach(commands, records):
         selected = ({member['function'] for member in command.get('bindings', [])}
                     if command['op'] == 'prepare' else functions)
         relevant = [table for table in records if selected.intersection(table['methods'])]
-        command['_tables'] = [dict(symbol=table['symbol'], type=table['type'])
-                              for table in relevant if table['eligible']]
+        # Distinct source names can denote one actual allocation after LLVM
+        # aliasing. Configure that allocation once, using its retained symbol.
+        actual = {(table.get('native_symbol', table['symbol']), table['type'])
+                  for table in relevant if table['eligible']}
+        command['_tables'] = [dict(symbol=symbol, type=kind) for symbol, kind in sorted(actual)]
         command['_table_refusals'] = [dict(symbol=table['symbol'], barriers=table['barriers'])
                                       for table in relevant if not table['eligible']]
 

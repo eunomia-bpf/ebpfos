@@ -1,0 +1,4 @@
+cohort,names,prepared,plan_identical,ownership_records,owned_before,owned_after,ownership_losses,table_abi_before,table_abi_after,scope
+3707,3707,3040,True,870,195,195,0,356,356,complete frozen source plans and projected whole-image ownership/ABI records; no eBPF binding replay
+1997,1997,1832,True,619,128,128,0,242,242,complete frozen source plans and projected whole-image ownership/ABI records; no eBPF binding replay
+1465,1465,1350,True,514,95,95,0,145,145,complete frozen source plans and projected whole-image ownership/ABI records; no eBPF binding replay

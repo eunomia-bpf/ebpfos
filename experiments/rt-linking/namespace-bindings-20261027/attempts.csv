@@ -1,0 +1,4 @@
+run,interface,result,replacement_probe_hits,original_allocation_checks,native_comparison_complete
+04,library,readiness protocol refused one byte instead of 64-bit PID,256,8,False
+05,library,probe module removal refused while actor trace descriptors remained open,768,48,False
+10,library,module stayed pinned by cached creator namespace inode created before clearing selection,768,48,False

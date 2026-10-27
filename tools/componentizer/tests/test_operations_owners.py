@@ -21,7 +21,7 @@ class OperationsOwners(unittest.TestCase):
     def tearDownClass(cls):
         cls.scratch.cleanup()
 
-    def analyze(self, extra='', second='g', mutable=False, peer='0', f='return x+3;', g='return x+4;', h='return x+5;', disassembly_tail=''):
+    def analyze(self, extra='', second='g', mutable=False, peer='0', f='return x+3;', g='return x+4;', h='return x+5;', disassembly_tail='', private=False, native_extra=''):
         source = self.work/'case.c'
         source.write_text('struct ops {int (*method)(int);int (*peer)(int);};\n'
                           'static int g(int);static int h(int);\n'
@@ -29,17 +29,35 @@ class OperationsOwners(unittest.TestCase):
                           'static int g(int x) {'+g+'}\n'
                           'static int h(int x) {'+h+'}\n'
                           'static int j(int x) {return x+6;}\n'
-                          + ('struct' if mutable else 'const struct') + ' ops one={f,'+peer+'};\n'
+                          + ('static ' if private else '') + ('struct' if mutable else 'const struct') + ' ops one={f,'+peer+'};\n'
                           'const struct ops two={'+second+',0};int main(void) {return 0;}\n'+extra)
         ir, elf = self.work/'case.bc', self.work/'case'
         subprocess.run(['clang-18', '-O1', '-fno-inline', '-g', '-emit-llvm', '-c', source, '-o', ir], check=True)
-        subprocess.run(['clang-18', '-no-pie', ir, '-o', elf], check=True)
+        native=ir
+        if native_extra:
+            source.write_text(source.read_text()+native_extra)
+            native=self.work/'native.bc'
+            subprocess.run(['clang-18', '-O1', '-fno-inline', '-g', '-emit-llvm', '-c', source, '-o', native],check=True)
+        subprocess.run(['clang-18', '-no-pie', native, '-o', elf], check=True)
         disassembly = self.work/'native.dis'
         symbols = subprocess.check_output(['llvm-nm-18', '-S', elf], text=True).splitlines()
         address = next(line.split()[0] for line in symbols if line.split()[-1]=='f')
         tail = disassembly_tail.replace('{f_address}', address)
         disassembly.write_bytes(subprocess.check_output(['objdump', '-d', '-z', '--no-show-raw-insn', elf])+tail.encode())
-        return json.loads(subprocess.check_output([self.tool, ir, ir, elf, '--native-calls', disassembly, 'ops']))['methods']
+        return json.loads(subprocess.check_output([self.tool, ir, native, elf, '--native-calls', disassembly, 'ops']))['methods']
+
+    def test_original_data_export_keeps_one_allocation_owner(self):
+        rows=self.analyze('const struct ops *expose(void){return &one;}',private=True,
+                          native_extra='extern typeof(one) __ebpfos_native_import_one __attribute__((alias("one")));')
+        row=next(r for r in rows if r['table']=='one')
+        self.assertTrue(row['eligible'])
+        self.assertEqual(row['owners'],['one'])
+
+    def test_original_data_export_keeps_second_owner_refusal(self):
+        rows=self.analyze('const struct ops *expose(void){return &one;}',private=True,second='f',
+                          native_extra='extern typeof(one) __ebpfos_native_import_one __attribute__((alias("one")));')
+        self.assertTrue(all(not r['eligible']for r in rows))
+        self.assertTrue(all('multiple_or_unresolved_owners'in r['barriers']for r in rows))
 
     def test_one_immutable_owner(self):
         self.assertTrue(all(row['eligible'] for row in self.analyze()))

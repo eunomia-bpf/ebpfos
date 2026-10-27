@@ -1091,6 +1091,24 @@ class NativeSource(unittest.TestCase):
         self.assertEqual(q.returncode,0,q.stderr)
         self.assertEqual(self.run_command(self.root/'check').returncode,0)
 
+    def test_immutable_table_keeps_abi_after_original_data_export(self):
+        source='struct ops{int(*method)(int*,int);};static int entry(int *a,int b){return *a*17+b;}static const struct ops methods={entry};const struct ops *expose(void){return &methods;}'
+        native=self.callback_image(source+'extern typeof(methods) __ebpfos_native_import_methods __attribute__((alias("methods")));')
+        q,_=self.extract(source.replace('*a*17+b','*a*17+b+1'),native=native)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['private_native_table_entries'],1)
+        (self.root/'main.c').write_text('int version_0(int*,int);int main(void){int x=2;return version_0(&x,3)!=38;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_immutable_table_export_cannot_name_another_allocation(self):
+        source='struct ops{int(*method)(int*,int);};static int entry(int *a,int b){return *a*17+b;}static const struct ops methods={entry};const struct ops *expose(void){return &methods;}'
+        wrong=source.replace('methods','different')+'extern typeof(different) __ebpfos_native_import_methods __attribute__((alias("different")));'
+        q,_=self.extract(source,native=self.callback_image(wrong))
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'external, fixed C ABI',q.stderr)
+
     def test_table_callback_without_native_image_is_refused(self):
         source,_=self.table_callback()
         q,_=self.extract(source)

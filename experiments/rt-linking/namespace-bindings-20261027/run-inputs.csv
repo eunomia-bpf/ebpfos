@@ -1,0 +1,10 @@
+input,path,sha256,retained
+image,/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage,cb32074b300eb7d7c0cc70381591a25a7c577261e7f9f83defaca02fd77951a1,results/rt-namespace-bindings-20261027-01/image.gz
+native_ir,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc,c4e2c88ff51b6991ddd4f95d6f8f0142839f5879c09f11d6694fa916b9abe4e6,results/rt-namespace-bindings-20261027-01/native-ir.gz
+preopt_ir,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.0.preopt.bc,3cbb1d9a64952f749e7192b4c74ef67bf11659577f083c1a092653ba42fdff3c,results/rt-namespace-bindings-20261027-01/preopt-ir.gz
+native_elf,/var/tmp/ebpfos-rt-sockets/build/vmlinux,b3dcaf92c4119683e6154bf3a625996fcaeca5a837e15bd364568abe3c85b1e2,results/rt-namespace-bindings-20261027-01/vmlinux.gz
+config,/var/tmp/ebpfos-rt-sockets/build/.config,b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0,results/rt-namespace-bindings-20261027-01/config.gz
+exports,/var/tmp/ebpfos-rt-sockets/build/Module.symvers,8154fba54e4bc059121dcce264d552fef1673f31a3e3df8cfbeadd046a9de29c,results/rt-namespace-bindings-20261027-01/Module.symvers.gz
+binding_ir,/var/tmp/ebpfos-rt-inodes/binding-image.bc,40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3,results/rt-object-exec-20261026-06/binding-IR.gz
+effects_reader,/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects,98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173,results/rt-object-exec-20261026-06/effects-reader.gz
+module,/var/tmp/ebpfos-rt-scheduler/namespace-bindings/module-fixed/rt_namespace_versions.ko,1401919eeb476cecbbb6a7f1a385a08c8da87d16790d98e8471bfd002e38b53f,results/rt-namespace-bindings-20261027-08/rt_namespace_versions.ko.gz

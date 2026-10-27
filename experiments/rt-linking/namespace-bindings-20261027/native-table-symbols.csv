@@ -1,0 +1,2 @@
+source_symbol,native_symbol,eligible,type
+proc_ns_link_inode_operations,__ebpfos_native_import_proc_ns_link_inode_operations,True,inode_operations

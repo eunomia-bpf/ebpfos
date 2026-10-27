@@ -29,7 +29,7 @@ static std::string recordName(StructType *type) {
  if (!split.second.empty() && llvm::all_of(split.second,[](char c){return c>='0' && c<='9';})) name=split.first;
  return name.str();
 }
-struct Owner {std::string type;Names methods;};
+struct Owner {std::string type;Names methods,names;};
 using Owners = std::map<std::string,Owner>;
 static Owners owners(Module &module) {
  Owners answer;
@@ -37,7 +37,7 @@ static Owners owners(Module &module) {
   auto *type=dyn_cast<StructType>(global.getValueType());
   auto *record=global.hasInitializer()?dyn_cast<ConstantStruct>(global.getInitializer()):nullptr;
   if (!type || !record) continue;
-  Owner owner{recordName(type),{}};
+  Owner owner{recordName(type),{},{global.getName().str()}};
   for (auto &field:record->operands())
    if (auto *function=dyn_cast<Function>(field->stripPointerCastsAndAliases())) owner.methods.insert(function->getName().str());
   if (!owner.methods.empty()) answer.emplace(global.getName().str(),std::move(owner));
@@ -63,7 +63,7 @@ static void uses(Function &function,const Owners &tables,Names &found,Names &bar
     if (global->getName()=="llvm.used" || global->getName()=="llvm.compiler.used") continue;
     auto it=tables.find(global->getName().str());
     if (it==tables.end() || !it->second.methods.count(function.getName().str())) barriers.insert("other_global_reference");
-    else {found.insert(it->first);if (!global->isConstant()) barriers.insert("mutable_owner");}
+    else {found.insert(it->second.names.begin(),it->second.names.end());if (!global->isConstant()) barriers.insert("mutable_owner");}
    } else if (isa<GlobalAlias>(user)) barriers.insert("function_alias");
    else if (auto *call=dyn_cast<CallBase>(user)) {
     bool direct=call->getCalledOperand()->stripPointerCasts()==&function;
@@ -199,6 +199,16 @@ int main(int argc,char **argv) {
   addresses[name->str()]=*address;aliases[*address].insert(name->str());
  }
  auto first=owners(*original),last=owners(*optimized);
+ // Source and native names can denote the same exported allocation. Keep
+ // every source owner when several names really share that allocation;
+ // alias resolution must not erase a second owner or a caller barrier.
+ std::map<std::string,Names> corresponding;
+ for(auto &[name,owner]:first)
+  if(auto *source=original->getGlobalVariable(name,true))
+   if(auto *bound=ebpfos::native_set::nativeTableDefinition(*source,*optimized))
+    corresponding[bound->getName().str()].insert(name);
+ for(auto &[name,names]:corresponding)
+  if(auto it=last.find(name);it!=last.end())it->second.names=names;
  Names requested;std::unique_ptr<NativeCalls> machine;
  for(int i=4;i<argc;++i) {
   if(StringRef(argv[i])=="--native-calls" && i+1<argc)machine=std::make_unique<NativeCalls>(argv[++i],*binary->getBinary());

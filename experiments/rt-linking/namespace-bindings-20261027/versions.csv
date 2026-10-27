@@ -1,0 +1,5 @@
+generation,unit,entries,private_source_abis,private_table_entries,original_imports,source_file
+1,1,1,1,1,2,/var/tmp/ebpfos-rt-scheduler/readonly-bytes/preflight/namespaces.c
+1,2,0,0,0,0,/var/tmp/ebpfos-rt-scheduler/readonly-bytes/preflight/namespace.c
+2,1,1,1,1,2,/var/tmp/ebpfos-rt-scheduler/readonly-bytes/preflight/namespaces.c
+2,2,0,0,0,0,/var/tmp/ebpfos-rt-scheduler/readonly-bytes/preflight/namespace.c

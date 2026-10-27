@@ -1,0 +1,3 @@
+interface,raw_run,operations,observations,native_comparisons,worker_lookups,replacement_probe_hits,original_allocation_checks,cpus,generations,code_retired_while_creators_alive,new_ebpf_admissions,session_rc,native_rc,initial_host_report_rc,corrected_host_report_rc
+library,14,34,24,24,1536,768,48,4,2,True,0,0,0,1,0
+command,17,36,24,24,1536,768,48,4,2,True,0,0,0,0,0
