@@ -51,3 +51,5 @@ The entry-replacement link type, the cgroup attachment and the generated operati
 - **Why measure anyway.** Some `notrace` functions are tiny and hot, such as clock reads and low-level helpers.
 - **How it is measured.** The build with NOPs everywhere is compared with the current build on syscall microbenchmarks, a kernel compile and the evaluation workloads.
 - **If the cost is measurable,** the hottest `notrace` functions get no NOP and switch at their call sites instead, as `noinstr` functions do, at zero cost for unchanged code.
+
+**Scope of the coverage-limit plan (supplement, 2026-10-27).** Switch points are component entry points ([components.md](components.md)). The plan above is narrowed to entry points that lack an entry NOP or are `noinstr`. Functions inside a component, and per-process caller chains, need no mechanism of their own.

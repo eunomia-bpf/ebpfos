@@ -29,3 +29,4 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
   - init code is counted as boot only;
   - inline units are completed transitively;
   - per-process internal calls use the caller chain up to the nearest binding point.
+- **2026-10-27** (operator: "我们的切换点应该不需要任意函数, 而是 component 吧? 不需要强迫所有都能切换?"): switch points are component entry points (operations-table methods, syscall entries, functions called directly from outside the component). Internal functions are part of a component version and are not switched individually. Coverage is reported per component, with the function-level count kept as a secondary number ([components.md](components.md)).

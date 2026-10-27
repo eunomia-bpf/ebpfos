@@ -31,3 +31,18 @@ This section builds on "Components, data and versions" above. The function stays
   - Owned layouts must match, unless a migration epoch runs.
 
 The interface is defined in [linking.md](linking.md).
+
+## Switch points are component entry points (supplement, 2026-10-27)
+
+Operator: "我们的切换点应该不需要任意函数, 而是 component 吧? 不需要强迫所有都能切换?"
+
+- **Where switching happens.** Only at a component's entry points. These are:
+  - its operations-table methods;
+  - its syscall entries;
+  - the functions that code outside the component calls directly.
+
+  Most of these are already dispatched indirectly (syscall tables, operations tables) or already carry the ftrace entry NOP.
+- **Internal functions.** A component's internal functions are not switched one by one. A component version contains its own copies of them, called directly inside the version. A `notrace` or `noinstr` internal function, or one that was inlined, needs no entry NOP of its own.
+- **Inlining across components.** When code outside the component inlined one of its functions, the inlining caller becomes an entry point of the component, or the boundary is drawn so that it includes that caller.
+- **Per-process and per-object selection.** This happens at the same entry points, so internal direct calls need no per-process mechanism of their own.
+- **Coverage.** Coverage is reported per component: how many components are replaceable, and how many functions they cover. The function-level relinkable count stays as a secondary number, for continuity.

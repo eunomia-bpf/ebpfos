@@ -791,3 +791,7 @@ Recorded 2026-10-27. Temporary lanes ORGE, ORGC, ORGD and ORGT started. Each sto
 > 没有可改写入口的函数（带 notrace 标记）… 方案：给所有函数都留一个入口 NOP，放在我们自己的段里，和 ftrace 分开。这个会影响性能吗?
 
 Recorded 2026-10-27. The cost is measured against the current build before adoption; if it is measurable, the hottest notrace functions switch at call sites instead (docs/design/linking.md).
+
+> 我们的切换点应该不需要任意函数, 而是 component 吧? 不需要强迫所有都能切换?
+
+Recorded 2026-10-27. Switch points are component entry points. Internal functions are part of a component version (docs/design/components.md, changes.md). The plan for entry NOPs on every function and for per-process caller chains is narrowed to component entry points only.

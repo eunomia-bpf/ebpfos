@@ -37,9 +37,10 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
 3. **Dyn link in eBPF form** ([design/linking.md](design/linking.md)):
    - an entry-replacement bpf_link, the native program type, cgroup selection, generated operations-table objects and bpftool (V);
    - component discovery, and the library and command (RT, [design/components.md](design/components.md)).
-   - Coverage limits ([design/linking.md](design/linking.md)):
-     - an entry NOP on every function, call-site switching for `noinstr`, and transitive inline units (V);
-     - per-process caller chains up to the nearest binding point (RT).
+   - Switch points are component entry points ([design/components.md](design/components.md)):
+     - make every entry point switchable, using call-site switching for `noinstr` entry points (V);
+     - draw component boundaries and entry points automatically, including callers that inline across components (RT);
+     - report coverage as replaceable components and the functions they cover.
 4. **LLVM and verifier.**
    - Frames over 512 bytes and the x86 calling convention, through the LLVM BPF backend, the JIT and the verifier (P).
    - Raised verifier budgets and field-range facts for loop bounds (U after the PoC; [design/verifier-scope.md](design/verifier-scope.md)).
