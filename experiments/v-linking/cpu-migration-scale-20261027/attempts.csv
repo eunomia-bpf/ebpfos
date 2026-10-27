@@ -1,0 +1,3 @@
+attempt,F1_cycles,guest_memory_mib,archive_complete,complete_entry_checks,complete_workload_windows,keyboard_ready_markers,available_host_gb,result,raw_run_subdirectory,raw_transport_directory
+initial,8,8192,0,0,0,54,23,guest ENOSPC; archive absent; host IndexError secondary,f1-incomplete-8g,results/kvm-fast-export-20261027/160153-529836
+retry,8,16384,1,1454904,33,66,25,pass; same image/bindings/workload,f1,results/kvm-fast-export-20261027/160914-532816

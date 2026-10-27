@@ -1,0 +1,6 @@
+metric,value,scope
+host_tests,13,"native-mode refusals, task-unit preparation and entry-evidence classification"
+workload_compile_warnings,0,cc -static -O2 -Wall -Wextra -pthread; source/binary frozen before KVM
+kernel_links,0,all images/controllers/native source versions reused
+new_Linux_source_ebpf_admissions,0,native staged exceptions
+new_Linux_native_bindings,0,unchanged full F1 manifest

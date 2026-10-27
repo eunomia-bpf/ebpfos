@@ -501,6 +501,34 @@ static void x86_signal_calls(void)
  if(!background)printf("native-x86-signal,1,1,1,1,%04x,%08x,%04x,%08x\n",initial_control,initial_mxcsr,selected_control,selected_mxcsr);
  result("x86-signal-fpu",0);
 }
+static void x86_migration_calls(void)
+{
+ cpu_set_t original,selected,observed_affinity;unsigned long original_gs,observed_gs,word=0x456789abUL;
+ unsigned short original_control,selected_control,observed_control;uint32_t original_mxcsr,selected_mxcsr,observed_mxcsr;
+ require(sched_getaffinity(0,sizeof(original),&original)==0,"migration original affinity");
+ require(syscall(SYS_arch_prctl,ARCH_GET_GS,&original_gs)==0,"migration original GS");
+ x86_read_fp(&original_control,&original_mxcsr);selected_control=(original_control&~0xc00U)|0x800U;selected_mxcsr=(original_mxcsr&~0x6000U)|0x4000U;
+ require(syscall(SYS_arch_prctl,ARCH_SET_GS,&word)==0,"migration selected GS");
+ x86_write_fp(selected_control,selected_mxcsr);
+ const int cpus[]={0,1,0,1};
+ for(unsigned i=0;i<sizeof(cpus)/sizeof(cpus[0]);++i){
+  word=0x456789abUL+i;CPU_ZERO(&selected);CPU_SET(cpus[i],&selected);
+  require(sched_setaffinity(0,sizeof(selected),&selected)==0,"migrate running task");
+  require(sched_getcpu()==cpus[i],"actual migration CPU");
+  require(syscall(SYS_arch_prctl,ARCH_GET_GS,&observed_gs)==0&&observed_gs==(unsigned long)&word&&x86_gs_word()==word,"GS base and memory after migration");
+  x86_read_fp(&observed_control,&observed_mxcsr);
+  require(observed_control==selected_control&&observed_mxcsr==selected_mxcsr,"FPU controls after migration");
+ }
+ x86_write_fp(original_control,original_mxcsr);
+ require(syscall(SYS_arch_prctl,ARCH_SET_GS,original_gs)==0,"migration restore GS");
+ require(syscall(SYS_arch_prctl,ARCH_GET_GS,&observed_gs)==0&&observed_gs==original_gs,"migration restored GS readback");
+ x86_read_fp(&observed_control,&observed_mxcsr);
+ require(observed_control==original_control&&observed_mxcsr==original_mxcsr,"migration restored FPU controls");
+ require(sched_setaffinity(0,sizeof(original),&original)==0,"migration restore affinity");
+ require(sched_getaffinity(0,sizeof(observed_affinity),&observed_affinity)==0&&CPU_EQUAL(&original,&observed_affinity),"migration restored affinity readback");
+ if(!background)printf("native-x86-migration,0,1,0,1,%04x,%08x,%04x,%08x\n",original_control,original_mxcsr,selected_control,selected_mxcsr);
+ result("x86-cpu-migration",0);
+}
 struct pi_waiter {
  uint32_t *word;int private_flag;pid_t tid;
  int try_result,try_error,foreign_unlock,foreign_error,lock_result,unlock_result;
@@ -1096,7 +1124,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  terminal_discipline_calls();sparse_file_calls();task_context_calls();scheduler_calls();x86_segment_calls();x86_signal_calls();pi_futex_calls();robust_pi_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();keyboard_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
+  terminal_discipline_calls();sparse_file_calls();task_context_calls();scheduler_calls();x86_segment_calls();x86_signal_calls();x86_migration_calls();pi_futex_calls();robust_pi_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();keyboard_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);
