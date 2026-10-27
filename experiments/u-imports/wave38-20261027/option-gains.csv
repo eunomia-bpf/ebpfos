@@ -1,0 +1,13 @@
+option,scope,functions,before_compiled,compiled,own_before,own_after,own_gains,own_losses,own_net_gain,closure_before,closure_after,closure_gains,closure_losses,closure_net_gain,gain_rank,default_enabled,final_tiers_recorded,measurement,added_check_audit
+C,all,21594,17026,17355,3376,3387,11,0,11,3128,3128,0,0,0,1,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+C,helpers,629,487,517,58,58,0,0,0,58,58,0,0,0,1,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+C,originals,20965,16539,16838,3318,3329,11,0,11,3070,3070,0,0,0,1,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+D,all,21594,17026,17026,3376,3376,0,0,0,3128,3128,0,0,0,2,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+D,helpers,629,487,487,58,58,0,0,0,58,58,0,0,0,2,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+D,originals,20965,16539,16539,3318,3318,0,0,0,3070,3070,0,0,0,2,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+A,all,21594,17026,17025,3376,3106,34,304,-270,3128,2619,17,526,-509,3,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+A,helpers,629,487,487,58,58,1,1,0,58,55,0,3,-3,3,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+A,originals,20965,16539,16538,3318,3048,33,303,-270,3070,2564,17,523,-506,3,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+B,all,21594,17026,17026,3376,3097,5,284,-279,3128,2630,19,517,-498,4,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+B,helpers,629,487,487,58,58,0,0,0,58,55,0,3,-3,4,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun
+B,originals,20965,16539,16539,3318,3039,5,284,-279,3070,2575,19,514,-495,4,False,False,historical individual option recipe,legacy guarded closed contexts observed; not corrected whole-image rerun

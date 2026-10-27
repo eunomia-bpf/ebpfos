@@ -1,0 +1,5 @@
+image,variant,source_eligible_class,compiled,prepared,KVM_requests,actual_attempt_records,diagnostic_retries,rule_uses,independent_root_admissions,complete_loads_with_root_proof,root_rejections,root_admitted_but_load_failed,final_log_full,target_body_execution,whole_image_gain
+baseline,plain,66,66,66,66,87,21,0,0,0,66,0,0,False,False
+baseline,E,66,66,66,66,87,21,0,0,0,66,0,0,False,False
+candidate,plain,66,66,66,66,87,21,0,0,0,66,0,0,False,False
+candidate,E,66,66,66,66,66,0,66,59,55,7,4,0,False,False

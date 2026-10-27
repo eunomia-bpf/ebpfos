@@ -1,0 +1,2 @@
+step,functions,post_E_field_authority_first_failures,new_F_requests,new_F_grants,new_F_materializer_runs,F_body_gains,F_complete_gains,all_132_permission_pairs_equal,retained_F_requests,retained_F_source_justified_candidates,retained_F_body_gains,retained_F_complete_gains,retained_measurement,retained_F_rerun,whole_image_gain
+fresh E whole source-eligible failure class,66,0,0,0,0,0,0,True,17,8,0,0,wave37-20261027,False,False

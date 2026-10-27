@@ -722,3 +722,7 @@ Recorded 2026-10-25. All six verifier-scope options A–F are approved, with no 
 ## P 2026-10-26 — verifier-scope compiler options
 
 > Continue your lane task. P: verifier-scope options A–D in the compiler. First measure the whole-image gain of each option over all compiled functions. Then land the options in order of gain, and record each function's tier. Report each step in one paragraph with a CSV.
+
+### Coordinator, 2026-10-27 19:25 — node-disk guard and reusable inputs
+
+> Coordinator 2026-10-27 19:25: the node-disk guard removed scratch idle for 30 minutes to 6 hours while the node was short of space. That is how your inputs disappeared. It now removes only scratch idle for 12 to 24 hours. Rebuild what is missing. Keep inputs you will reuse (loaders, frozen inputs, prepared images) under /workspaces, which now has 86 GB free, and keep only regenerable caches in /var/tmp.

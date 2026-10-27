@@ -1,0 +1,2 @@
+reader_SHA256,previous_reader_SHA256,byte_identical,models,all_equal,source_archive,durable_reader
+3b09d0bd0f4e8791fbd35ce661286ecaa6a8bfa7a99137407aff020b9aadb4d0,124b08a23141f145ed19ca63cd56c72590449b7f9152f606eb8d3d610e75c9c2,False,138,True,results/u-wave36-20261027/compiler-source-after.tar.gz,/workspaces/u-inputs/wave38-20261027/effects-reader

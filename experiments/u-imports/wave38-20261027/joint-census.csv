@@ -1,0 +1,2 @@
+source_run,phase,child_running_observed,composed_result_available,new_U_whole_image_run,source
+results/wk-20261027T160117Z,same-source compiler continuation after resolved offline-cache capacity failure,True,False,False,.build/wk-whole-kernel/scope-census-current.json

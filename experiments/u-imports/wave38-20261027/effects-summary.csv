@@ -1,0 +1,2 @@
+source_functions,initial_comparisons,initial_allowed,initial_interface_refusals,source_pairs_retried_with_original_callees,retry_comparisons,actual_checker_calls,actual_allowances,actual_refusals,final_comparisons,final_allowed,final_refused,final_unknown,new_study_allowances,retained_F_controls,retained_F_controls_rerun,progress_proved,lowered_code_equivalence_proved,target_body_execution
+66,132,129,3,3,6,138,135,3,132,132,0,0,0,3,False,False,False,False

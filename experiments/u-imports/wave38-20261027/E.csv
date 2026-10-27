@@ -1,0 +1,133 @@
+image,function,source_id,historical_failure,before_own,after_own,before_rc,after_rc,before_root,after_root,body_gain,complete_gain,protocol_rule_used,full_instructions_equal,full_permissions_equal,first_remaining_failure,failed_subprogram,first_remaining_message,first_remaining_instruction,original3707,current1997,prior_corrected_ten_root_cohort,native_progress_assumed,termination_proved,whole_image_gain,final_tier
+baseline,native_write_cr4,1495,verifier_limit,rejected,rejected,-7,-7,False,False,0,0,False,True,True,verifier_limit,native_write_cr4,The sequence of 8193 jumps is too complex.,24,True,False,False,True,False,False,unrecorded
+baseline,__acpi_acquire_global_lock,1844,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,__acpi_acquire_global_lock,infinite loop detected at insn 32,31,True,False,False,True,False,False,unrecorded
+baseline,delay_with_tsc,2237,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,delay_with_tsc,infinite loop detected at insn 9,16,False,False,False,True,False,False,unrecorded
+baseline,read_hpet,2293,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,read_hpet,infinite loop detected at insn 68,67,False,False,False,True,False,False,unrecorded
+baseline,cpuhp_ap_sync_alive,2890,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,cpuhp_ap_sync_alive,infinite loop detected at insn 12,11,True,False,False,True,False,False,unrecorded
+baseline,will_become_orphaned_pgrp,2926,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,will_become_orphaned_pgrp,infinite loop detected at insn 110,109,True,False,False,True,False,False,unrecorded
+baseline,tasklet_unlock_spin_wait,2985,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,tasklet_unlock_spin_wait,infinite loop detected at insn 8,11,True,False,False,True,False,False,unrecorded
+baseline,ns_tree_lookup_rcu,3927,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,ns_tree_lookup_rcu,infinite loop detected at insn 36,33,False,False,False,True,False,False,unrecorded
+baseline,is_rlimit_overlimit,4099,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,is_rlimit_overlimit,infinite loop detected at insn 39,38,True,False,False,True,False,False,unrecorded
+baseline,local_clock_noinstr,4803,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,local_clock_noinstr,infinite loop detected at insn 30,29,False,False,False,True,False,False,unrecorded
+baseline,kmsg_dump_rewind,5179,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,kmsg_dump_rewind,infinite loop detected at insn 8,21,False,False,True,True,False,False,unrecorded
+baseline,__printk_cpu_sync_wait,5195,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,__printk_cpu_sync_wait,infinite loop detected at insn 5,7,True,False,True,True,False,False,unrecorded
+baseline,devkmsg_llseek,5238,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,devkmsg_llseek,infinite loop detected at insn 19,29,False,False,False,True,False,False,unrecorded
+baseline,ktime_real_to_base_clock,6399,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,ktime_real_to_base_clock,infinite loop detected at insn 57,56,True,False,True,True,False,False,unrecorded
+baseline,ktime_get_resolution_ns,6409,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,ktime_get_resolution_ns,infinite loop detected at insn 8,7,True,False,True,True,False,False,unrecorded
+baseline,ktime_get_coarse_with_offset,6416,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,ktime_get_coarse_with_offset,infinite loop detected at insn 20,19,True,False,True,True,False,False,unrecorded
+baseline,ktime_get_coarse_real_ts64,6418,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,ktime_get_coarse_real_ts64,infinite loop detected at insn 20,19,True,False,True,True,False,False,unrecorded
+baseline,ktime_expiry_to_cycles,6438,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,ktime_expiry_to_cycles,infinite loop detected at insn 24,23,True,False,True,True,False,False,unrecorded
+baseline,ktime_get_coarse_real_ts64_mg,6451,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,ktime_get_coarse_real_ts64_mg,infinite loop detected at insn 10,43,True,False,True,True,False,False,unrecorded
+baseline,get_pi_state,6675,verifier_limit,rejected,rejected,-7,-7,False,False,0,0,False,True,True,verifier_limit,get_pi_state,The sequence of 8193 jumps is too complex.,20,True,False,False,True,False,False,unrecorded
+baseline,ops_references_ip,6829,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,ops_references_ip,infinite loop detected at insn 146,145,False,False,False,True,False,False,unrecorded
+baseline,ftrace_lookup_ip,6831,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,ftrace_lookup_ip,infinite loop detected at insn 60,59,False,False,False,True,False,False,unrecorded
+baseline,hash_contains_ip,6837,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,hash_contains_ip,infinite loop detected at insn 151,150,True,False,True,True,False,False,unrecorded
+baseline,ops_equal,6880,verifier_limit,rejected,rejected,-7,-7,False,False,0,0,False,True,True,verifier_limit,ops_equal,The sequence of 8193 jumps is too complex.,189,False,False,False,True,False,False,unrecorded
+baseline,ftrace_find_tramp_ops_next,6912,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,ftrace_find_tramp_ops_next,infinite loop detected at insn 36,35,False,False,False,True,False,False,unrecorded
+baseline,trace_pid_list_is_set,7527,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,trace_pid_list_is_set,infinite loop detected at insn 78,77,True,False,True,True,False,False,unrecorded
+baseline,bpf_link_inc_not_zero,8532,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,bpf_link_inc_not_zero,infinite loop detected at insn 14,13,False,False,False,True,False,False,unrecorded
+baseline,bpf_task_acquire,8913,verifier_limit,rejected,rejected,-7,-7,False,False,0,0,False,True,True,verifier_limit,bpf_task_acquire,The sequence of 8193 jumps is too complex.,19,False,False,False,True,False,False,unrecorded
+baseline,lookup_nulls_elem_raw,9192,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,lookup_nulls_elem_raw,infinite loop detected at insn 52,51,False,False,False,True,False,False,unrecorded
+baseline,lookup_elem_raw,9197,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,lookup_elem_raw,infinite loop detected at insn 48,47,False,False,False,True,False,False,unrecorded
+baseline,is_range_tree_set,9863,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,is_range_tree_set,infinite loop detected at insn 99,98,True,False,False,True,False,False,unrecorded
+baseline,ebpfos_binding_invocation_enter,9995,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,ebpfos_binding_invocation_enter,infinite loop detected at insn 7,6,True,False,False,True,False,False,unrecorded
+baseline,ebpfos_binding_invocation_exit,9996,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,ebpfos_binding_invocation_exit,infinite loop detected at insn 16,15,True,False,False,True,False,False,unrecorded
+baseline,ebpfos_binding_retire,10000,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,ebpfos_binding_retire,infinite loop detected at insn 11,20,True,False,False,True,False,False,unrecorded
+baseline,ebpfos_component_gate_try_enter,10020,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,ebpfos_component_gate_try_enter,infinite loop detected at insn 9,25,True,False,False,True,False,False,unrecorded
+baseline,refcount_inc_not_zero,10533,verifier_limit,rejected,rejected,-7,-7,False,False,0,0,False,True,True,verifier_limit,refcount_inc_not_zero,The sequence of 8193 jumps is too complex.,19,False,False,False,True,False,False,unrecorded
+baseline,find_uprobe_rcu,10791,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,find_uprobe_rcu,infinite loop detected at insn 18,69,False,False,False,True,False,False,unrecorded
+baseline,process_shares_mm,11016,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,process_shares_mm,infinite loop detected at insn 39,38,True,False,False,True,False,False,unrecorded
+baseline,vma_interval_tree_iter_first,11825,verifier_limit,rejected,rejected,-7,-7,False,False,0,0,False,True,True,verifier_limit,vma_interval_tree_iter_first,The sequence of 8193 jumps is too complex.,73,False,False,False,True,False,False,unrecorded
+baseline,anon_vma_interval_tree_iter_first,11831,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,anon_vma_interval_tree_iter_first,infinite loop detected at insn 131,130,False,False,False,True,False,False,unrecorded
+baseline,inode_set_flags,13465,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,inode_set_flags,infinite loop detected at insn 32,31,True,False,False,True,False,False,unrecorded
+baseline,find_filesystem,13600,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,find_filesystem,infinite loop detected at insn 32,31,False,False,False,True,False,False,unrecorded
+baseline,__lookup_mnt,13618,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,__lookup_mnt,infinite loop detected at insn 76,75,False,False,False,True,False,False,unrecorded
+baseline,inode_query_iversion,13923,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,inode_query_iversion,infinite loop detected at insn 9,24,True,False,False,True,False,False,unrecorded
+baseline,inode_maybe_inc_iversion,13924,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,inode_maybe_inc_iversion,infinite loop detected at insn 32,31,True,False,False,True,False,False,unrecorded
+baseline,propagate_mount_busy,14139,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,propagate_mount_busy,infinite loop detected at insn 164,163,False,False,False,True,False,False,unrecorded
+baseline,pipe_clear_nowait,14169,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,pipe_clear_nowait,infinite loop detected at insn 16,15,True,False,False,True,False,False,unrecorded
+baseline,refcount_inc_not_zero.15179,14258,verifier_limit,rejected,rejected,-7,-7,False,False,0,0,False,True,True,verifier_limit,refcount_inc_not_zero.15179,The sequence of 8193 jumps is too complex.,19,False,False,False,True,False,False,unrecorded
+baseline,refcount_inc_not_zero.15343,14359,verifier_limit,rejected,rejected,-7,-7,False,False,0,0,False,True,True,verifier_limit,refcount_inc_not_zero.15343,The sequence of 8193 jumps is too complex.,19,False,False,False,True,False,False,unrecorded
+baseline,kernfs_get_active,14821,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,kernfs_get_active,infinite loop detected at insn 17,16,False,False,False,True,False,False,unrecorded
+baseline,refcount_dec_not_one,15333,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,refcount_dec_not_one,infinite loop detected at insn 18,17,True,False,False,True,False,False,unrecorded
+baseline,errseq_set,15343,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,errseq_set,infinite loop detected at insn 24,23,True,False,False,True,False,False,unrecorded
+baseline,__genradix_iter_peek_prev,15352,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,__genradix_iter_peek_prev,infinite loop detected at insn 58,53,False,False,False,True,False,False,unrecorded
+baseline,__genradix_iter_peek,15353,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,__genradix_iter_peek,infinite loop detected at insn 81,80,False,False,False,True,False,False,unrecorded
+baseline,acpi_map_vaddr_lookup,15936,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,acpi_map_vaddr_lookup,infinite loop detected at insn 42,41,False,False,False,True,False,False,unrecorded
+baseline,acpi_data_get_property,16391,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,acpi_data_get_property,infinite loop detected at insn 78,77,False,False,False,True,False,False,unrecorded
+baseline,acpi_ps_get_depth_next,16905,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,acpi_ps_get_depth_next,infinite loop detected at insn 110,109,False,False,False,True,False,False,unrecorded
+baseline,pnp_possible_config,17486,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,pnp_possible_config,infinite loop detected at insn 102,101,True,False,False,True,False,False,unrecorded
+baseline,ldsem_down_read_trylock,17794,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,ldsem_down_read_trylock,infinite loop detected at insn 17,16,True,False,False,True,False,False,unrecorded
+baseline,klist_iter_init_node,20492,verifier_limit,rejected,rejected,-7,-7,False,False,0,0,False,True,True,verifier_limit,klist_iter_init_node,The sequence of 8193 jumps is too complex.,25,False,False,False,True,False,False,unrecorded
+baseline,kobject_get_unless_zero,20511,verifier_limit,rejected,rejected,-7,-7,False,False,0,0,False,True,True,verifier_limit,kobject_get_unless_zero,The sequence of 8193 jumps is too complex.,24,False,False,False,True,False,False,unrecorded
+baseline,radix_tree_tag_get,20653,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,radix_tree_tag_get,infinite loop detected at insn 86,85,False,False,False,True,False,False,unrecorded
+baseline,__radix_tree_lookup,20665,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,__radix_tree_lookup,infinite loop detected at insn 95,94,False,False,False,True,False,False,unrecorded
+baseline,rb_next_postorder,20690,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,rb_next_postorder,infinite loop detected at insn 26,42,False,False,False,True,False,False,unrecorded
+baseline,rb_first_postorder,20693,loop_bound,rejected,rejected,-22,-22,False,False,0,0,False,True,True,loop_bound,rb_first_postorder,infinite loop detected at insn 11,27,False,False,False,True,False,False,unrecorded
+baseline,try_get_uprobe,21462,verifier_limit,rejected,rejected,-7,-7,False,False,0,0,False,True,True,verifier_limit,try_get_uprobe,The sequence of 8193 jumps is too complex.,19,False,False,False,True,False,False,unrecorded
+candidate,native_write_cr4,1495,verifier_limit,rejected,admitted,-7,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,__acpi_acquire_global_lock,1844,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,delay_with_tsc,2237,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,read_hpet,2293,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,cpuhp_ap_sync_alive,2890,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,will_become_orphaned_pgrp,2926,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,tasklet_unlock_spin_wait,2985,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,ns_tree_lookup_rcu,3927,loop_bound,rejected,rejected,-22,-13,False,False,0,0,True,True,True,pointer_provenance,ns_tree_lookup_rcu,R4 invalid mem access 'scalar',96,False,False,False,True,False,False,unrecorded
+candidate,is_rlimit_overlimit,4099,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,local_clock_noinstr,4803,loop_bound,rejected,admitted,-22,-22,False,True,1,0,True,True,True,loop_bound,native_sched_clock,infinite loop detected at insn 87,86,False,False,False,True,False,False,unrecorded
+candidate,kmsg_dump_rewind,5179,loop_bound,rejected,admitted,-22,-13,False,True,1,0,True,True,True,pointer_provenance,prb_next_seq,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",40,False,False,True,True,False,False,unrecorded
+candidate,__printk_cpu_sync_wait,5195,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,True,True,False,False,unrecorded
+candidate,devkmsg_llseek,5238,loop_bound,rejected,rejected,-22,-13,False,False,0,0,True,True,True,pointer_provenance,devkmsg_llseek,R6 invalid mem access 'scalar',114,False,False,False,True,False,False,unrecorded
+candidate,ktime_real_to_base_clock,6399,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,True,True,False,False,unrecorded
+candidate,ktime_get_resolution_ns,6409,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,True,True,False,False,unrecorded
+candidate,ktime_get_coarse_with_offset,6416,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,True,True,False,False,unrecorded
+candidate,ktime_get_coarse_real_ts64,6418,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,True,True,False,False,unrecorded
+candidate,ktime_expiry_to_cycles,6438,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,True,True,False,False,unrecorded
+candidate,ktime_get_coarse_real_ts64_mg,6451,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,True,True,False,False,unrecorded
+candidate,get_pi_state,6675,verifier_limit,rejected,admitted,-7,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,ops_references_ip,6829,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,ftrace_lookup_ip,6831,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,hash_contains_ip,6837,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,True,True,False,False,unrecorded
+candidate,ops_equal,6880,verifier_limit,rejected,admitted,-7,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,ftrace_find_tramp_ops_next,6912,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,trace_pid_list_is_set,7527,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,True,True,False,False,unrecorded
+candidate,bpf_link_inc_not_zero,8532,loop_bound,rejected,rejected,-22,-22,False,False,0,0,True,True,True,return_abi,bpf_link_inc_not_zero,At subprogram exit the register R0 is not a scalar value (mem),21,False,False,False,True,False,False,unrecorded
+candidate,bpf_task_acquire,8913,verifier_limit,rejected,admitted,-7,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,lookup_nulls_elem_raw,9192,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,lookup_elem_raw,9197,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,is_range_tree_set,9863,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,ebpfos_binding_invocation_enter,9995,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,ebpfos_binding_invocation_exit,9996,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,ebpfos_binding_retire,10000,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,ebpfos_component_gate_try_enter,10020,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,refcount_inc_not_zero,10533,verifier_limit,rejected,admitted,-7,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,find_uprobe_rcu,10791,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,process_shares_mm,11016,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,vma_interval_tree_iter_first,11825,verifier_limit,rejected,admitted,-7,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,anon_vma_interval_tree_iter_first,11831,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,inode_set_flags,13465,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,find_filesystem,13600,loop_bound,rejected,rejected,-22,-22,False,False,0,0,True,True,True,return_abi,find_filesystem,At subprogram exit the register R0 is not a scalar value (map_value),45,False,False,False,True,False,False,unrecorded
+candidate,__lookup_mnt,13618,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,inode_query_iversion,13923,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,inode_maybe_inc_iversion,13924,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,propagate_mount_busy,14139,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,pipe_clear_nowait,14169,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,refcount_inc_not_zero.15179,14258,verifier_limit,rejected,admitted,-7,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,refcount_inc_not_zero.15343,14359,verifier_limit,rejected,admitted,-7,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,kernfs_get_active,14821,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,refcount_dec_not_one,15333,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,errseq_set,15343,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,__genradix_iter_peek_prev,15352,loop_bound,rejected,rejected,-22,-13,False,False,0,0,True,True,True,pointer_provenance,__genradix_iter_peek_prev,R0 invalid mem access 'scalar',78,False,False,False,True,False,False,unrecorded
+candidate,__genradix_iter_peek,15353,loop_bound,rejected,rejected,-22,-13,False,False,0,0,True,True,True,pointer_provenance,__genradix_iter_peek,R0 invalid mem access 'scalar',66,False,False,False,True,False,False,unrecorded
+candidate,acpi_map_vaddr_lookup,15936,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,acpi_data_get_property,16391,loop_bound,rejected,admitted,-22,-22,False,True,1,0,True,True,True,loop_bound,strcmp,infinite loop detected at insn 196,195,False,False,False,True,False,False,unrecorded
+candidate,acpi_ps_get_depth_next,16905,loop_bound,rejected,admitted,-22,-13,False,True,1,0,True,True,True,memory_bounds,acpi_ps_get_arg,"invalid access to map value, value_size=3144 off=6139 size=1",423,False,False,False,True,False,False,unrecorded
+candidate,pnp_possible_config,17486,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,ldsem_down_read_trylock,17794,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,True,False,False,True,False,False,unrecorded
+candidate,klist_iter_init_node,20492,verifier_limit,rejected,admitted,-7,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,kobject_get_unless_zero,20511,verifier_limit,rejected,rejected,-7,-22,False,False,0,0,True,True,True,return_abi,kobject_get_unless_zero,At subprogram exit the register R0 is not a scalar value (trusted_ptr_),33,False,False,False,True,False,False,unrecorded
+candidate,radix_tree_tag_get,20653,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,__radix_tree_lookup,20665,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,rb_next_postorder,20690,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,rb_first_postorder,20693,loop_bound,rejected,admitted,-22,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded
+candidate,try_get_uprobe,21462,verifier_limit,rejected,admitted,-7,0,False,True,1,1,True,True,True,,,,,False,False,False,True,False,False,unrecorded

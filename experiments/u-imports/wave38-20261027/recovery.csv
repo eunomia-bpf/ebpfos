@@ -1,0 +1,6 @@
+event,cause,measured_result
+initial preparation worker disappeared,unknown,66 completed units and 44 captured/published objects; no exit record; retained archive; incomplete work resumed
+reusable scratch inputs disappeared,node-disk guard removed scratch idle for 30 minutes to 6 hours under space pressure,all44 exact artifacts and both exact images recovered; selected prepared input files retained; copied regular bytes under /workspaces
+missing final three compiler binaries,their earlier scratch targets retired,exact retained wave24 build outputs restored; expected SHA256 equal; no rebuild
+resumed preparation,unfinished work only,264 unit compilations and264 complete preparations succeed; final worker rc0
+missing effects reader,scratch binary retired,rebuilt retained source; binary hash differs; all138 saved final/initial source models reproduce; no measured input replaced

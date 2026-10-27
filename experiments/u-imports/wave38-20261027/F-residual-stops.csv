@@ -1,0 +1,12 @@
+function,global_root_verified,rc,load_verifier_class,failed_subprogram,load_verifier_message,load_verifier_instruction
+ns_tree_lookup_rcu,False,-13,pointer_provenance,ns_tree_lookup_rcu,R4 invalid mem access 'scalar',96
+local_clock_noinstr,True,-22,loop_bound,native_sched_clock,infinite loop detected at insn 87,86
+kmsg_dump_rewind,True,-13,pointer_provenance,prb_next_seq,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",40
+devkmsg_llseek,False,-13,pointer_provenance,devkmsg_llseek,R6 invalid mem access 'scalar',114
+bpf_link_inc_not_zero,False,-22,return_abi,bpf_link_inc_not_zero,At subprogram exit the register R0 is not a scalar value (mem),21
+find_filesystem,False,-22,return_abi,find_filesystem,At subprogram exit the register R0 is not a scalar value (map_value),45
+__genradix_iter_peek_prev,False,-13,pointer_provenance,__genradix_iter_peek_prev,R0 invalid mem access 'scalar',78
+__genradix_iter_peek,False,-13,pointer_provenance,__genradix_iter_peek,R0 invalid mem access 'scalar',66
+acpi_data_get_property,True,-22,loop_bound,strcmp,infinite loop detected at insn 196,195
+acpi_ps_get_depth_next,True,-13,memory_bounds,acpi_ps_get_arg,"invalid access to map value, value_size=3144 off=6139 size=1",423
+kobject_get_unless_zero,False,-22,return_abi,kobject_get_unless_zero,At subprogram exit the register R0 is not a scalar value (trusted_ptr_),33

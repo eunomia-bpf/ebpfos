@@ -1,0 +1,5 @@
+rank,failure_class,complete_load_failures,own_body_rejections,admitted_roots_blocked_by_callee,authority_refusal
+1,pointer_provenance,5,4,1,False
+2,return_abi,3,3,0,False
+3,loop_bound,2,0,2,False
+4,memory_bounds,1,0,1,False
