@@ -130,10 +130,18 @@ static int planNativeImports(char **argv,int argc) {
      ordinaryData.insert(global->getName().str());ordinaryDefinitions.insert(global->getName().str());
     }else if(auto *source=ebpfos::native_set::nativeDataSource(*const_cast<GlobalVariable *>(global));source&&!source->getName().empty()){
      auto *scope=function->getSubprogram();
-     if(!scope||source->getFile()!=scope->getFile()||source->getName()!=global->getName()||
-        !ebpfos::native_set::nativeDataStorage(*const_cast<GlobalVariable *>(global)))
-      refuse(root,global->getName(),"unsupported_source_storage");
-     else data.emplace(global->getName().str(),root);
+     if(scope&&source->getFile()==scope->getFile()&&source->getName()==global->getName()&&
+        ebpfos::native_set::nativeDataStorage(*const_cast<GlobalVariable *>(global)))
+      data.emplace(global->getName().str(),root);
+     else if(auto *owner=nativeData.count(global->getName().str())&&
+                ebpfos::native_set::nativePublicData(*const_cast<GlobalVariable *>(global))?
+         ebpfos::native_set::nativePublicDataOwner(*const_cast<GlobalVariable *>(global),publicDataImage?*publicDataImage:*original,native):nullptr){
+      // The declaration route already discovers an ordinary public export.
+      // A definition needs that same owner and binding before optimization;
+      // it must not be mistaken for private storage or copy its initializer.
+      publicData.emplace(global->getName().str(),owner->getName().str());
+      ordinaryDefinitions.insert(global->getName().str());
+     }else refuse(root,global->getName(),"unsupported_source_storage");
     }else if(global->isConstant()&&global->hasInitializer()){
      constants.insert(global->getName().str());queue.push_back(global->getInitializer());
     }else refuse(root,global->getName(),"unresolved_private_storage");

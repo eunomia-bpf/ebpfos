@@ -303,10 +303,58 @@ class NativeImportPlan(unittest.TestCase):
         self.assertEqual(part['status'],'blocked')
         self.assertNotIn('ordinary_definitions',part)
 
-    def test_unexported_public_definition_keeps_private_storage_rules(self):
+    def test_existing_private_alias_plan_keeps_its_request(self):
+        part=self.fixture('int shared;void set(int x){shared=x;}int root(void){return shared;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));',exports='__ebpfos_native_import_shared')
+        self.assertEqual(part['status'],'prepared')
+        self.assertEqual(part['data'],[dict(variable='shared',owner='root')])
+        self.assertEqual(part['exports'],[])
+        self.assertNotIn('ordinary_definitions',part)
+
+    def test_unexported_public_definition_requests_its_ordinary_export(self):
         part=self.fixture('union item {int number;char bytes[4];};union item shared;int root(void){return shared.number;}')
+        self.assertEqual(part['status'],'prepared')
+        self.assertEqual(part['data'], [])
+        self.assertEqual(part['ordinary_definitions'], ['shared'])
+        self.assertEqual(part['exports'], [dict(variable='shared',owner='main')])
+        plan=merge_plans([('source',part)],['root'])
+        write_plan_requests(plan,self.root)
+        self.assertEqual(json.loads((self.root/'imports.json').read_text()),
+                         dict(imports=[dict(variable='shared',alias='shared')],
+                              exports=[dict(symbol='shared',kind='data')]))
+
+    def replan(self):
+        q=subprocess.run([self.tool,'--plan',self.root/'source.bc',self.root/'original.bc',self.root/'image',self.root/'roots',self.root/'symbols',self.root/'part.json'],capture_output=True)
+        self.assertEqual(q.returncode,0,q.stderr)
+        return json.loads((self.root/'part.json').read_text())
+
+    def test_unexported_definition_needs_an_actual_data_symbol(self):
+        self.fixture('union item {int number;char bytes[4];};union item shared;int root(void){return shared.number;}')
+        subprocess.run(['llvm-objcopy-18','--strip-symbol=shared',self.root/'image'],check=True,capture_output=True)
+        part=self.replan()
         self.assertEqual(part['status'],'blocked')
         self.assertNotIn('ordinary_definitions',part)
+
+    def test_unexported_definition_needs_an_actual_source_owner(self):
+        self.fixture('union item {int number;char bytes[4];};union item shared;int root(void){return shared.number;}')
+        subprocess.run(['llvm-objcopy-18','--strip-symbol=main','--strip-symbol=root',self.root/'image'],check=True,capture_output=True)
+        part=self.replan()
+        self.assertEqual(part['status'],'blocked')
+        self.assertEqual(part['exports'],[])
+
+    def test_weak_definition_cannot_request_strong_public_storage(self):
+        part=self.fixture('union item {int number;char bytes[4];};union item shared __attribute__((weak));int root(void){return shared.number;}')
+        self.assertEqual(part['status'],'blocked')
+        self.assertNotIn('ordinary_definitions',part)
+
+    def test_linked_definition_uses_its_own_source_unit(self):
+        self.fixture('extern int shared;int root(void){return shared;}',
+                     other='int shared=7;void owner(int x){shared=x;}',linked_original=True)
+        (self.root/'source.bc').write_bytes((self.root/'original.bc').read_bytes())
+        part=self.replan()
+        self.assertEqual(part['status'],'prepared')
+        self.assertEqual(part['exports'],[dict(variable='shared',owner='owner')])
+        self.assertEqual(part['ordinary_definitions'],['shared'])
+        self.assertEqual(part['data'],[])
 
     def test_public_data_owner_requests_the_original_allocation(self):
         part = self.fixture('extern int shared;int root(void){return shared;}',

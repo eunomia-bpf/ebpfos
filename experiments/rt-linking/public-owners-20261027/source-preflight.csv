@@ -1,0 +1,5 @@
+phase,function,status,refusals
+before,wakeup_preempt_rt,blocked,unsupported_source_storage
+before,proc_root_getattr,blocked,unsupported_source_storage
+final,wakeup_preempt_rt,prepared,
+final,proc_root_getattr,prepared,

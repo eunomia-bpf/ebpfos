@@ -1,0 +1,11 @@
+type,table,function,eligible,barriers,source_prepared_gain
+sched_class,dl_sched_class,wakeup_preempt_dl,0,direct_call,1
+sched_class,fair_sched_class,pick_next_task_fair,0,direct_call;externally_callable,1
+sched_class,fair_sched_class,wakeup_preempt_fair,1,,1
+inode_operations,proc_ns_dir_inode_operations,proc_ns_dir_lookup,1,,1
+inode_operations,proc_root_inode_operations,proc_root_getattr,1,,1
+sched_class,rt_sched_class,dequeue_task_rt,1,,1
+sched_class,rt_sched_class,put_prev_task_rt,1,,1
+sched_class,rt_sched_class,task_tick_rt,1,,1
+sched_class,rt_sched_class,update_curr_rt,0,inlined_into_callers,1
+sched_class,rt_sched_class,wakeup_preempt_rt,1,,1

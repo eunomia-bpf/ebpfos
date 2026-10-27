@@ -1,0 +1,27 @@
+{
+  "mode": "conditional native source planning; host compilation and preparation only",
+  "kernel": "Linux 7.1.8 #16",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "interfaces": [
+    "runtime.link.api.Session",
+    "python3 tools/rt.py session"
+  ],
+  "roots": 20965,
+  "frozen_roots": [
+    3707,
+    1465
+  ],
+  "rule": "ordinary public export and definition binding when the existing private-storage route refuses",
+  "inputs": "inputs.csv",
+  "compiler_inputs": "compiler-inputs.csv",
+  "new_kernel_image_links": 0,
+  "new_kvm_runs": 0,
+  "new_ebpf_admissions": 0,
+  "raw": [
+    "results/rt-public-owners-20261027-01/",
+    "results/rt-public-owners-20261027-02/",
+    "results/rt-public-owners-20261027-03/",
+    "results/rt-public-owners-20261027-04/",
+    "results/rt-public-owners-20261027-05/"
+  ]
+}

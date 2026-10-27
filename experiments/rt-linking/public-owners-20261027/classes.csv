@@ -1,0 +1,10 @@
+rank,reason,before_occurrences,after_occurrences,before_roots,after_roots
+1,unsupported_source_storage,10388,6465,6099,4095
+2,native assembly symbolic immediate needs binding,2525,2525,2247,2247
+3,unresolved_private_storage,835,835,618,618
+4,native assembly successors need binding,688,688,349,349
+5,unresolved_external_data_owner,577,577,296,296
+6,native assembly directives need binding,92,92,48,48
+7,no_original_native_function,63,63,44,44
+8,native assembly external symbol: write_ibpb,7,7,6,6
+9,native assembly external symbol: __alt_reloc_selftest,1,1,1,1

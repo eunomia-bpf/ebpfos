@@ -912,3 +912,12 @@ release can otherwise lag behind admission. Exact-link ownership prevents an
 old detached descriptor from unpatching a later same-program registration.
 General discovery, source timer/work producers and independent whole-runtime
 handover remain outside this private component measurement.
+
+The [public-definition owner fallback and CSVs](../experiments/rt-linking/public-owners-20261027/analysis.md)
+extend ordinary export discovery to strong public definitions that the private
+storage route refuses. The existing private requests remain unchanged. The
+owner function selects the original source unit; it supplies no callable
+permission. Definition binding still precedes optimization and retains the
+actual native type, storage and read-only initializer checks. Whole-image and
+frozen results are conditional source plans; final native and object ownership
+checks remain separate.

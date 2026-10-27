@@ -131,3 +131,17 @@ creators and children remain alive. The carrier changes only diagnostic
 bootstrap code; all six Linux object files remain identical. This checks the
 sentinel identity branches, not allocated mapping increments or every helper
 path, and supplies no new eBPF admission.
+
+The [public-definition owner fallback and CSVs](../../experiments/rt-linking/public-owners-20261027/analysis.md)
+finds the same allocation issue when an ordinary export does not yet exist.
+The declaration route can already select its owning C file, but linked IR
+retains definitions and incorrectly sends them through private shape checks.
+Use the same strong public allocation and real native source-unit selector,
+request the ordinary export and bind the definition before optimization.
+Keep existing private requests unchanged: the initial broader rerouting was
+unnecessary. All three final prepared-name sets equal that candidate while
+all original private requests remain equal to before. Conditional whole-image
+plans gain 1507 without losses and both frozen sets gain; 200 host
+controls pass. Complete Linux-source preparation retains its actual failures,
+including any read-only initializer refusal; an export plan does not bypass
+that check or establish a callable binding. No kernel link or guest runs.
