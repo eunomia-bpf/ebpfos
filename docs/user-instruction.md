@@ -811,3 +811,7 @@ Recorded 2026-10-27. The coordinator answered with a hybrid proposal: scalar fie
 > 那就混合方案, 尽量保证最小修改?
 
 Recorded 2026-10-27. Hybrid object access is adopted (docs/design/shared-data.md, changes.md). U writes the verifier rule and P emits the BTF tag.
+
+> 然后编译成 ebpf 是不是先确保都能编译, 除非是有手写汇编的部分? 现在这个进展如何? 是不是不要加各种复杂的 check? 我们之前说的问题解决了吗
+
+Recorded 2026-10-27. P moves to priority 1 now: everything compiles except functions whose assembly has no KOperation, and compiler refusals that repeat later checks are removed. V moves to the bpf_link work.
