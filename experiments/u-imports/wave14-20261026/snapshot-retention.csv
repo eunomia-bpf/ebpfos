@@ -1,0 +1,13 @@
+cohort,list,list_names,prior_observations,preserved_observations,changed_fields,whole_frozen_replay,in_place_binding
+WK,all,10458,10458,10458,0,False,False
+WK,3707,3707,2808,2808,0,False,False
+WK,1465,1465,1395,1395,0,False,False
+A,all,5396,5396,5396,0,False,False
+A,3707,3707,697,697,0,False,False
+A,1465,1465,100,100,0,False,False
+B,all,5233,5233,5233,0,False,False
+B,3707,3707,627,627,0,False,False
+B,1465,1465,76,76,0,False,False
+C,all,2175,2175,2175,0,False,False
+C,3707,3707,188,188,0,False,False
+C,1465,1465,3,3,0,False,False

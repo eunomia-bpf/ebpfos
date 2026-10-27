@@ -1,0 +1,5 @@
+cohort,function,id,own_verdict,complete_verdict,failure_class,matched_fields,all_fields_equal,raw_archive,new_KVM_run
+A,smaps_page_accumulate,14465,rejected,verifier_failure,memory_write_authority,8,True,results/p-verifier-scope-20261026/A-whole-current/kvm/batch-86f33eecebf54e5c802573fa4c585d39-0-0-output.tar.gz,False
+WK,property_entry_find,19071,admitted,verifier_failure,loop_bound,8,True,results/wk-ready-shared-fields-20261026-wave18/kvm/batch-e60568a9cba3466095c9df356416eb18-0-0-output.tar.gz,False
+WK,property_entry_get,19068,admitted,verifier_failure,loop_bound,8,True,results/wk-ready-shared-fields-20261026-wave19/kvm/batch-da1d8e4d94ba4f579ac64ff1d504aa1c-0-0-output.tar.gz,False
+A,make_uffd_wp_pte,14481,not_checked,verifier_failure,btf_prototype,8,True,results/p-verifier-scope-20261026/A-whole-current/kvm/batch-86f33eecebf54e5c802573fa4c585d39-0-0-output.tar.gz,False

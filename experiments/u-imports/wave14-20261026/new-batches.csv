@@ -1,0 +1,5 @@
+cohort,path,records
+WK,results/wk-ready-shared-fields-20261026-wave18/per-function.jsonl.gz,41
+WK,results/wk-ready-shared-fields-20261026-wave19/per-function.jsonl.gz,17
+A,results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0527/functions.jsonl.gz,36
+C,results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0665/functions.jsonl.gz,32

@@ -1,0 +1,7 @@
+function,comparison,allowed,checkable,identical_ir,reason,differences,study_allowance,body_executed
+smaps_page_accumulate,unchanged_source,True,True,True,differential_effects_within_contract,0,False,False
+smaps_page_accumulate,tagged_preparation,True,True,True,differential_effects_within_contract,0,False,False
+property_entry_get,unchanged_source,True,True,True,differential_effects_within_contract,0,False,False
+property_entry_get,tagged_preparation,True,True,True,differential_effects_within_contract,0,False,False
+property_entry_find,unchanged_source,True,True,True,differential_effects_within_contract,0,False,False
+property_entry_find,tagged_preparation,True,True,True,differential_effects_within_contract,0,False,False

@@ -1,0 +1,8 @@
+function,instruction,btf_id,type,source
+smaps_page_accumulate,11,41169,pebs_record_nhm,source_layout
+smaps_page_accumulate,28,0,,callee_or_opaque_effect
+smaps_page_accumulate,39,41169,pebs_record_nhm,source_layout
+smaps_page_accumulate,44,41169,pebs_record_nhm,source_layout
+smaps_page_accumulate,54,0,,callee_or_opaque_effect
+smaps_page_accumulate,61,41169,pebs_record_nhm,source_layout
+smaps_page_accumulate,75,41169,pebs_record_nhm,source_layout

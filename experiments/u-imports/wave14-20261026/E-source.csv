@@ -1,0 +1,4 @@
+function,loops,observed,unknown,E_candidate,scope
+property_entry_find,0,0,0,False,retained original-source inventory; not a new scan
+property_entry_get,1,0,1,False,retained original-source inventory; not a new scan
+strcmp,1,0,1,False,retained original-source inventory; not a new scan

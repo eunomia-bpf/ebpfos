@@ -1,0 +1,3 @@
+cohort,id,function,own_verdict,complete_verdict,failed_subprogram,root_E_candidate,helper_E_candidate,helper_unknown_loops,new_E_declaration,new_E_load
+WK,19071,property_entry_find,admitted,verifier_failure,strcmp,False,False,1,False,False
+WK,19068,property_entry_get,admitted,verifier_failure,strcmp,False,False,1,False,False

@@ -1,0 +1,5 @@
+case,passed,affected_functions,authority_granted,verifier_runs
+original,True,1,0,0
+merged,True,2,0,0
+suffix,True,1,0,0
+unavailable,True,0,0,0
