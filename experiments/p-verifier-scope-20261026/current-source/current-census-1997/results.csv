@@ -1,0 +1,5 @@
+option,list,names,inventory_names_present,before_compiled,compiled,compiler_gains,compiler_losses,baseline_source_body_proofs,observed_after_bodies,unobserved_after_bodies,observed_own_gains,observed_own_losses,whole_image_gain_measured,entry_bindings_replayed,final_tiers_recorded
+A,current_1997,1997,1997,1997,1997,0,0,1962,295,1702,3,120,False,False,False
+B,current_1997,1997,1997,1997,1997,0,0,1962,276,1721,2,138,False,False,False
+C,current_1997,1997,1997,1997,1997,0,0,1962,0,1997,0,0,False,False,False
+D,current_1997,1997,1997,1997,1997,0,0,1962,1997,0,0,0,True,False,False

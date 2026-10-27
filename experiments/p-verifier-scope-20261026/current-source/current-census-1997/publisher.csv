@@ -1,0 +1,2 @@
+PID,prior_PID,argv,log,started_at,state,current_census_at_relaunch,read_current_census_at_completion,measurement_parents_unchanged,compiler_calls,new_KVM_runs,defaults_changed,final_tiers_recorded
+4146463,4116108,"['python3', '/var/tmp/ebpfos-p/verifier-scope-20261026/publish-complete-ranking.py']",/var/tmp/ebpfos-p/verifier-scope-20261026/complete-ranking-delivery-current.log,1793096457.044736,waiting for complete whole-image ranking,1997,True,True,0,0,False,False

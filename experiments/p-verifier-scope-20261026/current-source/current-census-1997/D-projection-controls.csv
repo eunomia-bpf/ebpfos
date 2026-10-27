@@ -1,0 +1,4 @@
+option,list,names,matched_names,before_compiled,compiled,compiler_gains,compiler_losses,own_gains,own_losses,entry_bindings_replayed,final_tiers_recorded
+D,old_3707,3707,3707,3359,3359,0,0,0,0,False,False
+D,frozen_1465,1465,1465,1465,1465,0,0,0,0,False,False
+D,current,1997,1997,1997,1997,0,0,0,0,False,False

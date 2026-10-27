@@ -1,0 +1,54 @@
+{
+  "raw": "results/p-verifier-scope-20261026/whole-image-ranking-delivery/current-census-update",
+  "current_census": {
+    "census_date": "2026-10-27",
+    "verified_ebpf_running": "1997",
+    "native_source": "experiments/v-linking/f1-no-cf-entries-20261026/results.csv",
+    "source": "/workspaces/repository/results/wk-link-census-20261026T031352Z/entries/per-function.jsonl.gz",
+    "scope": "fresh verified-link union across checked KVM cuts; no per-function hit claim",
+    "regression_under_attribution": "0"
+  },
+  "current_names": 1997,
+  "current_names_source": "/workspaces/repository/results/wk-link-census-20261026T031352Z/entries/per-function.jsonl.gz",
+  "matched_U_names": "experiments/u-imports/wave24-20261027/latest-frozen-names.csv",
+  "baseline_inventory": "results/p-verifier-scope-20261026/baseline-function-record-counts-20261027/inventory.json.gz",
+  "fixed_observations": "results/p-verifier-scope-20261026/A570-B557-C691-20261027/functions.json.gz",
+  "retained_raw_checks": "results/p-verifier-scope-20261026/A570-B557-C691-20261027/raw-readback.json.gz",
+  "retained_changed_raw_checks": 263,
+  "baseline_source_proofs": 1962,
+  "source_proof_and_entry_recipes_separate": true,
+  "original_frozen_input_unchanged": true,
+  "publisher": {
+    "PID": 4146463,
+    "prior_PID": 4116108,
+    "argv": [
+      "python3",
+      "/var/tmp/ebpfos-p/verifier-scope-20261026/publish-complete-ranking.py"
+    ],
+    "log": "/var/tmp/ebpfos-p/verifier-scope-20261026/complete-ranking-delivery-current.log",
+    "started_at": 1793096457.044736,
+    "state": "waiting for complete whole-image ranking",
+    "current_census_at_relaunch": 1997,
+    "read_current_census_at_completion": true,
+    "measurement_parents_unchanged": true,
+    "compiler_calls": 0,
+    "new_KVM_runs": 0,
+    "defaults_changed": false,
+    "final_tiers_recorded": false
+  },
+  "publisher_script_SHA256": "c16e354e2b116a9e7f6c6d9362c1238eaec05218cdc155eab711ae8235bf33d7",
+  "host_controls": 5,
+  "synthetic_host_controls": true,
+  "real_D_full_cohorts": [
+    3707,
+    1465,
+    1997
+  ],
+  "compiler_calls": 0,
+  "new_KVM_runs": 0,
+  "whole_image_A_B_C_gain_measured": false,
+  "option_defaults_changed": false,
+  "final_tiers_recorded": false,
+  "stock_256_replay": false,
+  "image_subprogram_limit": 2048
+}
