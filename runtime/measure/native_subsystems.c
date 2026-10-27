@@ -2,6 +2,7 @@
 /* Userspace callers for functional coverage across native entry switches. */
 #define _GNU_SOURCE
 #include <arpa/inet.h>
+#include <asm/prctl.h>
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -37,6 +38,7 @@
 #include <sys/utsname.h>
 #include <sys/vfs.h>
 #include <termios.h>
+#include <ucontext.h>
 #include <unistd.h>
 
 static unsigned checks;
@@ -393,6 +395,111 @@ static void scheduler_calls(void)
  require(attributes.policy==initial.policy&&attributes.nice==initial.nice&&attributes.priority==initial.priority,"restored scheduling attribute values");
  if(!background)printf("native-scheduler,4,1,2,3,5,1,0\n");
  result("scheduler-policies",0);
+}
+static unsigned long x86_gs_word(void)
+{
+ unsigned long value;asm volatile("movq %%gs:0,%0":"=r"(value)::"memory");return value;
+}
+struct x86_thread_state {
+ unsigned long inherited,private_value,restored,fs;
+ int get_initial,set_private,get_private,yield,set_original,get_original,get_fs;
+};
+static void *x86_thread(void *argument)
+{
+ struct x86_thread_state *state=argument;unsigned long initial=0,selected=0,word=0x23456789UL;
+ state->get_initial=syscall(SYS_arch_prctl,ARCH_GET_GS,&initial);state->inherited=initial;
+ state->set_private=syscall(SYS_arch_prctl,ARCH_SET_GS,&word);
+ state->get_private=syscall(SYS_arch_prctl,ARCH_GET_GS,&selected);
+ state->yield=sched_yield();
+ if(!state->set_private&&selected==(unsigned long)&word)state->private_value=x86_gs_word();
+ state->get_fs=syscall(SYS_arch_prctl,ARCH_GET_FS,&state->fs);
+ state->set_original=syscall(SYS_arch_prctl,ARCH_SET_GS,initial);
+ state->get_original=syscall(SYS_arch_prctl,ARCH_GET_GS,&state->restored);return NULL;
+}
+static void x86_segment_calls(void)
+{
+ unsigned long initial_gs,initial_fs,observed,word=0x12345678UL;
+ require(syscall(SYS_arch_prctl,ARCH_GET_GS,&initial_gs)==0,"original GS base");
+ require(syscall(SYS_arch_prctl,ARCH_GET_FS,&initial_fs)==0,"original FS base");
+ require(initial_fs==(unsigned long)__builtin_thread_pointer(),"libc TLS base");
+ require(syscall(SYS_arch_prctl,ARCH_SET_FS,initial_fs)==0,"retain FS base");
+ require(syscall(SYS_arch_prctl,ARCH_GET_FS,&observed)==0&&observed==initial_fs,"retained FS readback");
+ require(syscall(SYS_arch_prctl,ARCH_SET_GS,&word)==0,"select GS base");
+ require(syscall(SYS_arch_prctl,ARCH_GET_GS,&observed)==0&&observed==(unsigned long)&word,"selected GS readback");
+ require(x86_gs_word()==word,"GS memory access");
+ require(sched_yield()==0&&x86_gs_word()==word,"GS after scheduling");
+ struct x86_thread_state state={0};pthread_t thread;
+ require(pthread_create(&thread,NULL,x86_thread,&state)==0,"GS thread creation");
+ require(pthread_join(thread,NULL)==0,"GS thread join");
+ require(state.get_initial==0&&state.inherited==(unsigned long)&word,"thread inherits GS");
+ require(state.set_private==0&&state.get_private==0&&state.yield==0&&state.private_value==0x23456789UL,"thread private GS");
+ require(state.get_fs==0&&state.fs&&state.fs!=initial_fs,"thread private FS");
+ require(state.set_original==0&&state.get_original==0&&state.restored==state.inherited,"thread restores GS");
+ require(syscall(SYS_arch_prctl,ARCH_GET_GS,&observed)==0&&observed==(unsigned long)&word&&x86_gs_word()==word,"parent GS unchanged by thread");
+ pid_t child=fork();require(child>=0,"GS fork");
+ if(!child){
+  int inherited=syscall(SYS_arch_prctl,ARCH_GET_GS,&observed)==0&&observed==(unsigned long)&word&&x86_gs_word()==word;
+  word=0x3456789aUL;_exit(inherited&&x86_gs_word()==word?0:3);
+ }
+ int status;pid_t waited;do{waited=waitpid(child,&status,0);}while(waited<0&&errno==EINTR);
+ require(waited==child&&WIFEXITED(status)&&WEXITSTATUS(status)==0,"fork GS and private memory");
+ require(word==0x12345678UL&&x86_gs_word()==word,"parent GS word after fork");
+ require(syscall(SYS_arch_prctl,ARCH_SET_GS,~0UL)==-1&&errno==EPERM,"non-user GS base refused");
+ require(syscall(SYS_arch_prctl,ARCH_GET_GS,&observed)==0&&observed==(unsigned long)&word,"refused GS keeps base");
+ require(syscall(SYS_arch_prctl,ARCH_GET_FS,~0UL)==-1&&errno==EFAULT,"invalid FS destination refused");
+ require(syscall(SYS_arch_prctl,ARCH_GET_GS,~0UL)==-1&&errno==EFAULT,"invalid GS destination refused");
+ require(syscall(SYS_arch_prctl,0,0)==-1&&errno==EINVAL,"unknown arch operation refused");
+ require(syscall(SYS_arch_prctl,ARCH_SET_GS,initial_gs)==0,"restore GS base");
+ require(syscall(SYS_arch_prctl,ARCH_GET_GS,&observed)==0&&observed==initial_gs,"restored GS readback");
+ require(syscall(SYS_arch_prctl,ARCH_GET_FS,&observed)==0&&observed==initial_fs,"FS unchanged after segment cases");
+ if(!background)printf("native-x86-segments,1,1,1,%d,%d,%d\n",EPERM,EFAULT,EINVAL);
+ result("x86-segments",0);
+}
+static void x86_read_fp(unsigned short *control,uint32_t *mxcsr)
+{asm volatile("fnstcw %0; stmxcsr %1":"=m"(*control),"=m"(*mxcsr)::"memory");}
+static void x86_write_fp(unsigned short control,uint32_t mxcsr)
+{asm volatile("fldcw %0; ldmxcsr %1"::"m"(control),"m"(mxcsr):"memory");}
+static volatile sig_atomic_t x86_signal_seen,x86_signal_frame,x86_signal_number;
+static volatile uintptr_t x86_signal_address;
+static volatile sig_atomic_t x86_expected_control,x86_expected_mxcsr;
+static void x86_fp_signal(int number,siginfo_t *info,void *context)
+{
+ char local;ucontext_t *frame=context;x86_signal_address=(uintptr_t)&local;
+ x86_signal_number=number==SIGUSR2&&info->si_code==SI_TKILL;
+ x86_signal_frame=frame->uc_mcontext.fpregs&&frame->uc_mcontext.fpregs->cwd==x86_expected_control&&frame->uc_mcontext.fpregs->mxcsr==(uint32_t)x86_expected_mxcsr;
+ unsigned short control;uint32_t mxcsr;x86_read_fp(&control,&mxcsr);
+ x86_write_fp((control&~0xc00U)|0x800U,(mxcsr&~0x6000U)|0x4000U);
+ ++x86_signal_seen;
+}
+static void x86_signal_calls(void)
+{
+ unsigned short initial_control,selected_control,observed_control;uint32_t initial_mxcsr,selected_mxcsr,observed_mxcsr;
+ x86_read_fp(&initial_control,&initial_mxcsr);selected_control=(initial_control&~0xc00U)|0x400U;selected_mxcsr=(initial_mxcsr&~0x6000U)|0x2000U;
+ size_t size=65536;void *memory=mmap(NULL,size,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);require(memory!=MAP_FAILED,"alternate signal stack mapping");
+ stack_t selected={.ss_sp=memory,.ss_size=size},original,observed;
+ require(sigaltstack(&selected,&original)==0,"install alternate signal stack");
+ require(sigaltstack(NULL,&observed)==0&&observed.ss_sp==memory&&observed.ss_size==size&&!(observed.ss_flags&SS_DISABLE),"alternate stack readback");
+ struct sigaction action={.sa_sigaction=x86_fp_signal,.sa_flags=SA_SIGINFO|SA_ONSTACK},old_action;
+ require(sigemptyset(&action.sa_mask)==0&&sigaction(SIGUSR2,&action,&old_action)==0,"install FPU signal handler");
+ sigset_t one,old_mask;require(sigemptyset(&one)==0&&sigaddset(&one,SIGUSR2)==0&&pthread_sigmask(SIG_UNBLOCK,&one,&old_mask)==0,"unblock FPU signal");
+ x86_signal_seen=x86_signal_frame=x86_signal_number=0;x86_signal_address=0;x86_expected_control=selected_control;x86_expected_mxcsr=selected_mxcsr;
+ x86_write_fp(selected_control,selected_mxcsr);
+ require(sched_yield()==0,"selected FPU scheduling");
+ x86_read_fp(&observed_control,&observed_mxcsr);
+ require(observed_control==selected_control&&observed_mxcsr==selected_mxcsr,"FPU controls after scheduling");
+ require(syscall(SYS_tgkill,getpid(),syscall(SYS_gettid),SIGUSR2)==0,"deliver FPU signal");
+ x86_read_fp(&observed_control,&observed_mxcsr);x86_write_fp(initial_control,initial_mxcsr);
+ require(x86_signal_seen==1&&x86_signal_number,"signal delivered once to selected task");
+ require(x86_signal_address>=(uintptr_t)memory&&x86_signal_address<(uintptr_t)memory+size,"handler runs on alternate stack");
+ require(x86_signal_frame,"signal frame retains interrupted FPU controls");
+ require(observed_control==selected_control&&observed_mxcsr==selected_mxcsr,"sigreturn restores FPU controls after handler changes");
+ x86_read_fp(&observed_control,&observed_mxcsr);require(observed_control==initial_control&&observed_mxcsr==initial_mxcsr,"original FPU controls restored");
+ require(sigaction(SIGUSR2,&old_action,NULL)==0&&pthread_sigmask(SIG_SETMASK,&old_mask,NULL)==0,"restore signal action and mask");
+ require(sigaltstack(&original,NULL)==0,"restore alternate signal stack");
+ require(sigaltstack(NULL,&observed)==0&&(observed.ss_flags&SS_DISABLE)==(original.ss_flags&SS_DISABLE)&&((original.ss_flags&SS_DISABLE)||(observed.ss_sp==original.ss_sp&&observed.ss_size==original.ss_size)),"restored alternate stack readback");
+ require(munmap(memory,size)==0,"unmap alternate signal stack");
+ if(!background)printf("native-x86-signal,1,1,1,1,%04x,%08x,%04x,%08x\n",initial_control,initial_mxcsr,selected_control,selected_mxcsr);
+ result("x86-signal-fpu",0);
 }
 struct pi_waiter {
  uint32_t *word;int private_flag;pid_t tid;
@@ -989,7 +1096,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  terminal_discipline_calls();sparse_file_calls();task_context_calls();scheduler_calls();pi_futex_calls();robust_pi_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();keyboard_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
+  terminal_discipline_calls();sparse_file_calls();task_context_calls();scheduler_calls();x86_segment_calls();x86_signal_calls();pi_futex_calls();robust_pi_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();keyboard_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);
