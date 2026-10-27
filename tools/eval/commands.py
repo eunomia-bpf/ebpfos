@@ -60,6 +60,8 @@ CENSUS = {
     'scope-btf-interfaces': ('scope_btf_interfaces', False),
     'scope-call-bindings': ('scope_call_bindings', False),
     'scope-class-compile': ('scope_class_compile', False),
+    'scope-callx-replay': ('scope_callx_replay', False),
+    'scope-callx-report': ('scope_callx_report', False),
     'scope-class-load': ('scope_class_load', False),
     'scope-codegen': ('scope_codegen', False),
     'scope-compile-failures': ('scope_compile_failures', False),

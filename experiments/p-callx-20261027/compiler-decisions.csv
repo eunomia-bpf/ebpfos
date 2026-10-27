@@ -1,0 +1,5 @@
+path,decision,whole_class_compiled_before,whole_class_compiled_after,isolated_effect
+indirect_calls/ready.h,C mode keeps register calls; legacy unresolved audit retained for other modes,0,1782,combined C compiler path measured on all 2205 names
+indirect_calls/lower.h; checked_lower.h; checked_requests.h,C mode skips field-target enumeration and dispatcher requests,,,real pass control succeeds with unavailable source BTF; no separate whole-class attribution
+scope/prepare.py,new C preparation no longer requires a generated native module or its kernel build,,,11 preparation controls pass; no separate whole-class attribution
+other compiler refusals,unchanged by P; ORGR owns removal,,,no P deletion

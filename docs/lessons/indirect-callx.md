@@ -2,6 +2,10 @@
 
 LLVM can emit BPF indirect-call instructions for kernel function pointers, but the configured stock verifier rejects that opcode. Code generation success therefore does not establish admission.
 
+## October 27: field-typed callx
+
+The operator's [new call rule](../design/compilation.md#indirect-calls-stay-indirect-calls-supplement-2026-10-27) supersedes target dispatch for option C. LLVM 18 already emits opcode 0x8d; support also needs the kernel opcode whitelist, preservation of the field's BTF prototype, verifier argument/result handling, liveness and the x86 JIT. The [P paired experiment](../../experiments/p-callx-20261027/analysis.md) retains the initial whitelist refusal and every guest's raw result. A completed guest transport does not establish a passing load or execution: inspect the probe exit status and verifier output. The older dispatch records below describe the stock target and retain their original scope.
+
 ## What happened
 
 The [October 13 late loop-inlining repair/CSV](../../experiments/sc-static-calls/OPEN-LOOP-REGRESSION-20261013.md)

@@ -1,3 +1,21 @@
+Option C preserves indirect calls as `callx`. The whole-image driver applies
+`callx.cpp` before field-target lowering. It records option C on the functions
+using register calls and emits no dispatcher, target list or native stub.
+LLVM 18 already emits the instruction; the kernel checks the field's BTF
+prototype and the x86 JIT emits one register-indirect call. The source's NULL
+tests remain. Targets are unverified, and the metadata is an incomplete tier
+record. The former `open_field_calls.cpp` tool remains for archived experiments;
+new C preparations need no generated native module.
+
+```sh
+python3 tools/compiler.py scope build-callx /var/tmp/ebpfos-p/scope-callx
+/var/tmp/ebpfos-p/scope-callx source.bc callx.bc calls.json
+```
+
+The [complete class experiment and CSVs](../../../experiments/p-callx-20261027/analysis.md)
+separate compilation of the 2,205 original unresolved-target functions,
+retained compiler outputs and bounded KVM execution controls.
+
 The argument-scope tool generates experimental A/B contracts from kernel BTF,
 source debug types and mandatory source accesses. It is outside the default
 compiler pipeline. A uses an untrusted nominal object argument; B uses a

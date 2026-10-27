@@ -1,0 +1,9 @@
+attempt,outcome,reason,raw
+old_source_recovery,rejected_before_run,recovered bitcode SHA differs from retired 4fc source; fresh matched current pre-C replay used,tool transcript; original failure log not saved
+kernel_first,host_build_failed,this kernel register state has no off member; use var_off,kernel-build-first.log.gz
+mixed_kernel_source,host_build_failed,copied current verifier referred to cell_native_result2_type absent from old headers; restored frozen source plus owned patch,kernel-final-build.log
+module_pahole,host_build_failed,pahole 1.25 lacks image 1.31 btf_features flags; use matching recorded tool,module-before-build.log
+controller_before_config,setup_failed,configuration writer had not completed; restarted only after configuration existed,class-compile-before-config.log
+pytest_launcher,setup_failed,system Python has no pytest; ran unittest suite successfully,tool transcript; original failure log not saved
+module_build_directory,host_build_failed,used source/build paths instead of actual image output; corrected module build directory,module-v2-before-build2.log
+fixture_v1_retention,diagnostic_only,v1 BPF object and modules retained; its static probe/source were overwritten before a full snapshot. Final v2 fixture and static probe were archived before runs.,fixture-v1.bpf.o.gz; fixture-v1-before.ko.gz; fixture-v1-after.ko.gz; old static probe not saved

@@ -9,7 +9,7 @@ from tools.componentizer.scope.prepare import prepare_c, stage_native_module, va
 
 
 class SourcePreparation(unittest.TestCase):
-    def test_no_change_cannot_reuse_previous_native_interfaces(self):
+    def test_callx_preparation_keeps_calls_and_removes_stale_dispatcher(self):
         with tempfile.TemporaryDirectory(dir='/var/tmp') as directory:
             out = Path(directory)
             source = out/'source.bc'
@@ -17,12 +17,12 @@ class SourcePreparation(unittest.TestCase):
             for name in ('C-source.bc', 'C-native.bc', 'C-native.bc.def', 'C.json'):
                 (out/name).write_bytes(b'stale')
             def command(label, argv):
-                self.assertEqual(argv[1:3], [source, Path('source.btf')])
+                self.assertEqual(argv[1], source)
                 self.assertFalse((out/'C-native.bc').exists())
-                Path(argv[5]).write_text(json.dumps(dict(changed_calls=0)))
-            result = prepare_c(source, Path('source.btf'), Path('image.btf'),
-                               Path('scope-open-fields'), out, command)
-            self.assertEqual(result['source'], source)
+                Path(argv[2]).write_bytes(b'flagged')
+                Path(argv[3]).write_text(json.dumps(dict(preserved_calls=0)))
+            result = prepare_c(source, Path('scope-callx'), out, command)
+            self.assertEqual(result['source'].read_bytes(), b'flagged')
             self.assertIsNone(result['native'])
             self.assertIsNone(result['registrations'])
             self.assertEqual(source.read_bytes(), b'original')
@@ -32,7 +32,7 @@ class SourcePreparation(unittest.TestCase):
             def command(label, argv):
                 raise RuntimeError('compiler failed')
             with self.assertRaisesRegex(RuntimeError, 'compiler failed'):
-                prepare_c('source.bc', 'source.btf', 'image.btf', 'tool', directory, command)
+                prepare_c('source.bc', 'tool', directory, command)
 
     def test_module_load_precedes_verification_and_failure_stops_guest(self):
         with tempfile.TemporaryDirectory(dir='/var/tmp') as directory:
@@ -195,27 +195,13 @@ class SourcePreparation(unittest.TestCase):
         self.assertFalse(row['verifier_tier_complete'])
         self.assertTrue(row['admitted'])
 
-    def test_native_imports_require_a_registered_image_and_module(self):
-        for option in ('A', 'B', 'D'):
+    def test_callx_needs_no_generated_native_module(self):
+        for option in ('A', 'B', 'C', 'D'):
             validate_options(SimpleNamespace(verifier_scope=[option], scope_native_module=None))
-        with tempfile.TemporaryDirectory(dir='/var/tmp') as directory:
-            module = Path(directory)/'module.ko'
-            module.write_bytes(b'module')
-            args = SimpleNamespace(verifier_scope=['C'], scope_native_module=module,
-                                   kernel_build=Path(directory), prepared_snapshot=Path('saved'))
-            validate_options(args)
-            args.compiler_snapshot = Path('historical')
-            with self.assertRaisesRegex(ValueError, 'native scalar return ABI'):
-                validate_options(args)
-            args.compiler_snapshot = None
-            args.kernel_build = None
-            with self.assertRaisesRegex(ValueError, 'kernel-build'):
-                validate_options(args)
-            args.kernel_build = Path(directory)
-            args.scope_native_module = None
-            with self.assertRaisesRegex(ValueError, 'scope-native-module'):
-                validate_options(args)
-
+        with self.assertRaisesRegex(ValueError, 'current callx compiler'):
+            validate_options(SimpleNamespace(verifier_scope=['C'], compiler_snapshot=Path('old')))
+        with self.assertRaises(FileNotFoundError):
+            validate_options(SimpleNamespace(verifier_scope=['C'], scope_native_module=Path('/missing/module.ko')))
 
 if __name__ == '__main__':
     unittest.main()

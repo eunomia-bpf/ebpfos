@@ -1,0 +1,9 @@
+{
+  "source": "/workspaces/repository/results/wk-20261027T160117Z",
+  "frozen": "/workspaces/repository/results/wk-20261027T160117Z/reused-inputs/frozen-names.json",
+  "callx": "/var/tmp/ebpfos-p/callx-20261027/scope-callx",
+  "codegen": "/workspaces/repository/results/wk-20261027T160117Z/reused-inputs/compiler/bpf-codegen",
+  "cpu": "v4",
+  "jobs": 4,
+  "all_compiled": true
+}

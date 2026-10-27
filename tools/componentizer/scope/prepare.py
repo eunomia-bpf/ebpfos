@@ -1,7 +1,7 @@
 """Compile approved verifier scopes at the measured image stage.
 
 LLVM transformations stay in the C++ compiler. This module only invokes it
-and returns its source and native-interface artifacts to compiler drivers.
+and returns its source and scope reports to compiler drivers.
 """
 import csv
 import gzip
@@ -9,45 +9,32 @@ import json
 from pathlib import Path
 
 
-def prepare_c(source, source_btf, image_btf, tool, out, command):
+def prepare_c(source, tool, out, command):
+    """Preserve field calls before any target-set lowering runs."""
     source, out = Path(source), Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    compiled = out/'C-source.bc'
-    native = out/'C-native.bc'
-    report = out/'C.json'
-    # The C++ compiler emits bitcode only when it transforms a call. A later
-    # source with no eligible call must never reuse an earlier source's output.
-    for path in (compiled, native, Path(str(native)+'.def'), report):
+    compiled, report = out/'C-source.bc', out/'C.json'
+    for path in (compiled, report, out/'C-native.bc', out/'C-native.bc.def'):
         path.unlink(missing_ok=True)
-    command('verifier-scope-C', [tool, source, source_btf, compiled, native,
-                                  report, image_btf])
+    command('verifier-scope-C', [tool, source, compiled, report])
     result = json.loads(report.read_text())
-    changed = bool(result['changed_calls'])
-    return dict(source=compiled if changed else source,
-                native=native if changed else None,
-                registrations=Path(str(native)+'.def') if changed else None,
-                report=report, options=['C'], changed_calls=result['changed_calls'])
+    return dict(source=compiled, native=None, registrations=None, report=report,
+                options=['C'], preserved_calls=result['preserved_calls'])
 
 
 def validate_options(args):
-    """C needs source preparation and a module for its real native imports."""
+    """Callx needs no generated native interface or target enumeration."""
     options = getattr(args, 'verifier_scope', [])
     module = getattr(args, 'scope_native_module', None)
-    if not options:
-        if module is not None:
-            raise ValueError('--scope-native-module requires --verifier-scope C')
-        return
     if not set(options) <= {'A', 'B', 'C', 'D'}:
         raise ValueError('only the measured A-D rules are available here')
-    if 'C' in options:
-        if getattr(args, 'compiler_snapshot', None):
-            raise ValueError('C requires the current compiler: historical snapshots lack the measured native scalar return ABI repair')
-        if not getattr(args, 'kernel_build', None) or module is None:
-            raise ValueError('C requires --kernel-build and --scope-native-module')
+    if 'C' in options and getattr(args, 'compiler_snapshot', None):
+        raise ValueError('C requires the current callx compiler')
+    if module is not None:
+        if 'C' not in options:
+            raise ValueError('--scope-native-module requires --verifier-scope C')
         if not Path(module).is_file():
             raise FileNotFoundError(module)
-    elif module is not None:
-        raise ValueError('--scope-native-module requires --verifier-scope C')
 
 
 def stage_native_module(run, fs):

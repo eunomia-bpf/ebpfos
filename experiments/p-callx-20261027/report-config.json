@@ -1,0 +1,9 @@
+{
+  "source": "/workspaces/repository/results/wk-20261027T160117Z",
+  "selection": "/workspaces/repository/results/p-callx-20261027/selection.json",
+  "class_raw": "/workspaces/repository/results/p-callx-20261027/class-compile",
+  "class_scope": "/workspaces/repository/results/p-callx-20261027/class-scope.jsonl",
+  "retained_raw": "/workspaces/repository/results/p-callx-20261027/retained-compile",
+  "retained_new_backend_raw": "/workspaces/repository/results/p-callx-20261027/retained-new-backend",
+  "frozen": "/workspaces/repository/results/wk-20261027T160117Z/reused-inputs/frozen-names.json"
+}

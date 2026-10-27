@@ -39,6 +39,7 @@ struct CheckedIndirectSites {
 // the normal importer still requires the real image, registration and types.
 struct CheckedIndirectRequests:PassInfoMixin<CheckedIndirectRequests> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    if(ebpfos::scope::usesCallx(module))return PreservedAnalyses::all();
     const char *path=std::getenv("EBPFOS_CHECKED_REQUESTS_OUT"),
       *sourcePath=std::getenv("EBPFOS_STATIC_CALL_BTF");
     if(!path || !sourcePath)report_fatal_error("checked requests need an output path and source BTF");

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Included after IndirectAnalysis in the source-BTF compiler plugin.
+#include "../scope/callx.h"
 struct IndirectLower:PassInfoMixin<IndirectLower> {
   using Field=IndirectAnalysis::Field;
   std::map<Function *,uint64_t> identities;
@@ -225,6 +226,14 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     builder.SetInsertPoint(invalid);builder.CreateUnreachable();debug.finalize();return f;
   }
   PreservedAnalyses run(Module &m,ModuleAnalysisManager &) {
+    if(ebpfos::scope::usesCallx(m)) {
+      if(const char *path=std::getenv("EBPFOS_FIELD_BINDINGS_OUT")) {
+        std::error_code error;raw_fd_ostream output(path,error);
+        if(error)report_fatal_error("cannot write callx field report");
+        output<<json::Value(json::Object{{"mode","callx"},{"target_enumeration",false}})<<'\n';
+      }
+      return PreservedAnalyses::all();
+    }
     const char *path=std::getenv("EBPFOS_STATIC_CALL_BTF");if(!path)report_fatal_error("indirect lowering needs source BTF");
     if(m.getDataLayout().getPointerSizeInBits()!=64)report_fatal_error("entry identities need 64-bit source pointer slots");
     if(m.getNamedMetadata("ebpfos.field.bindings"))report_fatal_error("indirect fields already lowered");

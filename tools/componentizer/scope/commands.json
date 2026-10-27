@@ -1,4 +1,9 @@
 {
+  "build-callx": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build_callx.sh"
+  },
   "build": {
     "kind": "shell",
     "shell": "sh",

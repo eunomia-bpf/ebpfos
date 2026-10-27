@@ -1,0 +1,8 @@
+run,probe_rc,reported_programs,passing_expectations,native_BPF_pairs,pointer_runs,errors,role
+kvm-after-final,11,8,5,0,0,3,diagnostic
+kvm-after-v2,11,14,13,4096,32,1,diagnostic
+kvm-after-v3,0,14,14,4096,64,0,final_candidate
+kvm-before,127,0,0,,,,diagnostic
+kvm-before-final,0,8,8,0,0,0,diagnostic
+kvm-before-static,6,1,1,,,,diagnostic
+kvm-before-v2,0,14,14,0,0,0,final_baseline

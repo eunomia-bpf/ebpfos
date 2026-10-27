@@ -25,8 +25,8 @@ def git_running():
     return False
 
 
-def index_ready(root):
-    lock = Path(root)/'.git/index.lock'
+def index_ready(root, *, gitdir=None):
+    lock = (Path(gitdir) if gitdir is not None else Path(root)/'.git')/'index.lock'
     try:
         before = lock.stat()
     except FileNotFoundError:

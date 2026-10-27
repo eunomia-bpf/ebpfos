@@ -8,6 +8,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import csv
 import gzip
+import shutil
 import json
 from pathlib import Path
 import subprocess
@@ -96,6 +97,7 @@ def main():
             with lock:
                 records.append(record); save(raw/'compilation.json', records)
                 print(mode, name, stage, flush=True)
+            shutil.rmtree(folder)
             return record
         with ThreadPoolExecutor(max_workers=config.get('jobs', 2)) as pool:
             list(pool.map(compile_one, names))

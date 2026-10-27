@@ -18,6 +18,10 @@
 #include "../idioms/percpu_store_footprint.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "../component_link/parameter_debug.h"
+#include "../component_link/exception_paths.h"
+#if __has_include("../scope/callx.h")
+#include "../scope/callx.h"
+#endif
 #include "../debug_linkage.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"

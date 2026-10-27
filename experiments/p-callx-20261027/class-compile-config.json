@@ -1,0 +1,13 @@
+{
+  "selection": "/workspaces/repository/results/p-callx-20261027/selection.json",
+  "source": "/workspaces/repository/results/wk-20261027T160117Z",
+  "source_image_BTF": "/workspaces/repository/.build/wk-link-image/image/vmlinux",
+  "prepared": "/workspaces/repository/results/wk-20261027T160117Z/reused-inputs/compiler/prepared/linked.bc",
+  "prepared_before": "/workspaces/repository/results/wk-20261027T160117Z/reused-inputs/compiler/prepared/linked.bc",
+  "prepared_after": "/workspaces/ebpfos-p-inputs/callx-20261027/after.bc",
+  "prepared_before_sha256": "ec68dd8172ea485960592a045df5415e56d58fce487ff186464516d7a64ebd9c",
+  "compiler_before": "/workspaces/ebpfos-p-inputs/callx-20261027/compiler-before",
+  "compiler_after": "/workspaces/ebpfos-p-inputs/callx-20261027/compiler-after",
+  "jobs": 4,
+  "source_phase": "current pre-C/A/B preparation; fresh matched replay of all 2205 historical unresolved original names; not the retired 4fc source or saved current B source"
+}

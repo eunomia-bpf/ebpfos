@@ -7,6 +7,7 @@
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/TargetParser/Triple.h"
+#include "../scope/callx.h"
 
 namespace ebpfos {
 // Stock BPF has immediate helper calls and direct subprogram calls, but no
@@ -15,6 +16,12 @@ namespace ebpfos {
 inline void requireResolvedCalls(llvm::Module &module) {
   using namespace llvm;
   if (!Triple(module.getTargetTriple()).isBPF()) return;
+  // Callx mode preserves the original operation. Its
+  // field provenance and prototype are checked by the supporting verifier.
+  if (ebpfos::scope::usesCallx(module)) {
+    ebpfos::scope::preserveCallx(module);
+    return;
+  }
   unsigned unresolved = 0;
   for (Function &function : module) for (Instruction &instruction : instructions(function)) {
     auto *call = dyn_cast<CallBase>(&instruction);

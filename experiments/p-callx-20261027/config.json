@@ -1,0 +1,66 @@
+{
+  "llvm": "18.1.3",
+  "pahole": "v1.31",
+  "kernel": "Linux 7.1.8 frozen WK configuration, x86-64, retpoline disabled, JIT always on",
+  "class_names": 2205,
+  "excluded_historical_helpers": 64,
+  "scope_status": "observed, incomplete; no Linux class verifier replay",
+  "source_phase": "Fresh matched replay of current pre-C/A/B source, retaining earlier closed-call preparation; real indirect-lowering passes checked separately with unavailable BTF. Fresh whole-image early-C preparation remains unmeasured.",
+  "paths": {
+    "before_bpf_codegen": {
+      "path": "/workspaces/repository/results/wk-20261027T160117Z/reused-inputs/compiler/bpf-codegen",
+      "sha256": "d68e587bf6e39dab4c26f75811f9fcb5c115b7e4b21ff8588a30a32955bbf2c8"
+    },
+    "after_bpf_codegen": {
+      "path": "/workspaces/ebpfos-p-inputs/callx-20261027/compiler-after/bpf-codegen",
+      "sha256": "1c4a3b529cb274bf7bc31c390dd082af0c3761d402bbc45eb569c42a93aaece5"
+    },
+    "subprograms": {
+      "path": "/workspaces/ebpfos-p-inputs/callx-20261027/compiler-after/subprograms.so",
+      "sha256": "3819bdfbfe7c66460a867f7f6c259fc8b8d01433ed8ed35e35f602ee90689cf5"
+    },
+    "scope_callx": {
+      "path": "/workspaces/ebpfos-p-inputs/callx-20261027/scope-callx",
+      "sha256": "f80f4245e010b9b4595b302e439aa7d9e479ba43c0dcd3256b8a3fe613c8dc09"
+    },
+    "bindings": {
+      "path": "/workspaces/ebpfos-p-inputs/callx-20261027/bindings-final2.so",
+      "sha256": "f347bb77b323547c4d71871d9ffd75a77f82c51b1f7de9817af76603cc4cf797"
+    },
+    "scope_reader": {
+      "path": "/workspaces/ebpfos-p-inputs/callx-20261027/scope-reader",
+      "sha256": "549216aef4b3d2595058060097300d70d429d0a8501e04590df816bc0cb40a2e"
+    },
+    "baseline_vmlinux": {
+      "path": "/workspaces/repository/.build/wk-link-image/image/vmlinux",
+      "sha256": "53549ce880af17d498f15da9b5873a7d259ff2f6e236dc8f348bf1595fb5938f"
+    },
+    "baseline_bzImage": {
+      "path": "/workspaces/repository/.build/wk-link-image/image/arch/x86/boot/bzImage",
+      "sha256": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3"
+    },
+    "candidate_vmlinux": {
+      "path": "/workspaces/ebpfos-p-inputs/callx-20261027/image/vmlinux",
+      "sha256": "270de587379333f312339dbd66c2e080a5f7f2f28a12c62d18b27195158cecd0"
+    },
+    "candidate_bzImage": {
+      "path": "/workspaces/ebpfos-p-inputs/callx-20261027/image/bzImage",
+      "sha256": "2e3d74e9b4a1b568580155b5496dcb9ea15f0edb5b323e5cbdcbff18572ccc29"
+    },
+    "candidate_config": {
+      "path": "/workspaces/ebpfos-p-inputs/callx-20261027/image/config",
+      "sha256": "cf9ec0640ba72bd360b1597196321e6af7fb8f9264effaafd91259a6aaea9616"
+    }
+  },
+  "kernel_patch": "/workspaces/repository/results/p-callx-20261027/kernel-final6.patch",
+  "KVM_before": "/workspaces/repository/results/p-callx-20261027/kvm-before-v2",
+  "KVM_after": "/workspaces/repository/results/p-callx-20261027/kvm-after-v3",
+  "native_BPF_comparisons": 4096,
+  "pointer_runs": 64,
+  "reusable_fixture": "/workspaces/ebpfos-p-inputs/callx-20261027/fixture",
+  "prepared_before_sha256": "ec68dd8172ea485960592a045df5415e56d58fce487ff186464516d7a64ebd9c",
+  "prepared_after_sha256": "3bb3d8f087e50dca4a0e437236dfb237ef7a2a31d5d0467f83797bc5ba8aa6f8",
+  "kernel_configs_equal": true,
+  "kernel_scope": "Only P callx changes applied to frozen WK source export; concurrent U/V changes excluded",
+  "kernel_commit": "cfbe8e6e558e593721a49db18e19010ff086f2c4"
+}

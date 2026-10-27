@@ -291,6 +291,7 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
       {"advanced_encoded_addresses",encodedAddresses},{"encoded_references",std::move(encodedRows)}};
   }
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    if(ebpfos::scope::usesCallx(module))return PreservedAnalyses::all();
     const char *source=std::getenv("EBPFOS_STATIC_CALL_BTF"),*image=std::getenv("EBPFOS_TYPE_BTF"),
       *list=std::getenv("EBPFOS_NATIVE_SET");
     if(!source || !image || !list)report_fatal_error("checked indirect calls need source BTF and P's matching-image native set");
@@ -309,6 +310,15 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
 // prototype or an unregistered request file into a callable declaration.
 struct RegisteredCheckedIndirectLower:PassInfoMixin<RegisteredCheckedIndirectLower> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &analyses) {
+    if(ebpfos::scope::usesCallx(module)) {
+      if(const char *path=std::getenv("EBPFOS_CHECKED_REQUESTS_OUT")) {
+        std::error_code error;raw_fd_ostream output(path,error);
+        if(error)report_fatal_error("cannot write callx request report");
+        output<<json::Value(json::Object{{"mode","callx"},{"target_enumeration",false},
+          {"dispatch",json::Array{}},{"references",json::Array{}}})<<'\n';
+      }
+      return PreservedAnalyses::all();
+    }
     if(std::getenv("EBPFOS_CHECKED_REQUESTS_OUT"))CheckedIndirectRequests().run(module,analyses);
     const char *path=std::getenv("EBPFOS_NATIVE_SET");
     if(!path || !std::getenv("EBPFOS_STATIC_CALL_BTF") || !std::getenv("EBPFOS_TYPE_BTF"))

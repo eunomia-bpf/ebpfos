@@ -44,4 +44,21 @@ int main(int argc,char **argv) {
   }
   outs()<<"i"<<bits<<"-mode"<<mode<<','<<count<<",1\n";
  }
+ for(unsigned bits:{1,8,16,32,64})for(unsigned mode=0;mode<3;++mode) {
+  LLVMContext context;Module module("indirect-result",context);module.setTargetTriple("bpfel");
+  auto *type=IntegerType::get(context,bits);
+  auto *signature=FunctionType::get(type,{},false);
+  auto *root=Function::Create(FunctionType::get(type,{PointerType::getUnqual(context)},false),
+      GlobalValue::ExternalLinkage,"root",module);
+  IRBuilder<> builder(BasicBlock::Create(context,"entry",root));
+  Value *target=root->getArg(0);
+  if(mode==1)target=ConstantExpr::getIntToPtr(builder.getInt64(5),PointerType::getUnqual(context));
+  auto *call=builder.CreateCall(signature,target);
+  builder.CreateRet(mode==2?static_cast<Value *>(ConstantInt::get(type,0)):call);
+  unsigned count=ebpfos::normalizeNarrowScalarResults(module);
+  assert(count==unsigned(bits<32 && mode==0));assert(!verifyModule(module,&errs()));
+  assert(ebpfos::normalizeNarrowScalarResults(module)==0);
+  assert(call->getCalledOperand()==target && call->getFunctionType()==signature);
+  outs()<<"indirect-i"<<bits<<"-mode"<<mode<<','<<count<<",1\n";
+ }
 }

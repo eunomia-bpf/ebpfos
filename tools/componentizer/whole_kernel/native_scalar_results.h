@@ -25,12 +25,17 @@ inline unsigned normalizeNarrowScalarResults(llvm::Module &module) {
  for(Function &function:module)for(Instruction &instruction:instructions(function)) {
   auto *call=dyn_cast<CallInst>(&instruction);
   auto *callee=call?call->getCalledFunction():nullptr;
-  if(!callee || callee->isIntrinsic() || !call->getType()->isIntegerTy())continue;
+  if(!call || (callee && callee->isIntrinsic()) || !call->getType()->isIntegerTy())continue;
+  auto *target=call->getCalledOperand()->stripPointerCastsAndAliases();
+  bool indirect=!call->isInlineAsm() && !isa<Function>(target);
+  if(auto *constant=dyn_cast<ConstantExpr>(target))
+    if(constant->getOpcode()==Instruction::IntToPtr &&
+       isa<ConstantInt>(constant->getOperand(0)))indirect=false;
   // .ksyms includes module kfuncs whose BTF IDs are assigned at load time.
   // They have the same native return ABI as vmlinux imports, even without
   // a vmlinux entry-identity record.
-  bool native=callee->isDeclaration() && callee->getSection()==".ksyms";
-  bool compiled=!callee->hasLocalLinkage() && callee->getSection()!=".ksyms" &&
+  bool native=indirect || (callee && callee->isDeclaration() && callee->getSection()==".ksyms");
+  bool compiled=callee && !callee->hasLocalLinkage() && callee->getSection()!=".ksyms" &&
       (call->hasRetAttr(Attribute::ZExt) || call->hasRetAttr(Attribute::SExt)) &&
       scalarNeedsCallerContext(call);
   if(!native && !compiled)continue;

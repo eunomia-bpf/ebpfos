@@ -14,26 +14,31 @@ def replace_row(data,prefix,row):
  if len(found)!=1 or not row.startswith(prefix)or'\n'in row.rstrip('\n'):raise ValueError('owned table row is missing,ambiguous ormultiline')
  i=found[0];lines[i]=row.rstrip('\n')+'\n';return ''.join(lines).encode()
 
-def commit_selected(root,paths,row_edits,message,*,patch_edits=None):
+def commit_selected(root,paths,row_edits,message,*,patch_edits=None,preserved_patch_edits=None):
  """Use a cached private index; preserve foreign staged and working changes.
 
  paths are explicit ordinary pathspecs; row_edits maps shared paths to
  (owned prefix,new complete row), or a list of those pairs for one table.
+ preserved_patch_edits supplies the separately reviewed index patch when
+ owned changes are already staged beside an overlapping foreign change.
  No branch/worktree or worktree rewrite.
  """
- patch_edits=patch_edits or{};root=Path(root);gitdir=root/'.git';lock=gitdir/'index.lock'
+ patch_edits=patch_edits or{};preserved_patch_edits=preserved_patch_edits or{}
+ assert set(preserved_patch_edits)<=set(patch_edits)
+ root=Path(root)
+ gitdir=Path(_git(root,'rev-parse','--absolute-git-dir').decode().strip());lock=gitdir/'index.lock'
  while True:
   try:fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);break
   except FileExistsError:
    from publication import index_ready
-   index_ready(root)
+   index_ready(root,gitdir=gitdir)
  os.close(fd);temporary=[]
  try:
   parent=_git(root,'rev-parse','HEAD').decode().strip()
   for label in ['selected','preserved']:
    descriptor,name=tempfile.mkstemp(prefix='wk-'+label+'-',dir=gitdir);os.close(descriptor);p=Path(name);temporary.append(p);shutil.copy2(gitdir/'index',p)
   selected,preserved=temporary
-  staged=_git(root,'diff','--cached','--name-only','-z',index=selected).split(b'\0');staged=[p.decode()for p in staged if p]
+  staged=_git(root,'diff','--cached','--no-renames','--name-only','-z',index=selected).split(b'\0');staged=[p.decode()for p in staged if p]
   if staged:_git(root,'restore','--staged','--source=HEAD','--',*staged,index=selected)
   paths=sorted(set(paths));assert not set(paths)&(set(row_edits)|set(patch_edits))and not set(row_edits)&set(patch_edits)
   if paths:_git(root,'add','--',*paths,index=selected)
@@ -51,7 +56,9 @@ def commit_selected(root,paths,row_edits,message,*,patch_edits=None):
   for path,patch in patch_edits.items():
    # Standard Git three-way application preserves committed and staged
    # foreign paragraphs;conflicts remain only in these disposable indexes.
-   for index in [selected,preserved]:_git(root,'apply','--cached','--3way','--whitespace=error','-',index=index,data=patch)
+   for index in [selected,preserved]:
+    actual=preserved_patch_edits.get(path,patch)if index==preserved else patch
+    if actual:_git(root,'apply','--cached','--3way','--whitespace=error','-',index=index,data=actual)
   _git(root,'diff','--cached','--check','--',*paths,*sorted(row_edits),*sorted(patch_edits),index=selected)
   changed=_git(root,'diff','--cached','--no-renames','--name-only','-z',index=selected).split(b'\0');changed={p.decode()for p in changed if p}
   assert changed<=set(paths)|set(row_edits)|set(patch_edits),'private index contains a foreign path'

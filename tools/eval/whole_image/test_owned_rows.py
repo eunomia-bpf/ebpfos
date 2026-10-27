@@ -5,6 +5,49 @@ from unittest.mock import patch
 from owned_rows import commit_selected,publish
 
 class OwnedRowTests(unittest.TestCase):
+ def test_foreign_rename_keeps_both_paths_out_of_owned_commit(self):
+  with tempfile.TemporaryDirectory(prefix='p-owned-rename-')as directory:
+   root=Path(directory)
+   def git(*args):return subprocess.check_output(['git',*args],cwd=root,stderr=subprocess.DEVNULL)
+   git('init','-b','main');git('config','user.email','test@example.invalid');git('config','user.name','control')
+   for name in ['owned','old']:(root/name).write_text(name)
+   git('add','--','owned','old');git('commit','-m','initial');git('mv','old','new')
+   (root/'owned').write_text('changed');commit_selected(root,['owned'],{},'P: foreign rename control')
+   self.assertEqual(git('show','HEAD:old'),b'old');self.assertEqual(git('show',':new'),b'old')
+   self.assertEqual(git('ls-tree','--name-only','HEAD','--','new'),b'')
+   self.assertEqual(git('ls-files','--','old'),b'');self.assertEqual((root/'new').read_text(),'old')
+
+ def test_already_staged_owned_edit_preserves_adjacent_foreign_deletion(self):
+  with tempfile.TemporaryDirectory(prefix='p-owned-adjacent-')as directory:
+   root=Path(directory)
+   def git(*args):return subprocess.check_output(['git',*args],cwd=root,stderr=subprocess.DEVNULL)
+   git('init','-b','main');git('config','user.email','test@example.invalid');git('config','user.name','control')
+   path=root/'test.py';path.write_text('old_method\n\nmain\n');git('add','--','test.py');git('commit','-m','initial')
+   path.write_text('new_method\n\nmain\n');patch=git('diff','--','test.py')
+   path.write_text('new_method\n');git('add','--','test.py')
+   commit_selected(root,[],{},'P: adjacent index control',patch_edits={'test.py':patch},preserved_patch_edits={'test.py':b''})
+   self.assertEqual(git('show','HEAD:test.py'),b'new_method\n\nmain\n')
+   self.assertEqual(git('show',':test.py'),b'new_method\n');self.assertEqual(path.read_text(),'new_method\n')
+
+ def test_gitfile_uses_the_actual_index_and_preserves_foreign_stage(self):
+  with tempfile.TemporaryDirectory(prefix='p-owned-gitfile-')as directory:
+   root=Path(directory)/'checkout';storage=Path(directory)/'storage';root.mkdir()
+   def git(*args):return subprocess.check_output(['git',*args],cwd=root,stderr=subprocess.DEVNULL)
+   git('init','-b','main','--separate-git-dir',str(storage));git('config','user.email','test@example.invalid');git('config','user.name','control')
+   for name in ['owned','foreign']:(root/name).write_text('before')
+   git('add','--','owned','foreign');git('commit','-m','initial')
+   (root/'foreign').write_text('staged');git('add','--','foreign');(root/'foreign').write_text('working')
+   (root/'owned').write_text('after');commit_selected(root,['owned'],{},'P: gitfile control')
+   self.assertEqual(git('show','HEAD:owned'),b'after');self.assertEqual(git('show','HEAD:foreign'),b'before')
+   self.assertEqual(git('show',':foreign'),b'staged');self.assertEqual((root/'foreign').read_text(),'working')
+   self.assertFalse((storage/'index.lock').exists())
+   from publication import index_ready
+   (storage/'index.lock').write_text('active')
+   with self.assertRaisesRegex(RuntimeError,'Git index lock is active'):
+    index_ready(root,gitdir=storage)
+   (storage/'index.lock').unlink()
+
+
  def test_two_owned_rows_preserve_adjacent_committed_staged_and_working_rows(self):
   with tempfile.TemporaryDirectory(prefix='wk-owned-adjacent-')as d:
    r=Path(d)

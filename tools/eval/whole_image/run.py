@@ -467,7 +467,7 @@ def build_all(build, run, jobs):
         ('source-reader', TOOLS/'whole_kernel/source_ownership.cpp', 'core irreader bitreader support', False, False),
         ('loader', TOOLS/'whole_kernel/batch_load.cpp', '', False, True),
         ('field-tool', TOOLS/'idioms/field_write_table.cpp', 'core irreader analysis', False, False),
-        ('scope-open-fields', TOOLS/'scope/open_field_calls.cpp', 'core irreader bitwriter analysis passes transformutils', False, False),
+        ('scope-callx', TOOLS/'scope/callx.cpp', 'core irreader bitwriter', False, False),
         ('scope-arguments', TOOLS/'scope/arguments.cpp', 'core irreader bitwriter analysis', False, False),
         ('result-codec', TOOLS/'whole_kernel/result_codec.cpp', '', False, True),
         ('compiled-calls', TOOLS/'whole_kernel/compiled_calls.cpp', '', False, False),
@@ -503,14 +503,13 @@ def prepare_scope_source(args, build, run, source):
         rc, output = invoke(argv, run/'scope'/(label+'.gz'), timeout=1800)
         if rc:
             raise RuntimeError('verifier scope C: '+output[-2000:])
-    if not (build/'scope-open-fields').is_file():
-        command('build-scope-open-fields', ['python3', str(ROOT / 'tools/compiler.py'), 'scope', 'build-open-field-calls',
-                                          build/'scope-open-fields'])
-    packed(run/'compiler/scope-open-fields.gz', (build/'scope-open-fields').read_bytes())
+    if not (build/'scope-callx').is_file():
+        command('build-scope-callx', ['python3', str(ROOT / 'tools/compiler.py'), 'scope',
+                                    'build-callx', build/'scope-callx'])
+    packed(run/'compiler/scope-callx.gz', (build/'scope-callx').read_bytes())
     packed(run/'scope/compiler.json.gz', json.dumps(dict(
-        tool='scope-open-fields', sha256=digest(build/'scope-open-fields'))).encode())
-    result = prepare_c(source, CANONICAL/'vmlinux.btf', image_btf(),
-                       build/'scope-open-fields', build/'scope', command)
+        tool='scope-callx', sha256=digest(build/'scope-callx'))).encode())
+    result = prepare_c(source, build/'scope-callx', build/'scope', command)
     report = json.loads(result['report'].read_text())
     SCOPE_NATIVE_INTERFACES = {row['name'] for row in report.get('native_interfaces', [])}
     for name in ('report', 'native', 'registrations'):
@@ -621,7 +620,8 @@ def reuse_prepared_snapshot(snapshot, compare_stock=None):
     return reuse
 
 
-def prepare_call_bindings(build, run, *, catalog=False, preserve_source_bodies=False):
+def prepare_call_bindings(build, run, *, source=None, catalog=False, preserve_source_bodies=False):
+    source = source if source is not None else build/'assembly.bc'
     prepared = build/'bindings.bc'
     reports = {'static-bindings': build/'static-bindings.json',
                'field-bindings': build/'field-bindings.json',
@@ -630,7 +630,7 @@ def prepare_call_bindings(build, run, *, catalog=False, preserve_source_bodies=F
                EBPFOS_STATIC_BINDINGS_OUT=str(reports['static-bindings']),
                EBPFOS_FIELD_BINDINGS_OUT=str(reports['field-bindings']),
                EBPFOS_CHECKED_REQUESTS_OUT=str(reports['checked-requests']))
-    inputs = {'unit': build/'assembly.bc', 'source_elf': CANONICAL/'vmlinux'}
+    inputs = {'unit': source, 'source_elf': CANONICAL/'vmlinux'}
     plugins = ['-load-pass-plugin='+str(build/'bindings.so'), '-load-pass-plugin='+str(build/'loop-counts.so')]
     passes = 'ebpfos-static-call-lower,ebpfos-indirect-lower,ebpfos-finite-loop-calls,verify'
     if preserve_source_bodies:
@@ -656,7 +656,7 @@ def prepare_call_bindings(build, run, *, catalog=False, preserve_source_bodies=F
         passes = native_pass+','+passes.removesuffix(',verify')+','+native_pass+',verify'
     rc, text = cached_command('image/bindings',
         ['opt-18', *plugins, '-passes='+passes,
-         build/'assembly.bc', '-o', prepared],
+         source, '-o', prepared],
         run/'bindings.gz', inputs, {'unit': prepared, **reports},
         env, timeout=1800)
     if rc: raise RuntimeError('whole-image bindings: '+text[-2000:])
@@ -1613,7 +1613,9 @@ def run_once(args):
         # Call target sets include the calls and stores emitted by source assembly
         # lifting. The assembly batch excludes static-call trampoline definitions;
         # they acquire only their typed runtime bindings here.
-        prepared = prepare_call_bindings(build, run,catalog=PRESERVE_SOURCE_BODIES,preserve_source_bodies=PRESERVE_SOURCE_BODIES)
+        call_source = prepare_scope_source(args, build, run, build/'assembly.bc')
+        prepared = prepare_call_bindings(build, run, source=call_source, catalog=PRESERVE_SOURCE_BODIES,
+                                         preserve_source_bodies=PRESERVE_SOURCE_BODIES)
         (build/'assembly.bc').unlink()
         argv = [build/'units','--input',prepared,'--out',build/'prepared','--prepare']
         if PRESERVE_SOURCE_BODIES:argv+=['--preserve-source-bodies']
@@ -1631,7 +1633,8 @@ def run_once(args):
             rc,text = CACHE.command(recipe,argv,run/'prepare.gz',{'unit':build/'prepared/linked.bc'},invoke)
         if rc: raise RuntimeError(text)
         prepared.unlink(); prepared = build/'prepared/linked.bc'
-    prepared = prepare_scope_source(args, build, run, prepared)
+    if reuse_snapshot or getattr(args, 'prepared_snapshot', None):
+        prepared = prepare_scope_source(args, build, run, prepared)
     prepared = prepare_scope_arguments(args, build, run, prepared)
     if SCOPE_NATIVE_INTERFACES:
         identity = json.loads(gzip.decompress((run/'identity.json.gz').read_bytes()))
@@ -2031,9 +2034,9 @@ def main():
     p.add_argument('--preserve-source-bodies',action='store_true',default=None,help='replay independent-body preparation; retain source bodies until their per-root native boundary')
     p.add_argument('--preparation-linker-map',type=Path,help='replay an explicitly recorded linker-map preparation input')
     p.add_argument('--verifier-scope', action='append', choices=['C', 'D', 'A', 'B'], default=[],
-                   help='C: open field calls; D: source context records; A: typed reads; B: mandatory source pointer invariants')
+                   help='C: field-prototype callx; D: source context records; A: typed reads; B: mandatory source pointer invariants')
     p.add_argument('--scope-native-module', type=Path,
-                   help='ordinary kfunc module built from the C native bitcode and registrations; load before verification')
+                   help='optional native module for replaying archived dispatcher preparations')
     p.add_argument('--source-callsite-types', type=Path, help='captured C call types before optimization; retained as a compiler input')
     p.add_argument('--native-boundary-data', type=Path, help='scoped boundary JSON; retain each root while marking its native calls')
     p.add_argument('--native-support', type=Path, help='retain named admitted bodies from this audited scoped run as real eBPF callees')

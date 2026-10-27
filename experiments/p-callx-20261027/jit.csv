@@ -1,0 +1,7 @@
+function,native_indirect_calls,JIT_indirect_calls,native_form,JIT_form,callx_JIT_instructions,added_dispatch_calls,added_runtime_checks
+scalar_ok,1,1,callq	*%rax,call   *%rbx,1,0,0
+pointer_argument,1,1,callq	*%rbx,call   *%rbx,1,0,0
+pointer_result,1,1,callq	*%rax,call   *%rsi,1,0,0
+small_arguments,1,1,callq	*%rax,call   *%rbx,1,0,0
+small_result,1,1,callq	*%rax,call   *%rsi,1,0,0
+callback_argument,1,1,callq	*%rdx,call   *%rdx,1,0,0
