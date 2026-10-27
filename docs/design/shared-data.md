@@ -27,3 +27,20 @@ Most versions change no layout: data stays in place and nothing moves. When a ne
 4. **Otherwise** the link is refused.
 
 Only steps 2 and 3 do any work at run time, and only at link or update time or on an object's first access. Nothing is added to ordinary calls.
+
+## Why objects are accessed in place and not through maps (supplement, 2026-10-27)
+
+A replaced function must act on the kernel's own objects (`task_struct`, `inode`, `sock`, …). Native code and other components hold pointers to those objects, and the objects embed locks, list links and reference counts.
+- **Maps would copy them.** Copies lose aliasing: two pointers to one inode would lead to two copies. Locks and list links cannot be copied. Every boundary would need copying in and out, and the copying would be wrong and slow. Our earlier representation of Linux globals as private map memory was exactly this failure, and it was the largest failure class until it was removed.
+- **Accessor calls cost too much.** Calling a native getter or setter for every field access is safe, but it adds a call per access, which violates P6.
+
+So access is in place, and the verifier carries the safety:
+- **Reads** are typed loads within the BTF layout. A pointer whose validity is not proved is read with the stock fault-handled load (option A), so a read never crashes.
+- **Writes** are allowed only:
+  - through a trusted pointer of the exact BTF type, inside the field;
+  - with a value of the field's type;
+  - to fields in the function's write authority, taken from the original source (option F widens this to the type level).
+- **Locks, allocation and reference counts** go through the native primitives as kfuncs, with acquire and release pairing checked.
+- **Atomics and ordering** keep the source memory model.
+
+Proving pointer origin, nullness, lifetime and write authority is what makes verification hard. This is the research problem; it cannot be avoided without giving up in-place replacement. Maps are used only for side tables that hold added fields.
