@@ -19,6 +19,12 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
 ## Priorities (ordered, 2026-10-27)
 
 0. **Organization.** Design documents are supplemented and split (`docs/design/`). The code layout follows the code map: guest files go into one package and stale directories are removed. The operator's words are recorded verbatim. This list is current.
+   - **One command per product, not scripts.** tools/ and runtime/ have 244 standalone script entry points outside the tests: 91 in the census alone, 20 in the compiler planner, 10 in the component linker. Each product exposes one command with subcommands and keeps the rest as library code:
+     - the compiler driver (P);
+     - the census and evaluation command (WK);
+     - the linker library and command on libbpf (RT);
+     - the guest package (WK).
+     Experiment directories keep only config, CSV and analysis.
 1. **Unblock callers.**
    - A function with an unlowerable construct stays native as a whole, and its callers compile against it (P).
    - Unclosed indirect calls follow option C (P).
@@ -41,8 +47,8 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
 
 | Lane | Current work (priority order, 2026-10-27) |
 |---|---|
-| P | 1, then 4 (LLVM BPF backend, JIT and verifier support for frames over 512 bytes and for the x86 calling convention), then 6 (options A–D). |
+| P | 1, then 0 (one compiler driver for the planner and linker scripts), then 4 (LLVM BPF backend, JIT and verifier support for frames over 512 bytes and for the x86 calling convention), then 6 (options A–D). |
 | U | 2 (low-level PoC), then 4 (verifier budgets and field-range facts), then 6 (E, F, differential check, per-CPU). |
 | RT | 3: component discovery, component versions as BPF objects, and the libbpf-based library and command. |
 | V | 3: entry-replacement bpf_link over journals, native program type, cgroup selection, generated operations-table objects and bpftool; then 6 (migration epoch). |
-| WK | 0 (guest files into one package), 5 (census by tier after each step), then 6 (component evaluation). |
+| WK | 0 (guest files into one package; one census and evaluation command replacing the 91 census scripts), 5 (census by tier after each step), then 6 (component evaluation). |

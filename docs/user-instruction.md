@@ -763,3 +763,9 @@ Recorded 2026-10-27:
 - AGENTS.md: the rule against raising verifier budgets is removed. Budgets may and must be raised, and the upstream verifier, JIT and LLVM may be changed; a separate project-specific verifier is still not built.
 - Design supplemented, not rewritten: docs/design/changes.md, compilation.md (frames and calling convention through LLVM, JIT and verifier) and verifier-scope.md (budgets, field-range facts).
 - docs/implementation.md now opens with one ordered priority list.
+
+> 还有哪些不能 scale up 的? 现在项目组织是什么样的? 是不是一堆莫名其妙脚本? 规则和要做的事情清晰吗? 被阻挡的应该怎么做? 再重新讲解一下
+
+> 我们这样改完是不是可以编译任意的? 编译的时候具体数据结构啥的怎么处理?
+
+Recorded 2026-10-27. Organization item added: one command per product replaces the 244 standalone scripts in tools/ and runtime/ (implementation.md, priority 0).
