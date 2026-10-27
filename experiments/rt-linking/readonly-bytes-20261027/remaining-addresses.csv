@@ -1,0 +1,150 @@
+variable,path,source,original,reason
+vdso64_image,.0,ptr @raw_data,ptr @raw_data,not both constant
+x86_cap_flags,.0.5,ptr @.str.5.1895,ptr @.str.5.1895,address significant in at least one input
+x86_nops,.1,ptr @x86nops,ptr @x86nops,address significant in at least one input
+module_ktype,.1,ptr @module_sysfs_ops,ptr @module_sysfs_ops,address significant in at least one input
+modinfo_attrs,.0,ptr @module_uevent,ptr @module_uevent,address significant in at least one input
+modinfo_attrs,.1,ptr @modinfo_version,ptr @modinfo_version,address significant in at least one input
+modinfo_attrs,.2,ptr @modinfo_srcversion,ptr @modinfo_srcversion,address significant in at least one input
+modinfo_attrs,.3,ptr @modinfo_import_ns,ptr @modinfo_import_ns,address significant in at least one input
+modinfo_attrs,.4,ptr @modinfo_initstate,ptr @modinfo_initstate,address significant in at least one input
+modinfo_attrs,.5,ptr @modinfo_coresize,ptr @modinfo_coresize,address significant in at least one input
+modinfo_attrs,.6,ptr @modinfo_initsize,ptr @modinfo_initsize,address significant in at least one input
+modinfo_attrs,.7,ptr @modinfo_taint,ptr @modinfo_taint,address significant in at least one input
+modinfo_attrs,.8,ptr @modinfo_refcnt,ptr @modinfo_refcnt,address significant in at least one input
+bpf_copy_from_user_task_proto,.7.0.3,ptr @btf_tracing_ids,ptr @btf_tracing_ids,not both constant
+bpf_find_vma_proto,.7.0.0,ptr @btf_tracing_ids,ptr @btf_tracing_ids,not both constant
+htab_map_ops,.42,ptr @htab_map_btf_ids,ptr @htab_map_btf_ids,not both constant
+htab_map_ops,.43,ptr @iter_seq_info,ptr @iter_seq_info,address significant in at least one input
+htab_lru_map_ops,.42,ptr @htab_map_btf_ids,ptr @htab_map_btf_ids,not both constant
+htab_lru_map_ops,.43,ptr @iter_seq_info,ptr @iter_seq_info,address significant in at least one input
+htab_percpu_map_ops,.42,ptr @htab_map_btf_ids,ptr @htab_map_btf_ids,not both constant
+htab_percpu_map_ops,.43,ptr @iter_seq_info,ptr @iter_seq_info,address significant in at least one input
+htab_lru_percpu_map_ops,.42,ptr @htab_map_btf_ids,ptr @htab_map_btf_ids,not both constant
+htab_lru_percpu_map_ops,.43,ptr @iter_seq_info,ptr @iter_seq_info,address significant in at least one input
+htab_of_maps_map_ops,.42,ptr @htab_map_btf_ids,ptr @htab_map_btf_ids,not both constant
+prog_array_map_ops,.42,ptr @array_map_btf_ids,ptr @array_map_btf_ids,not both constant
+perf_event_array_map_ops,.42,ptr @array_map_btf_ids,ptr @array_map_btf_ids,not both constant
+array_of_maps_map_ops,.42,ptr @array_map_btf_ids,ptr @array_map_btf_ids,not both constant
+trie_map_ops,.42,ptr @trie_map_btf_ids,ptr @trie_map_btf_ids,not both constant
+array_map_ops,.42,ptr @array_map_btf_ids,ptr @array_map_btf_ids,not both constant
+array_map_ops,.43,ptr @iter_seq_info.10261,ptr @iter_seq_info.10261,address significant in at least one input
+percpu_array_map_ops,.42,ptr @array_map_btf_ids,ptr @array_map_btf_ids,not both constant
+percpu_array_map_ops,.43,ptr @iter_seq_info.10261,ptr @iter_seq_info.10261,address significant in at least one input
+bloom_filter_map_ops,.42,ptr @bpf_bloom_map_btf_ids,ptr @bpf_bloom_map_btf_ids,not both constant
+queue_map_ops,.42,ptr @queue_map_btf_ids,ptr @queue_map_btf_ids,not both constant
+stack_map_ops,.42,ptr @queue_map_btf_ids,ptr @queue_map_btf_ids,not both constant
+ringbuf_map_ops,.42,ptr @ringbuf_map_btf_ids,ptr @ringbuf_map_btf_ids,not both constant
+user_ringbuf_map_ops,.42,ptr @user_ringbuf_map_btf_ids,ptr @user_ringbuf_map_btf_ids,not both constant
+insn_array_map_ops,.42,ptr @insn_array_btf_ids,ptr @insn_array_btf_ids,not both constant
+task_storage_map_ops,.42,ptr @bpf_local_storage_map_btf_id,ptr @bpf_local_storage_map_btf_id,not both constant
+bpf_task_storage_get_proto,.7.0.1,ptr @btf_tracing_ids,ptr @btf_tracing_ids,not both constant
+bpf_task_storage_delete_proto,.7.0.1,ptr @btf_tracing_ids,ptr @btf_tracing_ids,not both constant
+arena_map_ops,.42,ptr @bpf_arena_map_btf_ids,ptr @bpf_arena_map_btf_ids,not both constant
+dev_map_ops,.42,ptr @dev_map_btf_ids,ptr @dev_map_btf_ids,not both constant
+dev_map_hash_ops,.42,ptr @dev_map_btf_ids,ptr @dev_map_btf_ids,not both constant
+cpu_map_ops,.42,ptr @cpu_map_btf_ids,ptr @cpu_map_btf_ids,not both constant
+bpf_get_task_stack_proto,.7.0.0,ptr @btf_tracing_ids,ptr @btf_tracing_ids,not both constant
+bpf_get_task_stack_sleepable_proto,.7.0.0,ptr @btf_tracing_ids,ptr @btf_tracing_ids,not both constant
+stack_trace_map_ops,.42,ptr @stack_trace_map_btf_ids,ptr @stack_trace_map_btf_ids,not both constant
+bpf_struct_ops_map_ops,.42,ptr @bpf_struct_ops_map_btf_ids,ptr @bpf_struct_ops_map_btf_ids,not both constant
+shmem_fs_parameters,.1.4,ptr @shmem_param_enums_huge,ptr @shmem_param_enums_huge,address significant in at least one input
+kernfs_xattr_handlers,.0,ptr @kernfs_trusted_xattr_handler,ptr @kernfs_trusted_xattr_handler,address significant in at least one input
+kernfs_xattr_handlers,.1,ptr @kernfs_security_xattr_handler,ptr @kernfs_security_xattr_handler,address significant in at least one input
+kernfs_xattr_handlers,.2,ptr @kernfs_user_xattr_handler,ptr @kernfs_user_xattr_handler,address significant in at least one input
+pnp_bus_type,.3,ptr @pnp_dev_groups,ptr @pnp_dev_groups,not both constant
+pnp_bus_type,.19,ptr @pnp_bus_dev_pm_ops,ptr @pnp_bus_dev_pm_ops,address significant in at least one input
+platform_bus_type,.3,ptr @platform_dev_groups,ptr @platform_dev_groups,not both constant
+platform_bus_type,.19,ptr @platform_dev_pm_ops,ptr @platform_dev_pm_ops,address significant in at least one input
+dev_attr_physical_location_group,.4.0,ptr @dev_attr_physical_location,ptr @dev_attr_physical_location,not both constant
+bpf_xdp_get_buff_len_trace_proto,.7.0.0,ptr @bpf_xdp_get_buff_len_bpf_ids,ptr @bpf_xdp_get_buff_len_bpf_ids,not both constant
+bpf_skb_output_proto,.7.0.0,ptr @bpf_skb_output_btf_ids,ptr @bpf_skb_output_btf_ids,not both constant
+bpf_xdp_output_proto,.7.0.0,ptr @bpf_xdp_output_btf_ids,ptr @bpf_xdp_output_btf_ids,not both constant
+bpf_sock_from_file_proto,.8,ptr @bpf_sock_from_file_btf_ids,ptr @bpf_sock_from_file_btf_ids,not both constant
+netdev_lease_nl_policy,.2.3.0,ptr @netdev_queue_id_nl_policy,ptr @netdev_queue_id_nl_policy,address significant in at least one input
+netdev_page_pool_info_nl_policy,.1.3.0,ptr @netdev_a_page_pool_id_range,ptr @netdev_a_page_pool_id_range,address significant in at least one input
+netdev_page_pool_info_nl_policy,.2.3.0,ptr @netdev_a_page_pool_ifindex_range,ptr @netdev_a_page_pool_ifindex_range,address significant in at least one input
+sock_map_ops,.42,ptr @sock_map_btf_ids,ptr @sock_map_btf_ids,not both constant
+sock_map_ops,.43,ptr @sock_map_iter_seq_info,ptr @sock_map_iter_seq_info,address significant in at least one input
+sock_hash_ops,.42,ptr @sock_hash_map_btf_ids,ptr @sock_hash_map_btf_ids,not both constant
+sock_hash_ops,.43,ptr @sock_hash_iter_seq_info,ptr @sock_hash_iter_seq_info,address significant in at least one input
+sk_storage_map_ops,.42,ptr @bpf_local_storage_map_btf_id,ptr @bpf_local_storage_map_btf_id,not both constant
+pageflag_names,.14.1,ptr @.str.24.13736,ptr @.str.24.13736,address significant in at least one input
+inat_escape_tables,.1.0,ptr @inat_escape_table_1,ptr @inat_escape_table_1,address significant in at least one input
+inat_escape_tables,.1.1,ptr @inat_escape_table_1_1,ptr @inat_escape_table_1_1,address significant in at least one input
+inat_escape_tables,.1.2,ptr @inat_escape_table_1_2,ptr @inat_escape_table_1_2,address significant in at least one input
+inat_escape_tables,.1.3,ptr @inat_escape_table_1_3,ptr @inat_escape_table_1_3,address significant in at least one input
+inat_escape_tables,.2.0,ptr @inat_escape_table_2,ptr @inat_escape_table_2,address significant in at least one input
+inat_escape_tables,.2.1,ptr @inat_escape_table_2_1,ptr @inat_escape_table_2_1,address significant in at least one input
+inat_escape_tables,.2.2,ptr @inat_escape_table_2_2,ptr @inat_escape_table_2_2,address significant in at least one input
+inat_escape_tables,.2.3,ptr @inat_escape_table_2_3,ptr @inat_escape_table_2_3,address significant in at least one input
+inat_escape_tables,.3.0,ptr @inat_escape_table_3,ptr @inat_escape_table_3,address significant in at least one input
+inat_escape_tables,.3.1,ptr @inat_escape_table_3_1,ptr @inat_escape_table_3_1,address significant in at least one input
+inat_escape_tables,.3.2,ptr @inat_escape_table_3_2,ptr @inat_escape_table_3_2,address significant in at least one input
+inat_escape_tables,.3.3,ptr @inat_escape_table_3_3,ptr @inat_escape_table_3_3,address significant in at least one input
+inat_group_tables,.4.0,ptr @inat_group_table_4,ptr @inat_group_table_4,address significant in at least one input
+inat_group_tables,.5.0,ptr @inat_group_table_5,ptr @inat_group_table_5,address significant in at least one input
+inat_group_tables,.6.0,ptr @inat_group_table_6,ptr @inat_group_table_6,address significant in at least one input
+inat_group_tables,.7.0,ptr @inat_group_table_7,ptr @inat_group_table_7,address significant in at least one input
+inat_group_tables,.8.0,ptr @inat_group_table_8,ptr @inat_group_table_8,address significant in at least one input
+inat_group_tables,.9.0,ptr @inat_group_table_9,ptr @inat_group_table_9,address significant in at least one input
+inat_group_tables,.10.0,ptr @inat_group_table_10,ptr @inat_group_table_10,address significant in at least one input
+inat_group_tables,.10.3,ptr @inat_group_table_10_3,ptr @inat_group_table_10_3,address significant in at least one input
+inat_group_tables,.11.0,ptr @inat_group_table_11,ptr @inat_group_table_11,address significant in at least one input
+inat_group_tables,.11.2,ptr @inat_group_table_11_2,ptr @inat_group_table_11_2,address significant in at least one input
+inat_group_tables,.13.0,ptr @inat_group_table_13,ptr @inat_group_table_13,address significant in at least one input
+inat_group_tables,.14.0,ptr @inat_group_table_14,ptr @inat_group_table_14,address significant in at least one input
+inat_group_tables,.15.0,ptr @inat_group_table_15,ptr @inat_group_table_15,address significant in at least one input
+inat_group_tables,.15.2,ptr @inat_group_table_15_2,ptr @inat_group_table_15_2,address significant in at least one input
+inat_group_tables,.16.0,ptr @inat_group_table_16,ptr @inat_group_table_16,address significant in at least one input
+inat_group_tables,.16.1,ptr @inat_group_table_16_1,ptr @inat_group_table_16_1,address significant in at least one input
+inat_group_tables,.17.0,ptr @inat_group_table_17,ptr @inat_group_table_17,address significant in at least one input
+inat_group_tables,.17.1,ptr @inat_group_table_17_1,ptr @inat_group_table_17_1,address significant in at least one input
+inat_group_tables,.18.0,ptr @inat_group_table_18,ptr @inat_group_table_18,address significant in at least one input
+inat_group_tables,.18.1,ptr @inat_group_table_18_1,ptr @inat_group_table_18_1,address significant in at least one input
+inat_group_tables,.21.0,ptr @inat_group_table_21,ptr @inat_group_table_21,address significant in at least one input
+inat_group_tables,.21.1,ptr @inat_group_table_21_1,ptr @inat_group_table_21_1,address significant in at least one input
+inat_group_tables,.21.2,ptr @inat_group_table_21_2,ptr @inat_group_table_21_2,address significant in at least one input
+inat_group_tables,.21.3,ptr @inat_group_table_21_3,ptr @inat_group_table_21_3,address significant in at least one input
+inat_group_tables,.24.0,ptr @inat_group_table_24,ptr @inat_group_table_24,address significant in at least one input
+inat_group_tables,.24.1,ptr @inat_group_table_24_1,ptr @inat_group_table_24_1,address significant in at least one input
+inat_group_tables,.24.2,ptr @inat_group_table_24_2,ptr @inat_group_table_24_2,address significant in at least one input
+inat_group_tables,.25.0,ptr @inat_group_table_25,ptr @inat_group_table_25,address significant in at least one input
+inat_group_tables,.25.1,ptr @inat_group_table_25_1,ptr @inat_group_table_25_1,address significant in at least one input
+inat_group_tables,.26.0,ptr @inat_group_table_26,ptr @inat_group_table_26,address significant in at least one input
+inat_group_tables,.26.1,ptr @inat_group_table_26_1,ptr @inat_group_table_26_1,address significant in at least one input
+inat_group_tables,.27.0,ptr @inat_group_table_27,ptr @inat_group_table_27,address significant in at least one input
+inat_group_tables,.28.0,ptr @inat_group_table_28,ptr @inat_group_table_28,address significant in at least one input
+inat_group_tables,.29.0,ptr @inat_group_table_29,ptr @inat_group_table_29,address significant in at least one input
+inat_group_tables,.30.0,ptr @inat_group_table_30,ptr @inat_group_table_30,address significant in at least one input
+inat_group_tables,.31.0,ptr @inat_group_table_31,ptr @inat_group_table_31,address significant in at least one input
+inat_avx_tables,.0.1.0,ptr @inat_escape_table_1,ptr @inat_escape_table_1,address significant in at least one input
+inat_avx_tables,.0.1.1,ptr @inat_escape_table_1_1,ptr @inat_escape_table_1_1,address significant in at least one input
+inat_avx_tables,.0.1.2,ptr @inat_escape_table_1_2,ptr @inat_escape_table_1_2,address significant in at least one input
+inat_avx_tables,.0.1.3,ptr @inat_escape_table_1_3,ptr @inat_escape_table_1_3,address significant in at least one input
+inat_avx_tables,.0.2.0,ptr @inat_escape_table_2,ptr @inat_escape_table_2,address significant in at least one input
+inat_avx_tables,.0.2.1,ptr @inat_escape_table_2_1,ptr @inat_escape_table_2_1,address significant in at least one input
+inat_avx_tables,.0.2.2,ptr @inat_escape_table_2_2,ptr @inat_escape_table_2_2,address significant in at least one input
+inat_avx_tables,.0.2.3,ptr @inat_escape_table_2_3,ptr @inat_escape_table_2_3,address significant in at least one input
+inat_avx_tables,.0.3.0,ptr @inat_escape_table_3,ptr @inat_escape_table_3,address significant in at least one input
+inat_avx_tables,.0.3.1,ptr @inat_escape_table_3_1,ptr @inat_escape_table_3_1,address significant in at least one input
+inat_avx_tables,.0.3.2,ptr @inat_escape_table_3_2,ptr @inat_escape_table_3_2,address significant in at least one input
+inat_avx_tables,.0.3.3,ptr @inat_escape_table_3_3,ptr @inat_escape_table_3_3,address significant in at least one input
+inat_avx_tables,.0.4.0,ptr @inat_avx_table_4,ptr @inat_avx_table_4,address significant in at least one input
+inat_avx_tables,.0.4.1,ptr @inat_avx_table_4_1,ptr @inat_avx_table_4_1,address significant in at least one input
+inat_avx_tables,.0.4.2,ptr @inat_avx_table_4_2,ptr @inat_avx_table_4_2,address significant in at least one input
+inat_avx_tables,.0.4.3,ptr @inat_avx_table_4_3,ptr @inat_avx_table_4_3,address significant in at least one input
+inat_avx_tables,.0.5.0,ptr @inat_avx_table_5,ptr @inat_avx_table_5,address significant in at least one input
+inat_avx_tables,.0.5.1,ptr @inat_avx_table_5_1,ptr @inat_avx_table_5_1,address significant in at least one input
+inat_avx_tables,.0.5.2,ptr @inat_avx_table_5_2,ptr @inat_avx_table_5_2,address significant in at least one input
+inat_avx_tables,.0.5.3,ptr @inat_avx_table_5_3,ptr @inat_avx_table_5_3,address significant in at least one input
+inat_avx_tables,.0.6.0,ptr @inat_avx_table_6,ptr @inat_avx_table_6,address significant in at least one input
+inat_avx_tables,.0.6.1,ptr @inat_avx_table_6_1,ptr @inat_avx_table_6_1,address significant in at least one input
+inat_avx_tables,.0.6.2,ptr @inat_avx_table_6_2,ptr @inat_avx_table_6_2,address significant in at least one input
+inat_avx_tables,.0.6.3,ptr @inat_avx_table_6_3,ptr @inat_avx_table_6_3,address significant in at least one input
+inat_avx_tables,.0.7.0,ptr @inat_avx_table_7,ptr @inat_avx_table_7,address significant in at least one input
+inat_avx_tables,.0.7.2,ptr @inat_avx_table_7_2,ptr @inat_avx_table_7_2,address significant in at least one input
+inat_avx_tables,.0.7.3,ptr @inat_avx_table_7_3,ptr @inat_avx_table_7_3,address significant in at least one input
+inat_xop_tables,.0,ptr @inat_xop_table_0,ptr @inat_xop_table_0,address significant in at least one input
+inat_xop_tables,.1,ptr @inat_xop_table_1,ptr @inat_xop_table_1,address significant in at least one input
+inat_xop_tables,.2,ptr @inat_xop_table_2,ptr @inat_xop_table_2,address significant in at least one input

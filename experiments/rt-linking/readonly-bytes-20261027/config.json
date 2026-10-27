@@ -1,0 +1,26 @@
+{
+  "mode": "native source preparation; original public read-only initializer comparison",
+  "kernel": "Linux 7.1.8 #18 SMP PREEMPT",
+  "compiler": "Ubuntu Clang/LLVM/LLD 18.1.3",
+  "configured_definitions": 2174,
+  "canonical_definitions": 2064,
+  "frozen_name_lists": [
+    3707,
+    1465
+  ],
+  "interfaces": [
+    "runtime.link.api.Session",
+    "python3 tools/rt.py session"
+  ],
+  "kernel_links": 0,
+  "kvm_runs": 0,
+  "new_installed_bindings": 0,
+  "new_target_ebpf_admissions": 0,
+  "raw": [
+    "results/rt-readonly-bytes-20261027-01/",
+    "results/rt-readonly-bytes-20261027-02/",
+    "results/rt-readonly-bytes-20261027-03/",
+    "results/rt-readonly-bytes-20261027-04/"
+  ],
+  "scope": "host compiler/storage diagnostics; earlier native execution retains its preceding scope"
+}

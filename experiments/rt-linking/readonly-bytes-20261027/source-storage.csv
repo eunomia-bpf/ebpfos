@@ -1,0 +1,6 @@
+variable,before,after
+fs_kobj,1,1
+mount_lock,1,1
+mounts_op,0,0
+mntns_operations,0,1
+init_mnt_ns,1,1

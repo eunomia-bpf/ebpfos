@@ -30,6 +30,13 @@ static json::Object functionSource(const Constant *value) {
   {"file",file(scope?scope->getFile():nullptr)},
   {"unit",file(scope&&scope->getUnit()?scope->getUnit()->getFile():nullptr)}};
 }
+static json::Object dataSource(const Constant *value) {
+ auto *global=dyn_cast_or_null<GlobalVariable>(value);
+ if(!global)return {};
+ return json::Object{{"constant",global->isConstant()},
+  {"global_unnamed_address",global->hasGlobalUnnamedAddr()},
+  {"initializer",global->hasInitializer()?spelling(global->getInitializer()):""}};
+}
 static void leaves(const Constant *left,const Constant *right,std::string path,json::Array &rows,
  const GlobalVariable &sourceObject,const GlobalVariable &originalObject) {
  if(sameNativePublicConstant(left,right,sourceObject,originalObject))return;
@@ -59,6 +66,8 @@ static void leaves(const Constant *left,const Constant *right,std::string path,j
  };
  rows.push_back(json::Object{{"path",path},{"source_kind",kind(left)},
   {"native_kind",kind(right)},{"source",spelling(left)},{"native",spelling(right)},
+  {"source_data",dataSource(left)},{"native_data",dataSource(right)},
+  {"mergeable_bytes_equal",sameNativeMergeableBytes(left,right)},
   {"source_function",functionSource(left)},{"native_function",functionSource(right)}});
 }
 int main(int argc,char **argv) {

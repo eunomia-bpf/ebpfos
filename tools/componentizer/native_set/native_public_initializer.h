@@ -4,6 +4,30 @@
 #include "native_alias.h"
 
 namespace ebpfos::native_set {
+// LLVM permits a global unnamed_addr constant to be merged with equal bytes:
+// its address is not significant, even outside its defining C unit. This
+// applies only to byte arrays with no relocations, not named kernel objects.
+inline bool sameNativeMergeableBytes(const llvm::Constant *source,const llvm::Constant *original) {
+ using namespace llvm;
+ auto *a=dyn_cast_or_null<GlobalVariable>(source),*b=dyn_cast_or_null<GlobalVariable>(original);
+ if(!a || !b || !a->isConstant() || !b->isConstant() ||
+    !a->hasInitializer() || !b->hasInitializer() ||
+    !a->hasGlobalUnnamedAddr() || !b->hasGlobalUnnamedAddr() ||
+    a->isInterposable() || b->isInterposable() ||
+    a->isThreadLocal() || b->isThreadLocal() ||
+    a->isExternallyInitialized() || b->isExternallyInitialized() ||
+    a->getAddressSpace() || b->getAddressSpace() ||
+    a->getAlign()!=b->getAlign() || a->getSection()!=b->getSection() ||
+    a->getParent()->getDataLayoutStr()!=b->getParent()->getDataLayoutStr() ||
+    a->getValueType()!=b->getValueType())return false;
+ auto *array=dyn_cast<ArrayType>(a->getValueType());
+ if(!array || !array->getElementType()->isIntegerTy(8))return false;
+ auto *left=a->getInitializer(),*right=b->getInitializer();
+ if(isa<ConstantAggregateZero>(left))return isa<ConstantAggregateZero>(right);
+ auto *bytesA=dyn_cast<ConstantDataArray>(left),*bytesB=dyn_cast<ConstantDataArray>(right);
+ return bytesA && bytesB && bytesA->getRawDataValues()==bytesB->getRawDataValues();
+}
+
 // Compare address values in an original public allocation, not callable
 // imports. Its complete storage and C type are checked by sameNativePublicData.
 // This neither publishes a callback nor grants a function-call contract.
@@ -53,6 +77,7 @@ inline bool sameNativePublicConstant(const llvm::Constant *source,const llvm::Co
  using namespace llvm;
  if(sameNativeConstant(source,original))return true;
  if(!source || !original)return false;
+ if(sameNativeMergeableBytes(source,original))return true;
  if(isa<ConstantPointerNull>(source))
   return isa<ConstantPointerNull>(original) && source->getType()==original->getType();
  if(auto *function=dyn_cast<Function>(source)) {

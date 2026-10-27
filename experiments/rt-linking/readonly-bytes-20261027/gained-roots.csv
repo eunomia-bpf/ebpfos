@@ -1,0 +1,15 @@
+cohort,function
+image,acpi_dev_get_next_match_dev
+image,acpi_dev_present
+image,acpi_init_device_object
+image,acpi_init_lpit
+image,adjust_ptr_min_max_vals
+image,adjust_reg_min_max_vals
+image,container_device_attach
+image,init_unavailable_range
+image,new_kmalloc_cache
+image,pagetypeinfo_show
+image,pagetypeinfo_showfree_print
+image,proc_ns_dir_lookup
+image,proc_ns_dir_readdir
+image,show_softirqs

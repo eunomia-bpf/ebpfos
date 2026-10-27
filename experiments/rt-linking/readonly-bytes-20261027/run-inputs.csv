@@ -1,0 +1,10 @@
+input,path,sha256,retained
+source_preopt,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.0.preopt.bc,492441e47a94b36f3888f13c85f43bf07d5ebe09f35637f61cd426e4566cacd2,results/rt-function-address-20261027-06/preopt-ir.gz
+native_ir,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc,4aae2e04b228d92f3b3bb470c68958f0a61a85098d10532c65b657587698e335,results/rt-function-address-20261027-06/native-ir.gz
+native_elf,/var/tmp/ebpfos-rt-sockets/build/vmlinux,aa23486e62c5300d904da736d30766521b377ba36fbda4572eee56e867eab493,results/rt-function-address-20261027-06/vmlinux.gz
+config,/var/tmp/ebpfos-rt-sockets/build/.config,b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0,results/rt-function-address-20261027-06/config.gz
+symbols,/var/tmp/ebpfos-rt-sockets/build/Module.symvers,88b110b88c1db80528587e684f5cc47cec4135349a04ff29a3007271ec7953d9,results/rt-function-address-20261027-06/Module.symvers.gz
+canonical_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+image_names,/var/tmp/ebpfos-rt-scheduler/symbolic-operands/image-roots,64ca085ecc4361185fc64ff9210b58d6d182b12e8ada769c93ad8d8dfb98c106,results/rt-readonly-bytes-20261027-04/image-roots.gz
+3707_names,/var/tmp/ebpfos-rt-scheduler/symbolic-operands/3707-roots,11a12d3bd213ee61c478889b8900a92e52fae8dd6230a998ea8c7eade354b196,results/rt-readonly-bytes-20261027-04/3707-roots.gz
+1465_names,/var/tmp/ebpfos-rt-scheduler/symbolic-operands/1465-roots,5f89066675fa7e415a030a551254fc5097ad72ab77b89de70e0914b24230ba6e,results/rt-readonly-bytes-20261027-04/1465-roots.gz

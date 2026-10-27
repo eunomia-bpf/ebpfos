@@ -1,0 +1,9 @@
+stage,rank,kind,occurrences,allocations
+before,1,data_address,842,81
+before,2,other,658,20
+before,3,function_address,213,1
+before,4,constant_expression,28,17
+after,1,other,658,20
+after,2,function_address,213,1
+after,3,data_address,149,54
+after,4,constant_expression,28,17

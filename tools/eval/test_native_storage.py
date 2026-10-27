@@ -51,6 +51,18 @@ class NativeStorage(unittest.TestCase):
         self.assertFalse(row['source_type'])
         self.assertFalse(row['accepted'])
 
+    def test_mergeable_literal_bytes_and_changed_embedded_byte(self):
+        text='const char *const shared="a\\0b";'
+        row=self.compare(text)['shared']
+        self.assertTrue(row['accepted'])
+        self.assertEqual(row['initializer_refusals'],[])
+        row=self.compare(text,text.replace('a\\0b','a\\0c'))['shared']
+        self.assertFalse(row['accepted'])
+        leaf,=row['initializer_refusals']
+        self.assertFalse(leaf['mergeable_bytes_equal'])
+        self.assertTrue(leaf['source_data']['global_unnamed_address'])
+        self.assertTrue(leaf['native_data']['constant'])
+
     def test_mutable_initializer_is_not_live_state(self):
         row = self.compare('volatile int shared=19;', 'volatile int shared=7;')['shared']
         self.assertTrue(row['accepted'])

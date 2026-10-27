@@ -111,6 +111,64 @@ class NativeSource(unittest.TestCase):
                 'void set(int x){value=x;}'
                 'int entry(int x){return ((const volatile struct ops *)&shared)->run(x);}')
 
+    def public_bytes_text(self, value='sample'):
+        return ('const char *const shared="'+value+'";'
+                'const char *entry(void){return *(const char *volatile const *)&shared;}')
+
+    def test_public_mergeable_bytes_use_original_storage(self):
+        for value in ['sample', 'a\\0b', '']:
+            with self.subTest(value=value):
+                q,ir=self.public_data_fixture(self.public_bytes_text(value))
+                self.assertEqual(q.returncode,0,q.stderr)
+                self.assertRegex(ir,r'@shared = external')
+                self.assertNotIn('@.str',ir)
+                (self.root/'main.c').write_text('const char *entry(void),*version_0(void);int main(void){return entry()!=version_0();}')
+                q=self.run_command('clang-18',self.root/'native.bc',self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+                self.assertEqual(q.returncode,0,q.stderr)
+                self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_public_mergeable_bytes_keep_all_bytes_and_length(self):
+        for original,changed in [('sample','samplf'),('sample','samples'),('a\\0b','a\\0c')]:
+            with self.subTest(original=original,changed=changed):
+                q,_=self.public_data_fixture(self.public_bytes_text(original),self.public_bytes_text(changed))
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_mergeable_bytes_do_not_need_a_matching_ir_name(self):
+        text=self.public_bytes_text()
+        native=self.native_reference(text)
+        q=self.run_command('llvm-dis-18',native,'-o',self.root/'native.ll')
+        self.assertEqual(q.returncode,0,q.stderr)
+        ir=(self.root/'native.ll').read_text()
+        self.assertIn('@.str',ir)
+        (self.root/'renamed.ll').write_text(ir.replace('@.str','@different_literal'))
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='shared')])))
+        q,_=self.extract(text,native=self.root/'renamed.ll',imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+
+    def test_public_mergeable_bytes_keep_storage_and_address_requirements(self):
+        text=self.public_bytes_text()
+        for replacement in ['private constant', 'private local_unnamed_addr constant',
+                            'private unnamed_addr global']:
+            with self.subTest(replacement=replacement):
+                native=self.native_reference(text)
+                q=self.run_command('llvm-dis-18',native,'-o',self.root/'native.ll')
+                self.assertEqual(q.returncode,0,q.stderr)
+                ir=(self.root/'native.ll').read_text()
+                self.assertIn('private unnamed_addr constant',ir)
+                (self.root/'changed.ll').write_text(ir.replace('private unnamed_addr constant',replacement))
+                imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='shared')])))
+                q,_=self.extract(text,native=self.root/'changed.ll',imports=imports)
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_named_constant_bytes_keep_their_identity(self):
+        text=('static const char bytes[]={1,2,3};const char *const shared=bytes;'
+              'const char *entry(void){return *(const char *volatile const *)&shared;}')
+        q,_=self.public_data_fixture(text)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
     def test_public_callback_initializer_uses_original_code_and_state(self):
         q,ir=self.public_data_fixture(self.public_callback_text())
         self.assertEqual(q.returncode,0,q.stderr)
