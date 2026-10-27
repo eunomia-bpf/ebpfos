@@ -799,3 +799,7 @@ Recorded 2026-10-27. Switch points are component entry points. Internal function
 > 如何定义组件? 组件之间共享的数据结构, 如果没法直接迁移的咋办? 是不是有一些运行时的 reload / CO-RE 机制? 是不是编译先全部解决? 复杂的数据结构到底现在是怎样做的? 是不是放在 map 里面? 内核的 jit 是不是也需要一些特殊的修改?
 
 Recorded 2026-10-27. The design is supplemented in docs/design/components.md (definition) and shared-data.md (CO-RE, side tables, migration epoch, refusal).
+
+> 是不是类似 mincut / maxcut 之类的? 旁表和迁移是什么? 内核对象： 编出来的代码用带 BTF 类型的指针原地读写真正的内核对象。… 这个为啥不是放在 map 里面? 直接读写会不会容易出问题? 导致验证很难??? 你想想? 读写怎么办?
+
+Recorded 2026-10-27. The design is supplemented in components.md (boundary refinement as a constrained minimum cut) and shared-data.md (why access is in place and not through maps, and how reads and writes are made safe).

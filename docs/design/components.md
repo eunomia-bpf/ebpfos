@@ -62,3 +62,10 @@ A component is the tuple (members, entry points, owned types, bindings), compute
    - any caller outside the component that inlined a member, unless the boundary is moved to include that caller.
 4. **Owned types.** A component owns the types whose fields are written only by its members, or that its members allocate. Other components read those types through typed pointers.
 5. **Granularity.** Hot call edges are kept inside a component. A component that is too large can be split at an internal operations table.
+
+**Boundary refinement (supplement, 2026-10-27).** Dominance gives the first partition. It is linear-time and deterministic. Boundaries are then adjusted the way a constrained minimum cut would place them:
+- the edges cut are weighted by call frequency and by writes to shared types;
+- each component keeps its seeds;
+- the objective is fewer entry points and fewer shared written types.
+
+This uses standard partition heuristics, not an exact solver. Balanced partitioning is NP-hard. Maximum cut is not the relevant problem.
