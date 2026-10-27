@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from tools.componentizer.driver import command as driver_command
 from tools.eval.change_study import Study, packed, read, footprint_note
 from tools.eval.whole_image.scratch_space import allocated, CAP_BYTES, RESERVE_BYTES
 
@@ -114,14 +115,15 @@ def replay_effects(a,work,out,report):
     with tarfile.open(out/'effects-orchestration.tar.gz','w:gz')as archive:
         from tools.componentizer.effects.contract import compiler_dependencies
         local={Path(name).resolve().relative_to(ROOT)for name in compiler_dependencies()[2]if Path(name).resolve().is_relative_to(ROOT)}
-        local.update(Path('tools/componentizer/effects')/name for name in ['replay.py','contract.py'])
+        local.update(Path('tools/componentizer/effects')/name for name in ['replay.py','contract.py','commands.json'])
+        local.update(map(Path,['tools/compiler.py','tools/componentizer/driver.py']))
         for relative in sorted(local):
             target=framework/relative;target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(ROOT/relative,target);archive.add(target,arcname=str(relative))
         for relative in ['tools/__init__.py','tools/componentizer/__init__.py','tools/componentizer/effects/__init__.py']:
             target=framework/relative;target.write_bytes(b'');archive.add(target,arcname=relative)
     replay=work/'replay'
-    argv=[sys.executable,framework/'tools/componentizer/effects/replay.py','--config',config,'--reader',work/'reader','--host',work/'host','--out',replay,
+    argv=[sys.executable, framework/'tools/compiler.py', 'effects', 'replay','--config',config,'--reader',work/'reader','--host',work/'host','--out',replay,
         *(['--differential']if getattr(a,'differential_effects',False)else ['--memory-diagnostics'])]
     with gzip.open(out/'progress.log.gz','wb')as log:
         process=subprocess.Popen(list(map(str,argv)),cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
@@ -373,14 +375,17 @@ def main():
     revision = subprocess.check_output(['git', 'rev-parse', a.revision+'^{commit}'], cwd=ROOT, text=True).strip()
     snapshot = work/'source';snapshot.mkdir()
     paths = ['tools/componentizer', 'tools/ownership', 'tools/eval', 'runtime',
-             'experiments/rt-live', 'experiments/wk-whole-kernel', 'tools/rt.py', 'tools/kvm_guest','tools/kvm_guest.py']
+             'experiments/rt-live', 'experiments/wk-whole-kernel', 'tools/rt.py', 'tools/compiler.py', 'tools/kvm_guest','tools/kvm_guest.py']
     names = subprocess.check_output(['git','ls-tree','-r','--name-only',revision,'--',*paths],cwd=ROOT,text=True).splitlines()
-    names = [name for name in names if Path(name).suffix in {'.h','.cpp','.c','.py','.inc','.def','.sh'}]
+    names = [name for name in names if (Path(name).suffix in {'.h','.cpp','.c','.py','.inc','.def','.sh'} or Path(name).name=='commands.json')]
     data = subprocess.check_output(['git', 'archive', revision, *names], cwd=ROOT)
     (out/'tool-source.tar.gz').write_bytes(gzip.compress(data))
     with tarfile.open(fileobj=io.BytesIO(data)) as archive:archive.extractall(snapshot, filter='data')
     # Freeze the producer too: P may edit the shared intake while this run builds.
     producer=(ROOT/'tools/eval/change_study.py').read_bytes()
+    from tools.componentizer.driver import stage_adapter
+    with tarfile.open(out/'compiler-command-adapter.tar.gz','w:gz') as adapter:
+        stage_adapter(snapshot,adapter)
     (snapshot/'tools/eval/change_study.py').write_bytes(producer)
     (snapshot/'tools/__init__.py').touch()
     (out/'study-orchestration.py.gz').write_bytes(gzip.compress(producer))
@@ -403,7 +408,7 @@ def main():
     source_units=config.get('source_units')
     if source_units and not Path(source_units).exists():
         reader=work/'link-units'
-        subprocess.run(['sh',str(snapshot/'tools/componentizer/component_link/build-link-units.sh'),str(reader)],check=True)
+        subprocess.run(driver_command('component-link', 'build-link-units', reader, source_root=snapshot),check=True)
         units=out/'source-units.json.gz'
         argv=[str(reader),config['source_units_ir'],str(Path(config['kernel_build']).resolve()/'vmlinux')]
         process=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE)

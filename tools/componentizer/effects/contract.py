@@ -57,14 +57,14 @@ def compare(old, new, extensions=None):
     return json.loads(result.stdout)
 
 
-def main():
+def main(argv=None):
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--old', type=Path, required=True, help='original source-derived effects JSON')
     parser.add_argument('--new', type=Path, required=True, help='candidate source-derived effects JSON')
     parser.add_argument('--extensions', type=Path, help='declared write_ranges: path, bits, minimum, maximum')
     parser.add_argument('--output', type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     result = compare(json.loads(args.old.read_text()), json.loads(args.new.read_text()),
                      json.loads(args.extensions.read_text()) if args.extensions else None)
     text = json.dumps(result, sort_keys=True) + '\n'
@@ -73,7 +73,3 @@ def main():
     print(text, end='')
     if not result['allowed']:
         raise SystemExit(1)
-
-
-if __name__ == '__main__':
-    main()

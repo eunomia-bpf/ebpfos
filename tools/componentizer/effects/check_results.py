@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare shared effects control results with a retained reference run."""
 import argparse
 import csv
@@ -12,11 +11,11 @@ def controls(path):
     return [row for row in rows if row.get('kind', 'host_control') == 'host_control']
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     config = json.loads(args.config.read_text())
     summary = []
     for suite in config['suites']:
@@ -33,7 +32,3 @@ def main():
         writer.writerows(summary)
     print(json.dumps(dict(controls=sum(row['controls'] for row in summary),
                           changed_results=0, kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

@@ -62,7 +62,7 @@ def run_session(*, sdk, libbpf, image, work, out, plan=None, session=None,
     # effects JSON. Native code and its source IR remain trusted build inputs.
     reader=args.effects_reader.resolve() if args.effects_reader else work/'source-effects'
     if not args.effects_reader:
-        run('source-reader-build',['sh',ROOT/'tools/componentizer/effects/build.sh',reader])
+        run('source-reader-build',['python3', ROOT/'tools/compiler.py', 'effects', 'build',reader])
     contracts={};derived={};session=[];objects={};object_names={}
     if args.plan:
         commands=json.loads(args.plan.read_text())['commands']

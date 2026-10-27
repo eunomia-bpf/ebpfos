@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Replay retained source pairs with the shared reader and RT host comparator.
 
 Config pairs have function, commit, old.ir and new.ir. No compilation,
@@ -18,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 from tools.componentizer.effects.contract import compare
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('config', 'reader', 'host', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
@@ -29,7 +28,7 @@ def main():
     parser.add_argument('--assembly-diagnostics', action='store_true', help='retain source inline assembly sites')
     parser.add_argument('--address-diagnostics', action='store_true', help='retain source pointer/integer conversions')
     parser.add_argument('--union-diagnostics', action='store_true', help='retain source union and negative-offset accesses')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.differential and any([args.memory_diagnostics,args.assembly_diagnostics,args.address_diagnostics,args.union_diagnostics]):
         parser.error('differential comparisons retain their own affected-effect diagnostics')
     out = args.out.resolve()
@@ -141,7 +140,3 @@ def main():
     print(json.dumps(dict(pairs=len(rows), accepted=sum(row['allowed'] for row in rows),
                           checkable_pairs=sum(row['checkable'] for row in rows),
                           complete_pairs=None if args.differential else sum(row['old_complete'] and row['new_complete'] for row in rows), kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

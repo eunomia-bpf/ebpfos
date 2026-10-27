@@ -46,7 +46,7 @@ def main():
         for suffix, flags in [('o', []), ('bc', ['-emit-llvm'])]:
             run(name + '-' + suffix, ['clang-18', '-target', 'bpf', '-O1', '-g', *flags, '-c',
                                      work / 'source.c', '-o', work / ('source.' + suffix)])
-        run(name + '-inventory', [sys.executable, ROOT / 'tools/componentizer/effects/image.py',
+        run(name + '-inventory', [sys.executable, str(ROOT / 'tools/compiler.py'), 'effects', 'image',
             '--input', work / 'source.bc', '--btf', work / 'source.o',
             '--field-reader', args.field_reader.resolve(), '--protocol-reader', args.protocol_reader.resolve(),
             '--cache', work / 'cache', '--output', work / 'effects.csv'])

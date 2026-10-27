@@ -130,7 +130,7 @@ def main():
         ('contract-cli-wide-refused', 'wide', False, False),
         ('contract-cli-extension', 'wide', True, True),
     ]:
-        argv = [sys.executable, ROOT / 'tools/componentizer/effects/contract.py', '--old', out / 'old.json',
+        argv = [sys.executable, str(ROOT / 'tools/compiler.py'), 'effects', 'contract', '--old', out / 'old.json',
                 '--new', out / (candidate + '.json')]
         if declaration:
             argv += ['--extensions', out / 'extensions.json']

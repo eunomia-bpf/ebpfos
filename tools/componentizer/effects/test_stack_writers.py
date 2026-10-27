@@ -79,7 +79,7 @@ def main():
         images = {}
         for side, reader in [('before', args.before_field_reader), ('after', args.field_reader)]:
             directory = work / side
-            run(name + '-' + side, [sys.executable, ROOT / 'tools/componentizer/effects/image.py',
+            run(name + '-' + side, [sys.executable, str(ROOT / 'tools/compiler.py'), 'effects', 'image',
                 '--input', bitcode, '--btf', btf, '--field-reader', reader.resolve(),
                 '--protocol-reader', args.protocol_reader.resolve(), '--cache', directory / 'cache',
                 '--output', directory / 'effects.csv', '--retain-work', directory / 'tables'])
@@ -124,7 +124,7 @@ def main():
         path = out / (name + '.ll')
         path.write_text(changed)
         directory = out / name
-        run(name, [sys.executable, ROOT / 'tools/componentizer/effects/image.py', '--input', path,
+        run(name, [sys.executable, str(ROOT / 'tools/compiler.py'), 'effects', 'image', '--input', path,
             '--btf', original / 'source.o', '--field-reader', args.field_reader.resolve(),
             '--protocol-reader', args.protocol_reader.resolve(), '--cache', directory / 'cache',
             '--output', directory / 'effects.csv'])

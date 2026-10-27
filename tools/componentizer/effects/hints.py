@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Check field proposals against the shared image's writes and initializers.
 
 This checks source write obligations, not verifier admission. Even a complete
@@ -159,7 +158,7 @@ def audit(image, contracts, output):
     return facts, unresolved
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('image', 'writes', 'summary'):
         parser.add_argument('--' + name, type=Path, required=True)
@@ -167,7 +166,7 @@ def main():
     selection.add_argument('--frontier', type=Path, help='propose from source reads associated with retained verifier stops')
     selection.add_argument('--contracts', type=Path, help='generated JSON fields: btf_id, offset, property')
     parser.add_argument('--proposals', type=Path, help='save generated proposals for replay')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     frontier, uses, names, functions = {}, {}, {}, None
     if args.frontier:
         frontier = {row['function']: row['stop_class'] for row in rows(args.frontier)}
@@ -215,7 +214,3 @@ def main():
         writer.writerows(summary)
     print(json.dumps(dict(proposals=len(facts), source_writes_checked=sum(f['source_writes_checked'] for f in facts.values()),
                           accepted_read_facts=0, kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

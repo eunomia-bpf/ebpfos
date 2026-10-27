@@ -104,7 +104,7 @@ def main():
   r.check_returncode();return r.stdout
  source=a.kernel_source.resolve()/config['translation_unit'];text=source.read_text()
  reader=a.effects_reader.resolve()if a.effects_reader else work/'source-effects'
- if not a.effects_reader:run('source-reader-build',['sh',ROOT/'tools/componentizer/effects/build.sh',reader])
+ if not a.effects_reader:run('source-reader-build',['python3', ROOT/'tools/compiler.py', 'effects', 'build',reader])
  (out/'effects-reader.gz').write_bytes(gzip.compress(reader.read_bytes()))
  before=config['before'];assert text.count(before)==1
  # Source edits are explicit inputs, not an IR or compiler transformation.

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare complete upstream translation units with the shared effects checker.
 
 These are host source-compatibility controls, not verifier or execution claims.
@@ -17,12 +16,12 @@ sys.path.insert(0, str(ROOT))
 from tools.componentizer.effects.contract import compare
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['config', 'reader', 'host', 'source-command', 'kernel-build', 'out']:
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--baseline', type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     config = json.loads(args.config.read_text())
@@ -114,7 +113,3 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     print(json.dumps(dict(history_pairs=len(rows), accepted=sum(row['tool'] for row in rows), kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

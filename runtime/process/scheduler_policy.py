@@ -34,7 +34,7 @@ def main():
  # Supply the actual kernel exports once, through ordinary Kbuild's primary
  # input. Passing the same table as EXTRA_SYMBOLS duplicates every export.
  shutil.copyfile(a.symbols.resolve(),build/'Module.symvers')
- reader=w/'effects';run('effects-tool',['sh',ROOT/'tools/componentizer/effects/build.sh',reader])
+ reader=w/'effects';run('effects-tool',['python3', ROOT/'tools/compiler.py', 'effects', 'build',reader])
  if a.backend=='native':
   extractor=w/'native-version';run('native-tool',['python3', ROOT/'tools/compiler.py', 'component-link', 'build-native-version',extractor])
  elif not a.driver:p.error('--backend verified requires --driver')

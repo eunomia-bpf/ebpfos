@@ -40,7 +40,7 @@ def main():
 
     start = time.monotonic_ns()
     analyzer = args.work.resolve() / 'source-effects'
-    run('analyzer-build', ['sh', ROOT / 'tools/componentizer/effects/build.sh', analyzer])
+    run('analyzer-build', ['python3', str(ROOT / 'tools/compiler.py'), 'effects', 'build', analyzer])
     from tools.componentizer.effects.contract import compare
     rows = []
     for index, pair in enumerate(config['pairs']):

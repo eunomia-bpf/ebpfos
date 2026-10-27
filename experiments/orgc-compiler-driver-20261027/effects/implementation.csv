@@ -1,0 +1,11 @@
+area,command,unchanged_implementation
+effects,build-fields,1
+effects,build,1
+effects,check-results,1
+effects,contract,1
+effects,declarations,1
+effects,hints,1
+effects,history,1
+effects,image,1
+effects,replay,1
+effects,report,1

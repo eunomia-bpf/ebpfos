@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Summarize a shared image, migration checks and completed control suites."""
 import argparse
 import collections
@@ -871,11 +870,11 @@ def differential_study(record):
     return rows
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--config', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
-    a = p.parse_args()
+    a = p.parse_args(argv)
     config = json.loads(a.config.read_text())
     rows = []
     if config.get('image_summary'):
@@ -1217,7 +1216,3 @@ def main():
     assert target.stat().st_size <= 1_000_000
     print(json.dumps(dict(controls=total, unchanged_outputs=unchanged, retired_private_files=len(config.get('retired', [])),
                           csv_bytes=target.stat().st_size, kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

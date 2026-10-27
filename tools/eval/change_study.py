@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 SOURCE_ROOT = Path(__file__).resolve().parents[2]
 ROOT = Path(os.environ.get('EBPFOS_STUDY_ROOT', SOURCE_ROOT)).resolve()
 sys.path.insert(0, str(SOURCE_ROOT))
+from tools.componentizer.driver import command as driver_command
 
 
 def packed(path, value):
@@ -395,9 +396,9 @@ class Study:
                     Path(self.config['compiler_tools']).resolve(), min(4, self.args.jobs),
                     source_root=self.config.get('tool_source_root'), source_revision=self.config.get('source_revision'))
         framework = Path(kit['source'])
-        self.command('native-frontends', ['sh', framework / 'tools/componentizer/native_set/build-native-contexts.sh', self.tools], timeout=1200)
+        self.command('native-frontends', driver_command('native-set', 'build-native-contexts', self.tools, source_root=framework), timeout=1200)
         self.build_function_spans(framework)
-        self.command('effects-build', ['sh', framework / 'tools/componentizer/effects/build.sh', self.tools / 'source-effects'])
+        self.command('effects-build', driver_command('effects', 'build', self.tools / 'source-effects', source_root=framework))
         packed(choice, kit)
         return kit
 
@@ -562,7 +563,7 @@ class Study:
         # Execute the frozen shared U implementation, not a private comparison.
         destination = self.work / 'effects' / commit / (function + '-comparison.json')
         self.command(commit + '/effects/' + function + '-compare',
-            [sys.executable, framework / 'tools/componentizer/effects/contract.py',
+            [*driver_command('effects', 'contract', source_root=framework),
              '--old', self.work / 'effects' / commit / (function + '-old.json'),
              '--new', self.work / 'effects' / commit / (function + '-new.json'),
              '--output', destination], check=False)
@@ -775,8 +776,7 @@ class Study:
                         selected_tools=['compiled-imports'])
         provider_refusals = getattr(self.args, 'provider_refusals', [])
         if provider_refusals:
-            self.command('provider-frontends', ['sh', Path(kit['source']) /
-                'tools/componentizer/native_set/build-native-contexts.sh', self.tools], timeout=1200)
+            self.command('provider-frontends', driver_command('native-set', 'build-native-contexts', self.tools, source_root=kit['source']), timeout=1200)
         argv = [sys.executable, Path(kit['source']) / 'tools/rt.py', 'source',
             '--manifest', self.out / 'manifest.json.gz', '--extract-source-ir', '--component-closure',
             '--compiler-tools', self.config['compiler_tools'], '--runtime-tools', kit['tools'],

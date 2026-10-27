@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Retain source declarations in the pinned study without running a guest.
 
 Use the ordinary study frontend and its existing Clang declaration plugin.
@@ -50,14 +49,14 @@ def compare_code(before, after, work, reader):
     return receipt
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('config','retained-run','work','out'):
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('--reader', type=Path, required=True)
     parser.add_argument('--audit-only', action='store_true',help='audit already retained frontend modules')
-    args = parser.parse_args();args.report=args.work/'report'
+    args = parser.parse_args(argv);args.report=args.work/'report'
     args.work.mkdir(parents=True, exist_ok=True);args.out.mkdir(parents=True, exist_ok=True)
     study = Study(args)
     if not args.audit_only:
@@ -97,7 +96,3 @@ def main():
     packed(args.out/'summary.json.gz',dict(pairs=len(pairs),fixes=len(commits),source_modules=len(checked),
         original_definitions_compared=sum(len(row['functions']) for row in receipts),kvm_runs=0))
     print(json.dumps(dict(pairs=len(pairs),source_modules=len(checked),kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

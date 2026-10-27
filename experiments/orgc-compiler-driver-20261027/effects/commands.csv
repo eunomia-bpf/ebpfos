@@ -1,0 +1,11 @@
+area,command,check,before_rc,after_rc,identical
+effects,build-fields,compiler_arguments,0,0,1
+effects,build,compiler_arguments,0,0,1
+effects,check-results,cli_help,0,0,1
+effects,contract,cli_help,0,0,1
+effects,declarations,cli_help,0,0,1
+effects,hints,cli_help,0,0,1
+effects,history,cli_help,0,0,1
+effects,image,cli_help,0,0,1
+effects,replay,cli_help,0,0,1
+effects,report,cli_help,0,0,1

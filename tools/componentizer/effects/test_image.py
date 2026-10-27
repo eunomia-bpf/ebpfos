@@ -56,7 +56,7 @@ def main():
     def compile_ir():
         run('ir', ['clang-18', '-O1', '-g', '-emit-llvm', '-c', source, '-o', r / 'source.bc'])
     compile_ir()
-    argv = [sys.executable, Path(__file__).with_name('image.py'), '--input', r / 'source.bc', '--btf', r / 'source.o',
+    argv = [sys.executable, str(Path(__file__).resolve().parents[2] / 'compiler.py'), 'effects', 'image', '--input', r / 'source.bc', '--btf', r / 'source.o',
             '--field-reader', a.field_reader.resolve(), '--protocol-reader', a.protocol_reader.resolve(),
             '--cache', r / 'cache', '--output', r / 'effects.csv', '--summary', r / 'summary.csv']
     first = json.loads(run('first', argv).splitlines()[-1])

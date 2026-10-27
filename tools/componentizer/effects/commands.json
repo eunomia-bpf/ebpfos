@@ -1,0 +1,44 @@
+{
+  "build-fields": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-fields.sh"
+  },
+  "build": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build.sh"
+  },
+  "check-results": {
+    "kind": "python",
+    "source": "check_results.py"
+  },
+  "contract": {
+    "kind": "python",
+    "source": "contract.py"
+  },
+  "declarations": {
+    "kind": "python",
+    "source": "declarations.py"
+  },
+  "hints": {
+    "kind": "python",
+    "source": "hints.py"
+  },
+  "history": {
+    "kind": "python",
+    "source": "history.py"
+  },
+  "image": {
+    "kind": "python",
+    "source": "image.py"
+  },
+  "replay": {
+    "kind": "python",
+    "source": "replay.py"
+  },
+  "report": {
+    "kind": "python",
+    "source": "report.py"
+  }
+}

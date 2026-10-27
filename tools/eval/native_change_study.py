@@ -25,6 +25,7 @@ from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from tools.componentizer.driver import command as driver_command
 from tools.eval.change_study import Study, packed, read, study_analysis
 from tools.eval.whole_image.scratch_space import allocated, CAP_BYTES, RESERVE_BYTES
 
@@ -124,13 +125,13 @@ def main():
     snapshot = work/'snapshot'; compiler = work/'native-version'
     if not args.resume:
         revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-        archive = subprocess.check_output(['git', 'archive', revision, 'tools/componentizer', 'runtime/native/native_build.py'], cwd=ROOT)
+        archive = subprocess.check_output(['git', 'archive', revision, 'tools/compiler.py', 'tools/componentizer', 'runtime/native/native_build.py'], cwd=ROOT)
         (out/'compiler-source.tar.gz').write_bytes(gzip.compress(archive))
         snapshot.mkdir()
         with tarfile.open(fileobj=io.BytesIO(archive)) as source: source.extractall(snapshot, filter='data')
         packed(out/'inputs.json.gz', dict(revision=revision, config=config, retained_run=str(prior),
                                         canonical_inputs_copied=0, kvm_runs=0))
-        build = subprocess.run(['sh', str(snapshot/'tools/componentizer/component_link/build-native-version.sh'), str(compiler)], capture_output=True)
+        build = subprocess.run(driver_command('component-link', 'build-native-version', compiler, source_root=snapshot), capture_output=True)
         (out/'compiler-build.log.gz').write_bytes(gzip.compress(build.stdout+build.stderr));build.check_returncode()
     with gzip.open(prior/'per-function.jsonl.gz', 'rt') as stream: originals = [json.loads(line) for line in stream]
     selected = [row for row in originals if row['function'].get('versions', {}).get('new', {}).get('compiled')]

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Cache one source-effects CSV per IR/BTF image and shared analyzer build.
 
 The CSV is an inventory with explicit unknown effects, not admission evidence.
@@ -192,7 +191,7 @@ def summarize(image, output, frontier=None):
     return dict(functions=len(functions), rows=sum(counts.values()), unknown=counts['unknown'])
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('input', 'btf', 'field-reader', 'protocol-reader', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
@@ -203,7 +202,7 @@ def main():
     parser.add_argument('--retain-work', type=Path, help='retain analyzer tables on a cache miss for migration checks')
     parser.add_argument('--cache-bytes', type=int, default=DEFAULT_CACHE_BYTES,
                         help='maximum retained CSV bytes, at most 40 GB; default 12 GB leaves work space')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if not 0 < args.cache_bytes <= MAX_CACHE_BYTES:
         parser.error('--cache-bytes must be positive and at most 40000000000')
     for name in ('output', 'summary'):
@@ -248,7 +247,3 @@ def main():
         snapshot.seek(0)
         counts = summarize(io.TextIOWrapper(snapshot, encoding='utf-8', newline=''), args.summary, args.frontier) if args.summary else {}
     print(json.dumps(dict(cache_hit=hit, image_csv=str(cached.resolve()), **counts)))
-
-
-if __name__ == '__main__':
-    main()
