@@ -1,0 +1,3 @@
+scope,requested_rows,source_function_type_pairs,eligible_requests,added_rows,F_functions,normalized_sha256,new_KVM_runs,new_grants
+seven retained real requests,7,12352,3,3,3,176657ccf6b6b04188cb621f13795aa77f62eee615f4c5cf2896285de3106b00,0,0
+host diagnostic adds an already existing exact row,8,12352,4,3,3,176657ccf6b6b04188cb621f13795aa77f62eee615f4c5cf2896285de3106b00,0,0

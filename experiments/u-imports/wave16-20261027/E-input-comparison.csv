@@ -1,0 +1,7 @@
+image,function,plain_E_instructions_equal,instructions_equal_saved_WK
+baseline,is_range_tree_set,True,True
+baseline,vma_interval_tree_iter_first,True,True
+baseline,anon_vma_interval_tree_iter_first,True,True
+candidate,is_range_tree_set,True,True
+candidate,vma_interval_tree_iter_first,True,True
+candidate,anon_vma_interval_tree_iter_first,True,True

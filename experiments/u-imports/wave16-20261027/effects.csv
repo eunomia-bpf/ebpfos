@@ -1,0 +1,7 @@
+function,arm,checkable,allowed,identical_ir,reason,effect_differences,body_execution,native_progress_proved
+is_range_tree_set,unchanged_source,True,True,True,differential_effects_within_contract,0,False,False
+is_range_tree_set,tagged_preparation,True,False,,source_interface_differs,0,False,False
+vma_interval_tree_iter_first,unchanged_source,True,True,True,differential_effects_within_contract,0,False,False
+vma_interval_tree_iter_first,tagged_preparation,True,False,,source_interface_differs,0,False,False
+anon_vma_interval_tree_iter_first,unchanged_source,True,True,True,differential_effects_within_contract,0,False,False
+anon_vma_interval_tree_iter_first,tagged_preparation,True,False,,source_interface_differs,0,False,False

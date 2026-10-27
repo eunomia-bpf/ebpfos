@@ -1,0 +1,5 @@
+table,list,names,candidate_functions,candidate_declarations,source_identity_proven,permissions_changed,BPF_admission_replayed
+canonical_source_exact,3707,3707,0,0,False,0,False
+canonical_source_exact,1465,1465,0,0,False,0,False
+retained_F_original,3707,3707,0,0,False,0,False
+retained_F_original,1465,1465,0,0,False,0,False

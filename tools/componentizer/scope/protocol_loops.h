@@ -10,6 +10,7 @@
 #include <llvm/IR/Dominators.h>
 #include <llvm/IR/Operator.h>
 #include <set>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -95,18 +96,34 @@ inline ProtocolLoops protocolLoops(llvm::Function &function) {
       bool advanced = false, complete = true;
       for (unsigned i = 0; i < phi.getNumIncomingValues(); ++i) {
         if (!loop->contains(phi.getIncomingBlock(i))) continue;
-        auto *load = dyn_cast<LoadInst>(phi.getIncomingValue(i));
-        if (!load || !load->getType()->isPointerTy() || !loop->contains(load)) {
-          complete = false; break;
-        }
-        Value *address = load->getPointerOperand();
-        SmallPtrSet<Value *, 8> seen;
-        while (address != &phi && seen.insert(address).second) {
-          if (auto *gep = dyn_cast<GEPOperator>(address)) address = gep->getPointerOperand();
-          else if (auto *cast = dyn_cast<BitCastOperator>(address)) address = cast->getOperand(0);
-          else break;
-        }
-        if (address != &phi) { complete = false; break; }
+        // A compiler join may choose between two links of the current node.
+        // Every incoming value must still advance by an actual pointer load;
+        // self edges, opaque calls, unrelated bases and cyclic joins fail.
+        SmallPtrSet<Value *, 16> active;
+        std::function<bool(Value *)> advances = [&](Value *value) {
+          auto *step = dyn_cast<Instruction>(value);
+          if (!step || !loop->contains(step) || value == &phi ||
+              !active.insert(value).second) return false;
+          bool valid = false;
+          if (auto *load = dyn_cast<LoadInst>(step)) {
+            Value *address = load->getPointerOperand();
+            SmallPtrSet<Value *, 8> seen;
+            while (address != &phi && seen.insert(address).second) {
+              if (auto *gep = dyn_cast<GEPOperator>(address)) address = gep->getPointerOperand();
+              else if (auto *cast = dyn_cast<BitCastOperator>(address)) address = cast->getOperand(0);
+              else break;
+            }
+            valid = load->getType()->isPointerTy() && address == &phi;
+          } else if (auto *join = dyn_cast<PHINode>(step)) {
+            valid = all_of(join->incoming_values(), advances);
+          } else if (auto *choice = dyn_cast<SelectInst>(step)) {
+            valid = advances(choice->getTrueValue()) && advances(choice->getFalseValue());
+          } else if (auto *cast = dyn_cast<BitCastInst>(step)) {
+            valid = advances(cast->getOperand(0));
+          }
+          active.erase(value); return valid;
+        };
+        if (!advances(phi.getIncomingValue(i))) { complete = false; break; }
         advanced = true;
       }
       walk |= advanced && complete;

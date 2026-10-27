@@ -7,12 +7,16 @@ from pathlib import Path
 import subprocess
 
 SOURCE = '''
-struct node {struct node *next; unsigned value;};
+struct node {struct node *next,*alternate; unsigned value;};
 void observed(volatile unsigned *p){while(*p){}}
 __attribute__((btf_decl_tag("source:kept"))) void kept(volatile unsigned *p __attribute__((btf_decl_tag("arg:untrusted")))){while(*p){}}
 void atomic_read(unsigned *p){while(__atomic_load_n(p,2)){}}
 void retry(unsigned *p){unsigned old=0;while(!__atomic_compare_exchange_n(p,&old,1,0,5,5)){}}
 unsigned walk(struct node *p){unsigned n=0;while(p){++n;p=p->next;}return n;}
+unsigned joined_walk(struct node *p,unsigned which){unsigned n=0;while(p){++n;p=which?p->next:p->alternate;}return n;}
+unsigned stalled_walk(struct node *p,unsigned which){unsigned n=0;while(p){++n;p=which?p->next:p;}return n;}
+unsigned unrelated_walk(struct node *p,struct node *q,unsigned which){unsigned n=0;while(p){++n;p=which?p->next:q->next;}return n;}
+unsigned opaque_walk(struct node *p,unsigned which){extern struct node *next_node(struct node *);unsigned n=0;while(p){++n;p=which?p->next:next_node(p);}return n;}
 unsigned finite(unsigned *p){unsigned n=0;for(unsigned i=0;i<8;++i)n+=p[i];return n;}
 unsigned counter(unsigned n){unsigned x=0;while(n--)x+=n;return x;}
 void ordinary(unsigned *p){while(*p){}}
@@ -51,6 +55,7 @@ def main():
              '--report', out / (mode + '.jsonl'), '--output', out / (mode + '.bc')])
     data = {r['function']: r for r in map(json.loads, (out / 'E.jsonl').read_text().splitlines())}
     expected = {'observed': True, 'kept': True, 'atomic_read': True, 'retry': True, 'walk': True,
+                'joined_walk': True, 'stalled_walk': False, 'unrelated_walk': False, 'opaque_walk': False,
                 'finite': False, 'counter': False, 'ordinary': False, 'forever': False,
                 'mixed_unknown': False, 'mixed_finite': True, 'opaque': False,
                 'assembly_exit': False, 'assembly_branch_exit': False,

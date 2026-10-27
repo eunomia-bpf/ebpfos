@@ -1,0 +1,3 @@
+table,path,rows,withheld_pairs_present,functions,exact_rows,smaps_rows,smaps_types,smaps_wrong_type_off8_row_present
+canonical_source_exact,/var/tmp/ebpfos-u-wave15-20261027/fields-before/fields.tsv,3124011,12,12,301,210,['41169'],True
+retained_F_original,/var/tmp/ebpfos-u-wave08-20261026/F-original-fields.tsv,3110433,7,7,51,210,['39712'],False

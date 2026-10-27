@@ -1,0 +1,8 @@
+function,btf_id,exact_rows,BTF_type,BTF_bytes,source_debug_types,IR_record_types,wrong_authority_proven
+bpf_selem_unlink_nofail,31499,8,bucket,16,,,False
+copy_iovec_from_user,46109,21,stack_frame,16,,,False
+format_decode,29231,11,bpf_insn,8,printf_spec,struct.bpf_insn,True
+init_header,46183,1,stat_node,32,,,False
+plist_add,39244,1,list_head,16,,,False
+plist_requeue,39244,1,list_head,16,,,False
+software_node_graph_get_next_endpoint,38866,8,kobject,64,,,False

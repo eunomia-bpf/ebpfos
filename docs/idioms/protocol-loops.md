@@ -67,6 +67,13 @@ walks advanced through their carried cursor. It withholds opaque exits,
 unknown loops and irreducible control flow. These are preparation candidates,
 not a proof of protocol progress or an admission tier.
 
+A cursor update may join pointer loads from different fields of its current
+node. The source classifier follows PHI/select and pointer-bitcast joins only
+when every arm advances through such a load. A self edge, cyclic join, unrelated
+base, ordinary cursor arithmetic or opaque called result stays unqualified.
+This recognizes compiler joins without changing an instruction or establishing
+the native progress premise. [Whole-source and matched measurements](../../experiments/u-imports/wave16-20261027/analysis.md).
+
 The compiler requires an explicit native-original input and compares the
 complete supplied source module before assigning E. This includes global
 initializers and helper/producer bodies, rather than only the loop body.

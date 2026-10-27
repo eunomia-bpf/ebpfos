@@ -1,0 +1,2 @@
+functions,loops,E_candidates_before,E_candidates_after,new_eligible_functions,E_eligibility_losses,instruction_changes,source_counter_changes,whole_image_admission_gain_measured
+20965,9992,1250,1257,7,0,0,16,False

@@ -1,0 +1,3 @@
+function,cohort,id,verifier_class,message,underlying_pointer,atomic_offset,F_request_justified,new_F_grant
+nsproxy_ns_active_get,C,14261,memory_write_authority,pointer store: destination is not writable,untrusted_ptr_mnt_namespace,104,False,0
+nsproxy_ns_active_put,C,14262,memory_write_authority,pointer store: destination is not writable,untrusted_ptr_mnt_namespace,104,False,0

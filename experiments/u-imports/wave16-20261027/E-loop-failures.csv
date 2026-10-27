@@ -1,0 +1,82 @@
+function,source_selection_class,E_candidate,unknown,unknown_assembly_exits,unknown_call_exits
+cpuhp_ap_sync_alive,eligible,True,0,0,0
+will_become_orphaned_pgrp,eligible,True,0,0,0
+tasklet_unlock_spin_wait,eligible,True,0,0,0
+__region_intersects,all unknown loops have called exits,False,1,0,1
+ns_tree_lookup_rcu,eligible,True,0,0,0
+is_rlimit_overlimit,eligible,True,0,0,0
+analyze_patch_site,other unknown exit shapes,False,1,0,0
+__cyc2ns_read,all unknown loops have assembly exits,False,1,1,1
+cyc2ns_read_begin,all unknown loops have assembly exits,False,1,1,1
+native_sched_clock,all unknown loops have assembly exits,False,1,1,1
+early_parse_cmdline,all unknown loops have called exits,False,1,0,1
+__acpi_acquire_global_lock,all unknown loops have assembly exits,False,1,1,1
+delay_with_tsc,eligible,True,0,0,0
+read_hpet,eligible,True,0,0,0
+do_kernel_range_flush,other unknown exit shapes,False,1,0,0
+panic_smp_self_stop,other unknown exit shapes,False,1,0,0
+pick_earliest_pushable_dl_task,mixed unknown exit shapes,False,2,1,1
+local_clock_noinstr,all unknown loops have assembly exits,False,1,1,1
+kmsg_dump_rewind,eligible,True,0,0,0
+__printk_cpu_sync_wait,eligible,True,0,0,0
+devkmsg_llseek,eligible,True,0,0,0
+prb_first_seq,all unknown loops have called exits,False,1,0,1
+ktime_real_to_base_clock,eligible,True,0,0,0
+ktime_get_resolution_ns,eligible,True,0,0,0
+ktime_get_coarse_with_offset,eligible,True,0,0,0
+ktime_get_coarse_real_ts64,eligible,True,0,0,0
+ktime_expiry_to_cycles,eligible,True,0,0,0
+ktime_get_coarse_real_ts64_mg,eligible,True,0,0,0
+trace_pid_list_is_set,eligible,True,0,0,0
+hash_contains_ip,eligible,True,0,0,0
+ops_references_ip,eligible,True,0,0,0
+ftrace_lookup_ip,eligible,True,0,0,0
+ftrace_find_tramp_ops_next,eligible,True,0,0,0
+rb_validate_buffer,all unknown loops have called exits,False,1,0,1
+llist_add,all unknown loops have assembly exits,False,1,1,1
+bpf_link_inc_not_zero,all unknown loops have assembly exits,False,1,1,1
+fill_from_stack,other unqualified,False,0,0,0
+__arg_track_join,other unqualified,False,0,0,0
+arg_merge_offsets,other unknown exit shapes,False,3,0,0
+lookup_nulls_elem_raw,eligible,True,0,0,0
+lookup_elem_raw,eligible,True,0,0,0
+btf_type_skip_modifiers,other unknown exit shapes,False,1,0,0
+btf_is_dynptr_ptr,other unknown exit shapes,False,1,0,0
+is_range_tree_set,eligible,True,0,0,0
+ebpfos_binding_invocation_enter,eligible,True,0,0,0
+ebpfos_binding_invocation_exit,eligible,True,0,0,0
+ebpfos_binding_retire,eligible,True,0,0,0
+ebpfos_component_gate_try_enter,all unknown loops have assembly exits,False,1,1,1
+perf_event_groups_first,other unknown exit shapes,False,1,0,0
+task_clock_event_update,all unknown loops have assembly exits,False,1,1,1
+find_uprobe_rcu,eligible,True,0,0,0
+process_shares_mm,eligible,True,0,0,0
+vma_interval_tree_subtree_search,other unknown exit shapes,False,1,0,0
+vma_interval_tree_iter_next,other unknown exit shapes,False,2,0,0
+anon_vma_interval_tree_iter_first,eligible,True,0,0,0
+anon_vma_interval_tree_iter_next,other unknown exit shapes,False,2,0,0
+inode_set_flags,all unknown loops have assembly exits,False,1,1,1
+find_filesystem,eligible,True,0,0,0
+__lookup_mnt,eligible,True,0,0,0
+count_mounts,other unknown exit shapes,False,1,0,0
+tree_contains_unbindable,other unknown exit shapes,False,1,0,0
+inode_query_iversion,all unknown loops have assembly exits,False,1,1,1
+inode_maybe_inc_iversion,all unknown loops have assembly exits,False,1,1,1
+propagate_mount_busy,eligible,True,0,0,0
+pipe_clear_nowait,all unknown loops have assembly exits,False,1,1,1
+pde_subdir_find,all unknown loops have called exits,False,1,0,1
+kernfs_get_active,all unknown loops have assembly exits,False,1,1,1
+utf16s_to_utf8s,all unknown loops have called exits,False,2,0,2
+refcount_dec_not_one,all unknown loops have assembly exits,False,1,1,1
+errseq_set,all unknown loops have assembly exits,False,1,1,1
+__genradix_iter_peek_prev,eligible,True,0,0,0
+__genradix_iter_peek,eligible,True,0,0,0
+zlib_adler32,mixed unknown exit shapes,False,2,0,1
+ZSTD_findDecompressedSize,all unknown loops have called exits,False,1,0,1
+ZSTD_decompressBound,other unknown exit shapes,False,1,0,0
+acpi_map_vaddr_lookup,eligible,True,0,0,0
+acpi_data_get_property,eligible,True,0,0,0
+acpi_ps_get_depth_next,eligible,True,0,0,0
+pnp_possible_config,eligible,True,0,0,0
+ldsem_down_read_trylock,all unknown loops have assembly exits,False,1,1,1
+serio_match_port,other unknown exit shapes,False,1,0,0

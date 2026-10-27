@@ -1,0 +1,17 @@
+function,old_E_candidate,new_E_candidate,old_unknown,new_unknown,old_walks,new_walks,WK_own_verdict,WK_first_class,instructions_unchanged
+pick_next_entity,False,True,1,0,0,1,not_observed,,True
+cpu_attach_domain,False,False,4,3,6,7,not_checked,unresolved_symbol,True
+__reset_stat_session,False,False,3,1,0,2,not_observed,,True
+bpf_rb_root_free,False,False,6,2,0,4,not_observed,,True
+range_tree_clear,False,False,10,9,0,1,not_checked,unresolved_symbol,True
+is_range_tree_set,False,True,1,0,0,1,rejected,loop_bound,True
+range_tree_set,False,False,9,6,0,3,not_checked,unresolved_symbol,True
+vma_interval_tree_iter_first,False,True,1,0,0,1,rejected,verifier_limit,True
+vma_interval_tree_iter_next,False,False,3,2,0,1,rejected,loop_bound,True
+anon_vma_interval_tree_iter_first,False,True,1,0,0,1,rejected,loop_bound,True
+anon_vma_interval_tree_iter_next,False,False,3,2,0,1,rejected,loop_bound,True
+__is_local_mountpoint,False,False,2,1,0,1,not_observed,,True
+mount_too_revealing,False,False,2,1,1,2,not_observed,,True
+acpi_ex_dump_operand,False,True,1,0,0,1,not_observed,,True
+rb_next_postorder,False,True,1,0,0,1,not_observed,,True
+rb_first_postorder,False,True,1,0,0,1,not_observed,,True
