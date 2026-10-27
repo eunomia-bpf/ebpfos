@@ -1,0 +1,2 @@
+option,workers_before,workers_after,files_checked,load_objects_preserved,compiler_units_preserved,field_tables_preserved,differences,identity_unchanged,whole_image_gain_measured,final_tiers_recorded,reader_new_KVM_runs
+C,4,6,42367,2772,17355,2772,0,True,False,False,0
