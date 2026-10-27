@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Measure the experimental C field interface in one synthetic KVM fixture.
 
 This is neither a whole-image admission gain nor a Linux replacement test.
@@ -108,6 +107,3 @@ def main():
         '/bin/busybox echo "$?" > /output/load.rc; fi',
         'C-fixture',timeout_seconds=180,memory_mib=2048)
     result(raw,a.expect_rejection,a.expect_mismatch)
-
-
-if __name__=='__main__':main()

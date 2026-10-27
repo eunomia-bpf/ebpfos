@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare scope-only variants with every original compiled ELF.
 
 Uses the snapshot's actual code generator and ISA. This compares compiled
@@ -105,6 +104,3 @@ def main():
             compiled_helpers=sum(r['function']not in originals for r in rows))
     (raw/f'{mode}-codegen-summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
     print(json.dumps(summary),flush=True)
-
-
-if __name__=='__main__':main()

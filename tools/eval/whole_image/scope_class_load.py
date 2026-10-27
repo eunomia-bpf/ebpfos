@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Load both compiler variants of a measured class using the saved WK recipe.
 
 Keep original source/compiled closures, authority and actual driver inputs.
@@ -144,7 +143,3 @@ def main():
         row = dict(entry, compiled=True, protocol_rule_used='kernel protocol loop state covered' in log)
         runner.apply_verdict(row, json.loads(read('.json')), log, libbpf); result.append(row)
     save(raw/'loads.json', result)
-
-
-if __name__ == '__main__':
-    main()

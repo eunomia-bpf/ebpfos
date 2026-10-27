@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Check finished scope comparisons against named stock body proofs.
 
 Whole-image counts and changed-body raw evidence are separate. A successful
@@ -229,7 +228,3 @@ def main():
             if not args.wait:
                 parser.exit(2, 'unfinished comparisons: '+','.join(sorted(pending))+'\n')
             time.sleep(30)
-
-
-if __name__ == '__main__':
-    main()

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare native-result normalization and regenerate changed compiled units.
 
 This measures compiler output, without inferring a verifier admission.
@@ -54,6 +53,3 @@ def main():
     for label,path in [('before.csv.gz',a.before),('after.csv.gz',a.after),('manifest.tsv.gz',a.manifest),('codegen.gz',binary)]:
         (a.raw/label).write_bytes(gzip.compress(path.read_bytes(),mtime=0))
     print(json.dumps(identity),flush=True)
-
-
-if __name__=='__main__':main()

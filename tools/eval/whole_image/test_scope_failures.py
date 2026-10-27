@@ -10,6 +10,8 @@ from scope_failures import observed_option, rank, writer_coverage, recipe_policy
 from zipfile import ZipFile, ZIP_STORED
 
 
+from tools.eval.cli import command as evaluation_command
+
 class ScopeFailures(unittest.TestCase):
     def test_host_commands_do_not_override_later_stages_or_completed_loads(self):
         with tempfile.TemporaryDirectory(dir='/var/tmp') as directory:
@@ -82,7 +84,7 @@ class ScopeFailures(unittest.TestCase):
                 config.write_text(json.dumps(dict(census=str(root), applied_options='',
                                                   preparation_commands=flag)))
                 out = root/str(flag)
-                subprocess.run([sys.executable, str(Path(__file__).with_name('scope_failures.py')),
+                subprocess.run([*evaluation_command(str(Path(__file__).with_name('scope_failures.py'))),
                     '--config', str(config), '--out', str(out)], check=True, capture_output=True)
                 results.append(json.loads((out/'counts.json').read_text()))
             self.assertNotIn('host_preparation_stops', results[0])
@@ -181,7 +183,7 @@ class ScopeFailures(unittest.TestCase):
                 json.dump(dict(lowering_stages=[['scope', [], 'ebpfos-check-scope<>,verify']]), stream)
             config = root / 'config.json'
             config.write_text(json.dumps(dict(outcomes=str(outcomes), applied_options='ABCD')))
-            subprocess.run([sys.executable, str(Path(__file__).with_name('scope_failures.py')),
+            subprocess.run([*evaluation_command(str(Path(__file__).with_name('scope_failures.py'))),
                             '--config', str(config), '--out', str(root / 'report')],
                            capture_output=True, text=True, check=True)
             counts = json.loads((root / 'report/counts.json').read_text())

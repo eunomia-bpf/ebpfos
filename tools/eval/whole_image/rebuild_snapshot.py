@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Rebuild a retired compiler from its actual per-tool build commands.
 
 Old batch build/*.gz members are command logs, not executable snapshots.
@@ -122,7 +121,3 @@ def main():
     for key, value in vars(args).items():
         if isinstance(value, Path):setattr(args, key, value.resolve())
     rebuild(args)
-
-
-if __name__ == '__main__':
-    main()

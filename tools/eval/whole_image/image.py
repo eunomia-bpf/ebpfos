@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Rebuild a committed L1 image in bounded node scratch, then run the census.
 
 Canonical IR, BTF and images are borrowed in place. Only source and the small
@@ -22,6 +21,8 @@ CANONICAL = Path('/workspaces/canonical/20261006-2d3e88d9f')
 sys.path.insert(0, str(ROOT))
 from tools.eval.whole_image.scratch_space import ROOT as SCRATCH, CAP_BYTES, RESERVE_BYTES, allocated
 
+
+from tools.eval.cli import command as evaluation_command
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -127,7 +128,7 @@ def main():
         (args.report / 'results.csv').write_text(
             'metric,value\nkernel_pin,' + pin + '\nexternal_scratch_bytes,' + str(allocated(work)) + '\nnode_scratch_cap_bytes,40000000000\ncanonical_assets_copied,0\nkvm_runs,0\n')
         if args.then_census:
-            run('census-launch', [sys.executable, ROOT / 'tools/eval/whole_image/link_census.py',
+            run('census-launch', [*evaluation_command(ROOT / 'tools/eval/whole_image/link_census.py'),
                 '--kernel-build', image, '--jobs', args.jobs, '--guest-jobs', '4', '--detach'])
     except Exception as error:
         state.update(phase='failed', error=str(error))
@@ -135,7 +136,3 @@ def main():
         raise
     finally:
         shutil.rmtree(temporary, ignore_errors=True)
-
-
-if __name__ == '__main__':
-    main()

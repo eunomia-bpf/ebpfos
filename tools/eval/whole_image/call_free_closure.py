@@ -173,7 +173,7 @@ def measure(source,out,scratch,jobs):
     (raw/'counts.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
     return summary
 
-if __name__=='__main__':
+def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ['source','out','scratch']:parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--jobs',type=int,default=4);args=parser.parse_args()

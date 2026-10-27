@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[3]
 def build(work,out,compiler,jobs=4,selected_tools=None,source_root=None,source_revision=None):
     root=Path(source_root).resolve()if source_root is not None else ROOT
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True);source=work/'source';source.mkdir(exist_ok=True);tools=work/'tools';tools.mkdir(exist_ok=True)
-    census='tools/eval/whole_image'if(root/'tools/eval/whole_image').is_dir()else'tools/whole_image'
+    census='tools/eval'if(root/'tools/eval/whole_image').is_dir()else'tools/whole_image'
     paths=subprocess.check_output(['rg','--files','tools/componentizer','tools/ownership',census,'runtime','experiments/rt-live','experiments/wk-whole-kernel','kernel/tools/include','kernel/tools/lib','kernel/tools/arch','kernel/kernel/ebpfos'],cwd=root,text=True).splitlines()
     selected=[p for p in paths if Path(p).suffix in {'.h','.cpp','.c','.py','.inc','.def','.sh'}]+['tools/rt.py']
     if(root/'tools/kvm_guest').is_dir():
@@ -29,6 +29,6 @@ def build(work,out,compiler,jobs=4,selected_tools=None,source_root=None,source_r
         if not link.exists():link.symlink_to(compiler.resolve()/target)
     data=dict(work=str(work.resolve()),source=str(source.resolve()),tools=str(tools.resolve()),compiler_tools=str(compiler.resolve()),selected_tools=[item[0]for item in tasks],tool_source_revision=source_revision or subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip())
     (out/'tools.json.gz').write_bytes(gzip.compress(json.dumps(data).encode()));return data
-if __name__=='__main__':
+def main():
     import argparse
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--compiler',type=Path,required=True);p.add_argument('--jobs',type=int,default=4);a=p.parse_args();print(json.dumps(build(a.work,a.out,a.compiler,a.jobs)))

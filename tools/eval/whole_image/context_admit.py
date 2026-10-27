@@ -31,5 +31,3 @@ def main():
  (raw/('body-command-'+str(attempt)+'.json.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=argv,rc=p.returncode,elapsed_ns=time.monotonic_ns()-begin)).encode()+b'\n'+p.stdout+p.stderr,mtime=0))
  print(json.dumps(dict(rc=p.returncode,raw=str(raw))),flush=True)
  if p.returncode:print((p.stdout+p.stderr).decode(errors='replace')[-2500:]);raise SystemExit(p.returncode)
-
-if __name__=='__main__':main()

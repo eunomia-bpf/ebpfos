@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Read saved KVM verdicts and a read-only canonical LLVM module census."""
 import argparse
 from collections import Counter, defaultdict
@@ -161,4 +160,3 @@ def main():
         scope='saved named KVM checks; no new module-cut verification or execution')
     (raw/'ranking.json.gz').write_bytes(gzip.compress(json.dumps(result,sort_keys=True).encode(),mtime=0))
     print(json.dumps(result,indent=2))
-if __name__=='__main__': main()

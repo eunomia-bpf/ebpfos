@@ -75,5 +75,5 @@ def readback(raw,out):
     with(out/'independent-readback.csv').open('w',newline='')as f:w=csv.DictWriter(f,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
     return rows
 
-if __name__=='__main__':
+def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('raw',type=Path);p.add_argument('out',type=Path);a=p.parse_args();print(json.dumps(readback(a.raw,a.out)),flush=True)

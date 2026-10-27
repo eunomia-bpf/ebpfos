@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare complete per-function compiler output; infer no verifier gain."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -77,6 +76,3 @@ def main():
     with(a.report/'frozen.csv').open('w')as stream:
         w=csv.DictWriter(stream,list(frozen_summary[0]),lineterminator='\n');w.writeheader();w.writerows(frozen_summary)
     print(json.dumps(summary),flush=True)
-
-
-if __name__=='__main__':main()

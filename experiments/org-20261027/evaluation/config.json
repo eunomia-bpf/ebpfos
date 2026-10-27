@@ -1,0 +1,21 @@
+{
+  "raw": "results/orge-evaluation-20261027",
+  "source": "results/wk-20261026T031352Z/per-function.jsonl.gz",
+  "entries": "results/wk-link-census-20261026T031352Z/entries/per-function.jsonl.gz",
+  "published_census": "experiments/wk-whole-kernel/link-census/20261026T031352Z",
+  "published_scope": "experiments/wk-census-scope-records-20261027/tiers",
+  "scope_source": "results/wk-census-scope-records-20261027/source-with-scope-records.jsonl.gz",
+  "before_schema_extra_columns": [
+    "recorded_scope_options",
+    "scope_record_complete"
+  ],
+  "census_entry_points": 91,
+  "baseline_entry_points": 6,
+  "new_compiler_calls": 0,
+  "new_KVM_guests": 0,
+  "census_output_path_replacement": {
+    "before": "/workspaces/repository/results/orge-evaluation-20261027/report-replay/entries",
+    "after": "/workspaces/repository/results/wk-link-census-20261026T031352Z/entries"
+  },
+  "baseline_raw_replay": "unavailable: original raw directories retired; retained CSV summary replay and AST comparison used"
+}

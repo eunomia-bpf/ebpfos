@@ -195,8 +195,3 @@ def main():
         publisher.flush()
         if not active and not publisher.pending: break
         time.sleep(30)
-
-
-
-if __name__ == '__main__':
-    main()

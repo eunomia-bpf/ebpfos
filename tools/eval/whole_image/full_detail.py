@@ -85,7 +85,3 @@ def main():
         raw, out = Path(state['raw']), Path(state['out'])
     out.mkdir(parents=True, exist_ok=True)
     report(raw, out)
-
-
-if __name__=='__main__':
-    main()

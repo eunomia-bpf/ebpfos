@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Build ordinary native kfunc registration for emitted C field interfaces."""
 import argparse
 import gzip
@@ -42,6 +41,3 @@ def main():
         module_loaded=False,whole_image_admission_gain_measured=False)
     (raw/'summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
     print(json.dumps(summary),flush=True)
-
-
-if __name__=='__main__':main()

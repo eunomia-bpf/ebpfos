@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Drain completed scope objects while the whole-image preparation continues.
 
 Each finite selection is saved before loading, so restarting resumes that
@@ -17,6 +16,8 @@ import time
 
 from scope_ready import ready_objects
 
+
+from tools.eval.cli import command as evaluation_command
 
 def packed(path,value):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -102,7 +103,7 @@ def main():
             temporary=selection.with_suffix('.tmp')
             temporary.write_bytes(gzip.compress((''.join(json.dumps(dict(id=i))+'\n'for i in selected)).encode(),mtime=0))
             temporary.replace(selection)
-        command=[sys.executable,str(Path(__file__).with_name('scope_ready.py'))]
+        command=[*evaluation_command(str(Path(__file__).with_name('scope_ready.py')))]
         for name,value in [('raw',raw),('work',work/label),('source',a.source),
                 ('report',batch),('build',a.build),('kernel-build',a.kernel_build),('selection',selection)]:
             command+=['--'+name,str(value)]
@@ -121,6 +122,3 @@ def main():
         print(json.dumps(dict(batch=label,**summary)),flush=True)
         if a.max_batches and number>=a.max_batches:break
     packed(state,dict(config,state='complete',batches=number,programs=len(done)))
-
-
-if __name__=='__main__':main()

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Read compiler scope metadata without assigning admission or final tiers."""
 import argparse
 from collections import Counter
@@ -94,7 +93,3 @@ def main():
         raw=str(args.raw), input_units=len(inputs), kernel_body_compilations=0, KVM_runs=0,
         whole_image_gain_measured=False, final_tiers_recorded=False)
     (args.out/'config.json').write_text(json.dumps(config, indent=2)+'\n')
-
-
-if __name__ == '__main__':
-    main()

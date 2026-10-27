@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Count scope compiler deltas over the complete baseline, not selected pairs."""
 import argparse
 from collections import Counter
@@ -54,6 +53,3 @@ def main():
     write(a.report/'baseline-compiler-classes.csv',[dict(rank=i+1,failure_class=c,functions=n,
         originals=counts['originals'][c],helpers=counts['helpers'][c])for i,(c,n)in enumerate(total.most_common())])
     print(json.dumps(rows),flush=True)
-
-
-if __name__=='__main__':main()

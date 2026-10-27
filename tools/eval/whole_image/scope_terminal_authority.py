@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare source-authority collectors on a class of saved terminal units.
 
 Reconstruct both prepared/terminal unions, compare the before union with the
@@ -172,7 +171,3 @@ def main():
     summary['changed_bound_tables'] = sum(r['identical_bytes'] is False for r in bound)
     summary['changed_bound_row_sets'] = sum(bool(r['added_rows'] or r['removed_rows']) for r in bound)
     save(raw/'summary.json', summary); print(json.dumps(summary), flush=True)
-
-
-if __name__ == '__main__':
-    main()

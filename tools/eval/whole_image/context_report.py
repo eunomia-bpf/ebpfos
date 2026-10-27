@@ -68,5 +68,3 @@ Two earlier attempts remain raw:the first incorrectly reused a discarded unit.bc
   state['phase']='measured:46 entry refusals;22 bodies/12 own/11 complete;0 new links;one real KVM guest';state['successful_KVM_guests']=1
   (ROOT/'.build/wk-whole-kernel/context-readmission-current.json').write_text(json.dumps(state))
  print(json.dumps(counts),flush=True)
-
-if __name__=='__main__':main()

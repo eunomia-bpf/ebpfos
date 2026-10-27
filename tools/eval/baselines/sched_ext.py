@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Build and run the upstream scx_simple scheduler against native CFS/EEVDF."""
 import argparse
 import gzip
@@ -134,7 +133,3 @@ def report(a):
     (out / 'config.json').write_text(json.dumps(dict(raw=str(r.relative_to(ROOT)), cycles=6,
         source=str(a.source), requested_config=['SCHED_CLASS_EXT=y','CGROUPS=y','CGROUP_SCHED=y']), indent=2) + '\n')
     (out / 'analysis.md').write_text(f'One real KVM guest runs the upstream scx_simple weighted-vtime policy and native Linux scheduling in six alternating paired cycles. Each arm runs eight workers hashing a 16 MiB file four times; all 384 digest outputs match and scheduler-state readback confirms every attach and restoration. Median paired workload wall-time ratio is {statistics.median(ratios):.4f}; this is a workload result, with no individual-call overhead, switch-latency or process-isolation claim. This separately configured image enables SCHED_CLASS_EXT and cgroup scheduling required by the upstream loader; it does not change the canonical census image. Raw `{r.relative_to(ROOT)}/`; [CSV](results.csv).\n')
-
-
-if __name__ == '__main__':
-    main()

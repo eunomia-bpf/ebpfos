@@ -16,6 +16,8 @@ void entry(struct node *p) {while(p) {helper(p); p=p->next;}}
 '''
 
 
+from tools.eval.cli import command as evaluation_command
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['compiler', 'reader', 'checker', 'loops', 'source', 'canonical', 'out']:
@@ -65,7 +67,7 @@ def main():
                       plain_source=str(plain), tagged_source=str(candidate),
                       reader=str(args.reader.resolve()), checker=str(args.checker.resolve()))
         path = work / 'config.json'; path.write_text(json.dumps(config))
-        command(['python3', root / 'tools/eval/whole_image/scope_loop_replay.py',
+        command([*evaluation_command(root / 'tools/eval/whole_image/scope_loop_replay.py'),
                  '--config', path, '--work', work, '--raw', raw, '--phase', 'effects'])
         initial = json.loads((raw / 'effects-initial.json').read_text())[0]
         final = json.loads((raw / 'effects.json').read_text())[0]

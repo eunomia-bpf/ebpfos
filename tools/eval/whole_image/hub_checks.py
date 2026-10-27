@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Scoped, pushed-rule hub feedback; the separate full watcher stays running."""
 import argparse
 import csv
@@ -26,6 +25,8 @@ from publication import submit, flush, published
 from hub_board import HUBS, merge
 from hub_sources import snapshot, build_all, assembly_passes
 
+
+from tools.eval.cli import command as evaluation_command
 
 def git(*args):
     return subprocess.check_output(['git', '-C', str(ROOT), *args], text=True).strip()
@@ -565,7 +566,7 @@ def watch(parent):
     def attempt(revision):
         nonlocal completed,retries,guest_context
         selected=latest_prepared_parent(parent)
-        p=subprocess.run([sys.executable,str(Path(__file__).resolve()),'--revision',revision,'--parent',str(selected)],cwd=ROOT)
+        p=subprocess.run([*evaluation_command(str(Path(__file__).resolve())),'--revision',revision,'--parent',str(selected)],cwd=ROOT)
         if p.returncode:
             if revision not in incomplete:incomplete.append(revision)
             retries+=1
@@ -610,6 +611,3 @@ def main():
     else:
         revision=git('rev-parse',args.revision or 'refs/remotes/origin/main');subprocess.run(['git','merge-base','--is-ancestor',revision,'refs/remotes/origin/main'],cwd=ROOT,check=True)
         check(revision,latest_prepared_parent(args.parent.resolve()),args.kernel_build.resolve() if args.kernel_build else None)
-
-
-if __name__=='__main__':main()

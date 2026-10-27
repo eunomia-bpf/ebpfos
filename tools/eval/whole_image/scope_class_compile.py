@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare an entire selected compiler class with retained source preparation.
 
 The two compiler directories and prepared image are explicit inputs. Compile
@@ -89,7 +88,3 @@ def main():
             pair.update(instructions_equal=code_sections(old)==code_sections(new), ELF_equal=old==new)
         pairs.append(pair)
     save(raw/'pairs.json', pairs)
-
-
-if __name__ == '__main__':
-    main()

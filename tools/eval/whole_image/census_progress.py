@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Read the existing census log; do not start a compiler or verifier guest."""
 import argparse
 from datetime import datetime, timezone
@@ -84,6 +83,3 @@ def main():
     result['observation_source']=str(receipt)
     with receipt.open('xb')as stream:stream.write(gzip.compress(json.dumps(result).encode()))
     print(json.dumps(result))
-
-
-if __name__=='__main__':main()

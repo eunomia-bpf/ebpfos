@@ -681,6 +681,3 @@ def main():
                         raise SystemExit('cache volume free space remains below 1 GB')
                     return
             time.sleep(30)
-
-
-if __name__ == '__main__': main()

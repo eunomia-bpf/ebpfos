@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Build a committed generic kernel without the shared checkout's private fixtures."""
 import argparse
 import csv
@@ -171,7 +170,3 @@ def main():
         from publication import submit
         submit(ROOT, paths)
         print(json.dumps(state), flush=True)
-
-
-if __name__ == '__main__':
-    main()

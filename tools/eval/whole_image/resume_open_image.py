@@ -27,4 +27,3 @@ def main():
  sys.argv=[str(controller),*s['argv'][3:]]
  import runpy
  runpy.run_path(str(controller),run_name='__main__')
-if __name__=='__main__':main()

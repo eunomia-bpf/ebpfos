@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Replay exact source units with the existing direct compiler policy.
 
 A measurement controller only: LLVM passes compile the bodies, the existing
@@ -127,7 +126,3 @@ def main():
         own_body_admitted=sum(row.get('own_body_verdict')=='admitted'for row in rows.values()if row['function']in originals),
         complete_objects_admitted=sum(row['admitted']for row in rows.values()if row['function']in originals),
         in_place_links_measured=False,completed_at=time.time()))
-
-
-if __name__=='__main__':
-    main()

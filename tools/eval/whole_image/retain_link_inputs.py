@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Keep generated compressed phase inputs ahead of legacy source pruning."""
 import argparse,gzip,json,time
 from pathlib import Path
@@ -28,5 +27,5 @@ def capture(source,out):
             if len(rows)==20965 and all(not r['compiled']or((out/'units'/(str(r['id'])+'.bc.gz')).exists()and(out/'objects'/(str(r['id'])+'.o.gz')).exists())for r in rows):
                 (out/'complete.json.gz').write_bytes(gzip.compress(json.dumps(dict(source=str(source),originals=len(rows),canonical_inputs_copied=0,reason='Generated per-function outputs remain needed after source admission')).encode()));return
         time.sleep(5)
-if __name__=='__main__':
+def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();capture(a.source.resolve(),a.out.resolve())

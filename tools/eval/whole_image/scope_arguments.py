@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Scan every compiled original for experimental A/B argument contracts.
 
 Candidate counts never stand in for verifier admission gains. The compiler
@@ -108,7 +107,3 @@ def main():
     for offset in range(0, len(compact), 4000):
         write_csv(args.report / f'{args.mode}-arguments-{offset // 4000:02d}.csv', compact[offset:offset+4000], fields)
     print(json.dumps(totals))
-
-
-if __name__ == '__main__':
-    main()

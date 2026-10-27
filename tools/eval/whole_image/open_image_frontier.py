@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Reparse only published open-image batches; do not run a compiler or guest."""
 import argparse
 from collections import Counter,defaultdict
@@ -213,6 +212,3 @@ def main():
             last=cursor
         if not args.watch:return
         time.sleep(30)
-
-
-if __name__=='__main__':main()

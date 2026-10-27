@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """One whole-image compiler/link census now, then one every twelve hours."""
 import argparse,csv,fcntl,gzip,json,os,re,select,signal,subprocess,sys,threading,time
 from datetime import datetime,timezone
@@ -6,6 +5,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3];HERE=ROOT/'experiments/wk-whole-kernel';CODE=Path(__file__).resolve().parent
 sys.path.insert(0,str(CODE));sys.path.insert(0,str(ROOT))
 DEFAULT_IMAGE=ROOT/'.build/wk-link-image/image'
+from tools.eval.cli import command as evaluation_command
+
 def packed(path,value):path.write_bytes(gzip.compress(json.dumps(value).encode()))
 class SourceProgress:
     """Source admission is progress, never the in-place link headline."""
@@ -83,7 +84,7 @@ def entries(args,state):
     stamp=Path(state['raw']).name.removeprefix('wk-link-census-');raw=ROOT/state['raw'];out=ROOT/state['report']
     place(ROOT/'.build/wk-whole-kernel'/('link-'+stamp))
     state['phase']='whole-image entry preparation and KVM link checks';save(state)
-    code=execute([sys.executable,CODE/'link_entries.py','--source-run',state['source_run'],'--kernel-build',args.kernel_build,'--work',ROOT/'.build/wk-whole-kernel'/('link-'+stamp),'--out',raw/'entries','--report',out,'--jobs',args.jobs],raw,'entries',state)
+    code=execute([*evaluation_command(CODE/'link_entries.py'),'--source-run',state['source_run'],'--kernel-build',args.kernel_build,'--work',ROOT/'.build/wk-whole-kernel'/('link-'+stamp),'--out',raw/'entries','--report',out,'--jobs',args.jobs],raw,'entries',state)
     state.update(phase='completed'if not code else'entry controller failed; raw retained',returncode=code,completed_at=time.time(),next_run_at=state['started_at']+args.interval_seconds);save(state);packed(raw/'census-exit.json.gz',state)
     return state
 def recover(args):
@@ -148,7 +149,7 @@ def recover(args):
         if (source/'compiler-checkpoint.json.gz').exists():
             state['phase']='resuming completed compilation and interrupted load preparation';save(state)
             label='source-resume-'+datetime.now(timezone.utc).strftime('%H%M%S')
-            code=execute([sys.executable,CODE/'run.py','--resume',source,'--kernel-build',args.kernel_build,'--jobs',args.jobs,'--load-jobs',args.jobs,'--guest-jobs',args.guest_jobs,'--batch-size',32,'--retain-build'],raw,label,state)
+            code=execute([*evaluation_command(CODE/'run.py'),'--resume',source,'--kernel-build',args.kernel_build,'--jobs',args.jobs,'--load-jobs',args.jobs,'--guest-jobs',args.guest_jobs,'--batch-size',32,'--retain-build'],raw,label,state)
             if not code:return entries(args,state)
         state.update(phase='recovered source exited without complete results; checkpoint retained',returncode=2);save(state);return state
     if worker is not None:worker.join(timeout=30)
@@ -165,7 +166,7 @@ def pending_report(args,state,out):
 def cycle(args):
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ');raw=ROOT/'results'/('wk-link-census-'+stamp);raw.mkdir();out=HERE/'link-census'/stamp;out.mkdir();state=dict(pid=os.getpid(),started_at=time.time(),raw=str(raw.relative_to(ROOT)),report=str(out.relative_to(ROOT)),phase='current compiler whole-image source census',total=20965,interval_seconds=args.interval_seconds,compiler_revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),image_build=str(args.kernel_build.resolve()),canonical_inputs_copied=0,cache_policy='terminal',external_scratch_bytes=0);save(state);packed(raw/'launch.json.gz',state)
     pending_report(args,state,out)
-    source=[sys.executable,CODE/'run.py','--kernel-build',args.kernel_build,'--jobs',args.jobs,'--load-jobs',args.jobs,'--guest-jobs',args.guest_jobs,'--batch-size',32,'--retain-build']
+    source=[*evaluation_command(CODE/'run.py'),'--kernel-build',args.kernel_build,'--jobs',args.jobs,'--load-jobs',args.jobs,'--guest-jobs',args.guest_jobs,'--batch-size',32,'--retain-build']
     code=execute(source,raw,'source',state)
     if code:state.update(phase='source controller failed; raw retained',returncode=code);save(state);return state
     return entries(args,state)
@@ -173,7 +174,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--kernel-build',type=Path,default=DEFAULT_IMAGE);p.add_argument('--jobs',type=int,default=int(subprocess.check_output(['nproc'],text=True).strip()));p.add_argument('--guest-jobs',type=int,default=4);p.add_argument('--interval-seconds',type=float,default=43200);p.add_argument('--once',action='store_true');p.add_argument('--resume',action='store_true',help='adopt the recorded orphan worker without recompiling');p.add_argument('--detach',action='store_true',help='keep the supervisor alive after the launching session ends');a=p.parse_args();STATE.parent.mkdir(parents=True,exist_ok=True);(STATE.parent/'tmp').mkdir(exist_ok=True)
     if a.detach:
         with(STATE.parent/'link-census-supervisor.log').open('ab')as log:
-            child=subprocess.Popen([sys.executable,__file__,*[arg for arg in sys.argv[1:]if arg!='--detach']],cwd=ROOT,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True,close_fds=True)
+            child=subprocess.Popen([*evaluation_command(__file__),*[arg for arg in sys.argv[1:]if arg!='--detach']],cwd=ROOT,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True,close_fds=True)
         print(json.dumps(dict(supervisor_pid=child.pid,state=str(STATE))));return 0
     with(STATE.parent/'link-census-supervisor.lock').open('a')as lock:
         try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -183,4 +184,3 @@ def main():
             if a.once:return state.get('returncode',1)
             target=state.get('next_run_at',state['started_at']+a.interval_seconds)
             while time.time()<target:time.sleep(min(30,target-time.time()))
-if __name__=='__main__':raise SystemExit(main())

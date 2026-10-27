@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Measure upstream sched_ext attach/detach intervals with saved inputs."""
 import argparse
 import csv
@@ -67,6 +66,3 @@ def main():
                 values = [int(row['value']) / 1e6 for row in all_rows if row['copy'] == copy and row['metric'] == metric]
                 writer.writerow([copy, metric, len(values), statistics.median(values), min(values), max(values)])
     packed(raw / 'exit.json.gz', dict(returncode=0, successful_copies=config['copies']))
-
-
-if __name__ == '__main__': main()

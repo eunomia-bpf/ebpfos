@@ -27,6 +27,18 @@ class Selection(unittest.TestCase):
                 str(target)],check=True)
             self.assertEqual(sentinel.read_bytes(),b'frozen compiler')
 
+    def test_legacy_overlay_still_runs_its_original_entry_protocol(self):
+        from tools.eval.whole_image import regression_matrix as matrix
+        import subprocess
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);source=root/'tools/eval/whole_image/run.py'
+            source.parent.mkdir(parents=True)
+            source.write_text('def main():\n    print("legacy controller entered")\n')
+            with patch.object(matrix,'ROOT',root):
+                code=matrix.archived_orchestration('tools/eval/whole_image/run.py')
+            result=subprocess.run(['python3','-c',code],capture_output=True,text=True,check=True)
+            self.assertEqual(result.stdout,'legacy controller entered\n')
+
     def test_matrix_continuation_launches_a_fresh_census_once_and_keeps_its_receipt(self):
         from tools.eval.whole_image import regression_matrix as matrix
         import subprocess
@@ -37,7 +49,8 @@ class Selection(unittest.TestCase):
                 receipt=matrix.start_census(config,out,8)
                 self.assertEqual(matrix.start_census(config,out,8),receipt)
             launch.assert_called_once();argv=launch.call_args.args[0]
-            self.assertIn('tools.eval.whole_image.link_census',argv)
+            self.assertIn('link-census',argv)
+            self.assertEqual(Path(argv[1]).name,'__main__.py')
             self.assertNotIn('--resume',argv);self.assertNotIn('--compiler-snapshot',argv)
             self.assertEqual(argv[argv.index('--interval-seconds')+1],'43200')
 

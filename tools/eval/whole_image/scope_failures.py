@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Rank saved whole-image first failures; never infer an option's gain.
 
 Reads saved census rows or explicitly selected load outcomes. An entry/closure failure and an
@@ -289,7 +288,3 @@ def main():
             host_timeouts=sum(row['return_code'] == 124 for row in stops.values()))
     (args.out / 'counts.json').write_text(json.dumps(totals, indent=2) + '\n')
     print(json.dumps(totals))
-
-
-if __name__ == '__main__':
-    main()

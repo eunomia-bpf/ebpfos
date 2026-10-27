@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Replay a saved load preparation before applying an optional IR diagnostic.
 
 Keep the original closure, driver ordering, compiler and codegen input. This
@@ -184,7 +183,3 @@ def main():
     print(json.dumps(dict(selected=len(selected), prepared=len(comparisons),
         exact_saved_instruction_replays=sum(r['replay_instructions_equal_saved'] for r in comparisons),
         new_KVM_runs=0, whole_image_gain=False)), flush=True)
-
-
-if __name__ == '__main__':
-    main()

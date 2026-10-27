@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Verify finished scope load objects while their preparation continues.
 
 These are completed partial loads, not a whole-image admission comparison.
@@ -85,6 +84,3 @@ def main():
     (destination/'summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
     (destination/'functions.jsonl.gz').write_bytes(gzip.compress((''.join(json.dumps(r)+'\n'for r in rows.values())).encode(),mtime=0))
     print(json.dumps(summary),flush=True)
-
-
-if __name__=='__main__':main()

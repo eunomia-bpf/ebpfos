@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Read emitted-body scope facts over complete, saved compiled populations."""
 import argparse,csv,gzip,hashlib,json,subprocess
 from collections import Counter
@@ -208,6 +207,3 @@ def main():
     assert tool.read_bytes()==tool_bytes
     table(args.out/'results.csv',summaries);table(args.out/'ranking.csv',ranking);table(args.out/'frozen.csv',frozen_rows)
     packed(args.raw/'summary.json.gz',summaries)
-
-
-if __name__=='__main__':main()

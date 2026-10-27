@@ -288,7 +288,3 @@ def main():
         if not args.watch:
             break
         time.sleep(30)
-
-
-if __name__ == '__main__':
-    main()

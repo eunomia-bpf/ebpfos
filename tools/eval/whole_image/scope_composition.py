@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Measure source-contract retention across optional C and E preparation.
 
 No compiler census, verifier, loading or publication. F's original source
@@ -102,6 +101,3 @@ def main():
     with (out/'frozen.csv').open('w') as stream:
         writer=csv.DictWriter(stream,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
     print(json.dumps(comparison))
-
-
-if __name__ == '__main__': main()

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Snapshot finished, separate scope cohorts without assigning whole-image gains.
 
 The config lists immutable prior rows and completed additions explicitly. Before
@@ -165,7 +164,3 @@ def main():
     write(out/'diagnostic-labels.csv', [dict(cohort=k[0], field=k[1], failure_class=k[2], fields=v)
           for k,v in sorted(labels.items())] or [dict(cohort='', field='', failure_class='', fields=0)])
     print(json.dumps(dict(totals=totals, deltas=deltas, added_records=len(batches))), flush=True)
-
-
-if __name__ == '__main__':
-    main()

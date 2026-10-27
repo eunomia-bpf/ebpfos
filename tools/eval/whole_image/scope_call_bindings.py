@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Audit numeric KOperation calls against source and actual image BTF.
 
 Unchanged instruction bytes can name a different function in another image.
@@ -89,7 +88,3 @@ def main():
     print(json.dumps(dict(objects=len(summaries), KOperation_calls=len(rows),
         mismatched_calls=sum(r['mismatched_calls'] for r in summaries),
         mismatched_functions=sorted({r['function'] for r in summaries if r['mismatched_calls']}))))
-
-
-if __name__ == '__main__':
-    main()

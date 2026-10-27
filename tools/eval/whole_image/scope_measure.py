@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Measure a scope option over the completed census using real compiled units.
 
 The existing linker and loader check all affected callers and providers.
@@ -374,6 +373,3 @@ def main():
         packed(raw/'comparison-wait.json.gz',dict(option=a.option,baseline=str(source),
             state='comparison complete',admission_gain_measured=True))
     print(json.dumps(summaries),flush=True)
-
-
-if __name__=='__main__':main()

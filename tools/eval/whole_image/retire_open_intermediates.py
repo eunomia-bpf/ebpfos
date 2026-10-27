@@ -98,7 +98,3 @@ def main():
                  ' exact pushed analysis/CSV readbacks. All20965 compressed verdict rows reproduce counts after removal; '
                  'current RT-offer source and actual guest/closure receipts retained.')
     print(json.dumps(dict(removed_path_bytes=removed,counts=counts,pushed_tables=len(checked))),flush=True)
-
-
-if __name__=='__main__':
-    main()

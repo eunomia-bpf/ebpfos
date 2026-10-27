@@ -55,5 +55,3 @@ def main():
  table(out,'counts',[dict(selected=46,emitted=sum(r['status']=='emitted'for r in results),refused=sum(r['status']!='emitted'for r in results),compiler_command_rc=p.returncode,elapsed_ns=elapsed,KVM_calls=0)])
  state['phase']='host preparation complete; actual KVM required for admission/execution';(ROOT/'.build/wk-whole-kernel/context-readmission-current.json').write_text(json.dumps(state))
  print(json.dumps(state),flush=True)
-
-if __name__=='__main__':main()

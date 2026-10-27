@@ -57,6 +57,6 @@ def measure(source,audit,out):
     return dict(objects=len(facts),event_entries=len(names),raw=str(raw))
 
 
-if __name__=='__main__':
+def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('audit',type=Path);p.add_argument('out',type=Path);a=p.parse_args()
     print(json.dumps(measure(a.source,a.audit,a.out)),flush=True)

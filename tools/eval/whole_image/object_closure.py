@@ -144,6 +144,6 @@ def measure(source,out,jobs=4,raw_subdir=None,reuse_from=()):
     return dict(counts,raw=str(raw),out=str(out))
 
 
-if __name__=='__main__':
+def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('out',type=Path);p.add_argument('--jobs',type=int,default=4);p.add_argument('--raw-subdir',type=Path);p.add_argument('--reuse-from',type=Path,action='append',default=[]);a=p.parse_args()
     print(json.dumps(measure(a.source,a.out,a.jobs,a.raw_subdir,a.reuse_from)),flush=True)

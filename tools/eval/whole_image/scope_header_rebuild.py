@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Rebuild a header's compiler consumers from retained commands and source trees.
 
 Unchanged tools remain the archived binaries. The two source trees are inputs;
@@ -63,7 +62,3 @@ def main():
     with ThreadPoolExecutor(max_workers=config.get('jobs', 2)) as pool:
         results = list(pool.map(build, jobs))
     (args.raw/'complete.json').write_text(json.dumps(results, indent=2)+'\n')
-
-
-if __name__ == '__main__':
-    main()

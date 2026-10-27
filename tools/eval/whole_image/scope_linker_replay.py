@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Replay one linker off/on over the frozen names without changing the census.
 
 Uses existing source units, drivers, code generation and field analysis. This
@@ -301,7 +300,3 @@ def main():
         print('frozen linker comparisons', len(completed), '/', len(selected), flush=True)
     packed(raw/'summary.json.gz', dict(completed=len(completed), selected=len(selected),
            whole_image_gain_measured=False, KVM_runs=0, binding_replay=False, completed_at=time.time()))
-
-
-if __name__ == '__main__':
-    main()

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Read actual BTF function interfaces for compiler/import diagnostics."""
 import argparse
 import ctypes as C
@@ -53,6 +52,3 @@ def main():
     print(json.dumps(dict(functions=len(rows),output=str(a.out))))
     lib.btf__free(btf)
     if base:lib.btf__free(base)
-
-
-if __name__=='__main__':main()

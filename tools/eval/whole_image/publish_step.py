@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Publish an explicit verified WK selection through the shared Git workflow."""
 import argparse
 import fcntl
@@ -68,7 +67,3 @@ def main():
             if not (ROOT / '.git/index.lock').exists():
                 raise
             time.sleep(10)
-
-
-if __name__ == '__main__':
-    main()

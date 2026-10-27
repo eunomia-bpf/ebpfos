@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Find changed load inputs from real ELF imports, retaining source closure.
 
 Unchanged compiled units and all of their imported providers reuse the
@@ -92,6 +91,3 @@ def main():
     a.raw.mkdir(parents=True,exist_ok=True)
     (a.raw/'affected.json.gz').write_bytes(gzip.compress(json.dumps(result).encode(),mtime=0))
     print(json.dumps({k:result[k]for k in ['option','changed_units','affected_units']}),flush=True)
-
-
-if __name__=='__main__':main()

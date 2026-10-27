@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Measure a complete selected protocol-loop class with frozen compiler inputs.
 
 The source contract and verifier rule are inputs, not changes made by this
@@ -392,7 +391,3 @@ def main():
             receipts.append(row)
         save(raw / 'loads.json', receipts)
         print(arm, 'completed', len(receipts), flush=True)
-
-
-if __name__ == '__main__':
-    main()

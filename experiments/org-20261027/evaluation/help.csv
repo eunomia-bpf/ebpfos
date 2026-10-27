@@ -1,0 +1,98 @@
+handler,before_exit,after_exit,help_equal
+whole_image/admitted_sources,0,0,1
+whole_image/audit,,,not run: original handler has no help parser
+whole_image/benchmark_cache,0,0,1
+whole_image/cache,0,0,1
+whole_image/call_free_closure,0,0,1
+whole_image/caller_triage_readback,0,0,1
+whole_image/census_progress,0,0,1
+whole_image/checkpoint_delta,0,0,1
+whole_image/closure_events,0,0,1
+whole_image/context_admit,,,not run: original handler has no help parser
+whole_image/context_finish,,,not run: original handler has no help parser
+whole_image/context_readmission,,,not run: original handler has no help parser
+whole_image/context_report,,,not run: original handler has no help parser
+whole_image/context_retire,,,not run: original handler has no help parser
+whole_image/entry_tools,0,0,1
+whole_image/full_comparison,,,not run: original handler has no help parser
+whole_image/full_detail,,,not run: original handler has no help parser
+whole_image/headline_attribution,,,not run: original handler has no help parser
+whole_image/helper_closure,0,0,1
+whole_image/hint_triage,0,0,1
+whole_image/hub_checks,0,0,1
+whole_image/image,0,0,1
+whole_image/link_census,0,0,1
+whole_image/link_entries,0,0,1
+whole_image/linked_coverage,0,0,1
+whole_image/module_readiness,0,0,1
+whole_image/object_closure,0,0,1
+whole_image/open_image_frontier,0,0,1
+whole_image/open_image_watch,0,0,1
+whole_image/prefix_refresh,,,not run: original handler has no help parser
+whole_image/prefix_report,,,not run: original handler has no help parser
+whole_image/prepare_l1_image,0,0,1
+whole_image/publication,0,0,1
+whole_image/publish_step,0,0,1
+whole_image/read_call_free_closure,0,0,1
+whole_image/read_helper_closure,0,0,1
+whole_image/rebuild_snapshot,0,0,1
+whole_image/regression_matrix,0,0,1
+whole_image/restore_unit_inputs,0,0,1
+whole_image/resume_open_image,,,not run: original handler has no help parser
+whole_image/retain_link_inputs,0,0,1
+whole_image/retire_eval_raw,0,0,1
+whole_image/retire_open_intermediates,,,not run: original handler has no help parser
+whole_image/run,0,0,1
+whole_image/scheduler_current_gap,,,not run: original handler has no help parser
+whole_image/scope_affected,0,0,1
+whole_image/scope_argument_records,0,0,1
+whole_image/scope_arguments,0,0,1
+whole_image/scope_audit,0,0,1
+whole_image/scope_authority_replay,0,0,1
+whole_image/scope_baseline,0,0,1
+whole_image/scope_body_records,0,0,1
+whole_image/scope_btf_compare,0,0,1
+whole_image/scope_btf_interfaces,0,0,1
+whole_image/scope_call_bindings,0,0,1
+whole_image/scope_class_compile,0,0,1
+whole_image/scope_class_load,0,0,1
+whole_image/scope_codegen,0,0,1
+whole_image/scope_compile_failures,0,0,1
+whole_image/scope_compiler_report,0,0,1
+whole_image/scope_composition,0,0,1
+whole_image/scope_context_inventory,0,0,1
+whole_image/scope_extract_variants,0,0,1
+whole_image/scope_failures,0,0,1
+whole_image/scope_field_calls,0,0,1
+whole_image/scope_field_module,0,0,1
+whole_image/scope_fields_check,0,0,1
+whole_image/scope_fixture,0,0,1
+whole_image/scope_follow,0,0,1
+whole_image/scope_header_rebuild,0,0,1
+whole_image/scope_input_replay,0,0,1
+whole_image/scope_interval,0,0,1
+whole_image/scope_linker_replay,0,0,1
+whole_image/scope_log_storage,0,0,1
+whole_image/scope_loop_replay,0,0,1
+whole_image/scope_measure,0,0,1
+whole_image/scope_object_report,0,0,1
+whole_image/scope_rank,0,0,1
+whole_image/scope_ready,0,0,1
+whole_image/scope_recompile,0,0,1
+whole_image/scope_records,0,0,1
+whole_image/scope_report,0,0,1
+whole_image/scope_result_width,0,0,1
+whole_image/scope_saved,0,0,1
+whole_image/scope_snapshot,0,0,1
+whole_image/scope_source_arguments,0,0,1
+whole_image/scope_terminal_authority,0,0,1
+whole_image/seed_cache,0,0,1
+whole_image/source_dependency_frontier,0,0,1
+whole_image/terminal_retention,0,0,1
+whole_image/tiers,0,0,1
+baselines/calls,0,0,1
+baselines/replay,0,0,1
+baselines/sched_ext,0,0,1
+baselines/sched_ext_switch,0,0,1
+baselines/summary,0,0,1
+baselines/tty,0,0,1

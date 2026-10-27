@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Recover complete records from an interrupted finite scope loader session.
 
 Unattempted IDs are unknown when the old loader had no saved selection.
@@ -82,6 +81,3 @@ def main():
         archives=archives,selection_recorded_before_loading=bool(a.selection),selection=str(a.selection)if a.selection else None,
         frozen=str(a.frozen)),indent=2)+'\n')
     print(json.dumps(summary),flush=True)
-
-
-if __name__=='__main__':main()

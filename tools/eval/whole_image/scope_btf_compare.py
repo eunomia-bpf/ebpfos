@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare emitted BTF graphs, retaining every type, name and annotation.
 
 A successful comparison supplies an explicit checked type-ID bijection. This
@@ -179,7 +178,3 @@ def main():
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_bytes(gzip.compress(json.dumps(result).encode(), mtime=0))
     print(json.dumps({key:value for key,value in result.items() if key != 'mapping'}))
-
-
-if __name__ == '__main__':
-    main()

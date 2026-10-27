@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Whole-image compilation and stock-KVM admission; Python only orchestrates."""
 import argparse
 import base64
@@ -47,6 +46,8 @@ SOURCE_CALLSITE_TYPES = SourceCallsiteTypes()
 TOTAL = 20965
 GUEST_MEMORY_MB = 4096
 
+
+from tools.eval.cli import command as evaluation_command
 
 class GuestIncomplete(RuntimeError):
     """No complete guest transport; never a function rejection."""
@@ -1411,7 +1412,7 @@ def publish_status(run):
 def audit_results(run):
     # A failed load can retain named global successes, while a killed loader
     # supplies no verdict. Check the saved evidence before publishing counts.
-    rc, text = invoke([sys.executable, CODE/'audit.py', run], run/'audit.log.gz', timeout=1800)
+    rc, text = invoke([*evaluation_command(CODE/'audit.py'), run], run/'audit.log.gz', timeout=1800)
     if rc:
         # Keep the measured rows and failed comparison, but do not let this
         # report become a completed baseline or trigger completed-run cleanup.
@@ -2135,7 +2136,7 @@ def main():
                 print(f'waiting for required input restoration: {error}', flush=True)
             time.sleep(30)
         # Reload pass wiring and orchestration changes as well as C++ sources.
-        argv = [sys.executable, str(Path(__file__).resolve()), '--jobs', str(args.jobs), '--batch-size', str(args.batch_size), '--watch']
+        argv = [*evaluation_command(str(Path(__file__).resolve())), '--jobs', str(args.jobs), '--batch-size', str(args.batch_size), '--watch']
         if args.limit: argv.extend(['--limit', str(args.limit)])
         if args.publish: argv.append('--publish')
         if args.resume_report: argv.extend(['--resume-report', str(args.resume_report)])
@@ -2152,6 +2153,3 @@ def main():
             argv.extend(['--native-boundary-data', str(NATIVE_UNITS.data_path)])
             if NATIVE_UNITS.support_path: argv.extend(['--native-support', str(NATIVE_UNITS.support_path)])
         os.execv(sys.executable, argv)
-
-
-if __name__ == '__main__': main()

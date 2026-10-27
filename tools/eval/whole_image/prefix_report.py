@@ -41,5 +41,3 @@ def main():
  for name in ['prefix_report.py','checkpoint_delta.py','report.py','retention.py','native_dependencies.py']:
   (raw/(name+'.gz')).write_bytes(gzip.compress((Path(__file__).parent/name).read_bytes(),mtime=0))
  print(json.dumps(dict(closure_before=len(old&prefix),closure_after=len(current),closure_gains=len(current-old),closure_losses=len((old&prefix)-current),first_causes=causes.most_common(8))),flush=True)
-
-if __name__=='__main__':main()

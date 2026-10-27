@@ -7,6 +7,8 @@ from pathlib import Path
 import sys
 
 
+from tools.eval.cli import command as evaluation_command
+
 def pending(args, runner):
     marker = runner.ROOT / '.build/wk-whole-kernel/kernel-transition.json'
     if args.limit or runner.CACHE is None or not marker.exists():
@@ -29,7 +31,7 @@ def pending(args, runner):
     for path in [build / 'vmlinux', build / 'arch/x86/boot/bzImage']:
         if not path.is_file():
             raise RuntimeError('guest transition image build is incomplete: ' + str(path))
-    argv = [sys.executable, str(runner.ROOT / 'tools/eval/whole_image/run.py'), '--jobs', str(args.jobs),
+    argv = [*evaluation_command(str(runner.ROOT / 'tools/eval/whole_image/run.py')), '--jobs', str(args.jobs),
             '--batch-size', str(args.batch_size), '--watch', '--kernel-build', str(build),
             '--compare-stock', str(baseline)]
     if args.load_jobs is not None:
@@ -73,7 +75,7 @@ def refresh(args, runner):
             raise RuntimeError('guest refresh libbpf archive is missing: ' + str(archive))
     # Fresh source compilation consumes the new descriptor BTF. Never replay
     # numeric KOperation bindings or the old image's permission table.
-    argv = [sys.executable, str(runner.ROOT / 'tools/eval/whole_image/run.py'), '--jobs', str(args.jobs),
+    argv = [*evaluation_command(str(runner.ROOT / 'tools/eval/whole_image/run.py')), '--jobs', str(args.jobs),
             '--batch-size', str(args.batch_size), '--watch', '--kernel-build', str(build)]
     # Native preparation belongs to the explicitly queued registered image,
     # never an inherited list from the preceding verifier guest.

@@ -144,7 +144,3 @@ def main():
         native_exemptions=0, inputs=read(args.out/'inputs.csv'))
     (args.raw/'source-dependency-frontier.json.gz').write_bytes(gzip.compress(json.dumps(receipt).encode(), mtime=0))
     print(json.dumps(dict(counts=scopes, top=ranking[:12]), indent=2))
-
-
-if __name__ == '__main__':
-    main()

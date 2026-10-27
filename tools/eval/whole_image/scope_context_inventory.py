@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Measure positive CPU/context scope observations over all compiled functions."""
 import argparse,gzip,hashlib,json,subprocess,sys
 from collections import Counter
@@ -125,6 +124,3 @@ def main():
     memory=subprocess.check_output(['free','-g']);assert int(memory.splitlines()[1].split()[-1])>=6
     args.raw.mkdir(parents=True,exist_ok=True);packed(args.raw/'memory-before.txt.gz',memory)
     run(config,args.tool.resolve(),args.raw,args.out,args.work,args.jobs,args.report_only)
-
-
-if __name__=='__main__':main()

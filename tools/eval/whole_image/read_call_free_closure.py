@@ -37,6 +37,6 @@ def readback(raw,out):
     assert(out/'independent-readback.csv').stat().st_size<=1000000
     return dict(closures=len(accepted),independent_rows=len(receipts),new_KVM_calls=0,new_compiler_calls=0)
 
-if __name__=='__main__':
+def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('raw',type=Path);parser.add_argument('out',type=Path);args=parser.parse_args()
     print(json.dumps(readback(args.raw,args.out)),flush=True)

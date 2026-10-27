@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare published gradients with saved compiler/KVM records; no execution."""
 import csv
 import gzip
@@ -259,5 +258,5 @@ def audit(run, summary_name='summary.json.gz'):
     return result
 
 
-if __name__ == '__main__':
+def main():
     print(json.dumps(audit(sys.argv[1]), indent=2))

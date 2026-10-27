@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Project saved census outcomes by explicitly recorded verifier options A-F."""
 import argparse
 from collections import Counter
@@ -171,7 +170,3 @@ def main():
     parser.add_argument('--frozen',type=Path,help='saved JSON old/new name lists; report both without changing the cohort')
     args = parser.parse_args()
     print(json.dumps(project(args.source, args.entries, args.out,args.frozen), sort_keys=True))
-
-
-if __name__ == '__main__':
-    main()

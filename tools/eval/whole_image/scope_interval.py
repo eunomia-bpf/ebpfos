@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Read finished scope intervals without changing workers, verdicts or tiers.
 
 Own-body results and complete-load results have separate before availability.
@@ -311,7 +310,3 @@ def main():
         raw_triplet_readbacks=len(checked), original_guest_archives=archives,
         whole_image_gain_measured=False, final_tiers_recorded=False), indent=2)+'\n')
     print(json.dumps(summaries), flush=True)
-
-
-if __name__ == '__main__':
-    main()

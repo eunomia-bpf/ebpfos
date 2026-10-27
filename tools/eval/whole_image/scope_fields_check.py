@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare factored field transport against existing bytes and KVM outcomes."""
 import argparse
 import csv
@@ -153,6 +152,3 @@ def main():
         writer=csv.DictWriter(stream,list(summary),lineterminator='\n');writer.writeheader();writer.writerow(summary)
     (raw/'summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
     print(json.dumps(summary),flush=True)
-
-
-if __name__=='__main__':main()

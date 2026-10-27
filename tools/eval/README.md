@@ -1,7 +1,14 @@
 # Evaluation tools
 
-`whole_image/run.py` compiles the whole image and orchestrates stock-verifier
-admission. `whole_image/link_census.py` schedules compilation and checks in-place
+`python3 -m tools.eval --help` lists the census subcommands.
+`python3 -m tools.eval baseline --help` lists the six baseline subcommands.
+The files in `whole_image/` and `baselines/` are importable library modules;
+subcommands keep their existing arguments, defaults, outputs and exit status.
+For example, `python3 -m tools.eval baseline summary --help` describes the
+retained baseline comparison. Hyphens replace underscores in command names.
+
+`python3 -m tools.eval run` compiles the whole image and orchestrates stock-verifier
+admission. `python3 -m tools.eval link-census` schedules compilation and checks in-place
 bindings through the shared runtime. Reports and small extracts remain under
 `experiments/wk-whole-kernel/`; raw evidence remains under `results/`.
 
@@ -12,8 +19,8 @@ The change study uses `change_study.py`, `change_study_bindings.py` and
 Run commands from the repository root, for example:
 
 ```sh
-python3 tools/eval/whole_image/run.py --help
-python3 -m tools.eval.whole_image.link_census --help
+python3 -m tools.eval run --help
+python3 -m tools.eval link-census --help
 python3 tools/eval/change_study.py --help
 python3 -m unittest discover -s tools/eval -p 'test_*.py'
 python3 -m unittest discover -s tools/eval/whole_image -p 'test_*.py'
@@ -35,7 +42,7 @@ The entry census writes the projection in its report's `tiers/` directory.
 A standalone projection is:
 
 ```sh
-python3 -m tools.eval.whole_image.tiers --source RUN/per-function.jsonl.gz \
+python3 -m tools.eval tiers --source RUN/per-function.jsonl.gz \
   --entries ENTRY_RUN/per-function.jsonl.gz --out REPORT/tiers
 ```
 

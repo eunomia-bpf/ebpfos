@@ -46,5 +46,3 @@ def main():
     body=body[:i]+line+body[end:]
   status.write_text(body);submit_locked(ROOT,phase,[*out.iterdir(),status,Path(__file__)],note='WK current827 scheduler receipt join: '+str(counts['compiled'])+' compiled/'+str(counts['own_body_admitted'])+' own/'+str(counts['complete_load_admitted'])+' complete;'+str(len(gaps))+' compiled without checked union link. Causes ranked alone/owners;historical link refusals labeled separately;0compiler/KVM/link calls.')
  print(json.dumps(dict(counts=counts,leading=ranked[:5])),flush=True)
-
-if __name__=='__main__':main()

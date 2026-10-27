@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Real KVM cache controls; bounded timing, never a whole-image speed claim."""
 import argparse
 import gzip
@@ -62,6 +61,3 @@ __attribute__((noinline)) long wk_cache_root(long n) { return wk_cache_callee(n)
     metrics=cache.snapshot(True);cache.close(True)
     print(json.dumps({k:v for k,v in evidence.items() if k!='verdicts'},indent=2))
     print(metrics['operations'])
-
-
-if __name__=='__main__':main()

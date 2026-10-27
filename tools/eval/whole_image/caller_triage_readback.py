@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare saved-stop classifiers at one frozen census publication; no loads."""
 from pathlib import Path
 from collections import Counter
@@ -75,5 +74,3 @@ def main():
   report=dict(before=b,after=a,checks=checks,before_revision=args.before_revision,reader_sha256=hashlib.sha256(Path(current.__file__).read_bytes()).hexdigest())
   packed(evidence/'readback.json.gz',json.dumps(report,sort_keys=True).encode())
   print(json.dumps(report),flush=True)
-
-if __name__=='__main__':main()

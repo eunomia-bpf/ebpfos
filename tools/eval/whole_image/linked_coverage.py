@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Union checked real-entry cohorts by canonical function; never add cohort totals."""
 import argparse
 from collections import Counter,defaultdict
@@ -989,5 +988,3 @@ def main():
             if not a.watch:raise
             (ROOT/'.build/wk-whole-kernel/linked-coverage-watch-error.txt.gz').write_bytes(gzip.compress(traceback.format_exc().encode()))
         time.sleep(30)
-
-if __name__=='__main__':main()

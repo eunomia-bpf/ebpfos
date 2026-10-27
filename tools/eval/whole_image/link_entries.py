@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Prepare every emitted original and check actual bindings with RT's service."""
 import argparse,collections,csv,gzip,hashlib,importlib.util,io,json,os,shutil,subprocess,sys,time
 from concurrent.futures import ThreadPoolExecutor,as_completed
@@ -286,4 +285,3 @@ def main():
             for future in as_completed(futures):outcomes.extend(future.result())
     result=finish(a,originals,prepared,outcomes)
     return 0 if a.diagnostic or not result['runtime_unmeasured']else 2
-if __name__=='__main__':raise SystemExit(main())

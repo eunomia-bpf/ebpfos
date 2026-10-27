@@ -60,7 +60,3 @@ P's [scalar-record ABI step](../../../p-asm-files/record-results-20261018/analys
 The live STATUS shows gains/losses against the last distinct published named set, including zero-net membership changes. Identical reporting refreshes do not erase the last transition. Recent losses retain their reason and owner next to the headline; the persistent context-withdrawal count remains separate. A reporting message had repeated3,526 after the pushed STATUS already included P's ten additions; the published ledger and named transition now drive the displayed value. This corrects the report, not an execution result. Canonical IR/BTF/images are not copied; limits remain unchanged.
 ''')
     print(json.dumps(summary),flush=True)
-
-
-if __name__=='__main__':
-    main()

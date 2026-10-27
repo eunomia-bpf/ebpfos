@@ -15,6 +15,8 @@ import report
 import run
 
 
+from tools.eval.cli import command as evaluation_command
+
 class ImageSelection(unittest.TestCase):
     def test_canonical_native_ir_is_borrowed_without_a_raw_copy(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -181,7 +183,7 @@ class ImageSelection(unittest.TestCase):
 
     def test_canonical_rerun_keeps_default_stock_image(self):
         argv = shlex.split(report.rerun_command(dict(kernel_build=None)))
-        self.assertEqual(argv, ['python3', 'tools/eval/whole_image/run.py', '--watch'])
+        self.assertEqual(argv, [*evaluation_command('tools/eval/whole_image/run.py'), '--watch'])
 
     def test_subsequent_l1_rerun_keeps_actual_image(self):
         build = '/workspaces/repository/.build/owned image'

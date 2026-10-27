@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Summarize retained baseline windows without mixing their timing scopes."""
 import argparse
 import csv
@@ -48,6 +47,3 @@ def main():
         writer=csv.DictWriter(stream,fieldnames=list(rows[0]),lineterminator='\n')
         writer.writeheader();writer.writerows(rows)
     print(f'{len(rows)} scoped baseline metrics; compiler calls 0; KVM calls 0')
-
-
-if __name__=='__main__':main()

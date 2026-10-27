@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Replay an exact saved baseline once in a fresh KVM guest."""
 import argparse
 import gzip
@@ -56,6 +55,3 @@ def main():
         status=0
     finally:packed(raw/'exit.json.gz',dict(returncode=status,guest_returncode=guest_status))
     return 0
-
-
-if __name__=='__main__':raise SystemExit(main())

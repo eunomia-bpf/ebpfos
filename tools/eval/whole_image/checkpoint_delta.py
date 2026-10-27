@@ -176,6 +176,3 @@ def comparison_sources(before,after,follow_current=False):
             if json.loads(gzip.decompress(terminal.read_bytes())).get('pending')==0:
                 candidates.append(raw)
     return (max(candidates,key=lambda raw:raw.name)if candidates else before),current
-
-
-if __name__=='__main__':main()

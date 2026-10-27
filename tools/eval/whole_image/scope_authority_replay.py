@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare authority tables on untouched saved load objects in real KVM."""
 import argparse
 import gzip
@@ -106,7 +105,3 @@ def main():
     print(json.dumps(dict(selected_functions=len(preparation),
         available_functions=len(entries)//2, verifier_attempts=sum(r['stock_verifier_attempted'] for r in rows),
         loads=len(rows), new_KVM_runs=1)))
-
-
-if __name__ == '__main__':
-    main()

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Inspect every compiled original's source for open typed field calls.
 
 The C++ compiler emits experimental variants. This is no admission test;
@@ -97,6 +96,3 @@ def main():
         summary['all_source_changed_calls']=data['changed_calls'];summary['all_source_native_entries']=data['native_entries']
     (raw/(prefix+'-summary.json.gz')).write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
     print(json.dumps(summary),flush=True)
-
-
-if __name__=='__main__':main()

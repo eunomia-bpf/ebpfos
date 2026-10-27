@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Join scope candidates and frozen names without inventing final tiers."""
 import argparse
 import csv
@@ -69,6 +68,3 @@ def main():
         detailed_hashes_equal=texts[mode]==texts['original'],llvm_diff_completed=False,
         scope='LLVM structural diagnostic; no source equivalence proof')for mode in ['A','B']])
     print(json.dumps(summary),flush=True)
-
-
-if __name__=='__main__':main()

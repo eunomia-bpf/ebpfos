@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Inspect A/B before preparation, retaining previously uncompiled originals.
 
 This candidate census supplies no admission gains. The ordinary compiler,
@@ -55,6 +54,3 @@ def main():
         statuses=dict(Counter(r['status']for r in compact)),source_IR_sha256=hashlib.file_digest(a.source.open('rb'),'sha256').hexdigest(),
         admission_gain_measured=False,default_pipeline_changed=False,new_KVM_runs=0)
     (raw/(mode+'-source-summary.json.gz')).write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0));print(json.dumps(summary),flush=True)
-
-
-if __name__=='__main__':main()

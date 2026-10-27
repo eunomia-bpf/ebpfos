@@ -11,6 +11,8 @@ from runtime.measure.measurement import table
 from publication import locked, submit_locked
 
 
+from tools.eval.cli import command as evaluation_command
+
 def main():
     state_path=ROOT/'.build/wk-whole-kernel/context-readmission-current.json'
     state=json.loads(state_path.read_text())
@@ -46,7 +48,7 @@ def main():
             result.mkdir()
             (result/'preparation.csv').write_bytes((out/'preparation.csv').read_bytes())
             reader=temp/'repository/tools/eval/whole_image/context_report.py'
-            command=subprocess.run([sys.executable,str(reader),str(raw),str(result)],capture_output=True)
+            command=subprocess.run([*evaluation_command(reader),str(raw),str(result)],capture_output=True)
             assert command.returncode==0,command.stderr.decode()
             replay=0
             for p in result.glob('*.csv'):
@@ -79,7 +81,3 @@ def main():
                  ' allocated regular-file path bytes; '+str(checked)+' exact pushed analysis/CSV checks; '+
                  str(replay)+' post-removal table replays, no compiler/KVM. Actual inputs/outputs compressed.')
     print(json.dumps(dict(record=record,replayed_tables=replay)),flush=True)
-
-
-if __name__=='__main__':
-    main()

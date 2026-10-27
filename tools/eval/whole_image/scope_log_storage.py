@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Check cold-loader record storage, without loading an eBPF program."""
 import argparse
 import csv
@@ -106,6 +105,3 @@ export EBPFOS_PACK_RECORDS=1
     with(report/'results.csv').open('w')as stream:
         writer=csv.DictWriter(stream,list(summary),lineterminator='\n');writer.writeheader();writer.writerow(summary)
     print(json.dumps(summary),flush=True)
-
-
-if __name__=='__main__':main()

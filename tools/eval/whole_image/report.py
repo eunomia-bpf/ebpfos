@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[3]
 HERE = ROOT / 'experiments/wk-whole-kernel'
 
 
+from tools.eval.cli import command as evaluation_command
+
 def verifier_limitation(run, identity):
     path = run/'verifier-limitation.json.gz'
     if path.exists():
@@ -39,7 +41,7 @@ def verifier_image_label(run):
 
 
 def rerun_command(identity):
-    argv = ['python3', 'tools/eval/whole_image/run.py', '--watch']
+    argv = [*evaluation_command('tools/eval/whole_image/run.py'), '--watch']
     if identity.get('kernel_build'):
         argv.extend(['--kernel-build', str(identity['kernel_build'])])
     if identity.get('native_set'):

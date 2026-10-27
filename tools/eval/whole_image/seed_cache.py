@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Import complete real KVM records while their measured objects still exist."""
 import argparse
 import gzip
@@ -58,6 +57,3 @@ def main():
         if (source/'whole-run-audit.json.gz').exists():break
         time.sleep(10)
     cache.close(True)
-
-
-if __name__=='__main__':main()

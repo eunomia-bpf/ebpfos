@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Cross retained compiler snapshots with the historical and current recipes.
 
 Each cell preserves real callee bodies or declared native bindings, runs stock
@@ -22,6 +21,8 @@ import time
 
 ROOT=Path(__file__).resolve().parents[3]
 
+
+from tools.eval.cli import command as evaluation_command
 
 def read(path):
     path=Path(path);data=path.read_bytes()
@@ -118,6 +119,14 @@ def archived_orchestration(name):
     if Path(name).name == 'run.py':
         text = text.replace("sys.path.insert(0, str(ROOT / 'tools'))",
                             "sys.path.insert(0, str(ROOT))\nsys.path.insert(0, str(ROOT / 'tools'))")
+    # These overlays are compatibility scripts inside a retained historical
+    # tree. Keep its original launch protocol while current sources remain
+    # libraries behind tools.eval.
+    from tools.eval.commands import CENSUS
+    handler = CENSUS.get(Path(name).stem.replace('_', '-'))
+    if handler is not None:
+        call = 'raise SystemExit(main())' if handler[1] else 'main()'
+        text += "\nif __name__ == '__main__': " + call + '\n'
     return text
 
 
@@ -155,6 +164,11 @@ def framework(config,work):
                  'tools/whole_image/work_pool.py']:
         (target/name).parent.mkdir(parents=True,exist_ok=True)
         (target/name).write_text(archived_orchestration('tools/eval/whole_image/' + Path(name).name))
+    # Overlaid orchestration imports the argv helper. It falls back to these
+    # historical scripts, whose original entry protocol is retained above.
+    package = target/'tools/eval';package.mkdir(parents=True,exist_ok=True)
+    for name in ('__main__.py','cli.py','commands.py'):
+        shutil.copyfile(ROOT/'tools/eval'/name,package/name)
     if config.get('historical_boundary_writer'):
         writer=target/'experiments/wk-busybox-open/scoped.py';writer.parent.mkdir(exist_ok=True)
         writer.write_bytes(gzip.decompress(Path(config['historical_boundary_writer']).read_bytes()))
@@ -260,7 +274,7 @@ def start_census(config,out,jobs):
     """The existing owner lock prevents a second full-census supervisor."""
     receipt=out/'next-census.json.gz'
     if receipt.exists():return read(receipt)
-    argv=[sys.executable,'-m','tools.eval.whole_image.link_census','--kernel-build',str(Path(config['images']['new']).resolve()),
+    argv=[*evaluation_command(Path(__file__).with_name('link_census.py')),'--kernel-build',str(Path(config['images']['new']).resolve()),
           '--jobs',str(jobs),'--guest-jobs','2','--interval-seconds','43200','--detach']
     result=subprocess.run(argv,cwd=ROOT,capture_output=True,text=True);result.check_returncode()
     value=dict(argv=argv,launch=json.loads(result.stdout),at=time.time(),scope='fresh current compiler after the completed controlled matrix; headline changes only after verified full results')
@@ -283,12 +297,12 @@ def main():
     if a.detach:
         previous=a.out/(supervisor_prefix+'exit.json.gz')
         if previous.exists():previous.rename(a.out/(supervisor_prefix+'exit-prior-'+str(time.time_ns())+'.json.gz'))
-        argv=[sys.executable,'-m','tools.eval.whole_image.regression_matrix',*sys.argv[1:]];argv.remove('--detach');argv.append('--supervise-worker')
+        argv=[*evaluation_command(__file__),*sys.argv[1:]];argv.remove('--detach');argv.append('--supervise-worker')
         child=subprocess.Popen(argv,cwd=ROOT,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
                                stderr=subprocess.DEVNULL,start_new_session=True)
         packed(a.out/(supervisor_prefix+'launch.json.gz'),dict(pid=child.pid,argv=argv));print(json.dumps(dict(pid=child.pid)));return
     if a.supervise_worker:
-        argv=[sys.executable,'-m','tools.eval.whole_image.regression_matrix',*sys.argv[1:]];argv.remove('--supervise-worker')
+        argv=[*evaluation_command(__file__),*sys.argv[1:]];argv.remove('--supervise-worker')
         with gzip.open(a.out/(supervisor_prefix+'supervisor.log.gz'),'wb')as log:
             child=subprocess.Popen(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
             shutil.copyfileobj(child.stdout,log);child.wait()
@@ -315,7 +329,7 @@ def main():
         providers=a.work/'providers.txt';providers.write_text('\n'.join(r['function']for r in closure)+'\n')
         state.update(phase='same compiler/image; independently frozen framework control',source_run=str(source))
         packed(a.out/'state.json.gz',serial(state))
-        rc=execute([sys.executable,ROOT/'tools/eval/whole_image/link_entries.py','--source-run',source,
+        rc=execute([*evaluation_command(ROOT/'tools/eval/whole_image/link_entries.py'),'--source-run',source,
             '--kernel-build',(a.control_image or Path(config['images']['new'])).resolve(),'--kit',a.framework_control.resolve(),
             '--work',a.work/'entries','--out',a.out/'entries','--report',a.work/'report',
             '--functions-file',functions,'--diagnostic','--providers-file',providers,'--jobs',a.jobs],
@@ -377,7 +391,7 @@ def main():
                           source_root=common,source_revision=config['entry_framework_revision'])
         kitfile=cell/'entry-kit.json.gz';packed(kitfile,kit)
         state['phase']='entry preparation and real KVM binding checks';packed(a.out/'state.json.gz',serial(state))
-        rc=execute([sys.executable,ROOT/'tools/eval/whole_image/link_entries.py','--source-run',source,
+        rc=execute([*evaluation_command(ROOT/'tools/eval/whole_image/link_entries.py'),'--source-run',source,
             '--kernel-build',image,'--kit',kitfile,'--work',a.work/label/'entries','--out',cell/'entries',
             '--report',a.work/label/'report','--functions-file',functions,'--diagnostic','--all-providers',
             '--jobs',a.jobs],cell,'entries',state)
@@ -389,6 +403,3 @@ def main():
     if config.get('then_census'):
         if report(config,a.out,a.report)['measured']!=800:raise RuntimeError('matrix has unmeasured outcomes; retain them before starting the census')
         print(json.dumps(start_census(config,a.out,a.jobs)),flush=True)
-
-
-if __name__=='__main__':sys.exit(main())

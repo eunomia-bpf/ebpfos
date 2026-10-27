@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Matched native, upstream livepatch and ftrace trampoline TTY workloads."""
 import argparse
 import csv
@@ -167,7 +166,3 @@ def main():
     parser.add_argument('--pahole', type=Path, default=Path('/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole'))
     args = parser.parse_args()
     run(args)
-
-
-if __name__ == '__main__':
-    main()

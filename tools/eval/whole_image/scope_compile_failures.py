@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Rank a completed compiler checkpoint separately from pending admission.
 
 Original source names select the denominator; generated helpers stay separate.
@@ -241,7 +240,3 @@ def main():
         variant_reports(config['compiler_variants'], rows, names, coverage, loops,
                         json.loads(Path(config['names']).read_text()), args.out)
     print(json.dumps(counts))
-
-
-if __name__ == '__main__':
-    main()

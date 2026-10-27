@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Extract changed prepared functions with the baseline's real unit reader."""
 import argparse
 import csv
@@ -145,6 +144,3 @@ def main():
     with(raw/'inputs.csv').open('w')as stream:
         w=csv.DictWriter(stream,list(table[0]),lineterminator='\n');w.writeheader();w.writerows(table)
     print(json.dumps(dict(changed_definitions=len(changed),selected_units=len(selected))),flush=True)
-
-
-if __name__=='__main__':main()

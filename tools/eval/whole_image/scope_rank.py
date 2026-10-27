@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Rank finished A-D comparisons; incomplete measurements have no gain order.
 
 This is a report reader. It changes no compiler option, verdict or tier.
@@ -164,7 +163,3 @@ def main():
     temporary.replace(target)
     print(json.dumps(dict(frozen_names_covered=frozen, options_ranked=4,
                          default_pipeline_changed=False, final_tiers_recorded=False)), flush=True)
-
-
-if __name__ == '__main__':
-    main()

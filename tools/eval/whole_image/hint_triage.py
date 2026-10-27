@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Classify saved open-census stops; never assert facts or issue verifier loads."""
 from pathlib import Path
 from collections import Counter,defaultdict
@@ -367,4 +366,3 @@ def main():
    (a.raw/'hint-triage-watch-error.txt.gz').write_bytes(gzip.compress(traceback.format_exc().encode(),mtime=0));traceback.print_exc()
   if not a.watch:return
   time.sleep(30)
-if __name__=='__main__':main()

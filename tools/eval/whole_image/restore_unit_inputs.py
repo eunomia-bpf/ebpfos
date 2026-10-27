@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Recover exact archived source units and retain them outside the offline cache."""
 import argparse,gzip,hashlib,json,os,tarfile,tempfile
 from pathlib import Path
@@ -122,6 +121,3 @@ def main():
     args.raw.mkdir(parents=True,exist_ok=True);packed(args.raw/'memory-before.txt.gz',memory)
     packed(args.raw/'reader.py.gz',Path(__file__).read_bytes());packed(args.raw/'config.json.gz',args.config.read_bytes())
     restore(config,args.archive,args.manifest,args.raw,args.out,args.jobs)
-
-
-if __name__=='__main__':main()

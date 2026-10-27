@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Report compiler-owned argument profiles over saved complete populations."""
 import argparse,csv,gzip,json,sys
 from collections import Counter
@@ -115,6 +114,3 @@ def main():
     table(args.out/'results.csv',summaries);table(args.out/'frozen.csv',frozen_rows);table(args.out/'ranking.csv',ranking)
     packed(args.raw/'summary.json.gz',summaries)
     if projections:table(args.out/'normal-projection.csv',projections)
-
-
-if __name__=='__main__':main()

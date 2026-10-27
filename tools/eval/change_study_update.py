@@ -372,7 +372,7 @@ def main():
     config = json.loads(a.config.read_text());prior = a.retained_run.resolve()
     revision = subprocess.check_output(['git', 'rev-parse', a.revision+'^{commit}'], cwd=ROOT, text=True).strip()
     snapshot = work/'source';snapshot.mkdir()
-    paths = ['tools/componentizer', 'tools/ownership', 'tools/eval/whole_image', 'runtime',
+    paths = ['tools/componentizer', 'tools/ownership', 'tools/eval', 'runtime',
              'experiments/rt-live', 'experiments/wk-whole-kernel', 'tools/rt.py', 'tools/kvm_guest','tools/kvm_guest.py']
     names = subprocess.check_output(['git','ls-tree','-r','--name-only',revision,'--',*paths],cwd=ROOT,text=True).splitlines()
     names = [name for name in names if Path(name).suffix in {'.h','.cpp','.c','.py','.inc','.def','.sh'}]

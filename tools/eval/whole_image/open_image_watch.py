@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Own the sole image-wide open-boundary census and refresh committed rules."""
 import argparse
 import fcntl
@@ -309,5 +308,3 @@ The prior closed-callee full batch022937 is superseded, with its partial evidenc
             submit(ROOT,[str(analysis.relative_to(ROOT))])
         if not a.watch:return rc
         wait_for_refresh(revision,key,record['started_at'],a.refresh_seconds)
-
-if __name__=='__main__':sys.exit(main())

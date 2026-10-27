@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compile every unit changed by a scope option under a paired direct recipe.
 
 Compiler results are diagnostics until real whole-image linking and KVM
@@ -159,6 +158,3 @@ def main():
         with(report/'frozen.csv').open('w')as stream:
             writer=csv.DictWriter(stream,list(counts[0]),lineterminator='\n');writer.writeheader();writer.writerows(counts)
     packed(raw/'summary.json.gz',summary);print(json.dumps(summary),flush=True)
-
-
-if __name__=='__main__':main()

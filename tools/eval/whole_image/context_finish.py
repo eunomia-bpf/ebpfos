@@ -5,6 +5,8 @@ ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
 from runtime.measure.measurement import table
 
+from tools.eval.cli import command as evaluation_command
+
 def main():
  state=json.loads((ROOT/'.build/wk-whole-kernel/context-readmission-current.json').read_text());raw=Path(state['raw']);work=Path(state['build']);out=Path(state['out'])
  archive=raw/'derived-inputs.zip';files=[];links=[]
@@ -36,7 +38,7 @@ def main():
     p=temp/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(name))
   (result/'preparation.csv').write_bytes((out/'preparation.csv').read_bytes())
   report=repository/'tools/eval/whole_image/context_report.py'
-  p=subprocess.run([sys.executable,str(report),str(raw),str(result)],cwd=repository,capture_output=True)
+  p=subprocess.run([*evaluation_command(report),str(raw),str(result)],cwd=repository,capture_output=True)
   (raw/'independent-reader.json.gz').write_bytes(gzip.compress(json.dumps(dict(rc=p.returncode,compiler_calls=0,KVM_calls=0)).encode()+b'\n'+p.stdout+p.stderr,mtime=0))
   assert p.returncode==0,p.stderr.decode()
   for p in sorted(result.glob('*.csv')):
@@ -45,5 +47,3 @@ def main():
    checks.append(dict(table=p.name,bytes=p.stat().st_size,byte_identical=True,compiler_calls=0,KVM_calls=0))
  table(out,'independent-readback',checks)
  print(json.dumps(dict(archive_members=members,archive_bytes=archive.stat().st_size,reproduced_tables=len(checks))),flush=True)
-
-if __name__=='__main__':main()

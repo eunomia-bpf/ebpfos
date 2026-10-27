@@ -17,6 +17,8 @@ Fixed-depth parent lookups point into `docs/history/` after relocation; aliases 
 Retained runners now locate the repository by `AGENTS.md` / git; canonical inputs and original commands remain at their existing paths.
 Evidence: `results/docs-archive-root-20261010.tar.gz` (six old/new-path controls; no census or KVM run); relocation rule: `AGENTS.md`, Git workflow.
 
+The [October27 evaluation consolidation](../../experiments/org-20261027/evaluation/analysis.md) catches a related launch-layout dependency: current census modules become libraries, while the regression framework overlays them into a historical tree that still executes script files. Preserve that historical entry protocol in its generated overlays and retain the shared argument helper. A real host subprocess control verifies that the archived controller enters exactly once; no compiler or KVM rerun is implied. The initial help/report readbacks also retain their fixed-depth scratch-root failures and corrected repository-location setup.
+
 <a id="archive-relocation--root-cause"></a>
 ## Root cause
 
