@@ -1,0 +1,51 @@
+{
+  "build-callback-formals": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-callback-formals.sh"
+  },
+  "build-formatted-lists": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-formatted-lists.sh"
+  },
+  "build-native-contexts": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-native-contexts.sh"
+  },
+  "build-string-contracts": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-string-contracts.sh"
+  },
+  "build-user-contracts": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-user-contracts.sh"
+  },
+  "compile-original-unit": {
+    "kind": "python",
+    "source": "compile_original_unit.py"
+  },
+  "relink-registered-image": {
+    "kind": "python",
+    "source": "relink_registered_image.py"
+  },
+  "replay-exports": {
+    "kind": "python",
+    "source": "replay_exports.py"
+  },
+  "run-kvm": {
+    "kind": "python",
+    "source": "run_kvm.py"
+  },
+  "run-protocol-controls": {
+    "kind": "python",
+    "source": "run_protocol_controls.py"
+  },
+  "user-window-run": {
+    "kind": "python",
+    "source": "user_window_run.py"
+  }
+}

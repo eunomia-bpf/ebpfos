@@ -70,7 +70,7 @@ def main():
         tools = Path('/var/tmp/rt-group-query-changing-credentials-20261022-01/repair')
         frontend = args.frontend_tools.resolve() if args.frontend_tools else work/'frontend-tools'
         if args.frontend_tools is None:
-            build = subprocess.run(['sh', str(ROOT/'tools/componentizer/native_set/build-native-contexts.sh'),
+            build = subprocess.run(['python3', str(ROOT / 'tools/compiler.py'), 'native-set', 'build-native-contexts',
                                     str(frontend)], cwd=ROOT, capture_output=True)
             (out/'frontend-build.log.gz').write_bytes(gzip.compress(build.stdout+build.stderr))
             packed(out/'frontend-build-exit.json.gz', dict(returncode=build.returncode))

@@ -61,7 +61,7 @@ def main():
     args.work.mkdir(parents=True, exist_ok=True);args.out.mkdir(parents=True, exist_ok=True)
     study = Study(args)
     if not args.audit_only:
-        study.command('declaration-plugins', ['sh', ROOT/'tools/componentizer/native_set/build-native-contexts.sh', study.tools], timeout=1200)
+        study.command('declaration-plugins', ['python3', str(ROOT / 'tools/compiler.py'), 'native-set', 'build-native-contexts', study.tools], timeout=1200)
         study.build_function_spans(ROOT)
     prior=args.retained_run.resolve();instances=[]
     with gzip.open(prior/'per-function.jsonl.gz','rt') as stream:

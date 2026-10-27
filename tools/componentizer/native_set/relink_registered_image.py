@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Relink native registration/header bodies using retained Linux objects in place.
 
 This is an incremental native-image diagnostic, not a whole-image eBPF batch.
@@ -208,7 +207,7 @@ def package_boot_image(base, source, output, run, saved, dependencies):
     (boot / "bzImage").write_bytes(setup + b"\0" * (-len(setup) % 4096) + (boot / "vmlinux.bin").read_bytes())
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("base", "source", "native-set", "output", "raw"):
         parser.add_argument("--" + name, type=Path, required=True)
@@ -269,7 +268,7 @@ def main():
     parser.add_argument("--stock-source-effects", type=Path, action="append", default=[],
                         help="Source-effect inventory for exact stock scope wrappers; generate checked source aliases (repeatable)")
     parser.add_argument("--refresh-exports", action="store_true", help="Regenerate ordinary kernel exports through stock modpost")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.source_context_effects and not (args.native_reference_ir or args.native_body_ir):
         parser.error("source-context-effects requires native-reference-ir or native-body-ir")
     if args.source_context_effects and args.native_context_contracts:
@@ -673,7 +672,3 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
     package_boot_image(base, source, output, run, saved, dependencies)
     with gzip.open(raw / "native-link-script.py.gz", "wb") as stream:
         stream.write(Path(__file__).read_bytes())
-
-
-if __name__ == "__main__":
-    main()

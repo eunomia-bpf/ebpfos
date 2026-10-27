@@ -186,7 +186,7 @@ def main():
             for name in archive.namelist():
                 if name.startswith('frozen/'):
                     archive.extract(name, work)
-        run('native-link', ['python3', frozen/'tools/componentizer/native_set/relink_registered_image.py',
+        run('native-link', ['python3', frozen/'tools/compiler.py', 'native-set', 'relink-registered-image',
                             '--base', '/var/tmp/sc-native-inline-cr4-20261012/image', '--source', a.source,
                             '--native-set', a.native_set, '--machine-object', work/'vmlinux.o',
                             '--btf-source', native/'seed.btf', '--output', work/'image', '--raw', out/'image'])

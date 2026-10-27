@@ -1,0 +1,12 @@
+area,command,unchanged_implementation
+native_set,build-callback-formals,1
+native_set,build-formatted-lists,1
+native_set,build-native-contexts,1
+native_set,build-string-contracts,1
+native_set,build-user-contracts,1
+native_set,compile-original-unit,1
+native_set,relink-registered-image,1
+native_set,replay-exports,1
+native_set,run-kvm,1
+native_set,run-protocol-controls,1
+native_set,user-window-run,1

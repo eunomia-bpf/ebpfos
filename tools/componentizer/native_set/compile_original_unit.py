@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Preserve and import registered native calls in one configured Linux C unit.
 
 Use before linking eBPF source modules. The original native kernel build stays
@@ -79,7 +78,7 @@ def preserve_source(build, command, output, plugin, run, *, source=None,
     run("preserve-source-calls", argv)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("build", "command", "source-plugin", "native-plugin",
                  "image", "output", "evidence"):
@@ -88,7 +87,7 @@ def main():
                         help="Original source location, if its saved path moved")
     parser.add_argument("--source-tree", type=Path,
                         help="Refresh saved source/include paths while retaining build configuration")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     build, output = args.build.resolve(), args.output.resolve()
     image, evidence = args.image.resolve(), args.evidence.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -127,7 +126,3 @@ def main():
     for name in ("source.bc", "native.bc"):
         (evidence / (name + ".gz")).write_bytes(
             gzip.compress((output / name).read_bytes()))
-
-
-if __name__ == "__main__":
-    main()

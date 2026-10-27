@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 """Replay complete export classes on a consumer's native IR and catalogs.
 
@@ -11,13 +10,13 @@ from pathlib import Path
 import subprocess
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(__doc__)
     for name in ('native', 'source', 'compiler-def', 'registration-def', 'out',
                  'field-tool', 'abi-tool', 'retained-tool', 'merge-tool',
                  'registry-tool', 'retained-requests'):
         parser.add_argument('--' + name, type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=False)
     native, compiler, registry = args.native, args.compiler_def, args.registration_def
     steps = []
@@ -53,7 +52,3 @@ def main():
     print(json.dumps(dict(native=str(args.out / 'native.bc'),
                           compiler=str(args.out / 'compiler.def'),
                           registry=str(args.out / 'registration.def'), steps=len(steps))))
-
-
-if __name__ == '__main__':
-    main()

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 """Scoped original-native user-window differential; two independent KVM guests."""
 import argparse
@@ -132,7 +131,7 @@ def guest(raw, work, image, files, launch, label, *, kernel_args=()):
     return result
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, default=Path('/tmp/sc-native-user-window'))
     parser.add_argument('--raw', type=Path, default=ROOT / 'results/sc-native-user-window-20261012')
@@ -146,7 +145,7 @@ def main():
     parser.add_argument('--extract', type=Path, default=ROOT / 'experiments/sc-static-calls/native-user-window-20261012-differential.csv')
     parser.add_argument('--build-only', action='store_true')
     parser.add_argument('--run-only', action='store_true')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     raw, work = args.raw.resolve(), args.work.resolve()
     raw.mkdir(parents=True, exist_ok=True)
     work.mkdir(parents=True, exist_ok=True)
@@ -228,7 +227,3 @@ def main():
     if matches != 58:
         raise RuntimeError(f'native/compiled differential {matches}/58; raw retained')
     print('Separate KVM differential matched 58/58 calls. One synthetic caller admitted; no Linux source-admission claim.')
-
-
-if __name__ == '__main__':
-    main()

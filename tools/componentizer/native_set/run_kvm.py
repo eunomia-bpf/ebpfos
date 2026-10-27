@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 """Load scoped native-set callers in KVM and retain compressed verifier evidence."""
 import argparse
@@ -24,13 +23,13 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--image', type=Path, required=True)
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--label', default='protocol')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     work, raw = args.work.resolve(), args.raw.resolve()
     raw.mkdir(parents=True, exist_ok=True)
     fs = work / ('fs-' + args.label)
@@ -115,7 +114,3 @@ def main():
             raise SystemExit('incomplete verifier archive; compressed evidence retained')
     if not complete or 'NATIVE_CONTROL_FAILURES=0' not in output:
         raise SystemExit('incomplete or failed scoped load controls; compressed evidence retained')
-
-
-if __name__ == '__main__':
-    main()

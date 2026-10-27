@@ -38,7 +38,7 @@ def source_type_metadata(base,source,image,declarations,native_source,pahole,wor
     run('type-data-machine-check',[tool,'--check-machine',image/'vmlinux.o',native,
                                    out/'type-machine-object.json'])
     final=work/'type-image'
-    command=['python3',ROOT/'tools/componentizer/native_set/relink_registered_image.py',
+    command=['python3', ROOT/'tools/compiler.py', 'native-set', 'relink-registered-image',
         '--base',base,'--source',source,'--native-set',image/'native-list/linux/ebpfos_native_set.def',
         '--machine-object',native,'--no-typed-globals','--pahole',pahole,
         '--output',final,'--raw',out/'type-image']
@@ -76,7 +76,7 @@ def include_resident_entries(base, source, image, manifest, work, out, run,
     run('body-object-check',[tool,'--check-object',image/'vmlinux.o',native,
                              out/'body-machine-object.json'])
     final=work/'body-image'
-    command=['python3',ROOT/'tools/componentizer/native_set/relink_registered_image.py',
+    command=['python3', ROOT/'tools/compiler.py', 'native-set', 'relink-registered-image',
         '--base',base,'--source',source,'--native-set',image/'native-list/linux/ebpfos_native_set.def',
         '--machine-object',native,'--btf-source',contracts,'--no-typed-globals',
         '--output',final,'--raw',out/'body-image']
@@ -120,7 +120,7 @@ def complete_contracts(base, source, work, out, run, *, table_ir=None,
         # Growing an allocated BTF section requires the stock final link.
         # Reuse the unchanged native aggregate, including all its relocations.
         image=work/'contract-image'
-        command=['python3',ROOT/'tools/componentizer/native_set/relink_registered_image.py',
+        command=['python3', ROOT/'tools/compiler.py', 'native-set', 'relink-registered-image',
             '--base',base,'--source',source,'--native-set',native_image/'native-list/linux/ebpfos_native_set.def',
             '--machine-object',native_image/'vmlinux.o','--btf-source',contracts,'--no-typed-globals',
             '--output',image,'--raw',out/'contract-image']
@@ -250,7 +250,7 @@ def main(arguments=None):
     if len(reserved) != 1:
         raise ValueError('prepared image needs its one source reservation module')
     def image_command(archive,image,raw):
-        command=['python3',ROOT/'tools/componentizer/native_set/relink_registered_image.py',
+        command=['python3', ROOT/'tools/compiler.py', 'native-set', 'relink-registered-image',
             '--base',args.base.resolve(),'--source',context.get('source',reserved[0].parents[1]/'source'),
             '--archive',archive,'--initcall-archive',context['initcall_archive'],
             '--native-set',context['native_set'],'--typed-globals',

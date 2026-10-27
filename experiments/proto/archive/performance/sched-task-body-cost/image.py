@@ -21,7 +21,7 @@ def main():
   command('initcall-placement',['llvm-objcopy-18','--rename-section',section[0]+'=.initcall6.init',w/'carrier.o'])
   command('aggregate',['ld.lld-18','--threads=1','-m','elf_x86_64','-r',U/'vmlinux.o',w/'carrier.o','-o',w/'with-carrier.o'])
   command('objtool',[BASE/'tools/objtool/objtool','--hacks=jump_label','--hacks=noinstr','--ibt','--mcount','--mnop','--static-call','--uaccess','--link',w/'with-carrier.o'])
-  command('image',['python3',ROOT/'tools/componentizer/native_set/relink_registered_image.py','--base',BASE,'--source',ROOT/'kernel','--native-set',U/'native-preparation.def','--machine-object',w/'with-carrier.o','--btf-source',U/'vmlinux','--output',image,'--raw',r/'image','--pahole',ROOT/'.build/p-native-record-abi-20261014/toolchain/pahole-build/pahole'])
+  command('image',['python3', ROOT/'tools/compiler.py', 'native-set', 'relink-registered-image','--base',BASE,'--source',ROOT/'kernel','--native-set',U/'native-preparation.def','--machine-object',w/'with-carrier.o','--btf-source',U/'vmlinux','--output',image,'--raw',r/'image','--pahole',ROOT/'.build/p-native-record-abi-20261014/toolchain/pahole-build/pahole'])
   pack(out/'measurement-image.json.gz',json.dumps(dict(image=str(image),raw=str(r))).encode())
   pack(out/'carrier-disassembly.log.gz',command('disassembly',['objdump','-drw',w/'carrier.o']));print('Direct-call measurement image built; original native machine bodies borrowed unchanged',flush=True)
  except BaseException:pack(r/'failure.log.gz',traceback.format_exc().encode());raise

@@ -1,0 +1,12 @@
+area,command,check,before_rc,after_rc,identical
+native_set,build-callback-formals,compiler_arguments,0,0,1
+native_set,build-formatted-lists,compiler_arguments,0,0,1
+native_set,build-native-contexts,compiler_arguments,0,0,1
+native_set,build-string-contracts,compiler_arguments,0,0,1
+native_set,build-user-contracts,compiler_arguments,0,0,1
+native_set,compile-original-unit,cli_help,0,0,1
+native_set,relink-registered-image,cli_help,0,0,1
+native_set,replay-exports,cli_help,0,0,1
+native_set,run-kvm,cli_help,0,0,1
+native_set,run-protocol-controls,cli_help,0,0,1
+native_set,user-window-run,cli_help,0,0,1

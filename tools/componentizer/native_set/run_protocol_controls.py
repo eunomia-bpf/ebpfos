@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 """Build native-set load-only protocol callers; optionally run the loader in a guest."""
 import argparse
@@ -152,7 +151,7 @@ def command(argv, **kwargs):
     subprocess.run(list(map(str, argv)), check=True, **kwargs)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--vmlinux", type=Path, default=ROOT / ".build/sc-native-set/image/vmlinux")
@@ -162,7 +161,7 @@ def main():
     parser.add_argument("--case", action="append", help="Build only this named scoped control; repeat to select several")
     parser.add_argument("--libbpf-build", type=Path, default=ROOT / ".build/sc-fixed-memory/image/tools/bpf/resolve_btfids/libbpf")
     parser.add_argument("--run", action="store_true", help="Load all objects here; only use inside the coordinated KVM guest")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     selected = set(args.case or ())
     unknown = selected - {case[1] for case in CASES}
     if unknown:
@@ -227,7 +226,3 @@ def main():
                                      str(work / name), case["expected"], case["diagnostic"], case["mode"]])
             failed += result.returncode != 0
         raise SystemExit(bool(failed))
-
-
-if __name__ == "__main__":
-    main()

@@ -1,4 +1,5 @@
-#!/bin/sh
+# Sourced by tools/compiler.py; arguments and $0 retain the original recipe.
+compiler_command() {
 # SPDX-License-Identifier: GPL-2.0-only
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
@@ -18,3 +19,4 @@ for pair in export_string_contracts:export-string-contracts test_string_contract
     $("$config" --ldflags --system-libs --libs core passes irreader bitwriter) \
     -l:libbpf.so.1 -lelf -lz -o "$build/$output"
 done
+}
