@@ -1,0 +1,9 @@
+measure,value,scope
+final independent BPF load attempts,38,19 controls in two KVM guests; none execute
+baseline fixture admissions,5,raised-budget image; existing access rules
+candidate fixture admissions,7,same budgets plus owned scalar rule
+fixture admission gains,2,cross-field scalar and variable scalar-array index
+fixture admission losses,0,all 19 controls
+initial independent BPF load attempts,30,retained first 15-control paired KVM guests
+Linux admissions measured by this control,0,no compiler-owned Linux type tags available
+Linux rule acceptance,0,draft withheld pending whole-image gain
