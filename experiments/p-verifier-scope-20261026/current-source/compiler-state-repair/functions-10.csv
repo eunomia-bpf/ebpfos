@@ -1,0 +1,329 @@
+option,id,function,kind,compiled,compiler_stage,old_cause,actual_cause,diagnostic_updated,instruction_count_cleared,verdict_changed,tier_changed
+C,7812,filter_match_preds,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,7840,event_triggers_call,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,7864,event_trigger_register,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,7865,event_trigger_unregister,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,7879,event_enable_trigger_parse,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,7887,event_trigger_parse,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,8031,bpf_uprobe_multi_link_attach,originals,False,codegen,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,"codegen: only small returns supported
+
+bpf_natural_spills bpf_uprobe_multi_link_attach slots=#",True,False,False,False
+C,8133,dynevent_create,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,8138,dyn_events_release_all,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,8142,dyn_event_seq_show,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,8144,dyn_event_release,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,8149,dyn_event_create,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,8220,register_trace_uprobe,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,8425,link_update,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,8439,bpf_map_free,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,8453,bpf_link_free,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,8508,bpf_map_update_value,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,8512,bpf_map_copy_value,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,8556,generic_map_delete_batch,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,8558,generic_map_lookup_batch,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,True,False,False,False
+C,8610,bpf_map_direct_read,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,8823,bpf_fill_super,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,9196,htab_map_update_elem_in_place,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,9267,htab_of_map_free,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,9274,bpf_fd_array_map_lookup_elem,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,9275,bpf_fd_array_map_update_elem,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,9316,__fd_array_map_delete_elem,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,9357,bpf_map_fd_get_ptr,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,9438,bpf_selem_unlink_storage_nolock_misc,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,9440,bpf_local_storage_alloc,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,9441,bpf_local_storage_update,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,9487,bpf_do_misc_fixups,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,9491,bpf_copy_insn_array_uniq,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,9565,__bpf_tramp_exit,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,9901,bpf_struct_ops_desc_init,originals,False,codegen,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,codegen: BPF stack limit exceeded,True,False,False,False
+C,9904,bpf_struct_ops_link_create,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,9905,bpf_struct_ops_map_link_dealloc,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,9906,bpf_struct_ops_map_link_detach,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,9909,bpf_struct_ops_map_link_update,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,9921,bpf_struct_ops_map_update_elem,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,9922,bpf_struct_ops_map_delete_elem,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10048,ebpfos_irq_route_call_slot,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,10099,ebpfos_function_route_call,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,10100,ebpfos_function_route_call_writeback,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,10101,ebpfos_function_route_call_inout,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,10102,ebpfos_function_route_call_field,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,10153,bpf_ebpfos_effect_tty_emit,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10196,ebpfos_fops_route_attach_flags,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,10200,ebpfos_fops_route_release,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10207,ebpfos_fops_route_write,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10208,ebpfos_fops_route_read,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10209,ebpfos_fops_route_llseek,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10210,ebpfos_fops_route_poll,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10394,__perf_event_overflow,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,10400,__perf_event_header__init_id,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,10409,perf_adjust_period,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10410,perf_event_throttle,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10411,perf_log_throttle,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10433,__perf_event_stop,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10443,perf_output_read,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10451,__perf_event_disable,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10453,__perf_event_period,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10455,perf_event_unthrottle,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10462,visit_groups_merge,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,10463,event_sched_in,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,10464,event_sched_out,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10467,perf_event_update_userpage,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10469,__pmu_ctx_sched_out,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10475,perf_mux_hrtimer_handler,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10476,perf_pmu_start_txn,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10477,perf_pmu_commit_txn,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10478,perf_pmu_cancel_txn,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10511,__perf_event_read,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,10513,_perf_event_period,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10529,perf_try_init_event,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,10535,perf_output_sample,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,10538,perf_event_addr_filters_sync,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10548,perf_pmu_disable,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10549,perf_pmu_enable,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10557,perf_ctx_disable,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10559,perf_ctx_enable,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10560,perf_event_sync_stat,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10565,perf_adjust_freq_unthr_context,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10566,perf_adjust_freq_unthr_events,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10567,perf_event_read_local,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,10585,perf_event_task_output,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,10623,perf_ioctl,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,10668,perf_swevent_hrtimer,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,10690,__rb_free_aux,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10700,rb_alloc_aux,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10881,generic_file_direct_write,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10894,generic_file_read_iter,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,10946,mapping_seek_hole_data,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,11046,folio_mark_dirty,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,11474,compat_vma_mmap,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,11982,__do_fault,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,11984,do_page_mkwrite,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,12152,move_vma,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,12160,walk_pte_range_inner,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,12402,mmap_region,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,12760,vfs_fallocate,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,12819,vfs_llseek,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,12824,vfs_iocb_iter_write,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,12902,vfs_get_tree,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,12907,deactivate_locked_super,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13077,anon_pipe_read,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,13101,vfs_unlink,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13108,vfs_rmdir,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13111,vfs_readlink,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,13117,link_path_walk,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13127,lookup_fast,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13132,__traverse_mounts,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13139,__lookup_slow,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13150,vfs_mkdir,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,13152,vfs_link,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13153,vfs_get_link,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13159,lookup_noperm_common,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13167,lookup_one_qstr_excl,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13168,lookup_dcache,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13199,vfs_tmpfile,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,13283,iterate_dir,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13313,__dentry_kill,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,13334,fast_dput,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13335,finish_dput,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13377,__d_lookup_rcu_op_compare,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13382,d_hash_and_lookup,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13765,traverse,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13940,simple_offset_rename,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13941,simple_offset_rename_exchange,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,13957,offset_dir_lookup,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,14090,sync_lazytime,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,14145,copy_splice_read,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,14146,splice_to_pipe,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,14151,splice_direct_to_actor,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,14152,iter_file_splice_write,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,14153,splice_from_pipe_next,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,14157,add_to_pipe,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,14158,__splice_from_pipe,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,14165,do_splice,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,14174,do_tee,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,14223,statfs_by_dentry,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,14234,pin_kill,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,14241,ns_get_path,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,14243,ns_get_name,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,14255,nsfs_fh_to_dentry,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,14271,vfs_dup_fs_context,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,14276,alloc_fs_context,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,14282,finish_clean_context,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,14304,vfs_fsconfig_locked,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,14379,vfs_fileattr_set,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,15290,percpu_ref_switch_to_atomic_rcu,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,15296,percpu_ref_kill_and_confirm,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,16885,acpi_ps_build_named_op,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,16886,acpi_ps_create_op,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,16887,acpi_ps_complete_op,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,17333,profile_store,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,17334,get_class_profile,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,17342,_store_and_notify,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,17348,platform_profile_register,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,17454,card_suspend,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,17455,card_resume,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,17456,card_probe,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,17508,pnp_start_dev,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,17568,__tty_hangup,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,17603,tty_ioctl,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,17618,send_break,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,17621,tty_put_char,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,17647,tty_send_xchar,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,17657,n_tty_write,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,17667,__process_echoes,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,17668,do_output_char,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,17711,tty_set_ldisc,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,17750,flush_to_ldisc,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,17756,tty_port_tty_wakeup,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,17822,ptmx_open,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,17954,getkeycode_helper,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,17970,hide_cursor,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,17972,set_cursor,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,17979,redraw_screen,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,17987,do_unblank_screen,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,17991,do_blank_screen,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,17992,do_take_over_console,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18009,con_init,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18011,csi_J,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18026,vc_allocate,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18028,vc_deallocate,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18108,uart_xchar_out,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18109,uart_write_wakeup,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18112,uart_suspend_port,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18114,uart_set_options,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18115,uart_resume_port,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18116,uart_change_line_settings,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18117,uart_rs485_config,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18119,uart_update_mctrl,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18120,uart_port_shutdown,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18124,__uart_start,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18126,uart_carrier_raised,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18128,uart_tty_port_shutdown,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18130,uart_startup,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18139,uart_ioctl,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18141,uart_throttle,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18142,uart_unthrottle,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18143,uart_stop,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18147,uart_flush_buffer,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18149,uart_wait_until_sent,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,18150,uart_send_xchar,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18151,uart_tiocmget,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,18156,uart_proc_show,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18157,uart_change_port,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18159,uart_get_lsr_info,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18161,uart_set_rs485_config,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18162,uart_set_iso7816_config,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18170,uart_handle_cts_change,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18176,serial_core_register_port,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18228,register_earlycon,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18269,serial8250_do_set_termios,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18271,serial8250_set_divisor,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18272,serial8250_set_mctrl,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18273,serial8250_tx_chars,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18274,serial8250_stop_tx,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18275,__stop_tx,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18296,serial8250_default_handle_irq,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18298,serial8250_handle_irq_locked,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18306,serial8250_tx_empty,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18308,serial8250_start_tx,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18309,serial8250_throttle,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18310,serial8250_unthrottle,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18311,serial8250_stop_rx,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18312,serial8250_enable_ms,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18313,serial8250_break_ctl,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18323,serial8250_config_port,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18326,autoconfig_read_divisor_id,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18327,size_fifo,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18332,rx_trig_bytes_store,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,18333,serial8250_do_pm,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18334,serial8250_do_set_ldisc,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18335,serial8250_do_shutdown,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18336,serial8250_do_startup,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18337,serial8250_tx_threshold_handle_irq,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18345,serial8250_em485_handle_stop_tx,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18346,serial8250_em485_handle_start_tx,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18347,serial8250_do_set_mctrl,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18348,serial8250_do_set_divisor,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18351,serial8250_console_write,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,18352,serial8250_console_setup,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18408,execute_with_initialized_rng,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,18655,subsys_interface_unregister,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,18656,subsys_interface_register,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,18755,class_interface_unregister,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,18759,class_interface_register,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,19155,serio_disconnect_driver,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,19167,serio_interrupt,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,19231,serport_serio_write,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,19252,input_unregister_handler,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,19257,__input_unregister_device,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,19260,input_pass_values,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,19264,input_set_keycode,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,19270,input_dev_toggle,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,19274,input_attach_handler,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,19290,input_get_keycode,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,19374,input_ff_upload,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,19376,erase_effect,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,19377,input_ff_event,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,19448,psmouse_switch_protocol,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,19450,psmouse_initialize,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,19473,psmouse_handle_byte,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,19650,__power_supply_get_property,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,19661,__power_supply_is_system_supplied,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,19678,__power_supply_am_i_supplied,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,19749,__thermal_cooling_device_register,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,19751,thermal_cooling_device_update,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,19825,__thermal_cdev_update,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,19838,step_wise_manage,originals,False,assembly-requirements,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,True,False,False,False
+C,19862,cpufreq_set_policy,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,19885,policy_set_boost,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,19891,cpufreq_online,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,19896,__cpufreq_driver_target,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,19943,cpufreq_driver_fast_switch,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,19958,cpufreq_driver_adjust_perf,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,20195,cpuidle_select,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,20251,init_acpi_pm_clocksource,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,20267,hid_disconnect,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,20272,hid_open_report,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,20273,hid_hw_start,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,20305,hid_hw_stop,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,20310,hid_hw_open,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,20311,hid_hw_close,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,20320,hid_add_device,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,20362,msg_submit,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,20446,rc_do_normalize,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,20509,kobject_namespace,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,21209,__ebpfos_callback_177,helpers,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,21297,__ebpfos_callback_265,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21298,__ebpfos_callback_266,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21353,__ebpfos_callback_321,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21354,__ebpfos_callback_322,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21355,__ebpfos_callback_323,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21356,__ebpfos_callback_324,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21357,__ebpfos_callback_325,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21358,__ebpfos_callback_326,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21359,__ebpfos_callback_327,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21360,__ebpfos_callback_328,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21361,__ebpfos_callback_329,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21362,__ebpfos_callback_330,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21363,__ebpfos_callback_331,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21364,__ebpfos_callback_332,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21365,__ebpfos_callback_333,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21366,__ebpfos_callback_334,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21367,__ebpfos_callback_335,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21368,__ebpfos_callback_336,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21375,__ebpfos_callback_343,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21376,__ebpfos_callback_344,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21377,__ebpfos_callback_345,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21378,__ebpfos_callback_346,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21379,__ebpfos_callback_347,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21380,__ebpfos_callback_348,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21381,__ebpfos_callback_349,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21392,__ebpfos_callback_360,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21394,__ebpfos_callback_362,helpers,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,21396,__ebpfos_callback_364,helpers,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,21401,__ebpfos_callback_369,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21402,__ebpfos_callback_370,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21403,__ebpfos_callback_371,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21426,__ebpfos_callback_394,helpers,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+C,21432,__ebpfos_callback_400,helpers,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False
+C,21525,btf_show,originals,True,compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,False,False,False

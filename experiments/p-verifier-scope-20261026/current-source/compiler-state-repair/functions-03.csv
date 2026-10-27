@@ -1,0 +1,1509 @@
+option,id,function,kind,compiled,compiler_stage,old_cause,actual_cause,diagnostic_updated,instruction_count_cleared,verdict_changed,tier_changed
+A,10860,__filemap_add_folio,originals,True,compiled,,,False,True,False,False
+A,10861,__do_trace_mm_filemap_add_to_page_cache,originals,True,compiled,,,False,True,False,False
+A,10882,kiocb_invalidate_post_direct_write,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,10885,filemap_fault,originals,True,compiled,,,False,True,False,False
+A,10886,filemap_map_pages,originals,True,compiled,,,False,True,False,False
+A,10889,__do_trace_mm_filemap_map_pages,originals,True,compiled,,,False,True,False,False
+A,10890,__do_trace_mm_filemap_fault,originals,True,compiled,,,False,True,False,False
+A,10891,filemap_fault_recheck_pte_none,originals,True,compiled,,,False,True,False,False
+A,10892,do_sync_mmap_readahead,originals,True,compiled,,,False,True,False,False
+A,10896,filemap_get_pages,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,10899,__do_trace_mm_filemap_get_pages,originals,True,compiled,,,False,True,False,False
+A,10928,file_check_and_advance_wb_err,originals,True,compiled,,,False,True,False,False
+A,10929,__do_trace_file_check_and_advance_wb_err,originals,True,compiled,,,False,True,False,False
+A,10934,__do_trace_filemap_set_wb_err,originals,True,compiled,,,False,True,False,False
+A,10936,__do_trace_mm_filemap_delete_from_page_cache,originals,True,compiled,,,False,True,False,False
+A,10938,filemap_remove_folio,originals,True,compiled,,,False,True,False,False
+A,10940,delete_from_page_cache_batch,originals,True,compiled,,,False,True,False,False
+A,10941,pagecache_init,originals,True,compiled,,,False,True,False,False
+A,10942,__folio_lock_or_retry,originals,True,compiled,,,False,True,False,False
+A,10947,mempool_resize,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,10951,mempool_init_noprof,originals,True,compiled,,,False,True,False,False
+A,10952,mempool_init_node,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,10953,mempool_exit,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,10956,mempool_free_bulk,originals,True,compiled,,,False,True,False,False
+A,10957,mempool_free,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,10958,mempool_destroy,originals,True,compiled,,,False,True,False,False
+A,10959,mempool_create_node_noprof,originals,True,compiled,,,False,True,False,False
+A,10960,mempool_alloc_preallocated,originals,True,compiled,,,False,True,False,False
+A,10961,mempool_alloc_from_pool,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,10962,mempool_alloc_pages,originals,True,compiled,,,False,True,False,False
+A,10963,mempool_alloc_noprof,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,10964,mempool_alloc_bulk_noprof,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,10966,trace_raw_output_wake_reaper,originals,True,compiled,,,False,True,False,False
+A,10967,trace_raw_output_start_task_reaping,originals,True,compiled,,,False,True,False,False
+A,10968,trace_raw_output_skip_task_reaping,originals,True,compiled,,,False,True,False,False
+A,10969,trace_raw_output_reclaim_retry_zone,originals,True,compiled,,,False,True,False,False
+A,10970,trace_raw_output_oom_score_adj_update,originals,True,compiled,,,False,True,False,False
+A,10971,trace_raw_output_mark_victim,originals,True,compiled,,,False,True,False,False
+A,10972,trace_raw_output_finish_task_reaping,originals,True,compiled,,,False,True,False,False
+A,10974,perf_trace_wake_reaper,originals,True,compiled,,,False,True,False,False
+A,10976,perf_trace_start_task_reaping,originals,True,compiled,,,False,True,False,False
+A,10978,perf_trace_skip_task_reaping,originals,True,compiled,,,False,True,False,False
+A,10980,perf_trace_reclaim_retry_zone,originals,True,compiled,,,False,True,False,False
+A,10982,perf_trace_oom_score_adj_update,originals,True,compiled,,,False,True,False,False
+A,10984,perf_trace_mark_victim,originals,True,compiled,,,False,True,False,False
+A,10986,perf_trace_finish_task_reaping,originals,True,compiled,,,False,True,False,False
+A,11008,unregister_oom_notifier,originals,True,compiled,,,False,True,False,False
+A,11009,register_oom_notifier,originals,True,compiled,,,False,True,False,False
+A,11011,oom_init,originals,True,compiled,,,False,True,False,False
+A,11012,oom_reaper,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11014,find_lock_task_mm,originals,True,compiled,,,False,True,False,False
+A,11015,oom_badness,originals,True,compiled,,,False,True,False,False
+A,11017,exit_oom_victim,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11019,oom_killer_disable,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11020,out_of_memory,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11023,queue_oom_reaper,originals,True,compiled,,,False,True,False,False
+A,11024,dump_header,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11025,oom_kill_process,originals,True,compiled,,,False,True,False,False
+A,11026,wake_oom_reaper,originals,True,compiled,,,False,True,False,False
+A,11027,__do_trace_wake_reaper,originals,True,compiled,,,False,True,False,False
+A,11028,__do_trace_mark_victim,originals,True,compiled,,,False,True,False,False
+A,11029,pagefault_out_of_memory,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11030,__x64_sys_process_mrelease,originals,True,compiled,,,False,True,False,False
+A,11032,generic_fadvise,originals,True,compiled,,,False,True,False,False
+A,11042,tag_pages_for_writeback,originals,True,compiled,,,False,True,False,False
+A,11044,folio_clear_dirty_for_io,originals,True,compiled,,,False,True,False,False
+A,11045,__do_trace_wbc_writepage,originals,True,compiled,,,False,True,False,False
+A,11047,__do_trace_folio_wait_writeback,originals,True,compiled,,,False,True,False,False
+A,11048,wb_writeout_inc,originals,True,compiled,,,False,True,False,False
+A,11052,folio_redirty_for_writepage,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11054,__folio_mark_dirty,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11055,__do_trace_writeback_dirty_folio,originals,True,compiled,,,False,True,False,False
+A,11058,__bdi_set_max_ratio,originals,True,compiled,,,False,True,False,False
+A,11060,balance_dirty_pages,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11062,wb_dirty_limits,originals,True,compiled,,,False,True,False,False
+A,11063,__wb_calc_thresh,originals,True,compiled,,,False,True,False,False
+A,11064,__wb_update_bandwidth,originals,True,compiled,,,False,True,False,False
+A,11065,__do_trace_balance_dirty_pages,originals,True,compiled,,,False,True,False,False
+A,11066,__do_trace_bdi_dirty_ratelimit,originals,True,compiled,,,False,True,False,False
+A,11067,__do_trace_global_dirty_state,originals,True,compiled,,,False,True,False,False
+A,11069,__folio_start_writeback,originals,True,compiled,,,False,True,False,False
+A,11071,folio_account_cleaned,originals,True,compiled,,,False,True,False,False
+A,11074,wb_domain_init,originals,True,compiled,,,False,True,False,False
+A,11075,writeout_period,originals,True,compiled,,,False,True,False,False
+A,11077,__bdi_set_min_ratio,originals,True,compiled,,,False,True,False,False
+A,11084,bdi_set_strict_limit,originals,True,compiled,,,False,True,False,False
+A,11088,wb_over_bg_thresh,originals,True,compiled,,,False,True,False,False
+A,11090,page_writeback_init,originals,True,compiled,,,False,True,False,False
+A,11092,dirty_background_ratio_handler,originals,True,compiled,,,False,True,False,False
+A,11093,dirty_background_bytes_handler,originals,True,compiled,,,False,True,False,False
+A,11094,dirty_ratio_handler,originals,True,compiled,,,False,True,False,False
+A,11095,dirty_bytes_handler,originals,True,compiled,,,False,True,False,False
+A,11096,dirty_writeback_centisecs_handler,originals,True,compiled,,,False,True,False,False
+A,11097,laptop_mode_handler,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11098,do_writepages,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11099,__folio_end_writeback,originals,True,compiled,,,False,True,False,False
+A,11111,trace_raw_output_page_cache_ra_op,originals,True,compiled,,,False,True,False,False
+A,11112,trace_raw_output_page_cache_ra_unbounded,originals,True,compiled,,,False,True,False,False
+A,11113,trace_raw_output_page_cache_ra_order,originals,True,compiled,,,False,True,False,False
+A,11115,perf_trace_page_cache_ra_unbounded,originals,True,compiled,,,False,True,False,False
+A,11116,trace_event_raw_event_page_cache_ra_order,originals,True,compiled,,,False,True,False,False
+A,11117,perf_trace_page_cache_ra_order,originals,True,compiled,,,False,True,False,False
+A,11118,trace_event_raw_event_page_cache_ra_op,originals,True,compiled,,,False,True,False,False
+A,11119,perf_trace_page_cache_ra_op,originals,True,compiled,,,False,True,False,False
+A,11120,__traceiter_page_cache_sync_ra,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11124,__traceiter_page_cache_ra_order,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11126,__traceiter_page_cache_async_ra,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11128,__bpf_trace_page_cache_ra_op,originals,True,compiled,,,False,True,False,False
+A,11130,__bpf_trace_page_cache_ra_order,originals,True,compiled,,,False,True,False,False
+A,11131,readahead_expand,originals,True,compiled,,,False,True,False,False
+A,11132,page_cache_sync_ra,originals,True,compiled,,,False,True,False,False
+A,11133,__do_trace_page_cache_sync_ra,originals,True,compiled,,,False,True,False,False
+A,11136,page_cache_ra_order,originals,True,compiled,,,False,True,False,False
+A,11137,__do_trace_page_cache_ra_order,originals,True,compiled,,,False,True,False,False
+A,11138,page_cache_ra_unbounded,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11139,__do_trace_page_cache_ra_unbounded,originals,True,compiled,,,False,True,False,False
+A,11140,read_pages,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11141,page_cache_async_ra,originals,True,compiled,,,False,True,False,False
+A,11142,__do_trace_page_cache_async_ra,originals,True,compiled,,,False,True,False,False
+A,11143,file_ra_state_init,originals,True,compiled,,,False,True,False,False
+A,11145,__x64_sys_readahead,originals,True,compiled,,,False,True,False,False
+A,11146,trace_raw_output_mm_lru_insertion,originals,True,compiled,,,False,True,False,False
+A,11147,trace_raw_output_mm_lru_activate,originals,True,compiled,,,False,True,False,False
+A,11149,perf_trace_mm_lru_insertion,originals,True,compiled,,,False,True,False,False
+A,11151,perf_trace_mm_lru_activate,originals,True,compiled,,,False,True,False,False
+A,11159,folios_put_refs,originals,True,compiled,,,False,True,False,False
+A,11160,__page_cache_release,originals,True,compiled,,,False,True,False,False
+A,11162,folio_activate,originals,True,compiled,,,False,True,False,False
+A,11163,lru_activate,originals,True,compiled,,,False,True,False,False
+A,11165,folio_batch_move_lru,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11166,lru_add,originals,True,compiled,,,False,True,False,False
+A,11167,__do_trace_mm_lru_insertion,originals,True,compiled,,,False,True,False,False
+A,11168,__do_trace_mm_lru_activate,originals,True,compiled,,,False,True,False,False
+A,11169,folio_add_lru,originals,True,compiled,,,False,True,False,False
+A,11170,__folio_put,originals,True,compiled,,,False,True,False,False
+A,11173,lru_add_drain_cpu,originals,True,compiled,,,False,True,False,False
+A,11174,lru_move_tail,originals,True,compiled,,,False,True,False,False
+A,11175,lru_deactivate_file,originals,True,compiled,,,False,True,False,False
+A,11176,lru_deactivate,originals,True,compiled,,,False,True,False,False
+A,11177,lru_lazyfree,originals,True,compiled,,,False,True,False,False
+A,11178,folio_rotate_reclaimable,originals,True,compiled,,,False,True,False,False
+A,11179,lru_note_cost_unlock_irq,originals,True,compiled,,,False,True,False,False
+A,11180,lru_note_cost_refault,originals,True,compiled,,,False,True,False,False
+A,11181,folio_add_lru_vma,originals,True,compiled,,,False,True,False,False
+A,11182,deactivate_file_folio,originals,True,compiled,,,False,True,False,False
+A,11183,folio_deactivate,originals,True,compiled,,,False,True,False,False
+A,11184,folio_mark_lazyfree,originals,True,compiled,,,False,True,False,False
+A,11187,__lru_add_drain_all,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11191,swap_setup,originals,True,compiled,,,False,True,False,False
+A,11196,truncate_folio_batch_exceptionals,originals,True,compiled,,,False,True,False,False
+A,11200,truncate_inode_pages_final,originals,True,compiled,,,False,True,False,False
+A,11205,clear_shadow_entries,originals,True,compiled,,,False,True,False,False
+A,11207,folio_unmap_invalidate,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11212,trace_raw_output_mm_vmscan_write_folio,originals,True,compiled,,,False,True,False,False
+A,11213,trace_raw_output_mm_vmscan_wakeup_kswapd,originals,True,compiled,,,False,True,False,False
+A,11214,trace_raw_output_mm_vmscan_throttled,originals,True,compiled,,,False,True,False,False
+A,11215,trace_raw_output_mm_vmscan_reclaim_pages,originals,True,compiled,,,False,True,False,False
+A,11216,trace_raw_output_mm_vmscan_direct_reclaim_end_template,originals,True,compiled,,,False,True,False,False
+A,11217,trace_raw_output_mm_vmscan_node_reclaim_begin,originals,True,compiled,,,False,True,False,False
+A,11218,trace_raw_output_mm_vmscan_lru_shrink_inactive,originals,True,compiled,,,False,True,False,False
+A,11219,trace_raw_output_mm_vmscan_lru_shrink_active,originals,True,compiled,,,False,True,False,False
+A,11220,trace_raw_output_mm_vmscan_lru_isolate,originals,True,compiled,,,False,True,False,False
+A,11221,trace_raw_output_mm_vmscan_kswapd_wake,originals,True,compiled,,,False,True,False,False
+A,11222,trace_raw_output_mm_vmscan_kswapd_sleep,originals,True,compiled,,,False,True,False,False
+A,11223,trace_raw_output_mm_vmscan_kswapd_reclaim_fail,originals,True,compiled,,,False,True,False,False
+A,11224,trace_raw_output_mm_vmscan_kswapd_clear_hopeless,originals,True,compiled,,,False,True,False,False
+A,11225,trace_raw_output_mm_vmscan_direct_reclaim_begin_template,originals,True,compiled,,,False,True,False,False
+A,11226,trace_raw_output_mm_shrink_slab_start,originals,True,compiled,,,False,True,False,False
+A,11227,trace_raw_output_mm_shrink_slab_end,originals,True,compiled,,,False,True,False,False
+A,11229,perf_trace_mm_vmscan_write_folio,originals,True,compiled,,,False,True,False,False
+A,11231,perf_trace_mm_vmscan_wakeup_kswapd,originals,True,compiled,,,False,True,False,False
+A,11233,perf_trace_mm_vmscan_throttled,originals,True,compiled,,,False,True,False,False
+A,11234,trace_event_raw_event_mm_vmscan_reclaim_pages,originals,True,compiled,,,False,True,False,False
+A,11235,perf_trace_mm_vmscan_reclaim_pages,originals,True,compiled,,,False,True,False,False
+A,11237,perf_trace_mm_vmscan_node_reclaim_begin,originals,True,compiled,,,False,True,False,False
+A,11238,trace_event_raw_event_mm_vmscan_lru_shrink_inactive,originals,True,compiled,,,False,True,False,False
+A,11239,perf_trace_mm_vmscan_lru_shrink_inactive,originals,True,compiled,,,False,True,False,False
+A,11241,perf_trace_mm_vmscan_lru_shrink_active,originals,True,compiled,,,False,True,False,False
+A,11243,perf_trace_mm_vmscan_lru_isolate,originals,True,compiled,,,False,True,False,False
+A,11245,perf_trace_mm_vmscan_kswapd_wake,originals,True,compiled,,,False,True,False,False
+A,11247,perf_trace_mm_vmscan_kswapd_sleep,originals,True,compiled,,,False,True,False,False
+A,11249,perf_trace_mm_vmscan_kswapd_reclaim_fail,originals,True,compiled,,,False,True,False,False
+A,11251,perf_trace_mm_vmscan_kswapd_clear_hopeless,originals,True,compiled,,,False,True,False,False
+A,11253,perf_trace_mm_vmscan_direct_reclaim_end_template,originals,True,compiled,,,False,True,False,False
+A,11255,perf_trace_mm_vmscan_direct_reclaim_begin_template,originals,True,compiled,,,False,True,False,False
+A,11256,trace_event_raw_event_mm_shrink_slab_start,originals,True,compiled,,,False,True,False,False
+A,11257,perf_trace_mm_shrink_slab_start,originals,True,compiled,,,False,True,False,False
+A,11258,trace_event_raw_event_mm_shrink_slab_end,originals,True,compiled,,,False,True,False,False
+A,11259,perf_trace_mm_shrink_slab_end,originals,True,compiled,,,False,True,False,False
+A,11266,__traceiter_mm_vmscan_reclaim_pages,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11272,__traceiter_mm_vmscan_lru_shrink_inactive,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11290,__traceiter_mm_shrink_slab_start,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11292,__traceiter_mm_shrink_slab_end,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11297,__bpf_trace_mm_vmscan_reclaim_pages,originals,True,compiled,,,False,True,False,False
+A,11300,__bpf_trace_mm_vmscan_lru_shrink_inactive,originals,True,compiled,,,False,True,False,False
+A,11308,__bpf_trace_mm_shrink_slab_start,originals,True,compiled,,,False,True,False,False
+A,11309,__bpf_trace_mm_shrink_slab_end,originals,True,compiled,,,False,True,False,False
+A,11310,check_move_unevictable_folios,originals,True,compiled,,,False,True,False,False
+A,11312,kswapd_init,originals,True,compiled,,,False,True,False,False
+A,11314,kswapd,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11315,prepare_kswapd_sleep,originals,True,compiled,,,False,True,False,False
+A,11317,shrink_node,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11318,allow_direct_reclaim,originals,True,compiled,,,False,True,False,False
+A,11319,__do_trace_mm_vmscan_kswapd_reclaim_fail,originals,True,compiled,,,False,True,False,False
+A,11322,isolate_lru_folios,originals,True,compiled,,,False,True,False,False
+A,11323,folio_putback_lru,originals,True,compiled,,,False,True,False,False
+A,11324,move_folios_to_lru,originals,True,compiled,,,False,True,False,False
+A,11325,reclaim_throttle,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11326,shrink_folio_list,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11329,__do_trace_mm_vmscan_kswapd_clear_hopeless,originals,True,compiled,,,False,True,False,False
+A,11330,__do_trace_mm_vmscan_write_folio,originals,True,compiled,,,False,True,False,False
+A,11331,__remove_mapping,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11332,__do_trace_mm_vmscan_throttled,originals,True,compiled,,,False,True,False,False
+A,11333,lruvec_unlock_irq,originals,True,compiled,,,False,True,False,False
+A,11334,__do_trace_mm_vmscan_lru_isolate,originals,True,compiled,,,False,True,False,False
+A,11335,lruvec_lru_size,originals,True,compiled,,,False,True,False,False
+A,11337,__acct_reclaim_writeback,originals,True,compiled,,,False,True,False,False
+A,11339,reclaim_clean_pages_from_list,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11340,folio_isolate_lru,originals,True,compiled,,,False,True,False,False
+A,11341,reclaim_pages,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11342,__do_trace_mm_vmscan_reclaim_pages,originals,True,compiled,,,False,True,False,False
+A,11343,try_to_free_pages,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11344,__do_trace_mm_vmscan_direct_reclaim_begin,originals,True,compiled,,,False,True,False,False
+A,11345,__do_trace_mm_vmscan_direct_reclaim_end,originals,True,compiled,,,False,True,False,False
+A,11347,wakeup_kswapd,originals,True,compiled,,,False,True,False,False
+A,11348,__do_trace_mm_vmscan_wakeup_kswapd,originals,True,compiled,,,False,True,False,False
+A,11351,user_proactive_reclaim,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11352,shrinker_register,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11353,shrinker_free,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11354,shrinker_free_rcu_cb,originals,True,compiled,,,False,True,False,False
+A,11356,shrink_slab,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11357,__do_trace_mm_shrink_slab_start,originals,True,compiled,,,False,True,False,False
+A,11358,__do_trace_mm_shrink_slab_end,originals,True,compiled,,,False,True,False,False
+A,11362,shmem_free_swap,originals,True,compiled,,,False,True,False,False
+A,11365,shmem_recalc_inode,originals,True,compiled,,,False,True,False,False
+A,11366,shmem_inode_unacct_blocks,originals,True,compiled,,,False,True,False,False
+A,11367,shmem_get_folio_gfp,originals,True,compiled,,,False,True,False,False
+A,11368,shmem_add_to_page_cache,originals,True,compiled,,,False,True,False,False
+A,11369,shmem_inode_acct_blocks,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11377,__shmem_file_setup,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11378,shmem_get_inode,originals,True,compiled,,,False,True,False,False
+A,11386,shmem_fallocate,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11389,shmem_falloc_wait,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11390,synchronous_wake_function,originals,True,compiled,,,False,True,False,False
+A,11394,shmem_reserve_inode,originals,True,compiled,,,False,True,False,False
+A,11395,shmem_free_inode,originals,True,compiled,,,False,True,False,False
+A,11397,shmem_link,originals,True,compiled,,,False,True,False,False
+A,11398,shmem_unlink,originals,True,compiled,,,False,True,False,False
+A,11399,shmem_symlink,originals,True,compiled,,,False,True,False,False
+A,11402,shmem_mknod,originals,True,compiled,,,False,True,False,False
+A,11403,shmem_rename2,originals,False,codegen,codegen: unsupported argument ABI,codegen: unsupported argument ABI,True,False,False,False
+A,11404,shmem_getattr,originals,True,compiled,,,False,True,False,False
+A,11407,shmem_get_link,originals,True,compiled,,,False,True,False,False
+A,11409,shmem_reacct_size,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11416,shmem_charge,originals,True,compiled,,,False,True,False,False
+A,11421,shmem_unuse,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11425,shmem_parse_one,originals,True,compiled,,,False,True,False,False
+A,11428,shmem_reconfigure,originals,True,compiled,,,False,True,False,False
+A,11429,shmem_fill_super,originals,True,compiled,,,False,True,False,False
+A,11430,shmem_put_super,originals,True,compiled,,,False,True,False,False
+A,11432,shmem_destroy_inode,originals,True,compiled,,,False,True,False,False
+A,11434,shmem_evict_inode,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11435,shmem_statfs,originals,True,compiled,,,False,True,False,False
+A,11437,shmem_encode_fh,originals,True,compiled,,,False,True,False,False
+A,11442,shmem_init,originals,True,compiled,,,False,True,False,False
+A,11451,vm_mmap_pgoff,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11452,vm_memory_committed,originals,True,compiled,,,False,True,False,False
+A,11459,mmap_action_complete,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11480,__initstub__kmod_util__484_898_init_vm_util_sysctls4,originals,True,compiled,,,False,True,False,False
+A,11481,overcommit_policy_handler,originals,True,compiled,,,False,True,False,False
+A,11482,overcommit_ratio_handler,originals,True,compiled,,,False,True,False,False
+A,11483,overcommit_kbytes_handler,originals,True,compiled,,,False,True,False,False
+A,11484,sync_overcommit_as,originals,True,compiled,,,False,True,False,False
+A,11492,__vm_enough_memory,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11493,get_cmdline,originals,True,compiled,,,False,True,False,False
+A,11499,folio_pte_batch,originals,True,compiled,,,False,True,False,False
+A,11503,__next_zones_zonelist,originals,True,compiled,,,False,True,False,False
+A,11504,lruvec_init,originals,True,compiled,,,False,True,False,False
+A,11528,drain_zonestat,originals,True,compiled,,,False,True,False,False
+A,11533,refresh_cpu_vm_stats,originals,True,compiled,,,False,True,False,False
+A,11535,init_mm_internals,originals,True,compiled,,,False,True,False,False
+A,11537,vmstat_cpu_online,originals,True,compiled,,,False,True,False,False
+A,11538,vmstat_cpu_down_prep,originals,True,compiled,,,False,True,False,False
+A,11539,start_shepherd_timer,originals,True,compiled,,,False,True,False,False
+A,11545,zoneinfo_show,originals,True,compiled,,,False,True,False,False
+A,11547,walk_zones_in_node,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11550,pagetypeinfo_showfree_print,originals,True,compiled,,,False,True,False,False
+A,11555,pagetypeinfo_show,originals,True,compiled,,,False,True,False,False
+A,11556,frag_show,originals,True,compiled,,,False,True,False,False
+A,11558,vmstat_shepherd,originals,True,compiled,,,False,True,False,False
+A,11560,bdi_unregister,originals,True,compiled,,,False,True,False,False
+A,11561,bdi_register,originals,True,compiled,,,False,True,False,False
+A,11562,bdi_register_va,originals,True,compiled,,,False,True,False,False
+A,11563,__do_trace_writeback_bdi_register,originals,True,compiled,,,False,True,False,False
+A,11581,bdi_put,originals,True,compiled,,,False,True,False,False
+A,11584,bdi_init,originals,True,compiled,,,False,True,False,False
+A,11585,wb_update_bandwidth_workfn,originals,True,compiled,,,False,True,False,False
+A,11588,bdi_get_by_id,originals,True,compiled,,,False,True,False,False
+A,11614,page_alloc_init_late,originals,True,compiled,,,False,True,False,False
+A,11638,trace_raw_output_percpu_free_percpu,originals,True,compiled,,,False,True,False,False
+A,11639,trace_raw_output_percpu_destroy_chunk,originals,True,compiled,,,False,True,False,False
+A,11640,trace_raw_output_percpu_create_chunk,originals,True,compiled,,,False,True,False,False
+A,11641,trace_raw_output_percpu_alloc_percpu_fail,originals,True,compiled,,,False,True,False,False
+A,11642,trace_raw_output_percpu_alloc_percpu,originals,True,compiled,,,False,True,False,False
+A,11644,perf_trace_percpu_free_percpu,originals,True,compiled,,,False,True,False,False
+A,11646,perf_trace_percpu_destroy_chunk,originals,True,compiled,,,False,True,False,False
+A,11648,perf_trace_percpu_create_chunk,originals,True,compiled,,,False,True,False,False
+A,11650,perf_trace_percpu_alloc_percpu_fail,originals,True,compiled,,,False,True,False,False
+A,11652,perf_trace_percpu_alloc_percpu,originals,True,compiled,,,False,True,False,False
+A,11669,pcpu_alloc_noprof,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11671,pcpu_alloc_area,originals,True,compiled,,,False,True,False,False
+A,11674,pcpu_populate_chunk,originals,True,compiled,,,False,True,False,False
+A,11676,pcpu_free_area,originals,True,compiled,,,False,True,False,False
+A,11677,__do_trace_percpu_alloc_percpu,originals,True,compiled,,,False,True,False,False
+A,11678,__do_trace_percpu_alloc_percpu_fail,originals,True,compiled,,,False,True,False,False
+A,11679,pcpu_block_update,originals,True,compiled,,,False,True,False,False
+A,11680,pcpu_chunk_refresh_hint,originals,True,compiled,,,False,True,False,False
+A,11685,pcpu_balance_workfn,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11686,pcpu_balance_free,originals,True,compiled,,,False,True,False,False
+A,11689,__do_trace_percpu_destroy_chunk,originals,True,compiled,,,False,True,False,False
+A,11692,__do_trace_percpu_create_chunk,originals,True,compiled,,,False,True,False,False
+A,11693,pcpu_block_update_hint_alloc,originals,True,compiled,,,False,True,False,False
+A,11694,pcpu_block_refresh_hint,originals,True,compiled,,,False,True,False,False
+A,11696,free_percpu,originals,True,compiled,,,False,True,False,False
+A,11697,__do_trace_percpu_free_percpu,originals,True,compiled,,,False,True,False,False
+A,11709,pcpu_page_first_chunk,originals,True,compiled,,,False,True,False,False
+A,11712,trace_raw_output_rss_stat,originals,True,compiled,,,False,True,False,False
+A,11713,trace_raw_output_mm_setup_per_zone_wmarks,originals,True,compiled,,,False,True,False,False
+A,11714,trace_raw_output_mm_setup_per_zone_lowmem_reserve,originals,True,compiled,,,False,True,False,False
+A,11715,trace_raw_output_mm_page_pcpu_drain,originals,True,compiled,,,False,True,False,False
+A,11716,trace_raw_output_mm_page_free_batched,originals,True,compiled,,,False,True,False,False
+A,11717,trace_raw_output_mm_page_free,originals,True,compiled,,,False,True,False,False
+A,11718,trace_raw_output_mm_page,originals,True,compiled,,,False,True,False,False
+A,11719,trace_raw_output_mm_page_alloc_extfrag,originals,True,compiled,,,False,True,False,False
+A,11720,trace_raw_output_mm_page_alloc,originals,True,compiled,,,False,True,False,False
+A,11721,trace_raw_output_mm_calculate_totalreserve_pages,originals,True,compiled,,,False,True,False,False
+A,11722,trace_raw_output_kmem_cache_free,originals,True,compiled,,,False,True,False,False
+A,11723,trace_raw_output_kmem_cache_alloc,originals,True,compiled,,,False,True,False,False
+A,11724,trace_raw_output_kmalloc,originals,True,compiled,,,False,True,False,False
+A,11725,trace_raw_output_kfree,originals,True,compiled,,,False,True,False,False
+A,11726,trace_event_raw_event_rss_stat,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11727,perf_trace_rss_stat,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11729,perf_trace_mm_setup_per_zone_wmarks,originals,True,compiled,,,False,True,False,False
+A,11731,perf_trace_mm_setup_per_zone_lowmem_reserve,originals,True,compiled,,,False,True,False,False
+A,11733,perf_trace_mm_page_pcpu_drain,originals,True,compiled,,,False,True,False,False
+A,11735,perf_trace_mm_page_free_batched,originals,True,compiled,,,False,True,False,False
+A,11737,perf_trace_mm_page_free,originals,True,compiled,,,False,True,False,False
+A,11739,perf_trace_mm_page_alloc_extfrag,originals,True,compiled,,,False,True,False,False
+A,11741,perf_trace_mm_page_alloc,originals,True,compiled,,,False,True,False,False
+A,11743,perf_trace_mm_page,originals,True,compiled,,,False,True,False,False
+A,11745,perf_trace_mm_calculate_totalreserve_pages,originals,True,compiled,,,False,True,False,False
+A,11747,perf_trace_kmem_cache_free,originals,True,compiled,,,False,True,False,False
+A,11749,perf_trace_kmem_cache_alloc,originals,True,compiled,,,False,True,False,False
+A,11751,perf_trace_kmalloc,originals,True,compiled,,,False,True,False,False
+A,11753,perf_trace_kfree,originals,True,compiled,,,False,True,False,False
+A,11798,kvfree_call_rcu,originals,True,compiled,,,False,True,False,False
+A,11807,__kmem_cache_create_args,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11809,slab_args_unmergeable,originals,True,compiled,,,False,True,False,False
+A,11811,create_boot_cache,originals,True,compiled,,,False,True,False,False
+A,11818,si_meminfo,originals,True,compiled,,,False,True,False,False
+A,11820,__show_mem,originals,True,compiled,,,False,True,False,False
+A,11821,vma_interval_tree_insert,originals,True,compiled,,,False,True,False,False
+A,11822,vma_interval_tree_augment_rotate,originals,True,compiled,,,False,True,False,False
+A,11823,vma_interval_tree_remove,originals,True,compiled,,,False,True,False,False
+A,11825,vma_interval_tree_iter_first,originals,True,compiled,,,False,True,False,False
+A,11827,vma_interval_tree_insert_after,originals,True,compiled,,,False,True,False,False
+A,11828,anon_vma_interval_tree_insert,originals,True,compiled,,,False,True,False,False
+A,11829,__anon_vma_interval_tree_augment_rotate,originals,True,compiled,,,False,True,False,False
+A,11830,anon_vma_interval_tree_remove,originals,True,compiled,,,False,True,False,False
+A,11831,anon_vma_interval_tree_iter_first,originals,True,compiled,,,False,True,False,False
+A,11833,list_lru_walk_one,originals,True,compiled,,,False,True,False,False
+A,11834,__list_lru_walk_one,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11835,list_lru_walk_node,originals,True,compiled,,,False,True,False,False
+A,11836,list_lru_isolate_move,originals,True,compiled,,,False,True,False,False
+A,11837,list_lru_isolate,originals,True,compiled,,,False,True,False,False
+A,11838,list_lru_destroy,originals,True,compiled,,,False,True,False,False
+A,11839,list_lru_del_obj,originals,True,compiled,,,False,True,False,False
+A,11840,list_lru_del,originals,True,compiled,,,False,True,False,False
+A,11841,list_lru_count_one,originals,True,compiled,,,False,True,False,False
+A,11842,list_lru_count_node,originals,True,compiled,,,False,True,False,False
+A,11843,list_lru_add_obj,originals,True,compiled,,,False,True,False,False
+A,11844,list_lru_add,originals,True,compiled,,,False,True,False,False
+A,11845,__list_lru_init,originals,True,compiled,,,False,True,False,False
+A,11846,list_lru_walk_one_irq,originals,True,compiled,,,False,True,False,False
+A,11848,workingset_init,originals,True,compiled,,,False,True,False,False
+A,11849,count_shadow_nodes,originals,True,compiled,,,False,True,False,False
+A,11850,scan_shadow_nodes,originals,True,compiled,,,False,True,False,False
+A,11851,shadow_lru_isolate,originals,True,compiled,,,False,True,False,False
+A,11852,workingset_update_node,originals,True,compiled,,,False,True,False,False
+A,11853,workingset_age_nonresident,originals,True,compiled,,,False,True,False,False
+A,11869,__get_user_pages,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11872,gup_vma_lookup,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11874,pmd_lock,originals,True,compiled,,,False,True,False,False
+A,11875,follow_pfn_pte,originals,True,compiled,,,False,True,False,False
+A,11879,gup_fast_fallback,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11880,gup_fast_pud_leaf,originals,True,compiled,,,False,True,False,False
+A,11891,fixup_user_fault,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11899,__mm_populate,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11900,trace_raw_output_mmap_lock,originals,True,compiled,,,False,True,False,False
+A,11901,trace_raw_output_mmap_lock_acquire_returned,originals,True,compiled,,,False,True,False,False
+A,11903,perf_trace_mmap_lock_acquire_returned,originals,True,compiled,,,False,True,False,False
+A,11905,perf_trace_mmap_lock,originals,True,compiled,,,False,True,False,False
+A,11915,__vma_start_exclude_readers,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11917,__do_trace_mmap_lock_start_locking,originals,True,compiled,,,False,True,False,False
+A,11919,__do_trace_mmap_lock_released,originals,True,compiled,,,False,True,False,False
+A,11921,__do_trace_mmap_lock_acquire_returned,originals,True,compiled,,,False,True,False,False
+A,11927,lock_next_vma,originals,True,compiled,,,False,True,False,False
+A,11928,lock_mm_and_find_vma,originals,True,compiled,,,False,True,False,False
+A,11931,upgrade_mmap_lock_carefully,originals,True,compiled,,,False,True,False,False
+A,11934,vma_state_init,originals,True,compiled,,,False,True,False,False
+A,11937,vm_area_free,originals,True,compiled,,,False,True,False,False
+A,11938,kref_put,originals,True,compiled,,,False,True,False,False
+A,11943,__zap_vma_range,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,11947,insert_pfn,originals,True,compiled,,,False,True,False,False
+A,11948,get_locked_pte,originals,True,compiled,,,False,True,False,False
+A,11949,walk_to_pmd,originals,True,compiled,,,False,True,False,False
+A,11950,__pte_alloc,originals,True,compiled,,,False,True,False,False
+A,11951,pmd_install,originals,True,compiled,,,False,True,False,False
+A,11952,__p4d_alloc,originals,True,compiled,,,False,True,False,False
+A,11953,__pud_alloc,originals,True,compiled,,,False,True,False,False
+A,11954,__pmd_alloc,originals,True,compiled,,,False,True,False,False
+A,11957,insert_page,originals,True,compiled,,,False,True,False,False
+A,11959,insert_page_into_pte_locked,originals,True,compiled,,,False,True,False,False
+A,11960,__do_trace_rss_stat,originals,True,compiled,,,False,True,False,False
+A,11966,insert_pages,originals,True,compiled,,,False,True,False,False
+A,11970,do_remap_pfn_range,originals,True,compiled,,,False,True,False,False
+A,11971,pfnmap_track_ctx_release,originals,True,compiled,,,False,True,False,False
+A,11974,unmap_mapping_pages,originals,True,compiled,,,False,True,False,False
+A,11975,unmap_mapping_range_tree,originals,True,compiled,,,False,True,False,False
+A,11978,handle_mm_fault,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11981,map_anon_folio_pte_pf,originals,True,compiled,,,False,True,False,False
+A,11983,finish_fault,originals,True,compiled,,,False,True,False,False
+A,11985,fault_dirty_shared_page,originals,True,compiled,,,False,True,False,False
+A,11987,finish_mkwrite_fault,originals,True,compiled,,,False,True,False,False
+A,11988,handle_pte_marker,originals,True,compiled,,,False,True,False,False
+A,11990,map_anon_folio_pte_nopf,originals,True,compiled,,,False,True,False,False
+A,11994,follow_pfnmap_start,originals,True,compiled,,,False,True,False,False
+A,11995,follow_pfnmap_end,originals,True,compiled,,,False,True,False,False
+A,11996,copy_remote_vm_str,originals,True,compiled,,,False,True,False,False
+A,11998,__apply_to_page_range,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,11999,__pte_alloc_kernel,originals,True,compiled,,,False,True,False,False
+A,12001,__access_remote_vm,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12002,__initstub__kmod_memory__547_144_init_mm_sysctl4,originals,True,compiled,,,False,True,False,False
+A,12004,free_pgd_range,originals,True,compiled,,,False,True,False,False
+A,12007,copy_page_range,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12015,unmap_mapping_folio,originals,True,compiled,,,False,True,False,False
+A,12019,print_vma_addr,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12022,__x64_sys_mincore,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12023,mincore_pte_range,originals,True,compiled,,,False,True,False,False
+A,12029,mlock_folio_batch,originals,True,compiled,,,False,True,False,False
+A,12035,__x64_sys_mlock,originals,True,compiled,,,False,True,False,False
+A,12038,mlock_fixup,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12039,mlock_pte_range,originals,True,compiled,,,False,True,False,False
+A,12040,__x64_sys_mlock2,originals,True,compiled,,,False,True,False,False
+A,12041,__x64_sys_munlock,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12042,__x64_sys_mlockall,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12045,user_shm_lock,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12046,user_shm_unlock,originals,True,compiled,,,False,True,False,False
+A,12047,trace_raw_output_vm_unmapped_area,originals,True,compiled,,,False,True,False,False
+A,12048,trace_raw_output_exit_mmap,originals,True,compiled,,,False,True,False,False
+A,12049,trace_event_raw_event_vm_unmapped_area,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12050,perf_trace_vm_unmapped_area,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12052,perf_trace_exit_mmap,originals,True,compiled,,,False,True,False,False
+A,12053,__traceiter_vm_unmapped_area,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12058,__bpf_trace_vm_unmapped_area,originals,True,compiled,,,False,True,False,False
+A,12063,find_vma_intersection,originals,True,compiled,,,False,True,False,False
+A,12064,find_vma,originals,True,compiled,,,False,True,False,False
+A,12069,__x64_sys_brk,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12074,do_mmap,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12076,__x64_sys_mmap_pgoff,originals,True,compiled,,,False,True,False,False
+A,12077,vm_unmapped_area,originals,True,compiled,,,False,True,False,False
+A,12078,__do_trace_vm_unmapped_area,originals,True,compiled,,,False,True,False,False
+A,12079,generic_get_unmapped_area,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12081,generic_get_unmapped_area_topdown,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12083,find_extend_vma_locked,originals,True,compiled,,,False,True,False,False
+A,12085,do_munmap,originals,True,compiled,,,False,True,False,False
+A,12086,__x64_sys_munmap,originals,True,compiled,,,False,True,False,False
+A,12087,__x64_sys_remap_file_pages,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12090,vm_brk_flags,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12091,exit_mmap,originals,True,compiled,,,False,True,False,False
+A,12093,__do_trace_exit_mmap,originals,True,compiled,,,False,True,False,False
+A,12094,may_expand_vm,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12103,mmap_init,originals,True,compiled,,,False,True,False,False
+A,12105,dup_mmap,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12114,tlb_remove_table,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12115,__tlb_remove_table_one_rcu,originals,True,compiled,,,False,True,False,False
+A,12116,tlb_table_flush,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12117,tlb_remove_table_rcu,originals,True,compiled,,,False,True,False,False
+A,12125,change_protection,originals,True,compiled,,,False,True,False,False
+A,12126,mprotect_folio_pte_batch,originals,True,compiled,,,False,True,False,False
+A,12127,mprotect_fixup,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12128,prot_none_pte_entry,originals,True,compiled,,,False,True,False,False
+A,12129,prot_none_hugetlb_entry,originals,True,compiled,,,False,True,False,False
+A,12131,__x64_sys_mprotect,originals,True,compiled,,,False,True,False,False
+A,12133,__x64_sys_pkey_mprotect,originals,True,compiled,,,False,True,False,False
+A,12134,__x64_sys_pkey_alloc,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12135,__x64_sys_pkey_free,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12136,move_page_tables,originals,True,compiled,,,False,True,False,False
+A,12137,can_align_down,originals,True,compiled,,,False,True,False,False
+A,12138,get_old_pud,originals,True,compiled,,,False,True,False,False
+A,12139,alloc_new_pud,originals,True,compiled,,,False,True,False,False
+A,12140,move_pgt_entry,originals,True,compiled,,,False,True,False,False
+A,12143,__x64_sys_mremap,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12144,check_prep_vma,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12145,mremap_to,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12146,mremap_at,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12147,shrink_vma,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12149,vrm_uncharge,originals,True,compiled,,,False,True,False,False
+A,12152,move_vma,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12154,__x64_sys_msync,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12155,page_vma_mapped_walk,originals,True,compiled,,,False,True,False,False
+A,12156,walk_page_range_mm_unsafe,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12159,walk_pgd_range,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12160,walk_pte_range_inner,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12162,walk_kernel_page_table_range,originals,True,compiled,,,False,True,False,False
+A,12163,walk_kernel_page_table_range_lockless,originals,True,compiled,,,False,True,False,False
+A,12164,walk_page_range_debug,originals,True,compiled,,,False,True,False,False
+A,12168,walk_page_mapping,originals,True,compiled,,,False,True,False,False
+A,12169,folio_walk_start,originals,True,compiled,,,False,True,False,False
+A,12170,pgd_clear_bad,originals,True,compiled,,,False,True,False,False
+A,12171,p4d_clear_bad,originals,True,compiled,,,False,True,False,False
+A,12172,pud_clear_bad,originals,True,compiled,,,False,True,False,False
+A,12173,pmd_clear_bad,originals,True,compiled,,,False,True,False,False
+A,12174,ptep_clear_flush,originals,True,compiled,,,False,True,False,False
+A,12175,__pte_offset_map,originals,True,compiled,,,False,True,False,False
+A,12176,pte_offset_map_ro_nolock,originals,True,compiled,,,False,True,False,False
+A,12177,pte_offset_map_rw_nolock,originals,True,compiled,,,False,True,False,False
+A,12178,pte_offset_map_lock,originals,True,compiled,,,False,True,False,False
+A,12179,trace_raw_output_migration_pte,originals,True,compiled,,,False,True,False,False
+A,12180,trace_raw_output_mm_migrate_pages_start,originals,True,compiled,,,False,True,False,False
+A,12181,trace_raw_output_mm_migrate_pages,originals,True,compiled,,,False,True,False,False
+A,12183,perf_trace_mm_migrate_pages_start,originals,True,compiled,,,False,True,False,False
+A,12185,perf_trace_mm_migrate_pages,originals,True,compiled,,,False,True,False,False
+A,12187,perf_trace_migration_pte,originals,True,compiled,,,False,True,False,False
+A,12199,mapping_wrprotect_range,originals,True,compiled,,,False,True,False,False
+A,12202,__rmap_walk_file,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12203,page_vma_mkclean_one,originals,True,compiled,,,False,True,False,False
+A,12207,rmap_walk_anon,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12209,__anon_vma_prepare,originals,True,compiled,,,False,True,False,False
+A,12211,anon_vma_clone,originals,True,compiled,,,False,True,False,False
+A,12212,anon_vma_fork,originals,True,compiled,,,False,True,False,False
+A,12213,unlink_anon_vmas,originals,True,compiled,,,False,True,False,False
+A,12214,anon_vma_init,originals,True,compiled,,,False,True,False,False
+A,12218,try_to_unmap_flush,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12219,try_to_unmap_flush_dirty,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12224,folio_referenced_one,originals,True,compiled,,,False,True,False,False
+A,12238,try_to_unmap_one,originals,True,compiled,,,False,True,False,False
+A,12244,try_to_migrate_one,originals,True,compiled,,,False,True,False,False
+A,12246,__do_trace_set_migration_pte,originals,True,compiled,,,False,True,False,False
+A,12247,trace_raw_output_purge_vmap_area_lazy,originals,True,compiled,,,False,True,False,False
+A,12248,trace_raw_output_free_vmap_area_noflush,originals,True,compiled,,,False,True,False,False
+A,12250,perf_trace_purge_vmap_area_lazy,originals,True,compiled,,,False,True,False,False
+A,12252,perf_trace_free_vmap_area_noflush,originals,True,compiled,,,False,True,False,False
+A,12254,perf_trace_alloc_vmap_area,originals,True,compiled,,,False,True,False,False
+A,12255,trace_raw_output_alloc_vmap_area,originals,True,compiled,,,False,True,False,False
+A,12269,__vmalloc_node_range_noprof,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12272,__vmap_pages_range_noflush,originals,True,compiled,,,False,True,False,False
+A,12276,vfree_atomic,originals,True,compiled,,,False,True,False,False
+A,12279,_vm_unmap_aliases,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12280,purge_fragmented_block,originals,True,compiled,,,False,True,False,False
+A,12281,free_purged_blocks,originals,True,compiled,,,False,True,False,False
+A,12282,__purge_vmap_area_lazy,originals,True,compiled,,,False,True,False,False
+A,12283,decay_va_pool_node,originals,True,compiled,,,False,True,False,False
+A,12284,purge_vmap_node,originals,True,compiled,,,False,True,False,False
+A,12285,__do_trace_purge_vmap_area_lazy,originals,True,compiled,,,False,True,False,False
+A,12286,reclaim_list_global,originals,True,compiled,,,False,True,False,False
+A,12287,free_vmap_area_rb_augment_cb_rotate,originals,True,compiled,,,False,True,False,False
+A,12288,free_vmap_block,originals,True,compiled,,,False,True,False,False
+A,12290,free_vmap_area_noflush,originals,True,compiled,,,False,True,False,False
+A,12291,insert_vmap_area,originals,True,compiled,,,False,True,False,False
+A,12292,__do_trace_free_vmap_area_noflush,originals,True,compiled,,,False,True,False,False
+A,12294,find_unlink_vmap_area,originals,True,compiled,,,False,True,False,False
+A,12295,__vunmap_range_noflush,originals,True,compiled,,,False,True,False,False
+A,12296,vmap_range_noflush,originals,True,compiled,,,False,True,False,False
+A,12298,alloc_vmap_area,originals,True,compiled,,,False,True,False,False
+A,12299,preload_this_cpu_lock,originals,True,compiled,,,False,True,False,False
+A,12300,va_alloc,originals,True,compiled,,,False,True,False,False
+A,12301,__do_trace_alloc_vmap_area,originals,True,compiled,,,False,True,False,False
+A,12302,reclaim_and_purge_vmap_areas,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12303,free_vmap_area_rb_augment_cb_propagate,originals,True,compiled,,,False,True,False,False
+A,12304,insert_vmap_area_augment,originals,True,compiled,,,False,True,False,False
+A,12308,find_vmap_area,originals,True,compiled,,,False,True,False,False
+A,12319,vm_unmap_ram,originals,True,compiled,,,False,True,False,False
+A,12322,vm_map_ram,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12323,unregister_vmap_purge_notifier,originals,True,compiled,,,False,True,False,False
+A,12327,register_vmap_purge_notifier,originals,True,compiled,,,False,True,False,False
+A,12332,vmalloc_info_show,originals,True,compiled,,,False,True,False,False
+A,12349,vread_iter,originals,True,compiled,,,False,True,False,False
+A,12350,find_vmap_area_exceed_addr_lock,originals,True,compiled,,,False,True,False,False
+A,12353,pcpu_get_vm_areas,originals,True,compiled,,,False,True,False,False
+A,12356,vmalloc_dump_obj,originals,True,compiled,,,False,True,False,False
+A,12357,vmalloc_init,originals,True,compiled,,,False,True,False,False
+A,12358,delayed_vfree_work,originals,False,assembly-requirements,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,True,False,False,False
+A,12359,vmap_init_free_space,originals,True,compiled,,,False,True,False,False
+A,12361,vmap_node_shrink_scan,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12369,vma_prepare,originals,True,compiled,,,False,True,False,False
+A,12370,vma_complete,originals,True,compiled,,,False,True,False,False
+A,12371,__remove_shared_vm_struct,originals,True,compiled,,,False,True,False,False
+A,12372,__vma_link_file,originals,True,compiled,,,False,True,False,False
+A,12375,do_vmi_align_munmap,originals,True,compiled,,,False,True,False,False
+A,12377,vms_complete_munmap_vmas,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12378,reattach_vmas,originals,True,compiled,,,False,True,False,False
+A,12380,do_vmi_munmap,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12382,vma_modify_flags,originals,True,compiled,,,False,True,False,False
+A,12386,vma_modify_flags_uffd,originals,True,compiled,,,False,True,False,False
+A,12402,mmap_region,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12404,do_brk_flags,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12405,unmapped_area,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12406,unmapped_area_topdown,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12407,expand_downwards,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12409,__vm_munmap,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12410,insert_vm_struct,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12415,mseal_apply,originals,True,compiled,,,False,True,False,False
+A,12416,__x64_sys_mseal,originals,True,compiled,,,False,True,False,False
+A,12419,nr_free_zone_pages,originals,True,compiled,,,False,True,False,False
+A,12422,get_free_pages_noprof,originals,True,compiled,,,False,True,False,False
+A,12423,__alloc_frozen_pages_noprof,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12424,get_page_from_freelist,originals,False,assembly-requirements,assembly: opcode=CLI; effect instruction requires its lowering: CLI,assembly: opcode=CLI; effect instruction requires its lowering: CLI,True,False,False,False
+A,12425,__alloc_pages_slowpath,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12426,__do_trace_mm_page_alloc,originals,True,compiled,,,False,True,False,False
+A,12429,__do_trace_reclaim_retry_zone,originals,True,compiled,,,False,True,False,False
+A,12430,unreserve_highatomic_pageblock,originals,True,compiled,,,False,True,False,False
+A,12435,drain_pages_zone,originals,True,compiled,,,False,True,False,False
+A,12436,free_pcppages_bulk,originals,True,compiled,,,False,True,False,False
+A,12439,__rmqueue_pcplist,originals,False,assembly-requirements,assembly: opcode=CLI; effect instruction requires its lowering: CLI,assembly: opcode=CLI; effect instruction requires its lowering: CLI,True,False,False,False
+A,12440,__do_trace_mm_page_alloc_zone_locked,originals,True,compiled,,,False,True,False,False
+A,12442,__do_trace_mm_page_alloc_extfrag,originals,True,compiled,,,False,True,False,False
+A,12444,reserve_highatomic_pageblock,originals,True,compiled,,,False,True,False,False
+A,12451,setup_per_zone_lowmem_reserve,originals,True,compiled,,,False,True,False,False
+A,12453,__do_trace_mm_calculate_totalreserve_pages,originals,True,compiled,,,False,True,False,False
+A,12454,__free_frozen_pages,originals,True,compiled,,,False,True,False,False
+A,12456,__do_trace_mm_page_free,originals,True,compiled,,,False,True,False,False
+A,12459,free_frozen_page_commit,originals,True,compiled,,,False,True,False,False
+A,12460,free_one_page,originals,False,assembly-requirements,assembly: opcode=CLI; effect instruction requires its lowering: CLI,assembly: opcode=CLI; effect instruction requires its lowering: CLI,True,False,False,False
+A,12466,alloc_frozen_pages_nolock_noprof,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12469,alloc_pages_bulk_noprof,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12473,calculate_min_free_kbytes,originals,True,compiled,,,False,True,False,False
+A,12474,setup_per_zone_wmarks,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12475,__do_trace_mm_setup_per_zone_wmarks,originals,True,compiled,,,False,True,False,False
+A,12479,__folio_alloc_noprof,originals,True,compiled,,,False,True,False,False
+A,12480,__alloc_pages_noprof,originals,True,compiled,,,False,True,False,False
+A,12491,find_suitable_fallback,originals,True,compiled,,,False,True,False,False
+A,12492,decay_pcp_high,originals,True,compiled,,,False,True,False,False
+A,12497,free_unref_folios,originals,True,compiled,,,False,True,False,False
+A,12498,__do_trace_mm_page_free_batched,originals,True,compiled,,,False,True,False,False
+A,12504,alloc_pages_exact_nid_noprof,originals,True,compiled,,,False,True,False,False
+A,12507,__build_all_zonelists,originals,True,compiled,,,False,True,False,False
+A,12509,setup_pcp_cacheinfo,originals,True,compiled,,,False,True,False,False
+A,12515,page_alloc_sysctl_init,originals,True,compiled,,,False,True,False,False
+A,12516,min_free_kbytes_sysctl_handler,originals,True,compiled,,,False,True,False,False
+A,12517,watermark_scale_factor_sysctl_handler,originals,True,compiled,,,False,True,False,False
+A,12518,percpu_pagelist_high_fraction_sysctl_handler,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12519,lowmem_reserve_ratio_sysctl_handler,originals,True,compiled,,,False,True,False,False
+A,12525,page_frag_cache_drain,originals,True,compiled,,,False,True,False,False
+A,12527,__page_frag_alloc_align,originals,True,compiled,,,False,True,False,False
+A,12528,__page_frag_cache_refill,originals,True,compiled,,,False,True,False,False
+A,12533,memblock_alloc_range_nid,originals,True,compiled,,,False,True,False,False
+A,12535,__memblock_reserve,originals,True,compiled,,,False,True,False,False
+A,12536,memblock_add_range,originals,True,compiled,,,False,True,False,False
+A,12537,memblock_insert_region,originals,True,compiled,,,False,True,False,False
+A,12538,memblock_double_array,originals,True,compiled,,,False,True,False,False
+A,12539,memblock_merge_regions,originals,True,compiled,,,False,True,False,False
+A,12540,memblock_find_in_range,originals,True,compiled,,,False,True,False,False
+A,12542,memblock_phys_free,originals,True,compiled,,,False,True,False,False
+A,12543,memblock_remove_range,originals,True,compiled,,,False,True,False,False
+A,12546,memblock_isolate_range,originals,True,compiled,,,False,True,False,False
+A,12547,memblock_remove_region,originals,True,compiled,,,False,True,False,False
+A,12550,__next_mem_range_rev,originals,False,codegen,codegen: unsupported argument ABI,codegen: unsupported argument ABI,True,False,False,False
+A,12551,should_skip_region,originals,True,compiled,,,False,True,False,False
+A,12552,__next_mem_range,originals,False,codegen,codegen: unsupported argument ABI,codegen: unsupported argument ABI,True,False,False,False
+A,12557,memblock_overlaps_region,originals,True,compiled,,,False,True,False,False
+A,12559,memblock_add_node,originals,True,compiled,,,False,True,False,False
+A,12560,memblock_add,originals,True,compiled,,,False,True,False,False
+A,12564,memblock_remove,originals,True,compiled,,,False,True,False,False
+A,12566,memblock_mark_hotplug,originals,True,compiled,,,False,True,False,False
+A,12567,memblock_setclr_flag,originals,True,compiled,,,False,True,False,False
+A,12568,memblock_clear_hotplug,originals,True,compiled,,,False,True,False,False
+A,12569,memblock_mark_mirror,originals,True,compiled,,,False,True,False,False
+A,12570,memblock_mark_nomap,originals,True,compiled,,,False,True,False,False
+A,12571,memblock_clear_nomap,originals,True,compiled,,,False,True,False,False
+A,12572,memblock_reserved_mark_noinit,originals,True,compiled,,,False,True,False,False
+A,12573,memblock_reserved_mark_kern,originals,True,compiled,,,False,True,False,False
+A,12574,memblock_mark_kho_scratch,originals,True,compiled,,,False,True,False,False
+A,12575,memblock_clear_kho_scratch,originals,True,compiled,,,False,True,False,False
+A,12588,memblock_enforce_memory_limit,originals,True,compiled,,,False,True,False,False
+A,12589,memblock_cap_memory_range,originals,True,compiled,,,False,True,False,False
+A,12596,memblock_is_region_reserved,originals,True,compiled,,,False,True,False,False
+A,12597,memblock_trim_memory,originals,True,compiled,,,False,True,False,False
+A,12601,__memblock_dump_all,originals,True,compiled,,,False,True,False,False
+A,12602,memblock_dump,originals,True,compiled,,,False,True,False,False
+A,12606,free_low_memory_core_early,originals,True,compiled,,,False,True,False,False
+A,12618,__do_trace_kfree,originals,True,compiled,,,False,True,False,False
+A,12622,free_to_partial_list,originals,True,compiled,,,False,True,False,False
+A,12623,free_slab,originals,True,compiled,,,False,True,False,False
+A,12624,rcu_free_slab,originals,True,compiled,,,False,True,False,False
+A,12627,__do_trace_kmalloc,originals,True,compiled,,,False,True,False,False
+A,12630,___slab_alloc,originals,False,assembly-requirements,assembly: opcode=CLI; effect instruction requires its lowering: CLI,assembly: opcode=CLI; effect instruction requires its lowering: CLI,True,False,False,False
+A,12631,new_slab,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12632,___kmalloc_large_node,originals,True,compiled,,,False,True,False,False
+A,12640,__do_trace_kmem_cache_free,originals,True,compiled,,,False,True,False,False
+A,12643,__do_trace_kmem_cache_alloc,originals,True,compiled,,,False,True,False,False
+A,12659,flush_rcu_sheaves_on_cache,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12660,flush_rcu_sheaf,originals,True,compiled,,,False,True,False,False
+A,12661,rcu_free_sheaf_nobarn,originals,True,compiled,,,False,True,False,False
+A,12664,kmem_cache_prefill_sheaf,originals,True,compiled,,,False,True,False,False
+A,12667,refill_sheaf,originals,False,assembly-requirements,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,True,False,False,False
+A,12668,kmem_cache_return_sheaf,originals,True,compiled,,,False,True,False,False
+A,12669,barn_put_full_sheaf,originals,True,compiled,,,False,True,False,False
+A,12673,__kfree_rcu_sheaf,originals,True,compiled,,,False,True,False,False
+A,12674,rcu_free_sheaf,originals,True,compiled,,,False,True,False,False
+A,12676,kvfree_rcu_cb,originals,True,compiled,,,False,True,False,False
+A,12679,__kmem_cache_shutdown,originals,True,compiled,,,False,True,False,False
+A,12680,flush_all_cpus_locked,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12681,barn_shrink,originals,True,compiled,,,False,True,False,False
+A,12683,__kmem_cache_shrink,originals,False,codegen,codegen: BPF stack limit exceeded,codegen: BPF stack limit exceeded,True,False,False,False
+A,12684,kmem_cache_init,originals,True,compiled,,,False,True,False,False
+A,12689,do_kmem_cache_create,originals,True,compiled,,,False,True,False,False
+A,12693,dma_pool_destroy,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12696,dma_pool_create_node,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12697,dma_pool_free,originals,True,compiled,,,False,True,False,False
+A,12698,dma_pool_alloc,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12707,sparse_init_nid,originals,True,compiled,,,False,True,False,False
+A,12712,vmemmap_alloc_block,originals,True,compiled,,,False,True,False,False
+A,12714,vmemmap_alloc_block_buf,originals,True,compiled,,,False,True,False,False
+A,12715,altmap_alloc_block_buf,originals,True,compiled,,,False,True,False,False
+A,12716,vmemmap_verify,originals,True,compiled,,,False,True,False,False
+A,12717,vmemmap_pte_populate,originals,True,compiled,,,False,True,False,False
+A,12718,vmemmap_pmd_populate,originals,True,compiled,,,False,True,False,False
+A,12719,vmemmap_pud_populate,originals,True,compiled,,,False,True,False,False
+A,12720,vmemmap_p4d_populate,originals,True,compiled,,,False,True,False,False
+A,12722,vmemmap_populate_basepages,originals,True,compiled,,,False,True,False,False
+A,12723,vmemmap_populate_address,originals,True,compiled,,,False,True,False,False
+A,12725,vmemmap_populate_hugepages,originals,True,compiled,,,False,True,False,False
+A,12726,__populate_section_memmap,originals,True,compiled,,,False,True,False,False
+A,12727,vmemmap_populate_compound_pages,originals,True,compiled,,,False,True,False,False
+A,12744,memfd_wait_for_pins,originals,True,compiled,,,False,True,False,False
+A,12750,__x64_sys_memfd_create,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12752,execmem_alloc,originals,True,compiled,,,False,True,False,False
+A,12770,filp_open,originals,True,compiled,,,False,True,False,False
+A,12771,file_open_name,originals,True,compiled,,,False,True,False,False
+A,12772,build_open_flags,originals,True,compiled,,,False,True,False,False
+A,12776,file_open_root,originals,True,compiled,,,False,True,False,False
+A,12778,ksys_truncate,originals,True,compiled,,,False,True,False,False
+A,12779,__x64_sys_truncate,originals,True,compiled,,,False,True,False,False
+A,12782,__x64_sys_ftruncate,originals,True,compiled,,,False,True,False,False
+A,12784,__x64_sys_fallocate,originals,True,compiled,,,False,True,False,False
+A,12785,__x64_sys_faccessat,originals,True,compiled,,,False,True,False,False
+A,12786,do_faccessat,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12787,__x64_sys_faccessat2,originals,True,compiled,,,False,True,False,False
+A,12788,__x64_sys_access,originals,True,compiled,,,False,True,False,False
+A,12789,__x64_sys_chdir,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12790,__x64_sys_fchdir,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12791,__x64_sys_chroot,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12794,__x64_sys_fchmod,originals,True,compiled,,,False,True,False,False
+A,12795,__x64_sys_fchmodat2,originals,True,compiled,,,False,True,False,False
+A,12796,do_fchmodat,originals,True,compiled,,,False,True,False,False
+A,12797,__x64_sys_fchmodat,originals,True,compiled,,,False,True,False,False
+A,12798,__x64_sys_chmod,originals,True,compiled,,,False,True,False,False
+A,12800,do_fchownat,originals,True,compiled,,,False,True,False,False
+A,12801,__x64_sys_fchownat,originals,True,compiled,,,False,True,False,False
+A,12802,__x64_sys_chown,originals,True,compiled,,,False,True,False,False
+A,12803,__x64_sys_lchown,originals,True,compiled,,,False,True,False,False
+A,12806,__x64_sys_fchown,originals,True,compiled,,,False,True,False,False
+A,12810,do_sys_open,originals,True,compiled,,,False,True,False,False
+A,12811,do_sys_openat2,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12812,__x64_sys_open,originals,True,compiled,,,False,True,False,False
+A,12813,__x64_sys_openat,originals,True,compiled,,,False,True,False,False
+A,12814,__x64_sys_openat2,originals,True,compiled,,,False,True,False,False
+A,12815,__x64_sys_creat,originals,True,compiled,,,False,True,False,False
+A,12816,__x64_sys_close,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12828,generic_write_check_limits,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12831,generic_file_llseek_size,originals,True,compiled,,,False,True,False,False
+A,12836,warn_unsupported,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12847,__x64_sys_lseek,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12851,__x64_sys_read,originals,True,compiled,,,False,True,False,False
+A,12853,__x64_sys_write,originals,True,compiled,,,False,True,False,False
+A,12855,__x64_sys_pread64,originals,True,compiled,,,False,True,False,False
+A,12857,__x64_sys_pwrite64,originals,True,compiled,,,False,True,False,False
+A,12858,__x64_sys_readv,originals,True,compiled,,,False,True,False,False
+A,12862,__x64_sys_writev,originals,True,compiled,,,False,True,False,False
+A,12865,__x64_sys_preadv,originals,True,compiled,,,False,True,False,False
+A,12867,__x64_sys_preadv2,originals,True,compiled,,,False,True,False,False
+A,12868,__x64_sys_pwritev,originals,True,compiled,,,False,True,False,False
+A,12870,__x64_sys_pwritev2,originals,True,compiled,,,False,True,False,False
+A,12871,__x64_sys_sendfile,originals,False,assembly-requirements,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,True,False,False,False
+A,12873,__x64_sys_sendfile64,originals,False,assembly-requirements,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,True,False,False,False
+A,12874,__x64_sys_copy_file_range,originals,True,compiled,,,False,True,False,False
+A,12876,fput,originals,True,compiled,,,False,True,False,False
+A,12877,__fput_deferred,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12878,file_free,originals,True,compiled,,,False,True,False,False
+A,12879,____fput,originals,True,compiled,,,False,True,False,False
+A,12881,__fput,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12883,flush_delayed_fput,originals,True,compiled,,,False,True,False,False
+A,12886,alloc_file_pseudo_noaccount,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12890,alloc_file_pseudo,originals,True,compiled,,,False,True,False,False
+A,12892,alloc_empty_file,originals,True,compiled,,,False,True,False,False
+A,12894,__initstub__kmod_file_table__446_176_init_fs_stat_sysctls5,originals,True,compiled,,,False,True,False,False
+A,12895,proc_nr_files,originals,True,compiled,,,False,True,False,False
+A,12896,__fput_sync,originals,True,compiled,,,False,True,False,False
+A,12898,fput_close_sync,originals,True,compiled,,,False,True,False,False
+A,12899,fput_close,originals,True,compiled,,,False,True,False,False
+A,12900,files_init,originals,True,compiled,,,False,True,False,False
+A,12902,vfs_get_tree,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12904,super_lock,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12905,thaw_super_locked,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12907,deactivate_locked_super,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12908,kill_super_notify,originals,True,compiled,,,False,True,False,False
+A,12909,__put_super,originals,True,compiled,,,False,True,False,False
+A,12910,destroy_super_rcu,originals,True,compiled,,,False,True,False,False
+A,12911,destroy_super_work,originals,True,compiled,,,False,True,False,False
+A,12912,super_setup_bdi_name,originals,True,compiled,,,False,True,False,False
+A,12914,sget_fc,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12915,alloc_super,originals,True,compiled,,,False,True,False,False
+A,12916,destroy_unused_super,originals,True,compiled,,,False,True,False,False
+A,12917,grab_super,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,12918,super_cache_scan,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12919,super_cache_count,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12924,sget,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12925,set_anon_super_fc,originals,True,compiled,,,False,True,False,False
+A,12926,set_anon_super,originals,True,compiled,,,False,True,False,False
+A,12929,kill_anon_super,originals,True,compiled,,,False,True,False,False
+A,12930,generic_shutdown_super,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12931,iterate_supers_type,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12934,vfs_get_super,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12938,get_anon_bdev,originals,True,compiled,,,False,True,False,False
+A,12939,freeze_super,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12940,free_anon_bdev,originals,True,compiled,,,False,True,False,False
+A,12941,drop_super_exclusive,originals,True,compiled,,,False,True,False,False
+A,12942,drop_super,originals,True,compiled,,,False,True,False,False
+A,12944,put_super,originals,True,compiled,,,False,True,False,False
+A,12947,__iterate_supers,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12948,user_get_super,originals,True,compiled,,,False,True,False,False
+A,12949,reconfigure_super,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12950,emergency_remount,originals,True,compiled,,,False,True,False,False
+A,12951,do_emergency_remount,originals,True,compiled,,,False,True,False,False
+A,12953,emergency_thaw_all,originals,True,compiled,,,False,True,False,False
+A,12954,do_thaw_all,originals,True,compiled,,,False,True,False,False
+A,12967,cdev_purge,originals,True,compiled,,,False,True,False,False
+A,12981,cd_forget,originals,True,compiled,,,False,True,False,False
+A,12984,chrdev_open,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12985,vfs_getattr_nosec,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,12986,generic_fillattr,originals,True,compiled,,,False,True,False,False
+A,12987,fill_mg_cmtime,originals,True,compiled,,,False,True,False,False
+A,12988,__do_trace_fill_mg_cmtime,originals,True,compiled,,,False,True,False,False
+A,12989,vfs_getattr,originals,True,compiled,,,False,True,False,False
+A,12990,inode_sub_bytes,originals,True,compiled,,,False,True,False,False
+A,12992,inode_get_bytes,originals,True,compiled,,,False,True,False,False
+A,12993,inode_add_bytes,originals,True,compiled,,,False,True,False,False
+A,12994,generic_fill_statx_attr,originals,True,compiled,,,False,True,False,False
+A,12995,generic_fill_statx_atomic_writes,originals,True,compiled,,,False,True,False,False
+A,12998,vfs_fstat,originals,True,compiled,,,False,True,False,False
+A,12999,vfs_fstatat,originals,True,compiled,,,False,True,False,False
+A,13000,vfs_statx,originals,True,compiled,,,False,True,False,False
+A,13001,vfs_statx_path,originals,True,compiled,,,False,True,False,False
+A,13002,__x64_sys_stat,originals,True,compiled,,,False,True,False,False
+A,13003,cp_old_stat,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13004,__x64_sys_lstat,originals,True,compiled,,,False,True,False,False
+A,13005,__x64_sys_fstat,originals,True,compiled,,,False,True,False,False
+A,13006,__x64_sys_newstat,originals,True,compiled,,,False,True,False,False
+A,13007,cp_new_stat,originals,True,compiled,,,False,True,False,False
+A,13008,__x64_sys_newlstat,originals,True,compiled,,,False,True,False,False
+A,13009,__x64_sys_newfstatat,originals,True,compiled,,,False,True,False,False
+A,13010,__x64_sys_newfstat,originals,True,compiled,,,False,True,False,False
+A,13011,__x64_sys_readlinkat,originals,True,compiled,,,False,True,False,False
+A,13012,do_readlinkat,originals,True,compiled,,,False,True,False,False
+A,13013,__x64_sys_readlink,originals,True,compiled,,,False,True,False,False
+A,13014,do_statx,originals,True,compiled,,,False,True,False,False
+A,13015,cp_statx,originals,True,compiled,,,False,True,False,False
+A,13016,do_statx_fd,originals,True,compiled,,,False,True,False,False
+A,13017,__x64_sys_statx,originals,True,compiled,,,False,True,False,False
+A,13018,would_dump,originals,True,compiled,,,False,True,False,False
+A,13019,unregister_binfmt,originals,True,compiled,,,False,True,False,False
+A,13020,setup_new_exec,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13026,acct_arg_size,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13027,open_exec,originals,True,compiled,,,False,True,False,False
+A,13028,do_open_execat,originals,True,compiled,,,False,True,False,False
+A,13029,finalize_exec,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13032,begin_new_exec,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13033,__do_trace_sched_prepare_exec,originals,True,compiled,,,False,True,False,False
+A,13034,exec_mmap,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13035,unshare_sighand,originals,True,compiled,,,False,True,False,False
+A,13039,__do_trace_task_rename,originals,True,compiled,,,False,True,False,False
+A,13040,__register_binfmt,originals,True,compiled,,,False,True,False,False
+A,13041,__initstub__kmod_exec__755_2003_init_fs_exec_sysctls5,originals,True,compiled,,,False,True,False,False
+A,13042,proc_dointvec_minmax_coredump,originals,True,compiled,,,False,True,False,False
+A,13044,kernel_execve,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13045,alloc_bprm,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13049,bprm_execve,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13051,__do_trace_sched_process_exec,originals,True,compiled,,,False,True,False,False
+A,13052,__x64_sys_execve,originals,True,compiled,,,False,True,False,False
+A,13053,do_execveat_common,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13056,__x64_sys_execveat,originals,True,compiled,,,False,True,False,False
+A,13063,init_pipe_fs,originals,True,compiled,,,False,True,False,False
+A,13064,proc_dopipe_max_size,originals,True,compiled,,,False,True,False,False
+A,13065,do_proc_uint_conv_pipe_maxsz,originals,True,compiled,,,False,True,False,False
+A,13066,pipefs_init_fs_context,originals,True,compiled,,,False,True,False,False
+A,13069,account_pipe_buffers,originals,True,compiled,,,False,True,False,False
+A,13073,alloc_pipe_info,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13074,free_pipe_info,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13076,put_pipe_info,originals,True,compiled,,,False,True,False,False
+A,13077,anon_pipe_read,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13078,anon_pipe_write,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13081,fifo_open,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13082,pipe_release,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13084,wait_for_partner,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13090,__x64_sys_pipe2,originals,True,compiled,,,False,True,False,False
+A,13092,__x64_sys_pipe,originals,True,compiled,,,False,True,False,False
+A,13093,pipe_wait_readable,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13094,pipe_wait_writable,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13096,pipe_resize_ring,originals,True,compiled,,,False,True,False,False
+A,13101,vfs_unlink,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13102,may_delete_dentry,originals,True,compiled,,,False,True,False,False
+A,13103,inode_permission,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13108,vfs_rmdir,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13109,vfs_rename,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13110,dont_mount,originals,True,compiled,,,False,True,False,False
+A,13111,vfs_readlink,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13116,path_init,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13117,link_path_walk,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13123,__legitimize_path,originals,True,compiled,,,False,True,False,False
+A,13126,handle_dots,originals,True,compiled,,,False,True,False,False
+A,13127,lookup_fast,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13128,lookup_slow,originals,True,compiled,,,False,True,False,False
+A,13131,try_to_unlazy_next,originals,True,compiled,,,False,True,False,False
+A,13132,__traverse_mounts,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13137,set_root.14227,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13138,path_get,originals,True,compiled,,,False,True,False,False
+A,13139,__lookup_slow,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13142,vfs_path_lookup,originals,True,compiled,,,False,True,False,False
+A,13144,filename_lookup,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13145,putname,originals,True,compiled,,,False,True,False,False
+A,13146,path_lookupat,originals,True,compiled,,,False,True,False,False
+A,13147,handle_lookup_down,originals,True,compiled,,,False,True,False,False
+A,13152,vfs_link,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13153,vfs_get_link,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13155,user_path_at,originals,True,compiled,,,False,True,False,False
+A,13156,do_getname,originals,True,compiled,,,False,True,False,False
+A,13157,getname_long,originals,True,compiled,,,False,True,False,False
+A,13158,try_lookup_noperm,originals,True,compiled,,,False,True,False,False
+A,13159,lookup_noperm_common,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13161,start_renaming_two_dentries,originals,True,compiled,,,False,True,False,False
+A,13165,start_renaming_dentry,originals,True,compiled,,,False,True,False,False
+A,13166,lookup_one_common,originals,True,compiled,,,False,True,False,False
+A,13167,lookup_one_qstr_excl,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13168,lookup_dcache,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13169,start_renaming,originals,True,compiled,,,False,True,False,False
+A,13170,__start_renaming,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13171,start_removing_user_path_at,originals,True,compiled,,,False,True,False,False
+A,13172,__start_removing_path,originals,True,compiled,,,False,True,False,False
+A,13173,__start_dirop,originals,True,compiled,,,False,True,False,False
+A,13174,start_removing_noperm,originals,True,compiled,,,False,True,False,False
+A,13175,start_removing_killable,originals,True,compiled,,,False,True,False,False
+A,13176,start_removing_dentry,originals,True,compiled,,,False,True,False,False
+A,13177,start_removing,originals,True,compiled,,,False,True,False,False
+A,13178,start_creating_user_path,originals,True,compiled,,,False,True,False,False
+A,13179,filename_create,originals,True,compiled,,,False,True,False,False
+A,13180,start_creating_path,originals,True,compiled,,,False,True,False,False
+A,13181,start_creating_noperm,originals,True,compiled,,,False,True,False,False
+A,13182,start_creating_killable,originals,True,compiled,,,False,True,False,False
+A,13183,start_creating_dentry,originals,True,compiled,,,False,True,False,False
+A,13184,start_creating,originals,True,compiled,,,False,True,False,False
+A,13185,page_get_link,originals,True,compiled,,,False,True,False,False
+A,13186,__page_get_link,originals,True,compiled,,,False,True,False,False
+A,13189,page_readlink,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13190,page_get_link_raw,originals,True,compiled,,,False,True,False,False
+A,13191,lookup_one_unlocked,originals,True,compiled,,,False,True,False,False
+A,13192,lookup_one_positive_unlocked,originals,True,compiled,,,False,True,False,False
+A,13193,lookup_one_positive_killable,originals,True,compiled,,,False,True,False,False
+A,13194,lookup_one,originals,True,compiled,,,False,True,False,False
+A,13195,lookup_noperm_unlocked,originals,True,compiled,,,False,True,False,False
+A,13196,lookup_noperm_positive_unlocked,originals,True,compiled,,,False,True,False,False
+A,13197,lookup_noperm,originals,True,compiled,,,False,True,False,False
+A,13199,vfs_tmpfile,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13201,kern_path,originals,True,compiled,,,False,True,False,False
+A,13204,follow_up,originals,True,compiled,,,False,True,False,False
+A,13205,follow_down_one,originals,True,compiled,,,False,True,False,False
+A,13209,dentry_create,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13211,atomic_open,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13212,__initstub__kmod_namei__483_1249_init_fs_namei_sysctls5,originals,True,compiled,,,False,True,False,False
+A,13213,filename_init,originals,True,compiled,,,False,True,False,False
+A,13216,__getname_maybe_null,originals,False,codegen,codegen: only small returns supported,codegen: only small returns supported,True,False,False,False
+A,13217,delayed_getname,originals,True,compiled,,,False,True,False,False
+A,13218,delayed_getname_uflags,originals,True,compiled,,,False,True,False,False
+A,13219,putname_to_delayed,originals,True,compiled,,,False,True,False,False
+A,13220,dismiss_delayed_filename,originals,True,compiled,,,False,True,False,False
+A,13221,complete_getname,originals,True,compiled,,,False,True,False,False
+A,13224,start_dirop,originals,True,compiled,,,False,True,False,False
+A,13225,kern_path_parent,originals,True,compiled,,,False,True,False,False
+A,13226,start_removing_path,originals,True,compiled,,,False,True,False,False
+A,13227,path_pts,originals,True,compiled,,,False,True,False,False
+A,13229,do_file_open,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13230,path_openat,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13231,do_tmpfile,originals,True,compiled,,,False,True,False,False
+A,13233,lookup_open,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13234,do_file_open_root,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13235,filename_mknodat,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13236,__x64_sys_mknodat,originals,True,compiled,,,False,True,False,False
+A,13237,__x64_sys_mknod,originals,True,compiled,,,False,True,False,False
+A,13238,filename_mkdirat,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13239,__x64_sys_mkdirat,originals,True,compiled,,,False,True,False,False
+A,13240,__x64_sys_mkdir,originals,True,compiled,,,False,True,False,False
+A,13241,filename_rmdir,originals,True,compiled,,,False,True,False,False
+A,13242,__x64_sys_rmdir,originals,True,compiled,,,False,True,False,False
+A,13243,filename_unlinkat,originals,True,compiled,,,False,True,False,False
+A,13244,__x64_sys_unlinkat,originals,True,compiled,,,False,True,False,False
+A,13245,__x64_sys_unlink,originals,True,compiled,,,False,True,False,False
+A,13246,filename_symlinkat,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13247,__x64_sys_symlinkat,originals,True,compiled,,,False,True,False,False
+A,13248,__x64_sys_symlink,originals,True,compiled,,,False,True,False,False
+A,13249,filename_linkat,originals,True,compiled,,,False,True,False,False
+A,13250,__x64_sys_linkat,originals,True,compiled,,,False,True,False,False
+A,13251,__x64_sys_link,originals,True,compiled,,,False,True,False,False
+A,13252,filename_renameat2,originals,True,compiled,,,False,True,False,False
+A,13253,__x64_sys_renameat2,originals,True,compiled,,,False,True,False,False
+A,13254,__x64_sys_renameat,originals,True,compiled,,,False,True,False,False
+A,13255,__x64_sys_rename,originals,True,compiled,,,False,True,False,False
+A,13257,kill_fasync,originals,True,compiled,,,False,True,False,False
+A,13258,send_sigio,originals,True,compiled,,,False,True,False,False
+A,13259,send_sigio_to_task,originals,True,compiled,,,False,True,False,False
+A,13262,fasync_remove_entry,originals,True,compiled,,,False,True,False,False
+A,13263,fasync_insert_entry,originals,True,compiled,,,False,True,False,False
+A,13265,__f_setown,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13266,__initstub__kmod_fcntl__461_1183_fcntl_init6,originals,True,compiled,,,False,True,False,False
+A,13269,f_getown,originals,True,compiled,,,False,True,False,False
+A,13270,__x64_sys_fcntl,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13272,send_sigurg,originals,True,compiled,,,False,True,False,False
+A,13273,send_sigurg_to_task,originals,True,compiled,,,False,True,False,False
+A,13276,fiemap_prep,originals,True,compiled,,,False,True,False,False
+A,13277,fiemap_fill_next_extent,originals,True,compiled,,,False,True,False,False
+A,13278,__x64_sys_ioctl,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13282,wrap_directory_iterator,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13283,iterate_dir,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13284,__x64_sys_old_readdir,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13285,fillonedir,originals,True,compiled,,,False,True,False,False
+A,13286,__x64_sys_getdents,originals,False,assembly-requirements,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,True,False,False,False
+A,13287,filldir,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13288,__x64_sys_getdents64,originals,False,assembly-requirements,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,True,False,False,False
+A,13289,filldir64,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13290,poll_initwait,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13291,__pollwait,originals,True,compiled,,,False,True,False,False
+A,13292,pollwake,originals,True,compiled,,,False,True,False,False
+A,13293,poll_freewait,originals,True,compiled,,,False,True,False,False
+A,13294,select_estimate_accuracy,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13295,poll_select_set_timeout,originals,True,compiled,,,False,True,False,False
+A,13296,core_sys_select,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13297,do_select,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13299,__x64_sys_select,originals,True,compiled,,,False,True,False,False
+A,13300,poll_select_finish,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13301,__x64_sys_pselect6,originals,True,compiled,,,False,True,False,False
+A,13302,__x64_sys_poll,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13303,do_sys_poll,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13304,do_restart_poll,originals,True,compiled,,,False,True,False,False
+A,13305,__x64_sys_ppoll,originals,True,compiled,,,False,True,False,False
+A,13308,take_dentry_name_snapshot,originals,True,compiled,,,False,True,False,False
+A,13309,release_dentry_name_snapshot,originals,True,compiled,,,False,True,False,False
+A,13310,shrink_dentry_list,originals,True,compiled,,,False,True,False,False
+A,13311,lock_for_kill,originals,True,compiled,,,False,True,False,False
+A,13312,dentry_free,originals,True,compiled,,,False,True,False,False
+A,13313,__dentry_kill,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13314,d_lru_del,originals,True,compiled,,,False,True,False,False
+A,13316,dentry_unlink_inode,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13317,__d_free_external,originals,True,compiled,,,False,True,False,False
+A,13318,__d_free,originals,True,compiled,,,False,True,False,False
+A,13319,shrink_dcache_sb,originals,True,compiled,,,False,True,False,False
+A,13320,dentry_lru_isolate_shrink,originals,True,compiled,,,False,True,False,False
+A,13322,shrink_dcache_tree,originals,True,compiled,,,False,True,False,False
+A,13324,select_collect,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13325,d_walk,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13326,select_collect2,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13327,to_shrink_list,originals,True,compiled,,,False,True,False,False
+A,13330,path_has_submounts,originals,True,compiled,,,False,True,False,False
+A,13332,is_subdir,originals,True,compiled,,,False,True,False,False
+A,13334,fast_dput,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13335,finish_dput,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13336,d_lru_add,originals,True,compiled,,,False,True,False,False
+A,13337,dget_parent,originals,True,compiled,,,False,True,False,False
+A,13339,d_mark_tmpfile,originals,True,compiled,,,False,True,False,False
+A,13340,d_instantiate,originals,True,compiled,,,False,True,False,False
+A,13344,d_splice_alias_ops,originals,True,compiled,,,False,True,False,False
+A,13346,__d_move,originals,True,compiled,,,False,True,False,False
+A,13347,__d_add,originals,True,compiled,,,False,True,False,False
+A,13350,d_same_name,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13351,d_rehash,originals,True,compiled,,,False,True,False,False
+A,13352,d_prune_aliases,originals,True,compiled,,,False,True,False,False
+A,13353,d_dispose_if_unused,originals,True,compiled,,,False,True,False,False
+A,13354,d_parent_ino,originals,True,compiled,,,False,True,False,False
+A,13356,__d_obtain_alias,originals,True,compiled,,,False,True,False,False
+A,13357,d_find_any_alias,originals,True,compiled,,,False,True,False,False
+A,13358,__d_alloc,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13360,d_move,originals,True,compiled,,,False,True,False,False
+A,13361,d_mark_tmpfile_name,originals,True,compiled,,,False,True,False,False
+A,13362,d_mark_dontcache,originals,True,compiled,,,False,True,False,False
+A,13363,d_make_root,originals,True,compiled,,,False,True,False,False
+A,13364,d_make_persistent,originals,True,compiled,,,False,True,False,False
+A,13365,d_make_discardable,originals,True,compiled,,,False,True,False,False
+A,13366,d_lookup,originals,True,compiled,,,False,True,False,False
+A,13367,__d_lookup,originals,True,compiled,,,False,True,False,False
+A,13368,d_invalidate,originals,True,compiled,,,False,True,False,False
+A,13370,d_instantiate_new,originals,True,compiled,,,False,True,False,False
+A,13371,d_find_alias,originals,True,compiled,,,False,True,False,False
+A,13372,d_exchange,originals,True,compiled,,,False,True,False,False
+A,13373,d_drop,originals,True,compiled,,,False,True,False,False
+A,13374,d_delete,originals,True,compiled,,,False,True,False,False
+A,13375,d_alloc_parallel,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13376,__d_lookup_rcu,originals,True,compiled,,,False,True,False,False
+A,13377,__d_lookup_rcu_op_compare,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13378,d_alloc_name,originals,True,compiled,,,False,True,False,False
+A,13379,d_alloc,originals,True,compiled,,,False,True,False,False
+A,13380,d_alloc_anon,originals,True,compiled,,,False,True,False,False
+A,13381,d_add_ci,originals,True,compiled,,,False,True,False,False
+A,13382,d_hash_and_lookup,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13383,__d_lookup_unhash_wake,originals,True,compiled,,,False,True,False,False
+A,13384,d_add,originals,True,compiled,,,False,True,False,False
+A,13386,init_fs_dcache_sysctls,originals,True,compiled,,,False,True,False,False
+A,13387,proc_nr_dentry,originals,True,compiled,,,False,True,False,False
+A,13389,dput_to_list,originals,True,compiled,,,False,True,False,False
+A,13390,d_find_alias_rcu,originals,True,compiled,,,False,True,False,False
+A,13391,prune_dcache_sb,originals,True,compiled,,,False,True,False,False
+A,13392,dentry_lru_isolate,originals,True,compiled,,,False,True,False,False
+A,13393,d_set_mounted,originals,True,compiled,,,False,True,False,False
+A,13394,shrink_dcache_for_umount,originals,True,compiled,,,False,True,False,False
+A,13397,d_alloc_cursor,originals,True,compiled,,,False,True,False,False
+A,13398,d_alloc_pseudo,originals,True,compiled,,,False,True,False,False
+A,13402,vfs_caches_init,originals,True,compiled,,,False,True,False,False
+A,13403,dcache_init,originals,True,compiled,,,False,True,False,False
+A,13404,trace_raw_output_ctime,originals,True,compiled,,,False,True,False,False
+A,13405,trace_raw_output_fill_mg_cmtime,originals,True,compiled,,,False,True,False,False
+A,13406,trace_raw_output_ctime_ns_xchg,originals,True,compiled,,,False,True,False,False
+A,13407,trace_event_raw_event_fill_mg_cmtime,originals,True,compiled,,,False,True,False,False
+A,13408,perf_trace_fill_mg_cmtime,originals,True,compiled,,,False,True,False,False
+A,13410,perf_trace_ctime_ns_xchg,originals,True,compiled,,,False,True,False,False
+A,13411,trace_event_raw_event_ctime,originals,True,compiled,,,False,True,False,False
+A,13412,perf_trace_ctime,originals,True,compiled,,,False,True,False,False
+A,13413,__traceiter_inode_set_ctime_to_ts,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13415,__traceiter_fill_mg_cmtime,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13417,__traceiter_ctime_xchg_skip,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13422,__bpf_trace_ctime,originals,True,compiled,,,False,True,False,False
+A,13423,__bpf_trace_fill_mg_cmtime,originals,True,compiled,,,False,True,False,False
+A,13425,wait_on_new_inode,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13427,unlock_new_inode,originals,True,compiled,,,False,True,False,False
+A,13432,current_time,originals,True,compiled,,,False,True,False,False
+A,13433,inode_set_ctime_current,originals,True,compiled,,,False,True,False,False
+A,13435,inode_set_ctime_to_ts,originals,True,compiled,,,False,True,False,False
+A,13436,__do_trace_ctime_xchg_skip,originals,True,compiled,,,False,True,False,False
+A,13437,__do_trace_ctime_ns_xchg,originals,True,compiled,,,False,True,False,False
+A,13438,__do_trace_inode_set_ctime_to_ts,originals,True,compiled,,,False,True,False,False
+A,13440,new_inode,originals,True,compiled,,,False,True,False,False
+A,13451,iunique,originals,True,compiled,,,False,True,False,False
+A,13453,iput,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13454,__inode_lru_list_add,originals,True,compiled,,,False,True,False,False
+A,13455,evict,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13456,clear_inode,originals,True,compiled,,,False,True,False,False
+A,13457,__remove_inode_hash,originals,True,compiled,,,False,True,False,False
+A,13458,destroy_inode,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13459,i_callback,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13460,insert_inode_locked,originals,True,compiled,,,False,True,False,False
+A,13461,__wait_on_freeing_inode,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13463,inode_insert5,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13464,find_inode,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13466,inode_set_ctime_deleg,originals,True,compiled,,,False,True,False,False
+A,13467,inode_sb_list_add,originals,True,compiled,,,False,True,False,False
+A,13474,inode_dio_wait_interruptible,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13475,inode_dio_wait,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13477,inode_bit_waitqueue,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13481,ilookup,originals,True,compiled,,,False,True,False,False
+A,13482,find_inode_fast,originals,True,compiled,,,False,True,False,False
+A,13483,ilookup5_nowait,originals,True,compiled,,,False,True,False,False
+A,13486,igrab,originals,True,compiled,,,False,True,False,False
+A,13487,iget_locked,originals,True,compiled,,,False,True,False,False
+A,13493,find_inode_nowait,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13498,evict_inodes,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13499,dispose_list,originals,True,compiled,,,False,True,False,False
+A,13501,discard_new_inode,originals,True,compiled,,,False,True,False,False
+A,13504,__insert_inode_hash,originals,True,compiled,,,False,True,False,False
+A,13505,__initstub__kmod_inode__627_209_init_fs_inode_sysctlsearly,originals,True,compiled,,,False,True,False,False
+A,13506,proc_nr_inodes,originals,True,compiled,,,False,True,False,False
+A,13512,prune_icache_sb,originals,True,compiled,,,False,True,False,False
+A,13513,inode_lru_isolate,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13514,inode_unpin_lru_isolating,originals,True,compiled,,,False,True,False,False
+A,13516,inode_init,originals,True,compiled,,,False,True,False,False
+A,13521,inode_newsize_ok,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13551,alloc_fd,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13553,put_unused_fd,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13555,fd_install_slowpath,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13556,expand_files,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13558,free_fdtable_rcu,originals,True,compiled,,,False,True,False,False
+A,13560,iterate_fd,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13565,fget_task_next,originals,True,compiled,,,False,True,False,False
+A,13570,close_fd,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13572,__file_ref_put,originals,True,compiled,,,False,True,False,False
+A,13573,__file_ref_put_badval,originals,True,compiled,,,False,True,False,False
+A,13574,dup_fd,originals,True,compiled,,,False,True,False,False
+A,13575,sane_fdtable_size,originals,True,compiled,,,False,True,False,False
+A,13577,exit_files,originals,True,compiled,,,False,True,False,False
+A,13579,__x64_sys_close_range,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13580,file_close_fd,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13581,do_close_on_exec,originals,True,compiled,,,False,True,False,False
+A,13582,fget_task,originals,True,compiled,,,False,True,False,False
+A,13587,set_close_on_exec,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13589,replace_fd,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13590,do_dup2,originals,True,compiled,,,False,True,False,False
+A,13592,__x64_sys_dup3,originals,True,compiled,,,False,True,False,False
+A,13593,ksys_dup3,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13594,__x64_sys_dup2,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13596,__x64_sys_dup,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13598,unregister_filesystem,originals,True,compiled,,,False,True,False,False
+A,13599,register_filesystem,originals,True,compiled,,,False,True,False,False
+A,13601,get_fs_type,originals,True,compiled,,,False,True,False,False
+A,13603,filesystems_proc_show,originals,True,compiled,,,False,True,False,False
+A,13606,list_bdev_fs_names,originals,True,compiled,,,False,True,False,False
+A,13611,vfs_kern_mount,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13614,alloc_vfsmnt,originals,True,compiled,,,False,True,False,False
+A,13615,setup_mnt,originals,True,compiled,,,False,True,False,False
+A,13616,path_is_under,originals,True,compiled,,,False,True,False,False
+A,13622,mnt_add_to_ns,originals,True,compiled,,,False,True,False,False
+A,13623,put_mnt_ns,originals,True,compiled,,,False,True,False,False
+A,13624,umount_tree,originals,True,compiled,,,False,True,False,False
+A,13625,namespace_unlock,originals,True,compiled,,,False,True,False,False
+A,13626,free_mnt_ns,originals,True,compiled,,,False,True,False,False
+A,13627,mnt_ns_release_rcu,originals,True,compiled,,,False,True,False,False
+A,13629,__umount_mnt,originals,True,compiled,,,False,True,False,False
+A,13630,maybe_free_mountpoint,originals,True,compiled,,,False,True,False,False
+A,13631,mntput_no_expire_slowpath,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13633,__cleanup_mnt,originals,True,compiled,,,False,True,False,False
+A,13634,cleanup_mnt,originals,True,compiled,,,False,True,False,False
+A,13636,delayed_free_vfsmnt,originals,True,compiled,,,False,True,False,False
+A,13637,free_vfsmnt,originals,True,compiled,,,False,True,False,False
+A,13639,mntns_get,originals,True,compiled,,,False,True,False,False
+A,13649,mnt_set_expiry,originals,True,compiled,,,False,True,False,False
+A,13653,may_umount_tree,originals,True,compiled,,,False,True,False,False
+A,13654,may_umount,originals,True,compiled,,,False,True,False,False
+A,13655,mark_mounts_for_expiry,originals,True,compiled,,,False,True,False,False
+A,13663,clone_mnt,originals,True,compiled,,,False,True,False,False
+A,13666,__initstub__kmod_namespace__543_6532_init_fs_namespace_sysctls5,originals,True,compiled,,,False,True,False,False
+A,13667,mnt_release_group_id,originals,True,compiled,,,False,True,False,False
+A,13669,sb_prepare_remount_readonly,originals,True,compiled,,,False,True,False,False
+A,13670,__legitimize_mnt,originals,True,compiled,,,False,True,False,False
+A,13672,__is_local_mountpoint,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13674,mnt_change_mountpoint,originals,True,compiled,,,False,True,False,False
+A,13678,__detach_mounts,originals,True,compiled,,,False,True,False,False
+A,13681,path_umount,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13682,__x64_sys_umount,originals,True,compiled,,,False,True,False,False
+A,13684,__x64_sys_oldumount,originals,True,compiled,,,False,True,False,False
+A,13688,copy_tree,originals,True,compiled,,,False,True,False,False
+A,13691,dissolve_on_fput,originals,True,compiled,,,False,True,False,False
+A,13692,has_locked_children,originals,True,compiled,,,False,True,False,False
+A,13694,__x64_sys_open_tree,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13695,vfs_open_tree,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13696,open_new_namespace,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13698,lock_mount_exact,originals,True,compiled,,,False,True,False,False
+A,13700,__unlock_mount,originals,True,compiled,,,False,True,False,False
+A,13701,get_mountpoint,originals,True,compiled,,,False,True,False,False
+A,13705,attach_recursive_mnt,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13706,invent_group_ids,originals,True,compiled,,,False,True,False,False
+A,13707,cleanup_group_ids,originals,True,compiled,,,False,True,False,False
+A,13708,path_mount,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13710,set_mount_attributes,originals,True,compiled,,,False,True,False,False
+A,13712,do_lock_mount,originals,True,compiled,,,False,True,False,False
+A,13715,do_new_mount,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13716,mount_too_revealing,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13722,copy_mnt_ns,originals,True,compiled,,,False,True,False,False
+A,13723,__x64_sys_mount,originals,False,codegen,"codegen: only small returns supported
+
+bpf_natural_spills __x64_sys_mount slots=#","codegen: only small returns supported
+
+bpf_natural_spills __x64_sys_mount slots=#",True,False,False,False
+A,13724,__x64_sys_fsmount,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13726,__x64_sys_move_mount,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13729,path_pivot_root,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13731,touch_mnt_namespace,originals,True,compiled,,,False,True,False,False
+A,13732,__x64_sys_pivot_root,originals,True,compiled,,,False,True,False,False
+A,13733,__x64_sys_mount_setattr,originals,True,compiled,,,False,True,False,False
+A,13735,do_mount_setattr,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13736,__x64_sys_open_tree_attr,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13738,__x64_sys_statmount,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13739,copy_mnt_id_req,originals,False,codegen,"codegen: only small returns supported
+
+bpf_natural_spills copy_mnt_id_req slots=#","codegen: only small returns supported
+
+bpf_natural_spills copy_mnt_id_req slots=#",True,False,False,False
+A,13741,grab_requested_root,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13742,statmount_string,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13743,__x64_sys_listmount,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13744,mnt_init,originals,True,compiled,,,False,True,False,False
+A,13745,init_mount_tree,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13747,current_chrooted,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13751,m_next,originals,True,compiled,,,False,True,False,False
+A,13761,seq_vprintf,originals,True,compiled,,,False,True,False,False
+A,13764,seq_read_iter,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13771,seq_printf,originals,True,compiled,,,False,True,False,False
+A,13778,seq_list_start_rcu,originals,True,compiled,,,False,True,False,False
+A,13779,seq_list_start_head_rcu,originals,True,compiled,,,False,True,False,False
+A,13780,seq_list_start_head,originals,True,compiled,,,False,True,False,False
+A,13781,seq_list_start,originals,True,compiled,,,False,True,False,False
+A,13782,seq_list_next_rcu,originals,True,compiled,,,False,True,False,False
+A,13783,seq_list_next,originals,True,compiled,,,False,True,False,False
+A,13784,seq_hlist_start_rcu,originals,True,compiled,,,False,True,False,False
+A,13785,seq_hlist_start_percpu,originals,True,compiled,,,False,True,False,False
+A,13786,seq_hlist_start_head_rcu,originals,True,compiled,,,False,True,False,False
+A,13787,seq_hlist_start_head,originals,True,compiled,,,False,True,False,False
+A,13788,seq_hlist_start,originals,True,compiled,,,False,True,False,False
+A,13789,seq_hlist_next_rcu,originals,True,compiled,,,False,True,False,False
+A,13790,seq_hlist_next_percpu,originals,True,compiled,,,False,True,False,False
+A,13791,seq_hlist_next,originals,True,compiled,,,False,True,False,False
+A,13800,seq_file_init,originals,True,compiled,,,False,True,False,False
+A,13818,import_xattr_name,originals,True,compiled,,,False,True,False,False
+A,13819,setxattr_copy,originals,True,compiled,,,False,True,False,False
+A,13820,file_setxattr,originals,True,compiled,,,False,True,False,False
+A,13821,do_setxattr,originals,True,compiled,,,False,True,False,False
+A,13822,filename_setxattr,originals,True,compiled,,,False,True,False,False
+A,13823,__x64_sys_setxattrat,originals,True,compiled,,,False,True,False,False
+A,13824,path_setxattrat,originals,True,compiled,,,False,True,False,False
+A,13825,__x64_sys_setxattr,originals,True,compiled,,,False,True,False,False
+A,13826,__x64_sys_lsetxattr,originals,True,compiled,,,False,True,False,False
+A,13827,__x64_sys_fsetxattr,originals,True,compiled,,,False,True,False,False
+A,13828,file_getxattr,originals,True,compiled,,,False,True,False,False
+A,13829,do_getxattr,originals,True,compiled,,,False,True,False,False
+A,13830,filename_getxattr,originals,True,compiled,,,False,True,False,False
+A,13831,__x64_sys_getxattrat,originals,True,compiled,,,False,True,False,False
+A,13832,path_getxattrat,originals,True,compiled,,,False,True,False,False
+A,13833,__x64_sys_getxattr,originals,True,compiled,,,False,True,False,False
+A,13834,__x64_sys_lgetxattr,originals,True,compiled,,,False,True,False,False
+A,13835,__x64_sys_fgetxattr,originals,True,compiled,,,False,True,False,False
+A,13836,__x64_sys_listxattrat,originals,True,compiled,,,False,True,False,False
+A,13837,path_listxattrat,originals,True,compiled,,,False,True,False,False
+A,13839,__x64_sys_listxattr,originals,True,compiled,,,False,True,False,False
+A,13840,__x64_sys_llistxattr,originals,True,compiled,,,False,True,False,False
+A,13841,__x64_sys_flistxattr,originals,True,compiled,,,False,True,False,False
+A,13842,__x64_sys_removexattrat,originals,True,compiled,,,False,True,False,False
+A,13843,path_removexattrat,originals,True,compiled,,,False,True,False,False
+A,13845,__x64_sys_removexattr,originals,True,compiled,,,False,True,False,False
+A,13846,__x64_sys_lremovexattr,originals,True,compiled,,,False,True,False,False
+A,13847,__x64_sys_fremovexattr,originals,True,compiled,,,False,True,False,False
+A,13851,simple_xattr_free_rcu,originals,True,compiled,,,False,True,False,False
+A,13852,simple_xattr_rcu_free,originals,True,compiled,,,False,True,False,False
+A,13854,simple_xattr_get,originals,True,compiled,,,False,True,False,False
+A,13855,simple_xattr_hashfn,originals,True,compiled,,,False,True,False,False
+A,13857,sx_hashfn,originals,True,compiled,,,False,True,False,False
+A,13859,simple_xattr_set,originals,True,compiled,,,False,True,False,False
+A,13861,simple_xattr_obj_hashfn,originals,True,compiled,,,False,True,False,False
+A,13864,rht_assign_unlock,originals,False,assembly-requirements,assembly: opcode=STI; effect instruction requires its lowering: STI,assembly: opcode=STI; effect instruction requires its lowering: STI,True,False,False,False
+A,13865,simple_xattr_set_limited,originals,True,compiled,,,False,True,False,False
+A,13866,simple_xattr_list,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13867,simple_xattr_add,originals,False,assembly-requirements,assembly: opcode=CLI; effect instruction requires its lowering: CLI,assembly: opcode=CLI; effect instruction requires its lowering: CLI,True,False,False,False
+A,13868,simple_xattrs_free,originals,True,compiled,,,False,True,False,False
+A,13878,simple_transaction_get,originals,True,compiled,,,False,True,False,False
+A,13880,simple_statfs,originals,True,compiled,,,False,True,False,False
+A,13881,simple_start_creating,originals,True,compiled,,,False,True,False,False
+A,13884,simple_empty,originals,True,compiled,,,False,True,False,False
+A,13889,simple_remove_by_name,originals,True,compiled,,,False,True,False,False
+A,13890,__simple_recursive_removal,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13891,find_next_child,originals,True,compiled,,,False,True,False,False
+A,13892,simple_release_fs,originals,True,compiled,,,False,True,False,False
+A,13894,simple_pin_fs,originals,True,compiled,,,False,True,False,False
+A,13896,simple_lookup,originals,True,compiled,,,False,True,False,False
+A,13899,simple_getattr,originals,True,compiled,,,False,True,False,False
+A,13902,simple_fill_super,originals,True,compiled,,,False,True,False,False
+A,13903,dcache_dir_lseek,originals,True,compiled,,,False,True,False,False
+A,13905,dcache_readdir,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13909,scan_positives,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,13928,pseudo_fs_fill_super,originals,True,compiled,,,False,True,False,False
+A,13937,simple_offset_init,originals,True,compiled,,,False,True,False,False
+A,13938,simple_offset_add,originals,True,compiled,,,False,True,False,False
+A,13939,simple_offset_remove,originals,True,compiled,,,False,True,False,False
+A,13940,simple_offset_rename,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13941,simple_offset_rename_exchange,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13942,simple_offset_destroy,originals,True,compiled,,,False,True,False,False
+A,13943,make_empty_dir_inode,originals,True,compiled,,,False,True,False,False
+A,13945,empty_dir_readdir,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13949,is_empty_dir_inode,originals,True,compiled,,,False,True,False,False
+A,13950,stashed_dentry_get,originals,True,compiled,,,False,True,False,False
+A,13951,stash_dentry,originals,False,assembly-requirements,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,True,False,False,False
+A,13952,path_from_stashed,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13955,offset_readdir,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,13958,find_positive_dentry,originals,True,compiled,,,False,True,False,False
+A,13959,trace_raw_output_writeback_work_class,originals,True,compiled,,,False,True,False,False
+A,13960,trace_raw_output_writeback_write_inode_template,originals,True,compiled,,,False,True,False,False
+A,13961,trace_raw_output_writeback_class,originals,True,compiled,,,False,True,False,False
+A,13962,trace_raw_output_writeback_single_inode_template,originals,True,compiled,,,False,True,False,False
+A,13963,trace_raw_output_writeback_sb_inodes_requeue,originals,True,compiled,,,False,True,False,False
+A,13964,trace_raw_output_writeback_queue_io,originals,True,compiled,,,False,True,False,False
+A,13965,trace_raw_output_writeback_pages_written,originals,True,compiled,,,False,True,False,False
+A,13966,trace_raw_output_writeback_dirty_inode_template,originals,True,compiled,,,False,True,False,False
+A,13967,trace_raw_output_writeback_inode_template,originals,True,compiled,,,False,True,False,False
+A,13968,trace_raw_output_writeback_folio_template,originals,True,compiled,,,False,True,False,False
+A,13969,trace_raw_output_writeback_bdi_register,originals,True,compiled,,,False,True,False,False
+A,13970,trace_raw_output_wbc_class,originals,True,compiled,,,False,True,False,False
+A,13971,trace_raw_output_global_dirty_state,originals,True,compiled,,,False,True,False,False
+A,13973,perf_trace_writeback_write_inode_template,originals,True,compiled,,,False,True,False,False
+A,13975,perf_trace_writeback_work_class,originals,True,compiled,,,False,True,False,False
+A,13977,perf_trace_writeback_single_inode_template,originals,True,compiled,,,False,True,False,False
+A,13979,perf_trace_writeback_sb_inodes_requeue,originals,True,compiled,,,False,True,False,False
+A,13981,perf_trace_writeback_queue_io,originals,True,compiled,,,False,True,False,False
+A,13983,perf_trace_writeback_pages_written,originals,True,compiled,,,False,True,False,False
+A,13985,perf_trace_writeback_inode_template,originals,True,compiled,,,False,True,False,False
+A,13987,perf_trace_writeback_folio_template,originals,True,compiled,,,False,True,False,False
+A,13989,perf_trace_writeback_dirty_inode_template,originals,True,compiled,,,False,True,False,False
+A,13991,perf_trace_writeback_class,originals,True,compiled,,,False,True,False,False
+A,13993,perf_trace_writeback_bdi_register,originals,True,compiled,,,False,True,False,False
+A,13995,perf_trace_wbc_class,originals,True,compiled,,,False,True,False,False
+A,13997,perf_trace_global_dirty_state,originals,True,compiled,,,False,True,False,False
+A,13999,perf_trace_bdi_dirty_ratelimit,originals,True,compiled,,,False,True,False,False
+A,14001,perf_trace_balance_dirty_pages,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,14002,trace_raw_output_bdi_dirty_ratelimit,originals,True,compiled,,,False,True,False,False
+A,14003,trace_raw_output_balance_dirty_pages,originals,True,compiled,,,False,True,False,False
+A,14074,__writeback_inodes_sb_nr,originals,True,compiled,,,False,True,False,False
+A,14075,bdi_split_work_to_wbs,originals,True,compiled,,,False,True,False,False
+A,14076,wb_wait_for_completion,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,14077,__do_trace_writeback_queue,originals,True,compiled,,,False,True,False,False
+A,14078,finish_writeback_work,originals,True,compiled,,,False,True,False,False
+A,14081,writeback_single_inode,originals,True,compiled,,,False,True,False,False
+A,14082,inode_wait_for_writeback,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,14083,__writeback_single_inode,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,14085,redirty_tail_locked,originals,True,compiled,,,False,True,False,False
+A,14086,inode_io_list_move_locked,originals,True,compiled,,,False,True,False,False
+A,14087,inode_sync_complete,originals,True,compiled,,,False,True,False,False
+A,14089,__do_trace_writeback_single_inode_start,originals,True,compiled,,,False,True,False,False
+A,14090,sync_lazytime,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,14091,__do_trace_writeback_write_inode_start,originals,True,compiled,,,False,True,False,False
+A,14092,__do_trace_writeback_write_inode,originals,True,compiled,,,False,True,False,False
+A,14093,__do_trace_writeback_single_inode,originals,True,compiled,,,False,True,False,False
+A,14094,__do_trace_writeback_lazytime,originals,True,compiled,,,False,True,False,False
+A,14095,__mark_inode_dirty,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,14096,__do_trace_writeback_mark_inode_dirty,originals,True,compiled,,,False,True,False,False
+A,14097,__do_trace_writeback_dirty_inode_start,originals,True,compiled,,,False,True,False,False
+A,14098,__do_trace_writeback_dirty_inode,originals,True,compiled,,,False,True,False,False
+A,14099,wb_wakeup_delayed,originals,True,compiled,,,False,True,False,False
+A,14100,__do_trace_writeback_dirty_inode_enqueue,originals,True,compiled,,,False,True,False,False
+A,14102,sync_inodes_sb,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,14105,wb_wakeup,originals,True,compiled,,,False,True,False,False
+A,14107,inode_io_list_del,originals,True,compiled,,,False,True,False,False
+A,14109,start_dirtytime_writeback,originals,True,compiled,,,False,True,False,False
+A,14110,dirtytime_interval_handler,originals,True,compiled,,,False,True,False,False
+A,14111,wakeup_dirtytime_writeback,originals,True,compiled,,,False,True,False,False
+A,14113,__do_trace_writeback_wake_background,originals,True,compiled,,,False,True,False,False
+A,14114,sb_mark_inode_writeback,originals,True,compiled,,,False,True,False,False
+A,14115,__do_trace_sb_mark_inode_writeback,originals,True,compiled,,,False,True,False,False
+A,14116,sb_clear_inode_writeback,originals,True,compiled,,,False,True,False,False
+A,14117,__do_trace_sb_clear_inode_writeback,originals,True,compiled,,,False,True,False,False
+A,14118,wb_workfn,originals,True,compiled,,,False,True,False,False
+A,14119,wb_writeback,originals,True,compiled,,,False,True,False,False
+A,14120,__do_trace_writeback_pages_written,originals,True,compiled,,,False,True,False,False
+A,14121,writeback_inodes_wb,originals,True,compiled,,,False,True,False,False
+A,14122,queue_io,originals,True,compiled,,,False,True,False,False
+A,14123,__writeback_inodes_wb,originals,True,compiled,,,False,True,False,False
+A,14124,writeback_sb_inodes,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,14125,__do_trace_writeback_sb_inodes_requeue,originals,True,compiled,,,False,True,False,False
+A,14126,inode_sleep_on_writeback,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,14127,move_expired_inodes,originals,True,compiled,,,False,True,False,False
+A,14128,__do_trace_writeback_queue_io,originals,True,compiled,,,False,True,False,False
+A,14129,__do_trace_writeback_start,originals,True,compiled,,,False,True,False,False
+A,14130,__do_trace_writeback_written,originals,True,compiled,,,False,True,False,False
+A,14131,__do_trace_writeback_wait,originals,True,compiled,,,False,True,False,False
+A,14134,change_mnt_propagation,originals,True,compiled,,,False,True,False,False
+A,14136,bulk_make_private,originals,True,compiled,,,False,True,False,False
+A,14137,propagate_mnt,originals,True,compiled,,,False,True,False,False
+A,14141,propagate_umount,originals,True,compiled,,,False,True,False,False
+A,14142,umount_one,originals,True,compiled,,,False,True,False,False
+A,14145,copy_splice_read,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,14146,splice_to_pipe,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,14154,wakeup_pipe_writers,originals,True,compiled,,,False,True,False,False
+A,14157,add_to_pipe,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,14163,wait_for_space,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,14164,wakeup_pipe_readers,originals,True,compiled,,,False,True,False,False
+A,14165,do_splice,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,14167,opipe_prep,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,14168,__x64_sys_vmsplice,originals,True,compiled,,,False,True,False,False
+A,14173,__x64_sys_splice,originals,True,compiled,,,False,True,False,False
+A,14174,do_tee,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,14175,__x64_sys_tee,originals,True,compiled,,,False,True,False,False
+A,14185,emergency_sync,originals,True,compiled,,,False,True,False,False
+A,14186,do_sync_work,originals,True,compiled,,,False,True,False,False
+A,14187,__x64_sys_syncfs,originals,True,compiled,,,False,True,False,False
+A,14188,__x64_sys_fsync,originals,True,compiled,,,False,True,False,False
+A,14190,__x64_sys_fdatasync,originals,True,compiled,,,False,True,False,False
+A,14193,__x64_sys_sync_file_range,originals,True,compiled,,,False,True,False,False
+A,14194,__x64_sys_sync_file_range2,originals,True,compiled,,,False,True,False,False
+A,14195,vfs_utimes,originals,True,compiled,,,False,True,False,False
+A,14196,do_utimes,originals,True,compiled,,,False,True,False,False
+A,14197,__x64_sys_utimensat,originals,True,compiled,,,False,True,False,False
+A,14198,__x64_sys_futimesat,originals,True,compiled,,,False,True,False,False
+A,14199,do_futimesat,originals,True,compiled,,,False,True,False,False
+A,14200,__x64_sys_utimes,originals,True,compiled,,,False,True,False,False
+A,14201,__x64_sys_utime,originals,False,codegen,codegen: only small returns supported,codegen: only small returns supported,True,False,False,False
+A,14202,dentry_path_raw,originals,True,compiled,,,False,True,False,False
+A,14203,__dentry_path,originals,True,compiled,,,False,True,False,False
+A,14204,prepend_name,originals,True,compiled,,,False,True,False,False
+A,14205,prepend,originals,True,compiled,,,False,True,False,False
+A,14206,d_path,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,14207,prepend_path,originals,True,compiled,,,False,True,False,False
+A,14208,__d_path,originals,True,compiled,,,False,True,False,False
+A,14209,d_absolute_path,originals,True,compiled,,,False,True,False,False
+A,14210,simple_dname,originals,True,compiled,,,False,True,False,False
+A,14211,dentry_path,originals,True,compiled,,,False,True,False,False
+A,14212,__x64_sys_getcwd,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,14215,unshare_fs_struct,originals,False,assembly-requirements,assembly: typed CPU/context storage binding required,assembly: typed CPU/context storage binding required,True,False,False,False
+A,14216,copy_fs_struct,originals,True,compiled,,,False,True,False,False
+A,14218,set_fs_root,originals,True,compiled,,,False,True,False,False
+A,14219,set_fs_pwd,originals,True,compiled,,,False,True,False,False
+A,14220,chroot_fs_refs,originals,True,compiled,,,False,True,False,False
+A,14221,exit_fs,originals,True,compiled,,,False,True,False,False
+A,14222,vfs_statfs,originals,True,compiled,,,False,True,False,False
+A,14223,statfs_by_dentry,originals,False,types,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,True,False,False,False
+A,14224,vfs_get_fsid,originals,True,compiled,,,False,True,False,False
+A,14225,user_statfs,originals,True,compiled,,,False,True,False,False
+A,14226,fd_statfs,originals,True,compiled,,,False,True,False,False
+A,14227,__x64_sys_statfs,originals,True,compiled,,,False,True,False,False
+A,14228,__x64_sys_statfs64,originals,True,compiled,,,False,True,False,False

@@ -158,6 +158,13 @@ compiler diagnostics and absent syscall returns. They are not verifier
 rejections. The flag completes only the before comparison; the selected
 after batches still establish no whole-image option order.
 
+`scope_measure.py` also joins the actual paired compiler receipts after reading
+completed measurements. It uses the same compiler-failure projection as
+`scope_compile_failures.py`: successful compilation clears the old failure,
+and a later compiler stop retains its own diagnostic. Counts for changed
+instructions stay unknown unless measured; before counts are not carried over.
+This reporting step preserves verifier outcomes and recorded scope options.
+
 `scope_failures.py` accepts `include_helpers: true` for a completed census.
 It checks every prepared function has an outcome, then ranks original,
 helper and combined first stops separately. Root load success follows the

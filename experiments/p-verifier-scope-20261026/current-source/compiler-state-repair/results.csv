@@ -1,0 +1,4 @@
+option,functions,paired_receipts,old_reader_compiled,repaired_reader_compiled,compiler_failure_functions,diagnostic_fields_corrected,success_diagnostics_corrected,failure_diagnostics_corrected,stale_failure_causes_cleared,unknown_instruction_counts,finite_verdicts_preserved,verdict_changes,tier_changes,new_compiler_calls,new_KVM_runs,whole_image_admission_gain_measured,cause_fields_corrected
+A,21594,12365,17025,17025,4569,2261,0,2261,0,6999,5690,0,0,0,0,False,1
+B,21594,8771,17026,17026,4568,1548,0,1548,0,3988,5765,0,0,0,0,False,0
+C,21594,606,17355,17355,4239,531,329,202,329,0,2435,0,0,0,0,False,399

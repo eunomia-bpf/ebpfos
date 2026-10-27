@@ -1,0 +1,10 @@
+option,kind,old_reader_cause,repaired_reader_cause,compiled,functions,verdict_changes
+A,originals,,codegen: BPF stack limit exceeded,False,1,0
+C,originals,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: typed CPU/context storage binding required,False,62,0
+C,originals,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,299,0
+C,originals,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,False,2,0
+C,originals,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: opcode=CLI; effect instruction requires its lowering: CLI,False,3,0
+C,originals,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,assembly: opcode=STI; effect instruction requires its lowering: STI,False,1,0
+C,originals,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,codegen: only small returns supported,False,1,0
+C,originals,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,codegen: BPF stack limit exceeded,False,1,0
+C,helpers,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,True,30,0

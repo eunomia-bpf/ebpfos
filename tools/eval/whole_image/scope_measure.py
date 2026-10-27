@@ -28,6 +28,7 @@ from report import complete_functions
 from native_dependencies import ebpf_callees
 from compiled_calls import unresolved_direct_calls, refuse_missing_calls
 from scope_affected import closed_functions
+from scope_compile_failures import apply_compiler_pairs
 
 
 def packed(path,value):
@@ -55,6 +56,25 @@ def complete_source_functions(rows,graph,native_fields):
         set(filter(None,record.get('native_callees','').split(',')))-native_fields)))
         for name,record in graph.items()}
     return complete_functions(rows,proof_graph)
+
+
+def restore_compiler_states(rows, before, inputs, option, load_outcome):
+    """Join saved compiler failures without replacing current verifier results."""
+    for entry in inputs:
+        index = int(entry['id']); previous = before[index]
+        result = load_outcome(entry)
+        pair = dict(id=str(index), function=entry['function'],
+                    before_compiled=str(previous['compiled']),
+                    **{option+'_compiled': str(result['compiled']), option+'_stage': result['stage']})
+        projected = apply_compiler_pairs([previous], [pair], option, lambda _: result)[0]
+        for field in ['compiled', 'compiler_stage', 'compiler_message',
+                      'compiler_cause', 'compiler_diagnostic']:
+            rows[index][field] = projected.get(field)
+        rows[index]['input_ir_hash'] = entry[option+'_SHA256']
+        unchanged = (previous.get('input_ir_hash') == entry[option+'_SHA256'] and
+                     previous['compiled'] == result['compiled'] and
+                     previous['compiler_stage'] == result['stage'])
+        rows[index]['instructions'] = previous.get('instructions') if unchanged else None
 
 
 def main():
@@ -270,6 +290,10 @@ def main():
         verification['fresh_verdicts_in_run']=sum(json.load(gzip.open(path,'rt'))['fresh_verdicts']
             for path in(raw/'kvm').glob('verification-*.json.gz'))
     collect_evidence(list(rows.values()))
+    # A completed measurement can have been produced by the older reader.
+    # Join the actual paired compiler receipt after importing those rows too.
+    restore_compiler_states(rows, before, inputs, a.option,
+        lambda entry: json.load(gzip.open(a.compiled/a.option/(str(entry['id'])+'.json.gz'), 'rt')))
     if a.compiler_baseline:
         runner.packed_rows(raw/'measured-affected.jsonl.gz',[rows[index]for index in selected])
         packed(raw/'measurement.json.gz',dict(option=a.option,affected=len(selected),
