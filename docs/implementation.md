@@ -25,6 +25,11 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
      - the linker library and command on libbpf (RT);
      - the guest package (WK).
      Experiment directories keep only config, CSV and analysis.
+   - **Temporary lanes**, which stop themselves when their task is done:
+     - ORGE: one census and evaluation command, and the guest package;
+     - ORGC: one compiler driver;
+     - ORGD: `acceptance-pocs.md` rewritten as current claims, lessons merged, leftover experiment code slimmed;
+     - ORGT: one test framework (pytest, LLVM lit, one `make test` and one `make kvm-test`), with obsolete tests deleted and the failing tests fixed or deleted, each with its reason recorded.
 1. **Unblock callers.**
    - A function with an unlowerable construct stays native as a whole, and its callers compile against it (P).
    - Unclosed indirect calls follow option C (P).

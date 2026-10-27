@@ -781,3 +781,9 @@ Recorded 2026-10-27. The plan for each limit is in docs/design/linking.md (Cover
 > 统计速度	跑一次全镜像要 24 小时以上	准备阶段慢、虚拟机导出慢、内存只有 31 GB 干嘛这么慢? 为啥要统计? 怎么统计的?
 
 Recorded 2026-10-27. Census speed targets were added to implementation.md, priority 5 (WK): parallel guests, larger batches, incremental reuse, no repeated retries; under 6 hours full and under 2 hours incremental.
+
+> 你先把2. 项目组织：是不是一堆脚本 … 3. 规则和待办清不清楚 … 还没理干净的有两处：acceptance-pocs.md 部分过时；docs/lessons/ 条目很多，需要合并。 这些先整理好, 可以启动 临时 lane, 现在就做, 不是永久 lane, 这个任务结束就停
+
+> 测试	编译器的 40 个测试脚本里 25 个一直失败；主机测试 701/712 通过	还没人专门修 为啥是测试脚本? 不是真正的测试框架? 是不是没必要的测试可以删掉?
+
+Recorded 2026-10-27. Temporary lanes ORGE, ORGC, ORGD and ORGT started. Each stops itself when its task is done (implementation.md, priority 0).
