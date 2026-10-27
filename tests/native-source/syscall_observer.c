@@ -4,6 +4,7 @@
 #include <sys/ptrace.h>
 #include <linux/ptrace.h>
 #include <sys/wait.h>
+#include <sys/syscall.h>
 #include <unistd.h>
 #include <signal.h>
 #include <stdio.h>
@@ -39,6 +40,12 @@ int main(int argc,char **argv)
   if(signal==(SIGTRAP|0x80)){
    struct ptrace_syscall_info info={};
    if(ptrace(PTRACE_GET_SYSCALL_INFO,pid,sizeof(info),&info)<0)return 2;
+   /* Only one tracer can own a task. Let an explicit nested tracer take it. */
+   if(info.op==PTRACE_SYSCALL_INFO_ENTRY&&info.entry.nr==SYS_ptrace&&info.entry.args[0]==PTRACE_TRACEME){
+    fprintf(log,"%d,detach,%llu,\n",pid,(unsigned long long)info.entry.nr);
+    if(ptrace(PTRACE_DETACH,pid,0,0)<0)return 2;
+    continue;
+   }
    if(info.op==PTRACE_SYSCALL_INFO_ENTRY){task->number=info.entry.nr;fprintf(log,"%d,enter,%lld,\n",pid,task->number);}
    else if(info.op==PTRACE_SYSCALL_INFO_EXIT)fprintf(log,"%d,exit,%lld,%lld\n",pid,task->number,(long long)info.exit.rval);
    signal=0;

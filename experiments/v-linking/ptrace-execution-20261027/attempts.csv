@@ -1,0 +1,10 @@
+arm,raw_transport_directory,available_gb,minimum_gb,KVM_enabled,result,completed_phase_test_credit
+initial native oracle,results/kvm-fast-export-20261027/170323-693570,21,6,1,workload rc2; no complete test credit,0
+stopped F1,results/kvm-fast-export-20261027/170349-696021,23,6,1,deliberately stopped; no completion or entry credit,0
+paired ptrace diagnostic,results/kvm-fast-export-20261027/170601-705541,23,6,1,paired diagnostic complete; original observer conflict retained,0
+fresh native oracle,results/kvm-fast-export-20261027/170650-708896,23,6,1,pass,1
+F1,results/kvm-fast-export-20261027/170727-711601,25,6,1,pass,1
+epoch,results/kvm-fast-export-20261027/171947-754215,22,6,1,pass,1
+epoch native,results/kvm-fast-export-20261027/172002-754764,23,6,1,pass,1
+task,results/kvm-fast-export-20261027/172012-756198,24,6,1,pass,1
+task native,results/kvm-fast-export-20261027/172024-756721,24,6,1,pass,1

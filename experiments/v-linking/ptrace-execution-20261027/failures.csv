@@ -1,0 +1,5 @@
+stage,guest_started,error,repair,raw
+host setup assertion count,0,Initial setup expected28 assertions; source count is27 and stopped before writing phase scripts,Use actual27 assertion count; native KVM output independently checked,results/v-ptrace-execution-20261027/host-setup-count.txt
+native oracle with nested ptrace,1,Workload rc2 at initial trace stop; paired diagnostic shows child TRACEME returnsEPERM under existing observer,Test-only observer detaches a task at its explicit TRACEME entry; child returns to intended tracer,results/v-ptrace-execution-20261027/oracle-nested-trace
+F1 started after failed oracle,1,"Shell command lacked stop-on-error and started F1 despite failing native readback; owned guest stopped deliberately, missing completion",Sequential Python orchestrator uses check=True; no completion or invocation credit for stopped attempt,results/v-ptrace-execution-20261027/f1-stopped-after-failed-oracle
+F1 retry host staging,0,FileExistsError from retained stopped-attempt staging before guest start,Use a separate repaired staging directory; preserve stopped attempt,results/v-ptrace-execution-20261027/host-existing-staging

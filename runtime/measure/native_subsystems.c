@@ -5,6 +5,7 @@
 #include <asm/prctl.h>
 #include <dirent.h>
 #include <errno.h>
+#include <elf.h>
 #include <fcntl.h>
 #include <linux/bpf.h>
 #include <linux/futex.h>
@@ -26,6 +27,7 @@
 #include <sys/ioctl.h>
 #include <sys/mman.h>
 #include <sys/mount.h>
+#include <sys/ptrace.h>
 #include <sys/resource.h>
 #include <sys/signalfd.h>
 #include <sys/socket.h>
@@ -36,6 +38,7 @@
 #include <sys/uio.h>
 #include <sys/wait.h>
 #include <sys/utsname.h>
+#include <sys/user.h>
 #include <sys/vfs.h>
 #include <termios.h>
 #include <ucontext.h>
@@ -528,6 +531,62 @@ static void x86_migration_calls(void)
  require(sched_getaffinity(0,sizeof(observed_affinity),&observed_affinity)==0&&CPU_EQUAL(&original,&observed_affinity),"migration restored affinity readback");
  if(!background)printf("native-x86-migration,0,1,0,1,%04x,%08x,%04x,%08x\n",original_control,original_mxcsr,selected_control,selected_mxcsr);
  result("x86-cpu-migration",0);
+}
+static volatile unsigned long x86_trace_word=0x12345678UL;
+static void x86_ptrace_calls(void)
+{
+ pid_t child=fork();require(child>=0,"ptrace fork");
+ if(!child){
+  if(ptrace(PTRACE_TRACEME,0,NULL,NULL)<0){fprintf(stderr,"ptrace child TRACEME: errno=%d\n",errno);_exit(3);}
+  long pid=getpid(),returned;unsigned long r15;
+  /* The stop returns directly to a NOP; no libc call precedes getpid. */
+  asm volatile("syscall\n\tnop\n\tmovq %[getpid],%%rax\n\tsyscall\n\tmovq %%r15,%[r15]"
+   :"=a"(returned),[r15]"=m"(r15)
+   :"0"((long)SYS_kill),"D"(pid),"S"((long)SIGSTOP),[getpid]"i"(SYS_getpid)
+   :"rcx","r11","r15","memory");
+  unsigned short control;uint32_t mxcsr;x86_read_fp(&control,&mxcsr);
+  _exit(returned==pid&&r15==0x23456789UL&&x86_trace_word==0x3456789aUL&&
+   (control&0xc00U)==0x400U&&(mxcsr&0x6000U)==0x2000U?0:4);
+ }
+ int status;pid_t waited=waitpid(child,&status,0);
+ if(waited!=child||!WIFSTOPPED(status)||WSTOPSIG(status)!=SIGSTOP)fprintf(stderr,"ptrace child status: waited=%ld status=%#x\n",(long)waited,status);
+ require(waited==child&&WIFSTOPPED(status)&&WSTOPSIG(status)==SIGSTOP,"ptrace initial stop");
+ require(ptrace(PTRACE_SETOPTIONS,child,NULL,(void *)(PTRACE_O_TRACESYSGOOD|PTRACE_O_EXITKILL))==0,"ptrace options");
+ struct user_regs_struct regs={0},copy={0};
+ require(ptrace(PTRACE_GETREGS,child,NULL,&regs)==0,"ptrace general registers");
+ struct iovec vector={&copy,sizeof(copy)};
+ require(ptrace(PTRACE_GETREGSET,child,(void *)NT_PRSTATUS,&vector)==0&&vector.iov_len==sizeof(copy)&&!memcmp(&regs,&copy,sizeof(regs)),"ptrace general register set matches");
+ errno=0;long text=ptrace(PTRACE_PEEKTEXT,child,(void *)regs.rip,NULL);
+ require(errno==0&&(text&255)==0x90,"ptrace stopped at NOP");
+ errno=0;long word=ptrace(PTRACE_PEEKDATA,child,(void *)&x86_trace_word,NULL);
+ require(errno==0&&(unsigned long)word==0x12345678UL,"ptrace child memory");
+ require(ptrace(PTRACE_POKEDATA,child,(void *)&x86_trace_word,(void *)0x3456789aUL)==0,"ptrace write child memory");
+ errno=0;word=ptrace(PTRACE_PEEKDATA,child,(void *)&x86_trace_word,NULL);
+ require(errno==0&&(unsigned long)word==0x3456789aUL&&x86_trace_word==0x12345678UL,"ptrace child write is private");
+ regs.r15=0x23456789UL;vector.iov_base=&regs;vector.iov_len=sizeof(regs);
+ require(ptrace(PTRACE_SETREGSET,child,(void *)NT_PRSTATUS,&vector)==0,"ptrace set general registers");
+ require(ptrace(PTRACE_GETREGS,child,NULL,&copy)==0&&copy.r15==regs.r15&&copy.rip==regs.rip,"ptrace general register write readback");
+ struct user_fpregs_struct fp={0},fp_copy={0};
+ require(ptrace(PTRACE_GETFPREGS,child,NULL,&fp)==0,"ptrace FPU registers");
+ vector.iov_base=&fp_copy;vector.iov_len=sizeof(fp_copy);
+ require(ptrace(PTRACE_GETREGSET,child,(void *)NT_PRFPREG,&vector)==0&&vector.iov_len==sizeof(fp_copy)&&fp_copy.cwd==fp.cwd&&fp_copy.mxcsr==fp.mxcsr,"ptrace FPU register set matches");
+ fp.cwd=(fp.cwd&~0xc00U)|0x400U;fp.mxcsr=(fp.mxcsr&~0x6000U)|0x2000U;
+ require(ptrace(PTRACE_SETFPREGS,child,NULL,&fp)==0,"ptrace set FPU controls");
+ require(ptrace(PTRACE_GETFPREGS,child,NULL,&fp_copy)==0&&fp_copy.cwd==fp.cwd&&fp_copy.mxcsr==fp.mxcsr,"ptrace FPU write readback");
+ require(ptrace(PTRACE_SINGLESTEP,child,NULL,NULL)==0,"ptrace single step");
+ require(waitpid(child,&status,0)==child&&WIFSTOPPED(status)&&WSTOPSIG(status)==SIGTRAP,"ptrace single step trap");
+ require(ptrace(PTRACE_GETREGS,child,NULL,&copy)==0&&copy.rip==regs.rip+1&&copy.r15==regs.r15,"ptrace stepped exactly one NOP");
+ require(ptrace(PTRACE_SYSCALL,child,NULL,NULL)==0,"ptrace resume to syscall entry");
+ require(waitpid(child,&status,0)==child&&WIFSTOPPED(status)&&WSTOPSIG(status)==(SIGTRAP|0x80),"ptrace syscall entry stop");
+ require(ptrace(PTRACE_GETREGS,child,NULL,&copy)==0&&copy.orig_rax==SYS_getpid,"ptrace getpid syscall entry");
+ require(ptrace(PTRACE_SYSCALL,child,NULL,NULL)==0,"ptrace resume to syscall exit");
+ require(waitpid(child,&status,0)==child&&WIFSTOPPED(status)&&WSTOPSIG(status)==(SIGTRAP|0x80),"ptrace syscall exit stop");
+ require(ptrace(PTRACE_GETREGS,child,NULL,&copy)==0&&copy.orig_rax==SYS_getpid&&copy.rax==(unsigned long)child,"ptrace getpid syscall result");
+ require(ptrace(PTRACE_DETACH,child,NULL,NULL)==0,"ptrace detach");
+ require(waitpid(child,&status,0)==child&&WIFEXITED(status)&&WEXITSTATUS(status)==0,"ptrace resumed child observes registers and memory");
+ require(x86_trace_word==0x12345678UL,"ptrace parent memory unchanged");
+ if(!background)printf("native-x86-ptrace,1,1,1,1,1,1\n");
+ result("x86-ptrace",0);
 }
 struct pi_waiter {
  uint32_t *word;int private_flag;pid_t tid;
@@ -1124,7 +1183,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  terminal_discipline_calls();sparse_file_calls();task_context_calls();scheduler_calls();x86_segment_calls();x86_signal_calls();x86_migration_calls();pi_futex_calls();robust_pi_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();keyboard_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
+  terminal_discipline_calls();sparse_file_calls();task_context_calls();scheduler_calls();x86_segment_calls();x86_signal_calls();x86_migration_calls();x86_ptrace_calls();pi_futex_calls();robust_pi_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();keyboard_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);

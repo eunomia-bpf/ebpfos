@@ -1,0 +1,5 @@
+arm,raw_file,task_pid,syscall_number,detaches,scope
+oracle,syscalls-generation-0.csv.gz,122,101,1,explicit TRACEME; subsequent child syscalls unobserved by outer tracer
+F1,syscalls-generation-0.csv.gz,15874,101,1,explicit TRACEME; subsequent child syscalls unobserved by outer tracer
+F1,syscalls-generation-1.csv.gz,15378,101,1,explicit TRACEME; subsequent child syscalls unobserved by outer tracer
+F1,syscalls-generation-2.csv.gz,14963,101,1,explicit TRACEME; subsequent child syscalls unobserved by outer tracer

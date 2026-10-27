@@ -1,0 +1,2 @@
+command,tests,verdict,scope
+python3 -m unittest runtime.tests.test_native_keyboard runtime.tests.test_native_link_mode runtime.tests.test_task_units runtime.tests.test_native_coverage,16,pass,host diagnostics; no guest execution credit
