@@ -10,6 +10,8 @@ The same day, [53a2ce98](https://github.com/eunomia-bpf/ebpfos/commit/53a2ce98) 
 
 The 2026-10-24 integer-result diagnostic used bare commands 0/1/2; command 2 reached Linux FIGETBSZ and overwrote the first input word with 4096 before the device method ran. The native arm failed first (`results/p-record-result-20261024/native-diagnostic/`). Its shared caller now derives private commands with `_IOWR`, and the device checks their type and size. The same diagnostic also needs volatile function targets so Linux LTO preserves actual native calls rather than inlining the result bodies.
 
+The 2026-10-27 RT timekeeping diagnostic repeated the stock-ioctl collision even with `_IO`: `_IO('T', 0x52)` is 0x5452, Linux FIOASYNC. After 28 correct four-CPU observation rows, the disarm request reached `fs/ioctl.c` before the file operation and its null argument failed `get_user` with EFAULT (`results/rt-timekeeping-bindings-20261027-05/`). The shared header now assigns the private disarm command `_IO('C', 0x7c)`. Both complete public-interface sessions, their separate native boots, and the preserved partial attempt are described in [the analysis and CSVs](../../experiments/rt-linking/timekeeping-bindings-20261027/analysis.md). An ioctl encoding macro alone does not reserve a command against stock dispatch. This repair changes only diagnostic control, with no new check in a replacement body.
+
 ## Root cause
 
 The same contract bytes were maintained independently in the kernel implementation and wire definition; the report identifies the stale copy.

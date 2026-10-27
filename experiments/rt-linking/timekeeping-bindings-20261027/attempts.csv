@@ -1,0 +1,11 @@
+run,kind,result,kvm_guests
+1,SDK kernel link,pass; one original offsets export installed,0
+2,normal native source build,pass; two complete unchanged C generations,0
+3,observer host build,failed modpost; stock reader helpers/classes are not module exports; diagnostic resolves original symbols,0
+4,full source planning/ownership/table comparison,all exact; zero losses,0
+5,partial KVM library session,28 rows passed; disarm ioctl collided with stock FIOASYNC and failed EFAULT; no oracle boot,1
+6,KVM library plus independent native boot,pass; 32 matching relation rows,2
+7,KVM command plus independent native boot,pass; 32 matching relation rows,2
+8,KVM socket regression plus independent native boot,pass,2
+9,KVM inode regression plus independent native boot,pass,2
+10,evidence extraction,initial objcopy input mutation stopped collection; original object restored; separate output corrected; host only,0

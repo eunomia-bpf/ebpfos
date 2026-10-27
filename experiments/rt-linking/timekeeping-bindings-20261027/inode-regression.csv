@@ -1,0 +1,2 @@
+interface,raw_run,operations,observations,native_comparisons,worker_lookups,replacement_probe_hits,original_allocation_checks,cpus,generations,code_retired_while_creators_alive,new_ebpf_admissions
+library,9,36,24,24,1536,768,48,4,2,True,0

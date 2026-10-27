@@ -1,0 +1,5 @@
+source,original,equal
+/var/tmp/ebpfos-rt-scheduler/readonly-bytes/preflight/namespaces.c,/var/tmp/ebpfos-rt-sockets/source/fs/proc/namespaces.native-original.c,True
+/var/tmp/ebpfos-rt-scheduler/readonly-bytes/preflight/namespace.c,/var/tmp/ebpfos-rt-sockets/source/fs/namespace.c,True
+/var/tmp/ebpfos-rt-scheduler/readonly-bytes/preflight/namespaces.c,/var/tmp/ebpfos-rt-sockets/source/fs/proc/namespaces.native-original.c,True
+/var/tmp/ebpfos-rt-scheduler/readonly-bytes/preflight/namespace.c,/var/tmp/ebpfos-rt-sockets/source/fs/namespace.c,True

@@ -1,0 +1,3 @@
+source,original,equal
+/var/tmp/ebpfos-rt-scheduler/private-imports/socket-regression/linux-first.c,/var/tmp/ebpfos-rt-sockets/source/net/core/sock.c,True
+/var/tmp/ebpfos-rt-scheduler/private-imports/socket-regression/linux-second.c,/var/tmp/ebpfos-rt-sockets/source/net/core/sock.c,True

@@ -1,0 +1,2 @@
+run,operations,observations,time_calls,interval_calls,replacement_probe_hits,observation_errors,failed_step,controller_errno,child_wait_status,guest_error,native_boot
+5,36,28,5376,1792,4352,0,36,-10,256,disarm probes: Bad address,False
