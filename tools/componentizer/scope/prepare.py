@@ -37,12 +37,15 @@ def validate_options(args):
         if module is not None:
             raise ValueError('--scope-native-module requires --verifier-scope C')
         return
-    if set(options) != {'C'}:
-        raise ValueError('only the measured C source rule is available here')
-    if not getattr(args, 'kernel_build', None) or module is None:
-        raise ValueError('C requires --kernel-build and --scope-native-module')
-    if not Path(module).is_file():
-        raise FileNotFoundError(module)
+    if not set(options) <= {'C', 'D'}:
+        raise ValueError('only the measured C and D rules are available here')
+    if 'C' in options:
+        if not getattr(args, 'kernel_build', None) or module is None:
+            raise ValueError('C requires --kernel-build and --scope-native-module')
+        if not Path(module).is_file():
+            raise FileNotFoundError(module)
+    elif module is not None:
+        raise ValueError('--scope-native-module requires --verifier-scope C')
 
 
 def stage_native_module(run, fs):
@@ -84,3 +87,47 @@ def direct_stages(planned):
     from runtime.link.source_checks import checked_stages
     return checked_stages([stage for stage in planned if stage[0] != 'check-scope'],
                           'direct', 'whole_image')
+
+
+def context_records(report, rows):
+    """Attach D assumptions while preserving unknown historical scope."""
+    seen = set()
+    for record in report:
+        index = int(record['id'])
+        row = rows[index]
+        if index in seen or row['function'] != record['function'] or not row['compiled']:
+            raise ValueError('scope context record does not match a compiled function')
+        seen.add(index)
+        preparation = record['preparation_scope_record']
+        options = preparation['verifier_scope_options']
+        context = ['D'] if record['D_candidate'] else []
+        row['scope_preparation_options'] = options
+        row['scope_preparation_status'] = preparation['scope_record_status']
+        row['scope_context_options'] = context
+        row['scope_context_sources'] = record['D_context_sources']
+        # Partial historical metadata cannot become a fully proven tier.
+        row['verifier_tier'] = '+'.join(sorted(set((options or []) + context))) or 'unrecorded'
+        row['verifier_tier_complete'] = False
+    if seen != {index for index, row in rows.items() if row['compiled']}:
+        raise ValueError('scope context report omitted compiled functions')
+
+
+def record_context(build, run, btf, rows, command):
+    """Read all emitted units in one compiler process; never rewrite them."""
+    build, run = Path(build), Path(run)
+    folder = build/'scope-context'
+    folder.mkdir(exist_ok=True)
+    manifest = folder/'functions.tsv'
+    manifest.write_text(''.join(
+        f"{index}\t{row['function']}\t{(run/'units'/(str(index)+'.bc.gz')).resolve()}\n"
+        for index, row in sorted(rows.items()) if row['compiled']))
+    print('recording D context for', sum(row['compiled'] for row in rows.values()),
+          'compiled functions', flush=True)
+    output = command('verifier-scope-D', [build/'scope-arguments', btf, manifest, 'D', folder])
+    records = [json.loads(line) for line in output.splitlines()]
+    # D previously had a metadata-writing prototype. Refuse a recurrence:
+    # changing serialized input can change register allocation and admission.
+    if any(folder.glob('*.bc')):
+        raise ValueError('scope D must not rewrite compiled inputs')
+    context_records(records, rows)
+    return records

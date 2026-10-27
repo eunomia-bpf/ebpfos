@@ -467,6 +467,7 @@ def build_all(build, run, jobs):
         ('loader', TOOLS/'whole_kernel/batch_load.cpp', '', False, True),
         ('field-tool', TOOLS/'idioms/field_write_table.cpp', 'core irreader analysis', False, False),
         ('scope-open-fields', TOOLS/'scope/open_field_calls.cpp', 'core irreader bitwriter analysis passes transformutils', False, False),
+        ('scope-arguments', TOOLS/'scope/arguments.cpp', 'core irreader bitwriter analysis', False, False),
         ('result-codec', TOOLS/'whole_kernel/result_codec.cpp', '', False, True),
         ('compiled-calls', TOOLS/'whole_kernel/compiled_calls.cpp', '', False, False),
         ('linker', TOOLS/'component_link/link.cpp', 'core irreader bitwriter transformutils ipo linker passes', False, False),
@@ -1638,6 +1639,21 @@ def run_once(args):
 
 
 def finish_run(args, run, build, prepared, original, inventory, rows, key):
+    if 'D' in getattr(args, 'verifier_scope', []):
+        from componentizer.scope.prepare import record_context
+        def scope_command(label, argv):
+            rc, output = invoke(argv, run/'scope'/(label+'.gz'), timeout=1800)
+            if rc: raise RuntimeError('verifier scope D: '+output[-2000:])
+            return output
+        if not (build/'scope-arguments').is_file():
+            scope_command('build-scope-arguments', ['sh', TOOLS/'scope/build.sh', build/'scope-arguments'])
+        packed(run/'compiler/scope-arguments.gz', (build/'scope-arguments').read_bytes())
+        packed(run/'scope/arguments-compiler.json.gz', json.dumps(dict(
+            tool='scope-arguments', sha256=digest(build/'scope-arguments'))).encode())
+        records = record_context(build, run, image_btf(), rows, scope_command)
+        packed_rows(run/'scope/context-records.jsonl.gz', records)
+        for index, row in rows.items():
+            packed(run/'rows'/f'{index}.json.gz', json.dumps(row).encode())
     if NATIVE_UNITS:
         NATIVE_UNITS.names = {int(row['id']):row['function'] for row in inventory}
     from compiled_calls import retain
@@ -1988,8 +2004,8 @@ def main():
     p.add_argument('--native-preparation-set', type=Path, help='measured baseline imports for global preparation; open imports are marked per function')
     p.add_argument('--preserve-source-bodies',action='store_true',default=None,help='replay independent-body preparation; retain source bodies until their per-root native boundary')
     p.add_argument('--preparation-linker-map',type=Path,help='replay an explicitly recorded linker-map preparation input')
-    p.add_argument('--verifier-scope', action='append', choices=['C'], default=[],
-                   help='apply C to the prepared image before per-function lowering; requires its ordinary native interface module')
+    p.add_argument('--verifier-scope', action='append', choices=['C', 'D'], default=[],
+                   help='C: prepare open field calls; D: record typed per-CPU and execution-context assumptions')
     p.add_argument('--scope-native-module', type=Path,
                    help='ordinary kfunc module built from the C native bitcode and registrations; load before verification')
     p.add_argument('--source-callsite-types', type=Path, help='captured C call types before optimization; retained as a compiler input')

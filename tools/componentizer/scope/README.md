@@ -258,3 +258,16 @@ from current source when needed; the resulting compiler is therefore mixed and
 its C tool is recorded separately in the raw command evidence. C remains off
 unless requested. These source metadata records do not establish final tiers,
 whole-load success or entry binding. [Integration checks and CSV](../../../experiments/p-verifier-scope-20261026/current-source/C-compiler-integration/analysis.md).
+
+`--verifier-scope D` records the existing CPU/context assumptions after all
+functions have compiled. It invokes the shared C++ analysis on every emitted
+unit, including helpers; follows actual typed KOperations, stock per-CPU/task
+helpers, defined direct callees and synchronous helper callbacks; and writes
+`scope/context-records.jsonl.gz`. It does not rewrite IR or BTF or change a
+verifier verdict. Result rows carry `scope_context_options` and the operations
+that require D, alongside the original preparation metadata. Missing original
+metadata remains null. `verifier_tier` lists the recorded assumptions and
+`verifier_tier_complete` remains false while the full compiler scope is
+unrecorded; neither an empty list nor a successful root load is promoted to a
+fully proven function. [All compiled functions and frozen/current source-list
+checks](../../../experiments/p-verifier-scope-20261026/current-source/D-compiler-integration/analysis.md).

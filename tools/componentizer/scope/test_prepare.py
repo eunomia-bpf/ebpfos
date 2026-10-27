@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import tempfile
 import unittest
-from tools.componentizer.scope.prepare import prepare_c, stage_native_module, validate_options, mark_native_interfaces, direct_stages
+from tools.componentizer.scope.prepare import prepare_c, stage_native_module, validate_options, mark_native_interfaces, direct_stages, context_records
 
 
 class SourcePreparation(unittest.TestCase):
@@ -70,6 +70,26 @@ class SourcePreparation(unittest.TestCase):
         self.assertEqual(sum(s[0] == 'check-scope' for s in result), 1)
         self.assertEqual(result[1][2], 'types,verify')
         self.assertEqual(result[2][2], 'verify')
+
+    def test_context_records_keep_missing_metadata_and_verdicts_explicit(self):
+        rows = {1: dict(function='one', compiled=True, admitted=True),
+                2: dict(function='two', compiled=True, admitted=False)}
+        def record(index, name, options, context):
+            return dict(id=index, function=name, D_candidate=context,
+                        D_context_sources=['bpf_get_current_task_btf'] if context else [],
+                        preparation_scope_record=dict(verifier_scope_options=options,
+                            scope_record_status='absent' if options is None else 'recorded'))
+        context_records([record(1, 'one', None, True), record(2, 'two', ['C'], True)], rows)
+        self.assertIsNone(rows[1]['scope_preparation_options'])
+        self.assertEqual(rows[1]['verifier_tier'], 'D')
+        self.assertEqual(rows[2]['verifier_tier'], 'C+D')
+        self.assertFalse(rows[1]['verifier_tier_complete'])
+        self.assertTrue(rows[1]['admitted'])
+        self.assertFalse(rows[2]['admitted'])
+        with self.assertRaisesRegex(ValueError, 'omitted compiled functions'):
+            context_records([record(1, 'one', None, True)], rows)
+        with self.assertRaisesRegex(ValueError, 'does not match'):
+            context_records([record(1, 'wrong', None, True)], rows)
 
     def test_native_imports_require_a_registered_image_and_module(self):
         with tempfile.TemporaryDirectory(dir='/var/tmp') as directory:

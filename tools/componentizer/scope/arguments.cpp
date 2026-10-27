@@ -204,6 +204,7 @@ int main(int argc,char **argv) {
     // or perturb the BTF consumed by the ordinary verifier.
     unsigned metadataChanged=0;
     auto report=inspect(*function,types,mode);report["id"]=id;report["mode"]=mode;
+    report["preparation_scope_record"]=scopeRecord(*function);
     report["D_candidate"]=!contextUse.sources[function].empty();
     report["D_direct_operations"]=contextUse.directOperations[function];
     report["D_metadata_functions"]=metadataChanged;

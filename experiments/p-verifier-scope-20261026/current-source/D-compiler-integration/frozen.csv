@@ -1,0 +1,7 @@
+label,cohort,names,compiled_before,compiled_after,compile_losses,D_functions,body_before,body_after,body_losses,in_place_bindings_replayed
+baseline,old,3707,3359,3359,0,188,2065,2065,0,False
+baseline,new,1465,1465,1465,0,38,1435,1435,0,False
+baseline,current_1997,1997,1997,1997,0,51,1962,1962,0,False
+C,old,3707,3388,3388,0,191,2076,2076,0,False
+C,new,1465,1465,1465,0,38,1435,1435,0,False
+C,current_1997,1997,1997,1997,0,51,1962,1962,0,False
