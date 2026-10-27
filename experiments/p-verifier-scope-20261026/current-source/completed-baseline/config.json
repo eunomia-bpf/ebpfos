@@ -1,0 +1,45 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "raw": "results/p-verifier-scope-20261026/completed-baseline-20261027",
+  "recorded_at": 1793072731.4142292,
+  "source_audit": {
+    "original": 20965,
+    "auxiliary": 629,
+    "compiled": 16539,
+    "own_body_admitted": 3318,
+    "closure_complete": 3070,
+    "kvm_archives": 2,
+    "kvm_loads": 11775,
+    "failed_body_evidence": 1176,
+    "compiler_failures_matching_raw_logs": 4568,
+    "failed_loads_retaining_global_success": 202,
+    "closure_fixed_point_rounds": 4,
+    "cluster_partition_and_rank": true,
+    "blocking_callee_rank": true,
+    "compiled_binding_rank": true,
+    "comparison_inputs": {
+      "linked-ir.bc": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+      "vmlinux.btf": "53549ce880af17d498f15da9b5873a7d259ff2f6e236dc8f348bf1595fb5938f",
+      "image.bzImage": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3"
+    },
+    "first_image_baseline": true,
+    "cached_load_records": 11771
+  },
+  "source_summary_SHA256": "c9ea60f63b60d097f6a56010ea34b7119cd82717d81f713e01db7429bc310296",
+  "source_audit_SHA256": "c31da3720b13dd08e118b8e3bada0cd9b16aa92bb8d22f24835f0ce921c6a56a",
+  "function_CSVs": [
+    "functions-00.csv",
+    "functions-01.csv",
+    "functions-02.csv",
+    "functions-03.csv",
+    "functions-04.csv",
+    "functions-05.csv"
+  ],
+  "previous_partial_baseline_roots": 11771,
+  "new_root_loads": 4,
+  "compiler_calls": 0,
+  "new_KVM_runs": 0,
+  "whole_image_gain_measured": false,
+  "option_landing": false,
+  "final_tiers_recorded": false
+}

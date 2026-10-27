@@ -139,3 +139,19 @@ The complete register-layout retries and CSVs are [B step 13](B-registers/analys
 [Step 79 and CSVs](waves32-33-options/analysis.md) joins 101 completed WK roots, bringing the baseline to 11,324 roots and 3,272 source-wide body proofs (3,263 originals/nine helpers). All new baseline inputs/outcomes check across six complete archives; one of seventeen new direct body admissions already had a cross-load proof, leaving sixteen new distinct proofs and zero proof losses. All 33 added A observations reproduce raw records without an admission change. Fixed observations total 11,468, with known body gains/losses unchanged at A21/166, B4/156 and C11/0. Every earlier observation, all 367 changed rows and all 1,704 earlier candidate batches stay byte-identical; raw checks remain retained across 184 original archives. No new compiler call or P guest; whole-image gain order, option landing and final tiers remain pending.
 
 [Step 80 and CSVs](three-worker-resume/analysis.md) resumes A/B/C preparation with three workers each after checking the 6 GB memory minimum; every main starts with 22 GB available. All 134,725 saved input/result files remain byte-identical, including 13,301 load objects and field tables and 51,406 compiler-unit records across options. Both frozen compilation lists retain their existing coverage with zero losses; seven relevant recovery/pool/resource controls pass, while initial unrelated filename/import failures remain raw. WK and the ready-load parents continue, all compiler identities stay fixed, and guest jobs remain one per option with serial resource retries. No time gain, new admission, option landing, binding replay or final tier is claimed; full comparisons continue.
+
+[Step 81 and CSV](waves34-38-options/results.csv) joins 447 completed baseline roots and 162 option observations, retaining 3,376 source-wide proofs and explicit finite comparisons; whole-image option gains remain pending.
+
+[Step 82 and CSV](B510-options/results.csv) adds 35 B observations, including four body losses, with all raw verdict checks retained.
+
+[Step 83 and CSV](A532-options/results.csv) adds 36 A observations with no gain or loss, preserving all previous observations.
+
+[Step 84 and CSV](scope-record-reader-baseline/results.csv) reads every baseline compiled scope record unchanged; absent metadata stays unrecorded.
+
+[Step 85 and CSV](A534-B512-C671/results.csv) verifies 338 added observations and four identical cache-origin recovery observations in one fresh guest; finite body gains/losses are A21/179, B4/169 and C11/0.
+
+[Step 86 and CSV](A-scope-record-audit/results.csv) completes the A metadata scan and exposes 309 missing markers across all compiled A units.
+
+[Step 87 and CSV](scope-record-reader-ABC/option-records.csv) completes all compiled A/B/C metadata scans and groups 484 missing markers across 357 functions; repair and final tiers remain pending.
+
+[Step 88 and CSV](completed-baseline/results.csv) reads the completed, audited sole WK baseline: 17,026 compiled functions and 3,376 body admissions, with four final root loads refused before their own body checks. Both frozen lists and every function’s unrecorded scope remain explicit. Full A/B/C comparisons, option gain order, landing and final tiers remain pending.
