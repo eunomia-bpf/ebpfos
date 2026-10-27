@@ -11,5 +11,6 @@
   "claim": "compiler diagnostics; no KVM or admission claim",
   "ORGC_STOP_observed": true,
   "scalar_raw": "results/orgr-scalar-20261027",
-  "scalar_source": "results/wk-20261027T160117Z/reused-inputs/compiler/prepared/linked.bc"
+  "scalar_source": "results/wk-20261027T160117Z/reused-inputs/compiler/prepared/linked.bc",
+  "python_audit_raw": "results/orgr-python-audits-20261027"
 }

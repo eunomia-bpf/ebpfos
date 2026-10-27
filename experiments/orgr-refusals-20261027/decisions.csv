@@ -1,0 +1,14 @@
+class,source,current_compile_first_stops,earlier_completed_image_first_stops,decision,property_or_later_check
+CPU/context storage,plan/x86_ir_pass.cpp and MC headers,2011,not_measured,keep/P whole native,Source address/CPU semantics cannot be recovered by checking transformed code.
+unresolved indirect calls,indirect_calls/ready.h,1870,2205,P owns option C,Backend/native call lowering; no separate ORGR change.
+other assembly lowering,plan/x86_ir_pass.cpp and MC headers,245,not_measured,keep/P whole native,Incomplete instruction semantics must retain original source operation.
+backend emission,whole_kernel/bpf_codegen.cpp,114,not_measured,keep/P whole native,Backend cannot emit the requested stack/argument/result representation.
+non-null call predictor,component_link/memory_call_contracts.h,0,30,deleted,Verifier checks emitted BTF/pointer states; LLVM checks call arity. Earlier 30 include the already removed nonliteral predictor.
+scalar-only diagnostic gate,component_link/link.cpp,0,not_measured,deleted,Optional source-shape filter; report 17518 signatures and defer emission/admission.
+source undefined control,whole_kernel/source_control.cpp,0,not_measured,keep,Later LLVM refinement can erase the original invalid control operand.
+unit ABI and source types,component_link/link.cpp,not_measured,470,keep link-time check,Checks original declarations before LLVM coalescing erases them; CC/ABI attributes/source pointees remain required.
+native import/source prototype,btf_type_pass.cpp and native_set headers,not_measured,not_measured,keep source transformation checks,Checks physical source ABI before replacing a source declaration/body with matching-image metadata.
+C export reconstruction,component_link/export_abi.cpp,not_measured,not_measured,keep source transformation checks,Unsupported source conventions cannot be reconstructed by the existing emitter.
+effects/layout/context,"effects, migrate, component_link",not_measured,not_measured,keep link-time checks,"Publication checks, not predictions of an individual verifier verdict."
+call ABI/extern/invalid-access audits,whole_kernel/audit_call_abi.py audit_externs.py audit_invalid_access.py,0,0,keep reports; repair invalid-access import,Saved-data diagnostics do not invoke compiler or loader.
+assembly preflight,whole_kernel/preflight.py plan/global_preflight.py,0,0,keep report,Reports direct/closure obligations; no current compiler consumer excludes these functions.

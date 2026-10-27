@@ -5,7 +5,25 @@ import csv
 from pathlib import Path
 import re
 
-from run import guest_results
+def guest_results(log):
+    """Read the retained serial format without importing the retired runner."""
+    cases = {}
+    current = None
+    for line in log.splitlines():
+        begin = re.search(r"F_CASE_BEGIN (\d+)__unit__closure", line)
+        obj = re.search(r"^OBJECT /objects/(\d+)__unit__closure\.o", line)
+        if begin:
+            current = begin.group(1)
+            cases[current] = []
+        elif obj and obj.group(1) != current:
+            # Kernel printk can split a serial-console F_CASE_BEGIN line.
+            current = obj.group(1)
+            cases[current] = []
+        elif current:
+            cases[current].append(line)
+            if "F_CASE_END " in line:
+                current = None
+    return {key: "\n".join(lines) for key, lines in cases.items()}
 
 
 def main(argv=None):

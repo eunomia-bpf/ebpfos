@@ -99,3 +99,32 @@ identical BTF, graph, IR and BPF object bytes with and without the flag. The
 preflight report control also passes without a compiler or loader invocation.
 The system Python lacks pytest; the recorded rerun uses ORGT's test environment.
 No KVM run, binding replay, body execution or admission gain is claimed.
+
+
+## Python audits and final disposition
+
+The Python audit began only after ORGC STOP existed. All four named audit
+commands now open through the compiler driver. `audit-invalid-access` initially
+failed to import the retired `run` module before parsing arguments. Restore
+only its original serial-case reader (from historical source `1b53b52cce`)
+inside the reporting library. Its NULL-register and map-extent report controls
+pass under pytest, including recovery when a case's BEGIN line is missing.
+This repairs a report; it removes no compiler or loader safety check and gains
+no compilation. Raw original import failure, help output and controls are in
+`results/orgr-python-audits-20261027/`; `python-audits.csv` is the small extract.
+
+`decisions.csv` records the disposition by class. The four active compiler
+failure groups account for every current first stop: 2,011 + 1,870 + 245 + 114
+= 4,240 units. These are emission or source-preservation failures, with P owning
+the whole-function native path. The 470 ABI and 30 non-null numbers belong to
+the earlier completed census, cited by
+`experiments/wk-whole-kernel/source-census-final-20261027/failures.csv`;
+they are not current-checkpoint counts or gains from these deletions. The
+current source checkpoint does not measure every optional/publication path.
+Their unavailable total/latent counts stay explicit rather than being called
+zero. No entry binding or verifier verdict is inferred from source-IR equality.
+
+`results.csv` summarizes the two refusal deletions and the report repair.
+The current compile gain/loss is 0/0 after each deletion; both required frozen
+name lists lose nothing. First-stop counts are observations, not a proof that
+no later refusal exists. Both compiler changes are separate ORGR commits.
