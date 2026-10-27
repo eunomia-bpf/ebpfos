@@ -1,0 +1,4 @@
+area,command,check,before_rc,after_rc,identical
+discovery,build,compiler_arguments,0,0,1
+discovery,field-report,cli_help,0,0,1
+discovery,report,cli_help,0,0,1

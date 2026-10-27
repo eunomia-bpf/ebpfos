@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Render reviewable tables and a short report from a generated manifest."""
 
 import argparse
@@ -263,16 +262,12 @@ def render(manifest, out):
     (out / "REPORT.md").write_text("\n".join(lines))
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("out", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     contents = (gzip.open(args.manifest, "rt") if args.manifest.suffix == ".gz"
                 else args.manifest.open())
     with contents as stream:
         render(json.load(stream), args.out)
-
-
-if __name__ == "__main__":
-    main()

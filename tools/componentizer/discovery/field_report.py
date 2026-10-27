@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Render the C++ field-ownership summary; no ownership/type analysis here."""
 import argparse
 import json
@@ -50,16 +49,12 @@ def render(summary, manifest, btf, elf):
     return '\n'.join(lines)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--summary', type=Path, required=True)
     parser.add_argument('--manifest', type=Path, required=True)
     parser.add_argument('--btf', type=Path, required=True)
     parser.add_argument('--elf', type=Path)
     parser.add_argument('--out', type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     args.out.write_text(render(json.loads(args.summary.read_text()), args.manifest, args.btf, args.elf))
-
-
-if __name__ == '__main__':
-    main()

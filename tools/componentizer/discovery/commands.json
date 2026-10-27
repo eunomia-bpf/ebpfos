@@ -1,0 +1,15 @@
+{
+  "build": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build.sh"
+  },
+  "field-report": {
+    "kind": "python",
+    "source": "field_report.py"
+  },
+  "report": {
+    "kind": "python",
+    "source": "report.py"
+  }
+}
