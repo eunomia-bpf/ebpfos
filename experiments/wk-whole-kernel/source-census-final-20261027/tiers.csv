@@ -1,3 +1,3 @@
-unit_kind,tier,functions,compiled,body_verified_in_own_load,body_verified_in_any_load,complete_loads,source_call_closures_complete,fully_proven
-canonical original,unrecorded,20965,16539,3315,3318,3120,3070,unknown
+unit_kind,tier,functions,compiled,body_verified_in_own_load,body_verified_in_any_load,successful_root_loads,source_call_closures_complete,fully_proven
+canonical original,unrecorded,20965,16539,3315,3318,3122,3070,unknown
 added unit,unrecorded,629,487,58,58,58,,unknown

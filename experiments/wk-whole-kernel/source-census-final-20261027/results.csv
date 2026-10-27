@@ -5,10 +5,10 @@ compiled_originals,16539
 compiled_added_units,487
 original_body_verified_in_own_load,3315
 original_body_verified_in_any_load,3318
-original_complete_loads,3120
+original_successful_root_loads,3122
 original_source_call_closures_complete,3070
 added_body_verified_in_own_load,58
-added_complete_loads,58
+added_successful_root_loads,58
 real_KVM_load_records,11775
 exact_reused_KVM_records,11771
 fresh_KVM_load_records,4

@@ -1,0 +1,15 @@
+{
+  "raw": "results/wk-link-census-20261026T031352Z/permission-table-reuse-20261027",
+  "authority": "/var/tmp/ebpfos-wk/work-link-20261026T031352Z/authority.tsv",
+  "index": "same path plus .sqlite",
+  "activated": {
+    "at": 1793076596.0533898,
+    "field_outputs_checked": 425,
+    "path": "/var/tmp/ebpfos-wk/work-link-20261026T031352Z/authority.tsv.sqlite",
+    "source_sha256": "73ae7af36618fe0c5a71bfcc7df79a773c27ff7ab00278e04ec912874d87016f",
+    "controller_restarted": false
+  },
+  "helper_sha256": "cc7b3709be58be69b3b6069d3986c859570c6d908a047577e58dee304e1aedee",
+  "code_uncommitted": true,
+  "scope": "host metadata lookup; unchanged source bodies, permissions and verifier work limits"
+}

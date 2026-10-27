@@ -1,0 +1,17 @@
+metric,value
+compiled_providers_sharing_one_authority_table,17026
+source_permission_rows,3110433
+saved_emitted_field_tables_byte_identical,425
+permission_rows_added,0
+permission_rows_lost,0
+index_bytes,207663104
+index_build_seconds,28.92024771962315
+host_controls_passed,4
+controller_restarted,False
+source_body_compiler_calls_added,0
+KVM_calls_added,0
+new_binding_results,0
+code_accepted_by_whole_image,pending
+complete_index_roundtrip_rows,3110433
+complete_index_roundtrip_bytes_identical,True
+source_permission_function_owners,8029

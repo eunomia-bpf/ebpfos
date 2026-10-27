@@ -1,0 +1,56 @@
+{
+  "before": "results/wk-link-census-20261026T031352Z/early-binding-20261027",
+  "after": "results/wk-link-census-20261026T031352Z/early-binding-fast-20261027",
+  "selected": {
+    "id": 150,
+    "function": "in_gate_area",
+    "module": "whole image",
+    "source_compiled": true,
+    "status": "emitted",
+    "object": "/var/tmp/ebpfos-wk/work-link-20261026T031352Z/prepare/150/component/component.o",
+    "fields": "/var/tmp/ebpfos-wk/work-link-20261026T031352Z/prepare/150/component/fields.tsv",
+    "site": {
+      "argument_bits": [
+        0,
+        64
+      ],
+      "entry_address": -2128563664,
+      "function": "in_gate_area",
+      "native_btf_id": 37237,
+      "result_bits": 32,
+      "scalar_differential": false,
+      "status": "prepared",
+      "trace_address": -2128563660
+    },
+    "instructions": 19
+  },
+  "image_sha256": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+  "source_object_and_fields_sha256": {
+    "object": "b84289a544480fb1048f69b49ed81e239ac921136b77006dec0e79f608600363",
+    "fields": "c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743"
+  },
+  "guest_source_repair": {
+    "at": 1793077238.8277316,
+    "before": {
+      "kvm_guest.py": "2f8673ac71adf00e7df98940963304f564e3a895ea760a47d14383de16d1c869",
+      "kvm_guest_memory.py": null,
+      "kvm_guest_export.c": null
+    },
+    "after": {
+      "kvm_guest.py": "e35e5d5da30dac908da11192d98af54a79835c44b86090f9cb0c680f90a0c81c",
+      "kvm_guest_memory.py": "166635190b9d4c6272e60c0dbb4fe7cf7e234c457ddd5db848501b30445d417a",
+      "kvm_guest_export.c": "d51f00a2ed902b0f59bcb2af0a16bf98b6bedb868d85465195c4f98dbe2ac219"
+    },
+    "shared_launcher": "/workspaces/repository/tools/kvm_guest.py",
+    "compiler_snapshot_restarted": false,
+    "source_BPF_objects_changed": false,
+    "verifier_or_kernel_changed": false
+  },
+  "guest_CPUs": 4,
+  "guest_memory_MiB": 4096,
+  "KVM_guests": 4,
+  "source_body_BPF_compilations": 0,
+  "whole_image_controller_restarted": false,
+  "scope": "paired early binding/service/export control; no new headline or complete frozen replay",
+  "framework_change_uncommitted": true
+}

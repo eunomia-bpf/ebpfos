@@ -20,5 +20,10 @@
   "scope": "completed source census; entry bindings measured separately",
   "compiler_revision": "1d8f30ff2d755900f0762c502fc1727ac03ae570",
   "finalized_at": 1793076317.4729574,
-  "retry_policy": "same-class preparation failures retained and closed; no additional retries"
+  "retry_policy": "same-class preparation failures retained and closed; no additional retries",
+  "successful_root_loads": 3180,
+  "successful_original_root_loads": 3122,
+  "successful_added_root_loads": 58,
+  "root_load_count_basis": "actual syscall rc==0; independently proved bodies counted separately",
+  "root_load_count_raw": "results/wk-link-census-20261026T031352Z/source-load-counts-20261027"
 }

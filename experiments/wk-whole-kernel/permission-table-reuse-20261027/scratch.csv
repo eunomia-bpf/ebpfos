@@ -1,0 +1,9 @@
+metric,value
+retired_private_build_directories,5
+archive_bytes,478720105
+regular_files_byte_verified,291
+symlinks_verified,3
+scratch_allocated_bytes_observed,32514375680
+source_units_present,17026
+source_objects_present,17026
+load_objects_present,11775

@@ -1,0 +1,3 @@
+arm,bytes,export_seconds,sha256,size_and_hash_valid,source
+native,5740,0.010936674661934376,0a474fdda2d1fb16a1b550513aa59e895126c926c90c3d8a8ad1d50673ee66e2,True,/workspaces/repository/results/kvm-fast-export-20261027/050130-3221433
+compiled,7241,0.048637714236974716,e61e92ef6b89e31313f2d7e02c51911eba5d8f7506a4af87de376c51284ac3aa,True,/workspaces/repository/results/kvm-fast-export-20261027/050159-3222195
