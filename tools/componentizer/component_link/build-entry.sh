@@ -1,4 +1,5 @@
-#!/bin/sh
+# Sourced by tools/compiler.py; arguments and $0 retain the original recipe.
+compiler_command() {
 # Build entry tools with their relative headers,then expose the names used by
 # the shared preparation pipeline without borrowing older alias targets.
 set -eu
@@ -18,3 +19,4 @@ done
 
 ln -sf entry-points "$output/entry-points-emitted"
 ln -sf register-entry "$output/register-entry-tested"
+}

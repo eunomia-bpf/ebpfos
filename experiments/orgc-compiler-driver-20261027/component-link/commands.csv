@@ -1,0 +1,7 @@
+area,command,check,before_rc,after_rc,identical
+component_link,build-elf,compiler_arguments,0,0,1
+component_link,build-entry,compiler_arguments,0,0,1
+component_link,build-link-units,compiler_arguments,0,0,1
+component_link,build-native-version,compiler_arguments,0,0,1
+component_link,build,compiler_arguments,0,0,1
+component_link,build-symbol-result-fixture,cli_help,0,0,1

@@ -3,7 +3,7 @@ set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
 build=$root/.build/u-endstate-compiler/link-host-test
 mkdir -p "$build"
-sh "$root/tools/componentizer/component_link/build.sh" "$build/link"
+python3 "$root/tools/compiler.py" component-link build "$build/link"
 cat > "$build/input.c" <<'C'
 static __attribute__((noinline)) unsigned long shared(unsigned long x) { return x + 7; }
 __attribute__((noinline)) unsigned long first(unsigned long x) { return shared(x) + 1; }

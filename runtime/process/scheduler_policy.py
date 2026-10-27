@@ -36,7 +36,7 @@ def main():
  shutil.copyfile(a.symbols.resolve(),build/'Module.symvers')
  reader=w/'effects';run('effects-tool',['sh',ROOT/'tools/componentizer/effects/build.sh',reader])
  if a.backend=='native':
-  extractor=w/'native-version';run('native-tool',['sh',ROOT/'tools/componentizer/component_link/build-native-version.sh',extractor])
+  extractor=w/'native-version';run('native-tool',['python3', ROOT/'tools/compiler.py', 'component-link', 'build-native-version',extractor])
  elif not a.driver:p.error('--backend verified requires --driver')
  original='SYSCALL_DEFINE0(sched_yield)\n{\n\tdo_sched_yield();\n\treturn 0;\n}'
  units={}

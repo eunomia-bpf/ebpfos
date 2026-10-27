@@ -1,0 +1,31 @@
+{
+  "build-elf": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-elf.sh"
+  },
+  "build-entry": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-entry.sh"
+  },
+  "build-link-units": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-link-units.sh"
+  },
+  "build-native-version": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-native-version.sh"
+  },
+  "build": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build.sh"
+  },
+  "build-symbol-result-fixture": {
+    "kind": "python",
+    "source": "build_symbol_result_fixture.py"
+  }
+}

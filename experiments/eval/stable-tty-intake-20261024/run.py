@@ -84,7 +84,7 @@ def main():
         for tool in (tools/'runtime-tools').iterdir():
             if tool.name not in rebuilt:
                 (runtime_tools/tool.name).symlink_to(tool)
-        build = subprocess.run(['sh', str(ROOT/'tools/componentizer/component_link/build-entry.sh'),
+        build = subprocess.run(['python3', str(ROOT / 'tools/compiler.py'), 'component-link', 'build-entry',
                                 str(runtime_tools)], cwd=ROOT, capture_output=True)
         (out/'entry-build.log.gz').write_bytes(gzip.compress(build.stdout+build.stderr))
         packed(out/'entry-build-exit.json.gz', dict(returncode=build.returncode))

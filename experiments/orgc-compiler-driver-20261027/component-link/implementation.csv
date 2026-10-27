@@ -1,0 +1,7 @@
+area,command,unchanged_implementation
+component_link,build-elf,1
+component_link,build-entry,1
+component_link,build-link-units,1
+component_link,build-native-version,1
+component_link,build,1
+component_link,build-symbol-result-fixture,1

@@ -1,11 +1,10 @@
-#!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 """Build the C++ finite-symbol observer using the ordinary graph fixture."""
 import argparse,json,subprocess
 from pathlib import Path
 
-def main():
-    parser=argparse.ArgumentParser(__doc__);parser.add_argument('--out',required=True,type=Path);args=parser.parse_args()
+def main(argv=None):
+    parser=argparse.ArgumentParser(__doc__);parser.add_argument('--out',required=True,type=Path);args=parser.parse_args(argv)
     out=args.out.resolve();out.mkdir(parents=True,exist_ok=True);source=Path(__file__).resolve().parent
     text=(source/'test_pointer_graph_fixture.cpp').read_text()
     # Only main has implicit return zero. Renaming it without this explicit
@@ -18,4 +17,3 @@ def main():
     for i,command in enumerate(commands):
         with(out/('build-'+str(i)+'.log')).open('w')as log:subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)
     print(out/'symbol-fixture')
-if __name__=='__main__':main()
