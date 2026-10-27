@@ -6,6 +6,7 @@
 #include "../idioms/scalar_packet_layout.h"
 #include "tiers.h"
 #include "source_context.h"
+#include "body_scope.h"
 #include <llvm/Bitcode/BitcodeWriter.h>
 #include <llvm/IR/DebugInfo.h>
 #include <llvm/IR/Verifier.h>
@@ -73,12 +74,18 @@ static bool scalarBodyWithoutNarrowing(Function &function) {
   }
   return true;
 }
-static json::Object scopeRecord(Function &function) {
+static json::Object scopeRecord(Function &function, ebpfos::scope::BodyScope &bodies) {
   auto *metadata=function.getMetadata("ebpfos.verifier.scope");
   json::Object report{{"function",function.getName()},
       {"scope_record_status",metadata?"recorded":"absent"},
       {"scope_body_without_narrowing",scalarBodyWithoutNarrowing(function)},
       {"verifier_scope_options",nullptr}};
+  auto &body=bodies.facts.at(&function);
+  report["scope_closed_scalar_candidate"]=body.complete();
+  report["scope_closed_scalar_stop"]=body.stop;
+  report["scope_closed_scalar_local_stop"]=body.localStop;
+  report["scope_private_stack_accesses"]=body.stackAccesses;
+  report["scope_defined_calls"]=body.definedCalls;
   if(!metadata)return report;
   std::set<std::string> options;
   for(const auto &operand:metadata->operands()) {
@@ -103,7 +110,8 @@ static int scopeRecords(const char *manifestPath,const char *program) {
     auto module=parseIR(buffer->getMemBufferRef(),diagnostic,context);
     if(!module){diagnostic.print(program,errs());return 4;}
     auto *function=module->getFunction(name);if(!function || function->isDeclaration())return 5;
-    auto report=scopeRecord(*function);report["id"]=id;
+    ebpfos::scope::BodyScope bodies(*module);
+    auto report=scopeRecord(*function,bodies);report["id"]=id;
     outs()<<json::Value(std::move(report))<<'\n';outs().flush();
   }
   return manifest.eof()?0:8;
@@ -241,7 +249,8 @@ int main(int argc,char **argv) {
     // or perturb the BTF consumed by the ordinary verifier.
     unsigned metadataChanged=0;
     auto report=inspect(*function,types,mode);report["id"]=id;report["mode"]=mode;
-    report["preparation_scope_record"]=scopeRecord(*function);
+    ebpfos::scope::BodyScope bodies(*module);
+    report["preparation_scope_record"]=scopeRecord(*function,bodies);
     report["D_candidate"]=!contextUse.sources[function].empty();
     report["D_direct_operations"]=contextUse.directOperations[function];
     report["D_metadata_functions"]=metadataChanged;
