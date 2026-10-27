@@ -1,0 +1,17 @@
+area,python_libraries,shell_libraries,binary_commands,implementation_matches,command_matches,preexisting_cli_import_failures,changed_outputs
+btf,0,3,0,3,3,0,0
+component-link,1,5,0,6,6,0,0
+compose,0,1,0,1,1,0,0
+discovery,2,1,0,3,3,0,0
+effects,8,2,0,10,10,0,0
+idioms,0,1,0,1,1,0,0
+imports,0,2,0,2,2,0,0
+indirect-calls,2,0,0,2,2,0,0
+link-compat,0,1,0,1,1,0,0
+migrate,0,1,0,1,1,0,0
+native-set,6,5,0,11,11,0,0
+plan,20,4,0,24,24,3,0
+scope,0,7,0,7,7,0,0
+sections,0,1,0,1,1,0,0
+static-calls,0,1,0,1,1,0,0
+whole-kernel,6,1,2,7,7,1,0

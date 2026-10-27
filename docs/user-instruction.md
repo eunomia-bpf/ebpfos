@@ -827,3 +827,9 @@ Recorded 2026-10-27. Adopted: indirect calls stay indirect calls (LLVM `callx`, 
 > 汇编里通过 %gs 访问每 CPU 变量的，约 1,900 个 … 汇编里还没处理的指令，约 150 个，整体保持原生；这个是不是一整个函数保持原生? 还是咋地?
 
 Recorded 2026-10-27. Yes, the whole function stays native and its callers compile. For %gs, the existing per-CPU KOperations and stock BPF inlined per-CPU pointers are tried first (docs/design/compilation.md).
+
+## 2026-10-27 — Temporary ORGC compiler tooling lane
+
+> You work in /workspaces/repository (eBPFOS). First read AGENTS.md, docs/design.md, docs/design/README.md and docs/implementation.md; all rules are there. Use plain compiler and OS terms. You are a temporary lane: when your task is finished, write one final paragraph with a CSV, then create the file /workspaces/.agent-state/ebpfos-lanes/ORGC/STOP (in the lane state directory, never in the repository) to stop.
+>
+> Continue your temporary task. ORGC: compiler tooling. Replace the standalone scripts in tools/componentizer (plan 20, component_link 10, effects 8, whole_kernel 7, native_set 6, indirect and others) with one compiler driver command with subcommands; the rest becomes library code. Do not edit the C++ passes that lane P is changing. Prove that compiler outputs are identical on the frozen name lists. Change no behaviour: check every move against the existing tests and recorded outputs, and make one commit per area with the subject prefix "ORGC: ".

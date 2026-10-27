@@ -1,0 +1,9 @@
+{
+  "raw": "results/orgc-driver-20261027",
+  "compiler_driver": "tools/compiler.py",
+  "before": "/workspaces/ebpfos-orgc-inputs/before",
+  "frozen_names": "/workspaces/ebpfos-orgc-inputs/frozen-names.json",
+  "compiler_checkpoint": "results/wk-20261027T160117Z",
+  "new_kvm_runs": 0,
+  "cpp_edits": 0
+}

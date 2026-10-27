@@ -25,7 +25,7 @@ def main():
  w=a.work.resolve();r=a.out.resolve();w.mkdir(parents=True,exist_ok=True);r.mkdir(parents=True,exist_ok=True);kernel=a.kernel_work.resolve();records=[]
  def run(label,argv,cwd=ROOT):
   argv=list(map(str,argv));q=subprocess.run(argv,cwd=cwd,capture_output=True,text=True);records.append(dict(label=label,argv=argv,cwd=str(cwd),rc=q.returncode,stdout=q.stdout,stderr=q.stderr));(r/'commands.json.gz').write_bytes(gzip.compress(json.dumps(records).encode()));q.check_returncode()
- reader=w/'source-effects';run('reader-build',['sh',ROOT/'tools/componentizer/effects/build.sh',reader]);run('clang-identity',['clang-18','--version']);run('opt-identity',['opt-18','--version']);run('gcc-identity',['gcc','--version'])
+ reader=w/'source-effects';run('reader-build',['python3',ROOT/'tools/compiler.py','effects','build',reader]);run('clang-identity',['clang-18','--version']);run('opt-identity',['opt-18','--version']);run('gcc-identity',['gcc','--version'])
  command=json.loads(a.source_command.read_text());(w/'kernel-source-command.json').write_text(json.dumps(command))
  cases={
  'baseline':('null_lseek',BODY,True,True),

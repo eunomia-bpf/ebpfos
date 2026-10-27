@@ -1,0 +1,12 @@
+check,controls,scope
+driver_and_source_bundle,6,new host tests
+planner_preflight,1,existing host test
+planner_frontier,1,existing host test; both metadata subcases
+configured_source_tree,5,existing host tests
+retained_initcall,5,existing host controls
+effects_image,37,existing host controls
+effects_hints,40,existing host controls
+scope_preparation,11,existing host tests
+function_units,1,existing host differential/link/codegen suite; 201 inputs per form
+retained_effects_report,100,readback of recorded controls; ten unchanged outputs; byte-identical committed CSV
+committed_source_bundle,2,exact committed entry-tools implementation; host source archive controls

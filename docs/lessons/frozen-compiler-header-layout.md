@@ -1304,3 +1304,12 @@ The [October27 V private-record epoch/CSVs](../../experiments/v-linking/private-
 The [October27 V concurrent F1 replay/CSVs](../../experiments/v-linking/concurrent-execution-20261027/analysis.md) finds a path dependency hidden by the command dispatcher: direct library use imports old entry_build without the dispatcher's sys.path setup and fails before a guest. Import the existing runtime.link.sdk helper directly; a fresh full 44,088-entry KVM publication succeeds under integrity traffic. The replay report also needs its retained machine-object receipt path relocated with the other frozen inputs. Preserve both setup failures; the corrected background report validates readiness and drain, while its unchanged default output is byte-identical to the previous CSV.
 
 The [October27 V repeated host controls/CSVs](../../experiments/v-linking/repeated-execution-20261027/analysis.md) first add -Werror to a frozen-SDK host build and stop on its existing UAPI userspace warning and signed state comparison. Retain the failed build and use the same -Wall -Wextra flags as the already-shared epoch/task commands; both updated controllers then build, and real KVM checks pass eight migration cycles and sixteen changing tasks. No header layout, verifier option or kernel flag is changed to quiet the warnings. The unchanged kernel modules, their frozen SDK reference, exact host commands, compiled controllers and source snapshots remain recorded.
+
+ORGC's [compiler command move](../../experiments/orgc-compiler-driver-20261027/effects/analysis.md)
+finds the same source-closure issue in host dispatch: existing source-bundle
+filters keep Python and shell files but omit the new command manifests and
+top-level compiler command. Updated bundles retain both. An older saved
+compiler still uses its original frontend; a separately captured host adapter
+catalog must not advertise new command interfaces for its old modules. Six
+host driver/snapshot tests cover current bundles and old or partly converted
+sources. Compiler C++ inputs and all recorded ELF bytes stay unchanged.

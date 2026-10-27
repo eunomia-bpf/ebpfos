@@ -1,0 +1,17 @@
+area,commit,subject
+btf,a91722e94eb67e01256a69664a62df6da381eb39,ORGC: consolidate btf commands in the compiler driver
+component-link,5caab7608b060c7b7f4ad05fdaa24dabb7d71005,ORGC: consolidate component-link commands in the compiler driver
+compose,a36bd58287f6262033469f31866f7fc7f3fb4898,ORGC: consolidate compose commands in the compiler driver
+discovery,a849bf4810f8e487360d3726db70ff8c5d217ac2,ORGC: consolidate discovery commands in the compiler driver
+effects,9410941a11543b6be340fc499de66a43a2efeeb8,ORGC: consolidate effects commands in the compiler driver
+idioms,7fe80e49d3c5680e3135baa9db4c53e74c7ffc91,ORGC: consolidate idioms commands in the compiler driver
+imports,334eb0bc2e558ba20daebdbe98d2b17037438df2,ORGC: consolidate imports commands in the compiler driver
+indirect-calls,d0cb0d693249f1082f5eea47ab960359531018fe,ORGC: consolidate indirect-calls commands in the compiler driver
+link-compat,4a22b1e721c5844c4ca77c5a1732b369313661ad,ORGC: consolidate link-compat commands in the compiler driver
+migrate,79e34034dd2de2f4bf37fa6cad29100cee6340c8,ORGC: consolidate migrate commands in the compiler driver
+native-set,226b5686937cf81c1d63e19190e46bb63a3ecb49,ORGC: consolidate native-set commands in the compiler driver
+plan,c44af948452bc7a6b0c3dad4e490a8c56423478e,ORGC: consolidate plan commands in the compiler driver
+scope,ca1d2ea8ff06a2c255da102e4f43f517fccc6a10,ORGC: consolidate scope commands in the compiler driver
+sections,2b34bb1ced51325eb9cf9cb8b6690c0e4e2bae33,ORGC: consolidate sections commands in the compiler driver
+static-calls,2f7073fe91cee0688d4eaf189b291e378ac05801,ORGC: consolidate static-calls commands in the compiler driver
+whole-kernel,f5a8a34ada9afc7879dcb3dcd5b70496ada524d9,ORGC: route whole-kernel tooling through the compiler driver

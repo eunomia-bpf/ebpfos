@@ -6,7 +6,7 @@ ordinary compiled symbols. The component linker must supply their bodies;
 an unresolved callee cannot qualify as closure-complete.
 
 ```sh
-sh tools/componentizer/whole_kernel/build.sh .build/function-split
+python3 tools/compiler.py whole-kernel build .build/function-split
 .build/function-split --input linked-ir.bc --out .build/function-units
 .build/function-split --input linked-ir.bc --out .build/source-closures \
   --closure --selection-file selected-ids.txt
