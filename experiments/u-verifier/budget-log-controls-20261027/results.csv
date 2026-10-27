@@ -1,0 +1,9 @@
+image,id,function,verdicts_equal,old_own_verdict,new_own_verdict,old_complete_load,new_complete_load,old_final_log_bytes,new_final_log_bytes,old_log_level,new_log_level
+baseline,1431,ioperm_get,1,rejected,rejected,False,False,268435456,268435456,2,2
+baseline,1462,init_amd_cacheinfo,1,rejected,rejected,False,False,8388608,268435456,2,2
+baseline,1495,native_write_cr4,1,rejected,rejected,False,False,16777216,268435456,2,2
+baseline,2382,ident_pmd_init,1,rejected,rejected,False,False,134217728,268435456,2,2
+candidate,1431,ioperm_get,1,admitted,admitted,True,True,268435456,268435456,2,2
+candidate,1462,init_amd_cacheinfo,1,rejected,rejected,False,False,67108864,268435456,2,2
+candidate,1495,native_write_cr4,1,rejected,rejected,False,False,134217728,268435456,2,2
+candidate,2382,ident_pmd_init,1,rejected,rejected,False,False,268435456,268435456,1,1

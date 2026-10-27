@@ -1,0 +1,59 @@
+{
+  "raw": "results/u-priority4-20261027",
+  "baseline_controls": "budget-debug versus large-log-control/baseline",
+  "candidate_controls": "budget-individual versus budget-resume/diagnostic-control",
+  "native_images": "original baseline and 8000000-instruction/65536-state draft; not the subsequent 16384-state image",
+  "compared_fields": [
+    "rc",
+    "stage",
+    "load_instructions",
+    "global_functions",
+    "own_body_verdict",
+    "global_root_verified",
+    "admitted",
+    "verifier_class",
+    "verifier_message",
+    "verifier_instruction",
+    "load_verifier_class",
+    "load_verifier_message",
+    "load_verifier_instruction"
+  ],
+  "initial_verbose_buffer": {
+    "normal": 8388608,
+    "measurement_wrapper": 268435456
+  },
+  "maximum_verbose_buffer_unchanged": 268435456,
+  "quiet_retries": "existing 8 to 256 MiB level-1 path",
+  "compiler_changed": false,
+  "normal_census_loader_changed": false,
+  "normal_defaults_changed": false,
+  "new_Linux_admissions_by_loader": 0,
+  "full_frozen_verifier_replay": false,
+  "identities": {
+    "runtime/measure/budget_load.cpp": "4b6c4269ea0d16039ef8421dfbfafac26e02c73e405db45e12ad69d7a5b8282d",
+    "tools/componentizer/whole_kernel/batch_load.cpp": "60eef141f3174840b955a125c7e8e856c3d2c3ad9d28938b031103a152b38af5",
+    "tools/componentizer/whole_kernel/verifier_successes.h": "3c94f267ec29559308bad71af7981d67077a27244ef62d89d500aeeec88fb836",
+    "tools/componentizer/idioms/field_authority.h": "db4e1564c8ce4cf9c76dacfb7809d024672f278869e1291aedd07eb864ae509d",
+    "/workspaces/u-inputs/priority4-20261027/large-log/loader": "4ae11e3c535d702cfff29fac7bade5d7988b289440d46e638fe06e60a7050340"
+  },
+  "build": {
+    "argv": [
+      "clang++-18",
+      "-std=c++17",
+      "-O2",
+      "-static",
+      "-I/workspaces/u-inputs/low-level-20261027/libbpf-headers",
+      "-I/workspaces/u-inputs/priority4-20261027/source/tools/include/uapi",
+      "/workspaces/repository/runtime/measure/budget_load.cpp",
+      "/workspaces/u-inputs/wave38-20261027/compiler/field_authority.o",
+      "/workspaces/u-inputs/wave38-20261027/compiler/field_authority_load.o",
+      "/workspaces/u-inputs/low-level-20261027/libbpf.a",
+      "-lelf",
+      "-lz",
+      "-lzstd",
+      "-o",
+      "/workspaces/u-inputs/priority4-20261027/large-log/loader"
+    ],
+    "rc": 0
+  }
+}
