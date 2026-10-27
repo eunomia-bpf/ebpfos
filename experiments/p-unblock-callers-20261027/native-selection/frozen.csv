@@ -1,0 +1,7 @@
+plan,cohort,compile_losses,compiled_after,compiled_before,compiled_functions_with_checked_native_calls,compiled_functions_with_native_candidates,declared_native_candidates,entry_bindings_replayed,names,present,verifier_replayed
+current_image,new,0,1465,1465,0,0,0,False,1465,1465,False
+current_image,current_1997,0,1997,1997,0,0,0,False,1997,1997,False
+current_image,old,0,3388,3388,0,10,2,False,3707,3707,False
+registration_proposal,new,0,1465,1465,0,12,0,False,1465,1465,False
+registration_proposal,current_1997,0,1997,1997,0,12,0,False,1997,1997,False
+registration_proposal,old,0,3388,3388,0,360,241,False,3707,3707,False

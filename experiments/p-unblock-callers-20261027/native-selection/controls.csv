@@ -1,0 +1,3 @@
+check,cases,passed,scope
+native_selection_Cpp,31,True,host compiler-selection controls; no execution
+existing_catalog,29,True,host compiler-selection controls; no execution

@@ -1,0 +1,7 @@
+reason,functions
+no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),117
+"not live executable code (data, zero extent, or init/exit lifetime)",50
+no original BTF FUNC prototype (missing or inline-only),50
+no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias,19
+existing kfunc flags must be retained by its original registration,13
+"no original BTF FUNC prototype (missing or inline-only); not live executable code (data, zero extent, or init/exit lifetime)",2

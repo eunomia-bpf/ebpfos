@@ -1,0 +1,22 @@
+{
+  "source_run": "results/wk-20261027T160117Z",
+  "terminal_rows": "results/p-unblock-callers-20261027/terminal-compiler.jsonl",
+  "terminal_sha256": "a2c0a31e665b8c99d0cd90bf3dd386c4907523add4a6b4e9bad58719a27ea000",
+  "selected_failure_stage": "assembly-requirements",
+  "image": ".build/wk-link-image/image/vmlinux",
+  "image_sha256": "53549ce880af17d498f15da9b5873a7d259ff2f6e236dc8f348bf1595fb5938f",
+  "prepared_source": "results/wk-20261027T160117Z/reused-inputs/compiler/scope/B-source.bc",
+  "prepared_sha256": "2039254a9d674774a5328318b207a9aa2bd21a0fe9d0a36b870dcf9656fdd349",
+  "current_native_declarations": "results/p-unblock-callers-20261027/image_declarations.input.def",
+  "proposed_registration": "results/p-unblock-callers-20261027/assembly-proposed-registration.def",
+  "proposed_selection": "results/p-unblock-callers-20261027/assembly-proposed-selection.def",
+  "selection_tool": "tools/componentizer/native_set/select_compiler_catalog.cpp",
+  "selection_arguments": "--failed-functions COMPILER_STAGE TERMINAL_JSONL SELECTED_DEF OUTPUT_DEF [DEPENDENCY_GRAPH_TSV FROZEN_JSON]",
+  "source_registration_generator": "tools/componentizer/native_set/register_boundary.cpp",
+  "native_source_pass": "existing ebpfos-native-preparation,verify from retained types.so; no pass modification",
+  "native_originals_unchanged": true,
+  "registration_applied": false,
+  "policy_default_changed": false,
+  "new_runtime_checks": 0,
+  "new_KOperations": 0
+}
