@@ -184,12 +184,12 @@ int main(int argc,char **argv) {
  assert 'ebpfos.source.value-abi' in ir
  for line in ir.splitlines():
   if line.startswith('define ') and any('@'+name+'(' in line for name,_ in extents):assert 'nonnull' not in line,line
- # Literal NULL remains excluded even when the data selects an inactive path.
+ # Literal NULL retains its call and contract for the verifier to check.
  (a.out/'null.c').write_text(SOURCE+'\nu32 invalid(void) {return array_outputs(0,0);}\n')
  run('null-source',[*common,'-emit-llvm','-c',a.out/'null.c','-o',a.out/'null.bc'])
  run('null-lower',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/'null.bc','-o',a.out/'null-typed.bc'],env)
- error=run('null-check',['opt-18','-load-pass-plugin='+str(a.component_plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/'null-typed.bc','-disable-output'],success=False)
- assert 'nonnull memory ABI: caller must statically prove a non-null object' in error
+ run('null-check',['opt-18','-load-pass-plugin='+str(a.component_plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/'null-typed.bc','-o',a.out/'null-checked.bc'])
+ run('null-instructions',['llvm-diff-18',a.out/'null-typed.bc',a.out/'null-checked.bc'])
  # The physical byte view must not coalesce incompatible logical pointer types.
  (a.out/'wrong.c').write_text('typedef unsigned u32; typedef unsigned long word; u32 array_outputs(word *p,word n){p[0]=n;return p[0];}\n')
  run('wrong-source',[*common,'-emit-llvm','-c',a.out/'wrong.c','-o',a.out/'wrong.bc'])

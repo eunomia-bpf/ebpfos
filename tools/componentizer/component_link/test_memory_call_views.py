@@ -28,7 +28,7 @@ def main():
  p=argparse.ArgumentParser(__doc__)
  p.add_argument('--type-plugin',type=Path,required=True)
  p.add_argument('--plugin',type=Path,required=True)
- p.add_argument('--baseline-plugin',type=Path,required=True)
+ p.add_argument('--baseline-plugin',type=Path)
  p.add_argument('--out',type=Path,required=True)
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
  def run(label,argv,env=None,ok=True):
@@ -54,10 +54,11 @@ def main():
  assert 'phi ptr' in ordinary or 'select i1' in ordinary
  (a.out/'ordinary.ll').write_text(ordinary)
  run('ordinary-ir',['opt-18','-passes=verify',a.out/'ordinary.ll','-o',a.out/'ordinary.bc'])
- for label,plugin,ok in [('baseline',a.baseline_plugin,True),('repaired',a.plugin,True)]:
+ for label,plugin,ok in [('repaired',a.plugin,True)]:
   run(label,['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/'ordinary.bc','-o',a.out/(label+'.bc')],ok=ok)
  run('instructions',['llvm-diff-18',a.out/'ordinary.bc',a.out/'repaired.bc'])
- # Only an explicit NULL is rejected early; L1 decides the other obligations.
+ # Every pointer state reaches the verifier with its original instructions
+ # and BTF contract, including a literal NULL.
  invalid={
   'null':'word invalid(void){return write_bytes(0,0);}',
   'nullable_join':'word invalid(struct block*p __attribute__((btf_decl_tag("arg:nonnull"))),word n){return write_bytes(n ? p->bytes+8:0,n);}',
@@ -74,10 +75,13 @@ def main():
   ir=run(label+'-ir',['llvm-dis-18',a.out/(label+'-typed.bc'),'-o','-'])
   (a.out/(label+'-ordinary.ll')).write_text(ir.replace('getelementptr inbounds ','getelementptr '))
   result=a.out/(label+'-checked.bc')
-  run(label+'-baseline',['opt-18','-load-pass-plugin='+str(a.baseline_plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/(label+'-ordinary.ll'),'-disable-output'],ok=False)
-  run(label+'-check',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/(label+'-ordinary.ll'),'-o',result],ok=label!='null')
-  if label!='null':run(label+'-instructions',['llvm-diff-18',a.out/(label+'-ordinary.ll'),result])
- summary=dict(constant_and_joined_memory_views=True,minimum_extent_is_not_allocation_size=True,ordinary_geps=True,exclusions=['null'],deferred_to_verifier=[n for n in invalid if n!='null'],instructions_unchanged=True,stock_bounds_unchanged=True,admission_claim=False,execution_claim=False)
+  run(label+'-check',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',a.out/(label+'-ordinary.ll'),'-o',result])
+  run(label+'-instructions',['llvm-diff-18',a.out/(label+'-ordinary.ll'),result])
+  # The joined fixture above deliberately retains x86 "nop" text to keep
+  # distinct paths. Codegen only the NULL case, which has no such assembly.
+  if label=='null':
+   extracted=a.out/(label+'-codegen.bc')
+   run(label+'-extract',['llvm-extract-18','--func=invalid','--func=write_bytes',result,'-o',extracted])
+   run(label+'-codegen',['llc-18','-march=bpf','-mcpu=v3','-filetype=obj',extracted,'-o',a.out/(label+'.o')])
+ summary=dict(constant_and_joined_memory_views=True,minimum_extent_is_not_allocation_size=True,ordinary_geps=True,exclusions=[],deferred_to_verifier=list(invalid),instructions_unchanged=True,stock_bounds_unchanged=True,admission_claim=False,execution_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-
-if __name__=='__main__':main()

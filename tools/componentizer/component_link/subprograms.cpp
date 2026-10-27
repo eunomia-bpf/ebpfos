@@ -3,7 +3,6 @@
 #include "stack_borrows.h"
 #include "register_results.h"
 #include "callsite_contracts.h"
-#include "memory_call_contracts.h"
 #include "unreachable_exits.h"
 #include "object_arguments.h"
 #include "atomic_rcu_regions.h"
@@ -24,9 +23,8 @@ struct CallsiteContracts : llvm::PassInfoMixin<CallsiteContracts> {
 struct Subprograms : llvm::PassInfoMixin<Subprograms> {
   llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &) {
     // First retain parameters that unoptimized producers leave only in debug
-    // intrinsics. Enforce every contract that will reach emitted BTF.
+    // intrinsics. The verifier checks calls against the emitted BTF contracts.
     bool changed = component_link::finalizeSubprograms(module);
-    component_link::checkMemoryCallContracts(module);
     changed |= ebpfos::lowerPointerPredicates(module) != 0;
     unsigned storageCalls=ebpfos::native_set::outlineStorageCalls(module);
     if(storageCalls)llvm::errs()<<"NATIVE_STORAGE_CALLS "<<storageCalls<<'\n';

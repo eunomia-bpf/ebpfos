@@ -1,4 +1,12 @@
 {
+  "audit-refusals": {
+    "kind": "python",
+    "source": "refusal_inventory.py"
+  },
+  "refusal-replay": {
+    "kind": "binary",
+    "source": "refusal_replay.cpp"
+  },
   "audit-call-abi": {
     "kind": "python",
     "source": "audit_call_abi.py"

@@ -6,7 +6,6 @@
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Operator.h"
-#include "llvm/Support/ErrorHandling.h"
 
 namespace component_link {
 inline bool nonnullMemoryArgument(const llvm::Argument &argument) {
@@ -64,36 +63,5 @@ inline bool nonnullMemoryMember(llvm::Value *value,const llvm::Function &caller)
         offset.isSignedIntN(64) && !offset.isNegative();
   };
   return known(known,value,APInt(layout.getIndexSizeInBits(0),0));
-}
-// Reject an explicitly invalid NULL call early. Other source values retain
-// their existing BTF argument contract and original instructions: L1 checks
-// both literal NULL and nullable pointer states at the actual global call,
-// together with bounds, writable storage and initialization. Failure of the
-// LLVM nonzero analysis is not evidence that this verifier obligation fails.
-inline unsigned checkMemoryCallContracts(llvm::Module &module) {
-  using namespace llvm;
-  unsigned checked=0;
-  for(Function &caller:module) {
-    if(caller.isDeclaration())continue;
-    for(Instruction &instruction:instructions(caller)) {
-      auto *call=dyn_cast<CallBase>(&instruction);
-      if(!call || call->isInlineAsm())continue;
-      auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
-      if(!callee || callee->isIntrinsic())continue;
-      for(Argument &formal:callee->args()) {
-        if(!nonnullMemoryArgument(formal))continue;
-        unsigned index=formal.getArgNo();
-        if(index>=call->arg_size())report_fatal_error("nonnull memory ABI: missing call argument");
-        Value *value=call->getArgOperand(index);
-        if(isa<ConstantPointerNull>(value->stripPointerCasts())) {
-          errs()<<"NONNULL_MEMORY_CALL caller="<<caller.getName()<<" callee="<<callee->getName()
-                <<" argument="<<index<<" value="<<*value<<'\n';
-          report_fatal_error("nonnull memory ABI: caller must statically prove a non-null object");
-        }
-        ++checked;
-      }
-    }
-  }
-  return checked;
 }
 } // namespace component_link

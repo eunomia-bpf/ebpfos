@@ -1,0 +1,13 @@
+{
+  "source_checkpoint": "results/wk-20261027T160117Z/compilation-only.jsonl.gz",
+  "raw": "results/orgr-nonnull-20261027",
+  "inputs": "/workspaces/.agent-state/ebpfos-lanes/ORGR/inputs/nonnull",
+  "inventory_source": "/workspaces/.agent-state/ebpfos-lanes/ORGR/inputs/nonnull/before",
+  "frozen": "results/wk-20261027T160117Z/reused-inputs/frozen-names.json",
+  "originals": 20965,
+  "helpers": 629,
+  "compiler_delta": "delete checkMemoryCallContracts only; paired production subprogram passes",
+  "replay": "all successful retained units; unchanged first stops reused",
+  "claim": "compiler diagnostics; no KVM or admission claim",
+  "ORGC_STOP_observed": true
+}
