@@ -1,0 +1,7 @@
+component,baseline,applicable,matched_current_interface_measurement,reason
+scheduler class,livepatch,yes,pending,requires the same scheduler workload and component source on one matched configured image
+scheduler class,sched_ext,scheduler policy comparison,pending,upstream scx_simple policy versus the selected component; CONFIG_SCHED_CLASS_EXT disabled in census image
+ramfs,livepatch,yes,pending,requires a complete ramfs version and matched file workload; legacy call-loop/TTY timing is not a ramfs result
+ramfs,sched_ext,no,not applicable,"sched_ext supplies scheduler policies, not file-system replacement"
+socket protocol,livepatch,yes on a network-enabled image,pending,CONFIG_NET disabled in census image; no socket-protocol component or workload is present
+socket protocol,sched_ext,no,not applicable,"sched_ext supplies scheduler policies, not socket-protocol replacement"

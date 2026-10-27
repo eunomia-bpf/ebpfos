@@ -1,0 +1,24 @@
+recipe,stage,guest,seconds,source
+legacy merged tables,initial cache lookup,,17.290465329773724,results/wk-20261027T160117Z/parallel-loads-3x128/complete.json.gz
+legacy merged tables,guest stage,,447.6478209393099,results/wk-20261027T160117Z/parallel-loads-3x128/complete.json.gz
+legacy merged tables,warm cache readback,,7.998206025920808,results/wk-20261027T160117Z/parallel-loads-3x128/complete.json.gz
+legacy merged tables,whole bounded measurement,,473.53218564018607,results/wk-20261027T160117Z/parallel-loads-3x128/complete.json.gz
+legacy merged tables,batch with full input staging,0,447.62726483121514,results/wk-20261027T160117Z/parallel-loads-3x128/guest-0-complete.json.gz
+shared full table,initial cache lookup,,16.960890204645693,results/wk-20261027T160117Z/parallel-shared-authority-3x128/complete.json.gz
+shared full table,guest stage,,343.980372114107,results/wk-20261027T160117Z/parallel-shared-authority-3x128/complete.json.gz
+shared full table,warm cache readback,,9.017688455060124,results/wk-20261027T160117Z/parallel-shared-authority-3x128/complete.json.gz
+shared full table,whole bounded measurement,,377.0334047777578,results/wk-20261027T160117Z/parallel-shared-authority-3x128/complete.json.gz
+shared full table,batch with full input staging,2,282.8423537425697,results/wk-20261027T160117Z/parallel-shared-authority-3x128/guest-2-complete.json.gz
+shared full table,batch with full input staging,0,313.1030877260491,results/wk-20261027T160117Z/parallel-shared-authority-3x128/guest-0-complete.json.gz
+shared full table,batch with full input staging,1,343.9775483906269,results/wk-20261027T160117Z/parallel-shared-authority-3x128/guest-1-complete.json.gz
+shared full table,guest staging/boot/verifier/export,batch-parallel-2,249.0982781453058,results/wk-20261027T160117Z/parallel-shared-authority-3x128/stage-times.json.gz
+shared full table,complete batch including input/output staging,parallel-2,252.03069414850324,results/wk-20261027T160117Z/parallel-shared-authority-3x128/stage-times.json.gz
+shared full table,guest staging/boot/verifier/export,batch-parallel-0,277.90374792553484,results/wk-20261027T160117Z/parallel-shared-authority-3x128/stage-times.json.gz
+shared full table,complete batch including input/output staging,parallel-0,282.4002690417692,results/wk-20261027T160117Z/parallel-shared-authority-3x128/stage-times.json.gz
+shared full table,guest staging/boot/verifier/export,batch-parallel-1,306.4967708848417,results/wk-20261027T160117Z/parallel-shared-authority-3x128/stage-times.json.gz
+shared full table,complete batch including input/output staging,parallel-1,313.8813577760011,results/wk-20261027T160117Z/parallel-shared-authority-3x128/stage-times.json.gz
+shared full table,RAM export only,batch-parallel-1,7.264977642334998,results/wk-20261027T160117Z/parallel-shared-authority-3x128/kvm/batch-parallel-1-export.json.gz
+shared full table,RAM export only,batch-parallel-0,5.678296002559364,results/wk-20261027T160117Z/parallel-shared-authority-3x128/kvm/batch-parallel-0-export.json.gz
+shared full table,RAM export only,batch-parallel-2,0.25755301490426064,results/wk-20261027T160117Z/parallel-shared-authority-3x128/kvm/batch-parallel-2-export.json.gz
+current source census,cache-accounted elapsed at completed compiler checkpoint; includes prior phases/interruptions,,11772.960641264915,results/wk-20261027T160117Z/compiler-checkpoint.json.gz
+current source census,cache collection and accounting,,232.93428134918213,results/wk-20261027T160117Z/preparation-terminal-cache/collection-complete.json.gz

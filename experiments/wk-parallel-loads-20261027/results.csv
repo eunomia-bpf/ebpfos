@@ -1,0 +1,3 @@
+recipe,requested,complete_records,missing_records,own_body_admitted,guest_phase_seconds,total_seconds,warm_reused,warm_seconds,guest_jobs,loads_per_boot,observed_maximum_guests,minimum_observed_available_gib,new_entry_checks,source,new_Linux_BPF_compiler_calls,new_host_export_helper_builds
+legacy merged tables,384,127,257,43,447.6478209393099,473.53218564018607,127,7.998206025920808,3,128,3,6.648323059082031,0,results/wk-20261027T160117Z/parallel-loads-3x128,0,3
+shared full table,384,384,0,101,343.980372114107,377.0334047777578,384,9.017688455060124,3,128,3,8.394966125488281,0,results/wk-20261027T160117Z/parallel-shared-authority-3x128,0,3

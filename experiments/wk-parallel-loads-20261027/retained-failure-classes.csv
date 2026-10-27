@@ -1,0 +1,14 @@
+class,reason,programs,action
+component_link,BATCH_TIMEOUT,15,retain failure; no retry
+component_link,component unit ABI mismatch: mt_destroy_walk,8,retain failure; no retry
+component_link,component unit ABI mismatch: shmem_write_begin,8,retain failure; no retry
+component_link,component unit ABI mismatch: __probestub_devres_log,3,retain failure; no retry
+component_link,component unit ABI mismatch: report_descriptor_read,2,retain failure; no retry
+component_link,component unit ABI mismatch: __probestub_mm_shrink_slab_start,1,retain failure; no retry
+component_link,component unit ABI mismatch: acpi_ex_cmos_space_handler,1,retain failure; no retry
+component_link,component unit ABI mismatch: bpf_lru_init,1,retain failure; no retry
+component_link,component unit ABI mismatch: cap_inode_getsecurity,1,retain failure; no retry
+component_link,component unit ABI mismatch: simple_rename,1,retain failure; no retry
+component_link,component unit ABI mismatch: verbose,1,retain failure; no retry
+component_link,component unit duplicate state needs binding: init_uts_ns,1,retain failure; no retry
+linked_types,LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,1,retain failure; no retry

@@ -1,0 +1,38 @@
+{
+  "raw_source": "results/wk-20261027T160117Z",
+  "raw_measurements": [
+    "results/wk-20261027T160117Z/parallel-loads-3x128",
+    "results/wk-20261027T160117Z/parallel-shared-authority-3x128"
+  ],
+  "source_IR": "2039254a9d674774a5328318b207a9aa2bd21a0fe9d0a36b870dcf9656fdd349",
+  "image": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+  "loader": "0e69c1a469530e36a06b07af78abff4a85e5722f36ab4b3307053a6e57719764",
+  "module": "5654a8d74370e2fbbf4c576f6f8ad4c27853f05f316d702146a8ce2a797cef72",
+  "guest_cpus": 4,
+  "guest_memory_mb": 4096,
+  "guest_jobs": 3,
+  "loads_per_boot": 128,
+  "authority": "same full merged table per object; common part staged once",
+  "authority_tables_equal": 384,
+  "inherited_subprogram_cap": 2048,
+  "stock_256_measured": false,
+  "full_census_under_6_hours": "not established",
+  "incremental_census_under_2_hours": "not established",
+  "whole_source_and_entry_replay": "pending",
+  "ORGE_STOP_present": false,
+  "product_source_files_edited": [],
+  "new_KVM_guests": 6,
+  "recovery": {
+    "previous_unmeasured_ids": 257,
+    "recovered_under_changed_staging": 257,
+    "still_unmeasured_from_original_selection": 0,
+    "complete_unique_roots": 511,
+    "complete_original_roots": 510,
+    "complete_helper_roots": 1
+  },
+  "STATUS_changed": false,
+  "new_Linux_BPF_compiler_calls": 0,
+  "host_export_helper_builds": 6,
+  "implementation_scope": "saved16:01 compiler/source with ordinary experimental C interface module; later callx/whole-function native unblocking not substituted",
+  "persistent_guest_scope": "128 loads per boot; no persistent input-stream service implemented"
+}

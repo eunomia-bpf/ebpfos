@@ -1,0 +1,4 @@
+recipe,stage,guest,programs,reason,verdict,automatic_identical_retry,source
+legacy merged tables,guest startup,1,128,"GuestIncomplete('KVM batch parallel-1 incomplete, rc=-15; booted=False')",no complete verifier record,False,results/wk-20261027T160117Z/parallel-loads-3x128/guest-1-failed.json.gz
+legacy merged tables,guest startup,2,128,"GuestIncomplete('KVM batch parallel-2 incomplete, rc=-15; booted=False')",no complete verifier record,False,results/wk-20261027T160117Z/parallel-loads-3x128/guest-2-failed.json.gz
+legacy merged tables,loader record,0,1,load1404 has empty final JSON/verifier after log-capacity retries; no final measurement,measurement incomplete; raw instruction-limit diagnostics retained,False,results/wk-20261027T160117Z/parallel-loads-3x128/kvm/parallel-0.tar.gz

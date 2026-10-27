@@ -1,0 +1,4 @@
+component,catalog_id,present,source_identities,defined_members,inline_identities,entry_points,compiled_defined_members,uncompiled_defined_members,scope_empty_records,scope_unrecorded,latest_frozen_member_names,old_frozen_member_names,replaceable_components,reason
+scheduler class,operations:fair_sched_class,True,143,53,90,24,42,11,0,53,3,19,0,component object and entry-replacement bpf_link pending; owned-type completeness and final native inline joins unmeasured
+ramfs,subsystem:kernel-src/fs/ramfs,True,16,15,1,15,15,0,0,15,0,1,0,component object and entry-replacement bpf_link pending; owned-type completeness and final native inline joins unmeasured
+socket protocol,operations:unix_stream_ops,False,0,0,0,0,0,0,0,0,0,0,0,CONFIG_NET=n; Unix socket operations absent from this image

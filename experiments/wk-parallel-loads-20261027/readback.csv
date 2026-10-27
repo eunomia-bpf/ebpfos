@@ -1,0 +1,13 @@
+check,value
+verdict,PASS
+actual_raw_records,511
+independent_body_admissions,144
+original_roots,510
+helper_roots,1
+matched_before_ELF_hashes,768
+identical_merged_authority_tables,384
+preparation_artifacts_unchanged,44
+CSV_limits_pass,True
+source_framework_edits,0
+whole_image_or_entry_no_loss_claim,False
+elapsed_seconds,12.168090133927763
