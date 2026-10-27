@@ -14,5 +14,9 @@
   "CONFIG_SCHED_CLASS_EXT": false,
   "new_KVM_guests": 0,
   "new_kernel_links": 0,
-  "new_compilations": 0
+  "new_compilations": 0,
+  "kernel_API_followup_commit": "8e9139f869",
+  "kernel_API_fixture_targets": 2,
+  "kernel_API_final_assertions": 196,
+  "component_integration_still_pending": true
 }

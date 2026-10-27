@@ -1,0 +1,27 @@
+metric,value
+requested,384
+complete_load_records,384
+independent_own_body_admissions,133
+actual_simultaneous_guests,0
+guest_jobs,3
+loads_per_boot,128
+guest_phase_seconds,274.25165610946715
+initial_cache_lookup_seconds,25.181320622563362
+total_measurement_seconds,310.39276960492134
+warm_reused,384
+warm_readback_seconds,7.411127761006355
+old_verdicts_skipped,511
+bound_common_permissions_preserved,True
+local_permissions_preserved,True
+full_common_bytes_across_requests,38554791168
+compact_common_bytes_across_requests,18274584
+unchanged_local_bytes_across_requests,12645779
+minimum_observed_available_gib,10.545055389404297
+new_KVM_guests,3
+new_Linux_BPF_compiler_calls,0
+host_export_helper_builds,3
+new_kernel_links,0
+new_entry_checks,0
+STATUS_changed,False
+full_under_six_hours,not established
+incremental_under_two_hours,not established

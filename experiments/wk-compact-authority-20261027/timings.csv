@@ -1,0 +1,14 @@
+stage,label,seconds
+cache selection,,25.181320622563362
+three concurrent guest batches,,274.25165610946715
+warm unchanged-verdict readback,,7.411127761006355
+bound-permission independent comparison,,24.850198603235185
+guest staging/boot/verifier/export,batch-parallel-0,105.88152317516506
+complete batch including input/output staging,parallel-0,108.87054560612887
+guest staging/boot/verifier/export,batch-parallel-1,136.00868105702102
+complete batch including input/output staging,parallel-1,140.90146845113486
+guest staging/boot/verifier/export,batch-parallel-2,235.24289166834205
+complete batch including input/output staging,parallel-2,243.63208013400435
+RAM export only,batch-parallel-1-export.json.gz,0.13164389226585627
+RAM export only,batch-parallel-0-export.json.gz,0.17059821914881468
+RAM export only,batch-parallel-2-export.json.gz,1.527457958087325

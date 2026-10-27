@@ -1,0 +1,385 @@
+id,function,rc,own_global_root_admitted,verification,reason,message,object_sha256,unit_kind,scope_tier
+51,do_initcalls,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [20] section: -2,14f2d13b3e09175949c2aef939a7d4dd8c9bef46f2ea195912f356bce9da422f,original,unrecorded
+70,readwrite,0,True,admitted,,,66f6eb2f04ce7e9598f173fe6d1c797ecfe77cdbc37f24c5179cf9050fd4de59,original,unrecorded
+83,no_initrd,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [25] section: -2,dad090bdcfd630999887969db569772f49e392cf4fd835bebd580d775f9e1ee9,original,unrecorded
+135,trace_raw_output_emulate_vsyscall,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [78] section: -2,18126bad6cea2e4a213e33c02c2f5b058e0ef557846319901605469ef996645c,original,unrecorded
+154,perf_assign_events,-22,False,verifier_failure,offset_bounds,math between mem pointer and register with unbounded min value is not allowed,1d4a594bf24901dca30ce62f5f65f4965b3f34c58d4270ecc1c4a3185275f8b8,original,unrecorded
+218,perf_events_lapic_init,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_apic_call_write': -2,7b8d409118a399c0b242d057a9430c1fee94a4aa6917588b493e1586a825c6e5,original,unrecorded
+251,amd_pmu_brs_sched_task,0,True,admitted,,,62ed02af7e9f9f550684d819ea384efc5a6c87248e2af33a2bfe660b0ed73793,original,unrecorded
+304,perf_ibs_add,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_read_msr': -2,ec89e9638339df870438987dcd2d2734019953b9f374ccddc8dc44abd648259a,original,unrecorded
+333,msr_event_del,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_read_msr': -2,969cd4a5b92a7c932db4014249c2e3875876d9f446cfc7e9a39db7ce38dcfb9d,original,unrecorded
+342,test_therm_status,0,True,admitted,,,fd2cd36a76fa8682bb0abb60bc05661dab34d8b7f43653ea653edb28f682db9d,original,unrecorded
+349,x86_get_event_constraints,-13,False,verifier_failure,pointer_provenance,R9 invalid mem access 'trusted_ptr_or_null_',b31bd1937ca9f1840a9da4b94b96c4b21dc0faf8ea3e312995d0d9f6ec6dd2dd,original,unrecorded
+367,bdw_limit_period,-13,False,verifier_failure,pointer_provenance,R2 invalid mem access 'mem_or_null',7d97416d62c65c8c052cddeb206f9b67e3f9ea92891774b03c16c2fde7639e24,original,unrecorded
+393,intel_pmu_v6_addr_offset,0,True,admitted,,,e27572bbac9427905211085960b067870c02bdd8a6c54dae2dd69f91031b662f,original,no_scope_options
+414,evtsel_ext_is_visible,0,True,admitted,,,8b6153f1020a7a45dd990260ccfecd3d4ad2c90f2eff5c484715c420c937b144,original,unrecorded
+420,branch_counter_nr_show,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [260] section: -2,0d2b3480dc7c7043e8045d710dbae7e9bf444b65d03e4d7ed6c5e1af95aae811,original,unrecorded
+521,fini_debug_store_on_cpu,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_write_msr': -2,9370d6ead24b98cb77919a839e636e14402e08c025d11b60a9b135b2ae4ff8c6,original,unrecorded
+536,intel_pmu_drain_pebs_buffer,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_x86_pmu_drain_pebs': -2,1ca963c8094c525702e4acb8f944ba5023ccd1b0d2fa2599ed06405cb36e529a,original,unrecorded
+632,__p4_pmu_enable_event,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_write_msr': -2,532222f7f5925bb771088cdc1970eede5bbe391657b025ce938b6a552bf6d8a7,original,unrecorded
+639,p6_pmu_event_map,0,True,admitted,,,57d78c69802f45e0e5b77b446cb44748ff8e436ed8b8a133cbde4a289328219d,original,no_scope_options
+642,pc_show.661,0,True,admitted,,,cade4dd5c3c14ab14c49e683bc2be02311a0d59d53924a026f0ba28cd8474a74,original,unrecorded
+655,pt_event_read,0,True,admitted,,,85c4f7a347b480b40dd6b9ff6ab6b060860579b275e838ffc925f603c025d370,original,unrecorded
+663,pt_config_stop,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_write_msr': -2,cf4c2a2ee9338794bb093d93f2adecf3dbc9b2188425c036c431d2169ee16364,original,unrecorded
+670,pt_config_buffer,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'phys_base' [187] section: -2,2545cf02780dc1efa924877f505e6c031a28a56d56baa8100a95c34a10336be4,original,unrecorded
+695,zhaoxin_pmu_init,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_read_msr': -2,2f5340bb8f201a45b2d38dc70210d82e7e4561043fae9e8ba5d102753e713d2b,original,unrecorded
+707,edge_show.764,0,True,admitted,,,bfc3c60e43c661f50b1e6b8ad8d54862af12abb0510f19b197eb9b28ba774363,original,unrecorded
+774,handle_stack_overflow,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [63] section: -2,61cb33e8af2691e18cde6c0c170b06a23b251b027cf655b192c864729037693f,original,unrecorded
+880,__probestub_thermal_apic_exit,0,True,admitted,,,8c7dd53905c3a3635d8cbdafdb47daf2d1511f68bd17581fa0fda5d642c2c7ee,original,unrecorded
+902,__probestub_error_apic_entry,0,True,admitted,,,6cd07f8b8c4b519eb45183e8e776b1e59c5703a8d2fa89614f1b9b99e0e8b62a,original,unrecorded
+953,__x64_sys_ioperm,0,True,admitted,,,acc7338d270a940be745cdf1cf8ad117adfa0549d7c33e37533acf8af3bb6c04,original,unrecorded
+998,x86_configure_nx,0,True,admitted,,,545b81f684399cd5471269dc388880fd0173602fcaaa503105c12f046a303132,original,unrecorded
+1015,default_get_nmi_reason,0,True,admitted,,,99b180c914c6f2141da368218618fbd8b69692f2335e30836e5d751f0fbc085e,original,unrecorded
+1145,__UNIQUE_ID_nvidia_force_enable_hpet_397,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [386] section: -2,e7e6670520a26d44e3e905846c20697e5a423b283421acaa4f5cc555081e711b,original,unrecorded
+1174,__initstub__kmod_alternative__429_2474_free_smp_locks3,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__smp_locks' [2262] section: -2,f4d1ecdec8655fbbc6e3007269a3b882097338275647e5ca687b03c3eeb7c3d5,original,unrecorded
+1175,BUG_func,0,True,admitted,,,d6215e7c4b26f965f988d735d06bf55353a9a83b752d34b51a1b4d8c1f6166ad,original,unrecorded
+1178,optimize_nops,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [46] section: -2,d2f0d49b479ab9b779803f229a3b7f7330c7ab401bef2030687bcdafe2963398,original,unrecorded
+1198,int3_selftest,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'int3_selftest_asm': -2,b42d546db72837dfc403fc723a615b69390a4c01f22780d65d3778e95147e2b1,original,unrecorded
+1199,alt_reloc_selftest,0,True,admitted,,,94d044e4afe21dbb46baf772bc71166ecebd0251373d97841032075afca66b9c,original,no_scope_options
+1252,paravirt_set_sched_clock,0,True,admitted,,,6805c6d6640aaf830bd98a6cd584e5edd91f19b8fa43c95ef08f78929a130f1f,original,no_scope_options
+1282,arch_remove_reservations,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",572fd7f34480e8a0aa476aecca782cfc13f3b6d0d1b07f5381ce928fd4246439,original,unrecorded
+1478,topo_set_ids,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",e2588229a9cc642989f0b9427f84bafbaaf5815e094d0b51ada5a9ced13f3955,original,unrecorded
+1499,ibt_save,0,True,admitted,,,48d03d4a94eae9e226ceb4a6350ab18e15df311b2ef1cf6aa44775e9239e5728,original,no_scope_options
+1508,get_cpu_cap,-22,False,not_checked,load_entry,recursive call from __wk_btf_646f5f636c6561725f6370755f636170() to __wk_btf_646f5f636c6561725f6370755f636170(),ac59dc18d742482e6c16440f51dbc4194f454345791d9c1e3ad4e1261d012bb7,original,unrecorded
+1538,ssb_parse_cmdline,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [24] section: -2,6e4dcf7900482d403da945d7cf83e33969dfdc49dec9797d708106bc60571f8a,original,unrecorded
+1552,l1d_flush_parse_cmdline,-22,False,not_checked,load_entry,type_id=22 offset=0 size=1 Invalid size,df538a556a456a50336d5831a8c2536e07711295fa7c8ca924e911a067339af2,original,unrecorded
+1594,srso_update_mitigation,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [23] section: -2,130fc23ec03d452bb191f753f25d75d3c12443b14f5202d2a730d6945ac7393f,original,unrecorded
+1631,cpu_show_spec_rstack_overflow,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [257] section: -2,f8a5ea822cf2fe99957b7be7193ef46d82e5abf11a6dfcff208d7daa1ed773d4,original,unrecorded
+1650,core_set_max_freq_ratio,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_read_msr': -2,ce4c02349b0386e8daaac1534614ca9c413a63fd08cef3a8aff43cd495833543,original,unrecorded
+1671,enable_c02_show,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [255] section: -2,0e6a93b567d54201e707b106245ffb03161f56734615e77b7d15c313ed3e2aa0,original,unrecorded
+1683,topology_hotplug_apic,-13,False,verifier_failure,pointer_provenance,R1 invalid mem access 'scalar',81d2b5c12f3fea14859cd08995756be06cec6a343fb5a22a6add96554c4cf6dd,original,unrecorded
+1705,tsx_enable,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_read_msr': -2,b559e986d748bbb48d38fce72e684c8b9539d97f3c04952c5e073b83885dcf75,original,unrecorded
+1724,bsp_init_hygon,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'delay_halt' [37] section: -2,e6787baf156e2d53e1405683d7a1a156f5843ff1a754e93d44d5196c4fc3fb88,original,unrecorded
+1726,cpu_detect_tlb_hygon,0,True,admitted,,,d41820730bb3cf39936f6c504e82eeb15282eafcf8685b2d2e0e72b835800910,original,unrecorded
+1737,version_show.2238,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [255] section: -2,52641ebbcfc05143c74c94a440ec14746e8dd0ba0684651a7032bac968710e08,original,unrecorded
+1753,scan_microcode,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [36] section: -2,c9f3302ded3e2f25a3540e4dba194b0333291ee5253ca2f1d42a5907be32071c,original,unrecorded
+1804,acpi_map_cpu,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [74] section: -2,8ab96c0d99e57014f951bf83ef9d0f19d12ef3283e5f8503160faff5e677daa4,original,unrecorded
+1851,amd_detect_prefcore,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_alloc_vmap_area': -2,d433020f12c6cce5791c8c2ec05f45c8247517c6c0108985c0a4dfc96f3ce199,original,unrecorded
+1859,acpi_wakeup_cpu,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_alloc_vmap_area': -2,7e07d19973c5f28000d38e11fd076db4bb3e9df3a576e60772269539d7573df7,original,unrecorded
+1880,native_machine_power_off,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'down_write' [76] section: -2,a8c27b9413595ac2d61f268e07fefb98bfab712d26bfcaff2385d710a148642c,original,unrecorded
+1883,machine_emergency_restart,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'down_write' [76] section: -2,2a051e8aa43a36a8153277167eb58856b6d3cc5156ebb05263056097c77255f4,original,unrecorded
+1898,trace_reschedule_entry,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_reschedule_entry': -2,cdd71618846a9aecc72bec4a44a570f0149d25b43163a6b9f14b74eba9322686,original,unrecorded
+1917,match_smt,-22,False,verifier_failure,btf_prototype,Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f726561645f72656c61746976655f33325f6134'),8d80b9515996f78d20658dfe0f47d2127e3900bbafc989df1925d5cf22246563,original,unrecorded
+1944,native_cpu_disable,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,d0f2d2aca69a4d8de98f6e2fe6bd2ca81e820ca8ead7ee43ad87e86a4bca1253,original,unrecorded
+1992,parse_nolapic_timer,0,True,admitted,,,9b3b79fb8ce2b748ffe395eaa0d64df48d4f1b1c55d2db38077aca4a387bf960,original,unrecorded
+2098,default_send_IPI_self,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_apic_call_read': -2,d04ad6e5362d5a42126a7aae590c7b0f5e2f63e2bce948267f9fce75abe79623,original,unrecorded
+2124,__do_trace_vector_deactivate,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_vector_deactivate': -2,4df6e7d78b5a4bf1484ef0f6c5b3fa291552f6b9d3affd0344d5d3893a8d6105,original,unrecorded
+2168,notimercheck,0,True,admitted,,,972959b24cf1af04e2927f69929551d84ba44a18129aea4508e1d1bdbc1580f9,original,unrecorded
+2251,native_apic_mem_write,-13,False,verifier_failure,pointer_provenance,R4 invalid mem access 'scalar',7ab4d1b01cf1b94c5be411e3be7445f80b4d1c1e78a6b714aa32c69ca59a7d1d,original,unrecorded
+2317,branch_emulate_op,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",99f7ae895266571515dff951d5a813e44e3c0578eec8034469fd885394e9b4b5,original,unrecorded
+2367,init_range_memory_mapping,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [32] section: -2,ffa13f4345a95dc6334592b978678235399b423078e504fba7271e1f775bebce,original,unrecorded
+2400,__kernel_physical_mapping_init,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'phys_base' [2537] section: -2,c2ac124af81c96cac3148630c40e7c3f40743bc1611af9dba6cf24d5030196dc,original,unrecorded
+2415,vmemmap_use_new_sub_pmd,-13,False,verifier_failure,pointer_provenance,R2 invalid mem access 'scalar',906c27943b55bc4954829747dd8843b9ce2eb8c008053cdbe7996aa7a6e5fd11,original,unrecorded
+2446,spurious_kernel_fault_check,-22,False,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_73707572696f75735f6b65726e656c5f6661756c745f636865636b'),a145ac804a2d5cb38f131287e80fbf8ea20bf5be8cebdf17c5716a4fbef21176,original,unrecorded
+2488,pgd_free,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'phys_base' [903] section: -2,a65899cd45a40d6f6c323e4b5912996d9be6e1349d79d9c480de845330050b01,original,unrecorded
+2534,flush_tlb_one_kernel,0,True,admitted,,,c8cbbccdc5a41cd5f5bc18d0b455f7192982c7df6f15bb61b06d758d641ca043,original,unrecorded
+2541,init_cea_offsets,-22,False,verifier_failure,offset_bounds,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,a4e9781120374c141e728b966ac3dfb21aba6e4a8f5168d2087bdbfa44f6901f,original,unrecorded
+2549,slow_virt_to_phys,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'init_top_pgt' [135] section: -2,e9ddda3521cd075cb7e933a048945f3e3bb81afabff48516f77e1a94812b3e86,original,unrecorded
+2563,populate_pmd,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [53] section: -2,4b82e4b3712876d3da42f0eeefb50a280565266c4534cedb3493abf59cf7b34e,original,unrecorded
+2566,try_to_free_pmd_page,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'phys_base' [856] section: -2,0f77a8c54267295b2ff880b1c80b389850b7548c84e5fddedbd7bf2dc3dad4a3,original,unrecorded
+2568,populate_pte,-22,False,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_706f70756c6174655f707465'),0988446e2ecca2824f06f8d9ce5ee0f7aea1fca9e5d60b1d79adbed93ae9cc28,original,unrecorded
+2580,lookup_address,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'init_top_pgt' [36] section: -2,3c31a4a6026162343fd09e00077b6e92594e56820ce77382f14e032df54372ac,original,unrecorded
+2600,set_memory_np_noalias,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_etext' [2573] section: -2,b44c2f04de7e2a332ae5c03a053f42c001b7939944caa7bd4bea9a3417154169,original,unrecorded
+2615,pat_debug_setup,0,True,admitted,,,848851672b93ab8f527afa63571e904592a181af3f28cbf6595754860e5e02c6,original,unrecorded
+2625,memtype_free,0,True,admitted,,,399a6967d122418b4785795da4748f4a2c5de34083dacb22eed712571fc1ca93,original,no_scope_options
+2705,__probestub_task_prctl_unknown,0,True,admitted,,,ec32825350635874f6d7997e6a5a1f99209f646d956761ea152bb66a94c8e2c7,original,unrecorded
+2726,put_task_stack,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_etext' [4073] section: -2,c6b9704ff7fd2c83d04505aa8461a006119199264daabe3de7c2061987a75d6c,original,unrecorded
+2744,__cleanup_sighand,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,2f1eb0625d6f9c500dcc318970ce86ec6edd93618187b02783d4d2240f1e0c54,original,unrecorded
+2795,panic_on_other_cpu,0,True,admitted,,,32decddd91f097125b47bfb34419a7530eea162fe00a39884021f61e4c57863f,original,unrecorded
+2853,cpuhp_kick_ap_alive,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,84f3e08453caf680e25f776d7ce14aa9aa40f9d95d722d45465608812763f70d,original,unrecorded
+2933,__initstub__kmod_exit__715_105_kernel_exit_sysctls_init7,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [133] section: -2,15da5a0e657e808c7e5d3d8cd60f05a61b1005e14c8fe0592d5c1f3434fc628e,original,unrecorded
+2940,pid_child_should_wake,0,True,admitted,,,8b7ef0cb452c8601c9c37ac9e35d747e0d759d1dabc8adc8681b1c67b6c52e5f,original,unrecorded
+2985,tasklet_unlock_spin_wait,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",ad2cb6bef10761ce2ab05b6ad43bbfd9c565204891bfc653eb49756714935b4b,original,unrecorded
+3037,page_is_ram,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,5e612dcc34e132d0fb1d01a3094a0aea20f7913f560492c5ddc300dd88b7bc7b,original,unrecorded
+3064,devm_region_match,0,True,admitted,,,d5e4d13345384a78cfa01bab30309ff5b96c37e7a060a26c0722204692111408,original,unrecorded
+3081,proc_doulongvec_minmax,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [286] section: -2,c91f8d4d75d222beaee243d80335c8e4d47b61e46ef466c9f1902c536824c0cf,original,unrecorded
+3132,exit_ptrace,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,1562f9f06e4d4453fe532f435bbfd6eedd9b92bea78d16c2e306af1c8ef572f3,original,unrecorded
+3167,recalc_sigpending_tsk,0,True,admitted,,,8e5d186aaa467cec7012d496af5e948a52ec0e990d96f16aeae86de9156c22ab,original,unrecorded
+3202,task_clear_jobctl_trapping,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave' [371] section: -2,3f8c2320311b6cdf24d63e5130cbace832b1c0000a975abcd0415ae3c2ca46ec,original,unrecorded
+3213,force_sig_fault_to_task,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,07a157c08677c205a94d0ecb756bc703fccbfd5c60d7395fd4a1c05ac4ed72b4,original,unrecorded
+3223,send_sig_fault_trapno,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'send_signal_locked' [892] section: -2,6ca497279dcae99d8b0ab5541322932f0b516b2fd850e01e9b3187ef2ed504a4,original,unrecorded
+3376,__probestub_workqueue_activate_work,0,True,admitted,,,d26a681c37b1aa5447567f2a480f891d91cc89ca50b702b9165cfa4d5682f7ad,original,unrecorded
+3515,free_workqueue_attrs,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,304dd260918cdea23a11b128797d1512e1c18d92bde3654d7c7d2ad2f6843676,original,unrecorded
+3516,alloc_workqueue_attrs_noprof,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_kmalloc': -2,e9b69a3de43c5aaed607d9559ef9d566ba10568dd448f7d2fdf352dc93749703,original,unrecorded
+3548,pid_nr_ns,0,True,admitted,,,14c2f0266ec579162b4b7c3d82e45d415a8734b70e5a70939204c8737fdc106a,original,unrecorded
+3554,find_ge_pid,-13,False,verifier_failure,pointer_provenance,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",f99cb35aee51cdbf4423c15c32b3b3b0aeec2d7df2c5ffecb3038e4cb38f2994,original,unrecorded
+3594,core_kernel_text,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_stext' [18] section: -2,2bff55feb4fc54f9f8722a41843c60944c5431a224d4da7f504df5945abc58f4,original,unrecorded
+3715,sys_ni_syscall,0,True,admitted,,,8469e69efb83d20e7d0753cbf28430f1e57d9ff44498c377870dc9c7f92ee756,original,no_scope_options
+3721,__x64_sys_io_getevents,0,True,admitted,,,989725b9fef2878ebdf132445c65208711dffce94cb73f23cb95cc8a20eb95fc,original,unrecorded
+3723,__x64_sys_io_pgetevents,0,True,admitted,,,aac47bfdf2f93f9cf8c74b0a12176f37c23c6ddb8e179262b831e76b97cbc84e,original,unrecorded
+3724,__x64_sys_io_uring_setup,0,True,admitted,,,2a2cd9eb5f96c37868c93246d8e9ae9c5205b0aa0e2df2c6584d30c4dff09ad3,original,unrecorded
+3729,__x64_sys_epoll_ctl,0,True,admitted,,,db20bc67a3f3aff88f22a785081dfdde1db1e00ba93e0ad5a1c663508e29f448,original,unrecorded
+3747,__x64_sys_futex_time32,0,True,admitted,,,0fa54a378b55fbecd6f9a6f04ef199920e5a5f3dce7a60ff2734dcefc4a8d90c,original,no_scope_options
+3815,__x64_sys_timer_gettime,0,True,admitted,,,b6971c8b8994b374236ea8605fcdd75e8501745b33dd03b9ebab369d36e0d1bc,original,unrecorded
+3819,__x64_sys_clock_adjtime,0,True,admitted,,,4dc14ae3b00c5f1a60a18c5ec7067bc2e8dde5bdda5a0b2f7b5b944c6b2ccfbf,original,unrecorded
+3844,__x64_sys_map_shadow_stack,0,True,admitted,,,f3a335521dd765b8e90e7a73176529448580957ef47576c0c2b44177f22358d6,original,unrecorded
+3858,__x64_sys_recv,0,True,admitted,,,18ce8aa97388203f4b10acc54784bfe082c509b251293b139fa7ee65a83a97df,original,no_scope_options
+3859,__x64_sys_send,0,True,admitted,,,9dd2a69ace16dfd9de40d4c9035cdd25bf178d4275fe7d81efde392225e16163,original,no_scope_options
+3871,__x64_sys_clock_gettime32,0,True,admitted,,,37f64c932b6516e07891d00b50b1b8dd989c4d52331e934d631c79259326bb0d,original,no_scope_options
+3894,__x64_sys_setfsgid16,0,True,admitted,,,cc390eb09eefce030a3bb97f98d86967052786e69319e15cd5583bb91fb22609,original,no_scope_options
+3917,__ns_tree_remove,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,30bbbebaf6f354a44cba74368ca4e50fd77370304f521e7473d0c8271f6e9d5f,original,unrecorded
+3931,__ns_common_init,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,2d92d10bd6a3110e57bc9c69116d9bff6bd1d891aaa38ff20da792863da29549,original,unrecorded
+4021,poweroff_work_func,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [22] section: -2,8aed4d85e939060e087be9d3fe2120323284a828eb0d94dd355325f39ce5d099,original,unrecorded
+4025,kernel_can_power_off,0,True,admitted,,,99460195b9445dc7d235e8fd11b57314cd20177a57d8cd0f6c2b1bfae7dec149,original,unrecorded
+4195,__probestub_sched_set_state_tp,0,True,admitted,,,4bf6f801492c7f5e72e801b948d25e0b5528fa6643a8b054fbb85673501d9af5,original,unrecorded
+4251,__probestub_pelt_hw_tp,0,True,admitted,,,1e81f2e8e8f174513d90b534a313918e5be14e67b786578f7ed86dd13157723c,original,unrecorded
+4322,single_task_running,0,True,admitted,,,b0fbd6ad26b213a220ed0d754c16e98d2ad0ba13464a6c94ef000cc0ea3af950,original,unrecorded
+4352,__trace_set_need_resched,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_sched_set_need_resched_tp': -2,914cbe620ec16a1318fcf9e2926b8e239cedf61d15604e2b86fd85d40c910d98,original,unrecorded
+4576,pick_task_idle,0,True,admitted,,,bfd162d1eb8b6296d09d6fef7cf1d4029f699adbcbb2090e532f745a7467104b,original,unrecorded
+4640,balance_dl,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,6b21f4a8bebcb322ea3db6b757f0bd44ab4a2e0828cc0dcf15a48d67b4a5675f,original,unrecorded
+4712,dl_param_changed,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",ca705020b3203b0e3904711dfa3ea1e00d79c1e6aa0117c1a43d164b7fea5f79,original,unrecorded
+4748,wakeup_preempt_idle,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,0398487d209772d756d8b716e412b50fb723ffd234d304f3627b98f86626747a,original,unrecorded
+4849,sugov_iowait_boost,0,True,admitted,,,6a863cd4c0bd8b00c4b1e748be473eeee84405d25771ffc2bb58ff7650f48c1e,original,unrecorded
+4872,sugov_effective_cpu_perf,0,True,admitted,,,37a00d34c4d2d409510846cd6b65ee74f255f3a9d55398611e45f2c6bd710944,original,no_scope_options
+4885,calc_load_n,0,True,admitted,,,2ac4ce9c8f9cb8e99cf7d91575a5d35b4e509d38b815982cfcd96d762c3c9d2b,original,unrecorded
+4945,trace_raw_output_contention_begin,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [77] section: -2,a1b7d495e8b58ddab238d6c66e4b0b56e7158daf78ce6340111aea4ff82d5841,original,unrecorded
+5025,__percpu_rwsem_trylock,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [71] section: -2,e4d17bf95c7bff2803e49b455dbc29d9755377a01500c9108ed574d2cc7c31ff,original,unrecorded
+5042,_raw_spin_unlock_bh,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'do_softirq' [27] section: -2,736503ea277946c83d2a1a38b548962301b4a57e180d19674a5bf5259a16f3b4,original,unrecorded
+5085,__initstub__kmod_rtmutex_api__315_32_init_rtmutex_sysctl4,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [133] section: -2,b65774a731ba0f9c548aafa512497d33ea45cae0e59d460dd63a713c5ffaf901,original,unrecorded
+5105,freq_qos_remove_request,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,f69e79939651ac62a5a698f5226eb73ac73cf04cbd5adce3e21fdf85ebcca590,original,unrecorded
+5110,__do_trace_pm_qos_update_request,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_pm_qos_update_request': -2,4f73f974e7a576fedc4468c2990a4cc5ec1aaaa96b9d8cf86a5d9d56dcc41335,original,unrecorded
+5126,cpu_latency_qos_limit,0,True,admitted,,,11bc3d974072bcd3627c4add80d2083413ddcebd44eaa528de8e61210e2554d1,original,unrecorded
+5267,nbcon_get_cpu_emergency_nesting,-22,False,verifier_failure,return_abi,At subprogram exit the register R0 is not a scalar value (ptr_),75267a747c7159a7b0e60fef5f4e23e4cf84214002a35b8cc30f08a157b52ae6,original,unrecorded
+5272,nbcon_kthreads_wake,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_ipi_send_cpu': -2,4f4a6e55b868e45e2fd9135aded3515abf455634e74e4bebb7c6d7160acd7959,original,unrecorded
+5301,prb_first_seq,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",4f62f84acb1f4e32fe673a2ec084b8b6f951c37c29e688afc21830a8a8b691a1,original,unrecorded
+5338,irq_to_desc,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_ma_read': -2,3628d2bafc34a2bf013c8db83ee686dd614ccec3d18956ea50c529f77c13c2dd,original,unrecorded
+5506,noop,0,True,admitted,,,7386b9eae8cefee17cb16403cfb1ad8f64cbad9f3b97580b9e15706488e26dea,original,unrecorded
+5584,irq_affinity_list_proc_open,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,8023ea5ff29458b472dbf112ae3bad60544faab918c9f66ff77c3373383dbb89,original,unrecorded
+5622,__probestub_irq_matrix_remove_reserved,0,True,admitted,,,1138d3af9331a0091da435c90ceddaa4625767403e76d02252774ec0e72082cd,original,unrecorded
+5649,irq_matrix_reserve_managed,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_irq_matrix_remove_managed': -2,fb14f0dd88781a04d7d95b65ba83bf1453b42e89f21ade925780dcbe2a25f917,original,unrecorded
+5662,irq_matrix_alloc,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_irq_matrix_alloc': -2,45a91ad9da5672e2b4094f954e89ce0902a082264e6a3e5314adc03fc361f8a8,original,unrecorded
+5665,__do_trace_irq_matrix_free,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_irq_matrix_free': -2,82b2bf200918b78fece4f6802af773074a5c6fc5154343427d4f31971b7bc852,original,unrecorded
+5673,trace_event_raw_event_rcu_stall_warning,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [43] section: -2,76ce47991d5734d0c8abf45532f974699b3716af4c0470d85c266ab34fe516a1,original,unrecorded
+5726,rcu_tasks_postgp,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,a7f745cdda7b39958655d814ccd6256b39d341e663462bd2e1ad6172ac46828d,original,unrecorded
+5741,rcu_sync_init,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",9032f487a955b65d1cdb37c4860189c59712d8adad0a4acf67a764925360dbc7,original,unrecorded
+5759,srcu_delay_timer,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__queue_work' [157] section: -2,d8c7dcc140df4b45b76703caae04c2736d6cd2456a5aa6c736e78effa40b3ef4,original,unrecorded
+5844,rcu_jiffies_till_stall_check,0,True,admitted,,,3af12688f302690873992fae3f2be588db86db84b51135297b7e4906666be148,original,unrecorded
+5860,cond_synchronize_rcu_full,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,14182c04edee9862906023f6a977faf6262ae5b839ed1e39f648a032f4515e3e,original,unrecorded
+5864,__initstub__kmod_tree__840_1121_rcu_sysrq_initearly,0,True,admitted,,,32107aa4bc94ccff146b8988b5cebb4c3b40b76aac78f083272e2461f4980749,original,unrecorded
+6011,__probestub_dma_alloc_sgt,0,True,admitted,,,caa9395b2c7b86a23803aa14b42ffef3636a6e47fc3ca85c8f90e022af4020b5,original,unrecorded
+6112,round_up_default_nslabs,0,True,admitted,,,e724def44c88c27396e77cd2cc4453989b2a3ba258392850886f5f29c25fe807,original,unrecorded
+6219,__msecs_to_jiffies,0,True,admitted,,,c8d8d9bb37ef128878342283418b2cd505757fb6f021c13e9aad6e859692c74e,original,no_scope_options
+6226,nsec_to_clock_t,0,True,admitted,,,91d4898b4546704435fd72374a9a4160a5793729db04b8f2e9c4e5c5b9d5e3c3,original,no_scope_options
+6248,trace_event_raw_event_itimer_expire,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [45] section: -2,e4dc0a1cbd2c310d46043b0ec493b905dd62bdc53a1f80a206aab7061a0a7c1b,original,unrecorded
+6303,__do_trace_timer_cancel,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_timer_cancel': -2,b5272b8ad52e3d67fec786289a6354cf292e786737701c2f88038d26dad14f71,original,unrecorded
+6304,timer_shutdown,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_timer_cancel': -2,7ba4a02c84efd4ac2c8d16e20f6c5a64914d41b12cdae4274081a94bae9e791c,original,unrecorded
+6362,hrtimer_setup,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_hrtimer_setup': -2,b4b8b9ecafa237cd0b0a67aabc88da41036f52ca7265015ec01fe9f41095d786,original,unrecorded
+6506,proc_dointvec_jiffies,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'proc_first_pos_non_zero_ignore' [55] section: -2,ad91f39f174a54ea140ff1c876dba29cfaf5c3035be8dedf07f1d515965af39a,original,unrecorded
+6516,timer_list_next,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",2c52eb6c97ed0db4a861eb415910b26815b52bef762bd10d3df0dd2fae725f2f,original,unrecorded
+6525,trace_event_raw_event_alarm_class,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [67] section: -2,8c61f98b7005bd9eab81e3d8a847e661981be3a17f46d5b354a69db187d94a56,original,unrecorded
+6704,trace_raw_output_csd_queue_cpu,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [78] section: -2,a80639c04f30e4ce1cbc5c8c550a00e4b2a4d1f83482d857409c0f310baaf79b,original,unrecorded
+6708,trace_event_raw_event_csd_function,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [57] section: -2,6b45c132156e6a7d83eacf5e6156bca1db04c25655e2437af6ee602b4903b5f8,original,unrecorded
+6726,__do_trace_csd_function_entry,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_csd_function_entry': -2,4db08fc9fdd35cd924dbbf9ab5da687432f7cca25425893117a83201e073db0d,original,unrecorded
+6741,do_nothing,0,True,admitted,,,38bcfffb2b3722fc578f50252b0bc7f353ce05f4140f66e65ae5b41961d527a6,original,unrecorded
+6787,stop_machine_yield,0,True,admitted,,,2a9e4bf3082e3d04b7f36e9019cac5cffe990b5b4c53efcdd7e0a40ae89b9b03,original,unrecorded
+6816,syscall_unregfunc,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,46a560f9ce897e2e6ce89aac59f3a47ad908da08f389493650f11fa18a303fc6,original,unrecorded
+6920,ftrace_rec_iter_next,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",96bef1db16bd05ecc87404ea884564a71119d9f85e1373a0022b94f3e0b72d8d,original,unrecorded
+6934,t_mod_start,-22,False,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_745f6d6f645f7374617274'),80e7f6fa7a779f3c0e46fa660352166f1d4949339d37062c9a51bd17e0595591,original,unrecorded
+6993,fpid_next,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave' [98] section: -2,0012bc6a9a7b7766155650aaca6ceeac19658858466bde3b348515ae43fbab5b,original,unrecorded
+7013,ftrace_avail_open,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [86] section: -2,82d53fcee32ab67c9c9053f5261f1ca1a3db67ea538551f165d715a9efe20277,original,unrecorded
+7020,rb_irq_work_queue,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,dfc5a9b9805b81661418e9ea97451ba12c06b12a7c8c7ac80da2058604d4f38e,original,unrecorded
+7030,rb_check_links,-13,False,verifier_failure,pointer_provenance,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",887765b867dcbb99fa98599b2f39542204d3f3d1cba5c6651f69a13b757342a8,original,unrecorded
+7082,ring_buffer_entries,0,True,admitted,,,eb4e776833e88c040680e9e1b94264cacdabde68622b086617d0c3a79f21a441,original,unrecorded
+7088,ring_buffer_commit_overrun_cpu,0,True,admitted,,,11b10dfa1f0307374de2f15fe02cc3f743897add8aee8a20bcd69b12c3a44b0e,original,unrecorded
+7123,ring_buffer_record_is_on_cpu,0,True,admitted,,,574237d92a121881de7defda23f62cb911e8a1a660ed1f0d5c973e8ed4a69706,original,unrecorded
+7133,rb_cpu_sync,0,True,admitted,,,e42a6ee01ea8884eb6957a155ad5dbffff9d349aa6e6f8655d59a9ba9cd740cd,original,unrecorded
+7138,set_traceoff_after_boot,0,True,admitted,,,48472be16f920b913e8899f0ce54548378733c193be78df7ddd279d7e8d02096,original,unrecorded
+7229,buffer_pipe_buf_release,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,ecc03c33b2388d485bb76c0ae470b57df75fb41ad2885ec3d38f872bed167cd1,original,unrecorded
+7243,l_show,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [302] section: -2,119dd7bd9e223c706c5863242e81f465f7878d7ed7f539b301cdfc4ab8354329,original,unrecorded
+7339,trace_set_ring_buffer_expanded,0,True,admitted,,,482249a3399bd0856b1e72300e019b53287e61859ad88faf8c868234c6bc2213,original,unrecorded
+7365,enable_trace_buffered_event,0,True,admitted,,,484634f8652a02986b3ec6b93e779f13e50419addf86043068532d77b15104cb,original,unrecorded
+7403,trace_min_max_read,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [265] section: -2,3e2baa2fd67e0abe832a8921316e79048ebae08cd0df30c6876d2899048e122a,original,unrecorded
+7414,trace_output_call,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [82] section: -2,9db100fadbec0f9c93bc22ff0b86dc588b447e97d30574f9a8fe19ad19a79902,original,unrecorded
+7443,trace_hwlat_raw,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [297] section: -2,17ffa96e19af1c02e30c324b2ea77744222376002402e9d06936c8842e46870c,original,unrecorded
+7485,dummy_cmp,0,True,admitted,,,f42cca65cf6c056a7ce9c5c418229b08f0a726032dae7acb986325a39bdc506a,original,unrecorded
+7565,tracing_saved_cmdlines_size_read,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,b6a2dcf253d7a5654c835a6b9bbbe68d0da35f0eeb85df6a603422bb44254372,original,unrecorded
+7598,ftrace_traceoff_count,-22,False,not_checked,load_entry,arg#4 reference type('UNKNOWN ') size cannot be determined: -22,153544fc1da3516f445253375676e22b77c89da64ba1d18f4e3e0ba54d0771a9,original,unrecorded
+7668,ftrace_graph_probe_sched_switch,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_notrace' [328] section: -2,d833fae50c809a4c25e3762d7eb824634e69dd8302edafc328ab41da12af9c31,original,unrecorded
+7785,ftrace_event_avail_open,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_kmem_cache_alloc': -2,2e6823ddfa6dfa481fb3ea04c4e673be8a1880ea2d1cf2f2aafaa262aa0192b7,original,unrecorded
+7797,event_enable_probe,-22,False,not_checked,load_entry,arg#4 reference type('UNKNOWN ') size cannot be determined: -22,0afd1f8ff907900460ea1ac721df42337f828d327642258c8c666b8def27b7e4,original,unrecorded
+7798,ftrace_event_register,0,True,admitted,,,82061af88f4c4466d65f8b9952dbb2e58d53e96141a1c2ce4e199ed118c920a5,original,unrecorded
+7807,perf_trace_add,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",335d42a3e64252ad64a06e1606458e83fea5840eeacc324b23f406213f092a66,original,unrecorded
+7897,traceon_trigger,-22,False,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_74726163656f6e5f74726967676572'),37e3945382b14143ac7670607f778782ab6db858fe7d80481455aa72f01c63b9,original,unrecorded
+7902,event_trigger_release,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_etext' [3944] section: -2,d8a21dd69a12933d955690d850c20ae4d40b51165caac50185965ae60a683c6f,original,unrecorded
+8009,bpf_perf_event_output_tp,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_ipi_send_cpu': -2,9c933725c13454bdc28f36f5f67c600d551ccca9dda3b4d60a545201ff0a3bf4,original,unrecorded
+8014,bpf_perf_event_output_raw_tp,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_ipi_send_cpu': -2,a007cc599617b53a03f1fe33bef93e532f01d935755110205a8ff9d2af828e41,original,unrecorded
+8025,bpf_get_raw_tracepoint,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__stop__bpf_raw_tp': -2,421e3904b1e635fb60659e5dabed0c97180c0bba6d425ebc82c9544ea0af10f8,original,unrecorded
+8038,bpf_uprobe_multi_link_dealloc,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_etext' [3842] section: -2,4d1f6ed1d4c96adf55a6063b0a69e0d2ace30db1f1ef7ecd1b7c9ad5e84dce76,original,unrecorded
+8047,tracing_prog_is_valid_access,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [38] section: -2,765fe561bf70c088dd3277b1daaa840e1e098802f967341e9c07f8f952af6c20,original,unrecorded
+8060,trace_raw_output_pstate_sample,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [78] section: -2,6ed9ee8fec9909a1deff1c4ed499ee100aeb0d4336ced1dcabcdedb4950850ed,original,unrecorded
+8061,trace_raw_output_pm_qos_update,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [89] section: -2,32d7f7947951ba7d0612d6a51d72af589c6c3dc16b8ae1f75b54e8867942c503,original,unrecorded
+8064,trace_raw_output_guest_halt_poll_ns,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [78] section: -2,c1ae3d63327bbf2a8abcf3e95306d30cf1597a07de9ea552d397fc3e39a97955,original,unrecorded
+8065,trace_raw_output_dev_pm_qos_request,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [89] section: -2,21676bc55b211700d35dcb7fa7c6bea16baa9431ed27902d847741cdc9c375b8,original,unrecorded
+8067,trace_raw_output_cpu,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [78] section: -2,a4bd2c1080ae5e96907fd16d957da037258ada34782f3d25e16e7f6fbd1c30a1,original,unrecorded
+8075,trace_event_raw_event_pm_qos_update,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [44] section: -2,e81a7d83c3d94b32d57c067ee0a24c3983786b194a50300bac3b83148fbd5407,original,unrecorded
+8079,trace_event_raw_event_dev_pm_qos_request,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [59] section: -2,d875083e5ca3a305e835924267a3c106c990dc16c31feff12ad912665dc63516,original,unrecorded
+8087,trace_event_raw_event_cpu,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [43] section: -2,69b4954e3c1babf7b651b341e4f67b294f2621bb7ac8e2fcf4b7a6ccd51c7eec,original,unrecorded
+8108,__probestub_guest_halt_poll_ns,0,True,admitted,,,d124f2affdce9e71ae6e19573a9540877d0e7088ac9f0c0adc52e029d4edec8c,original,unrecorded
+8122,__probestub_cpu_frequency,0,True,admitted,,,125b0d5e27f59312cde3bd5425c8e326de3bb83fc5ef691d3ec5a2fe0da721ee,original,unrecorded
+8159,print_type_u64,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [263] section: -2,d5fd752fb04020b53e04752c7164287719596a658aea54ebda0e494b1ac0ec24,original,unrecorded
+8169,print_type_symbol,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [264] section: -2,2178b06dc47ec9e8072af8ba519895fb67c52bd5da48187e608d6fc8450ea900,original,unrecorded
+8173,trace_probe_log_set_index,0,True,admitted,,,a71e3988be021a29ad89b19cefb4b91b36a88081bd1de8bf05d8fd3e0b59030b,original,unrecorded
+8186,traceprobe_finish_parse,0,True,admitted,,,9fcca48f3edeb10488b1b61a8ff35d97abadc345d44e816a8815832147c315ce,original,unrecorded
+8188,traceprobe_set_print_fmt,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [43] section: -2,a2bf8037b24cb374ba5d0d2e51808a53e2c43cb9fb414960d306671c98361a9c,original,unrecorded
+8193,trace_probe_unlink,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,f35dd4b968b00b120fb80cf425c954a2998bbfbbed2312a014abdc4c94ae5766,original,unrecorded
+8194,trace_probe_cleanup,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,d259168be9a9cc4c5c62e6e8cfbb433fc3723e2e25c098c5caf4e18578d9b367,original,unrecorded
+8198,trace_probe_get_file_link,0,True,admitted,,,09ad933b75a205191c37fa8ddd199dab4bf6d4ff0345714ad75e7fb123a7135c,original,unrecorded
+8200,trace_probe_compare_arg_type,-22,True,admitted,,,8753c276eb58f341110d4b9c63b6b56c18b932b2de0b7e62c14277d713d5ee1c,original,unrecorded
+8217,free_trace_uprobe,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,a5b33598e4db0d0d1a9adf9c1799c1739eab3e371bc472940b91cd4240496aae,original,unrecorded
+8225,uprobe_perf_filter,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,4b80ee272667cca4c788f322520f3fc2d4afc93a8b681c752eb76a78143cfe76,original,unrecorded
+8234,__uprobe_trace_func,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [64] section: -2,267dea391c5e5d0e553a14da546f735f7fdcf4eef111712f4101c42975a30d2a,original,unrecorded
+8243,irq_work_run,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'irq_work_single' [11] section: -2,0e70c537b01af7c052e1025fae128f1c2e78d0abc30313959000b7253bd9358f,original,unrecorded
+8247,irq_work_claim,0,True,admitted,,,3f48da7924c4e0bbfb6aa4beffd3f4335eea9a9ff5599c2bf379c3a88a10d1e4,original,unrecorded
+8249,__initstub__kmod_irq_work__310_334_irq_work_init_threadsearly,0,True,admitted,,,7841cac17b15ea65765314dedce7306287cfac0ab309bd645bcb25c9f53fc843,original,no_scope_options
+8251,irq_work_needs_cpu,0,True,admitted,,,c611a04c5ce16610a36859039f4997c7b07d24cb7f11d4fee5e29ce6849972ff,original,unrecorded
+8254,trace_raw_output_xdp_exception,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [89] section: -2,ad5f4b7b0ee539cf3056799c3bc9c750bec9170cf7256ca7c0e0c758eeb1b2a5,original,unrecorded
+8255,trace_raw_output_xdp_devmap_xmit,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [89] section: -2,92198568929fdb0c57a8c5c51f6e52f22739a1af25fc55390c316ce82ddada80,original,unrecorded
+8256,trace_raw_output_xdp_cpumap_kthread,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [89] section: -2,d013073aa1000aa0cec46dd62cb7bcaf4bb49f733c11a6b1b4a31675c7168cde,original,unrecorded
+8258,trace_raw_output_xdp_bulk_tx,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [89] section: -2,3f703e6b2d6ee41f5e9e068ca01ea7edabca67d9bc6828abe97e02a610641e2d,original,unrecorded
+8277,trace_event_raw_event_bpf_xdp_link_attach_failed,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [56] section: -2,1029c66e390262978b0b35fdcd27cce0507153c53a51826b31db7487978e39a5,original,unrecorded
+8281,__probestub_xdp_redirect_err,0,True,admitted,,,e19f1a107f378a83f5070b57cbc1aee7886a2f92efe11c24c6e3dc3b1e32fcc3,original,unrecorded
+8287,__probestub_xdp_devmap_xmit,0,True,admitted,,,5db64e3d5bfc9365fbdc7447a824ffcb8cb4216c15ac5d2a1bdc683822d2bd95,original,unrecorded
+8319,bpf_prog_realloc,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_etext' [4014] section: -2,7d66b15baf36fd5455aded579ce981c73cd93058561d8025913af05c6c38c15c,original,unrecorded
+8326,__initstub__kmod_core__565_3442_bpf_global_ma_init7,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [20] section: -2,97fffe779904f357bd630b606cbc362bd8cc228a0cdb5f1a57c49f01e3bb7643,original,unrecorded
+8327,__initstub__kmod_core__548_1103_bpf_jit_charge_init0,0,True,admitted,,,361ad2c53d6b9ff1c4d2aa9a00736fb3c40cffbf28260ec05b80330da3042988,original,unrecorded
+8332,bpf_prog_calc_tag,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_etext' [3869] section: -2,452bd782861843caf774819063e8eb0ed0bcea151f8f2947c70ec447e6509016,original,unrecorded
+8335,bpf_ksym_del,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,0dc62e9036435756d3c290b6437d3934332b38616819c85a8c377c2c81038622,original,unrecorded
+8339,bpf_address_lookup,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [17] section: -2,383ed7fbce26dd3c4c24fa7bb7468cddfd71310f07e7bb1a50b30adc18a3f9c5,original,unrecorded
+8361,bpf_jit_supports_far_kfunc_call,0,True,admitted,,,985e35e2625312c4ea49f48f0908d02b831bb637e11bce5fdce1b2db097135b4,original,no_scope_options
+8362,bpf_jit_get_prog_name,0,True,admitted,,,308c72eec5895483b78e3f5a7997815fa4aa09d2763560aae7ca3d071e326644,original,unrecorded
+8364,bpf_insn_is_indirect_target,0,True,admitted,,,03be33e9bfecc8c37189a4792fdfd1e98bd51ae1e4895f7a06892315a081308e,original,unrecorded
+8365,bpf_opcode_in_insntable,0,True,admitted,,,03d3d8d79a0c7082d5963569cf964efbcadd2246d00cda34db0e6f8353de2734,original,no_scope_options
+8378,bpf_prog_array_copy,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [87] section: -2,b9fb15a632f8352c078197d04a7fcffd9961d307fd3889004d1083633fed3002,original,unrecorded
+8380,__bpf_free_used_btfs,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_etext' [4156] section: -2,c652dd6501a3f8f923fac012cdc1e4f3cca2103579552a9526810bf477d7280b,original,unrecorded
+8391,bpf_check_timed_may_goto,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_notrace' [68] section: -2,2f6ac2172d7361b4a2afd3000a699aa8a75996b3988503e005ad103bdac0923a,original,unrecorded
+8392,bpf_get_linfo_file_line,-22,False,verifier_failure,pointer_provenance,R1 type=scalar expected=fp,1023920181ee01c2700f257ba2f4430903ae8aa27bc62dcf321fc0b465c32a14,original,unrecorded
+8431,token_create,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [122] section: -2,db3c4b9754e1d3749d2b0f0bb560252f202dd5b8336234cf622f20733aff3618,original,unrecorded
+8435,bpf_map_put,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [84] section: -2,365b02483f5d5c9e1ec7579191d91f634787e5f37303aa678c027fc1b8a62adb,original,unrecorded
+8469,bpf_perf_link_release,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [94] section: -2,8d8cc2f78619590c139f17cef7933320705f1562390859c0676a009f54d7da5d,original,unrecorded
+8476,bpf_raw_tp_link_dealloc,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,04adbc28dad1b8bad6733ee6fddaf5666de919c6d85211e45b56b4b4e5d7334d,original,unrecorded
+8477,bpf_raw_tp_link_show_fdinfo,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [319] section: -2,0cf2f273c120236a3f0d3e8a4badd6eecc06a3b2ade79734044769bd411d9cb6,original,unrecorded
+8492,__bpf_map_inc_not_zero,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",6f64c23071770fef22d858fad7eaabe6e149af6e0f8de40b801c9ca8f9d4c26e,original,unrecorded
+8504,__bpf_prog_put_noref,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [109] section: -2,599dc7234ba2c06ec7dd14a1cfff5f24bb0f9b1d3f280e87ddaeef29892377ba,original,unrecorded
+8523,bpf_prog_sub,-13,False,verifier_failure,memory_alignment,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,76cf411a6da9a91c43c31b23d98afa5319671c8e3a7d7b60fbed51d7b10d129f,original,unrecorded
+8548,bpf_obj_free_timer,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [69] section: -2,74de978a84858e45fbd89624e9f76f2f3735ca85c27260a9310696a84f925065,original,unrecorded
+8559,bpf_prog_inc_misses_counter,-13,False,verifier_failure,pointer_provenance,R1 invalid mem access 'scalar',409f35f9e299fc1d55695885b3d0d9563f82b646eb4360919458625a9f2509b8,original,unrecorded
+8574,ebpfos_btf_struct_access,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [82] section: -2,35a724ed54e0a87db4e9f4f37451e181bd2442f1911c3b74edc2af798e24dd50,original,unrecorded
+8585,bpf_copy_verifier_state,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [73] section: -2,e0e3a9a084282cadf802e87627c5151593f2c2e0cec91cb22f32ad8d18ee19aa,original,unrecorded
+8586,copy_array,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [34] section: -2,3b70dbaf6f4b53d0ac5c3fbf1dbea759f2e7ab1f8b131b16dbf0d61491ddc411,original,unrecorded
+8594,kfunc_desc_cmp_by_id_off,0,True,admitted,,,3b9b66cef1c4a925252e9d16b6314f1d0959ce13a3b31b0a028f2b62107fdc70,original,unrecorded
+8601,bpf_prog_has_kfunc_call,0,True,admitted,,,0f5ab412ea2fa0dc404ae1927d925119e4c8856de81a24e3037dda45cee7f518,original,unrecorded
+8610,bpf_map_direct_read,-13,False,verifier_failure,pointer_provenance,Possibly NULL pointer passed to trusted arg0,87b4285abb73c8aa3b75c872955c98ce43e322b65bf531cc513254a526a83a42,original,unrecorded
+8611,bpf_allow_tail_call_in_subprogs,0,True,admitted,,,9a5adcf1140c013a87baaec6978a9ba857a2ec65c9e907bbb09fcab550b54b5f,original,unrecorded
+8618,bpf_kfunc_stack_access_bytes,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_etext' [5319] section: -2,0284b9c9a64ca54a23d8373077b041ff6e5cff3b2116107fe462b91a4358dcfd,original,unrecorded
+8623,bpf_prog_ctx_arg_info_init,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [73] section: -2,de763e50c32690e6c0fd5b9ca6a73b31e0f0e9497d7b903c9a1dd36baa6cad17,original,unrecorded
+8634,check_subprogs,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [176] section: -2,b9a4529b8b67d0795307ba4c3e39645c418a149cacbff1e3a2c1372f8a01c3c4,original,unrecorded
+8646,mark_reg_unknown,-13,False,verifier_failure,pointer_provenance,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first",f1d54365aacc85b4d46be5925d1b6793d6d0739fc8f7defe90ae531d1b4d688a,original,unrecorded
+8662,save_aux_ptr_type,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [165] section: -2,b4e303537e286b68b97589059838ce5c9ade501cc012e6bba2be8c5348f08c81,original,unrecorded
+8675,regs_refine_cond_op,0,True,admitted,,,fb9299345492f8cac671797f694f74d3316918997cc4cdebd335090f65054448,original,unrecorded
+8688,mark_ptr_or_null_reg,-13,True,admitted,,,2e7d4e54c8ebe22ced53d7f775d476bdd2e1880a287c25f8906896e14f953c1f,original,unrecorded
+8712,mark_reg_invalid,0,True,admitted,,,4290b696318fa8252ce7bf469f5ffc053335d3f91b35aa40beefdaa1bd950280,original,unrecorded
+8727,is_ptr_cast_function,0,True,admitted,,,b9079a3d2b3349c72b973268be2d56bde1ad4a9ffe5968ca70016e24bc0de9ef,original,no_scope_options
+8743,arg_to_dynptr_type,0,True,admitted,,,8212ac92db7ec26b90b8b7b18bdf4d242996e9fe1f58b0d401df8851fb7048dc,original,no_scope_options
+8744,find_lock_state,0,True,admitted,,,b1f762f430d17df3f22a0096af64069075d9d5d5a47c76a05a3fc4e376d11d27,original,unrecorded
+8748,check_packet_access,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [266] section: -2,df9a8acd30aea16eb0272a2dfa7838384a3f1b2589c074e3a32c4316c5d2b356,original,unrecorded
+8749,check_map_access_type,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [166] section: -2,5870f7e6c5406f11b1bcb2daed927ffa09005243d0fb32e5e40808d72b7a81ad,original,unrecorded
+8751,check_stack_range_initialized,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [184] section: -2,a9d10f85ab77d88a8ebf8d354b0af2604df896d71b1f16c83928c915c26034a2,original,unrecorded
+8753,check_ebpfos_component_ctx_range,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [165] section: -2,10b8f87614c9be1c9b0ad9569c39db26f305890f494371a99004ed24d6a05052,original,unrecorded
+8757,realloc_array,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [33] section: -2,33245a12ef28adc97a3882544815b7e3403cae6532edd690b28ba1f707ebb648,original,unrecorded
+8761,is_kfunc_arg_scalar_with_name,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",465572ecb5352125d466ec8ad5ec556495a5c48f46e60838b29dc22a0a710a88,original,unrecorded
+8762,is_kfunc_arg_const_mem_size,-13,False,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",8eb7665ad6bf9d96ccba8c3ca5fccefe445bf1e5449bf23ac33e86ee170106b9,original,unrecorded
+8763,__btf_type_is_scalar_struct,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [201] section: -2,98e528b284fda3e0d77dc0f13a137531da4e789a713baccca8a56443dbc9ab0d,original,unrecorded
+8778,mark_btf_func_reg_size,-13,False,verifier_failure,pointer_provenance,R1 invalid mem access 'scalar',ef6067b776196cb7112b16dde444cb988f290fcb92b65d95530d49c2471ceb3f,original,unrecorded
+8784,set_callee_state,0,True,admitted,,,f6ee5adbfa7727a472322a637a880c280691e797bcda816ef31488b06f73fc71,original,unrecorded
+8792,check_ptr_to_map_access,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [177] section: -2,6737bc34dd91a17fcb5f20fe90010030e58786c47e7f27d187e6dc4cec24a698,original,unrecorded
+8808,scalar32_min_max_sdiv,0,True,admitted,,,80eb96214fcdc7abd728f28a75167a97274cd7e1772f416fc1d8b3ffbd5ffd43,original,unrecorded
+8814,cmp_subprogs,0,True,admitted,,,687a782d491984d74d7e080a10c8e736d3d52c42aa2b182d086312ccd1ede62a,original,unrecorded
+8822,bpf_get_tree,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [66] section: -2,74215dcb21828f02dd6431e6b17b02739afc591ab351197a6187fe2871ee9575,original,unrecorded
+8836,bpf_mkmap,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [166] section: -2,fdb9c079415234fdd7daeb5de75e4c7c624ea575e7fb1a27c4ab9ec25b5321b7,original,unrecorded
+8837,bpf_mklink,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,5c1dbfa78c41803784b166222e78bd8389af6925807ca1f17d3a6b135e44d92f,original,unrecorded
+8843,map_seq_start,0,True,admitted,,,71998073c0854659e2fb132ed369d6ce9d4e7b21b98e2eb28165c46e30ef1052,original,unrecorded
+8850,bpf_copy_from_user_str,-22,False,not_checked,load_entry,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,359037fcc21ab81d8846a0b64a4c8dcda557656ac72762de1cd64283b1f3a768,original,unrecorded
+8857,bpf_dynptr_is_null,-22,False,not_checked,load_entry,arg#0 has invalid combination of tags,4ce125a2e10fa855cb4c033de9f119f625803b8ea55884ecd391b3ad4da2a067,original,unrecorded
+8858,bpf_dynptr_is_rdonly,-22,False,not_checked,load_entry,arg#0 has invalid combination of tags,9bfbc20737ccd0fa6661d6cf656209901215d7ae4584026a2eda3e9245879592,original,unrecorded
+8888,bpf_rbtree_first,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",30ae197f7ee24fc330ead08f5b96fc86b53e5be7bba856d108a4fc4fb009f009,original,unrecorded
+8919,bpf_task_work_schedule_signal,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [385] section: -2,27e22a1274c4ee9a3b3ad9f9f3fc7456f2392d273d8c7f6f79ccea13bc48dc3d,original,unrecorded
+8927,worker_for_call_rcu,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [101] section: -2,7c1110e2b668c4f9255c0d0dda89488da321dcb912b61ef8c30d95b6cfa84145,original,unrecorded
+8937,bpf_task_work_ctx_put,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [149] section: -2,3d3eef474b0eb6c039ae04882d6f5d478f3d53b76bc0d79b6925b44fba8b4d32,original,unrecorded
+8949,__bpf_list_del,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",c1f3e04fff24af5b3e897703f38f9b9f9437f4eb1be821c9942b8c3c070b7c54,original,unrecorded
+8968,bpf_strtol,-22,False,not_checked,load_entry,R4 type=scalar expected=fp,3ede1eff915013c42fa5ce0bda2a8b7535333edbbcb0b3b2ddc7a6c3ebe42b3f,original,unrecorded
+8970,bpf_strtoul,-22,False,not_checked,load_entry,R4 type=scalar expected=fp,699db44640dee8332d21b0e30239354f7f0e6d0012f937e5ece156ff160b98af,original,unrecorded
+8975,bpf_jiffies64,0,True,admitted,,,ed4c3f0dc3af6447a6f7392dfe28fc034c3a71e250931e47e8f0dcede9f3f1a7,original,unrecorded
+9002,bpf_wq_cancel_and_free,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [68] section: -2,4e2e28cd7fc25a061b7edc8fbea7cab2f6f47dac18fc1042ad6dac2b6c1dac0e,original,unrecorded
+9016,tnum_range,0,True,admitted,,,121bf86dedfa4310d3e4b26defcdf2790fe649383986f2baf792117c5afc5386,original,unrecorded
+9017,tnum_lshift,0,True,admitted,,,14349679837771fec020d8d1f40ec0858f73d73ddbbde9499657e83cac31e112,original,unrecorded
+9023,tnum_and,0,True,admitted,,,bc1356b6f978fa041de034fa4029aa91ffef16c75009985d9e28e3c032aa8ec5,original,unrecorded
+9026,tnum_mul,0,True,admitted,,,6447795ad41cbddfed01dec75ec1461ce6d82c62752abb010e60e7bf8c576fa1,original,unrecorded
+9027,tnum_union,0,True,admitted,,,850fba30a6164d5074322472d6b099413e0d60de444d927141fffd092b7faafb,original,unrecorded
+9030,tnum_cast,0,True,admitted,,,8ccdaf5949fe974968a9c6b1df7251db97cc27273d6675237612b4b9f89fae36,original,unrecorded
+9035,tnum_clear_subreg,0,True,admitted,,,447de75d2ed6a2885aeaac4464487c57520cba0e9439863a6b209f3650cf4217,original,unrecorded
+9056,bpf_vlog_alignment,0,True,admitted,,,96087e04280abd1a55a18ed0982f798482321438b0f50bfbbe9f1b07561dfc73,original,no_scope_options
+9067,bpf_token_allow_cmd,0,True,admitted,,,03c34912995af78172f617c2198cd05af68e0cf682adb12c187facc9bc90b693,original,unrecorded
+9080,call_instance,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [188] section: -2,b673b361d047293687f48f2682c4dc74ccce630c3cc55c97e9eb0ecf56929f88,original,unrecorded
+9082,cmp_instances,0,True,admitted,,,e49173bfacff7a377f2a1def675ba4a7dcb814cbf4726b2c3b95ea803de5cacc,original,unrecorded
+9101,bpf_iter_num_next,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",2b9865ca861ff800dc98d431c4887f86a6129800be97b3e4af3e8bfb4648acf3,original,unrecorded
+9137,bpf_iter_bpf_map_elem,0,True,admitted,,,c9c8c2e7f096b9ae1256cf3bdc404184d6b7e1346a6f01683f77998a5e2f5b41,original,no_scope_options
+9152,fini_seq_pidns,0,True,admitted,,,88382bf3801532ea71bb7f65571a8a068e07c0f1ad2341285aa78688141e9d78,original,unrecorded
+9160,task_file_seq_start,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,376089b40dbe947c2a3d0c6be0ed9293daae366ab98c966e11344e95ec22a50c,original,unrecorded
+9166,task_seq_start,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,6d1f98c48d960e424e7cca53a24c3547196fdeb25e216d2e510ec202efe527a6,original,unrecorded
+9188,bpf_iter_bpf_link,0,True,admitted,,,36655b15738208305c0b07c3e065bad545dd17cfff5a19d4e0d1320cec4c02e7,original,no_scope_options
+9201,dec_elem_count,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_raw_spin_lock_irqsave' [141] section: -2,976f88a1efd51f45fca4c6596e922ac2707dad4423846b971dae5a4cd47def6d,original,unrecorded
+9230,htab_dtor_ctx_free,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_etext' [4157] section: -2,dda1a90cfdf09e61560138f19b874a6ed79388b988847a489074fbfe9d4d9d76,original,unrecorded
+9242,htab_lru_map_delete_node,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [171] section: -2,3ce0af59ef560bb4a81a69034175a308e29c1c3be6dcb1b6b4a979687b60411e,original,unrecorded
+9254,htab_percpu_map_lookup_elem,-22,True,admitted,,,19851c4a1667aabaef8b71835aa5c4fae68e2310991cf841253e46e394be9e5b,original,unrecorded
+9264,htab_lru_percpu_map_lookup_percpu_elem,-13,False,verifier_failure,pointer_provenance,R0 invalid mem access 'scalar',257f6d2ca9ed59aadb8d58aa7c061ae07ebc490d238b2ff86828dfda61cf2be2,original,unrecorded
+9279,array_map_lookup_elem,-13,False,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_61727261795f6d61705f6c6f6f6b75705f656c656d'),f4086fd9d44700a12a37f93ba59bf996d1ddb1ef8b8ef57400a73f6c87568db1,original,unrecorded
+9282,array_map_get_hash,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_sha256_blocks_x86': -2,6418722afc37cb9299cb4ddaf93859aac5ce4b06d79cc6189899a74104d78f98,original,unrecorded
+9287,array_map_direct_value_meta,0,True,admitted,,,4b4aa2a3dea63a6df52f8a84d8b5a1b44c423c2b671fd8ce383170ab1b56f659,original,unrecorded
+9330,pcpu_freelist_destroy,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_percpu_free_percpu': -2,16660a575fef908f4af9372b95ec14774a3a35713932c88939b419b268350fc0,original,unrecorded
+9339,__bpf_lru_node_move,-13,False,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",2416fef2bd2d83bfaa8a65b8ebf1081102275adefc45558fca0e5c68e63599b4,original,unrecorded
+9348,trie_lookup_elem,-7,False,verifier_failure,verifier_limit,The sequence of 8193 jumps is too complex.,7dcaee11a4dd25dd4fb483c1ee4f1f9a16ce5855202aa81a73d4aff2137b02e8,original,unrecorded
+9352,trie_mem_usage,0,True,admitted,,,0f294756babed3245721e2b4e79b1553efce22c737b301951aac8ab904886973,original,unrecorded
+9378,queue_stack_map_get_next_key,0,True,admitted,,,7e364f21e5e2b5385cd17c584429e68f0f11b4a9e01211b2115aaf64f7766ba6,original,unrecorded
+9390,bpf_ringbuf_reserve,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,df8ec75135dc4693ee11c9d49bb9efef14f0958c44bfcd964a80242d40939982,original,unrecorded
+9403,ringbuf_map_get_next_key,0,True,admitted,,,9a0a49fddd43fab24a0c543ffc0c3a698e371b0f048bb9f42927dd2fa70bffa8,original,unrecorded
+9417,bpf_insn_array_adjust,-13,False,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_6270665f696e736e5f61727261795f61646a757374'),5ff8b354a1aac28e3263cbfad98bf9ad33ecc1306908a86840d4ef3cdd369519,original,unrecorded
+9423,insn_array_lookup_elem,-13,False,not_checked,load_entry,Caller passes invalid args into func#1 ('__wk_btf_696e736e5f61727261795f6c6f6f6b75705f656c656d'),59a8d5c703d5a0a4a0eef2975a58bce5200c6a4a0d511f41b0beefc94557002d,original,unrecorded
+9425,insn_array_delete_elem,0,True,admitted,,,8e8aa9b5f6ea1b7195046c37140d756c94cbc9143280a965877cc05f6d7d0788,original,unrecorded
+9433,bpf_selem_link_map,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,0926f4c8e6ebff971405dca8df7a8e0da15045ab66e6141987a112b0ee3a1af7,original,unrecorded
+9439,__bpf_local_storage_insert_cache,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,91906eaccf5b1a0ab1f44c89207d1fdc40113e8c93d284354f4396133ebecf06,original,unrecorded
+9476,bpf_opt_subreg_zext_lo32_rnd_hi32,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_etext' [4589] section: -2,b537356d9d8882797a9690464e99cb6bc24b2b802de0964b4d54164c05cafea6,original,unrecorded
+9502,compute_scc_callchain,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",78c38ed220c01660e3b9b09658f83addeb8d16bf54b5c0c10a8a5c787864a989,original,unrecorded
+9512,regsafe,-13,True,admitted,,,ed687e9f9a85f2a2e38f9584813ab197af80b63bf023f5dfd4f45f793c70323f,original,unrecorded
+9514,check_scalar_ids,-13,False,verifier_failure,memory_write_authority,pointer store: destination is not writable,507a1fb4566e3273eda5b77bf872c3139574a2f155067d7f934ab957a407df19,original,unrecorded
+9515,range_within,0,True,admitted,,,0aeb7dd1a65ef8c5816aa1da4cbb7aad293151093fb78fda511fa8cbb02db510,original,unrecorded
+9517,bpf_fmt_stack_mask,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [257] section: -2,96770ca2897a5848191438eb6c8119aa5177826f74594714ecca1ddc6dcffd49,original,unrecorded
+9520,fmt_reg_mask,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [253] section: -2,5fc4afb5f8b10426dafb81532088a11b24c4971c62cce71199f874a190de54d5,original,unrecorded
+9551,__bpf_tramp_image_put_deferred,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_etext' [4090] section: -2,7bbec5308ddeda38f7dfac17161fe842d99bbc63738f83ee1d12358e26f16d7d,original,unrecorded
+9579,btf_id_cmp_func.10397,0,True,admitted,,,695ea99e53a04bf2be657262bd72f7aa00a44724387af84a8c8ed0f6a31b5c65,original,unrecorded
+9580,btf_kfunc_kop_desc_cmp,0,True,admitted,,,14fd175c54ffd40b63d3cc468b00943ad0310b763146bebfb78616953e231943,original,unrecorded
+9582,btf_free_rcu,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '_etext' [4151] section: -2,907d55322508ebd0821a9580f108bc438f555b7279777b61fdc9349cc91a362c,original,unrecorded
+9585,btf_check_iter_arg,-13,False,not_checked,load_entry,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",abc21a8356cc8c9acfbfbe9bb2bec9f3082e87050cc705c2f94ea0e5c0145c6d,original,unrecorded
+9591,btf_ctx_arg_idx,-13,False,verifier_failure,memory_bounds,access beyond struct btf_type at off 16 size 4,32377a4eec6b90e6c7f4bebb7794594b74276de963b6913f15e6251a00ce92b3,original,unrecorded
+9592,btf_type_is_struct_ptr.10428,-13,False,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",2771246906cd7610bcef454f51dbaf64a5478e2acdbc1b355347c99392f68dca,original,unrecorded
+9610,btf_str_by_offset,0,True,admitted,,,76751bd999df11a57f390c518fc4bf998653eec380ad0f9626ec571ea21c8f90,original,unrecorded
+9612,__btf_type_int_is_regular,0,True,admitted,,,b6d350287548e50a8255bf3239a1fb5a0050ace6f12dd43b025285c3fbd09e0a,original,no_scope_options
+9615,btf_member_is_reg_int,-13,False,not_checked,load_entry,"R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",080a70dc22957ab3c8507ba2baa476075cab3c670721cdf072060476cb7ae33b,original,unrecorded
+9617,btf_type_nosize_or_null,0,True,admitted,,,d0f083bebcf31f6ac56fe995156c7ad69c6cda796b54800c4d80492ef61b60d7,original,unrecorded
+9623,btf_find_next_decl_tag,-7,True,admitted,,,5624fdea5096a8ad59ee480e558a8adb490650ea3ec74c84225c434903568f8a,original,unrecorded
+9624,btf_find_decl_tag_value,-22,False,verifier_failure,offset_bounds,value -2147483648 makes map_value pointer be out of bounds,bb01f0ae41273d8357a20656fc52c901d0c9f8faba4accc80039def90d75cbe0,original,unrecorded
+9637,get_kern_ctx_btf_id,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [46] section: -2,27958c994696c1b9b34e59cc88a2cbee2bfd0e0439c18fd0abeebaac14549d21,original,unrecorded
+9644,btf_alloc_id,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,35161aef133d1571e173fbaec3877199d19972c051d9893ec4f8938af025871c,original,unrecorded
+9648,btf_enum_check_kflag_member,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [74] section: -2,a6291ecd1c79c043f384c5eb5da50fdb3693219ced90b179c202ee0359c41fff,original,unrecorded
+9660,env_type_is_resolve_sink,-13,False,not_checked,load_entry,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",3bdd2cb9331e507156e4579e7a2bf3e63064e50e3b228010f25e54f28173a520,original,unrecorded
+9662,btf_type_needs_resolve,0,True,admitted,,,d891d7a813743a6badd4eebdcad8fb400a15930dbb1f6985f93ead4a320279a5,original,no_scope_options
+9666,btf_float_log,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [51] section: -2,d29fc8581cd67e7a71ff3ce9f6473bff24d991a1495168d54bd8b83eba09006c,original,unrecorded
+9702,btf_array_check_member,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [85] section: -2,aec2cfb49bcd03ff643f99b95a502260efbbbf9058db101328b7802934c338a2,original,unrecorded
+9711,btf_int_check_kflag_member,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [82] section: -2,9b59b30c9411162f6e869ea82108e11e203db7d2c2a71e27562309aba7ae22da,original,unrecorded
+9714,btf_check_sec_info,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'vprintk_emit' [60] section: -2,d4ccf714430d4ec116d1627db7a469c5d8032ef6080b518a790a68914b093aa5,original,unrecorded
+9717,btf_ctx_arg_offset,-13,False,verifier_failure,memory_bounds,access beyond struct btf_type at off 16 size 4,bb75daf4e398de64070a35307ca0fb3a6dfa5019822d2039a21e5bd665c7a077,original,unrecorded
+9723,__get_type_size,0,True,admitted,,,a94d981c17312be29382b7c1f1e9c05b21db7b8880ba1f70e71a2f38ce546621,original,unrecorded
+9732,bpf_core_essential_name_len,-7,True,admitted,,,c3f30c2c0f08a02d0ae24e9197cb203ef1f4430f72a5886895bc30f3e2f8ffed,original,unrecorded
+9743,btf_snprintf_show,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'preempt_schedule_common' [261] section: -2,7a7ebe40b9bf0de2f09c1da4730deedfc7fc9314914c17d15d3517eeac3dc953,original,unrecorded
+9761,btf_kfunc_flags,0,True,admitted,,,9fc818d0cccf576c6ea5050eacaf690f6c2e8a0567e051a1135200eb9e883107,original,unrecorded
+9773,init_refill_work,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern 'bpf_mem_refill' [57] section: -2,3c80e1ac7ebc5104eb0a4d48d9d5526b9a62c69ad54087c908e7c363c3e2b191,original,unrecorded
+9797,bpf_mem_cache_raw_free,-2,False,libbpf_failure,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,ee73a35be14d76bcad66d0ceebf7f1022fb976960f421441fec9178b7a75a7a1,original,unrecorded

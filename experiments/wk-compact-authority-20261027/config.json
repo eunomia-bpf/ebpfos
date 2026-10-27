@@ -1,0 +1,20 @@
+{
+  "raw": "results/wk-20261027T160117Z/parallel-compact-authority-3x128",
+  "source_census": "results/wk-20261027T160117Z",
+  "objects": "384 newly ready inputs with no reusable verdict; earlier511 complete requests skipped",
+  "existing_API": "scope_load.load(compact_fields=True, packed_records=True)",
+  "image": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+  "BPF_loader": "0e69c1a469530e36a06b07af78abff4a85e5722f36ab4b3307053a6e57719764",
+  "module": "5654a8d74370e2fbbf4c576f6f8ad4c27853f05f316d702146a8ce2a797cef72",
+  "guest_memory_mib": 4096,
+  "guest_cpus": 4,
+  "guest_jobs": 3,
+  "loads_per_boot": 128,
+  "raw_body_or_verifier_semantics_changes": false,
+  "product_source_edits": [],
+  "whole_source_and_frozen_entry_replay": "pending",
+  "inherited_subprogram_limit": 2048,
+  "stock_256_measured": false,
+  "source_recipe": "dated16:01 ordinary C interface; not new callx/component API",
+  "ORGE_STOP_present": false
+}
