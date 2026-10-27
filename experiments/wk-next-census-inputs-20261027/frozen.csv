@@ -1,0 +1,7 @@
+option,cohort,names,retained,source_names_lost,changed_argument_functions,entry_bindings_replayed
+A,old,3707,3707,0,578,False
+A,new,1465,1465,0,97,False
+A,current_1997,1997,1997,0,284,False
+B,old,3707,3707,0,332,False
+B,new,1465,1465,0,68,False
+B,current_1997,1997,1997,0,198,False

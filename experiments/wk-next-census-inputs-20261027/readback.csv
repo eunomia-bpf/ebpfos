@@ -1,0 +1,3 @@
+option,raw_records,sha256,source_path,source_sha256
+A,results/p-verifier-scope-20261026/A-compiler-integration/scope/A.jsonl.gz,c7d68595020a4cbe9c86b87bb7c8c26e07e3f56afa2522ffb46774b84dd32118,/var/tmp/ebpfos-p/verifier-scope-20261026/A-compiler-integration/scope/A-source.bc,9bc1b12ef453d88a694adc2b97e1ca37eda3c3938ab0c0683518bdaf1b2505e3
+B,results/p-verifier-scope-20261026/B-compiler-integration/scope/B.jsonl.gz,78dc181d25d255ff24bf1e32bbf841dfd14f3b1395fd31a8698743a3944f85ec,/var/tmp/ebpfos-p/verifier-scope-20261026/B-compiler-integration/scope/B-source.bc,76a336120c83b1242bd7266cbbafcdcb320aaa2cce8f14372cd1f848837933c5

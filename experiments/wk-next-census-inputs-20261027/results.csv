@@ -1,0 +1,3 @@
+option,source_records,changed_source_functions,changed_arguments,current_source_sha256,matches_measured_source,measured_body_gains,measured_body_losses,measured_body_net_gain,default_enabled,final_tiers_recorded,new_WK_compiler_calls,new_WK_KVM_runs,entry_bindings_replayed
+A,21594,4239,4762,9bc1b12ef453d88a694adc2b97e1ca37eda3c3938ab0c0683518bdaf1b2505e3,True,34,304,-270,False,False,0,0,False
+B,21594,1943,2050,76a336120c83b1242bd7266cbbafcdcb320aaa2cce8f14372cd1f848837933c5,True,5,284,-279,False,False,0,0,False

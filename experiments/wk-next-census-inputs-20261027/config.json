@@ -1,0 +1,14 @@
+{
+  "raw": "results/wk-next-census-inputs-20261027",
+  "compiler_integrations": {
+    "A": "069846f217",
+    "B": "e15519eeea"
+  },
+  "provider_archive": "results/wk-next-census-inputs-20261027/completed-entry-providers.tar.gz",
+  "retired_scratch": "/var/tmp/ebpfos-wk/work-link-20261026T031352Z/providers",
+  "new_WK_compiler_calls": 0,
+  "new_WK_KVM_runs": 0,
+  "defaults_changed": false,
+  "STATUS_changed": false,
+  "provider_archive_sha256": "0a49333c6b0af4861948cf15070d2c71de3282451962eb3e1ea9737c406cb6ae"
+}

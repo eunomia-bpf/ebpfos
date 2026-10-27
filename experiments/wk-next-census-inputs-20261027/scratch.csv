@@ -1,0 +1,2 @@
+scratch_before_bytes,provider_allocated_bytes,scratch_after_bytes,archive_bytes,regular_files_verified,symlinks_verified,source_units_retained,source_objects_retained,load_objects_retained,raw_result_runs_deleted,regression_matrix_restarted,elapsed_seconds
+33494556672,6735286272,26759278592,3710570268,17026,17026,17026,17026,11775,0,False,276.4360961308703
