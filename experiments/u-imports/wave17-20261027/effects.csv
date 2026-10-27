@@ -1,0 +1,9 @@
+function,arm,checkable,allowed,identical_ir,reason,effect_differences,body_execution,native_progress_proved
+radix_tree_tag_get,unchanged_source,True,True,True,differential_effects_within_contract,0,False,False
+radix_tree_tag_get,tagged_preparation,True,False,,source_interface_differs,0,False,False
+__radix_tree_lookup,unchanged_source,True,True,True,differential_effects_within_contract,0,False,False
+__radix_tree_lookup,tagged_preparation,True,False,,source_interface_differs,0,False,False
+rb_next_postorder,unchanged_source,True,True,True,differential_effects_within_contract,0,False,False
+rb_next_postorder,tagged_preparation,True,False,,source_interface_differs,0,False,False
+rb_first_postorder,unchanged_source,True,True,True,differential_effects_within_contract,0,False,False
+rb_first_postorder,tagged_preparation,True,False,,source_interface_differs,0,False,False

@@ -1,0 +1,8 @@
+function,prior_retained_candidate_rows,coordinates_removed_from_fresh_canonical_table,retained_loader_table_replaced
+bpf_selem_unlink_nofail,8,8,False
+init_header,1,1,False
+copy_iovec_from_user,21,21,False
+software_node_graph_get_next_endpoint,8,8,False
+plist_add,1,1,False
+plist_requeue,1,1,False
+format_decode,11,11,False

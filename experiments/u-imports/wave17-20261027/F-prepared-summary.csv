@@ -1,0 +1,2 @@
+source,source_functions_scanned,before_equal_saved_prepared,before_rows,after_rows,removed_rows,added_rows,changed_functions,retained_final_loader_replayed
+actual saved WK prepared image,21594,True,3084150,3084082,68,0,9,False

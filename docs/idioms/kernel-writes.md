@@ -61,6 +61,17 @@ subobject builder can recognize contained storage without adding the enclosing
 type to the source-written set; recovery must not invent a container type or
 attribute a callee's writes to its caller.
 
+Equal-sized LLVM records can share a name after optimization. When an
+original argument's complete debug record conflicts with a GEP record of
+the same size, both the F type inventory and the exact source-layout
+fallback withhold that GEP's nominal type. This includes pointer joins and
+possible real source casts; the optimized evidence does not distinguish
+them. Independent argument and global bindings remain available. No new
+nominal type or field is inferred by this filter. The
+[whole-source comparison and controls](../../experiments/u-imports/wave17-20261027/analysis.md)
+record the conservative losses and distinguish canonical source tables from
+the prepared and terminal tables actually supplied to the loader.
+
 The existing binder maps each function's rows to the final BTF `func_info`
 index before `BPF_PROG_LOAD`; a missing function supplies no authority and
 ambiguous ownership fails. At a store the kernel still checks the active

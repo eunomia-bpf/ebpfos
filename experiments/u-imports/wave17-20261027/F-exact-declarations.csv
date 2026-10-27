@@ -1,0 +1,14 @@
+function,before_rows,after_rows,removed_rows,added_rows,in_3707,in_1465,reason,WK_own_verdict,WK_complete_verdict,WK_failure_class,permissions_replayed
+split_mem_range,29,0,29,0,False,False,"conflicting argument/GEP nominal type; conservative withdrawal, including possible real source casts",not_checked,libbpf_failure,unresolved_symbol,False
+task_blocks_on_rt_mutex,86,85,1,0,False,False,"conflicting argument/GEP nominal type; conservative withdrawal, including possible real source casts",not_observed,not_observed,,False
+rt_mutex_slowlock_block,1,0,1,0,False,False,"conflicting argument/GEP nominal type; conservative withdrawal, including possible real source casts",not_observed,not_observed,,False
+__bpf_list_add,57,56,1,0,False,False,"conflicting argument/GEP nominal type; conservative withdrawal, including possible real source casts",not_observed,not_observed,,False
+bpf_selem_unlink_nofail,60,52,8,0,False,False,"conflicting argument/GEP nominal type; conservative withdrawal, including possible real source casts",not_observed,not_observed,,False
+__free_slab,9,0,9,0,False,False,"conflicting argument/GEP nominal type; conservative withdrawal, including possible real source casts",not_observed,not_observed,,False
+smaps_page_accumulate,210,0,210,0,False,False,"conflicting argument/GEP nominal type; conservative withdrawal, including possible real source casts",admitted,admitted,,False
+init_header,21,20,1,0,False,False,"conflicting argument/GEP nominal type; conservative withdrawal, including possible real source casts",not_checked,verifier_failure,load_entry,False
+copy_iovec_from_user,21,0,21,0,False,False,"conflicting argument/GEP nominal type; conservative withdrawal, including possible real source casts",rejected,verifier_failure,pointer_provenance,False
+software_node_graph_get_next_endpoint,8,0,8,0,False,False,"conflicting argument/GEP nominal type; conservative withdrawal, including possible real source casts",not_observed,not_observed,,False
+plist_add,13,12,1,0,False,False,"conflicting argument/GEP nominal type; conservative withdrawal, including possible real source casts",rejected,verifier_failure,pointer_provenance,False
+plist_requeue,3,2,1,0,False,False,"conflicting argument/GEP nominal type; conservative withdrawal, including possible real source casts",rejected,verifier_failure,pointer_provenance,False
+format_decode,11,0,11,0,False,False,"conflicting argument/GEP nominal type; conservative withdrawal, including possible real source casts",not_observed,not_observed,,False

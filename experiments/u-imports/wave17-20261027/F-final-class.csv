@@ -1,0 +1,15 @@
+function,before_final_rows,after_class_rows,removed_rows,added_rows,before_equal_actual_loader,scope,candidate_loaded
+__bpf_list_add,57,56,1,0,True,prepared plus terminal outputs for complete observed class only; other terminal units not replayed,False
+__free_slab,30,30,0,0,True,prepared plus terminal outputs for complete observed class only; other terminal units not replayed,False
+bpf_selem_unlink_nofail,84,76,8,0,True,prepared plus terminal outputs for complete observed class only; other terminal units not replayed,False
+copy_iovec_from_user,21,0,21,0,True,prepared plus terminal outputs for complete observed class only; other terminal units not replayed,False
+format_decode,11,0,11,0,True,prepared plus terminal outputs for complete observed class only; other terminal units not replayed,False
+init_header,21,20,1,0,True,prepared plus terminal outputs for complete observed class only; other terminal units not replayed,False
+pagerange_is_ram_callback,16,0,16,0,True,prepared plus terminal outputs for complete observed class only; other terminal units not replayed,False
+plist_add,13,12,1,0,True,prepared plus terminal outputs for complete observed class only; other terminal units not replayed,False
+plist_requeue,3,2,1,0,True,prepared plus terminal outputs for complete observed class only; other terminal units not replayed,False
+rt_mutex_slowlock_block,10,10,0,0,True,prepared plus terminal outputs for complete observed class only; other terminal units not replayed,False
+smaps_page_accumulate,210,210,0,0,True,prepared plus terminal outputs for complete observed class only; other terminal units not replayed,False
+software_node_graph_get_next_endpoint,8,0,8,0,True,prepared plus terminal outputs for complete observed class only; other terminal units not replayed,False
+split_mem_range,50,50,0,0,True,prepared plus terminal outputs for complete observed class only; other terminal units not replayed,False
+task_blocks_on_rt_mutex,149,149,0,0,True,prepared plus terminal outputs for complete observed class only; other terminal units not replayed,False

@@ -1,0 +1,17 @@
+image,variant,function,source_id,ELF_equal_saved_WK,instructions_equal_saved_WK
+baseline,plain,radix_tree_tag_get,20653,True,True
+baseline,plain,__radix_tree_lookup,20665,True,True
+baseline,plain,rb_next_postorder,20690,True,True
+baseline,plain,rb_first_postorder,20693,True,True
+candidate,plain,radix_tree_tag_get,20653,True,True
+candidate,plain,__radix_tree_lookup,20665,True,True
+candidate,plain,rb_next_postorder,20690,True,True
+candidate,plain,rb_first_postorder,20693,True,True
+baseline,E,radix_tree_tag_get,20653,False,True
+baseline,E,__radix_tree_lookup,20665,False,True
+baseline,E,rb_next_postorder,20690,False,True
+baseline,E,rb_first_postorder,20693,False,True
+candidate,E,radix_tree_tag_get,20653,False,True
+candidate,E,__radix_tree_lookup,20665,False,True
+candidate,E,rb_next_postorder,20690,False,True
+candidate,E,rb_first_postorder,20693,False,True

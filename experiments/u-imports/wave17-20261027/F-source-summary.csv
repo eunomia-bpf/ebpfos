@@ -1,0 +1,2 @@
+before_rows,after_rows,removed_rows,added_rows,changed_functions,source_functions_scanned,functions_with_declarations_before,functions_losing_all_declarations,functions_with_declarations_after
+3124011,3123709,302,0,13,20965,6859,7,6852

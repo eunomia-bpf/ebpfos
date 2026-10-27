@@ -1,0 +1,17 @@
+image,function,source_id,variant,admitted,own_body_verdict,protocol_rule_used,rc,stock_verifier_attempted,load_instructions,verifier_class,verifier_message
+baseline,radix_tree_tag_get,20653,plain,False,rejected,False,-22,True,106,loop_bound,infinite loop detected at insn 86
+baseline,radix_tree_tag_get,20653,E,False,rejected,False,-22,True,106,loop_bound,infinite loop detected at insn 86
+baseline,__radix_tree_lookup,20665,plain,False,rejected,False,-22,True,127,loop_bound,infinite loop detected at insn 95
+baseline,__radix_tree_lookup,20665,E,False,rejected,False,-22,True,127,loop_bound,infinite loop detected at insn 95
+baseline,rb_next_postorder,20690,plain,False,rejected,False,-22,True,47,loop_bound,infinite loop detected at insn 26
+baseline,rb_next_postorder,20690,E,False,rejected,False,-22,True,47,loop_bound,infinite loop detected at insn 26
+baseline,rb_first_postorder,20693,plain,False,rejected,False,-22,True,32,loop_bound,infinite loop detected at insn 11
+baseline,rb_first_postorder,20693,E,False,rejected,False,-22,True,32,loop_bound,infinite loop detected at insn 11
+candidate,radix_tree_tag_get,20653,plain,False,rejected,False,-22,True,106,loop_bound,infinite loop detected at insn 86
+candidate,radix_tree_tag_get,20653,E,True,admitted,True,0,True,106,,
+candidate,__radix_tree_lookup,20665,plain,False,rejected,False,-22,True,127,loop_bound,infinite loop detected at insn 95
+candidate,__radix_tree_lookup,20665,E,True,admitted,True,0,True,127,,
+candidate,rb_next_postorder,20690,plain,False,rejected,False,-22,True,47,loop_bound,infinite loop detected at insn 26
+candidate,rb_next_postorder,20690,E,True,admitted,True,0,True,47,,
+candidate,rb_first_postorder,20693,plain,False,rejected,False,-22,True,32,loop_bound,infinite loop detected at insn 11
+candidate,rb_first_postorder,20693,E,True,admitted,True,0,True,32,,

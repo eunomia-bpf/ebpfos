@@ -1,0 +1,9 @@
+image,function,plain_E_instructions_equal,instructions_equal_saved_WK
+baseline,radix_tree_tag_get,True,True
+baseline,__radix_tree_lookup,True,True
+baseline,rb_next_postorder,True,True
+baseline,rb_first_postorder,True,True
+candidate,radix_tree_tag_get,True,True
+candidate,__radix_tree_lookup,True,True
+candidate,rb_next_postorder,True,True
+candidate,rb_first_postorder,True,True

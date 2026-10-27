@@ -76,7 +76,7 @@ public:
         if(auto *record=dyn_cast<StructType>(source))
           // This inventory can widen authority under F. A conflicting source
           // argument and GEP name must not authorize either an inferred cast
-          // or a layout alias. Exact field declarations below are unchanged.
+          // or a layout alias. Exact field declarations use the same filter.
           if(!nominalWrites.conflictingRecord(address,record,types.layout))
             if(unsigned id=root(record))result.insert(id);
         pending.push_back(gep->getPointerOperand());
@@ -137,7 +137,11 @@ public:
         bool overflow=false;
         displacement=displacement.sadd_ov(offset,overflow);
         if(overflow)return {};
-        if(auto *record=dyn_cast<StructType>(gep->getSourceElementType()))
+        // A matching physical layout does not resolve a conflicting original
+        // argument type. Withhold this fallback's coordinates; independent
+        // argument/global bindings are still handled by the ordinary resolver.
+        if(auto *record=dyn_cast<StructType>(gep->getSourceElementType());
+            record && !nominalWrites.conflictingRecord(address,record,types.layout))
           if(unsigned id=root(record);id && !displacement.isNegative()) {
             uint64_t at=displacement.getZExtValue();auto *native=types.image.type(id);
             if(at<native->size && bytes<=native->size-at)

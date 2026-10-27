@@ -1,0 +1,5 @@
+cohort,id,function,own_verdict,message,missing_field_declaration,new_F_request
+WK,20694,rb_erase_linked,rejected,pointer store: destination is not writable,False,0
+WK,20652,radix_tree_tag_set,rejected,R3 cannot write into rdonly_untrusted_mem,False,0
+A,14736,setup_sysctl_set,rejected,pointer store: destination is not writable,False,0
+A,14775,kernfs_statfs,rejected,pointer store: destination is not writable,False,0

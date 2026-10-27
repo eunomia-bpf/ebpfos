@@ -1,0 +1,10 @@
+function,before_rows,after_rows,removed_rows,added_rows,in_3707,in_1465
+pagerange_is_ram_callback,16,0,16,0,False,False
+__bpf_list_add,57,56,1,0,False,False
+bpf_selem_unlink_nofail,76,68,8,0,False,False
+init_header,21,20,1,0,False,False
+copy_iovec_from_user,21,0,21,0,False,False
+software_node_graph_get_next_endpoint,8,0,8,0,False,False
+plist_add,13,12,1,0,False,False
+plist_requeue,3,2,1,0,False,False
+format_decode,11,0,11,0,False,False

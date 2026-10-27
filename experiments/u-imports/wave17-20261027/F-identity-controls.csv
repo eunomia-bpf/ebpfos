@@ -1,0 +1,11 @@
+case,function,requested_type,before_eligible,after_eligible,ordinary_declarations_equal,passed,verifier_runs
+original,joined_write,inventory only,False,False,True,True,0
+original,right_write,left,False,False,True,True,0
+original,right_write,right,True,True,True,True,0
+original,cast_write,left,True,False,True,True,0
+original,cast_write,right,True,True,True,True,0
+merged,joined_write,inventory only,True,False,True,True,0
+merged,right_write,left,True,False,True,True,0
+merged,right_write,right,True,True,True,True,0
+merged,cast_write,left,True,False,True,True,0
+merged,cast_write,right,True,True,True,True,0

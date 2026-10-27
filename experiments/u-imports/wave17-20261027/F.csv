@@ -1,0 +1,5 @@
+original_rows,requested_rows,source_function_type_pairs,eligible_requests,added_rows,F_functions,verifier_runs,arm,request_set,normalized_sha256,scope,new_KVM_runs,candidate_loaded
+3110433,7,12352,3,3,3,0,before,real,176657ccf6b6b04188cb621f13795aa77f62eee615f4c5cf2896285de3106b00,actual retained before; observed-class metadata replacement after; other terminal units not replayed,0,False
+3110365,7,12352,3,3,3,0,after,real,a4517f6099d31f48a5c044ef11c3cfe0ce783ad93378ef7672fdeca98d1d8041,actual retained before; observed-class metadata replacement after; other terminal units not replayed,0,False
+3110433,8,12352,4,3,3,0,before,diagnostic,176657ccf6b6b04188cb621f13795aa77f62eee615f4c5cf2896285de3106b00,actual retained before; observed-class metadata replacement after; other terminal units not replayed,0,False
+3110365,8,12352,3,3,3,0,after,diagnostic,a4517f6099d31f48a5c044ef11c3cfe0ce783ad93378ef7672fdeca98d1d8041,actual retained before; observed-class metadata replacement after; other terminal units not replayed,0,False

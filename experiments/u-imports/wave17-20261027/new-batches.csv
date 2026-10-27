@@ -1,0 +1,15 @@
+cohort,path,records
+WK,results/wk-ready-shared-fields-20261026-wave28/per-function.jsonl.gz,87
+WK,results/wk-ready-shared-fields-20261026-wave29/per-function.jsonl.gz,82
+WK,results/wk-ready-shared-fields-20261026-wave30/per-function.jsonl.gz,50
+WK,results/wk-ready-shared-fields-20261026-wave31/per-function.jsonl.gz,65
+WK,results/wk-ready-shared-fields-20261026-wave32/per-function.jsonl.gz,62
+WK,results/wk-ready-shared-fields-20261026-wave33/per-function.jsonl.gz,39
+WK,results/wk-ready-shared-fields-20261026-wave34/per-function.jsonl.gz,46
+WK,results/wk-ready-shared-fields-20261026-wave35/per-function.jsonl.gz,42
+A,results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0529/functions.jsonl.gz,33
+A,results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0530/functions.jsonl.gz,34
+B,results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0506/functions.jsonl.gz,32
+B,results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0507/functions.jsonl.gz,33
+B,results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0508/functions.jsonl.gz,32
+C,results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0669/functions.jsonl.gz,35
