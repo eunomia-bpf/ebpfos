@@ -859,7 +859,8 @@ int main(int argc, char **argv) {
   for (const auto &name : names) {
     auto *function = source->getFunction(name);
     if (!function || function->isDeclaration()) { errs() << "missing member definition: " << name << '\n'; return 1; }
-    if (Scalar && !scalarSignature(*function)) return 2;
+    if (Scalar && !scalarSignature(*function))
+      errs() << "scalar diagnostic: non-scalar source signature: " << name << '\n';
     definitions.insert(function);
     for (Instruction &instruction : instructions(function))
       for (const Value *operand : instruction.operands()) data(data, operand);

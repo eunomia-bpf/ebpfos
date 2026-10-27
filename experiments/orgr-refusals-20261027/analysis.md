@@ -71,3 +71,31 @@ repairs that diagnostic. The broad writable-byte test has an existing
 and post-deletion plugins, including the current type plugin. Its raw failures
 remain; the affected NULL expectation is updated, and the separate six-case
 control covers the changed behavior.
+
+
+## Scalar-only diagnostic refusal
+
+Changed the optional `--scalar-diagnostic` mode from exiting on the first
+non-scalar source signature to reporting every such signature and continuing
+normal linking. The backend, verifier and ordinary link checks still decide
+whether the emitted program can be used. No calling convention is changed.
+
+`scalar-results.csv` records fresh paired production linker runs over all
+20,965 original names and each complete frozen list. All default source-IR
+outputs are byte-identical before and after; enabling the diagnostic on the
+candidate emits the same bytes too. The old flag exits 2 for all four sets;
+the candidate exits 0. The optional predicate excludes 17,518 whole-image
+signatures, including 2,780/1,554 from the 3,707/1,997 lists and 1,052 historical
+1,465 names. These are source signatures excluded by the optional mode,
+not new BPF compilations or verifier admissions. The active census does not
+enable this flag: its incremental compile gain/loss is 0/0 and all frozen
+compilations remain. No failed backend function is counted as compiled.
+
+Raw commands, memory checks, outputs' hashes and diagnostics are under
+`results/orgr-scalar-20261027/`. Each job started with at least 6 GB available
+and ran serially. Regenerable IR outputs are under `/var/tmp/ebpfos-orgr/scalar`.
+The shared pytest control passes: a real pointer body and a scalar body keep
+identical BTF, graph, IR and BPF object bytes with and without the flag. The
+preflight report control also passes without a compiler or loader invocation.
+The system Python lacks pytest; the recorded rerun uses ORGT's test environment.
+No KVM run, binding replay, body execution or admission gain is claimed.

@@ -9,5 +9,7 @@
   "compiler_delta": "delete checkMemoryCallContracts only; paired production subprogram passes",
   "replay": "all successful retained units; unchanged first stops reused",
   "claim": "compiler diagnostics; no KVM or admission claim",
-  "ORGC_STOP_observed": true
+  "ORGC_STOP_observed": true,
+  "scalar_raw": "results/orgr-scalar-20261027",
+  "scalar_source": "results/wk-20261027T160117Z/reused-inputs/compiler/prepared/linked.bc"
 }

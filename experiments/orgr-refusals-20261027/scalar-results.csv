@@ -1,0 +1,5 @@
+cohort,names,optional_scalar_signature_exclusions,before_diagnostic_exit,after_diagnostic_exit,default_IR_equal,diagnostic_IR_equal,before_active_compiled,after_active_compiled,active_compile_gain,active_compile_loss
+frozen_20261019_3707,3707,2780,2,0,True,True,3388,3388,0,0
+frozen_current_1997,1997,1554,2,0,True,True,1997,1997,0,0
+historical_1465,1465,1052,2,0,True,True,1465,1465,0,0
+whole_image,20965,17518,2,0,True,True,16830,16830,0,0
