@@ -1,0 +1,3 @@
+run,label,tests,returncode,result
+02,initial fixture run,241,1,three fixture name lookup errors; no product refusal hidden
+06,corrected complete suite,241,0,pass; no skips

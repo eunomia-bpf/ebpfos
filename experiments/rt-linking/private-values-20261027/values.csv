@@ -1,0 +1,5 @@
+cohort,names,prepared,before,after,gains,losses,scope
+image,20965,14702,14293,14582,289,0,conditional private initializer subcheck; original alias and other checks required
+3707,3707,3040,3021,3035,14,0,conditional private initializer subcheck; original alias and other checks required
+1465,1465,1350,1348,1349,1,0,conditional private initializer subcheck; original alias and other checks required
+1997,1997,1832,1828,1831,3,0,conditional private initializer subcheck; original alias and other checks required

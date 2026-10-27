@@ -1,0 +1,20 @@
+run,stage,returncode,result,scope
+03,export-aliases,0,pass,host diagnostics; no kernel publication
+03,wrapper-frontend,0,pass,host diagnostics; no kernel publication
+03,table-before,1,native read-only import needs its original initializer: proc_ns_link_inode_operations,host diagnostics; no kernel publication
+03,table-after,1,native read-only import needs its original initializer: proc_ns_link_inode_operations,host diagnostics; no kernel publication
+05,export-aliases,0,pass,host diagnostics; no kernel publication
+05,wrapper-frontend,0,pass,host diagnostics; no kernel publication
+05,callback-definition,0,pass,host diagnostics; no kernel publication
+05,original-link,0,pass,host diagnostics; no kernel publication
+05,table-before,1,native read-only import needs its original initializer: proc_ns_link_inode_operations,host diagnostics; no kernel publication
+05,table-after,1,"native source entry needs an external, fixed C ABI: proc_ns_dir_lookup",host diagnostics; no kernel publication
+07,export-aliases,0,pass,host diagnostics; no kernel publication
+07,wrapper-frontend,0,pass,host diagnostics; no kernel publication
+07,callback-definition,0,pass,host diagnostics; no kernel publication
+07,original-link,0,pass,host diagnostics; no kernel publication
+07,original-optimize,0,pass,host diagnostics; no kernel publication
+07,table-before,1,native read-only import needs its original initializer: proc_ns_link_inode_operations,host diagnostics; no kernel publication
+07,table-after,0,pass,host diagnostics; no kernel publication
+07,both-before,1,native read-only import needs its original initializer: proc_ns_link_inode_operations,host diagnostics; no kernel publication
+07,both-after,1,native read-only import needs its original initializer: ns_entries,host diagnostics; no kernel publication

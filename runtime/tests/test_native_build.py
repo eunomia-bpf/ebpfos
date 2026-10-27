@@ -146,7 +146,7 @@ class NativeSource(unittest.TestCase):
         self.assertNotEqual(q.returncode,0)
         self.assertIn(b'original source storage',q.stderr)
 
-    def prepare_padding_ir(self,text,edit):
+    def prepare_padding_ir(self,text,edit,private=False):
         native=self.native_reference(text)
         source=self.root/'input.c';source.write_text(text)
         q=self.run_command('clang-18','-O2','-g','-Xclang','-disable-llvm-passes','-S','-emit-llvm','-c',source,'-o',self.root/'source.ll')
@@ -154,11 +154,12 @@ class NativeSource(unittest.TestCase):
         q=self.run_command('llvm-dis-18',native,'-o',self.root/'native.ll')
         self.assertEqual(q.returncode,0,q.stderr)
         for name in ['source','native']:
-            p=self.root/(name+'.ll');ir=p.read_text();line=next(l for l in ir.splitlines()if l.startswith('@shared ='))
+            p=self.root/(name+'.ll');ir=p.read_text();line=next(l for l in ir.splitlines()if l.startswith(('@shared =','@__ebpfos_native_import_shared =')) and ' alias ' not in l)
             changed=edit(line)
             self.assertNotEqual(changed,line)
             p.write_text(ir.replace(line,changed))
-        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='shared')])))
+        request=dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry') if private else dict(variable='shared',alias='shared')
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[request])))
         return self.run_command(self.tool,'prepare',self.root/'source.ll',self.root/'roots','version',self.root/'prepared.bc',self.root/'prepare.json',self.root/'native.ll',imports)
 
     def test_public_padding_refuses_poison(self):
@@ -734,13 +735,96 @@ class NativeSource(unittest.TestCase):
                 self.assertNotEqual(q.returncode,0)
                 self.assertIn(b'original source storage',q.stderr)
 
-    def test_native_private_record_padding_does_not_waive_readonly_values(self):
+    def test_native_private_record_padding_compares_readonly_fields(self):
         source=('struct __attribute__((aligned(64))) record {int count;};'
                 'static const struct record shared={7};'
                 'int entry(void){return ((const volatile struct record *)&shared)->count;}'
                 'extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
         source,native,imports=self.record_fixture(source)
         q,_=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        q,_=self.extract(source.replace('shared={7}','shared={8}'),native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original initializer',q.stderr)
+
+    def private_callback_fixture(self,changed=None):
+        text=('static volatile int value=7;'
+              'static __attribute__((noinline)) int callback(int x){return value+x;}'
+              'struct __attribute__((aligned(64))) ops {int(*run)(int);void *next;int count;};'
+              'static const struct ops shared={callback,0,3};'
+              'void set_value(int x){value=x;}int entry(int x){return shared.run(x)+shared.count;}'
+              'unsigned long original_address(void){return (unsigned long)&shared;}'
+              'extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        return self.record_fixture(changed or text)
+
+    def test_native_private_callback_uses_original_code_state_and_address(self):
+        source,native,imports=self.private_callback_fixture()
+        q,ir=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertIn('@__ebpfos_native_import_shared = external',ir)
+        self.assertNotIn('@callback',ir)
+        self.assertNotIn('@value',ir)
+        (self.root/'main.c').write_text('void set_value(int);int entry(int),version_0(int);unsigned long original_address(void);extern const char __ebpfos_native_import_shared[];int main(void){if(original_address()!=(unsigned long)__ebpfos_native_import_shared||version_0(2)!=12)return 1;set_value(31);return entry(4)!=38||version_0(4)!=38;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_private_callback_keeps_target_null_and_scalar_values(self):
+        source,native,imports=self.private_callback_fixture()
+        for changed in [source.replace('{callback,0,3}','{0,0,3}'),
+                        source.replace('{callback,0,3}','{callback,0,4}'),
+                        source.replace('struct __attribute__','static int other(int x){return x;}struct __attribute__').replace('{callback,0,3}','{other,0,3}')]:
+            with self.subTest(changed=changed):
+                q,_=self.extract(changed,native=native,imports=imports)
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original initializer',q.stderr)
+
+    def test_native_private_callback_refuses_weak_target(self):
+        source,_,imports=self.private_callback_fixture()
+        source=source.replace('static __attribute__((noinline)) int callback','__attribute__((weak,noinline)) int callback')
+        q,_=self.extract(source,native=self.native_reference(source),imports=imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original initializer',q.stderr)
+
+    def test_native_private_null_pointer_keeps_original_cell(self):
+        source,native,imports=self.record_fixture('static int *const shared=0;int entry(void){return shared!=0;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        q,ir=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+
+    def test_native_private_callback_refuses_another_owning_unit(self):
+        source,native,imports=self.private_callback_fixture()
+        (self.root/'other.c').write_text('static volatile int value=99;static __attribute__((used,noinline)) int callback(int x){return value+x;}')
+        q=self.run_command('clang-18','-g','-O2','-emit-llvm','-c',self.root/'other.c','-o',self.root/'other.bc')
+        self.assertEqual(q.returncode,0,q.stderr)
+        q=self.run_command('llvm-link-18',native,self.root/'other.bc','-S','-o',self.root/'linked.ll')
+        self.assertEqual(q.returncode,0,q.stderr)
+        ir=(self.root/'linked.ll').read_text()
+        names=re.findall(r'^define [^\n]* @(callback(?:\.[0-9]+)?)\(',ir,re.M)
+        self.assertEqual(len(names),2)
+        other=next(n for n in names if n!='callback')
+        ir=ir.replace('@'+other,'@wrong_callback').replace('@callback','@right_callback').replace('@wrong_callback','@callback')
+        line=next(l for l in ir.splitlines()if l.startswith(('@shared =','@__ebpfos_native_import_shared =')) and ' alias ' not in l)
+        self.assertIn('@right_callback',line)
+        (self.root/'wrong-unit.ll').write_text(ir.replace(line,line.replace('@right_callback','@callback')))
+        q,_=self.extract(source,native=self.root/'wrong-unit.ll',imports=imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original initializer',q.stderr)
+
+    def test_native_private_padding_refuses_poison(self):
+        source,_,_=self.private_callback_fixture()
+        q=self.prepare_padding_ir(source,lambda line:line.replace(' undef',' poison'),private=True)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original initializer',q.stderr)
+
+    def test_native_private_padding_refuses_live_undefined_bytes(self):
+        text=('struct item {unsigned char bytes[64];};static const struct item shared={{0}};'
+              'int entry(void){return ((const volatile struct item *)&shared)->bytes[0];}'
+              'extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        def change(line):
+            prefix,value=line.split('constant %struct.item ',1)
+            _,suffix=value.rsplit(', align ',1)
+            return prefix+'constant %struct.item { [64 x i8] undef }, align '+suffix
+        q=self.prepare_padding_ir(text,change,private=True)
         self.assertNotEqual(q.returncode,0)
         self.assertIn(b'original initializer',q.stderr)
 

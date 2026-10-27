@@ -1,0 +1,4 @@
+cohort,names,prepared,before,candidate,gains,losses,scope
+image,20965,14702,14293,14582,289,0,conditional private initializer subcheck; no alias grant
+3707,3707,3040,3021,3035,14,0,conditional private initializer subcheck; no alias grant
+1465,1465,1350,1348,1349,1,0,conditional private initializer subcheck; no alias grant

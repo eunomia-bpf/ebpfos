@@ -143,9 +143,12 @@ int main(int argc,char **argv) {
        sourceDebug->getFile()!=sourceOwner->getSubprogram()->getFile() ||
        nativeDebug->getFile()!=nativeOwner->getSubprogram()->getFile())
      return fail("native data import needs its original source storage: "+variable);
+    // The original alias and complete storage checks above anchor this
+    // allocation just as an ordinary public symbol does. Compare its values
+    // with the same rules; importing it publishes no callback or call ABI.
     if(global->isConstant()!=bound->isConstant() ||
        (global->isConstant()&&(!global->hasInitializer()||!bound->hasInitializer()||
-        !ebpfos::native_set::sameNativeConstant(global->getInitializer(),bound->getInitializer()))))
+        !ebpfos::native_set::sameNativePublicConstant(global->getInitializer(),bound->getInitializer(),*global,*bound))))
      return fail("native read-only import needs its original initializer: "+variable);
     if(auto *existing=module->getNamedValue(*alias);existing&&existing!=global){
      auto *sourceAlias=dyn_cast<GlobalAlias>(existing);

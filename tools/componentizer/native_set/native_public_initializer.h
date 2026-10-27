@@ -29,8 +29,9 @@ inline bool sameNativeMergeableBytes(const llvm::Constant *source,const llvm::Co
  return bytesA && bytesB && bytesA->getRawDataValues()==bytesB->getRawDataValues();
 }
 
-// Compare address values in an original public allocation, not callable
-// imports. Its complete storage and C type are checked by sameNativePublicData.
+// Compare address values in an original allocation, not callable imports.
+// The caller checks its complete storage and C type, and establishes its
+// identity by a strong public symbol or the checked original private alias.
 // This neither publishes a callback nor grants a function-call contract.
 inline bool sameNativePublicFunctionAddress(const llvm::Function &source,
  const llvm::Function &original,const llvm::GlobalVariable &sourceObject,
@@ -50,7 +51,7 @@ inline bool sameNativePublicFunctionAddress(const llvm::Function &source,
  // prototype: only its address is compared, and the table's C type is intact.
  if(source.hasExternalLinkage() && (!a || !a->isLocalToUnit()) && !b->isLocalToUnit())
   return named(source.getName())==&original;
- // Private names alone are ambiguous across C units. A strong public object
+ // Private names alone are ambiguous across C units. The original object
  // anchors each private definition to its actual owning unit, even when the
  // replacement source file has a different name. Never remove LTO suffixes.
  auto *x=nativeDataSource(const_cast<GlobalVariable &>(sourceObject));
