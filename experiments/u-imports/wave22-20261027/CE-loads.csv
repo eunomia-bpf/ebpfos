@@ -1,0 +1,21 @@
+image,function,source_id,variant,rc,admitted,own_body_verdict,protocol_rule_used,stock_verifier_attempted,verifier_class,verifier_message,load_verification,load_verifier_class,load_verifier_message,verifier_log_full
+baseline,ktime_get_with_offset,6401,plain,-22,False,rejected,False,True,loop_bound,infinite loop detected at insn 21,verifier_failure,loop_bound,infinite loop detected at insn 21,False
+baseline,ktime_get_with_offset,6401,E,-22,False,rejected,False,True,loop_bound,infinite loop detected at insn 21,verifier_failure,loop_bound,infinite loop detected at insn 21,False
+baseline,ktime_get_snapshot,6407,plain,-22,False,rejected,False,True,loop_bound,infinite loop detected at insn 21,verifier_failure,loop_bound,infinite loop detected at insn 21,False
+baseline,ktime_get_snapshot,6407,E,-22,False,rejected,False,True,loop_bound,infinite loop detected at insn 21,verifier_failure,loop_bound,infinite loop detected at insn 21,False
+baseline,ktime_get_raw,6415,plain,-22,False,rejected,False,True,loop_bound,infinite loop detected at insn 8,verifier_failure,loop_bound,infinite loop detected at insn 8,False
+baseline,ktime_get_raw,6415,E,-22,False,rejected,False,True,loop_bound,infinite loop detected at insn 8,verifier_failure,loop_bound,infinite loop detected at insn 8,False
+baseline,ktime_get,6421,plain,-22,False,rejected,False,True,loop_bound,infinite loop detected at insn 8,verifier_failure,loop_bound,infinite loop detected at insn 8,False
+baseline,ktime_get,6421,E,-22,False,rejected,False,True,loop_bound,infinite loop detected at insn 8,verifier_failure,loop_bound,infinite loop detected at insn 8,False
+baseline,ktime_get_update_offsets_now,6454,plain,-22,False,rejected,False,True,loop_bound,infinite loop detected at insn 16,verifier_failure,loop_bound,infinite loop detected at insn 16,False
+baseline,ktime_get_update_offsets_now,6454,E,-22,False,rejected,False,True,loop_bound,infinite loop detected at insn 16,verifier_failure,loop_bound,infinite loop detected at insn 16,False
+candidate,ktime_get_with_offset,6401,plain,-22,False,rejected,False,True,loop_bound,infinite loop detected at insn 21,verifier_failure,loop_bound,infinite loop detected at insn 21,False
+candidate,ktime_get_with_offset,6401,E,-22,False,rejected,True,True,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",verifier_failure,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",False
+candidate,ktime_get_snapshot,6407,plain,-22,False,rejected,False,True,loop_bound,infinite loop detected at insn 21,verifier_failure,loop_bound,infinite loop detected at insn 21,False
+candidate,ktime_get_snapshot,6407,E,-22,False,rejected,True,True,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",verifier_failure,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",False
+candidate,ktime_get_raw,6415,plain,-22,False,rejected,False,True,loop_bound,infinite loop detected at insn 8,verifier_failure,loop_bound,infinite loop detected at insn 8,False
+candidate,ktime_get_raw,6415,E,-22,False,rejected,True,True,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",verifier_failure,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",False
+candidate,ktime_get,6421,plain,-22,False,rejected,False,True,loop_bound,infinite loop detected at insn 8,verifier_failure,loop_bound,infinite loop detected at insn 8,False
+candidate,ktime_get,6421,E,-22,False,rejected,True,True,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",verifier_failure,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",False
+candidate,ktime_get_update_offsets_now,6454,plain,-22,False,rejected,False,True,loop_bound,infinite loop detected at insn 16,verifier_failure,loop_bound,infinite loop detected at insn 16,False
+candidate,ktime_get_update_offsets_now,6454,E,-22,False,rejected,True,True,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",verifier_failure,btf_prototype,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",False

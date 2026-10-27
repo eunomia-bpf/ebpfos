@@ -1,0 +1,11 @@
+image,function,C_CE_instructions_equal,plain_instructions_equal_saved_C
+baseline,ktime_get_with_offset,True,True
+baseline,ktime_get_snapshot,True,True
+baseline,ktime_get_raw,True,True
+baseline,ktime_get,True,True
+baseline,ktime_get_update_offsets_now,True,True
+candidate,ktime_get_with_offset,True,False
+candidate,ktime_get_snapshot,True,False
+candidate,ktime_get_raw,True,False
+candidate,ktime_get,True,False
+candidate,ktime_get_update_offsets_now,True,False

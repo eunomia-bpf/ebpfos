@@ -1,0 +1,6 @@
+function,source_id,recorded_scope_options,C_own,CE_own,C_complete,CE_complete,own_gain,own_loss,complete_gain,complete_loss,E_rule_used,within_image_instructions_equal,exact_saved_C_instructions,after_body_failure_class,after_load_failure_class,failed_subprogram,in_3707,in_1465,source_closure_proved,whole_image_gain,combined_A_D
+ktime_get_with_offset,6401,C+E,rejected,rejected,False,False,0,0,0,0,True,True,False,btf_prototype,btf_prototype,ktime_get_with_offset,False,False,False,False,False
+ktime_get_snapshot,6407,C+E,rejected,rejected,False,False,0,0,0,0,True,True,False,btf_prototype,btf_prototype,ktime_get_snapshot,False,False,False,False,False
+ktime_get_raw,6415,C+E,rejected,rejected,False,False,0,0,0,0,True,True,False,btf_prototype,btf_prototype,ktime_get_raw,False,False,False,False,False
+ktime_get,6421,C+E,rejected,rejected,False,False,0,0,0,0,True,True,False,btf_prototype,btf_prototype,ktime_get,False,False,False,False,False
+ktime_get_update_offsets_now,6454,C+E,rejected,rejected,False,False,0,0,0,0,True,True,False,btf_prototype,btf_prototype,ktime_get_update_offsets_now,False,False,False,False,False

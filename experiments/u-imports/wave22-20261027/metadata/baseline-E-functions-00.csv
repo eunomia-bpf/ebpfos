@@ -1,0 +1,6 @@
+id,function,unit_kind,scope_record_status,recorded_options,final_tier_recorded,admission_measured,binding_measured
+6401,ktime_get_with_offset,original,recorded,C+E,False,False,False
+6407,ktime_get_snapshot,original,recorded,C+E,False,False,False
+6415,ktime_get_raw,original,recorded,C+E,False,False,False
+6421,ktime_get,original,recorded,C+E,False,False,False
+6454,ktime_get_update_offsets_now,original,recorded,C+E,False,False,False

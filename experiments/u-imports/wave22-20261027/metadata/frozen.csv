@@ -1,0 +1,9 @@
+label,cohort,names,read_units,no_saved_unit,metadata_records,absent_records,invalid_records,input_bytes_unchanged,final_tier_recorded,admission_measured,binding_measured
+baseline-plain,old,3707,0,3707,0,0,0,True,False,False,False
+baseline-plain,new,1465,0,1465,0,0,0,True,False,False,False
+candidate-plain,old,3707,0,3707,0,0,0,True,False,False,False
+candidate-plain,new,1465,0,1465,0,0,0,True,False,False,False
+baseline-E,old,3707,0,3707,0,0,0,True,False,False,False
+baseline-E,new,1465,0,1465,0,0,0,True,False,False,False
+candidate-E,old,3707,0,3707,0,0,0,True,False,False,False
+candidate-E,new,1465,0,1465,0,0,0,True,False,False,False

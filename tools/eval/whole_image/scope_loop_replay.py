@@ -5,6 +5,7 @@ The source contract and verifier rule are inputs, not changes made by this
 controller. Keep tagged/untagged code and permissions separately comparable.
 An optional reference directory supplies an option's saved units, callees,
 load objects and fields; the source census still supplies inventory identities.
+An optional ordinary module supplies C's native interfaces in each guest.
 """
 import argparse
 import csv
@@ -337,14 +338,28 @@ def main():
     for arm in ['baseline', 'candidate']:
         memory(raw, arm + '-guest')
         files = {'loader': build / 'loader'}; launch = ''
+        module = config.get('module')
+        if module:
+            files['scope_fields.ko'] = Path(module)
+            launch += ('/bin/busybox insmod /scope_fields.ko > /output/module.log 2>&1\n'
+                       'module_result=$?\necho "$module_result" > /output/module.rc\n'
+                       '[ "$module_result" -eq 0 ] || exit "$module_result"\n'
+                       '/bin/busybox cat /sys/kernel/btf/scope_fields > /output/module.btf\n')
         for entry in (e for e in entries if e['image'] == arm):
             n = entry['index']
             files[str(n) + '.o'] = work / (arm + '-' + entry['function'] + '-' + entry['variant']) / 'load.o'
             files[str(n) + '.fields'] = work / (arm + '-' + str(n) + '.fields')
             launch += f'/loader /{n}.o /output/{n} /{n}.fields > /output/{n}.libbpf 2>&1\necho $? > /output/{n}.loader-rc\n'
+        if module:
+            launch += ('/bin/busybox rmmod scope_fields > /output/unload.log 2>&1\n'
+                       'echo $? > /output/unload.rc\n')
         launch += 'echo 0 > /output/launch.rc\n'
         guest(work, raw, images / (arm + '.bzImage'), files, launch, arm,
               timeout_seconds=240, retire_staging=True)
+        if module:
+            for action in ['module', 'unload']:
+                if gzip.decompress((raw / arm / (action + '.rc.gz')).read_bytes()).strip() != b'0':
+                    raise RuntimeError('C interface module ' + action + ' failed: ' + arm)
         for entry in (e for e in entries if e['image'] == arm):
             prefix = raw / arm / str(entry['index'])
             read = lambda suffix: gzip.decompress(Path(str(prefix) + suffix + '.gz').read_bytes())

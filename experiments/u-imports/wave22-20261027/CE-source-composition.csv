@@ -1,0 +1,2 @@
+original_E_tags,original_E_lost,generated_helper_tags,native_interfaces,C_report_equal,native_IR_and_SSA_unchanged,C_IR_and_SSA_unchanged,module_recompiled,module_stock_BTF_relocation_test_pending,module_stock_BTF_relocation_observed
+1464,0,69,315,True,True,True,False,False,True

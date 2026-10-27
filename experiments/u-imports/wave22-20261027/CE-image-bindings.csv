@@ -1,0 +1,2 @@
+function,before_id,after_id,before_types,after_types,complete_reachable_BTF_with_annotations_equal,source_equivalence_proved
+bpf_ebpfos_kop_rdtscp,28987,28988,10,10,True,False

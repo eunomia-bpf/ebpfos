@@ -1,0 +1,279 @@
+{
+  "raw": "results/u-wave22-20261027",
+  "table": {
+    "frozen_names": "results/u-wave04-protocol-20261026/frozen-names.json",
+    "source_names": "results/wk-20261026T031352Z/source-names.gz",
+    "write_types": "results/u-wave18-20261027/F-canonical-types.tsv.gz",
+    "loops": "results/u-wave18-20261027/E-inventory.jsonl.gz",
+    "compiler_before": "results/u-helper-closure-20261026/compiler-before.json.gz",
+    "compiler_classes": "experiments/u-imports/wave06-loops-20261026/compiler-classes.csv",
+    "whole_image": false,
+    "post_A_D": false,
+    "cohorts": {
+      "WK": {
+        "prior": "results/u-wave21-20261027/WK-rows.jsonl.gz",
+        "additions": []
+      },
+      "A": {
+        "prior": "results/u-wave21-20261027/A-rows.jsonl.gz",
+        "additions": [
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0550/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0551/functions.jsonl.gz"
+        ]
+      },
+      "B": {
+        "prior": "results/u-wave21-20261027/B-rows.jsonl.gz",
+        "additions": [
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0534/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0535/functions.jsonl.gz"
+        ]
+      },
+      "C": {
+        "prior": "results/u-wave21-20261027/C-rows.jsonl.gz",
+        "additions": [
+          "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0681/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0682/functions.jsonl.gz"
+        ]
+      }
+    },
+    "before_preparation": "results/u-wave08-20261026/baseline-preparation-refusals.json.gz"
+  },
+  "table_count_semantics": {
+    "results_load_admitted": "successful raw syscall returns; independent root proofs are counted separately in load-accounting.csv",
+    "canonical_originals_complete_loads": "complete loads with independent root proofs",
+    "option_delta_load_gains_losses": "complete loads with independent root proofs; original scope_snapshot comparison rule retained"
+  },
+  "CE_measurement": {
+    "source": "/var/tmp/ebpfos-u-wave22-20261027/C-source-reference",
+    "canonical": "/workspaces/canonical/20261006-2d3e88d9f",
+    "images": "results/u-l1-loop-20261026",
+    "selection": "results/u-wave22-20261027/CE-selection.json",
+    "plain_source": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+    "tagged_source": "/var/tmp/ebpfos-u-wave18-20261027/source-E.bc",
+    "source_image_BTF": ".build/wk-link-image/image/vmlinux",
+    "whole_image": false,
+    "post_A_D": false,
+    "compiler_changed": false,
+    "verifier_changed": false,
+    "default_changed": false,
+    "assembly_catalog": "/workspaces/repository/.build/wk-whole-kernel/20261026T011808Z/assembly-catalog.json",
+    "prepared_plain": "/var/tmp/ebpfos-p/verifier-scope-20261026/C-v3-source/C-before-preparation/compiled.bc",
+    "prepared_E": "/var/tmp/ebpfos-u-wave22-20261027/prepared-CE.bc",
+    "reader": "/var/tmp/ebpfos-u-wave08-20261026/reader",
+    "checker": "/var/tmp/ebpfos-u-wave08-20261026/checker",
+    "per_image_unit_lowering": true,
+    "reference": "results/p-verifier-scope-20261026/C-whole-width",
+    "measurement": "complete observed five-function C loop/work class versus CE; native E declarations precede C transformation; actual C compiler, providers, call graph and fields",
+    "module": "/var/tmp/ebpfos-u-wave22-20261027/scope_fields.ko"
+  },
+  "C_reference": {
+    "reference": "/var/tmp/ebpfos-u-wave22-20261027/C-source-reference",
+    "source_inventory": "results/wk-20261026T031352Z",
+    "C_reference": "results/p-verifier-scope-20261026/C-whole-width",
+    "original_and_helper_functions": 21594,
+    "C_compiled": 17355,
+    "compiler_pairs": 606,
+    "native_interfaces": 315,
+    "compiler_artifacts": 42,
+    "differences_from_U_wave21": 9,
+    "frozen": [
+      {
+        "name_list": "3707",
+        "names": 3707,
+        "present": 3707,
+        "baseline_compiled": 3359,
+        "C_compiled": 3388,
+        "gains": 29,
+        "losses": 0,
+        "C_input_and_object_unchanged": true,
+        "admission_replayed": false,
+        "in_place_binding_replayed": false
+      },
+      {
+        "name_list": "1465",
+        "names": 1465,
+        "present": 1465,
+        "baseline_compiled": 1465,
+        "C_compiled": 1465,
+        "gains": 0,
+        "losses": 0,
+        "C_input_and_object_unchanged": true,
+        "admission_replayed": false,
+        "in_place_binding_replayed": false
+      }
+    ]
+  },
+  "C_compiler_identity": "results/u-wave22-20261027/actual-compiler.json",
+  "C_compiler_artifacts": 42,
+  "differences_from_previous_U_compiler": 9,
+  "CE_preparation": {
+    "argv": [
+      "/var/tmp/ebpfos-p/verifier-scope-20261026/scope-open-fields-v3",
+      "/var/tmp/ebpfos-u-wave18-20261027/global-E/prepared/linked.bc",
+      "/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf",
+      "/var/tmp/ebpfos-u-wave22-20261027/prepared-CE.bc",
+      "/var/tmp/ebpfos-u-wave22-20261027/CE-native.bc",
+      "results/u-wave22-20261027/CE-calls.json",
+      "/workspaces/repository/.build/wk-link-image/image/vmlinux"
+    ],
+    "rc": 0,
+    "seconds": 168.81409587338567,
+    "stdout": "",
+    "stderr": "",
+    "tool_SHA256": "4a9c2524abdfd477f89d31da925f2b91544612b530dd192cba21c1dd146ed515"
+  },
+  "source_checks": [
+    {
+      "label": "native-interface-IR",
+      "argv": [
+        "/var/tmp/ebpfos-u-wave21-20261027/roundtrip",
+        "--before",
+        "/var/tmp/ebpfos-p/verifier-scope-20261026/C-v3-native-units/0-native.bc",
+        "--after",
+        "/var/tmp/ebpfos-u-wave22-20261027/CE-native.bc",
+        "--names",
+        "/var/tmp/ebpfos-u-wave22-20261027/native-names.json",
+        "--report",
+        "/var/tmp/ebpfos-u-wave22-20261027/CE-native-roundtrip.jsonl",
+        "--frozen",
+        "experiments/u-imports/wave22-20261027/CE-native-interfaces.csv"
+      ],
+      "rc": 0,
+      "seconds": 0.19160170387476683,
+      "stdout": "{\"functions\":315,\"hash_changes\":0,\"new_verifier_runs\":0,\"use_order_changes\":0}\n",
+      "stderr": ""
+    },
+    {
+      "label": "prepared-C-IR",
+      "argv": [
+        "/var/tmp/ebpfos-u-wave21-20261027/roundtrip",
+        "--before",
+        "/var/tmp/ebpfos-p/verifier-scope-20261026/C-v3-source/C-before-preparation/compiled.bc",
+        "--after",
+        "/var/tmp/ebpfos-u-wave22-20261027/prepared-CE.bc",
+        "--names",
+        "results/u-wave04-protocol-20261026/frozen-names.json",
+        "--report",
+        "/var/tmp/ebpfos-u-wave22-20261027/CE-roundtrip.jsonl",
+        "--frozen",
+        "experiments/u-imports/wave22-20261027/CE-frozen-source.csv"
+      ],
+      "rc": 0,
+      "seconds": 121.23223277088255,
+      "stdout": "{\"functions\":21594,\"hash_changes\":0,\"new_verifier_runs\":0,\"use_order_changes\":0}\n",
+      "stderr": ""
+    },
+    {
+      "label": "CE-inventory",
+      "argv": [
+        "/var/tmp/ebpfos-u-wave18-20261027/loops",
+        "--input",
+        "/var/tmp/ebpfos-u-wave22-20261027/prepared-CE.bc",
+        "--mode",
+        "inventory",
+        "--report",
+        "/var/tmp/ebpfos-u-wave22-20261027/CE-inventory.jsonl"
+      ],
+      "rc": 0,
+      "seconds": 82.05555696040392,
+      "stdout": "{\"E_candidates\":11,\"E_declared\":0,\"functions\":21594,\"instruction_changes\":0,\"loops\":12526,\"mode\":\"inventory\"}\n",
+      "stderr": ""
+    }
+  ],
+  "source_composition": {
+    "original_E_tags": 1464,
+    "original_E_lost": 0,
+    "generated_helper_tags": 69,
+    "native_interfaces": 315,
+    "C_report_equal": true,
+    "native_IR_and_SSA_unchanged": true,
+    "C_IR_and_SSA_unchanged": true,
+    "module_recompiled": false,
+    "module_stock_BTF_relocation_test_pending": false,
+    "module_stock_BTF_relocation_observed": true
+  },
+  "CE_summary": {
+    "class_functions": 5,
+    "new_KVM_guests": 2,
+    "load_objects": 20,
+    "objects_with_verifier_attempts": 20,
+    "own_gains": 0,
+    "own_losses": 0,
+    "complete_gains": 0,
+    "complete_losses": 0,
+    "instruction_pairs_equal": 10,
+    "permission_pairs_equal": 10,
+    "plain_ELFs_equal_saved_C": 5,
+    "all_streams_equal_saved_C": 10,
+    "native_C_import_objects": 20,
+    "native_C_call_interfaces_in_objects": 20,
+    "source_closure_proved": false,
+    "whole_image_gain": false
+  },
+  "C_module_identity": {
+    "source": "/var/tmp/ebpfos-p/verifier-scope-20261026/C-v3-field-module/scope_fields.ko",
+    "SHA256": "5654a8d74370e2fbbf4c576f6f8ad4c27853f05f316d702146a8ce2a797cef72",
+    "equal_actual_C_module": true,
+    "new_module_build": false,
+    "distilled_base_section": true,
+    "native_IR_comparison": "results/u-wave22-20261027/CE-native-roundtrip.jsonl.gz"
+  },
+  "F_summary": {
+    "observed_C_own_field_stops": 0,
+    "new_CE_field_permission_stops": 0,
+    "new_F_grants": 0,
+    "new_F_KVM_guests": 0,
+    "new_F_admission_gains": 0,
+    "source_written_type_pairs": 12370,
+    "source_written_types_reinferred_from_C": false,
+    "old_frozen_names": 3707,
+    "old_frozen_C_objects": 3388,
+    "latest_frozen_names": 1465,
+    "latest_frozen_C_objects": 1465,
+    "frozen_field_losses": 0,
+    "whole_image_gain": false
+  },
+  "images": [
+    {
+      "image": "baseline",
+      "kernel_SHA256": "57888cbeca9c2d132547d23bdbc0c4a189f5a4dea817e9349823d5e0b861f119",
+      "BTF_file_SHA256": "e4b20462243bf5f1782086d761743c56a4ff442e544708114c240456fc183d93",
+      "inherited_subprogram_cap": 2048,
+      "inherited_instruction_budget": 1000000,
+      "stock_256_tested": false,
+      "CPUs": 4,
+      "memory_MiB": 2048
+    },
+    {
+      "image": "candidate",
+      "kernel_SHA256": "3d7f49626b880bcf0bb3880375b04c0e04145fb24f53753204524ed97887d303",
+      "BTF_file_SHA256": "a00b52ca16db8b35c328ead9c79d2d9feb3f30a3d3c73bbf2919cb6a1c8496c7",
+      "inherited_subprogram_cap": 2048,
+      "inherited_instruction_budget": 1000000,
+      "stock_256_tested": false,
+      "CPUs": 4,
+      "memory_MiB": 2048
+    }
+  ],
+  "new_KVM_guests": 2,
+  "object_loads": 20,
+  "objects_with_verifier_attempts": 20,
+  "additional_diagnostic_retry_attempts": 0,
+  "recorded_loader_attempts": 20,
+  "compiler_binaries_changed_from_actual_C": false,
+  "verifier_rule_changed": false,
+  "source_selector_changed": false,
+  "F_policy_changed": false,
+  "E_default": false,
+  "F_default": false,
+  "combined_A_D": false,
+  "whole_image_gain": false,
+  "complete_frozen_binding_replay": false,
+  "final_tiers_assigned": false,
+  "target_body_execution": false,
+  "native_C_dependency_retained": true,
+  "worker_interruption_record": "results/u-wave22-20261027/interrupted-worker.json",
+  "resume_record": "results/u-wave22-20261027/resume-launch.json",
+  "interrupted_evidence_archive": "results/u-wave22-20261027/matched-interruption.tar.gz",
+  "scope_controller_change": "optional ordinary native interface module registration, BTF readback and removal; default no-module path unchanged"
+}

@@ -1,0 +1,4 @@
+option,source_eligible_first_stop_functions,measured_option_functions,pending_option_functions,own_gains,complete_load_gains,observations_may_repeat_original_functions_across_options,whole_image_gain
+A,6,6,0,4,2,True,False
+B,10,10,0,8,6,True,False
+C,5,5,0,0,0,True,False

@@ -1,0 +1,11 @@
+function,comparison,checkable,allowed,reason,differences,body_execution,native_termination_proved
+ktime_get_with_offset,unchanged_source,True,True,differential_effects_within_contract,0,False,False
+ktime_get_with_offset,tagged_preparation,True,False,source_interface_differs,0,False,False
+ktime_get_snapshot,unchanged_source,True,True,differential_effects_within_contract,0,False,False
+ktime_get_snapshot,tagged_preparation,True,False,source_interface_differs,0,False,False
+ktime_get_raw,unchanged_source,True,True,differential_effects_within_contract,0,False,False
+ktime_get_raw,tagged_preparation,True,False,source_interface_differs,0,False,False
+ktime_get,unchanged_source,True,True,differential_effects_within_contract,0,False,False
+ktime_get,tagged_preparation,True,False,source_interface_differs,0,False,False
+ktime_get_update_offsets_now,unchanged_source,True,True,differential_effects_within_contract,0,False,False
+ktime_get_update_offsets_now,tagged_preparation,True,False,source_interface_differs,0,False,False

@@ -52,3 +52,5 @@ streams, recoverable members, disappearance observation and resumed transport;
 adjacent attempts and partial-stock CSVs keep their separate scopes. The cause
 stays unconfirmed. Saving completed phase data allows focused recovery without
 rerunning an already passing native comparison or hiding the interruption.
+
+The [U wave22 C/E class and CSVs](../../experiments/u-imports/wave22-20261027/analysis.md) retain another disappeared preparation worker without an exit record. Both five-object plain controls completed; no load record or KVM launch existed. The process snapshot and cumulative OOM count do not establish its stopping cause. Archive the interrupted directory and keep those ten control facts, then resume only the two tagged groups in a detached worker with command/start/PID and final phase exits. The resumed worker is independently observed with PPID 1 and completes all five phases; only its two actual KVM guests supply the twenty load outcomes. Their five new prototype failures are verifier evidence, whereas the original worker loss is not.

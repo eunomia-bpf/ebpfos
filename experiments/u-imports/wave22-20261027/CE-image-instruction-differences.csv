@@ -1,0 +1,11 @@
+function,section,instruction,before_bytes,after_bytes
+ktime_get_with_offset,.text,33,b73b130700000000,b73c130700000000
+ktime_get_with_offset,.text,34,854000003b710000,854000003c710000
+ktime_get_snapshot,.text,20,b73b130700000000,b73c130700000000
+ktime_get_snapshot,.text,21,854000003b710000,854000003c710000
+ktime_get_raw,.text,20,b73b130700000000,b73c130700000000
+ktime_get_raw,.text,21,854000003b710000,854000003c710000
+ktime_get,.text,20,b73b130700000000,b73c130700000000
+ktime_get,.text,21,854000003b710000,854000003c710000
+ktime_get_update_offsets_now,.text,24,b73b130700000000,b73c130700000000
+ktime_get_update_offsets_now,.text,25,854000003b710000,854000003c710000

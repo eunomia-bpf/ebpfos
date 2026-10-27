@@ -1,0 +1,3 @@
+image,KVM,CPUs,memory_MiB,object_loads,additional_diagnostic_attempts,recorded_loader_attempts,archive
+baseline,True,4,2048,10,0,10,results/u-wave22-20261027/CE/baseline-output.tar.gz
+candidate,True,4,2048,10,0,10,results/u-wave22-20261027/CE/candidate-output.tar.gz
