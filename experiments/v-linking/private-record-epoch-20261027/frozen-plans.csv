@@ -1,0 +1,4 @@
+cohort,names,before_prepared,after_prepared,lost,gained,scope
+census-3707,3707,3155,3249,6,100,journal fixture LTO2 vs private-record diagnostic LTO0; not a causal compiler gain
+census-1465,1465,1381,1431,6,56,journal fixture LTO2 vs private-record diagnostic LTO0; not a causal compiler gain
+canonical-20965,20965,14634,14853,12,231,journal fixture LTO2 vs private-record diagnostic LTO0; not a causal compiler gain

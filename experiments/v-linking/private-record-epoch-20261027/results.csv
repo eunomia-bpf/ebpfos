@@ -1,0 +1,21 @@
+metric,value,unit,scope
+configured_c_files,1032,files,preceding whole-image nominal C scan
+main_file_records,598,records,preceding ranked scan; one complete private-record class
+controlled_kernel_record_types,1,types,actual private Linux global; no general type-version registry
+live_objects,1,objects,complete source/LLVM private population
+object_bytes,12,bytes,original allocation stays in place
+migrated_fields,4,fields,two fields move; all four retained
+source_accessors,19,functions,actual optimized LLVM accesses
+joint_entry_bindings,57,entries,original accessors plus both resident generations
+source_contract_functions,250,functions,all emitted functions; strict comparison before stock O2
+source_contract_field_accesses,70,accesses,logical-field addresses only in temporary comparison functions
+native_generation_publications,3,epochs,0->1->2->0; generations 1/2 share new layout
+completed_data_migrations,2,migrations,forward and reverse actual object
+epoch_control_assertions,317,checks,real four-CPU KVM
+entry_byte_assertions,285,checks,all 57 sites at five tested stages
+stock_bpf_policy_assertions,4,checks,text-only switch refused before and after migration
+separate_native_assertions,3,checks,separate original-binding native boot
+nonzero_native_getters,2,functions,25 and 32 match in old/new/reversed source diagnostics and separate native boot
+host_controls,23,tests,source/LLVM/native-package/task-unit/aggregate controls; zero skipped
+general_type_version_admission,0,types,future independently linked layout users and general population discovery remain open
+new_ebpf_admissions,0,functions,native source-built staged exceptions only

@@ -3,12 +3,14 @@
 #include "clang/AST/Attr.h"
 #include "clang/AST/ParentMapContext.h"
 #include "clang/AST/RecursiveASTVisitor.h"
+#include "clang/Basic/CodeGenOptions.h"
 #include "clang/Frontend/CompilerInstance.h"
 #include "clang/Frontend/FrontendPluginRegistry.h"
 #include "clang/Lex/Lexer.h"
 #include "clang/Rewrite/Core/Rewriter.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/FileSystem.h"
+#include "llvm/Support/Path.h"
 #include <functional>
 #include <map>
 #include <optional>
@@ -91,7 +93,11 @@ class Consumer : public ASTConsumer, public RecursiveASTVisitor<Consumer> {
  }
  llvm::json::Object identity(const Decl *decl,llvm::StringRef name) {
   auto &sm=compiler.getSourceManager();auto loc=location(decl);
+  llvm::SmallString<256> debugFile(sm.getFilename(loc));
+  for(auto &mapping:llvm::reverse(compiler.getCodeGenOpts().DebugPrefixMap))
+   if(llvm::sys::path::replace_path_prefix(debugFile,mapping.first,mapping.second))break;
   return llvm::json::Object{{"name",name},{"file",sm.getFilename(loc)},
+          {"debug_file",debugFile.str().str()},
           {"line",sm.getSpellingLineNumber(loc)}};
  }
  bool directMember(const DeclRefExpr *reference) {

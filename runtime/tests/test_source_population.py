@@ -9,16 +9,25 @@ import unittest
 
 @unittest.skipUnless(os.environ.get('RT_SOURCE_POPULATION'), 'set RT_SOURCE_POPULATION to the Clang plugin')
 class SourcePopulation(unittest.TestCase):
-    def inspect(self, body):
+    def inspect(self, body, *, debug_prefix=None):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             source, result = root/'input.c', root/'records.json'
             source.write_text(body)
-            subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang',
+            flags = ['-fdebug-prefix-map='+str(root)+'='+debug_prefix] if debug_prefix else []
+            subprocess.run(['clang-18', *flags, '-fsyntax-only', '-Xclang', '-load', '-Xclang',
                 os.environ['RT_SOURCE_POPULATION'], '-Xclang', '-add-plugin', '-Xclang',
                 'ebpfos-source-population', '-Xclang', '-plugin-arg-ebpfos-source-population',
                 '-Xclang', str(result), str(source)], check=True, capture_output=True)
             return json.loads(result.read_text())
+
+    def test_debug_prefix_map_preserves_actual_and_debug_source_names(self):
+        result = self.inspect('struct state {int left,right;}; static struct state values;'
+                              'int f(void){return values.left;}', debug_prefix='/frozen')
+        record = result['records'][0]
+        self.assertTrue(record['file'].endswith('/input.c'))
+        self.assertNotEqual(record['file'], '/frozen/input.c')
+        self.assertEqual(record['debug_file'], '/frozen/input.c')
 
     def test_distinct_types_with_equal_shapes_keep_separate_populations(self):
         result = self.inspect('''

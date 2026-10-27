@@ -1,0 +1,4 @@
+cohort,names,f1_prepared,diagnostic_prepared,lost,gained,scope
+census-3707,3707,3354,3249,108,3,different frozen kernel/source inputs and image; not a compiler delta
+census-1465,1465,1464,1431,34,1,different frozen kernel/source inputs and image; not a compiler delta
+canonical-20965,20965,15163,14853,321,11,different frozen kernel/source inputs and image; not a compiler delta

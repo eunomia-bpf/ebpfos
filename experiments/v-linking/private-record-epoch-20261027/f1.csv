@@ -1,0 +1,97 @@
+section,cohort,metric,value,unit,detail
+execution,image,canonical_functions,20965,functions,fixed denominator; generated versions are excluded
+lifecycle,image,system_running,3,kernel enum value,actual kernel state equals CO-RE-resolved SYSTEM_RUNNING; checked again before journal preparation
+execution,image,native_entries_switched,44088,entry bodies,same-source native code; not eBPF admissions
+execution,image,source_native_generations,2,generations,compiled IR bodies share original globals and call original entries
+execution,image,switches_and_restores,4,operations,one journal; stock text patcher; all results zero
+execution,image,entry_states_checked,220440,entry states,all JMP targets decoded independently; originals restored exactly
+execution,image,workload_matches,5,windows,all five outputs equal separate native Linux
+execution,image,stale_requests_refused,2,requests,active generation remains one
+execution,image,indirect_body_binding_refused,1,requests,ordinary native-view control succeeds; direct-only body alias is refused before an indirect task/object binding can be created
+execution,image,indirect_no_landing_pad_provider_refused,1,requests,first generation provider of each recorded direct-only source keeps its ABI and has a distinct prototype; indirect view creation refuses it
+timing,image,switch_minimum,375200761,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_median,412346160.5,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_maximum,658814103,ns,four kernel control intervals including text synchronization; no per-call timing claim
+timing,image,switch_0_to_1,406351978,ns,kernel control interval
+timing,image,switch_1_to_2,418340343,ns,kernel control interval
+timing,image,switch_2_to_1,375200761,ns,kernel control interval
+timing,image,switch_1_to_0,658814103,ns,kernel control interval
+execution,image,verified_entry_bindings_before_entry_offset_change,44082,entry bodies,preceding accepted post-init F1 KVM run
+execution,image,additional_entry_bindings,6,entry bodies,whole-image gain after complete source intake and compiler-recorded entry offsets
+compiler,image,resolved_weak_bodies,238,IR bodies,stock linker selects the same final source definitions before and after native version generation; weak linkage retained
+execution,image,resolved_weak_entries,238,entry bodies,typed native bindings passed KVM publication and restore
+scope,image,protected_admissions,0,functions,all replacement bodies are native staged exceptions
+compiler,image,unchanged_native_allocated_bytes,18400310,bytes,all allocated code and data sections of the machine aggregate remain byte-identical; ELF aliases added; final relocations may differ
+host_controls,units,passed,48,tests,compiler diagnostics; execution claims use KVM evidence separately
+matched_native_coverage,census-3707,before_complete,3157,source selections,complete units compared with the preceding accepted KVM entry manifest
+matched_native_coverage,census-3707,after_complete,3158,source selections,complete units compared with the preceding accepted KVM entry manifest
+matched_native_coverage,census-3707,gained,1,source selections,complete units compared with the preceding accepted KVM entry manifest
+matched_native_coverage,census-3707,lost,0,source selections,complete units compared with the preceding accepted KVM entry manifest
+full_input_plans,census-3707,before_prepared,3354,source selections,same configured source baseline with recorded cold entry-offset header change; actual optimizer inputs and all source-unit refusals retained
+full_input_plans,census-3707,after_prepared,3354,source selections,same configured source baseline with recorded cold entry-offset header change; actual optimizer inputs and all source-unit refusals retained
+full_input_plans,census-3707,lost,0,source selections,same configured source baseline with recorded cold entry-offset header change; actual optimizer inputs and all source-unit refusals retained
+full_input_plans,census-3707,gained,0,source selections,same configured source baseline with recorded cold entry-offset header change; actual optimizer inputs and all source-unit refusals retained
+frozen_plans,census-3707,names,3707,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,before_prepared,3156,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,after_prepared,3354,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,lost,0,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-3707,gained,198,source selections,source-unit plans; not verifier admission counts
+native_coverage,census-3707,complete_recorded_entry_sets,3158,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,census-3707,historical_prepared_selections_rechecked_complete,3156,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,census-3707,prepared_selections_not_covered,196,source selections,at least one native entry remains unsupported
+matched_native_coverage,census-1465,before_complete,1381,source selections,complete units compared with the preceding accepted KVM entry manifest
+matched_native_coverage,census-1465,after_complete,1382,source selections,complete units compared with the preceding accepted KVM entry manifest
+matched_native_coverage,census-1465,gained,1,source selections,complete units compared with the preceding accepted KVM entry manifest
+matched_native_coverage,census-1465,lost,0,source selections,complete units compared with the preceding accepted KVM entry manifest
+full_input_plans,census-1465,before_prepared,1464,source selections,same configured source baseline with recorded cold entry-offset header change; actual optimizer inputs and all source-unit refusals retained
+full_input_plans,census-1465,after_prepared,1464,source selections,same configured source baseline with recorded cold entry-offset header change; actual optimizer inputs and all source-unit refusals retained
+full_input_plans,census-1465,lost,0,source selections,same configured source baseline with recorded cold entry-offset header change; actual optimizer inputs and all source-unit refusals retained
+full_input_plans,census-1465,gained,0,source selections,same configured source baseline with recorded cold entry-offset header change; actual optimizer inputs and all source-unit refusals retained
+frozen_plans,census-1465,names,1465,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,before_prepared,1381,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,after_prepared,1464,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,lost,0,source selections,source-unit plans; not verifier admission counts
+frozen_plans,census-1465,gained,83,source selections,source-unit plans; not verifier admission counts
+native_coverage,census-1465,complete_recorded_entry_sets,1382,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,census-1465,historical_prepared_selections_rechecked_complete,1381,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,census-1465,prepared_selections_not_covered,82,source selections,at least one native entry remains unsupported
+matched_native_coverage,canonical-20965,before_complete,14643,source selections,complete units compared with the preceding accepted KVM entry manifest
+matched_native_coverage,canonical-20965,after_complete,14646,source selections,complete units compared with the preceding accepted KVM entry manifest
+matched_native_coverage,canonical-20965,gained,3,source selections,complete units compared with the preceding accepted KVM entry manifest
+matched_native_coverage,canonical-20965,lost,0,source selections,complete units compared with the preceding accepted KVM entry manifest
+full_input_plans,canonical-20965,before_prepared,15163,source selections,same configured source baseline with recorded cold entry-offset header change; actual optimizer inputs and all source-unit refusals retained
+full_input_plans,canonical-20965,after_prepared,15163,source selections,same configured source baseline with recorded cold entry-offset header change; actual optimizer inputs and all source-unit refusals retained
+full_input_plans,canonical-20965,lost,0,source selections,same configured source baseline with recorded cold entry-offset header change; actual optimizer inputs and all source-unit refusals retained
+full_input_plans,canonical-20965,gained,0,source selections,same configured source baseline with recorded cold entry-offset header change; actual optimizer inputs and all source-unit refusals retained
+frozen_plans,canonical-20965,names,20965,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,before_prepared,14635,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,after_prepared,15163,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,lost,0,source selections,source-unit plans; not verifier admission counts
+frozen_plans,canonical-20965,gained,528,source selections,source-unit plans; not verifier admission counts
+native_coverage,canonical-20965,complete_recorded_entry_sets,14646,source selections,every entry in the current source unit was switched; invocation of every body is not established
+native_coverage,canonical-20965,historical_prepared_selections_rechecked_complete,14635,source selections,fixed earlier prepared selections checked against current complete units
+native_coverage,canonical-20965,prepared_selections_not_covered,517,source selections,at least one native entry remains unsupported
+failure_class,canonical-20965,missing_entry,3736,source selections,rank=1; classes overlap; native entry bodies=0
+failure_class,canonical-20965,no_surviving_native_copy,1640,source selections,rank=2; classes overlap; native entry bodies=0
+failure_class,canonical-20965,source_unavailable,517,source selections,rank=3; classes overlap; native entry bodies=0
+failure_class,canonical-20965,unknown_source_function,395,source selections,rank=4; classes overlap; native entry bodies=0
+failure_class,canonical-20965,discarded_text,27,source selections,rank=5; classes overlap; native entry bodies=0
+failure_class,canonical-20965,unresolved_inline_record,9,source selections,rank=6; classes overlap; native entry bodies=0
+syscall_observation,0,completed_syscalls,1800,returns,stock ptrace; registers are never modified
+syscall_observation,0,paths_with_complete_patched_entry_sets,30,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,1,completed_syscalls,1827,returns,stock ptrace; registers are never modified
+syscall_observation,1,paths_with_complete_patched_entry_sets,30,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,2,completed_syscalls,1839,returns,stock ptrace; registers are never modified
+syscall_observation,2,paths_with_complete_patched_entry_sets,30,syscall handlers,syscall-table declarations joined to checked entry sets; not per-body counters
+syscall_observation,replaced,distinct_paths,30,syscall handlers,completed syscall paths in generations one and two; each recorded entry is patched
+stock_function_trace,0,retained_body_entry_records,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,0,distinct_native_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,0,distinct_source_function_bodies,0,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,1,retained_body_entry_records,56446,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,1,distinct_native_bodies,450,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,1,distinct_source_function_bodies,450,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,2,retained_body_entry_records,54819,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,2,distinct_native_bodies,452,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,2,distinct_source_function_bodies,452,observations,"existing Linux function tracer; entry observations, not completed calls or per-call timings; buffer loss can reduce coverage"
+stock_function_trace,replaced,distinct_native_bodies,902,native bodies,observed resident generation bodies; aliases verified against actual ELF entry instructions
+stock_function_trace,replaced,distinct_source_function_bodies,673,source bodies,actual retained native entry observations; invocation of every prepared body is not established

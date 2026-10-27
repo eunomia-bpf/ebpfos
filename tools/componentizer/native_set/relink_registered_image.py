@@ -292,7 +292,11 @@ def main():
         parser.error("native IR contracts require the unchanged machine-object")
     if args.btf_source is None and args.pahole is None and args.context_only_from is None:
         parser.error("pahole is required without btf-source")
-    if args.machine_object and (args.replacement or args.extra_object or args.prototype_set or args.checked_dispatch):
+    # These separately linked objects are outside the retained machine object.
+    standalone_replacements = all(
+        item.split("=", 1)[0] in {str(args.base.resolve() / name) for name in LINK_OBJECTS}
+        for item in args.replacement)
+    if args.machine_object and ((args.replacement and not standalone_replacements) or args.extra_object or args.prototype_set or args.checked_dispatch):
         parser.error("unchanged machine-object mode cannot replace native objects")
     base, source = args.base.resolve(), args.source.resolve()
     output, raw = args.output.resolve(), args.raw.resolve()
