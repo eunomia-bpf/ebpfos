@@ -83,3 +83,16 @@ A separate observer attempt references unexported ftrace_location and stops at
 host modpost. The corrected diagnostic reads the reserved entry confirmed in
 the retained ELF, without exporting that helper or changing runtime entry
 checks. Both host failures remain raw; neither failed attempt ran a guest.
+
+The [RT fixed-directive preparation step/CSVs](../../experiments/rt-linking/native-directives-20261027/analysis.md)
+finds that a blanket directive refusal also blocks Linux's ordinary SMP lock
+records. Fixed emitting directives can use stock LLVM MC and normal module
+relocation while retaining all undefined-symbol checks. Conditional assembly,
+macros, inclusion and symbol assignment still refuse: a representative register
+choice must not hide another dependency. A raw data reference in a record
+still refuses, while an existing exported ELF function can bind. The complete
+20,965-name native planning comparison gains 788 without losses, and both
+frozen planning lists gain without losses. The extracted SMP host control
+updates the original storage; this step alone supplies no KVM execution or
+new eBPF admission. All selected callbacks still need their actual native
+module link and existing cold ABI/storage checks.

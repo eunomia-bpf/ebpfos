@@ -1,0 +1,8 @@
+rank,reason,before_occurrences,after_occurrences,before_roots,after_roots
+1,unsupported_source_storage,22924,22924,9754,9754
+2,native assembly directives need binding,7918,92,3259,48
+3,native assembly symbolic immediate needs binding,2525,2525,2247,2247
+4,unresolved_private_storage,835,835,618,618
+5,native assembly successors need binding,688,688,349,349
+6,unresolved_external_data_owner,577,577,296,296
+7,no_original_native_function,63,63,44,44

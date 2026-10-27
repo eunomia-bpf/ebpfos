@@ -198,7 +198,10 @@ retain native inline assembly and its original constraints when an external
 symbol names a function already defined and exported by the image. The ordinary
 module linker resolves that reference; the planner records it separately as
 `assembly_functions`, without claiming a C prototype or eBPF admission.
-Symbolic operands, assembly directives and raw data references retain their
+Fixed emitting section/alignment/record directives use LLVM MC and ordinary
+native module relocation; every undefined symbol still needs an existing
+exported ELF function. Conditional directives, macros, source inclusion and
+symbol assignment remain refused. Symbolic operands and raw data references retain their
 existing refusals. The fork-method workload uses the same `Session` library
 and `tools/rt.py session` command, with stock kprobes for diagnostic execution
 counts; it makes no timing claim.

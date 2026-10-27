@@ -1,0 +1,6 @@
+function,reason,compiler_gain
+balance_stop,previously tested stop-class method,0
+pick_task_stop,previously tested stop-class method,0
+select_task_rq_stop,previously tested stop-class method,0
+set_next_task_stop,previously tested stop-class method,0
+yield_task_fair,newly owned method,0

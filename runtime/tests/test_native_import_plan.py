@@ -209,6 +209,54 @@ class NativeImportPlan(unittest.TestCase):
         self.assertEqual(part['status'], 'blocked')
         self.assertIn('native assembly directives need binding', [r['reason'] for r in part['refusals']])
 
+    def test_smp_lock_record_keeps_the_original_memory_operand(self):
+        part = self.fixture('int shared;void root(void){asm volatile(".pushsection .smp_locks,\\"a\\"\\n.balign 4\\n.long 671f - .\\n.popsection\\n671: lock incl %0":"+m"(shared)::"memory","cc");}')
+        self.assertEqual(part['status'], 'prepared')
+        self.assertEqual(part['data'], [dict(variable='shared', owner='root')])
+
+    def test_fixed_metadata_does_not_hide_an_external_reference(self):
+        part = self.fixture('int hidden;void root(void){asm volatile(".pushsection .records,\\"a\\"\\n.quad hidden\\n.popsection\\nnop");}')
+        self.assertEqual(part['status'], 'blocked')
+        self.assertIn('native assembly external symbol: hidden', [r['reason'] for r in part['refusals']])
+
+    def test_fixed_metadata_resolves_an_exported_function(self):
+        part = self.fixture('void root(void){asm volatile(".pushsection .records,\\"a\\"\\n.quad old\\n.popsection\\nnop");}',
+                            exports='old', other='void old(void){}')
+        self.assertEqual(part['status'], 'prepared')
+        self.assertEqual(part['assembly_functions'], ['old'])
+
+    def test_local_named_labels_are_not_directives(self):
+        part = self.fixture('void root(void){asm volatile(".Lstart: nop\\njmp .Ldone\\n.Ldone: nop");}')
+        self.assertEqual(part['status'], 'prepared')
+
+    def test_macro_body_cannot_hide_a_register_dependent_import(self):
+        part = self.fixture('int hidden;void root(void){asm volatile(".macro hidden_call\\nmovl hidden(%%rip),%%eax\\n.endm\\n.if 0\\nhidden_call\\n.endif":::"eax");}')
+        self.assertEqual(part['status'], 'blocked')
+        self.assertIn('native assembly directives need binding', [r['reason'] for r in part['refusals']])
+
+    def test_assembler_symbol_assignment_stays_unresolved(self):
+        part = self.fixture('void root(void){asm volatile(".Llocal = 1\\nnop");}')
+        self.assertEqual(part['status'], 'blocked')
+        self.assertIn('native assembly directives need binding', [r['reason'] for r in part['refusals']])
+
+    def test_extracted_smp_lock_record_updates_original_storage(self):
+        extractor = os.environ.get('RT_NATIVE_VERSION_EXTRACTOR')
+        if not extractor: self.skipTest('set RT_NATIVE_VERSION_EXTRACTOR')
+        part = self.fixture('extern volatile int shared;void root(void){asm volatile(".pushsection .smp_locks,\\"a\\"\\n.balign 4\\n.long 671f - .\\n.popsection\\n671: lock incl %0":"+m"(shared)::"memory","cc");}',
+                            exports='shared', other='volatile int shared;')
+        self.assertEqual(part['status'], 'prepared')
+        def run(*args): return subprocess.run(list(map(str, args)), check=True, capture_output=True)
+        run(extractor, 'prepare', self.root/'source.bc', self.root/'roots', 'planned', self.root/'prepared.bc', self.root/'prepare.json')
+        run('opt-18', '-passes=default<O2>', self.root/'prepared.bc', '-o', self.root/'optimized.bc')
+        run(extractor, 'extract', self.root/'optimized.bc', self.root/'roots', 'planned', self.root/'version.bc', self.root/'extract.json')
+        run('opt-18', '-passes=globaldce,strip-dead-prototypes', self.root/'version.bc', '-o', self.root/'final.bc')
+        run('clang-18', '-O2', '-Dmain=baseline_main', '-c', self.root/'source.c', '-o', self.root/'baseline.o')
+        (self.root/'control.c').write_text('extern volatile int shared;void root(void),planned_0(void);int main(void){shared=0;root();planned_0();return shared!=2;}')
+        run('clang-18', '-O2', self.root/'baseline.o', self.root/'other.c', self.root/'final.bc', self.root/'control.c', '-o', self.root/'control')
+        run(self.root/'control')
+        sections = run('llvm-readelf-18', '-S', self.root/'control').stdout
+        self.assertIn(b'.smp_locks', sections)
+
     def test_symbolic_immediate_is_not_a_synthetic_import(self):
         part = self.fixture('int shared=7;unsigned long root(void){unsigned long p;asm("leaq %c1(%%rip),%0":"=r"(p):"i"(&shared));return p;}')
         self.assertEqual(part['status'], 'blocked')

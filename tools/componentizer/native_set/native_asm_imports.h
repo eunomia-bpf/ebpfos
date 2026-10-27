@@ -9,7 +9,8 @@
 namespace ebpfos::native_set {
 // Native instructions stay intact. This only checks whether an instruction
 // template needs symbols beyond its typed LLVM operands. Register allocation
-// can affect assembler conditionals, so directive templates remain unresolved.
+// can affect assembler conditionals, which remain unresolved. Fixed section
+// records retain normal native module assembly and relocation handling.
 inline llvm::Error nativeAssemblyImports(llvm::CallBase &call,llvm::InlineAsm &assembly,
  const std::set<std::string> &exportedFunctions,std::set<std::string> &imports) {
  using namespace llvm;
@@ -33,10 +34,23 @@ inline llvm::Error nativeAssemblyImports(llvm::CallBase &call,llvm::InlineAsm &a
  std::unique_ptr<MCRegisterInfo> registers(target->createMCRegInfo(targetTriple.str()));
  std::unique_ptr<MCAsmInfo> info(target->createMCAsmInfo(*registers,targetTriple.str(),options));
  AsmLexer lexer(*info);lexer.setBuffer(expanded);
+ // Fixed emitting directives expose every relocation in the MC object.
+ // Conditional assembly, macros and source inclusion could hide another
+ // dependency for a different register allocation; leave them unresolved.
+ const std::set<std::string> fixedDirectives={
+  ".text",".data",".section",".pushsection",".popsection",".previous",".subsection",
+  ".balign",".p2align",".align",".byte",".short",".word",".long",".int",
+  ".4byte",".8byte",".quad",".zero",".space",".skip",".fill",".org",
+  ".ascii",".asciz",".string"};
+ bool statement=true;
  for(auto token=lexer.Lex();!token.is(AsmToken::Eof);token=lexer.Lex()){
   if(token.is(AsmToken::Error))return fail("native assembly lexical error");
-  if((token.is(AsmToken::Identifier)&&token.getString().starts_with("."))||token.is(AsmToken::Equal))
+  if(token.is(AsmToken::Equal))return fail("native assembly directives need binding");
+  if(token.is(AsmToken::EndOfStatement)){statement=true;continue;}
+  if(statement && token.is(AsmToken::Identifier) && token.getString().starts_with(".") &&
+     !lexer.peekTok().is(AsmToken::Colon) && !fixedDirectives.count(token.getString().str()))
    return fail("native assembly directives need binding");
+  statement=token.is(AsmToken::Colon);
  }
  // No synthetic body/exit symbols: they could hide a real source reference
  // with the same spelling. Local numeric labels resolve in the MC object.
