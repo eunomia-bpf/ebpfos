@@ -46,3 +46,19 @@ Operator: "我们的切换点应该不需要任意函数, 而是 component 吧? 
 - **Inlining across components.** When code outside the component inlined one of its functions, the inlining caller becomes an entry point of the component, or the boundary is drawn so that it includes that caller.
 - **Per-process and per-object selection.** This happens at the same entry points, so internal direct calls need no per-process mechanism of their own.
 - **Coverage.** Coverage is reported per component: how many components are replaceable, and how many functions they cover. The function-level relinkable count stays as a secondary number, for continuity.
+
+## Defining a component (supplement, 2026-10-27)
+
+A component is the tuple (members, entry points, owned types, bindings), computed from the image without anything written by hand.
+
+1. **Seeds.** Seeds come from what Linux declares:
+   - each static instance of an operations structure (`*_operations`, `*_ops`, `sched_class`, `proto`, …) together with the functions stored in it;
+   - each syscall group;
+   - the object files of one Kconfig feature or driver.
+2. **Members.** A function belongs to the component when every path to it from outside passes through the component's seeds. Formally, the seeds dominate it in the call graph, with indirect calls resolved to their target sets. A helper reached from several components belongs to none of them. Such helpers stay shared and are bound globally.
+3. **Entry points.** The entry points are:
+   - the seeds;
+   - any member called directly from outside the component;
+   - any caller outside the component that inlined a member, unless the boundary is moved to include that caller.
+4. **Owned types.** A component owns the types whose fields are written only by its members, or that its members allocate. Other components read those types through typed pointers.
+5. **Granularity.** Hot call edges are kept inside a component. A component that is too large can be split at an internal operations table.

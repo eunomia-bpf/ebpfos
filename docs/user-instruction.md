@@ -795,3 +795,7 @@ Recorded 2026-10-27. The cost is measured against the current build before adopt
 > 我们的切换点应该不需要任意函数, 而是 component 吧? 不需要强迫所有都能切换?
 
 Recorded 2026-10-27. Switch points are component entry points. Internal functions are part of a component version (docs/design/components.md, changes.md). The plan for entry NOPs on every function and for per-process caller chains is narrowed to component entry points only.
+
+> 如何定义组件? 组件之间共享的数据结构, 如果没法直接迁移的咋办? 是不是有一些运行时的 reload / CO-RE 机制? 是不是编译先全部解决? 复杂的数据结构到底现在是怎样做的? 是不是放在 map 里面? 内核的 jit 是不是也需要一些特殊的修改?
+
+Recorded 2026-10-27. The design is supplemented in docs/design/components.md (definition) and shared-data.md (CO-RE, side tables, migration epoch, refusal).
