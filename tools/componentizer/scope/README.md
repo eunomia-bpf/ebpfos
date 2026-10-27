@@ -34,6 +34,15 @@ per-function CSV parts and both frozen-list summaries, and checks that the
 input bytes stayed unchanged. Its `recorded_options` are preparation records;
 final tiers, verifier outcomes and in-place bindings remain separate.
 
+`replay_abi_metadata.cpp` runs the shared scalar and address argument lowering
+on a manifest and reports whether the selected definition retains its exact
+scope record. Its bitcode hash removes only that record, allowing paired
+builds to detect other changes. `test_abi_metadata.py` reproduces both ABI
+replacement losses and checks absent, empty, composed and invalid records.
+Early x86 source inputs require explicit `--retarget`; the report records
+that diagnostic retargeting. This isolated pass replay does not substitute
+for the complete compiler, verifier or binding comparison.
+
 `tools/eval/whole_image/scope_arguments.py` runs all compiled original functions
 and writes small CSV parts. Its config names the exact source census, BTF,
 executable and worker count. Candidate counts cannot rank admission gains.

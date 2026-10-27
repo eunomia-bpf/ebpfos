@@ -1,0 +1,4 @@
+option,compiled_unit_versions,input_scope_records,records_retained,isolated_pass_losses_reproduced,later_compiler_losses_reproduced,old_saved_unit_omissions,candidate_record_losses,remaining_bitcode_changes,input_changes,new_KVM_runs,whole_image_admission_gain_measured,final_tiers_recorded
+A,17025,3290,3290,302,7,309,0,0,0,0,False,False
+B,17026,1516,1516,137,3,140,0,0,0,0,False,False
+C,17355,329,329,10,25,35,0,0,0,0,False,False

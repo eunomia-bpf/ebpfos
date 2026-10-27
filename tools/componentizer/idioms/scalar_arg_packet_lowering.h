@@ -314,6 +314,7 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
       auto *next = Function::Create(packedType(old->getFunctionType(), old->getAttributes()), old->getLinkage(),
           old->getAddressSpace(), "", &module);
       next->copyAttributesFrom(old);
+      next->setMetadata("ebpfos.verifier.scope", old->getMetadata("ebpfos.verifier.scope"));
       next->setMetadata("ebpfos.source.transport-abi",old->getMetadata("ebpfos.source.transport-abi"));
       if (auto *source = old->getMetadata("ebpfos.source.value-abi"))
         next->setMetadata("ebpfos.source.value-abi", source);

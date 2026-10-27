@@ -1,0 +1,7 @@
+option,list,names,available_compiled_units,unavailable_compiled_units,input_scope_records,records_retained,candidate_record_losses,remaining_bitcode_changes,input_changes,new_binding_replay
+A,old,3707,3359,348,526,526,0,0,0,False
+A,new,1465,1465,0,97,97,0,0,0,False
+B,old,3707,3359,348,305,305,0,0,0,False
+B,new,1465,1465,0,68,68,0,0,0,False
+C,old,3707,3388,319,29,29,0,0,0,False
+C,new,1465,1465,0,0,0,0,0,0,False

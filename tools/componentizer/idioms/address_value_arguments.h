@@ -785,6 +785,7 @@ static inline unsigned lowerAddressValueArguments(llvm::Module &module, bool des
     auto *next = Function::Create(FunctionType::get(result, types, false), old->getLinkage(),
         old->getAddressSpace(), "", &module);
     next->copyAttributesFrom(old); next->setAttributes(reducedAttributes(old->getAttributes()));
+    next->setMetadata("ebpfos.verifier.scope", old->getMetadata("ebpfos.verifier.scope"));
     next->setCallingConv(old->getCallingConv());
     // Integer addresses no longer describe argmem to LLVM. Retain all actual
     // effects, widening the summary rather than claiming unrelated memory is free.

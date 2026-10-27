@@ -1,0 +1,11 @@
+fixture,state,baseline_record_before,baseline_record_after,candidate_record_before,candidate_record_after,record_retained,remaining_bitcode_equal
+scalar_arg_packets,absent,False,False,False,False,True,True
+scalar_arg_packets,empty,True,False,True,True,True,True
+scalar_arg_packets,composed,True,False,True,True,True,True
+scalar_arg_packets,unknown,True,False,True,True,True,True
+scalar_arg_packets,nonstring,True,False,True,True,True,True
+scalar_arg_pointer_tail,absent,False,False,False,False,True,True
+scalar_arg_pointer_tail,empty,True,False,True,True,True,True
+scalar_arg_pointer_tail,composed,True,False,True,True,True,True
+scalar_arg_pointer_tail,unknown,True,False,True,True,True,True
+scalar_arg_pointer_tail,nonstring,True,False,True,True,True,True

@@ -1,5 +1,19 @@
 # Cloned retained debug variables still belonged to the original function
 
+The October27 [P scope-record repair/CSVs](../../experiments/p-verifier-scope-20261026/current-source/scope-metadata-repair/analysis.md)
+finds the same function-replacement boundary dropping non-debug metadata:
+`copyAttributesFrom` does not copy `ebpfos.verifier.scope`. Scalar argument
+blocks and address-word interfaces preserved source ABI records while losing
+the scope record. Copy that exact record at both replacements of the existing body,
+including empty or invalid records; absent metadata must stay absent. Paired
+controls reproduce both losses. The compiled-unit replay checks both frozen
+lists and compares bitcode after removing only scope metadata; complete
+compiler replays cover the omissions that arise only later in preparation.
+These are metadata and compiler diagnostics, not verifier admissions or
+in-place bindings. An early replay skipped x86 inputs because the pass is BPF
+only; explicit diagnostic retargeting now records that distinction and does
+not claim a complete compiler replay.
+
 The [October 20 WK witnessed-call fixture/CSV](../../experiments/eval/witnessed-pure-20261020/analysis.md)
 repeats this during separate caller/body compilation: deleting a definition
 also clears its source/transport metadata, while reusing definition-only
