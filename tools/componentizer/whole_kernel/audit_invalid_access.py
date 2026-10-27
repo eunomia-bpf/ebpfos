@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Extract the failing register state from verifier invalid-access rows."""
 
 import argparse
@@ -9,14 +8,14 @@ import re
 from run import guest_results
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--coverage", type=Path, required=True)
     parser.add_argument("--guest-log", type=Path, action="append", default=[])
     parser.add_argument("--guest-dir", type=Path,
                         help="directory containing numbered guest batches")
     parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     paths = list(args.guest_log)
     if args.guest_dir:
         paths.extend(sorted(args.guest_dir.glob("*/guest.log")))
@@ -53,7 +52,3 @@ def main():
         writer.writerow(("id", "function", "failing_register",
                          "verifier_type", "nearby_zero_state"))
         writer.writerows(rows)
-
-
-if __name__ == "__main__":
-    main()

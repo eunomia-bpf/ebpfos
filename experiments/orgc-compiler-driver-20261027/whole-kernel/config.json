@@ -1,0 +1,10 @@
+{
+  "raw": "results/orgc-driver-20261027",
+  "before": "/workspaces/ebpfos-orgc-inputs/before",
+  "frozen_names": "/workspaces/ebpfos-orgc-inputs/frozen-names.json",
+  "compiler_source": "results/wk-20261027T160117Z",
+  "compiler_stage": "saved final LLVM BPF code generation",
+  "cpu": "v4",
+  "workers": 4,
+  "new_kvm_runs": 0
+}

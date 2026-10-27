@@ -51,7 +51,7 @@ def main():
     (out / "revision.txt").write_text(revision + "\n")
 
     splitter = out / "split"
-    command(["sh", ROOT / "tools/componentizer/whole_kernel/build.sh", splitter])
+    command(['python3', str(ROOT / 'tools/compiler.py'), 'whole-kernel', 'build', splitter])
     inventory = out / "inventory"
     command([splitter, "--input", args.ir.resolve(), "--out", inventory])
     functions = rows(inventory / "functions.tsv")

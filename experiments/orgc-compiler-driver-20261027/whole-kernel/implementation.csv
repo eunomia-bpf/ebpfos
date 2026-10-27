@@ -1,0 +1,8 @@
+area,command,unchanged_implementation
+whole_kernel,audit-call-abi,1
+whole_kernel,audit-externs,1
+whole_kernel,audit-invalid-access,1
+whole_kernel,audit-unknown-opcodes,1
+whole_kernel,build,1
+whole_kernel,modules,1
+whole_kernel,preflight,1

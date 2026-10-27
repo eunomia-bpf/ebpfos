@@ -1,0 +1,39 @@
+{
+  "audit-call-abi": {
+    "kind": "python",
+    "source": "audit_call_abi.py"
+  },
+  "audit-externs": {
+    "kind": "python",
+    "source": "audit_externs.py"
+  },
+  "audit-invalid-access": {
+    "kind": "python",
+    "source": "audit_invalid_access.py"
+  },
+  "audit-unknown-opcodes": {
+    "kind": "python",
+    "source": "audit_unknown_opcodes.py"
+  },
+  "build": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build.sh"
+  },
+  "modules": {
+    "kind": "python",
+    "source": "modules.py"
+  },
+  "preflight": {
+    "kind": "python",
+    "source": "preflight.py"
+  },
+  "split": {
+    "kind": "binary",
+    "source": "split"
+  },
+  "bpf-codegen": {
+    "kind": "binary",
+    "source": "bpf-codegen"
+  }
+}

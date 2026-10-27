@@ -56,7 +56,7 @@ def main():
     command('driver',['clang','-target','bpf','-mcpu=v3','-O2','-g','-emit-llvm','-c',HERE/'ops_driver.c',
                       '-o',build/'driver.bc'])
     command('link',['llvm-link',build/'lowered.bc',build/'driver.bc','-o',build/'joined.bc'])
-    command('splitter',['sh',ROOT/'tools/componentizer/whole_kernel/build.sh',build/'split'])
+    command('splitter',['python3', str(ROOT / 'tools/compiler.py'), 'whole-kernel', 'build',build/'split'])
     command('split',[build/'split','--input',build/'joined.bc','--closure','--out',build/'units'])
     with (build/'units/functions.tsv').open() as stream:
         row = next(r for r in csv.DictReader(stream,delimiter='\t') if r['function']=='ops_driver')

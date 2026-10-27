@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Classify first BPF call-ABI codegen failures in a whole-kernel census."""
 
 import argparse
@@ -10,11 +9,11 @@ import re
 FUNCTION = re.compile(r"in function (\S+) \S+ \(([^)]*)\)")
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     results = []
     for coverage in sorted(args.root.glob("*/coverage.tsv")):
@@ -55,7 +54,3 @@ def main():
                          "reported_function", "reported_arity",
                          "has_stack_argument_error", "codegen_log", "first_error_line"))
         writer.writerows(results)
-
-
-if __name__ == "__main__":
-    main()

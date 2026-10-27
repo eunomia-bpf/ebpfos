@@ -49,7 +49,7 @@ def main():
                       build/'source.bc', '-o', build/'lowered.bc'], env=env)
     command('driver', ['clang', '-target', 'bpf', '-mcpu=v3', '-O2', '-g', '-emit-llvm', '-c',
                        HERE/'closure_driver.c', '-o', build/'driver.bc'])
-    command('splitter', ['sh', ROOT/'tools/componentizer/whole_kernel/build.sh', build/'split'])
+    command('splitter', ['python3', str(ROOT / 'tools/compiler.py'), 'whole-kernel', 'build', build/'split'])
     for index, target in enumerate(('target_add', 'target_xor')):
         selection = build/f'selection-{index}.json'
         selection.write_text(json.dumps({'__SCK__sample': target})+'\n')

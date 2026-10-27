@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Classify libbpf's missing extern BTF symbols against the matching LTO IR."""
 
 import argparse
@@ -32,7 +31,7 @@ def missing_symbols(paths, wanted):
     return found
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--coverage", type=Path, required=True)
     parser.add_argument("--inventory", type=Path, required=True)
@@ -41,7 +40,7 @@ def main():
     parser.add_argument("--guest-dir", type=Path,
                         help="directory containing numbered guest batches")
     parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     functions = {row["function"] for row in csv.DictReader(
         args.inventory.open(), delimiter="\t")}
@@ -83,7 +82,3 @@ def main():
         writer = csv.writer(output, delimiter="\t", lineterminator="\n")
         writer.writerow(("id", "function", "missing_symbol", "ir_class"))
         writer.writerows(classified)
-
-
-if __name__ == "__main__":
-    main()

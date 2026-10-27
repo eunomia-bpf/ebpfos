@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Match first unknown-opcode failures to the saved whole-kernel guest logs."""
 
 import argparse
@@ -34,12 +33,12 @@ def guest_opcodes(paths, wanted):
     return found
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True,
                         help="whole-kernel result directory")
     parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     output = []
     for coverage in sorted(args.root.glob("*/coverage.tsv")):
@@ -66,7 +65,3 @@ def main():
         writer.writerow(("link_unit", "id", "function", "opcode",
                          "indirect_calls", "guest_log_line"))
         writer.writerows(output)
-
-
-if __name__ == "__main__":
-    main()

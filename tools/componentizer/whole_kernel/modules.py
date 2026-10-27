@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Recover optimized LLVM IR for every module in an LTO kernel build."""
 
 import argparse
@@ -35,11 +34,11 @@ def bitcode_for_object(build, object_path, out):
                    stderr=subprocess.STDOUT)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     build, out = args.build.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -71,7 +70,3 @@ def main():
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(("module", "optimized_ir", "sha256", "members"))
         writer.writerows(rows)
-
-
-if __name__ == "__main__":
-    main()

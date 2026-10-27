@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Propagate x86 operations that require lowering through direct calls."""
 
 import argparse
@@ -58,13 +57,13 @@ def blocked_functions(functions, forms, table, classify=None, ready_forms=None):
     return blocked, len(direct)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--functions", type=Path, required=True)
     parser.add_argument("--forms", type=Path, required=True)
     parser.add_argument("--table", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     with args.functions.open() as stream:
         functions = list(csv.DictReader(stream, delimiter="\t"))
     with args.forms.open() as forms, args.table.open() as table:
@@ -77,7 +76,3 @@ def main():
                              operation))
     print(f"functions={len(functions)} direct_unmapped={direct} "
           f"closure_unmapped={len(blocked)}")
-
-
-if __name__ == "__main__":
-    main()

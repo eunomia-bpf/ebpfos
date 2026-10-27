@@ -1,0 +1,8 @@
+area,command,check,before_rc,after_rc,identical
+whole_kernel,audit-call-abi,cli_help,0,0,1
+whole_kernel,audit-externs,cli_help,0,0,1
+whole_kernel,audit-invalid-access,cli_help,1,1,1
+whole_kernel,audit-unknown-opcodes,cli_help,0,0,1
+whole_kernel,build,compiler_arguments,0,0,1
+whole_kernel,modules,cli_help,0,0,1
+whole_kernel,preflight,cli_help,0,0,1
