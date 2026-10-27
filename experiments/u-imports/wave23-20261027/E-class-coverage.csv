@@ -1,0 +1,4 @@
+option,source_eligible_observed_first_stops,previously_measured,newly_measured,unmeasured_class_members,own_gains,complete_load_gains,own_losses,complete_load_losses,compiler_matched_within_each_pair,same_compiler_across_all_historical_pairs,whole_image_gain
+A,7,6,1,0,5,2,0,0,True,True,False
+B,10,10,0,0,8,6,0,0,True,True,False
+C,5,5,0,0,0,0,0,0,True,True,False

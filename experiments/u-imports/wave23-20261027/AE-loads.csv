@@ -1,0 +1,5 @@
+image,function,source_id,variant,rc,load_verification,load_verifier_class,load_verifier_message,admitted,own_body_verdict,protocol_rule_used,stock_verifier_attempted,verifier_class,verifier_message,verifier_log_full
+baseline,acpi_ps_get_depth_next,16905,plain,-22,verifier_failure,loop_bound,infinite loop detected at insn 110,False,rejected,False,True,loop_bound,infinite loop detected at insn 110,False
+baseline,acpi_ps_get_depth_next,16905,E,-22,verifier_failure,loop_bound,infinite loop detected at insn 110,False,rejected,False,True,loop_bound,infinite loop detected at insn 110,False
+candidate,acpi_ps_get_depth_next,16905,plain,-22,verifier_failure,loop_bound,infinite loop detected at insn 110,False,rejected,False,True,loop_bound,infinite loop detected at insn 110,False
+candidate,acpi_ps_get_depth_next,16905,E,-13,verifier_failure,memory_bounds,"invalid access to map value, value_size=3144 off=6139 size=1",True,admitted,True,True,,,False

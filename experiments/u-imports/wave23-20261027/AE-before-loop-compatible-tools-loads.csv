@@ -1,0 +1,5 @@
+image,variant,function,rc,own_body_verdict,body_failure,body_message,load_failure,load_message,protocol_rule_used,complete_load,plain_control_matches_saved_A,plain_E_instructions_equal,verifier_rule_only_gain,raw
+baseline,plain,acpi_ps_get_depth_next,-22,rejected,loop_bound,infinite loop detected at insn 110,loop_bound,infinite loop detected at insn 110,False,False,True,False,False,results/u-wave23-20261027/AE-before-loop-compatible-tools/
+baseline,E,acpi_ps_get_depth_next,-13,rejected,pointer_provenance,R7 invalid mem access 'scalar',pointer_provenance,R7 invalid mem access 'scalar',False,False,True,False,False,results/u-wave23-20261027/AE-before-loop-compatible-tools/
+candidate,plain,acpi_ps_get_depth_next,-22,rejected,loop_bound,infinite loop detected at insn 110,loop_bound,infinite loop detected at insn 110,False,False,True,False,False,results/u-wave23-20261027/AE-before-loop-compatible-tools/
+candidate,E,acpi_ps_get_depth_next,-13,rejected,pointer_provenance,R7 invalid mem access 'scalar',pointer_provenance,R7 invalid mem access 'scalar',False,False,True,False,False,results/u-wave23-20261027/AE-before-loop-compatible-tools/

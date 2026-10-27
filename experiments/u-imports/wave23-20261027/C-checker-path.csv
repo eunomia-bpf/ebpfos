@@ -1,0 +1,2 @@
+actual_verifier_source_archive,verifier_file_SHA256,function,typed_object_path_requires,observed_scalar_owner_reaches,new_verifier_rule,new_pointer_contract,new_F_grant,no_gain_claim
+results/u-l1-loop-20261026/candidate-source.tar.gz,4bbe801739022db49b54fa17fdb556596d5164de6d5075148b6ced6d54e3c517,get_kfunc_ptr_arg_type,PTR_TO_BTF_ID or supported register conversion,scalar-memory fallback then struct-member rejection,False,False,False,True

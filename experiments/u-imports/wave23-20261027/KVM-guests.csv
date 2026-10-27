@@ -1,0 +1,7 @@
+image,KVM,CPUs,memory_MiB,object_loads,additional_diagnostic_attempts,recorded_loader_attempts,kernel_SHA256,inherited_subprogram_cap,inherited_instruction_budget,stock_256_tested,archive,measurement
+baseline,True,4,2048,2,0,2,57888cbeca9c2d132547d23bdbc0c4a189f5a4dea817e9349823d5e0b861f119,2048,1000000,False,results/u-wave23-20261027/AE/baseline-output.tar.gz,matched
+candidate,True,4,2048,2,0,2,3d7f49626b880bcf0bb3880375b04c0e04145fb24f53753204524ed97887d303,2048,1000000,False,results/u-wave23-20261027/AE/candidate-output.tar.gz,matched
+baseline,True,4,2048,2,0,2,57888cbeca9c2d132547d23bdbc0c4a189f5a4dea817e9349823d5e0b861f119,2048,1000000,False,results/u-wave23-20261027/AE-before-emitted-edges/baseline-output.tar.gz,AE-before-emitted-edges
+candidate,True,4,2048,2,0,2,3d7f49626b880bcf0bb3880375b04c0e04145fb24f53753204524ed97887d303,2048,1000000,False,results/u-wave23-20261027/AE-before-emitted-edges/candidate-output.tar.gz,AE-before-emitted-edges
+baseline,True,4,2048,2,0,2,57888cbeca9c2d132547d23bdbc0c4a189f5a4dea817e9349823d5e0b861f119,2048,1000000,False,results/u-wave23-20261027/AE-before-loop-compatible-tools/baseline-output.tar.gz,AE-before-loop-compatible-tools
+candidate,True,4,2048,2,0,2,3d7f49626b880bcf0bb3880375b04c0e04145fb24f53753204524ed97887d303,2048,1000000,False,results/u-wave23-20261027/AE-before-loop-compatible-tools/candidate-output.tar.gz,AE-before-loop-compatible-tools

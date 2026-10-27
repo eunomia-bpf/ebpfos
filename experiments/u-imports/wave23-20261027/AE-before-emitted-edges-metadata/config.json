@@ -1,0 +1,18 @@
+{
+  "source": "/var/tmp/ebpfos-u-wave23-20261027/A-source-reference",
+  "frozen": "results/p-verifier-scope-20261026/frozen-names.json.gz",
+  "units": [
+    "baseline-plain=/var/tmp/ebpfos-u-wave23-20261027/selected-metadata/baseline-plain",
+    "candidate-plain=/var/tmp/ebpfos-u-wave23-20261027/selected-metadata/candidate-plain",
+    "baseline-E=/var/tmp/ebpfos-u-wave23-20261027/selected-metadata/baseline-E",
+    "candidate-E=/var/tmp/ebpfos-u-wave23-20261027/selected-metadata/candidate-E"
+  ],
+  "tool": "/var/tmp/ebpfos-p/verifier-scope-20261026/scope-record-reader-20261027/scope-arguments",
+  "tool_SHA256": "80cacef9eafe266b3647828acc63bce9af60d08870c19ff0d67dabc4edc5067f",
+  "raw": "results/u-wave23-20261027/AE-metadata",
+  "input_units": 4,
+  "kernel_body_compilations": 0,
+  "KVM_runs": 0,
+  "whole_image_gain_measured": false,
+  "final_tiers_recorded": false
+}

@@ -1,0 +1,2 @@
+existing_repair,header,class_functions_previously_measured,header_consumers,original_A_compiler_artifacts,compatible_U_compiler_entries,changed_common_binaries,new_binary_built,untagged_source_predicate_changes_previously_measured,source_rule_changed_this_wave,reason
+experiments/u-imports/loop-results-20261026/,tools/componentizer/idioms/numeric_pointer_reads.h,180,8,42,44,8,False,0,False,loop protocol function tag must not disable pointer-result handling

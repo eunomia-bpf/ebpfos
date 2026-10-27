@@ -1,0 +1,2 @@
+id,function,unit_kind,scope_record_status,recorded_options,final_tier_recorded,admission_measured,binding_measured
+16905,acpi_ps_get_depth_next,original,absent,unrecorded,False,False,False

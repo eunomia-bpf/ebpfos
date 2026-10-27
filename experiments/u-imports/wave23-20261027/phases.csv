@@ -1,0 +1,17 @@
+measurement,phase,rc,seconds,reused
+before_image_alias,matched,1,61.837212981656194,False
+mismatched_control,matched,0,565.9925692984834,False
+mismatched_control,fields,0,33.264345365576446,False
+mismatched_control,audit,0,5.581952955573797,False
+mismatched_control,load,0,39.44604398775846,False
+mismatched_control,effects,0,121.67582402098924,False
+incompatible_loop_tag_tools,matched,0,548.776649386622,False
+incompatible_loop_tag_tools,fields,0,29.61653997004032,False
+incompatible_loop_tag_tools,audit,0,3.211920882575214,False
+incompatible_loop_tag_tools,load,0,26.58617975562811,False
+incompatible_loop_tag_tools,effects,0,121.67582402098924,True
+matched,matched,0,522.7903328659013,False
+matched,fields,0,30.87129238527268,False
+matched,audit,0,4.1755783800035715,False
+matched,load,0,39.16341296583414,False
+matched,effects,0,121.67582402098924,True

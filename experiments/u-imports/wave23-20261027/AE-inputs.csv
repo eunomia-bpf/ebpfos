@@ -1,0 +1,3 @@
+image,function,option_E_instructions_equal,plain_instructions_equal_saved_option
+baseline,acpi_ps_get_depth_next,True,True
+candidate,acpi_ps_get_depth_next,True,True

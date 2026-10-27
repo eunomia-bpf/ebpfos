@@ -1,0 +1,3 @@
+option,function,comparison,checkable,allowed,reason,differences,body_execution,native_progress_proved
+AE,acpi_ps_get_depth_next,unchanged_source,True,True,differential_effects_within_contract,0,False,False
+AE,acpi_ps_get_depth_next,tagged_preparation,True,False,source_interface_differs,0,False,False

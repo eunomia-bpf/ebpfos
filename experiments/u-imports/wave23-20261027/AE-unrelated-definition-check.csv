@@ -1,0 +1,5 @@
+image,variant,function,unrelated_changed_A_function_defined
+baseline,plain,acpi_ps_get_depth_next,False
+baseline,E,acpi_ps_get_depth_next,False
+candidate,plain,acpi_ps_get_depth_next,False
+candidate,E,acpi_ps_get_depth_next,False

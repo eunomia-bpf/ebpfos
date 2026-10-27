@@ -1,0 +1,5 @@
+image,variant,function,rc,own_body_verdict,body_failure,body_message,load_failure,load_message,protocol_rule_used,complete_load,saved_A_control_matched,census_repair_gain,raw
+baseline,plain,acpi_ps_get_depth_next,-22,rejected,loop_bound,infinite loop detected at insn 110,loop_bound,infinite loop detected at insn 110,False,False,False,False,results/u-wave23-20261027/AE-before-emitted-edges/
+baseline,E,acpi_ps_get_depth_next,-13,rejected,pointer_provenance,R7 invalid mem access 'scalar',pointer_provenance,R7 invalid mem access 'scalar',False,False,False,False,results/u-wave23-20261027/AE-before-emitted-edges/
+candidate,plain,acpi_ps_get_depth_next,-22,rejected,loop_bound,infinite loop detected at insn 110,loop_bound,infinite loop detected at insn 110,False,False,False,False,results/u-wave23-20261027/AE-before-emitted-edges/
+candidate,E,acpi_ps_get_depth_next,-13,rejected,pointer_provenance,R7 invalid mem access 'scalar',pointer_provenance,R7 invalid mem access 'scalar',False,False,False,False,results/u-wave23-20261027/AE-before-emitted-edges/

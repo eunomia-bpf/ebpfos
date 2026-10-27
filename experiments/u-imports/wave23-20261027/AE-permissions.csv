@@ -1,0 +1,3 @@
+image,function,permissions_equal,rows,sha256
+baseline,acpi_ps_get_depth_next,True,148,4ac72eb8e3769058a5b3385ee486f7842958051bb712129313203f2845d7e76c
+candidate,acpi_ps_get_depth_next,True,148,90c216238539034561cf6ed22fde6d03f07c7f2b3fabf8ad317feaabbebab338

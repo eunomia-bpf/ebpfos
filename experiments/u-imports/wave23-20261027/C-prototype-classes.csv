@@ -1,0 +1,7 @@
+rank,first_failure,body_rejections,complete_C_cohort,combined_A_D
+1,"arg#0 pointer type STRUCT x86_pmu must point to scalar, or struct with scalar",3,False,False
+2,"arg#0 pointer type STRUCT sched_class must point to scalar, or struct with scalar",2,False,False
+3,"arg#0 pointer type STRUCT clocksource must point to scalar, or struct with scalar",2,False,False
+4,"arg#0 pointer type STRUCT clock_event_device must point to scalar, or struct with scalar",1,False,False
+5,"arg#0 pointer type STRUCT irq_chip must point to scalar, or struct with scalar",1,False,False
+6,"arg#0 pointer type STRUCT file_operations must point to scalar, or struct with scalar",1,False,False
