@@ -1,0 +1,16 @@
+metric,value,unit,scope
+source_unit_entries,1,entries,complete recorded wait4 source unit
+native_generations,2,generations,source-built native staged exceptions; no inserted hold or counter
+boundary_transitions,3,operations,first to second; rollback to first; restore original
+completed_wait_calls,6,calls,four changing-task calls; unchanged selected peer; original native peer
+separate_native_wait_calls,4,calls,separate original native Linux boot; returned child and exit status agree
+stack_observations,17,observations,old version before/after queue; next version at next wait; isolated peers
+control_assertions,61,checks,real KVM stock manager load and existing task-view API
+stale_requests_refused,3,requests,each refusal keeps active and pending views unchanged
+general_internal_unit_coverage,0,units,current task table accepts syscall entries only; no general changed-unit claim
+source_return_delta_1,1,integer return,declared source change; child/status effects remain unchanged
+source_return_delta_2,2,integer return,declared source change; child/status effects remain unchanged
+wait_elapsed_generation_1,5725336,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_2,455330,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_1,3023522,ns,includes fixture coordination; not per-call cost
+wait_elapsed_generation_0,460521,ns,includes fixture coordination; not per-call cost

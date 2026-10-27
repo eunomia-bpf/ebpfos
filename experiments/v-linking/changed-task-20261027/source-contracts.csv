@@ -1,0 +1,3 @@
+generation,allowed,changed_dependent_old,changed_dependent_new,affected_effects_old,affected_effects_new,unaffected_effects,scope
+1,1,2,3,0,0,3,actual extracted native body; permanent original kernel imports
+2,1,2,3,0,0,3,actual extracted native body; permanent original kernel imports

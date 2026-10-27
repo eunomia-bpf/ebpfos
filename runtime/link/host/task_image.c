@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Observe unchanged resident Linux syscall versions through ordinary waits. */
+/* Observe resident Linux syscall versions through ordinary waits. */
 #define _GNU_SOURCE
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
@@ -67,10 +67,10 @@ static void stack(struct worker *worker,const char *name,const char *phase,unsig
 }
 static struct message ready(struct worker *w)
 {struct message m;transfer(w->report,&m,sizeof(m),0);check(m.child>0,1,"wait-child-ready");return m;}
-static struct message release(struct worker *w,unsigned round)
+static struct message release(struct worker *w,unsigned round,long delta)
 {
  char byte=1;struct message m;transfer(w->release,&byte,1,1);transfer(w->report,&m,sizeof(m),0);
- check(m.result,m.child,"wait-returned-child");check(m.status,(20+round)<<8,"wait-child-status");return m;
+ check(m.result,m.child+delta,"wait-returned-child");check(m.status,(20+round)<<8,"wait-child-status");return m;
 }
 static void finish(struct worker *w)
 {char byte=1;transfer(w->release,&byte,1,1);int status;check(waitpid(w->pid,&status,0),w->pid,"worker-join");check(status,0,"worker-status");close(w->pidfd);close(w->report);close(w->release);}
@@ -88,10 +88,13 @@ int main(int argc,char **argv)
 {
  if(argc==2&&!strcmp(argv[1],"native")){
   struct worker worker=start(4);
-  for(unsigned round=0;round<4;++round){ready(&worker);release(&worker,round);}
+  for(unsigned round=0;round<4;++round){ready(&worker);release(&worker,round,0);}
   finish(&worker);return 0;
  }
- if(argc!=3)return 1;
+ if(argc!=3&&argc!=5)return 1;
+ long deltas[2]={0,0};
+ if(argc==5){char *end;for(int i=0;i<2;++i){deltas[i]=strtol(argv[3+i],&end,10);if(*end)return 1;}}
+ printf("source-return-deltas,%ld,%ld\n",deltas[0],deltas[1]);
  struct bpf_object *manager=bpf_object__open_file(argv[1],NULL);check(libbpf_get_error(manager),0,"manager-open");
  struct bpf_program *program;bpf_object__for_each_program(program,manager)bpf_program__set_flags(program,BPF_F_SLEEPABLE);
  check(bpf_object__load(manager),0,"manager-stock-load");
@@ -115,12 +118,12 @@ int main(int argc,char **argv)
    stack(&changing,expected,"after-queue",round);
   }
   stack(&peer,targets[0],"peer",round+1);stack(&native,source,"native",round+1);
-  struct message ended=release(&changing,round);
+  struct message ended=release(&changing,round,generations[round]?deltas[generations[round]-1]:0);
   check(rt_task_view_pending(manager,changing.pidfd,0),0,"published-at-return");
   printf("wait,%u,%d,%llu,%llu,%llu\n",round,generations[round],(unsigned long long)began.begin,(unsigned long long)queued,(unsigned long long)ended.end);
   if(round<3)previous=next[round];
  }
- release(&peer,0);release(&native,0);finish(&changing);finish(&peer);finish(&native);
+ release(&peer,0,deltas[0]);release(&native,0,0);finish(&changing);finish(&peer);finish(&native);
  check(rt_task_view_queue(manager,changing.pidfd,-1,views[0]),-EBADF,"closed-target");
  close(views[0]);close(views[1]);btf__free(types);bpf_object__close(manager);return 0;
 }
