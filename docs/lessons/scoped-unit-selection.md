@@ -31,7 +31,7 @@ An explicit selection list preserves the original function and limits diagnostic
 
 Read the actual CLI and inspect the first selected output/name before starting extraction. Keep the requested original name, selected inventory ID and actual output scope distinct. Retain an accidentally broad partial log separately from the completed selected control.
 
-Join IDs to their actual inventory and inspect the emitted BTF name. Preserve
+Join IDs to their actual inventory and inspect the emitted BTF name. The [Ready-unit selection/CSVs](../../experiments/wk-ready-shared-fields-20261026-wave36/analysis.md) found 39 canonical originals, 35 compiled, beyond the original-count ordinal limit; both frozen lists have zero eligibility losses when all ready compiled units are considered. These host selection checks are not BPF admission or binding replays. Preserve
 the pass order used by the containing whole-image recipe; selecting a name
 correctly cannot repair extraction at the wrong prototype stage.
 

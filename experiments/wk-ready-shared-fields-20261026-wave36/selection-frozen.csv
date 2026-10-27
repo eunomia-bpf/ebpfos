@@ -1,0 +1,3 @@
+list,names,compiled_eligible_before,compiled_eligible_after,compiled_selection_losses,newly_eligible_compiled_names,ready_eligible_before,ready_eligible_after,ready_selection_losses,BPF_admission_replayed,in_place_binding_replayed
+3707,3707,3359,3359,0,0,2955,2955,0,False,False
+1465,1465,1465,1465,0,0,1463,1463,0,False,False

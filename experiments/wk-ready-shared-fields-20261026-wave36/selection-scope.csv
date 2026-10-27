@@ -1,0 +1,13 @@
+metric,value,scope
+excluded_completed_programs,11412,host eligibility comparison; no verifier or binding replay
+ready_objects,11624,host eligibility comparison; no verifier or binding replay
+old_available,114,host eligibility comparison; no verifier or binding replay
+expanded_available,212,host eligibility comparison; no verifier or binding replay
+newly_eligible_ready_programs,98,host eligibility comparison; no verifier or binding replay
+newly_eligible_ready_originals,0,host eligibility comparison; no verifier or binding replay
+newly_eligible_ready_added,98,host eligibility comparison; no verifier or binding replay
+late_original_units,39,host eligibility comparison; no verifier or binding replay
+late_compiled_original_units,35,host eligibility comparison; no verifier or binding replay
+old_ready_selection_losses,0,host eligibility comparison; no verifier or binding replay
+compiler_calls,0,host eligibility comparison; no verifier or binding replay
+KVM_calls,0,host eligibility comparison; no verifier or binding replay
