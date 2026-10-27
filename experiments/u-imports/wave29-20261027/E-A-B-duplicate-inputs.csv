@@ -1,0 +1,9 @@
+function,source_id,A_B_full_ELF_equal,WK_A_full_ELF_equal,WK_A_common_fields_equal,A_fields_resolved,B_fields_resolved,A_B_common_fields_equal,new_KVM_load,new_independent_function_gain,reused_prior_verdict
+native_write_cr4,1495,True,True,True,True,True,True,False,False,False
+__native_tlb_flush_global,723,True,False,True,True,True,True,False,False,False
+enable_lass,1494,True,False,True,True,True,True,False,False,False
+cr4_update_irqsoff,1496,True,False,True,True,True,True,False,False,False
+cr4_init,1498,True,False,True,True,True,True,False,False,False
+do_flush_tlb_all,2529,True,False,True,True,True,True,False,False,False
+__flush_tlb_all,2530,True,False,True,True,True,True,False,False,False
+__cpa_flush_all,2559,True,False,True,True,True,True,False,False,False

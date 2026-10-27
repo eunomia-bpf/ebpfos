@@ -1,0 +1,5 @@
+image,variant,function,source_id,section,instruction,source_id_at_call,source_function,actual_id_at_call,actual_function,source_call_position_aligned,same_function_and_interface
+baseline,plain,htab_percpu_map_lookup_elem,9254,.text,8,28917,bpf_ebpfos_kop_percpu_area_read64,28917,bpf_ebpfos_kop_percpu_area_read64,True,True
+baseline,E,htab_percpu_map_lookup_elem,9254,.text,8,28917,bpf_ebpfos_kop_percpu_area_read64,28917,bpf_ebpfos_kop_percpu_area_read64,True,True
+candidate,plain,htab_percpu_map_lookup_elem,9254,.text,8,28917,bpf_ebpfos_kop_percpu_area_read64,28918,bpf_ebpfos_kop_percpu_area_read64,True,True
+candidate,E,htab_percpu_map_lookup_elem,9254,.text,8,28917,bpf_ebpfos_kop_percpu_area_read64,28918,bpf_ebpfos_kop_percpu_area_read64,True,True

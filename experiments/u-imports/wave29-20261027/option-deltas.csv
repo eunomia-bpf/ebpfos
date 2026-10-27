@@ -1,0 +1,4 @@
+option,selected,known_before,known_compiler_stops,known_preparation_stops,pending_before,own_gain,own_loss,load_gain,load_loss,whole_image,causal_rule_attribution
+A,8341,8240,0,0,101,33,296,6,290,False,False
+B,7984,7944,0,0,40,5,276,4,250,False,False
+C,3285,3284,213,403,1,11,0,0,0,False,False

@@ -1,0 +1,61 @@
+image,index,function,variant,rc,own_body_verdict,protocol_rule_used,verifier_class,verifier_message,load_verifier_class,load_verifier_message,failed_subprogram
+baseline,0,get_work_pool,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 133,__radix_tree_lookup
+baseline,1,get_work_pool,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 133,__radix_tree_lookup
+baseline,2,find_pid_ns,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 102,__radix_tree_lookup
+baseline,3,find_pid_ns,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 102,__radix_tree_lookup
+baseline,4,find_task_by_pid_ns,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 133,__radix_tree_lookup
+baseline,5,find_task_by_pid_ns,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 133,__radix_tree_lookup
+baseline,6,trace_ignore_this_task,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 129,trace_pid_list_is_set
+baseline,7,trace_ignore_this_task,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 129,trace_pid_list_is_set
+baseline,8,trace_find_filtered_pid,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 49,trace_pid_list_is_set
+baseline,9,trace_find_filtered_pid,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 49,trace_pid_list_is_set
+baseline,10,ftrace_func_mapper_find_ip,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 67,ftrace_lookup_ip
+baseline,11,ftrace_func_mapper_find_ip,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 67,ftrace_lookup_ip
+baseline,12,__htab_map_lookup_elem,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 747,lookup_nulls_elem_raw
+baseline,13,__htab_map_lookup_elem,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 747,lookup_nulls_elem_raw
+baseline,14,htab_map_lookup_elem,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 760,lookup_nulls_elem_raw
+baseline,15,htab_map_lookup_elem,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 760,lookup_nulls_elem_raw
+baseline,16,htab_lru_map_lookup_elem_sys,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 760,lookup_nulls_elem_raw
+baseline,17,htab_lru_map_lookup_elem_sys,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 760,lookup_nulls_elem_raw
+baseline,18,htab_percpu_map_lookup_elem,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 773,lookup_nulls_elem_raw
+baseline,19,htab_percpu_map_lookup_elem,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 773,lookup_nulls_elem_raw
+baseline,20,htab_percpu_map_lookup_percpu_elem,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 781,lookup_nulls_elem_raw
+baseline,21,htab_percpu_map_lookup_percpu_elem,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 781,lookup_nulls_elem_raw
+baseline,22,htab_of_map_lookup_elem,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 765,lookup_nulls_elem_raw
+baseline,23,htab_of_map_lookup_elem,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 765,lookup_nulls_elem_raw
+baseline,24,idr_find,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 101,__radix_tree_lookup
+baseline,25,idr_find,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 101,__radix_tree_lookup
+baseline,26,radix_tree_lookup,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 121,__radix_tree_lookup
+baseline,27,radix_tree_lookup,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 121,__radix_tree_lookup
+baseline,28,radix_tree_lookup_slot,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 127,__radix_tree_lookup
+baseline,29,radix_tree_lookup_slot,E,-22,admitted,False,,,loop_bound,infinite loop detected at insn 127,__radix_tree_lookup
+candidate,0,get_work_pool,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 133,__radix_tree_lookup
+candidate,1,get_work_pool,E,0,admitted,True,,,,,
+candidate,2,find_pid_ns,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 102,__radix_tree_lookup
+candidate,3,find_pid_ns,E,0,admitted,True,,,,,
+candidate,4,find_task_by_pid_ns,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 133,__radix_tree_lookup
+candidate,5,find_task_by_pid_ns,E,0,admitted,True,,,,,
+candidate,6,trace_ignore_this_task,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 129,trace_pid_list_is_set
+candidate,7,trace_ignore_this_task,E,0,admitted,True,,,,,
+candidate,8,trace_find_filtered_pid,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 49,trace_pid_list_is_set
+candidate,9,trace_find_filtered_pid,E,0,admitted,True,,,,,
+candidate,10,ftrace_func_mapper_find_ip,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 67,ftrace_lookup_ip
+candidate,11,ftrace_func_mapper_find_ip,E,0,admitted,True,,,,,
+candidate,12,__htab_map_lookup_elem,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 747,lookup_nulls_elem_raw
+candidate,13,__htab_map_lookup_elem,E,0,admitted,True,,,,,
+candidate,14,htab_map_lookup_elem,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 760,lookup_nulls_elem_raw
+candidate,15,htab_map_lookup_elem,E,0,admitted,True,,,,,
+candidate,16,htab_lru_map_lookup_elem_sys,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 760,lookup_nulls_elem_raw
+candidate,17,htab_lru_map_lookup_elem_sys,E,0,admitted,True,,,,,
+candidate,18,htab_percpu_map_lookup_elem,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 773,lookup_nulls_elem_raw
+candidate,19,htab_percpu_map_lookup_elem,E,0,admitted,True,,,,,
+candidate,20,htab_percpu_map_lookup_percpu_elem,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 781,lookup_nulls_elem_raw
+candidate,21,htab_percpu_map_lookup_percpu_elem,E,0,admitted,True,,,,,
+candidate,22,htab_of_map_lookup_elem,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 765,lookup_nulls_elem_raw
+candidate,23,htab_of_map_lookup_elem,E,0,admitted,True,,,,,
+candidate,24,idr_find,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 101,__radix_tree_lookup
+candidate,25,idr_find,E,0,admitted,True,,,,,
+candidate,26,radix_tree_lookup,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 121,__radix_tree_lookup
+candidate,27,radix_tree_lookup,E,0,admitted,True,,,,,
+candidate,28,radix_tree_lookup_slot,plain,-22,admitted,False,,,loop_bound,infinite loop detected at insn 127,__radix_tree_lookup
+candidate,29,radix_tree_lookup_slot,E,0,admitted,True,,,,,

@@ -1,0 +1,33 @@
+option,function,id,positive_original_source_types,unresolved_original_source_rows,own_body_verdict,first_failure,first_message,field_span_stop,new_type_grant,new_F_load
+C,__initstub__kmod_rtc__323_147_add_rtc_cmos6,1276,0,1,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [68] section: -2,False,False,False
+C,add_rtc_cmos,1277,0,2,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [68] section: -2,False,False,False
+C,__initstub__kmod_microcode__356_932_microcode_init7,1731,0,1,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [68] section: -2,False,False,False
+C,__ebpfos_callback_352,21384,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,False,False,False
+C,__ebpfos_callback_354,21386,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,False,False,False
+C,__ebpfos_callback_355,21387,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,False,False,False
+C,__ebpfos_callback_356,21388,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,False,False,False
+C,__ebpfos_callback_360,21392,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,False,False,False
+C,__ebpfos_callback_369,21401,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,False,False,False
+C,__ebpfos_callback_370,21402,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,False,False,False
+C,__ebpfos_callback_371,21403,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,False,False,False
+C,__ebpfos_callback_379,21411,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [31] section: -2,False,False,False
+C,__ebpfos_callback_400,21432,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,False,False,False
+C,__ebpfos_dispatch_3,21437,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,False,False,False
+C,__ebpfos_dispatch_4,21438,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [71] section: -2,False,False,False
+C,__ebpfos_dispatch_10,21444,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [26] section: -2,False,False,False
+C,__ebpfos_dispatch_11,21445,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,False,False,False
+C,__ebpfos_null_args_acpi_ds_init_buffer_field_4,21481,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,False,False,False
+C,__ebpfos_constant_args_acpi_ds_init_buffer_field_0_14,21482,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,False,False,False
+C,__ebpfos_null_args_bpf_perf_link_fill_common_3_4_5,21508,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [190] section: -2,False,False,False
+C,__ebpfos_null_args_bpf_get_perf_event_info_2_4_5,21509,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [32] section: -2,False,False,False
+C,btf_show,21525,0,6,rejected,ownership,R1 must be referenced or trusted,False,False,False
+C,__ebpfos_direct_varargs_kthread_create_worker_on_node,21542,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern 'kthread_worker_fn' [14] section: -2,False,False,False
+C,__ebpfos_direct_varargs_kthread_create_on_node,21543,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [28] section: -2,False,False,False
+C,__ebpfos_direct_varargs_trace_output_call,21545,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [77] section: -2,False,False,False
+C,__ebpfos_direct_varargs_shrinker_alloc,21551,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,False,False,False
+C,__ebpfos_direct_varargs_super_setup_bdi_name,21552,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [210] section: -2,False,False,False
+C,__ebpfos_direct_varargs_logfc,21554,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [39] section: -2,False,False,False
+C,__ebpfos_direct_varargs_acpi_handle_printk,21559,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [29] section: -2,False,False,False
+C,__ebpfos_direct_varargs_dev_set_name,21571,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [120] section: -2,False,False,False
+C,__ebpfos_direct_varargs_kobject_set_name,21584,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [40] section: -2,False,False,False
+C,__ebpfos_direct_varargs_kobject_init_and_add,21585,0,0,not_checked,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [89] section: -2,False,False,False

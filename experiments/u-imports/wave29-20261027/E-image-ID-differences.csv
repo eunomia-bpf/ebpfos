@@ -1,0 +1,5 @@
+image,variant,function,section,instruction,before,after,kind
+candidate,plain,htab_percpu_map_lookup_elem,.text,7,b7380114500f0700,b7380114600f0700,image_BTF_percpu_packet_ID
+candidate,plain,htab_percpu_map_lookup_elem,.text,8,85400000f5700000,85400000f6700000,image_BTF_call_ID
+candidate,E,htab_percpu_map_lookup_elem,.text,7,b7380114500f0700,b7380114600f0700,image_BTF_percpu_packet_ID
+candidate,E,htab_percpu_map_lookup_elem,.text,8,85400000f5700000,85400000f6700000,image_BTF_call_ID
