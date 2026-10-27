@@ -6,6 +6,7 @@ users of that object and are restored by unlink. Native versions remain staged e
 """
 import json
 from pathlib import Path
+from runtime.link.components import Components
 
 
 class Session:

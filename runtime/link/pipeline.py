@@ -163,6 +163,9 @@ def admit(arguments):
 
 def main(arguments=None):
     arguments=list(sys.argv[1:]if arguments is None else arguments)
+    if arguments and arguments[0]=='components':
+        from runtime.link.components import main as components_main
+        return components_main(arguments[1:])
     if arguments and arguments[0]=='native-image-contracts':
         from runtime.native.native_image_versions import complete
         return complete(arguments[1:])
@@ -176,7 +179,7 @@ def main(arguments=None):
         return dispatch('runtime.native.native_imports',arguments[1:])
     commands={'native-image-versions':('runtime.native.native_image_versions',None),'global-file-check':('runtime.process.global_file_check',None),'check-native-scale':('runtime.native.native_scale',None),'scheduler-policy':('runtime.process.scheduler_policy',None),'scheduler-effects':('runtime.process.scheduler_effects',None),'file-trials':('runtime.process.file_trials',None),'check-native-objects':('runtime.native.native_object_check',None),'check-native-unit':('runtime.native.native_unit_check',None),'check-object-views':('runtime.process.object_check',None),'report-native':('runtime.native.native_report',None),'check-task-transition':('runtime.process.task_transition',None),'check-task-revocation':('runtime.process.task_revocation',None),'native-build':('runtime.native.native_build',None),'object-link':('runtime.process.object_link',None),'native-link':('runtime.native.native_link',None),'link-units':('runtime.link.link_units',None),'compatibility':('runtime.link.compatibility',None),'report-task':('runtime.process.task_cohort',None),'image':('build_image',None),'report-batch':('runtime.link.batch_report',None),'intake':('ondemand_intake',None),'source':('runtime.link.source',None),'compile':('ondemand_prepare',None),'batch':('runtime.link.batch',None),'build':('entry_build',None),'prepare':('ondemand_prepare',None),'measure':('runtime.measure.measure',None)}
     if not arguments or arguments[0]in ['-h','--help']:
-        print('usage: python3 tools/rt.py session --help\nLibrary: runtime.link.api.Session (link, select, execute, unlink, status).\nOther build, verification and measurement stages remain available; see runtime/README.md.')
+        print('usage: python3 tools/rt.py components --help\n       python3 tools/rt.py session --help\nLibrary: runtime.link.api.Components (discover, list, get, coverage) and Session (link, select, execute, unlink, status).\nOther build, verification and measurement stages remain available; see runtime/README.md.')
         return
     command,*rest=arguments
     sys.path.insert(0,str(ROOT/'experiments/rt-live'))

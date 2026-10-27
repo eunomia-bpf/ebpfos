@@ -1,0 +1,5 @@
+kind,components_with_inline_callers,distinct_outside_inline_callers,member_body_definitions
+object,657,12358,20965
+operations,80,45,1604
+subsystem,89,12243,20965
+syscalls,24,2,602
