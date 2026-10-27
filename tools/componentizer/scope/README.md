@@ -337,3 +337,14 @@ prove a caller supplies the object nor complete the function's scope.
 The shared `scope_argument_records.py` reports every compiled input and all
 frozen lists without changing program bytes or verifier verdicts.
 [Complete observation measurement](../../../experiments/p-verifier-scope-20261026/current-source/argument-contract-inventory/analysis.md).
+
+The normal formatter retains these observed profiles in
+`scope_argument_options`, separately from preparation and D context records.
+It includes them in the partial `verifier_tier` label while keeping the final
+`verifier_scope_options` null and the complete flag false. Missing producer
+fields remain unrecorded, and a new nonempty observation clears a stale empty
+tier. This neither proves a native caller satisfies the contract nor invents
+a scope record for another interface. The normal function and frozen-source
+CSV writer preserves `recorded_scope_options` and `scope_record_complete`
+without changing its existing complete-tier groups or proof/binding counts.
+[Complete integration and normal report replay](../../../experiments/p-verifier-scope-20261026/current-source/argument-contract-records/analysis.md).

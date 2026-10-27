@@ -153,6 +153,48 @@ class SourcePreparation(unittest.TestCase):
             self.assertIsNone(stale['scope_derived_basis'])
             self.assertTrue(stale['admitted'])
 
+    def test_observed_argument_contracts_add_only_partial_options(self):
+        preparation = dict(scope_record_status='recorded', verifier_scope_options=['C'],
+            scope_argument_contracts=dict(status='observed', options=['A', 'B'],
+                arguments=[dict(argument=0, option='A')]))
+        record = dict(id=1, function='caller', D_candidate=True,
+            D_context_sources=['bpf_this_cpu_ptr'], preparation_scope_record=preparation)
+        row = dict(function='caller', compiled=True, admitted=False)
+        context_records([record], {1: row})
+        self.assertEqual(row['verifier_tier'], 'A+B+C+D')
+        self.assertEqual(row['scope_preparation_options'], ['C'])
+        self.assertEqual(row['scope_argument_options'], ['A', 'B'])
+        self.assertFalse(row['verifier_tier_complete'])
+        self.assertIsNone(row['verifier_scope_options'])
+        self.assertFalse(row['admitted'])
+        for observed in (None, dict(status='observed', options=[], arguments=[]),
+                         dict(status='physical_signature_mismatch', options=None, arguments=[])):
+            updated = dict(preparation)
+            if observed is None:
+                del updated['scope_argument_contracts']
+            else:
+                updated['scope_argument_contracts'] = observed
+            context_records([dict(record, preparation_scope_record=updated)], {1: row})
+            self.assertEqual(row['verifier_tier'], 'C+D')
+            self.assertEqual(row['scope_argument_options'], None if observed is None else observed['options'])
+            self.assertFalse(row['verifier_tier_complete'])
+
+    def test_observed_nonempty_contract_clears_stale_empty_tier(self):
+        row = dict(function='caller', compiled=True, admitted=True,
+                   verifier_scope_options=[], verifier_tier_complete=True)
+        preparation = dict(scope_record_status='absent', verifier_scope_options=None,
+            scope_body_without_narrowing=True,
+            scope_argument_contracts=dict(status='observed', options=['A'], arguments=[]))
+        record = dict(id=1, function='caller', D_candidate=False, D_context_sources=[],
+                      preparation_scope_record=preparation)
+        context_records([record], {1: row})
+        self.assertEqual(row['verifier_tier'], 'A')
+        self.assertIsNone(row['scope_preparation_options'])
+        self.assertIsNone(row['verifier_scope_options'])
+        self.assertIsNone(row['scope_derived_basis'])
+        self.assertFalse(row['verifier_tier_complete'])
+        self.assertTrue(row['admitted'])
+
     def test_native_imports_require_a_registered_image_and_module(self):
         for option in ('A', 'B', 'D'):
             validate_options(SimpleNamespace(verifier_scope=[option], scope_native_module=None))

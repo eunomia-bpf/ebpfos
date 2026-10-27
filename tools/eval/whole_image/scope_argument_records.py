@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Report compiler-owned argument profiles over saved complete populations."""
-import argparse,csv,gzip,json
+import argparse,csv,gzip,json,sys
 from collections import Counter
 from pathlib import Path
 from scope_body_records import read,packed,table
@@ -16,11 +16,12 @@ def main():
     parser.add_argument('--facts',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--raw',type=Path,required=True)
+    parser.add_argument('--apply',action='store_true')
     args=parser.parse_args();config=json.loads(args.config.read_text())
     args.out.mkdir(parents=True,exist_ok=True);args.raw.mkdir(parents=True,exist_ok=True)
     packed(args.raw/'reader.py.gz',Path(__file__).read_bytes())
     packed(args.raw/'config.json.gz',args.config.read_bytes())
-    summaries=[];frozen_rows=[];ranking=[]
+    summaries=[];frozen_rows=[];ranking=[];projections=[]
     frozen=read(config['frozen_file'])
     for label,spec in config['inputs'].items():
         rows={int(index):row for index,row in read(spec['rows']).items()}
@@ -40,6 +41,12 @@ def main():
             kind=('+'.join(contract['options']) or 'no_recognized_owned_profile') if contract['options'] is not None else contract['status']
             classes[kind]+=1;class_bodies[kind]+=bool(rows[index]['admitted'])
             merged.append(dict(contexts[index],preparation_scope_record=observation))
+        if args.apply:
+            sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
+            from tools.componentizer.scope.prepare import context_records
+            import tools.componentizer.scope.prepare as formatter
+            packed(args.raw/'formatter.py.gz',Path(formatter.__file__).read_bytes())
+            context_records(merged,rows)
         selected=[row for index,row in sorted(rows.items()) if row['compiled']]
         assert all(row['compiled']==before[index]['compiled'] and row['admitted']==before[index]['admitted']
                    and row['function']==before[index]['function'] for index,row in rows.items())
@@ -66,7 +73,7 @@ def main():
             complete_tiers_after=sum(row['verifier_tier_complete'] for row in selected),
             historical_body_before=sum(row['admitted'] for row in selected),
             historical_body_after=sum(row['admitted'] for row in selected),
-            programs_rewritten=0,new_KVM_runs=0,new_admissions=0,tier_rule_enabled=False,
+            programs_rewritten=0,new_KVM_runs=0,new_admissions=0,tier_rule_enabled=args.apply,
             fully_proven_total='unknown',in_place_bindings_replayed=False)
         summaries.append(summary);print(json.dumps(summary),flush=True)
         for rank,(kind,count) in enumerate(classes.most_common(),1):
@@ -80,10 +87,34 @@ def main():
                 observed_A_or_B_functions=sum(bool(observed[int(row['id'])]) for row in part),
                 complete_tiers_before=sum(before[int(row['id'])]['verifier_tier_complete'] for row in part),
                 complete_tiers_after=sum(row['verifier_tier_complete'] for row in part),in_place_bindings_replayed=False))
+        if args.apply:
+            from tiers import project
+            group_control=None;frozen_control=None
+            for phase,data in [('before',before),('after',rows)]:
+                source=args.raw/label/(phase+'-source.jsonl.gz')
+                packed(source,b''.join(json.dumps(row).encode()+b'\n' for _,row in sorted(data.items())))
+                destination=args.raw/label/('normal-tier-'+phase)
+                projection=project(source,None,destination,Path(config['frozen_file']))
+                if group_control is None:group_control=projection['groups']
+                assert projection['groups']==group_control
+                frozen_projection=(destination/'frozen-source.csv').read_bytes()
+                if frozen_control is None:frozen_control=frozen_projection
+                assert frozen_projection==frozen_control
+                projected=[]
+                for part in sorted(destination.glob('functions-*.csv')):
+                    with part.open() as stream:projected.extend(csv.DictReader(stream))
+                projections.append(dict(input=label,phase=phase,functions=len(projected),
+                    compiled=sum(row['compiled']=='1' for row in projected),
+                    historical_body_admitted=sum(row['own_body_admitted']=='1' for row in projected),
+                    known_partial_functions=sum(row['tier']=='unrecorded' and row['recorded_scope_options']!='unrecorded' for row in projected),
+                    complete_scope_records=sum(row['scope_record_complete']=='1' for row in projected),
+                    complete_tier_groups_unchanged=True,frozen_source_counts_unchanged=True,
+                    entry_bindings_replayed=False))
         packed(args.raw/label/'rows.json.gz',rows)
         packed(args.raw/label/'context-records.jsonl.gz',b''.join(json.dumps(record).encode()+b'\n' for record in merged))
     table(args.out/'results.csv',summaries);table(args.out/'frozen.csv',frozen_rows);table(args.out/'ranking.csv',ranking)
     packed(args.raw/'summary.json.gz',summaries)
+    if projections:table(args.out/'normal-projection.csv',projections)
 
 
 if __name__=='__main__':main()

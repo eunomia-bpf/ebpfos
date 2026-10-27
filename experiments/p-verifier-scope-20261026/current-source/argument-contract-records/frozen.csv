@@ -1,0 +1,13 @@
+input,cohort,names,compiled_before,compiled_after,compile_losses,historical_body_before,historical_body_after,body_losses,observed_A_or_B_functions,complete_tiers_before,complete_tiers_after,in_place_bindings_replayed
+baseline,old,3707,3359,3359,0,2065,2065,0,507,370,370,False
+baseline,new,1465,1465,1465,0,1435,1435,0,13,354,354,False
+baseline,current_1997,1997,1997,1997,0,1962,1962,0,36,354,354,False
+C,old,3707,3388,3388,0,2076,2076,0,520,370,370,False
+C,new,1465,1465,1465,0,1435,1435,0,13,354,354,False
+C,current_1997,1997,1997,1997,0,1962,1962,0,36,354,354,False
+A,old,3707,3359,3359,0,1931,1931,0,391,370,370,False
+A,new,1465,1465,1465,0,1362,1362,0,7,352,352,False
+A,current_1997,1997,1997,1997,0,1815,1815,0,26,352,352,False
+B,old,3707,3359,3359,0,1936,1936,0,473,370,370,False
+B,new,1465,1465,1465,0,1382,1382,0,14,354,354,False
+B,current_1997,1997,1997,1997,0,1810,1810,0,33,354,354,False

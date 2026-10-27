@@ -103,12 +103,17 @@ def context_records(report, rows):
         preparation = record['preparation_scope_record']
         options = preparation['verifier_scope_options']
         context = ['D'] if record['D_candidate'] else []
+        argument_record = preparation.get('scope_argument_contracts') or {}
+        argument_options = argument_record.get('options')
+        row['scope_argument_options'] = argument_options
+        row['scope_argument_status'] = argument_record.get('status', 'unrecorded')
+        row['scope_argument_details'] = argument_record.get('arguments')
         row['scope_preparation_options'] = options
         row['scope_preparation_status'] = preparation['scope_record_status']
         row['scope_context_options'] = context
         row['scope_context_sources'] = record['D_context_sources']
         # Partial historical metadata cannot become a fully proven tier.
-        row['verifier_tier'] = '+'.join(sorted(set((options or []) + context))) or 'unrecorded'
+        row['verifier_tier'] = '+'.join(sorted(set((options or []) + (argument_options or []) + context))) or 'unrecorded'
         row['verifier_tier_complete'] = False
         # A tighter observation can invalidate an earlier derived empty tier.
         # Do not leave that cached value visible to the ordinary tier reader.
@@ -118,7 +123,7 @@ def context_records(report, rows):
         derived = ((preparation.get('scope_body_without_narrowing', False)
                     or preparation.get('scope_closed_scalar_candidate', False))
                    and preparation['scope_record_status'] in ('absent', 'recorded')
-                   and not options and not context)
+                   and not options and not argument_options and not context)
         row['scope_derived_options'] = [] if derived else None
         row['scope_derived_basis'] = (
             'scalar_instructions' if preparation.get('scope_body_without_narrowing', False)

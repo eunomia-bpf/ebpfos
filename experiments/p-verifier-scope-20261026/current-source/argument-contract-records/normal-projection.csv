@@ -1,0 +1,9 @@
+input,phase,functions,compiled,historical_body_admitted,known_partial_functions,complete_scope_records,complete_tier_groups_unchanged,frozen_source_counts_unchanged,entry_bindings_replayed
+baseline,before,21594,17026,3376,1867,544,True,True,False
+baseline,after,21594,17026,3376,5303,544,True,True,False
+C,before,21594,17355,3387,2188,544,True,True,False
+C,after,21594,17355,3387,5625,544,True,True,False
+A,before,21594,17025,3106,4557,542,True,True,False
+A,after,21594,17025,3106,6941,542,True,True,False
+B,before,21594,17026,3097,3175,544,True,True,False
+B,after,21594,17026,3097,6135,544,True,True,False

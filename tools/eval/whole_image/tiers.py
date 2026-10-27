@@ -11,10 +11,25 @@ OPTIONS = frozenset('ABCDEF')
 FIELDS = ['tier', 'functions', 'compiled', 'own_body_admitted', 'closure_complete', 'verified_linked']
 
 
+def scope_observations(row):
+    """Retain known partial options without changing the complete-tier group."""
+    options = set()
+    for field in ('verifier_scope_options', 'scope_preparation_options',
+                  'scope_context_options', 'scope_argument_options'):
+        value = row.get(field)
+        if isinstance(value, list) and all(isinstance(option, str) and option in OPTIONS for option in value):
+            options.update(value)
+    recorded = '+'.join(sorted(options)) or tier(row)
+    complete = row.get('verifier_tier_complete')
+    return dict(recorded_scope_options=recorded,
+                scope_record_complete=int(complete) if isinstance(complete, bool) else '')
+
+
 def frozen_source_record(name, row):
     """Keep source proof, root-load success and missing data separate."""
     if row is None:
-        return dict(function=name, present_in_census=0, tier='unrecorded', compiled='',
+        return dict(function=name, present_in_census=0, tier='unrecorded',
+                    **scope_observations({}), compiled='',
                     independent_body_verified='', source_call_closure_complete='',
                     body_result='absent', root_load_recorded=0,
                     root_load_successful='', failure_class='')
@@ -24,7 +39,8 @@ def frozen_source_record(name, row):
               else 'verifier_rejected' if row.get('own_body_verdict') == 'rejected'
               else 'body_not_checked')
     recorded = row.get('rc') is not None
-    return dict(function=name, present_in_census=1, tier=tier(row), compiled=int(compiled),
+    return dict(function=name, present_in_census=1, tier=tier(row),
+                **scope_observations(row), compiled=int(compiled),
                 independent_body_verified=int(admitted),
                 source_call_closure_complete=int(bool(row.get('closure_complete'))),
                 body_result=result, root_load_recorded=int(recorded),
@@ -96,9 +112,12 @@ def project(source, entries, out, frozen=None):
                 if name in wanted:
                     source_rows[name] = {key: row[key] for key in (
                         'compiled', 'admitted', 'closure_complete', 'rc',
-                        'own_body_verdict', 'failure_cause', 'verifier_scope_options') if key in row}
+                        'own_body_verdict', 'failure_cause', 'verifier_scope_options',
+                        'verifier_tier_complete', 'scope_preparation_options',
+                        'scope_context_options', 'scope_argument_options') if key in row}
                 group = groups.setdefault(value, Counter())
-                record = dict(function=name, tier=value, compiled=int(bool(row.get('compiled'))),
+                record = dict(function=name, tier=value, **scope_observations(row),
+                    compiled=int(bool(row.get('compiled'))),
                     own_body_admitted=int(bool(row.get('admitted'))),
                     closure_complete=int(bool(row.get('closure_complete'))),
                     verified_linked=int(links.get(name, False)) if entries is not None else '')
