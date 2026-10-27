@@ -31,10 +31,11 @@ int main(int argc,char **argv)
  int device=open("/dev/native-epoch",O_RDWR|O_CLOEXEC),error=0;
  struct native_epoch_request request={.fd=-1};
  if(device<0){perror("device");return 2;}
- if(ioctl(device,NATIVE_EPOCH_OPEN,&request)||policy(object,request.fd,0)||
+ if(ioctl(device,NATIVE_EPOCH_OPEN,&request)||ioctl(device,NATIVE_EPOCH_READERS,0)||policy(object,request.fd,0)||
     ioctl(device,NATIVE_EPOCH_TEST,0)||policy(object,request.fd,1))error=1;
  if(!error){request.from=1;request.to=2;if(ioctl(device,NATIVE_EPOCH_STEP,&request))error=1;}
  if(!error){request.from=2;request.to=0;if(ioctl(device,NATIVE_EPOCH_STEP,&request))error=1;}
+ if(ioctl(device,NATIVE_EPOCH_READERS_STOP,0))error=1;
  if(error)perror("native-epoch");
  if(request.fd>=0)close(request.fd);
  close(device);bpf_object__close(object);return error?2:0;

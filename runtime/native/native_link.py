@@ -81,7 +81,7 @@ def main(arguments=None):
         if result.returncode:
             raise RuntimeError(label+': '+result.stderr.decode(errors='replace')[-2000:])
         return result.stdout
-    from entry_build import sdk_includes
+    from runtime.link.sdk import sdk_includes
     includes = sdk_includes(args.sdk.resolve(), work, run)
     define = '-DRT_NATIVE_CAPACITY='+str(max(len(rows), 1))
     defines=[define,*(['-DRT_NATIVE_DIRECT_TARGETS']if args.check_direct_targets or args.view_refusals else[]),

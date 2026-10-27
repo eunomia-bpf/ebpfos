@@ -7,6 +7,8 @@
 #include <linux/sysfs.h>
 #include <linux/slab.h>
 #include <linux/mutex.h>
+#include <linux/kthread.h>
+#include <linux/delay.h>
 #include <asm/text-patching.h>
 #include "code_quiescence.h"
 #include "function_entries.h"
@@ -18,6 +20,17 @@ static DEFINE_MUTEX(control_lock);
 static int journal_fd=-1;
 static unsigned int generation,failures;
 static char *observer_buffer;
+#ifndef EPOCH_ORACLE
+struct reader {
+ struct task_struct *task;
+ char *buffer;
+ const struct epoch_getter *getter;
+ long wanted;
+ atomic64_t calls,bad;
+};
+static struct reader readers[ARRAY_SIZE(epoch_getters)];
+static unsigned int frame_refusals;
+#endif
 struct observation { long actual,wanted; };
 struct change {
  bool reverse,inject,saved,diagnostic,same_layout,modified;
@@ -125,6 +138,69 @@ static void report_observations(struct change *change)
  for(i=0;i<change->count;++i)expect("source-getter",change->observations[i].actual,change->observations[i].wanted);
 }
 #ifndef EPOCH_ORACLE
+/* Diagnostic callers, outside every replaced Linux body. Each owns its page
+ * and compares against the initial logical value, never a raw layout read. */
+static int reader_main(void *opaque)
+{
+ struct reader *reader=opaque;
+ typeof(((struct kobj_attribute *)0)->show) function=(void *)reader->getter->old;
+ while(!kthread_should_stop()){
+  ssize_t length=function(NULL,NULL,reader->buffer);
+  long value=-EINVAL;
+  if(length>0&&length<PAGE_SIZE){
+   if(reader->getter->signed_format){int parsed;if(!kstrtoint(reader->buffer,10,&parsed))value=parsed;}
+   else {unsigned int parsed;if(!kstrtouint(reader->buffer,10,&parsed))value=parsed;}
+  }
+  if(value!=reader->wanted)atomic64_inc(&reader->bad);
+  atomic64_inc(&reader->calls);
+  cond_resched();
+ }
+ return 0;
+}
+static void stop_readers(void)
+{
+ unsigned int i;
+ for(i=0;i<ARRAY_SIZE(readers);++i){
+  if(readers[i].task){kthread_stop(readers[i].task);readers[i].task=NULL;}
+  if(readers[i].buffer){free_page((unsigned long)readers[i].buffer);readers[i].buffer=NULL;}
+ }
+}
+static int reader_progress(void)
+{
+ unsigned int i,attempt;
+ s64 initial[ARRAY_SIZE(readers)];
+ for(i=0;i<ARRAY_SIZE(readers);++i)initial[i]=atomic64_read(&readers[i].calls);
+ for(attempt=0;attempt<1000;++attempt){
+  bool ready=true;
+  for(i=0;i<ARRAY_SIZE(readers);++i)if(readers[i].task&&atomic64_read(&readers[i].calls)-initial[i]<256)ready=false;
+  if(ready)break;
+  usleep_range(1000,2000);
+ }
+ for(i=0;i<ARRAY_SIZE(readers);++i)if(readers[i].task){
+  s64 count=atomic64_read(&readers[i].calls)-initial[i];
+  pr_info("native-epoch-progress,%u,%u,%lld\n",generation,i,count);
+  expect("reader-progress",count>=256,1);
+  expect("reader-errors",atomic64_read(&readers[i].bad),0);
+ }
+ return attempt==1000?-ETIMEDOUT:0;
+}
+static int start_readers(void)
+{
+ unsigned int i;
+ for(i=0;i<ARRAY_SIZE(readers);++i){
+  const struct epoch_field *field=&epoch_fields[epoch_getters[i].field];
+  unsigned long long value=field_value(epoch_objects[epoch_getters[i].object],field,false);
+  if(readers[i].task)return -EBUSY;
+  readers[i].getter=&epoch_getters[i];
+  readers[i].wanted=epoch_getters[i].signed_format?(long)(s32)value:(long)(u32)value;
+  readers[i].buffer=(char *)get_zeroed_page(GFP_KERNEL);
+  if(!readers[i].buffer){stop_readers();return -ENOMEM;}
+  atomic64_set(&readers[i].calls,0);atomic64_set(&readers[i].bad,0);
+  readers[i].task=kthread_run(reader_main,&readers[i],"epoch-observer-%u",i);
+  if(IS_ERR(readers[i].task)){int error=PTR_ERR(readers[i].task);readers[i].task=NULL;stop_readers();return error;}
+ }
+ return reader_progress();
+}
 static void check_text(unsigned int state)
 {
  unsigned int i;
@@ -141,8 +217,14 @@ static void check_text(unsigned int state)
 static int step(unsigned int from,unsigned int to,bool inject,bool diagnostic)
 {
  struct change change={.reverse=to==0,.inject=inject,.diagnostic=diagnostic,.same_layout=from&&to};
- int error;
- error=ebpfos_function_entries_epoch(journal_fd,from,to,update,undo,&change);
+ int error,attempt;
+ for(attempt=0;attempt<1000;++attempt){
+  error=ebpfos_function_entries_epoch(journal_fd,from,to,update,undo,&change);
+  if(error!=-EADDRINUSE&&error!=-EBUSY)break;
+  if(change.saved){expect("refused-before-data-write",change.saved,0);return -EINVAL;}
+  ++frame_refusals;
+  usleep_range(1000,2000);
+ }
  report_observations(&change);
  check_text(error?generation:to);
  if(error==-ESTALE)expect("stale-no-data-write",change.saved,0);
@@ -157,6 +239,7 @@ static int step(unsigned int from,unsigned int to,bool inject,bool diagnostic)
    expect("migration-field",field_value(epoch_objects[i],&epoch_fields[j],to!=0),field_value(change.before[i],&epoch_fields[j],from!=0));
   generation=to;
   change.count=0;observe(&change,0,false);report_observations(&change);
+  if(reader_progress())return -ETIMEDOUT;
  }
  return error;
 }
@@ -165,7 +248,15 @@ static long control(struct file *file,unsigned int command,unsigned long argumen
  struct native_epoch_request request;
  int error=0;
  mutex_lock(&control_lock);
- if(command==NATIVE_EPOCH_OPEN){
+ if(command==NATIVE_EPOCH_READERS){
+  error=generation?-EBUSY:start_readers();
+ }else if(command==NATIVE_EPOCH_READERS_STOP){
+  unsigned int i;
+  for(i=0;i<ARRAY_SIZE(readers);++i)expect("final-reader-errors",atomic64_read(&readers[i].bad),0);
+  stop_readers();
+  pr_info("native-epoch-refusals,%u\n",frame_refusals);
+  if(failures)error=-EINVAL;
+ }else if(command==NATIVE_EPOCH_OPEN){
   if(journal_fd>=0){error=-EBUSY;goto done;}
   journal_fd=ebpfos_function_entries_open_epoch(U32_MAX,epoch_links,ARRAY_SIZE(epoch_links));
   if(journal_fd<0){error=journal_fd;goto done;}
@@ -205,7 +296,7 @@ static int __init start(void)
 static void __exit finish(void)
 {
 #ifndef EPOCH_ORACLE
- misc_deregister(&device);free_page((unsigned long)observer_buffer);
+ stop_readers();misc_deregister(&device);free_page((unsigned long)observer_buffer);
 #endif
 }
 module_init(start);module_exit(finish);MODULE_LICENSE("GPL");

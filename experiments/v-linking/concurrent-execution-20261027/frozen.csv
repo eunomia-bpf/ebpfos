@@ -1,0 +1,10 @@
+step,cohort,names,before_prepared,after_prepared,lost,scope
+F1,census-3707,3707,3354,3354,0,unchanged image/source inputs; cold diagnostic callers only
+F1,census-1465,1465,1464,1464,0,unchanged image/source inputs; cold diagnostic callers only
+F1,canonical-20965,20965,15163,15163,0,unchanged image/source inputs; cold diagnostic callers only
+epoch,census-3707,3707,3249,3249,0,unchanged image/source inputs; cold diagnostic callers only
+epoch,census-1465,1465,1431,1431,0,unchanged image/source inputs; cold diagnostic callers only
+epoch,canonical-20965,20965,14853,14853,0,unchanged image/source inputs; cold diagnostic callers only
+task,census-3707,3707,3156,3156,0,unchanged image/source inputs; cold diagnostic callers only
+task,census-1465,1465,1381,1381,0,unchanged image/source inputs; cold diagnostic callers only
+task,canonical-20965,20965,14635,14635,0,unchanged image/source inputs; cold diagnostic callers only

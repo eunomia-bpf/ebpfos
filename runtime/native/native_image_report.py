@@ -63,7 +63,15 @@ def main(arguments=None):
     outputs=sorted(run.glob('workload*.stdout.gz'));assert len(outputs)==5
     assert all(gzip.decompress(path.read_bytes())==expected for path in outputs)
     receipts=[json.loads(line)for line in unpack(run/'workloads.jsonl.gz').splitlines()]
-    assert len(receipts)==5 and all(not r.get('errno')for r in receipts)
+    background = config.get('background_workload', False)
+    assert len(receipts)==(7 if background else 5) and all(not r.get('errno')for r in receipts)
+    pressure_rounds = 0
+    if background:
+        assert receipts[0]['op']=='spawn' and receipts[0]['ready']
+        assert receipts[-1]['op']=='join' and receipts[-1]['children_drained']
+        pressure, = list(csv.reader(unpack(run/'background.stdout.gz').splitlines()))
+        assert pressure[0]=='native-pressure' and int(pressure[1])>0 and pressure[2]=='0'
+        pressure_rounds = int(pressure[1])
     after=units(read(raw/config['after_inventory']))
     if config.get('before_plans_csv'):
         saved={}
@@ -305,6 +313,11 @@ def main(arguments=None):
         add('stock_function_trace','replaced','distinct_source_function_bodies',len(all_sources),
             'source bodies','actual retained native entry observations; invocation of every prepared body is not established')
     args.csv.parent.mkdir(parents=True,exist_ok=True)
+    if background:
+        add('concurrent_workload','image','integrity_rounds',pressure_rounds,'rounds',
+            'file bytes/extent, pipe bytes, mapped bytes and child status checked while the full journal switches')
+        add('concurrent_workload','image','children_drained',1,'process tree',
+            'ready-acknowledged workload joined after original entries were restored')
     with args.csv.open('w')as stream:
         writer=csv.writer(stream,lineterminator='\n');writer.writerow(['section','cohort','metric','value','unit','detail']);writer.writerows(rows)
     print(json.dumps(dict(entries=len(linked),entry_checks=len(entries),workload_matches=len(outputs),observed_syscall_paths=len(witnessed))))

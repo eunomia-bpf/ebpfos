@@ -1,0 +1,31 @@
+{
+  "raw_F1": "results/v-f1-concurrent-20261027",
+  "raw_epoch": "results/v-concurrent-epoch-20261027",
+  "raw_task": "results/v-task-concurrent-20261027",
+  "f1_inputs": "experiments/v-linking/f1-no-cf-entries-20261026/config.json",
+  "epoch_inputs": "experiments/v-linking/private-record-epoch-20261027/config.json",
+  "task_inputs": "experiments/v-linking/inline-changed-task-20261027/config.json",
+  "f1_arguments": "results/v-f1-concurrent-20261027/arguments.json",
+  "epoch_arguments": "results/v-concurrent-epoch-20261027/arguments.json",
+  "task_arguments": "results/v-task-concurrent-20261027/arguments.json",
+  "f1_report_config": "results/v-f1-concurrent-20261027/report-config.json",
+  "source_compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "host_compiler": "Ubuntu cc 13.3.0",
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "minimum_available_gib": 6,
+  "kernel_links": 0,
+  "new_source_body_checks": 0,
+  "new_ebpf_admissions": 0,
+  "scope": "F1 continuous userspace integrity workload; one complete private-record epoch with concurrent original Linux getters; existing changed inline task unit under integrity traffic. No new native coverage, generic layout admission or out-of-line task routing.",
+  "epoch_context": "AMD host, Intel pstate hardware driver dormant; actual source getter threads active. No NMI/MCE injection; nmi_watchdog=0. Nonzero field values remain confined to stopped diagnostics.",
+  "retry_counts": "14 combined old-frame/stack-busy refusals; exact errors not counted separately. Callback snapshot flag stayed false on each retry.",
+  "frozen_image_differences": "same 108/34 frozen differences between the epoch diagnostic image and F1 as preceding run; zero additional losses in any image",
+  "default_report_unchanged": true,
+  "host_tests": 24,
+  "initial_failures": [
+    "Direct native-link library use lacked old entry_build on sys.path; no guest, repaired by importing shared runtime.link.sdk",
+    "First new report used an unrelocated retained machine-object receipt path; corrected configuration, no repeated guest"
+  ],
+  "performance": "no per-call or throughput claim; background count is integrity work, not a comparative benchmark"
+}

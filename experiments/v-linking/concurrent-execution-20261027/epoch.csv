@@ -1,0 +1,17 @@
+metric,value,unit,scope
+kernel_record_types,1,types,"controlled private Linux global, same image and source contract as preceding run"
+live_objects,1,objects,entire private static population; 12 bytes
+migrated_fields,4,fields,two move; logical values retained
+layout_accessors,19,functions,all optimized users; both resident generations included
+journal_entries,57,entries,joint publication
+epoch_assertions,335,checks,fresh KVM; 285 entry-byte checks and observer progress/error controls
+stock_bpf_controls,4,checks,text-only switch refuses before and after migration
+separate_native_assertions,3,checks,same original-binding native observer boot
+observer_threads,2,threads,one per source-proven pure getter; buffers private to the diagnostic
+stable_phase_observer_iterations,246001,iterations,measured after publication at generations 0/1/2/0; not per-call timing
+quiescence_scan_refusals,14,requests,combined EADDRINUSE/EBUSY; no data write before refusal; exact errors not counted separately
+reader_errors,0,observations,initial logical field values preserved throughout
+migrations,2,operations,forward and reverse; 1->2 keeps new layout
+final_generation,0,generation,original code and layout restored before stopping observers
+general_layout_admission,0,types,active hardware and arbitrary future layout users remain open
+new_ebpf_admissions,0,functions,native source-built staged exceptions

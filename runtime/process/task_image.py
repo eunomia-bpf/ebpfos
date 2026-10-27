@@ -21,6 +21,8 @@ def main(arguments=None):
                         help='Source change whose entire task unit must be covered')
     parser.add_argument('--resident-manifest', type=Path, action='append', default=[],
                         help='Existing resident source/provider mappings for this image')
+    parser.add_argument('--pressure-workload', type=Path,
+                        help='Ready-acknowledged userspace integrity workload held across transitions')
     args=parser.parse_args(arguments)
     work,out=args.work.resolve(),args.out.resolve()
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
@@ -52,13 +54,27 @@ def main(arguments=None):
         '-I/usr/include/x86_64-linux-gnu','-c',ROOT/'experiments/rt-live/task_views.bpf.c','-o',work/'manager.o'])
     run('controller',['cc','-static','-O2','-Wall','-Wextra',*includes,
         ROOT/'runtime/link/host/task_image.c',args.libbpf.resolve(),'-lelf','-lz','-lzstd','-o',work/'controller'])
-    guest(work,out,args.image.resolve(),{'controller':work/'controller','manager.o':work/'manager.o','unit.tsv':work/'unit.tsv'},
-        '/controller /manager.o /unit.tsv '+' '.join(map(str,args.return_deltas))+' > /output/task.csv 2> /output/task.err\necho $? > /output/controller.rc\n',
+    task_files={'controller':work/'controller','manager.o':work/'manager.o','unit.tsv':work/'unit.tsv'}
+    native_files={'controller':work/'controller'}
+    task_command='/controller /manager.o /unit.tsv '+' '.join(map(str,args.return_deltas))+' > /output/task.csv 2> /output/task.err\necho $? > /output/controller.rc\n'
+    native_command='/controller native > /output/native.csv 2> /output/native.err\necho $? > /output/controller.rc\n'
+    if args.pressure_workload:
+        from runtime.measure.native_pressure import launch
+        task_files['native-pressure']=args.pressure_workload.resolve()
+        native_files['native-pressure']=args.pressure_workload.resolve()
+        task_command,native_command=map(launch,[task_command,native_command])
+    guest(work,out,args.image.resolve(),task_files,task_command,
         'task',memory_mib=2048,timeout_seconds=180)
-    guest(work,out,args.native_image.resolve(),{'controller':work/'controller'},
-        '/controller native > /output/native.csv 2> /output/native.err\necho $? > /output/controller.rc\n',
+    guest(work,out,args.native_image.resolve(),native_files,native_command,
         'native',memory_mib=2048,timeout_seconds=180)
     report(out,args.csv,return_deltas=args.return_deltas)
+    if args.pressure_workload:
+        from runtime.measure.native_pressure import report as pressure_report
+        with args.csv.open('a') as stream:
+            writer=csv.writer(stream,lineterminator='\n')
+            for arm in ['task','native']:
+                writer.writerow(['pressure_'+arm+'_integrity_rounds',pressure_report(out,arm),
+                    'rounds','file/pipe/mapped bytes and child status; ready PID and successful drain checked'])
 
 
 def report(out,destination,*,return_deltas=(0,0)):
