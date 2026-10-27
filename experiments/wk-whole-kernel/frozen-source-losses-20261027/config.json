@@ -1,0 +1,30 @@
+{
+  "source": "results/wk-20261026T031352Z/per-function.jsonl.gz",
+  "frozen": "results/u-wave04-protocol-20261026/frozen-names.json",
+  "raw": "results/wk-link-census-20261026T031352Z/frozen-source-losses-20261027",
+  "candidate_controls": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "candidate_sha256": "48ffa732befe0308cca64f8453c8584bde3dedbe98980fcc8fc55519f9234648",
+    "unrelated_progress_hunks_excluded": true
+  },
+  "whole_image_originals": 20965,
+  "whole_image_compiled": 16539,
+  "whole_image_independent_bodies": 3318,
+  "whole_image_source_closures": 3070,
+  "all_scope_tiers": "unrecorded",
+  "fully_proven": "unknown",
+  "compiler_calls": 0,
+  "new_KVM_calls": 0,
+  "scope": "source outcomes of historically bound names; no current binding replay",
+  "csv_failure_class_max_chars": 180,
+  "prior_committed_reporter_general_CSVs_unchanged": 7,
+  "new_source_frozen_tables": [
+    "frozen-source-1465.csv",
+    "frozen-source-3707.csv",
+    "frozen-source.csv"
+  ],
+  "headline_controls_passed": 5,
+  "final_entry_frozen_files_match_reported_lists": true
+}

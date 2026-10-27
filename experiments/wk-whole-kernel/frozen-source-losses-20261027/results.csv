@@ -1,0 +1,3 @@
+cohort,names,present,compiled,independent_body_verified,source_call_closures_complete,compiler_failed,body_rejected,body_not_checked,absent,successful_root_loads,entry_bindings_replayed,not_independently_verified,closure_incomplete
+3707,3707,3707,3359,2065,2029,348,209,1085,0,2050,False,1642,1678
+1465,1465,1465,1465,1435,1409,0,21,9,0,1436,False,30,56

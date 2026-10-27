@@ -17,9 +17,12 @@ def completed_status(text, current_headline, counts, report, status):
     if (report/'tiers/frozen.csv').exists():
         paragraph+=f" [Frozen-name CSV]({link}/tiers/frozen.csv)."
     blocks=text.strip().split('\n\n')if text.strip()else[current_headline]
-    blocks[0]=current_headline
+    position=next((i for i,block in enumerate(blocks) if block.startswith('Whole image:')),None)
+    if position is not None:blocks[position]=current_headline
+    elif blocks[0].startswith('Source census complete:'):blocks.insert(1,current_headline)
+    else:blocks[0]=current_headline
     blocks=[b for b in blocks if not b.startswith(('Latest completed census:','Latest census progress ('))]
-    blocks.insert(1,paragraph)
+    blocks.insert(blocks.index(current_headline)+1,paragraph)
     return '\n\n'.join(blocks)+'\n'
 
 def headline(root=ROOT):

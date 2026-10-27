@@ -11,6 +11,54 @@ OPTIONS = frozenset('ABCDEF')
 FIELDS = ['tier', 'functions', 'compiled', 'own_body_admitted', 'closure_complete', 'verified_linked']
 
 
+def frozen_source_record(name, row):
+    """Keep source proof, root-load success and missing data separate."""
+    if row is None:
+        return dict(function=name, present_in_census=0, tier='unrecorded', compiled='',
+                    independent_body_verified='', source_call_closure_complete='',
+                    body_result='absent', root_load_recorded=0,
+                    root_load_successful='', failure_class='')
+    compiled = bool(row.get('compiled'))
+    admitted = bool(row.get('admitted'))
+    result = ('admitted' if admitted else 'compiler_failure' if not compiled
+              else 'verifier_rejected' if row.get('own_body_verdict') == 'rejected'
+              else 'body_not_checked')
+    recorded = row.get('rc') is not None
+    return dict(function=name, present_in_census=1, tier=tier(row), compiled=int(compiled),
+                independent_body_verified=int(admitted),
+                source_call_closure_complete=int(bool(row.get('closure_complete'))),
+                body_result=result, root_load_recorded=int(recorded),
+                root_load_successful=int(row['rc'] == 0) if recorded else '',
+                failure_class=str(row.get('failure_cause', ''))[:180] if not admitted else '')
+
+
+def project_frozen_source(cohorts, source_rows, out):
+    summaries = []
+    for label, names in cohorts.items():
+        records = [frozen_source_record(name, source_rows.get(name)) for name in names]
+        path = out / ('frozen-source-' + label + '.csv')
+        with path.open('w') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(frozen_source_record('', None)), lineterminator='\n')
+            writer.writeheader();writer.writerows(records)
+        if path.stat().st_size > 1_000_000:raise ValueError('CSV exceeds repository limit: ' + str(path))
+        summaries.append(dict(cohort=label, names=len(names),
+            present=sum(r['present_in_census'] for r in records),
+            compiled=sum(r['compiled'] == 1 for r in records),
+            independent_body_verified=sum(r['independent_body_verified'] == 1 for r in records),
+            source_call_closures_complete=sum(r['source_call_closure_complete'] == 1 for r in records),
+            compiler_failed=sum(r['body_result'] == 'compiler_failure' for r in records),
+            body_rejected=sum(r['body_result'] == 'verifier_rejected' for r in records),
+            body_not_checked=sum(r['body_result'] == 'body_not_checked' for r in records),
+            absent=sum(r['body_result'] == 'absent' for r in records),
+            successful_root_loads=sum(r['root_load_successful'] == 1 for r in records),
+            entry_bindings_replayed=False))
+    with (out / 'frozen-source.csv').open('w') as stream:
+        if summaries:
+            writer = csv.DictWriter(stream, fieldnames=list(summaries[0]), lineterminator='\n')
+            writer.writeheader();writer.writerows(summaries)
+    return summaries
+
+
 def tier(row):
     # An old row lacking the new compiler record establishes no option tier.
     value = row.get('verifier_scope_options')
@@ -23,6 +71,12 @@ def tier(row):
 
 def project(source, entries, out, frozen=None):
     out.mkdir(parents=True, exist_ok=True)
+    cohorts = {}
+    if frozen is not None:
+        data = frozen.read_bytes()
+        cohorts = json.loads(gzip.decompress(data) if frozen.suffix == '.gz' else data)
+    wanted = set().union(*(set(names) for names in cohorts.values()))
+    source_rows = {}
     links = {}
     if entries is not None:
         with gzip.open(entries, 'rt') as stream:
@@ -39,6 +93,10 @@ def project(source, entries, out, frozen=None):
                 if name in seen:raise ValueError('duplicate census name: ' + name)
                 seen.add(name)
                 value = tier(row)
+                if name in wanted:
+                    source_rows[name] = {key: row[key] for key in (
+                        'compiled', 'admitted', 'closure_complete', 'rc',
+                        'own_body_verdict', 'failure_cause', 'verifier_scope_options') if key in row}
                 group = groups.setdefault(value, Counter())
                 record = dict(function=name, tier=value, compiled=int(bool(row.get('compiled'))),
                     own_body_admitted=int(bool(row.get('admitted'))),
@@ -64,8 +122,9 @@ def project(source, entries, out, frozen=None):
             writer.writerow(record)
     for path in parts:
         if path.stat().st_size > 1_000_000:raise ValueError('CSV exceeds repository limit: ' + str(path))
+    if frozen is not None:
+        project_frozen_source(cohorts, source_rows, out)
     if frozen is not None and entries is not None:
-        cohorts=json.loads(gzip.decompress(frozen.read_bytes()))
         summary=[]
         for label,names in cohorts.items():
             retained=0

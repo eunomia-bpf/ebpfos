@@ -1,0 +1,49 @@
+cohort,rank,body_result,failure_class,functions,examples
+3707,1,body_not_checked,dependency not compiled,1027,ZSTD_freeDStream; __UNIQUE_ID_nvidia_force_enable_hpet_379; __UNIQUE_ID_nvidia_force_enable_hpet_381
+3707,2,compiler_failure,assembly: typed CPU/context storage binding required,223,__finish_swait; __futex_queue; __kthread_parkme
+3707,3,compiler_failure,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,103,__clockevents_update_freq; __disable_irq_nosync; __irq_apply_affinity_hint
+3707,4,verifier_rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),52,_kstrtol; _kstrtoul; acpi_cpc_valid
+3707,5,verifier_rejected,loop_bound: infinite loop detected at insn #,35,__acpi_acquire_global_lock; __cyc2ns_read; __printk_cpu_sync_wait
+3707,6,verifier_rejected,pointer_provenance: # invalid mem access 'scalar',31,__kfifo_skip_r; __swiotlb_sync_single_for_cpu; __swiotlb_sync_single_for_device
+3707,7,verifier_rejected,pointer_provenance: # invalid mem access '<symbol>',30,__device_links_supplier_defer_sync; __mnt_is_readonly; amd_put_event_constraints_f17h
+3707,8,verifier_rejected,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,16,account_system_index_time; acpi_processor_power_init_bm_check; acpi_processor_throttling_init
+3707,9,body_not_checked,component_link: component unit ABI mismatch: <symbol>,14,auxv_open; environ_open; generic_file_readonly_mmap_prepare
+3707,10,verifier_rejected,pointer_provenance: # invalid mem access 'mem_or_null',14,account_process_tick; acpi_ns_get_attached_data; amd_pmu_limit_period
+3707,11,body_not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>'),12,context_equiv; ftrace_ops_set_global_filter; insn_get_length
+3707,12,compiler_failure,assembly: opcode=CLI; effect instruction requires its lowering: CLI,11,_raw_read_lock_irq; _raw_read_lock_irqsave; acpi_processor_set_throttling_fadt
+3707,13,body_not_checked,"pointer_provenance: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",9,alarmtimer_enqueue; cpufreq_driver_resolve_freq; desc_update_last_finalized
+3707,14,body_not_checked,btf_prototype: arg## fixed memory cannot erase typed write authority,7,__execute_only_pkey; __file_ref_put; branch_emulate_op
+3707,15,body_not_checked,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,7,__intel_pmu_pebs_enable; acpi_decode_space; acpi_dev_resource_io
+3707,16,compiler_failure,assembly: opcode=STI; effect instruction requires its lowering: STI,7,__cancel_work; _raw_read_unlock_irq; _raw_read_unlock_irqrestore
+3707,17,verifier_rejected,verifier_limit: The sequence of # jumps is too complex.,5,cmdline_find_option_bool; get_pi_state; lruvec_lru_size
+3707,18,verifier_rejected,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",4,__remove_shared_vm_struct; __vma_link_file; drain_zonestat
+3707,19,body_not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,3,__probestub_percpu_free_percpu; is_vmalloc_addr; is_vmalloc_or_module_addr
+3707,20,verifier_rejected,"pointer_provenance: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",3,__dec_node_page_state; __inc_node_page_state; exit_task_stack_account
+3707,21,verifier_rejected,verifier_limit: BPF program is too large. Processed # insn,3,gcd; ucs_recompose; xfeature_get_offset
+3707,22,body_not_checked,field_authority: pointer store: field authority missing for func## type=# off=# size=#,2,init_rt_rq; init_scattered_cpuid_features
+3707,23,verifier_rejected,btf_metadata: pointer store: stored value is not a BTF pointer,2,acpi_scan_add_handler; swiotlb_dev_init
+3707,24,verifier_rejected,memory_write_authority: pointer store: destination is not writable,2,ktime_get_coarse_ts64; tty_encode_baud_rate
+3707,25,verifier_rejected,no_diagnostic,2,bpf_local_irq_restore; bpf_local_irq_save
+3707,26,verifier_rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",2,LZ4_setStreamDecode; hid_compare_device_paths
+3707,27,verifier_rejected,"pointer_provenance: # pointer arithmetic on ptr_or_null_ prohibited, null-check it first",2,tick_broadcast_enter; tick_broadcast_oneshot_control
+3707,28,verifier_rejected,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",2,prb_first_valid_seq; prb_next_seq
+3707,29,verifier_rejected,"pointer_provenance: # type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",2,nbcon_enter_unsafe; nbcon_exit_unsafe
+3707,30,body_not_checked,batch_process: load preparation process killed by signal #,1,shmem_create
+3707,31,body_not_checked,call_structure: recursive call,1,clear_cpu_cap
+3707,32,body_not_checked,component_link: component unit duplicate state needs binding: init_uts_ns,1,fn_show_state
+3707,33,body_not_checked,global_linkage: load succeeded without independent global-root prototype verification,1,init_dl_rq
+3707,34,compiler_failure,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,1,__x64_sys_time
+3707,35,compiler_failure,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,1,do_sync_core
+3707,36,compiler_failure,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,1,fpu__init_cpu_xstate
+3707,37,compiler_failure,codegen: only small returns supported,1,__x64_sys_settimeofday
+3707,38,verifier_rejected,"memory_bounds: invalid access to map value, value_size=# off=# size=#",1,x86_match_min_microcode_rev
+3707,39,verifier_rejected,return_abi: At subprogram exit the register # is not a scalar value (mem_or_null),1,finish_no_open
+1465,1,verifier_rejected,loop_bound: infinite loop detected at insn #,18,__acpi_acquire_global_lock; panic_smp_self_stop; __printk_cpu_sync_wait
+1465,2,body_not_checked,btf_prototype: arg## fixed memory cannot erase typed write authority,2,__execute_only_pkey; __file_ref_put
+1465,3,body_not_checked,dependency not compiled,2,release_lbr_buffers; reserve_lbr_buffers
+1465,4,body_not_checked,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,2,rto_next_cpu; uart_update_timeout
+1465,5,verifier_rejected,verifier_limit: The sequence of # jumps is too complex.,2,get_pi_state; perf_swevent_set_period
+1465,6,body_not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,1,__probestub_percpu_free_percpu
+1465,7,body_not_checked,global_linkage: load succeeded without independent global-root prototype verification,1,init_dl_rq
+1465,8,body_not_checked,verifier_limit: BPF program is too large. Processed # insn,1,cacheinfo_amd_init_llc_id
+1465,9,verifier_rejected,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1,account_system_index_time
