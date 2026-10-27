@@ -1,0 +1,2 @@
+PID,state,options,start_available_GB,minimum_available_before_each_full_audit_GB,new_compiler_calls,new_KVM_runs,defaults_changed,final_tiers_recorded
+208620,waiting for finished option comparisons,A B C,16,6,0,0,False,False

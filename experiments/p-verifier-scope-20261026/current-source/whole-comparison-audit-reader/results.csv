@@ -1,0 +1,4 @@
+option,observations,body_gains,body_losses,changed_bodies,actual_witness_loads,named_raw_successes_in_witnesses,reader_KVM_runs,compiler_calls,whole_image_option_gain_measured,final_tiers_recorded
+A,563,5,30,35,35,7,0,0,False,False
+B,144,0,0,0,0,0,0,0,False,False
+C,97,0,0,0,0,0,0,0,False,False

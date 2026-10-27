@@ -1,0 +1,10 @@
+option,cohort,names,source_names_present,baseline_compiled,baseline_body_proofs,added_observations,added_body_gains,added_body_losses,binding_replay
+A,old,3707,3707,3359,2065,14,2,1,False
+A,new,1465,1465,1465,1435,0,0,0,False
+A,current_1997,1997,1997,1997,1962,13,0,4,False
+B,old,3707,3707,3359,2065,0,0,0,False
+B,new,1465,1465,1465,1435,0,0,0,False
+B,current_1997,1997,1997,1997,1962,0,0,0,False
+C,old,3707,3707,3359,2065,0,0,0,False
+C,new,1465,1465,1465,1435,0,0,0,False
+C,current_1997,1997,1997,1997,1962,0,0,0,False

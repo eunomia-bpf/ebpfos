@@ -1,0 +1,36 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "fixed_prefix": "results/p-verifier-scope-20261026/A602-B577-C698-20261027",
+  "raw": "results/p-verifier-scope-20261026/whole-comparison-audit-reader-20261027",
+  "new_observations": 804,
+  "baseline_functions": 21594,
+  "baseline_body_proofs": 3376,
+  "reader_KVM_runs": 0,
+  "compiler_calls": 0,
+  "whole_image_option_gain_measured": false,
+  "final_tiers_recorded": false,
+  "completion_config": "experiments/p-verifier-scope-20261026/current-source/whole-comparison-audit-reader/completion-config.json",
+  "host_controls": 5,
+  "actual_witness_triplets": 35,
+  "baseline_join_reproduced": true,
+  "current_1997_names_match": true,
+  "completion_reader": {
+    "PID": 208620,
+    "argv": [
+      "/usr/bin/python3",
+      "tools/eval/whole_image/scope_audit.py",
+      "--config",
+      "experiments/p-verifier-scope-20261026/current-source/whole-comparison-audit-reader/completion-config.json",
+      "--raw",
+      "results/p-verifier-scope-20261026/whole-image-body-audit",
+      "--out",
+      "experiments/p-verifier-scope-20261026/current-source/whole-image-body-audit",
+      "--wait"
+    ],
+    "free_g": "               total        used        free      shared  buff/cache   available\nMem:              31          15           0           0          16          16\nSwap:              0           0           0\n",
+    "available_GB": 16,
+    "at": 1793103154.6342733,
+    "minimum_available_before_each_full_audit_GB": 6,
+    "prior_waiting_PID": 204547
+  }
+}

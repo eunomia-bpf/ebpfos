@@ -1,0 +1,6 @@
+test,passed,kind,KVM_runs
+zero root return is no body proof,True,synthetic host control,0
+admission requires named success,True,synthetic host control,0
+helper and other-load proof included,True,synthetic host control,0
+changed inventory refused,True,synthetic host control,0
+collected proof keeps actual root outcome,True,synthetic host control,0
