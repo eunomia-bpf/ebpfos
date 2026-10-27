@@ -16,3 +16,14 @@ In the staged plan:
   For large populations, migration runs per object on first access, using a version tag. The path is not implemented yet. Until it is, a layout change is refused at link time.
 - For a changed version, the differential contract requires that every effect that depends on the change stays within the original's effects.
 - Versions that run at the same time, per process or per object, must agree on the locks, RCU, reference counts and field invariants of the objects they share. The co-running compatibility check refuses a binding that does not.
+
+## When a shared layout must change (supplement, 2026-10-27)
+
+Most versions change no layout: data stays in place and nothing moves. When a new version needs a shared type to change, the options are tried in this order:
+
+1. **Same fields, different offsets** (a version compiled against an older or newer layout). The field accesses are relocated at load time against the running kernel's BTF, using standard CO-RE relocations from libbpf. A native version is simply rebuilt against the current headers.
+2. **Added fields.** The new fields go into a side table keyed by the object, like livepatch shadow variables, so existing objects are not moved. They are created on first use and freed with the object.
+3. **Changed meaning or representation.** The migration epoch runs: quiesce, migrate every live object with the BTF-generated migration, publish every user together, and roll back on failure. For large populations, objects are migrated one at a time on first access, with a version tag.
+4. **Otherwise** the link is refused.
+
+Only steps 2 and 3 do any work at run time, and only at link or update time or on an object's first access. Nothing is added to ordinary calls.
