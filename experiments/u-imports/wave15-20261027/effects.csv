@@ -1,0 +1,5 @@
+function,comparison,allowed,checkable,identical_ir,reason,study_allowance,body_executed
+serio_match_port,unchanged_source,True,True,True,differential_effects_within_contract,False,False
+serio_match_port,tagged_preparation,True,True,True,differential_effects_within_contract,False,False
+vfs_get_fsid,unchanged_source,True,True,True,differential_effects_within_contract,False,False
+vfs_get_fsid,tagged_preparation,True,True,True,differential_effects_within_contract,False,False

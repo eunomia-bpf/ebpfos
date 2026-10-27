@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_object_layout.h"
+#include "source_write_identity.h"
 #include "llvm/ADT/StringMap.h"
 #include "llvm/ADT/ScopeExit.h"
 #include <optional>
@@ -19,6 +20,7 @@ class SourceAccessStorage {
   std::function<bool(llvm::Type *,unsigned)> physical;
   llvm::StringMap<llvm::SmallVector<llvm::DICompositeType *,2>> declarations;
   llvm::DenseMap<llvm::StructType *,unsigned> roots;
+  SourceWriteIdentity nominalWrites;
   unsigned root(llvm::StructType *record) {
     using namespace llvm;
     auto found=roots.find(record);
@@ -46,7 +48,7 @@ class SourceAccessStorage {
 public:
   SourceAccessStorage(llvm::Module &module,ImageTypes &types,
       std::function<bool(llvm::Type *,unsigned)> physical)
-      :types(types),physical(std::move(physical)) {
+      :types(types),physical(std::move(physical)),nominalWrites(module) {
     llvm::DebugInfoFinder debug;debug.processModule(module);
     for(auto *type:debug.types())
       if(auto *record=llvm::dyn_cast<llvm::DICompositeType>(type);
@@ -72,7 +74,11 @@ public:
         Type *source=gep->getSourceElementType();
         while(auto *array=dyn_cast<ArrayType>(source))source=array->getElementType();
         if(auto *record=dyn_cast<StructType>(source))
-          if(unsigned id=root(record))result.insert(id);
+          // This inventory can widen authority under F. A conflicting source
+          // argument and GEP name must not authorize either an inferred cast
+          // or a layout alias. Exact field declarations below are unchanged.
+          if(!nominalWrites.conflictingRecord(address,record,types.layout))
+            if(unsigned id=root(record))result.insert(id);
         pending.push_back(gep->getPointerOperand());
       } else if(auto *cast=dyn_cast<BitCastOperator>(value))
         pending.push_back(cast->getOperand(0));

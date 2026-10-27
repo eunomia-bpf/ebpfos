@@ -1,0 +1,3 @@
+arm,functions,rows,typed_rows,typed_functions,function_type_pairs,unresolved_rows,opaque_effect_rows,BPF_admission_replayed
+before,20965,191837,44504,7847,12553,26934,120399,False
+after,20965,191453,44057,7831,12352,26997,120399,False

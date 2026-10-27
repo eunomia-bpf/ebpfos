@@ -37,6 +37,16 @@ leading object does not identify that object as the enclosing write owner.
 This is input collection for option F, without field grants, pointer facts or
 an F reliance record. [Whole-image comparison and CSV](../../../experiments/u-imports/written-types-20261026/analysis.md).
 
+When an equal-sized LLVM GEP record name conflicts with an original argument's
+debug record, the type inventory withholds that inferred name, including through
+pointer joins. Layout sharing and explicit source casts can produce the same
+optimized IR; neither supplies nominal identity from the GEP spelling alone.
+Independent argument/global bindings remain available, and otherwise the write
+stays unresolved. Ordinary exact declarations retain their earlier behavior and
+their nominal-type limitations. The corrected F inventory is required before
+new type-wide permissions are requested. [Whole-source and frozen-list
+comparison](../../../experiments/u-imports/wave15-20261027/analysis.md).
+
 The opt-in `effects/type_authority.cpp` candidate consumes that original
 inventory, the existing exact table and a table of requested destinations:
 

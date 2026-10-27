@@ -1,0 +1,3 @@
+cohort,function,id,own_verdict,complete_verdict,matched_fields,all_fields_equal,raw_archive,new_KVM_run
+WK,serio_match_port,19156,rejected,verifier_failure,8,True,results/wk-ready-shared-fields-20261026-wave20/kvm/batch-034e684e332442968d62347327d4301b-0-0-output.tar.gz,False
+C,vfs_get_fsid,14224,admitted,verifier_failure,8,True,results/p-verifier-scope-20261026/C-whole-width/kvm/batch-c7bc172650fd4e0faf0ca60ffe7b6f1b-0-0-output.tar.gz,False

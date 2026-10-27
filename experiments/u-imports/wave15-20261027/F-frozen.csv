@@ -1,0 +1,3 @@
+list,names,source_functions_present,missing_source_functions,ordinary_scalar_equal,ordinary_sites_equal,ordinary_fields_equal,source_type_pairs_before,source_type_pairs_after,withheld_pairs,new_type_pairs,reason,BPF_admission_replayed,in_place_binding
+3707,3707,3707,0,True,True,True,822,804,18,0,ambiguous source/IR nominal identities withheld,False,False
+1465,1465,1465,0,True,True,True,230,218,12,0,ambiguous source/IR nominal identities withheld,False,False

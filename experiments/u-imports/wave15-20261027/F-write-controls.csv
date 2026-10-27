@@ -1,0 +1,13 @@
+check,passed,verifier_runs
+unchanged_scalar.tsv,1,0
+unchanged_sites.tsv,1,0
+unchanged_fields.tsv,1,0
+read_grants_no_written_type,1,0
+ordinary_source_write,1,0
+unbounded_index_still_names_type,1,0
+loaded_pointer_names_pointee_only,1,0
+pointer_store_names_container_only,1,0
+wide_copy_names_destination_type,1,0
+erased_pointer_stays_unresolved,1,0
+leading_object_does_not_name_enclosing_write,1,0
+opaque_writer_stays_explicit,1,0
