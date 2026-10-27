@@ -1,0 +1,10 @@
+option,list,names,inventory_present,compiled,additional_compiler_losses,body_admission_replayed,entry_bindings_replayed
+A,old,3707,3707,3359,0,False,False
+A,new,1465,1465,1465,0,False,False
+A,current_1997,1997,1997,1997,0,False,False
+B,old,3707,3707,3359,0,False,False
+B,new,1465,1465,1465,0,False,False
+B,current_1997,1997,1997,1997,0,False,False
+C,old,3707,3707,3388,0,False,False
+C,new,1465,1465,1465,0,False,False
+C,current_1997,1997,1997,1997,0,False,False

@@ -1,0 +1,4 @@
+files,differences,identity_unchanged,compiler_units,recorded_retries,resumed_pending,terminal_retry_members_retained,additional_retry_pass,workers,total_P_worker_limit,guest_jobs,new_compiler_builds,reader_KVM_runs,final_tiers_recorded,at,option,start_available_GB,additional_compiler_losses,whole_image_gain_measured
+53153,0,True,17025,239,229,10,False,5,14,1,0,0,False,1793100877.5472033,A,26,0,False
+52132,0,True,17026,101,68,33,False,2,14,1,0,0,False,1793100992.373924,B,25,0,False
+44145,0,True,17355,340,334,6,False,7,14,1,0,0,False,1793100928.7031813,C,25,0,False

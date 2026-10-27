@@ -165,6 +165,13 @@ and a later compiler stop retains its own diagnostic. Counts for changed
 instructions stay unknown unless measured; before counts are not carried over.
 This reporting step preserves verifier outcomes and recorded scope options.
 
+`scope_measure.py --resume-preparation-retries` resumes an interrupted host
+retry pass in the selected `--jobs` pool. It requires saved retry membership
+and refuses unfinished first-pass work outside that set. Completed preparations
+and terminal retry failures are retained; remaining members receive their
+unfinished retry, with no additional retry pass. This changes host scheduling
+only, and preserves compiler inputs, command time limits and verifier settings.
+
 `scope_failures.py` accepts `include_helpers: true` for a completed census.
 It checks every prepared function has an outcome, then ranks original,
 helper and combined first stops separately. Root load success follows the

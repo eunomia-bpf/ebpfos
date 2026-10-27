@@ -1,0 +1,86 @@
+{
+  "raw": "results/p-verifier-scope-20261026/all-retry-pool-20261027",
+  "source": "results/wk-20261026T031352Z",
+  "first_pass_affected": {
+    "A": 15247,
+    "B": 13977,
+    "C": 6140
+  },
+  "recorded_host_retries": {
+    "A": 239,
+    "B": 101,
+    "C": 340
+  },
+  "workers": {
+    "A": 5,
+    "B": 2,
+    "C": 7
+  },
+  "total_workers": 14,
+  "recorded_retry_members": 680,
+  "resumed_pending_at_starts": 631,
+  "terminal_retry_members_retained": 49,
+  "files_preserved": 149430,
+  "compiled_unit_versions_preserved": 51406,
+  "command_timeouts_unchanged": true,
+  "verifier_settings_unchanged": true,
+  "additional_retry_pass": false,
+  "new_compiler_builds": 0,
+  "reader_KVM_runs": 0,
+  "host_tests": 10,
+  "live_full_frozen_lists": [
+    3707,
+    1465,
+    1997
+  ],
+  "whole_image_gain_measured": false,
+  "option_defaults_changed": false,
+  "final_tiers_recorded": false,
+  "stock_256_replay": false,
+  "image_subprogram_limit": 2048,
+  "first_snapshot_incomplete": true,
+  "active_processes": [
+    {
+      "option": "A",
+      "supervisor_PID": 103683,
+      "supervisor_PPID": 1,
+      "measurement_PID": 103685,
+      "workers": 5,
+      "guest_jobs": 1,
+      "start_available_GB": 26,
+      "state": "resuming recorded host retries",
+      "compiler_inputs_unchanged": true,
+      "additional_retry_pass": false
+    },
+    {
+      "option": "B",
+      "supervisor_PID": 103961,
+      "supervisor_PPID": 1,
+      "measurement_PID": 103963,
+      "workers": 2,
+      "guest_jobs": 1,
+      "start_available_GB": 25,
+      "state": "resuming recorded host retries",
+      "compiler_inputs_unchanged": true,
+      "additional_retry_pass": false
+    },
+    {
+      "option": "C",
+      "supervisor_PID": 104027,
+      "supervisor_PPID": 1,
+      "measurement_PID": 104029,
+      "workers": 7,
+      "guest_jobs": 1,
+      "start_available_GB": 25,
+      "state": "resuming recorded host retries",
+      "compiler_inputs_unchanged": true,
+      "additional_retry_pass": false
+    }
+  ],
+  "recorded_at": 1793101173.835586,
+  "compiler_binaries_unchanged": true,
+  "first_pass_host_timeouts": 680,
+  "first_pass_killed_tools": 0,
+  "timeout_stage": "compiled-dependencies",
+  "performance_gain_measured": false
+}

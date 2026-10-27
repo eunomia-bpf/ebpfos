@@ -1,0 +1,2 @@
+first_B_snapshot_selected_files,first_snapshot_complete,corrected_first_B_snapshot_files,measurement_data_removed,reason
+812241,False,52041,0,exclude per-provider symbol-query logs; snapshot was incomplete

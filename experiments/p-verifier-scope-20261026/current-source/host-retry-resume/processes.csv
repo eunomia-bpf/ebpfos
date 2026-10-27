@@ -1,0 +1,4 @@
+option,supervisor_PID,supervisor_PPID,measurement_PID,workers,guest_jobs,start_available_GB,state,compiler_inputs_unchanged,additional_retry_pass
+A,103683,1,103685,5,1,26,resuming recorded host retries,True,False
+B,103961,1,103963,2,1,25,resuming recorded host retries,True,False
+C,104027,1,104029,7,1,25,resuming recorded host retries,True,False

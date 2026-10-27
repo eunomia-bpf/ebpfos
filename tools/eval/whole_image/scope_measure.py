@@ -77,6 +77,22 @@ def restore_compiler_states(rows, before, inputs, option, load_outcome):
         rows[index]['instructions'] = previous.get('instructions') if unchanged else None
 
 
+def preparation_retry_resume(raw, rows, selected):
+    """Resume unfinished members of an already started host retry pass."""
+    recorded = set()
+    for path in (raw/'preparation-retries').glob('*/failures.json.gz'):
+        with gzip.open(path, 'rt') as stream:
+            recorded.update(map(int, json.load(stream)))
+    if not recorded or not recorded <= set(selected):
+        raise ValueError('resume requires a recorded retry pass for this selection')
+    pending = {index for index in selected
+               if rows[index]['compiled'] and rows[index]['verification'] == 'pending'}
+    if pending-recorded:
+        raise ValueError('unfinished first-pass preparations remain outside the retry pass')
+    return dict(recorded_ids=sorted(recorded), pending_ids=sorted(pending),
+                completed_retry_members=len(recorded-pending), additional_retry_pass=False)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['config','compiled','variants','inputs','work','raw','report']:
@@ -87,11 +103,15 @@ def main():
     p.add_argument('--compiler-baseline',action='store_true',help='Measure variant now; compare only after baseline KVM completes')
     p.add_argument('--compare-only',action='store_true',help='Join completed affected loads with the completed baseline')
     p.add_argument('--wait-for-results',action='store_true',help='Wait for both completed reports before a comparison-only join')
+    p.add_argument('--resume-preparation-retries',action='store_true',
+        help='Resume an interrupted host retry pass without retrying terminal stops again')
     p.add_argument('--affected',type=Path,help='Actual compiled-import dependency scan; retains source closure accounting')
     p.add_argument('--prepared-source',type=Path,help='Complete prepared variant for the baseline source-link path')
     p.add_argument('--codegen',type=Path,help='Measured instruction-selection repair; retain every other baseline tool')
     p.add_argument('--jobs',type=int,default=4);p.add_argument('--guest-jobs',type=int,default=2)
     a=p.parse_args();config=json.loads(a.config.read_text());source=Path(config['source_run']).resolve()
+    if a.resume_preparation_retries and (not a.compiler_baseline or a.compare_only or a.leaf_controls):
+        p.error('retry resumption requires a full compiler-baseline measurement')
     if a.compare_only and(a.compiler_baseline or a.leaf_controls):p.error('comparison requires a completed full baseline')
     if a.wait_for_results and not a.compare_only:p.error('waiting is only for the comparison-only join')
     if not a.leaf_controls and not a.prepared_source:p.error('whole-image comparison requires the complete prepared variant')
@@ -281,8 +301,14 @@ def main():
             lambda index:gzip.decompress((raw/'objects'/(str(index)+'.o.gz')).read_bytes()))
         packed(raw/'load-dependency-refusals.json.gz',dict(scope='existing emitted-call dependency check; no verifier rejection',rows=refused))
         print('scope preparation',len(selected),'affected units;',recovered,'retained outcomes;',len(refused),'known missing-call refusals',flush=True)
+        if a.resume_preparation_retries:
+            resumed=preparation_retry_resume(raw,rows,selected)
+            packed(raw/'preparation-retry-resume.json.gz',resumed)
+            print('resume',len(resumed['pending_ids']),'unfinished host retries;',
+                resumed['completed_retry_members'],'terminal retry outcomes retained',flush=True)
         runner.assemble_all(build,raw,a.prepared_source,list(graph.values()),rows,a.jobs,
-            indices=selected,standalone_units=a.leaf_controls)
+            indices=selected,standalone_units=a.leaf_controls,
+            retry_resources=not a.resume_preparation_retries)
         ready=[index for index in selected if rows[index]['verification']=='ready']
         verification=verify(build,raw,ready,rows,work/'guests',a.module,a.guest_jobs)
         # Ready-object batches can finish while preparation is still running.

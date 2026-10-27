@@ -1,0 +1,6 @@
+control,passed,synthetic
+preserve completed preparation and terminal retry results,True,True
+refuse resumption without a recorded retry pass,True,True
+refuse unfinished first-pass work outside retry membership,True,True
+do not give completed retries another attempt,True,True
+six existing compiler-state controls,True,True

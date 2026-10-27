@@ -1,7 +1,53 @@
 import copy
+import gzip
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
-from scope_measure import restore_compiler_states
+from scope_measure import preparation_retry_resume, restore_compiler_states
+
+
+class PreparationRetryResume(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory(dir='/var/tmp')
+        self.raw = Path(self.directory.name)
+        self.rows = {1: dict(compiled=True, verification='pending'),
+                     2: dict(compiled=True, verification='ready'),
+                     3: dict(compiled=True, verification='link_failure'),
+                     4: dict(compiled=False, verification='pending')}
+
+    def tearDown(self):
+        self.directory.cleanup()
+
+    def archive(self, indices):
+        path = self.raw/'preparation-retries/pass/failures.json.gz'
+        path.parent.mkdir(parents=True)
+        path.write_bytes(gzip.compress(json.dumps({i: dict(rc=124) for i in indices}).encode()))
+
+    def test_pending_retries_resume_and_terminal_outcomes_are_unchanged(self):
+        self.archive([1, 2, 3])
+        before = copy.deepcopy(self.rows)
+        result = preparation_retry_resume(self.raw, self.rows, self.rows)
+        self.assertEqual(result, dict(recorded_ids=[1, 2, 3], pending_ids=[1],
+            completed_retry_members=2, additional_retry_pass=False))
+        self.assertEqual(self.rows, before)
+
+    def test_without_a_recorded_pass_resumption_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'recorded retry pass'):
+            preparation_retry_resume(self.raw, self.rows, self.rows)
+
+    def test_an_unfinished_first_pass_cannot_skip_its_retry(self):
+        self.archive([2, 3])
+        with self.assertRaisesRegex(ValueError, 'unfinished first-pass'):
+            preparation_retry_resume(self.raw, self.rows, self.rows)
+
+    def test_finished_retries_do_not_receive_another_attempt(self):
+        self.archive([1, 2, 3])
+        self.rows[1]['verification'] = 'link_failure'
+        result = preparation_retry_resume(self.raw, self.rows, self.rows)
+        self.assertEqual(result['pending_ids'], [])
+        self.assertEqual(result['completed_retry_members'], 3)
 
 
 class ScopeCompilerStates(unittest.TestCase):
