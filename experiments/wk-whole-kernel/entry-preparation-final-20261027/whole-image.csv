@@ -1,0 +1,76 @@
+kind,failure_class,functions,scope
+stop,missing_compiled_dependency,7279,completed entry preparation
+stop,source compiler failure,4426,completed source compilation
+stop,incompatible logical source prototype,3321,completed entry preparation
+stop,no_entry_trace_site,639,completed entry preparation
+stop,replacement_result_not_scalar_or_void,446,completed entry preparation
+stop,outside_live_core_text,375,completed entry preparation
+stop,native_register_limit,200,completed entry preparation
+stop,address_field_layout,174,completed entry preparation
+stop,missing_source_or_native_entry,122,completed entry preparation
+stop,logical_argument_layout,106,completed entry preparation
+stop,RuntimeError: unresolved support has no removable root; no subset is emitted,97,completed entry preparation
+stop,incompatible compiled packet transport: shmem_write_begin,84,completed entry preparation
+stop,native_entry_identity,73,completed entry preparation
+stop,packet_address_descriptor,66,completed entry preparation
+stop,physical_result_register,63,completed entry preparation
+stop,emitted_native_contract_argument_0,62,completed entry preparation
+stop,emitted_native_contract_argument_requirement_1,44,completed entry preparation
+stop,emitted_native_contract_argument_requirement_0,40,completed entry preparation
+stop,packet_descriptor,39,completed entry preparation
+stop,native_omits_used_formal,38,completed entry preparation
+stop,source_prototype_layout,37,completed entry preparation
+stop,emitted_native_contract_argument_1,27,completed entry preparation
+stop,result_register_type,19,completed entry preparation
+stop,logical_result_layout,15,completed entry preparation
+stop,used_pointer_became_scalar,13,completed entry preparation
+stop,existing_packed_callers,12,completed entry preparation
+stop,incompatible compiled packet transport: report_descriptor_read,12,completed entry preparation
+stop,incompatible compiled packet transport: verbose,12,completed entry preparation
+stop,emitted_native_contract_argument_2,10,completed entry preparation
+stop,incompatible compiled packet transport: __probestub_devres_log,9,completed entry preparation
+stop,needs_register_abi_lowering,8,completed entry preparation
+stop,incompatible compiled packet transport: acpi_ex_system_io_space_handler,6,completed entry preparation
+stop,incompatible compiled packet transport: xstateregs_set,5,completed entry preparation
+stop,incompatible compiled packet transport: ZSTD_findFrameSizeInfo,5,completed entry preparation
+stop,emitted_native_contract_argument_3,5,completed entry preparation
+stop,incompatible compiled packet transport: vgacon_build_attr,5,completed entry preparation
+stop,incompatible compiled packet transport: acpi_ev_get_gpe_device,5,completed entry preparation
+stop,incompatible compiled packet transport: sysfs_bin_attr_simple_read,5,completed entry preparation
+stop,emitted_native_contract_argument_requirement_2,4,completed entry preparation
+stop,register_type,4,completed entry preparation
+stop,nonregister_argument,4,completed entry preparation
+stop,incompatible compiled packet transport: find_entry,3,completed entry preparation
+stop,incompatible compiled packet transport: acpi_pcc_address_space_handler,3,completed entry preparation
+stop,argument_register_type,3,completed entry preparation
+stop,incompatible compiled packet transport: ebpfos_kop_xadd64_emit_x86,2,completed entry preparation
+stop,packet_native_type,2,completed entry preparation
+stop,incompatible compiled packet transport: setup_data_data_read,2,completed entry preparation
+stop,incompatible compiled packet transport: pidfs_xattr_get,2,completed entry preparation
+stop,incompatible compiled packet transport: kernfs_vfs_xattr_get,2,completed entry preparation
+stop,incompatible compiled packet transport: acpi_cmos_rtc_space_handler,2,completed entry preparation
+stop,incompatible compiled packet transport: n_null_read,2,completed entry preparation
+stop,incompatible compiled packet transport: core_cpus_read,2,completed entry preparation
+stop,"error: kernel-src/arch/x86/lib/csum-partial_64.c:44:0: in function csum_partial i32 (ptr, i32, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",2,completed entry preparation
+stop,incompatible compiled packet transport: ftrace_cpudump_callback,2,completed entry preparation
+stop,incompatible compiled packet transport: ebpfos_kop_pushf64_emit_x86,1,completed entry preparation
+stop,incompatible compiled packet transport: ptr_tag_emit_x86,1,completed entry preparation
+stop,incompatible compiled packet transport: shmem_write_end,1,completed entry preparation
+stop,incompatible compiled packet transport: smp_text_poke_batch_add,1,completed entry preparation
+stop,incompatible compiled packet transport: path_check_mount,1,completed entry preparation
+stop,incompatible compiled packet transport: __d_add,1,completed entry preparation
+stop,emitted_native_contract_argument_requirement_3,1,completed entry preparation
+stop,incompatible compiled packet transport: HUF_decompress1X2_usingDTable_internal_bmi2,1,completed entry preparation
+stop,incompatible compiled packet transport: HUF_decompress4X2_usingDTable_internal_bmi2,1,completed entry preparation
+stop,incompatible compiled packet transport: acpi_table_show,1,completed entry preparation
+stop,incompatible compiled packet transport: package_cpus_list_read,1,completed entry preparation
+stop,incompatible compiled packet transport: hex_string,1,completed entry preparation
+stop,incompatible compiled packet transport: __probestub_cpuhp_multi_enter,1,completed entry preparation
+stop,scalar_register_width,1,completed entry preparation
+stop,incompatible compiled packet transport: ftrace_mod_callback,1,completed entry preparation
+stop,incompatible compiled packet transport: ftrace_trace_onoff_callback,1,completed entry preparation
+stop,incompatible compiled packet transport: find_event_field,1,completed entry preparation
+stop,emitted_native_contract_argument_4,1,completed entry preparation
+stop,incompatible compiled packet transport: btf_find_struct_field,1,completed entry preparation
+stop,incompatible compiled packet transport: btf_show_start_type,1,completed entry preparation
+pending runtime,emitted entry; runtime result pending,3000,entry emission only; no new binding claim

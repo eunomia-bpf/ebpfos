@@ -1,0 +1,1801 @@
+function,compiled,entry_emitted,stage,reason,entry_runtime_checked,tier
+FSE_isError,1,1,entry_emitted,,,unrecorded
+FSE_versionNumber,1,1,entry_emitted,,,unrecorded
+HUF_isError,1,1,entry_emitted,,,unrecorded
+HUF_selectDecoder,1,1,entry_emitted,,,unrecorded
+LZ4_setStreamDecode,1,1,entry_emitted,,,unrecorded
+ZSTD_DCtx_getParameter,1,1,entry_emitted,,,unrecorded
+ZSTD_DCtx_setFormat,1,1,entry_emitted,,,unrecorded
+ZSTD_DCtx_setMaxWindowSize,1,1,entry_emitted,,,unrecorded
+ZSTD_DCtx_setParameter,1,1,entry_emitted,,,unrecorded
+ZSTD_DDict_dictSize,1,1,entry_emitted,,,unrecorded
+ZSTD_DStreamInSize,1,1,entry_emitted,,,unrecorded
+ZSTD_DStreamOutSize,1,1,entry_emitted,,,unrecorded
+ZSTD_decodingBufferSize_min,1,1,entry_emitted,,,unrecorded
+ZSTD_decompress,1,1,entry_emitted,,,unrecorded
+ZSTD_estimateDCtxSize,1,1,entry_emitted,,,unrecorded
+ZSTD_estimateDDictSize,1,1,entry_emitted,,,unrecorded
+ZSTD_estimateDStreamSize,1,1,entry_emitted,,,unrecorded
+ZSTD_frameHeaderSize_internal,1,1,entry_emitted,,,unrecorded
+ZSTD_freeDStream,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+ZSTD_getDictID_fromDDict,1,1,entry_emitted,,,unrecorded
+ZSTD_getDictID_fromDict,1,1,entry_emitted,,,unrecorded
+ZSTD_getErrorCode,1,1,entry_emitted,,,unrecorded
+ZSTD_getcBlockSize,1,1,entry_emitted,,,unrecorded
+ZSTD_isError,1,1,entry_emitted,,,unrecorded
+ZSTD_isFrame,1,1,entry_emitted,,,unrecorded
+ZSTD_isSkippableFrame,1,1,entry_emitted,,,unrecorded
+ZSTD_nextInputType,1,1,entry_emitted,,,unrecorded
+ZSTD_nextSrcSizeToDecompress,1,1,entry_emitted,,,unrecorded
+ZSTD_resetDStream,1,1,entry_emitted,,,unrecorded
+ZSTD_sizeof_DCtx,1,1,entry_emitted,,,unrecorded
+ZSTD_sizeof_DDict,1,1,entry_emitted,,,unrecorded
+ZSTD_sizeof_DStream,1,1,entry_emitted,,,unrecorded
+ZSTD_versionNumber,1,1,entry_emitted,,,unrecorded
+__UNIQUE_ID_force_disable_hpet_msi_403,1,1,entry_emitted,,,unrecorded
+__UNIQUE_ID_nvidia_force_enable_hpet_379,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_nvidia_force_enable_hpet_381,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_nvidia_force_enable_hpet_383,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_nvidia_force_enable_hpet_385,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_nvidia_force_enable_hpet_387,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_nvidia_force_enable_hpet_389,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_nvidia_force_enable_hpet_391,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_nvidia_force_enable_hpet_393,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_nvidia_force_enable_hpet_395,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_nvidia_force_enable_hpet_397,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_nvidia_force_enable_hpet_399,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_old_ich_force_enable_hpet_367,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_old_ich_force_enable_hpet_369,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_old_ich_force_enable_hpet_user_357,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_old_ich_force_enable_hpet_user_359,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_old_ich_force_enable_hpet_user_361,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_old_ich_force_enable_hpet_user_363,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_old_ich_force_enable_hpet_user_365,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_vt8237_force_enable_hpet_371,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_vt8237_force_enable_hpet_373,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__UNIQUE_ID_vt8237_force_enable_hpet_375,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__account_locked_vm,1,1,entry_emitted,,,unrecorded
+__accumulate_pelt_segments,1,1,entry_emitted,,,unrecorded
+__acpi_acquire_global_lock,1,1,entry_emitted,,,unrecorded
+__acpi_release_global_lock,1,1,entry_emitted,,,unrecorded
+__arch_override_mprotect_pkey,1,1,entry_emitted,,,unrecorded
+__bitmap_equal,1,0,entry_site,no_entry_trace_site,,unrecorded
+__bitmap_intersects,1,0,entry_site,no_entry_trace_site,,unrecorded
+__bitmap_or_equal,1,0,entry_site,no_entry_trace_site,,unrecorded
+__bitmap_subset,1,0,entry_site,no_entry_trace_site,,unrecorded
+__bitmap_weight,1,0,entry_site,no_entry_trace_site,,unrecorded
+__bitmap_weight_and,1,0,entry_site,no_entry_trace_site,,unrecorded
+__bitmap_weight_andnot,1,0,entry_site,no_entry_trace_site,,unrecorded
+__bpf_arch_ibpb,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__bpf_call_base,1,1,entry_emitted,,,unrecorded
+__bpf_dynptr_is_rdonly,1,1,entry_emitted,,,unrecorded
+__bpf_dynptr_size,1,1,entry_emitted,,,unrecorded
+__bpf_prog_ret0_warn,1,1,entry_emitted,,,unrecorded
+__bpf_prog_ret1,1,1,entry_emitted,,,unrecorded
+__bpf_trap,1,1,entry_emitted,,,unrecorded
+__cancel_work,0,0,source compiler,assembly: opcode=STI; effect instruction requires its lowering: STI,,unrecorded
+__checkparam_dl,1,1,entry_emitted,,,unrecorded
+__clockevents_update_freq,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+__cond_resched_lock,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__cond_resched_rwlock_read,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__cond_resched_rwlock_write,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__copy_overflow,1,1,entry_emitted,,,unrecorded
+__cpa_addr,1,1,entry_emitted,,,unrecorded
+__cyc2ns_read,1,0,entry_site,no_entry_trace_site,,unrecorded
+__d_drop,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__dec_node_page_state,1,1,entry_emitted,,,unrecorded
+__device_links_supplier_defer_sync,1,1,entry_emitted,,,unrecorded
+__die,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__disable_irq,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__disable_irq_nosync,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+__dma_need_sync,1,1,entry_emitted,,,unrecorded
+__do_softirq,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__down,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__down_interruptible,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__down_killable,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__down_timeout,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__enable_irq,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__execute_only_pkey,1,1,entry_emitted,,,unrecorded
+__file_ref_put,1,1,entry_emitted,,,unrecorded
+__file_ref_put_badval,1,0,entry_prepare,emit: physical_result_register,,unrecorded
+__finish_swait,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__flush_tlb_all,1,1,entry_emitted,,,unrecorded
+__folio_lock,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__folio_lock_killable,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__free_pages,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__ftrace_modify_code,1,0,provider-imports-0-7,incompatible logical source prototype: ftrace_rec_iter_next physical=0 discarded=0 registers=1 complete=1 source=0,,unrecorded
+__futex_queue,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__get_random_u32_below,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__get_type_size,1,1,entry_emitted,,,unrecorded
+__get_unused_fd_flags,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__hmac_sha256_init,1,1,entry_emitted,,,unrecorded
+__hrtimer_cb_get_time,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__icl_update_topdown_event,1,1,entry_emitted,,,unrecorded
+__inc_node_page_state,1,1,entry_emitted,,,unrecorded
+__init_ldsem,1,1,entry_emitted,,,unrecorded
+__init_rwsem,1,1,entry_emitted,,,unrecorded
+__init_swait_queue_head,1,1,entry_emitted,,,unrecorded
+__init_waitqueue_head,1,1,entry_emitted,,,unrecorded
+__inode_add_bytes,1,1,entry_emitted,,,unrecorded
+__inode_sub_bytes,1,1,entry_emitted,,,unrecorded
+__intel_pmu_pebs_enable,1,1,entry_emitted,,,unrecorded
+__irq_apply_affinity_hint,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+__irq_msi_compose_msg,1,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,,unrecorded
+__irq_put_desc_unlock,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+__kernel_text_address,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__kernfs_setattr,1,0,provider-imports-0-3,incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+__kfifo_len_r,1,0,entry_site,no_entry_trace_site,,unrecorded
+__kfifo_max_r,1,0,entry_site,no_entry_trace_site,,unrecorded
+__kfifo_out_linear,1,0,entry_site,no_entry_trace_site,,unrecorded
+__kfifo_out_linear_r,1,0,entry_site,no_entry_trace_site,,unrecorded
+__kfifo_skip_r,1,0,entry_site,no_entry_trace_site,,unrecorded
+__kmem_cache_empty,1,1,entry_emitted,,,unrecorded
+__kthread_bind_mask,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__kthread_parkme,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__lapic_timer_propagate_broadcast,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__lapic_update_tsc_freq,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__local_bh_enable_ip,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__mark_reg_unknown,1,0,entry_prepare,emit: logical_argument_layout,,unrecorded
+__migrate_enable,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__mmap_lock_do_trace_acquire_returned,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__mmap_lock_do_trace_released,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__mmap_lock_do_trace_start_locking,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__mnt_is_readonly,1,1,entry_emitted,,,unrecorded
+__msecs_to_jiffies,1,1,entry_emitted,,,unrecorded
+__native_set_fixmap,1,0,provider-imports-0-16,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+__native_tlb_flush_global,1,0,entry_site,no_entry_trace_site,,unrecorded
+__ndelay,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__note_gp_changes,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__ns_common_free,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__ns_common_init,1,0,provider-imports-0-6,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+__ns_tree_gen_id,1,1,entry_emitted,,,unrecorded
+__percpu_counter_compare,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__percpu_rwsem_trylock,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__prepare_to_swait,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__printk_cpu_sync_put,1,1,entry_emitted,,,unrecorded
+__printk_cpu_sync_try_get,1,1,entry_emitted,,,unrecorded
+__printk_cpu_sync_wait,1,1,entry_emitted,,,unrecorded
+__printk_deferred_enter,1,1,entry_emitted,,,unrecorded
+__printk_deferred_exit,1,1,entry_emitted,,,unrecorded
+__printk_safe_enter,1,1,entry_emitted,,,unrecorded
+__printk_safe_exit,1,1,entry_emitted,,,unrecorded
+__probestub_alarmtimer_cancel,1,1,entry_emitted,,,unrecorded
+__probestub_alarmtimer_fired,1,1,entry_emitted,,,unrecorded
+__probestub_alarmtimer_start,1,1,entry_emitted,,,unrecorded
+__probestub_alloc_vmap_area,1,1,entry_emitted,,,unrecorded
+__probestub_amd_pstate_cppc_req2,1,1,entry_emitted,,,unrecorded
+__probestub_amd_pstate_epp_perf,1,1,entry_emitted,,,unrecorded
+__probestub_amd_pstate_perf,1,1,entry_emitted,,,unrecorded
+__probestub_balance_dirty_pages,1,1,entry_emitted,,,unrecorded
+__probestub_bdi_dirty_ratelimit,1,1,entry_emitted,,,unrecorded
+__probestub_bpf_trace_printk,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_bpf_xdp_link_attach_failed,1,1,entry_emitted,,,unrecorded
+__probestub_call_function_entry,1,1,entry_emitted,,,unrecorded
+__probestub_call_function_exit,1,1,entry_emitted,,,unrecorded
+__probestub_call_function_single_entry,1,1,entry_emitted,,,unrecorded
+__probestub_call_function_single_exit,1,1,entry_emitted,,,unrecorded
+__probestub_cap_capable,1,1,entry_emitted,,,unrecorded
+__probestub_cdev_update,1,1,entry_emitted,,,unrecorded
+__probestub_console,1,1,entry_emitted,,,unrecorded
+__probestub_contention_begin,1,1,entry_emitted,,,unrecorded
+__probestub_contention_end,1,1,entry_emitted,,,unrecorded
+__probestub_cpu_frequency,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_cpu_frequency_limits,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_cpu_idle,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_cpu_idle_miss,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_cpuhp_enter,1,1,entry_emitted,,,unrecorded
+__probestub_cpuhp_exit,1,1,entry_emitted,,,unrecorded
+__probestub_cpuhp_multi_enter,1,1,entry_emitted,,,unrecorded
+__probestub_csd_function_entry,1,1,entry_emitted,,,unrecorded
+__probestub_csd_function_exit,1,1,entry_emitted,,,unrecorded
+__probestub_csd_queue_cpu,1,1,entry_emitted,,,unrecorded
+__probestub_ctime_ns_xchg,1,1,entry_emitted,,,unrecorded
+__probestub_ctime_xchg_skip,1,1,entry_emitted,,,unrecorded
+__probestub_dev_pm_qos_add_request,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_dev_pm_qos_remove_request,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_dev_pm_qos_update_request,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_devres_log,1,1,entry_emitted,,,unrecorded
+__probestub_dma_alloc,1,1,entry_emitted,,,unrecorded
+__probestub_dma_alloc_pages,1,1,entry_emitted,,,unrecorded
+__probestub_dma_alloc_sgt,1,1,entry_emitted,,,unrecorded
+__probestub_dma_alloc_sgt_err,1,1,entry_emitted,,,unrecorded
+__probestub_dma_free,1,1,entry_emitted,,,unrecorded
+__probestub_dma_free_pages,1,1,entry_emitted,,,unrecorded
+__probestub_dma_free_sgt,1,1,entry_emitted,,,unrecorded
+__probestub_dma_map_phys,1,1,entry_emitted,,,unrecorded
+__probestub_dma_map_sg,1,1,entry_emitted,,,unrecorded
+__probestub_dma_map_sg_err,1,1,entry_emitted,,,unrecorded
+__probestub_dma_sync_sg_for_cpu,1,1,entry_emitted,,,unrecorded
+__probestub_dma_sync_sg_for_device,1,1,entry_emitted,,,unrecorded
+__probestub_dma_sync_single_for_cpu,1,1,entry_emitted,,,unrecorded
+__probestub_dma_sync_single_for_device,1,1,entry_emitted,,,unrecorded
+__probestub_dma_unmap_phys,1,1,entry_emitted,,,unrecorded
+__probestub_dma_unmap_sg,1,1,entry_emitted,,,unrecorded
+__probestub_emulate_vsyscall,1,1,entry_emitted,,,unrecorded
+__probestub_error_apic_entry,1,1,entry_emitted,,,unrecorded
+__probestub_error_apic_exit,1,1,entry_emitted,,,unrecorded
+__probestub_error_report_end,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_exit_mmap,1,1,entry_emitted,,,unrecorded
+__probestub_file_check_and_advance_wb_err,1,1,entry_emitted,,,unrecorded
+__probestub_filemap_set_wb_err,1,1,entry_emitted,,,unrecorded
+__probestub_fill_mg_cmtime,1,1,entry_emitted,,,unrecorded
+__probestub_finish_task_reaping,1,1,entry_emitted,,,unrecorded
+__probestub_folio_wait_writeback,1,1,entry_emitted,,,unrecorded
+__probestub_free_vmap_area_noflush,1,1,entry_emitted,,,unrecorded
+__probestub_global_dirty_state,1,1,entry_emitted,,,unrecorded
+__probestub_guest_halt_poll_ns,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_hrtimer_cancel,1,1,entry_emitted,,,unrecorded
+__probestub_hrtimer_expire_entry,1,1,entry_emitted,,,unrecorded
+__probestub_hrtimer_expire_exit,1,1,entry_emitted,,,unrecorded
+__probestub_hrtimer_rearm,1,1,entry_emitted,,,unrecorded
+__probestub_hrtimer_setup,1,1,entry_emitted,,,unrecorded
+__probestub_hrtimer_start,1,1,entry_emitted,,,unrecorded
+__probestub_initcall_finish,1,1,entry_emitted,,,unrecorded
+__probestub_initcall_level,1,1,entry_emitted,,,unrecorded
+__probestub_initcall_start,1,1,entry_emitted,,,unrecorded
+__probestub_inode_set_ctime_to_ts,1,1,entry_emitted,,,unrecorded
+__probestub_ipi_send_cpu,1,1,entry_emitted,,,unrecorded
+__probestub_ipi_send_cpumask,1,1,entry_emitted,,,unrecorded
+__probestub_irq_handler_entry,1,1,entry_emitted,,,unrecorded
+__probestub_irq_handler_exit,1,1,entry_emitted,,,unrecorded
+__probestub_irq_matrix_alloc,1,1,entry_emitted,,,unrecorded
+__probestub_irq_matrix_alloc_managed,1,1,entry_emitted,,,unrecorded
+__probestub_irq_matrix_assign,1,1,entry_emitted,,,unrecorded
+__probestub_irq_matrix_assign_system,1,1,entry_emitted,,,unrecorded
+__probestub_irq_matrix_free,1,1,entry_emitted,,,unrecorded
+__probestub_irq_matrix_offline,1,1,entry_emitted,,,unrecorded
+__probestub_irq_matrix_online,1,1,entry_emitted,,,unrecorded
+__probestub_irq_matrix_remove_managed,1,1,entry_emitted,,,unrecorded
+__probestub_irq_matrix_remove_reserved,1,1,entry_emitted,,,unrecorded
+__probestub_irq_matrix_reserve,1,1,entry_emitted,,,unrecorded
+__probestub_irq_matrix_reserve_managed,1,1,entry_emitted,,,unrecorded
+__probestub_irq_work_entry,1,1,entry_emitted,,,unrecorded
+__probestub_irq_work_exit,1,1,entry_emitted,,,unrecorded
+__probestub_itimer_expire,1,1,entry_emitted,,,unrecorded
+__probestub_itimer_state,1,1,entry_emitted,,,unrecorded
+__probestub_kfree,1,1,entry_emitted,,,unrecorded
+__probestub_kmalloc,1,1,entry_emitted,,,unrecorded
+__probestub_kmem_cache_alloc,1,1,entry_emitted,,,unrecorded
+__probestub_kmem_cache_free,1,1,entry_emitted,,,unrecorded
+__probestub_local_timer_entry,1,1,entry_emitted,,,unrecorded
+__probestub_local_timer_exit,1,1,entry_emitted,,,unrecorded
+__probestub_mark_victim,1,1,entry_emitted,,,unrecorded
+__probestub_mem_connect,1,1,entry_emitted,,,unrecorded
+__probestub_mem_disconnect,1,1,entry_emitted,,,unrecorded
+__probestub_mm_calculate_totalreserve_pages,1,1,entry_emitted,,,unrecorded
+__probestub_mm_filemap_add_to_page_cache,1,1,entry_emitted,,,unrecorded
+__probestub_mm_filemap_delete_from_page_cache,1,1,entry_emitted,,,unrecorded
+__probestub_mm_filemap_fault,1,1,entry_emitted,,,unrecorded
+__probestub_mm_filemap_get_pages,1,1,entry_emitted,,,unrecorded
+__probestub_mm_filemap_map_pages,1,1,entry_emitted,,,unrecorded
+__probestub_mm_lru_activate,1,1,entry_emitted,,,unrecorded
+__probestub_mm_lru_insertion,1,1,entry_emitted,,,unrecorded
+__probestub_mm_migrate_pages,1,1,entry_emitted,,,unrecorded
+__probestub_mm_migrate_pages_start,1,1,entry_emitted,,,unrecorded
+__probestub_mm_page_alloc,1,1,entry_emitted,,,unrecorded
+__probestub_mm_page_alloc_extfrag,1,1,entry_emitted,,,unrecorded
+__probestub_mm_page_alloc_zone_locked,1,1,entry_emitted,,,unrecorded
+__probestub_mm_page_free,1,1,entry_emitted,,,unrecorded
+__probestub_mm_page_free_batched,1,1,entry_emitted,,,unrecorded
+__probestub_mm_page_pcpu_drain,1,1,entry_emitted,,,unrecorded
+__probestub_mm_setup_per_zone_lowmem_reserve,1,1,entry_emitted,,,unrecorded
+__probestub_mm_setup_per_zone_wmarks,1,1,entry_emitted,,,unrecorded
+__probestub_mm_shrink_slab_end,1,1,entry_emitted,,,unrecorded
+__probestub_mm_shrink_slab_start,1,1,entry_emitted,,,unrecorded
+__probestub_mm_vmscan_direct_reclaim_begin,1,1,entry_emitted,,,unrecorded
+__probestub_mm_vmscan_direct_reclaim_end,1,1,entry_emitted,,,unrecorded
+__probestub_mm_vmscan_kswapd_clear_hopeless,1,1,entry_emitted,,,unrecorded
+__probestub_mm_vmscan_kswapd_reclaim_fail,1,1,entry_emitted,,,unrecorded
+__probestub_mm_vmscan_kswapd_sleep,1,1,entry_emitted,,,unrecorded
+__probestub_mm_vmscan_kswapd_wake,1,1,entry_emitted,,,unrecorded
+__probestub_mm_vmscan_lru_isolate,1,1,entry_emitted,,,unrecorded
+__probestub_mm_vmscan_lru_shrink_active,1,1,entry_emitted,,,unrecorded
+__probestub_mm_vmscan_lru_shrink_inactive,1,1,entry_emitted,,,unrecorded
+__probestub_mm_vmscan_node_reclaim_begin,1,1,entry_emitted,,,unrecorded
+__probestub_mm_vmscan_node_reclaim_end,1,1,entry_emitted,,,unrecorded
+__probestub_mm_vmscan_reclaim_pages,1,1,entry_emitted,,,unrecorded
+__probestub_mm_vmscan_throttled,1,1,entry_emitted,,,unrecorded
+__probestub_mm_vmscan_wakeup_kswapd,1,1,entry_emitted,,,unrecorded
+__probestub_mm_vmscan_write_folio,1,1,entry_emitted,,,unrecorded
+__probestub_mmap_lock_acquire_returned,1,1,entry_emitted,,,unrecorded
+__probestub_mmap_lock_released,1,1,entry_emitted,,,unrecorded
+__probestub_mmap_lock_start_locking,1,1,entry_emitted,,,unrecorded
+__probestub_nmi_handler,1,1,entry_emitted,,,unrecorded
+__probestub_notifier_register,1,1,entry_emitted,,,unrecorded
+__probestub_notifier_run,1,1,entry_emitted,,,unrecorded
+__probestub_notifier_unregister,1,1,entry_emitted,,,unrecorded
+__probestub_oom_score_adj_update,1,1,entry_emitted,,,unrecorded
+__probestub_page_cache_async_ra,1,1,entry_emitted,,,unrecorded
+__probestub_page_cache_ra_order,1,1,entry_emitted,,,unrecorded
+__probestub_page_cache_ra_unbounded,1,1,entry_emitted,,,unrecorded
+__probestub_page_cache_sync_ra,1,1,entry_emitted,,,unrecorded
+__probestub_page_fault_kernel,1,1,entry_emitted,,,unrecorded
+__probestub_page_fault_user,1,1,entry_emitted,,,unrecorded
+__probestub_pci_hp_event,1,1,entry_emitted,,,unrecorded
+__probestub_pcie_link_event,1,1,entry_emitted,,,unrecorded
+__probestub_pcie_ltssm_state_transition,1,1,entry_emitted,,,unrecorded
+__probestub_pelt_cfs_tp,1,1,entry_emitted,,,unrecorded
+__probestub_pelt_dl_tp,1,1,entry_emitted,,,unrecorded
+__probestub_pelt_hw_tp,1,1,entry_emitted,,,unrecorded
+__probestub_pelt_irq_tp,1,1,entry_emitted,,,unrecorded
+__probestub_pelt_rt_tp,1,1,entry_emitted,,,unrecorded
+__probestub_pelt_se_tp,1,1,entry_emitted,,,unrecorded
+__probestub_percpu_alloc_percpu,1,1,entry_emitted,,,unrecorded
+__probestub_percpu_alloc_percpu_fail,1,1,entry_emitted,,,unrecorded
+__probestub_percpu_create_chunk,1,1,entry_emitted,,,unrecorded
+__probestub_percpu_destroy_chunk,1,1,entry_emitted,,,unrecorded
+__probestub_percpu_free_percpu,1,1,entry_emitted,,,unrecorded
+__probestub_pm_qos_add_request,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_pm_qos_remove_request,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_pm_qos_update_flags,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_pm_qos_update_request,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_pm_qos_update_target,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_purge_vmap_area_lazy,1,1,entry_emitted,,,unrecorded
+__probestub_rcu_stall_warning,1,1,entry_emitted,,,unrecorded
+__probestub_rcu_utilization,1,1,entry_emitted,,,unrecorded
+__probestub_rdpmc,1,1,entry_emitted,,,unrecorded
+__probestub_read_msr,1,1,entry_emitted,,,unrecorded
+__probestub_reclaim_retry_zone,1,1,entry_emitted,,,unrecorded
+__probestub_remove_migration_pte,1,1,entry_emitted,,,unrecorded
+__probestub_reschedule_entry,1,1,entry_emitted,,,unrecorded
+__probestub_reschedule_exit,1,1,entry_emitted,,,unrecorded
+__probestub_rss_stat,1,1,entry_emitted,,,unrecorded
+__probestub_sb_clear_inode_writeback,1,1,entry_emitted,,,unrecorded
+__probestub_sb_mark_inode_writeback,1,1,entry_emitted,,,unrecorded
+__probestub_sched_compute_energy_tp,1,1,entry_emitted,,,unrecorded
+__probestub_sched_cpu_capacity_tp,1,1,entry_emitted,,,unrecorded
+__probestub_sched_dl_replenish_tp,1,1,entry_emitted,,,unrecorded
+__probestub_sched_dl_server_start_tp,1,1,entry_emitted,,,unrecorded
+__probestub_sched_dl_server_stop_tp,1,1,entry_emitted,,,unrecorded
+__probestub_sched_dl_throttle_tp,1,1,entry_emitted,,,unrecorded
+__probestub_sched_dl_update_tp,1,1,entry_emitted,,,unrecorded
+__probestub_sched_entry_tp,1,1,entry_emitted,,,unrecorded
+__probestub_sched_exit_tp,1,1,entry_emitted,,,unrecorded
+__probestub_sched_kthread_stop,1,1,entry_emitted,,,unrecorded
+__probestub_sched_kthread_stop_ret,1,1,entry_emitted,,,unrecorded
+__probestub_sched_kthread_work_execute_end,1,1,entry_emitted,,,unrecorded
+__probestub_sched_kthread_work_execute_start,1,1,entry_emitted,,,unrecorded
+__probestub_sched_kthread_work_queue_work,1,1,entry_emitted,,,unrecorded
+__probestub_sched_migrate_task,1,1,entry_emitted,,,unrecorded
+__probestub_sched_overutilized_tp,1,1,entry_emitted,,,unrecorded
+__probestub_sched_pi_setprio,1,1,entry_emitted,,,unrecorded
+__probestub_sched_prepare_exec,1,1,entry_emitted,,,unrecorded
+__probestub_sched_process_exec,1,1,entry_emitted,,,unrecorded
+__probestub_sched_process_exit,1,1,entry_emitted,,,unrecorded
+__probestub_sched_process_fork,1,1,entry_emitted,,,unrecorded
+__probestub_sched_process_free,1,1,entry_emitted,,,unrecorded
+__probestub_sched_process_wait,1,1,entry_emitted,,,unrecorded
+__probestub_sched_set_need_resched_tp,1,1,entry_emitted,,,unrecorded
+__probestub_sched_set_state_tp,1,1,entry_emitted,,,unrecorded
+__probestub_sched_stat_runtime,1,1,entry_emitted,,,unrecorded
+__probestub_sched_switch,1,1,entry_emitted,,,unrecorded
+__probestub_sched_update_nr_running_tp,1,1,entry_emitted,,,unrecorded
+__probestub_sched_util_est_cfs_tp,1,1,entry_emitted,,,unrecorded
+__probestub_sched_util_est_se_tp,1,1,entry_emitted,,,unrecorded
+__probestub_sched_wait_task,1,1,entry_emitted,,,unrecorded
+__probestub_sched_wake_idle_without_ipi,1,1,entry_emitted,,,unrecorded
+__probestub_sched_wakeup,1,1,entry_emitted,,,unrecorded
+__probestub_sched_wakeup_new,1,1,entry_emitted,,,unrecorded
+__probestub_sched_waking,1,1,entry_emitted,,,unrecorded
+__probestub_set_migration_pte,1,1,entry_emitted,,,unrecorded
+__probestub_signal_deliver,1,1,entry_emitted,,,unrecorded
+__probestub_signal_generate,1,1,entry_emitted,,,unrecorded
+__probestub_skip_task_reaping,1,1,entry_emitted,,,unrecorded
+__probestub_softirq_entry,1,1,entry_emitted,,,unrecorded
+__probestub_softirq_exit,1,1,entry_emitted,,,unrecorded
+__probestub_softirq_raise,1,1,entry_emitted,,,unrecorded
+__probestub_spurious_apic_entry,1,1,entry_emitted,,,unrecorded
+__probestub_spurious_apic_exit,1,1,entry_emitted,,,unrecorded
+__probestub_start_task_reaping,1,1,entry_emitted,,,unrecorded
+__probestub_suspend_resume,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_swiotlb_bounced,1,1,entry_emitted,,,unrecorded
+__probestub_sys_enter,1,1,entry_emitted,,,unrecorded
+__probestub_sys_exit,1,1,entry_emitted,,,unrecorded
+__probestub_task_newtask,1,1,entry_emitted,,,unrecorded
+__probestub_task_prctl_unknown,1,1,entry_emitted,,,unrecorded
+__probestub_task_rename,1,1,entry_emitted,,,unrecorded
+__probestub_tasklet_entry,1,1,entry_emitted,,,unrecorded
+__probestub_tasklet_exit,1,1,entry_emitted,,,unrecorded
+__probestub_thermal_apic_entry,1,1,entry_emitted,,,unrecorded
+__probestub_thermal_apic_exit,1,1,entry_emitted,,,unrecorded
+__probestub_thermal_temperature,1,1,entry_emitted,,,unrecorded
+__probestub_thermal_zone_trip,1,1,entry_emitted,,,unrecorded
+__probestub_timer_base_idle,1,1,entry_emitted,,,unrecorded
+__probestub_timer_cancel,1,1,entry_emitted,,,unrecorded
+__probestub_timer_expire_entry,1,1,entry_emitted,,,unrecorded
+__probestub_timer_expire_exit,1,1,entry_emitted,,,unrecorded
+__probestub_timer_init,1,1,entry_emitted,,,unrecorded
+__probestub_timer_start,1,1,entry_emitted,,,unrecorded
+__probestub_tlb_flush,1,1,entry_emitted,,,unrecorded
+__probestub_vector_activate,1,1,entry_emitted,,,unrecorded
+__probestub_vector_alloc,1,1,entry_emitted,,,unrecorded
+__probestub_vector_alloc_managed,1,1,entry_emitted,,,unrecorded
+__probestub_vector_clear,1,1,entry_emitted,,,unrecorded
+__probestub_vector_config,1,1,entry_emitted,,,unrecorded
+__probestub_vector_deactivate,1,1,entry_emitted,,,unrecorded
+__probestub_vector_free_moved,1,1,entry_emitted,,,unrecorded
+__probestub_vector_reserve,1,1,entry_emitted,,,unrecorded
+__probestub_vector_reserve_managed,1,1,entry_emitted,,,unrecorded
+__probestub_vector_setup,1,1,entry_emitted,,,unrecorded
+__probestub_vector_teardown,1,1,entry_emitted,,,unrecorded
+__probestub_vector_update,1,1,entry_emitted,,,unrecorded
+__probestub_vm_unmapped_area,1,1,entry_emitted,,,unrecorded
+__probestub_wake_reaper,1,1,entry_emitted,,,unrecorded
+__probestub_wakeup_source_activate,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_wakeup_source_deactivate,1,0,entry_site,no_entry_trace_site,,unrecorded
+__probestub_wbc_writepage,1,1,entry_emitted,,,unrecorded
+__probestub_workqueue_activate_work,1,1,entry_emitted,,,unrecorded
+__probestub_workqueue_execute_end,1,1,entry_emitted,,,unrecorded
+__probestub_workqueue_execute_start,1,1,entry_emitted,,,unrecorded
+__probestub_workqueue_queue_work,1,1,entry_emitted,,,unrecorded
+__probestub_write_msr,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_bdi_register,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_dirty_folio,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_dirty_inode,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_dirty_inode_enqueue,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_dirty_inode_start,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_exec,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_lazytime,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_mark_inode_dirty,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_pages_written,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_queue,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_queue_io,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_sb_inodes_requeue,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_single_inode,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_single_inode_start,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_start,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_wait,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_wake_background,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_write_inode,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_write_inode_start,1,1,entry_emitted,,,unrecorded
+__probestub_writeback_written,1,1,entry_emitted,,,unrecorded
+__probestub_x86_fpu_after_save,1,1,entry_emitted,,,unrecorded
+__probestub_x86_fpu_before_save,1,1,entry_emitted,,,unrecorded
+__probestub_x86_fpu_copy_dst,1,1,entry_emitted,,,unrecorded
+__probestub_x86_fpu_dropped,1,1,entry_emitted,,,unrecorded
+__probestub_x86_fpu_regs_activated,1,1,entry_emitted,,,unrecorded
+__probestub_x86_fpu_regs_deactivated,1,1,entry_emitted,,,unrecorded
+__probestub_x86_fpu_xstate_check_failed,1,1,entry_emitted,,,unrecorded
+__probestub_x86_platform_ipi_entry,1,1,entry_emitted,,,unrecorded
+__probestub_x86_platform_ipi_exit,1,1,entry_emitted,,,unrecorded
+__probestub_xdp_bulk_tx,1,1,entry_emitted,,,unrecorded
+__probestub_xdp_cpumap_enqueue,1,1,entry_emitted,,,unrecorded
+__probestub_xdp_cpumap_kthread,1,1,entry_emitted,,,unrecorded
+__probestub_xdp_devmap_xmit,1,1,entry_emitted,,,unrecorded
+__probestub_xdp_exception,1,1,entry_emitted,,,unrecorded
+__probestub_xdp_redirect,1,1,entry_emitted,,,unrecorded
+__probestub_xdp_redirect_err,1,1,entry_emitted,,,unrecorded
+__raise_softirq_irqoff,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__register_binfmt,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__remove_shared_vm_struct,1,1,entry_emitted,,,unrecorded
+__round_jiffies_relative,1,1,entry_emitted,,,unrecorded
+__round_jiffies_up_relative,1,1,entry_emitted,,,unrecorded
+__rt_mutex_futex_trylock,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__rt_mutex_init,1,1,entry_emitted,,,unrecorded
+__sched_clock_gtod_offset,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__set_cpus_allowed_ptr,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__setparam_dl,1,1,entry_emitted,,,unrecorded
+__setparam_fair,1,1,entry_emitted,,,unrecorded
+__setup_APIC_LVTT,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__sg_page_iter_start,1,0,entry_site,no_entry_trace_site,,unrecorded
+__spurious_interrupt,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__start_tty,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+__static_call_return0,1,1,entry_emitted,,,unrecorded
+__stop_tty,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+__swiotlb_sync_single_for_cpu,1,1,entry_emitted,,,unrecorded
+__swiotlb_sync_single_for_device,1,1,entry_emitted,,,unrecorded
+__sysvec_call_function,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__sysvec_call_function_single,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__sysvec_irq_work,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__sysvec_spurious_apic_interrupt,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__thermal_thresholds_cmp,1,1,entry_emitted,,,unrecorded
+__tick_broadcast_oneshot_control,1,1,entry_emitted,,,unrecorded
+__timer_delete,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__trace_graph_retaddr_entry,1,0,entry_site,no_entry_trace_site,,unrecorded
+__trace_set_current_state,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__trace_set_need_resched,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__try_to_del_timer_sync,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__udelay,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__update_idle_core,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__update_load_avg_blocked_se,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__update_reg32_bounds,1,1,entry_emitted,,,unrecorded
+__usecs_to_jiffies,1,1,entry_emitted,,,unrecorded
+__vma_link_file,1,1,entry_emitted,,,unrecorded
+__wake_up_klogd,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__warn_thunk,1,1,entry_emitted,,,unrecorded
+__wbinvd,1,1,entry_emitted,,,unrecorded
+__wbnoinvd,1,1,entry_emitted,,,unrecorded
+__x64_sys_accept,1,1,entry_emitted,,,unrecorded
+__x64_sys_accept4,1,1,entry_emitted,,,unrecorded
+__x64_sys_acct,1,1,entry_emitted,,,unrecorded
+__x64_sys_add_key,1,1,entry_emitted,,,unrecorded
+__x64_sys_adjtimex_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_alarm,1,1,entry_emitted,,,unrecorded
+__x64_sys_arch_prctl,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__x64_sys_bind,1,1,entry_emitted,,,unrecorded
+__x64_sys_cachestat,1,1,entry_emitted,,,unrecorded
+__x64_sys_chown16,1,1,entry_emitted,,,unrecorded
+__x64_sys_clock_adjtime,1,1,entry_emitted,,,unrecorded
+__x64_sys_clock_adjtime32,1,1,entry_emitted,,,unrecorded
+__x64_sys_clock_getres_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_clock_gettime32,1,1,entry_emitted,,,unrecorded
+__x64_sys_clock_nanosleep_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_clock_settime32,1,1,entry_emitted,,,unrecorded
+__x64_sys_connect,1,1,entry_emitted,,,unrecorded
+__x64_sys_delete_module,1,1,entry_emitted,,,unrecorded
+__x64_sys_dup3,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_epoll_create,1,1,entry_emitted,,,unrecorded
+__x64_sys_epoll_create1,1,1,entry_emitted,,,unrecorded
+__x64_sys_epoll_ctl,1,1,entry_emitted,,,unrecorded
+__x64_sys_epoll_pwait,1,1,entry_emitted,,,unrecorded
+__x64_sys_epoll_pwait2,1,1,entry_emitted,,,unrecorded
+__x64_sys_epoll_wait,1,1,entry_emitted,,,unrecorded
+__x64_sys_eventfd,1,1,entry_emitted,,,unrecorded
+__x64_sys_eventfd2,1,1,entry_emitted,,,unrecorded
+__x64_sys_exit,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_exit_group,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_fadvise64,1,1,entry_emitted,,,unrecorded
+__x64_sys_fadvise64_64,1,1,entry_emitted,,,unrecorded
+__x64_sys_fallocate,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_fanotify_init,1,1,entry_emitted,,,unrecorded
+__x64_sys_fanotify_mark,1,1,entry_emitted,,,unrecorded
+__x64_sys_fchown,1,0,provider-imports-0-8,incompatible logical source prototype: setattr_should_drop_sgid physical=1 discarded=0 registers=1 complete=0 source=1,,unrecorded
+__x64_sys_fchown16,1,1,entry_emitted,,,unrecorded
+__x64_sys_fdatasync,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_finit_module,1,1,entry_emitted,,,unrecorded
+__x64_sys_flock,1,1,entry_emitted,,,unrecorded
+__x64_sys_fsync,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_ftruncate,1,0,provider-imports-0-3,incompatible logical source prototype: do_truncate physical=1 discarded=0 registers=1 complete=0 source=1,,unrecorded
+__x64_sys_futex_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_futimesat_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_get_mempolicy,1,1,entry_emitted,,,unrecorded
+__x64_sys_getcpu,1,1,entry_emitted,,,unrecorded
+__x64_sys_getegid,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__x64_sys_getegid16,1,1,entry_emitted,,,unrecorded
+__x64_sys_geteuid,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__x64_sys_geteuid16,1,1,entry_emitted,,,unrecorded
+__x64_sys_getgid,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__x64_sys_getgid16,1,1,entry_emitted,,,unrecorded
+__x64_sys_getgroups,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__x64_sys_getgroups16,1,1,entry_emitted,,,unrecorded
+__x64_sys_getitimer,1,1,entry_emitted,,,unrecorded
+__x64_sys_getpeername,1,1,entry_emitted,,,unrecorded
+__x64_sys_getpgid,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_getresgid,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__x64_sys_getresgid16,1,1,entry_emitted,,,unrecorded
+__x64_sys_getresuid,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__x64_sys_getresuid16,1,1,entry_emitted,,,unrecorded
+__x64_sys_getsockname,1,1,entry_emitted,,,unrecorded
+__x64_sys_getsockopt,1,1,entry_emitted,,,unrecorded
+__x64_sys_getuid,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__x64_sys_getuid16,1,1,entry_emitted,,,unrecorded
+__x64_sys_init_module,1,1,entry_emitted,,,unrecorded
+__x64_sys_inotify_add_watch,1,1,entry_emitted,,,unrecorded
+__x64_sys_inotify_init,1,1,entry_emitted,,,unrecorded
+__x64_sys_inotify_init1,1,1,entry_emitted,,,unrecorded
+__x64_sys_inotify_rm_watch,1,1,entry_emitted,,,unrecorded
+__x64_sys_io_cancel,1,1,entry_emitted,,,unrecorded
+__x64_sys_io_destroy,1,1,entry_emitted,,,unrecorded
+__x64_sys_io_getevents,1,1,entry_emitted,,,unrecorded
+__x64_sys_io_getevents_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_io_pgetevents,1,1,entry_emitted,,,unrecorded
+__x64_sys_io_pgetevents_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_io_setup,1,1,entry_emitted,,,unrecorded
+__x64_sys_io_submit,1,1,entry_emitted,,,unrecorded
+__x64_sys_io_uring_enter,1,1,entry_emitted,,,unrecorded
+__x64_sys_io_uring_register,1,1,entry_emitted,,,unrecorded
+__x64_sys_io_uring_setup,1,1,entry_emitted,,,unrecorded
+__x64_sys_ioperm,1,1,entry_emitted,,,unrecorded
+__x64_sys_iopl,1,1,entry_emitted,,,unrecorded
+__x64_sys_ioprio_get,1,1,entry_emitted,,,unrecorded
+__x64_sys_ioprio_set,1,1,entry_emitted,,,unrecorded
+__x64_sys_ipc,1,1,entry_emitted,,,unrecorded
+__x64_sys_kcmp,1,1,entry_emitted,,,unrecorded
+__x64_sys_kexec_file_load,1,1,entry_emitted,,,unrecorded
+__x64_sys_kexec_load,1,1,entry_emitted,,,unrecorded
+__x64_sys_keyctl,1,1,entry_emitted,,,unrecorded
+__x64_sys_landlock_add_rule,1,1,entry_emitted,,,unrecorded
+__x64_sys_landlock_create_ruleset,1,1,entry_emitted,,,unrecorded
+__x64_sys_landlock_restrict_self,1,1,entry_emitted,,,unrecorded
+__x64_sys_lchown16,1,1,entry_emitted,,,unrecorded
+__x64_sys_listen,1,1,entry_emitted,,,unrecorded
+__x64_sys_lsm_get_self_attr,1,1,entry_emitted,,,unrecorded
+__x64_sys_lsm_list_modules,1,1,entry_emitted,,,unrecorded
+__x64_sys_lsm_set_self_attr,1,1,entry_emitted,,,unrecorded
+__x64_sys_madvise,1,1,entry_emitted,,,unrecorded
+__x64_sys_map_shadow_stack,1,1,entry_emitted,,,unrecorded
+__x64_sys_mbind,1,1,entry_emitted,,,unrecorded
+__x64_sys_membarrier,1,1,entry_emitted,,,unrecorded
+__x64_sys_memfd_secret,1,1,entry_emitted,,,unrecorded
+__x64_sys_migrate_pages,1,1,entry_emitted,,,unrecorded
+__x64_sys_mlock,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_mlock2,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_mmap,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_mmap_pgoff,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_modify_ldt,1,1,entry_emitted,,,unrecorded
+__x64_sys_move_pages,1,1,entry_emitted,,,unrecorded
+__x64_sys_mprotect,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_mq_getsetattr,1,1,entry_emitted,,,unrecorded
+__x64_sys_mq_notify,1,1,entry_emitted,,,unrecorded
+__x64_sys_mq_open,1,1,entry_emitted,,,unrecorded
+__x64_sys_mq_timedreceive,1,1,entry_emitted,,,unrecorded
+__x64_sys_mq_timedreceive_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_mq_timedsend,1,1,entry_emitted,,,unrecorded
+__x64_sys_mq_timedsend_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_mq_unlink,1,1,entry_emitted,,,unrecorded
+__x64_sys_mseal,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_msgctl,1,1,entry_emitted,,,unrecorded
+__x64_sys_msgget,1,1,entry_emitted,,,unrecorded
+__x64_sys_msgrcv,1,1,entry_emitted,,,unrecorded
+__x64_sys_msgsnd,1,1,entry_emitted,,,unrecorded
+__x64_sys_munmap,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_name_to_handle_at,1,1,entry_emitted,,,unrecorded
+__x64_sys_nanosleep_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_ni_syscall,1,0,entry_prepare,emit: native_entry_identity,,unrecorded
+__x64_sys_old_msgctl,1,1,entry_emitted,,,unrecorded
+__x64_sys_old_semctl,1,1,entry_emitted,,,unrecorded
+__x64_sys_old_shmctl,1,1,entry_emitted,,,unrecorded
+__x64_sys_open_by_handle_at,1,1,entry_emitted,,,unrecorded
+__x64_sys_pause,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__x64_sys_pciconfig_iobase,1,1,entry_emitted,,,unrecorded
+__x64_sys_pciconfig_read,1,1,entry_emitted,,,unrecorded
+__x64_sys_pciconfig_write,1,1,entry_emitted,,,unrecorded
+__x64_sys_personality,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__x64_sys_pkey_mprotect,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_ppoll_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_process_madvise,1,1,entry_emitted,,,unrecorded
+__x64_sys_process_vm_readv,1,1,entry_emitted,,,unrecorded
+__x64_sys_process_vm_writev,1,1,entry_emitted,,,unrecorded
+__x64_sys_pselect6_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_quotactl,1,1,entry_emitted,,,unrecorded
+__x64_sys_quotactl_fd,1,1,entry_emitted,,,unrecorded
+__x64_sys_readahead,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_recv,1,1,entry_emitted,,,unrecorded
+__x64_sys_recvfrom,1,1,entry_emitted,,,unrecorded
+__x64_sys_recvmmsg,1,1,entry_emitted,,,unrecorded
+__x64_sys_recvmmsg_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_recvmsg,1,1,entry_emitted,,,unrecorded
+__x64_sys_request_key,1,1,entry_emitted,,,unrecorded
+__x64_sys_restart_syscall,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+__x64_sys_rseq,1,1,entry_emitted,,,unrecorded
+__x64_sys_rseq_slice_yield,1,1,entry_emitted,,,unrecorded
+__x64_sys_rt_sigsuspend,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__x64_sys_rt_sigtimedwait_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_rtas,1,1,entry_emitted,,,unrecorded
+__x64_sys_s390_ipc,1,1,entry_emitted,,,unrecorded
+__x64_sys_s390_pci_mmio_read,1,1,entry_emitted,,,unrecorded
+__x64_sys_s390_pci_mmio_write,1,1,entry_emitted,,,unrecorded
+__x64_sys_sched_get_priority_max,1,1,entry_emitted,,,unrecorded
+__x64_sys_sched_get_priority_min,1,1,entry_emitted,,,unrecorded
+__x64_sys_sched_getscheduler,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+__x64_sys_sched_rr_get_interval_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_seccomp,1,1,entry_emitted,,,unrecorded
+__x64_sys_semctl,1,1,entry_emitted,,,unrecorded
+__x64_sys_semget,1,1,entry_emitted,,,unrecorded
+__x64_sys_semop,1,1,entry_emitted,,,unrecorded
+__x64_sys_semtimedop,1,1,entry_emitted,,,unrecorded
+__x64_sys_semtimedop_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_send,1,1,entry_emitted,,,unrecorded
+__x64_sys_sendmmsg,1,1,entry_emitted,,,unrecorded
+__x64_sys_sendmsg,1,1,entry_emitted,,,unrecorded
+__x64_sys_sendto,1,1,entry_emitted,,,unrecorded
+__x64_sys_set_mempolicy,1,1,entry_emitted,,,unrecorded
+__x64_sys_set_mempolicy_home_node,1,1,entry_emitted,,,unrecorded
+__x64_sys_setfsgid,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_setfsgid16,1,1,entry_emitted,,,unrecorded
+__x64_sys_setfsuid,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_setfsuid16,1,1,entry_emitted,,,unrecorded
+__x64_sys_setgid,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_setgid16,1,1,entry_emitted,,,unrecorded
+__x64_sys_setgroups16,1,1,entry_emitted,,,unrecorded
+__x64_sys_setitimer,1,1,entry_emitted,,,unrecorded
+__x64_sys_setregid,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_setregid16,1,1,entry_emitted,,,unrecorded
+__x64_sys_setresgid,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_setresgid16,1,1,entry_emitted,,,unrecorded
+__x64_sys_setresuid,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_setresuid16,1,1,entry_emitted,,,unrecorded
+__x64_sys_setreuid,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_setreuid16,1,1,entry_emitted,,,unrecorded
+__x64_sys_setsockopt,1,1,entry_emitted,,,unrecorded
+__x64_sys_settimeofday,0,0,source compiler,codegen: only small returns supported,,unrecorded
+__x64_sys_setuid,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_setuid16,1,1,entry_emitted,,,unrecorded
+__x64_sys_sgetmask,1,1,entry_emitted,,,unrecorded
+__x64_sys_shmat,1,1,entry_emitted,,,unrecorded
+__x64_sys_shmctl,1,1,entry_emitted,,,unrecorded
+__x64_sys_shmdt,1,1,entry_emitted,,,unrecorded
+__x64_sys_shmget,1,1,entry_emitted,,,unrecorded
+__x64_sys_shutdown,1,1,entry_emitted,,,unrecorded
+__x64_sys_signalfd,1,1,entry_emitted,,,unrecorded
+__x64_sys_signalfd4,1,1,entry_emitted,,,unrecorded
+__x64_sys_socket,1,1,entry_emitted,,,unrecorded
+__x64_sys_socketcall,1,1,entry_emitted,,,unrecorded
+__x64_sys_socketpair,1,1,entry_emitted,,,unrecorded
+__x64_sys_spu_create,1,1,entry_emitted,,,unrecorded
+__x64_sys_spu_run,1,1,entry_emitted,,,unrecorded
+__x64_sys_ssetmask,1,1,entry_emitted,,,unrecorded
+__x64_sys_stime32,1,1,entry_emitted,,,unrecorded
+__x64_sys_subpage_prot,1,1,entry_emitted,,,unrecorded
+__x64_sys_swapoff,1,1,entry_emitted,,,unrecorded
+__x64_sys_swapon,1,1,entry_emitted,,,unrecorded
+__x64_sys_sync_file_range,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_sync_file_range2,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_sysfs,1,1,entry_emitted,,,unrecorded
+__x64_sys_tgkill,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_time,0,0,source compiler,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,unrecorded
+__x64_sys_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_timer_create,1,1,entry_emitted,,,unrecorded
+__x64_sys_timer_delete,1,1,entry_emitted,,,unrecorded
+__x64_sys_timer_getoverrun,1,1,entry_emitted,,,unrecorded
+__x64_sys_timer_gettime,1,1,entry_emitted,,,unrecorded
+__x64_sys_timer_gettime32,1,1,entry_emitted,,,unrecorded
+__x64_sys_timer_settime,1,1,entry_emitted,,,unrecorded
+__x64_sys_timer_settime32,1,1,entry_emitted,,,unrecorded
+__x64_sys_timerfd_create,1,1,entry_emitted,,,unrecorded
+__x64_sys_timerfd_gettime,1,1,entry_emitted,,,unrecorded
+__x64_sys_timerfd_gettime32,1,1,entry_emitted,,,unrecorded
+__x64_sys_timerfd_settime,1,1,entry_emitted,,,unrecorded
+__x64_sys_timerfd_settime32,1,1,entry_emitted,,,unrecorded
+__x64_sys_tkill,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_unshare,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+__x64_sys_uselib,1,1,entry_emitted,,,unrecorded
+__x64_sys_userfaultfd,1,1,entry_emitted,,,unrecorded
+__x64_sys_utime32,1,1,entry_emitted,,,unrecorded
+__x64_sys_utimensat_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_utimes_time32,1,1,entry_emitted,,,unrecorded
+__x64_sys_vm86,1,1,entry_emitted,,,unrecorded
+__x64_sys_vm86old,1,1,entry_emitted,,,unrecorded
+__x86_return_thunk,1,0,entry_site,no_entry_trace_site,,unrecorded
+_bcd2bin,1,0,entry_site,no_entry_trace_site,,unrecorded
+_bin2bcd,1,0,entry_site,no_entry_trace_site,,unrecorded
+_e820__mapped_any,1,1,entry_emitted,,,unrecorded
+_find_first_and_and_bit,1,0,entry_site,no_entry_trace_site,,unrecorded
+_find_first_and_bit,1,0,entry_site,no_entry_trace_site,,unrecorded
+_find_first_andnot_bit,1,0,entry_site,no_entry_trace_site,,unrecorded
+_find_first_bit,1,0,entry_site,no_entry_trace_site,,unrecorded
+_find_first_zero_bit,1,0,entry_site,no_entry_trace_site,,unrecorded
+_find_last_bit,1,0,entry_site,no_entry_trace_site,,unrecorded
+_find_next_and_bit,1,0,entry_site,no_entry_trace_site,,unrecorded
+_find_next_andnot_bit,1,0,entry_site,no_entry_trace_site,,unrecorded
+_find_next_bit,1,0,entry_site,no_entry_trace_site,,unrecorded
+_find_next_or_bit,1,0,entry_site,no_entry_trace_site,,unrecorded
+_find_next_zero_bit,1,0,entry_site,no_entry_trace_site,,unrecorded
+_kstrtol,1,0,entry_site,no_entry_trace_site,,unrecorded
+_kstrtoul,1,0,entry_site,no_entry_trace_site,,unrecorded
+_local_bh_enable,1,1,entry_emitted,,,unrecorded
+_parse_integer_limit,1,0,entry_site,no_entry_trace_site,,unrecorded
+_perf_event_refresh,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+_perf_event_reset,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+_raw_read_lock,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+_raw_read_lock_bh,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+_raw_read_lock_irq,0,0,source compiler,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,unrecorded
+_raw_read_lock_irqsave,0,0,source compiler,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,unrecorded
+_raw_read_trylock,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+_raw_read_unlock,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+_raw_read_unlock_bh,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+_raw_read_unlock_irq,0,0,source compiler,assembly: opcode=STI; effect instruction requires its lowering: STI,,unrecorded
+_raw_read_unlock_irqrestore,0,0,source compiler,assembly: opcode=STI; effect instruction requires its lowering: STI,,unrecorded
+_x86_pmu_read,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+abort,1,1,entry_emitted,,,unrecorded
+abort_creds,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+account_guest_time,1,1,entry_emitted,,,unrecorded
+account_idle_ticks,1,1,entry_emitted,,,unrecorded
+account_idle_time,1,1,entry_emitted,,,unrecorded
+account_pipe_buffers,1,1,entry_emitted,,,unrecorded
+account_process_tick,1,0,entry_site,emitted_native_contract_argument_0,,unrecorded
+account_steal_time,1,1,entry_emitted,,,unrecorded
+account_system_index_time,1,1,entry_emitted,,,unrecorded
+account_system_time,1,0,entry_site,emitted_native_contract_argument_0,,unrecorded
+account_user_time,1,1,entry_emitted,,,unrecorded
+ack_lapic_irq,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+acpi_allocate_root_table,1,0,provider-imports-0-6,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+acpi_any_fixed_event_status_set,1,0,provider-imports-0-15,incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,,unrecorded
+acpi_bus_generate_netlink_event,1,1,entry_emitted,,,unrecorded
+acpi_bus_private_data_handler,1,1,entry_emitted,,,unrecorded
+acpi_bus_unregister_driver,1,0,provider-imports-0-50,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+acpi_cpc_valid,1,1,entry_emitted,,,unrecorded
+acpi_decode_space,1,1,entry_emitted,,,unrecorded
+acpi_dev_filter_resource_type,1,1,entry_emitted,,,unrecorded
+acpi_dev_get_irq_type,1,1,entry_emitted,,,unrecorded
+acpi_dev_ioresource_flags,1,1,entry_emitted,,,unrecorded
+acpi_dev_irq_flags,1,1,entry_emitted,,,unrecorded
+acpi_dev_ready_for_enumeration,1,1,entry_emitted,,,unrecorded
+acpi_dev_resource_io,1,1,entry_emitted,,,unrecorded
+acpi_dev_resource_memory,1,1,entry_emitted,,,unrecorded
+acpi_device_is_enabled,1,1,entry_emitted,,,unrecorded
+acpi_device_is_first_physical_node,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+acpi_device_is_present,1,1,entry_emitted,,,unrecorded
+acpi_device_modalias,1,0,provider-imports-0-106,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+acpi_device_remove_files,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+acpi_device_uevent_modalias,1,0,provider-imports-0-125,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+acpi_dma_configure_id,1,1,entry_emitted,,,unrecorded
+acpi_dma_supported,1,1,entry_emitted,,,unrecorded
+acpi_duplicate_processor_id,1,1,entry_emitted,,,unrecorded
+acpi_ec_start,1,0,provider-imports-0-25,incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,,unrecorded
+acpi_ev_finish_gpe,1,0,provider-imports-0-11,incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,,unrecorded
+acpi_ev_is_notify_object,1,1,entry_emitted,,,unrecorded
+acpi_fan_speed_cmp,1,1,entry_emitted,,,unrecorded
+acpi_fwnode_device_dma_supported,1,0,provider-imports-0-51,incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,,unrecorded
+acpi_fwnode_device_is_available,1,0,provider-imports-0-51,incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,,unrecorded
+acpi_fwnode_irq_get,1,1,entry_emitted,,,unrecorded
+acpi_get_cpu_uid,1,1,entry_emitted,,,unrecorded
+acpi_get_dma_attr,1,1,entry_emitted,,,unrecorded
+acpi_get_override_irq,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+acpi_graph_ignore_port,1,1,entry_emitted,,,unrecorded
+acpi_hw_get_access_bit_width,1,1,entry_emitted,,,unrecorded
+acpi_hw_get_gpe_register_bit,1,1,entry_emitted,,,unrecorded
+acpi_hw_read_multiple,1,0,provider-imports-0-45,incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,,unrecorded
+acpi_hw_read_port,1,0,provider-imports-0-8,incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,,unrecorded
+acpi_hw_write_multiple,1,0,provider-imports-0-43,incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,,unrecorded
+acpi_hw_write_port,1,0,provider-imports-0-7,incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,,unrecorded
+acpi_ioapic_registered,1,1,entry_emitted,,,unrecorded
+acpi_iommu_fwspec_init,1,1,entry_emitted,,,unrecorded
+acpi_is_pnp_device,1,1,entry_emitted,,,unrecorded
+acpi_is_valid_space_id,1,1,entry_emitted,,,unrecorded
+acpi_isa_irq_to_gsi,1,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,,unrecorded
+acpi_lock_hp_context,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+acpi_lpat_raw_to_temp,1,1,entry_emitted,,,unrecorded
+acpi_lpat_temp_to_raw,1,1,entry_emitted,,,unrecorded
+acpi_map_cpuid,1,1,entry_emitted,,,unrecorded
+acpi_mipi_data_tag,1,1,entry_emitted,,,unrecorded
+acpi_mrrm_max_mem_region,1,1,entry_emitted,,,unrecorded
+acpi_nondev_subnode_tag,1,1,entry_emitted,,,unrecorded
+acpi_ns_get_attached_data,1,1,entry_emitted,,,unrecorded
+acpi_os_acquire_lock,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+acpi_os_enter_sleep,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+acpi_os_get_line,1,1,entry_emitted,,,unrecorded
+acpi_os_get_timer,1,1,entry_emitted,,,unrecorded
+acpi_os_notify_command_complete,1,1,entry_emitted,,,unrecorded
+acpi_os_prepare_extended_sleep,1,1,entry_emitted,,,unrecorded
+acpi_os_prepare_sleep,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+acpi_os_read_iomem,1,1,entry_emitted,,,unrecorded
+acpi_os_read_port,1,1,entry_emitted,,,unrecorded
+acpi_os_release_lock,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+acpi_os_set_prepare_extended_sleep,1,1,entry_emitted,,,unrecorded
+acpi_os_sleep,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+acpi_os_stall,1,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,,unrecorded
+acpi_os_table_override,1,1,entry_emitted,,,unrecorded
+acpi_os_wait_command_ready,1,1,entry_emitted,,,unrecorded
+acpi_os_write_port,1,1,entry_emitted,,,unrecorded
+acpi_osi_is_win8,1,1,entry_emitted,,,unrecorded
+acpi_pm_read,1,1,entry_emitted,,,unrecorded
+acpi_pm_read_verified,1,1,entry_emitted,,,unrecorded
+acpi_pmtmr_unregister_suspend_resume_callback,1,1,entry_emitted,,,unrecorded
+acpi_pnp_attach,1,1,entry_emitted,,,unrecorded
+acpi_power_on,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+acpi_processor_claim_cst_control,1,1,entry_emitted,,,unrecorded
+acpi_processor_container_attach,1,1,entry_emitted,,,unrecorded
+acpi_processor_ffh_lpi_probe,1,1,entry_emitted,,,unrecorded
+acpi_processor_get_bios_limit,1,1,entry_emitted,,,unrecorded
+acpi_processor_ignore_ppc_init,1,1,entry_emitted,,,unrecorded
+acpi_processor_notify_smm,1,1,entry_emitted,,,unrecorded
+acpi_processor_power_init_bm_check,1,1,entry_emitted,,,unrecorded
+acpi_processor_pstate_control,1,1,entry_emitted,,,unrecorded
+acpi_processor_set_throttling_fadt,0,0,source compiler,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,unrecorded
+acpi_processor_throttling_init,1,1,entry_emitted,,,unrecorded
+acpi_ps_get_argument_count,1,1,entry_emitted,,,unrecorded
+acpi_ps_get_name,1,1,entry_emitted,,,unrecorded
+acpi_ps_get_opcode_size,1,1,entry_emitted,,,unrecorded
+acpi_ps_has_completed_scope,1,1,entry_emitted,,,unrecorded
+acpi_ps_is_leading_char,1,1,entry_emitted,,,unrecorded
+acpi_ps_peek_opcode,1,1,entry_emitted,,,unrecorded
+acpi_ps_set_name,1,1,entry_emitted,,,unrecorded
+acpi_read,1,0,provider-imports-0-45,incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,,unrecorded
+acpi_reboot,1,0,provider-imports-0-10,incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,,unrecorded
+acpi_reconfig_notifier_register,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+acpi_reconfig_notifier_unregister,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+acpi_reduced_hardware,1,1,entry_emitted,,,unrecorded
+acpi_register_gsi,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+acpi_register_gsi_pic,1,1,entry_emitted,,,unrecorded
+acpi_register_ioapic,1,1,entry_emitted,,,unrecorded
+acpi_resources_are_enforced,1,1,entry_emitted,,,unrecorded
+acpi_s2idle_wakeup,1,1,entry_emitted,,,unrecorded
+acpi_scan_add_handler,1,1,entry_emitted,,,unrecorded
+acpi_scan_hotplug_enabled,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+acpi_scan_lock_acquire,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+acpi_scan_lock_release,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+acpi_tb_acquire_table,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+acpi_tb_get_next_table_descriptor,1,0,provider-imports-0-6,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+acpi_tb_release_temp_table,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+acpi_tb_validate_temp_table,1,0,provider-imports-0-6,incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,,unrecorded
+acpi_thermal_zone_device_hot,1,1,entry_emitted,,,unrecorded
+acpi_unlock_hp_context,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+acpi_unmap_cpu,1,1,entry_emitted,,,unrecorded
+acpi_unregister_gsi,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+acpi_unregister_ioapic,1,1,entry_emitted,,,unrecorded
+acpi_ut_ascii_char_to_hex,1,1,entry_emitted,,,unrecorded
+acpi_ut_ascii_to_hex_byte,1,1,entry_emitted,,,unrecorded
+acpi_ut_checksum,1,1,entry_emitted,,,unrecorded
+acpi_ut_detect_hex_prefix,1,1,entry_emitted,,,unrecorded
+acpi_ut_detect_octal_prefix,1,1,entry_emitted,,,unrecorded
+acpi_ut_generate_checksum,1,1,entry_emitted,,,unrecorded
+acpi_ut_remove_hex_prefix,1,1,entry_emitted,,,unrecorded
+acpi_ut_set_integer_width,1,1,entry_emitted,,,unrecorded
+acpi_ut_valid_name_char,1,1,entry_emitted,,,unrecorded
+acpi_ut_valid_nameseg,1,1,entry_emitted,,,unrecorded
+acpi_ut_valid_object_type,1,1,entry_emitted,,,unrecorded
+acpi_ut_validate_buffer,1,1,entry_emitted,,,unrecorded
+acpi_write,1,0,provider-imports-0-43,incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,,unrecorded
+acr_is_visible,1,1,entry_emitted,,,unrecorded
+activate_task,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+add_encrypt_protection_map,1,0,entry_site,no_entry_trace_site,,unrecorded
+add_timer,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+add_timer_global,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+add_timer_local,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+add_wait_queue,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+add_wait_queue_exclusive,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+add_wait_queue_priority,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+add_wait_queue_priority_exclusive,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+adjust_jiffies_till_sched_qs,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+adjust_resource,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+adl_get_hybrid_cpu_type,1,1,entry_emitted,,,unrecorded
+airmont_get_scaling,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+alarm_cancel,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+alarm_forward,1,1,entry_emitted,,,unrecorded
+alarmtimer_enqueue,1,1,entry_emitted,,,unrecorded
+alarmtimer_resume,1,1,entry_emitted,,,unrecorded
+alarmtimer_suspend,1,1,entry_emitted,,,unrecorded
+alloc_chrdev_region,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+alloc_rt_sched_group,1,1,entry_emitted,,,unrecorded
+alps_decode_buttons_v3,1,1,entry_emitted,,,unrecorded
+alps_decode_packet_v7,1,1,entry_emitted,,,unrecorded
+alps_get_pkt_id_ss4_v2,1,1,entry_emitted,,,unrecorded
+alps_report_buttons,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+always_delete_dentry,1,1,entry_emitted,,,unrecorded
+always_true,1,1,entry_emitted,,,unrecorded
+always_visible,1,1,entry_emitted,,,unrecorded
+amd_branches_is_visible,1,1,entry_emitted,,,unrecorded
+amd_brs_hw_config,1,0,entry_site,no_entry_trace_site,,unrecorded
+amd_brs_reset,1,0,entry_site,no_entry_trace_site,,unrecorded
+amd_e400_c1e_apic_setup,0,0,source compiler,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,unrecorded
+amd_event_sysfs_show,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+amd_fill_cpuid4_info,1,1,entry_emitted,,,unrecorded
+amd_pmu_brs_add,1,0,entry_site,no_entry_trace_site,,unrecorded
+amd_pmu_brs_del,1,0,entry_site,no_entry_trace_site,,unrecorded
+amd_pmu_brs_sched_task,1,0,entry_site,no_entry_trace_site,,unrecorded
+amd_pmu_disable_all,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+amd_pmu_enable_all,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+amd_pmu_enable_event,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+amd_pmu_lbr_hw_config,1,1,entry_emitted,,,unrecorded
+amd_pmu_lbr_sched_task,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+amd_pmu_limit_period,1,1,entry_emitted,,,unrecorded
+amd_pmu_test_overflow_status,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+amd_pmu_test_overflow_topbit,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+amd_pmu_v2_disable_all,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+amd_pmu_v2_enable_event,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+amd_pmu_wait_on_overflow,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+amd_pstate_get_status,1,1,entry_emitted,,,unrecorded
+amd_pstate_profile_get,1,1,entry_emitted,,,unrecorded
+amd_pstate_profile_probe,1,1,entry_emitted,,,unrecorded
+amd_pstate_set_driver,1,0,provider-imports-0-16,incompatible logical source prototype: amd_pstate_set_floor_perf physical=0 discarded=0 registers=0 complete=1 source=1,,unrecorded
+amd_put_event_constraints_f17h,1,1,entry_emitted,,,unrecorded
+amd_set_dr_addr_mask,1,1,entry_emitted,,,unrecorded
+anon_inode_setattr,1,1,entry_emitted,,,unrecorded
+anon_transport_dummy_function,1,1,entry_emitted,,,unrecorded
+ap_calibrate_delay,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+apic_ack_irq,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+apic_ap_setup,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+apic_default_calc_apicid,1,1,entry_emitted,,,unrecorded
+apic_flat_calc_apicid,1,1,entry_emitted,,,unrecorded
+apic_mem_wait_icr_idle_timeout,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+apic_send_nmi_to_offline_cpu,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+apic_smt_update,1,1,entry_emitted,,,unrecorded
+apic_soft_disable,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+apply_fineibt,1,1,entry_emitted,,,unrecorded
+apply_microcode_late,1,1,entry_emitted,,,unrecorded
+apply_workqueue_attrs,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+arch_acpi_add_auto_dep,1,1,entry_emitted,,,unrecorded
+arch_align_stack,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+arch_asym_cpu_priority,1,1,entry_emitted,,,unrecorded
+arch_bp_generic_fields,1,1,entry_emitted,,,unrecorded
+arch_bpf_stack_walk,1,1,entry_emitted,,,unrecorded
+arch_check_bp_in_kernelspace,1,1,entry_emitted,,,unrecorded
+arch_check_zapped_pmd,1,1,entry_emitted,,,unrecorded
+arch_check_zapped_pte,1,1,entry_emitted,,,unrecorded
+arch_check_zapped_pud,1,1,entry_emitted,,,unrecorded
+arch_cpu_idle,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+arch_cpu_idle_dead,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+arch_cpu_idle_enter,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+arch_cpu_idle_exit,1,1,entry_emitted,,,unrecorded
+arch_cpu_idle_prepare,1,1,entry_emitted,,,unrecorded
+arch_cpu_is_hotpluggable,1,1,entry_emitted,,,unrecorded
+arch_cpuhp_cleanup_dead_cpu,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+arch_cpuhp_kick_ap_alive,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+arch_cpuhp_sync_state_poll,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+arch_dynirq_lower_bound,1,1,entry_emitted,,,unrecorded
+arch_ftrace_update_code,1,0,provider-imports-0-7,incompatible logical source prototype: ftrace_rec_iter_next physical=0 discarded=0 registers=1 complete=1 source=0,,unrecorded
+arch_get_shadow_stack_status,1,1,entry_emitted,,,unrecorded
+arch_irq_stat,1,1,entry_emitted,,,unrecorded
+arch_irq_stat_cpu,1,1,entry_emitted,,,unrecorded
+arch_irq_work_raise,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+arch_lock_shadow_stack_status,1,1,entry_emitted,,,unrecorded
+arch_match_cpu_phys_id,1,1,entry_emitted,,,unrecorded
+arch_mmap_rnd,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+arch_perf_update_userpage,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+arch_pick_mmap_layout,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+arch_prctl_get_branch_landing_pad_state,1,1,entry_emitted,,,unrecorded
+arch_prctl_lock_branch_landing_pad_state,1,1,entry_emitted,,,unrecorded
+arch_prctl_set_branch_landing_pad_state,1,1,entry_emitted,,,unrecorded
+arch_prctl_spec_ctrl_get,1,1,entry_emitted,,,unrecorded
+arch_prctl_spec_ctrl_set,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+arch_proc_pid_thread_features,1,1,entry_emitted,,,unrecorded
+arch_protect_bpf_trampoline,1,1,entry_emitted,,,unrecorded
+arch_randomize_brk,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+arch_register_cpu,1,0,provider-imports-0-13,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+arch_remove_reservations,1,1,entry_emitted,,,unrecorded
+arch_report_meminfo,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+arch_scale_cpu_capacity,1,1,entry_emitted,,,unrecorded
+arch_scale_freq_tick,1,1,entry_emitted,,,unrecorded
+arch_set_max_freq_ratio,1,1,entry_emitted,,,unrecorded
+arch_set_shadow_stack_status,1,1,entry_emitted,,,unrecorded
+arch_setup_new_exec,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+arch_sort_irqchip_probe,1,1,entry_emitted,,,unrecorded
+arch_sync_kernel_mappings,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+arch_syscall_is_vdso_sigreturn,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+arch_thaw_secondary_cpus_begin,1,1,entry_emitted,,,unrecorded
+arch_thaw_secondary_cpus_end,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+arch_update_cpu_topology,1,1,entry_emitted,,,unrecorded
+arch_uprobe_abort_xol,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+arch_uprobe_ignore,1,1,entry_emitted,,,unrecorded
+arch_uprobe_init_state,1,1,entry_emitted,,,unrecorded
+arch_uprobe_xol_was_trapped,1,1,entry_emitted,,,unrecorded
+arch_uretprobe_is_alive,1,1,entry_emitted,,,unrecorded
+arena_map_check_btf,1,1,entry_emitted,,,unrecorded
+arena_map_delete_elem,1,1,entry_emitted,,,unrecorded
+arena_map_direct_value_addr,1,1,entry_emitted,,,unrecorded
+arena_map_get_next_key,1,1,entry_emitted,,,unrecorded
+arena_map_mem_usage,1,1,entry_emitted,,,unrecorded
+arena_map_peek_elem,1,1,entry_emitted,,,unrecorded
+arena_map_pop_elem,1,1,entry_emitted,,,unrecorded
+arena_map_push_elem,1,1,entry_emitted,,,unrecorded
+arena_map_update_elem,1,1,entry_emitted,,,unrecorded
+arena_vm_may_split,1,1,entry_emitted,,,unrecorded
+arena_vm_mremap,1,1,entry_emitted,,,unrecorded
+arg_to_dynptr_type,1,1,entry_emitted,,,unrecorded
+array_map_alloc_check,1,1,entry_emitted,,,unrecorded
+array_map_delete_elem,1,1,entry_emitted,,,unrecorded
+array_map_direct_value_addr,1,1,entry_emitted,,,unrecorded
+array_map_direct_value_meta,1,1,entry_emitted,,,unrecorded
+array_map_mem_usage,1,1,entry_emitted,,,unrecorded
+array_map_meta_equal,1,1,entry_emitted,,,unrecorded
+assign_scalar_id_before_mov,1,1,entry_emitted,,,unrecorded
+async_synchronize_cookie,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+async_synchronize_full_domain,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+atime_needs_update,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+atkbd_attr_is_visible,1,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,,unrecorded
+atkbd_pre_receive_byte,1,1,entry_emitted,,,unrecorded
+atkbd_reset_state,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+atkbd_select_set,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+atkbd_set_force_release,1,1,entry_emitted,,,unrecorded
+atkbd_set_leds,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+atom_get_max_pstate,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+atom_get_min_pstate,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+atom_get_turbo_pstate,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+atom_get_val,1,1,entry_emitted,,,unrecorded
+atom_get_vid,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+atomic_notifier_call_chain_is_empty,1,1,entry_emitted,,,unrecorded
+atomic_ptr_type_ok,1,0,entry_prepare,emit: address_field_layout,,unrecorded
+attach_type_to_prog_type,1,0,entry_prepare,emit: logical_argument_layout,,unrecorded
+auxv_open,1,0,provider-imports-0-41,incompatible logical source prototype: mt_destroy_walk physical=1 discarded=0 registers=0 complete=0 source=1,,unrecorded
+avg_vruntime,1,1,entry_emitted,,,unrecorded
+bad_chained_irq,1,1,entry_emitted,,,unrecorded
+bad_file_open,1,1,entry_emitted,,,unrecorded
+bad_inode_atomic_open,1,1,entry_emitted,,,unrecorded
+bad_inode_create,1,1,entry_emitted,,,unrecorded
+bad_inode_fiemap,1,1,entry_emitted,,,unrecorded
+bad_inode_getattr,1,1,entry_emitted,,,unrecorded
+bad_inode_link,1,1,entry_emitted,,,unrecorded
+bad_inode_listxattr,1,1,entry_emitted,,,unrecorded
+bad_inode_mknod,1,1,entry_emitted,,,unrecorded
+bad_inode_permission,1,1,entry_emitted,,,unrecorded
+bad_inode_readlink,1,1,entry_emitted,,,unrecorded
+bad_inode_rename2,1,1,entry_emitted,,,unrecorded
+bad_inode_rmdir,1,1,entry_emitted,,,unrecorded
+bad_inode_set_acl,1,1,entry_emitted,,,unrecorded
+bad_inode_setattr,1,1,entry_emitted,,,unrecorded
+bad_inode_symlink,1,1,entry_emitted,,,unrecorded
+bad_inode_tmpfile,1,1,entry_emitted,,,unrecorded
+bad_inode_unlink,1,1,entry_emitted,,,unrecorded
+bad_inode_update_time,1,1,entry_emitted,,,unrecorded
+balance_dirty_pages_ratelimited,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+balance_idle,1,1,entry_emitted,,,unrecorded
+balance_push_set,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+balance_stop,1,1,entry_emitted,,,unrecorded
+bdi_get_max_bytes,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bdi_get_min_bytes,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bdi_set_max_bytes,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bdi_set_max_ratio,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bdi_set_max_ratio_no_scale,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bdi_set_min_bytes,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bdi_set_min_ratio,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bdi_set_min_ratio_no_scale,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bdi_set_owner,1,1,entry_emitted,,,unrecorded
+bdw_limit_period,1,1,entry_emitted,,,unrecorded
+bit_wait,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+bit_wait_io,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+bit_wait_timeout,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+blocking_notifier_chain_register,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+blocking_notifier_chain_register_unique_prio,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bloom_map_alloc_check,1,1,entry_emitted,,,unrecorded
+bloom_map_check_btf,1,1,entry_emitted,,,unrecorded
+bloom_map_delete_elem,1,1,entry_emitted,,,unrecorded
+bloom_map_get_next_key,1,1,entry_emitted,,,unrecorded
+bloom_map_mem_usage,1,1,entry_emitted,,,unrecorded
+bloom_map_pop_elem,1,1,entry_emitted,,,unrecorded
+bloom_map_update_elem,1,1,entry_emitted,,,unrecorded
+bp_constraints_is_locked,1,1,entry_emitted,,,unrecorded
+bpf_allow_tail_call_in_subprogs,1,0,entry_prepare,emit: address_field_layout,,unrecorded
+bpf_arch_uaddress_limit,1,1,entry_emitted,,,unrecorded
+bpf_arena_get_kern_vm_start,1,1,entry_emitted,,,unrecorded
+bpf_arena_get_user_vm_start,1,1,entry_emitted,,,unrecorded
+bpf_attach_type_to_tramp,1,0,entry_prepare,emit: address_field_layout,,unrecorded
+bpf_bprintf_cleanup,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_check_timed_may_goto,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_cpumask_and,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_any_and_distribute,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_any_distribute,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_clear,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_clear_cpu,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_copy,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_empty,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_equal,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_first,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_first_and,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_first_zero,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_full,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_intersects,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_or,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_set_cpu,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_setall,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_subset,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_test_cpu,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_weight,1,1,entry_emitted,,,unrecorded
+bpf_cpumask_xor,1,1,entry_emitted,,,unrecorded
+bpf_disable_instrumentation,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+bpf_dummy_read,1,1,entry_emitted,,,unrecorded
+bpf_dummy_write,1,1,entry_emitted,,,unrecorded
+bpf_dynptr_check_size,1,1,entry_emitted,,,unrecorded
+bpf_dynptr_data,1,1,entry_emitted,,,unrecorded
+bpf_dynptr_from_skb_rdonly,1,0,entry_site,no_entry_trace_site,,unrecorded
+bpf_dynptr_is_rdonly,1,1,entry_emitted,,,unrecorded
+bpf_dynptr_set_rdonly,1,1,entry_emitted,,,unrecorded
+bpf_dynptr_size,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_atomic32,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_atomic64,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_bit64,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_clflush,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_clflushopt,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_cli_save,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_clwb,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_cmp_mask,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_compiler_barrier,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_cpuid,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_invlpg,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_load32,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_popf64_restore,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_prefetcht0,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_prefetchw,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_pushf64,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_rdseed64,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_rdtsc,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_rdtscp,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_read_cr0,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_read_cr2,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_read_cr3,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_read_cr4,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_reload_cr3,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_sti_restore,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_tzcnt64,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kop_xadd64,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_kprog_terminal_effect,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_x86_cpuid,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_x86_invlpg,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_x86_pushf64,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_x86_rdseed64,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_x86_rdtsc,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_x86_rdtscp,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_x86_read_cr0,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_x86_read_cr2,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_x86_read_cr3,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_x86_read_cr4,1,1,entry_emitted,,,unrecorded
+bpf_ebpfos_x86_reload_cr3,1,1,entry_emitted,,,unrecorded
+bpf_enable_instrumentation,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+bpf_get_attach_cookie_kprobe_multi,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+bpf_get_attach_cookie_pe,1,0,entry_site,no_entry_trace_site,,unrecorded
+bpf_get_attach_cookie_trace,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+bpf_get_attach_cookie_tracing,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+bpf_get_attach_cookie_uprobe_multi,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+bpf_get_current_pid_tgid,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+bpf_get_file_flag,1,1,entry_emitted,,,unrecorded
+bpf_get_func_ip_kprobe_multi,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+bpf_get_func_ip_tracing,1,0,entry_site,no_entry_trace_site,,unrecorded
+bpf_get_func_ip_uprobe_multi,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+bpf_get_numa_node_id,1,1,entry_emitted,,,unrecorded
+bpf_get_raw_cpu_id,1,1,entry_emitted,,,unrecorded
+bpf_get_smp_processor_id,1,1,entry_emitted,,,unrecorded
+bpf_has_frame_pointer,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_helper_changes_pkt_data,1,1,entry_emitted,,,unrecorded
+bpf_insn_array_ready,1,1,entry_emitted,,,unrecorded
+bpf_insn_is_cond_jump,1,1,entry_emitted,,,unrecorded
+bpf_insn_is_indirect_target,1,0,entry_prepare,emit: source_prototype_layout,,unrecorded
+bpf_is_may_goto_insn,1,1,entry_emitted,,,unrecorded
+bpf_is_reg64,1,0,entry_prepare,emit: source_prototype_layout,,unrecorded
+bpf_iter_fill_link_info,1,1,entry_emitted,,,unrecorded
+bpf_iter_kmem_cache_new,1,1,entry_emitted,,,unrecorded
+bpf_iter_map_fill_link_info,1,1,entry_emitted,,,unrecorded
+bpf_iter_map_show_fdinfo,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_iter_num_destroy,1,1,entry_emitted,,,unrecorded
+bpf_iter_num_new,1,1,entry_emitted,,,unrecorded
+bpf_iter_task_destroy,1,1,entry_emitted,,,unrecorded
+bpf_iter_task_new,1,0,entry_site,emitted_native_contract_argument_1,,unrecorded
+bpf_jiffies64,1,1,entry_emitted,,,unrecorded
+bpf_jit_alloc_exec_limit,1,1,entry_emitted,,,unrecorded
+bpf_jit_bypass_spec_v1,1,1,entry_emitted,,,unrecorded
+bpf_jit_bypass_spec_v4,1,1,entry_emitted,,,unrecorded
+bpf_jit_compile,1,1,entry_emitted,,,unrecorded
+bpf_jit_get_kop_payload,1,0,entry_prepare,emit: address_field_layout,,unrecorded
+bpf_jit_inlines_helper_call,1,1,entry_emitted,,,unrecorded
+bpf_jit_needs_zext,1,1,entry_emitted,,,unrecorded
+bpf_jit_supports_arena,1,1,entry_emitted,,,unrecorded
+bpf_jit_supports_exceptions,1,1,entry_emitted,,,unrecorded
+bpf_jit_supports_far_kfunc_call,1,1,entry_emitted,,,unrecorded
+bpf_jit_supports_fsession,1,1,entry_emitted,,,unrecorded
+bpf_jit_supports_insn,1,1,entry_emitted,,,unrecorded
+bpf_jit_supports_kfunc_call,1,1,entry_emitted,,,unrecorded
+bpf_jit_supports_percpu_insn,1,1,entry_emitted,,,unrecorded
+bpf_jit_supports_private_stack,1,1,entry_emitted,,,unrecorded
+bpf_jit_supports_ptr_xchg,1,1,entry_emitted,,,unrecorded
+bpf_jit_supports_subprog_tailcalls,1,1,entry_emitted,,,unrecorded
+bpf_jit_supports_timed_may_goto,1,1,entry_emitted,,,unrecorded
+bpf_jit_uncharge_modmem,1,1,entry_emitted,,,unrecorded
+bpf_jmp_offset,1,1,entry_emitted,,,unrecorded
+bpf_kprobe_multi_link_attach,1,0,entry_site,no_entry_trace_site,,unrecorded
+bpf_ktime_get_boot_ns,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_ktime_get_coarse_ns,1,1,entry_emitted,,,unrecorded
+bpf_ktime_get_ns,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_ktime_get_tai_ns,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_link_inc,1,0,entry_prepare,emit: logical_argument_layout,,unrecorded
+bpf_link_init,1,0,entry_prepare,emit: source_prototype_layout,,unrecorded
+bpf_link_is_iter,1,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,,unrecorded
+bpf_local_irq_restore,1,1,entry_emitted,,,unrecorded
+bpf_local_irq_save,1,1,entry_emitted,,,unrecorded
+bpf_local_storage_map_alloc_check,1,1,entry_emitted,,,unrecorded
+bpf_local_storage_map_mem_usage,1,1,entry_emitted,,,unrecorded
+bpf_map_fd_sys_lookup_elem,1,1,entry_emitted,,,unrecorded
+bpf_map_inc,1,1,entry_emitted,,,unrecorded
+bpf_map_inc_with_uref,1,1,entry_emitted,,,unrecorded
+bpf_map_init_from_attr,1,1,entry_emitted,,,unrecorded
+bpf_map_is_rdonly,1,1,entry_emitted,,,unrecorded
+bpf_map_offload_map_free,1,0,entry_site,no_entry_trace_site,,unrecorded
+bpf_map_offload_map_mem_usage,1,0,entry_site,no_entry_trace_site,,unrecorded
+bpf_map_put_with_uref,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+bpf_map_struct_ops_info_fill,1,1,entry_emitted,,,unrecorded
+bpf_map_sum_elem_count,1,1,entry_emitted,,,unrecorded
+bpf_map_write_active,1,1,entry_emitted,,,unrecorded
+bpf_map_write_active_dec,1,1,entry_emitted,,,unrecorded
+bpf_mark_reg_not_init,1,0,entry_prepare,emit: address_field_layout,,unrecorded
+bpf_mark_reg_unknown_imprecise,1,0,entry_prepare,emit: logical_argument_layout,,unrecorded
+bpf_mem_alloc_check_size,1,1,entry_emitted,,,unrecorded
+bpf_opcode_in_insntable,1,1,entry_emitted,,,unrecorded
+bpf_per_cpu_ptr,1,1,entry_emitted,,,unrecorded
+bpf_preempt_disable,1,1,entry_emitted,,,unrecorded
+bpf_preempt_enable,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_prog_get_ok,1,1,entry_emitted,,,unrecorded
+bpf_prog_get_stats,1,1,entry_emitted,,,unrecorded
+bpf_prog_has_kfunc_call,1,0,entry_prepare,emit: address_field_layout,,unrecorded
+bpf_prog_has_kop_call,1,0,entry_prepare,emit: address_field_layout,,unrecorded
+bpf_prog_has_trampoline,1,0,entry_prepare,emit: address_field_layout,,unrecorded
+bpf_prog_load_check_attach,1,0,entry_prepare,emit: source_prototype_layout,,unrecorded
+bpf_prog_type_to_kfunc_hook,1,1,entry_emitted,,,unrecorded
+bpf_put_buffers,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_put_raw_tracepoint,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_rcu_read_lock,1,1,entry_emitted,,,unrecorded
+bpf_rcu_read_unlock,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_ringbuf_query,1,0,entry_site,no_entry_trace_site,,unrecorded
+bpf_session_is_return,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+bpf_sock_convert_ctx_access,1,0,entry_site,no_entry_trace_site,,unrecorded
+bpf_stats_release,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+bpf_strcasecmp,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_strcasestr,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_strchr,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_strcmp,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_stream_stage_init,1,1,entry_emitted,,,unrecorded
+bpf_strlen,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_strncasecmp,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_strncasestr,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_strnstr,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_strstr,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_struct_ops_id,1,1,entry_emitted,,,unrecorded
+bpf_struct_ops_link_release,1,1,entry_emitted,,,unrecorded
+bpf_struct_ops_map_alloc_check,1,1,entry_emitted,,,unrecorded
+bpf_struct_ops_map_link_fill_link_info,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_struct_ops_map_mem_usage,1,1,entry_emitted,,,unrecorded
+bpf_struct_ops_supported,1,1,entry_emitted,,,unrecorded
+bpf_subprog_is_global,1,0,entry_prepare,emit: address_field_layout,,unrecorded
+bpf_task_pt_regs,1,0,entry_site,no_entry_trace_site,,unrecorded
+bpf_task_release,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_tcp_sock_convert_ctx_access,1,0,entry_site,no_entry_trace_site,,unrecorded
+bpf_this_cpu_ptr,1,1,entry_emitted,,,unrecorded
+bpf_token_allow_cmd,1,1,entry_emitted,,,unrecorded
+bpf_token_allow_map_type,1,1,entry_emitted,,,unrecorded
+bpf_token_allow_prog_type,1,0,entry_prepare,emit: source_prototype_layout,,unrecorded
+bpf_token_inc,1,1,entry_emitted,,,unrecorded
+bpf_tracing_link_fill_link_info,1,0,entry_prepare,emit: logical_argument_layout,,unrecorded
+bpf_user_rnd_u32,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bpf_verifier_inlines_helper_call,1,0,entry_prepare,emit: address_field_layout,,unrecorded
+bpf_vlog_alignment,1,1,entry_emitted,,,unrecorded
+bpf_xdp_sock_convert_ctx_access,1,0,entry_site,no_entry_trace_site,,unrecorded
+bpffs_obj_open,1,1,entry_emitted,,,unrecorded
+bprm_stack_limits,1,1,entry_emitted,,,unrecorded
+branch_emulate_op,1,1,entry_emitted,,,unrecorded
+branch_post_xol_op,1,1,entry_emitted,,,unrecorded
+branch_type_fused,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bringup_hibernate_cpu,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bsp_init_intel,1,1,entry_emitted,,,unrecorded
+btf_get,1,1,entry_emitted,,,unrecorded
+btf_is_kernel,1,1,entry_emitted,,,unrecorded
+btf_is_vmlinux,1,1,entry_emitted,,,unrecorded
+btf_kfunc_kop_desc_cmp,1,1,entry_emitted,,,unrecorded
+btf_named_start_id,1,1,entry_emitted,,,unrecorded
+btf_obj_id,1,1,entry_emitted,,,unrecorded
+btf_sec_info_cmp,1,1,entry_emitted,,,unrecorded
+btf_type_is_void,1,1,entry_emitted,,,unrecorded
+btf_type_nosize_or_null,1,1,entry_emitted,,,unrecorded
+btf_types_are_same,1,1,entry_emitted,,,unrecorded
+bts_event_read,1,1,entry_emitted,,,unrecorded
+build_open_flags,1,0,entry_site,no_entry_trace_site,,unrecorded
+bus_is_registered,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bus_put,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bus_register_notifier,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+bus_uevent_filter,1,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,,unrecorded
+bus_uevent_store,1,0,provider-imports-0-11,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+bus_unregister_notifier,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+c_stop,1,0,entry_prepare,emit: native_entry_identity,,unrecorded
+cache_ap_offline,1,1,entry_emitted,,,unrecorded
+cache_bp_restore,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cache_cpu_init,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cache_rendezvous_handler,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cache_setup_acpi,1,1,entry_emitted,,,unrecorded
+cacheinfo_hygon_init_llc_id,1,1,entry_emitted,,,unrecorded
+cachemode2protval,1,1,entry_emitted,,,unrecorded
+calc_global_load,1,1,entry_emitted,,,unrecorded
+calc_global_load_tick,1,1,entry_emitted,,,unrecorded
+calc_load_fold_active,1,1,entry_emitted,,,unrecorded
+calc_load_n,1,1,entry_emitted,,,unrecorded
+calc_timer_values,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+calc_wheel_index,1,1,entry_emitted,,,unrecorded
+calculate_normal_threshold,1,1,entry_emitted,,,unrecorded
+calculate_pressure_threshold,1,1,entry_emitted,,,unrecorded
+calculate_totalreserve_pages,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+calibration_delay_done,1,1,entry_emitted,,,unrecorded
+call_cpuidle,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+call_depth_return_thunk,1,0,entry_site,no_entry_trace_site,,unrecorded
+call_function_single_prep_ipi,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+call_trace_sched_update_nr_running,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+can_request_irq,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+can_vma_merge_left,1,1,entry_emitted,,,unrecorded
+can_vma_merge_right,1,1,entry_emitted,,,unrecorded
+cancel_delayed_work,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cancel_delayed_work_sync,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cancel_work,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cancel_work_sync,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cap_capget,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cap_task_fix_setuid,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+cap_task_setioprio,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cap_task_setnice,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cap_task_setscheduler,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+capable,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+capable_wrt_inode_uidgid,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+card_remove,1,1,entry_emitted,,,unrecorded
+cdev_put,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cdev_set_parent,1,1,entry_emitted,,,unrecorded
+chacha_permute,1,1,entry_emitted,,,unrecorded
+char2uni,1,1,entry_emitted,,,unrecorded
+check_css_task_iter_allowlist,1,0,entry_prepare,emit: logical_argument_layout,,unrecorded
+check_fcntl_cmd,1,1,entry_emitted,,,unrecorded
+check_same_owner,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+choose_idle_cpu,1,1,entry_emitted,,,unrecorded
+choose_mountpoint,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+class_is_registered,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+clear_cpu_cap,1,1,entry_emitted,,,unrecorded
+clear_inode,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+clear_local_APIC,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+clear_refs_test_walk,1,1,entry_emitted,,,unrecorded
+clear_vm_uninitialized_flag,1,1,entry_emitted,,,unrecorded
+clock_t_to_jiffies,1,1,entry_emitted,,,unrecorded
+clock_was_set,1,1,entry_emitted,,,unrecorded
+clock_was_set_work,1,1,entry_emitted,,,unrecorded
+clockevent_delta2ns,1,1,entry_emitted,,,unrecorded
+clockevent_i8253_disable,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+clockevents_config_and_register,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+clockevents_handle_noop,1,1,entry_emitted,,,unrecorded
+clockevents_program_event,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+clockevents_shutdown,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+clockevents_switch_state,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+clockevents_tick_resume,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+clockevents_update_freq,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+clocks_calc_max_nsecs,1,1,entry_emitted,,,unrecorded
+clocksource_touch_watchdog,1,1,entry_emitted,,,unrecorded
+clocksource_watchdog_kthread,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+cmdline_find_option_bool,1,1,entry_emitted,,,unrecorded
+cmp_instances,1,1,entry_emitted,,,unrecorded
+cmp_ips,1,1,entry_emitted,,,unrecorded
+cmp_ptr_to_u32,1,1,entry_emitted,,,unrecorded
+cmp_range,1,1,entry_emitted,,,unrecorded
+cmp_subprogs,1,1,entry_emitted,,,unrecorded
+cnt_ctl_is_visible,1,1,entry_emitted,,,unrecorded
+common_branch_type,1,1,entry_emitted,,,unrecorded
+compare_xstate_offsets,1,1,entry_emitted,,,unrecorded
+complete,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+complete_all,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+complete_on_current_cpu,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+complete_with_flags,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+completion_done,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+component_compare_dev,1,1,entry_emitted,,,unrecorded
+component_compare_of,1,1,entry_emitted,,,unrecorded
+component_master_is_bound,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+component_release_of,1,1,entry_emitted,,,unrecorded
+compute_batch_value,1,0,entry_site,no_entry_trace_site,,unrecorded
+con_close,1,1,entry_emitted,,,unrecorded
+con_debug_enter,1,1,entry_emitted,,,unrecorded
+con_debug_leave,1,1,entry_emitted,,,unrecorded
+con_is_bound,1,1,entry_emitted,,,unrecorded
+con_is_visible,1,1,entry_emitted,,,unrecorded
+con_ldisc_ok,1,1,entry_emitted,,,unrecorded
+con_open,1,1,entry_emitted,,,unrecorded
+con_throttle,1,1,entry_emitted,,,unrecorded
+con_write_room,1,1,entry_emitted,,,unrecorded
+cond_synchronize_rcu,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cond_synchronize_rcu_expedited,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cond_synchronize_rcu_expedited_full,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cond_synchronize_rcu_full,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cond_tick_broadcast_enter,1,0,entry_site,no_entry_trace_site,,unrecorded
+cond_tick_broadcast_exit,1,0,entry_site,no_entry_trace_site,,unrecorded
+console_lock_spinning_enable,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+console_prepend_dropped,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+console_prepend_replay,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+console_suspend,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+console_verbose,1,1,entry_emitted,,,unrecorded
+context_equiv,1,1,entry_emitted,,,unrecorded
+conv_uni_to_pc,1,1,entry_emitted,,,unrecorded
+convert_ip_to_linear,1,1,entry_emitted,,,unrecorded
+copy_from_kernel_nofault_allowed,1,1,entry_emitted,,,unrecorded
+core_get_scaling,1,0,entry_site,no_entry_trace_site,,unrecorded
+core_get_val,1,1,entry_emitted,,,unrecorded
+core_kernel_text,1,0,entry_site,no_entry_trace_site,,unrecorded
+core_pmu_enable_event,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+count_mounts,1,1,entry_emitted,,,unrecorded
+count_strings_kernel,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+cpc_ffh_supported,1,1,entry_emitted,,,unrecorded
+cpc_supported_by_cpu,1,1,entry_emitted,,,unrecorded
+cppc_allow_fast_switch,1,1,entry_emitted,,,unrecorded
+cppc_chan_tx_done,1,1,entry_emitted,,,unrecorded
+cppc_get_dmi_max_khz,1,1,entry_emitted,,,unrecorded
+cppc_perf_ctrs_in_pcc,1,1,entry_emitted,,,unrecorded
+cppc_perf_ctrs_in_pcc_cpu,1,1,entry_emitted,,,unrecorded
+cpu_clock_event_add,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpu_clock_event_del,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpu_clock_event_init,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpu_clock_event_read,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpu_clock_event_start,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpu_clock_event_stop,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpu_clock_event_update,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpu_cluster_flags,1,1,entry_emitted,,,unrecorded
+cpu_core_flags,1,1,entry_emitted,,,unrecorded
+cpu_detect_tlb_amd,1,1,entry_emitted,,,unrecorded
+cpu_detect_tlb_hygon,1,1,entry_emitted,,,unrecorded
+cpu_device_down,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpu_device_release,1,1,entry_emitted,,,unrecorded
+cpu_device_up,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpu_down,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+cpu_has_xfeatures,1,1,entry_emitted,,,unrecorded
+cpu_hotplug_disable,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+cpu_hotplug_disable_offlining,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+cpu_hotplug_enable,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+cpu_idle_poll_ctrl,1,1,entry_emitted,,,unrecorded
+cpu_in_idle,1,1,entry_emitted,,,unrecorded
+cpu_latency_qos_limit,1,1,entry_emitted,,,unrecorded
+cpu_latency_qos_request_active,1,1,entry_emitted,,,unrecorded
+cpu_maps_update_begin,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+cpu_maps_update_done,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+cpu_parse_topology_ext,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpu_smt_flags,1,1,entry_emitted,,,unrecorded
+cpu_smt_possible,1,1,entry_emitted,,,unrecorded
+cpu_stop_park,1,1,entry_emitted,,,unrecorded
+cpu_stop_should_run,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpu_subsys_match,1,0,provider-imports-0-95,incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,,unrecorded
+cpu_subsys_offline,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpu_subsys_online,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpu_up,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+cpu_util_cfs,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpu_util_cfs_boost,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpufreq_boost_enabled,1,1,entry_emitted,,,unrecorded
+cpufreq_cpu_put,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpufreq_disable_fast_switch,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+cpufreq_driver_has_adjust_perf,1,1,entry_emitted,,,unrecorded
+cpufreq_driver_resolve_freq,1,1,entry_emitted,,,unrecorded
+cpufreq_driver_target,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpufreq_driver_test_flags,1,1,entry_emitted,,,unrecorded
+cpufreq_frequency_table_get_index,1,1,entry_emitted,,,unrecorded
+cpufreq_generic_init,1,1,entry_emitted,,,unrecorded
+cpufreq_generic_suspend,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpufreq_gov_performance_limits,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpufreq_parse_policy,1,1,entry_emitted,,,unrecorded
+cpufreq_policy_transition_delay_us,1,1,entry_emitted,,,unrecorded
+cpufreq_remove_update_util_hook,1,1,entry_emitted,,,unrecorded
+cpufreq_supports_freq_invariance,1,1,entry_emitted,,,unrecorded
+cpufreq_table_index_unsorted,1,1,entry_emitted,,,unrecorded
+cpufreq_this_cpu_can_update,1,1,entry_emitted,,,unrecorded
+cpuhp_ap_report_dead,1,1,entry_emitted,,,unrecorded
+cpuhp_ap_sync_alive,1,1,entry_emitted,,,unrecorded
+cpuhp_kick_ap,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpuhp_rollback_install,1,0,provider-imports-0-198,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+cpuhp_should_run,1,1,entry_emitted,,,unrecorded
+cpuhp_wait_for_sync_state,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+cpuidle_disabled,1,1,entry_emitted,,,unrecorded
+cpuidle_enter,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpuidle_find_deepest_state,1,1,entry_emitted,,,unrecorded
+cpuidle_governor_latency_req,1,1,entry_emitted,,,unrecorded
+cpuidle_setup_broadcast_timer,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpuidle_use_deepest_state,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpupri_find,1,1,entry_emitted,,,unrecorded
+cpus_equal_capacity,1,1,entry_emitted,,,unrecorded
+cpus_peek_for_pending_ipi,1,1,entry_emitted,,,unrecorded
+cpus_share_cache,1,1,entry_emitted,,,unrecorded
+cpus_share_resources,1,1,entry_emitted,,,unrecorded
+cpus_write_lock,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cpuset_cpumask_can_shrink,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cputime_adjust,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cr4_read_shadow,1,0,entry_site,no_entry_trace_site,,unrecorded
+cr4_update_pce,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+create_init_stack_vma,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+cred_fscmp,1,1,entry_emitted,,,unrecorded
+crng_set_ready,1,1,entry_emitted,,,unrecorded
+ct_irq_enter_irqson,1,1,entry_emitted,,,unrecorded
+ct_irq_exit_irqson,1,1,entry_emitted,,,unrecorded
+current_save_fsgs,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+cyc2ns_read_begin,1,0,entry_site,no_entry_trace_site,,unrecorded
+cyc2ns_read_end,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+cycles_to_nsec_safe,1,1,entry_emitted,,,unrecorded
+d_flags_for_inode,1,1,entry_emitted,,,unrecorded
+d_op_flags,1,1,entry_emitted,,,unrecorded
+dbg_release_bp_slot,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+deactivate_super,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+deactivate_task,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+debug_locks_off,1,0,entry_site,no_entry_trace_site,,unrecorded
+decay_pcp_high,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+decode_dr7,1,1,entry_emitted,,,unrecorded
+decode_irq_flags,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+default_abort_op,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+default_calc_sets,1,1,entry_emitted,,,unrecorded
+default_cpu_present_to_apicid,1,1,entry_emitted,,,unrecorded
+default_get_nmi_reason,1,0,entry_site,no_entry_trace_site,,unrecorded
+default_idle_call,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+default_init_apic_ldr,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+default_is_visible,1,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,,unrecorded
+default_nmi_init,1,1,entry_emitted,,,unrecorded
+default_read_file,1,1,entry_emitted,,,unrecorded
+default_send_IPI_all,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+default_send_IPI_allbutself,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+default_send_IPI_mask_sequence_phys,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+default_send_IPI_self,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+default_send_IPI_single_phys,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+default_swiotlb_base,1,1,entry_emitted,,,unrecorded
+default_swiotlb_limit,1,1,entry_emitted,,,unrecorded
+default_write_file,1,0,entry_site,emitted_native_contract_argument_requirement_1,,unrecorded
+defer_console_output,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+defer_free_barrier,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+delay_loop,1,1,entry_emitted,,,unrecorded
+delay_tsc,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+delta_to_ns_safe,1,1,entry_emitted,,,unrecorded
+dequeue_task_dl,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+dequeue_task_fair,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+dequeue_task_stop,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+desc_update_last_finalized,1,1,entry_emitted,,,unrecorded
+dev_is_auxiliary,1,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,,unrecorded
+dev_is_pnp,1,0,provider-imports-0-14,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+dev_uevent_filter,1,1,entry_emitted,,,unrecorded
+device_attach,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+device_bind_driver,1,0,provider-imports-0-44,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+device_block_probing,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+device_is_bound,1,1,entry_emitted,,,unrecorded
+device_link_drop_managed,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+device_link_flag_is_sync_state_only,1,1,entry_emitted,,,unrecorded
+device_link_put_kref,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+device_links_read_lock,1,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,,unrecorded
+device_links_read_lock_held,1,1,entry_emitted,,,unrecorded
+device_links_supplier_sync_state_pause,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+device_match_any,1,1,entry_emitted,,,unrecorded
+device_match_devt,1,1,entry_emitted,,,unrecorded
+device_match_fwnode,1,1,entry_emitted,,,unrecorded
+device_match_of_node,1,1,entry_emitted,,,unrecorded
+device_match_type,1,1,entry_emitted,,,unrecorded
+device_remove_of_node,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+device_set_node,1,1,entry_emitted,,,unrecorded
+device_unblock_probing,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+device_unregister,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+devinfo_stop,1,1,entry_emitted,,,unrecorded
+devm_arch_io_free_memtype_wc_release,1,0,entry_site,no_entry_trace_site,,unrecorded
+devm_arch_phys_ac_add_release,1,0,entry_site,no_entry_trace_site,,unrecorded
+devm_input_device_match,1,1,entry_emitted,,,unrecorded
+devm_ioport_map_release,1,0,entry_site,no_entry_trace_site,,unrecorded
+devm_irq_desc_release,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+devm_irq_match,1,1,entry_emitted,,,unrecorded
+devm_kmalloc_match,1,1,entry_emitted,,,unrecorded
+devm_kmalloc_release,1,1,entry_emitted,,,unrecorded
+devm_memremap_match,1,1,entry_emitted,,,unrecorded
+devm_pages_match,1,1,entry_emitted,,,unrecorded
+devm_pages_release,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+devm_region_match,1,1,entry_emitted,,,unrecorded
+devm_resource_match,1,1,entry_emitted,,,unrecorded
+devmem_is_allowed,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+devpts_kill_index,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+devpts_new_index,1,0,provider-imports-0-6,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+devpts_show_options,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+devres_node_add,1,0,provider-imports-0-1,incompatible compiled packet transport: __probestub_devres_log,,unrecorded
+devtmpfs_init_fs_context,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+disable_8259A_irq,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+disable_TSC,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+disable_delayed_work,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+disable_delayed_work_sync,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+disable_freq_invariance_workfn,1,1,entry_emitted,,,unrecorded
+disable_hardirq,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+disable_ioapic_support,1,1,entry_emitted,,,unrecorded
+disable_irq_nosync,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+disable_local_APIC,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+disable_nmi_nosync,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+disable_percpu_nmi,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+disable_trace_buffered_event,1,0,entry_site,no_entry_trace_site,,unrecorded
+disable_work,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+disable_work_sync,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+disconnect_bsp_APIC,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+dl_bw_alloc,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+dl_bw_deactivate,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+dl_bw_free,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+dl_bw_visited,1,1,entry_emitted,,,unrecorded
+dl_clear_root_domain,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+dl_param_changed,1,1,entry_emitted,,,unrecorded
+dl_scaled_delta_exec,1,1,entry_emitted,,,unrecorded
+dl_server_stop,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+dl_task_check_affinity,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+dl_task_needs_bw_move,1,1,entry_emitted,,,unrecorded
+dma_can_mmap,1,1,entry_emitted,,,unrecorded
+dma_coherent_ok,1,1,entry_emitted,,,unrecorded
+dma_direct_can_mmap,1,1,entry_emitted,,,unrecorded
+dma_direct_free_pages,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+dma_direct_get_required_mask,1,1,entry_emitted,,,unrecorded
+dma_direct_need_sync,1,1,entry_emitted,,,unrecorded
+dma_direct_supported,1,1,entry_emitted,,,unrecorded
+dma_get_merge_boundary,1,1,entry_emitted,,,unrecorded
+dma_get_required_mask,1,1,entry_emitted,,,unrecorded
+dma_map_resource,1,0,provider-imports-0-1,incompatible logical source prototype: __probestub_dma_map_phys physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+dma_map_sg_attrs,1,0,provider-imports-0-1,incompatible logical source prototype: __probestub_dma_map_sg_err physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+dma_max_mapping_size,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+dma_need_unmap,1,1,entry_emitted,,,unrecorded
+dma_opt_mapping_size,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+dma_pci_p2pdma_supported,1,1,entry_emitted,,,unrecorded
+dma_pgprot,1,1,entry_emitted,,,unrecorded
+dma_set_coherent_mask,1,1,entry_emitted,,,unrecorded
+dma_unmap_page_attrs,1,0,provider-imports-0-1,incompatible logical source prototype: __probestub_dma_unmap_phys physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+dma_unmap_resource,1,0,provider-imports-0-1,incompatible logical source prototype: __probestub_dma_unmap_phys physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+dma_vunmap_noncontiguous,1,1,entry_emitted,,,unrecorded
+dmam_match,1,1,entry_emitted,,,unrecorded
+dmam_pool_match,1,1,entry_emitted,,,unrecorded
+dmi_setup,1,0,entry_site,no_entry_trace_site,,unrecorded
+do_flush_tlb_all,1,1,entry_emitted,,,unrecorded
+do_no_restart_syscall,1,1,entry_emitted,,,unrecorded
+do_nothing,1,1,entry_emitted,,,unrecorded
+do_proc_int_conv,1,1,entry_emitted,,,unrecorded
+do_proc_int_conv_jiffies,1,1,entry_emitted,,,unrecorded
+do_proc_int_conv_minmax,1,1,entry_emitted,,,unrecorded
+do_proc_int_conv_ms_jiffies,1,1,entry_emitted,,,unrecorded
+do_proc_int_conv_ms_jiffies_minmax,1,1,entry_emitted,,,unrecorded
+do_proc_int_conv_userhz_jiffies,1,1,entry_emitted,,,unrecorded
+do_proc_uint_conv,1,1,entry_emitted,,,unrecorded
+do_proc_uint_conv_minmax,1,1,entry_emitted,,,unrecorded
+do_proc_uint_conv_pipe_maxsz,1,1,entry_emitted,,,unrecorded
+do_sched_yield,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+do_set_pmd,1,1,entry_emitted,,,unrecorded
+do_sync_core,0,0,source compiler,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,,unrecorded
+do_timer,1,1,entry_emitted,,,unrecorded
+do_trace_rcu_torture_read,1,1,entry_emitted,,,unrecorded
+do_trace_rdpmc,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+do_trace_read_msr,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+do_trace_write_msr,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+do_wait_intr,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+do_wait_intr_irq,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+down,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+down_timeout,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+down_trylock,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+dput,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+drain_zonestat,1,1,entry_emitted,,,unrecorded
+driver_deferred_probe_check_state,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+driver_override_store,1,0,provider-imports-0-15,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+drivers_autoprobe_store,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+ds_clear_cea,1,0,provider-imports-0-18,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+dummy_clock_read,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+dummy_cmp,1,0,entry_site,no_entry_trace_site,,unrecorded
+dummycon_blank,1,1,entry_emitted,,,unrecorded
+dummycon_clear,1,1,entry_emitted,,,unrecorded
+dummycon_cursor,1,1,entry_emitted,,,unrecorded
+dummycon_deinit,1,1,entry_emitted,,,unrecorded
+dummycon_putc,1,1,entry_emitted,,,unrecorded
+dummycon_putcs,1,1,entry_emitted,,,unrecorded
+dummycon_scroll,1,1,entry_emitted,,,unrecorded
+dummycon_switch,1,1,entry_emitted,,,unrecorded
+dump_kernel_offset,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+dup_mm_exe_file,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+dyn_event_create,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+dyn_event_register,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+dyn_event_seq_stop,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+e820__get_entry_type,1,1,entry_emitted,,,unrecorded
+early_cache_level,1,1,entry_emitted,,,unrecorded
+early_init_centaur,1,1,entry_emitted,,,unrecorded
+early_init_hygon,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+early_init_zhaoxin,1,1,entry_emitted,,,unrecorded
+ebpfos_admission_burn_locked,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+ebpfos_admission_gate_lock,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+ebpfos_admission_gate_unlock,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+ebpfos_binding_active_invocations,1,1,entry_emitted,,,unrecorded
+ebpfos_binding_invocation_enter,1,1,entry_emitted,,,unrecorded
+ebpfos_binding_invocation_entries,1,1,entry_emitted,,,unrecorded
+ebpfos_binding_invocation_exit,1,1,entry_emitted,,,unrecorded
+ebpfos_binding_is_retired,1,1,entry_emitted,,,unrecorded
+ebpfos_binding_retire,1,1,entry_emitted,,,unrecorded
+ebpfos_component_gate_init,1,1,entry_emitted,,,unrecorded
+ebpfos_component_gate_try_enter,1,1,entry_emitted,,,unrecorded
+ebpfos_executor_root_source_validate,1,0,entry_prepare,emit: source_prototype_layout,,unrecorded
+ec_transaction_completed,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+effective_cpu_util,1,1,entry_emitted,,,unrecorded
+empty_dir_listxattr,1,1,entry_emitted,,,unrecorded
+empty_dir_setattr,1,1,entry_emitted,,,unrecorded
+enable_8259A_irq,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+enable_copy_mc_fragile,1,1,entry_emitted,,,unrecorded
+enable_cpuid,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+enable_delayed_work,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+enable_irq,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+enable_nmi,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+enable_percpu_nmi,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+enable_trace_buffered_event,1,0,entry_site,no_entry_trace_site,,unrecorded
+enable_work,0,0,source compiler,assembly: opcode=STI; effect instruction requires its lowering: STI,,unrecorded
+enc_cache_flush_required_noop,1,1,entry_emitted,,,unrecorded
+enc_kexec_begin_noop,1,1,entry_emitted,,,unrecorded
+enc_kexec_finish_noop,1,1,entry_emitted,,,unrecorded
+enc_status_change_finish_noop,1,1,entry_emitted,,,unrecorded
+enc_status_change_prepare_noop,1,1,entry_emitted,,,unrecorded
+enc_tlb_flush_required_noop,1,1,entry_emitted,,,unrecorded
+encode_dr7,1,1,entry_emitted,,,unrecorded
+end_local_APIC_setup,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+enqueue_task,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+enqueue_task_stop,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+entity_eligible,1,1,entry_emitted,,,unrecorded
+entry_run,1,0,entry_site,no_entry_trace_site,,unrecorded
+environ_open,1,0,provider-imports-0-41,incompatible logical source prototype: mt_destroy_walk physical=1 discarded=0 registers=0 complete=0 source=1,,unrecorded
+eoi_ioapic_pin,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+epp_visibility,1,1,entry_emitted,,,unrecorded
+eprobe_dyn_event_is_busy,1,0,entry_site,no_entry_trace_site,,unrecorded
+eprobe_trigger_cmd_parse,1,0,entry_site,no_entry_trace_site,,unrecorded
+eprobe_trigger_free,1,0,entry_site,no_entry_trace_site,,unrecorded
+eprobe_trigger_init,1,0,entry_site,no_entry_trace_site,,unrecorded
+eprobe_trigger_print,1,0,entry_site,no_entry_trace_site,,unrecorded
+eprobe_trigger_reg_func,1,0,entry_site,no_entry_trace_site,,unrecorded
+eprobe_trigger_unreg_func,1,0,entry_site,no_entry_trace_site,,unrecorded
+err_broadcast,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+errseq_check,1,0,entry_site,no_entry_trace_site,,unrecorded
+errseq_check_and_advance,1,0,entry_site,no_entry_trace_site,,unrecorded
+errseq_sample,1,0,entry_site,no_entry_trace_site,,unrecorded
+errseq_set,1,0,entry_site,no_entry_trace_site,,unrecorded
+event_enable_count_func,1,0,entry_site,no_entry_trace_site,,unrecorded
+event_file_get,1,0,entry_site,no_entry_trace_site,,unrecorded
+event_trigger_check_remove,1,0,entry_site,no_entry_trace_site,,unrecorded
+event_trigger_count,1,0,entry_site,no_entry_trace_site,,unrecorded
+event_trigger_empty_param,1,0,entry_site,no_entry_trace_site,,unrecorded
+event_trigger_init,1,0,entry_site,no_entry_trace_site,,unrecorded
+eventfs_dir_ino,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+eventfs_remount_lock,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+eventfs_remove_dir,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+evtsel_ext_is_visible,1,1,entry_emitted,,,unrecorded
+ex_get_fixup_type,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+exclusive_event_installable,1,1,entry_emitted,,,unrecorded
+exec_mm_release,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded

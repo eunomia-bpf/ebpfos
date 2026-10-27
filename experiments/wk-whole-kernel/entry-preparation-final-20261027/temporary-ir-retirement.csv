@@ -1,0 +1,9 @@
+metric,value
+temporary_files_retired,58
+allocated_bytes_unlinked,321478656
+canonical_units_retained,17026
+canonical_objects_retained,17026
+load_objects_retained,11775
+compiler_calls,0
+KVM_calls,0
+controller_restarts,0

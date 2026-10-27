@@ -1,0 +1,12 @@
+metric,value
+observed_UTC,2026-10-27T08:32:10.830470+00:00
+scope,"saved preparation records only; no new compiler, verifier or entry-binding execution"
+rows,16539
+emitted,3000
+stopped,13539
+unique_ids,16539
+whole_preparation_manifest_present,True
+completed_preparation_timeouts,0
+readback_errors,0
+initial_report_assembly_rc,1
+corrected_report_assembly_rc,0

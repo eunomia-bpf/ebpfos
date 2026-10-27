@@ -1,0 +1,108 @@
+function,compiled,entry_emitted,stage,reason,entry_runtime_checked,tier
+wait_for_completion_io,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+wait_for_completion_io_timeout,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+wait_for_completion_killable,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+wait_for_completion_killable_timeout,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+wait_for_completion_state,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+wait_for_completion_timeout,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+wait_for_initramfs,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+wait_rcu_exp_gp,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+wait_task_inactive,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+wait_woken,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+wake_up_all_idle_cpus,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+wake_up_if_idle,0,0,source compiler,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,unrecorded
+wake_up_klogd,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+wake_up_new_task,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+wake_up_process,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+wake_up_state,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+wakeup_flusher_threads_bdi,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+wakeup_preempt_idle,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+wakeup_preempt_stop,1,1,entry_emitted,,,unrecorded
+watchdog_check_skew_remote,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+wb_start_background_writeback,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+will_become_orphaned_pgrp,1,1,entry_emitted,,,unrecorded
+workingset_activation,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+workingset_age_nonresident,1,1,entry_emitted,,,unrecorded
+workqueue_congested,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+workqueue_set_min_active,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+wq_sysfs_is_visible,1,1,entry_emitted,,,unrecorded
+wqattrs_equal,1,1,entry_emitted,,,unrecorded
+write_full,1,1,entry_emitted,,,unrecorded
+write_iter_null,1,1,entry_emitted,,,unrecorded
+write_null,1,0,entry_site,emitted_native_contract_argument_requirement_1,,unrecorded
+writeback_inodes_sb,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+writeback_inodes_sb_nr,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+writeback_set_ratelimit,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+x86_amd_ssb_disable,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+x86_cluster_flags,1,1,entry_emitted,,,unrecorded
+x86_configure_nx,1,1,entry_emitted,,,unrecorded
+x86_core_flags,1,1,entry_emitted,,,unrecorded
+x86_default_get_root_pointer,1,1,entry_emitted,,,unrecorded
+x86_default_set_root_pointer,1,1,entry_emitted,,,unrecorded
+x86_family,1,1,entry_emitted,,,unrecorded
+x86_fsbase_read_task,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+x86_fsbase_write_task,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+x86_fsgsbase_read_task,1,0,entry_prepare,emit: address_field_layout,,unrecorded
+x86_gsbase_read_cpu_inactive,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+x86_gsbase_read_task,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+x86_gsbase_write_task,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+x86_has_pat_wp,1,1,entry_emitted,,,unrecorded
+x86_init_noop,1,1,entry_emitted,,,unrecorded
+x86_init_rdrand,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+x86_match_min_microcode_rev,1,1,entry_emitted,,,unrecorded
+x86_model,1,1,entry_emitted,,,unrecorded
+x86_msi_msg_get_destid,1,1,entry_emitted,,,unrecorded
+x86_op_int_noop,1,1,entry_emitted,,,unrecorded
+x86_perf_get_lbr,1,1,entry_emitted,,,unrecorded
+x86_perf_rdpmc_index,1,1,entry_emitted,,,unrecorded
+x86_pmu_aux_output_match,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+x86_pmu_check_period,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+x86_pmu_dead_cpu,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+x86_pmu_disable,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+x86_pmu_dying_cpu,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+x86_pmu_enable_event,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+x86_pmu_event_idx,1,1,entry_emitted,,,unrecorded
+x86_pmu_extra_regs,1,1,entry_emitted,,,unrecorded
+x86_pmu_max_precise,1,1,entry_emitted,,,unrecorded
+x86_pmu_prepare_cpu,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+x86_pmu_read,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+x86_pmu_sched_task,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+x86_pmu_starting_cpu,0,0,source compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,unrecorded
+x86_read_arch_cap_msr,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+x86_sched_itmt_flags,1,0,entry_site,no_entry_trace_site,,unrecorded
+x86_spec_ctrl_setup_ap,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+x86_stepping,1,1,entry_emitted,,,unrecorded
+x86_thermal_enabled,1,1,entry_emitted,,,unrecorded
+x86_vector_deactivate,1,0,provider-imports-0-4,incompatible logical source prototype: __probestub_vector_clear physical=0 discarded=0 registers=1 complete=1 source=1,,unrecorded
+x86_vector_select,1,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,,unrecorded
+x86_virt_spec_ctrl,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+xfeature_get_offset,1,1,entry_emitted,,,unrecorded
+xfeature_size,1,1,entry_emitted,,,unrecorded
+xol_mremap,1,1,entry_emitted,,,unrecorded
+xstate_get_guest_group_perm,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+xxh64_reset,1,0,entry_site,no_entry_trace_site,,unrecorded
+xz_dec_bcj_reset,1,1,entry_emitted,,,unrecorded
+yield,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+yield_task_stop,1,1,entry_emitted,,,unrecorded
+zap_vma_range_batched,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+zen4_ibs_extensions_is_visible,1,1,entry_emitted,,,unrecorded
+zenbleed_check_cpu,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+zero_pipe_buf_get,1,1,entry_emitted,,,unrecorded
+zero_pipe_buf_release,1,1,entry_emitted,,,unrecorded
+zero_pipe_buf_try_steal,1,1,entry_emitted,,,unrecorded
+zext_32_to_64,1,1,entry_emitted,,,unrecorded
+zhaoxin_event_sysfs_show,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+zhaoxin_pmu_disable_all,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+zhaoxin_pmu_disable_fixed,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+zhaoxin_pmu_enable_all,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+zhaoxin_pmu_enable_fixed,1,0,entry_prepare,emit: missing_compiled_dependency,,unrecorded
+zhaoxin_pmu_event_map,1,1,entry_emitted,,,unrecorded
+zlib_inflateEnd,1,1,entry_emitted,,,unrecorded
+zlib_inflate_workspacesize,1,1,entry_emitted,,,unrecorded
+zone_pcp_enable,0,0,source compiler,assembly: typed CPU/context storage binding required,,unrecorded
+zone_reclaimable_pages,1,1,entry_emitted,,,unrecorded
+zone_set_pageset_high_and_batch,1,1,entry_emitted,,,unrecorded
+zstd_dctx_workspace_bound,1,1,entry_emitted,,,unrecorded
+zstd_dstream_workspace_bound,1,1,entry_emitted,,,unrecorded
+zstd_get_error_code,1,1,entry_emitted,,,unrecorded
+zstd_is_error,1,1,entry_emitted,,,unrecorded
