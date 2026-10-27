@@ -1,0 +1,16 @@
+class,llvm_structure_shapes,scope
+no_direct_static_population,1205,overlapping conservative source discovery refusals; no admission
+no_equal_storage_field_pair,383,overlapping conservative source discovery refusals; no admission
+escaped_or_non_field_object_use,232,overlapping conservative source discovery refusals; no admission
+embedded_or_array_population,225,overlapping conservative source discovery refusals; no admission
+non_static_field_user,216,overlapping conservative source discovery refusals; no admission
+source_pointer_population,202,overlapping conservative source discovery refusals; no admission
+non_private_mutable_population,125,overlapping conservative source discovery refusals; no admission
+special_storage_section,80,overlapping conservative source discovery refusals; no admission
+distinct_source_record_declarations,79,overlapping conservative source discovery refusals; no admission
+stack_population,39,overlapping conservative source discovery refusals; no admission
+assembly_object_reference,36,overlapping conservative source discovery refusals; no admission
+unsupported_source_member_layout,34,overlapping conservative source discovery refusals; no admission
+non_constant_object_address,13,overlapping conservative source discovery refusals; no admission
+missing_object_source_type,8,overlapping conservative source discovery refusals; no admission
+cross_field_memory_access,2,overlapping conservative source discovery refusals; no admission

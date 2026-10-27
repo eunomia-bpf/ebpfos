@@ -23,7 +23,7 @@ inline ModuleSymbols readModuleSymbols(StringRef text) {
     ModuleSymbols result;
     explicit Streamer(MCContext &context):MCStreamer(context) {}
     void visitUsedSymbol(const MCSymbol &symbol) override {
-      result.references.insert(symbol.getName().str());
+      if (!symbol.getName().empty()) result.references.insert(symbol.getName().str());
     }
     bool emitSymbolAttribute(MCSymbol *symbol,MCSymbolAttr attr) override {
       result.bindings.insert(symbol->getName().str());

@@ -1,0 +1,31 @@
+{
+  "driver": "python3 -m runtime.link.layout_transaction",
+  "raw": "results/v-layout-transaction-20261026",
+  "accepted_run": "run11",
+  "earlier_accepted_runs": [
+    "run08",
+    "run10"
+  ],
+  "kernel_base": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0",
+  "kernel_entry_overlay": "8293aceb559c73aab20baa87d24371630af4b25b",
+  "additional_source": [
+    "arch/x86/kernel/text-poke-epoch.c",
+    "kernel/ebpfos/code_quiescence.c"
+  ],
+  "compiler": "Ubuntu Clang/LLVM 18.1.3; native LTO disabled",
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "timeout_seconds": 180,
+  "source": "LLVM preoptimization output from actual Clang -save-temps=obj backend inputs",
+  "frozen_source_input": "results/v-f1-no-cf-entries-20261026/optimizer-inputs.tar.gz",
+  "added_source_inputs": "results/v-layout-transaction-20261026/replay/compiler-inputs.tar.gz",
+  "image_replay": "results/v-layout-transaction-20261026/replay",
+  "source_records": 840,
+  "associated_records": 816,
+  "optimizer_modules": 814,
+  "input_associations": 870,
+  "source_population_candidates": 0,
+  "complete_kernel_layout_epochs": 0,
+  "scope": "cold stopped transaction diagnostic only; complete kernel object/user closure and native journal integration pending",
+  "setup_failures": "run01-07 setup failures; unexecuted first image lacked ORC and was rebuilt with stock objtool; run09 fixed reused staging collision; captured-object section order comparison refused and final image was rebuilt and rerun"
+}

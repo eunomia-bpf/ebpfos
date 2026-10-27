@@ -115,6 +115,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [Unnamed assembly symbols are not source references](lessons/unnamed-assembly-symbol-references.md) — MC temporary symbols with empty names falsely joined unnamed debug declarations; named targets remain.
+
 - [An optional native import scan stopped in LLVM](lessons/native-planner-instcombine-fixpoint.md) — The import prepass aborts on the full random32 unit; the ordinary source-ABI/module path succeeds for its import-free selected body.
 
 - [A weak source body is not the winning entry](lessons/weak-source-native-entry.md) — A discarded weak definition must not inherit another source file's native symbol; retain the winning declaration's separate unit.

@@ -1,0 +1,6 @@
+metric,value,unit
+control_assertions,36,checks
+migrated_fixture_objects,8,objects
+code_entry_bindings,2,entries
+separate_native_observations,16,returns
+complete_kernel_layout_epochs,0,epochs
