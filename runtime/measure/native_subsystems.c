@@ -5,6 +5,7 @@
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <linux/bpf.h>
 #include <net/if.h>
 #include <poll.h>
 #include <pthread.h>
@@ -23,6 +24,7 @@
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/sysinfo.h>
+#include <sys/syscall.h>
 #include <sys/timerfd.h>
 #include <sys/uio.h>
 #include <sys/wait.h>
@@ -269,6 +271,78 @@ static void proc_system_calls(void)
  require(slept==0&&clock_gettime(CLOCK_MONOTONIC,&after)==0&&(after.tv_sec>before.tv_sec||(after.tv_sec==before.tv_sec&&after.tv_nsec>=before.tv_nsec)),"sleep and clock ordering");
  result("proc-system",0);
 }
+static int bpf_call(enum bpf_cmd command,union bpf_attr *attributes)
+{return syscall(SYS_bpf,command,attributes,sizeof(*attributes));}
+static uint64_t user_pointer(const void *pointer){return (uintptr_t)pointer;}
+static int map_create(enum bpf_map_type type,unsigned capacity)
+{
+ union bpf_attr attributes={.map_type=type,.key_size=sizeof(uint32_t),.value_size=sizeof(uint64_t),.max_entries=capacity};
+ int fd=bpf_call(BPF_MAP_CREATE,&attributes);require(fd>=0,"BPF map create");return fd;
+}
+static void bpf_map_calls(void)
+{
+ for(unsigned index=0;index<2;++index){
+  unsigned type=index?BPF_MAP_TYPE_HASH:BPF_MAP_TYPE_ARRAY;int fd=map_create(type,4);
+  uint32_t key=1,next=0;uint64_t value=UINT64_C(0x123456789abcdef0),copy=0;
+  union bpf_attr attributes={.map_fd=fd,.key=user_pointer(&key),.value=user_pointer(&value),.flags=BPF_ANY};
+  require(bpf_call(BPF_MAP_UPDATE_ELEM,&attributes)==0,"BPF map update");
+  attributes.value=user_pointer(&copy);require(bpf_call(BPF_MAP_LOOKUP_ELEM,&attributes)==0&&copy==value,"BPF map bytes");
+  attributes.value=user_pointer(&value);attributes.flags=BPF_NOEXIST;
+  require(bpf_call(BPF_MAP_UPDATE_ELEM,&attributes)==-1&&errno==EEXIST,"BPF existing key refused");
+  struct bpf_map_info info={0};union bpf_attr query={.info={.bpf_fd=fd,.info_len=sizeof(info),.info=user_pointer(&info)}};
+  require(bpf_call(BPF_OBJ_GET_INFO_BY_FD,&query)==0&&info.type==type&&info.key_size==sizeof(key)&&info.value_size==sizeof(value)&&info.max_entries==4&&info.id>0,"BPF map info");
+  query=(union bpf_attr){.map_id=info.id};int duplicate=bpf_call(BPF_MAP_GET_FD_BY_ID,&query);require(duplicate>=0,"BPF map reopen");
+  attributes=(union bpf_attr){.map_fd=duplicate,.key=user_pointer(&key),.value=user_pointer(&copy)};
+  require(bpf_call(BPF_MAP_LOOKUP_ELEM,&attributes)==0&&copy==value,"BPF reopened map bytes");close_fd(duplicate);
+  if(index){
+   attributes=(union bpf_attr){.map_fd=fd,.next_key=user_pointer(&next)};
+   require(bpf_call(BPF_MAP_GET_NEXT_KEY,&attributes)==0&&next==key,"BPF hash next key");
+   attributes=(union bpf_attr){.map_fd=fd,.key=user_pointer(&key),.value=user_pointer(&copy)};
+   require(bpf_call(BPF_MAP_LOOKUP_AND_DELETE_ELEM,&attributes)==0&&copy==value,"BPF hash take");
+   require(bpf_call(BPF_MAP_LOOKUP_ELEM,&attributes)==-1&&errno==ENOENT,"BPF hash removed key");
+  }else{
+   attributes=(union bpf_attr){.map_fd=fd};require(bpf_call(BPF_MAP_FREEZE,&attributes)==0,"BPF array freeze");
+   attributes=(union bpf_attr){.map_fd=fd,.key=user_pointer(&key),.value=user_pointer(&value)};
+   require(bpf_call(BPF_MAP_UPDATE_ELEM,&attributes)==-1&&errno==EPERM,"BPF frozen update refused");
+  }
+  close_fd(fd);
+ }
+ for(unsigned index=0;index<2;++index){
+  union bpf_attr attributes={.map_type=index?BPF_MAP_TYPE_STACK:BPF_MAP_TYPE_QUEUE,.value_size=sizeof(uint64_t),.max_entries=2};
+  int fd=bpf_call(BPF_MAP_CREATE,&attributes);require(fd>=0,"BPF queue/stack create");uint64_t value=17,copy=0;
+  attributes=(union bpf_attr){.map_fd=fd,.value=user_pointer(&value)};
+  require(bpf_call(BPF_MAP_UPDATE_ELEM,&attributes)==0,"BPF first push");value=23;
+  require(bpf_call(BPF_MAP_UPDATE_ELEM,&attributes)==0,"BPF second push");value=31;
+  require(bpf_call(BPF_MAP_UPDATE_ELEM,&attributes)==-1&&errno==E2BIG,"BPF full queue/stack refused");
+  attributes.value=user_pointer(&copy);
+  require(bpf_call(BPF_MAP_LOOKUP_ELEM,&attributes)==0&&copy==(index?23:17),"BPF peek order");
+  require(bpf_call(BPF_MAP_LOOKUP_AND_DELETE_ELEM,&attributes)==0&&copy==(index?23:17),"BPF first pop order");
+  require(bpf_call(BPF_MAP_LOOKUP_AND_DELETE_ELEM,&attributes)==0&&copy==(index?17:23),"BPF second pop order");
+  require(bpf_call(BPF_MAP_LOOKUP_ELEM,&attributes)==-1&&errno==ENOENT,"BPF empty queue/stack refused");close_fd(fd);
+ }
+ result("bpf-maps",0);
+}
+static void bpf_log(const char *label,int loaded,int error,const char *log)
+{
+ if(background)return;
+ char path[96];snprintf(path,sizeof(path),"/output/native-bpf-%d.log",getpid());FILE *file=fopen(path,"a");
+ require(file!=NULL,"BPF diagnostic log");fprintf(file,"%s,result=%d,errno=%d\n%s\n",label,loaded,error,log);
+ require(fclose(file)==0,"BPF diagnostic log close");
+}
+static void bpf_program_calls(void)
+{
+ struct bpf_insn instructions[]={{.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=BPF_REG_0,.imm=0},{.code=BPF_JMP|BPF_EXIT}};
+ const char license[]="GPL";char log[65536]={0};
+ union bpf_attr attributes={.prog_type=BPF_PROG_TYPE_SYSCALL,.insn_cnt=2,.insns=user_pointer(instructions),.license=user_pointer(license),.log_level=1,.log_size=sizeof(log),.log_buf=user_pointer(log),.prog_flags=BPF_F_SLEEPABLE};
+ int fd=bpf_call(BPF_PROG_LOAD,&attributes),error=fd<0?errno:0;bpf_log("positive",fd,error,log);errno=error;require(fd>=0,"BPF scalar program load");
+ union bpf_attr run={.test={.prog_fd=fd}};
+ require(bpf_call(BPF_PROG_TEST_RUN,&run)==0&&run.test.retval==0,"BPF scalar program run");
+ struct bpf_prog_info info={0};union bpf_attr query={.info={.bpf_fd=fd,.info_len=sizeof(info),.info=user_pointer(&info)}};
+ require(bpf_call(BPF_OBJ_GET_INFO_BY_FD,&query)==0&&info.type==BPF_PROG_TYPE_SYSCALL&&info.id>0&&info.jited_prog_len>0,"BPF JIT program info");
+ close_fd(fd);memset(log,0,sizeof(log));attributes.insn_cnt=1;attributes.insns=user_pointer(&instructions[1]);
+ int invalid=bpf_call(BPF_PROG_LOAD,&attributes);error=invalid<0?errno:0;bpf_log("uninitialized-return",invalid,error,log);errno=error;
+ require(invalid==-1&&error==EACCES,"BPF uninitialized return refused");result("bpf-programs",0);
+}
 int main(void)
 {
  const char *ready=getenv("RT_WORKLOAD_READY_FD");background=ready!=NULL;long descriptor=-1;
@@ -276,7 +350,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  sparse_file_calls();task_context_calls();proc_system_calls();++rounds;
+  sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_program_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);

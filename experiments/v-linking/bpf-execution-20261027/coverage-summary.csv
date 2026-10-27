@@ -1,0 +1,9 @@
+metric,value,scope
+previous_distinct_source_bodies,1010,stock retained entry observations; no claim of every call or inline branch
+current_distinct_source_bodies,1153,stock retained entry observations; no claim of every call or inline branch
+newly_observed_source_bodies,152,stock retained entry observations; no claim of every call or inline branch
+previous_bodies_not_retained,9,stock retained entry observations; no claim of every call or inline branch
+union_distinct_source_bodies,1162,stock retained entry observations; no claim of every call or inline branch
+no_retained_body_entry,13374,stock retained entry observations; no claim of every call or inline branch
+own_native_body_observed,1149,stock retained entry observations; no claim of every call or inline branch
+only_containing_body_observed,112,stock retained entry observations; no claim of every call or inline branch
