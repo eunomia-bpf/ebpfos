@@ -247,7 +247,7 @@ def _source_key():
     # Its build recipe already hashes both files; the watcher must see them
     # before that recipe can rebuild and invalidate affected preparations.
     sources += [ROOT/'tools/ownership'/name for name in ('btf_model.cpp', 'btf_model.h')]
-    sources += [TOOLS/'scope/prepare.py']
+    sources += [TOOLS/'scope/prepare.py', TOOLS/'scope/argument_preparation.py']
     for p in sorted(sources):
         h.update(str(p.relative_to(ROOT)).encode()); h.update(p.read_bytes())
     for p in sorted(CODE.glob('*.py')): h.update(p.read_bytes())
@@ -517,6 +517,27 @@ def prepare_scope_source(args, build, run, source):
         if path is not None:
             packed(run/'scope'/(path.name+'.gz'), path.read_bytes())
     return result['source']
+
+
+def prepare_scope_arguments(args, build, run, source):
+    """Apply requested argument rules in their measured gain order."""
+    from componentizer.scope.argument_preparation import prepare_arguments
+    def command(label, argv):
+        rc, output = invoke(argv, run/'scope'/(label+'.gz'), timeout=1800)
+        if rc: raise RuntimeError('verifier scope arguments: '+output[-2000:])
+        return output
+    for option in ('A',):
+        if option not in getattr(args, 'verifier_scope', []): continue
+        if not (build/'scope-arguments').is_file():
+            command('build-scope-arguments', ['sh', TOOLS/'scope/build.sh', build/'scope-arguments'])
+        packed(run/'compiler/scope-arguments.gz', (build/'scope-arguments').read_bytes())
+        packed(run/'scope/arguments-compiler.json.gz', json.dumps(dict(
+            tool='scope-arguments', sha256=digest(build/'scope-arguments'))).encode())
+        result = prepare_arguments(option, source, image_btf(), build/'scope-arguments',
+                                   build/'scope', command)
+        packed(run/'scope'/(result['report'].name+'.gz'), result['report'].read_bytes())
+        source = result['source']
+    return source
 
 
 def environment():
@@ -1610,6 +1631,7 @@ def run_once(args):
         if rc: raise RuntimeError(text)
         prepared.unlink(); prepared = build/'prepared/linked.bc'
     prepared = prepare_scope_source(args, build, run, prepared)
+    prepared = prepare_scope_arguments(args, build, run, prepared)
     if SCOPE_NATIVE_INTERFACES:
         identity = json.loads(gzip.decompress((run/'identity.json.gz').read_bytes()))
         identity['scope_native_interfaces'] = sorted(SCOPE_NATIVE_INTERFACES)
@@ -1639,7 +1661,7 @@ def run_once(args):
 
 
 def finish_run(args, run, build, prepared, original, inventory, rows, key):
-    if 'D' in getattr(args, 'verifier_scope', []):
+    if getattr(args, 'verifier_scope', []):
         from componentizer.scope.prepare import record_context
         def scope_command(label, argv):
             rc, output = invoke(argv, run/'scope'/(label+'.gz'), timeout=1800)
@@ -2004,8 +2026,8 @@ def main():
     p.add_argument('--native-preparation-set', type=Path, help='measured baseline imports for global preparation; open imports are marked per function')
     p.add_argument('--preserve-source-bodies',action='store_true',default=None,help='replay independent-body preparation; retain source bodies until their per-root native boundary')
     p.add_argument('--preparation-linker-map',type=Path,help='replay an explicitly recorded linker-map preparation input')
-    p.add_argument('--verifier-scope', action='append', choices=['C', 'D'], default=[],
-                   help='C: prepare open field calls; D: record typed per-CPU and execution-context assumptions')
+    p.add_argument('--verifier-scope', action='append', choices=['C', 'D', 'A'], default=[],
+                   help='C: open field calls; D: source context records; A: fault-handled typed pointer reads')
     p.add_argument('--scope-native-module', type=Path,
                    help='ordinary kfunc module built from the C native bitcode and registrations; load before verification')
     p.add_argument('--source-callsite-types', type=Path, help='captured C call types before optimization; retained as a compiler input')

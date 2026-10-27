@@ -92,12 +92,18 @@ class SourcePreparation(unittest.TestCase):
             context_records([record(1, 'wrong', None, True)], rows)
 
     def test_native_imports_require_a_registered_image_and_module(self):
+        for option in ('A', 'D'):
+            validate_options(SimpleNamespace(verifier_scope=[option], scope_native_module=None))
         with tempfile.TemporaryDirectory(dir='/var/tmp') as directory:
             module = Path(directory)/'module.ko'
             module.write_bytes(b'module')
             args = SimpleNamespace(verifier_scope=['C'], scope_native_module=module,
                                    kernel_build=Path(directory), prepared_snapshot=Path('saved'))
             validate_options(args)
+            args.compiler_snapshot = Path('historical')
+            with self.assertRaisesRegex(ValueError, 'native scalar return ABI'):
+                validate_options(args)
+            args.compiler_snapshot = None
             args.kernel_build = None
             with self.assertRaisesRegex(ValueError, 'kernel-build'):
                 validate_options(args)

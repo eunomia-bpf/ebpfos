@@ -253,9 +253,10 @@ mark open native dependencies in the call graph; they never count as compiled
 callee bodies or closed target sets. The guest loads the supplied module before
 BPF verification and stops if loading fails. Verdict cache keys include the
 actual module bytes. A missing interface or incompatible prototype still fails
-the ordinary loader/verifier. Historical compiler snapshots build the C tool
-from current source when needed; the resulting compiler is therefore mixed and
-its C tool is recorded separately in the raw command evidence. C remains off
+the ordinary loader/verifier. C uses the current compiler because historical compiler snapshots lack the
+measured native scalar return ABI repair; `--compiler-snapshot` is refused for
+C. Retained prepared source remains usable with a current compiler. The actual
+C tool is retained separately in the raw command evidence. C remains off
 unless requested. These source metadata records do not establish final tiers,
 whole-load success or entry binding. [Integration checks and CSV](../../../experiments/p-verifier-scope-20261026/current-source/C-compiler-integration/analysis.md).
 
@@ -271,3 +272,15 @@ metadata remains null. `verifier_tier` lists the recorded assumptions and
 unrecorded; neither an empty list nor a successful root load is promoted to a
 fully proven function. [All compiled functions and frozen/current source-list
 checks](../../../experiments/p-verifier-scope-20261026/current-source/D-compiler-integration/analysis.md).
+
+`--verifier-scope A` applies the measured kernel-typed pointer argument rule
+to the prepared image before per-function lowering. It uses the shared C++
+compiler and retains its per-function argument report. A is explicit and off by
+default: the separate whole-image measurement lost 270 body proofs net, including
+304 losses, and one non-frozen function failed compilation at the BPF stack
+limit. Every selected scope now triggers the read-only context/preparation
+recording phase, even when D was not separately requested. That records the
+actual source context assumptions used by the emitted code. It still preserves
+missing historical metadata and withholds a complete tier. Combining flags is
+explicit; the separate-option gains do not establish a composition gain.
+[Source routing, complete loss report and frozen/current comparisons](../../../experiments/p-verifier-scope-20261026/current-source/A-compiler-integration/analysis.md).

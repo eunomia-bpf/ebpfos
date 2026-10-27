@@ -1,0 +1,4 @@
+option,cohort,names,before_compiled,compiled,compiled_losses,body_before,body_after,body_gains,body_losses,closure_before,closure_after,in_place_bindings_replayed
+A,old,3707,3359,3359,0,2065,1931,5,139,2029,1846,False
+A,new,1465,1465,1465,0,1435,1362,0,73,1409,1345,False
+A,current_1997,1997,1997,1997,0,1962,1815,4,151,1929,1699,False
