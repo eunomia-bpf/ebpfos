@@ -2298,3 +2298,32 @@ completed scalar scope readback,new_scope_reader_invocations,0,WK,,experiments/w
 completed scalar scope readback,new_KVM_guests,0,WK,,experiments/wk-census-scope-records-20261027/observations.csv
 completed scalar scope readback,new_admissions,0,WK,,experiments/wk-census-scope-records-20261027/observations.csv
 completed scalar scope readback,new_bindings,0,WK,,experiments/wk-census-scope-records-20261027/observations.csv
+completed early census batches 20261027,measured_roots,768,WK,,experiments/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,complete_records,768,WK,,experiments/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,independent_original_bodies,203,WK,,experiments/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,independent_empty_scope_original_bodies,24,WK,,experiments/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,independent_unrecorded_original_bodies,179,WK,,experiments/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,independent_helper_bodies,0,WK,,experiments/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,warm_verdicts_reused,768,WK,,experiments/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,new_KVM_guests,6,WK,,experiments/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,new_entry_checks,0,WK,,experiments/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,source_compiler_calls,0,WK,,experiments/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,reported_early_batch_unique_roots,2047,WK,,experiments/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,whole_source_complete,False,WK,,experiments/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,whole_entry_complete,False,WK,,experiments/wk-compact-stream-20261027/results.csv
+completed component scheduler baseline 20261027,successful_KVM_guests,2,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,workload_jobs,72,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,policy_attaches,12,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,policy_clean_detaches,12,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,matching_hash_outputs,768,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,scheduler_policy_assertions,1464,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,context_switch_assertions,147744,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,pipe_round_trips,49152,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,Linux_components_replaced,0,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,livepatch_runs,0,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
+scheduler baseline copy 1 policy,paired_wall_ratio_median,1.3886315763249422,WK,,experiments/wk-component-sched-ext-20261027/summary.csv
+scheduler baseline copy 1 context-switch,paired_wall_ratio_median,1.6598320096301329,WK,,experiments/wk-component-sched-ext-20261027/summary.csv
+scheduler baseline copy 1 parallel-hash,paired_wall_ratio_median,1.5364827638506329,WK,,experiments/wk-component-sched-ext-20261027/summary.csv
+scheduler baseline copy 2 policy,paired_wall_ratio_median,1.3091348426788736,WK,,experiments/wk-component-sched-ext-20261027/summary.csv
+scheduler baseline copy 2 context-switch,paired_wall_ratio_median,1.0577677838954007,WK,,experiments/wk-component-sched-ext-20261027/summary.csv
+scheduler baseline copy 2 parallel-hash,paired_wall_ratio_median,1.2259278860672151,WK,,experiments/wk-component-sched-ext-20261027/summary.csv

@@ -1,0 +1,3 @@
+priority,state,path,evidence,WK_protected_product_edits
+0,already published by ORGE; STOP absent,tools/kvm_guest,experiments/org-20261027/guest/results.csv,0
+0,existing consolidated command used,python3 -m tools.eval,experiments/org-20261027/evaluation/results.csv,0

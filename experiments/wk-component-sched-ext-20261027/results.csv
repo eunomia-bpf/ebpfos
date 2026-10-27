@@ -1,0 +1,73 @@
+copy,cycle,arm,workload,scheduler_state,wall_ns,cpu_ns,checks,fixed_work,inner_context_switch_ns,wait_status,source
+1,0,native,policy,disabled,22247764,5401000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c00-native-policy-job.csv.gz
+1,0,native,context-switch,disabled,18396139,13624000,6156,2048 pinned pipe round trips,9551316,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c00-native-context-switch-job.csv.gz
+1,0,native,parallel-hash,disabled,734497234,2299561000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c00-native-parallel-hash-job.csv.gz
+1,0,sched_ext,policy,enabled,44527198,35101000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c00-sched_ext-policy-job.csv.gz
+1,0,sched_ext,context-switch,enabled,32170097,24553000,6156,2048 pinned pipe round trips,20234764,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c00-sched_ext-context-switch-job.csv.gz
+1,0,sched_ext,parallel-hash,enabled,594283750,2117536000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c00-sched_ext-parallel-hash-job.csv.gz
+1,1,native,policy,disabled,26327993,6757000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c01-native-policy-job.csv.gz
+1,1,native,context-switch,disabled,25609860,20539000,6156,2048 pinned pipe round trips,15454351,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c01-native-context-switch-job.csv.gz
+1,1,native,parallel-hash,disabled,359147704,1243682000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c01-native-parallel-hash-job.csv.gz
+1,1,sched_ext,policy,enabled,32428032,15183000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c01-sched_ext-policy-job.csv.gz
+1,1,sched_ext,context-switch,enabled,46794443,42807000,6156,2048 pinned pipe round trips,30276121,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c01-sched_ext-context-switch-job.csv.gz
+1,1,sched_ext,parallel-hash,enabled,570351473,2170473000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c01-sched_ext-parallel-hash-job.csv.gz
+1,2,native,policy,disabled,35052473,30442000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c02-native-policy-job.csv.gz
+1,2,native,context-switch,disabled,24593420,23329000,6156,2048 pinned pipe round trips,18578953,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c02-native-context-switch-job.csv.gz
+1,2,native,parallel-hash,disabled,306611818,1170732000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c02-native-parallel-hash-job.csv.gz
+1,2,sched_ext,policy,enabled,28347603,20452000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c02-sched_ext-policy-job.csv.gz
+1,2,sched_ext,context-switch,enabled,22232604,21820000,6156,2048 pinned pipe round trips,15034093,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c02-sched_ext-context-switch-job.csv.gz
+1,2,sched_ext,parallel-hash,enabled,1180631225,4535652000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c02-sched_ext-parallel-hash-job.csv.gz
+1,3,native,policy,disabled,16491762,1460000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c03-native-policy-job.csv.gz
+1,3,native,context-switch,disabled,6592129,6471000,6156,2048 pinned pipe round trips,5636570,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c03-native-context-switch-job.csv.gz
+1,3,native,parallel-hash,disabled,246902345,923922000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c03-native-parallel-hash-job.csv.gz
+1,3,sched_ext,policy,enabled,25489158,8574000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c03-sched_ext-policy-job.csv.gz
+1,3,sched_ext,context-switch,enabled,10355722,10281000,6156,2048 pinned pipe round trips,7222601,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c03-sched_ext-context-switch-job.csv.gz
+1,3,sched_ext,parallel-hash,enabled,366624340,1355097000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c03-sched_ext-parallel-hash-job.csv.gz
+1,4,native,policy,disabled,24049639,10777000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c04-native-policy-job.csv.gz
+1,4,native,context-switch,disabled,8232141,8120000,6156,2048 pinned pipe round trips,7273841,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c04-native-context-switch-job.csv.gz
+1,4,native,parallel-hash,disabled,467041498,1728643000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c04-native-parallel-hash-job.csv.gz
+1,4,sched_ext,policy,enabled,50083787,27750000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c04-sched_ext-policy-job.csv.gz
+1,4,sched_ext,context-switch,enabled,22942398,21954000,6156,2048 pinned pipe round trips,19530211,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c04-sched_ext-context-switch-job.csv.gz
+1,4,sched_ext,parallel-hash,enabled,865670302,3246332000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c04-sched_ext-parallel-hash-job.csv.gz
+1,5,native,policy,disabled,36638285,32673000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c05-native-policy-job.csv.gz
+1,5,native,context-switch,disabled,49825801,49546000,6156,2048 pinned pipe round trips,46641670,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c05-native-context-switch-job.csv.gz
+1,5,native,parallel-hash,disabled,562652792,2149088000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c05-native-parallel-hash-job.csv.gz
+1,5,sched_ext,policy,enabled,41791555,25738000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c05-sched_ext-policy-job.csv.gz
+1,5,sched_ext,context-switch,enabled,41751794,41501000,6156,2048 pinned pipe round trips,26204041,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c05-sched_ext-context-switch-job.csv.gz
+1,5,sched_ext,parallel-hash,enabled,629098048,2316972000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-1/scheduler/c05-sched_ext-parallel-hash-job.csv.gz
+2,0,native,policy,disabled,22258876,5581000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c00-native-policy-job.csv.gz
+2,0,native,context-switch,disabled,14724548,14488000,6156,2048 pinned pipe round trips,9199243,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c00-native-context-switch-job.csv.gz
+2,0,native,parallel-hash,disabled,422563600,1569926000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c00-native-parallel-hash-job.csv.gz
+2,0,sched_ext,policy,enabled,21499971,5236000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c00-sched_ext-policy-job.csv.gz
+2,0,sched_ext,context-switch,enabled,14318010,14229000,6156,2048 pinned pipe round trips,11293287,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c00-sched_ext-context-switch-job.csv.gz
+2,0,sched_ext,parallel-hash,enabled,524741431,2007140000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c00-sched_ext-parallel-hash-job.csv.gz
+2,1,native,policy,disabled,23905741,7845000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c01-native-policy-job.csv.gz
+2,1,native,context-switch,disabled,12445951,9692000,6156,2048 pinned pipe round trips,8775764,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c01-native-context-switch-job.csv.gz
+2,1,native,parallel-hash,disabled,718429887,2713726000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c01-native-parallel-hash-job.csv.gz
+2,1,sched_ext,policy,enabled,20883167,4091000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c01-sched_ext-policy-job.csv.gz
+2,1,sched_ext,context-switch,enabled,14227528,14033000,6156,2048 pinned pipe round trips,9772854,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c01-sched_ext-context-switch-job.csv.gz
+2,1,sched_ext,parallel-hash,enabled,352191796,1281153000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c01-sched_ext-parallel-hash-job.csv.gz
+2,2,native,policy,disabled,23683496,4083000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c02-native-policy-job.csv.gz
+2,2,native,context-switch,disabled,19210402,17502000,6156,2048 pinned pipe round trips,12122784,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c02-native-context-switch-job.csv.gz
+2,2,native,parallel-hash,disabled,406688957,1528418000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c02-native-parallel-hash-job.csv.gz
+2,2,sched_ext,policy,enabled,48380573,9222000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c02-sched_ext-policy-job.csv.gz
+2,2,sched_ext,context-switch,enabled,17486966,16689000,6156,2048 pinned pipe round trips,6600408,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c02-sched_ext-context-switch-job.csv.gz
+2,2,sched_ext,parallel-hash,enabled,561516291,2105270000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c02-sched_ext-parallel-hash-job.csv.gz
+2,3,native,policy,disabled,18286533,4263000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c03-native-policy-job.csv.gz
+2,3,native,context-switch,disabled,6589458,6480000,6156,2048 pinned pipe round trips,5361273,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c03-native-context-switch-job.csv.gz
+2,3,native,parallel-hash,disabled,390097960,1427040000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c03-native-parallel-hash-job.csv.gz
+2,3,sched_ext,policy,enabled,30216012,17617000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c03-sched_ext-policy-job.csv.gz
+2,3,sched_ext,context-switch,enabled,26451814,26365000,6156,2048 pinned pipe round trips,13143965,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c03-sched_ext-context-switch-job.csv.gz
+2,3,sched_ext,parallel-hash,enabled,292305402,1045498000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c03-sched_ext-parallel-hash-job.csv.gz
+2,4,native,policy,disabled,27120598,13770000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c04-native-policy-job.csv.gz
+2,4,native,context-switch,disabled,24957643,22843000,6156,2048 pinned pipe round trips,15309061,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c04-native-context-switch-job.csv.gz
+2,4,native,parallel-hash,disabled,392144463,1528738000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c04-native-parallel-hash-job.csv.gz
+2,4,sched_ext,policy,enabled,25156847,9583000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c04-sched_ext-policy-job.csv.gz
+2,4,sched_ext,context-switch,enabled,23608764,21465000,6156,2048 pinned pipe round trips,15951544,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c04-sched_ext-context-switch-job.csv.gz
+2,4,sched_ext,parallel-hash,enabled,474514859,1804931000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c04-sched_ext-parallel-hash-job.csv.gz
+2,5,native,policy,disabled,26454714,7523000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c05-native-policy-job.csv.gz
+2,5,native,context-switch,disabled,19462167,16580000,6156,2048 pinned pipe round trips,15622708,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c05-native-context-switch-job.csv.gz
+2,5,native,parallel-hash,disabled,583486320,2189116000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c05-native-parallel-hash-job.csv.gz
+2,5,sched_ext,policy,enabled,44526613,14412000,61,same existing scheduler policy/priority/affinity/inheritance assertions,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c05-sched_ext-policy-job.csv.gz
+2,5,sched_ext,context-switch,enabled,83529309,78491000,6156,2048 pinned pipe round trips,62726504,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c05-sched_ext-context-switch-job.csv.gz
+2,5,sched_ext,parallel-hash,enabled,743436361,2663426000,32,8 workers x4 SHA256 hashes of16MiB,,0,results/wk-component-sched-ext-20261027/copy-2/scheduler/c05-sched_ext-parallel-hash-job.csv.gz
