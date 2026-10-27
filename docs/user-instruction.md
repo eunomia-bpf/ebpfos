@@ -722,3 +722,14 @@ Recorded 2026-10-25. All six verifier-scope options A–F are approved, with no 
 ## P 2026-10-26 — verifier-scope compiler options
 
 > Continue your lane task. P: verifier-scope options A–D in the compiler. First measure the whole-image gain of each option over all compiled functions. Then land the options in order of gain, and record each function's tier. Report each step in one paragraph with a CSV.
+
+> function 是编译单元, component 是替换的单元, 是不是得有区别? 为啥 16,539/20,965 能编成 BPF 有编译不了的? 汇编代码是不是变成 helper/kfunc? dyn link 怎么和 ebpf 的方式对齐, 而不是独立一套? 汇编里还有没翻译的指令我们不是说了翻译 kop 不着急吗, 不需要现在去翻译?
+
+> 启动和早期初始化、系统调用和中断入口的汇编、上下文切换、页表、MMIO、DMA 驱动，这个为啥没有更早做? 指针来源对不上…循环证明不了一定会结束…这些你的方案是啥?
+
+> 数据结构布局怎样?
+
+Coordinator actions, 2026-10-27:
+- P stops translating new assembly into KOperations. Assembly sites with no existing KOperation call automatically generated native kfunc stubs, counted as native exceptions (operator, 2026-10-12).
+- RT makes components first-class in the library and command, following the design. The function is the compile and verify unit; the component is the unit a user replaces.
+- Aligning dyn link with eBPF (a bpf_link type, per-cgroup selection, standard tooling) is proposed to the operator as a design change.
