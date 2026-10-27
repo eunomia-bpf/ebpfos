@@ -1,0 +1,23 @@
+{
+  "raw": "results/wk-link-census-20261026T031352Z/status-table-repair-20261027",
+  "sources": [
+    "experiments/wk-whole-kernel/link-census/20261026T031352Z/results.csv",
+    "experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv",
+    "experiments/wk-whole-kernel/link-census/current.csv",
+    "experiments/v-linking/f1-no-cf-entries-20261026/results.csv",
+    "experiments/wk-change-frozen-intake-20261026/results.csv",
+    "experiments/wk-continuation-20261026T0225/baselines.csv"
+  ],
+  "new_compiler_calls": 0,
+  "new_KVM_calls": 0,
+  "STATUS_changed": true,
+  "change": "correct current machine-readable STATUS rows; retain original census records as historical",
+  "input_sha256": {
+    "experiments/wk-whole-kernel/link-census/20261026T031352Z/results.csv": "3546e8166848eade033cbdf3dc44a763a81c9ce8be56318000275ed880846f7a",
+    "experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv": "da17eda428ba18d14b65425c45af8291c1780f4cef87222d47c6a27e015c6b97",
+    "experiments/wk-whole-kernel/link-census/current.csv": "64b49ea63afc2c9d758ae909a9b7f8a8e91e7f44d07b5b82d83f9d1aa67b8db5",
+    "experiments/v-linking/f1-no-cf-entries-20261026/results.csv": "4ec170528ca48fa0bb00e893c9f6b03eba9d637cc59b86bbfdab477d9616bf33",
+    "experiments/wk-change-frozen-intake-20261026/results.csv": "7a4f26a4f7fa6fd17bafcbb36ba3b6f44e33e3f7fc64160b0d04674cf8782a4d",
+    "experiments/wk-continuation-20261026T0225/baselines.csv": "b8e97b2d5a8cb399622b6aeba5ca5a0329991392cd47194827128b409dface48"
+  }
+}

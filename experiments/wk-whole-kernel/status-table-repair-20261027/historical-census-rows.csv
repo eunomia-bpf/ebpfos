@@ -1,0 +1,10 @@
+scope,metric,value,owner,examples,source
+current census,measured,20965,,,results/wk-20261021T062848Z
+current census,compiled,15321,,,results/wk-20261021T062848Z
+current census,admitted,3134,,,results/wk-20261021T062848Z
+current census,closure_complete,2914,,,results/wk-20261021T062848Z
+whole-image link census,verified_eBPF_linked_prior_census,3707,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
+whole-image link census,verified_eBPF_census_date,2026-10-19,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
+whole-image link census,native_relinkable,unmeasured,V,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
+whole-image link census,current_compiler_link_census,running,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
+whole-image link census,interval_seconds,43200,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv

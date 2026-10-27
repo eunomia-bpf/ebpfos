@@ -1,8 +1,33 @@
 scope,metric,value,owner,examples,source
-current census,measured,20965,,,results/wk-20261021T062848Z
-current census,compiled,15321,,,results/wk-20261021T062848Z
-current census,admitted,3134,,,results/wk-20261021T062848Z
-current census,closure_complete,2914,,,results/wk-20261021T062848Z
+current census,measured,20965,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/results.csv
+current census,compiled,16539,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/results.csv
+current census,independent_source_bodies,3318,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/results.csv
+current census,source_call_closures_complete,3070,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/results.csv
+whole-image link census,verified_eBPF_running,1997,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/results.csv
+whole-image link census,verified_eBPF_census_date,2026-10-27,WK,,experiments/wk-whole-kernel/link-census/current.csv
+whole-image link census,native_relinkable,14646,V,,experiments/v-linking/f1-no-cf-entries-20261026/results.csv
+whole-image link census,current_compiler_link_census,completed,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/results.csv
+whole-image link census,entry_prepared,3000,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/results.csv
+whole-image link census,runtime_unmeasured,0,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/results.csv
+whole-image link census,binding_scope,union across checked KVM cuts; simultaneous residency and every-body invocation not established,WK,,experiments/wk-whole-kernel/link-census/current.csv
+verifier tier: unrecorded,functions,20965,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
+verifier tier: unrecorded,compiled,16539,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
+verifier tier: unrecorded,own_body_admitted,3318,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
+verifier tier: unrecorded,closure_complete,3070,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
+verifier tier: unrecorded,verified_linked,1997,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
+verifier guarantee scope,fully_proven,unknown,WK,,experiments/wk-whole-kernel/link-census/20261026T031352Z/tiers/results.csv
+current change-study rerun,source_pairs,103,WK,,experiments/wk-change-frozen-intake-20261026/results.csv
+current change-study rerun,fixes_reaching_verifier,57,WK,,experiments/wk-change-frozen-intake-20261026/results.csv
+current change-study rerun,effects_checkable,23,WK,,experiments/wk-change-frozen-intake-20261026/results.csv
+current change-study rerun,effects_allowed,3,WK,,experiments/wk-change-frozen-intake-20261026/results.csv
+current change-study rerun,effects_and_direct_admitted,0,WK,,experiments/wk-change-frozen-intake-20261026/results.csv
+current baseline reruns,livepatch_KVM_copies,2,WK,,experiments/wk-continuation-20261026T0225/baselines.csv
+current baseline reruns,trampoline_KVM_copies,2,WK,,experiments/wk-continuation-20261026T0225/baselines.csv
+current baseline reruns,sched_ext_KVM_copies,2,WK,,experiments/wk-continuation-20261026T0225/baselines.csv
+historical source census (2026-10-21),measured,20965,,,results/wk-20261021T062848Z
+historical source census (2026-10-21),compiled,15321,,,results/wk-20261021T062848Z
+historical source census (2026-10-21),admitted,3134,,,results/wk-20261021T062848Z
+historical source census (2026-10-21),closure_complete,2914,,,results/wk-20261021T062848Z
 first cause,dependency not compiled,8569,P/U/V/SC (callees),MP_bus_info; MP_ioapic_info; MP_lintsrc_info,results/wk-20261021T062848Z
 first cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2206,SC,ZSTD_DCtx_loadDictionary_advanced; ZSTD_DCtx_refDDict; ZSTD_DCtx_reset,results/wk-20261021T062848Z
 first cause,assembly: typed CPU/context storage binding required,2051,U,___d_drop; ___perf_sw_event; ___task_rq_lock,results/wk-20261021T062848Z
@@ -2144,8 +2169,8 @@ upstream partial-read trial,new_credit_ns,0,,read_zero,results/wk-native-zero-sc
 upstream partial-read trial,source_functions_running_in_place,2,,tty_termios_encode_baud_rate; read_zero,results/wk-native-zero-preflight-20261024-01/canonical-source-membership.json.gz
 upstream partial-read trial,verified_BPF_versions_running_in_place,0,,read_zero,results/wk-native-zero-suite-20261024-02
 upstream partial-read trial,canonical_source_id,18363,,read_zero,results/wk-native-zero-preflight-20261024-01/canonical-source-membership.json.gz
-whole-image link census,verified_eBPF_linked_prior_census,3707,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
-whole-image link census,verified_eBPF_census_date,2026-10-19,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
-whole-image link census,native_relinkable,unmeasured,V,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
-whole-image link census,current_compiler_link_census,running,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
-whole-image link census,interval_seconds,43200,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
+historical link census (2026-10-24),verified_eBPF_linked_prior_census,3707,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
+historical link census (2026-10-24),verified_eBPF_census_date,2026-10-19,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
+historical link census (2026-10-24),native_relinkable,unmeasured,V,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
+historical link census (2026-10-24),current_compiler_link_census,running,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
+historical link census (2026-10-24),interval_seconds,43200,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv

@@ -1,5 +1,7 @@
 # An early stock checkpoint was not a whole-image delta
 
+The October27 [STATUS table correction/CSV](../../experiments/wk-whole-kernel/status-table-repair-20261027/analysis.md) finds the converse reporting mismatch: the completed entry headline was current, while the machine-readable table still labelled October21 source counts as current and the October24 link run as running. The corrected table reads completed source, binding, native, tier, study and baseline records. Nine old census rows remain under historical labels, and 2,141 unrelated rows retain their exact bytes. Missing tier records remain unrecorded; no fully proven count, new admission or new execution is inferred from the reporting repair.
+
 The October27 [complete failure-table readback/CSV](../../experiments/p-verifier-scope-20261026/current-source/completed-failure-table/results.csv)
 finds the first-failure reader omitting compiler helpers and deriving successful
 root loads from admission labels. One body has an independent proof without

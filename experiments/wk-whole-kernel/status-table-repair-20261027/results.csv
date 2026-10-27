@@ -1,0 +1,16 @@
+metric,value
+previous_rows,2150
+current_rows_added,25
+historical_census_rows_preserved,9
+unrelated_rows_byte_identical,2141
+final_rows,2175
+verified_bindings,1997
+native_relinkable,14646
+independent_source_bodies,3318
+source_call_closures,3070
+source_scope,unrecorded
+fully_proven,unknown
+first_STATUS_line_unchanged,True
+prior_STATUS_paragraphs_preserved,True
+new_compiler_calls,0
+new_KVM_calls,0
