@@ -1,0 +1,64 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "raw": "results/p-verifier-scope-20261026/scope-record-reader-20261027T0215Z",
+  "baseline_command": {
+    "argv": [
+      "/var/tmp/ebpfos-p/verifier-scope-20261026/scope-record-reader-20261027/scope-arguments",
+      "--records",
+      "/var/tmp/ebpfos-p/verifier-scope-20261026/scope-record-reader-20261027/manifests/baseline.tsv"
+    ],
+    "returncode": 0
+  },
+  "available_GB_at_reader_start": 12,
+  "available_GB_at_tool_build": 13,
+  "compiled_units_read": 17026,
+  "originals": 16539,
+  "helpers": 487,
+  "input_bytes_unchanged": true,
+  "metadata_worker_PID": 2728937,
+  "metadata_worker_scope": "baseline/A/B/C available normalized units",
+  "pending_metadata_labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "kernel_body_compilations": 0,
+  "KVM_runs": 0,
+  "whole_image_gain_measured": false,
+  "final_tiers_recorded": false,
+  "default_pipeline_changed": false,
+  "legacy_modes_unchanged": true,
+  "frozen_lists": [
+    {
+      "cohort": "old",
+      "names": 3707,
+      "compiled_units_read": 3359,
+      "existing_compiler_failures": 348,
+      "compiled_units_missing": 0,
+      "unrecorded_options": 3359,
+      "new_input_losses": 0,
+      "input_bytes_unchanged": true,
+      "admission_replayed": false,
+      "binding_replayed": false
+    },
+    {
+      "cohort": "new",
+      "names": 1465,
+      "compiled_units_read": 1465,
+      "existing_compiler_failures": 0,
+      "compiled_units_missing": 0,
+      "unrecorded_options": 1465,
+      "new_input_losses": 0,
+      "input_bytes_unchanged": true,
+      "admission_replayed": false,
+      "binding_replayed": false
+    }
+  ],
+  "recorded_at": 1793068379.9472475,
+  "reader_sources": [
+    "tools/componentizer/scope/arguments.cpp",
+    "tools/componentizer/scope/test_records.py",
+    "tools/eval/whole_image/scope_records.py"
+  ],
+  "new_mode": "scope-arguments --records MANIFEST.tsv"
+}

@@ -37,6 +37,40 @@ static std::set<std::string> tags(DILocalVariable &variable) {
   }
   return result;
 }
+static json::Object scopeRecord(Function &function) {
+  auto *metadata=function.getMetadata("ebpfos.verifier.scope");
+  json::Object report{{"function",function.getName()},
+      {"scope_record_status",metadata?"recorded":"absent"},
+      {"verifier_scope_options",nullptr}};
+  if(!metadata)return report;
+  std::set<std::string> options;
+  for(const auto &operand:metadata->operands()) {
+    auto *value=dyn_cast_or_null<MDString>(operand.get());
+    if(!value || value->getString().size()!=1 ||
+        !StringRef("ABCDEF").contains(value->getString())) {
+      report["scope_record_status"]="invalid";return report;
+    }
+    options.insert(value->getString().str());
+  }
+  json::Array values;for(const auto &option:options)values.push_back(option);
+  report["verifier_scope_options"]=std::move(values);
+  return report;
+}
+static int scopeRecords(const char *manifestPath,const char *program) {
+  std::ifstream manifest(manifestPath);std::string line;
+  while(std::getline(manifest,line)) {
+    StringRef row(line);auto [id,rest]=row.split('\t');auto [name,path]=rest.split('\t');
+    if(id.empty() || name.empty() || path.empty())return 3;
+    LLVMContext context;SMDiagnostic diagnostic;auto data=unpack(path.str());
+    auto buffer=MemoryBuffer::getMemBufferCopy(data,path);
+    auto module=parseIR(buffer->getMemBufferRef(),diagnostic,context);
+    if(!module){diagnostic.print(program,errs());return 4;}
+    auto *function=module->getFunction(name);if(!function || function->isDeclaration())return 5;
+    auto report=scopeRecord(*function);report["id"]=id;
+    outs()<<json::Value(std::move(report))<<'\n';outs().flush();
+  }
+  return manifest.eof()?0:8;
+}
 static json::Object inspect(Function &function,ebpfos::ImageTypes &types,StringRef mode) {
   unsigned possibleA=0,possibleB=0,existingA=0,changed=0,indirect=0,percpu=0;
   // Object pointer contracts need a representable register interface. Do not
@@ -134,6 +168,7 @@ static json::Object inspect(Function &function,ebpfos::ImageTypes &types,StringR
       {"indirect_calls",indirect},{"cpu_named_calls",percpu},{"arguments",std::move(arguments)}};
 }
 int main(int argc,char **argv) {
+  if(argc==3 && StringRef(argv[1])=="--records")return scopeRecords(argv[2],argv[0]);
   if(argc==6 && StringRef(argv[1])=="--image") {
     StringRef mode=argv[4];if(mode!="inventory" && mode!="A" && mode!="B")return 2;
     LLVMContext context;SMDiagnostic diagnostic;auto data=unpack(argv[3]);
@@ -149,7 +184,8 @@ int main(int argc,char **argv) {
     std::error_code error;raw_fd_ostream output(argv[5],error);if(error)return 7;
     WriteBitcodeToFile(*module,output,true);return 0;
   }
-  if(argc!=5){errs()<<"usage: scope-arguments IMAGE_BTF MANIFEST.tsv inventory|A|B|D|D-record OUTPUT_DIRECTORY\n";return 2;}
+  if(argc!=5){errs()<<"usage: scope-arguments IMAGE_BTF MANIFEST.tsv inventory|A|B|D|D-record OUTPUT_DIRECTORY\n"
+      "       scope-arguments --records MANIFEST.tsv\n";return 2;}
   StringRef mode=argv[3];if(mode!="inventory" && mode!="A" && mode!="B" && mode!="D" && mode!="D-record")return 2;
   DataLayout layout("e-m:e-p:64:64-i64:64-i128:128-n32:64-S128");
   ebpfos::ImageTypes types(argv[1],layout);

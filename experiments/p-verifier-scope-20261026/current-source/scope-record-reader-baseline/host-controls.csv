@@ -1,0 +1,4 @@
+control,returncode,result,KVM_runs
+test_records.py,0,passed,0
+test_arguments.py,0,passed,0
+tools.eval.whole_image.test_tiers.TiersTest.test_absent_or_invalid_scope_stays_unrecorded,0,passed,0

@@ -1,0 +1,3 @@
+option,function,returncode,stderr,saved_unit_available
+A,x64_sys_call,-6,LLVM ERROR: cannot read scope input,False
+B,do_syscall_64,-6,LLVM ERROR: cannot read scope input,False

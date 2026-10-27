@@ -24,6 +24,16 @@ LLVM instructions are unchanged. `ebpfos.verifier.scope` records the applied
 argument options and preserves earlier options. This metadata is candidate
 preparation, not a complete function tier or an admission verdict.
 
+`scope-arguments --records MANIFEST.tsv` reads the exact option metadata on
+each selected definition without BTF lookup, transformation or bitcode output.
+An absent or invalid record yields `verifier_scope_options: null`; an explicit
+empty record yields `[]`. Valid A–F entries are sorted and deduplicated. This
+does not infer options from a candidate count or infer admission from metadata.
+`tools/eval/whole_image/scope_records.py` reads saved unit directories, emits
+per-function CSV parts and both frozen-list summaries, and checks that the
+input bytes stayed unchanged. Its `recorded_options` are preparation records;
+final tiers, verifier outcomes and in-place bindings remain separate.
+
 `tools/eval/whole_image/scope_arguments.py` runs all compiled original functions
 and writes small CSV parts. Its config names the exact source census, BTF,
 executable and worker count. Candidate counts cannot rank admission gains.
