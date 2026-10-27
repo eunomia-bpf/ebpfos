@@ -193,6 +193,14 @@ configured object for private callee lookup. Source selection follows existing
 import aliases when their old names disappear from the archive. A fair-class
 version checks accounting against original runqueues on all four guest CPUs
 through both public interfaces.
+[CPU-hotplug steps and CSVs](../experiments/rt-linking/scheduler-hotplug-20261027/analysis.md)
+exercise two unchanged-source generations of the deadline and RT runqueue
+online/offline methods through the same library and command. Real CPU
+transitions and ordinary/FIFO child checks match separate native boots;
+stock kprobes observe the kernel-thread calls. All five class tables retain
+their bytes, addresses and order through both selections and restorations.
+The native module keeps its ordinary SMP lock records and original helpers.
+
 [Exported assembly imports and CSVs](../experiments/rt-linking/scheduler-assembly-20261026/analysis.md)
 retain native inline assembly and its original constraints when an external
 symbol names a function already defined and exported by the image. The ordinary

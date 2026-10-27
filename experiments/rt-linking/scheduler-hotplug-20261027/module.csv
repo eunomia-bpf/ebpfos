@@ -1,0 +1,2 @@
+versions,methods_per_version,built_native_bodies,new_source_methods,executed_generation_bodies,original_function_imports,original_data_imports,smp_record_bytes,smp_records
+2,36,72,4,8,18,4,64,16

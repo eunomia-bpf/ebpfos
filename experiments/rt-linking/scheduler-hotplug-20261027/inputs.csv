@@ -1,0 +1,9 @@
+name,path,sha256,retained
+image,/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage,1a7612f3cdeee4757c6b4d5dc1681d0570848c9f468a63b3e44feae633796c64,results/rt-native-directives-20261027-04/image.gz
+native_ir,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc,cf52ffec1933dc4d5b725e6ece393503cb009e66c39b389c5958836839d2f06d,results/rt-native-directives-20261027-04/native-ir.gz
+native_elf,/var/tmp/ebpfos-rt-sockets/build/vmlinux,3c6321fdbef64ef6f98a1990482d35a1b66449f35a8e09509cffb2874615cf2c,results/rt-native-directives-20261027-04/vmlinux.gz
+config,/var/tmp/ebpfos-rt-sockets/build/.config,b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0,results/rt-native-directives-20261027-04/config.gz
+exports,/var/tmp/ebpfos-rt-sockets/build/Module.symvers,7fe65051f79e8dd8668e570151050ca3cd34a7966d64b5afe19aba5dc0014839,results/rt-native-directives-20261027-04/Module.symvers.gz
+versions,/var/tmp/ebpfos-rt-scheduler/symbolic-operands/module/rt_sched_hotplug.ko,131892d8b4255c0a77b63ec73f66436241b596663df928a8c31f0a15c18e45ae,results/rt-native-directives-20261027-05/rt_sched_hotplug.ko.gz
+binding_ir,/var/tmp/ebpfos-rt-inodes/binding-image.bc,40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3,results/rt-object-exec-20261026-06/binding-IR.gz
+effects_reader,/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects,98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173,results/rt-object-exec-20261026-06/effects-reader.gz

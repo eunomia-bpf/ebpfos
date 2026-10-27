@@ -55,3 +55,14 @@ prepared set without CPU hotplug. The [combined object and scheduler check](../.
 uses four methods, three shared class journals and live mixed inode/socket
 views in one Session. Its two rounds reverse which code module retires first.
 The default 32-method group and lifecycle modes retain their earlier counts.
+
+`runtime.process.scheduler_hotplug_check` uses `hotplug.c` to exercise the
+original deadline and RT runqueue online/offline callbacks through real CPU
+hotplug. The existing tracer's all_tasks mode observes the kernel threads
+that perform those transitions. Each window restores CPUs 1–3 and checks
+ordinary/FIFO child policy, CPU and results; the existing built-in observer
+checks all class bytes, addresses and ordering. Two two-method class journals
+select and restore each unchanged-source generation. Separate native boots
+match both functional observations and each callback's per-CPU counts. The
+module retains its ordinary .smp_locks records; no instrumentation is added
+to the version bodies and no timing claim follows. [Steps and CSVs](../../experiments/rt-linking/scheduler-hotplug-20261027/analysis.md).

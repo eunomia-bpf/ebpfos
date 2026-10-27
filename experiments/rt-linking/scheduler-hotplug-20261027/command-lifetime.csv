@@ -1,0 +1,13 @@
+name,code_alive,journal_open
+first-dl,1,True
+first-rt,1,True
+second-dl,1,True
+second-rt,1,True
+first-dl,1,False
+first-rt,1,False
+second-dl,1,False
+second-rt,1,False
+first-dl,0,False
+first-rt,0,False
+second-dl,0,False
+second-rt,0,False

@@ -1,0 +1,17 @@
+interface,stage,function,native_calls,replacement_calls,per_cpu_match
+library,first,rq_offline_dl,312,312,1
+library,first,rq_online_dl,312,312,1
+library,first,rq_offline_rt,312,312,1
+library,first,rq_online_rt,312,312,1
+library,second,rq_offline_dl,312,312,1
+library,second,rq_online_dl,312,312,1
+library,second,rq_offline_rt,312,312,1
+library,second,rq_online_rt,312,312,1
+command,first,rq_offline_dl,312,312,1
+command,first,rq_online_dl,312,312,1
+command,first,rq_offline_rt,312,312,1
+command,first,rq_online_rt,312,312,1
+command,second,rq_offline_dl,312,312,1
+command,second,rq_online_dl,312,312,1
+command,second,rq_offline_rt,312,312,1
+command,second,rq_online_rt,312,312,1

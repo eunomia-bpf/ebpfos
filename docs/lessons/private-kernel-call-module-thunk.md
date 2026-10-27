@@ -96,3 +96,13 @@ frozen planning lists gain without losses. The extracted SMP host control
 updates the original storage; this step alone supplies no KVM execution or
 new eBPF admission. All selected callbacks still need their actual native
 module link and existing cold ABI/storage checks.
+
+The [follow-up CPU-hotplug execution/CSVs](../../experiments/rt-linking/scheduler-hotplug-20261027/analysis.md)
+retains sixteen actual SMP lock records and relocations in two complete native
+generations, with eighteen original function imports and four original data
+bindings. Three new exports expose the original helpers; no storage or source
+body is copied into a helper replacement. The library and command each observe
+2,496 calls to the four new methods across both generations, matching separate
+native per-CPU counts. The .smp_locks records survive ordinary module loading
+and removal; execution of every recorded lock branch is not established.
+The rebuilt image retains every earlier prepared name and ownership record.

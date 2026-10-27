@@ -1,0 +1,6 @@
+check,passed,source
+native build controls,184,../native-directives-20261027/controls.csv
+KVM library operations,39,library-sessions.csv
+KVM command operations,39,command-sessions.csv
+kernel logs without reports,4,kernel-logs.csv
+per-CPU callback comparisons,16,call-comparison.csv
