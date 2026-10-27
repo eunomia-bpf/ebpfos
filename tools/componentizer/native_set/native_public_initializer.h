@@ -8,15 +8,17 @@
 #include <llvm/IR/GetElementPtrTypeIterator.h>
 
 namespace ebpfos::native_set {
-// LLVM permits a global unnamed_addr constant to be merged with equal bytes:
-// its address is not significant, even outside its defining C unit. This
-// applies only to byte arrays with no relocations, not named kernel objects.
+// LLVM permits a source global unnamed_addr constant to merge into an equal
+// constant whose address is significant. ConstantMerge then keeps the latter's
+// address property. Only the source must promise address insignificance;
+// requiring it again on the original rejects that ordinary LLVM result.
+// This applies only to complete equal byte arrays with no relocations.
 inline bool sameNativeMergeableBytes(const llvm::Constant *source,const llvm::Constant *original) {
  using namespace llvm;
  auto *a=dyn_cast_or_null<GlobalVariable>(source),*b=dyn_cast_or_null<GlobalVariable>(original);
  if(!a || !b || !a->isConstant() || !b->isConstant() ||
     !a->hasInitializer() || !b->hasInitializer() ||
-    !a->hasGlobalUnnamedAddr() || !b->hasGlobalUnnamedAddr() ||
+    !a->hasGlobalUnnamedAddr() ||
     a->isInterposable() || b->isInterposable() ||
     a->isThreadLocal() || b->isThreadLocal() ||
     a->isExternallyInitialized() || b->isExternallyInitialized() ||

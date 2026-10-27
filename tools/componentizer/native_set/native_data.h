@@ -266,7 +266,8 @@ inline bool sameNativeConstant(const llvm::Constant *a,const llvm::Constant *b) 
  using namespace llvm;
  if(!a||!b)return false;
  if(auto *integer=dyn_cast<ConstantInt>(a)){
-  auto *other=dyn_cast<ConstantInt>(b);return other&&integer->getValue()==other->getValue();
+  auto *other=dyn_cast<ConstantInt>(b);
+  return other&&integer->getType()==other->getType()&&integer->getValue()==other->getValue();
  }
  uint64_t count=0;
  if(auto *array=dyn_cast<ArrayType>(a->getType())){

@@ -1,0 +1,6 @@
+rank,class,occurrences,allocations,scope
+1,original_allocation_not_found,12759,12759,whole canonical initializer comparison against actual SDK22; overlapping leaves; not binding eligibility
+2,other,1031,617,whole canonical initializer comparison against actual SDK22; overlapping leaves; not binding eligibility
+3,function_address,437,60,whole canonical initializer comparison against actual SDK22; overlapping leaves; not binding eligibility
+4,data_address,185,81,whole canonical initializer comparison against actual SDK22; overlapping leaves; not binding eligibility
+5,constant_expression,3,1,whole canonical initializer comparison against actual SDK22; overlapping leaves; not binding eligibility

@@ -12,10 +12,17 @@ static json::Object address(const Constant *value) {
  auto *global=dyn_cast_or_null<GlobalVariable>(value);
  if(!global)return {};
  auto *source=nativeDataSource(*const_cast<GlobalVariable *>(global));
- return json::Object{{"variable",global->getName().str()},
+ json::Object row{{"variable",global->getName().str()},
   {"declaration",global->isDeclaration()},{"external",global->hasExternalLinkage()},
   {"interposable",global->isInterposable()},{"constant",global->isConstant()},
+  {"global_unnamed_address",global->hasGlobalUnnamedAddr()},
+  {"alignment",global->getAlign()?global->getAlign()->value():0},
+  {"section",global->getSection().str()},
   {"c_name",source?source->getName().str():""}};
+ if(global->hasInitializer())if(auto *bytes=dyn_cast<ConstantDataArray>(global->getInitializer()))
+  if(bytes->getElementType()->isIntegerTy(8)&&bytes->getNumElements()<=256)
+   row["bytes"]=bytes->getRawDataValues().str();
+ return row;
 }
 static json::Object expression(const Constant *value,const DataLayout &layout) {
  auto *op=dyn_cast_or_null<ConstantExpr>(value);if(!op)return {};
@@ -70,6 +77,7 @@ static void refusals(const Constant *a,const Constant *b,const GlobalVariable &s
   return "other";
  };
  json::Object row{{"source_kind",kind(a)},{"original_kind",kind(b)},
+  {"source_offset",left},{"original_offset",right},
   {"source_address",address(a)},{"original_address",address(b)}};
  if(isa_and_nonnull<ConstantExpr>(a)||isa_and_nonnull<ConstantExpr>(b)) {
   row["source_expression"]=expression(a,source.getParent()->getDataLayout());
@@ -91,6 +99,15 @@ int main(int argc,char **argv) {
   auto storage=nativeDataStorage(global);
   if(!nativeDataSource(global)||(!storage&&!(addresses&&nativePublicData(global))))continue;
   auto *bound=original->getGlobalVariable(global.getName(),true);
+  // A genuine source export can become the allocation's retained IR name.
+  // Follow the same typed alias as the native binder; never shorten names.
+  if(!bound) {
+   std::string name="__ebpfos_native_import_"+global.getName().str();
+   auto *alias=original->getNamedAlias(name);
+   auto *candidate=alias?nativeDataAlias(*alias):original->getGlobalVariable(name);
+   auto *description=candidate?nativeDataSource(*candidate):nullptr;
+   if(description && description->getName()==global.getName())bound=candidate;
+  }
   bool present=bound&&bound->hasInitializer();
   bool oldValue=present&&global.hasInitializer()&&sameNativeConstant(global.getInitializer(),bound->getInitializer());
   bool candidate=present&&global.hasInitializer()&&sameNativePublicConstant(global.getInitializer(),bound->getInitializer(),global,*bound);

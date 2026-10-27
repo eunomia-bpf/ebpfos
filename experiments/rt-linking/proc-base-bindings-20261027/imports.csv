@@ -1,0 +1,4 @@
+kind,source,alias,owner,scope
+function,proc_pident_lookup,__ebpfos_native_import_proc_pident_lookup,,original kernel allocation or helper; no cloned Linux state
+data,tgid_base_stuff,__ebpfos_native_import_tgid_base_stuff,proc_tgid_base_lookup,original kernel allocation or helper; no cloned Linux state
+data,tid_base_stuff,__ebpfos_native_import_tid_base_stuff,proc_tid_base_lookup,original kernel allocation or helper; no cloned Linux state

@@ -1,0 +1,3 @@
+cohort,allocations,original_present,before_equal,after_equal,gains,losses,scope
+sdk22_preopt,20454,17551,17014,17044,30,0,complete initializer comparisons only; original alias/type/ABI/module admission remain separate
+canonical,18648,5889,4240,4240,0,0,complete initializer comparisons only; original alias/type/ABI/module admission remain separate

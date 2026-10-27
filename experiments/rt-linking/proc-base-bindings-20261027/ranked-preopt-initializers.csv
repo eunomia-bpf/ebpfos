@@ -1,0 +1,7 @@
+rank,class,occurrences,allocations,scope
+1,original_allocation_not_found,2903,2903,complete SDK22 preopt to final initializer inventory; overlapping leaves; not binding count
+2,undefined,216,18,complete SDK22 preopt to final initializer inventory; overlapping leaves; not binding count
+3,function_address,213,1,complete SDK22 preopt to final initializer inventory; overlapping leaves; not binding count
+4,data_address,100,68,complete SDK22 preopt to final initializer inventory; overlapping leaves; not binding count
+5,constant_expression,11,11,complete SDK22 preopt to final initializer inventory; overlapping leaves; not binding count
+6,source_literal_original_address_significant,10,7,complete SDK22 preopt to final initializer inventory; overlapping leaves; not binding count

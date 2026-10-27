@@ -1,0 +1,5 @@
+cohort,names,before,after,gains,losses,changed_prepared_records,scope
+image,20965,15272,15272,0,0,0,canonical native source plans on SDK22; no installed binding or eBPF replay
+3707,3707,3150,3150,0,0,0,canonical native source plans on SDK22; no installed binding or eBPF replay
+1997,1997,1852,1852,0,0,0,canonical native source plans on SDK22; no installed binding or eBPF replay
+1465,1465,1367,1367,0,0,0,canonical native source plans on SDK22; no installed binding or eBPF replay

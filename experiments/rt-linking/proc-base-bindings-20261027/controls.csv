@@ -1,0 +1,4 @@
+run,tests,returncode,skips,result
+18,340,0,0,final full host controls; no guest claim
+15,2,1,0,initial stock ConstantMerge control assertion matched local_unnamed_addr substring; corrected regex
+15/final,2,0,0,stock ConstantMerge and source-address controls pass

@@ -1,0 +1,14 @@
+role,path,bytes,sha256
+canonical_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+native_ir,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc,176653608,8bb2ee8c9458b0c04c42100bfe4dc04278bbf7a356ce533eeaeb06602dc3678a
+preopt_ir,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.0.preopt.bc,149113588,eba1f27943c32cae24ef3943662d680584ea909308c09d85941081c1501da901
+image,/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage,5067776,9bfddb9e64f5f286db08ff055b4ee08f799469ed970a2d03d0491f151ffbca16
+vmlinux,/var/tmp/ebpfos-rt-sockets/build/vmlinux,110707304,e29f5d4fc0dacb9fe6237a3fbc8b8d9851a50fac3ec856e03c33798f309e6d5b
+config,/var/tmp/ebpfos-rt-sockets/build/.config,47974,b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0
+symbols,/var/tmp/ebpfos-rt-sockets/build/Module.symvers,282194,64c478aa30961e72f287aa921d24e378f2f9cb863d24b16ecd416ecbecf7e541
+current_frozen_json,/workspaces/repository/experiments/wk-whole-kernel/link-census/20261026T031352Z/next-frozen-names.json,162497,4d610654f92db876561a80de497cb1c0141bb316117a49345c80b1cb72504d62
+effects_reader,/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects,674752,98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173
+image_names,/var/tmp/ebpfos-rt-scheduler/symbolic-operands/image-roots,450173,64ca085ecc4361185fc64ff9210b58d6d182b12e8ada769c93ad8d8dfb98c106
+3707_names,/var/tmp/ebpfos-rt-scheduler/symbolic-operands/3707-roots,78747,11a12d3bd213ee61c478889b8900a92e52fae8dd6230a998ea8c7eade354b196
+1997_names,/var/tmp/ebpfos-rt-scheduler/private-values/1997-roots,43789,5a6bc9875f24cba5efa59cd3472fa03c870a9477e5a98892bd82518a20cdd8fa
+1465_names,/var/tmp/ebpfos-rt-scheduler/symbolic-operands/1465-roots,32945,5f89066675fa7e415a030a551254fc5097ad72ab77b89de70e0914b24230ba6e

@@ -1,0 +1,29 @@
+run,raw,step,result
+1,results/rt-proc-base-bindings-20261027-01/,copied complete source plan,prepared; residual helper later refuses
+2,results/rt-proc-base-bindings-20261027-02/,isolated full-source reference,read-only initializer refuses without external definitions
+3,results/rt-proc-base-bindings-20261027-03/,naive whole-image reference,correctly refuses a second original allocation
+4,results/rt-proc-base-bindings-20261027-04/,public-data-only reference,read-only initializer still needs callback definitions
+5,results/rt-proc-base-bindings-20261027-05/,complete public reference,prepare succeeds; residual fastcc helper refuses
+6,results/rt-proc-base-bindings-20261027-06/,original Kbuild source path,prepared original helper and two array imports
+7,results/rt-proc-base-bindings-20261027-07/,scratch retirement,59 verified expanded cache archives retained
+8,results/rt-proc-base-bindings-20261027-08/,SDK22 original exports,one kernel link; three exports added; no losses
+9,results/rt-proc-base-bindings-20261027-09/,first actual native module,initializer refuses five merged literal leaves
+10,results/rt-proc-base-bindings-20261027-10/,initial host controls,338 controls pass before final comparison changes
+11,results/rt-proc-base-bindings-20261027-11/,actual SDK initializer diagnosis,five refused literal address leaves
+12,results/rt-proc-base-bindings-20261027-12/,literal storage diagnosis,equal task/net/sched bytes; original loses global unnamed_addr
+13,results/rt-proc-base-bindings-20261027-13/,first complete canonical initializer inventory,SIGABRT -6; APInt width mismatch
+14,results/rt-proc-base-bindings-20261027-14/,width-safe canonical inventory,18648 allocations;4240 equal
+15,results/rt-proc-base-bindings-20261027-15/,final compiler build and stock-merge control,all tools build; first regex assertion corrected
+16,results/rt-proc-base-bindings-20261027-16/,complete SDK22 preopt before,20454 allocations;17014 equal
+17,results/rt-proc-base-bindings-20261027-17/,final native module,two generations/four entries build; old nm output path corrected
+18,results/rt-proc-base-bindings-20261027-18/,final host controls,340 pass; no skips
+19,results/rt-proc-base-bindings-20261027-19/,complete paired initializer after,SDK+30;canonical+0;zero losses
+20,results/rt-proc-base-bindings-20261027-20/,post-image source plans and ownership,all prepared records identical;zero losses
+21,results/rt-proc-base-bindings-20261027-21/,quiet library guest,incomplete; manually stopped for monitored diagnosis
+22,results/rt-proc-base-bindings-20261027-22/,normal command retry,in progress; no completion claim
+23,results/rt-proc-base-bindings-20261027-23/,same-image regression providers,fresh inode/socket/shared-class modules built;guest pending
+24,results/rt-proc-base-bindings-20261027-24/,evidence extraction/publication,verified host extract; selected replay pending
+25,results/rt-proc-base-bindings-20261027-25/,SDK22 boot-only control,complete
+26,results/rt-proc-base-bindings-20261027-26/,native observer control,complete;512 worker calls;no replacement
+27,results/rt-proc-base-bindings-20261027-27/,monitored diagnostic guest,300-second watchdog;no completed output archive
+28,results/rt-proc-base-bindings-20261027-28/,normal library retry,in progress;no completion claim

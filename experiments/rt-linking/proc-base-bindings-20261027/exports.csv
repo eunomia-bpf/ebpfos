@@ -1,0 +1,4 @@
+symbol,stage
+__ebpfos_native_import_proc_pident_lookup,linked original export; execution separate
+__ebpfos_native_import_tgid_base_stuff,linked original export; execution separate
+__ebpfos_native_import_tid_base_stuff,linked original export; execution separate

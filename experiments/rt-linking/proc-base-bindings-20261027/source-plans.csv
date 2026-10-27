@@ -1,0 +1,3 @@
+run,input,roots,status,original_helper_imports,original_data_imports,functions,data,scope
+1,copied full source,2,prepared,0,3,,proc_def_inode_operations;tgid_base_stuff;tid_base_stuff,source plan only; native module and guest remain separate
+6,unchanged original source path,2,prepared,1,2,proc_pident_lookup,tgid_base_stuff;tid_base_stuff,source plan only; native module and guest remain separate

@@ -221,8 +221,7 @@ class NativeSource(unittest.TestCase):
 
     def test_public_mergeable_bytes_keep_storage_and_address_requirements(self):
         text=self.public_bytes_text()
-        for replacement in ['private constant', 'private local_unnamed_addr constant',
-                            'private unnamed_addr global']:
+        for replacement in ['private unnamed_addr global']:
             with self.subTest(replacement=replacement):
                 native=self.native_reference(text)
                 q=self.run_command('llvm-dis-18',native,'-o',self.root/'native.ll')
@@ -234,6 +233,37 @@ class NativeSource(unittest.TestCase):
                 q,_=self.extract(text,native=self.root/'changed.ll',imports=imports)
                 self.assertNotEqual(q.returncode,0)
                 self.assertIn(b'original source storage',q.stderr)
+        native=self.native_reference(text)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='shared')])))
+        q,_=self.extract(text,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        q=self.run_command('llvm-dis-18',self.root/'source.bc','-o',self.root/'source.ll')
+        self.assertEqual(q.returncode,0,q.stderr)
+        ir=(self.root/'source.ll').read_text()
+        for replacement in ['private constant','private local_unnamed_addr constant']:
+            with self.subTest(source_address=replacement):
+                self.assertIn('private unnamed_addr constant',ir)
+                changed=self.root/'changed-source.ll';changed.write_text(ir.replace('private unnamed_addr constant',replacement))
+                q=self.run_command(self.tool,'prepare',changed,self.root/'roots','version',self.root/'refused.bc',self.root/'refused.json',native,imports)
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_literal_can_merge_into_original_named_bytes(self):
+        text=self.public_bytes_text()
+        native=self.native_reference(text+'\nconst char named[]="sample";')
+        merged=self.root/'merged.bc'
+        q=self.run_command('opt-18','-passes=constmerge',native,'-o',merged)
+        self.assertEqual(q.returncode,0,q.stderr)
+        q=self.run_command('llvm-dis-18',merged,'-o',self.root/'merged.ll')
+        self.assertEqual(q.returncode,0,q.stderr)
+        ir=(self.root/'merged.ll').read_text()
+        self.assertRegex(ir,r'@shared = .*constant ptr @named')
+        self.assertRegex(ir,r'@named = .*constant \[7 x i8\]')
+        self.assertNotRegex(ir,r'@named = .*\bunnamed_addr\b')
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='shared')])))
+        q,ir=self.extract(text,native=merged,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertRegex(ir,r'@shared = external')
 
     def test_public_named_constant_bytes_keep_their_identity(self):
         text=('static const char bytes[]={1,2,3},other[]={1,2,3};const char *const shared=bytes;'
