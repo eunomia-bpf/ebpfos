@@ -1,0 +1,11 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "options": {
+    "A": "results/p-verifier-scope-20261026/A-whole-current",
+    "B": "results/p-verifier-scope-20261026/B-whole-current",
+    "C": "results/p-verifier-scope-20261026/C-whole-width"
+  },
+  "frozen": "results/p-verifier-scope-20261026/A602-B577-C698-20261027/frozen-with-current.json.gz",
+  "option": "C",
+  "raw": "results/p-verifier-scope-20261026/whole-image-body-audit/C"
+}

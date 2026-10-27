@@ -1,0 +1,2 @@
+option,functions,original_functions,helpers,compiled,body_admitted,body_gains,body_losses,original_body_gains,original_body_losses,changed_bodies,witness_loads,original_archives,no_root_load_after,whole_image_body_join_checked,recorded_body_witnesses_checked,new_compiler_calls,new_KVM_runs,defaults_changed,final_tiers_recorded
+C,21594,20965,629,17355,3387,11,0,11,0,11,11,7,0,True,True,0,0,False,False

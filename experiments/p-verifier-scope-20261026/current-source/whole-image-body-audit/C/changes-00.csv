@@ -1,0 +1,12 @@
+id,function,before_admitted,admitted,compiled,verification,root_rc,body_verdict
+6349,__hrtimer_cb_get_time,False,True,True,admitted,-22,admitted
+6419,ktime_get_clock_ts64,False,True,True,admitted,-22,admitted
+6551,ktime_get_real,False,True,True,admitted,-22,admitted
+6552,ktime_get_boottime,False,True,True,admitted,-22,admitted
+6553,get_boottime_timespec,False,True,True,admitted,-22,admitted
+10618,ktime_get_boottime_ns,False,True,True,admitted,-22,admitted
+10619,ktime_get_clocktai_ns,False,True,True,admitted,-22,admitted
+10620,ktime_get_real_ns,False,True,True,admitted,-22,admitted
+13295,poll_select_set_timeout,False,True,True,admitted,-22,admitted
+13429,atime_needs_update,False,True,True,admitted,-22,admitted
+14224,vfs_get_fsid,False,True,True,admitted,-13,admitted

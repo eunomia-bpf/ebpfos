@@ -1,0 +1,143 @@
+inventory,scope,rank,stage,failure_class,functions,written_type_functions,unresolved_writer_functions,protocol_candidate_functions,examples
+originals,own,1,body not checked,unresolved_symbol,6953,,,,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+originals,own,2,body not checked,uncompiled_callee,4107,,,,perf_trace_initcall_start;perf_trace_initcall_level;perf_trace_initcall_finish
+originals,own,3,compiler,assembly-requirements,2195,,,,kernel_init_freeable;trace_initcall_start_cb;do_mount_root
+originals,own,4,compiler,types,1836,,,,__traceiter_initcall_start;__traceiter_initcall_level;__traceiter_initcall_finish
+originals,own,5,verifier or load preparation,pointer_provenance,660,,,,split_fs_names;init_rootfs;early_initrdmem
+originals,own,6,body not checked,load_entry,568,,,,x86_setup_perfctr;decode_branch_type;intel_pmu_filter
+originals,own,7,body not checked,component_link,475,,,,initrd_load;__initstub__kmod_initramfs__455_784_populate_rootfsrootfs;populate_rootfs
+originals,own,8,host preparation,host_timeout,147,,,,do_basic_setup;acpi_generic_reduced_hw_init;acpi_boot_init
+originals,own,9,verifier or load preparation,btf_prototype,125,,,,lpj_setup;is_visible;hybrid_tsx_is_visible
+originals,own,10,verifier or load preparation,loop_bound,99,,,,analyze_patch_site;__cyc2ns_read;cyc2ns_read_begin
+originals,own,11,verifier or load preparation,offset_bounds,99,,,,perf_assign_events;collect_event;perf_arch_instruction_pointer
+originals,own,12,compiler,codegen,96,,,,initcall_blacklisted;perf_ibs_handle_irq;intel_pmu_drain_bts_buffer
+originals,own,13,verifier or load preparation,return_abi,57,,,,gate_vma_name;amd_get_event_constraints_f15h;amd_get_event_constraints_f17h
+originals,own,14,verifier or load preparation,memory_bounds,55,,,,set_init_arg;repair_env_string;intel_guest_get_msrs
+originals,own,15,verifier or load preparation,verifier_limit,46,,,,xfeature_get_offset;ioperm_get;init_amd_cacheinfo
+originals,own,16,body not checked,linked_types,33,,,,amd_pmu_lbr_hw_config;intel_pebs_constraints;__intel_pmu_pebs_enable
+originals,own,17,verifier or load preparation,memory_write_authority,26,,,,idt_invalidate;default_init;collect_cpu_info
+originals,own,18,verifier or load preparation,global_linkage,8,,,,intel_pebs_isolation_quirk;ftrace_kill;ftrace_reset_array_ops
+originals,own,19,verifier or load preparation,ownership,8,,,,ns_owner;event_trigger_register;event_trigger_unregister
+originals,own,20,verifier or load preparation,btf_metadata,7,,,,sched_idle_set_state;enqueue_pushable_dl_task;swiotlb_dev_init
+originals,own,21,verifier or load preparation,memory_alignment,7,,,,tracer_tracing_disable;tracer_tracing_enable;bpf_prog_inc_not_zero
+originals,own,22,verifier or load preparation,field_authority,5,,,,cyc2ns_init_secondary_cpus;hrtimers_cpu_starting;get_callchain_entry
+originals,own,23,verifier or load preparation,no_diagnostic,5,,,,bpf_local_irq_restore;bpf_local_irq_save;match_number
+originals,own,24,verifier or load preparation,other,5,,,,hrtimer_update_next_event;llist_del_first_this;llist_del_first
+originals,own,25,body not checked,blocked_subprogram,4,,,,xstate_calculate_size;get_xsave_addr;__raw_xsave_addr
+originals,own,26,body not checked,global_linkage,2,,,,init_dl_rq;clockevents_config
+originals,own,27,body not checked,linked_assembly-requirements,2,,,,uart_write_wakeup;uart_handle_cts_change
+originals,own,28,body not checked,linked_codegen,2,,,,btf_parse_struct_metas;ebpfos_kprog_component_filter
+originals,own,29,verifier or load preparation,stack,2,,,,zlib_inflate_table;ip6_addr_string
+originals,own,30,body not checked,other,1,,,,acpi_ut_check_and_repair_ascii
+originals,own,31,verifier or load preparation,no_diagnostic_store,1,,,,__hrtimer_setup
+originals,load,1,verifier or load preparation,unresolved_symbol,6953,,,,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+originals,load,2,verifier or load preparation,uncompiled_callee,4107,,,,perf_trace_initcall_start;perf_trace_initcall_level;perf_trace_initcall_finish
+originals,load,3,compiler,assembly-requirements,2195,,,,kernel_init_freeable;trace_initcall_start_cb;do_mount_root
+originals,load,4,compiler,types,1836,,,,__traceiter_initcall_start;__traceiter_initcall_level;__traceiter_initcall_finish
+originals,load,5,verifier or load preparation,pointer_provenance,903,,,,loglevel;split_fs_names;init_rootfs
+originals,load,6,verifier or load preparation,btf_prototype,481,,,,root_delay_setup;lpj_setup;is_visible
+originals,load,7,verifier or load preparation,component_link,475,,,,initrd_load;__initstub__kmod_initramfs__455_784_populate_rootfsrootfs;populate_rootfs
+originals,load,8,verifier or load preparation,loop_bound,184,,,,vsyscall_setup;analyze_patch_site;tsc_read_refs
+originals,load,9,host preparation,host_timeout,147,,,,do_basic_setup;acpi_generic_reduced_hw_init;acpi_boot_init
+originals,load,10,verifier or load preparation,offset_bounds,108,,,,perf_assign_events;collect_event;perf_arch_instruction_pointer
+originals,load,11,compiler,codegen,96,,,,initcall_blacklisted;perf_ibs_handle_irq;intel_pmu_drain_bts_buffer
+originals,load,12,verifier or load preparation,verifier_limit,84,,,,__native_tlb_flush_global;xfeature_get_offset;xstate_calculate_size
+originals,load,13,verifier or load preparation,memory_bounds,64,,,,set_init_arg;repair_env_string;intel_guest_get_msrs
+originals,load,14,verifier or load preparation,return_abi,63,,,,gate_vma_name;amd_get_event_constraints_f15h;amd_get_event_constraints_f17h
+originals,load,15,verifier or load preparation,linked_types,33,,,,amd_pmu_lbr_hw_config;intel_pebs_constraints;__intel_pmu_pebs_enable
+originals,load,16,verifier or load preparation,memory_write_authority,27,,,,idt_invalidate;default_init;collect_cpu_info
+originals,load,17,verifier or load preparation,no_diagnostic,16,,,,__apply_relocation;bpf_local_irq_restore;bpf_local_irq_save
+originals,load,18,verifier or load preparation,call_structure,15,,,,get_cpu_cap;clear_cpu_cap;do_clear_cpu_cap
+originals,load,19,verifier or load preparation,btf_metadata,9,,,,sched_idle_set_state;enqueue_pushable_dl_task;rcu_segcblist_advance
+originals,load,20,verifier or load preparation,global_linkage,8,,,,intel_pebs_isolation_quirk;ftrace_kill;ftrace_reset_array_ops
+originals,load,21,verifier or load preparation,other,8,,,,i8259A_suspend;l1d_flush_parse_cmdline;hrtimer_update_next_event
+originals,load,22,verifier or load preparation,ownership,8,,,,ns_owner;event_trigger_register;event_trigger_unregister
+originals,load,23,verifier or load preparation,field_authority,7,,,,cyc2ns_init_secondary_cpus;init_scattered_cpuid_features;init_rt_rq
+originals,load,24,verifier or load preparation,memory_alignment,7,,,,tracer_tracing_disable;tracer_tracing_enable;bpf_prog_inc_not_zero
+originals,load,25,verifier or load preparation,stack,3,,,,sync_regs;zlib_inflate_table;ip6_addr_string
+originals,load,26,verifier or load preparation,linked_assembly-requirements,2,,,,uart_write_wakeup;uart_handle_cts_change
+originals,load,27,verifier or load preparation,linked_codegen,2,,,,btf_parse_struct_metas;ebpfos_kprog_component_filter
+originals,load,28,root load not recorded,independent_body_proof,1,,,,cpufreq_frequency_table_verify
+originals,load,29,verifier or load preparation,no_diagnostic_store,1,,,,__hrtimer_setup
+helpers,own,1,body not checked,uncompiled_callee,186,,,,preempt_schedule_notrace_thunk;__ebpfos_callback_3;__ebpfos_callback_4
+helpers,own,2,body not checked,unresolved_symbol,179,,,,preempt_schedule_thunk;__ebpfos_callback_7;__ebpfos_callback_9
+helpers,own,3,compiler,assembly-requirements,61,,,,__ebpfos_callback_15;__ebpfos_callback_41;__ebpfos_callback_43
+helpers,own,4,compiler,types,34,,,,__ebpfos_callback_0;__ebpfos_callback_1;__ebpfos_callback_2
+helpers,own,5,body not checked,component_link,29,,,,__ebpfos_callback_8;__ebpfos_callback_149;__ebpfos_callback_172
+helpers,own,6,body not checked,load_entry,28,,,,__memcpy;copy_page;copy_to_nontemporal
+helpers,own,7,verifier or load preparation,pointer_provenance,26,,,,blake2s_compress_avx512;blake2s_compress_ssse3;sha256_transform_ssse3
+helpers,own,8,compiler,codegen,17,,,,sha256_transform_rorx;__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001;__get_user_1
+helpers,own,9,host preparation,host_timeout,6,,,,__ebpfos_callback_95;__ebpfos_callback_96;__ebpfos_callback_97
+helpers,own,10,verifier or load preparation,offset_bounds,3,,,,__ebpfos_callback_285;__ebpfos_callback_286;__ebpfos_constant_args_proc_get_long_4_5_0
+helpers,own,11,verifier or load preparation,memory_bounds,2,,,,__ebpfos_callback_146;__ebpfos_callback_147
+helpers,load,1,verifier or load preparation,uncompiled_callee,186,,,,preempt_schedule_notrace_thunk;__ebpfos_callback_3;__ebpfos_callback_4
+helpers,load,2,verifier or load preparation,unresolved_symbol,179,,,,preempt_schedule_thunk;__ebpfos_callback_7;__ebpfos_callback_9
+helpers,load,3,compiler,assembly-requirements,61,,,,__ebpfos_callback_15;__ebpfos_callback_41;__ebpfos_callback_43
+helpers,load,4,compiler,types,34,,,,__ebpfos_callback_0;__ebpfos_callback_1;__ebpfos_callback_2
+helpers,load,5,verifier or load preparation,component_link,29,,,,__ebpfos_callback_8;__ebpfos_callback_149;__ebpfos_callback_172
+helpers,load,6,verifier or load preparation,pointer_provenance,29,,,,blake2s_compress_avx512;blake2s_compress_ssse3;sha256_transform_ssse3
+helpers,load,7,verifier or load preparation,btf_prototype,25,,,,__memcpy;copy_page;copy_to_nontemporal
+helpers,load,8,compiler,codegen,17,,,,sha256_transform_rorx;__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001;__get_user_1
+helpers,load,9,host preparation,host_timeout,6,,,,__ebpfos_callback_95;__ebpfos_callback_96;__ebpfos_callback_97
+helpers,load,10,verifier or load preparation,offset_bounds,3,,,,__ebpfos_callback_285;__ebpfos_callback_286;__ebpfos_constant_args_proc_get_long_4_5_0
+helpers,load,11,verifier or load preparation,memory_bounds,2,,,,__ebpfos_callback_146;__ebpfos_callback_147
+all,own,1,body not checked,unresolved_symbol,7132,,,,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+all,own,2,body not checked,uncompiled_callee,4293,,,,perf_trace_initcall_start;perf_trace_initcall_level;perf_trace_initcall_finish
+all,own,3,compiler,assembly-requirements,2256,,,,kernel_init_freeable;trace_initcall_start_cb;do_mount_root
+all,own,4,compiler,types,1870,,,,__traceiter_initcall_start;__traceiter_initcall_level;__traceiter_initcall_finish
+all,own,5,verifier or load preparation,pointer_provenance,686,,,,split_fs_names;init_rootfs;early_initrdmem
+all,own,6,body not checked,load_entry,596,,,,x86_setup_perfctr;decode_branch_type;intel_pmu_filter
+all,own,7,body not checked,component_link,504,,,,initrd_load;__initstub__kmod_initramfs__455_784_populate_rootfsrootfs;populate_rootfs
+all,own,8,host preparation,host_timeout,153,,,,do_basic_setup;acpi_generic_reduced_hw_init;acpi_boot_init
+all,own,9,verifier or load preparation,btf_prototype,125,,,,lpj_setup;is_visible;hybrid_tsx_is_visible
+all,own,10,compiler,codegen,113,,,,initcall_blacklisted;perf_ibs_handle_irq;intel_pmu_drain_bts_buffer
+all,own,11,verifier or load preparation,offset_bounds,102,,,,perf_assign_events;collect_event;perf_arch_instruction_pointer
+all,own,12,verifier or load preparation,loop_bound,99,,,,analyze_patch_site;__cyc2ns_read;cyc2ns_read_begin
+all,own,13,verifier or load preparation,memory_bounds,57,,,,set_init_arg;repair_env_string;intel_guest_get_msrs
+all,own,14,verifier or load preparation,return_abi,57,,,,gate_vma_name;amd_get_event_constraints_f15h;amd_get_event_constraints_f17h
+all,own,15,verifier or load preparation,verifier_limit,46,,,,xfeature_get_offset;ioperm_get;init_amd_cacheinfo
+all,own,16,body not checked,linked_types,33,,,,amd_pmu_lbr_hw_config;intel_pebs_constraints;__intel_pmu_pebs_enable
+all,own,17,verifier or load preparation,memory_write_authority,26,,,,idt_invalidate;default_init;collect_cpu_info
+all,own,18,verifier or load preparation,global_linkage,8,,,,intel_pebs_isolation_quirk;ftrace_kill;ftrace_reset_array_ops
+all,own,19,verifier or load preparation,ownership,8,,,,ns_owner;event_trigger_register;event_trigger_unregister
+all,own,20,verifier or load preparation,btf_metadata,7,,,,sched_idle_set_state;enqueue_pushable_dl_task;swiotlb_dev_init
+all,own,21,verifier or load preparation,memory_alignment,7,,,,tracer_tracing_disable;tracer_tracing_enable;bpf_prog_inc_not_zero
+all,own,22,verifier or load preparation,field_authority,5,,,,cyc2ns_init_secondary_cpus;hrtimers_cpu_starting;get_callchain_entry
+all,own,23,verifier or load preparation,no_diagnostic,5,,,,bpf_local_irq_restore;bpf_local_irq_save;match_number
+all,own,24,verifier or load preparation,other,5,,,,hrtimer_update_next_event;llist_del_first_this;llist_del_first
+all,own,25,body not checked,blocked_subprogram,4,,,,xstate_calculate_size;get_xsave_addr;__raw_xsave_addr
+all,own,26,body not checked,global_linkage,2,,,,init_dl_rq;clockevents_config
+all,own,27,body not checked,linked_assembly-requirements,2,,,,uart_write_wakeup;uart_handle_cts_change
+all,own,28,body not checked,linked_codegen,2,,,,btf_parse_struct_metas;ebpfos_kprog_component_filter
+all,own,29,verifier or load preparation,stack,2,,,,zlib_inflate_table;ip6_addr_string
+all,own,30,body not checked,other,1,,,,acpi_ut_check_and_repair_ascii
+all,own,31,verifier or load preparation,no_diagnostic_store,1,,,,__hrtimer_setup
+all,load,1,verifier or load preparation,unresolved_symbol,7132,,,,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish
+all,load,2,verifier or load preparation,uncompiled_callee,4293,,,,perf_trace_initcall_start;perf_trace_initcall_level;perf_trace_initcall_finish
+all,load,3,compiler,assembly-requirements,2256,,,,kernel_init_freeable;trace_initcall_start_cb;do_mount_root
+all,load,4,compiler,types,1870,,,,__traceiter_initcall_start;__traceiter_initcall_level;__traceiter_initcall_finish
+all,load,5,verifier or load preparation,pointer_provenance,932,,,,loglevel;split_fs_names;init_rootfs
+all,load,6,verifier or load preparation,btf_prototype,506,,,,root_delay_setup;lpj_setup;is_visible
+all,load,7,verifier or load preparation,component_link,504,,,,initrd_load;__initstub__kmod_initramfs__455_784_populate_rootfsrootfs;populate_rootfs
+all,load,8,verifier or load preparation,loop_bound,184,,,,vsyscall_setup;analyze_patch_site;tsc_read_refs
+all,load,9,host preparation,host_timeout,153,,,,do_basic_setup;acpi_generic_reduced_hw_init;acpi_boot_init
+all,load,10,compiler,codegen,113,,,,initcall_blacklisted;perf_ibs_handle_irq;intel_pmu_drain_bts_buffer
+all,load,11,verifier or load preparation,offset_bounds,111,,,,perf_assign_events;collect_event;perf_arch_instruction_pointer
+all,load,12,verifier or load preparation,verifier_limit,84,,,,__native_tlb_flush_global;xfeature_get_offset;xstate_calculate_size
+all,load,13,verifier or load preparation,memory_bounds,66,,,,set_init_arg;repair_env_string;intel_guest_get_msrs
+all,load,14,verifier or load preparation,return_abi,63,,,,gate_vma_name;amd_get_event_constraints_f15h;amd_get_event_constraints_f17h
+all,load,15,verifier or load preparation,linked_types,33,,,,amd_pmu_lbr_hw_config;intel_pebs_constraints;__intel_pmu_pebs_enable
+all,load,16,verifier or load preparation,memory_write_authority,27,,,,idt_invalidate;default_init;collect_cpu_info
+all,load,17,verifier or load preparation,no_diagnostic,16,,,,__apply_relocation;bpf_local_irq_restore;bpf_local_irq_save
+all,load,18,verifier or load preparation,call_structure,15,,,,get_cpu_cap;clear_cpu_cap;do_clear_cpu_cap
+all,load,19,verifier or load preparation,btf_metadata,9,,,,sched_idle_set_state;enqueue_pushable_dl_task;rcu_segcblist_advance
+all,load,20,verifier or load preparation,global_linkage,8,,,,intel_pebs_isolation_quirk;ftrace_kill;ftrace_reset_array_ops
+all,load,21,verifier or load preparation,other,8,,,,i8259A_suspend;l1d_flush_parse_cmdline;hrtimer_update_next_event
+all,load,22,verifier or load preparation,ownership,8,,,,ns_owner;event_trigger_register;event_trigger_unregister
+all,load,23,verifier or load preparation,field_authority,7,,,,cyc2ns_init_secondary_cpus;init_scattered_cpuid_features;init_rt_rq
+all,load,24,verifier or load preparation,memory_alignment,7,,,,tracer_tracing_disable;tracer_tracing_enable;bpf_prog_inc_not_zero
+all,load,25,verifier or load preparation,stack,3,,,,sync_regs;zlib_inflate_table;ip6_addr_string
+all,load,26,verifier or load preparation,linked_assembly-requirements,2,,,,uart_write_wakeup;uart_handle_cts_change
+all,load,27,verifier or load preparation,linked_codegen,2,,,,btf_parse_struct_metas;ebpfos_kprog_component_filter
+all,load,28,root load not recorded,independent_body_proof,1,,,,cpufreq_frequency_table_verify
+all,load,29,verifier or load preparation,no_diagnostic_store,1,,,,__hrtimer_setup
