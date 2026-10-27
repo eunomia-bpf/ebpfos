@@ -1,0 +1,7 @@
+arm,raw_log,positive_fd,positive_errno,positive_instructions,positive_budget,negative_fd,negative_errno,negative_instructions,negative_budget,negative_diagnostic,scope
+oracle,native-bpf-111.log.gz,4,0,2,1000000,-1,13,1,1000000,R0 !read_ok,stock API fixtures; no Linux-source body admission claim
+F1,native-bpf-1578.log.gz,4,0,2,1000000,-1,13,1,1000000,R0 !read_ok,stock API fixtures; no Linux-source body admission claim
+F1,native-bpf-176.log.gz,4,0,2,1000000,-1,13,1,1000000,R0 !read_ok,stock API fixtures; no Linux-source body admission claim
+F1,native-bpf-2238.log.gz,4,0,2,1000000,-1,13,1,1000000,R0 !read_ok,stock API fixtures; no Linux-source body admission claim
+F1,native-bpf-282.log.gz,4,0,2,1000000,-1,13,1,1000000,R0 !read_ok,stock API fixtures; no Linux-source body admission claim
+F1,native-bpf-887.log.gz,4,0,2,1000000,-1,13,1,1000000,R0 !read_ok,stock API fixtures; no Linux-source body admission claim

@@ -1,0 +1,4 @@
+attempt,controller_rc,errno,diagnostic,repair,scope
+oracle-acpi-namespace-absent,2,2,ACPI devices open: ENOENT; boot reports AE_BAD_PARAMETER during region initialization and cannot load system description tables,"Report ACPI namespace as unavailable; read live CPU cache, platform, input and serio sysfs interfaces without changing kernel or firmware",failed diagnostic; raw retained
+oracle-serio-attribute-directory,2,21,sysfs attribute read: EISDIR; serio identity fields are nested under the id attribute group,"Use id/type, id/proto, id/id and id/extra; enumerate input devices through /sys/class/input",failed diagnostic; raw retained
+oracle,0,0,all 722 foreground assertions pass,fresh native control complete,device sysfs and OS CPU lifecycle workload

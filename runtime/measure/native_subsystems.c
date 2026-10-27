@@ -301,6 +301,49 @@ static void cpu_hotplug_calls(void)
  if(!background)printf("native-cpu-hotplug,%u,1,0,1,%u\n",cpu,cpu);
  result("cpu-hotplug",0);
 }
+static unsigned sysfs_attributes(const char *root,const char *const *names,unsigned count)
+{
+ DIR *directory=opendir(root);
+ if(!directory&&errno==ENOENT){
+  if(!background)printf("native-sysfs,%s,0,0,0,%d\n",root,ENOENT);
+  return 0;
+ }
+ require(directory!=NULL,"sysfs devices open");
+ unsigned devices=0,attributes=0,statuses=0;
+ for(struct dirent *entry;(entry=readdir(directory));){
+  if(entry->d_name[0]=='.'||(entry->d_type!=DT_DIR&&entry->d_type!=DT_LNK))continue;
+  ++devices;
+  for(unsigned i=0;i<count;++i){
+   char path[512];snprintf(path,sizeof(path),"%s/%s",entry->d_name,names[i]);
+   int fd=openat(dirfd(directory),path,O_RDONLY|O_CLOEXEC);
+   if(fd<0&&errno==ENOENT)continue; /* Optional attributes remain explicit. */
+   require(fd>=0,"sysfs attribute open");char value[4096],end;
+   ssize_t length=read(fd,value,sizeof(value));require(length>=0,"sysfs attribute read");
+   require(read(fd,&end,1)==0,"sysfs attribute end");
+   if(!strcmp(names[i],"status")){
+    require(length>0&&value[0]>='0'&&value[0]<='9',"ACPI evaluated status");++statuses;
+   }
+   close_fd(fd);++attributes;
+  }
+ }
+ require(closedir(directory)==0,"sysfs devices close");
+ if(!background)printf("native-sysfs,%s,%u,%u,%u,0\n",root,devices,attributes,statuses);
+ return attributes;
+}
+static void device_sysfs_calls(void)
+{
+ const char *acpi[]={"path","hid","cid","modalias","description","adr","uid","sun","hrv","status","power_state","real_power_state"};
+ const char *platform[]={"uevent","modalias","driver_override"};
+ const char *input[]={"name","phys","uniq","properties","modalias","id/bustype","id/vendor","id/product","id/version","capabilities/ev","capabilities/key","capabilities/rel","capabilities/abs","capabilities/msc","capabilities/led","capabilities/snd","capabilities/ff","capabilities/sw"};
+ const char *serio[]={"id/type","id/proto","id/id","id/extra","description","firmware_id","bind_mode","modalias","uevent"};
+ const char *cache[]={"id","level","type","coherency_line_size","ways_of_associativity","number_of_sets","size","allocation_policy","write_policy","shared_cpu_map","shared_cpu_list","physical_line_partition"};
+ unsigned attributes=sysfs_attributes("/sys/bus/acpi/devices",acpi,sizeof(acpi)/sizeof(acpi[0]));
+ attributes+=sysfs_attributes("/sys/bus/platform/devices",platform,sizeof(platform)/sizeof(platform[0]));
+ attributes+=sysfs_attributes("/sys/class/input",input,sizeof(input)/sizeof(input[0]));
+ attributes+=sysfs_attributes("/sys/bus/serio/devices",serio,sizeof(serio)/sizeof(serio[0]));
+ attributes+=sysfs_attributes("/sys/devices/system/cpu/cpu0/cache",cache,sizeof(cache)/sizeof(cache[0]));
+ require(attributes>0,"live sysfs attributes");result("device-sysfs",0);
+}
 static int bpf_call(enum bpf_cmd command,union bpf_attr *attributes)
 {return syscall(SYS_bpf,command,attributes,sizeof(*attributes));}
 static uint64_t user_pointer(const void *pointer){return (uintptr_t)pointer;}
@@ -514,7 +557,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_program_calls();bpf_map_program_calls();console_calls();mount_calls();cpu_hotplug_calls();++rounds;
+  sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_program_calls();bpf_map_program_calls();console_calls();mount_calls();device_sysfs_calls();cpu_hotplug_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);
