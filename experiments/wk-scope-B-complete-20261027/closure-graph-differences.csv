@@ -1,0 +1,17 @@
+function,canonical_graph_closed,candidate_graph_closed,root_call_fields_differ
+BUG_func,False,True,True
+abort,False,True,True
+bpf_ebpfos_effect_fatal_bug,False,True,True
+load_current_idt,False,True,True
+mayday_cursor_func,False,True,True
+mincore_hugetlb,False,True,True
+native_write_cr0,False,True,True
+pick_task_rt,False,True,True
+prio_changed_idle,False,True,True
+prio_changed_stop,False,True,True
+switching_to_idle,False,True,True
+switching_to_stop,False,True,True
+task_set_jobctl_pending,False,True,True
+update_cache_mode_entry,False,True,True
+write_cr0,False,True,True
+yield_task_stop,False,True,True

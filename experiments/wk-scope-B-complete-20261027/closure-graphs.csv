@@ -1,0 +1,9 @@
+metric,value
+input_records,8771
+candidate_objects_read,6662
+canonical_graph_closures,2614
+candidate_graph_closures,2630
+candidate_rows_match_exactly,True
+canonical_only,0
+candidate_only,16
+changed_graph_functions,291

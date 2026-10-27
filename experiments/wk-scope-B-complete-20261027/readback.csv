@@ -1,0 +1,16 @@
+metric,value
+prepared_functions,21594
+originals,20965
+helpers,629
+compiled_functions,17026
+whole_body_success_union,True
+changed_bodies,289
+retained_raw_load_witnesses,282
+original_complete_archive_receipts,132
+assembly_gate_stops,7
+host_dependency_timeouts,32
+new_WK_compiler_calls,0
+new_WK_KVM_calls,0
+default_enabled,False
+final_tiers_recorded,False
+entry_bindings_replayed,False

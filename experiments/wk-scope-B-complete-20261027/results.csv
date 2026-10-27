@@ -1,0 +1,4 @@
+option,scope,functions,compiled_before,compiled_after,compiled_gains,compiled_losses,compiled_net,body_before,body_after,body_gains,body_losses,body_net,closure_before,closure_after,closure_gains,closure_losses,closure_net,root_rc0_before,root_rc0_after,default_enabled,final_tiers_recorded,in_place_bindings_replayed
+B,originals,20965,16539,16539,0,0,0,3318,3039,5,284,-279,3070,2575,19,514,-495,3122,2869,False,False,False
+B,helpers,629,487,487,0,0,0,58,58,0,0,0,58,55,0,3,-3,58,58,False,False,False
+B,all,21594,17026,17026,0,0,0,3376,3097,5,284,-279,3128,2630,19,517,-498,3180,2927,False,False,False

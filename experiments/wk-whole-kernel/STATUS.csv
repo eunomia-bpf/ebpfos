@@ -2174,3 +2174,22 @@ historical link census (2026-10-24),verified_eBPF_census_date,2026-10-19,WK,,exp
 historical link census (2026-10-24),native_relinkable,unmeasured,V,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
 historical link census (2026-10-24),current_compiler_link_census,running,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
 historical link census (2026-10-24),interval_seconds,43200,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
+separate completed B source comparison,original_functions,20965,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,original_compiled,16539,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,original_body_proofs,3039,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,original_body_gains,5,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,original_body_losses,284,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,original_body_net,-279,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,helper_body_proofs,58,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,combined_body_proofs,3097,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,candidate_graph_original_closures,2575,P/WK,,experiments/wk-scope-B-complete-20261027/closure-graphs.csv
+separate completed B source comparison,canonical_graph_original_closures,2559,P/WK,,experiments/wk-scope-B-complete-20261027/closure-graphs.csv
+separate completed B source comparison,zero_return_loads,2927,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,zero_returns_without_body_proof,1,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,old_frozen_source_body_losses,132,P/WK,,experiments/wk-scope-B-complete-20261027/frozen.csv
+separate completed B source comparison,current_frozen_source_body_losses,154,P/WK,,experiments/wk-scope-B-complete-20261027/frozen.csv
+separate completed B source comparison,host_dependency_timeouts,32,P/WK,,experiments/wk-scope-B-complete-20261027/readback.csv
+separate completed B source comparison,default_enabled,False,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,final_tiers_recorded,False,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,entry_bindings_replayed,False,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,new_WK_KVM_runs,0,P/WK,,experiments/wk-scope-B-complete-20261027/readback.csv

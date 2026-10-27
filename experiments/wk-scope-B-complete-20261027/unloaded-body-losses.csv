@@ -1,0 +1,8 @@
+id,function,stage,return_code,verifier_attempted
+2467,__early_set_fixmap,assembly-requirements,1,False
+6149,irqentry_nmi_enter,assembly-requirements,1,False
+6150,irqentry_nmi_exit,assembly-requirements,1,False
+6373,nanosleep_copyout,assembly-requirements,1,False
+9660,env_type_is_resolve_sink,assembly-requirements,1,False
+15191,first_iovec_segment,assembly-requirements,1,False
+15258,memweight,assembly-requirements,1,False
