@@ -1,0 +1,9 @@
+input,record_class,known_options,functions,tier_complete
+A,absent,unrecorded,12468,False
+A,recorded,A,2690,False
+A,absent,D,1576,False
+A,recorded,A+D,291,False
+B,absent,unrecorded,13851,False
+B,absent,D,1799,False
+B,recorded,B,1308,False
+B,recorded,B+D,68,False

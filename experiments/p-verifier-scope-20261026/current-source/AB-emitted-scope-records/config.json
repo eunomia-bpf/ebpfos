@@ -1,0 +1,12 @@
+{
+  "raw": "/workspaces/repository/results/p-verifier-scope-20261026/AB-emitted-scope-records",
+  "tool": "/var/tmp/ebpfos-p/verifier-scope-20261026/scope-arguments-compiler",
+  "tool_sha256": "d5433d50addb8cd904eb595e62857c91e9727812eaaf71ecbab1352bcb0f12f9",
+  "source_runs": [
+    "results/p-verifier-scope-20261026/A-whole-current",
+    "results/p-verifier-scope-20261026/B-whole-current"
+  ],
+  "rewrites_programs": false,
+  "new_KVM_runs": 0,
+  "final_tiers_recorded": false
+}
