@@ -787,3 +787,7 @@ Recorded 2026-10-27. Census speed targets were added to implementation.md, prior
 > 测试	编译器的 40 个测试脚本里 25 个一直失败；主机测试 701/712 通过	还没人专门修 为啥是测试脚本? 不是真正的测试框架? 是不是没必要的测试可以删掉?
 
 Recorded 2026-10-27. Temporary lanes ORGE, ORGC, ORGD and ORGT started. Each stops itself when its task is done (implementation.md, priority 0).
+
+> 没有可改写入口的函数（带 notrace 标记）… 方案：给所有函数都留一个入口 NOP，放在我们自己的段里，和 ftrace 分开。这个会影响性能吗?
+
+Recorded 2026-10-27. The cost is measured against the current build before adoption; if it is measurable, the hottest notrace functions switch at call sites instead (docs/design/linking.md).
