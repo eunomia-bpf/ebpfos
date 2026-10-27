@@ -1,0 +1,2 @@
+attempt,controller_rc,errno,diagnostic,repair,scope
+oracle,0,0,all 743 foreground assertions pass,fresh native control complete,"software perf sampling, device sysfs and CPU lifecycle workload"

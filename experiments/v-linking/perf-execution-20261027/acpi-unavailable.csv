@@ -1,0 +1,3 @@
+arm,status,stage,boot_outcome,namespace_errno,scope
+oracle,AE_BAD_PARAMETER,During Region initialization,Unable to load the System Description Tables,2,/sys/bus/acpi/devices absent; exact boot failure cause not isolated
+F1,AE_BAD_PARAMETER,During Region initialization,Unable to load the System Description Tables,2,/sys/bus/acpi/devices absent; exact boot failure cause not isolated

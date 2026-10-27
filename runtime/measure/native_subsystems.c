@@ -8,6 +8,7 @@
 #include <linux/bpf.h>
 #include <linux/kd.h>
 #include <linux/magic.h>
+#include <linux/perf_event.h>
 #include <linux/vt.h>
 #include <net/if.h>
 #include <poll.h>
@@ -344,6 +345,62 @@ static void device_sysfs_calls(void)
  attributes+=sysfs_attributes("/sys/devices/system/cpu/cpu0/cache",cache,sizeof(cache)/sizeof(cache[0]));
  require(attributes>0,"live sysfs attributes");result("device-sysfs",0);
 }
+static void perf_ring_copy(const unsigned char *data,size_t size,uint64_t offset,void *output,size_t length)
+{
+ size_t start=offset%size,first=size-start;if(first>length)first=length;
+ memcpy(output,data+start,first);memcpy((unsigned char *)output+first,data,length-first);
+}
+static void perf_event_calls(void)
+{
+ struct perf_event_attr attr={.type=PERF_TYPE_SOFTWARE,.size=sizeof(attr),.config=PERF_COUNT_SW_PAGE_FAULTS,.sample_period=1,.sample_type=PERF_SAMPLE_TID|PERF_SAMPLE_ADDR|PERF_SAMPLE_PERIOD,.read_format=PERF_FORMAT_GROUP|PERF_FORMAT_TOTAL_TIME_ENABLED|PERF_FORMAT_TOTAL_TIME_RUNNING|PERF_FORMAT_ID,.disabled=1,.wakeup_events=1};
+ int leader=syscall(SYS_perf_event_open,&attr,0,-1,-1,PERF_FLAG_FD_CLOEXEC);require(leader>=0,"perf fault event open");
+ attr.config=PERF_COUNT_SW_CONTEXT_SWITCHES;attr.sample_period=0;attr.sample_type=0;attr.wakeup_events=0;
+ int member=syscall(SYS_perf_event_open,&attr,0,-1,leader,PERF_FLAG_FD_CLOEXEC);require(member>=0,"perf context event group");
+ uint64_t ids[2];require(ioctl(leader,PERF_EVENT_IOC_ID,&ids[0])==0&&ioctl(member,PERF_EVENT_IOC_ID,&ids[1])==0&&ids[0]!=ids[1],"perf event identities");
+ size_t page=sysconf(_SC_PAGESIZE),ring_length=page*9,area_length=page*16;
+ struct perf_event_mmap_page *metadata=mmap(NULL,ring_length,PROT_READ|PROT_WRITE,MAP_SHARED,leader,0);
+ require(metadata!=MAP_FAILED,"perf ring mmap");
+ require(metadata->data_offset==page&&metadata->data_size==page*8,"perf ring dimensions");
+ unsigned char *data=(unsigned char *)metadata+metadata->data_offset;
+ uint64_t tail=__atomic_load_n(&metadata->data_head,__ATOMIC_ACQUIRE);
+ __atomic_store_n(&metadata->data_tail,tail,__ATOMIC_RELEASE);
+ require(ioctl(leader,PERF_EVENT_IOC_RESET,PERF_IOC_FLAG_GROUP)==0,"perf group reset");
+ require(ioctl(leader,PERF_EVENT_IOC_ENABLE,PERF_IOC_FLAG_GROUP)==0,"perf group enable");
+ volatile unsigned char *area=mmap(NULL,area_length,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);require(area!=MAP_FAILED,"perf fault pages mmap");
+ for(unsigned i=0;i<16;++i)area[i*page]=(unsigned char)i;
+ struct timespec delay={.tv_nsec=2000000};int slept;do{slept=nanosleep(&delay,&delay);}while(slept<0&&errno==EINTR);
+ require(slept==0,"perf context switch sleep");
+ require(ioctl(leader,PERF_EVENT_IOC_DISABLE,PERF_IOC_FLAG_GROUP)==0,"perf group disable");
+ struct {uint64_t nr,enabled,running;struct {uint64_t value,id;} events[2];} counts;
+ require(read(leader,&counts,sizeof(counts))==sizeof(counts)&&counts.nr==2,"perf group read");
+ require(counts.events[0].id==ids[0]&&counts.events[1].id==ids[1],"perf group counter identities");
+ require(counts.events[0].value>=16&&counts.events[1].value>0,"perf fault and context counts");
+ require(counts.enabled>0&&counts.running>0&&counts.running<=counts.enabled,"perf enabled and running time");
+ struct pollfd ready={.fd=leader,.events=POLLIN};require(poll(&ready,1,0)==1&&(ready.revents&POLLIN),"perf samples readable");
+ uint64_t head=__atomic_load_n(&metadata->data_head,__ATOMIC_ACQUIRE),begin=tail,mask=0,samples=0;
+ require(head>tail&&head-tail<=metadata->data_size,"perf retained ring extent");
+ int valid=1;uint32_t pid=getpid(),tid=syscall(SYS_gettid);
+ while(tail<head){
+  struct perf_event_header header;perf_ring_copy(data,metadata->data_size,tail,&header,sizeof(header));
+  if(header.size<sizeof(header)||header.size>head-tail||header.size>metadata->data_size){valid=0;break;}
+  if(header.type==PERF_RECORD_SAMPLE){
+   struct {struct perf_event_header header;uint32_t pid,tid;uint64_t address,period;} sample;
+   if(header.size!=sizeof(sample)){valid=0;break;}
+   perf_ring_copy(data,metadata->data_size,tail,&sample,sizeof(sample));
+   if(sample.pid!=pid||sample.tid!=tid||sample.period!=1){valid=0;break;}
+   if(sample.address>=(uintptr_t)area&&sample.address-(uintptr_t)area<area_length)mask|=UINT64_C(1)<<((sample.address-(uintptr_t)area)/page);
+   ++samples;
+  }else {valid=0;break;}
+  tail+=header.size;
+ }
+ require(valid&&tail==head&&mask==65535&&samples>=16,"perf sample identities and fault addresses");
+ __atomic_store_n(&metadata->data_tail,tail,__ATOMIC_RELEASE);
+ if(!background)fprintf(stderr,"native-perf-counts,%llu,%llu,%llu,%llu,%llu,%llu\n",(unsigned long long)counts.events[0].value,(unsigned long long)counts.events[1].value,(unsigned long long)counts.enabled,(unsigned long long)counts.running,(unsigned long long)samples,(unsigned long long)(head-begin));
+ require(ioctl(leader,PERF_EVENT_IOC_RESET,PERF_IOC_FLAG_GROUP)==0&&read(leader,&counts,sizeof(counts))==sizeof(counts)&&counts.events[0].value==0&&counts.events[1].value==0,"perf disabled counters reset");
+ require(munmap((void *)area,area_length)==0&&munmap(metadata,ring_length)==0,"perf mappings close");close_fd(member);close_fd(leader);
+ if(!background)printf("native-perf-events,2,16,%llu\n",(unsigned long long)mask);
+ result("perf-events",0);
+}
 static int bpf_call(enum bpf_cmd command,union bpf_attr *attributes)
 {return syscall(SYS_bpf,command,attributes,sizeof(*attributes));}
 static uint64_t user_pointer(const void *pointer){return (uintptr_t)pointer;}
@@ -557,7 +614,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_program_calls();bpf_map_program_calls();console_calls();mount_calls();device_sysfs_calls();cpu_hotplug_calls();++rounds;
+  sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_program_calls();bpf_map_program_calls();console_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);
