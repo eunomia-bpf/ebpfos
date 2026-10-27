@@ -1,0 +1,36 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "frozen": "results/p-verifier-scope-20261026/frozen-names.json.gz",
+  "units": [
+    "A=results/p-verifier-scope-20261026/A-whole-current/units",
+    "B=results/p-verifier-scope-20261026/B-whole-current/units",
+    "C=results/p-verifier-scope-20261026/C-whole-width/units"
+  ],
+  "tool": "/var/tmp/ebpfos-p/verifier-scope-20261026/scope-record-reader-20261027/scope-arguments",
+  "tool_SHA256": "80cacef9eafe266b3647828acc63bce9af60d08870c19ff0d67dabc4edc5067f",
+  "raw": "/workspaces/repository/results/p-verifier-scope-20261026/scope-record-reader-ABC-20261027T0237Z",
+  "input_units": 51406,
+  "kernel_body_compilations": 0,
+  "KVM_runs": 0,
+  "whole_image_gain_measured": false,
+  "final_tiers_recorded": false,
+  "baseline_records_retained_from": "results/p-verifier-scope-20261026/scope-record-reader-20261027T0215Z/baseline.jsonl.gz",
+  "baseline_units_repeated": 0,
+  "all_version_units_read": 68432,
+  "unique_available_compiled_function_names": 17355,
+  "source_applied_option_records": 5135,
+  "retained_candidate_option_records": 4651,
+  "omitted_option_records": 484,
+  "omission_classes": {
+    "scalar_argument_packet_present": 426,
+    "other_interface": 58
+  },
+  "distinct_functions_with_an_omission": 357,
+  "metadata_scan_complete": true,
+  "metadata_worker_PID": 2756112,
+  "metadata_worker_complete": true,
+  "first_dropping_pass_traced": false,
+  "compiler_repair_landed": false,
+  "compiler_changes": 0,
+  "recorded_at": 1793071131.1085296
+}

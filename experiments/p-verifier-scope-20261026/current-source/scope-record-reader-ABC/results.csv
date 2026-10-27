@@ -1,0 +1,13 @@
+label,unit_kind,scope_record_status,recorded_options,functions,input_bytes_unchanged,final_tier_recorded,admission_measured,binding_measured
+A,helper,absent,unrecorded,394,True,False,False,False
+A,helper,recorded,A,93,True,False,False,False
+A,original,absent,unrecorded,13650,True,False,False,False
+A,original,recorded,A,2888,True,False,False,False
+B,helper,absent,unrecorded,459,True,False,False,False
+B,helper,recorded,B,28,True,False,False,False
+B,original,absent,unrecorded,15191,True,False,False,False
+B,original,recorded,B,1348,True,False,False,False
+C,helper,absent,unrecorded,512,True,False,False,False
+C,helper,recorded,C,5,True,False,False,False
+C,original,absent,unrecorded,16549,True,False,False,False
+C,original,recorded,C,289,True,False,False,False

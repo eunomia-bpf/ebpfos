@@ -1,0 +1,5 @@
+version,unit_versions_read,recorded_option_metadata,absent_option_metadata,invalid_option_metadata,input_bytes_unchanged,final_tiers_recorded
+baseline,17026,0,17026,0,True,False
+A,17025,2981,14044,0,True,False
+B,17026,1376,15650,0,True,False
+C,17355,294,17061,0,True,False

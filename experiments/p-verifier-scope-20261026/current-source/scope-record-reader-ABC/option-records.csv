@@ -1,0 +1,4 @@
+option,compiled_units,source_applied_option,retained_option_records,omitted_option_records,scalar_packet_omissions,other_omissions,old_frozen_omissions,new_frozen_omissions,final_tiers_recorded,admission_gain_measured
+A,17025,3290,2981,309,274,35,39,7,False,False
+B,17026,1516,1376,140,117,23,22,6,False,False
+C,17355,329,294,35,35,0,0,0,False,False

@@ -1,0 +1,7 @@
+label,cohort,names,read_units,no_saved_unit,metadata_records,absent_records,invalid_records,input_bytes_unchanged,final_tier_recorded,admission_measured,binding_measured
+A,old,3707,3359,348,487,2872,0,True,False,False,False
+A,new,1465,1465,0,90,1375,0,True,False,False,False
+B,old,3707,3359,348,283,3076,0,True,False,False,False
+B,new,1465,1465,0,62,1403,0,True,False,False,False
+C,old,3707,3388,319,29,3359,0,True,False,False,False
+C,new,1465,1465,0,0,1465,0,True,False,False,False
