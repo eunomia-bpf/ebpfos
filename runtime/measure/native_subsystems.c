@@ -276,6 +276,31 @@ static void proc_system_calls(void)
  require(slept==0&&clock_gettime(CLOCK_MONOTONIC,&after)==0&&(after.tv_sec>before.tv_sec||(after.tv_sec==before.tv_sec&&after.tv_nsec>=before.tv_nsec)),"sleep and clock ordering");
  result("proc-system",0);
 }
+static void cpu_state(const char *path,char wanted)
+{
+ int fd=open(path,O_RDONLY|O_CLOEXEC);require(fd>=0,"CPU online state open");char state[8];
+ require(read(fd,state,sizeof(state))==2&&state[0]==wanted&&state[1]=='\n',"CPU online state");close_fd(fd);
+}
+static void set_cpu_state(const char *path,char state)
+{
+ int fd=open(path,O_WRONLY|O_CLOEXEC);require(fd>=0,"CPU online control open");char bytes[]={state,'\n'};
+ require(write(fd,bytes,sizeof(bytes))==sizeof(bytes),"CPU online control write");close_fd(fd);
+}
+static void cpu_hotplug_calls(void)
+{
+ /* Distinct owners avoid concurrent writes to the same CPU's control. */
+ unsigned cpu=background?2:3;char path[96];
+ snprintf(path,sizeof(path),"/sys/devices/system/cpu/cpu%u/online",cpu);
+ cpu_state(path,'1');set_cpu_state(path,'0');cpu_state(path,'0');
+ set_cpu_state(path,'1');cpu_state(path,'1');
+ cpu_set_t original,target;require(sched_getaffinity(0,sizeof(original),&original)==0,"CPU caller affinity");
+ CPU_ZERO(&target);CPU_SET(cpu,&target);
+ require(sched_setaffinity(0,sizeof(target),&target)==0,"restarted CPU affinity");
+ require(sched_getcpu()==(int)cpu,"execution on restarted CPU");
+ require(sched_setaffinity(0,sizeof(original),&original)==0,"restore caller affinity");
+ if(!background)printf("native-cpu-hotplug,%u,1,0,1,%u\n",cpu,cpu);
+ result("cpu-hotplug",0);
+}
 static int bpf_call(enum bpf_cmd command,union bpf_attr *attributes)
 {return syscall(SYS_bpf,command,attributes,sizeof(*attributes));}
 static uint64_t user_pointer(const void *pointer){return (uintptr_t)pointer;}
@@ -489,7 +514,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_program_calls();bpf_map_program_calls();console_calls();mount_calls();++rounds;
+  sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_program_calls();bpf_map_program_calls();console_calls();mount_calls();cpu_hotplug_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);

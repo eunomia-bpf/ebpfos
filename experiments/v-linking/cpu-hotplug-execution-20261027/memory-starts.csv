@@ -1,0 +1,7 @@
+raw_snapshot,available_gb,required_gb,scope
+epoch/epoch-memory.txt,25,6,actual host available GB before one KVM start
+epoch/oracle-memory.txt,25,6,actual host available GB before one KVM start
+f1-memory.txt,24,6,actual host available GB before one KVM start
+memory-oracle.txt,25,6,actual host available GB before one KVM start
+task/native-memory.txt,25,6,actual host available GB before one KVM start
+task/task-memory.txt,25,6,actual host available GB before one KVM start

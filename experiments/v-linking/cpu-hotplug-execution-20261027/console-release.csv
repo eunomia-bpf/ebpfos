@@ -1,0 +1,7 @@
+arm,visit,busy_retries,final_errno,scope
+oracle,0,0,0,userspace retry only for EBUSY; at most 100 sleeps of 10 ms; all original assertions remain
+F1,0,0,0,userspace retry only for EBUSY; at most 100 sleeps of 10 ms; all original assertions remain
+F1,1,0,0,userspace retry only for EBUSY; at most 100 sleeps of 10 ms; all original assertions remain
+F1,2,0,0,userspace retry only for EBUSY; at most 100 sleeps of 10 ms; all original assertions remain
+F1,3,0,0,userspace retry only for EBUSY; at most 100 sleeps of 10 ms; all original assertions remain
+F1,4,0,0,userspace retry only for EBUSY; at most 100 sleeps of 10 ms; all original assertions remain
