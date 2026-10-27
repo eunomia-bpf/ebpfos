@@ -1,0 +1,3 @@
+selection,transport_directory,execution_credit_from_diagnostic,scope
+global latest modified directory,results/kvm-fast-export-20261027/192749-1125578,0,foreign transport; rejected; not a phase result
+owned process descendants,results/kvm-fast-export-20261027/192400-1117655,0,f1.py1117585 -> timeout1117653 -> transport1117655; final result uses owned phase export

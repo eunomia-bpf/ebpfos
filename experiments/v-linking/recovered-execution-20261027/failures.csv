@@ -1,0 +1,2 @@
+stage,guest_started,error,repair,raw
+host progress attribution,0,"Global latest transport directory belonged to another lane; its console.log was already compressed, producing FileNotFoundError",Use owned process descendants for progress; owned phase exports remain the only execution evidence; no guest restarted,results/v-recovered-execution-20261027/progress-diagnostic.txt

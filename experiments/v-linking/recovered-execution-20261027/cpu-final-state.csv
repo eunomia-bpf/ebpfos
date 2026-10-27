@@ -1,0 +1,7 @@
+arm,online_count,online_cpus
+oracle,4,0 1 2 3
+F1,4,0 1 2 3
+epoch,4,0 1 2 3
+epoch-native,4,0 1 2 3
+task,4,0 1 2 3
+task-native,4,0 1 2 3
