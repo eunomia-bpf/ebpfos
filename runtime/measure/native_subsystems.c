@@ -1087,6 +1087,51 @@ static void bpf_map_program_calls(void)
  if(!background)printf("native-map-program,%u,%u,%u,%u\n",observed[0],observed[1],observed[2],observed[3]);
  result("bpf-map-programs",0);
 }
+static void bpf_perf_calls(void)
+{
+ int map=map_create(BPF_MAP_TYPE_ARRAY,1);uint32_t key=0;uint64_t count=0;
+ union bpf_attr element={.map_fd=map,.key=user_pointer(&key),.value=user_pointer(&count)};
+ require(bpf_call(BPF_MAP_LOOKUP_ELEM,&element)==0&&count==0,"perf BPF initial counter");
+ struct bpf_insn instructions[]={
+  {.code=BPF_ST|BPF_MEM|BPF_W,.dst_reg=BPF_REG_10,.off=-4,.imm=0},
+  {.code=BPF_LD|BPF_IMM|BPF_DW,.dst_reg=BPF_REG_1,.src_reg=BPF_PSEUDO_MAP_FD,.imm=map},{0},
+  {.code=BPF_ALU64|BPF_MOV|BPF_X,.dst_reg=BPF_REG_2,.src_reg=BPF_REG_10},
+  {.code=BPF_ALU64|BPF_ADD|BPF_K,.dst_reg=BPF_REG_2,.imm=-4},
+  {.code=BPF_JMP|BPF_CALL,.imm=BPF_FUNC_map_lookup_elem},
+  {.code=BPF_JMP|BPF_JEQ|BPF_K,.dst_reg=BPF_REG_0,.off=2,.imm=0},
+  {.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=BPF_REG_1,.imm=1},
+  {.code=BPF_STX|BPF_ATOMIC|BPF_DW,.dst_reg=BPF_REG_0,.src_reg=BPF_REG_1,.imm=BPF_ADD},
+  {.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=BPF_REG_0,.imm=0},
+  {.code=BPF_JMP|BPF_EXIT}
+ };
+ const char license[]="GPL";char log[65536]={0};
+ union bpf_attr attributes={.prog_type=BPF_PROG_TYPE_PERF_EVENT,.insn_cnt=sizeof(instructions)/sizeof(instructions[0]),.insns=user_pointer(instructions),.license=user_pointer(license),.log_level=1,.log_size=sizeof(log),.log_buf=user_pointer(log)};
+ int program=bpf_call(BPF_PROG_LOAD,&attributes),error=program<0?errno:0;
+ bpf_log("perf-map-counter",program,error,log);errno=error;require(program>=0,"perf BPF program load");
+ struct bpf_prog_info info={0};union bpf_attr query={.info={.bpf_fd=program,.info_len=sizeof(info),.info=user_pointer(&info)}};
+ require(bpf_call(BPF_OBJ_GET_INFO_BY_FD,&query)==0&&info.type==BPF_PROG_TYPE_PERF_EVENT&&info.jited_prog_len>0,"perf BPF stock JIT info");
+ struct perf_event_attr attr={.type=PERF_TYPE_SOFTWARE,.size=sizeof(attr),.config=PERF_COUNT_SW_PAGE_FAULTS,.sample_period=1,.disabled=1,.exclude_kernel=1,.exclude_hv=1};
+ int event=syscall(SYS_perf_event_open,&attr,0,-1,-1,PERF_FLAG_FD_CLOEXEC);require(event>=0,"perf BPF fault event open");
+ require(ioctl(event,PERF_EVENT_IOC_SET_BPF,program)==0,"perf BPF attach");close_fd(program);
+ size_t page=sysconf(_SC_PAGESIZE),length=page*128;
+ volatile unsigned char *memory=mmap(NULL,length,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);require(memory!=MAP_FAILED,"perf BPF fault mapping");
+ require(ioctl(event,PERF_EVENT_IOC_ENABLE,0)==0,"perf BPF enable after program FD close");
+ for(unsigned i=0;i<32;++i)memory[i*page]=(unsigned char)i;
+ require(ioctl(event,PERF_EVENT_IOC_DISABLE,0)==0,"perf BPF disable");
+ require(bpf_call(BPF_MAP_LOOKUP_ELEM,&element)==0&&count>0,"perf BPF callback execution");uint64_t first=count;
+ for(unsigned i=32;i<64;++i)memory[i*page]=(unsigned char)i;
+ require(bpf_call(BPF_MAP_LOOKUP_ELEM,&element)==0&&count==first,"perf BPF disabled counter stable");
+ require(ioctl(event,PERF_EVENT_IOC_ENABLE,0)==0,"perf BPF reenable");
+ for(unsigned i=64;i<96;++i)memory[i*page]=(unsigned char)i;
+ require(ioctl(event,PERF_EVENT_IOC_DISABLE,0)==0,"perf BPF disable after reenable");
+ require(bpf_call(BPF_MAP_LOOKUP_ELEM,&element)==0&&count>first,"perf BPF reenabled callback execution");uint64_t last=count;
+ close_fd(event);
+ for(unsigned i=96;i<128;++i)memory[i*page]=(unsigned char)i;
+ require(bpf_call(BPF_MAP_LOOKUP_ELEM,&element)==0&&count==last,"perf BPF closed event counter stable");
+ require(munmap((void *)memory,length)==0,"perf BPF unmap");close_fd(map);
+ if(!background){printf("native-perf-bpf,11,1,1,1,1\n");fprintf(stderr,"native-perf-bpf-counts,%llu,%llu\n",(unsigned long long)first,(unsigned long long)last);}
+ result("bpf-perf-attachment",0);
+}
 static void console_write(int fd,const char *text)
 {size_t length=strlen(text);require(write(fd,text,length)==(ssize_t)length,"virtual console write");}
 static void console_calls(void)
@@ -1224,7 +1269,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  terminal_discipline_calls();sparse_file_calls();task_context_calls();scheduler_calls();x86_segment_calls();x86_signal_calls();x86_migration_calls();x86_ptrace_calls();x86_watchpoint_calls();pi_futex_calls();robust_pi_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();keyboard_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
+  terminal_discipline_calls();sparse_file_calls();task_context_calls();scheduler_calls();x86_segment_calls();x86_signal_calls();x86_migration_calls();x86_ptrace_calls();x86_watchpoint_calls();pi_futex_calls();robust_pi_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();bpf_perf_calls();console_calls();keyboard_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);

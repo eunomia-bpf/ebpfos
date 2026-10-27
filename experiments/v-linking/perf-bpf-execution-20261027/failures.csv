@@ -1,0 +1,2 @@
+stage,guest_started,error,repair,raw
+host callback-count extraction,0,FileNotFoundError from assumed per-window stderr; F1 stderr is combined in controller.log,Read all33 combined counter pairs and associate with ordered successful foreground jobs; keep native stderr separate; rerun report only,results/v-perf-bpf-execution-20261027/host-reader-stderr
