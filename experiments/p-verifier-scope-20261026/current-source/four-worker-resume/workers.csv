@@ -1,0 +1,4 @@
+option,supervisor_PID,measurement_PID,workers,guest_jobs
+A,3079345,3084500,4,1
+B,3079346,3084499,4,1
+C,3079347,3084501,4,1

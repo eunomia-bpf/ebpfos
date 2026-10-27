@@ -1,0 +1,7 @@
+option,list,names,compiled_before,compiled_after,losses,compiler_inputs_preserved,new_binding_replay
+A,old,3707,3359,3359,0,True,False
+A,new,1465,1465,1465,0,True,False
+B,old,3707,3359,3359,0,True,False
+B,new,1465,1465,1465,0,True,False
+C,old,3707,3388,3388,0,True,False
+C,new,1465,1465,1465,0,True,False
