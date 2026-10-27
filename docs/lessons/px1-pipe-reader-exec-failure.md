@@ -61,4 +61,4 @@ Record the actual errno and whether failure occurs before commitment. Check the 
 
 ## Related lessons
 
-[Successful exec](px1-pipe-reader-exec.md), [exit and retained file aliases](px1-pipe-reader-exit.md), [in-flight descriptor rebinding](px1-pipe-inflight-fd-rebind.md), [outcome selection](result-outcome-column-selection.md), [queued socket ownership](px1-scm-rights-queued-file.md).
+[Successful exec](px1-pipe-reader-exec.md), [exit and retained file aliases](px1-pipe-reader-exit.md), [in-flight descriptor rebinding](px1-pipe-inflight-fd-rebind.md), [outcome selection](result-outcome-column-selection.md), [queued socket ownership](scm-rights-lifetimes.md#px1-scm-rights-queued-file).

@@ -135,5 +135,5 @@ optimized-save history and preserving the reused image. It introduces no
 product transformation, verifier extension or new JIT. The result does not
 establish fault atomicity, interrupt-side FPU ownership, supervisor state,
 larger layouts, or eBPF bootstrap. The
-[existing lesson](../../../../../docs/lessons/xsaveopt-destination-depends-on-restore-history.md)
+[existing lesson](../../../../../docs/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history)
 is extended rather than adding a duplicate.

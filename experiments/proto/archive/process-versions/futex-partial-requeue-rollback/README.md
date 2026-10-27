@@ -45,7 +45,7 @@ outliers retained, `kvm-clock` selected. Test costs, not switch/wake latency bou
 
 **Finding/open:** reversing queue direction/count does not restore waiter
 identity/position; equal words/counts miss failed restoration.
-[Lesson](../../../../../docs/lessons/px1-futex-requeue-not-inverse.md).
+[Lesson](../../../../../docs/lessons/futex-address-and-wait-state.md#px1-futex-requeue-not-inverse).
 Next: does owner exit after relocating a held robust futex deliver owner-death
 state/wake to the replacement or recorded old word?
 

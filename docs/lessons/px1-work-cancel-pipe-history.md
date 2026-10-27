@@ -79,7 +79,7 @@ final result does not establish that the request executed only once.
 
 [Pending versus running cancellation](px1-mapping-running-work.md),
 [a completion retry repeats completed output](px1-completion-retry-pipe-effect.md),
-[work enqueue is not a logical request count](px1-work-enqueue-not-request.md),
+[work enqueue is not a logical request count](delayed-work-and-queue-retirement.md#px1-work-enqueue-not-request),
 [partial-effect entry replay](px1-entry-restart-partial-effects.md),
 [running body and pending successor](px1-running-work-pending-successor.md),
 [serial row interleaving](interleaved-serial-records.md).

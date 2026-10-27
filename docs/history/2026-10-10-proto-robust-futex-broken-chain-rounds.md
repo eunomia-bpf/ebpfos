@@ -55,7 +55,7 @@ The guest selected `kvm-clock`.
 for held locks, writable words. A bad earlier node can suppress cleanup of an
 accessible later node and its pending operation. Storage retained in the
 parent's address space does not supply access in the dying owner's address space.
-[Lesson](../lessons/px1-robust-futex-traversal-fault.md).
+[Lesson](../lessons/robust-futex-exit-state.md#px1-robust-futex-traversal-fault).
 
 **Raw:** [compressed console/build/version logs, commands and checked analysis](../../results/px1-robust-futex-broken-chain-20261010a).
 All records parsed without repair. Results untracked; image read in place;

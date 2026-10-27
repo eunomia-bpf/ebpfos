@@ -43,5 +43,5 @@ are untested. Cleanup clears containers/entry, destroys the queue and frees requ
 [Raw console/build logs, identities, commands and analysis](../../../../../results/px1-work-requests-20261010a).
 Image read in place; temporary module/initramfs removed.
 [Full record, command and follow-up question](../../../../../docs/history/2026-10-10-proto-work-request-coalescing-rounds.md).
-[Request-accounting lesson](../../../../../docs/lessons/px1-work-enqueue-not-request.md).
+[Request-accounting lesson](../../../../../docs/lessons/delayed-work-and-queue-retirement.md#px1-work-enqueue-not-request).
 [Preservation audit](../../../../../results/docs-cleanup-work-request-coalescing-20261010.tar.gz).

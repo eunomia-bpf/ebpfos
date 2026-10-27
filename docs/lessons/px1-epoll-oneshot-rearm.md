@@ -56,4 +56,4 @@ Deliver an event, leave the source unread, then replace its registration. Compar
 
 ## Related lessons
 
-[Implicit error interest](epoll-implicit-error-interest.md), [epoll file identity](px1-epoll-file-identity.md), [alias watch lifetime](px1-epoll-alias-watch-lifetime.md), [unread timer state](px1-timer-disarm-unread-count.md).
+[Implicit error interest](epoll-implicit-error-interest.md), [epoll file identity](px1-epoll-file-identity.md), [alias watch lifetime](px1-epoll-alias-watch-lifetime.md), [unread timer state](timer-lifetime-and-deadlines.md#px1-timer-disarm-unread-count).

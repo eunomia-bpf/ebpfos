@@ -26,4 +26,4 @@ Read an API's exact return contract before using it as a verdict. Observe joined
 
 ## Related lessons
 
-[Delayed timer stage](px1-delayed-work-timer-stage.md), [enqueue versus request](px1-work-enqueue-not-request.md), [kernel timer return values](px1-kernel-timer-drain-and-shutdown.md).
+[Delayed timer stage](delayed-work-and-queue-retirement.md#px1-delayed-work-timer-stage), [enqueue versus request](delayed-work-and-queue-retirement.md#px1-work-enqueue-not-request), [kernel timer return values](timer-lifetime-and-deadlines.md#px1-kernel-timer-drain-and-shutdown).

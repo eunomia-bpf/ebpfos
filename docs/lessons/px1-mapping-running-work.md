@@ -57,4 +57,4 @@ Establish pending versus entered state by handoff, record cancellation entry and
 
 ## Related lessons
 
-[Failed operation leaves queued work](px1-mapping-failed-work.md), [running work with a pending successor](px1-running-work-pending-successor.md), [sleeping fault delays teardown](px1-mapping-sleeping-fault.md), [join scope](px1-workqueue-join-scope.md).
+[Failed operation leaves queued work](delayed-work-and-queue-retirement.md#px1-mapping-failed-work), [running work with a pending successor](px1-running-work-pending-successor.md), [sleeping fault delays teardown](px1-mapping-sleeping-fault.md), [join scope](delayed-work-and-queue-retirement.md#px1-workqueue-join-scope).

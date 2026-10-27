@@ -40,7 +40,7 @@ Require the fixture-construction command to succeed before running the candidate
 
 ## Related lessons
 
-[Missing prerequisites are not verdicts](missing-fixture-prerequisite-not-verdict.md), [semantic negative controls](optimization-shape-versus-semantic-negative-control.md), [SRet output convention](native-sret-is-still-an-aggregate-result.md), [debug tuple construction](llvm-debug-arrays-need-iterator-copy.md).
+[Missing prerequisites are not verdicts](missing-fixture-prerequisite-not-verdict.md), [semantic negative controls](optimization-shape-versus-semantic-negative-control.md), [SRet output convention](native-sret-is-still-an-aggregate-result.md), [debug tuple construction](llvm-debug-containers.md#llvm-debug-arrays-need-iterator-copy).
 
 ## Conflicting formal debug indices, 2026-10-11
 

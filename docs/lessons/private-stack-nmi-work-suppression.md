@@ -58,4 +58,4 @@ Count requested interrupts, actual handler fires, compiled body executions and r
 
 ## Related lessons
 
-[Private-stack timer guard](private-stack-entry-guard.md), [recursion misses and omitted work](recursion-guard-skipped-work.md), [queued IST reuse](nmi-queued-ist-reuse.md), [exception-return live stack](nmi-exception-return-live-stack.md), [APIC request setup](x2apic-self-ipi-nmi-request.md).
+[Private-stack timer guard](private-stack-entry-guard.md), [recursion misses and omitted work](recursion-guard-skipped-work.md), [queued IST reuse](nmi-queued-ist-reuse.md), [exception-return live stack](gs-and-nmi-entry-state.md#nmi-exception-return-live-stack), [APIC request setup](x2apic-self-ipi-nmi-request.md).

@@ -35,7 +35,7 @@ Raw tests and the current progress snapshot are under
 `results/wk-20261010T035509Z/`, cited in its
 [analysis and CSV](../history/wk-runs/wk-20261010T035509Z.md).
 
-The later [compact-archive lesson](compact-archive-lost-report-metadata.md) records [4e77e96e](https://github.com/eunomia-bpf/ebpfos/commit/4e77e96e)'s distinct metadata-loss repair: archival dropped inputs needed to reproduce an already published report. Its 85-test host diagnostic preserves the earlier 84-test log and claims no new stock measurement. This file owns the earlier publication-before-deletion trap.
+The later [compact-archive lesson](retained-archive-layout.md#compact-archive-lost-report-metadata) records [4e77e96e](https://github.com/eunomia-bpf/ebpfos/commit/4e77e96e)'s distinct metadata-loss repair: archival dropped inputs needed to reproduce an already published report. Its 85-test host diagnostic preserves the earlier 84-test log and claims no new stock measurement. This file owns the earlier publication-before-deletion trap.
 
 The completed [110731 delta and CSV](../history/wk-runs/wk-20261010T110731Z-delta.md)
 show the expected lifetime after correct publication: two-run retention
@@ -91,7 +91,7 @@ Refuse the publisher while fixture objects are still present, and verify every a
 
 ## Related lessons
 
-[Interrupted replay](interrupted-replay-request.md), [damaged cache output](damaged-generated-cache-output.md), [compact metadata loss](compact-archive-lost-report-metadata.md), [register traces versus key data](verifier-register-traces-versus-key-data.md), [disk pressure](disk-pressure.md).
+[Interrupted replay](interrupted-replay-request.md), [damaged cache output](damaged-generated-cache-output.md), [compact metadata loss](retained-archive-layout.md#compact-archive-lost-report-metadata), [register traces versus key data](verifier-register-traces-versus-key-data.md), [disk pressure](disk-pressure.md).
 
 ## Retry overwrite, 2026-10-11
 

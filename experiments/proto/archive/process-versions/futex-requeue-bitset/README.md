@@ -38,7 +38,7 @@ Guest uses `kvm-clock`; remote-CPU clocksource watchdog timeout retained.
 **Finding/open:** word bytes/queue address omit each registration's wake mask.
 Requeue/reversal preserve it with empty destination; default-mask recreation
 changes selection despite equal values/deadlines.
-[Lesson](../../../../../docs/lessons/px1-futex-wake-bitset-state.md).
+[Lesson](../../../../../docs/lessons/futex-address-and-wait-state.md#px1-futex-wake-bitset-state).
 Next: with existing destination waiters/partial source move, does reversal
 restore the original next recipient?
 

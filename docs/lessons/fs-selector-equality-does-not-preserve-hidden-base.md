@@ -90,4 +90,4 @@ the watchdog notice and untraced timing outliers rather than declaring bounds.
 
 [FS-base width and authority](fsbase-width-and-canonicality-do-not-grant-pointer-authority.md),
 [selector fault recovery](fs-selector-fault-recovery-changes-hidden-base.md),
-[active GS ownership](swapgs-active-base-state.md).
+[active GS ownership](gs-and-nmi-entry-state.md#swapgs-active-base-state).

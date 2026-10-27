@@ -59,4 +59,4 @@ Track the primary source, displaced destination and temporary copy independently
 
 ## Related lessons
 
-[Retained-source owners](px1-mapping-dontunmap-owners.md), [failed callback work](px1-mapping-failed-work.md), [effect inverses](switching-rollback-state.md), [requeue is not an inverse](px1-futex-requeue-not-inverse.md).
+[Retained-source owners](px1-mapping-dontunmap-owners.md), [failed callback work](delayed-work-and-queue-retirement.md#px1-mapping-failed-work), [effect inverses](switching-rollback-state.md), [requeue is not an inverse](futex-address-and-wait-state.md#px1-futex-requeue-not-inverse).

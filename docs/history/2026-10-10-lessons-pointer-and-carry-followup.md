@@ -67,7 +67,7 @@ reading register beside this review's raw inventory.
 | [Metadata operand replacement](../lessons/llvm-metadata-operands-are-not-mutable-range.md) | LLVM's const operand range rejected direct assignment; the supported replacement API repairs the host build without discarding type facts. |
 | [Global pointer caller work](../lessons/px2-global-record-pointer-caller-exhausts-work.md) | The global bound-40 caller stops at 1,000,001 processed instructions before independent callee checking; static completes at 889,951. Callee nullability is a separate, then-unreached question. |
 | [BTF void pointees](../lessons/px2-btf-void-pointee-is-type-zero.md) | Reader return 6 becomes 0 after recognizing type zero before concrete resolution; all twelve function rows are extracted without changing KVM verdicts. |
-| [Debug tuple copying](../lessons/llvm-debug-arrays-need-iterator-copy.md) | LLVM 18 rejects the guessed SmallVector constructor; iterator copying retains existing parameter facts and permits the generated output argument. |
+| [Debug tuple copying](../lessons/llvm-debug-containers.md#llvm-debug-arrays-need-iterator-copy) | LLVM 18 rejects the guessed SmallVector constructor; iterator copying retains existing parameter facts and permits the generated output argument. |
 
 The four literal rules share the actual
 [linked-constant report](../../experiments/p-asm-files/BATCH.md),

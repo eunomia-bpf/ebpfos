@@ -24,4 +24,4 @@ Place arrivals before, inside and after reopening. After producers finish and wo
 
 ## Related lessons
 
-[px1 work enqueue not request](px1-work-enqueue-not-request.md), [px1 rollback pending work](px1-rollback-pending-work.md), [effect ledger retirement](effect-ledger-retirement.md).
+[px1 work enqueue not request](delayed-work-and-queue-retirement.md#px1-work-enqueue-not-request), [px1 rollback pending work](px1-rollback-pending-work.md), [effect ledger retirement](effect-ledger-retirement.md).

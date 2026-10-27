@@ -49,8 +49,8 @@ performance improvement is claimed. The queue blocker kept old bodies from
 entering during modification. Running successors, multiple producers,
 physical old-code reclamation, BTF migration and request recovery are untested.
 
-This extends [disable-depth semantics](px1-delayed-work-disable-depth.md) and
-[enqueue versus requests](px1-work-enqueue-not-request.md), under
+This extends [disable-depth semantics](delayed-work-and-queue-retirement.md#px1-delayed-work-disable-depth) and
+[enqueue versus requests](delayed-work-and-queue-retirement.md#px1-work-enqueue-not-request), under
 [design P4/P5/Safety](../design.md), which owns source-effect preservation and retirement. This control implements no compiled ledger discovery or switching.
 
 ## Notice it early
@@ -59,4 +59,4 @@ Cross idle, canceled, disabled and timer-pending states with zero/nonzero delay.
 
 ## Related lessons
 
-[Nested disable holds](px1-delayed-work-disable-depth.md), [timer stage](px1-delayed-work-timer-stage.md), [enqueue versus requests](px1-work-enqueue-not-request.md), [timer rearm after disarm](px1-timer-rearm-after-disarm.md), [flush return versus completion](flush-return-versus-work-completion.md).
+[Nested disable holds](delayed-work-and-queue-retirement.md#px1-delayed-work-disable-depth), [timer stage](delayed-work-and-queue-retirement.md#px1-delayed-work-timer-stage), [enqueue versus requests](delayed-work-and-queue-retirement.md#px1-work-enqueue-not-request), [timer rearm after disarm](timer-lifetime-and-deadlines.md#px1-timer-rearm-after-disarm), [flush return versus completion](flush-return-versus-work-completion.md).

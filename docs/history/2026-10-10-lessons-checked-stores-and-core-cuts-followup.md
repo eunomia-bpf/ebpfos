@@ -81,7 +81,7 @@ already retains these recurrences.
 Native and older-workload records follow those current obligations. The
 [equal-image address control](../../experiments/proto/archive/native-abi/xsaveopt-address-copies/analysis.md)
 fully publishes 384 pairs: equal bytes do not remove optimized-save address
-history. The producer extends the existing [save-history lesson](../lessons/xsaveopt-destination-depends-on-restore-history.md).
+history. The producer extends the existing [save-history lesson](../lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history).
 The [exit-release snapshot](data/px1-user-join-exit-release-20261010a.md)
 records user join and a first RCU grace period completing before an entered
 non-RCU release callback returns; final producer assessment is still pending

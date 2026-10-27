@@ -26,7 +26,7 @@ effects. The full paired window's minimum/median/maximum is 1,050/1,100/1,900 ns
 including preparation, before comparison/copy, saves and restoration.
 
 [Analysis](analysis.md), [CSV](measurements.csv) (499,635 bytes), and the
-[extended restore-history lesson](../../../../../docs/lessons/xsaveopt-destination-depends-on-restore-history.md).
+[extended restore-history lesson](../../../../../docs/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history).
 Raw: `results/px3-xsaveopt-virtual-aliases-20261010-01/`, compressed and retained.
 CSV/raw retain one pre-probe clock watchdog notice. No build warning,
 guest BUG/WARNING, failed attempt or transport recovery was observed.

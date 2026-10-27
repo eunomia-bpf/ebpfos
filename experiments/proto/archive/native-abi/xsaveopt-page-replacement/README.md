@@ -28,7 +28,7 @@ fresh save. This is one AMD/KVM control; conservative implementations may write
 more. No altered image is restored, and no BPF admission or boot result is claimed.
 
 [Analysis](analysis.md), [key CSV](measurements.csv) (391 rows, 535,367 bytes),
-and the [existing lesson](../../../../../docs/lessons/xsaveopt-destination-depends-on-restore-history.md)
+and the [existing lesson](../../../../../docs/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history)
 retain the result and limitations. Compressed raw remains under
 `results/px3-xsaveopt-page-replacement-20261010-01/` (rejected host build) and
 `results/px3-xsaveopt-page-replacement-20261010-02/` (real KVM run and audit).

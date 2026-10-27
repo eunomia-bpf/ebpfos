@@ -61,4 +61,4 @@ Hold the first body after entry, inspect running/pending independently, then mod
 
 ## Related lessons
 
-[Modification returns](px1-mod-delayed-work-return-contract.md), [work flush generations](px1-work-flush-generations.md), [nested disabling](px1-delayed-work-disable-depth.md), [timer-stage holders](px1-delayed-work-timer-stage.md), [enqueue versus requests](px1-work-enqueue-not-request.md).
+[Modification returns](px1-mod-delayed-work-return-contract.md), [work flush generations](px1-work-flush-generations.md), [nested disabling](delayed-work-and-queue-retirement.md#px1-delayed-work-disable-depth), [timer-stage holders](delayed-work-and-queue-retirement.md#px1-delayed-work-timer-stage), [enqueue versus requests](delayed-work-and-queue-retirement.md#px1-work-enqueue-not-request).

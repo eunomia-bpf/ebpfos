@@ -85,7 +85,7 @@ headline. Nested guest comparisons, fixture IDs, terminal debug-type size and
 writable extent remain distinct; historical table recipes are not current
 product generators. [M2 history](2026-10-10-m2-busybox-set-rounds.md),
 [headerless tables](../lessons/headerless-result-tables.md),
-[nested guest archives](../lessons/nested-guest-log-archives.md).
+[nested guest archives](../lessons/retained-archive-layout.md#nested-guest-log-archives).
 
 Source-only read-only/merge controls retain unresolved writers and do not
 establish a runtime atomicity proof or WK gain. Native alias recovery likewise

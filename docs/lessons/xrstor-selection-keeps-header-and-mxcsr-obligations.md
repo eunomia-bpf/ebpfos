@@ -94,4 +94,4 @@ Use distinct incoming, prepared and initial MXCSR values; vary header format, pr
 
 ## Related lessons
 
-[Required source mapping](xrstor-absent-state-does-not-shorten-mapped-footprint.md), [actual fault address](xrstor-fault-address-is-not-first-unmapped-byte.md), [zero-mask saves](xsave-zero-mask-still-needs-header-memory.md), [machine flags and atomicity](machine-flags-and-atomicity.md).
+[Required source mapping](xrstor-absent-state-does-not-shorten-mapped-footprint.md), [actual fault address](xrstor-fault-address-is-not-first-unmapped-byte.md), [zero-mask saves](xsave-memory-effects.md#xsave-zero-mask-still-needs-header-memory), [machine flags and atomicity](machine-flags-and-atomicity.md).

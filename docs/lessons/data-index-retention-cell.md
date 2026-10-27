@@ -32,7 +32,7 @@ A manual selected-line edit keeps other lanes' rows intact but still needs
 correct field coordinates. Splitting with implicit boundary delimiters makes
 negative positions easy to confuse; explicit normalized columns expose the
 actual link and retention fields. Regenerating the shared index would risk
-discarding other lanes' rows, as the [earlier index loss](shared-document-rewrite-lost-entries.md)
+discarding other lanes' rows, as the [earlier index loss](shared-index-maintenance.md#shared-document-rewrite-lost-entries)
 shows. A selected manual line repair costs review effort but preserves them.
 No runtime performance or verifier effect was measured; this is evidence
 navigation supporting [Design Measurement](../design.md).
@@ -52,5 +52,5 @@ failing and repaired cells, with no lost MC observations inferred.
 
 ## Related lessons
 
-[Shared index loss](shared-document-rewrite-lost-entries.md), [refresh overwrites](refresh-overwrote-published-observations.md),
+[Shared index loss](shared-index-maintenance.md#shared-document-rewrite-lost-entries), [refresh overwrites](refresh-overwrote-published-observations.md),
 [publication before retirement](raw-retention-before-data-publication.md).

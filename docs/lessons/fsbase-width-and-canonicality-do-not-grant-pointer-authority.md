@@ -84,6 +84,6 @@ vector. Test later dereference authority separately; the
 
 ## Related lessons
 
-[SWAPGS ownership](swapgs-active-base-state.md),
+[SWAPGS ownership](gs-and-nmi-entry-state.md#swapgs-active-base-state),
 [scalar per-CPU address facts](percpu-delta.md),
 [fault recovery and register state](fault-semantics.md).

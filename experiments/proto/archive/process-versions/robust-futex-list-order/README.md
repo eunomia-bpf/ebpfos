@@ -39,7 +39,7 @@ from the timestamp just before owner exit, median 0.834 ms; references
 These costs do not establish complete migration pauses or latency bounds.
 
 **Open:** bounded traversal observes order. Pending nodes consume regular traversal slots even when cleanup is skipped; later handling cannot recover displaced nodes. Counts/values miss lock/wake identity changes.
-[Lesson](../../../../../docs/lessons/px1-robust-futex-bounded-order.md).
+[Lesson](../../../../../docs/lessons/robust-futex-exit-state.md#px1-robust-futex-bounded-order).
 
 **Raw:** [compressed console/build/version logs, commands and checked analysis](../../../../../results/px1-robust-futex-list-order-20261010a).
 All records parsed without repair; `omitted_index == count` means none.

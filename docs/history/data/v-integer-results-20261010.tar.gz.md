@@ -18,4 +18,4 @@ Published related evidence: [INTEGER-RESULT-ABI-20261010.md](../../../experiment
 
 Published related evidence: [INTEGER-RESULT-ABI-20261010.csv](../../../experiments/v-verifier/INTEGER-RESULT-ABI-20261010.csv).
 
-Published related evidence: [llvm-debug-arrays-need-iterator-copy.md](../../lessons/llvm-debug-arrays-need-iterator-copy.md).
+Published related evidence: [llvm-debug-arrays-need-iterator-copy.md](../../lessons/llvm-debug-containers.md#llvm-debug-arrays-need-iterator-copy).

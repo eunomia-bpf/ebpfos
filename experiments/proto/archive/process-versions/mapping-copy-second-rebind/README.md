@@ -31,7 +31,7 @@ address lookup through both waits. This is native x86-64 behavior with
 ERMS/FSRM absent; no component replacement or layout migration ran.
 
 [Analysis](analysis.md), [56-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-mapping-copy-second-rebind.md).
+[lesson](../../../../../docs/lessons/faulting-mapping-copies.md#px1-mapping-copy-second-rebind).
 Raw: [`results/px1-mapping-copy-second-rebind-20261010a/`](../../../../../results/px1-mapping-copy-second-rebind-20261010a),
 compressed, untracked and retained. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

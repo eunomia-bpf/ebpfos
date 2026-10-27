@@ -24,4 +24,4 @@ Read the exact template assertion and element size when a compiler record grows.
 
 ## Related lessons
 
-[Debug tuple construction](llvm-debug-arrays-need-iterator-copy.md), [tuple iterator arithmetic](llvm-debug-tuple-iterator-not-random-access.md), [IRBuilder anchor lifetime](irbuilder-insertion-point-erased-by-rewrite.md), [vector stack pressure](assembly-stack-and-vectors.md).
+[Debug tuple construction](llvm-debug-containers.md#llvm-debug-arrays-need-iterator-copy), [tuple iterator arithmetic](llvm-debug-containers.md#llvm-debug-tuple-iterator-not-random-access), [IRBuilder anchor lifetime](irbuilder-insertion-point-erased-by-rewrite.md), [vector stack pressure](assembly-stack-and-vectors.md).

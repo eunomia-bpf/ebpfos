@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-archive-root-20261010.tar.gz`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/lessons/archive-relocation.md](../../../docs/lessons/archive-relocation.md):
+From [docs/lessons/archive-relocation.md](../../lessons/retained-archive-layout.md#archive-relocation):
 
 > Fixed-depth parent lookups point into `docs/history/` after relocation; aliases do not help when a runner resolves its path or changes to its physical directory.
 > Retained runners now locate the repository by `AGENTS.md` / git; canonical inputs and original commands remain at their existing paths.

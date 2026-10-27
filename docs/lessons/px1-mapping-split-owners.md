@@ -59,7 +59,7 @@ its merge behavior to mappings without close hooks.
 
 ## Related lessons
 
-[Mapped readers](px1-scm-rights-cycle-mapped-reader.md), [inherited mappings](px1-scm-rights-cycle-inherited-mapping.md), [exec outcomes](px1-scm-rights-cycle-mapping-exec.md), [effect-removal order](px1-effect-removal-order.md), [performance attribution](performance-attribution.md).
+[Mapped readers](scm-rights-lifetimes.md#px1-scm-rights-cycle-mapped-reader), [inherited mappings](scm-rights-lifetimes.md#px1-scm-rights-cycle-inherited-mapping), [exec outcomes](scm-rights-lifetimes.md#px1-scm-rights-cycle-mapping-exec), [effect-removal order](px1-effect-removal-order.md), [performance attribution](performance-attribution.md).
 
 ## Reusing a split boundary bypassed the policy test, 2026-10-16
 

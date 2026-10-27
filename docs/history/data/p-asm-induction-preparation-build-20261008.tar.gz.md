@@ -17,7 +17,7 @@ Saved host compiler preparation logs for the assembly induction cohort. Original
 
 ## Extraction correction
 
-The earlier extract said no observations were recovered because target-named gzip logs were not selected as text. Reading each member resolves that omission. Failure remains failure; other return codes do not validate artifacts or supply guest execution, stock admission, Linux coverage or differential results. The [lesson](../../lessons/target-named-build-log-selection.md) records the trap. No compiler rule or generic reader was changed.
+The earlier extract said no observations were recovered because target-named gzip logs were not selected as text. Reading each member resolves that omission. Failure remains failure; other return codes do not validate artifacts or supply guest execution, stock admission, Linux coverage or differential results. The [lesson](../../lessons/relocated-build-inputs.md#target-named-build-log-selection) records the trap. No compiler rule or generic reader was changed.
 
 ## Retention
 

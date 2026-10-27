@@ -59,7 +59,7 @@ compiler gate. [Alias diagnostics](../history/data/proto-list-tree-writer-phases
 
 ## Related lessons
 
-[Debug-array iterator copy](llvm-debug-arrays-need-iterator-copy.md),
+[Debug-array iterator copy](llvm-debug-containers.md#llvm-debug-arrays-need-iterator-copy),
 [dispatcher ordering](dispatcher-publication-order-used-host-addresses.md),
 [producer reports](field-binding-write-site-publication.md).
 

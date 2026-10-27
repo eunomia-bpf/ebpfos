@@ -32,7 +32,7 @@ No duplicate lesson is added. The producer already extends the
 [user-join lesson](../lessons/px1-user-thread-join-kernel-exit.md),
 [macro lesson](../lessons/linux-current-macro-is-not-a-local-variable.md),
 [mixed-plugin lesson](../lessons/mixed-plugin-inline-helper-interposition.md)
-and [save-history lesson](../lessons/xsaveopt-destination-depends-on-restore-history.md).
+and [save-history lesson](../lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history).
 Their new records remain there.
 
 The exit-release producer preserves both 24-case native guests and withdraws

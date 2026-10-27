@@ -60,4 +60,4 @@ observed with the old gate closed; final queue flush supplied the join. Code
 reclamation, BTF migration and global registration discovery remain untested.
 ## Related lessons
 
-[Running successors](px1-running-work-pending-successor.md), [entry snapshots](px1-callback-entry-snapshot.md), [queue identity](px1-workqueue-identity.md), [item join scope](px1-workqueue-join-scope.md).
+[Running successors](px1-running-work-pending-successor.md), [entry snapshots](px1-callback-entry-snapshot.md), [queue identity](delayed-work-and-queue-retirement.md#px1-workqueue-identity), [item join scope](delayed-work-and-queue-retirement.md#px1-workqueue-join-scope).

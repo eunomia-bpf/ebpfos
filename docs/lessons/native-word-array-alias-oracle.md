@@ -75,7 +75,7 @@ this specific sequential parser, not a proof for arbitrary C aliasing.
 ## Related lessons
 
 - [Narrow assembly inputs retain upper register bits](narrow-asm-input-upper-register-bits.md).
-- [Nested guest logs need a separate archive review](nested-guest-log-archives.md).
+- [Nested guest logs need a separate archive review](retained-archive-layout.md#nested-guest-log-archives).
 
 The October 13 [returned-container control/CSV](../../experiments/v-verifier/CONTAINER-RETURNED-READERS-20261013.md)
 repeats this mistake: a `struct rb_node *` slot was loaded through `word *`.

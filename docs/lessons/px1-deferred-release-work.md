@@ -74,6 +74,6 @@ completion, and deliberate holds are not dispatch costs.
 ## Related lessons
 
 [Deferred final fput](final-fput-release-pending.md),
-[work left by timer shutdown](px1-timer-shutdown-leaves-work.md),
-[workqueue join scope](px1-workqueue-join-scope.md),
+[work left by timer shutdown](delayed-work-and-queue-retirement.md#px1-timer-shutdown-leaves-work),
+[workqueue join scope](delayed-work-and-queue-retirement.md#px1-workqueue-join-scope),
 [flush return versus completion](flush-return-versus-work-completion.md).

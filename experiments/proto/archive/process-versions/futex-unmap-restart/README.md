@@ -41,7 +41,7 @@ restart re-enters wait setup and reads its saved address again. Keeping only
 the wait registration and deadline does not preserve behavior across that
 memory access. Equal replacement values permit re-entry on a different object's
 storage; they do not establish object continuity.
-[Lesson](../../../../../docs/lessons/px1-futex-restart-mapping-state.md).
+[Lesson](../../../../../docs/lessons/futex-address-and-wait-state.md#px1-futex-restart-mapping-state).
 
 **Limits:** native diagnostic, zero eBPF admission; no requeue, wake delivery,
 handled signals, predicate loops, shared/PI futexes, BTF migration, component

@@ -72,6 +72,6 @@ Raw: `results/px3-syscall-machine-handoff-20261010-01/`, analyzed by the
 prototype README and its neighboring [197-record CSV](../../experiments/proto/archive/native-abi/syscall-machine-handoff/measurements.csv).
 ## Related lessons
 
-[NMI GS ownership](nmi-interrupted-gs-owner.md),
-[SWAPGS state](swapgs-active-base-state.md) and
+[NMI GS ownership](gs-and-nmi-entry-state.md#nmi-interrupted-gs-owner),
+[SWAPGS state](gs-and-nmi-entry-state.md#swapgs-active-base-state) and
 [user-memory copy contracts](user-copy-partial-prefix.md).

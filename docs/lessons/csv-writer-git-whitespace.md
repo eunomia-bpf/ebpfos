@@ -91,7 +91,7 @@ Inspect the writer dialect as well as the stream's newline setting. Run the exis
 
 ## Related lessons
 
-[Timer notification invalidation](px1-posix-timer-pending-invalidation.md), [streaming CSV extraction](streaming-tar-text-wrapper.md), [archive relocation](archive-relocation.md).
+[Timer notification invalidation](timer-lifetime-and-deadlines.md#px1-posix-timer-pending-invalidation), [streaming CSV extraction](streaming-tar-text-wrapper.md), [archive relocation](retained-archive-layout.md#archive-relocation).
 
 ## Trailing spaces in copied log fields
 

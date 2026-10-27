@@ -41,6 +41,6 @@ outside the claim made by the single-page control.
 
 ## Related lessons
 
-[Shared document rewrites](shared-document-rewrite-lost-entries.md),
+[Shared document rewrites](shared-index-maintenance.md#shared-document-rewrite-lost-entries),
 [raw retention before publication](raw-retention-before-data-publication.md),
-[publication-scoped index checks](index-check-crossed-publication-snapshot.md).
+[publication-scoped index checks](shared-index-maintenance.md#index-check-crossed-publication-snapshot).

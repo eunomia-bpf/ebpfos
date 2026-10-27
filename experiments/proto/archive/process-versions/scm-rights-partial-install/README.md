@@ -24,7 +24,7 @@ installed owner separately; truncation does not roll back those installations.
 This native diagnostic executes no eBPF or component replacement.
 
 [Analysis](analysis.md), [36-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-scm-rights-partial-install.md).
+[lesson](../../../../../docs/lessons/scm-rights-lifetimes.md#px1-scm-rights-partial-install).
 Raw: [`results/px1-scm-rights-partial-install-20261010a/`](../../../../../results/px1-scm-rights-partial-install-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

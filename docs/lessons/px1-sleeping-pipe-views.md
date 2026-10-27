@@ -60,4 +60,4 @@ provide the evidence. Lane LS maintains the lesson index.
 
 ## Related lessons
 
-[Signal restart and new entries](px1-pipe-signal-restart.md), [futex saved-object pointers](px1-futex-key-saved-pointer.md), [object-operation code references](px1-object-ops-reference.md), [live object ownership](live-object-ownership.md).
+[Signal restart and new entries](px1-pipe-signal-restart.md), [futex saved-object pointers](futex-address-and-wait-state.md#px1-futex-key-saved-pointer), [object-operation code references](px1-object-ops-reference.md), [live object ownership](live-object-ownership.md).

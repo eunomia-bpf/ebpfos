@@ -19,7 +19,7 @@ replacement timer signals delivered their own payloads. Delete timings were
 **What it teaches:** registration removal, observable readiness, signal
 delivery and storage lifetime are separate states. An inverse must preserve
 Linux's deferred invalidation and unrelated notifications.
-[Lesson](../../../../../docs/lessons/px1-posix-timer-pending-invalidation.md).
+[Lesson](../../../../../docs/lessons/timer-lifetime-and-deadlines.md#px1-posix-timer-pending-invalidation).
 
 [Committed analysis](analysis.md) cites
 [the compressed raw run](../../../../../results/px1-posix-timer-pending-20261010a)

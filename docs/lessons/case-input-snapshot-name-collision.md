@@ -171,7 +171,7 @@ raw labels and distinguish post-run reporting fixes from executed code.
 
 [Result outcome columns](result-outcome-column-selection.md),
 [headerless tables](headerless-result-tables.md),
-[third-fault evidence](px1-mapping-copy-third-fault.md).
+[third-fault evidence](faulting-mapping-copies.md#px1-mapping-copy-third-fault).
 
 ## Fresh-write request versus fresh snapshot recurrence
 

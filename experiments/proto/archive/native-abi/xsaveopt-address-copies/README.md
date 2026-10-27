@@ -26,7 +26,7 @@ minimum/median/maximum is 1,090/1,120/23,260 ns, including copying, comparison,
 saves and restoration; it is not an isolated opcode cost.
 
 [Analysis](analysis.md), [CSV](measurements.csv) (497,640 bytes), and the
-[extended restore-history lesson](../../../../../docs/lessons/xsaveopt-destination-depends-on-restore-history.md).
+[extended restore-history lesson](../../../../../docs/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history).
 Raw: `results/px3-xsaveopt-address-copies-20261010-01/`, compressed and retained.
 CSV/raw retain one pre-probe clock watchdog notice. No build warning,
 guest BUG/WARNING, failed attempt or transport recovery was observed.

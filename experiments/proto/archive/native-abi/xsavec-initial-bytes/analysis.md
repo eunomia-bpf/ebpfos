@@ -134,4 +134,4 @@ A mask or allocated capacity alone cannot establish initialization of all
 bytes for later ordinary reads or publication. This test does not admit an
 FPU KOperation to the stock verifier, construct a new verifier/JIT, test
 supervisor or larger state layouts, establish fault atomicity, or boot an
-eBPF kernel. [Lesson](../../../../../docs/lessons/xsavec-save-does-not-initialize-whole-image.md).
+eBPF kernel. [Lesson](../../../../../docs/lessons/xsave-memory-effects.md#xsavec-save-does-not-initialize-whole-image).

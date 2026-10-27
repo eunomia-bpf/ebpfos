@@ -45,11 +45,11 @@ README and its neighboring [450-record CSV](../../experiments/proto/archive/nati
 Native Clang 18.1.3, KVM API 12, host Linux `6.8.0-124-generic` #124-Ubuntu;
 2 MiB supervisor RWX fixture mappings and one retained flat-ELF RWX warning.
 No Linux guest entry, BPF admission/JIT, timing or whole-image run is claimed.
-See the preceding [partial-entry stack/root lesson](nmi-partial-entry-stack-and-root.md).
+See the preceding [partial-entry stack/root lesson](gs-and-nmi-entry-state.md#nmi-partial-entry-stack-and-root).
 
 ## Options and trade-offs
 
-Reusing the same IST storage after a complete nonfaulting return is compact and worked at the explicit checkpoints. Assuming every NMI remains non-nesting is easier and exceeds this scope; [exception return](nmi-exception-return-live-stack.md) supplies a distinct live-stack counterexample. Separate nesting storage needs more stack/TSS bookkeeping and faithful restoration, with unmeasured machine-operation cost. Waiting inside the active body for the pending handler can prevent the return needed for ordinary queued delivery. Finite source work and actual return preserve the measured contract. [Design P4/P7/P8](../design.md) requires faithful entry semantics; no stock-verifier or compiled-runtime performance claim follows.
+Reusing the same IST storage after a complete nonfaulting return is compact and worked at the explicit checkpoints. Assuming every NMI remains non-nesting is easier and exceeds this scope; [exception return](gs-and-nmi-entry-state.md#nmi-exception-return-live-stack) supplies a distinct live-stack counterexample. Separate nesting storage needs more stack/TSS bookkeeping and faithful restoration, with unmeasured machine-operation cost. Waiting inside the active body for the pending handler can prevent the return needed for ordinary queued delivery. Finite source work and actual return preserve the measured contract. [Design P4/P7/P8](../design.md) requires faithful entry semantics; no stock-verifier or compiled-runtime performance claim follows.
 
 ## Decision and rule location
 
@@ -61,4 +61,4 @@ Record request acceptance, blocked/pending snapshots, body depth and saved frame
 
 ## Related lessons
 
-[Exception-return nesting](nmi-exception-return-live-stack.md), [partial-entry stack/root](nmi-partial-entry-stack-and-root.md), [execution context](execution-context.md), [private stack guard](private-stack-entry-guard.md).
+[Exception-return nesting](gs-and-nmi-entry-state.md#nmi-exception-return-live-stack), [partial-entry stack/root](gs-and-nmi-entry-state.md#nmi-partial-entry-stack-and-root), [execution context](execution-context.md), [private stack guard](private-stack-entry-guard.md).

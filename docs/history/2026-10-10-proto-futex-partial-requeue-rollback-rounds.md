@@ -62,7 +62,7 @@ Costs include clocks and scheduling; outliers retained, selected clocksource
 **What it teaches:** reversing queue direction and count is not an inverse
 over waiter identities or queue position. Checking copied words or queue
 counts would miss this failed restoration.
-[Lesson](../lessons/px1-futex-requeue-not-inverse.md).
+[Lesson](../lessons/futex-address-and-wait-state.md#px1-futex-requeue-not-inverse).
 
 **Limits:** native diagnostic, zero eBPF admission; no BTF migration, code
 replacement, storage retirement, signals, shared/PI futexes, application

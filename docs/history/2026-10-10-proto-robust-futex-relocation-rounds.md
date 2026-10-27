@@ -63,7 +63,7 @@ These measurements are not migration pause or latency bounds.
 **What it teaches:** the held-lock list, wait registration and suspended
 caller's pointer are separate references. Fixing either list or wait queue
 alone loses the exit notification, and fixing both does not update that caller.
-[Lesson](../lessons/px1-robust-futex-exit-registration.md).
+[Lesson](../lessons/robust-futex-exit-state.md#px1-robust-futex-exit-registration).
 
 **Limits:** native diagnostic, zero eBPF admission; no BTF-generated migration,
 code replacement, storage retirement, PI mutex, pending robust operation,

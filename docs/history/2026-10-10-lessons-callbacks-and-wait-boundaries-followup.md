@@ -61,7 +61,7 @@ and measurement records:
   samples are not instruction traces or proof that the returned poll runs.
   [Assessment/CSV](../../experiments/proto/archive/process-versions/pipe-poll-merge-wait/analysis.md).
 
-Producer additions to the existing [optimized-save history lesson](../lessons/xsaveopt-destination-depends-on-restore-history.md)
+Producer additions to the existing [optimized-save history lesson](../lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history)
 already preserve header edits and partial-mask restores. Their whole primary
 assessments were reviewed: present bits do not establish refreshed payload,
 and restore selection affects subsequent component writes. These controls

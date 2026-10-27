@@ -24,7 +24,7 @@ Thirteen overlapping files were moved into five surviving lessons:
 - [Incomplete compiler snapshots](../lessons/frozen-compiler-header-layout.md)
   keeps missing, flattened and mixed live/archive headers, with failed
   preparation separated from compilation, admission and unexplained retries.
-- [Shared index maintenance](../lessons/shared-document-rewrite-lost-entries.md)
+- [Shared index maintenance](../lessons/shared-index-maintenance.md#shared-document-rewrite-lost-entries)
   keeps both dropped entries and duplicate manual insertions, their distinct
   causes and the actual failed checks.
 - [Timing across loaded copies](../lessons/px2-resident-jit-timing-spread.md)

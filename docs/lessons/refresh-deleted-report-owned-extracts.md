@@ -68,4 +68,4 @@ the reader's output directory and check the generated relative link.
 
 [Absent-raw refresh overwrote observations](refresh-overwrote-published-observations.md),
 [publication before deletion](raw-retention-before-data-publication.md),
-[shared index entries lost to regeneration](shared-document-rewrite-lost-entries.md).
+[shared index entries lost to regeneration](shared-index-maintenance.md#shared-document-rewrite-lost-entries).

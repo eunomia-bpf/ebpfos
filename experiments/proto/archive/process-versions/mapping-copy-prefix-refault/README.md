@@ -32,7 +32,7 @@ cannot impersonate recovery. This is bounded native x86-64 behavior with
 ERMS/FSRM absent; no component or code was replaced.
 
 [Analysis](analysis.md), [64-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-mapping-copy-prefix-refault.md).
+[lesson](../../../../../docs/lessons/faulting-mapping-copies.md#px1-mapping-copy-prefix-refault).
 Raw: [`results/px1-mapping-copy-prefix-refault-20261010a/`](../../../../../results/px1-mapping-copy-prefix-refault-20261010a),
 compressed, untracked and retained. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

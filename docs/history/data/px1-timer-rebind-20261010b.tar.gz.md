@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/px1-timer-rebind-20261010b.tar.gz`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/lessons/px1-timer-release-progress.md](../../../docs/lessons/px1-timer-release-progress.md):
+From [docs/lessons/px1-timer-release-progress.md](../../lessons/timer-lifetime-and-deadlines.md#px1-timer-release-progress):
 
 > The timer-rebinding prototype held a callback until another CPU released it
 > after `msleep(10)`. That helper sometimes did not release before the callback's

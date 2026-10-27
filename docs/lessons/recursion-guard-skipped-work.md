@@ -64,7 +64,7 @@ protocol accounts for every skipped or deferred request.
 
 [Private-stack entry contract](private-stack-entry-guard.md),
 [corrupted entry-kind accounting](entry-kind-spill-accounting.md),
-[work enqueue versus source requests](px1-work-enqueue-not-request.md),
+[work enqueue versus source requests](delayed-work-and-queue-retirement.md#px1-work-enqueue-not-request),
 [rollback lost pending work](px1-rollback-pending-work.md),
 [execution context](execution-context.md).
 

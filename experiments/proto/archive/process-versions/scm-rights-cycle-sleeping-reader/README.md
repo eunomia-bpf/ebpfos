@@ -30,7 +30,7 @@ instrumented native diagnostic executes no eBPF or component replacement;
 its counters do not establish native frame quiescence.
 
 [Analysis](analysis.md), [32-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-scm-rights-cycle-sleeping-reader.md).
+[lesson](../../../../../docs/lessons/scm-rights-lifetimes.md#px1-scm-rights-cycle-sleeping-reader).
 Raw: [`results/px1-scm-rights-cycle-sleeping-reader-20261010a/`](../../../../../results/px1-scm-rights-cycle-sleeping-reader-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

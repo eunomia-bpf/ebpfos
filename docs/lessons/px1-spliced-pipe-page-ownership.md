@@ -86,5 +86,5 @@ final byte count cannot establish page independence or code quiescence.
 
 [Old buffer modes](px1-packet-mode-existing-buffer.md),
 [sleeping pipe views](px1-sleeping-pipe-views.md),
-[queued descriptor ownership](px1-scm-rights-queued-file.md),
+[queued descriptor ownership](scm-rights-lifetimes.md#px1-scm-rights-queued-file),
 [store events versus final values](store-event-versus-final-value.md).

@@ -54,7 +54,7 @@ these are observed ranges, not latency bounds.
 **What it teaches:** retained field values do not move an address-keyed wait
 registration. Requeue moves the kernel key, while the sleeping call still holds
 its old address. Safe storage retirement needs that caller addressed too.
-[Futex key and saved-pointer lesson](../lessons/px1-futex-key-saved-pointer.md).
+[Futex key and saved-pointer lesson](../lessons/futex-address-and-wait-state.md#px1-futex-key-saved-pointer).
 
 **Limits:** native diagnostic; zero eBPF admission. Manual word copy, no BTF
 migration or code replacement. No old allocation is freed. A single futex wait

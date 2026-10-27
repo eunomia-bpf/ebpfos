@@ -50,5 +50,5 @@ This supplies no general instruction to drain every timer source.
 [Raw console/build/identity logs, commands and analysis](../../../../../results/px1-periodic-timer-rollback-20261010a).
 Image read in place; temporary executable/initramfs removed; no whole-image batch.
 [Full record, command and epoll follow-up](../../../../../docs/history/2026-10-10-proto-periodic-timer-rollback-rounds.md).
-[Unread-count lesson](../../../../../docs/lessons/px1-timer-disarm-unread-count.md).
+[Unread-count lesson](../../../../../docs/lessons/timer-lifetime-and-deadlines.md#px1-timer-disarm-unread-count).
 [Preservation audit](../../../../../results/docs-cleanup-periodic-timer-rollback-20261010.tar.gz).

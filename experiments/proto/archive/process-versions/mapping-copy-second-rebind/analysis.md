@@ -213,5 +213,5 @@ module totals. Re-extraction reproduced identical CSV bytes; local links,
 raw gzip integrity and scoped whitespace checks passed. Callback completion
 counters and end markers precede fput/return and do not establish machine-code
 quiescence. Native writer/module references kept allocation/code resident.
-The [lesson](../../../../../docs/lessons/px1-mapping-copy-second-rebind.md) records
+The [lesson](../../../../../docs/lessons/faulting-mapping-copies.md#px1-mapping-copy-second-rebind) records
 these ownership and user-copy obligations; LS owns the lesson index.

@@ -26,7 +26,7 @@ Document which fields change, persist or are staged at the tested phase. Include
 
 ## Related lessons
 
-[Pending robust operations](px1-robust-futex-pending-state.md), [effect registrations](effect-ledger-retirement.md), [test-run scope](test-run-not-execution.md).
+[Pending robust operations](robust-futex-exit-state.md#px1-robust-futex-pending-state), [effect registrations](effect-ledger-retirement.md), [test-run scope](test-run-not-execution.md).
 
 ## Closed admission precedes the completed-input check, 2026-10-13
 

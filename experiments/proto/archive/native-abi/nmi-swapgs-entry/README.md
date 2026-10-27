@@ -45,7 +45,7 @@ level does not establish active GS ownership inside an interrupted sequence.
 A wrong-owner read can remain in bounds and return plausible mapped data.
 Entry compilation must preserve owner selection and restore the state the
 interrupted sequence expects; an unconditional extra swap would likewise
-change that state. See the [lesson](../../../../../docs/lessons/nmi-interrupted-gs-owner.md).
+change that state. See the [lesson](../../../../../docs/lessons/gs-and-nmi-entry-state.md#nmi-interrupted-gs-owner).
 
 Scope: native C++/assembly only, Clang 18.1.3, KVM API 12, host Linux
 `6.8.0-124-generic` #124-Ubuntu. No Linux guest image, BPF verifier/JIT, custom

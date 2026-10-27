@@ -55,7 +55,7 @@ not latency bounds.
 positions. Updating it can strand one lock, or alter an unrelated field that
 happens to contain the dying owner ID. Per-object layout information alone
 does not change this registration ABI.
-[Lesson](../lessons/px1-robust-futex-mixed-offsets.md).
+[Lesson](../lessons/robust-futex-exit-state.md#px1-robust-futex-mixed-offsets).
 
 **Limits:** constructed native robust ABI states, not valid mixed-layout
 pthread mutexes or a Linux defect. No eBPF admission, BTF migration, concurrent

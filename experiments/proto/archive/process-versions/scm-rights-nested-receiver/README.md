@@ -23,7 +23,7 @@ receive queue. Tracking direct descriptors or one queue level misses live
 reader owners. This native diagnostic executes no eBPF or replacement.
 
 [Analysis](analysis.md), [32-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-scm-rights-nested-receiver.md).
+[lesson](../../../../../docs/lessons/scm-rights-lifetimes.md#px1-scm-rights-nested-receiver).
 Raw: [`results/px1-scm-rights-nested-receiver-20261010a/`](../../../../../results/px1-scm-rights-nested-receiver-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

@@ -68,5 +68,5 @@ retains both and all 64 final object frees.
 
 ## Related lessons
 
-[Deferred release](px1-deferred-release-work.md), [queue join scope](px1-workqueue-join-scope.md),
+[Deferred release](px1-deferred-release-work.md), [queue join scope](delayed-work-and-queue-retirement.md#px1-workqueue-join-scope),
 [sleeping notifiers](px1-notifier-sleeping-unregister.md).

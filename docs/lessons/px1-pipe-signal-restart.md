@@ -55,7 +55,7 @@ provide the evidence. Lane LS maintains the lesson index.
 
 ## Related lessons
 
-[Sleeping inherited objects](px1-sleeping-pipe-views.md), [futex restart mapping state](px1-futex-restart-mapping-state.md), [relative timeout replay](futex-relative-timeout-replay.md), [callback entry snapshots](px1-callback-entry-snapshot.md).
+[Sleeping inherited objects](px1-sleeping-pipe-views.md), [futex restart mapping state](futex-address-and-wait-state.md#px1-futex-restart-mapping-state), [relative timeout replay](futex-address-and-wait-state.md#futex-relative-timeout-replay), [callback entry snapshots](px1-callback-entry-snapshot.md).
 
 ## A resolver pipe failure can kill its requester, 2026-10-16
 

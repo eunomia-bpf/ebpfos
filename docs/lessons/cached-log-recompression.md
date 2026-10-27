@@ -164,7 +164,7 @@ called; content corruption/missing-output controls still test invalidation.
 #### Related lessons
 
 [Offline evidence-cache validity](offline-cache-validity.md),
-[archive member roots](archive-member-root-versus-filesystem-path.md),
+[archive member roots](retained-archive-layout.md#archive-member-root-versus-filesystem-path),
 [result transport compression](result-transport-compression.md),
 [damaged generated outputs](damaged-generated-cache-output.md),
 [new stock loads versus changed objects](new-stock-loads-versus-changed-objects.md).

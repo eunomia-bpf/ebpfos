@@ -240,24 +240,24 @@ inconsistency remains visible rather than silently reinterpreting evidence.
 | October 8–10 | [Queued callback layout](../lessons/px1-queued-callback-state.md) | Queued jobs retain old code and captured data after an RCU grace period. |
 | October 8–10 | [Rearming work generations](../lessons/px1-work-flush-generations.md) | Flush can finish one generation while a later generation survives. |
 | October 8–10 | [Rollback pending work](../lessons/px1-rollback-pending-work.md) | Re-enabling old work does not recreate a suppressed enqueue. |
-| October 9–10 | [Enqueues versus requests](../lessons/px1-work-enqueue-not-request.md) | False scheduling returns do not account for distinct source requests. |
+| October 9–10 | [Enqueues versus requests](../lessons/delayed-work-and-queue-retirement.md#px1-work-enqueue-not-request) | False scheduling returns do not account for distinct source requests. |
 | October 10 | [Reopening empty check](../lessons/px1-work-reopen-empty-check.md) | A retained FIFO can remain stranded by an obsolete scheduling decision. |
 | October 10 | [Wait rebind wakeup gap](../lessons/px1-wait-rebind-wakeup-gap.md) | Readiness can survive while a sleeping task loses its notification. |
 | October 10 | [Exclusive wait order](../lessons/px1-exclusive-wait-order.md) | Reappending a retained waiter changed the next recipient. |
 | October 10 | [Exclusive wait flags](../lessons/px1-exclusive-wait-flags.md) | Default initialization changed the wake budget. |
-| October 10 | [Timer deadline](../lessons/px1-timer-deadline-state.md) | A fresh relative duration shifts an existing expiry. |
-| October 10 | [Overdue timer notification](../lessons/px1-overdue-timer-notification.md) | An elapsed deadline remains an outstanding event. |
+| October 10 | [Timer deadline](../lessons/timer-lifetime-and-deadlines.md#px1-timer-deadline-state) | A fresh relative duration shifts an existing expiry. |
+| October 10 | [Overdue timer notification](../lessons/timer-lifetime-and-deadlines.md#px1-overdue-timer-notification) | An elapsed deadline remains an outstanding event. |
 | October 10 | [Periodic expiry count](../lessons/px1-periodic-expiry-count.md) | Readiness does not encode the number of elapsed periods. |
-| October 10 | [Unread count during rollback](../lessons/px1-timer-disarm-unread-count.md) | Restoring schedule alone loses unread expiries cleared by disarm. |
+| October 10 | [Unread count during rollback](../lessons/timer-lifetime-and-deadlines.md#px1-timer-disarm-unread-count) | Restoring schedule alone loses unread expiries cleared by disarm. |
 | October 10 | [epoll file identity](../lessons/px1-epoll-file-identity.md) | Reused descriptor numbers name a different file and registration. |
 | October 10 | [epoll alias lifetime](../lessons/px1-epoll-alias-watch-lifetime.md) | An old alias keeps the old watch alive while its registered number names a replacement. |
 | October 10 | [One-shot delivered state](../lessons/px1-epoll-oneshot-rearm.md) | Replaying original ADD/MOD arguments rearms a delivered watch. |
 | October 10 | [Implicit error/hangup interest](../lessons/epoll-implicit-error-interest.md) | Copying a disabled observed mask through ADD/MOD adds interest. |
-| October 10 | [Futex word versus registration](../lessons/futex-word-copy-registration.md) | Equal replacement bytes do not move the address-keyed waiter. |
-| October 10 | [Saved futex caller pointer](../lessons/px1-futex-key-saved-pointer.md) | Requeue moves the task, while its predicate still reads the old address. |
-| October 10 | [Futex restart address](../lessons/px1-futex-restart-address-deadline.md) | Automatic stop/continue restart preserves deadline but uses the saved original key. |
-| October 10 | [Futex relative-timeout replay](../lessons/futex-relative-timeout-replay.md) | Explicit full-duration retry extends total wait by the interruption interval. |
-| October 10 | [Handled-signal outcome](../lessons/futex-handled-signal-restart.md) | Retrying this SA_RESTART futex changes the recorded EINTR behavior even with correct address/deadline. |
+| October 10 | [Futex word versus registration](../lessons/futex-address-and-wait-state.md#futex-word-copy-registration) | Equal replacement bytes do not move the address-keyed waiter. |
+| October 10 | [Saved futex caller pointer](../lessons/futex-address-and-wait-state.md#px1-futex-key-saved-pointer) | Requeue moves the task, while its predicate still reads the old address. |
+| October 10 | [Futex restart address](../lessons/futex-address-and-wait-state.md#px1-futex-restart-address-deadline) | Automatic stop/continue restart preserves deadline but uses the saved original key. |
+| October 10 | [Futex relative-timeout replay](../lessons/futex-address-and-wait-state.md#futex-relative-timeout-replay) | Explicit full-duration retry extends total wait by the interruption interval. |
+| October 10 | [Handled-signal outcome](../lessons/futex-address-and-wait-state.md#futex-handled-signal-restart) | Retrying this SA_RESTART futex changes the recorded EINTR behavior even with correct address/deadline. |
 
 ## Measurement
 
@@ -303,8 +303,8 @@ inconsistency remains visible rather than silently reinterpreting evidence.
 | October 10 | [Native oracle stack alignment](../lessons/native-oracle-module-stack-alignment.md) | Kernel module stack flags were incompatible with the separate libc oracle. |
 | October 10 | [Strict C++ libbpf options](../lessons/libbpf-options-cxx-initialization.md) | Partial C-style initialization failed before KVM. |
 | October 10 | [Dominance control self-use](../lessons/dominance-self-use-control.md) | A value declared at the checked use was unavailable there and hid the intended omission. |
-| October 10 | [Shared index regeneration](../lessons/shared-document-rewrite-lost-entries.md) | This lane's stale helper erased concurrent lines; restore by hand and delete the writer. |
-| October 10 | [Archive relocation](../lessons/archive-relocation.md) | Moving stopped runners changed repository-root lookup. |
+| October 10 | [Shared index regeneration](../lessons/shared-index-maintenance.md#shared-document-rewrite-lost-entries) | This lane's stale helper erased concurrent lines; restore by hand and delete the writer. |
+| October 10 | [Archive relocation](../lessons/retained-archive-layout.md#archive-relocation) | Moving stopped runners changed repository-root lookup. |
 | October 10 | [Shared checkout commits](../lessons/shared-checkout-commits.md) | Explicit paths and bounded retries preserved other lanes through index/ref races. |
 
 ## Delivery and open questions

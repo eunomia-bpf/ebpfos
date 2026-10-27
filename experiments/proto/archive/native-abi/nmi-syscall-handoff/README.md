@@ -59,7 +59,7 @@ stack owner. A same-privilege NMI can create its hardware frame and save state
 on a user stack before an ordinary handler body runs. Stack ownership must be
 established at the appropriate entry point; moving it only before C++ cannot
 undo preceding writes. The IST/CR3 variant succeeds in this deliberately shared
-mapping setup. See the [lesson](../../../../../docs/lessons/nmi-partial-entry-stack-and-root.md).
+mapping setup. See the [lesson](../../../../../docs/lessons/gs-and-nmi-entry-state.md#nmi-partial-entry-stack-and-root).
 
 Scope: native C++/assembly with Clang 18.1.3; KVM API 12 on host Linux
 `6.8.0-124-generic` #124-Ubuntu. Broad user-accessible RWX guest mappings make

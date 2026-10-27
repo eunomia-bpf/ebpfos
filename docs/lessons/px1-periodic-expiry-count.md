@@ -24,4 +24,4 @@ Compare against a real unread source timer, retain exact returned counts, and br
 
 ## Related lessons
 
-[px1 timer deadline state](px1-timer-deadline-state.md), [px1 overdue timer notification](px1-overdue-timer-notification.md), [px1 work enqueue not request](px1-work-enqueue-not-request.md).
+[px1 timer deadline state](timer-lifetime-and-deadlines.md#px1-timer-deadline-state), [px1 overdue timer notification](timer-lifetime-and-deadlines.md#px1-overdue-timer-notification), [px1 work enqueue not request](delayed-work-and-queue-retirement.md#px1-work-enqueue-not-request).

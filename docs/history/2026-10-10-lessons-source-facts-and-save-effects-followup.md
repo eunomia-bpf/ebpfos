@@ -77,8 +77,8 @@ preparation evidence at this cut, with no terminal admission result.
 
 ## Native save and entered-write controls
 
-[XSAVEC initialization](../lessons/xsavec-save-does-not-initialize-whole-image.md)
-and [XSAVEOPT restore history](../lessons/xsaveopt-destination-depends-on-restore-history.md)
+[XSAVEC initialization](../lessons/xsave-memory-effects.md#xsavec-save-does-not-initialize-whole-image)
+and [XSAVEOPT restore history](../lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history)
 now have dated evidence, cause, alternatives, decision/rule location, early
 controls and related lessons; original producer/data-review text is retained.
 [XSAVEC's two-attempt analysis/CSV](../../experiments/proto/archive/native-abi/xsavec-initial-bytes/analysis.md)

@@ -45,7 +45,7 @@ Tracking only the registration is cheap but cannot characterize the observed thr
 
 ## Decision and rule location
 
-This extends the [one-shot callback lifetime lesson](px1-posix-timer-running-callback.md)
+This extends the [one-shot callback lifetime lesson](timer-lifetime-and-deadlines.md#px1-posix-timer-running-callback)
 with actual overlapping invocations, under the existing
 [effect retirement obligation](effect-ledger-retirement.md).
 [Design P4/P5 and Safety](../design.md) own the rule. No product retirement mechanism was established.
@@ -63,4 +63,4 @@ Confirm several distinct callback task IDs at their exact sleeping gates, then r
 
 ## Related lessons
 
-[Entered one-shot callbacks](px1-posix-timer-running-callback.md), [queued code/state holders](px1-queued-callback-state.md), [work generations](px1-work-flush-generations.md), [effect retirement](effect-ledger-retirement.md), [periodic expiry counts](px1-periodic-expiry-count.md).
+[Entered one-shot callbacks](timer-lifetime-and-deadlines.md#px1-posix-timer-running-callback), [queued code/state holders](px1-queued-callback-state.md), [work generations](px1-work-flush-generations.md), [effect retirement](effect-ledger-retirement.md), [periodic expiry counts](px1-periodic-expiry-count.md).

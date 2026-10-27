@@ -31,7 +31,7 @@ switch, layout migration or code retirement result. Raw retains TSC and
 watchdog diagnostics; timing ranges are observations, not latency bounds.
 
 [Analysis](analysis.md), [32-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-mapping-copy-alignment.md).
+[lesson](../../../../../docs/lessons/faulting-mapping-copies.md#px1-mapping-copy-alignment).
 Raw: [`results/px1-mapping-copy-alignment-20261010a/`](../../../../../results/px1-mapping-copy-alignment-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

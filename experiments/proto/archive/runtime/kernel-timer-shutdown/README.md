@@ -25,7 +25,7 @@ scheduling. These are not retirement bounds or ordinary call costs.
 **What it teaches:** closing future rearm and draining current execution
 are separate obligations. `mod_timer` returning zero does not distinguish
 a newly armed timer from an ignored arm on a shutdown timer.
-[Lesson](../../../../../docs/lessons/px1-kernel-timer-drain-and-shutdown.md).
+[Lesson](../../../../../docs/lessons/timer-lifetime-and-deadlines.md#px1-kernel-timer-drain-and-shutdown).
 
 [Analysis](analysis.md) cites
 [the retained compressed raw run](../../../../../results/px1-kernel-timer-shutdown-20261010a).

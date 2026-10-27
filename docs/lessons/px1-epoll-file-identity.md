@@ -34,7 +34,7 @@ cleared readiness, then watch removal and descriptor cleanup succeeded.
 
 This timer's level-triggered readiness retained progress during the unwatched
 interval. It supplies a concrete source-specific recovery mechanism alongside
-the [timer unread-count finding](px1-timer-disarm-unread-count.md), not a general
+the [timer unread-count finding](timer-lifetime-and-deadlines.md#px1-timer-disarm-unread-count), not a general
 guarantee for callbacks or other notifications. An effect ledger must account
 for the source object and dependent registration, not just copied descriptor
 fields. Preserving data and progress alone cannot wake a sleeping consumer
@@ -57,4 +57,4 @@ Replace the watched object at the same descriptor number with a waiter already a
 
 ## Related lessons
 
-[Unread timer count](px1-timer-disarm-unread-count.md), [wait rebinding gap](px1-wait-rebind-wakeup-gap.md), [effect retirement](effect-ledger-retirement.md), [rollback pending work](px1-rollback-pending-work.md).
+[Unread timer count](timer-lifetime-and-deadlines.md#px1-timer-disarm-unread-count), [wait rebinding gap](px1-wait-rebind-wakeup-gap.md), [effect retirement](effect-ledger-retirement.md), [rollback pending work](px1-rollback-pending-work.md).

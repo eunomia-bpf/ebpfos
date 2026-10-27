@@ -62,7 +62,7 @@ cause, alternatives, decision/rule, early detection and related lessons:
 [XRSTOR header selection](../lessons/xrstor-selection-keeps-header-and-mxcsr-obligations.md),
 [XRSTOR source mapping](../lessons/xrstor-absent-state-does-not-shorten-mapped-footprint.md),
 [XRSTOR fault addresses](../lessons/xrstor-fault-address-is-not-first-unmapped-byte.md)
-and [zero-mask XSAVE](../lessons/xsave-zero-mask-still-needs-header-memory.md).
+and [zero-mask XSAVE](../lessons/xsave-memory-effects.md#xsave-zero-mask-still-needs-header-memory).
 All original text remains. Native entered-call progress, byte history,
 standard/compacted headers, measured fault status and limited FPU restoration
 remain separate obligations. These controls supply no compiled replacement,

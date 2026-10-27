@@ -23,7 +23,7 @@ Stranded policies stayed asleep for deliberate 5 ms; manual replacement wake dra
 
 Setup medians, us: unlinked stale/rebound/cleared 8.16/4.49/3.21; linked stale/rebound 2.64/3.72. Range 2.55–473.89 includes copy/list/pending stores, requeue, empty-source wake check/clocks. Requeue 1.87–472.05 us; natural candidate/reference returns 0.044–12.947/0.040–6.048 ms from pre-exit timestamp; quiet windows 5.16–12.95 ms; manual-wake return 39.52–215.11 us. Outliers retained; both kvm-clock guests reported remote-CPU watchdog timeout. No bounds.
 
-**Open:** pending pointer is a separate root ([lesson](../../../../../docs/lessons/px1-robust-futex-pending-state.md)); stale/cleared pointers retain old storage/drop cleanup. No BTF migration, code/storage retirement, PI, offset change, concurrent owner mutation, zero-owner unlock window/pthread recovery. Mixed-layout cleanup untested.
+**Open:** pending pointer is a separate root ([lesson](../../../../../docs/lessons/robust-futex-exit-state.md#px1-robust-futex-pending-state)); stale/cleared pointers retain old storage/drop cleanup. No BTF migration, code/storage retirement, PI, offset change, concurrent owner mutation, zero-owner unlock window/pthread recovery. Mixed-layout cleanup untested.
 
 **Evidence:** [completed analysis/logs](../../../../../results/px1-robust-futex-pending-20261010b); [failed analysis/logs/pre-fix source](../../../../../results/px1-robust-futex-pending-20261010a). Failed record 26 stack notice removed only from parsing view; completed run needs none. Raw/runner summaries unchanged, logs compressed. Image read in place; executable/initramfs removed; no batch.
 

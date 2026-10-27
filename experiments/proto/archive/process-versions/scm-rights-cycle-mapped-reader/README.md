@@ -27,7 +27,7 @@ no eBPF or component replacement and does not prove frame quiescence or
 general mapping-replacement safety.
 
 [Analysis](analysis.md), [32-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-scm-rights-cycle-mapped-reader.md).
+[lesson](../../../../../docs/lessons/scm-rights-lifetimes.md#px1-scm-rights-cycle-mapped-reader).
 Raw: [`results/px1-scm-rights-cycle-mapped-reader-20261010a/`](../../../../../results/px1-scm-rights-cycle-mapped-reader-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

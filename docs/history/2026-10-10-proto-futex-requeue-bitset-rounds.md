@@ -53,7 +53,7 @@ clocksource watchdog timeout; it is retained in raw output.
 wake mask. Native requeue retained that state, and reversal preserved it in
 this empty-destination setup. Recreating a wait with a default mask changed
 observable wake selection despite unchanged values and deadlines.
-[Lesson](../lessons/px1-futex-wake-bitset-state.md).
+[Lesson](../lessons/futex-address-and-wait-state.md#px1-futex-wake-bitset-state).
 
 **Limits:** native diagnostic, zero eBPF admission; no BTF migration, code
 replacement, application progress, storage retirement, automatic signal restart,

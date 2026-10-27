@@ -56,7 +56,7 @@ that no late actor can still use that key. In these controls, retaining the
 address or draining the actor before reuse prevents a wake crossing object
 lifetimes. Linux permits wake returns without predicate progress; rechecking
 the condition prevents false completion here.
-[Address reuse lesson](../lessons/px1-futex-address-reuse.md).
+[Address reuse lesson](../lessons/futex-address-and-wait-state.md#px1-futex-address-reuse).
 
 **Limits:** native diagnostic; zero eBPF admission. No BTF migration, component
 code replacement, stale stores, original queued waiters, PI/shared futexes,

@@ -223,6 +223,6 @@ and CSV cover the only results directory created for the prototype.
 three sleeping owners and pins, final C/hole behavior, deferred-release times,
 flags, residency, object counts and totals. Re-extraction reproduced identical
 CSV bytes; raw gzip integrity, local links and scoped whitespace checks
-passed. The [lesson](../../../../../docs/lessons/px1-mapping-copy-third-fault.md)
+passed. The [lesson](../../../../../docs/lessons/faulting-mapping-copies.md#px1-mapping-copy-third-fault)
 records legal repeated retry, deferred release and the observed output-name
 trap. LS maintains the lesson index.

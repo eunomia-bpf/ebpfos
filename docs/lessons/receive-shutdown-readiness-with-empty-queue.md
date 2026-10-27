@@ -73,6 +73,6 @@ cells](../../experiments/proto/archive/process-versions/scm-rights-read-shutdown
 
 ## Related lessons
 
-[Shutdown retains queued owners](px1-scm-rights-read-shutdown.md),
-[timer readiness after removal](px1-posix-timer-pending-invalidation.md),
+[Shutdown retains queued owners](scm-rights-lifetimes.md#px1-scm-rights-read-shutdown),
+[timer readiness after removal](timer-lifetime-and-deadlines.md#px1-posix-timer-pending-invalidation),
 [implicit epoll interests](epoll-implicit-error-interest.md).

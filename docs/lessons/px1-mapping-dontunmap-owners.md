@@ -61,4 +61,4 @@ lessons index.
 
 ## Related lessons
 
-[Ordinary mapping relocation](px1-mapping-move-owners.md), [mapping splits](px1-mapping-split-owners.md), [inherited VMA ownership](px1-scm-rights-cycle-inherited-mapping.md), [translation versus PTE bytes](pte-fence-versus-tlb-invalidation.md).
+[Ordinary mapping relocation](px1-mapping-move-owners.md), [mapping splits](px1-mapping-split-owners.md), [inherited VMA ownership](scm-rights-lifetimes.md#px1-scm-rights-cycle-inherited-mapping), [translation versus PTE bytes](pte-fence-versus-tlb-invalidation.md).

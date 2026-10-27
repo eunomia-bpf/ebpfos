@@ -66,7 +66,7 @@ Compare source uses, physical global BTF and the exact failing argument, includi
 
 ## Related lessons
 
-[BPF call ABI](bpf-call-abi.md), [observed code arguments](observed-code-value-argument-abi.md), [annotation operands](llvm-debug-annotation-operand-shape.md), [prepared-module IDs](px2-prepared-inventory.md), [logical versus physical results](physical-void-result-btf.md), [unused native metadata](unused-native-extern-metadata.md).
+[BPF call ABI](bpf-call-abi.md), [observed code arguments](observed-code-value-argument-abi.md), [annotation operands](llvm-debug-containers.md#llvm-debug-annotation-operand-shape), [prepared-module IDs](px2-prepared-inventory.md), [logical versus physical results](physical-void-result-btf.md), [unused native metadata](unused-native-extern-metadata.md).
 
 ## Separate component imports, October14
 

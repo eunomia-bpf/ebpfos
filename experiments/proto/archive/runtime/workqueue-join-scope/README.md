@@ -28,7 +28,7 @@ same-queue non-reentrance condition; the discrepancy needs that scope stated.
 No eBPF admission, actual code reclamation or product runtime was tested.
 
 [Analysis](analysis.md), [18-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-workqueue-join-scope.md).
+[lesson](../../../../../docs/lessons/delayed-work-and-queue-retirement.md#px1-workqueue-join-scope).
 Raw: [`results/px1-workqueue-join-scope-20261010a/`](../../../../../results/px1-workqueue-join-scope-20261010a),
 retained compressed and untracked. The existing image was read in place;
 temporary builds were removed. No whole-image batch ran.

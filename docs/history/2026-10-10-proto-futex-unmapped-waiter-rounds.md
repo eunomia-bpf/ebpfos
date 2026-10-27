@@ -49,7 +49,7 @@ An old queued registration can share the reused key and consume the new object's
 limited wake count. A correct predicate check cannot help a task that remains
 asleep without another notification. The old syscall's successful return also
 does not establish that its original memory remains valid.
-[Lesson](../lessons/px1-futex-unmap-registration.md).
+[Lesson](../lessons/futex-address-and-wait-state.md#px1-futex-unmap-registration).
 
 **Limits:** native diagnostic, zero eBPF admission. No old post-return memory
 access, signal restart, PI/shared futexes, BTF migration, component replacement

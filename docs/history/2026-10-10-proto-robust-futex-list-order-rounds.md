@@ -59,7 +59,7 @@ These costs do not establish complete migration pauses or latency bounds.
 node still consumes a traversal slot when its regular cleanup is skipped;
 handling it afterward cannot recover the displaced node. Exact counts and
 retained values alone miss the change in lock identity and wake delivery.
-[Lesson](../lessons/px1-robust-futex-bounded-order.md).
+[Lesson](../lessons/robust-futex-exit-state.md#px1-robust-futex-bounded-order).
 
 **Raw:** [compressed console/build/version logs, commands and checked analysis](../../results/px1-robust-futex-list-order-20261010a).
 All records parsed without repair; `omitted_index == count` means none.

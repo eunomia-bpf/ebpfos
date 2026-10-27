@@ -57,7 +57,7 @@ Native automatic restart retains the deadline but returns to the old address;
 handled interruption can remain an observable `EINTR`. Blind entry replay can
 change both queue identity and timeout. The new-address/deadline retry preserves
 those two properties but changes the handled-only API outcome.
-[Restart address/deadline lesson](../lessons/px1-futex-restart-address-deadline.md).
+[Restart address/deadline lesson](../lessons/futex-address-and-wait-state.md#px1-futex-restart-address-deadline).
 
 **Limits:** native diagnostic; zero eBPF admission. No BTF migration, component
 code replacement, old-storage freeing, private/PI futexes, application wait loop,

@@ -29,7 +29,7 @@ executing-work cancellation is a different question. No eBPF replacement
 or code retirement was performed.
 
 [Analysis](analysis.md), [32-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-mapping-failed-work.md).
+[lesson](../../../../../docs/lessons/delayed-work-and-queue-retirement.md#px1-mapping-failed-work).
 Raw: [`results/px1-mapping-failed-work-20261010a/`](../../../../../results/px1-mapping-failed-work-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

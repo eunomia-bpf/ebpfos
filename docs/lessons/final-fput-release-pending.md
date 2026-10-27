@@ -49,7 +49,7 @@ source explanations from observed task-work traces.
 
 ## Related lessons
 
-[Third fault and mapping owner](px1-mapping-copy-third-fault.md),
+[Third fault and mapping owner](faulting-mapping-copies.md#px1-mapping-copy-third-fault),
 [work created by final release](px1-deferred-release-work.md),
 [callback identity](px1-work-callback-identity.md).
 

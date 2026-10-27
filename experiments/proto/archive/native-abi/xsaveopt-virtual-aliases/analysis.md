@@ -132,5 +132,5 @@ original restoration, exit status and gzip integrity. The longest raw line
 is 457 characters. CSV keeps PFNs, addresses, words, headers, equality
 verdicts, change bitmaps/counts and timings; full images remain compressed raw.
 
-This extends the [existing restore-history lesson](../../../../../docs/lessons/xsaveopt-destination-depends-on-restore-history.md).
+This extends the [existing restore-history lesson](../../../../../docs/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history).
 No interrupt-side ownership, stock admission or boot result was established.

@@ -69,7 +69,7 @@ reported a remote-CPU watchdog timeout. These are noisy test costs, not bounds.
 **What it teaches:** pending operations are a separate root outside the linked
 list. Clearing one can drop required cleanup; leaving it stale can keep old
 storage reachable even when the new word and wake appear correct.
-[Lesson](../lessons/px1-robust-futex-pending-state.md).
+[Lesson](../lessons/robust-futex-exit-state.md#px1-robust-futex-pending-state).
 
 **Limits:** native diagnostic, zero eBPF admission; no BTF migration, code or
 storage retirement, PI mutex, offset change, concurrent owner mutation,

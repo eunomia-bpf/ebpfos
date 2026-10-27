@@ -42,7 +42,7 @@ retained. Boot reported TSC skew and selected `kvm-clock`; these are measurement
 not latency bounds.
 
 **Open:** list-wide offset cannot describe mixed layouts; changing it strands one lock or changes an unrelated owner-ID field. Per-object layout information does not change registration ABI. Inaccessible-node cleanup remains untested.
-[Lesson](../../../../../docs/lessons/px1-robust-futex-mixed-offsets.md).
+[Lesson](../../../../../docs/lessons/robust-futex-exit-state.md#px1-robust-futex-mixed-offsets).
 
 **Limits:** constructed native robust ABI states, not valid mixed-layout
 pthread mutexes or a Linux defect. No eBPF admission, BTF migration, concurrent

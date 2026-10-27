@@ -50,7 +50,7 @@ does not justify treating an entire NMI handler as non-nesting. An exception
 return inside it can permit another NMI to select the same IST storage while
 the first invocation is live. A changed IST pointer isolates this two-level
 fixture; it is not a complete Linux entry protocol. See the
-[lesson](../../../../../docs/lessons/nmi-exception-return-live-stack.md).
+[lesson](../../../../../docs/lessons/gs-and-nmi-entry-state.md#nmi-exception-return-live-stack).
 
 Scope: native C++/assembly with Clang 18.1.3; KVM API 12 on host Linux
 `6.8.0-124-generic` #124-Ubuntu. Supervisor RWX mappings and one flat-ELF RWX

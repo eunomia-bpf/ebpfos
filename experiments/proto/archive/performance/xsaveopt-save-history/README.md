@@ -27,7 +27,7 @@ paired setup/save/restore window, including a 4 KiB baseline copy; it is not an
 isolated opcode cost or native/eBPF comparison.
 
 [Analysis](analysis.md), [CSV](measurements.csv) (349,179 bytes), and
-[lesson](../../../../../docs/lessons/xsaveopt-destination-depends-on-restore-history.md).
+[lesson](../../../../../docs/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history).
 Raw: `results/px3-xsaveopt-save-history-20261010-01/`, compressed and retained.
 It includes one post-probe clock-watchdog notice and a corrected Python audit
 summary-key error. No whole-image batch or BPF admission claim.

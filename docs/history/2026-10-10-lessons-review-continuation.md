@@ -57,7 +57,7 @@ in the existing [rollback lesson](../lessons/switching-rollback-state.md).
 | Infrastructure | [Test snapshots omitted fixtures opened at runtime](../lessons/test-snapshot-runtime-fixtures.md) | Freezing C++ include dependencies missed LLVM IR read by the test runner. |
 | Infrastructure | [Importing the CLI module duplicated its live orchestration state](../lessons/python-main-module-state.md) | A second run-module instance had no active cache, so queued replay was silently skipped. |
 | Process | [Adding timing overflowed the compact cause-ranked report](../lessons/report-timing-page-budget.md) | Appending another section exceeded the existing one-page publication limit. |
-| Verification model | [Kernel privilege did not identify the active GS base](../lessons/swapgs-active-base-state.md) | SWAPGS changed the mapped owner without changing CPL, so bounds alone missed the wrong owner. |
+| Verification model | [Kernel privilege did not identify the active GS base](../lessons/gs-and-nmi-entry-state.md#swapgs-active-base-state) | SWAPGS changed the mapped owner without changing CPL, so bounds alone missed the wrong owner. |
 | Measurement | [Syscall-driven re-entry did not establish kernel continuation cost](../lessons/bounded-step-context-and-cost.md) | A resumable recurrence matched native values but did not preserve arbitrary kernel contexts. |
 | Infrastructure | [A probe’s unsequenced counter update changed its branch target](../lessons/probe-backedge-sequencing.md) | The generated backedge reset the visit counter instead of entering the loop body. |
 | Infrastructure | [An arena probe cast a map immediate instead of its mapped address](../lessons/arena-probe-address-origin.md) | The wrong input address made a coherence failure uninterpretable. |
@@ -80,7 +80,7 @@ in the existing [rollback lesson](../lessons/switching-rollback-state.md).
 | Infrastructure | [Compiler progress reached a missing state-map setup](../lessons/loader-skipped-state-map.md) | A newly emitted jiffies user failed in guest loading because its component .bss map was absent. |
 | Verification model | [Stock call-chain stack limits depended on private-stack eligibility](../lessons/px2-private-stack-call-chains.md) | A possible tail call disabled the mode that admitted separate 320-byte frames. |
 | Infrastructure | [Clang and llc used different stack-metadata option spellings](../lessons/stack-metadata-tool-options.md) | An initial diagnostic failed before measuring frames because it passed the wrong tool option. |
-| Components and switching | [A work enqueue result did not account for source requests](../lessons/px1-work-enqueue-not-request.md) | False scheduling returns covered both pending and disabled work while distinct requests still needed retention. |
+| Components and switching | [A work enqueue result did not account for source requests](../lessons/delayed-work-and-queue-retirement.md#px1-work-enqueue-not-request) | False scheduling returns covered both pending and disabled work while distinct requests still needed retention. |
 
 ## Intervening chronology
 

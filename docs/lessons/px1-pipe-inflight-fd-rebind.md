@@ -59,4 +59,4 @@ Hold a call asleep without a signal, replace its fd from a sharing thread, and t
 
 ## Related lessons
 
-[Signal-time fd replacement](px1-pipe-restart-fd-rebind.md), [interrupted pipe restart](px1-pipe-signal-restart.md), [sleeping inherited views](px1-sleeping-pipe-views.md), [work join scope](px1-workqueue-join-scope.md).
+[Signal-time fd replacement](px1-pipe-restart-fd-rebind.md), [interrupted pipe restart](px1-pipe-signal-restart.md), [sleeping inherited views](px1-sleeping-pipe-views.md), [work join scope](delayed-work-and-queue-retirement.md#px1-workqueue-join-scope).

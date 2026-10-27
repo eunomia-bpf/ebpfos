@@ -39,7 +39,7 @@ Guest uses `kvm-clock`; outliers retained.
 **Finding:** unmap does not cancel the private wait key; an old registration can
 consume a replacement's limited wake count. Predicate checking cannot help a
 still-sleeping task. Successful old syscall return does not establish original
-memory validity. [Lesson](../../../../../docs/lessons/px1-futex-unmap-registration.md).
+memory validity. [Lesson](../../../../../docs/lessons/futex-address-and-wait-state.md#px1-futex-unmap-registration).
 Automatic signal restart after unmap remains untested: timeout or memory-access error?
 
 Native diagnostic; zero eBPF admissions. No old post-return access, signal

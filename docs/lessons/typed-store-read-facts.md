@@ -47,7 +47,7 @@ The same control's host setup traps have separate records: [PIC libbpf objects](
 
 The retry's [missing configured-field prerequisite](missing-fixture-prerequisite-not-verdict.md) is an untested case, rather than a fortieth verifier verdict.
 
-The archive validation's distinct [member-root mismatch](archive-member-root-versus-filesystem-path.md) now has its own problem, evidence and trade-offs.
+The archive validation's distinct [member-root mismatch](retained-archive-layout.md#archive-member-root-versus-filesystem-path) now has its own problem, evidence and trade-offs.
 
 The later 2026-10-10 [nullable-reload destination counterexample](nullable-reload-is-not-a-valid-write-destination.md) is a separate trap: source-derived views first admit real LRU execution, then a nullable reload admits an invalid destination. The unsafe chain never executes and rollout remains stopped; its complete follow-up evidence and options now live in that individual file.
 

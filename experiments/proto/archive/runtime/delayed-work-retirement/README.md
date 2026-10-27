@@ -30,7 +30,7 @@ actual old-code unloading, BTF migration or global reference proof claim.
 
 [Analysis of both runs](analysis.md), [final CSV](measurements.csv),
 [initial CSV](measurements-a.csv),
-[lesson](../../../../../docs/lessons/px1-delayed-work-timer-stage.md).
+[lesson](../../../../../docs/lessons/delayed-work-and-queue-retirement.md#px1-delayed-work-timer-stage).
 Raw: [`results/px1-delayed-work-retirement-20261010a/`](../../../../../results/px1-delayed-work-retirement-20261010a)
 and [`results/px1-delayed-work-retirement-20261010b/`](../../../../../results/px1-delayed-work-retirement-20261010b),
 retained compressed and untracked. Run b removes a too-strict assertion about

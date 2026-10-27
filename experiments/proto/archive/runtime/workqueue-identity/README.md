@@ -27,7 +27,7 @@ and does not claim every queue change overlaps. No eBPF admission, code
 reclamation or product runtime change was tested.
 
 [Analysis](analysis.md), [18-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-workqueue-identity.md).
+[lesson](../../../../../docs/lessons/delayed-work-and-queue-retirement.md#px1-workqueue-identity).
 Raw: [`results/px1-workqueue-identity-20261010a/`](../../../../../results/px1-workqueue-identity-20261010a),
 retained compressed and untracked. The existing image was read in place;
 temporary builds were removed. No whole-image batch ran.

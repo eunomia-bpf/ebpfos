@@ -20,7 +20,7 @@ later, including the deliberately imposed wait and replacement setup.
 **What it teaches:** undoing a timer registration does not drain an invocation
 that has already entered. Its function, payload and sleeping frame still
 need a lifetime through completion. Publishing a new default does not
-rewrite a callback already running. [Lesson](../../../../../docs/lessons/px1-posix-timer-running-callback.md).
+rewrite a callback already running. [Lesson](../../../../../docs/lessons/timer-lifetime-and-deadlines.md#px1-posix-timer-running-callback).
 
 [Analysis](analysis.md) and adjacent [32-row CSV](measurements.csv) (3,783
 bytes) cite [the compressed raw run](../../../../../results/px1-posix-timer-running-callback-20261010a).

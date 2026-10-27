@@ -24,4 +24,4 @@ Inspect the iterator's yielded type before choosing a reference declaration. Bui
 
 ## Related lessons
 
-[Metadata operands are not a mutable range](llvm-metadata-operands-are-not-mutable-range.md), [debug-array iterator copying](llvm-debug-arrays-need-iterator-copy.md), [debug intrinsics counted as calls](debug-intrinsics-are-callbase.md), [callback field alternatives](equal-storage-graphs-do-not-close-callback-merge.md).
+[Metadata operands are not a mutable range](llvm-metadata-operands-are-not-mutable-range.md), [debug-array iterator copying](llvm-debug-containers.md#llvm-debug-arrays-need-iterator-copy), [debug intrinsics counted as calls](debug-intrinsics-are-callbase.md), [callback field alternatives](equal-storage-graphs-do-not-close-callback-merge.md).
