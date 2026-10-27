@@ -1,0 +1,9 @@
+mode,function,source_id,stage,message
+before,bpf_probe_read_kernel_dynptr,7934,link_failure,component unit ABI mismatch: shmem_write_begin
+before,__sys_bpf,8399,link_failure,BATCH_TIMEOUT
+before,vgacon_do_font_op,15865,link_failure,component unit ABI mismatch: vgacon_build_attr
+before,vgacon_adjust_height,15866,link_failure,component unit ABI mismatch: vgacon_build_attr
+after,bpf_probe_read_kernel_dynptr,7934,link_failure,component unit ABI mismatch: shmem_write_begin
+after,__sys_bpf,8399,link_failure,BATCH_TIMEOUT
+after,vgacon_do_font_op,15865,link_failure,component unit ABI mismatch: vgacon_build_attr
+after,vgacon_adjust_height,15866,link_failure,component unit ABI mismatch: vgacon_build_attr

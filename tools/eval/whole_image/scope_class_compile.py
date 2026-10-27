@@ -25,6 +25,19 @@ def save(path, value):
     path.write_text(json.dumps(value, indent=2)+'\n')
 
 
+def canonical_function_ids(source, names):
+    """Keep the source census IDs when native imports reorder extraction."""
+    with gzip.open(Path(source)/'functions.tsv.gz', 'rt') as stream:
+        rows = list(csv.DictReader(stream, delimiter='\t'))
+    ids = {row['function']: int(row['id']) for row in rows}
+    if len(ids) != len(rows):
+        raise ValueError('source census has ambiguous function names')
+    missing = set(names) - set(ids)
+    if missing:
+        raise ValueError('class function absent from source census: ' + ','.join(sorted(missing)))
+    return {name: ids[name] for name in names}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['config', 'raw', 'work']:
@@ -36,6 +49,11 @@ def main():
     selected = json.loads(Path(config['selection']).read_text())
     names = [r['function'] for r in selected]
     source = Path(config['source'])
+    expected_before = config.get('prepared_before_sha256')
+    before_source = Path(config.get('prepared_before', config['prepared']))
+    if expected_before and runner.digest(before_source) != expected_before:
+        raise ValueError('before prepared source differs from the recorded preparation phase')
+    canonical_ids = canonical_function_ids(source, names)
     identity = json.load(gzip.open(source/'identity.json.gz', 'rt'))
     runner.CACHE = None; runner.BPF_CPU = identity['bpf_cpu']
     runner.FROZEN_STAGES = identity['lowering_stages']
@@ -43,13 +61,17 @@ def main():
     records = []; lock = threading.Lock()
 
     for mode in ['before', 'after']:
+        runner.FROZEN_STAGES = config.get('stages_'+mode, identity['lowering_stages'])
+        native_set = config.get('native_set_'+mode)
+        runner.NATIVE_SET = Path(native_set) if native_set else None
         build = Path(config['compiler_'+mode])
         runner.SOURCE_CALLSITE_TYPES = SourceCallsiteTypes(build/'source-callsite-types.json')
         inputs = work/('inputs-'+mode); inputs.mkdir(exist_ok=True)
         memory = subprocess.check_output(['free', '-g'], text=True)
         (raw/(mode+'-memory.txt')).write_text(memory)
         if int(memory.splitlines()[1].split()[-1]) < 6: raise RuntimeError('insufficient available memory')
-        argv = [str(build/'units'), '--input', config['prepared'], '--out', str(inputs),
+        prepared = config.get('prepared_'+mode, config['prepared'])
+        argv = [str(build/'units'), '--input', prepared, '--out', str(inputs),
                 '--select-function', ','.join(names)]
         p = subprocess.run(argv, stdin=subprocess.DEVNULL, capture_output=True)
         (raw/(mode+'-extract.log.gz')).write_bytes(gzip.compress(
@@ -58,12 +80,14 @@ def main():
         inventory = {r['function']: r['id'] for r in csv.DictReader((inputs/'functions-0.tsv').open(), delimiter='\t')}
         if set(inventory) != set(names): raise ValueError('incomplete source class extraction')
         def compile_one(name):
-            index = inventory[name]; folder = work/(mode+'-'+index); folder.mkdir(exist_ok=True)
+            extraction_id = inventory[name]
+            index = str(canonical_ids[name])
+            folder = work/(mode+'-'+index); folder.mkdir(exist_ok=True)
             logs = raw/(mode+'-'+index); logs.mkdir(exist_ok=True)
-            stage, diagnostic, obj = runner.lower(build, inputs/(index+'.bc'), folder, logs)
-            record = dict(mode=mode, function=name, source_id=int(index),
+            stage, diagnostic, obj = runner.lower(build, inputs/(extraction_id+'.bc'), folder, logs)
+            record = dict(mode=mode, function=name, source_id=int(index), extraction_id=int(extraction_id),
                           compiled=obj is not None, stage=stage, diagnostic=diagnostic)
-            paths = [('source.bc', inputs/(index+'.bc'))]
+            paths = [('source.bc', inputs/(extraction_id+'.bc'))]
             if obj:
                 paths.extend([('lowered.bc', runner.final_lowered_unit(folder, runner.FROZEN_STAGES)),
                               ('object.o', obj)])

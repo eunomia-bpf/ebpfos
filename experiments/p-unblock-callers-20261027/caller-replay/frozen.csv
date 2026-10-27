@@ -1,0 +1,4 @@
+cohort,names,saved_compiled,affected_compiled_callers,matched_before_inputs,matched_before_objects,before_recompiled,after_recompiled,compile_losses,before_admitted,after_admitted,admission_losses,new_admissions,unaffected_names_recompiled,entry_bindings_replayed
+old,3707,3388,10,10,10,10,10,0,0,1,0,1,False,False
+new,1465,1465,0,0,0,0,0,0,0,0,0,0,False,False
+current_1997,1997,1997,0,0,0,0,0,0,0,0,0,0,False,False

@@ -1,0 +1,5 @@
+experiment,mode,affected_functions,compiled,prepared,preparation_stops,KVM_load_calls,stock_verifier_attempted,admitted,global_root_verified,C_module_preloaded,new_class_native_call_edges,new_class_native_callers,target_executions,entry_bindings,tier_complete_gains,active_default_changed,whole_image_admission_replayed
+focused_diagnostic,before,6,6,6,0,6,0,0,0,False,,,0,0,0,False,False
+focused_diagnostic,after,6,6,6,0,6,3,0,0,False,,,0,0,0,False,False
+full_affected_class,before,48,48,44,4,44,0,0,0,True,0,0,0,0,0,False,False
+full_affected_class,after,48,48,44,4,44,13,3,3,True,47,46,0,0,0,False,False

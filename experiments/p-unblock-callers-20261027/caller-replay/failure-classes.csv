@@ -1,0 +1,11 @@
+mode,failure_class,functions
+before,unresolved_symbol,44
+before,preparation,4
+after,unresolved_symbol,31
+after,load_entry,6
+after,preparation,4
+after,admitted,3
+after,btf_prototype,1
+after,loop_bound,1
+after,offset_bounds,1
+after,pointer_provenance,1

@@ -1,0 +1,177 @@
+{
+  "selection": "/workspaces/repository/results/p-unblock-callers-20261027/assembly-all-code-users.json",
+  "source": "/workspaces/repository/results/wk-20261027T160117Z",
+  "source_image_BTF": "/workspaces/repository/.build/wk-link-image/image/vmlinux",
+  "prepared": "/workspaces/repository/results/wk-20261027T160117Z/reused-inputs/compiler/scope/B-source.bc",
+  "prepared_before": "/workspaces/repository/results/wk-20261027T160117Z/reused-inputs/compiler/scope/B-source.bc",
+  "prepared_after": "/workspaces/repository/results/wk-20261027T160117Z/reused-inputs/compiler/scope/B-source.bc",
+  "compiler_before": "/var/tmp/ebpfos-p/unblock-callers-20261027/compiler",
+  "compiler_after": "/var/tmp/ebpfos-p/unblock-callers-20261027/compiler",
+  "jobs": 2,
+  "scope": "all 48 compiled users of 15 assembly-failure candidates; include saved C native module in both KVM arms",
+  "native_conversion": "existing strict per-unit NativeSet import and late reconciliation; root source bodies preserved",
+  "native_set_after": "/workspaces/repository/results/p-unblock-callers-20261027/image_declarations.assembly.def",
+  "stages_after": [
+    [
+      "check-scope",
+      [
+        "null-checks"
+      ],
+      "ebpfos-check-scope<>,verify"
+    ],
+    [
+      "source-control",
+      [
+        "source-control"
+      ],
+      "ebpfos-source-control,verify"
+    ],
+    [
+      "native-boundary",
+      [
+        "types"
+      ],
+      "ebpfos-native-set,verify"
+    ],
+    [
+      "idioms",
+      [
+        "loop-counts",
+        "sections",
+        "clamp",
+        "fences"
+      ],
+      "ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+    ],
+    [
+      "assembly",
+      [
+        "kop-bindings",
+        "assembly"
+      ],
+      "ebpfos-koperation-bindings,p-x86-lower,verify"
+    ],
+    [
+      "constant-data",
+      [
+        "tables"
+      ],
+      "ebpfos-constant-table-loads,verify"
+    ],
+    [
+      "kernel-globals",
+      [
+        "kernel-globals"
+      ],
+      "ebpfos-native-kernel-globals,verify"
+    ],
+    [
+      "optimize",
+      [
+        "memory",
+        "bounds",
+        "cttz",
+        "returns",
+        "offsets",
+        "loop-counts"
+      ],
+      "function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+    ],
+    [
+      "stack-records",
+      [
+        "stack-records"
+      ],
+      "function(ebpfos-stack-record-choices),verify"
+    ],
+    [
+      "memory-lowering",
+      [
+        "assembly"
+      ],
+      "p-x86-memory-lower"
+    ],
+    [
+      "object-arguments",
+      [
+        "types"
+      ],
+      "ebpfos-btf-native-object-arguments,verify"
+    ],
+    [
+      "read-chains",
+      [
+        "types"
+      ],
+      "ebpfos-btf-read-chains,verify"
+    ],
+    [
+      "refine",
+      [
+        "induction",
+        "loop-counts",
+        "scaled",
+        "rounded",
+        "identities",
+        "roundtrips",
+        "tables",
+        "scalar-switches",
+        "arg-packets"
+      ],
+      "function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-source-loop-iterators,ebpfos-scalar-arg-packets,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify"
+    ],
+    [
+      "types",
+      [
+        "types",
+        "abi",
+        "arg-packets",
+        "subprograms",
+        "fences",
+        "wide-integers",
+        "null-checks"
+      ],
+      "ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+    ],
+    [
+      "assembly-requirements",
+      [
+        "assembly"
+      ],
+      "p-x86-require-lowered,verify"
+    ],
+    [
+      "loop-checks",
+      [
+        "loop-counts"
+      ],
+      "verify"
+    ],
+    [
+      "global-bounds",
+      [
+        "global-bounds"
+      ],
+      "verify"
+    ],
+    [
+      "percpu-bounds",
+      [
+        "percpu-bounds"
+      ],
+      "verify"
+    ],
+    [
+      "native-reconcile",
+      [
+        "types"
+      ],
+      "ebpfos-native-reconcile,verify"
+    ]
+  ],
+  "prepared_before_sha256": "2039254a9d674774a5328318b207a9aa2bd21a0fe9d0a36b870dcf9656fdd349",
+  "class_results": "/workspaces/repository/results/p-unblock-callers-20261027/current-native-caller-compilation",
+  "image_BTF": "/workspaces/repository/.build/wk-link-image/image/vmlinux",
+  "kernel_build": "/workspaces/repository/.build/wk-link-image/image",
+  "image": "/workspaces/repository/.build/wk-link-image/image/arch/x86/boot/bzImage"
+}

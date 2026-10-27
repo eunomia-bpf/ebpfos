@@ -1,0 +1,3 @@
+suite,cases,passed,scope
+class_root_ids_and_phase,3,True,host regression tests for observed setup bugs
+class_kernel_directory_and_BTF_failure_controls,16,True,existing host controls
