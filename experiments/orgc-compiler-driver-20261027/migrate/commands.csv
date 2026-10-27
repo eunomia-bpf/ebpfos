@@ -1,0 +1,2 @@
+area,command,check,before_rc,after_rc,identical
+migrate,build-version-pass,compiler_arguments,0,0,1

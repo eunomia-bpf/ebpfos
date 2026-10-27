@@ -1,0 +1,7 @@
+{
+  "build-version-pass": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-version-pass.sh"
+  }
+}
