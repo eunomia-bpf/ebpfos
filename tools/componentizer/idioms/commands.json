@@ -1,0 +1,7 @@
+{
+  "build-field-write-table": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-field-write-table.sh"
+  }
+}

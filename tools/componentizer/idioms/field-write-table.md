@@ -1,7 +1,7 @@
 # Whole-image field-write build output
 
 ```sh
-sh tools/componentizer/idioms/build-field-write-table.sh \
+python3 tools/compiler.py idioms build-field-write-table \
   .build/u-field-write-table/field-write-table .build/u-clean-libbpf/libbpf.a
 .build/u-field-write-table/field-write-table \
   --input /workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc \

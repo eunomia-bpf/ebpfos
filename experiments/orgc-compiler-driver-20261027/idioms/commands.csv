@@ -1,0 +1,2 @@
+area,command,check,before_rc,after_rc,identical
+idioms,build-field-write-table,compiler_arguments,0,0,1
