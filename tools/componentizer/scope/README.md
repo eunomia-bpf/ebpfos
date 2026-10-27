@@ -23,7 +23,7 @@ python3 tools/componentizer/scope/test_read_uses.py \
 Build and check it on node disk:
 
 ```sh
-sh tools/componentizer/scope/build.sh /var/tmp/ebpfos-p/scope-arguments
+python3 tools/compiler.py scope build /var/tmp/ebpfos-p/scope-arguments
 python3 tools/componentizer/scope/test_arguments.py \
   --tool /var/tmp/ebpfos-p/scope-arguments \
   --btf .build/wk-link-image/image/vmlinux
@@ -77,7 +77,7 @@ Every loop in a selected function must qualify. These shapes are candidates;
 the native protocol supplies the progress assumption, not a termination proof.
 
 ```sh
-sh tools/componentizer/scope/build_loops.sh /var/tmp/scope-loops
+python3 tools/compiler.py scope build-loops /var/tmp/scope-loops
 /var/tmp/scope-loops --input original.bc --original original.bc --mode E \
   --report contracts.jsonl --output candidate.bc
 python3 tools/componentizer/scope/test_loops.py \

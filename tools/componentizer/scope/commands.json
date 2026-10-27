@@ -1,0 +1,37 @@
+{
+  "build": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build.sh"
+  },
+  "build-compare-records": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build_compare_records.sh"
+  },
+  "build-loops": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build_loops.sh"
+  },
+  "build-open-field-calls": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build_open_field_calls.sh"
+  },
+  "build-read-contracts": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build_read_contracts.sh"
+  },
+  "build-roundtrip": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build_roundtrip.sh"
+  },
+  "build-write-type-aliases": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build_write_type_aliases.sh"
+  }
+}

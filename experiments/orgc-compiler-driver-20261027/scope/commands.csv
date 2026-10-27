@@ -1,0 +1,8 @@
+area,command,check,before_rc,after_rc,identical
+scope,build,compiler_arguments,0,0,1
+scope,build-compare-records,compiler_arguments,0,0,1
+scope,build-loops,compiler_arguments,0,0,1
+scope,build-open-field-calls,compiler_arguments,0,0,1
+scope,build-read-contracts,compiler_arguments,0,0,1
+scope,build-roundtrip,compiler_arguments,0,0,1
+scope,build-write-type-aliases,compiler_arguments,0,0,1

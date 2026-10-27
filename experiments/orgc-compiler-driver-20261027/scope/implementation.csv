@@ -1,0 +1,8 @@
+area,command,unchanged_implementation
+scope,build,1
+scope,build-compare-records,1
+scope,build-loops,1
+scope,build-open-field-calls,1
+scope,build-read-contracts,1
+scope,build-roundtrip,1
+scope,build-write-type-aliases,1

@@ -504,7 +504,7 @@ def prepare_scope_source(args, build, run, source):
         if rc:
             raise RuntimeError('verifier scope C: '+output[-2000:])
     if not (build/'scope-open-fields').is_file():
-        command('build-scope-open-fields', ['sh', TOOLS/'scope/build_open_field_calls.sh',
+        command('build-scope-open-fields', ['python3', str(ROOT / 'tools/compiler.py'), 'scope', 'build-open-field-calls',
                                           build/'scope-open-fields'])
     packed(run/'compiler/scope-open-fields.gz', (build/'scope-open-fields').read_bytes())
     packed(run/'scope/compiler.json.gz', json.dumps(dict(
@@ -530,7 +530,7 @@ def prepare_scope_arguments(args, build, run, source):
     for option in ('A', 'B'):
         if option not in getattr(args, 'verifier_scope', []): continue
         if not (build/'scope-arguments').is_file():
-            command('build-scope-arguments', ['sh', TOOLS/'scope/build.sh', build/'scope-arguments'])
+            command('build-scope-arguments', ['python3', str(ROOT / 'tools/compiler.py'), 'scope', 'build', build/'scope-arguments'])
         packed(run/'compiler/scope-arguments.gz', (build/'scope-arguments').read_bytes())
         packed(run/'scope/arguments-compiler.json.gz', json.dumps(dict(
             tool='scope-arguments', sha256=digest(build/'scope-arguments'))).encode())
@@ -1668,7 +1668,7 @@ def record_scope_inputs(build, run, rows):
         if rc: raise RuntimeError('verifier scope D: '+output[-2000:])
         return output
     if not (build/'scope-arguments').is_file():
-        scope_command('build-scope-arguments', ['sh', TOOLS/'scope/build.sh', build/'scope-arguments'])
+        scope_command('build-scope-arguments', ['python3', str(ROOT / 'tools/compiler.py'), 'scope', 'build', build/'scope-arguments'])
     packed(run/'compiler/scope-arguments.gz', (build/'scope-arguments').read_bytes())
     packed(run/'scope/arguments-compiler.json.gz', json.dumps(dict(
         tool='scope-arguments', sha256=digest(build/'scope-arguments'))).encode())
