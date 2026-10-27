@@ -1,0 +1,5 @@
+scope,unit_kind,tier,programs,own_body_admitted,complete_load_admitted,closure_complete,verified_linked
+latest batch,canonical original,unrecorded,31,8,8,,
+latest batch,added unit,unrecorded,0,0,0,,
+all completed finite snapshots,canonical original,unrecorded,10718,3130,2947,,
+all completed finite snapshots,added unit,unrecorded,16,8,8,,

@@ -1,0 +1,11 @@
+metric,value,scope
+control_assertions,36,retained native fixture KVM run; no new WK execution
+migrated_fixture_objects,8,fixture objects only
+code_entry_bindings,2,reserved fixture entries
+separate_native_observations,16,two stages of eight original-native values
+retained_KVM_archives,2,four CPUs and 2048 MiB each
+expanded_raw_files_equal,22,each archive member matched retained expanded output
+complete_kernel_layout_epochs,0,complete object/user discovery and journal integration pending
+new_eBPF_admissions,0,native diagnostic only
+WK_compiler_calls,0,raw readback only
+WK_KVM_calls,0,raw readback only
