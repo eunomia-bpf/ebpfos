@@ -519,13 +519,12 @@ This section builds on "Components, data and versions" above. The function stays
   - Co-running versions must be compatible on the types they share.
   - Owned layouts must match, unless a migration epoch runs.
 
-### No construct blocks compilation (2026-10-27)
+### No construct blocks compilation (2026-10-27, corrected the same day)
 
-A site the compiler cannot lower does not stop its function from compiling. Examples are an indirect call whose target set is not closed, a `%gs` per-CPU access in assembly, or an assembly instruction with no KOperation. Such a site becomes a call across the native boundary:
-- for an indirect call, native dispatch typed by the field prototype;
-- for assembly, an automatically generated native kfunc stub, one per assembly template.
-
-Each such site is counted as a native exception. Translating assembly into KOperations is deferred (operator, 2026-10-12).
+A function the compiler cannot fully lower stays native as a whole and stays in place. Its callers still compile, and they call it across the native boundary like any other native callee. Each such function is counted in the declared native set. This avoids adding a call per site, which would violate P6 (performance close to native). The rule covers:
+- **Assembly with no existing KOperation:** CLI, STI, PUSH, POP and similar. Translating these into KOperations is deferred (operator, 2026-10-12).
+- **`%gs` per-CPU assembly:** the existing per-CPU KOperations are used where they apply. They are single instructions emitted inline by the JIT. Where they do not apply, the function stays native.
+- **Indirect calls whose target set is not closed:** these follow option C. The call goes to native code typed by the field prototype, and the call that was already there is the only call.
 
 ### Shared data
 
@@ -571,6 +570,7 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
 - **2026-10-25:** the layout-change epoch with migration ("Components, data and versions") must be implemented as part of dyn link, after the organization pass.
 - **2026-10-25** (operator: "放宽都可以放宽, 其他设计不要动"): the verifier guarantee scope narrows by options A–F (Verifier guarantee scope), with no inserted checks. Each function records its tier. Nothing else in the design changes.
 - **2026-10-27** (operator: "组件这个现在就要设计好, 并且确保实施"; "这几个禁止 block? 干嘛 block?"): components are designed and aligned with eBPF links, cgroups and bpftool (Components). No construct blocks compilation; unlowerable sites cross the native boundary (No construct blocks compilation).
+- **2026-10-27, correction** (operator: "应该说整个函数留在那里被调用? 我们的设计约束有没有性能接近原生? 不应该每一个 asm 一个 kfunc?"): a function with unlowerable assembly stays native as a whole and is called across the native boundary. There are no per-site kfunc stubs (P6, performance close to native).
 
 - **2026-10-25 (organization):** operator: "One guest module." The shared guest implementation is now `tools/kvm_guest.py`; the earlier code-map paths record the pre-organization layout. [Organization record](repo-layout.md#current-organization-2026-10-25).
 

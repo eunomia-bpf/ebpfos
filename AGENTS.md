@@ -65,7 +65,7 @@ The design is the frozen baseline. Change it only through a dated entry in its "
 
 ## Work rules
 
-- No construct may block compiling a function. A site the compiler cannot lower becomes a call across the native boundary and is counted as a native exception (design.md, No construct blocks compilation).
+- An unlowerable construct must not block other functions. A function the compiler cannot fully lower stays native as a whole, in place, called across the native boundary and counted in the declared native set. Never add a call per site (design.md, No construct blocks compilation; P6).
 - Fixing function by function is forbidden (operator, 2026-10-15, 2026-10-25). Work in three steps:
   1. Rank all whole-image failures by class, largest first, in one table.
   2. Fix each class with one generic compiler rule, or with one generic, upstreamable verifier rule.

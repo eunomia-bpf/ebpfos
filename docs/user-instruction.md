@@ -739,3 +739,7 @@ Coordinator actions, 2026-10-27:
 Recorded 2026-10-27:
 - Components are designed now (design.md, Components) and aligned with eBPF links, cgroups and bpftool. RT and V implement them.
 - No construct may block compilation. Unlowerable sites cross the native boundary as counted exceptions (design.md, AGENTS.md). P and U do this first.
+
+> 每种汇编写法自动生成一个原生 kfunc 小函数，按操作数定好类型，在原处调用它，并计入原生例外。???? 不是这样吧???? 应该说整个函数留在那里被调用? 我们的设计约束有没有性能接近原生? 不应该每一个 asm 一个 kfunc?
+
+Recorded 2026-10-27. Corrected: a function with unlowerable assembly stays native as a whole and is called across the native boundary. There are no per-site stubs, because P6 requires performance close to native. design.md, AGENTS.md, implementation.md and the P and U tasks are updated.

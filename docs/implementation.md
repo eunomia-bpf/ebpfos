@@ -33,8 +33,8 @@ dependency); then whether the kernel boots and runs BusyBox as eBPF.
 
 | Lane | Current work (priority order, 2026-10-27) |
 |---|---|
-| P | Unblock compilation: unclosed indirect calls go to native dispatch typed by the field prototype (option C, 2,205); assembly sites with no KOperation call generated native kfunc stubs (CLI, STI, PUSH, POP and others, about 150). Then options A–D. |
-| U | Unblock compilation for `%gs` per-CPU assembly storage (1,901): use the existing per-CPU KOperations where they apply, otherwise native stubs. Then E, F and the differential check. |
+| P | Unblock callers: a function with assembly that has no KOperation (CLI, STI, PUSH, POP and others, about 150) stays native as a whole, joins the declared native set, and its callers compile against it through the native boundary. Unclosed indirect calls follow option C (2,205). Then options A–D. |
+| U | `%gs` per-CPU assembly (1,901): use the existing inline per-CPU KOperations where they apply; otherwise the function stays native as a whole and joins the declared native set. Then E, F and the differential check. |
 | RT | Components: automatic discovery (operations tables, syscall groups, Kconfig objects, subsystems), component versions, and the library and command (list, load, link, bind, update, unlink). |
 | V | Components in the kernel: a multi-target component bpf_link over journals (create, `BPF_LINK_UPDATE`, detach, pin), per-process selection by cgroup, bpftool listing, then the migration epoch for owned types. |
 | WK | Census reported by tier, after each unblocking step; component-level evaluation (scheduler class, ramfs, socket protocol) against livepatch and sched_ext. |
