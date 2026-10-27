@@ -1,0 +1,15 @@
+name,path,sha256,retained
+library_workload,/var/tmp/ebpfos-rt-scheduler/proc-root/library/proc-root-workload,684ee679f91b76fe7b6d2712cd5126415e225e0c6d9e7fc85aa95a2b64fe439d,results/rt-proc-root-20261027-03/workload.gz
+library_observer,/var/tmp/ebpfos-rt-scheduler/proc-root/library/observer/rt_procroot_observer.ko,6d3ae43be66d69149b63c6acd973e1a6f33c9b2318e1394d1318a297f3bb8f0f,results/rt-proc-root-20261027-03/observer.gz
+library_tracer,/var/tmp/ebpfos-rt-scheduler/proc-root/library/observer/rt_procroot_trace.ko,8deb0ec2729afc48a66d978337836370921e2e693b7b7099c97ab37a086d4d67,results/rt-proc-root-20261027-03/tracer.gz
+command_workload,/var/tmp/ebpfos-rt-scheduler/proc-root/command/proc-root-workload,684ee679f91b76fe7b6d2712cd5126415e225e0c6d9e7fc85aa95a2b64fe439d,results/rt-proc-root-20261027-04/workload.gz
+command_observer,/var/tmp/ebpfos-rt-scheduler/proc-root/command/observer/rt_procroot_observer.ko,43acdde07a747f25bb492d983ee1f5b187e1310545560f9ac1fda74afa48c7a3,results/rt-proc-root-20261027-04/observer.gz
+command_tracer,/var/tmp/ebpfos-rt-scheduler/proc-root/command/observer/rt_procroot_trace.ko,1acccdd147624a6ad99809a0f07db9312f90e72762c95a5c054851c9dfbd6bf4,results/rt-proc-root-20261027-04/tracer.gz
+image,/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage,7d48417c96732f4128b600d8ebb960dfe01529f4fa8820a601993fb7d5291989,results/rt-proc-root-20261027-01/image.gz
+native_ir,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc,c6f9fc46c4ef4a7bf19d8159da150ff19e4084e98f379b4f6326c858558ed1f7,results/rt-proc-root-20261027-01/native-ir.gz
+native_elf,/var/tmp/ebpfos-rt-sockets/build/vmlinux,d54d957d648e30a374d3104b810705152c90b73025d4010b21bfdcd4701a7752,results/rt-proc-root-20261027-01/vmlinux.gz
+config,/var/tmp/ebpfos-rt-sockets/build/.config,b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0,results/rt-proc-root-20261027-01/config.gz
+exports,/var/tmp/ebpfos-rt-sockets/build/Module.symvers,4547fb9c59f147284724eb69da133ff1485bf1facdcc82579b5dc0da0bac686c,results/rt-proc-root-20261027-01/Module.symvers.gz
+versions,/var/tmp/ebpfos-rt-scheduler/proc-root/module/rt_procroot_versions.ko,d450b2cf0f94b791954869e06e036576619abfa5ae29cc981a3d0f6a17e9ee74,results/rt-proc-root-20261027-02/rt_procroot_versions.ko.gz
+binding_ir,/var/tmp/ebpfos-rt-inodes/binding-image.bc,40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3,results/rt-object-exec-20261026-06/binding-IR.gz
+effects_reader,/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects,98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173,results/rt-object-exec-20261026-06/effects-reader.gz

@@ -1,0 +1,3 @@
+interface,tables,private_copy_eligible,proc_root_private_copy,proc_root_barrier
+library,53,41,0,table_initializer_escape
+command,53,41,0,table_initializer_escape

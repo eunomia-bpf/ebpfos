@@ -1,0 +1,6 @@
+check,passed,source
+library KVM operations,26,library-sessions.csv
+command KVM operations,26,command-sessions.csv
+link-count relation observations,60,relations.csv
+kernel logs without markers,4,kernel-logs.csv
+earlier host controls; not rerun,200,../public-owners-20261027/controls.csv

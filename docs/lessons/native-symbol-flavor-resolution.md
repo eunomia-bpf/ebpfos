@@ -42,3 +42,14 @@ The [October26 V source-intake comparison/CSV](../../experiments/v-linking/f1-so
 The [October26 V inliner-input readback/CSV](../../experiments/v-linking/f1-inline-inputs-20261026/analysis.md) finds equal static C names conflated across optimizer outputs when a record omits its callee location. A record names LLVM globals in its actual optimizer input module; use that module's definition and DISubprogram, recovered from the successful compiler command, rather than guessing from the caller's filename. Copied records with indistinguishable bytes keep every plausible input, and conflicting declarations remain ambiguous. Thirty-seven source-unit controls and one association control pass. All twenty-three declaration ambiguities clear while all ninety-seven unresolved owners remain; two complete historical selections return against the same executed KVM journal with no frozen loss. The first control invocation lacked its extractor environment path and remains raw. This is source-unit readback, with no new kernel execution, generated instructions, ABI permission or verifier admission.
 
 The [October26 V entry-alias readback/CSVs](../../experiments/v-linking/f1-entry-aliases-20261026/analysis.md) finds forty-nine alias names for physical entries already switched by the F1 journal. Two have matching direct LLVM alias types; forty-seven are direct assignments parsed by LLVM MC. The named target must remain a simple C definition, and its final ELF address and size must equal the alias. An assembler assignment supplies no new prototype or callable permission; source-unit membership names the existing checked target entry once. Forty controls retain incompatible typed aliases and aliases overridden at another native address. The initial private fixture lost its target's ELF name and correctly supplied no equivalence; the passing fixture retains the named public target. Two complete historical selections return with zero frozen losses and no extra kernel execution.
+
+The [RT proc root execution and owner-label CSVs](../../experiments/rt-linking/proc-root-data-20261027/analysis.md)
+retain another numeric-label change after an export-only LTO rebuild. A full
+ownership-record equality assertion stops on five already-refused device/BPF
+rows whose secondary native owner labels change. All 6,754 keyed decisions
+and all 313 complete requested rows remain equal. The reporting correction
+retains literal old/new labels, every refusal and the stopped comparator;
+it does not strip suffixes, claim those private objects are identical or
+change the product ownership check. A changed private label alone is neither
+a lost accepted binding nor permission to merge allocations. Actual source
+identity remains necessary when a later accepted binding depends on it.

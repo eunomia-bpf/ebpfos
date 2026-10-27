@@ -145,3 +145,14 @@ plans gain 1507 without losses and both frozen sets gain; 200 host
 controls pass. Complete Linux-source preparation retains its actual failures,
 including any read-only initializer refusal; an export plan does not bypass
 that check or establish a callable binding. No kernel link or guest runs.
+
+The [proc root execution step and CSVs](../../experiments/rt-linking/proc-root-data-20261027/analysis.md)
+completes that rule's native execution check for one mutable public record.
+Two ordinary exports expose the original object and helper; both native
+generations bind the definition before optimization. The source initializer
+has nlink two, while the guest observes seven, ten after adding three proc
+directories, then seven again. Both the actual inode method on a worker and
+ordinary stat see the original live value. Separate native boots retain their
+own process counts and check nlink equals the actual base plus nr_processes.
+All source-plan and requested ownership decisions survive the export-only
+image rebuild. No private proc-root table or new eBPF admission is claimed.

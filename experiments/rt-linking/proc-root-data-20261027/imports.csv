@@ -1,0 +1,3 @@
+symbol,module_symbol_type,provided_by
+proc_root,U,original kernel
+nr_processes,U,original kernel

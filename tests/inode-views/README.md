@@ -87,3 +87,15 @@ Separate native boots load the same observer with the replacements unbound.
 [Steps and CSVs](../../experiments/rt-linking/pidfs-data-20261027/analysis.md)
 retain explicit call counts, sentinel-only branch coverage and both public
 interfaces.
+
+`runtime.process.proc_root_check` uses `proc-root-client.c`,
+`proc-root-device.c` and `proc-root-control.h` through Session and the session
+command. The observer includes the actual configured private proc header,
+reads the original exported proc_root object and creates/removes three proc
+directories. Each window makes 192 ordinary stat and 192 worker getattr
+calls over the same inode and immutable table. The existing all_tasks tracer
+observes both native version entries without modifying their Linux bodies.
+The original/restored windows have zero replacement hits. Native comparison
+keeps absolute process/link counts and checks their source-defined relation;
+separate boots need not have equal process totals. This is shared method
+binding; proc root private copying still refuses. [Steps and CSVs](../../experiments/rt-linking/proc-root-data-20261027/analysis.md).

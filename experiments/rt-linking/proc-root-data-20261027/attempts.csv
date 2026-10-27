@@ -1,0 +1,4 @@
+stage,result,scope,raw
+image module library command,pass,one image link; two native generations; two KVM pairs,results/rt-proc-root-20261027-01/ through -04/
+full ownership record equality,host comparison stopped,five refused nonrequested owner-label lists differ; all decision fields equal,results/rt-proc-root-20261027-05/postimage-first.log.gz
+ownership decision and requested-row comparison,pass,6754 decision rows equal; 313 requested complete rows equal; five refused label differences retained,results/rt-proc-root-20261027-05/owner-labels.csv

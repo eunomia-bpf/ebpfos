@@ -921,3 +921,12 @@ permission. Definition binding still precedes optimization and retains the
 actual native type, storage and read-only initializer checks. Whole-image and
 frozen results are conditional source plans; final native and object ownership
 checks remain separate.
+
+[Proc root execution and CSVs](../experiments/rt-linking/proc-root-data-20261027/analysis.md)
+exercise a shared inode getattr binding that reads the original mutable
+proc_root object. Two unchanged-source native generations observe live link
+counts after actual proc directory creation/removal, through ordinary stat
+and a kernel worker. Both public interfaces restore the original method and
+release code after journal/module removal. The inode table stays unchanged;
+its mutable descriptor still prevents private copying. Separate native boots
+retain their own process totals and check the same Linux link-count relation.

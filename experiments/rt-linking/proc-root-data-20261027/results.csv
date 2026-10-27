@@ -1,0 +1,3 @@
+interface,operations,observations,native_observations,worker_getattr_calls,normal_stat_calls,replacement_calls,directory_additions,generations,new_ebpf_admissions
+library,26,15,15,960,960,768,15,2,0
+command,26,15,15,960,960,768,15,2,0
