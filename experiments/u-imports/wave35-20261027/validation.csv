@@ -1,0 +1,194 @@
+check,passed
+four paragraphs,True
+small rectangular CSV E-instructions-permissions.csv,True
+small rectangular CSV F-proposals.csv,True
+small rectangular CSV KVM.csv,True
+small rectangular CSV F-whole-field-stops.csv,True
+small rectangular CSV E-source-union.csv,True
+small rectangular CSV verifier-option-frozen.csv,True
+small rectangular CSV E-observed-frozen.csv,True
+small rectangular CSV root-return-changes.csv,True
+small rectangular CSV raw-readback.csv,True
+small rectangular CSV F-destination-barriers.csv,True
+small rectangular CSV E.csv,True
+small rectangular CSV E-loads.csv,True
+small rectangular CSV F-retention.csv,True
+small rectangular CSV F-after-E.csv,True
+small rectangular CSV frozen-selected.csv,True
+small rectangular CSV whole-image-counts.csv,True
+small rectangular CSV E-class-status.csv,True
+small rectangular CSV E-reference-comparison.csv,True
+small rectangular CSV frozen-source-retention.csv,True
+small rectangular CSV compiler-retention.csv,True
+small rectangular CSV whole-image-failure-classes.csv,True
+small rectangular CSV E-source-class.csv,True
+small rectangular CSV study-retention.csv,True
+small rectangular CSV E-metadata.csv,True
+small rectangular CSV effects.csv,True
+small rectangular CSV E-unmatched-input.csv,True
+small rectangular CSV option-gains.csv,True
+small rectangular CSV E-whole-class.csv,True
+small rectangular CSV E-binding-audit/E-object-bindings.csv,True
+linked evidence whole-image-failure-classes.csv,True
+linked evidence whole-image-counts.csv,True
+linked evidence option-gains.csv,True
+linked evidence root-return-changes.csv,True
+linked evidence verifier-option-frozen.csv,True
+linked evidence config.json,True
+linked evidence E.csv,True
+linked evidence E-class-status.csv,True
+linked evidence KVM.csv,True
+linked evidence raw-readback.csv,True
+linked evidence E-loads.csv,True
+linked evidence E-instructions-permissions.csv,True
+linked evidence E-reference-comparison.csv,True
+linked evidence E-metadata.csv,True
+linked evidence E-unmatched-input.csv,True
+linked evidence E-observed-frozen.csv,True
+linked evidence F-after-E.csv,True
+linked evidence F-retention.csv,True
+linked evidence F-proposals.csv,True
+linked evidence F-whole-field-stops.csv,True
+linked evidence F-destination-barriers.csv,True
+linked evidence effects.csv,True
+linked evidence E-source-class.csv,True
+linked evidence compiler-retention.csv,True
+linked evidence frozen-source-retention.csv,True
+linked evidence study-retention.csv,True
+linked evidence raw-readback.csv,True
+linked evidence frozen-selected.csv,True
+retained measurement whole-image-failure-classes.csv,True
+retained measurement whole-image-counts.csv,True
+retained measurement option-gains.csv,True
+retained measurement root-return-changes.csv,True
+retained measurement verifier-option-frozen.csv,True
+retained measurement E-whole-class.csv,True
+retained measurement E-source-union.csv,True
+retained measurement F-proposals.csv,True
+retained measurement F-retention.csv,True
+retained measurement F-whole-field-stops.csv,True
+retained measurement F-destination-barriers.csv,True
+published complete failure classes A,True
+published complete failure classes B,True
+published complete failure classes C,True
+ten distinct class roots without nonempty history,True
+all selected roots are WK source-eligible failures,True
+all forty preparations complete,True
+all original-image plain controls equal WK ELF,True
+all twenty paired permissions match,True
+nine matched pairs per image,True
+one linked input mismatch per image,True
+selected stream equals WK baselineplain__printk_cpu_sync_wait,True
+selected stream equals WK baselineE__printk_cpu_sync_wait,True
+selected stream equals WK baselineplainktime_real_to_base_clock,True
+selected stream equals WK baselineEktime_real_to_base_clock,True
+selected stream equals WK baselineplainktime_get_resolution_ns,True
+selected stream equals WK baselineEktime_get_resolution_ns,True
+selected stream equals WK baselineplainktime_get_coarse_with_offset,True
+selected stream equals WK baselineEktime_get_coarse_with_offset,True
+selected stream equals WK baselineplainktime_get_coarse_real_ts64,True
+selected stream equals WK baselineEktime_get_coarse_real_ts64,True
+selected stream equals WK baselineplainktime_expiry_to_cycles,True
+selected stream equals WK baselineEktime_expiry_to_cycles,True
+selected stream equals WK baselineplainktime_get_coarse_real_ts64_mg,True
+selected stream equals WK baselineEktime_get_coarse_real_ts64_mg,True
+selected stream equals WK baselineplainhash_contains_ip,True
+selected stream equals WK baselineEhash_contains_ip,True
+selected stream equals WK baselineplaintrace_pid_list_is_set,True
+selected stream equals WK baselineEtrace_pid_list_is_set,True
+selected stream equals WK candidateplain__printk_cpu_sync_wait,True
+selected stream equals WK candidateE__printk_cpu_sync_wait,True
+selected stream equals WK candidateplainktime_real_to_base_clock,True
+selected stream equals WK candidateEktime_real_to_base_clock,True
+selected stream equals WK candidateplainktime_get_resolution_ns,True
+selected stream equals WK candidateEktime_get_resolution_ns,True
+selected stream equals WK candidateplainktime_get_coarse_with_offset,True
+selected stream equals WK candidateEktime_get_coarse_with_offset,True
+selected stream equals WK candidateplainktime_get_coarse_real_ts64,True
+selected stream equals WK candidateEktime_get_coarse_real_ts64,True
+selected stream equals WK candidateplainktime_expiry_to_cycles,True
+selected stream equals WK candidateEktime_expiry_to_cycles,True
+selected stream equals WK candidateplainktime_get_coarse_real_ts64_mg,True
+selected stream equals WK candidateEktime_get_coarse_real_ts64_mg,True
+selected stream equals WK candidateplainhash_contains_ip,True
+selected stream equals WK candidateEhash_contains_ip,True
+selected stream equals WK candidateplaintrace_pid_list_is_set,True
+selected stream equals WK candidateEtrace_pid_list_is_set,True
+forty actual pre-load records,True
+four unmatched requests not loaded,True
+preserved linked-code discrepancy baseline,True
+preserved linked-code discrepancy candidate,True
+36 actual loads,True
+only candidate E roots admit,True
+all admitted roots have zero rc and independent proof,True
+controls retain original loop refusals,True
+candidate gains nine bodies and complete loads,True
+baseline image has no gains,True
+actual KVM baseline,True
+kernel identity baseline,True
+actual KVM candidate,True
+kernel identity candidate,True
+all 36 complete raw triplets reparsed,True
+eighteen tagged checks no F refusal or grant,True
+current F remains uninstalled A,True
+current F remains uninstalled B,True
+current F remains uninstalled C,True
+twenty fresh source decisions allow,True
+source tag equivalence is not native progress proof,True
+tagged source identity stays limited,True
+twenty source records preserve eligible loops,True
+no source completion retry needed,True
+all 44 frozen compiler artifacts,True
+actual frozen binary field_authority_load.o,True
+actual frozen binary bpf-codegen,True
+actual frozen binary driver,True
+actual frozen binary fences.so,True
+actual frozen binary scaled.so,True
+actual frozen binary returns.so,True
+actual frozen binary bounds.so,True
+actual frozen binary null-checks.so,True
+actual frozen binary types.so,True
+actual frozen binary induction.so,True
+actual frozen binary global-bounds.so,True
+actual frozen binary field_authority.o,True
+actual frozen binary clamp.so,True
+actual frozen binary field-tool,True
+actual frozen binary linker,True
+actual frozen binary percpu-bounds.so,True
+actual frozen binary subprograms.so,True
+actual frozen binary scalar-switches.so,True
+actual frozen binary cttz.so,True
+actual frozen binary asm-files.so,True
+actual frozen binary bindings.so,True
+actual frozen binary field-relocate,True
+actual frozen binary sections.so,True
+actual frozen binary memory.so,True
+actual frozen binary result-codec,True
+actual frozen binary kernel-globals.so,True
+actual frozen binary abi.so,True
+actual frozen binary tables.so,True
+actual frozen binary loop-counts.so,True
+actual frozen binary units,True
+actual frozen binary assembly.so,True
+actual frozen binary offsets.so,True
+actual frozen binary arg-packets.so,True
+actual frozen binary source-reader,True
+actual frozen binary identities.so,True
+actual frozen binary roundtrips.so,True
+actual frozen binary loader,True
+actual frozen binary source-callsite-types.json,True
+actual frozen binary stack-records.so,True
+actual frozen binary rounded.so,True
+actual frozen binary source-control.so,True
+actual frozen binary kop-bindings.so,True
+actual frozen binary wide-integers.so,True
+actual frozen binary compiled-calls,True
+nine observed old-list gains zero current-list members,True
+full frozen source checks retain wave34 scope,True
+real study retained without new allowance,True
+captured measurement source tools/eval/whole_image/scope_loop_replay.py,True
+captured measurement source tools/eval/whole_image/run.py,True
+captured measurement source tools/eval/whole_image/linked_authority.py,True
+captured measurement source tools/eval/whole_image/scope_fields.py,True
+captured measurement source tools/kvm_guest.py,True
+no product/compiler/kernel/default/tier change,True

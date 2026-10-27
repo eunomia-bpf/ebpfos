@@ -1,0 +1,3 @@
+image,function,own_instructions_equal,linked_instructions_equal,linked_plain_bytes,linked_E_bytes,linked_definitions,llvm_diff_function,LLVM_diff_extra_plain_allocas,actual_cause_proved,new_rule_gain_claimed,verifier_load_withheld,withheld_requests
+baseline,kmsg_dump_rewind,True,False,13416,13000,21,prb_next_seq,2,False,False,True,2
+candidate,kmsg_dump_rewind,True,False,13416,13000,21,prb_next_seq,2,False,False,True,2
