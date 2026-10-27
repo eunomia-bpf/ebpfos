@@ -1,0 +1,3 @@
+option,repeat,id,function,rc,own_body_verdict,message,complete_archive_decoded
+C,1,14224,vfs_get_fsid,-13,admitted,R1 invalid mem access 'untrusted_ptr_or_null_',True
+C,2,14224,vfs_get_fsid,-13,admitted,R1 invalid mem access 'untrusted_ptr_or_null_',True

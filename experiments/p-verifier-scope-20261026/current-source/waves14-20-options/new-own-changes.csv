@@ -1,0 +1,2 @@
+option,batch,id,function,unit_kind,before_compiled,before_state,before_own_known,before_load_known,before_own_admitted,own_admitted,before_complete_load,complete_load,before_rc,rc,own_body_verdict,load_class,before_message,message,tier,whole_image,old_frozen,new_frozen
+C,C-follow-0667,14224,vfs_get_fsid,original,True,dependency_not_compiled,True,True,False,True,False,False,,-13,admitted,pointer_provenance,statfs_by_dentry,R1 invalid mem access 'untrusted_ptr_or_null_',unrecorded,False,True,False

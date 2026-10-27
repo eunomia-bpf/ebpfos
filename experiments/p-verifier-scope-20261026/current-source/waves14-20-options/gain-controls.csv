@@ -1,0 +1,3 @@
+option,repeat,id,function,rc,own_body_verdict,load_class,message,compact_fields,cache,fresh_KVM
+C,1,14224,vfs_get_fsid,-13,admitted,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_',False,disabled,True
+C,2,14224,vfs_get_fsid,-13,admitted,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_',False,disabled,True
