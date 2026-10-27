@@ -19,7 +19,7 @@ def completed_status(text, current_headline, counts, report, status):
     """Replace the completed census paragraph while preserving other lane reports."""
     link=os.path.relpath(report,status.parent)
     paragraph=(f"Latest completed census: {counts['total']:,} originals, "
-        f"{counts['compiled']:,} compiled, {counts['source_admitted']:,} own-body admitted, "
+        f"{counts['compiled']:,} compiled, {counts['source_admitted']:,} independently verified source bodies, "
         f"{counts['source_closure_complete']:,} source closures complete and "
         f"{counts['verified_linked']:,} verified bindings checked across KVM cuts. "
         "These cuts do not establish simultaneous residency or a call witness for every function. "

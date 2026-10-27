@@ -1,0 +1,3 @@
+cohort,names,retained_bindings,not_retained,runtime_incomplete,scope
+old,3707,1778,1929,0,coverage comparison; image/compiler/recipe changes prevent isolated attribution
+new,1465,1438,27,0,coverage comparison; image/compiler/recipe changes prevent isolated attribution

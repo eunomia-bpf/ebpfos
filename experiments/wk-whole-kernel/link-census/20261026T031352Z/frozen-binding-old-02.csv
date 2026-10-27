@@ -1,0 +1,1804 @@
+function,tier,compiled,source_body_verified,source_closure_complete,entry_prepared,verified_linked,stage,reason,raw_id
+exit_mm_release,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2741
+exit_rcu,unrecorded,1,1,1,1,1,linked,linked,5925
+exit_task_stack_account,unrecorded,1,0,0,1,0,program_load,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",2725
+exit_thread,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in exit_thread at line 2149366084,1292
+exit_to_user_mode_loop,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: opcode=STI; effect instruction requires its lowering: STI in exit_to_user_mode_loop,6141
+expand_stack_locked,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12082
+exra_is_visible,unrecorded,1,1,1,1,1,linked,linked,426
+f_stop,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in f_stop at line 2147864483,7709
+fan_get_max_state,unrecorded,1,1,1,1,1,linked,linked,17215
+fault_in_kernel_space,unrecorded,1,1,1,1,1,linked,linked,2427
+faux_device_destroy,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19092
+faux_match,unrecorded,1,1,1,1,1,linked,linked,19095
+file_ra_state_init,unrecorded,1,1,1,1,1,linked,linked,11143
+file_seek_cur_needs_f_lock,unrecorded,1,1,1,1,1,linked,linked,13584
+fileattr_fill_flags,unrecorded,1,1,1,1,1,linked,linked,14382
+fileattr_fill_xflags,unrecorded,1,1,1,1,1,linked,linked,14381
+filemap_check_errors,unrecorded,1,1,1,1,1,linked,linked,10871
+filemap_fdatawait_keep_errors,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10926
+filemap_fdatawait_range,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10925
+filemap_fdatawait_range_keep_errors,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10924
+filemap_flush_nr,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10920
+filemap_get_folios,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10918
+filemap_invalidate_unlock_two,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10914
+fill_mg_cmtime,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12987
+filter_irq_stacks,unrecorded,1,0,0,1,0,program_load,,6192
+find_equiv_id,unrecorded,1,1,1,1,0,program_load,Caller passes invalid args into func#1 ('find_equiv_id'),1776
+find_suitable_fallback,unrecorded,1,1,1,1,1,linked,linked,12491
+fini_seq_pidns,unrecorded,1,1,1,1,1,linked,linked,9152
+finish_no_open,unrecorded,1,0,0,0,0,entry_prepare,emit: logical_argument_layout,12769
+finish_rcuwait,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in finish_rcuwait,5715
+finish_swait,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in finish_swait,4813
+finish_wait,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in finish_wait,4798
+first_iovec_segment,unrecorded,1,1,0,0,0,entry_site,no_entry_trace_site,15191
+fixup_vdso_exception,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fixup_vdso_exception at line 2149177919,133
+flag_nproc_exceeded,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in flag_nproc_exceeded at line 2149244297,3285
+flip_smm_bit,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,411
+flush_smp_call_function_queue,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6746
+flush_tlb_batched_pending,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12220
+flush_tlb_local,unrecorded,1,1,1,1,1,linked,linked,2535
+flush_tlb_one_kernel,unrecorded,1,1,1,1,0,program_load,,2534
+flush_tlb_one_user,unrecorded,1,1,1,1,1,linked,linked,2526
+fn_compose,unrecorded,1,1,1,1,1,linked,linked,17935
+fn_lastcons,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17927
+fn_null,unrecorded,1,1,1,1,1,linked,linked,17921
+fn_show_state,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17925
+focaltech_set_rate,unrecorded,1,1,1,1,1,linked,linked,19520
+focaltech_set_resolution,unrecorded,1,1,1,1,1,linked,linked,19519
+focaltech_set_scale,unrecorded,1,1,1,1,1,linked,linked,19521
+focaltech_switch_protocol,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19514
+fold_diff,unrecorded,1,1,1,1,1,linked,linked,11527
+folio_add_anon_rmap_pmd,unrecorded,1,1,1,1,1,linked,linked,12229
+folio_add_file_rmap_pmd,unrecorded,1,1,1,1,1,linked,linked,12232
+folio_add_file_rmap_pud,unrecorded,1,1,1,1,1,linked,linked,12233
+folio_add_pins,unrecorded,1,0,0,1,0,program_load,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",11890
+folio_end_private_2,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10910
+folio_end_read,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10909
+folio_invalidate,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,11210
+folio_mark_dirty_lock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11056
+folio_not_mapped,unrecorded,1,1,1,1,1,linked,linked,12239
+folio_pte_batch,unrecorded,1,1,1,1,1,linked,linked,11499
+folio_remove_rmap_pmd,unrecorded,1,1,1,1,1,linked,linked,12235
+folio_remove_rmap_pud,unrecorded,1,1,1,1,1,linked,linked,12236
+folio_unlock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10905
+folio_wait_bit,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10904
+folio_wait_bit_killable,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10903
+folio_wait_private_2,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10902
+folio_wait_private_2_killable,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10901
+force_hpet_resume,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1168
+force_sig_info,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in force_sig_info at line 2149186901,3207
+force_storage_d3,unrecorded,1,1,1,1,1,linked,linked,17437
+forward_event_to_ibs,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,328
+fpstate_init_user,unrecorded,1,1,1,1,1,linked,linked,1355
+fpstate_reset,unrecorded,1,1,1,1,0,runtime_differential,"compiled workload failed: [{""phase"": ""1"", ""rc"": ""139""}]; see /workspaces/repository/results/wk-link-census-20261026T031352Z/entries/cuts/0003bbbabb",1356
+fpu__exception_code,unrecorded,1,1,1,1,1,linked,linked,1369
+fpu__init_cpu_xstate,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV in fpu__init_cpu_xstate at line 8200336,1385
+fpu_sync_fpstate,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_sync_fpstate at line 2148287016,1352
+fpu_thread_struct_whitelist,unrecorded,1,1,1,1,1,linked,linked,1360
+frag_stop,unrecorded,1,1,1,1,1,linked,linked,11543
+fred_sysvec_reschedule_ipi,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fred_sysvec_reschedule_ipi at line 2149186390,1902
+free_anon_bdev,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12940
+free_event_filter,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7816
+free_frozen_pages,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12495
+free_frozen_pages_nolock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12496
+free_kernel_image_pages,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2371
+free_pages_exact,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12463
+free_pages_nolock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12503
+free_rt_sched_group,unrecorded,1,1,1,1,1,linked,linked,4579
+freq_constraints_init,unrecorded,1,1,1,1,1,linked,linked,5127
+freq_invariance_enable,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1646
+freq_invariance_set_perf_ratio,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1652
+freq_qos_read_value,unrecorded,1,1,1,1,1,linked,linked,5128
+from_vfsgid,unrecorded,1,1,1,1,1,linked,linked,14334
+from_vfsuid,unrecorded,1,1,1,1,1,linked,linked,14333
+fs_ftype_to_dtype,unrecorded,1,1,1,1,1,linked,linked,14265
+fs_param_is_blockdev,unrecorded,1,1,1,1,1,linked,linked,14294
+fs_umode_to_dtype,unrecorded,1,1,1,1,1,linked,linked,14264
+fs_umode_to_ftype,unrecorded,1,1,1,1,1,linked,linked,14263
+fserror_mount,unrecorded,1,1,1,1,1,linked,linked,14394
+fsstack_copy_inode_size,unrecorded,1,1,1,1,1,linked,linked,14213
+ftrace_destroy_filter_files,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ftrace_destroy_filter_files,6961
+ftrace_dump_on_oops_enabled,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7337
+ftrace_event_is_function,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,7799
+ftrace_event_register,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7798
+ftrace_graph_entry_stub,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7645
+ftrace_graph_probe_sched_switch,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7668
+ftrace_graph_ret_stub,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7646
+ftrace_graph_stop,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7653
+ftrace_init_trace_array,unrecorded,1,1,1,0,0,entry_prepare,emit: logical_argument_layout,6956
+ftrace_modify_call,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,2266
+ftrace_ops_set_global_filter,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,6894
+ftrace_pids_enabled,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,6904
+ftrace_sync_ipi,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,6905
+func_ptr_is_kernel_text,unrecorded,1,0,0,1,0,program_load,,3597
+futex_cleanup,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6652
+futex_do_wait,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in futex_do_wait,6692
+futex_exec_release,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in futex_exec_release at line 2147864483,6650
+futex_exit_recursive,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in futex_exit_recursive at line 2147864483,6649
+futex_exit_release,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in futex_exit_release at line 2147864483,6656
+futex_mm_init,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,6657
+futex_q_lock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6643
+futex_q_unlock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6644
+futex_ref_is_dead,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6634
+fw_devlink_is_strict,unrecorded,1,1,1,1,1,linked,linked,18617
+fwnode_link_add,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fwnode_link_add,18594
+g_stop,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in g_stop at line 2147864483,7005
+gcd,unrecorded,1,0,0,1,0,program_load,BPF program is too large. Processed 1000001 insn,15417
+gds_ucode_mitigated,unrecorded,1,1,1,1,1,linked,linked,1559
+generic_atomic_write_valid,unrecorded,1,1,1,1,1,linked,linked,12844
+generic_check_addressable,unrecorded,1,1,1,1,1,linked,linked,13933
+generic_error_remove_folio,unrecorded,1,0,0,0,0,provider-imports-0-5,incompatible compiled packet transport: shmem_write_begin,11209
+generic_file_open,unrecorded,1,1,1,1,1,linked,linked,12767
+generic_file_readonly_mmap_prepare,unrecorded,1,0,0,0,0,provider-imports-0-4,incompatible compiled packet transport: shmem_write_begin,10883
+generic_file_rw_checks,unrecorded,1,1,1,1,1,linked,linked,12827
+generic_fill_statx_atomic_writes,unrecorded,1,1,1,1,1,linked,linked,12995
+generic_fill_statx_attr,unrecorded,1,1,1,1,1,linked,linked,12994
+generic_fillattr,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12986
+generic_llseek_cookie,unrecorded,1,1,1,0,0,entry_prepare,emit: logical_argument_layout,12843
+generic_read_dir,unrecorded,1,1,1,1,1,linked,linked,13904
+generic_set_sb_d_ops,unrecorded,1,1,1,1,1,linked,linked,13929
+generic_smp_call_function_single_interrupt,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6729
+generic_update_time,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,13430
+generic_write_checks,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12840
+get_anon_bdev,unrecorded,1,0,0,0,0,provider-imports-0-6,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,12938
+get_boottime_timespec,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6553
+get_cache_aps_delayed_init,unrecorded,1,1,1,1,1,linked,linked,1468
+get_close_on_exec,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in get_close_on_exec at line 2148382753,13588
+get_completed_synchronize_rcu,unrecorded,1,1,1,1,1,linked,linked,5714
+get_completed_synchronize_rcu_full,unrecorded,1,1,1,1,1,linked,linked,5859
+get_cpu_idle_time,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_64_a8'),19874
+get_cutoff_revision,unrecorded,1,1,1,1,1,linked,linked,1775
+get_dynptr_type_flag,unrecorded,1,1,1,1,1,linked,linked,8764
+get_func_arg_cnt,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,8008
+get_ibs_caps,unrecorded,1,1,1,1,1,linked,linked,294
+get_ibs_fetch_count,unrecorded,1,1,1,1,1,linked,linked,310
+get_ibs_op_count,unrecorded,1,1,1,1,1,linked,linked,313
+get_idle_time,unrecorded,1,1,1,1,1,linked,linked,14700
+get_max_files,unrecorded,1,1,1,1,1,linked,linked,12875
+get_mmap_base,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in get_mmap_base at line 2149186104,2476
+get_next_ino,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,13490
+get_nr_dirty_inodes,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#4 ('__ebpfos_read_relative_64_a8'),13509
+get_nr_inodes,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_64_a8'),13507
+get_params,unrecorded,1,0,0,0,0,entry_prepare,emit: address_field_layout,4733
+get_pi_state,unrecorded,1,0,0,1,0,program_load,The sequence of 8193 jumps is too complex.,6675
+get_rr_interval_fair,unrecorded,1,1,1,1,1,linked,linked,4482
+get_rr_interval_rt,unrecorded,1,1,1,1,1,linked,linked,4605
+get_rtc_noop,unrecorded,1,1,1,1,1,linked,linked,1028
+get_segment_selector,unrecorded,1,1,1,1,1,linked,linked,20908
+get_si_code,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,802
+get_sigframe_size,unrecorded,1,1,1,1,1,linked,linked,753
+get_state_synchronize_rcu,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,5858
+get_state_synchronize_rcu_full,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,5857
+get_state_synchronize_srcu,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'untrusted_ptr_or_null_',5778
+get_taint,unrecorded,1,1,1,1,1,linked,linked,2811
+get_topology_cpu_type,unrecorded,1,1,1,1,1,linked,linked,1474
+get_unused_fd_flags,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in get_unused_fd_flags at line 2148382753,13561
+get_vm_area_page_order,unrecorded,1,1,1,1,1,linked,linked,12342
+get_wchan,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in get_wchan at line 2148205072,4371
+get_zeroed_page_noprof,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12421
+getboottime64,unrecorded,1,1,1,1,1,linked,linked,6422
+gfp_pfmemalloc_allowed,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in gfp_pfmemalloc_allowed,12502
+gid_cmp,unrecorded,1,1,1,1,1,linked,linked,4110
+glc_limit_period,unrecorded,1,0,0,1,0,program_load,R2 invalid mem access 'mem_or_null',359
+gov_attr_set_init,unrecorded,1,1,1,1,1,linked,linked,19977
+group_balance_cpu,unrecorded,1,1,1,1,1,linked,linked,4907
+group_close_release,unrecorded,1,1,1,1,1,linked,linked,18859
+group_open_release,unrecorded,1,1,1,1,1,linked,linked,18851
+groups_search,unrecorded,1,1,1,1,1,linked,linked,4113
+guid_gen,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15176
+gup_fast_folio_allowed,unrecorded,1,0,0,0,0,provider-imports-0-0,incompatible compiled packet transport: shmem_write_begin,11882
+gup_signal_pending,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in gup_signal_pending at line 2149161770,11870
+handle_irq_desc,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,5342
+has_capability_noaudit,unrecorded,1,0,0,0,0,provider-imports-0-3,incompatible logical source prototype: __probestub_cap_capable physical=0 discarded=0 registers=1 complete=1 source=1,3115
+has_pid_permissions,unrecorded,1,0,0,0,0,entry_prepare,emit: address_field_layout,14527
+has_target_index,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'scalar',19953
+hash_contains_ip,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,6837
+have_governor_per_policy,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'scalar',19872
+hex_to_bin,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,15387
+hid_compare_device_paths,unrecorded,1,0,0,1,0,program_load,"R7 pointer arithmetic on mem_or_null prohibited, null-check it first",20314
+hid_hw_close,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,20311
+hid_hw_open,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,20310
+hid_match_one_id,unrecorded,1,1,1,1,1,linked,linked,20275
+hid_parser_reserved,unrecorded,1,1,1,1,1,linked,linked,20281
+hidinput_calc_abs_res,unrecorded,1,1,1,1,1,linked,linked,20345
+hidinput_handle_scroll,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,20350
+hmac_sha224,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15463
+hmac_sha224_final,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15462
+hmac_sha256,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15458
+hmac_sha256_final,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15457
+housekeeping_enabled,unrecorded,1,1,1,1,1,linked,linked,4809
+hpet_readl,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,2296
+hpet_resume_counter,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2294
+hrtimer_active,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'untrusted_ptr_or_null_',6340
+hrtimer_bases_first,unrecorded,1,1,1,1,1,linked,linked,6346
+hrtimer_cancel,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6365
+hrtimer_cb_get_time,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6364
+hrtimer_forward,unrecorded,1,1,1,1,1,linked,linked,6363
+hrtimer_sleeper_start_expires,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6355
+hrtimers_prepare_cpu,unrecorded,1,0,0,1,0,program_load,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,6378
+hsw_limit_period,unrecorded,1,1,1,1,1,linked,linked,366
+hub6_serial_in,unrecorded,1,1,1,1,1,linked,linked,18288
+hub6_serial_out,unrecorded,1,1,1,1,1,linked,linked,18295
+hung_up_tty_compat_ioctl,unrecorded,1,1,1,1,1,linked,linked,17583
+hung_up_tty_fasync,unrecorded,1,1,1,1,1,linked,linked,17585
+hung_up_tty_ioctl,unrecorded,1,1,1,1,1,linked,linked,17582
+hung_up_tty_poll,unrecorded,1,1,1,1,1,linked,linked,17581
+hung_up_tty_read,unrecorded,1,1,1,1,1,linked,linked,17579
+hung_up_tty_write,unrecorded,1,1,1,1,1,linked,linked,17580
+hw_breakpoint_add,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10735
+hw_breakpoint_del,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10736
+hw_breakpoint_is_used,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_32_a4'),10732
+hw_breakpoint_pmu_read,unrecorded,1,1,1,1,1,linked,linked,1225
+hw_breakpoint_start,unrecorded,1,1,1,1,1,linked,linked,10737
+hw_breakpoint_stop,unrecorded,1,1,1,1,1,linked,linked,10738
+hwp_check_dec,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,20136
+hwp_get_cpu_scaling,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_32_a8'),20138
+hybrid_events_is_visible,unrecorded,1,1,1,1,1,linked,linked,424
+hybrid_format_is_visible,unrecorded,1,1,1,1,1,linked,linked,422
+hybrid_td_is_visible,unrecorded,1,1,1,1,1,linked,linked,425
+hybrid_tsx_is_visible,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#4 ('__ebpfos_read_relative_64_a8_volatile'),423
+i8042_aux_write,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19212
+i8042_enable_mux_ports,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19206
+i8042_lock_chip,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in i8042_lock_chip at line 2147864483,19216
+i8042_panic_blink,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19221
+i8042_pnp_exit,unrecorded,1,0,0,0,0,provider-imports-0-54,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,19185
+i8042_set_mux_mode,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19196
+i8042_shutdown,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19192
+i8042_toggle_aux,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19201
+i8042_unlock_chip,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in i8042_unlock_chip at line 2147864483,19214
+i8042_wait_write,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19199
+i8259A_irq_pending,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1038
+i8259A_shutdown,unrecorded,1,1,1,1,1,linked,linked,1051
+ibs_fetch_lat_is_visible,unrecorded,1,1,1,1,1,linked,linked,326
+ibs_op_dtlb_pgsize_is_visible,unrecorded,1,1,1,1,1,linked,linked,320
+ibs_op_ldlat_is_visible,unrecorded,1,1,1,1,1,linked,linked,321
+ibs_op_rmtsocket_is_visible,unrecorded,1,1,1,1,1,linked,linked,318
+ibs_op_strmst_is_visible,unrecorded,1,1,1,1,1,linked,linked,319
+icl_set_topdown_event_period,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,374
+idle_cpu,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_64_a16'),4722
+idle_dummy,unrecorded,1,1,1,1,1,linked,linked,2759
+iget_failed,unrecorded,1,0,0,0,0,provider-imports-0-2,incompatible logical source prototype: bad_inode_permission physical=1 discarded=0 registers=1 complete=0 source=1,13549
+ihold,unrecorded,1,1,1,1,1,linked,linked,13485
+in_gate_area,unrecorded,1,1,0,1,1,linked,linked,150
+in_gate_area_no_mm,unrecorded,1,1,1,1,1,linked,linked,151
+in_lock_functions,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,5029
+in_sched_functions,unrecorded,1,0,0,1,0,program_load,,4443
+inat_get_last_prefix_id,unrecorded,1,1,1,1,1,linked,linked,20900
+inat_get_opcode_attribute,unrecorded,1,1,1,1,1,linked,linked,20899
+index_update,unrecorded,1,0,0,1,1,linked,linked,15724
+init_cache_level,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_32_a8'),1465
+init_cfs_rq,unrecorded,1,1,1,1,1,linked,linked,4531
+init_cpu_possible,unrecorded,1,1,1,1,1,linked,linked,2915
+init_cpu_present,unrecorded,1,1,1,1,1,linked,linked,2914
+init_dl_bw,unrecorded,1,1,1,1,1,linked,linked,4692
+init_dl_rq,unrecorded,1,0,0,1,1,linked,linked,4693
+init_dl_rq_bw_ratio,unrecorded,1,1,1,1,1,linked,linked,4570
+init_of_cache_level,unrecorded,1,1,1,1,1,linked,linked,19049
+init_rt_rq,unrecorded,1,0,0,1,1,linked,linked,4577
+init_scattered_cpuid_features,unrecorded,1,0,0,1,1,linked,linked,1472
+init_spectral_chicken,unrecorded,1,1,1,1,1,linked,linked,1718
+init_srcu_struct,unrecorded,1,0,0,0,0,provider-imports-0-10,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,5777
+init_srcu_struct_fast,unrecorded,1,0,0,0,0,provider-imports-0-10,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,5776
+init_srcu_struct_fast_updown,unrecorded,1,0,0,0,0,provider-imports-0-10,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,5775
+inode_add_bytes,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12993
+inode_dio_finished,unrecorded,1,1,1,1,1,linked,linked,13476
+inode_get_bytes,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12992
+inode_init_owner,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in inode_init_owner at line 2148358965,13472
+inode_just_drop,unrecorded,1,1,1,1,1,linked,linked,13471
+inode_lru_list_add,unrecorded,1,0,0,0,0,provider-imports-0-1,incompatible logical source prototype: list_lru_add physical=1 discarded=0 registers=1 complete=0 source=1,13510
+inode_maybe_inc_iversion,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 33,13924
+inode_needs_sync,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'untrusted_ptr_or_null_',13470
+inode_query_iversion,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 10,13923
+inode_set_bytes,unrecorded,1,1,1,1,1,linked,linked,12991
+inode_set_flags,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 20,13465
+inode_sub_bytes,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12990
+inode_update_time,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,13431
+input_default_getkeycode,unrecorded,1,1,1,1,1,linked,linked,19282
+input_dev_poller_finalize,unrecorded,1,1,1,1,1,linked,linked,19366
+input_dev_poller_stop,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19368
+input_device_enabled,unrecorded,1,1,1,1,1,linked,linked,19297
+input_free_minor,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19291
+input_get_new_minor,unrecorded,1,0,0,0,0,provider-imports-0-6,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,19289
+input_get_poll_interval,unrecorded,1,1,1,1,1,linked,linked,19365
+input_handle_events_null,unrecorded,1,1,1,1,1,linked,linked,19279
+input_match_device_id,unrecorded,1,1,1,1,1,linked,linked,19275
+input_mt_report_finger_count,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19350
+input_poller_attrs_visible,unrecorded,1,1,1,1,1,linked,linked,19369
+input_reset_device,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in input_reset_device,19269
+input_scancode_to_scalar,unrecorded,1,1,1,1,1,linked,linked,19268
+input_seq_stop,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in input_seq_stop at line 2147864483,19334
+input_set_timestamp,unrecorded,1,1,1,1,1,linked,linked,19263
+insert_resource,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3040
+insn_array_alloc_check,unrecorded,1,1,1,1,1,linked,linked,9420
+insn_array_delete_elem,unrecorded,1,1,1,1,1,linked,linked,9425
+insn_array_map_direct_value_addr,unrecorded,1,1,1,1,1,linked,linked,9427
+insn_array_mem_usage,unrecorded,1,1,1,1,1,linked,linked,9428
+insn_def_regno,unrecorded,1,1,1,1,1,linked,linked,9468
+insn_get_effective_ip,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,20920
+insn_get_length,unrecorded,1,0,0,1,0,program_load,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",20937
+insn_get_modrm_reg_off,unrecorded,1,1,1,1,1,linked,linked,20911
+insn_get_modrm_rm_off,unrecorded,1,1,1,1,1,linked,linked,20910
+insn_has_rep_prefix,unrecorded,1,0,0,1,0,program_load,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",20905
+insn_rip_relative,unrecorded,1,0,0,1,0,program_load,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",20930
+instance_hash,unrecorded,1,1,1,1,1,linked,linked,9076
+int_seq_stop,unrecorded,1,1,1,1,1,linked,linked,14691
+int_sqrt,unrecorded,1,1,1,1,1,linked,linked,15423
+intel_event_sysfs_show,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,350
+intel_find_matching_signature,unrecorded,1,1,1,1,1,linked,linked,1745
+intel_get_arch_pebs_data_config,unrecorded,1,1,1,1,1,linked,linked,540
+intel_get_platform_id,unrecorded,1,1,1,1,1,linked,linked,1747
+intel_pebs_aliases_core2,unrecorded,1,1,1,1,1,linked,linked,356
+intel_pebs_aliases_ivb,unrecorded,1,1,1,1,1,linked,linked,363
+intel_pebs_aliases_skl,unrecorded,1,1,1,1,1,linked,linked,368
+intel_pebs_aliases_snb,unrecorded,1,1,1,1,1,linked,linked,362
+intel_perf_event_update_pmc,unrecorded,1,1,1,1,1,linked,linked,565
+intel_pmu_assign_event,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,394
+intel_pmu_aux_output_match,unrecorded,1,1,1,1,1,linked,linked,479
+intel_pmu_check_counters_mask,unrecorded,1,1,1,1,1,linked,linked,386
+intel_pmu_check_period,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,478
+intel_pmu_disable_bts,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,534
+intel_pmu_enable_acr,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,361
+intel_pmu_enable_bts,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,533
+intel_pmu_event_map,unrecorded,1,1,1,1,1,linked,linked,470
+intel_pmu_filter,unrecorded,1,0,0,0,0,entry_site,emitted_native_contract_argument_0,376
+intel_pmu_is_acr_group,unrecorded,1,1,1,1,1,linked,linked,434
+intel_pmu_large_pebs_flags,unrecorded,1,1,1,1,1,linked,linked,432
+intel_pmu_lbr_disable_all,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,592
+intel_pmu_lbr_reset,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,581
+intel_pmu_lbr_reset_32,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,579
+intel_pmu_lbr_reset_64,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,580
+intel_pmu_pebs_add,unrecorded,1,0,0,1,0,program_load,arg#1 fixed memory cannot erase typed write authority,542
+intel_pmu_pebs_del,unrecorded,1,0,0,1,0,program_load,arg#1 fixed memory cannot erase typed write authority,545
+intel_pmu_pebs_disable_all,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,549
+intel_pmu_pebs_enable_all,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,548
+intel_pmu_save_and_restart,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,348
+intel_pmu_set_period,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,468
+intel_pmu_setup_lbr_filter,unrecorded,1,0,0,1,0,program_load,R6 invalid mem access 'trusted_ptr_or_null_',598
+intel_pmu_v6_addr_offset,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,393
+intel_pstate_cpu_exit,unrecorded,1,1,1,1,1,linked,linked,20111
+intel_pstate_update_perf_limits,unrecorded,1,1,1,1,1,linked,linked,20105
+intel_pstate_verify_cpu_policy,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,20104
+intel_pt_handle_vmx,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,692
+intel_pt_validate_cap,unrecorded,1,1,1,1,1,linked,linked,689
+intel_set_tfa,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,447
+intel_tfa_commit_scheduling,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,371
+intel_unlock_cpuid_leafs,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1699
+internal_add_timer,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6310
+intlog10,unrecorded,1,1,1,1,1,linked,linked,15421
+intlog2,unrecorded,1,1,1,1,1,linked,linked,15420
+invalid_folio_referenced_vma,unrecorded,1,1,1,1,1,linked,linked,12225
+invalid_migration_vma,unrecorded,1,1,1,1,1,linked,linked,12245
+invalid_mkclean_vma,unrecorded,1,1,1,1,1,linked,linked,12201
+io_idle,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,17263
+io_schedule,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in io_schedule at line 2148205072,4350
+io_schedule_finish,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in io_schedule_finish at line 2148205072,4429
+io_schedule_prepare,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in io_schedule_prepare at line 2148205072,4428
+io_schedule_timeout,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in io_schedule_timeout at line 2148205072,4349
+io_serial_in,unrecorded,1,1,1,1,1,linked,linked,18283
+io_serial_out,unrecorded,1,1,1,1,1,linked,linked,18290
+ioapic_irq_get_chip_state,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,2214
+ioapic_suspend,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2171
+ioapic_zap_locks,unrecorded,1,1,1,1,1,linked,linked,2206
+iomem_fs_init_fs_context,unrecorded,1,0,0,0,0,provider-imports-0-4,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,3054
+iomem_is_exclusive,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3080
+iommu_shutdown_noop,unrecorded,1,1,1,1,1,linked,linked,1012
+ioperm_active,unrecorded,1,1,1,1,1,linked,linked,1432
+ioport_unmap,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,15495
+iov_iter_single_seg_count,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,15182
+iput_not_last,unrecorded,1,1,1,1,1,linked,linked,13452
+irq_activate,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5490
+irq_activate_and_startup,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5449
+irq_affinity_list_proc_show,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5587
+irq_affinity_proc_show,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5590
+irq_calc_affinity_vectors,unrecorded,1,1,1,1,1,linked,linked,5607
+irq_can_move_in_process_context,unrecorded,1,1,1,1,1,linked,linked,5602
+irq_chip_pm_get,unrecorded,1,1,1,1,1,linked,linked,5503
+irq_chip_pm_put,unrecorded,1,1,1,1,1,linked,linked,5504
+irq_default_primary_handler,unrecorded,1,1,1,1,1,linked,linked,5367
+irq_disable,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5494
+irq_domain_associate_many,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5559
+irq_domain_reset_irq_data,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,5537
+irq_domain_translate_onecell,unrecorded,1,1,1,1,1,linked,linked,5534
+irq_domain_translate_twocell,unrecorded,1,1,1,1,1,linked,linked,5533
+irq_domain_translate_twothreecell,unrecorded,1,1,1,1,1,linked,linked,5532
+irq_effective_aff_list_proc_show,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5581
+irq_effective_aff_proc_show,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5580
+irq_enter,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in irq_enter at line 2149357733,3008
+irq_enter_rcu,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in irq_enter_rcu at line 2149357733,3007
+irq_force_affinity,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5399
+irq_forced_secondary_handler,unrecorded,1,1,1,1,1,linked,linked,5370
+irq_fpu_usable,unrecorded,1,1,1,1,1,linked,linked,1349
+irq_free_descs,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in irq_free_descs,5316
+irq_get_nr_irqs,unrecorded,1,1,1,1,1,linked,linked,5315
+irq_lock_sparse,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in irq_lock_sparse at line 2147864483,5339
+irq_matrix_allocated,unrecorded,1,1,1,1,1,linked,linked,5668
+irq_matrix_available,unrecorded,1,1,1,1,1,linked,linked,5666
+irq_matrix_remove_reserved,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5660
+irq_matrix_reserved,unrecorded,1,1,1,1,1,linked,linked,5667
+irq_nested_primary_handler,unrecorded,1,1,1,1,1,linked,linked,5369
+irq_resend_init,unrecorded,1,1,1,1,1,linked,linked,5439
+irq_set_affinity,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5391
+irq_set_default_domain,unrecorded,1,1,1,1,1,linked,linked,5524
+irq_set_irq_type,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,5442
+irq_set_msi_desc,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5488
+irq_set_msi_desc_off,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,5487
+irq_set_nr_irqs,unrecorded,1,1,1,1,1,linked,linked,5314
+irq_shutdown_and_deactivate,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5493
+irq_unlock_sparse,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in irq_unlock_sparse at line 2147864483,5340
+irq_update_affinity_desc,unrecorded,1,1,1,1,1,linked,linked,5414
+irq_work_claim,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,8247
+irq_work_needs_cpu,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,8251
+irq_work_run,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,8243
+irq_work_sync,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in irq_work_sync,8242
+irq_work_tick,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,8252
+is_ISA_range,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,1013
+is_acpi_data_node,unrecorded,1,0,0,0,0,provider-imports-0-52,incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,16397
+is_acpi_device_node,unrecorded,1,0,0,0,0,provider-imports-0-52,incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,16368
+is_acquire_function,unrecorded,1,1,1,1,1,linked,linked,8728
+is_bad_inode,unrecorded,1,1,1,0,0,provider-imports-0-0,incompatible logical source prototype: bad_inode_permission physical=1 discarded=0 registers=1 complete=0 source=1,13548
+is_bound_to_driver,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#1 ('is_bound_to_driver'),18816
+is_bpf_text_address,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,8341
+is_current_namespace,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in is_current_namespace at line 2149358986,14248
+is_empty_dir_inode,unrecorded,1,0,0,0,0,provider-imports-0-0,incompatible logical source prototype: empty_dir_setattr physical=1 discarded=0 registers=1 complete=0 source=1,13949
+is_endbr,unrecorded,1,1,1,1,1,linked,linked,1185
+is_free_buddy_page,unrecorded,1,1,1,1,0,program_load,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,12420
+is_ftrace_trampoline,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6907
+is_hpet_enabled,unrecorded,1,1,1,1,1,linked,linked,2279
+is_intel_pt_event,unrecorded,1,1,1,1,1,linked,linked,694
+is_mergeable_anon_vma,unrecorded,1,1,1,1,1,linked,linked,12373
+is_printk_cpu_sync_owner,unrecorded,1,1,1,1,1,linked,linked,5237
+is_printk_force_console,unrecorded,1,1,1,1,1,linked,linked,5247
+is_printk_legacy_deferred,unrecorded,1,1,1,1,1,linked,linked,5252
+is_private_mmio_noop,unrecorded,1,1,1,1,1,linked,linked,1017
+is_ptr_cast_function,unrecorded,1,1,1,1,1,linked,linked,8727
+is_range_tree_set,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 91,9863
+is_rlimit_overlimit,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 40,4099
+is_software_node,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,19083
+is_string_insn,unrecorded,1,1,1,1,0,program_load,Caller passes invalid args into func#1 ('is_string_insn'),20919
+is_swbp_insn,unrecorded,1,1,1,1,1,linked,linked,10751
+is_swiotlb_active,unrecorded,1,1,1,1,1,linked,linked,6134
+is_swiotlb_allocated,unrecorded,1,1,1,1,1,linked,linked,6133
+is_tracing_stopped,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7358
+is_trap_insn,unrecorded,1,1,1,1,1,linked,linked,10750
+is_valid_bugaddr,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,759
+is_valid_gup_args,unrecorded,1,1,1,1,1,linked,linked,11877
+is_visible,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,170
+is_vmalloc_addr,unrecorded,1,0,0,1,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,12329
+is_vmalloc_or_module_addr,unrecorded,1,0,0,1,0,program_load,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,12328
+is_x86_event,unrecorded,1,1,1,1,1,linked,linked,210
+iter_div_u64_rem,unrecorded,1,1,1,1,1,linked,linked,15416
+its_return_thunk,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,1611
+jiffies64_to_msecs,unrecorded,1,1,1,1,1,linked,linked,6211
+jiffies64_to_nsecs,unrecorded,1,1,1,1,1,linked,linked,6210
+jiffies_64_to_clock_t,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,6209
+jiffies_read,unrecorded,1,1,1,1,1,linked,linked,6509
+jiffies_to_clock_t,unrecorded,1,1,1,1,1,linked,linked,6208
+jiffies_to_timespec64,unrecorded,1,1,1,1,1,linked,linked,6207
+k_ascii,unrecorded,1,1,1,1,1,linked,linked,17909
+k_cons,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17905
+k_lock,unrecorded,1,0,0,1,0,program_load,R2 invalid mem access 'scalar',17910
+k_lowercase,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17911
+kbd_match,unrecorded,1,1,1,1,1,linked,linked,17891
+kernel_fpu_end,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1346
+kernel_param_lock,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in kernel_param_lock at line 2147864483,3633
+kernel_param_unlock,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in kernel_param_unlock at line 2147864483,3632
+kernel_text_address,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3596
+kernfs_activate_one,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14832
+kernfs_active,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14833
+kernfs_break_active_protection,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14846
+kernfs_get,unrecorded,1,1,1,1,1,linked,linked,14812
+kernfs_root_flags,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14835
+kernfs_should_drain_open_files,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14861
+kernfs_statfs,unrecorded,1,1,1,1,1,linked,linked,14775
+kernfs_test_super,unrecorded,1,1,1,1,0,program_load,Caller passes invalid args into func#1 ('kernfs_test_super'),14782
+kernfs_unbreak_active_protection,unrecorded,1,1,1,1,1,linked,linked,14847
+kfunc_desc_cmp_by_id_off,unrecorded,1,1,1,1,1,linked,linked,8594
+kfunc_desc_cmp_by_imm_off,unrecorded,1,1,1,1,1,linked,linked,9462
+kill_anon_super,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12929
+kmem_cache_charge,unrecorded,1,1,1,1,1,linked,linked,12641
+kmem_cache_flags,unrecorded,1,1,1,1,1,linked,linked,12658
+kmem_cache_sheaf_size,unrecorded,1,1,1,1,1,linked,linked,12672
+kmem_cache_size,unrecorded,1,1,1,1,1,linked,linked,11800
+kmsg_release,unrecorded,1,1,1,1,1,linked,linked,14766
+knc_pmu_disable_all,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,569
+knc_pmu_enable_all,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,570
+knc_pmu_enable_event,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,571
+knc_pmu_event_map,unrecorded,1,1,1,1,1,linked,linked,573
+knl_get_aperf_mperf_shift,unrecorded,1,1,1,1,1,linked,linked,20122
+ksoftirqd_should_run,unrecorded,1,1,1,1,1,linked,linked,3005
+kstrtobool,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,15413
+kstrtoint,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,15411
+kstrtos16,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,15407
+kstrtos8,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,15404
+kstrtou16,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,15402
+kstrtou8,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,15400
+kstrtouint,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,15398
+kswapd_clear_hopeless,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11328
+kswapd_test_hopeless,unrecorded,1,1,1,1,1,linked,linked,11349
+kswapd_try_clear_hopeless,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in kswapd_try_clear_hopeless at line 2149405723,11327
+ksys_ioperm,unrecorded,1,1,1,1,1,linked,linked,952
+kthread_bind_mask,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3708
+kthread_cancel_delayed_work_sync,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3693
+kthread_cancel_work_sync,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3691
+kthread_fetch_affinity,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3696
+kthread_freezable_should_stop,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in kthread_freezable_should_stop at line 2149229969,3678
+kthread_is_per_cpu,unrecorded,1,1,1,1,1,linked,linked,3710
+kthread_mod_delayed_work,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3675
+kthread_queue_work,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3667
+kthread_should_park,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in kthread_should_park at line 2149229969,3666
+kthread_should_stop,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in kthread_should_stop at line 2149229969,3665
+kthread_should_stop_or_park,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in kthread_should_stop_or_park at line 2149229969,3705
+kthreads_online_cpu,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3699
+kthreads_update_housekeeping,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3714
+ktime_add_safe,unrecorded,1,1,1,1,1,linked,linked,6338
+ktime_expiry_to_cycles,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 25,6438
+ktime_get_boot_fast_ns,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6420
+ktime_get_boottime,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6552
+ktime_get_boottime_ns,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10618
+ktime_get_clock_ts64,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6419
+ktime_get_clocktai_ns,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10619
+ktime_get_coarse_real_ts64,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 20,6418
+ktime_get_coarse_real_ts64_mg,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 10,6451
+ktime_get_coarse_ts64,unrecorded,1,0,0,1,0,program_load,arg#0 fixed memory cannot erase typed write authority,6417
+ktime_get_coarse_with_offset,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 21,6416
+ktime_get_ntp_seconds,unrecorded,1,1,1,1,1,linked,linked,6456
+ktime_get_real,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6551
+ktime_get_real_ns,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10620
+ktime_get_real_seconds,unrecorded,1,1,1,1,1,linked,linked,6411
+ktime_get_resolution_ns,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 16,6409
+ktime_get_seconds,unrecorded,1,1,1,1,1,linked,linked,6408
+ktime_get_tai_fast_ns,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6404
+ktime_mono_to_any,unrecorded,1,1,1,1,1,linked,linked,6400
+ktime_real_to_base_clock,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 58,6399
+ktimerd_should_run,unrecorded,1,1,1,1,1,linked,linked,3002
+l_stop,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in l_stop at line 2147864483,7241
+ladder_reflect,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'trusted_ptr_or_null_',20244
+lapic_get_maxlvt,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2002
+lapic_next_deadline,unrecorded,1,1,1,1,0,program_load,kfunc btf_id 28986 is not registered as a KOperation,2014
+lapic_next_event,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2015
+lapic_shutdown,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,2028
+lapic_timer_broadcast,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2018
+lapic_timer_set_oneshot,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2017
+lapic_timer_set_periodic,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2016
+lapic_timer_shutdown,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2013
+lbr_from_signext_quirk_wr,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,582
+lbr_is_visible,unrecorded,1,1,1,1,1,linked,linked,418
+lcm,unrecorded,1,1,0,1,0,program_load,BPF program is too large. Processed 1000001 insn,15419
+lcm_not_zero,unrecorded,1,1,0,1,0,program_load,BPF program is too large. Processed 1000001 insn,15418
+ldsem_down_read_trylock,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 14,17794
+ldsem_wake,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17797
+legacy_pic_int_noop,unrecorded,1,1,1,1,1,linked,linked,1042
+legacy_pic_irq_pending_noop,unrecorded,1,1,1,1,1,linked,linked,1044
+legacy_pic_noop,unrecorded,1,1,1,1,1,linked,linked,1041
+legacy_pic_probe,unrecorded,1,1,1,1,1,linked,linked,1043
+legacy_pic_uint_noop,unrecorded,1,1,1,1,1,linked,linked,1040
+legacy_pm_power_off,unrecorded,0,0,0,0,0,types,unresolved indirect call in legacy_pm_power_off: void () missing_btf_prototype no_function_targets unclosed_callback_storage unsupported_callback_storage_user line=648,4049
+linked_regs_pack,unrecorded,1,1,1,1,0,program_load,Caller passes invalid args into func#1 ('linked_regs_pack'),8678
+list_lru_count_node,unrecorded,1,1,1,1,1,linked,linked,11842
+list_lru_count_one,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11841
+local_clock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4802
+local_touch_nmi,unrecorded,1,1,1,1,1,linked,linked,992
+lock_device_hotplug,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in lock_device_hotplug at line 2147864483,18623
+lock_device_hotplug_sysfs,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in lock_device_hotplug_sysfs at line 2149419743,18475
+lock_vector_lock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2107
+lockdep_assert_cpus_held,unrecorded,1,1,1,1,1,linked,linked,2840
+lockref_mark_dead,unrecorded,1,1,0,0,0,entry_site,no_entry_trace_site,15078
+log_buf_len_get,unrecorded,1,1,1,1,1,linked,linked,5207
+lookup_one_common,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,13166
+lpit_read_residency_count_address,unrecorded,1,1,1,1,1,linked,linked,16414
+lru_add_drain,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11172
+lru_add_drain_all,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11186
+lru_add_drain_per_cpu,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11188
+lru_cache_disable,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11189
+lruvec_lru_size,unrecorded,1,0,0,1,0,program_load,The sequence of 8193 jumps is too complex.,11335
+m_stop,unrecorded,1,0,0,0,0,entry_prepare,emit: native_entry_identity,13750
+mach_reboot_fixups,unrecorded,1,1,1,1,1,linked,linked,1875
+machine_emergency_restart,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,1883
+machine_halt,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,1885
+machine_power_off,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,1877
+machine_restart,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,1884
+machine_shutdown,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,1882
+make_vfsgid,unrecorded,1,1,1,1,1,linked,linked,14332
+make_vfsuid,unrecorded,1,1,1,1,1,linked,linked,14331
+map_check_no_btf,unrecorded,1,1,1,1,1,linked,linked,8519
+map_kernel_pages_prepare,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'trusted_ptr_or_null_',11976
+map_lsapic_id,unrecorded,1,1,1,0,0,entry_prepare,emit: result_register_type,16240
+map_seq_stop,unrecorded,1,1,1,1,1,linked,linked,8844
+mapping_evict_folio,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11204
+mark_ptr_not_null_reg,unrecorded,1,0,0,0,0,entry_prepare,emit: logical_argument_layout,8681
+mark_reg_invalid,unrecorded,1,1,1,0,0,entry_prepare,emit: address_field_layout,8712
+mask_8259A,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1034
+mask_8259A_irq,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1032
+mask_and_ack_8259A,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1045
+mask_lapic_irq,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2235
+match_any,unrecorded,1,1,1,1,1,linked,linked,16104
+match_id,unrecorded,1,1,1,1,1,linked,linked,1064
+match_smt,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#5 ('__ebpfos_read_relative_32_a4'),1917
+match_u64,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,15092
+match_uint,unrecorded,1,1,0,0,0,entry_site,no_entry_trace_site,15091
+maximum_alignment,unrecorded,1,1,1,1,0,program_load,Caller passes invalid args into func#1 ('maximum_alignment'),14432
+may_open_dev,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'untrusted_ptr_or_null_',13228
+may_write_xattr,unrecorded,1,1,1,1,1,linked,linked,13809
+mayday_cursor_func,unrecorded,1,1,0,1,1,linked,linked,3392
+mbox_chan_tx_slots_available,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,20377
+mem16_serial_in,unrecorded,1,1,1,1,1,linked,linked,18286
+mem32_serial_in,unrecorded,1,1,1,1,1,linked,linked,18285
+mem32be_serial_in,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'scalar',18284
+mem_is_visible,unrecorded,1,0,0,1,0,program_load,,428
+mem_lseek,unrecorded,1,1,1,1,1,linked,linked,14522
+mem_open,unrecorded,1,0,0,0,0,provider-imports-0-41,incompatible logical source prototype: mt_destroy_walk physical=1 discarded=0 registers=0 complete=0 source=1,14560
+mem_section_usage_size,unrecorded,1,1,1,1,1,linked,linked,12701
+mem_serial_in,unrecorded,1,1,1,1,1,linked,linked,18287
+memalloc_apply_gfp_scope,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in memalloc_apply_gfp_scope,12271
+memalloc_restore_scope,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in memalloc_restore_scope at line 2149499635,12348
+memfd_folio_has_extra_refs,unrecorded,1,1,1,1,0,program_load,Caller passes invalid args into func#1 ('memfd_folio_has_extra_refs'),12745
+memmap_boot_pages_add,unrecorded,1,1,1,1,1,linked,linked,11529
+memmap_pages_add,unrecorded,1,1,1,1,1,linked,linked,11530
+memory_block_size_bytes,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2413
+memtype_free,unrecorded,1,1,1,1,1,linked,linked,2625
+memtype_free_io,unrecorded,1,1,1,1,1,linked,linked,2631
+memtype_reserve,unrecorded,1,1,1,1,1,linked,linked,2624
+memtype_reserve_io,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,2629
+microcode_bsp_syscore_resume,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1738
+migrate_task_rq_fair,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4470
+mincore_hugetlb,unrecorded,1,1,0,1,1,linked,linked,12025
+misc_minor_alloc,unrecorded,1,0,0,0,0,provider-imports-0-6,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,18424
+misc_seq_stop,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in misc_seq_stop at line 2147864483,18431
+mlock_drain_local,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12028
+mlock_drain_remote,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12030
+mm_compute_batch,unrecorded,1,1,1,1,1,linked,linked,11599
+mm_trace_rss_stat,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12003
+mmap_action_prepare,unrecorded,1,0,0,1,0,program_load,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",11458
+mmap_address_hint_valid,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in mmap_address_hint_valid at line 2149186104,2477
+mmap_read_lock_maybe_expand,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12104
+mmap_zero_private_success,unrecorded,1,1,1,1,1,linked,linked,18372
+mmput,unrecorded,1,0,0,0,0,provider-imports-0-27,incompatible logical source prototype: mt_destroy_walk physical=1 discarded=0 registers=0 complete=0 source=1,2716
+mnt_get_count,unrecorded,1,1,1,1,1,linked,linked,13632
+mnt_get_writers,unrecorded,1,1,1,1,1,linked,linked,13635
+mnt_idmap_put,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14328
+mnt_may_suid,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in mnt_may_suid at line 2148511066,13748
+mnt_ns_loop,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in mnt_ns_loop at line 2148511066,13664
+mnt_release_group_id,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,13667
+mod_addr_comp,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7309
+mod_delayed_work_on,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: opcode=STI; effect instruction requires its lowering: STI in mod_delayed_work_on at line 1826413,3447
+mod_timer,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6322
+mod_timer_pending,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6321
+mp_irqdomain_activate,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2248
+mp_irqdomain_deactivate,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2249
+mp_irqdomain_ioapic_idx,unrecorded,1,1,1,1,1,linked,linked,2246
+mprotect_folio_pte_batch,unrecorded,1,1,1,1,1,linked,linked,12126
+msleep,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6394
+msleep_interruptible,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in msleep_interruptible at line 2147937786,6393
+msr_clear_bit,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15812
+msr_event_add,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,332
+msr_event_del,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,333
+msr_event_init,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,331
+msr_event_start,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,334
+msr_event_stop,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,335
+msr_event_update,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,336
+msr_set_bit,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15811
+mutex_get_owner,unrecorded,1,1,1,1,1,linked,linked,4984
+mutex_init_generic,unrecorded,1,1,1,1,1,linked,linked,4982
+mutex_is_locked,unrecorded,1,1,1,1,1,linked,linked,4981
+mutex_lock_killable,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in mutex_lock_killable at line 2147864483,4973
+mutex_spin_on_owner,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in mutex_spin_on_owner at line 2147864483,4968
+n_null_read,unrecorded,1,1,1,1,1,linked,linked,17816
+n_null_write,unrecorded,1,1,1,1,1,linked,linked,17817
+name_to_int,unrecorded,1,1,1,1,1,linked,linked,14703
+native_apic_icr_read,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2001
+native_apic_icr_write,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2000
+native_apic_mem_read,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,2252
+native_cpu_disable,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1944
+native_machine_shutdown,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,1876
+native_play_dead,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1949
+native_sched_clock_from_tsc,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1250
+native_send_call_func_single_ipi,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2085
+native_set_fixmap,unrecorded,1,0,0,0,0,provider-imports-0-16,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,2495
+native_smp_send_reschedule,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2084
+native_write_cr0,unrecorded,1,1,0,0,0,entry_site,no_entry_trace_site,1491
+native_write_cr4,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,1495
+nbcon_allow_unsafe_takeover,unrecorded,1,1,1,1,1,linked,linked,5277
+nbcon_enter_unsafe,unrecorded,1,0,0,1,0,program_load,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",5260
+nbcon_exit_unsafe,unrecorded,1,0,0,1,0,program_load,"R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",5256
+nbcon_seq_read,unrecorded,1,1,1,1,1,linked,linked,5269
+need_active_balance,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#1 ('need_active_balance'),4511
+need_mlock_drain,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_8_a8'),12031
+next_signal,unrecorded,1,1,1,1,1,linked,linked,3201
+nhm_limit_period,unrecorded,1,1,1,1,1,linked,linked,355
+nmi_cpu_backtrace_handler,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2164
+nmi_raise_cpu_backtrace,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2166
+nmi_uaccess_okay,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in nmi_uaccess_okay at line 2149230442,2537
+no_action,unrecorded,1,1,1,1,1,linked,linked,5352
+no_blink,unrecorded,1,1,1,1,1,linked,linked,2789
+no_open,unrecorded,1,1,1,1,1,linked,linked,13443
+no_serial_in,unrecorded,1,1,1,1,1,linked,linked,18282
+no_serial_out,unrecorded,1,1,1,1,1,linked,linked,18289
+node_dirty_ok,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in node_dirty_ok at line 2149153657,11073
+noirqdebug_setup,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5430
+nonseekable_open,unrecorded,1,1,1,1,1,linked,linked,12764
+noop,unrecorded,1,1,1,1,1,linked,linked,5506
+noop_apic_eoi,unrecorded,1,1,1,1,1,linked,linked,2067
+noop_apic_icr_read,unrecorded,1,1,1,1,1,linked,linked,2076
+noop_apic_icr_write,unrecorded,1,1,1,1,1,linked,linked,2077
+noop_apic_read,unrecorded,1,1,1,1,1,linked,linked,2069
+noop_apic_write,unrecorded,1,1,1,1,1,linked,linked,2068
+noop_direct_IO,unrecorded,1,1,1,1,1,linked,linked,13919
+noop_dirty_folio,unrecorded,1,1,1,1,1,linked,linked,11049
+noop_fsync,unrecorded,1,1,1,1,1,linked,linked,13908
+noop_get_apic_id,unrecorded,1,1,1,1,1,linked,linked,2078
+noop_llseek,unrecorded,1,1,1,1,1,linked,linked,12829
+noop_ret,unrecorded,1,1,1,1,1,linked,linked,5505
+noop_send_IPI,unrecorded,1,1,1,1,1,linked,linked,2070
+noop_send_IPI_all,unrecorded,1,1,1,1,1,linked,linked,2074
+noop_send_IPI_allbutself,unrecorded,1,1,1,1,1,linked,linked,2073
+noop_send_IPI_mask,unrecorded,1,1,1,1,1,linked,linked,2071
+noop_send_IPI_mask_allbutself,unrecorded,1,1,1,1,1,linked,linked,2072
+noop_send_IPI_self,unrecorded,1,1,1,1,1,linked,linked,2075
+noop_wakeup_secondary_cpu,unrecorded,1,1,1,1,1,linked,linked,2079
+nop_trace_init,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7605
+nop_trace_reset,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7606
+not_visible,unrecorded,1,1,1,1,1,linked,linked,232
+note_interrupt,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5433
+notify_cpu_starting,unrecorded,1,0,0,0,0,provider-imports-0-198,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,2907
+notify_hwp_interrupt,unrecorded,1,1,0,1,1,linked,linked,20169
+notsupp_get_next_key,unrecorded,1,1,1,1,1,linked,linked,9456
+nr_context_switches,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_64_a64'),4411
+nr_context_switches_cpu,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_64_a64'),4410
+nr_free_buffer_pages,unrecorded,1,1,0,1,0,program_load,"invalid access to map value, value_size=4672 off=4680 size=4",12418
+nr_iowait,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_32_a4_volatile'),4413
+nr_iowait_cpu,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_32_a4_volatile'),4412
+nr_processes,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_64_a8'),2724
+nr_running,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_32_a64'),4409
+ns2usecs,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7338
+ns_capable,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3114
+ns_capable_noaudit,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3113
+ns_capable_setid,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3111
+ns_cmp,unrecorded,1,1,1,1,0,program_load,Caller passes invalid args into func#1 ('ns_cmp'),3924
+ns_cmp_owner,unrecorded,1,1,1,1,0,program_load,Caller passes invalid args into func#1 ('ns_cmp_owner'),3926
+ns_cmp_unified,unrecorded,1,1,1,1,0,program_load,Caller passes invalid args into func#1 ('ns_cmp_unified'),3925
+ns_match,unrecorded,1,0,0,1,0,program_load,R9 invalid mem access 'scalar',14247
+ns_tree_node_empty,unrecorded,1,1,1,1,1,linked,linked,3920
+ns_tree_node_init,unrecorded,1,1,1,1,1,linked,linked,3918
+ns_tree_root_init,unrecorded,1,1,1,1,1,linked,linked,3919
+nsec_to_clock_t,unrecorded,1,1,1,1,1,linked,linked,6226
+nsecs_to_jiffies,unrecorded,1,1,1,1,1,linked,linked,6202
+nsecs_to_jiffies64,unrecorded,1,1,1,1,1,linked,linked,6203
+nsecs_to_usecs,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7349
+nsfs_export_permission,unrecorded,1,1,1,1,1,linked,linked,14256
+nsfs_get_root,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14239
+ntp_adjtimex,unrecorded,1,1,1,1,1,linked,linked,6464
+ntp_clear,unrecorded,1,1,1,1,1,linked,linked,6458
+ntp_get_next_leap,unrecorded,1,1,1,1,1,linked,linked,6460
+ntp_tick_length,unrecorded,1,1,1,1,1,linked,linked,6459
+null_lseek,unrecorded,1,1,1,1,1,linked,linked,18363
+num_digits,unrecorded,1,1,1,1,1,linked,linked,20939
+oom_killer_enable,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11018
+oops_begin,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: opcode=CLI; effect instruction requires its lowering: CLI in oops_begin at line 1134726,964
+our_mnt,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in our_mnt at line 2148511066,13746
+p4d_clear_huge,unrecorded,1,1,1,1,1,linked,linked,2497
+p4d_set_huge,unrecorded,1,1,1,1,1,linked,linked,2496
+p6_pmu_disable_all,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,635
+p6_pmu_enable_all,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,636
+p6_pmu_enable_event,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,637
+p6_pmu_event_map,unrecorded,1,1,1,1,1,linked,linked,639
+page_address_in_vma,unrecorded,1,1,1,1,1,linked,linked,12221
+page_offline_begin,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11457
+page_offline_end,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11456
+page_offline_freeze,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11495
+page_offline_thaw,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11496
+page_writeback_cpu_online,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11091
+pagemap_open,unrecorded,1,0,0,0,0,provider-imports-0-41,incompatible logical source prototype: mt_destroy_walk physical=1 discarded=0 registers=0 complete=0 source=1,14475
+panic_in_progress,unrecorded,1,1,1,1,1,linked,linked,2796
+panic_on_other_cpu,unrecorded,1,1,1,1,1,linked,linked,2795
+panic_on_this_cpu,unrecorded,1,1,1,1,1,linked,linked,2794
+panic_reset,unrecorded,1,1,1,1,1,linked,linked,2793
+panic_smp_self_stop,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 3,2788
+panic_try_start,unrecorded,1,1,1,1,1,linked,linked,2792
+parameqn,unrecorded,1,1,1,1,1,linked,linked,3650
+paravirt_set_sched_clock,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,1252
+parse_omr_data_source,unrecorded,1,1,1,1,1,linked,linked,518
+pat_enabled,unrecorded,1,1,1,1,1,linked,linked,2619
+path_noexec,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'untrusted_ptr_or_null_',13043
+pci_biosrom_size,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1065
+pcpu_block_update,unrecorded,1,1,1,1,1,linked,linked,11679
+pcpu_chunk_refresh_hint,unrecorded,1,0,0,1,0,program_load,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",11680
+pcpu_next_fit_region,unrecorded,1,1,1,1,1,linked,linked,11695
+pcpu_next_md_free_region,unrecorded,1,1,1,1,1,linked,linked,11681
+pcpu_nr_pages,unrecorded,1,1,1,1,1,linked,linked,11710
+pde_put,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14605
+pebs_update_adaptive_cfg,unrecorded,1,1,1,1,1,linked,linked,541
+percpu_is_read_locked,unrecorded,1,1,1,1,1,linked,linked,5018
+percpu_ref_noop_confirm_switch,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,15289
+perf_addr_filter_vma_adjust,unrecorded,1,1,1,1,1,linked,linked,10572
+perf_adjust_period,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,10409
+perf_arch_guest_misc_flags,unrecorded,1,1,1,1,1,linked,linked,227
+perf_arch_misc_flags,unrecorded,1,1,1,1,1,linked,linked,228
+perf_aux_output_flag,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'trusted_ptr_or_null_',10687
+perf_check_microcode,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,222
+perf_ctx_unlock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10450
+perf_event__header_size,unrecorded,1,0,0,1,0,program_load,R5 invalid mem access 'scalar',10472
+perf_event__id_header_size,unrecorded,1,1,1,1,1,linked,linked,10616
+perf_event_account_interrupt,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10599
+perf_event_aux_pause,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,10398
+perf_event_delayed_put,unrecorded,1,1,1,1,1,linked,linked,10644
+perf_event_disable_inatomic,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10550
+perf_event_free_task,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10643
+perf_event_header__init_id,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10576
+perf_event_idx_default,unrecorded,1,1,1,1,1,linked,linked,10483
+perf_event_itrace_started,unrecorded,1,1,1,1,1,linked,linked,10598
+perf_event_nop_int,unrecorded,1,1,1,1,1,linked,linked,10482
+perf_event_overflow,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10600
+perf_event_set_output,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in perf_event_set_output,10613
+perf_event_throttle,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,10410
+perf_event_unthrottle,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,10455
+perf_event_update_time,unrecorded,1,0,0,1,0,program_load,R2 invalid mem access 'scalar',10466
+perf_event_validate_size,unrecorded,1,1,1,1,1,linked,linked,10614
+perf_events_lapic_init,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,218
+perf_exclude_event,unrecorded,1,1,1,1,1,linked,linked,10601
+perf_get_aux_event,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,10615
+perf_get_hw_event_config,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,230
+perf_get_x86_pmu_capability,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,229
+perf_ibs_check_period,unrecorded,1,1,1,1,1,linked,linked,309
+perf_ibs_event_update,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,311
+perf_ibs_read,unrecorded,1,1,1,1,1,linked,linked,308
+perf_ibs_set_period,unrecorded,1,1,1,1,1,linked,linked,312
+perf_instruction_pointer,unrecorded,1,1,0,1,0,program_load,math between map_value pointer and register with unbounded min value is not allowed,10575
+perf_misc_flags,unrecorded,1,1,1,1,1,linked,linked,10574
+perf_mmap_may_split,unrecorded,1,1,1,1,1,linked,linked,10636
+perf_mmap_pfn_mkwrite,unrecorded,1,1,1,1,1,linked,linked,10637
+perf_output_end,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10698
+perf_perm_irq_work_exit,unrecorded,1,1,1,1,1,linked,linked,922
+perf_pmu_nop_int,unrecorded,1,1,1,1,1,linked,linked,10480
+perf_pmu_nop_txn,unrecorded,1,1,1,1,1,linked,linked,10479
+perf_pmu_nop_void,unrecorded,1,1,1,1,1,linked,linked,10481
+perf_prepare_header,unrecorded,1,1,1,1,1,linked,linked,10577
+perf_reboot,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10657
+perf_reg_abi,unrecorded,1,1,1,1,1,linked,linked,2331
+perf_reg_validate,unrecorded,1,1,1,1,1,linked,linked,2330
+perf_reg_value,unrecorded,1,1,1,1,1,linked,linked,2329
+perf_sample_event_took,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10546
+perf_sched_delayed,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in perf_sched_delayed,10435
+perf_swevent_event,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10385
+perf_swevent_overflow,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10395
+perf_swevent_read,unrecorded,1,1,1,1,1,linked,linked,10392
+perf_swevent_set_period,unrecorded,1,0,0,1,0,program_load,The sequence of 8193 jumps is too complex.,10396
+perf_swevent_start,unrecorded,1,1,1,1,1,linked,linked,10390
+perf_swevent_stop,unrecorded,1,1,1,1,1,linked,linked,10391
+perf_unpin_context,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10521
+pfnmap_setup_cachemode,unrecorded,1,1,1,1,1,linked,linked,2634
+pfnmap_untrack,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2636
+pgprot2cachemode,unrecorded,1,1,1,1,1,linked,linked,2355
+pgprot_writecombine,unrecorded,1,1,1,1,1,linked,linked,2618
+pgprot_writethrough,unrecorded,1,1,1,1,1,linked,linked,2617
+phys_mem_access_prot,unrecorded,1,1,1,1,1,linked,linked,2632
+phys_mem_access_prot_allowed,unrecorded,1,1,1,1,1,linked,linked,2633
+phys_package_first_cpu,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_32_a8'),17241
+physflat_acpi_madt_oem_check,unrecorded,1,1,1,1,1,linked,linked,2254
+physflat_get_apic_id,unrecorded,1,1,1,1,1,linked,linked,2255
+physflat_probe,unrecorded,1,1,1,1,1,linked,linked,2253
+pid_child_should_wake,unrecorded,1,1,1,0,0,entry_prepare,emit: address_field_layout,2940
+pid_delete_dentry,unrecorded,1,1,1,1,1,linked,linked,14529
+pid_nr_ns,unrecorded,1,1,1,1,1,linked,linked,3548
+pid_table_root_set_ownership,unrecorded,1,1,1,1,1,linked,linked,3561
+pid_update_inode,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14528
+pidfs_export_permission,unrecorded,1,1,1,1,1,linked,linked,14376
+pidfs_get_root,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14346
+pidfs_prepare_pid,unrecorded,1,1,1,1,1,linked,linked,14347
+pidfs_setattr,unrecorded,1,1,1,1,1,linked,linked,14368
+pipe_clear_nowait,unrecorded,1,0,0,0,0,entry_prepare,emit: logical_argument_layout,14169
+pipe_double_lock,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in pipe_double_lock,13068
+pipe_lock,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in pipe_lock at line 2147864483,13058
+pipe_to_null,unrecorded,1,1,1,1,1,linked,linked,18373
+pipe_unlock,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in pipe_unlock at line 2147864483,13057
+pit_next_event,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,20259
+pit_set_oneshot,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,20258
+pit_set_periodic,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,20260
+pit_shutdown,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,20261
+place_entity,unrecorded,1,0,0,1,0,program_load,arg#0 fixed memory cannot erase typed write authority,4519
+platform_dev_attrs_visible,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,18792
+platform_device_put,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,18806
+platform_device_unregister,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,18796
+platform_dma_cleanup,unrecorded,1,1,1,1,1,linked,linked,18790
+platform_dma_configure,unrecorded,1,1,1,1,1,linked,linked,18789
+platform_driver_unregister,unrecorded,1,0,0,0,0,provider-imports-0-50,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,18795
+platform_power_off_notify,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,4013
+platform_probe_fail,unrecorded,1,1,1,1,1,linked,linked,18791
+play_dead_common,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: opcode=CLI; effect instruction requires its lowering: CLI in play_dead_common at line 2098154,1945
+pm_qos_read_value,unrecorded,1,1,1,1,1,linked,linked,5123
+pmd_clear_huge,unrecorded,1,1,1,1,1,linked,linked,2501
+pmd_mkwrite,unrecorded,1,1,1,1,1,linked,linked,2505
+pmd_set_huge,unrecorded,1,1,1,1,1,linked,linked,2499
+pmdp_test_and_clear_young,unrecorded,1,1,1,1,1,linked,linked,2491
+pmu_dev_is_visible,unrecorded,1,1,1,1,1,linked,linked,10487
+pnc_latency_data,unrecorded,1,1,1,1,1,linked,linked,517
+pnp_device_attach,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in pnp_device_attach,17476
+pnp_device_detach,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in pnp_device_detach,17475
+pnp_possible_config,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 103,17486
+pnp_resource_type,unrecorded,1,1,1,1,1,linked,linked,17499
+pnp_test_handler,unrecorded,1,1,1,1,1,linked,linked,17497
+pnp_unregister_driver,unrecorded,1,0,0,0,0,provider-imports-0-50,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,17463
+poll_select_set_timeout,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,13295
+poll_state_synchronize_rcu,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,5856
+poll_state_synchronize_rcu_full,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,5855
+poll_state_synchronize_srcu,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'untrusted_ptr_or_null_',5774
+post_init_entity_util_avg,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,4459
+power_supply_battery_bti_in_range,unrecorded,1,1,1,1,1,linked,linked,19675
+power_supply_battery_info_get_prop,unrecorded,1,1,1,1,1,linked,linked,19651
+power_supply_battery_info_has_prop,unrecorded,1,1,1,1,1,linked,linked,19641
+power_supply_match_device_fwnode,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#1 ('power_supply_match_device_fwnode'),19669
+power_supply_ocv2cap_simple,unrecorded,1,1,1,1,1,linked,linked,19659
+power_supply_put,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19657
+power_supply_reg_notifier,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19656
+power_supply_temp2resist_simple,unrecorded,1,1,1,1,1,linked,linked,19636
+power_supply_unreg_notifier,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19635
+power_supply_vbat2ri,unrecorded,1,1,1,1,1,linked,linked,19630
+prandom_u32_state,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,15101
+prb_first_valid_seq,unrecorded,1,0,0,1,0,program_load,arg#0 fixed memory cannot erase typed write authority,5307
+prb_next_seq,unrecorded,1,0,0,1,0,program_load,arg#0 fixed memory cannot erase typed write authority,5308
+prb_record_text_space,unrecorded,1,1,1,1,1,linked,linked,5310
+preempt_schedule_common,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in preempt_schedule_common at line 2148205072,4344
+preempt_schedule_irq,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: opcode=STI; effect instruction requires its lowering: STI in preempt_schedule_irq,4420
+preempt_schedule_notrace,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in preempt_schedule_notrace at line 2148205072,4342
+prefcore_visibility,unrecorded,1,1,1,1,1,linked,linked,20028
+prepare_to_swait_event,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in prepare_to_swait_event,4795
+prepare_to_swait_exclusive,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in prepare_to_swait_exclusive,4794
+prepare_to_wait,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in prepare_to_wait,4793
+prepare_to_wait_event,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in prepare_to_wait_event,4792
+prepare_to_wait_exclusive,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in prepare_to_wait_exclusive,4791
+print_cfs_stats,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4532
+print_dl_rq,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4878
+print_dl_stats,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4718
+print_rt_rq,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4877
+print_rt_stats,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4620
+printk_force_console_enter,unrecorded,1,1,1,1,1,linked,linked,5245
+printk_force_console_exit,unrecorded,1,1,1,1,1,linked,linked,5246
+printk_legacy_allow_panic_sync,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5216
+printk_percpu_data_ready,unrecorded,1,1,1,1,1,linked,linked,5205
+printk_timed_ratelimit,unrecorded,1,1,1,1,1,linked,linked,5176
+prio_changed_fair,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4480
+prio_changed_idle,unrecorded,1,1,0,1,1,linked,linked,4755
+prio_changed_stop,unrecorded,1,1,0,1,1,linked,linked,4942
+privileged_wrt_inode_uidgid,unrecorded,1,1,1,1,1,linked,linked,3119
+probe_8259A,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1037
+probe_sched_switch,unrecorded,1,1,0,0,0,entry_prepare,emit: logical_argument_layout,7538
+probe_sched_wakeup,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in probe_sched_wakeup at line 2148306228,7537
+proc_alloc_inum,unrecorded,1,0,0,0,0,provider-imports-0-6,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,14637
+proc_flush_pid,unrecorded,1,0,0,0,0,provider-imports-0-81,incompatible logical source prototype: list_lru_del physical=1 discarded=0 registers=1 complete=0 source=1,14595
+proc_free_inum,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14638
+proc_misc_d_delete,unrecorded,1,1,1,1,1,linked,linked,14621
+proc_misc_d_revalidate,unrecorded,1,1,1,1,1,linked,linked,14620
+proc_net_d_revalidate,unrecorded,1,1,1,1,1,linked,linked,14622
+proc_ns_file,unrecorded,1,0,0,1,0,program_load,,14244
+proc_oom_score,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14544
+proc_sched_set_task,unrecorded,1,1,1,1,1,linked,linked,4881
+proc_set_size,unrecorded,1,1,1,1,1,linked,linked,14612
+proc_set_user,unrecorded,1,1,1,1,1,linked,linked,14611
+proc_sys_delete,unrecorded,1,1,1,1,1,linked,linked,14748
+proc_sys_revalidate,unrecorded,1,1,1,1,1,linked,linked,14746
+proc_tgid_stat,unrecorded,1,0,0,0,0,provider-imports-0-68,incompatible logical source prototype: mt_destroy_walk physical=1 discarded=0 registers=0 complete=0 source=1,14647
+proc_tid_stat,unrecorded,1,0,0,0,0,provider-imports-0-68,incompatible logical source prototype: mt_destroy_walk physical=1 discarded=0 registers=0 complete=0 source=1,14645
+proc_uint_k2u_conv,unrecorded,1,1,1,1,1,linked,linked,3090
+process_shares_mm,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 25,11016
+profile_class_registered,unrecorded,1,1,1,1,1,linked,linked,17346
+profile_pc,unrecorded,1,1,1,1,1,linked,linked,945
+prog_fd_array_sys_lookup_elem,unrecorded,1,1,1,1,1,linked,linked,9311
+propagation_would_overmount,unrecorded,1,1,1,1,1,linked,linked,14138
+prot_none_test,unrecorded,1,1,1,1,1,linked,linked,12130
+ps2_is_keyboard_id,unrecorded,1,1,1,1,1,linked,linked,19241
+ps2pp_attr_set_smartscroll,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19594
+ps2pp_set_smartscroll,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19589
+psmouse_fast_reconnect,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19435
+psmouse_reconnect,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19434
+psmouse_report_standard_buttons,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19466
+psmouse_report_standard_motion,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19467
+psmouse_reset,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19449
+psmouse_set_resolution,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19462
+pt_buffer_fini_topa,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,660
+pt_event_addr_filters_validate,unrecorded,1,1,1,1,1,linked,linked,659
+pt_event_read,unrecorded,1,1,1,1,1,linked,linked,655
+pt_regs_offset,unrecorded,1,1,1,1,1,linked,linked,20906
+pte_mkwrite,unrecorded,1,1,1,1,1,linked,linked,2504
+ptep_clear_flush_young,unrecorded,1,1,1,1,1,linked,linked,2492
+ptep_set_access_flags,unrecorded,1,1,1,1,1,linked,linked,2489
+ptep_test_and_clear_young,unrecorded,1,1,1,1,1,linked,linked,2490
+ptrace_disable,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1423
+ptrace_fill_bp_fields,unrecorded,1,1,1,1,1,linked,linked,1434
+ptrace_get_debugreg,unrecorded,1,1,1,0,0,entry_prepare,emit: address_field_layout,1426
+ptrace_may_access,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3129
+ptrace_trap_notify,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3177
+ptrace_triggered,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ptrace_triggered at line 2148325614,1435
+pty_show_fdinfo,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17840
+pty_write_room,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'untrusted_ptr_or_null_',17830
+pud_clear_huge,unrecorded,1,1,1,1,1,linked,linked,2500
+pud_set_huge,unrecorded,1,1,1,1,1,linked,linked,2498
+push_dl_tasks,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4670
+push_rt_tasks,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4611
+put_device,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,18489
+put_filesystem,unrecorded,1,1,1,1,1,linked,linked,13605
+put_pipe_info,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,13076
+put_prev_task_dl,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4642
+put_prev_task_idle,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4750
+putconsxy,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,18074
+queue_delayed_work_on,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3445
+queue_stack_map_alloc_check,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,9375
+queue_stack_map_delete_elem,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,9381
+queue_stack_map_get_next_key,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,9378
+queue_stack_map_mem_usage,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,9385
+queue_stack_map_update_elem,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,9380
+queue_work_node,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3442
+queue_work_on,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3427
+quiet_vmstat,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11531
+quirk_system_pci_resources,unrecorded,1,1,1,1,1,linked,linked,17532
+raise_ktimers_thread,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3021
+ramfs_show_options,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14980
+random_online_cpu,unrecorded,1,0,0,1,0,program_load,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,18413
+random_prepare_cpu,unrecorded,1,0,0,1,0,program_load,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,18409
+random_read_iter,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,18416
+random_write_iter,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,18417
+randomize_page,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11489
+randomize_stack_top,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in randomize_stack_top at line 2149220431,11488
+range_tree_find,unrecorded,1,1,1,1,1,linked,linked,9859
+range_tree_init,unrecorded,1,1,1,1,1,linked,linked,9867
+range_within,unrecorded,1,1,1,1,1,linked,linked,9515
+raw_irqentry_exit_cond_resched,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in raw_irqentry_exit_cond_resched at line 2147935528,6143
+raw_tp_prog_is_valid_access,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,8046
+raw_tp_writable_prog_is_valid_access,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,8048
+rb_cpu_sync,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7133
+rb_event_length,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7056
+rbm_stop,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7110
+rcu_accelerate_cbs,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5822
+rcu_accelerate_cbs_unlocked,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5820
+rcu_advance_cbs,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5824
+rcu_all_qs,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5854
+rcu_async_hurry,unrecorded,1,1,1,1,1,linked,linked,5711
+rcu_async_relax,unrecorded,1,1,1,1,1,linked,linked,5710
+rcu_async_should_hurry,unrecorded,1,1,1,1,1,linked,linked,5709
+rcu_barrier_callback,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5796
+rcu_core_si,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5918
+rcu_cpu_beenfullyonline,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_8_a1_volatile'),5903
+rcu_cpu_kthread_park,unrecorded,1,0,0,1,0,program_load,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,5879
+rcu_cpu_kthread_setup,unrecorded,1,0,0,1,0,program_load,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,5878
+rcu_cpu_kthread_should_run,unrecorded,1,1,1,1,1,linked,linked,5876
+rcu_cpu_online,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_64_a8'),5900
+rcu_cpu_stall_reset,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,5924
+rcu_early_boot_tests,unrecorded,1,1,1,1,1,linked,linked,5732
+rcu_end_inkernel_boot,unrecorded,1,1,1,1,1,linked,linked,5730
+rcu_exp_batches_completed,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,5852
+rcu_exp_jiffies_till_stall_check,unrecorded,1,1,1,1,1,linked,linked,5805
+rcu_expedite_gp,unrecorded,1,1,1,1,1,linked,linked,5706
+rcu_get_gp_kthreads_prio,unrecorded,1,1,1,1,1,linked,linked,5850
+rcu_get_gp_seq,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,5849
+rcu_get_gpwrap_count,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_32_a8_volatile'),5848
+rcu_gp_is_expedited,unrecorded,1,1,1,1,1,linked,linked,5705
+rcu_gp_is_normal,unrecorded,1,1,1,1,1,linked,linked,5704
+rcu_gp_kthread_wake,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in rcu_gp_kthread_wake at line 2149226642,5815
+rcu_gp_set_torture_wait,unrecorded,1,1,1,1,1,linked,linked,5847
+rcu_gp_slow,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5884
+rcu_gp_slow_unregister,unrecorded,1,1,1,1,1,linked,linked,5845
+rcu_gpnum_ovf,unrecorded,1,1,1,1,1,linked,linked,5825
+rcu_init_geometry,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5912
+rcu_inkernel_boot_has_ended,unrecorded,1,1,1,1,1,linked,linked,5703
+rcu_is_cpu_rrupt_from_idle,unrecorded,1,1,1,1,1,linked,linked,5811
+rcu_is_watching,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5817
+rcu_jiffies_till_stall_check,unrecorded,1,1,1,1,1,linked,linked,5844
+rcu_needs_cpu,unrecorded,1,1,1,1,1,linked,linked,5890
+rcu_panic,unrecorded,1,1,1,1,1,linked,linked,5866
+rcu_read_unlock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,44
+rcu_request_urgent_qs_task,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#3 ('__ebpfos_read_relative_64_a16'),5891
+rcu_segcblist_add_len,unrecorded,1,1,1,1,1,linked,linked,5932
+rcu_segcblist_disable,unrecorded,1,1,1,1,1,linked,linked,5935
+rcu_segcblist_get_seglen,unrecorded,1,1,1,1,1,linked,linked,5930
+rcu_segcblist_inc_len,unrecorded,1,1,1,1,1,linked,linked,5933
+rcu_segcblist_insert_count,unrecorded,1,1,1,1,1,linked,linked,5945
+rcu_segcblist_n_segment_cbs,unrecorded,1,1,1,1,1,linked,linked,5931
+rcu_segcblist_nextgp,unrecorded,1,1,1,1,1,linked,linked,5940
+rcu_segcblist_pend_cbs,unrecorded,1,1,1,1,1,linked,linked,5937
+rcu_segcblist_ready_cbs,unrecorded,1,1,1,1,1,linked,linked,5936
+rcu_set_gpwrap_lag,unrecorded,1,1,1,1,1,linked,linked,5835
+rcu_softirq_qs,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in rcu_softirq_qs at line 2149226642,5888
+rcu_sysrq_end,unrecorded,1,1,1,1,1,linked,linked,5923
+rcu_sysrq_start,unrecorded,1,1,1,1,1,linked,linked,5922
+rcu_tasks_be_rude,unrecorded,1,1,1,1,1,linked,linked,5695
+rcu_tasks_get_gp_data,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,5702
+rcu_tasks_is_holdout,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#5 ('__ebpfos_read_relative_64_a8'),5727
+rcu_tasks_postgp,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5726
+rcu_tasks_pregp_step,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5722
+rcu_tasks_rude_get_gp_data,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,5701
+rcu_test_sync_prims,unrecorded,1,1,1,1,1,linked,linked,5731
+rcu_unexpedite_gp,unrecorded,1,1,1,1,1,linked,linked,5697
+rcu_watching_zero_in_eqs,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_32_a4_volatile'),5889
+rcuref_get_slowpath,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,15339
+rcuref_put_slowpath,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,15338
+rcutorture_gather_gp_seqs,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,5833
+rcutorture_get_gp_data,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,5832
+rcutree_dead_cpu,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,5908
+rcutree_dying_cpu,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_64_a8'),5909
+read_cr0,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,808
+read_current_timer,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,20898
+read_iter_null,unrecorded,1,1,1,1,1,linked,linked,18375
+read_iter_zero,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in read_iter_zero at line 2149193947,18365
+read_null,unrecorded,1,1,1,1,1,linked,linked,18374
+read_persistent_clock64,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,1281
+read_tsc,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,1228
+recalc_sigpending,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in recalc_sigpending at line 2149186901,3166
+recalc_sigpending_tsk,unrecorded,1,1,1,0,0,entry_prepare,emit: logical_argument_layout,3167
+recalibrate_cpu_khz,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,1235
+reciprocal_value,unrecorded,1,1,1,1,1,linked,linked,15425
+reciprocal_value_adv,unrecorded,1,1,1,1,1,linked,linked,15424
+refcount_dec_if_one,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,15334
+refcount_dec_not_one,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,15333
+refcount_warn_saturate,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,15332
+refresh_vm_stats,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11541
+register_acpi_notifier,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,16329
+register_die_notifier,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3959
+register_keyboard_notifier,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17887
+register_oom_notifier,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11009
+register_reboot_notifier,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4011
+register_restart_handler,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4010
+register_syscore,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in register_syscore,18732
+register_vmap_purge_notifier,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12327
+register_vt_notifier,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17978
+regset_fpregs_active,unrecorded,1,1,1,1,1,linked,linked,1371
+regset_xregset_fpregs_active,unrecorded,1,1,1,1,1,linked,linked,1372
+release_child_resources,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3065
+release_evntsel_nmi,unrecorded,1,1,1,1,1,linked,linked,1791
+release_perfctr_nmi,unrecorded,1,1,1,1,1,linked,linked,1790
+release_thread,unrecorded,1,1,1,1,1,linked,linked,733
+remap_pfn_range,unrecorded,1,0,0,0,0,provider-imports-0-12,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,11969
+remap_pfn_range_complete,unrecorded,1,0,0,0,0,provider-imports-0-12,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,12012
+remap_pfn_range_prepare,unrecorded,1,0,0,1,0,program_load,R6 invalid mem access 'trusted_ptr_or_null_',12011
+remap_verify_area,unrecorded,1,1,1,1,1,linked,linked,14341
+request_resource,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3024
+resched_cpu,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4368
+resched_curr,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4366
+resched_curr_lazy,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4367
+reserve_evntsel_nmi,unrecorded,1,1,1,1,1,linked,linked,1789
+reserve_perfctr_nmi,unrecorded,1,1,1,1,1,linked,linked,1788
+resource_alignment,unrecorded,1,1,1,1,1,linked,linked,3076
+restart_nmi,unrecorded,1,1,1,1,1,linked,linked,991
+restore_boot_irq_mode,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,2224
+retbleed_return_thunk,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,1616
+retire_sysctl_set,unrecorded,1,1,1,1,1,linked,linked,14737
+return_run,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7669
+rgb_background,unrecorded,1,1,1,1,0,program_load,Caller passes invalid args into func#1 ('rgb_background'),18064
+rgb_foreground,unrecorded,1,1,1,1,0,program_load,Caller passes invalid args into func#1 ('rgb_foreground'),18062
+ring_buffer_bytes_cpu,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7090
+ring_buffer_change_overwrite,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ring_buffer_change_overwrite,7089
+ring_buffer_commit_overrun_cpu,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7088
+ring_buffer_dropped_events_cpu,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7085
+ring_buffer_entries,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7082
+ring_buffer_entries_cpu,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7081
+ring_buffer_event_time_stamp,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7101
+ring_buffer_iter_dropped,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7074
+ring_buffer_iter_empty,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,7070
+ring_buffer_max_event_size,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7066
+ring_buffer_normalize_time_stamp,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7065
+ring_buffer_nr_dirty_pages,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7102
+ring_buffer_overrun_cpu,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7063
+ring_buffer_overruns,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7062
+ring_buffer_read_events_cpu,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7059
+ring_buffer_record_disable,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7050
+ring_buffer_record_enable,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7048
+ring_buffer_record_is_on,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7121
+ring_buffer_record_is_on_cpu,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7123
+ring_buffer_record_is_set_on,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7122
+ring_buffer_record_off,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7046
+ring_buffer_record_on,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7045
+ring_buffer_set_time_stamp_abs,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7117
+ring_buffer_size,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7036
+ring_buffer_subbuf_order_get,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7035
+ring_buffer_subbuf_size_get,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7025
+ring_buffer_time_stamp,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,7024
+ring_buffer_time_stamp_abs,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7118
+ringbuf_map_delete_elem,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,9406
+ringbuf_map_get_next_key,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,9403
+ringbuf_map_mem_usage,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,9409
+ringbuf_map_update_elem,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,9405
+rng_is_initialized,unrecorded,1,1,1,1,1,linked,linked,18389
+round_jiffies,unrecorded,1,1,1,1,1,linked,linked,6320
+round_jiffies_relative,unrecorded,1,1,1,1,1,linked,linked,6319
+round_jiffies_up,unrecorded,1,1,1,1,1,linked,linked,6318
+round_jiffies_up_relative,unrecorded,1,1,1,1,1,linked,linked,6317
+round_pipe_size,unrecorded,1,1,1,1,1,linked,linked,13095
+round_up_default_nslabs,unrecorded,1,1,1,1,1,linked,linked,6112
+rq_offline_fair,unrecorded,1,1,1,1,1,linked,linked,4473
+rq_online_fair,unrecorded,1,1,1,1,1,linked,linked,4472
+rt_mutex_base_init,unrecorded,1,1,1,1,1,linked,linked,5083
+rt_mutex_futex_trylock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5086
+rt_mutex_post_schedule,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in rt_mutex_post_schedule at line 2148205072,4424
+rt_mutex_postunlock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5090
+rt_mutex_pre_schedule,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in rt_mutex_pre_schedule at line 2148205072,4422
+rt_mutex_schedule,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in rt_mutex_schedule at line 2148205072,4423
+rt_task_fits_capacity,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,4588
+rtc_cmos_read,unrecorded,1,1,1,1,1,linked,linked,1275
+rtc_cmos_write,unrecorded,1,1,1,1,1,linked,linked,1274
+rtc_month_days,unrecorded,1,1,1,1,1,linked,linked,19622
+rtc_time64_to_tm,unrecorded,1,1,1,1,1,linked,linked,19621
+rtc_tm_to_time64,unrecorded,1,1,1,1,1,linked,linked,19619
+rtc_valid_tm,unrecorded,1,1,1,1,1,linked,linked,19618
+rtc_year_days,unrecorded,1,1,1,1,1,linked,linked,19617
+rto_next_cpu,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 25,4583
+run_ksoftirqd,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: opcode=CLI; effect instruction requires its lowering: CLI in run_ksoftirqd,3006
+run_ktimerd,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: opcode=CLI; effect instruction requires its lowering: CLI in run_ktimerd,3003
+rw_verify_area,unrecorded,1,1,1,1,1,linked,linked,12821
+s32ton,unrecorded,1,1,1,1,1,linked,linked,20294
+s_stop,unrecorded,1,1,1,0,0,entry_prepare,emit: native_entry_identity,6761
+saved_cmdlines_stop,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7562
+saved_tgids_stop,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7557
+scalar32_min_max_add,unrecorded,1,1,1,1,1,linked,linked,8691
+scalar32_min_max_sub,unrecorded,1,1,1,1,1,linked,linked,8806
+scalar_min_max_add,unrecorded,1,1,1,1,1,linked,linked,8692
+scalar_min_max_sub,unrecorded,1,1,1,1,1,linked,linked,8807
+scale64_check_overflow,unrecorded,1,1,1,1,1,linked,linked,6425
+sched_balance_trigger,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4530
+sched_cancel_fork,unrecorded,1,1,1,1,1,linked,linked,4397
+sched_cgroup_fork,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,4396
+sched_clear_itmt_support,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in sched_clear_itmt_support,2334
+sched_clock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1253
+sched_clock_cpu,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4789
+sched_clock_idle_sleep_event,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4788
+sched_clock_idle_wakeup_event,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4786
+sched_clock_stable,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,4864
+sched_clock_tick,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4787
+sched_clock_tick_stable,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: opcode=CLI; effect instruction requires its lowering: CLI in sched_clock_tick_stable,4869
+sched_cpu_starting,unrecorded,1,0,0,1,0,program_load,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,4439
+sched_cpu_util,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4526
+sched_domains_mutex_lock,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in sched_domains_mutex_lock at line 2147864483,4899
+sched_domains_mutex_unlock,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in sched_domains_mutex_unlock at line 2147864483,4900
+sched_get_rd,unrecorded,1,1,1,1,1,linked,linked,4903
+sched_getaffinity,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in sched_getaffinity at line 2149336078,4741
+sched_post_fork,unrecorded,1,1,1,1,1,linked,linked,4398
+sched_set_fifo,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4552
+sched_set_fifo_low,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4550
+sched_set_fifo_secondary,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4727
+sched_set_itmt_core_prio,unrecorded,1,0,0,1,0,program_load,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,2336
+sched_set_itmt_support,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in sched_set_itmt_support,2333
+sched_set_normal,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4549
+sched_setattr,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4725
+sched_setattr_nocheck,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4541
+sched_setscheduler,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4724
+sched_setscheduler_nocheck,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4726
+sched_task_on_rq,unrecorded,1,1,1,1,1,linked,linked,4370
+sched_update_scaling,unrecorded,1,1,1,1,1,linked,linked,4457
+schedule,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in schedule at line 2148205072,4331
+schedule_idle,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in schedule_idle at line 2148205072,4418
+schedule_preempt_disabled,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4419
+schedule_timeout_idle,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in schedule_timeout_idle,6390
+schedule_timeout_interruptible,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in schedule_timeout_interruptible,6389
+schedule_timeout_killable,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in schedule_timeout_killable,6388
+schedule_timeout_uninterruptible,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in schedule_timeout_uninterruptible,6385
+screen_glyph_unicode,unrecorded,1,1,1,1,1,linked,linked,17976
+sd_degenerate,unrecorded,1,1,1,1,0,program_load,Caller passes invalid args into func#1 ('sd_degenerate'),4923
+select_comparison_fn,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7825
+select_estimate_accuracy,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in select_estimate_accuracy at line 2148192710,13294
+select_idle_core,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_64_a8'),4503
+select_task_rq_idle,unrecorded,1,1,1,1,1,linked,linked,4752
+select_task_rq_stop,unrecorded,1,1,1,1,1,linked,linked,4939
+sem_last_holder,unrecorded,1,1,1,1,1,linked,linked,4999
+send_sig_info,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3182
+seq_put_decimal_ull,unrecorded,1,0,0,1,0,program_load,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",13768
+serial8250_console_exit,unrecorded,1,1,1,1,1,linked,linked,18353
+serial8250_early_in,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'scalar',18356
+serial8250_em485_start_tx,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,18342
+serial8250_fifo_wait_for_lsr_thre,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,18340
+serial8250_flush_buffer,unrecorded,1,1,1,1,1,linked,linked,18316
+serial8250_pnp_exit,unrecorded,1,0,0,0,0,provider-imports-0-51,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,18267
+serial8250_rpm_get,unrecorded,1,1,1,1,1,linked,linked,18304
+serial8250_rpm_put,unrecorded,1,1,1,1,1,linked,linked,18303
+serial8250_rx_dma,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,18279
+serial8250_tx_dma,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,18278
+serial8250_verify_port,unrecorded,1,1,1,1,1,linked,linked,18324
+serial_base_ctrl_device_remove,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,18199
+serial_base_ctrl_exit,unrecorded,1,0,0,0,0,provider-imports-0-52,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,18212
+serial_base_driver_unregister,unrecorded,1,0,0,0,0,provider-imports-0-50,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,18198
+serial_base_port_exit,unrecorded,1,0,0,0,0,provider-imports-0-52,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,18224
+serial_ctrl_probe,unrecorded,1,1,1,1,1,linked,linked,18210
+serial_ctrl_register_port,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,18207
+serial_ctrl_remove,unrecorded,1,1,1,1,1,linked,linked,18211
+serial_ctrl_unregister_port,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,18208
+serial_match_port,unrecorded,1,1,1,1,0,program_load,Caller passes invalid args into func#1 ('serial_match_port'),18113
+serial_port_probe,unrecorded,1,1,1,1,1,linked,linked,18222
+serial_port_remove,unrecorded,1,1,1,1,1,linked,linked,18223
+serial_putc,unrecorded,1,0,0,1,0,program_load,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",18360
+serio_close,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,19168
+serio_disconnect_driver,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,19155
+serio_open,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,19166
+serio_reconnect_port,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,19143
+serio_unregister_port,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in serio_unregister_port,19160
+set_anon_super,unrecorded,1,0,0,0,0,provider-imports-0-6,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,12926
+set_anon_super_fc,unrecorded,1,0,0,0,0,provider-imports-0-6,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,12925
+set_cache_aps_delayed_init,unrecorded,1,1,1,1,1,linked,linked,1467
+set_callee_state,unrecorded,1,1,1,0,0,entry_prepare,emit: address_field_layout,8784
+set_cpu_online,unrecorded,1,1,1,1,0,runtime_fault,"Traceback (most recent call last):
+  File ""/var/tmp/ebpfos-wk/work-link-20261026T031352Z/entry-tools/source/tools/rt.py"", line 7, in <module>
+    if __name__=='__main__':main()
+   ",2916
+set_cpu_possible,unrecorded,1,1,1,1,1,linked,linked,2917
+set_cpuid_faulting,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1304
+set_cpus_allowed_common,unrecorded,1,1,1,1,1,linked,linked,4378
+set_cpus_allowed_fair,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4471
+set_create_files_as,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'trusted_ptr_or_null_',3986
+set_current_blocked,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3241
+set_default_d_op,unrecorded,1,0,0,1,0,program_load,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",13328
+set_direct_map_default_noflush,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2609
+set_direct_map_invalid_noflush,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2607
+set_direct_map_valid_noflush,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2611
+set_dumpable,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'trusted_ptr_or_null_',13036
+set_loop_callback_state,unrecorded,1,1,1,0,0,entry_prepare,emit: logical_argument_layout,8720
+set_memory_decrypted,unrecorded,1,1,1,1,1,linked,linked,2578
+set_memory_encrypted,unrecorded,1,1,1,1,1,linked,linked,2577
+set_named_trigger_data,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7874
+set_next_task_idle,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4751
+set_next_task_stop,unrecorded,1,1,1,1,1,linked,linked,4938
+set_normalized_timespec64,unrecorded,1,1,1,1,1,linked,linked,6197
+set_origin,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,17980
+set_personality_ia32,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in set_personality_ia32 at line 2148048675,731
+set_rtc_noop,unrecorded,1,1,1,1,1,linked,linked,1027
+set_security_override,unrecorded,1,1,1,1,1,linked,linked,3985
+set_task_blockstep,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: opcode=CLI; effect instruction requires its lowering: CLI in set_task_blockstep,1441
+set_task_cpu,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,4310
+set_user_nice,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4540
+set_zone_contiguous,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11612
+setup_secondary_APIC_clock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2019
+sg_miter_stop,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in sg_miter_stop at line 2149083071,15144
+sg_nents_for_dma,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,15151
+sha224,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15451
+sha224_final,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15450
+sha224_init,unrecorded,1,1,1,1,1,linked,linked,15449
+sha256,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15448
+sha256_final,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15447
+sha256_finup_2x_is_optimized,unrecorded,1,1,1,1,1,linked,linked,15442
+sha256_init,unrecorded,1,1,1,1,1,linked,linked,15441
+shmem_create,unrecorded,1,0,0,0,0,provider-imports-0-0,incompatible logical source prototype: shmem_mknod physical=1 discarded=0 registers=0 complete=0 source=1,11396
+shmem_error_remove_folio,unrecorded,1,1,1,1,1,linked,linked,11372
+shmem_mapping,unrecorded,1,0,0,0,0,provider-imports-0-0,incompatible compiled packet transport: shmem_write_begin,11375
+shmem_match,unrecorded,1,1,1,1,0,program_load,Caller passes invalid args into func#1 ('shmem_match'),11440
+shmem_show_options,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11436
+shmem_truncate_range,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11360
+shmem_uncharge,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11417
+shmem_writeout,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11359
+should_defer_flush,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12241
+should_flush_tlb,unrecorded,1,0,0,1,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_64_a8'),2525
+shrink_dcache_parent,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,13321
+shrinker_register,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in shrinker_register,11352
+si_meminfo,unrecorded,1,1,1,1,1,linked,linked,11818
+sigaction_compat_abi,unrecorded,1,1,1,1,1,linked,linked,3261
+sigaltstack_size_valid,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in sigaltstack_size_valid at line 2147916824,756
+siginfo_layout,unrecorded,1,1,1,1,1,linked,linked,3173
+signal_setup_done,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in signal_setup_done at line 2149186901,3237
+signal_wake_up_state,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3168
+silvermont_get_scaling,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,20130
+simple_done_creating,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,13910
+simple_ioremap_prepare,unrecorded,1,0,0,1,0,program_load,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",12013
+simple_offset_destroy,unrecorded,1,0,0,0,0,provider-imports-0-3,incompatible logical source prototype: mt_destroy_walk physical=1 discarded=0 registers=0 complete=0 source=1,13942
+simple_offset_init,unrecorded,1,1,1,1,1,linked,linked,13937
+simple_open,unrecorded,1,1,1,1,1,linked,linked,13895
+simple_rmdir,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,13883
+simple_setattr,unrecorded,1,0,0,0,0,provider-imports-0-0,incompatible logical source prototype: setattr_copy physical=1 discarded=0 registers=1 complete=0 source=1,13882
+simple_statfs,unrecorded,1,0,0,1,0,program_load,R3 invalid mem access 'untrusted_ptr_or_null_',13880
+simple_transaction_release,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,13875
+simple_unlink,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,13872
+single_stop,unrecorded,1,1,1,1,1,linked,linked,13758
+single_task_running,unrecorded,1,1,1,1,1,linked,linked,4322
+skb_copy_bits,unrecorded,1,1,1,1,1,linked,linked,8390
+slab_args_unmergeable,unrecorded,1,1,1,1,1,linked,linked,11809
+slab_is_available,unrecorded,1,1,1,1,1,linked,linked,11810
+slab_unmergeable,unrecorded,1,1,1,1,1,linked,linked,11808
+slub_cpu_dead,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in slub_cpu_dead,12687
+slub_cpu_setup,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in slub_cpu_setup,12686
+smp_call_function_single_async,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6724
+smp_kick_mwait_play_dead,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1947
+smp_shutdown_nonboot_cpus,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in smp_shutdown_nonboot_cpus,2906
+smpcfd_dying_cpu,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6744
+software_node_unregister,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19073
+special_mapping_split,unrecorded,1,1,1,1,1,linked,linked,12098
+speculation_ctrl_update,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1302
+speculation_ctrl_update_current,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in speculation_ctrl_update_current at line 2149366084,1306
+speculation_ctrl_update_tif,unrecorded,1,1,1,0,0,entry_prepare,emit: logical_argument_layout,1307
+spurious_kernel_fault_check,unrecorded,1,1,1,1,1,linked,linked,2446
+srcu_batches_completed,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'untrusted_ptr_or_null_',5770
+srcu_init_notifier_head,unrecorded,1,0,0,0,0,provider-imports-0-10,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,3958
+srcu_readers_active,unrecorded,1,1,1,1,1,linked,linked,5780
+srcutorture_get_gp_data,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'untrusted_ptr_or_null_',5766
+srso_alias_return_thunk,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,1614
+srso_return_thunk,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,1615
+stack_map_mem_usage,unrecorded,1,1,1,1,1,linked,linked,9889
+stack_map_update_elem,unrecorded,1,1,1,1,1,linked,linked,9887
+start_poll_synchronize_rcu,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5830
+start_poll_synchronize_rcu_expedited_full,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5828
+start_poll_synchronize_rcu_full,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5827
+start_tty,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17634
+static_call_force_reinit,unrecorded,1,1,1,1,1,linked,linked,10380
+static_call_site_cmp,unrecorded,1,1,1,1,1,linked,linked,10378
+stop_nmi,unrecorded,1,1,1,1,1,linked,linked,990
+stop_tty,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,17633
+stream_open,unrecorded,1,1,1,1,1,linked,linked,12763
+strict_work_handler,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5921
+sugov_effective_cpu_perf,unrecorded,1,1,1,1,1,linked,linked,4872
+sugov_get_util,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4852
+sugov_iowait_apply,unrecorded,1,1,1,1,1,linked,linked,4851
+sugov_iowait_boost,unrecorded,1,1,1,1,1,linked,linked,4849
+sugov_is_governor,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,4874
+super_s_dev_set,unrecorded,1,1,1,1,1,linked,linked,12923
+super_s_dev_test,unrecorded,1,1,1,1,0,program_load,Caller passes invalid args into func#1 ('super_s_dev_test'),12922
+super_trylock_shared,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12920
+swake_up_all_locked,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4889
+swake_up_one,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4783
+swiotlb_dev_init,unrecorded,1,0,0,1,0,program_load,pointer store: stored value is not a BTF pointer,6124
+swiotlb_max_mapping_size,unrecorded,1,1,1,1,1,linked,linked,6132
+swiotlb_size_or_default,unrecorded,1,1,1,1,1,linked,linked,6114
+switched_to_fair,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4479
+switching_from_fair,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,4477
+switching_to_idle,unrecorded,1,1,0,1,1,linked,linked,4754
+switching_to_stop,unrecorded,1,1,0,1,1,linked,linked,4941
+synaptics_detect,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19480
+synaptics_init_smbus,unrecorded,1,1,1,1,1,linked,linked,19510
+sync_filesystem,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,14180
+sync_fs_one_sb,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,14183
+sync_hw_clock,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,6463
+sync_inodes_one_sb,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14182
+sync_lazytime,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,14090
+sync_overcommit_as,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11484
+sync_rcu_exp_done_unlocked,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,5806
+synchronize_rcu_tasks_rude,unrecorded,1,1,1,1,1,linked,linked,5682
+synchronize_srcu_expedited,unrecorded,1,0,0,0,0,provider-imports-0-26,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,5746
+sys_ni_syscall,unrecorded,1,1,1,1,1,linked,linked,3715
+syscall_prog_is_valid_access,unrecorded,1,1,1,0,0,entry_prepare,emit: logical_argument_layout,8576
+sysfs_create_group,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14945
+sysfs_create_link_sd,unrecorded,1,0,0,0,0,provider-imports-0-23,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,14925
+sysfs_update_group,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14937
+t_stop,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in t_stop at line 2147864483,6929
+task_can_attach,unrecorded,1,1,1,1,1,linked,linked,4433
+task_clock_event_init,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10658
+task_clock_event_update,unrecorded,1,0,0,1,0,program_load,no terminating verifier diagnostic (last instruction: instruction),10664
+task_cputime_adjusted,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4538
+task_curr,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,4375
+task_dead_fair,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4476
+task_dump_owner,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14523
+task_fork_dl,unrecorded,1,1,1,1,1,linked,linked,4652
+task_fork_fair,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4475
+task_prio,unrecorded,1,1,1,1,1,linked,linked,4721
+task_sched_runtime,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,4415
+task_set_jobctl_pending,unrecorded,1,1,0,1,1,linked,linked,3180
+task_size_32bit,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in task_size_32bit at line 2149186104,2472
+task_tick_dl,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4651
+task_tick_idle,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4753
+task_tick_stop,unrecorded,1,1,1,1,1,linked,linked,4940
+task_vsize,unrecorded,1,1,1,1,1,linked,linked,14442
+task_woken_dl,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4646
+task_woken_rt,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4598
+task_work_func_match,unrecorded,1,1,1,1,1,linked,linked,3587
+task_work_match,unrecorded,1,1,1,1,1,linked,linked,3589
+task_work_set_notify_irq,unrecorded,1,1,1,1,1,linked,linked,3584
+tasklet_action,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3016
+tasklet_hi_action,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3017
+tasklet_unlock_spin_wait,unrecorded,1,0,0,1,0,program_load,infinite loop detected at insn 8,2985
+td_is_visible,unrecorded,1,1,1,1,1,linked,linked,429
+teardown_percpu_nmi,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,5429
+test_aperfmperf,unrecorded,1,1,1,1,1,linked,linked,338
+test_intel,unrecorded,1,1,1,1,1,linked,linked,339
+test_irperf,unrecorded,1,1,1,1,1,linked,linked,341
+test_keyed_super,unrecorded,1,1,1,1,1,linked,linked,12937
+test_ptsc,unrecorded,1,1,1,1,1,linked,linked,340
+test_single_super,unrecorded,1,1,1,1,1,linked,linked,12933
+test_taint,unrecorded,1,1,1,1,1,linked,linked,2791
+test_therm_status,unrecorded,1,1,1,1,1,linked,linked,342
+text_poke_apply_relocation,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1176
+thermal_clear_package_intr_status,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19841
+thermal_cooling_device_destroy_sysfs,unrecorded,1,1,1,1,1,linked,linked,19809
+thermal_cooling_device_stats_reinit,unrecorded,1,1,1,1,1,linked,linked,19810
+thermal_thresholds_init,unrecorded,1,1,1,1,1,linked,linked,19829
+thermal_trip_is_bound_to_cdev,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in thermal_trip_is_bound_to_cdev,19822
+thermal_zone_device_id,unrecorded,1,1,1,1,1,linked,linked,19742
+thermal_zone_get_offset,unrecorded,1,1,1,1,1,linked,linked,19821
+thermal_zone_get_slope,unrecorded,1,1,1,1,1,linked,linked,19820
+thermal_zone_get_temp,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,19819
+thermal_zone_set_trips,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,19817
+thermal_zone_trip_id,unrecorded,1,1,1,1,1,linked,linked,19818
+tick_assert_timekeeping_handover,unrecorded,1,1,1,1,1,linked,linked,6594
+tick_broadcast_enter,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,20188
+tick_broadcast_exit,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,20191
+tick_broadcast_oneshot_control,unrecorded,1,0,0,1,0,program_load,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",6584
+tick_broadcast_update_freq,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6608
+tick_check_replacement,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6592
+tick_cpu_dying,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6595
+tick_handle_periodic,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6587
+tick_is_broadcast_device,unrecorded,1,1,1,1,1,linked,linked,6607
+tick_is_oneshot_available,unrecorded,1,1,1,1,1,linked,linked,6586
+tick_nohz_user_enter_prepare,unrecorded,1,1,1,0,0,entry_prepare,emit: missing_source_or_native_entry,122
+tick_resume,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6600
+tick_resume_check_broadcast,unrecorded,1,1,1,1,1,linked,linked,6617
+tid_fd_update_inode,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14654
+time64_to_tm,unrecorded,1,1,1,1,1,linked,linked,6522
+timecounter_init,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,6524
+timekeeping_clocksource_has_base,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'scalar',6395
+timekeeping_max_deferment,unrecorded,1,0,0,1,0,program_load,R3 invalid mem access 'scalar',6446
+timekeeping_syscore_resume,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6432
+timekeeping_syscore_suspend,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6431
+timekeeping_valid_for_hres,unrecorded,1,0,0,1,0,program_load,R3 invalid mem access 'scalar',6445
+timer_delete,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6316
+timer_delete_sync,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6315
+timer_delete_sync_try,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6314
+timer_list_stop,unrecorded,1,1,1,1,1,linked,linked,6515
+timer_reduce,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6306
+timer_shutdown,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6304
+timer_shutdown_sync,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6299
+timespec64_to_jiffies,unrecorded,1,1,1,1,1,linked,linked,6195
+tlb_gather_mmu,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12119
+tlb_remove_table_smp_sync,unrecorded,1,1,1,1,1,linked,linked,12112
+tlb_remove_table_sync_rcu,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12113
+tnum_in,unrecorded,1,1,1,1,1,linked,linked,9032
+tnum_is_aligned,unrecorded,1,1,1,1,1,linked,linked,9031
+tnum_overlap,unrecorded,1,1,1,1,1,linked,linked,9028
+tnum_step,unrecorded,1,1,1,1,1,linked,linked,9041
+to_ratio,unrecorded,1,1,1,1,1,linked,linked,4399
+too_many_pipe_buffers_hard,unrecorded,1,1,1,1,1,linked,linked,13071
+too_many_pipe_buffers_soft,unrecorded,1,1,1,1,1,linked,linked,13070
+topology_hotunplug_apic,unrecorded,1,0,0,1,0,program_load,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1684
+topology_is_visible,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,18940
+topology_set_cpu_scale,unrecorded,1,0,0,1,0,program_load,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,18958
+total_mapping_size,unrecorded,1,1,1,1,1,linked,linked,14431
+touchscreen_report_pos,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19382
+touchscreen_set_mt_pos,unrecorded,1,1,1,1,1,linked,linked,19381
+tp_perf_event_destroy,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10393
+tp_prog_is_valid_access,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,8045
+tp_rcu_cond_sync,unrecorded,1,0,0,0,0,provider-imports-0-29,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,6807
+tp_stub_func,unrecorded,1,1,1,1,1,linked,linked,6806
+trace_array_get,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in trace_array_get,7178
+trace_array_put,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in trace_array_put,7161
+trace_clock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6820
+trace_clock_counter,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,6821
+trace_clock_global,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6819
+trace_clock_in_ns,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7350
+trace_clock_jiffies,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,6818
+trace_clock_local,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6817
+trace_clock_x86_tsc,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,2276
+trace_die_panic_handler,unrecorded,1,0,0,0,0,provider-imports-0-6,incompatible logical source prototype: trace_find_next_entry_inc physical=0 discarded=0 registers=1 complete=1 source=0,7399
+trace_event_enable_disable,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7734
+trace_event_read_lock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7429
+trace_event_read_unlock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7430
+trace_event_trigger_enable_disable,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7854
+trace_filter_add_remove_task,unrecorded,1,0,0,0,0,entry_prepare,emit: source_prototype_layout,7522
+trace_find_cmdline,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7547
+trace_find_filtered_pid,unrecorded,1,1,0,0,0,entry_site,no_entry_trace_site,7520
+trace_find_mark,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7424
+trace_find_tgid,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,7549
+trace_ignore_this_task,unrecorded,1,1,0,0,0,entry_site,no_entry_trace_site,7521
+trace_keep_overwrite,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7380
+trace_pid_list_first,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7531
+trace_pid_list_is_set,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,7527
+trace_printk_control,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7515
+trace_probe_log_set_index,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,8173
+trace_syscall_enter,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in trace_syscall_enter at line 2147936353,6165
+trace_syscall_exit,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,6167
+trace_uprobe_is_busy,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,8214
+trace_user_fault_get,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in trace_user_fault_get,7386
+trace_user_fault_put,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in trace_user_fault_put,7387
+tracefs_d_delete,unrecorded,1,1,1,1,1,linked,linked,15009
+tracefs_d_revalidate,unrecorded,1,1,1,1,1,linked,linked,15008
+tracefs_initialized,unrecorded,1,1,1,1,1,linked,linked,15028
+tracefs_show_options,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15015
+traceoff_count_func,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,7895
+traceon_count_func,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,7898
+traceprobe_finish_parse,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,8186
+traceprobe_get_entry_data_size,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,8177
+tracer_tracing_is_on,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7348
+tracing_buffers_may_split,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7233
+tracing_check_open_get_tr,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7340
+tracing_err_log_seq_stop,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in tracing_err_log_seq_stop at line 2147864483,7186
+tracing_gen_ctx_irq_test,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in tracing_gen_ctx_irq_test at line 2149440208,7160
+tracing_is_enabled,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7342
+tracing_is_on,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,7151
+tracing_resize_ring_buffer,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in tracing_resize_ring_buffer,7209
+tracing_snapshot,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7148
+tracing_snapshot_alloc,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,7147
+tracing_start,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7359
+tracing_start_cmdline_record,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7535
+tracing_start_tgid_record,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7543
+tracing_stop,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7360
+tracing_stop_cmdline_record,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7541
+tracing_stop_tgid_record,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7544
+trackpoint_is_attr_visible,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,19601
+trackpoint_power_on_reset,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19598
+trackpoint_reconnect,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19596
+trackpoint_sync,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19599
+trackpoint_update_bit,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19605
+tramp_mremap,unrecorded,1,1,1,1,1,linked,linked,2304
+tree_contains_unbindable,unrecorded,1,0,0,0,0,entry_site,no_entry_trace_site,13720
+trie_check_btf,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,9351
+trie_mem_usage,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,9352
+trigger_stop,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in trigger_stop at line 2147864483,7904
+trivial_online,unrecorded,1,1,1,1,1,linked,linked,18960
+truncate_inode_folio,unrecorded,1,0,0,0,0,provider-imports-0-5,incompatible compiled packet transport: shmem_write_begin,11211
+truncate_inode_pages,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11201
+truncate_inode_pages_final,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11200
+truncate_setsize,unrecorded,1,0,0,0,0,provider-imports-0-46,incompatible compiled packet transport: shmem_write_begin,11192
+try_release_thread_stack_to_cache,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2727
+try_to_free_mem_cgroup_pages,unrecorded,1,1,1,1,1,linked,linked,11346
+try_to_wake_up,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,4302
+try_to_writeback_inodes_sb,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14101
+try_wait_for_completion,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4782
+tsc_cs_enable,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,1229
+tsc_resume,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1230
+tsc_save_sched_clock_state,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1256
+tsc_sync_check_timer_fn,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1952
+tsk_fork_get_node,unrecorded,1,1,1,1,1,linked,linked,3703
+tsx_ap_init,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1706
+tsx_clear_cpuid,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1703
+tsx_dev_mode_disable,unrecorded,1,1,0,1,1,linked,linked,1702
+tsx_disable,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1704
+tsx_enable,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1705
+tsx_is_visible,unrecorded,1,1,1,1,1,linked,linked,427
+ttwu_do_activate,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,4311
+ttwu_queue_wakelist,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4308
+tty_buffer_cancel_work,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17753
+tty_buffer_lock_exclusive,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in tty_buffer_lock_exclusive at line 2147864483,17743
+tty_buffer_set_limit,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'trusted_ptr_or_null_',17741
+tty_buffer_set_lock_subclass,unrecorded,1,1,1,1,1,linked,linked,17751
+tty_buffer_space_avail,unrecorded,1,1,1,1,1,linked,linked,17740
+tty_check_change,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17804
+tty_devnum,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'untrusted_ptr_or_null_',17631
+tty_encode_baud_rate,unrecorded,1,0,0,1,0,program_load,arg#0 fixed memory cannot erase typed write authority,17802
+tty_get_char_size,unrecorded,1,1,1,1,1,linked,linked,17704
+tty_get_frame_size,unrecorded,1,1,1,1,1,linked,linked,17703
+tty_hung_up_p,unrecorded,1,0,0,1,0,program_load,,17627
+tty_ldisc_setup,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,17727
+tty_ldisc_unlock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17723
+tty_ldiscs_seq_stop,unrecorded,1,1,1,1,1,linked,linked,17732
+tty_lock,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in tty_lock at line 2147864483,17785
+tty_lock_interruptible,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in tty_lock_interruptible at line 2147864483,17786
+tty_lock_slave,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17787
+tty_port_default_wakeup,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17773
+tty_port_link_wq,unrecorded,1,1,1,1,1,linked,linked,17767
+tty_port_shutdown,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,17775
+tty_port_unregister_device,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17755
+tty_set_lock_subclass,unrecorded,1,1,1,1,1,linked,linked,17789
+tty_set_termios_ldisc,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17714
+tty_termios_baud_rate,unrecorded,1,1,1,1,1,linked,linked,17801
+tty_termios_copy_hw,unrecorded,1,1,1,1,1,linked,linked,17690
+tty_termios_encode_baud_rate,unrecorded,1,1,1,1,1,linked,linked,17800
+tty_termios_hw_change,unrecorded,1,1,1,1,1,linked,linked,17689
+tty_termios_input_baud_rate,unrecorded,1,1,1,1,1,linked,linked,17799
+tty_throttle_safe,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,17708
+tty_unlock,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in tty_unlock at line 2147864483,17784
+tty_unlock_slave,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in tty_unlock_slave at line 2147864483,17788
+tty_unthrottle,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,17688
+tty_unthrottle_safe,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,17709
+tty_vhangup,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17567
+tty_vhangup_self,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17643
+tty_vhangup_session,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17644
+tty_write_lock,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in tty_write_lock at line 2147864483,17591
+turbo_is_disabled,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,20155
+uart_add_one_port,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,18217
+uart_change_port,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,18157
+uart_flush_chars,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,18136
+uart_get_divisor,unrecorded,1,1,1,1,1,linked,linked,18172
+uart_match_port,unrecorded,1,1,1,1,1,linked,linked,18167
+uart_read_and_validate_port_properties,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,18216
+uart_read_port_properties,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,18214
+uart_remove_one_port,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,18213
+uart_update_timeout,unrecorded,1,0,0,1,1,linked,linked,18110
+uart_xchar_out,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,18108
+ucs_recompose,unrecorded,1,0,0,1,0,program_load,BPF program is too large. Processed 1000001 insn,18106
+uevent_filter,unrecorded,1,0,0,0,0,entry_prepare,RuntimeError: unresolved support has no removable root; no subset is emitted,3649
+umount_check,unrecorded,1,1,1,1,1,linked,linked,13396
+umwait_cpu_offline,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1667
+umwait_update_control_msr,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1670
+unhandled_signal,unrecorded,1,1,1,1,1,linked,linked,3206
+univ8250_console_exit,unrecorded,1,1,1,1,1,linked,linked,18235
+unlink_file_vma_batch_final,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12391
+unlink_file_vma_batch_init,unrecorded,1,1,1,1,1,linked,linked,12388
+unload_nls,unrecorded,1,1,1,1,1,linked,linked,14989
+unlock_device_hotplug,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in unlock_device_hotplug at line 2147864483,18624
+unlock_two_nondirectories,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,13426
+unlock_vector_lock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2108
+unmap_mapping_range,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11973
+unmask_8259A,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1035
+unmask_8259A_irq,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1033
+unmask_lapic_irq,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,2236
+unpin_folio,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11866
+unpin_user_folio,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11864
+unregister_acpi_notifier,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,16328
+unregister_die_notifier,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3947
+unregister_hw_breakpoint,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10714
+unregister_keyboard_notifier,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17886
+unregister_oom_notifier,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11008
+unregister_reboot_notifier,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4006
+unregister_restart_handler,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4005
+unregister_rt_sched_group,unrecorded,1,1,1,1,1,linked,linked,4578
+unregister_trace_event,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,7405
+unregister_vmap_purge_notifier,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12323
+unregister_vt_notifier,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17974
+unwind_deferred_request,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in unwind_deferred_request at line 2147917471,6180
+unwind_deferred_task_work,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in unwind_deferred_task_work at line 2147917471,6184
+update_cache_mode_entry,unrecorded,1,1,0,1,1,linked,linked,2375
+update_cfs_rq_load_avg,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4496
+update_curr_fair,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4483
+update_curr_idle,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4756
+update_curr_stop,unrecorded,1,1,1,1,1,linked,linked,4943
+update_deadline,unrecorded,1,0,0,1,0,program_load,arg#0 fixed memory cannot erase typed write authority,4486
+update_max_interval,unrecorded,1,1,1,1,1,linked,linked,4529
+update_other_load_avgs,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4635
+update_per_cpu_data_slice_size,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,19029
+update_process_times,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in update_process_times at line 2149414483,6329
+update_region,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,17969
+update_rq_avg_idle,unrecorded,1,1,1,1,1,linked,linked,4384
+update_rq_clock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4306
+update_spec_ctrl,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1567
+update_spec_ctrl_cond,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1556
+update_srbds_msr,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1558
+update_stibp_msr,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,1570
+update_vsyscall,unrecorded,1,0,0,1,0,program_load,R9 invalid mem access 'scalar',6621
+update_vsyscall_tz,unrecorded,1,0,0,1,0,program_load,R1 invalid mem access 'scalar',6622
+uprobe_dup_mmap,unrecorded,1,0,0,1,0,program_load,"R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",10768
+uprobe_get_swbp_addr,unrecorded,1,1,1,1,1,linked,linked,10770
+uprobe_get_trampoline_vaddr,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in uprobe_get_trampoline_vaddr at line 2148620243,10784
+uprobe_get_trap_addr,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in uprobe_get_trap_addr at line 2148620243,10771
+uprobe_multi_link_filter,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,8034
+uprobe_munmap,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,10762
+uprobe_pre_sstep_notifier,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in uprobe_pre_sstep_notifier at line 2148620243,10795
+uprobe_unregister_sync,unrecorded,1,0,0,0,0,provider-imports-0-21,incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,10740
+uring_cmd_null,unrecorded,1,1,1,1,1,linked,linked,18376
+user_page_pipe_buf_try_steal,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14172
+usermodehelper_read_unlock,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,3344
+using_native_sched_clock,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,1251
+usleep_range_state,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in usleep_range_state,6383
+utf8_to_utf32,unrecorded,1,1,1,1,1,linked,linked,14983
+uuid_gen,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15174
+uuid_is_valid,unrecorded,1,1,1,0,0,entry_site,no_entry_trace_site,15173
+valid_mmap_phys_addr_range,unrecorded,1,1,1,1,1,linked,linked,2479
+valid_phys_addr_range,unrecorded,1,0,0,1,0,program_load,,2478
+valid_ref_ctr_vma,unrecorded,1,1,1,1,1,linked,linked,10758
+validate_page_before_insert,unrecorded,1,1,1,1,1,linked,linked,11958
+vc_font_pitch,unrecorded,1,1,1,1,1,linked,linked,17968
+vc_font_size,unrecorded,1,1,1,1,1,linked,linked,17967
+vc_is_sel,unrecorded,1,1,1,1,1,linked,linked,17882
+vcs_scr_readw,unrecorded,1,1,1,1,1,linked,linked,18075
+vcs_scr_writew,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,18076
+verify_equivalence_table,unrecorded,1,1,1,1,1,linked,linked,1773
+vfs_fileattr_get,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,14380
+vfs_get_fsid,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14224
+vfs_getattr,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12989
+vfs_listxattr,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,13813
+vfs_pressure_ratio,unrecorded,1,1,1,1,1,linked,linked,13307
+vfs_setpos,unrecorded,1,1,1,1,1,linked,linked,12818
+vfs_statx_path,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,13001
+vfsgid_in_group_p,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,14327
+vfsmount_to_propagation_flags,unrecorded,1,1,1,1,1,linked,linked,13610
+vga_set_palette,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15863
+vgacon_clear,unrecorded,1,1,1,1,1,linked,linked,15848
+vgacon_cursor,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15850
+vgacon_doresize,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15864
+vgacon_putcs,unrecorded,1,1,1,1,1,linked,linked,15849
+vgacon_resize,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15856
+vgacon_scrolldelta,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15858
+vgacon_set_cursor_size,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15868
+vgacon_set_origin,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,15859
+vm_area_unmap_pages,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12341
+vm_commit_limit,unrecorded,1,1,1,1,1,linked,linked,11491
+vm_memory_committed,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11452
+vm_munmap,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12060
+vm_stat_account,unrecorded,1,1,1,1,1,linked,linked,12095
+vm_unmap_aliases,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12321
+vm_unmapped_area,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12077
+vma_fs_can_writeback,unrecorded,1,1,1,1,1,linked,linked,12398
+vma_is_anon_shmem,unrecorded,1,0,0,0,0,provider-imports-0-2,incompatible compiled packet transport: shmem_write_begin,11414
+vma_is_shmem,unrecorded,1,0,0,0,0,provider-imports-0-2,incompatible compiled packet transport: shmem_write_begin,11415
+vma_is_special_mapping,unrecorded,1,0,0,1,0,program_load,,12096
+vma_is_stack_for_current,unrecorded,0,0,0,0,0,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in vma_is_stack_for_current at line 2149220431,11487
+vma_mmu_pagesize,unrecorded,0,0,0,0,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,12411
+vma_pgtable_walk_begin,unrecorded,1,1,1,1,1,linked,linked,12020
+vma_pgtable_walk_end,unrecorded,1,1,1,1,1,linked,linked,12021
+vmstat_cpu_dead,unrecorded,1,1,0,1,0,program_load,"invalid access to map value, value_size=4756 off=5008 size=8",11536
+vmstat_cpu_down_prep,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,11538
+vruntime_eligible,unrecorded,1,1,1,1,1,linked,linked,4453
+vt_console_setup,unrecorded,1,1,1,1,1,linked,linked,18015
+vt_get_shift_state,unrecorded,1,1,1,1,1,linked,linked,17962
+vt_kmsg_redirect,unrecorded,1,1,1,1,1,linked,linked,18034
+vunmap_range,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12337
+vunmap_range_noflush,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,12336
+vvar_vclock_fault,unrecorded,1,1,1,1,1,linked,linked,128
+wait_for_completion,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4781
+wait_for_completion_interruptible,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4780
+wait_for_completion_interruptible_timeout,unrecorded,1,0,0,0,0,entry_prepare,emit: missing_compiled_dependency,4779

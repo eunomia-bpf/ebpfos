@@ -1,0 +1,4 @@
+category,functions
+program_load:verifier_limit,2
+program_load:offset_bounds,2
+program_load:btf_prototype,1

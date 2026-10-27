@@ -1,0 +1,520 @@
+failure_class,functions,owner,examples
+uncompiled_callee: emit: missing_compiled_dependency,7279,SC,IO_APIC_get_PCI_irq_vector; MP_bus_info; MP_ioapic_info
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2205,SC,ZSTD_DCtx_loadDictionary_advanced; ZSTD_DCtx_refDDict; ZSTD_DCtx_reset
+provider-imports: incompatible logical source prototype: __probestub_kmalloc physical=0 discarded=0 registers=1 complete=1 source=1,2123,V,___bpf_copy_key; __acpi_bus_register_driver; __acpi_device_modalias
+assembly: typed CPU/context storage binding required,1901,U,___migrate_enable; __acpi_probe_device_table; __alloc_frozen_pages_noprof
+entry_site: no_entry_trace_site,639,V,BUG_func; FSE_initDState; __add_hash_entry
+entry_site: replacement_result_not_scalar_or_void,446,V,ZSTD_DDict_dictContent; __bpf_list_del; __bpf_map_inc_not_zero
+provider-imports: incompatible logical source prototype: acpi_ut_validate_exception physical=0 discarded=0 registers=1 complete=1 source=0,401,V,__acpi_dev_get_resources; __acpi_node_get_property_reference; __platform_match
+entry_site: outside_live_core_text,375,V,__absent_pages_in_range; __alt_reloc_selftest; __early_set_fixmap
+provider-imports: incompatible logical source prototype: __probestub_kmem_cache_alloc physical=0 discarded=0 registers=1 complete=1 source=1,223,V,__anon_vma_prepare; __do_trace_kmem_cache_alloc; __kernfs_iattrs
+entry_prepare: emit: native_register_limit,200,V,FSE_decompress_wksp_bmi2; FSE_decompress_wksp_body_bmi2; HUF_DecompressFastArgs_init
+entry_prepare: emit: address_field_layout,174,V,ZSTD_decompressBegin_usingDDict; ZSTD_decompress_usingDDict; __bpf_prog_map_compatible
+program_load:other: ,139,V,__cpa_flush_all; __cpa_flush_tlb; __get_current_cr3_fast
+"program_load:other: R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",124,V,__bpf_dynptr_write; __d_instantiate; __dec_node_page_state
+entry_prepare: emit: missing_source_or_native_entry,122,V,__get_pfnblock_flags_mask; __initstub__kmod_common__505_435_cpu_finalize_pre_userspace7; __initstub__kmod_core__1269_8858_migration_initearly
+entry_prepare: emit: logical_argument_layout,106,V,ZSTD_DDictHashSet_emplaceDDict; __change_pid; __mark_reg_unknown
+entry_prepare: RuntimeError: unresolved support has no removable root; no subset is emitted,97,V,__console_rewind_all; __initstub__kmod_bpf_trace__839_2230_send_signal_irq_work_init4; __irq_msi_compose_msg
+provider-imports: incompatible compiled packet transport: shmem_write_begin,84,V,__bpf_dynptr_data; __bpf_dynptr_data_rw; __bpf_dynptr_read
+assembly: opcode=CLI; effect instruction requires its lowering: CLI,81,P,___ratelimit; ___slab_alloc; __folio_batch_add_and_move
+entry_prepare: emit: native_entry_identity,73,V,BIT_initDStream; BIT_initDStream.16695; ZSTD_findFrameSizeInfo
+entry_prepare: emit: packet_address_descriptor,66,V,ZSTD_execSequenceEnd; ZSTD_execSequenceEndSplitLitBuffer; __trace_bprintk
+provider-imports: incompatible logical source prototype: acpi_ut_get_object_type_name physical=0 discarded=0 registers=1 complete=1 source=0,64,V,acpi_ds_create_operand; acpi_ds_create_operands; acpi_ds_delete_result_if_not_used
+entry_prepare: emit: physical_result_register,63,V,ERR_getErrorString; ZSTD_createDCtx; ZSTD_createDStream
+entry_site: emitted_native_contract_argument_0,62,V,__anon_vma_interval_tree_augment_rotate; __ioread64_hi_lo; __ioread64_lo_hi
+provider-imports: incompatible logical source prototype: mt_destroy_walk physical=1 discarded=0 registers=0 complete=0 source=1,50,V,__initstub__kmod_task_iter__541_1191_task_iter_init7; __mmput; __mt_destroy
+entry_site: emitted_native_contract_argument_requirement_1,44,V,__get_old_timespec32; __kfifo_from_user; __kfifo_from_user_r
+provider-imports: incompatible logical source prototype: proc_register physical=0 discarded=0 registers=1 complete=1 source=0,43,V,__initstub__kmod_dma__290_144_proc_dma_init6; __initstub__kmod_exec_domain__425_35_proc_execdomains_init6; __initstub__kmod_filesystems__427_259_proc_filesystems_init6
+entry_site: emitted_native_contract_argument_requirement_0,40,V,__memcpy_flushcache; bpf_copy_to_user; copy_mc_to_user
+entry_prepare: emit: packet_descriptor,39,V,HUF_decompress4X1_usingDTable_internal_fast; HUF_decompress4X2_usingDTable_internal_fast; ZSTD_buildFSETable_body_bmi2
+entry_prepare: emit: native_omits_used_formal,38,V,ZSTD_dParam_getBounds; __arg_track_join; acpi_get_entry_length
+entry_prepare: emit: source_prototype_layout,37,V,__kthread_create_on_node; adjust_scalar_min_max_vals; alloc_file_clone
+codegen: BPF stack limit exceeded,36,U,HUF_readStats; ZSTD_decompressBlock_internal; ZSTD_decompressSequencesLong_bmi2
+program_load:pointer_provenance: R1 invalid mem access 'scalar',35,V,__srcu_check_read_flavor; __tick_broadcast_oneshot_control; acpi_global_event_handler
+codegen: unsupported argument ABI,32,V,HUF_readStats_body_bmi2; HUF_readStats_wksp; ZSTD_decompressMultiFrame
+assembly: opcode=STI; effect instruction requires its lowering: STI,31,P,__cancel_work; __intel_pmu_snapshot_branch_stack; _prb_commit
+provider-imports: incompatible logical source prototype: list_lru_del physical=1 discarded=0 registers=1 complete=0 source=1,31,V,__detach_mounts; __umount_mnt; __unlock_mount
+entry_site: emitted_native_contract_argument_1,27,V,HUF_readDTableX1_wksp; HUF_readDTableX2_wksp; LZ4_decompress_fast_continue
+assembly: pointer exchange requires source alignment and typed pointer storage,26,V,__bpf_list_add; __free_rcu; __genradix_free
+program_load:verifier_limit: The sequence of 8193 jumps is too complex.,26,U,__power_supply_is_supplied_by; __region_intersects; acpi_pnp_match
+program_load:offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,24,V,account_system_index_time; acpi_processor_power_init_bm_check; acpi_processor_throttling_init
+provider-imports: incompatible logical source prototype: tracefs_permission physical=1 discarded=0 registers=1 complete=0 source=1,23,V,__initstub__kmod_trace__601_9253_tracer_init_tracefs5; __initstub__kmod_trace_dynevent__428_287_init_dynamic_event5; __initstub__kmod_trace_functions_graph__432_1812_init_graph_tracefs5
+program_load:btf_prototype: arg#0 reference type('UNKNOWN ') size cannot be determined: -22,22,V,HUF_decompress1X1_usingDTable_internal; HUF_decompress1X1_usingDTable_internal_bmi2; HUF_decompress1X2_usingDTable_internal_bmi2
+"program_load:memory_bounds: invalid access to memory, mem_size=1 off=9 size=1",20,V,any_show; branch_show; cnt_ctl_show
+entry_prepare: emit: result_register_type,19,V,ZSTD_initStaticDDict; acpi_battery_set_alarm; acpi_hw_get_bit_register_info
+provider-imports: incompatible logical source prototype: proc_root_getattr physical=1 discarded=0 registers=1 complete=0 source=1,19,V,__free_percpu_irq; __proc_create; __xlate_proc_name
+"program_load:other: R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",17,V,__mutex_remove_waiter; alarmtimer_enqueue; bpf_iter_kmem_cache_show_fdinfo
+provider-imports: incompatible logical source prototype: acpi_hw_get_bit_register_info physical=0 discarded=0 registers=1 complete=1 source=0,17,V,acpi_clear_event; acpi_disable_event; acpi_enable_event
+program_load:pointer_provenance: R6 invalid mem access 'trusted_ptr_or_null_',16,V,acpi_processor_setup_cpuidle_dev; assign_work; bpf_prog_array_delete_safe
+entry_prepare: emit: logical_result_layout,15,V,bad_inode_get_acl; bpf_iter_task_next; bpf_prog_ksym_find
+codegen: only small returns supported,14,V,__getname_maybe_null; __x64_sys_sched_setattr; __x64_sys_settimeofday
+program_load:btf_prototype: Caller passes invalid args into func#2 ('__ebpfos_read_relative_64_a8'),14,V,acpi_cpc_valid; acpi_get_psd_map; acpi_processor_get_bios_limit
+program_load:btf_prototype: arg#0 fixed memory cannot erase typed write authority,14,V,__enqueue_entity; amd_pmu_lbr_del; bpf_ktime_get_coarse_ns
+program_load:pointer_provenance: R1 invalid mem access 'trusted_ptr_or_null_',14,V,__device_links_supplier_defer_sync; amd_put_event_constraints_f17h; choose_mountpoint_rcu
+assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,P,common_interrupt; do_softirq; fred_sysvec_reboot
+entry_prepare: emit: used_pointer_became_scalar,13,V,__add_preferred_console; __btf_type_int_is_regular; __g_next
+provider-imports: incompatible logical source prototype: ftrace_rec_iter_next physical=0 discarded=0 registers=1 complete=1 source=0,13,V,__ftrace_hash_move_and_update_ops; __ftrace_modify_code; arch_ftrace_update_code
+provider-imports: incompatible logical source prototype: list_lru_add physical=1 discarded=0 registers=1 complete=0 source=1,13,V,__inode_lru_list_add; d_lru_add; inode_lru_list_add
+entry_prepare: emit: existing_packed_callers,12,V,__bpf_core_types_are_compat; __bpf_core_types_match; __btf_type_is_scalar_struct
+program_load:pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_',12,V,__mnt_is_readonly; bpf_iter_map_fill_link_info; get_state_synchronize_srcu
+provider-imports: incompatible compiled packet transport: report_descriptor_read,12,V,__bus_removed_driver; __check_hid_generic; __hid_bus_driver_added
+provider-imports: incompatible compiled packet transport: verbose,12,V,bpf_compute_live_registers; bpf_compute_subprog_arg_access; bpf_mark_chain_precision
+provider-imports: incompatible logical source prototype: generic_fillattr physical=1 discarded=0 registers=1 complete=0 source=1,12,V,anon_inode_getattr; kernfs_iop_getattr; pid_getattr
+provider-imports: incompatible logical source prototype: proc_nochmod_setattr physical=1 discarded=0 registers=1 complete=0 source=1,12,V,proc_fd_instantiate; proc_lookupfd; proc_map_files_instantiate
+"program_load:other: R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",11,V,__swiotlb_sync_single_for_cpu; __swiotlb_sync_single_for_device; folio_add_pins
+entry_site: emitted_native_contract_argument_2,10,V,ZSTD_decodeSeqHeaders; acpi_ev_get_gpe_device; acpi_ns_get_max_depth
+program_load:koperation_registration: kfunc btf_id 28821 is not registered as a KOperation,10,V,__x64_sys_clock_getres; bpf_copy_from_user; bpf_vlog_finalize
+"program_load:memory_bounds: invalid access to memory, mem_size=1 off=13 size=1",10,V,acr_mask_show; cyc_thresh_show; escr_show
+"program_load:pointer_provenance: R1 pointer arithmetic on mem_or_null prohibited, null-check it first",10,V,_prb_read_valid; adjust_dual; bpf_cpumask_populate
+program_load:pointer_provenance: R3 invalid mem access 'scalar',10,V,clear_pfnblock_bit; emit_indirect_jump; hybrid_set_cpu_capacity
+provider-imports: incompatible logical source prototype: amd_pstate_set_floor_perf physical=0 discarded=0 registers=0 complete=1 source=1,10,V,amd_pstate_cpu_exit; amd_pstate_cpu_offline; amd_pstate_cpu_online
+provider-imports: incompatible logical source prototype: setattr_should_drop_sgid physical=1 discarded=0 registers=1 complete=0 source=1,10,V,__x64_sys_chown; __x64_sys_fchown; __x64_sys_fchownat
+program_load:btf_prototype: Caller passes invalid args into func#2 ('__ebpfos_read_relative_32_a4'),9,V,acpi_get_cpu_uid; acpi_map_cpuid; apic_default_calc_apicid
+program_load:other: R3 type=scalar expected=fp,9,V,param_set_byte; param_set_hexint; param_set_int
+"program_load:pointer_provenance: R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",9,V,__device_links_queue_sync_state; clear_nlink; drop_nlink
+program_load:verifier_limit: BPF program is too large. Processed 1000001 insn,9,U,acpi_of_match_device; cacheinfo_amd_init_llc_id; gcd
+provider-imports: incompatible compiled packet transport: __probestub_devres_log,9,V,add_dr; devm_remove_action_nowarn; devres_add
+provider-imports: incompatible logical source prototype: __probestub_cap_capable physical=0 discarded=0 registers=1 complete=1 source=1,9,V,__do_trace_cap_capable; cap_capable; file_ns_capable
+provider-imports: incompatible logical source prototype: lookup_one_common physical=1 discarded=0 registers=1 complete=0 source=1,9,V,lookup_one; lookup_one_positive_killable; lookup_one_unlocked
+provider-imports: incompatible logical source prototype: trace_find_next_entry_inc physical=0 discarded=0 registers=1 complete=1 source=0,9,V,ftrace_cpudump_probe; ftrace_dump; ftrace_dump_one
+assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,8,V,__x64_sys_getdents; __x64_sys_getdents64; __x64_sys_gettimeofday
+entry_prepare: emit: needs_register_abi_lowering,8,V,address_val; bitmap_list_string; bitmap_string
+program_load:pointer_provenance: R0 invalid mem access 'scalar',8,V,collect_cpu_info_amd; emit_ldx; emit_stx
+program_load:pointer_provenance: R2 invalid mem access 'scalar',8,V,emit_cfi; execmem_is_rox; get_pfnblock_bit
+"program_load:pointer_provenance: R2 pointer arithmetic on mem_or_null prohibited, null-check it first",8,V,LZ4_setStreamDecode; bcj_apply; bpf_prog_array_copy_info
+provider-imports: incompatible logical source prototype: dentry_needs_remove_privs physical=1 discarded=0 registers=1 complete=0 source=1,8,V,__generic_file_write_iter; file_modified; file_modified_flags
+provider-imports: incompatible logical source prototype: do_truncate physical=1 discarded=0 registers=1 complete=0 source=1,8,V,__x64_sys_ftruncate; __x64_sys_truncate; do_ftruncate
+provider-imports: incompatible logical source prototype: empty_dir_setattr physical=1 discarded=0 registers=1 complete=0 source=1,8,V,is_empty_dir_inode; make_empty_dir_inode; nullfs_fs_fill_super
+assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,7,P,__static_call_transform; __static_call_update_early; do_sync_core
+program_load:offset_bounds: math between fp pointer and register with unbounded min value is not allowed,7,V,ZSTD_estimateDStreamSize_fromFrame; ZSTD_getDecompressedSize; ZSTD_getDictID_fromFrame
+program_load:other: R1 type=scalar expected=fp,7,V,acpi_ps_init_op; auxiliary_match; btf_type_ids_nocast_alias
+program_load:pointer_provenance: R6 invalid mem access 'mem_or_null',7,V,acpi_ns_get_attached_data; acpi_ut_get_expected_return_types; cmdline_find_option
+provider-imports: incompatible logical source prototype: __probestub_vector_update physical=0 discarded=0 registers=1 complete=1 source=1,7,V,__do_trace_vector_update; apic_set_affinity; assign_irq_vector_any_locked
+provider-imports: incompatible logical source prototype: do_getxattr physical=1 discarded=0 registers=1 complete=0 source=1,7,V,__x64_sys_fgetxattr; __x64_sys_getxattr; __x64_sys_getxattrat
+provider-imports: incompatible logical source prototype: vmemmap_p4d_populate physical=0 discarded=0 registers=1 complete=1 source=0,7,V,__populate_section_memmap; sparse_init_nid; vmemmap_populate
+assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,6,P,__emulate_vsyscall; __x64_sys_sendfile; amd_ibs_init
+program_load:btf_metadata: pointer store: stored value is not a BTF pointer,6,V,__hrtimer_get_next_event; acpi_scan_add_handler; device_set_of_node_from_dev
+program_load:btf_prototype: arg#1 reference type('UNKNOWN ') size cannot be determined: -22,6,V,ZSTD_decodeLiteralsBlock_wrapper; __kmem_obj_info; pnpacpi_type_resources
+"program_load:memory_bounds: invalid access to memory, mem_size=1 off=1 size=1",6,V,acpi_rs_decode_bitmask; acpi_ut_strlwr; acpi_ut_strupr
+"program_load:other: R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",6,V,__srcu_read_lock; __srcu_read_unlock; dec_node_page_state
+program_load:pointer_provenance: R9 invalid mem access 'scalar',6,V,__move_freepages_block; clear_buffer_attributes; cpu_vm_stats_fold
+provider-imports: incompatible compiled packet transport: acpi_ex_system_io_space_handler,6,V,acpi_ev_install_region_handlers; acpi_ev_install_space_handler; acpi_install_address_space_handler
+provider-imports: incompatible logical source prototype: __probestub_amd_pstate_epp_perf physical=0 discarded=0 registers=0 complete=1 source=1,6,V,__initstub__kmod_amd_pstate__732_2322_amd_pstate_init6; amd_pstate_init; msr_set_epp
+provider-imports: incompatible logical source prototype: anon_inode_setattr physical=1 discarded=0 registers=1 complete=0 source=1,6,V,__initstub__kmod_anon_inodes__419_359_anon_inode_init5; anon_inode_create_getfile; anon_inode_getfile
+provider-imports: incompatible logical source prototype: do_setxattr physical=1 discarded=0 registers=1 complete=0 source=1,6,V,__x64_sys_fsetxattr; __x64_sys_lsetxattr; __x64_sys_setxattr
+provider-imports: incompatible logical source prototype: kernfs_iop_permission physical=1 discarded=0 registers=1 complete=0 source=1,6,V,__kernfs_fh_to_dentry; kernfs_fh_to_dentry; kernfs_fh_to_parent
+provider-imports: incompatible logical source prototype: setattr_copy physical=1 discarded=0 registers=1 complete=0 source=1,6,V,kernfs_iop_setattr; proc_nochmod_setattr; proc_setattr
+assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,5,P,__show_regs; exc_debug; exc_debug_kernel
+entry_site: emitted_native_contract_argument_3,5,V,FSE_readNCount_bmi2; FSE_readNCount_body_bmi2; bpf_strtol
+program_load:koperation_registration: kfunc btf_id 28815 is not registered as a KOperation,5,V,__flush_tlb_all; bpf_local_irq_save; ct_irq_enter_irqson
+program_load:offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,5,V,boot_params_data_read; hw_breakpoint_arch_parse; mp_ioapic_registered
+"program_load:pointer_provenance: R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",5,V,ZSTD_copyDCtx; __remove_shared_vm_struct; __vma_link_file
+program_load:pointer_provenance: R2 invalid mem access 'mem_or_null',5,V,amd_pmu_limit_period; bdw_limit_period; do_proc_uint_conv
+program_load:pointer_provenance: R3 invalid mem access 'mem_or_null',5,V,do_proc_int_conv; do_proc_int_conv_jiffies; do_proc_int_conv_ms_jiffies
+"program_load:pointer_provenance: R3 pointer arithmetic on mem_or_null prohibited, null-check it first",5,V,LZ4_decompress_fast; LZ4_decompress_fast_extDict; LZ4_decompress_fast_usingDict
+program_load:pointer_provenance: R5 invalid mem access 'scalar',5,V,acpi_ex_unlink_mutex; emit_mov_imm32; emit_mov_reg
+program_load:pointer_provenance: R6 invalid mem access 'scalar',5,V,collect_events; emit_align; generic_pipe_buf_get
+program_load:pointer_provenance: R7 invalid mem access 'trusted_ptr_or_null_',5,V,atkbd_set_force_release; bind_mode_store; bpf_prog_array_delete_safe_at
+provider-imports: incompatible compiled packet transport: ZSTD_findFrameSizeInfo,5,V,ZSTD_decompressBound; ZSTD_decompressionMargin; ZSTD_findDecompressedSize
+provider-imports: incompatible compiled packet transport: acpi_ev_get_gpe_device,5,V,acpi_any_gpe_status_set; acpi_get_gpe_device; acpi_gpe_apply_masked_gpes
+provider-imports: incompatible compiled packet transport: sysfs_bin_attr_simple_read,5,V,__initstub__kmod_sysfs_btf__340_69_btf_vmlinux_init4; btf_vmlinux_init; do_basic_setup
+provider-imports: incompatible compiled packet transport: vgacon_build_attr,5,V,vgacon_adjust_height; vgacon_do_font_op; vgacon_font_get
+provider-imports: incompatible compiled packet transport: xstateregs_set,5,V,arch_cpu_finalize_init; fpu__init_system; fpu__init_system_xstate
+provider-imports: incompatible logical source prototype: ERR_getErrorString physical=0 discarded=0 registers=1 complete=1 source=0,5,V,FSE_getErrorName; HUF_getErrorName; ZSTD_getErrorName
+provider-imports: incompatible logical source prototype: acpi_ut_copy_iobject_to_iobject physical=0 discarded=0 registers=1 complete=1 source=1,5,V,acpi_ds_evaluate_name_path; acpi_ds_exec_end_op; acpi_ds_init_callbacks
+provider-imports: incompatible logical source prototype: bad_inode_permission physical=1 discarded=0 registers=1 complete=0 source=1,5,V,iget_failed; is_bad_inode; make_bad_inode
+provider-imports: incompatible logical source prototype: proc_pid_arch_status physical=1 discarded=0 registers=1 complete=0 source=1,5,V,proc_tgid_base_lookup; proc_tgid_base_readdir; proc_tid_base_lookup
+provider-imports: incompatible logical source prototype: ramfs_create physical=1 discarded=0 registers=0 complete=0 source=1,5,V,ramfs_fill_super; ramfs_get_tree; ramfs_mknod
+provider-imports: incompatible logical source prototype: removexattr physical=1 discarded=0 registers=1 complete=0 source=1,5,V,__x64_sys_fremovexattr; __x64_sys_lremovexattr; __x64_sys_removexattr
+"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",4,P,btf_get_info_by_fd; generic_map_update_batch; vt_do_diacrit
+assembly: opcode=MOV64cr; control-register transfer lacks its reviewed full-width operation,4,P,__early_make_pgtable; initialize_tlbstate_and_flush; load_trampoline_pgtable
+assembly: opcode=STAC; effect instruction requires its lowering: STAC,4,P,_copy_from_iter_nocache; copy_user_flushcache; csum_and_copy_from_user
+assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,4,P,acpi_idle_play_dead; default_idle; early_fixup_exception
+codegen: unimplemented opcode,4,U,bpf_ebpfos_effect_atomic_cmpxchg8; bpf_ebpfos_effect_atomic_fetch_add16; bpf_ebpfos_effect_atomic_xchg16
+entry_prepare: emit: nonregister_argument,4,V,__ioapic_write_entry; irqentry_nmi_exit; rtc_tm_to_ktime
+entry_prepare: emit: register_type,4,V,env_type_is_resolve_sink; generic_remap_check_len; longest_prefix_match
+entry_site: emitted_native_contract_argument_requirement_2,4,V,__copy_siginfo_from_user; bpf_copy_from_user_str; bpf_token_get_info_by_fd
+program_load:btf_prototype: Caller passes invalid args into func#2 ('__ebpfos_read_relative_32_a4_volatile'),4,V,nr_iowait; nr_iowait_cpu; rcu_watching_snap_save
+program_load:btf_prototype: Caller passes invalid args into func#2 ('__ebpfos_read_relative_32_a8'),4,V,hwp_get_cpu_scaling; init_cache_level; last_level_cache_is_valid
+program_load:global_linkage: callback function not static,4,V,htab_lru_map_gen_lookup; htab_map_gen_lookup; htab_of_map_gen_lookup
+program_load:loop_bound: infinite loop detected at insn 8,4,U,acpi_pm_read_verified; ebpfos_binding_invocation_enter; kmsg_dump_rewind
+"program_load:memory_bounds: invalid access to memory, mem_size=16 off=536870904 size=8",4,V,bpf_cpumask_clear_cpu; bpf_cpumask_set_cpu; bpf_cpumask_test_and_clear_cpu
+program_load:pointer_provenance: R1 invalid mem access 'ptr_or_null_',4,V,__destroy_inode; inode_nohighmem; pt_update_head
+"program_load:pointer_provenance: R4 pointer arithmetic on mem_or_null prohibited, null-check it first",4,V,LZ4_decompress_safe; LZ4_decompress_safe_partial; LZ4_decompress_safe_usingDict
+program_load:pointer_provenance: R7 invalid mem access 'mem_or_null',4,V,dma_direct_sync_sg_for_cpu; dma_direct_sync_sg_for_device; utf8s_to_utf16s
+provider-imports: incompatible logical source prototype: __probestub_dma_map_phys physical=0 discarded=0 registers=1 complete=1 source=1,4,V,__do_trace_dma_map_phys; dma_map_page_attrs; dma_map_phys
+provider-imports: incompatible logical source prototype: __probestub_dma_unmap_phys physical=0 discarded=0 registers=1 complete=1 source=1,4,V,__do_trace_dma_unmap_phys; dma_unmap_page_attrs; dma_unmap_phys
+provider-imports: incompatible logical source prototype: __probestub_vector_clear physical=0 discarded=0 registers=1 complete=1 source=1,4,V,__do_trace_vector_clear; clear_irq_vector; x86_vector_deactivate
+provider-imports: incompatible logical source prototype: acpi_thermal_should_bind_cdev physical=1 discarded=0 registers=1 complete=0 source=1,4,V,__initstub__kmod_thermal__230_1058_acpi_thermal_init6; acpi_thermal_exit; acpi_thermal_init
+provider-imports: incompatible logical source prototype: capable_wrt_inode_uidgid physical=1 discarded=0 registers=1 complete=0 source=1,4,V,in_group_or_capable; mode_strip_sgid; setattr_copy
+provider-imports: incompatible logical source prototype: dynptr_type_str physical=0 discarded=0 registers=1 complete=1 source=0,4,V,check_func_call; print_insn_state; print_verifier_state
+provider-imports: incompatible logical source prototype: may_linkat physical=1 discarded=0 registers=1 complete=0 source=1,4,V,__x64_sys_link; __x64_sys_linkat; filename_linkat
+provider-imports: incompatible logical source prototype: shmem_get_inode physical=1 discarded=0 registers=0 complete=0 source=1,4,V,shmem_fill_super; shmem_get_tree; shmem_mknod
+assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,P,arch_install_hw_breakpoint; arch_uninstall_hw_breakpoint; hw_breakpoint_restore
+assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,P,icl_update_topdown_event; intel_pmu_save_and_restart_reload; x86_perf_event_update
+codegen: aggregate returns are not supported,3,V,find_microcode_in_initrd; format_decode; next_tgid
+cold_link:execution_context: execution_context,3,V,cpufreq_this_cpu_can_update; set_primary_fwnode; sugov_should_update_freq
+entry_prepare: emit: argument_register_type,3,V,arg_track_join; btf_verifier_log_member; btf_verifier_log_vsi
+program_load:btf_prototype: Caller passes invalid args into func#7 ('__ebpfos_read_relative_64_a8'),3,V,cpu_map_shared_cache; dl_scaled_delta_exec; last_level_cache_is_shared
+program_load:koperation_registration: kfunc btf_id 28814 is not registered as a KOperation,3,V,arch_invalidate_pmem; bpf_ebpfos_x86_clflushopt; clflush_cache_range
+program_load:loop_bound: infinite loop detected at insn 10,3,U,ebpfos_component_gate_try_enter; inode_query_iversion; ktime_get_coarse_real_ts64_mg
+program_load:loop_bound: infinite loop detected at insn 20,3,U,devkmsg_llseek; inode_set_flags; ktime_get_coarse_real_ts64
+program_load:loop_bound: infinite loop detected at insn 25,3,U,ktime_expiry_to_cycles; process_shares_mm; rto_next_cpu
+"program_load:memory_bounds: invalid access to memory, mem_size=1 off=7 size=1",3,V,param_get_event_clearing; param_get_trace_state; umask2_show
+"program_load:memory_bounds: invalid access to memory, mem_size=8 off=12 size=4",3,V,array_map_gen_lookup; array_of_map_gen_lookup; percpu_array_map_gen_lookup
+"program_load:other: R1 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",3,V,load_ucode_intel_ap; reload_ucode_intel; stable_page_flags
+"program_load:other: R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",3,V,hrtimer_update_next_event; release_reference_nomark; write_iter_null
+"program_load:other: R1 type=trusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",3,V,nbcon_enter_unsafe; nbcon_exit_unsafe; show_type
+"program_load:other: R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",3,V,acpi_dev_resource_address_space; is_memory; rcu_segcblist_merge
+"program_load:other: R3 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",3,V,acpi_rs_get_resource_source; pagemap_scan_test_walk; xol_fault
+program_load:pointer_provenance: R2 invalid mem access 'ptr_or_null_',3,V,d_flags_for_inode; kill_device; pty_open
+program_load:pointer_provenance: R4 invalid mem access 'scalar',3,V,avg_vruntime; bpf_dynptr_from_mem; native_io_apic_read
+"program_load:pointer_provenance: R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",3,V,anon_vma_interval_tree_remove; move_linked_works; vma_interval_tree_remove
+"program_load:pointer_provenance: R7 pointer arithmetic on mem_or_null prohibited, null-check it first",3,V,arch_uprobe_copy_ixol; hid_compare_device_paths; verify_insn
+provider-imports: incompatible compiled packet transport: acpi_pcc_address_space_handler,3,V,__initstub__kmod_acpi__449_1534_acpi_init4; acpi_init; acpi_init_pcc
+provider-imports: incompatible compiled packet transport: find_entry,3,V,find_subdir; get_links; put_links
+provider-imports: incompatible logical source prototype: __probestub_dma_free physical=0 discarded=0 registers=1 complete=1 source=1,3,V,__do_trace_dma_free; dma_free_attrs; dmam_release
+provider-imports: incompatible logical source prototype: __probestub_dma_map_sg_err physical=0 discarded=0 registers=1 complete=1 source=1,3,V,__do_trace_dma_map_sg_err; dma_map_sg_attrs; dma_map_sgtable
+provider-imports: incompatible logical source prototype: array_map_check_btf physical=1 discarded=0 registers=1 complete=0 source=1,3,V,array_of_map_alloc; bpf_map_meta_alloc; htab_of_map_alloc
+provider-imports: incompatible logical source prototype: event_create_dir physical=1 discarded=0 registers=1 complete=0 source=1,3,V,__trace_add_new_event; __trace_early_add_event_dirs; event_trace_add_tracer
+provider-imports: incompatible logical source prototype: proc_pid_permission physical=1 discarded=0 registers=1 complete=0 source=1,3,V,proc_pid_instantiate; proc_pid_lookup; proc_root_lookup
+provider-imports: incompatible logical source prototype: seq_print_delegate_opts physical=1 discarded=0 registers=1 complete=0 source=1,3,V,bpf_show_options; bpf_token_create; token_create
+provider-imports: incompatible logical source prototype: stacktrace_trigger physical=1 discarded=0 registers=1 complete=0 source=1,3,U,event_trace_enable; register_trigger_cmds; trace_event_init
+assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,2,P,fpu__init_check_bugs; fpu__init_cpu
+assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,P,disable_trace_on_warning; tracing_mark_write
+"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",2,P,check_null_seg_clears_base; mm_release
+assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,P,__rdgsbase_inactive; __wrgsbase_inactive
+"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,P,setup_init_fpu_buf; xrstors
+"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",2,P,fpu__clear_user_states; restore_fpregs_from_fpstate
+assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,P,fpu__init_cpu_xstate; fpu__resume_cpu
+"codegen: error: kernel-src/arch/x86/lib/csum-partial_64.c:44:0: in function csum_partial i32 (ptr, i32, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",2,U,csum_partial; ip_compute_csum
+entry_prepare: emit: packet_native_type,2,V,__perf_tp_event_target_task; acpi_ex_convert_to_object_type_string
+program_load:btf_prototype: Caller passes invalid args into func#2 ('__ebpfos_read_relative_64_a16'),2,V,choose_idle_cpu; idle_cpu
+program_load:btf_prototype: Caller passes invalid args into func#2 ('__ebpfos_read_relative_64_a64'),2,V,nr_context_switches; nr_context_switches_cpu
+program_load:btf_prototype: Caller passes invalid args into func#2 ('__ebpfos_read_relative_64_a8_volatile'),2,V,cpu_stop_park; cpus_peek_for_pending_ipi
+program_load:btf_prototype: Caller passes invalid args into func#4 ('__ebpfos_read_relative_64_a8'),2,V,dl_task_needs_bw_move; get_nr_dirty_inodes
+program_load:btf_prototype: arg#0 has invalid combination of tags,2,V,bpf_dynptr_adjust; bpf_dynptr_is_null
+program_load:btf_prototype: arg#0 reference type('FUNC_PROTO ') size cannot be determined: -22,2,V,acpi_pmtmr_register_suspend_resume_callback; serial8250_set_isa_configurator
+program_load:btf_prototype: arg#1 fixed memory cannot erase typed write authority,2,V,intel_pmu_pebs_add; intel_pmu_pebs_del
+program_load:btf_prototype: arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22,2,V,tasklet_init; tasklet_setup
+program_load:btf_prototype: arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22,2,V,cpufreq_add_update_util_hook; ps2_init
+program_load:btf_prototype: arg#2 reference type('UNKNOWN ') size cannot be determined: -22,2,V,apply_range_clear_cb; uprobe_copy_from_page
+program_load:btf_prototype: arg#3 reference type('UNKNOWN ') size cannot be determined: -22,2,V,FSE_readNCount; bpf_mem_alloc_set_dtor
+program_load:btf_prototype: arg#4 reference type('UNKNOWN ') size cannot be determined: -22,2,V,FSE_buildDTable_internal; FSE_buildDTable_wksp
+program_load:call_structure: recursive call from do_clear_cpu_cap() to do_clear_cpu_cap(),2,SC,clear_cpu_cap; setup_clear_cpu_cap
+program_load:koperation_registration: kfunc btf_id 28816 is not registered as a KOperation,2,V,arch_wb_cache_pmem; bpf_ebpfos_x86_clwb
+program_load:koperation_registration: kfunc btf_id 28976 is not registered as a KOperation,2,V,bpf_ebpfos_x86_prefetcht0; csum_partial_copy_nocheck
+program_load:koperation_registration: kfunc btf_id 28986 is not registered as a KOperation,2,V,bpf_ebpfos_x86_rdtsc; lapic_next_deadline
+program_load:loop_bound: infinite loop detected at insn 5,2,U,__printk_cpu_sync_wait; ebpfos_binding_invocation_exit
+program_load:loop_bound: infinite loop detected at insn 60,2,U,cmp_btf_name_size; sysctl_is_alias
+"program_load:memory_bounds: invalid access to map value, value_size=4672 off=4680 size=4",2,V,nr_free_buffer_pages; nr_free_zone_pages
+"program_load:memory_bounds: invalid access to map value, value_size=4756 off=5008 size=8",2,V,refresh_zone_stat_thresholds; vmstat_cpu_dead
+"program_load:memory_bounds: invalid access to memory, mem_size=4 off=0 size=8",2,V,kernfs_encode_fh; pidfs_encode_fh
+"program_load:memory_bounds: invalid access to memory, mem_size=504 off=520 size=8",2,V,set_tracefs_inode_owner; tracefs_drop_inode
+program_load:offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,2,V,collect_event; intel_commit_scheduling
+program_load:offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,2,V,add_range; is_free_buddy_page
+program_load:other: R1 cannot write into rdonly_untrusted_mem,2,V,arena_vm_open; perf_output_copy
+"program_load:other: R1 is ptr_<type> invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)",2,V,dec_rlimit_ucounts; inc_rlimit_ucounts
+program_load:pointer_provenance: R1 invalid mem access 'mem_or_null',2,V,__putback_isolated_page; thermal_thresholds_handle
+program_load:pointer_provenance: R2 invalid mem access 'trusted_ptr_or_null_',2,V,rcu_segcblist_extract_done_cbs; rcu_segcblist_extract_pend_cbs
+"program_load:pointer_provenance: R2 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",2,V,btf_repeat_fields; p4_pmu_schedule_events
+program_load:pointer_provenance: R3 invalid mem access 'ptr_or_null_',2,V,__remove_hrtimer; list_lru_isolate
+"program_load:pointer_provenance: R3 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",2,V,bpf_bt_sync_linked_regs; folio_add_pin
+program_load:pointer_provenance: R4 invalid mem access 'ptr_or_null_',2,V,inode_cgwb_move_to_attached; list_lru_isolate_move
+"program_load:pointer_provenance: R6 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",2,V,find_good_pkt_pointers; uprobe_dup_mmap
+program_load:pointer_provenance: R7 invalid mem access 'scalar',2,V,param_set_bool_enable_only; propagate_mount_busy
+program_load:pointer_provenance: R8 invalid mem access 'trusted_ptr_or_null_',2,V,bpf_prog_array_update_at; intel_pmu_lbr_save_brstack
+"program_load:pointer_provenance: R8 pointer arithmetic on mem_or_null prohibited, null-check it first",2,V,ZSTD_safecopy; acpi_rs_set_resource_source
+provider-imports: incompatible compiled packet transport: acpi_cmos_rtc_space_handler,2,V,acpi_cmos_rtc_attach; acpi_cmos_rtc_init
+provider-imports: incompatible compiled packet transport: core_cpus_read,2,V,topology_add_dev; topology_remove_dev
+provider-imports: incompatible compiled packet transport: ebpfos_kop_xadd64_emit_x86,2,V,__initstub__kmod_koperation__581_1791_ebpfos_kprog_register7; ebpfos_kprog_component_filter
+provider-imports: incompatible compiled packet transport: ftrace_cpudump_callback,2,V,init_function_trace; tracer_alloc_buffers
+provider-imports: incompatible compiled packet transport: kernfs_vfs_xattr_get,2,V,kernfs_get_tree; sysfs_get_tree
+provider-imports: incompatible compiled packet transport: n_null_read,2,V,__initstub__kmod_n_null__317_44_n_null_init6; n_null_exit
+provider-imports: incompatible compiled packet transport: pidfs_xattr_get,2,V,pidfs_init; pidfs_init_fs_context
+provider-imports: incompatible compiled packet transport: setup_data_data_read,2,V,create_setup_data_node; create_setup_data_nodes
+provider-imports: incompatible logical source prototype: __bpf_core_types_match physical=1 discarded=0 registers=1 complete=0 source=1,2,V,bpf_core_composites_match; bpf_core_types_match
+provider-imports: incompatible logical source prototype: __ebpfos_constant_args_ZSTD_decompressMultiFrame_5_6_17 physical=1 discarded=0 registers=1 complete=0 source=1,2,V,ZSTD_decompressDCtx; zstd_decompress_dctx
+provider-imports: incompatible logical source prototype: __probestub_dma_alloc_sgt physical=0 discarded=0 registers=1 complete=1 source=1,2,V,__do_trace_dma_alloc_sgt; dma_alloc_noncontiguous
+provider-imports: incompatible logical source prototype: __probestub_dma_free_pages physical=0 discarded=0 registers=1 complete=1 source=1,2,V,__do_trace_dma_free_pages; dma_free_pages
+provider-imports: incompatible logical source prototype: __probestub_dma_map_sg physical=0 discarded=0 registers=1 complete=1 source=1,2,V,__dma_map_sg_attrs; __do_trace_dma_map_sg
+provider-imports: incompatible logical source prototype: __probestub_dma_unmap_sg physical=0 discarded=0 registers=1 complete=1 source=1,2,V,__do_trace_dma_unmap_sg; dma_unmap_sg_attrs
+provider-imports: incompatible logical source prototype: boot_params_data_read physical=0 discarded=0 registers=1 complete=1 source=1,2,V,__initstub__kmod_ksysfs__325_401_boot_params_ksysfs_init3; boot_params_ksysfs_init
+provider-imports: incompatible logical source prototype: cache_get_priv_group physical=0 discarded=0 registers=1 complete=1 source=0,2,V,__initstub__kmod_cacheinfo__188_1048_cacheinfo_sysfs_init6; cacheinfo_cpu_online
+provider-imports: incompatible logical source prototype: ebpfos_component_entry_model physical=1 discarded=0 registers=1 complete=0 source=1,2,V,ebpfos_component_context_export; ebpfos_component_entry_create
+provider-imports: incompatible logical source prototype: execmem_arch_setup physical=0 discarded=0 registers=1 complete=1 source=0,2,V,__execmem_init; execmem_init
+provider-imports: incompatible logical source prototype: init_intel_microcode physical=0 discarded=0 registers=1 complete=1 source=0,2,V,__initstub__kmod_microcode__356_932_microcode_init7; microcode_init
+provider-imports: incompatible logical source prototype: mark_btf_ld_reg physical=1 discarded=0 registers=1 complete=0 source=1,2,V,check_map_kptr_access; process_irq_flag
+provider-imports: incompatible logical source prototype: proc_fdinfo_permission physical=1 discarded=0 registers=1 complete=0 source=1,2,V,proc_fdinfo_instantiate; proc_lookupfdinfo
+provider-imports: incompatible logical source prototype: ramfs_mknod physical=1 discarded=0 registers=0 complete=0 source=1,2,V,ramfs_create; ramfs_mkdir
+provider-imports: incompatible logical source prototype: shmem_mknod physical=1 discarded=0 registers=0 complete=0 source=1,2,V,shmem_create; shmem_mkdir
+provider-imports: incompatible logical source prototype: simple_setattr physical=1 discarded=0 registers=1 complete=0 source=1,2,V,ramfs_get_inode; tracefs_setattr
+provider-imports: incompatible logical source prototype: sysfs_rename_dir_ns physical=1 discarded=0 registers=1 complete=0 source=1,2,V,device_rename; kobject_rename
+provider-imports: incompatible logical source prototype: x86_vector_msi_compose_msg physical=1 discarded=0 registers=1 complete=0 source=1,2,V,arch_early_irq_init; x86_vector_alloc_irqs
+assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,P,refill_sheaf
+assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,P,fpu__init_system_generic
+assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,P,native_machine_emergency_restart
+assembly: opcode=LTRr; effect instruction requires its lowering: LTRr,1,P,cpu_init_exception_handling
+assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,P,mwait_play_dead
+assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,P,delay_halt_mwaitx
+"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,P,__switch_to
+assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,V,native_io_delay
+assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,P,delay_halt_tpause
+"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,P,bpf_ebpfos_effect_fpu_wait
+"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,P,xsaves
+"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,P,save_fpregs_to_fpstate
+assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,P,sha256_blocks_phe
+"codegen: aggregate returns are not supported
+
+bpf_natural_spills find_cpio_data slots=#",1,V,find_cpio_data
+"codegen: only small returns supported
+
+bpf_natural_spills __x64_sys_mount slots=#",1,V,__x64_sys_mount
+"codegen: only small returns supported
+
+bpf_natural_spills copy_mnt_id_req slots=#",1,V,copy_mnt_id_req
+"codegen: only small returns supported
+
+bpf_natural_spills exit_robust_list slots=#",1,V,exit_robust_list
+"codegen: only small returns supported
+
+bpf_natural_spills genregs_set slots=#",1,V,genregs_set
+entry_prepare: emit: scalar_register_width,1,V,matrix_alloc_area
+entry_site: emitted_native_contract_argument_4,1,V,eprobe_dyn_event_match
+entry_site: emitted_native_contract_argument_requirement_3,1,V,simple_write_to_buffer
+program_load:btf_prototype: Caller passes invalid args into func#1 ('__apply_microcode'),1,V,__apply_microcode
+program_load:btf_prototype: Caller passes invalid args into func#1 ('adjust_historical_crosststamp'),1,V,adjust_historical_crosststamp
+program_load:btf_prototype: Caller passes invalid args into func#1 ('adjust_range_page_size_mask'),1,V,adjust_range_page_size_mask
+program_load:btf_prototype: Caller passes invalid args into func#1 ('clear_stack_for_all_offs'),1,U,clear_stack_for_all_offs
+program_load:btf_prototype: Caller passes invalid args into func#1 ('context_equiv'),1,V,context_equiv
+program_load:btf_prototype: Caller passes invalid args into func#1 ('cp_in_range16'),1,V,cp_in_range16
+program_load:btf_prototype: Caller passes invalid args into func#1 ('cp_in_range32'),1,V,cp_in_range32
+program_load:btf_prototype: Caller passes invalid args into func#1 ('desc_read_finalized_seq'),1,V,desc_read_finalized_seq
+program_load:btf_prototype: Caller passes invalid args into func#1 ('find_equiv_id'),1,V,find_equiv_id
+program_load:btf_prototype: Caller passes invalid args into func#1 ('get_eff_addr_modrm'),1,V,get_eff_addr_modrm
+program_load:btf_prototype: Caller passes invalid args into func#1 ('get_eff_addr_reg'),1,V,get_eff_addr_reg
+program_load:btf_prototype: Caller passes invalid args into func#1 ('get_eff_addr_sib'),1,V,get_eff_addr_sib
+program_load:btf_prototype: Caller passes invalid args into func#1 ('hid_scan_main'),1,V,hid_scan_main
+program_load:btf_prototype: Caller passes invalid args into func#1 ('is_bound_to_driver'),1,V,is_bound_to_driver
+program_load:btf_prototype: Caller passes invalid args into func#1 ('is_live_before'),1,V,is_live_before
+program_load:btf_prototype: Caller passes invalid args into func#1 ('is_string_insn'),1,V,is_string_insn
+program_load:btf_prototype: Caller passes invalid args into func#1 ('kernfs_test_super'),1,V,kernfs_test_super
+program_load:btf_prototype: Caller passes invalid args into func#1 ('linked_regs_pack'),1,V,linked_regs_pack
+program_load:btf_prototype: Caller passes invalid args into func#1 ('maximum_alignment'),1,V,maximum_alignment
+program_load:btf_prototype: Caller passes invalid args into func#1 ('memfd_folio_has_extra_refs'),1,V,memfd_folio_has_extra_refs
+program_load:btf_prototype: Caller passes invalid args into func#1 ('need_active_balance'),1,V,need_active_balance
+program_load:btf_prototype: Caller passes invalid args into func#1 ('ns_cmp'),1,V,ns_cmp
+program_load:btf_prototype: Caller passes invalid args into func#1 ('ns_cmp_owner'),1,V,ns_cmp_owner
+program_load:btf_prototype: Caller passes invalid args into func#1 ('ns_cmp_unified'),1,V,ns_cmp_unified
+program_load:btf_prototype: Caller passes invalid args into func#1 ('power_supply_match_device_by_name'),1,V,power_supply_match_device_by_name
+program_load:btf_prototype: Caller passes invalid args into func#1 ('power_supply_match_device_fwnode'),1,V,power_supply_match_device_fwnode
+program_load:btf_prototype: Caller passes invalid args into func#1 ('rgb_background'),1,V,rgb_background
+program_load:btf_prototype: Caller passes invalid args into func#1 ('rgb_foreground'),1,V,rgb_foreground
+program_load:btf_prototype: Caller passes invalid args into func#1 ('sd_degenerate'),1,V,sd_degenerate
+program_load:btf_prototype: Caller passes invalid args into func#1 ('serial_match_port'),1,V,serial_match_port
+program_load:btf_prototype: Caller passes invalid args into func#1 ('shmem_match'),1,V,shmem_match
+program_load:btf_prototype: Caller passes invalid args into func#1 ('super_s_dev_test'),1,V,super_s_dev_test
+program_load:btf_prototype: Caller passes invalid args into func#2 ('__bpf_dynptr_write'),1,V,bpf_dynptr_write
+program_load:btf_prototype: Caller passes invalid args into func#2 ('__ebpfos_read_relative_32_a64'),1,V,nr_running
+program_load:btf_prototype: Caller passes invalid args into func#2 ('__ebpfos_read_relative_32_a8_volatile'),1,V,rcu_get_gpwrap_count
+program_load:btf_prototype: Caller passes invalid args into func#2 ('__ebpfos_read_relative_8_a1_volatile'),1,V,rcu_cpu_beenfullyonline
+program_load:btf_prototype: Caller passes invalid args into func#2 ('__ebpfos_read_relative_8_a8'),1,V,need_mlock_drain
+program_load:btf_prototype: Caller passes invalid args into func#2 ('rb_erase'),1,V,erase_header
+program_load:btf_prototype: Caller passes invalid args into func#3 ('__ebpfos_read_relative_64_a16'),1,V,rcu_request_urgent_qs_task
+program_load:btf_prototype: Caller passes invalid args into func#3 ('__ebpfos_read_relative_64_a64'),1,V,effective_cpu_util
+program_load:btf_prototype: Caller passes invalid args into func#3 ('__ebpfos_read_relative_64_a8.ebpfos.unit1'),1,V,cppc_perf_ctrs_in_pcc
+program_load:btf_prototype: Caller passes invalid args into func#4 ('__ebpfos_read_relative_32_a8'),1,V,__perf_event_read_cpu
+program_load:btf_prototype: Caller passes invalid args into func#4 ('__ebpfos_read_relative_64_a8_volatile'),1,V,hybrid_tsx_is_visible
+program_load:btf_prototype: Caller passes invalid args into func#5 ('__ebpfos_read_relative_32_a4'),1,V,match_smt
+program_load:btf_prototype: Caller passes invalid args into func#5 ('__ebpfos_read_relative_64_a8'),1,V,rcu_tasks_is_holdout
+program_load:btf_prototype: Caller passes invalid args into func#5 ('desc_read_finalized_seq'),1,V,prb_next_reserve_seq
+program_load:btf_prototype: arg#1 has invalid combination of tags,1,V,bpf_dynptr_clone
+program_load:call_structure: recursive call from eventfs_set_attrs() to eventfs_set_attrs(),1,SC,eventfs_remount
+program_load:field_authority: pointer store: field authority missing for func#1 type=23973 off=100820 size=2,1,V,hrtimers_cpu_starting
+program_load:field_authority: pointer store: field authority missing for func#1 type=27017 off=52 size=1,1,V,acpi_resource_to_address64
+program_load:field_authority: pointer store: field authority missing for func#1 type=49644 off=200 size=8,1,V,mnt_make_shortterm
+program_load:field_authority: pointer store: field authority missing for func#2 type=43693 off=24 size=8,1,V,vma_interval_tree_insert_after
+program_load:koperation_registration: kfunc btf_id 28813 is not registered as a KOperation,1,V,bpf_ebpfos_x86_clflush
+program_load:koperation_registration: kfunc btf_id 28836 is not registered as a KOperation,1,V,__x64_sys_getcpu
+program_load:koperation_registration: kfunc btf_id 28837 is not registered as a KOperation,1,V,fillonedir
+program_load:koperation_registration: kfunc btf_id 28838 is not registered as a KOperation,1,V,bpf_vlog_reset
+program_load:koperation_registration: kfunc btf_id 28847 is not registered as a KOperation,1,V,bpf_local_irq_restore
+program_load:koperation_registration: kfunc btf_id 28977 is not registered as a KOperation,1,V,bpf_ebpfos_x86_prefetchw
+program_load:koperation_registration: kfunc btf_id 28988 is not registered as a KOperation,1,V,bpf_ebpfos_x86_read_cr0
+program_load:koperation_registration: kfunc btf_id 28989 is not registered as a KOperation,1,V,bpf_ebpfos_x86_read_cr2
+program_load:koperation_registration: kfunc btf_id 28990 is not registered as a KOperation,1,V,bpf_ebpfos_x86_read_cr3
+program_load:koperation_registration: kfunc btf_id 28991 is not registered as a KOperation,1,V,bpf_ebpfos_x86_read_cr4
+program_load:loop_bound: infinite loop detected at insn 100,1,U,will_become_orphaned_pgrp
+program_load:loop_bound: infinite loop detected at insn 102,1,U,hidinput_getkeycode
+program_load:loop_bound: infinite loop detected at insn 103,1,U,pnp_possible_config
+program_load:loop_bound: infinite loop detected at insn 11,1,U,ebpfos_binding_retire
+program_load:loop_bound: infinite loop detected at insn 111,1,U,driver_allows_async_probing
+program_load:loop_bound: infinite loop detected at insn 12,1,U,cpuhp_ap_sync_alive
+program_load:loop_bound: infinite loop detected at insn 14,1,U,ldsem_down_read_trylock
+program_load:loop_bound: infinite loop detected at insn 15,1,U,acpi_device_is_battery
+program_load:loop_bound: infinite loop detected at insn 16,1,U,ktime_get_resolution_ns
+program_load:loop_bound: infinite loop detected at insn 160,1,U,regs_query_register_offset
+program_load:loop_bound: infinite loop detected at insn 17,1,U,__acpi_acquire_global_lock
+program_load:loop_bound: infinite loop detected at insn 21,1,U,ktime_get_coarse_with_offset
+program_load:loop_bound: infinite loop detected at insn 271,1,U,acpi_info_matches_ids
+program_load:loop_bound: infinite loop detected at insn 3,1,U,panic_smp_self_stop
+program_load:loop_bound: infinite loop detected at insn 30,1,U,serio_match_port
+program_load:loop_bound: infinite loop detected at insn 33,1,U,inode_maybe_inc_iversion
+program_load:loop_bound: infinite loop detected at insn 330,1,U,btf_ctx_arg_idx
+program_load:loop_bound: infinite loop detected at insn 34,1,U,compare_pnp_id
+program_load:loop_bound: infinite loop detected at insn 37,1,U,btf_is_module
+program_load:loop_bound: infinite loop detected at insn 39,1,U,acpi_ut_is_pci_root_bridge
+program_load:loop_bound: infinite loop detected at insn 40,1,U,is_rlimit_overlimit
+program_load:loop_bound: infinite loop detected at insn 495,1,U,btf_check_iter_arg
+program_load:loop_bound: infinite loop detected at insn 52,1,U,btf_is_projection_of
+program_load:loop_bound: infinite loop detected at insn 58,1,U,ktime_real_to_base_clock
+program_load:loop_bound: infinite loop detected at insn 64,1,U,simple_xattr_obj_cmpfn
+program_load:loop_bound: infinite loop detected at insn 80,1,U,acpi_data_get_property
+program_load:loop_bound: infinite loop detected at insn 84,1,U,acpi_dev_get_property
+program_load:loop_bound: infinite loop detected at insn 88,1,U,kernfs_name_compare
+program_load:loop_bound: infinite loop detected at insn 91,1,U,is_range_tree_set
+program_load:memory_alignment: misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,1,V,bpf_kptr_xchg
+program_load:memory_bounds: access beyond struct rb_node at off 24 size 8,1,V,vma_interval_tree_insert
+"program_load:memory_bounds: invalid access to map value, value_size=10 off=10 size=1",1,V,serial_base_match
+"program_load:memory_bounds: invalid access to map value, value_size=112 off=2040 size=8",1,V,kmalloc_size_roundup
+"program_load:memory_bounds: invalid access to map value, value_size=256 off=256 size=4",1,V,sha256_blocks_generic
+"program_load:memory_bounds: invalid access to map value, value_size=4672 off=5000 size=8",1,V,pfn_range_intersects_zones
+"program_load:memory_bounds: invalid access to map value, value_size=4736 off=5008 size=8",1,V,need_update
+"program_load:memory_bounds: invalid access to map value, value_size=5288 off=6088 size=8",1,V,si_mem_available
+"program_load:memory_bounds: invalid access to map value, value_size=7 off=0 size=8",1,V,i8042_pnp_id_to_string
+"program_load:memory_bounds: invalid access to map value, value_size=8 off=536870904 size=8",1,V,dirty_sched_domain_sysctl
+"program_load:memory_bounds: invalid access to map value, value_size=9 off=0 size=32",1,V,i8042_pnp_aux_probe
+"program_load:memory_bounds: invalid access to memory, mem_size=1 off=0 size=16",1,V,add_preferred_console
+"program_load:memory_bounds: invalid access to memory, mem_size=1 off=11 size=1",1,V,cccr_show
+"program_load:memory_bounds: invalid access to memory, mem_size=1 off=2 size=1",1,V,pnp_eisa_id_to_string
+"program_load:memory_bounds: invalid access to memory, mem_size=1 off=3 size=1",1,V,chacha_block_generic
+"program_load:memory_bounds: invalid access to memory, mem_size=24 off=-16 size=8",1,V,insert_vmap_area_augment
+"program_load:memory_bounds: invalid access to memory, mem_size=24 off=32 size=8",1,V,min_vruntime_cb_rotate
+"program_load:memory_bounds: invalid access to memory, mem_size=24 off=56 size=4",1,V,__range_it_augment_rotate
+"program_load:memory_bounds: invalid access to memory, mem_size=32 off=96 size=4",1,V,internal_container_klist_get
+"program_load:memory_bounds: invalid access to memory, mem_size=320 off=320 size=4",1,V,bpf_insn_array_release
+"program_load:memory_bounds: invalid access to memory, mem_size=4 off=4 size=4",1,V,generic_encode_ino32_fh
+"program_load:memory_bounds: invalid access to memory, mem_size=4 off=8 size=4",1,V,hchacha_block_generic
+"program_load:memory_bounds: invalid access to memory, mem_size=8 off=4088 size=8",1,V,ident_pmd_init
+"program_load:memory_bounds: invalid access to memory, mem_size=8 off=8 size=8",1,V,get_avenrun
+"program_load:memory_write_authority: write into map forbidden, value_size=10 off=0 size=10",1,V,idt_invalidate
+program_load:no_diagnostic: no terminating verifier diagnostic (last instruction: instruction),1,P,task_clock_event_update
+program_load:no_diagnostic_store: no terminating verifier diagnostic (last instruction: memory store),1,P,__hrtimer_setup
+"program_load:offset_bounds: R1 unbounded memory access, make sure to bounds check any such access",1,V,lzma_len
+"program_load:offset_bounds: R3 unbounded memory access, make sure to bounds check any such access",1,V,mark_ptr_or_null_regs
+"program_load:offset_bounds: R7 unbounded memory access, make sure to bounds check any such access",1,V,topology_unit_count
+program_load:offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,1,V,ladder_select_state
+program_load:offset_bounds: value -17179869184 makes ptr_ pointer be out of bounds,1,V,update_saved_topdown_regs
+program_load:offset_bounds: value -51539607552 makes map_value pointer be out of bounds,1,V,microcode_fini_cpu_amd
+program_load:offset_bounds: value -85899345920 makes map_value pointer be out of bounds,1,V,mouse_reporting
+program_load:offset_bounds: value -9223372036854775792 makes untrusted_ptr_ pointer be out of bounds,1,V,sort_range
+program_load:offset_bounds: value -9223372036854775804 makes mem pointer be out of bounds,1,V,groups_sort
+"program_load:other: R0 is ptr_<type> invalid variable offset: off=0, var_off=(0x23000; 0x3ff)",1,V,put_callchain_entry
+"program_load:other: R1 type=mem_or_null expected=ptr_, trusted_ptr_, rcu_ptr_",1,V,split_large_buddy
+"program_load:other: R1 type=ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",1,V,__put_unused_fd
+"program_load:other: R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",1,V,early_serial8250_write
+program_load:other: R2 cannot write into rdonly_untrusted_mem,1,V,zlib_inflateReset
+"program_load:other: R2 is ptr_<type> invalid variable offset: off=4, var_off=(0x0; 0x1ff8)",1,V,check_ids
+"program_load:other: R2 is ptr_<type> invalid variable offset: off=8, var_off=(0x0; 0x7fffffff0)",1,V,clean_sort_range
+program_load:other: R2 type=scalar expected=fp,1,V,param_set_bool
+program_load:other: R3 cannot write into rdonly_untrusted_mem,1,V,rcu_segcblist_enqueue
+"program_load:other: R3 is ptr_<type> invalid variable offset: off=0, var_off=(0xf; 0x7fffffff0)",1,V,add_range_with_merge
+"program_load:other: R4 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,V,of_phandle_args_to_fwspec
+program_load:other: R5 cannot write into rdonly_untrusted_mem,1,V,zlib_inflate
+"program_load:other: R5 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,V,swiotlb_bounce
+program_load:other: R7 cannot write into rdonly_untrusted_mem,1,V,read_ahead_kb_store
+program_load:other: R9 cannot write into rdonly_untrusted_mem,1,V,dma_set_mask
+program_load:other: pointer store: destination is not writable,1,V,check_scalar_ids
+program_load:other: pointer store: immediate is not a nullable null pointer,1,V,set_secondary_fwnode
+program_load:pointer_provenance: R0 invalid mem access 'trusted_ptr_or_null_',1,V,alps_process_bitmap
+"program_load:pointer_provenance: R0 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V,topology_set_dom
+program_load:pointer_provenance: R2 invalid mem access 'untrusted_ptr_or_null_',1,V,nbcon_can_proceed
+"program_load:pointer_provenance: R2 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,V,folio_batch_remove_exceptionals
+program_load:pointer_provenance: R3 invalid mem access 'untrusted_ptr_or_null_',1,V,simple_statfs
+"program_load:pointer_provenance: R3 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",1,V,lock_mnt_tree
+"program_load:pointer_provenance: R5 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V,__dequeue_entity
+program_load:pointer_provenance: R6 invalid mem access 'ptr_or_null_',1,V,intel_pmu_pebs_late_setup
+"program_load:pointer_provenance: R6 pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,events_ht_sysfs_show
+program_load:pointer_provenance: R8 invalid mem access 'mem_or_null',1,V,nsfs_encode_fh
+"program_load:pointer_provenance: R8 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V,rotate_ctx
+program_load:pointer_provenance: R9 invalid mem access 'mem_or_null',1,V,__zone_set_pageset_high_and_batch
+program_load:pointer_provenance: R9 invalid mem access 'untrusted_ptr_or_null_',1,V,btf_check_and_fixup_fields
+"program_load:pointer_provenance: R9 pointer arithmetic on mem_or_null prohibited, null-check it first",1,V,ZSTD_safecopyDstBeforeSrc
+"program_load:pointer_provenance: R9 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1,V,extract_package
+program_load:pointer_provenance: arg#0 nonzero byte count requires a non-NULL buffer,1,V,acpi_ut_safe_strncat
+program_load:return_abi: At subprogram exit the register R0 is not a scalar value (ptr_),1,V,nbcon_get_default_prio
+provider-imports: incompatible compiled packet transport: HUF_decompress1X2_usingDTable_internal_bmi2,1,V,HUF_decompress1X2_usingDTable_internal
+provider-imports: incompatible compiled packet transport: HUF_decompress4X2_usingDTable_internal_bmi2,1,V,HUF_decompress4X2_usingDTable_internal
+provider-imports: incompatible compiled packet transport: __d_add,1,V,d_splice_alias_ops
+provider-imports: incompatible compiled packet transport: __probestub_cpuhp_multi_enter,1,V,__do_trace_cpuhp_multi_enter
+provider-imports: incompatible compiled packet transport: acpi_table_show,1,V,acpi_table_attr_init
+provider-imports: incompatible compiled packet transport: btf_find_struct_field,1,V,btf_parse_fields
+provider-imports: incompatible compiled packet transport: btf_show_start_type,1,V,btf_show_start_aggr_type
+provider-imports: incompatible compiled packet transport: ebpfos_kop_pushf64_emit_x86,1,V,ebpfos_kprog_register
+provider-imports: incompatible compiled packet transport: find_event_field,1,V,process_pointer
+provider-imports: incompatible compiled packet transport: ftrace_mod_callback,1,V,__initstub__kmod_libftrace__723_5248_ftrace_mod_cmd_init1
+provider-imports: incompatible compiled packet transport: ftrace_trace_onoff_callback,1,V,init_func_cmd_traceon
+provider-imports: incompatible compiled packet transport: hex_string,1,V,pointer
+provider-imports: incompatible compiled packet transport: package_cpus_list_read,1,V,__initstub__kmod_topology__336_210_topology_sysfs_init6
+provider-imports: incompatible compiled packet transport: path_check_mount,1,V,path_has_submounts
+provider-imports: incompatible compiled packet transport: ptr_tag_emit_x86,1,V,__initstub__kmod_pointer_tag__534_90_ptr_tag_register7
+provider-imports: incompatible compiled packet transport: shmem_write_end,1,V,shmem_write_begin
+provider-imports: incompatible compiled packet transport: smp_text_poke_batch_add,1,V,smp_text_poke_single
+provider-imports: incompatible logical source prototype: __bpf_core_types_are_compat physical=1 discarded=0 registers=1 complete=0 source=1,1,V,bpf_core_types_are_compat
+provider-imports: incompatible logical source prototype: __probestub_alloc_vmap_area physical=0 discarded=0 registers=1 complete=1 source=1,1,V,__do_trace_alloc_vmap_area
+provider-imports: incompatible logical source prototype: __probestub_dma_alloc physical=0 discarded=0 registers=1 complete=1 source=1,1,V,dma_alloc_attrs
+provider-imports: incompatible logical source prototype: __probestub_dma_alloc_pages physical=0 discarded=0 registers=1 complete=1 source=1,1,V,dma_alloc_pages
+provider-imports: incompatible logical source prototype: __probestub_dma_alloc_sgt_err physical=0 discarded=0 registers=1 complete=1 source=1,1,V,__do_trace_dma_alloc_sgt_err
+provider-imports: incompatible logical source prototype: __probestub_mm_page_alloc_extfrag physical=0 discarded=0 registers=1 complete=1 source=1,1,V,__do_trace_mm_page_alloc_extfrag
+provider-imports: incompatible logical source prototype: __probestub_mm_vmscan_direct_reclaim_begin physical=1 discarded=0 registers=1 complete=0 source=1,1,V,__do_trace_mm_vmscan_direct_reclaim_begin
+provider-imports: incompatible logical source prototype: __probestub_mm_vmscan_direct_reclaim_end physical=1 discarded=0 registers=1 complete=0 source=1,1,V,__do_trace_mm_vmscan_direct_reclaim_end
+provider-imports: incompatible logical source prototype: __probestub_mm_vmscan_lru_isolate physical=0 discarded=0 registers=1 complete=1 source=1,1,V,isolate_lru_folios
+provider-imports: incompatible logical source prototype: __probestub_signal_generate physical=0 discarded=0 registers=1 complete=1 source=1,1,V,__do_trace_signal_generate
+provider-imports: incompatible logical source prototype: __probestub_task_prctl_unknown physical=0 discarded=0 registers=1 complete=1 source=1,1,V,__do_trace_task_prctl_unknown
+provider-imports: incompatible logical source prototype: __vfs_removexattr_locked physical=1 discarded=0 registers=1 complete=0 source=1,1,V,vfs_removexattr
+provider-imports: incompatible logical source prototype: bpf_refcount_acquire physical=0 discarded=0 registers=1 complete=1 source=0,1,V,bpf_refcount_acquire_impl
+provider-imports: incompatible logical source prototype: bpf_symlink physical=1 discarded=0 registers=1 complete=0 source=1,1,V,bpf_mkdir
+provider-imports: incompatible logical source prototype: bpf_task_acquire physical=0 discarded=0 registers=1 complete=1 source=0,1,V,bpf_task_from_pid
+provider-imports: incompatible logical source prototype: btf_type_name physical=1 discarded=0 registers=1 complete=0 source=1,1,V,btf_check_subprog_call
+provider-imports: incompatible logical source prototype: cap_inode_getsecurity physical=1 discarded=0 registers=0 complete=0 source=1,1,V,vfs_getxattr
+provider-imports: incompatible logical source prototype: ebpfos_native_arg_alignment physical=1 discarded=0 registers=1 complete=0 source=1,1,V,ebpfos_component_entry_model
+provider-imports: incompatible logical source prototype: event_enable_trigger physical=1 discarded=0 registers=1 complete=0 source=1,1,V,register_trigger_enable_disable_cmds
+provider-imports: incompatible logical source prototype: iter_type_str physical=1 discarded=0 registers=1 complete=0 source=1,1,V,process_iter_arg
+provider-imports: incompatible logical source prototype: list_lru_count_one physical=1 discarded=0 registers=1 complete=0 source=1,1,V,count_shadow_nodes
+provider-imports: incompatible logical source prototype: lookup_one_unlocked physical=1 discarded=0 registers=1 complete=0 source=1,1,V,lookup_one_positive_unlocked
+provider-imports: incompatible logical source prototype: memcpy_orig physical=0 discarded=0 registers=1 complete=1 source=0,1,V,fixup_bad_iret
+provider-imports: incompatible logical source prototype: perf_event_groups_first physical=1 discarded=0 registers=1 complete=0 source=1,1,V,__perf_pmu_remove
+provider-imports: incompatible logical source prototype: pidfs_setattr physical=1 discarded=0 registers=1 complete=0 source=1,1,V,pidfs_init_inode
+provider-imports: incompatible logical source prototype: power_supply_read_temp physical=1 discarded=0 registers=1 complete=0 source=1,1,V,psy_register_thermal
+provider-imports: incompatible logical source prototype: proc_setattr physical=1 discarded=0 registers=1 complete=0 source=1,1,V,proc_create_reg
+provider-imports: incompatible logical source prototype: proc_sys_permission physical=1 discarded=0 registers=1 complete=0 source=1,1,V,proc_sys_init
+provider-imports: incompatible logical source prototype: shmem_setattr physical=1 discarded=0 registers=1 complete=0 source=1,1,V,shmem_symlink
+provider-imports: incompatible logical source prototype: stack_type_name physical=0 discarded=0 registers=1 complete=1 source=0,1,U,handle_stack_overflow
+provider-imports: incompatible logical source prototype: trace_buffer_unlock_commit_nostack physical=1 discarded=0 registers=1 complete=0 source=1,1,U,trace_graph_function
+provider-imports: incompatible logical source prototype: traceon_trigger physical=1 discarded=0 registers=1 complete=0 source=1,1,V,register_trigger_traceon_traceoff_cmds
+provider-imports: incompatible logical source prototype: vfs_getxattr physical=1 discarded=0 registers=1 complete=0 source=1,1,V,do_getxattr
+provider-imports: incompatible logical source prototype: vfs_removexattr physical=1 discarded=0 registers=1 complete=0 source=1,1,V,removexattr
+provider-imports: incompatible logical source prototype: vfs_setxattr physical=1 discarded=0 registers=1 complete=0 source=1,1,V,do_setxattr
+provider-imports: incompatible logical source prototype: xz_dec_bcj_run physical=1 discarded=0 registers=1 complete=0 source=1,1,V,xz_dec_run
+"runtime_controller: compiled controller rc=1; ""bpf_prog_test_run_syscall"",""reason"":""runtime_refusal"",""stage"":""switch""}],""history_depth"":0,""op"":""link_all"",""partial"":false,""reason"":""runtime_refusal"",""recovery_errno"":-524,""recovery_function"":""bpf_prog_test_run_syscall"",""recovery_pending"":true}
+{""active"":[""bpf_prog_test_run_syscall""],""bindings"":[{""candidate"":1,""function"":""bpf_prog_test_run_syscall"",""physical"":1}],""errno"":-130,""functions"":[],""history_depth"":0,""op"":""unlink"",""partial"":false,""reason"":""recovery_required"",""recovery_errno"":0,""recovery_function"":""bpf_prog_test_run_syscall"",""recovery_pending"":true}
+{""active"":[""bpf_prog_test_run_syscall""],""bindings"":[{""candidate"":1,""function"":""bpf_prog_test_run_syscall"",""physical"":1}],""errno"":-524,""functions"":[],""history_depth"":0,""op"":""rollback"",""partial"":false,""reason"":""runtime_refusal"",""recovery_errno"":0,""recovery_function"":""bpf_prog_test_run_syscall"",""recovery_pending"":true}
+{""active"":[""bpf_prog_test_run_syscall""],""bindings"":[{""candidate"":1,""function"":""bpf_prog_test_run_syscall"",""physical"":1}],""errno"":-524,""functions"":[],""history_depth"":0,""op"":""rollback"",""partial"":false,""reason"":""runtime_refusal"",""recovery_errno"":0,""recovery_function"":""bpf_prog_test_run_syscall"",""recovery_pending"":true}
+; see /workspaces/repository/results/wk-link-census-20261026T031352Z/entries/cuts/0021baaaaa",1,V,bpf_prog_test_run_syscall
+"runtime_differential: compiled workload failed: [{""phase"": ""1"", ""rc"": ""139""}]; see /workspaces/repository/results/wk-link-census-20261026T031352Z/entries/cuts/0003bbbabb",1,V,fpstate_reset
+"runtime_fault: Traceback (most recent call last):
+  File ""/var/tmp/ebpfos-wk/work-link-20261026T031352Z/entry-tools/source/tools/rt.py"", line 7, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File ""/var/tmp/ebpfos-wk/work-link-20261026T031352Z/entry-tools/source/runtime/link/pipeline.py"", line 186, in main
+    if command in commands:return dispatch(commands[command][0],rest)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/var/tmp/ebpfos-wk/work-link-20261026T031352Z/entry-tools/source/runtime/link/pipeline.py"", line 16, in dispatch
+    importlib.import_module(module).main()
+  File ""/var/tmp/ebpfos-wk/work-link-20261026T031352Z/entry-tools/source/runtime/link/batch.py"", line 233, in main
+    run_guests(['native','compiled'],run_arm,jobs=a.guest_jobs,receipt=o/'guest-throughput.json.gz')
+  File ""/var/tmp/ebpfos-wk/work-link-20261026T031352Z/entry-tools/source/tools/kvm_guest.py"", line 273, in run_guests
+    if failed:raise RuntimeError('guest arms failed: '+'; '.join(row['arm']+': '+row['error']for row in failed))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: guest arms failed: compiled: RuntimeError: compiled guest incomplete
+; see /workspaces/repository/results/wk-link-census-20261026T031352Z/entries/cuts/0008abaaab",1,V,set_cpu_online

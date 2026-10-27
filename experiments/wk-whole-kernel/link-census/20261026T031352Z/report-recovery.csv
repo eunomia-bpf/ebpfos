@@ -1,0 +1,17 @@
+metric,value
+at,1793092554.036666
+original_worker_returncode,1
+original_failure,FileNotFoundError from cached private link_headline helper looking for private experiments/wk-whole-kernel/link-census/current.csv
+host_report_recovery_returncode,0
+source_results_changed,False
+entry_results_changed,False
+unchanged_general_tier_tables,10
+whole_image_functions,20965
+frozen_old_names,3707
+frozen_latest_names,1465
+linked,1997
+fully_proven,unknown
+tier,unrecorded
+new_KVM_calls,0
+new_compiler_calls,0
+original_failure_retained,results/wk-link-census-20261026T031352Z/entries.log.gz

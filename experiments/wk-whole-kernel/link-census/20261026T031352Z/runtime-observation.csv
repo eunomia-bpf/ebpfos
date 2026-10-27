@@ -1,0 +1,12 @@
+metric,value
+observed_UTC,2026-10-27T09:08:57.293932+00:00
+scope,live saved-result observation; final headline unchanged until census completion
+emitted_entries,3000
+runtime_entries_checked,2997
+linked_in_checked_cuts,1997
+not_linked_in_checked_cuts,1000
+terminal_failed_singleton_attempts,3
+entries_awaiting_terminal_result,0
+failed_or_split_cut_attempts,32
+active_cut_directories,0
+final_entry_summary_present,True

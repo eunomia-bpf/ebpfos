@@ -1,0 +1,4 @@
+function,cut,returncode,observed_failure,scope
+bpf_prog_test_run_syscall,0021baaaaa,1,other controller failure,failed singleton attempt; no binding inferred
+fpstate_reset,0003bbbabb,1,compiled named workload failed or incomplete,failed singleton attempt; no binding inferred
+set_cpu_online,0008abaaab,1,guest panic: Attempted to kill the idle task!,failed singleton attempt; no binding inferred

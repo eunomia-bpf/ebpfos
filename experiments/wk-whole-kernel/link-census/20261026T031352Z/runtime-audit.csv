@@ -1,0 +1,15 @@
+metric,value
+original_functions,20965
+compiled_originals,16539
+emitted_entries,3000
+independent_original_body_proofs,3318
+complete_source_call_closures,3070
+checked_runtime_cuts,73
+checked_cut_outcomes,2997
+verified_linked,1997
+runtime_unmeasured,0
+failed_or_split_cut_attempts,32
+source_tier,unrecorded
+fully_proven,unknown
+new_compiler_calls,0
+new_KVM_calls,0

@@ -1,0 +1,9 @@
+id,function,module,prepared,linked,stage,reason,category,errno,diagnostics
+1462,init_amd_cacheinfo,whole image,emitted,0,program_load,The sequence of 8193 jumps is too complex.,program_load:verifier_limit,-7,candidate1.verifier.gz
+1465,init_cache_level,whole image,emitted,0,program_load,Caller passes invalid args into func#2 ('__ebpfos_read_relative_32_a8'),program_load:btf_prototype,-22,candidate2.verifier.gz
+1468,get_cache_aps_delayed_init,whole image,emitted,1,linked,linked,linked,0,
+1466,populate_cache_leaves,whole image,emitted,0,program_load,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,program_load:offset_bounds,-22,candidate5.verifier.gz
+1464,init_intel_cacheinfo,whole image,emitted,0,program_load,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,program_load:offset_bounds,-22,candidate6.verifier.gz
+1472,init_scattered_cpuid_features,whole image,emitted,1,linked,linked,linked,0,
+1474,get_topology_cpu_type,whole image,emitted,1,linked,linked,linked,0,
+1459,cacheinfo_amd_init_llc_id,whole image,emitted,0,program_load,BPF program is too large. Processed 1000001 insn,program_load:verifier_limit,-7,candidate11.verifier.gz

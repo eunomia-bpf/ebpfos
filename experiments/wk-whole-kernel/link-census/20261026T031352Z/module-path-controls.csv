@@ -1,0 +1,3 @@
+variant,host_cases,errors,assertion_failures,result
+before,1,1,0,expected cached-private-path refusal
+selected_candidate,1,0,0,PASS

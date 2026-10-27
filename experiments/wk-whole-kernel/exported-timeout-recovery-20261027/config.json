@@ -1,0 +1,13 @@
+{
+  "raw": "results/wk-link-census-20261026T031352Z/exported-timeout-readback-20261027",
+  "recovered_runtime": "results/wk-link-census-20261026T031352Z/exported-timeout-readback-20261027/0004aba/runtime",
+  "original_runtime": "results/wk-link-census-20261026T031352Z/entries/cuts/0004aba/runtime",
+  "cut": "0004aba",
+  "framework": "/var/tmp/ebpfos-wk/work-link-20261026T031352Z/entry-tools/source",
+  "source_compiler": "1d8f30ff2d755900f0762c502fc1727ac03ae570",
+  "image_sha256": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+  "archive": "/workspaces/repository/results/kvm-fast-export-20261027/084832-3926768/archive.bin",
+  "source_tier": "unrecorded",
+  "fully_proven": "unknown",
+  "scope": "separate diagnostic recovery of complete same-cut KVM evidence; canonical census and headline untouched"
+}

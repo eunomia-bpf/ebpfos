@@ -1,0 +1,33 @@
+cut,offered,returncode,observed_failure,scope
+0003,64,124,batch watchdog expired,failed or incomplete cut attempt; no binding inferred
+0003b,32,1,compiled named workload failed or incomplete,failed or incomplete cut attempt; no binding inferred
+0003ba,16,1,other controller failure,failed or incomplete cut attempt; no binding inferred
+0003baa,8,1,other controller failure,failed or incomplete cut attempt; no binding inferred
+0003bb,16,1,compiled named workload failed or incomplete,failed or incomplete cut attempt; no binding inferred
+0003bbb,8,1,compiled named workload failed or incomplete,failed or incomplete cut attempt; no binding inferred
+0003bbba,4,1,compiled named workload failed or incomplete,failed or incomplete cut attempt; no binding inferred
+0003bbbab,2,1,compiled named workload failed or incomplete,failed or incomplete cut attempt; no binding inferred
+0003bbbabb,1,1,compiled named workload failed or incomplete,failed or incomplete cut attempt; no binding inferred
+0004,64,124,batch watchdog expired,failed or incomplete cut attempt; no binding inferred
+0004a,32,124,batch watchdog expired,failed or incomplete cut attempt; no binding inferred
+0004ab,16,124,batch watchdog expired,failed or incomplete cut attempt; no binding inferred
+0004aba,8,124,batch watchdog expired,failed or incomplete cut attempt; no binding inferred
+0008,64,1,guest panic: Attempted to kill the idle task!,failed or incomplete cut attempt; no binding inferred
+0008a,32,1,guest panic: Attempted to kill the idle task!,failed or incomplete cut attempt; no binding inferred
+0008ab,16,1,guest panic: Attempted to kill the idle task!,failed or incomplete cut attempt; no binding inferred
+0008aba,8,1,guest panic: Attempted to kill the idle task!,failed or incomplete cut attempt; no binding inferred
+0008abaa,4,1,guest panic: Attempted to kill the idle task!,failed or incomplete cut attempt; no binding inferred
+0008abaaa,2,1,guest panic: Attempted to kill the idle task!,failed or incomplete cut attempt; no binding inferred
+0008abaaab,1,1,guest panic: Attempted to kill the idle task!,failed or incomplete cut attempt; no binding inferred
+0021,64,1,other controller failure,failed or incomplete cut attempt; no binding inferred
+0021b,32,1,other controller failure,failed or incomplete cut attempt; no binding inferred
+0021ba,16,1,other controller failure,failed or incomplete cut attempt; no binding inferred
+0021baa,8,1,other controller failure,failed or incomplete cut attempt; no binding inferred
+0021baaa,4,1,other controller failure,failed or incomplete cut attempt; no binding inferred
+0021baaaa,2,1,other controller failure,failed or incomplete cut attempt; no binding inferred
+0021baaaaa,1,1,other controller failure,failed or incomplete cut attempt; no binding inferred
+0037,64,1,other controller failure,failed or incomplete cut attempt; no binding inferred
+0037a,32,1,other controller failure,failed or incomplete cut attempt; no binding inferred
+0037ab,16,1,other controller failure,failed or incomplete cut attempt; no binding inferred
+0037aba,8,1,other controller failure,failed or incomplete cut attempt; no binding inferred
+0037abaa,4,1,other controller failure,failed or incomplete cut attempt; no binding inferred

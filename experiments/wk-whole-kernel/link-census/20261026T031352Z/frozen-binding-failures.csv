@@ -1,0 +1,75 @@
+cohort,failure_class,stage,functions
+old,missing_compiled_dependency,entry_prepare,897
+old,entry_site,entry_site,255
+old,assembly-requirements,assembly-requirements,244
+old,types,types,103
+old,program_load:btf_prototype,program_load,75
+old,program_load:pointer_provenance,program_load,67
+old,entry_prepare,entry_prepare,36
+old,program_load:other,program_load,33
+old,program_load:loop_bound,program_load,26
+old,program_load:offset_bounds,program_load,19
+new,program_load:loop_bound,program_load,18
+old,address_field_layout,entry_prepare,17
+old,logical_argument_layout,entry_prepare,16
+old,program_load:koperation_registration,program_load,13
+old,incompatible logical source prototype,provider-imports-0-6,12
+old,program_load:verifier_limit,program_load,8
+old,source_prototype_layout,entry_prepare,7
+old,incompatible logical source prototype,provider-imports-0-10,5
+old,incompatible logical source prototype,provider-imports-0-1,5
+old,incompatible logical source prototype,provider-imports-0-3,4
+old,native_entry_identity,entry_prepare,4
+old,incompatible logical source prototype,provider-imports-0-50,4
+old,incompatible logical source prototype,provider-imports-0-41,4
+old,program_load:memory_bounds,program_load,4
+old,incompatible logical source prototype,provider-imports-0-52,4
+old,incompatible logical source prototype,provider-imports-0-0,4
+new,program_load:memory_bounds,program_load,4
+old,incompatible logical source prototype,provider-imports-0-7,3
+old,incompatible logical source prototype,provider-imports-0-16,3
+old,incompatible logical source prototype,provider-imports-0-51,3
+new,program_load:verifier_limit,program_load,3
+old,incompatible logical source prototype,provider-imports-0-8,2
+old,incompatible logical source prototype,provider-imports-0-15,2
+old,incompatible logical source prototype,provider-imports-0-11,2
+old,incompatible logical source prototype,provider-imports-0-45,2
+old,incompatible logical source prototype,provider-imports-0-43,2
+old,program_load:btf_metadata,program_load,2
+old,incompatible logical source prototype,provider-imports-0-198,2
+old,provider-imports-0-5,provider-imports-0-5,2
+old,provider-imports-0-0,provider-imports-0-0,2
+old,incompatible logical source prototype,provider-imports-0-4,2
+old,incompatible logical source prototype,provider-imports-0-68,2
+old,incompatible logical source prototype,provider-imports-0-12,2
+old,provider-imports-0-2,provider-imports-0-2,2
+old,physical_result_register,entry_prepare,1
+old,codegen,codegen,1
+old,incompatible logical source prototype,provider-imports-0-106,1
+old,incompatible logical source prototype,provider-imports-0-125,1
+old,incompatible logical source prototype,provider-imports-0-25,1
+old,incompatible logical source prototype,provider-imports-0-13,1
+old,program_load:call_structure,program_load,1
+old,incompatible logical source prototype,provider-imports-0-95,1
+old,cold_link:execution_context,cold_link,1
+old,incompatible logical source prototype,provider-imports-0-14,1
+old,incompatible logical source prototype,provider-imports-0-44,1
+old,provider-imports-0-1,provider-imports-0-1,1
+old,incompatible logical source prototype,provider-imports-0-18,1
+old,runtime_differential,runtime_differential,1
+old,provider-imports-0-4,provider-imports-0-4,1
+old,incompatible logical source prototype,provider-imports-0-54,1
+old,incompatible logical source prototype,provider-imports-0-2,1
+old,result_register_type,entry_prepare,1
+old,incompatible logical source prototype,provider-imports-0-27,1
+old,incompatible logical source prototype,provider-imports-0-81,1
+old,runtime_fault,runtime_fault,1
+old,incompatible logical source prototype,provider-imports-0-26,1
+old,incompatible logical source prototype,provider-imports-0-23,1
+old,program_load:no_diagnostic,program_load,1
+old,missing_source_or_native_entry,entry_prepare,1
+old,incompatible logical source prototype,provider-imports-0-29,1
+old,provider-imports-0-46,provider-imports-0-46,1
+old,incompatible logical source prototype,provider-imports-0-21,1
+new,program_load:offset_bounds,program_load,1
+new,program_load:no_diagnostic,program_load,1

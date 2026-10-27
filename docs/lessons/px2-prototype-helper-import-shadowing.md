@@ -1,5 +1,7 @@
 # A shared helper search path selected the wrong audit module
 
+The [October27 completed WK census and CSVs](../../experiments/wk-whole-kernel/link-census/20261026T031352Z/analysis.md) repeats this after all 3,000 entry attempts: a cached private tools package redirects the final headline reader to a snapshot with no current.csv. The worker exits1 after retaining 1,997 checked bindings and both frozen tables. Explicit source-file loading for the tier projector and headline helper repairs reporting without repeating a guest. The ten existing tier tables stay byte-identical over all 20,965 originals and both complete 3,707/1,465 frozen lists. A poisoned-module host control reproduces the old failure and passes the selected repair; the original traceback and host recovery remain raw, separate from the three actual runtime failures.
+
 The [October19 Git policy study](../../experiments/eval/git-mmap-agent-20261019/analysis.md)
 repeats the basename collision after one successful counted KVM boot. Adding
 WK helpers to sys.path makes `from report import readback` select the census
