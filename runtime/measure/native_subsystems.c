@@ -18,6 +18,7 @@
 #include <pthread.h>
 #include <sched.h>
 #include <signal.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -548,7 +549,7 @@ static void x86_ptrace_calls(void)
   _exit(returned==pid&&r15==0x23456789UL&&x86_trace_word==0x3456789aUL&&
    (control&0xc00U)==0x400U&&(mxcsr&0x6000U)==0x2000U?0:4);
  }
- int status;pid_t waited=waitpid(child,&status,0);
+ int status=0;pid_t waited=waitpid(child,&status,0);
  if(waited!=child||!WIFSTOPPED(status)||WSTOPSIG(status)!=SIGSTOP)fprintf(stderr,"ptrace child status: waited=%ld status=%#x\n",(long)waited,status);
  require(waited==child&&WIFSTOPPED(status)&&WSTOPSIG(status)==SIGSTOP,"ptrace initial stop");
  require(ptrace(PTRACE_SETOPTIONS,child,NULL,(void *)(PTRACE_O_TRACESYSGOOD|PTRACE_O_EXITKILL))==0,"ptrace options");
@@ -587,6 +588,46 @@ static void x86_ptrace_calls(void)
  require(x86_trace_word==0x12345678UL,"ptrace parent memory unchanged");
  if(!background)printf("native-x86-ptrace,1,1,1,1,1,1\n");
  result("x86-ptrace",0);
+}
+static volatile uint32_t x86_watch_word=0x11223344U;
+static void x86_watchpoint_calls(void)
+{
+ pid_t child=fork();require(child>=0,"watchpoint fork");
+ if(!child){
+  if(ptrace(PTRACE_TRACEME,0,NULL,NULL)<0){fprintf(stderr,"watchpoint child TRACEME: errno=%d\n",errno);_exit(3);}
+  long returned;
+  asm volatile("syscall":"=a"(returned):"0"((long)SYS_kill),"D"((long)getpid()),"S"((long)SIGSTOP):"rcx","r11","memory");
+  x86_watch_word=0x55667788U;
+  _exit(returned==0&&x86_watch_word==0x55667788U?0:4);
+ }
+ int status=0;require(waitpid(child,&status,0)==child&&WIFSTOPPED(status)&&WSTOPSIG(status)==SIGSTOP,"watchpoint initial stop");
+ require(ptrace(PTRACE_SETOPTIONS,child,NULL,(void *)PTRACE_O_EXITKILL)==0,"watchpoint exit protection");
+ void *dr0=(void *)offsetof(struct user,u_debugreg[0]),*dr4=(void *)offsetof(struct user,u_debugreg[4]);
+ void *dr6=(void *)offsetof(struct user,u_debugreg[6]),*dr7=(void *)offsetof(struct user,u_debugreg[7]);
+ errno=0;long control=ptrace(PTRACE_PEEKUSER,child,dr7,NULL);require(errno==0&&control==0,"watchpoint initially disabled");
+ require(ptrace(PTRACE_POKEUSER,child,dr0,(void *)&x86_watch_word)==0,"watchpoint select child address");
+ errno=0;long address=ptrace(PTRACE_PEEKUSER,child,dr0,NULL);require(errno==0&&(unsigned long)address==(unsigned long)&x86_watch_word,"watchpoint address readback");
+ errno=0;require(ptrace(PTRACE_POKEUSER,child,dr4,NULL)==-1&&errno==EIO,"reserved debug register refused");
+ require(ptrace(PTRACE_POKEUSER,child,dr6,NULL)==0,"watchpoint clear prior status");
+ /* Local slot 0, write access, four bytes; no execute breakpoint. */
+ require(ptrace(PTRACE_POKEUSER,child,dr7,(void *)0xd0001UL)==0,"watchpoint enable four-byte write");
+ errno=0;control=ptrace(PTRACE_PEEKUSER,child,dr7,NULL);require(errno==0&&control==0xd0001UL,"watchpoint control readback");
+ require(ptrace(PTRACE_CONT,child,NULL,NULL)==0,"watchpoint resume child");
+ require(waitpid(child,&status,0)==child&&WIFSTOPPED(status)&&WSTOPSIG(status)==SIGTRAP,"watchpoint debug trap");
+ siginfo_t info={0};require(ptrace(PTRACE_GETSIGINFO,child,NULL,&info)==0&&info.si_signo==SIGTRAP&&info.si_code==TRAP_HWBKPT,"watchpoint hardware signal information");
+ struct user_regs_struct regs={0};require(ptrace(PTRACE_GETREGS,child,NULL,&regs)==0&&(unsigned long)info.si_addr==regs.rip,"watchpoint reports post-write instruction");
+ errno=0;long triggered=ptrace(PTRACE_PEEKUSER,child,dr6,NULL);require(errno==0&&(triggered&1)==1,"watchpoint slot zero triggered");
+ errno=0;long word=ptrace(PTRACE_PEEKDATA,child,(void *)&x86_watch_word,NULL);require(errno==0&&(uint32_t)word==0x55667788U,"watchpoint sees completed child write");
+ require(x86_watch_word==0x11223344U,"watchpoint parent memory unchanged");
+ require(ptrace(PTRACE_POKEUSER,child,dr7,NULL)==0,"watchpoint disable");
+ errno=0;control=ptrace(PTRACE_PEEKUSER,child,dr7,NULL);require(errno==0&&control==0,"watchpoint disabled readback");
+ require(ptrace(PTRACE_POKEUSER,child,dr0,NULL)==0,"watchpoint clear child address");
+ errno=0;address=ptrace(PTRACE_PEEKUSER,child,dr0,NULL);require(errno==0&&address==0,"watchpoint cleared address readback");
+ require(ptrace(PTRACE_POKEUSER,child,dr6,NULL)==0,"watchpoint clear triggered status");
+ require(ptrace(PTRACE_DETACH,child,NULL,NULL)==0,"watchpoint detach");
+ require(waitpid(child,&status,0)==child&&WIFEXITED(status)&&WEXITSTATUS(status)==0,"watchpoint child resumes and exits");
+ if(!background)printf("native-x86-watchpoint,%d,1,55667788,11223344\n",TRAP_HWBKPT);
+ result("x86-hardware-watchpoint",0);
 }
 struct pi_waiter {
  uint32_t *word;int private_flag;pid_t tid;
@@ -1183,7 +1224,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  terminal_discipline_calls();sparse_file_calls();task_context_calls();scheduler_calls();x86_segment_calls();x86_signal_calls();x86_migration_calls();x86_ptrace_calls();pi_futex_calls();robust_pi_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();keyboard_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
+  terminal_discipline_calls();sparse_file_calls();task_context_calls();scheduler_calls();x86_segment_calls();x86_signal_calls();x86_migration_calls();x86_ptrace_calls();x86_watchpoint_calls();pi_futex_calls();robust_pi_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();keyboard_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);

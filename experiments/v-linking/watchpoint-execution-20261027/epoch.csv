@@ -1,0 +1,16 @@
+metric,value,unit,scope
+complete_cycles,128,cycles,same journal; 0/1/2/0
+committed_transitions,384,operations,joint migration and accessor publication
+epoch_assertions,42118,checks,all retained actual/expected rows agree
+partial_write_undos,128,failures,partial write observed; exact original bytes restored
+stale_epochs_refused,128,requests,no snapshot or write
+live_objects,1,objects,one complete private 12-byte population
+layout_accessors,19,functions,57 jointly published entries
+migrated_fields,4,fields,two bool and two int; int offsets 4/8 swap
+stable_phase_observer_iterations,21274580,iterations,two unchanged getter threads; zero value errors
+quiescence_scan_refusals,1837,requests,old-frame or stack-busy; before data snapshot/write
+stock_bpf_controls,512,checks,text-only switch refuses; state unchanged
+separate_native_assertions,3,checks,fresh native original-binding boot
+pressure_epoch_integrity_rounds,13,rounds,single keyboard owner; acknowledged and drained
+pressure_oracle_integrity_rounds,2,rounds,fresh original-binding control
+general_layout_admission,0,types,arbitrary populations/type registry and active Intel hardware remain open
