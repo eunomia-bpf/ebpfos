@@ -1,0 +1,14 @@
+metric,value,unit,scope
+fixture_entries,20965,entries,generated fixture; zero new Linux originals
+initial_module_open_operation,6,operation,complete initial target array transferred through mapped control
+logical_generations,2,generations,distinct ordinary source generations in one module
+distinct_provider_families,2,families,"20,965 distinct target pairs; all-entry checksums differ by generation"
+switches_and_restores,4,operations,0/1/2/1/0; logical-state and entry-byte readback
+entry_states,104825,states,"exact initial bytes, JMP decode and exact restore"
+checksum_windows,5,windows,physical and logical generations0/1/2 agree
+active_retirement_refusals,2,requests,EBUSY; active binding preserved
+stale_switch_refusals,2,requests,ESTALE; state unchanged
+retired_id_refusals,2,requests,retired generations1 and2 both refuse reuse
+source_module_unloads,1,modules,pinned before retirement; unload after both retire
+batch_calls,214681600,fixture calls,includes loops and indirect dispatch; no isolated per-call cost
+additional_Linux_originals,0,functions,separate real F1 remains authoritative

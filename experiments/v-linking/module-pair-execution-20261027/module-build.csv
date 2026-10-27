@@ -1,0 +1,4 @@
+stage,return_code,warnings,scope
+rt_scale_pair_v1-frontend,0,26,ordinary compilation; warnings retained in raw logs
+rt_scale_pair_v2-frontend,0,26,ordinary compilation; warnings retained in raw logs
+module,0,126,ordinary compilation; warnings retained in raw logs
