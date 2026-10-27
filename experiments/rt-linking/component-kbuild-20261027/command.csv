@@ -1,0 +1,2 @@
+command,rows,library_equal
+rt components list --kind kconfig,190,1

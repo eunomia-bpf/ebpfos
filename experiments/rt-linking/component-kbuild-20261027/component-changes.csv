@@ -1,0 +1,6 @@
+kind,before_components,after_components,before_functions,after_functions,components_added,components_removed,changed_existing_members
+operations,369,369,2164,2164,0,0,0
+syscalls,57,57,1388,1388,0,0,0
+object,972,972,34170,34170,0,0,890
+subsystem,114,86,34170,34170,1,29,82
+kconfig,0,190,0,20537,190,0,0

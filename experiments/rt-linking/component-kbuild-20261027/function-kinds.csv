@@ -1,0 +1,6 @@
+kind,components,functions,emitted_definitions,inline_only_identities,source_objects
+kconfig,190,20537,12475,8062,629
+object,972,34170,20965,13205,0
+subsystem,86,34170,20965,13205,0
+operations,369,2164,1604,560,0
+syscalls,57,1388,602,786,0

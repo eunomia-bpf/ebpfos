@@ -329,6 +329,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Changing the loop API did not establish the length bound](lessons/loop-api-without-length-bound.md) — Reverted callback experiment had a helper-count guard and zero flags; its admission and destination extent were not measured.
 - [Moving the verifier frontier did not compile Linux](lessons/successor-verifier-frontier.md) — The execve successor accumulated bytecode repairs and verifier changes without passing BusyBox.
 - [Product generators reappeared after removal](lessons/product-generators.md) — Python and regex code generation needed replacement by LLVM and BTF compiler passes.
+- [Kbuild helper variables are not nested composite objects](lessons/kbuild-object-expansion.md) — Follow GNU make and Linux’s one-level selected-object expansion; source-file name matches do not establish generated-object membership.
 - [Assembly spelling is not an instruction semantics](lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior.
 - [An opcode list omitted actual fixed-register forms](lessons/fixed-register-operand-coverage.md) — Removing unmapped shift fixtures narrowed the differential without implementing their source forms.
 - [An immediate port instruction does not read DX](lessons/immediate-port-unused-register-input.md) — Decoded byte ports reuse the instruction operation while preserving unrelated source RDX, accumulator bits and flags.

@@ -25,7 +25,8 @@ class Components:
         return cls(json.loads(gzip.decompress(data) if path.suffix == '.gz' else data))
 
     @classmethod
-    def discover(cls, ir, *, work, source_root=None):
+    def discover(cls, ir, *, work, source_root=None, kbuild_source=None, kbuild_config=None,
+                 kbuild_arch='x86'):
         """Run the LLVM analysis; keep generated tools on the node disk."""
         work = Path(work).resolve()
         work.mkdir(parents=True, exist_ok=True)
@@ -38,6 +39,12 @@ class Components:
         command = [str(tool), str(Path(ir).resolve())]
         if source_root:
             command += ['--source-root', str(source_root).rstrip('/')]
+        if kbuild_source:
+            if not kbuild_config:
+                raise ValueError('Kbuild discovery requires the configured image .config')
+            command += ['--kbuild-source', str(Path(kbuild_source).resolve()),
+                        '--kbuild-config', str(Path(kbuild_config).resolve()),
+                        '--kbuild-work', str(work/'kbuild'), '--kbuild-arch', kbuild_arch]
         return cls(json.loads(subprocess.check_output(command)))
 
     def list(self, *, kind=None):
@@ -82,15 +89,20 @@ def main(arguments=None):
     discover = commands.add_parser('discover')
     discover.add_argument('--ir', type=Path, required=True)
     discover.add_argument('--source-root')
+    discover.add_argument('--kbuild-source', type=Path)
+    discover.add_argument('--kbuild-config', type=Path)
+    discover.add_argument('--kbuild-arch', default='x86')
     discover.add_argument('--work', type=Path, required=True)
     discover.add_argument('--out', type=Path, required=True)
     listing = commands.add_parser('list')
     listing.add_argument('--catalog', type=Path, required=True)
-    listing.add_argument('--kind', choices=['operations', 'syscalls', 'object', 'subsystem'])
+    listing.add_argument('--kind', choices=['operations', 'syscalls', 'object', 'subsystem', 'kconfig'])
     listing.add_argument('--name')
     args = parser.parse_args(arguments)
     if args.command == 'discover':
-        catalog = Components.discover(args.ir, work=args.work, source_root=args.source_root)
+        catalog = Components.discover(args.ir, work=args.work, source_root=args.source_root,
+                                      kbuild_source=args.kbuild_source, kbuild_config=args.kbuild_config,
+                                      kbuild_arch=args.kbuild_arch)
         catalog.report(args.out)
         print(json.dumps(catalog.coverage()))
     else:

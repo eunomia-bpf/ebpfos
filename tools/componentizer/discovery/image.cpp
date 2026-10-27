@@ -14,6 +14,7 @@
 #include "llvm/Support/Path.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
+#include "kbuild.h"
 #include <map>
 #include <functional>
 #include <set>
@@ -23,8 +24,13 @@ using namespace llvm;
 using Names = std::set<std::string>;
 static cl::opt<std::string> input(cl::Positional, cl::Required, cl::desc("image IR"));
 static cl::opt<std::string> sourceRoot("source-root", cl::desc("source path in debug information"));
+static cl::opt<std::string> kbuildSource("kbuild-source", cl::desc("configured Linux source tree"));
+static cl::opt<std::string> kbuildConfig("kbuild-config", cl::desc("configured image .config"));
+static cl::opt<std::string> kbuildWork("kbuild-work", cl::desc("GNU make inventory scratch directory"));
+static cl::opt<std::string> kbuildArch("kbuild-arch", cl::init("x86"));
 struct FunctionInfo {
   std::string name, file, unit;
+  Names units;
   bool body = false, addressTaken = false;
   unsigned indirect = 0, assembly = 0;
 };
@@ -32,6 +38,7 @@ struct Component {
   std::string id, kind;
   std::set<unsigned> seeds;
   json::Array bindings, tables;
+  Names objects, declarations;
 };
 static std::string source(const DIFile *file) {
   if (!file) return "";
@@ -89,7 +96,8 @@ int main(int argc, char **argv) {
     if (name.empty()) name = source(scope->getFile()) + ":" + std::to_string(scope->getLine()) + ":" + scope->getName().str();
     unsigned id = node(name);scopes[scope] = id;
     functions[id].file = source(scope->getFile());
-    functions[id].unit = scope->getUnit() ? source(scope->getUnit()->getFile()) : functions[id].file;
+    functions[id].unit = scope->getUnit() ? source(scope->getUnit()->getFile()) : "";
+    if (!functions[id].unit.empty()) functions[id].units.insert(functions[id].unit);
     return id;
   };
   for (auto &function : *module) if (!function.isDeclaration()) {
@@ -97,7 +105,8 @@ int main(int argc, char **argv) {
     functions[id].body = true;functions[id].addressTaken = function.hasAddressTaken();
     if (auto *scope = function.getSubprogram()) {
       scopes[scope] = id;functions[id].file = source(scope->getFile());
-      functions[id].unit = scope->getUnit() ? source(scope->getUnit()->getFile()) : functions[id].file;
+      functions[id].unit = scope->getUnit() ? source(scope->getUnit()->getFile()) : "";
+      if (!functions[id].unit.empty()) functions[id].units.insert(functions[id].unit);
     }
   }
   std::map<std::string, Component> components;
@@ -164,6 +173,7 @@ int main(int argc, char **argv) {
       for (auto it = chain.rbegin();it != chain.rend();++it) {
         if (caller != *it) edges[caller].insert(*it);
         caller = *it;if (caller != real) holders[caller].insert(real);
+        if (!functions[real].unit.empty()) functions[caller].units.insert(functions[real].unit);
       }
       if (auto *call = dyn_cast<CallBase>(&instruction)) {
         if (call->isInlineAsm()) {++functions[caller].assembly;continue;}
@@ -184,8 +194,22 @@ int main(int argc, char **argv) {
   // granularities; never silently call a source object a Kconfig feature.
   for (unsigned id = 0;id < functions.size();++id) {
     auto &f = functions[id];
-    if (!f.unit.empty()) component("object",f.unit).seeds.insert(id);
-    if (!f.file.empty()) component("subsystem",sys::path::parent_path(f.file).str()).seeds.insert(id);
+    for (auto &unit : f.units) {
+      component("object",unit).seeds.insert(id);
+      component("subsystem",sys::path::parent_path(unit).str()).seeds.insert(id);
+    }
+  }
+  ebpfos::components::BuildDiscovery build;
+  if (!kbuildSource.empty()) {
+    if (kbuildConfig.empty() || kbuildWork.empty()) {errs() << "Kbuild discovery requires --kbuild-config and --kbuild-work\n";return 2;}
+    Names units;for (auto &function : functions) units.insert(function.units.begin(),function.units.end());
+    build = ebpfos::components::discoverBuild(units,kbuildSource,kbuildConfig,kbuildWork,kbuildArch);
+    for (auto &[name, group] : build.groups) {
+      auto &c = component("kconfig",name);c.objects = group.objects;c.declarations = group.declarations;
+      const auto &selectedUnits = group.units;
+      for (unsigned id = 0;id < functions.size();++id)
+        if (llvm::any_of(functions[id].units, [&](const std::string &unit){return selectedUnits.count(unit);})) c.seeds.insert(id);
+    }
   }
   std::vector<std::set<unsigned>> callers(functions.size());
   for (unsigned from = 0;from < edges.size();++from)
@@ -194,7 +218,7 @@ int main(int argc, char **argv) {
   for (unsigned id = 0;id < functions.size();++id)
     if (callers[id].empty() || functions[id].addressTaken) roots.insert(id);
   json::Array output;
-  for (auto family : {"operations", "syscalls", "object", "subsystem"}) {
+  for (auto family : {"operations", "syscalls", "object", "subsystem", "kconfig"}) {
     std::vector<Component *> selected;
     for (auto &[id, c] : components) if (c.kind == family) selected.push_back(&c);
     std::vector<std::set<int>> seeds(functions.size());
@@ -219,6 +243,7 @@ int main(int argc, char **argv) {
         {"entry_points",strings(entryNames)},{"inline_callers",strings(inlineNames)},
         {"imports",strings(imports)},{"bindings",std::move(c.bindings)},
         {"operations_tables",std::move(c.tables)},
+        {"build_objects",strings(c.objects)},{"build_declarations",strings(c.declarations)},
         {"open_indirect_calls",int64_t(indirect)},{"assembly_sites",int64_t(assembly)},
         {"owned_types",json::Array{}},{"owned_types_complete",false},
         {"replaceable",false}});
@@ -226,11 +251,15 @@ int main(int argc, char **argv) {
   }
   json::Array declarations;
   for (auto &f : functions) declarations.push_back(json::Object{{"function",f.name},{"file",f.file},
-    {"unit",f.unit},{"body",f.body}});
+    {"unit",f.unit},{"units",strings(f.units)},{"body",f.body}});
   outs() << formatv("{0}\n",json::Value(json::Object{{"schema",1},
     {"source_root",sourceRoot.getValue()},
     {"graph_scope","IR calls and debug inline scopes; signature over-approximation for open indirect calls"},
     {"components",std::move(output)},{"functions",std::move(declarations)},
-    {"kconfig_features_complete",false},{"native_inline_ranges_complete",false},
+    {"kconfig_features_complete",!kbuildSource.empty() && build.complete},
+    {"kbuild_evaluations",std::move(build.evaluations)},{"kbuild_unresolved",std::move(build.unresolved)},
+    {"kbuild_unmapped_units",strings(build.unmappedUnits)},
+    {"kbuild_generated_units",strings(build.generatedUnits)},
+    {"native_inline_ranges_complete",false},
     {"boundary_refinement","dominance partition only; no call-frequency profile"}}));
 }
