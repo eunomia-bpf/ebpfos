@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Read-only link analysis: copying a table must not change pointer comparisons.
 #include "llvm/ADT/APInt.h"
+#include "llvm/ADT/MapVector.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/Constants.h"
@@ -18,6 +19,7 @@
 #include <map>
 #include <set>
 #include <string>
+#include <tuple>
 using namespace llvm;
 using Names = std::set<std::string>;
 
@@ -54,6 +56,14 @@ class Tables {
  std::map<std::string, Names> slots;
  std::map<std::string, std::vector<LoadInst *>> loads;
  std::deque<Value *> pending;
+ using Bindings = std::vector<Function *>;
+ struct RecordUse {
+  Value *value;StructType *type;uint64_t field, offset;Bindings callbacks;Names names;
+ };
+ std::deque<RecordUse> recordPending;
+ using RecordKey = std::tuple<Value *, StructType *, uint64_t, uint64_t, Bindings>;
+ std::map<RecordKey, Names> recordValues;
+
  struct PointerView {StructType *record; int64_t offset;};
  std::map<Value *, std::vector<PointerView>> pointerViews;
  std::map<std::string, std::vector<StructType *>> records;
@@ -117,6 +127,84 @@ class Tables {
    known.insert(names.begin(), names.end());
    if (known.size() != before)
     for (auto *load : loads[key]) mark(load, known);
+  }
+ }
+ // Track the enclosing constant record separately from its stored table
+ // value. Casts cannot change the byte location of that value. Array indices
+ // may move by whole records; an unresolved displacement remains refused.
+ void record(Value *value, StructType *type, uint64_t field, uint64_t offset,
+             const Bindings &callbacks, const Names &names) {
+  auto &known = recordValues[{value, type, field, offset, callbacks}];
+  auto before = known.size();known.insert(names.begin(), names.end());
+  if (known.size() != before) recordPending.push_back({value, type, field, offset, callbacks, known});
+ }
+ Function *callback(Value *value, const Bindings &bindings) {
+  value = value->stripPointerCasts();
+  if (auto *function = dyn_cast<Function>(value)) return function;
+  if (auto *argument = dyn_cast<Argument>(value))
+   if (argument->getArgNo() < bindings.size()) return bindings[argument->getArgNo()];
+  return nullptr;
+ }
+ void inspectRecord(const RecordUse &state) {
+  const auto &names = state.names;
+  uint64_t bytes = layout.getTypeAllocSize(state.type).getFixedValue();
+  auto *fields = layout.getStructLayout(state.type);
+  unsigned member = fields->getElementContainingOffset(state.field);
+  uint64_t pointerBytes = layout.getTypeStoreSize(state.type->getElementType(member)).getFixedValue();
+  for (auto &use : state.value->uses()) {
+   auto *user = use.getUser();
+   if (auto *load = dyn_cast<LoadInst>(user)) {
+    auto size = layout.getTypeStoreSize(load->getType());
+    if (size.isScalable() || load->getType()->isAggregateType() ||
+        size.getFixedValue() > bytes - state.offset) {
+     reject(names, "table_record_unknown_load");continue;
+    }
+    uint64_t end = state.offset + size.getFixedValue();
+    if (state.offset < state.field + pointerBytes && state.field < end) {
+     if (state.offset != state.field || size.getFixedValue() != pointerBytes || !load->getType()->isPointerTy())
+      reject(names, "table_record_representation_read");
+     else mark(load, names);
+    }
+   } else if (auto *gep = dyn_cast<GEPOperator>(user)) {
+    unsigned bits = layout.getIndexTypeSizeInBits(gep->getType());
+    APInt stride(bits, bytes), constant(bits, 0);MapVector<Value *, APInt> variables;
+    bool valid = !stride.isZero() && !stride.isNegative() && stride.getZExtValue() == bytes &&
+                 gep->collectOffset(layout, bits, variables, constant);
+    if (valid) for (auto &variable : variables) if (!variable.second.srem(stride).isZero()) valid = false;
+    if (!valid) {reject(names, "table_record_unknown_offset");continue;}
+    APInt remainder = constant.srem(stride);if (remainder.isNegative()) remainder += stride;
+    uint64_t shift = remainder.getZExtValue();
+    uint64_t offset = shift >= bytes - state.offset ? shift - (bytes - state.offset) : state.offset + shift;
+    record(user, state.type, state.field, offset, state.callbacks, names);
+   } else if (isa<PHINode>(user) || isa<SelectInst>(user) || isa<BitCastOperator>(user) || isa<FreezeInst>(user)) {
+    record(user, state.type, state.field, state.offset, state.callbacks, names);
+   } else if (isa<ICmpInst>(user)) {
+    // Only the stored table is copied. The record's own address is unchanged.
+   } else if (auto *call = dyn_cast<CallBase>(user)) {
+    auto *callee = callback(call->getCalledOperand(), state.callbacks);
+    if (!call->isArgOperand(&use) || !callee || !callee->hasExactDefinition() ||
+        call->hasOperandBundles() || call->getArgOperandNo(&use) >= callee->arg_size()) {
+     reject(names, "table_record_escape");
+    } else {
+     // Keep the actual constant callback arguments for this call, so a
+     // callback forwarding record data cannot assume another call's target.
+     Bindings next(callee->arg_size());
+     for (unsigned i = 0; i < next.size(); ++i) next[i] = callback(call->getArgOperand(i), state.callbacks);
+     record(callee->getArg(call->getArgOperandNo(&use)), state.type, state.field, state.offset, next, names);
+    }
+   } else reject(names, "table_record_escape");
+  }
+ }
+ void initializer(Constant *constant, StructType *type, uint64_t field,
+                  const Names &names, std::set<Constant *> &seen) {
+  if (!seen.insert(constant).second) return;
+  for (auto *user : constant->users()) {
+   if (auto *global = dyn_cast<GlobalVariable>(user)) {
+    if (!global->isConstant() || !global->hasLocalLinkage()) reject(names, "table_initializer_escape");
+    else record(global, type, field, 0, {}, names);
+   } else if (auto *array = dyn_cast<ConstantArray>(user)) {
+    initializer(array, type, field, names, seen);
+   } else reject(names, "table_initializer_escape");
   }
  }
  // Only an in-bounds field address consumed by loads is a plain table read.
@@ -186,6 +274,10 @@ class Tables {
     }
    } else if (isa<PHINode>(user) || isa<SelectInst>(user) || isa<FreezeInst>(user) || isa<BitCastOperator>(user)) {
     mark(user, names);
+   } else if (auto *aggregate = dyn_cast<ConstantStruct>(user)) {
+    auto *type = aggregate->getType();std::set<Constant *> seen;
+    if (!type->isSized() || layout.getTypeAllocSize(type).isScalable()) reject(names, "table_initializer_escape");
+    else initializer(aggregate, type, layout.getStructLayout(type)->getElementOffset(use.getOperandNo()), names, seen);
    } else if (auto *global = dyn_cast<GlobalVariable>(user)) {
     if (global->getName() != "llvm.used" && global->getName() != "llvm.compiler.used")
      reject(names, "table_initializer_escape");
@@ -239,8 +331,9 @@ public:
      for (auto &key : slot(load->getPointerOperand())) loads[key].push_back(load);
     }
   for (auto &entry : tables) mark(entry.second.global, {entry.first});
-  while (!pending.empty()) {
-   auto *value = pending.front();pending.pop_front();inspect(value, values.at(value));
+  while (!pending.empty() || !recordPending.empty()) {
+   if (!pending.empty()) {auto *value = pending.front();pending.pop_front();inspect(value, values.at(value));}
+   else {auto state = recordPending.front();recordPending.pop_front();inspectRecord(state);}
   }
   json::Array output;
   for (auto &entry : tables) {

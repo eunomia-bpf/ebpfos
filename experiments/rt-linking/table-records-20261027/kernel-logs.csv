@@ -1,0 +1,5 @@
+interface,arm,raw,diagnostic_failures,verdict
+library,bound,results/rt-table-records-20261027-02/session/object-link/kernel.log.gz,0,pass
+library,native,results/rt-table-records-20261027-02/native/native/kernel.log.gz,0,pass
+command,bound,results/rt-table-records-20261027-03/session/object-link/kernel.log.gz,0,pass
+command,native,results/rt-table-records-20261027-03/native/native/kernel.log.gz,0,pass

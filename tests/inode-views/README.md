@@ -46,3 +46,16 @@ ownership after unlink/revocation. Removing the final retained instance must
 permit stock module removal. The boot-created instances parent stays global;
 this does not execute a new private instance-parent table. Separate native
 boots use the same image and observer. [Steps and CSVs](../../experiments/rt-linking/table-calls-20261027/analysis.md).
+
+`runtime.process.proc_check` uses `proc-client.c`, `proc-device.c` and
+`proc-control.h` for the fd, fdinfo, map_files, net, namespace, process-link,
+task and thread-comm inode tables. Clients hold O_PATH descriptors (including
+the symlink inode itself), clear selection and call the inode's captured
+setattr from a worker: 64 denied mode changes and 64 empty-attribute calls per
+observation. Ordinary fchmodat2 refusals and stat results match separate
+native boots. Each native background client has the same temporary readiness
+descriptor count as the bound client, so the fd-directory size is comparable.
+The boot task's pre-existing namespace directory stays global under selected
+clients. Both clients remain alive after closing their descriptors to test
+cached inode ownership; exit flushes their procfs inodes and permits stock
+module removal. [Steps and CSVs](../../experiments/rt-linking/table-records-20261027/analysis.md).

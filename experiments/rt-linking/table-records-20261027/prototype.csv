@@ -1,0 +1,3 @@
+trial,whole_image_table_gains,whole_image_table_losses,opaque_cast_tables_wrongly_eligible,used_for_guest_preparation
+nominal-field prototype,8,0,2,False
+byte-offset analysis,8,0,0,True

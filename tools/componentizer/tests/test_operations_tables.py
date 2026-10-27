@@ -116,6 +116,99 @@ int dispatch(struct object *p) {return helper(p->ops, p);}
 ''')
         self.assertTrue(all(not row['eligible'] for row in rows.values()))
 
+    def record(self, code):
+        return self.analyze('''
+struct entry {long tag; const struct ops *ops; long count;};
+static const struct entry entries[] = {{1,&first,4},{2,&second,8}};
+static __attribute__((noinline)) void construct(struct object *p, const struct entry *e) {p->ops=e->ops;}
+''' + code)
+
+    def test_constant_record_constructor_keeps_tables_copyable(self):
+        rows = self.record('void make(struct object *p,unsigned i) {construct(p,&entries[i&1]);}')
+        self.assertTrue(all(row['eligible'] for row in rows.values()))
+
+    def test_record_callback_uses_its_actual_target(self):
+        rows = self.record('''
+typedef void (*callback_t)(struct object *,const struct entry *);
+__attribute__((noinline)) void forward(callback_t callback,struct object *p,const struct entry *e) {callback(p,e);}
+void make(struct object *p,unsigned i) {forward(construct,p,&entries[i&1]);}
+''')
+        self.assertTrue(all(row['eligible'] for row in rows.values()))
+
+    def test_unknown_record_callback_stays_refused(self):
+        rows = self.record('''
+typedef void (*callback_t)(struct object *,const struct entry *);
+__attribute__((noinline)) void forward(callback_t callback,struct object *p,const struct entry *e) {callback(p,e);}
+void make(struct object *p,unsigned i,callback_t callback) {forward(callback,p,&entries[i&1]);}
+''')
+        self.assertTrue(all(not row['eligible'] for row in rows.values()))
+
+    def test_callback_contexts_cannot_borrow_another_calls_target(self):
+        rows = self.record('''
+typedef void (*callback_t)(struct object *,const struct entry *);
+__attribute__((noinline)) void forward(callback_t callback,struct object *p,const struct entry *e) {callback(p,e);}
+void known(struct object *p,unsigned i) {forward(construct,p,&entries[i&1]);}
+void unknown(struct object *p,unsigned i,callback_t callback) {forward(callback,p,&entries[i&1]);}
+''')
+        self.assertTrue(all(not row['eligible'] for row in rows.values()))
+
+    def test_replaceable_record_helper_stays_refused(self):
+        rows = self.record('''
+__attribute__((weak,noinline)) void forward(struct object *p,const struct entry *e) {construct(p,e);}
+void make(struct object *p,unsigned i) {forward(p,&entries[i&1]);}
+''')
+        self.assertTrue(all(not row['eligible'] for row in rows.values()))
+
+    def test_opaque_record_consumer_stays_refused(self):
+        rows = self.record('extern void consume(const struct entry *);void make(unsigned i) {consume(&entries[i&1]);}')
+        self.assertTrue(all(not row['eligible'] for row in rows.values()))
+
+    def test_record_cast_cannot_hide_an_opaque_table_consumer(self):
+        rows = self.record('''
+struct overlay {long tag; const struct ops *ops;};
+extern void consume(const struct ops *);
+static __attribute__((noinline)) void expose(const struct entry *e) {consume(((const struct overlay *)e)->ops);}
+void make(unsigned i) {expose(&entries[i&1]);}
+''')
+        self.assertTrue(all(not row['eligible'] for row in rows.values()))
+
+    def test_record_identity_stays_refused(self):
+        rows = self.record('''
+void make(struct object *p,unsigned i) {construct(p,&entries[i&1]);}
+static __attribute__((noinline)) int compare(struct object *p,const struct entry *e) {return p->ops==e->ops;}
+int same(struct object *p,unsigned i) {return compare(p,&entries[i&1]);}
+''')
+        self.assertTrue(all(not row['eligible'] for row in rows.values()))
+
+    def test_whole_record_load_stays_refused(self):
+        rows = self.record('struct entry copy(unsigned i) {return entries[i&1];}')
+        self.assertTrue(all(not row['eligible'] for row in rows.values()))
+
+    def test_returned_record_stays_refused(self):
+        rows = self.record('const struct entry *escape(unsigned i) {return &entries[i&1];}')
+        self.assertTrue(all(not row['eligible'] for row in rows.values()))
+
+    def test_variable_byte_offset_stays_refused(self):
+        rows = self.record('''
+extern void consume(const struct ops *);
+static __attribute__((noinline)) void expose(const struct entry *e,unsigned offset) {consume(*(const struct ops *const *)((const char *)e+offset));}
+void make(unsigned i,unsigned offset) {expose(&entries[i&1],offset);}
+''')
+        self.assertTrue(all(not row['eligible'] for row in rows.values()))
+
+    def test_partial_pointer_read_stays_refused(self):
+        rows = self.record('''
+static __attribute__((noinline)) unsigned char byte(const struct entry *e) {return *(const unsigned char *)&e->ops;}
+unsigned char read_byte(unsigned i) {return byte(&entries[i&1]);}
+''')
+        self.assertTrue(all(not row['eligible'] for row in rows.values()))
+
+    def test_visible_and_mutable_record_initializers_stay_refused(self):
+        for declaration in ['const struct entry visible', 'static struct entry mutable']:
+            with self.subTest(declaration=declaration):
+                rows = self.analyze('struct entry {long tag;const struct ops *ops;};__attribute__((used)) '+declaration+'={1,&first};')
+                self.assertFalse(rows['first']['eligible'])
+
     def test_nontrivial_debug_expression_does_not_invent_an_owner(self):
         code = '''
 struct embedded {long flags; const struct ops *ops; long inode;};

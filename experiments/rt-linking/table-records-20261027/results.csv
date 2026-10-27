@@ -1,0 +1,3 @@
+interface,operations,observations,explicit_setattr_calls,native_observations,newly_exercised_tables,prepared_tables_per_view,source_versions,new_ebpf_admissions,verdict
+library,27,37,4736,37,8,14,2,0,pass
+command,27,37,4736,37,8,14,2,0,pass

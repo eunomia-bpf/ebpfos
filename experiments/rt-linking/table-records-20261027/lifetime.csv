@@ -1,0 +1,13 @@
+interface,phase,step,name,code_units_alive
+library,keep-after-unlink,12,keep,1
+library,revoke-after-unlink,13,revoke,1
+library,keep-cached-after-descriptor-close,18,keep,1
+library,revoke-cached-after-descriptor-close,19,revoke,1
+library,keep-after-exit-and-unload,25,keep,0
+library,revoke-after-exit-and-unload,26,revoke,0
+command,keep-after-unlink,12,keep,1
+command,revoke-after-unlink,13,revoke,1
+command,keep-cached-after-descriptor-close,18,keep,1
+command,revoke-cached-after-descriptor-close,19,revoke,1
+command,keep-after-exit-and-unload,25,keep,0
+command,revoke-after-exit-and-unload,26,revoke,0

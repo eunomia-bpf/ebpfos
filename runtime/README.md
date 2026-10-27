@@ -106,11 +106,22 @@ existing creation hooks and unchanged-source native versions.
 exercise directory creation, cross-view access, revocation and cached code
 ownership through the same library and command. The operations-table reader
 follows arguments into defined local helpers; unknown calls, returned table
-addresses and identity-sensitive uses remain refused. The configured image
-has 33 copyable tables out of 53, up from 31. The instance-parent table is
+addresses and identity-sensitive uses remain refused. That step raised copy eligibility
+from 31 to 33 tables out of 53. The instance-parent table is
 prepared but already exists before task selection; its methods stay global.
 New trace instances exercise the ordinary directory table. The versions are
 unchanged-source native staged exceptions, with no new eBPF admission.
+
+[Procfs constant-record steps and CSVs](../experiments/rt-linking/table-records-20261027/analysis.md)
+exercise eight more inode tables through both interfaces. The reader follows
+immutable local record initializers by byte offset, including arrays and
+known callback forwarding. Record casts cannot hide a table-pointer read;
+unknown consumers and callbacks, representation reads and mutable or visible
+record initializers remain refused. Copy eligibility is 41 of 53 configured
+tables. The diagnostic creates procfs objects in two views, clears task
+selection, and checks worker calls after unlink and revocation. Cached procfs
+inodes retain code after the descriptors close; creator exit permits removal.
+These are unchanged-source native staged exceptions.
 
 Scheduler-class tables remain at their original addresses because Linux uses
 their identity and address order. For an immutable shared table, pass

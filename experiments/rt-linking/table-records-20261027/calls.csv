@@ -1,0 +1,11 @@
+interface,actor,stage,observations,denied_calls,empty_calls,replacement_calls,errors
+library,global,baseline,1,64,64,0,0
+library,keep,after-unlink,9,576,576,1024,0
+library,keep,initial,9,576,576,1024,0
+library,revoke,after-unlink,9,576,576,0,0
+library,revoke,initial,9,576,576,1024,0
+command,global,baseline,1,64,64,0,0
+command,keep,after-unlink,9,576,576,1024,0
+command,keep,initial,9,576,576,1024,0
+command,revoke,after-unlink,9,576,576,0,0
+command,revoke,initial,9,576,576,1024,0

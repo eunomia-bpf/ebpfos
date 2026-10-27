@@ -1,0 +1,4 @@
+stage,result,cause,resolution,new_guests
+initial controls,one of 27 tests fails,unused static mutable fixture was optimized away,retain fixture initializer with used attribute; 70 final controls pass,0
+initial table-rule prototype,two opaque-consumer counterexamples wrongly eligible,cast changes LLVM field key while preserving the table pointer byte offset,track original constant record offsets; both refuse,0
+initial CSV collection,KeyError on absent join id,join replies identify output paths rather than repeating job ids,derive actor from the actual stdout path; same raw output passes,0
