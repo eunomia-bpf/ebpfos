@@ -1,0 +1,7 @@
+index,label,function,variant,rc,own_body_verdict,complete_load,protocol_rule_used,load_verifier_class,load_verifier_message,failed_subprogram
+0,A-prior,ops_references_ip,before,-13,admitted,False,,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",ftrace_lookup_ip
+1,A-prior,ops_references_ip,after,-13,admitted,False,,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",ftrace_lookup_ip
+2,A-new,acpi_ps_get_depth_next,before,-13,admitted,False,,memory_bounds,"invalid access to map value, value_size=3144 off=6139 size=1",acpi_ps_get_arg
+3,A-new,acpi_ps_get_depth_next,after,-13,admitted,False,,memory_bounds,"invalid access to map value, value_size=3144 off=6139 size=1",acpi_ps_get_arg
+4,B-new,acpi_ps_get_depth_next,before,-13,admitted,False,,memory_bounds,"invalid access to map value, value_size=3144 off=6139 size=1",acpi_ps_get_arg
+5,B-new,acpi_ps_get_depth_next,after,-13,admitted,False,,memory_bounds,"invalid access to map value, value_size=3144 off=6139 size=1",acpi_ps_get_arg

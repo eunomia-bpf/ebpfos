@@ -228,3 +228,5 @@ select observed failures and prior admissions while retaining all class
 provider variants. Use an explicit kernel-build directory when the BTF file
 is a symlink to a separately named retained image. Compiler and source
 comparisons do not establish a whole-image gain.
+
+`build_compare_records.sh OUTPUT` builds the read-only `compare_records.cpp` diagnostic. `--inventory INPUT` reports every defined function’s actual scope record; `--compare MANIFEST` reads tab-separated ID, function, before path and after path columns. It reports the two records and a hash of the remaining printed LLVM IR, preserving use-list order, attributes and other metadata. Only function scope records and the textual ModuleID comment are removed for that diagnostic comparison; source_filename stays intact. Inputs can be plain or compressed. It emits no bitcode, assigns no final tier and establishes no compiler or execution-equivalence proof.

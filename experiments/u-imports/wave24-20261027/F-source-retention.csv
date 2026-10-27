@@ -1,0 +1,2 @@
+source_type_pairs,compressed_SHA256,source_inventory_unchanged,new_type_grant,previous_full_frozen_field_comparison,old_frozen_names,latest_frozen_names,old_frozen_objects,latest_frozen_objects,new_full_frozen_field_transport_run
+12370,1aedce33bfc150fef1d522f0f463e1741db81898bafe9eaf1a9118bde6100439,True,False,experiments/u-imports/wave23-20261027/F-frozen/frozen.csv,3707,1465,3359,1465,False

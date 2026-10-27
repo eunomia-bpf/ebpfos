@@ -1,0 +1,8 @@
+case,remaining_IR_equal,expected_equal,passed
+same_E,True,True,True
+restored_E,True,True,True
+empty_record,True,True,True
+constant_record,True,True,True
+different_body,False,False,True
+different_other_metadata,False,False,True
+different_attribute,False,False,True

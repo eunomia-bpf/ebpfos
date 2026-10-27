@@ -1,0 +1,2 @@
+KVM,CPUs,memory_MiB,object_loads,additional_diagnostic_retry_attempts,recorded_loader_attempts,kernel_SHA256,inherited_subprogram_cap,inherited_instruction_budget,stock_256_tested,target_body_execution
+True,4,2048,6,0,6,3d7f49626b880bcf0bb3880375b04c0e04145fb24f53753204524ed97887d303,2048,1000000,False,False

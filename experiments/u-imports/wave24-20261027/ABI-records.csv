@@ -1,0 +1,2 @@
+stage,functions,source_records,baseline_retained,candidate_retained,records_restored,record_losses,other_bitcode_changes,retargeted_early_units,full_compiler_replay,verifier_gain_measured
+isolated argument ABI pass,8538,5396,4859,5396,537,0,0,8538,False,False

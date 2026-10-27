@@ -1,0 +1,317 @@
+{
+  "raw": "results/u-wave24-20261027",
+  "source_unit_archive": "results/u-wave24-20261027/source-units.tar.gz",
+  "source_unit_archive_index": "results/u-wave24-20261027/source-unit-archive-manifest.json.gz",
+  "table": {
+    "frozen_names": "results/u-wave04-protocol-20261026/frozen-names.json",
+    "source_names": "results/wk-20261026T031352Z/source-names.gz",
+    "write_types": "results/u-wave18-20261027/F-canonical-types.tsv.gz",
+    "loops": "results/u-wave18-20261027/E-inventory.jsonl.gz",
+    "compiler_before": "results/u-helper-closure-20261026/compiler-before.json.gz",
+    "compiler_classes": "experiments/u-imports/wave06-loops-20261026/compiler-classes.csv",
+    "whole_image": false,
+    "post_A_D": false,
+    "cohorts": {
+      "WK": {
+        "prior": "results/u-wave23-20261027/WK-rows.jsonl.gz",
+        "additions": []
+      },
+      "A": {
+        "prior": "results/u-wave23-20261027/A-rows.jsonl.gz",
+        "additions": [
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0557/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0558/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0559/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0560/functions.jsonl.gz"
+        ]
+      },
+      "B": {
+        "prior": "results/u-wave23-20261027/B-rows.jsonl.gz",
+        "additions": [
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0542/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0543/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0544/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0545/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0546/functions.jsonl.gz"
+        ]
+      },
+      "C": {
+        "prior": "results/u-wave23-20261027/C-rows.jsonl.gz",
+        "additions": [
+          "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0686/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0687/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0688/functions.jsonl.gz"
+        ]
+      }
+    },
+    "before_preparation": "results/u-wave08-20261026/baseline-preparation-refusals.json.gz"
+  },
+  "metadata_class": {
+    "prepared_functions": 21594,
+    "source_record_functions": 5396,
+    "complete_frozen_union": 3806,
+    "selected_functions": 8538,
+    "source_record_absent_controls": 3142,
+    "whole_image_compiler_run": false,
+    "whole_image_admission_gain": false
+  },
+  "metadata_result": {
+    "stage": "source-unit extraction",
+    "selected_functions": 8538,
+    "source_records": 5396,
+    "before_records": 5396,
+    "after_records": 5396,
+    "records_restored": 0,
+    "record_losses": 0,
+    "absent_controls": 3142,
+    "absence_preserved": true,
+    "remaining_IR_changes": 0,
+    "complete_frozen_lists": true,
+    "compiler_admission_measured": false,
+    "whole_image_gain": false
+  },
+  "isolated_ABI_result": {
+    "stage": "isolated argument ABI pass",
+    "functions": 8538,
+    "source_records": 5396,
+    "baseline_retained": 4859,
+    "candidate_retained": 5396,
+    "records_restored": 537,
+    "record_losses": 0,
+    "other_bitcode_changes": 0,
+    "retargeted_early_units": 8538,
+    "full_compiler_replay": false,
+    "verifier_gain_measured": false
+  },
+  "current_1997_frozen": {
+    "name_list": 1997,
+    "names": 1997,
+    "existing_compared": 1922,
+    "fresh_extra_extracted": 75,
+    "source_records": 297,
+    "old_ABI_records": 259,
+    "new_ABI_records": 297,
+    "restored": 38,
+    "record_losses": 0,
+    "other_IR_changes": 0,
+    "admission_or_binding_replayed": false
+  },
+  "complete_class": {
+    "selected": 8538,
+    "paired": 8538,
+    "reused_completed_pairs": 3894,
+    "bounded_unit_batches": 19,
+    "comparison_batches": 18
+  },
+  "compiler_before": {
+    "field_authority_load.o": "2d408e270c881b7aa5d9d0ef9f7f67f5d663796623ab7f09eb9e22f5099cd12d",
+    "bpf-codegen": "21dc8b989cacec262cee09c0186767ea09d8cad9041f4d03a13971f5359fbaaa",
+    "driver": "374f721b2d484eccd5657831321efeb9712f7bbd0a3e561a313d9062ad5313e0",
+    "fences.so": "29cfe6fc67be10a76c295f50b5a771be613d4c3dbbf7d668ec8d7eece724f0bd",
+    "scaled.so": "25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39",
+    "returns.so": "b135c2936bb6dc817b2c3a3f8e624588d93af426739a4089b421e02137746634",
+    "bounds.so": "4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6",
+    "null-checks.so": "04e01b22b2e6f5fb21e44632a3d3d88d2f3f48db57e9fba4935e1e926ea0defa",
+    "types.so": "10a38b67712b04d4bceb8ed12c72f813488c0dcadc6c177bd7bfdc9705b7dd13",
+    "induction.so": "69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f",
+    "global-bounds.so": "e7fa8fb44e9af0a4000a3df2649ce333f1b763e903090d298e52c8efc41c0c2f",
+    "field_authority.o": "dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff",
+    "clamp.so": "84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49",
+    "field-tool": "407aa237cbb4166fb7be2e3cf3150aa8e853f4ae7af02cf9f419c3c3ef53fb5b",
+    "linker": "786f6c71ad06a612de0051bee1e1f26ac98b4d73afb5e614937d7d83685b68dc",
+    "percpu-bounds.so": "04cdea634945afcd6adb8abf19609d8427bcba56df72070d61d2b65312f523e4",
+    "subprograms.so": "cf8f2018daab3be53d892a3ffc17277716c8651a486f5eee028899921d498789",
+    "scalar-switches.so": "64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a",
+    "cttz.so": "14fc79d0f93745866d9374beb841692b8bc0e430bdd0bbfa93e972dd5f9769f5",
+    "asm-files.so": "5b8869cf81b0eb2666d0aa4bdbfa93f82bceaa1452c49257a4f4d486f1c2ced7",
+    "bindings.so": "7cdd737fc2325ceaa44b602cd77a7095a2b6c1a503fa457444f865d08805cf0d",
+    "field-relocate": "ee05b759e353be142026e6f6492fd26d94a1c5644f0356129298fbdd11bc03b6",
+    "sections.so": "9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f",
+    "memory.so": "0e23120ab244869087b0474afcdbcb720e758201bb44e5fd64ead34223d6d3ad",
+    "result-codec": "1a0ddf89047813e7cf769be7ed0e79dc48fbd2f83fdcb22e887489c5e83cc7ea",
+    "kernel-globals.so": "ba289a834089d63268b4dc414448f2b284d93c28cd5a01e15b0f85949da80402",
+    "abi.so": "380f189adc37ac6e96f7e6144790cfeb620bcc4fcf27aebcfcd0e8b3365871db",
+    "tables.so": "f2a266170eeaa37bb00a6f37f3b2599a584fb94799a039f0aa3a8a949195b164",
+    "loop-counts.so": "58370b6253b6728f756f6ba75b55ad81d4404090219dbbecc3f17b41a17c780d",
+    "units": "94ef81a545debd8a8cc4734120e127a6787eed9f3116fba4d575092fbbcf6db9",
+    "assembly.so": "7e54a741a8e63b66f7838a3f108e2a12965a8f69fa2fe92e868f18bdfa25ce14",
+    "offsets.so": "09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c",
+    "arg-packets.so": "3f39d690a532bcb1ac6102a7bcf47b897031641429c5aeef416835860658c817",
+    "source-reader": "9eced53068d8ba3abfce3648ac75bfa3abcbe7093e97a9cd50a9dae747d78d10",
+    "identities.so": "2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3",
+    "roundtrips.so": "78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c",
+    "loader": "0e69c1a469530e36a06b07af78abff4a85e5722f36ab4b3307053a6e57719764",
+    "source-callsite-types.json": "ab2657eaf46fd8e273d86df91f2baa7734e5f9691ddd76f55c604f815a9235da",
+    "stack-records.so": "b864d7c31030f9413cb86dca312ba1667412150285cf52a86ae6482096c502c0",
+    "rounded.so": "cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47",
+    "source-control.so": "5be1b524a115553b6ed0a606d80f6b9a427c0ac323f74033aa5af1dc5a0ddcf0",
+    "kop-bindings.so": "5d8e9d834adec9bab2c7a59941ac0e775eeb1c736c0eaa66d80a8af6c6d3a303",
+    "wide-integers.so": "5a40192ed6fe0d0cef5c0745765106f106d176c06824f15bc959e09b3ddf22cf",
+    "compiled-calls": "8c3d5ecc80dc7f9b07484245dc9cddcaf887194b282dc5cfaf9994c6d07d19ea"
+  },
+  "compiler_after": {
+    "field_authority_load.o": "2d408e270c881b7aa5d9d0ef9f7f67f5d663796623ab7f09eb9e22f5099cd12d",
+    "bpf-codegen": "21dc8b989cacec262cee09c0186767ea09d8cad9041f4d03a13971f5359fbaaa",
+    "driver": "374f721b2d484eccd5657831321efeb9712f7bbd0a3e561a313d9062ad5313e0",
+    "fences.so": "29cfe6fc67be10a76c295f50b5a771be613d4c3dbbf7d668ec8d7eece724f0bd",
+    "scaled.so": "25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39",
+    "returns.so": "b135c2936bb6dc817b2c3a3f8e624588d93af426739a4089b421e02137746634",
+    "bounds.so": "4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6",
+    "null-checks.so": "04e01b22b2e6f5fb21e44632a3d3d88d2f3f48db57e9fba4935e1e926ea0defa",
+    "types.so": "d24c36112f47bc88b72a2fb8511e20ee10e40144ee4c6c4a3d5fa1052bfecbd6",
+    "induction.so": "69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f",
+    "global-bounds.so": "e7fa8fb44e9af0a4000a3df2649ce333f1b763e903090d298e52c8efc41c0c2f",
+    "field_authority.o": "dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff",
+    "clamp.so": "84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49",
+    "field-tool": "b987b031a0d93ad358282835f4af0cb43d56e36bdd6c11255199763d7dec5402",
+    "linker": "ce786b1544c1bc65e6adf8dd5edaf833b776230adb76e89e814fdd28678c9f1c",
+    "percpu-bounds.so": "04cdea634945afcd6adb8abf19609d8427bcba56df72070d61d2b65312f523e4",
+    "subprograms.so": "cf8f2018daab3be53d892a3ffc17277716c8651a486f5eee028899921d498789",
+    "scalar-switches.so": "64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a",
+    "cttz.so": "14fc79d0f93745866d9374beb841692b8bc0e430bdd0bbfa93e972dd5f9769f5",
+    "asm-files.so": "5b8869cf81b0eb2666d0aa4bdbfa93f82bceaa1452c49257a4f4d486f1c2ced7",
+    "bindings.so": "7cdd737fc2325ceaa44b602cd77a7095a2b6c1a503fa457444f865d08805cf0d",
+    "field-relocate": "ee05b759e353be142026e6f6492fd26d94a1c5644f0356129298fbdd11bc03b6",
+    "sections.so": "9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f",
+    "memory.so": "0e23120ab244869087b0474afcdbcb720e758201bb44e5fd64ead34223d6d3ad",
+    "result-codec": "1a0ddf89047813e7cf769be7ed0e79dc48fbd2f83fdcb22e887489c5e83cc7ea",
+    "kernel-globals.so": "ba289a834089d63268b4dc414448f2b284d93c28cd5a01e15b0f85949da80402",
+    "abi.so": "380f189adc37ac6e96f7e6144790cfeb620bcc4fcf27aebcfcd0e8b3365871db",
+    "tables.so": "f2a266170eeaa37bb00a6f37f3b2599a584fb94799a039f0aa3a8a949195b164",
+    "loop-counts.so": "58370b6253b6728f756f6ba75b55ad81d4404090219dbbecc3f17b41a17c780d",
+    "units": "a241ee4726dbb153446b81a47183a639a3561502f3d659b0cf7f93c397b0a60c",
+    "assembly.so": "7e54a741a8e63b66f7838a3f108e2a12965a8f69fa2fe92e868f18bdfa25ce14",
+    "offsets.so": "09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c",
+    "arg-packets.so": "8ac7d921e8abaa0a3dc850053618e76f7267af559e86ce7f36b473da2df1641f",
+    "source-reader": "9eced53068d8ba3abfce3648ac75bfa3abcbe7093e97a9cd50a9dae747d78d10",
+    "identities.so": "2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3",
+    "roundtrips.so": "78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c",
+    "loader": "0e69c1a469530e36a06b07af78abff4a85e5722f36ab4b3307053a6e57719764",
+    "source-callsite-types.json": "ab2657eaf46fd8e273d86df91f2baa7734e5f9691ddd76f55c604f815a9235da",
+    "stack-records.so": "b864d7c31030f9413cb86dca312ba1667412150285cf52a86ae6482096c502c0",
+    "rounded.so": "cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47",
+    "source-control.so": "5be1b524a115553b6ed0a606d80f6b9a427c0ac323f74033aa5af1dc5a0ddcf0",
+    "kop-bindings.so": "5d8e9d834adec9bab2c7a59941ac0e775eeb1c736c0eaa66d80a8af6c6d3a303",
+    "wide-integers.so": "5a40192ed6fe0d0cef5c0745765106f106d176c06824f15bc959e09b3ddf22cf",
+    "compiled-calls": "8c3d5ecc80dc7f9b07484245dc9cddcaf887194b282dc5cfaf9994c6d07d19ea"
+  },
+  "source_setup": {
+    "source_pin": "4f9768ef4c871f5491ac4e3e1107ab55348b350d",
+    "numeric_pointer_header_commit": "fd9416550c9ae4a612d7793c7a6335c1789eb413",
+    "before": "/var/tmp/ebpfos-u-loop-results-20261026/source-after",
+    "after": "/var/tmp/ebpfos-u-wave24-20261027/source-after",
+    "only_changed_source_files": [
+      "tools/componentizer/idioms/address_value_arguments.h",
+      "tools/componentizer/idioms/scalar_arg_packet_lowering.h"
+    ],
+    "before_probe_SHA256": "3f39d690a532bcb1ac6102a7bcf47b897031641429c5aeef416835860658c817",
+    "expected_U_arg_packets_SHA256": "3f39d690a532bcb1ac6102a7bcf47b897031641429c5aeef416835860658c817",
+    "before_probe_matches_U": true
+  },
+  "source_only_differences": [
+    "tools/componentizer/idioms/scalar_arg_packet_lowering.h",
+    "tools/componentizer/idioms/address_value_arguments.h"
+  ],
+  "P_existing_fix": "experiments/p-verifier-scope-20261026/current-source/scope-metadata-repair/",
+  "replay_selection": [
+    {
+      "label": "A-prior",
+      "function": "ops_references_ip",
+      "source_id": 6829,
+      "config": "results/u-wave24-20261027/A-prior-config.json",
+      "work": "/var/tmp/ebpfos-u-wave24-20261027/A-prior",
+      "raw": "results/u-wave24-20261027/A-prior",
+      "prior": "results/u-wave21-20261027/AE",
+      "prior_metadata": "experiments/u-imports/wave21-20261027/AE-metadata/candidate-E-functions-00.csv"
+    },
+    {
+      "label": "A-new",
+      "function": "acpi_ps_get_depth_next",
+      "source_id": 16905,
+      "config": "results/u-wave24-20261027/A-new-config.json",
+      "work": "/var/tmp/ebpfos-u-wave24-20261027/A-new",
+      "raw": "results/u-wave24-20261027/A-new",
+      "prior": "results/u-wave23-20261027/AE",
+      "prior_metadata": "experiments/u-imports/wave23-20261027/AE-metadata/candidate-E-functions-00.csv"
+    },
+    {
+      "label": "B-new",
+      "function": "acpi_ps_get_depth_next",
+      "source_id": 16905,
+      "config": "results/u-wave24-20261027/B-new-config.json",
+      "work": "/var/tmp/ebpfos-u-wave24-20261027/B-new",
+      "raw": "results/u-wave24-20261027/B-new",
+      "prior": "results/u-wave21-20261027/BE",
+      "prior_metadata": "experiments/u-imports/wave21-20261027/BE-metadata/candidate-E-functions-00.csv"
+    }
+  ],
+  "load_summary": {
+    "records_restored": 3,
+    "object_loads": 6,
+    "independent_bodies_before": 3,
+    "independent_bodies_after": 3,
+    "complete_before": 0,
+    "complete_after": 0,
+    "admission_gain": 0,
+    "F": {
+      "new_observed_field_stops": 0,
+      "new_F_grants": 0,
+      "new_F_KVM_guests": 0,
+      "new_F_admissions": 0,
+      "source_written_type_pairs": 12370,
+      "new_linked_field_tables_equal": 3,
+      "full_loaded_permission_tables_equal": 3,
+      "scalar_pointer_or_bounds_failure_waived": false,
+      "source_type_inference_changed": false,
+      "whole_image_gain": false
+    },
+    "KVM": {
+      "KVM": true,
+      "CPUs": 4,
+      "memory_MiB": 2048,
+      "object_loads": 6,
+      "additional_diagnostic_retry_attempts": 0,
+      "recorded_loader_attempts": 6,
+      "kernel_SHA256": "3d7f49626b880bcf0bb3880375b04c0e04145fb24f53753204524ed97887d303",
+      "inherited_subprogram_cap": 2048,
+      "inherited_instruction_budget": 1000000,
+      "stock_256_tested": false,
+      "target_body_execution": false
+    }
+  },
+  "controlled_extraction_stop": {
+    "reason": "stop two growing LLVM contexts before exhausting memory; resume completed pairs in bounded batches",
+    "action": "agent sent SIGTERM to the two owned unit extractors",
+    "not_OOM_attribution": true,
+    "free_memory": "               total        used        free      shared  buff/cache   available\nMem:              31          22           0           0           8           8\nSwap:              0           0           0\n",
+    "processes": [
+      {
+        "PID": 3901782,
+        "mode": "before",
+        "RSS": "VmRSS:\t 7674544 kB",
+        "unit_files": 4436
+      },
+      {
+        "PID": 3908226,
+        "mode": "after",
+        "RSS": "VmRSS:\t 6935320 kB",
+        "unit_files": 3895
+      }
+    ]
+  },
+  "reader_source": "tools/componentizer/scope/compare_records.cpp",
+  "reader_SHA256": "4a8b0fca993425c921f0178a3fc9abbbe3187d3ccbffc2f08ca2c79816d1ac6a",
+  "reader_normalization": "remove function ebpfos.verifier.scope records and normalize only the textual ModuleID comment; retain source_filename, use order, attributes and all other metadata",
+  "fresh_effects_decisions": 4,
+  "whole_image_admission_gain": false,
+  "combined_A_D": false,
+  "E_verifier_rule_changed": false,
+  "E_selector_changed": false,
+  "F_policy_changed": false,
+  "E_default": false,
+  "F_default": false,
+  "new_kernel_build": false,
+  "budgets_changed": false,
+  "final_tiers_assigned": false,
+  "target_body_execution": false
+}

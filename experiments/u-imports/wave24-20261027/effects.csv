@@ -1,0 +1,5 @@
+function,comparison,checkable,allowed,reason,differences,new_source_edit,target_body_execution
+ops_references_ip,unchanged_source,True,True,differential_effects_within_contract,0,False,False
+ops_references_ip,tagged_source,True,False,source_interface_differs,0,False,False
+acpi_ps_get_depth_next,unchanged_source,True,True,differential_effects_within_contract,0,False,False
+acpi_ps_get_depth_next,tagged_source,True,False,source_interface_differs,0,False,False

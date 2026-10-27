@@ -1,0 +1,2 @@
+name_list,names,existing_compared,fresh_extra_extracted,source_records,old_ABI_records,new_ABI_records,restored,record_losses,other_IR_changes,admission_or_binding_replayed
+1997,1997,1922,75,297,259,297,38,0,0,False

@@ -1,0 +1,2 @@
+stage,selected_functions,source_records,before_records,after_records,records_restored,record_losses,absent_controls,absence_preserved,remaining_IR_changes,complete_frozen_lists,compiler_admission_measured,whole_image_gain
+source-unit extraction,8538,5396,5396,5396,0,0,3142,True,0,True,False,False

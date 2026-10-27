@@ -1,0 +1,4 @@
+option,function,before_record,after_record,record_restored,remaining_IR_equal,ELF_equal,permissions_equal,before_own,after_own,before_complete,after_complete,body_gains,complete_load_gains,paired_losses,failed_subprogram,first_load_failure,first_load_message,final_tier_assigned,whole_image_gain
+A-prior,ops_references_ip,unrecorded,E,True,True,True,True,admitted,admitted,False,False,0,0,0,ftrace_lookup_ip,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",False,False
+A-new,acpi_ps_get_depth_next,unrecorded,E,True,True,True,True,admitted,admitted,False,False,0,0,0,acpi_ps_get_arg,memory_bounds,"invalid access to map value, value_size=3144 off=6139 size=1",False,False
+B-new,acpi_ps_get_depth_next,unrecorded,E,True,True,True,True,admitted,admitted,False,False,0,0,0,acpi_ps_get_arg,memory_bounds,"invalid access to map value, value_size=3144 off=6139 size=1",False,False

@@ -1,0 +1,4 @@
+label,function,source_id,ELF_equal,instructions_and_BTF_equal,linked_permissions_equal,full_permissions_reused_after_equality,new_F_grants,SHA256
+A-prior,ops_references_ip,6829,True,True,True,True,0,32dcfe8f1be126ef7af56e19f7598b08518ee0ffb31b27c2b10aad362e8c87c0
+A-new,acpi_ps_get_depth_next,16905,True,True,True,True,0,d7a9aac30c6641ee4469a35f85cb911a84baff280242ba14a56c736a957d78c8
+B-new,acpi_ps_get_depth_next,16905,True,True,True,True,0,85436c8158c8f076fc4e4b90c11124606b36404ba7bf8d3f8fde63a991ae1a20
