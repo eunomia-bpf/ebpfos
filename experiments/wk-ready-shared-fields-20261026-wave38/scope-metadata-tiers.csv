@@ -1,0 +1,5 @@
+scope,unit_kind,scope_record_status,tier,programs,own_body_admitted,complete_load_admitted,closure_complete,verified_linked
+compiled source records,canonical original,absent,unrecorded,16539,,,,
+compiled source records,added unit,absent,unrecorded,487,,,,
+completed finite loads,canonical original,absent,unrecorded,11523,3315,3120,,
+completed finite loads,added unit,absent,unrecorded,248,58,58,,

@@ -401,5 +401,18 @@
     "maximum_limit": 1024,
     "reason": "use the actual ready pool without changing program inputs or verifier settings",
     "at": 1793065230.8805122
+  },
+  "scope_metadata_readback": {
+    "producer_commit": "8c06e4219a",
+    "producer_raw": "results/p-verifier-scope-20261026/scope-record-reader-20261027T0215Z",
+    "raw": "results/wk-ready-shared-fields-20261026-wave38/scope-metadata-20261027",
+    "compiled_input_hashes_matched": 17026,
+    "loaded_records_joined": 11771,
+    "metadata_status": "absent",
+    "tier": "unrecorded",
+    "new_parser_invocations": 0,
+    "new_compiler_calls": 0,
+    "new_KVM_runs": 0,
+    "frozen_binding_replayed": false
   }
 }
