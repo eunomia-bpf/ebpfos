@@ -1,5 +1,32 @@
 # BTF migration compiler
 
+`source_population.cpp` is a Clang frontend plugin named
+`ebpfos-source-population`. Its first plugin argument is an output JSON path.
+It discovers main-file named C records with at least two fields, using their
+C declarations before LLVM merges equal physical shapes. The initial class
+requires private static mutable objects, integer fields and no pointer,
+embedded, local or public population. A second optional plugin argument writes
+a source variant that exchanges the largest equal-size/equal-alignment field
+pair; it requires separate field declarations and edits no function body.
+Named and zero initializers retain their meanings; other positional
+initializers refuse the source variant.
+`python3 -m runtime.link.source_populations` runs the plugin with configured
+archive recipes, retaining missing-source and non-C members explicitly. A
+fallback source root can supply frozen C files omitted from the source SDK.
+
+`nominal_population.cpp SOURCE.bc SOURCE_RECORDS.json OUTPUT.json` checks the
+actual LLVM allocation and all uses of each candidate, matching C/debug
+declaration identities and member names rather than the LLVM struct name.
+Only field-contained accesses and an actual full-object memset intrinsic are
+accepted by this initial reader; escaping addresses, cross-field accesses,
+partial fills and assembly references refuse. These are source/IR candidates,
+not layout-epoch admissions. The source-user planner also requires every
+recorded C user, including users absent from the optimized IR, to have a
+complete final-image link unit. Execution context, epoch-specific storage
+bindings, differential contracts and real kernel migration remain separate
+obligations. [Nominal discovery analysis/CSVs](../../../experiments/v-linking/nominal-layout-20261027/analysis.md)
+retain the whole configured C scan and its production-layout refusal.
+
 `append_layout.cpp` handles an argument-owned record with one unsigned prefix
 or tail addition. It checks both BTF layouts and source debug members. Tail
 addition preserves memory operations; a prefix relocates constant-offset scalar

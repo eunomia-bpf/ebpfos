@@ -1,0 +1,16 @@
+class,affected_records,primary_records,scope
+record_pointer_cast,573,573,main-file named C records with at least two fields; overlapping affected counts
+pointer_or_embedded_population,570,1,main-file named C records with at least two fields; overlapping affected counts
+no_direct_private_population,547,14,main-file named C records with at least two fields; overlapping affected counts
+unsupported_field_declaration,506,8,main-file named C records with at least two fields; overlapping affected counts
+record_parameter_or_pointer_interface,332,0,main-file named C records with at least two fields; overlapping affected counts
+no_equal_integer_field_pair,328,0,main-file named C records with at least two fields; overlapping affected counts
+whole_object_or_address_escape,198,1,main-file named C records with at least two fields; overlapping affected counts
+stack_or_local_population,172,0,main-file named C records with at least two fields; overlapping affected counts
+record_result_or_pointer_interface,163,0,main-file named C records with at least two fields; overlapping affected counts
+anonymous_or_temporary_population,75,0,main-file named C records with at least two fields; overlapping affected counts
+header_forward_declaration,68,0,main-file named C records with at least two fields; overlapping affected counts
+non_function_layout_constant,65,0,main-file named C records with at least two fields; overlapping affected counts
+non_private_mutable_object,32,0,main-file named C records with at least two fields; overlapping affected counts
+record_attributes,12,0,main-file named C records with at least two fields; overlapping affected counts
+by_value_interface,4,0,main-file named C records with at least two fields; overlapping affected counts

@@ -1,0 +1,29 @@
+metric,value,unit,scope
+archive_members,1066,members,frozen configured archive
+configured_c_files,1032,translation units,all completed with final plugin
+frontend_failures,0,translation units,zero compile failures
+non_clang_c_members,34,members,not counted as C files
+main_file_records,598,named records,at least two fields; header declarations excluded
+source_ir_candidates,1,records,private mutable integer fields; no production epoch admission
+private_objects,1,objects,actual global allocation; no pointer or embedded population
+source_users,18,functions,includes source users folded by optimization
+complete_f1_unit_users,18,source units,all eighteen source users matched
+reserved_f1_entries,31,native entries,whole source-user union including resident providers
+old_ir_loads,26,accesses,preoptimization source footprint
+old_ir_stores,9,accesses,preoptimization source footprint
+old_ir_whole_fills,1,intrinsics,actual full-object llvm.memset
+new_ir_candidates,1,records,changed AST names and debug fields agree
+migration_fields_forward,4,fields,BTF generated; no algorithm body edits
+migration_fields_reverse,4,fields,BTF generated
+old_size,12,bytes,source and LLVM allocation agree
+new_size,12,bytes,equal storage field permutation
+ordinary_contract_allowed,0,functions,eighteen real refusals retained
+ordinary_contract_effects_differ,11,functions,existing checker uses ordinary shared-state coordinates
+ordinary_contract_effects_unresolved,7,functions,dependency obligations remain unresolved
+journal_matched_source_users,17,functions,smaller fixture-image metadata; one missing user refuses closure
+journal_missing_source_users,1,functions,intel_pstate_get_max_freq
+production_layout_epochs,0,epochs,binding and contract requirements remain open
+new_kvm_runs,0,runs,host preparation only
+new_ebpf_admissions,0,functions,no stock verifier admission claim
+host_controls,9,tests,source identity; population/escape cases; stale members; named initializers
+retained_configured_files,38040,files,"compressed source SDK, canonical headers, C files, recipes and generated headers"

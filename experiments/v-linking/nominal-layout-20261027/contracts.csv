@@ -1,0 +1,3 @@
+class,functions,scope
+affected_effects_differ,11,ordinary shared-state contract; no layout epoch admission
+unresolved_affected_effects,7,ordinary shared-state contract; no layout epoch admission
