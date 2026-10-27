@@ -41,7 +41,7 @@ def main():
         command(compiler+'-version',[compiler,'--version'])
     fixture = ROOT/'tools/componentizer/indirect_calls/fixture.c'
     plugin = args.plugin.resolve() if args.plugin else build/'indirect.so'
-    if not args.plugin: command('plugin',['sh',ROOT/'tools/componentizer/static_calls/build.sh',plugin])
+    if not args.plugin: command('plugin',['python3', ROOT/'tools/compiler.py', 'static-calls', 'build',plugin])
     # Keep interprocedural immutable-object resolution for the product pass.
     # Ordinary function cleanup retains the source loops and memory effects.
     command('source-ir',['clang','-O1','-g','-Xclang','-disable-llvm-passes',

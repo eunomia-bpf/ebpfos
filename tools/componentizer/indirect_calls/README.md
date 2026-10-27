@@ -16,7 +16,7 @@ or callback permission.
 
 The C++ analysis in `../static_calls/indirect_calls.h` shares the source BTF,
 prototype and value-flow support of the static-call plugin. Build it with
-`sh tools/componentizer/static_calls/build.sh OUTPUT.so`.
+`python3 tools/compiler.py static-calls build OUTPUT.so`.
 
 `ebpfos-indirect-discovery` records every non-assembly indirect LLVM call in
 `EBPFOS_INDIRECT_OUT`, using `EBPFOS_STATIC_CALL_BTF` for source BTF. Fields

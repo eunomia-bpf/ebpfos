@@ -41,7 +41,7 @@ def main():
     command('llc-version', ['llc', '--version'])
     source = ROOT/'tools/componentizer/static_calls/fixture.c'
     plugin = build/'static_calls.so'
-    command('plugin', ['sh', ROOT/'tools/componentizer/static_calls/build.sh', plugin])
+    command('plugin', ['python3', ROOT/'tools/compiler.py', 'static-calls', 'build', plugin])
     command('source-ir', ['clang', '-O1', '-g', '-emit-llvm', '-c', source, '-o', build/'source.bc'])
     command('source-btf', ['clang', '-target', 'bpf', '-O1', '-g', '-c', source, '-o', build/'types.o'])
     env = {**os.environ, 'EBPFOS_STATIC_CALL_BTF': str(build/'types.o')}

@@ -64,7 +64,7 @@ def main():
     for name, rows in sorted(grouped.items()):
         lines.append(f"| `{name}` | {len(rows)} | {sum(bool(r['fields']) for r in rows)} | {sum(r['closed'] for r in rows)} |")
     lines += ['', 'Reproduce:', '', '```sh',
-              f'sh tools/componentizer/static_calls/build.sh {plugin}',
+              f'python3 tools/compiler.py static-calls build {plugin}',
               'EBPFOS_STATIC_CALL_BTF=/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf \\',
               f'EBPFOS_INDIRECT_OUT={args.data} \\',
               f'opt -load-pass-plugin={plugin} \\',

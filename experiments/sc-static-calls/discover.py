@@ -96,7 +96,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     if not args.reuse:
         with (out/'build.log').open('w') as log:
-            subprocess.run(['sh', ROOT/'tools/componentizer/static_calls/build.sh', out/'static_calls.so'],
+            subprocess.run(['python3', ROOT/'tools/compiler.py', 'static-calls', 'build', out/'static_calls.so'],
                            stdout=log, stderr=subprocess.STDOUT, check=True)
         with (out/'discovery.log').open('w') as log:
             subprocess.run(['opt', '-load-pass-plugin='+str(out/'static_calls.so'),
