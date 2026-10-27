@@ -116,5 +116,6 @@
   "pending_before_observations": 73,
   "pending_before_roots": 51,
   "helpers_observed": 11,
-  "compiler_defaults_changed": false
+  "compiler_defaults_changed": false,
+  "missing_historical_archives": 4
 }

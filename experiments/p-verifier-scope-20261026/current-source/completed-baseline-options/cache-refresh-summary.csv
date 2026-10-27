@@ -1,2 +1,2 @@
-missing_observations,unique_inputs,fresh_KVM_guests,verdict_changes,cache_records_refreshed,previous_cache_copies_retained,compiler_changes
-11,9,2,0,9,True,0
+missing_observations,unique_inputs,fresh_KVM_guests,verdict_changes,cache_records_refreshed,previous_cache_copies_retained,compiler_changes,missing_historical_archives
+11,9,2,0,9,True,0,4
