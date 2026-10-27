@@ -1,0 +1,42 @@
+metric,value,unit,scope
+canonical_image_functions,20965,functions,fixed canonical image; previous source-unit report
+transaction_functions,20965,functions,native fixture; one entry journal
+module_generations,3,generations,ordinary finit_module; trusted native code
+journal_generations,5,generations,immutable logical IDs; initial two plus modules
+module_unloads,3,modules,delete_module succeeds only after retirement
+pinned_unload_refusals,3,refusals,prepared journal owns module references
+active_retirement_refusal,1,refusals,EBUSY; no code or journal change
+sleeping_retirement_refusal,1,refusals,stack refusal after RCU grace periods; held module frame
+sleeping_retirement_errno,-98,errno,specific retiring frame
+retired_generation_refusals,3,refusals,ESTALE after unload
+invalid_module_final_member,1,refusals,EPROTOTYPE; no ID consumed; no partial append
+module_base_btf_refusal,1,refusals,no ID consumed; no text or journal change
+partial_module_unit_refusal,1,refusals,no ID consumed; no text or journal change
+retirement_attempts,3,attempts,includes refused attempts; never hides retries
+retirement_p50,102106990,ns,native ioctl elapsed when used; RCU and stack checks included
+entry_bytes_checked,607985,entries,independently decoded JMP or exact original bytes
+workload_receipts,13,receipts,RT supervised processes; all errno zero
+switch_samples_without_extra_stop_machine,8,transactions,same 20965 entries; alternating control order
+switch_p50_without_extra_stop_machine,21237633.5,ns,kernel elapsed; includes text patch CPU synchronization
+switch_p99_without_extra_stop_machine,21937979,ns,kernel elapsed; includes text patch CPU synchronization
+switch_samples_with_extra_stop_machine,8,transactions,same 20965 entries; alternating control order
+switch_p50_with_extra_stop_machine,21346710.5,ns,kernel elapsed; includes text patch CPU synchronization
+switch_p99_with_extra_stop_machine,21793277,ns,kernel elapsed; includes text patch CPU synchronization
+call_batches_generation_0,16,batches,5367040 calls per batch; no per-call observer
+call_p50_generation_0,15.961775019377534,ns/call,amortized batch mean; indirect caller loop included
+call_batches_generation_1,16,batches,5367040 calls per batch; no per-call observer
+call_p50_generation_1,20.924794858991177,ns/call,amortized batch mean; indirect caller loop included
+call_batches_generation_2,8,batches,5367040 calls per batch; no per-call observer
+call_p50_generation_2,21.01835248106964,ns/call,amortized batch mean; indirect caller loop included
+call_batches_generation_3,16,batches,5367040 calls per batch; no per-call observer
+call_p50_generation_3,21.076239603207725,ns/call,amortized batch mean; indirect caller loop included
+call_batches_generation_4,16,batches,5367040 calls per batch; no per-call observer
+call_p50_generation_4,21.103969599630336,ns/call,amortized batch mean; indirect caller loop included
+call_batches_generation_5,16,batches,5367040 calls per batch; no per-call observer
+call_p50_generation_5,21.076494864953496,ns/call,amortized batch mean; indirect caller loop included
+whole_unit_checksums,11,windows,independent expected sum across every fixture entry
+benchmark_calls,472299520,calls,eight timed batches per complete workload window
+additional_Linux_originals,0,functions,"generated fixture; separate real F1 supplies the 14,635 source selections"
+mapped_module_append_operation,4,operation,complete entry array copied for every append request
+retire_ioctl_operation,5,operation,existing userspace ioctl; reliable stack audit retained
+initial_module_open_operation_6_covered,0,operations,remains open; this test opens an image-resident source journal

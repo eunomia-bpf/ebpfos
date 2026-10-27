@@ -1,0 +1,3 @@
+section,bytes,equal,scope
+.text,0,1,same instruction bytes; map metadata differs
+syscall,1176,1,same instruction bytes; map metadata differs

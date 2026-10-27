@@ -1,0 +1,6 @@
+metric,value,scope
+host_tests,13,"native-link protected-mode refusals, task-unit preparation, native coverage"
+kernel_links,0,all guest images reused
+new_Linux_source_ebpf_admissions,0,native staged exceptions
+new_Linux_native_bindings,0,unchanged F1 manifest; extra fixture excluded
+frozen_source_plan_losses,0,twelve complete source-plan comparisons; not verifier or installed-binding replay
