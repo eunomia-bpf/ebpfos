@@ -73,3 +73,17 @@ refusal, module removal and separate native boots are recorded in the
 [steps and CSVs](../../experiments/rt-linking/owned-callers-20261027/analysis.md).
 The shared method switch applies to all users of that original table; it does
 not create another inode table or a private scheduler class.
+
+`runtime.process.pidfs_check` uses `pidfs-client.c`, `pidfs-device.c` and
+`pidfs-control.h` through the same Session library and session command. Each
+creator opens a pidfd for its child, duplicates it, clears selection and opens
+the same PID again; all descriptors retain one inode binding. The kernel worker
+calls that inode's getattr field 64 times per observation, then checks both
+original mapping sentinel objects through the selected native mnt_idmap_get.
+Its diagnostic bootstrap is linked with six unchanged Linux version objects;
+no version body gains observation code. Unlink retention, revocation and stock
+module removal after descriptor close happen before creator and child exit.
+Separate native boots load the same observer with the replacements unbound.
+[Steps and CSVs](../../experiments/rt-linking/pidfs-data-20261027/analysis.md)
+retain explicit call counts, sentinel-only branch coverage and both public
+interfaces.

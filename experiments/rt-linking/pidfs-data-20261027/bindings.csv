@@ -1,0 +1,7 @@
+generation,source,entries,imports,public_definitions
+1,pidfs.c,1,0,0
+1,anon_inodes.c,1,0,0
+1,mnt_idmapping.c,1,2,2
+2,pidfs.c,1,0,0
+2,anon_inodes.c,1,0,0
+2,mnt_idmapping.c,1,2,2

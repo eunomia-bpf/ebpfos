@@ -119,3 +119,15 @@ whole-image native source plan gains 2,288 without losses and both frozen
 plans gain; 195 host controls pass. This is not an installed binding or new
 eBPF admission. Private-storage restrictions and ordinary declarations keep
 their previous scope.
+
+The [pidfd/public-data execution step and CSVs](../../experiments/rt-linking/pidfs-data-20261027/analysis.md)
+then builds two full-source generations across three C units using that rule.
+Both original mapping sentinel definitions bind as ordinary exports before
+optimization. A diagnostic worker calls each selected mnt_idmap_get on both
+original pointers and observes the original counts stay one, while actual
+pidfd inode getattr calls use the two private views and their ordinary linked
+anon-inode callees. Module removal succeeds after pidfd close while both
+creators and children remain alive. The carrier changes only diagnostic
+bootstrap code; all six Linux object files remain identical. This checks the
+sentinel identity branches, not allocated mapping increments or every helper
+path, and supplies no new eBPF admission.

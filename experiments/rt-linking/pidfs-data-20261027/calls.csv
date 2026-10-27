@@ -1,0 +1,5 @@
+interface,kind,observations,getattr_calls,idmap_calls
+library,original,4,256,512
+library,replacement,9,576,1152
+command,original,4,256,512
+command,replacement,9,576,1152

@@ -1,0 +1,4 @@
+attempt,result,scope,raw
+initial library/native and command/native,pass,22 operations and 13 comparisons each; both initial opens under selected view,results/rt-public-definitions-20261027-04/ and -05/
+reused guest work directory,host setup failure; no guest,FileExistsError in guest fs mkdir,results/rt-public-definitions-20261027-06/
+reopen after selection cleared,pass,"same counts; second pidfd_open after clear, same original inode binding",results/rt-public-definitions-20261027-09/ and -10/

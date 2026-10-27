@@ -1,0 +1,7 @@
+name,path,sha256,retained
+image,/var/tmp/ebpfos-rt-sockets/build/arch/x86/boot/bzImage,1a7612f3cdeee4757c6b4d5dc1681d0570848c9f468a63b3e44feae633796c64,results/rt-native-directives-20261027-04/image.gz
+native_ir,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc,cf52ffec1933dc4d5b725e6ece393503cb009e66c39b389c5958836839d2f06d,results/rt-native-directives-20261027-04/native-ir.gz
+binding_ir,/var/tmp/ebpfos-rt-inodes/binding-image.bc,40b672f648b25bbcde8f0e3f302970f8a1e2741aff09bd2411847cdd1d31e8f3,results/rt-object-exec-20261026-06/binding-IR.gz
+effects_reader,/var/tmp/ebpfos-rt-sockets/check-01/session/source-effects,98f5641b4ad1a63c7e7a7447427e65dcf41aa2c296b8619531fcd06e76b27173,results/rt-object-exec-20261026-06/effects-reader.gz
+library_carrier,/var/tmp/ebpfos-rt-scheduler/storage/library-reopen/carrier/rt_pidfs_versions.ko,980822cf7ebcd0e14bf4485fdff0e9298867e6409440a894bd5a51677f1c14be,results/rt-public-definitions-20261027-09/rt_pidfs_versions.ko.gz
+command_carrier,/var/tmp/ebpfos-rt-scheduler/storage/command-reopen/carrier/rt_pidfs_versions.ko,503a4ca9191d52b66931f5c124b443173804c1cf10b90d6392563b625a094fa7,results/rt-public-definitions-20261027-10/rt_pidfs_versions.ko.gz

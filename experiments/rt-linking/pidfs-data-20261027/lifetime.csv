@@ -1,0 +1,9 @@
+interface,step,name,code_alive
+library,11,keep,1
+library,12,revoke,1
+library,18,keep,0
+library,19,revoke,0
+command,11,keep,1
+command,12,revoke,1
+command,18,keep,0
+command,19,revoke,0
