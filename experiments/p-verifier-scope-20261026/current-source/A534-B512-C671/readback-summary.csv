@@ -1,0 +1,2 @@
+option_observations,unchanged_observations,new_observations,changed_observations,retained_changed_raw_checks,new_changed_observations,new_observation_raw_checks,new_original_option_archive_decodes,distinct_changed_original_archives,unchanged_saved_candidate_batches,new_saved_candidate_batches,compiler_calls,new_KVM_runs,reader_new_KVM_runs,cache_refresh_KVM_runs
+12039,11701,338,393,372,21,338,61,195,1712,5,0,1,0,1

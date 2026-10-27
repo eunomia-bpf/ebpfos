@@ -1,0 +1,2 @@
+option,batch,id,function,unit_kind,before_compiled,before_state,before_own_known,before_load_known,before_own_admitted,own_admitted,before_complete_load,complete_load,before_rc,rc,own_body_verdict,load_class,before_message,message,tier,whole_image
+B,B-follow-0512,15229,copy_to_nontemporal,helper,True,loaded,True,True,False,False,False,False,-22,-22,not_checked,btf_prototype,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,unrecorded,False

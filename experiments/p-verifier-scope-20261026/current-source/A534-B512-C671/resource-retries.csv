@@ -1,0 +1,3 @@
+option,batch,observed_issue,errno,explicit_resource_failures,individual_retry_inputs,final_stable_results
+A,A-follow-0534,two loader ENOMEM failures,12,2,8,True
+B,B-follow-0511,incomplete guest output archive,,0,35,True
