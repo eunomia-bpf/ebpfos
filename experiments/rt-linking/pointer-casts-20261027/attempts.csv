@@ -1,0 +1,6 @@
+run,kind,result,kvm_guests
+1,fresh before inventories and ranked cast candidates,pass,0
+2,"new compiler, controls and complete inventories/plans",pass; zero losses,0
+3,full unchanged C against isolated original C unit,"before and after both refuse; original stored callback only declared, not defined",0
+4,full unchanged C against actual SDK native image,before refuses original initializer; after prepares/extracts/compiles original data import,0
+5,evidence extraction,host only,0

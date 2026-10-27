@@ -1,0 +1,3 @@
+source,readonly_records,before,after,gains,losses,scope
+canonical,13589,13454,13467,13,0,complete initializer comparison only; original storage/type/identity and other link checks still required
+configured,15560,12566,12576,10,0,complete initializer comparison only; original storage/type/identity and other link checks still required

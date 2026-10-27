@@ -202,6 +202,32 @@ inline bool sameNativeDataOffset(const llvm::ConstantExpr &source,
  return sameNativePublicConstantImpl(left,right,sourceObject,originalObject,0,0,active);
 }
 
+// Linux stores addresses in pointer-sized integer fields and integer markers
+// in pointer fields. Compare the complete cast, never strip it: the direction,
+// integral pointer representation and exact width must agree. Its operand
+// still needs the ordinary original-allocation or exact-value comparison.
+// This proves initializer equality only, not a pointer access or call contract.
+inline bool sameNativeAddressCast(const llvm::ConstantExpr &source,
+ const llvm::ConstantExpr &original,const llvm::GlobalVariable &sourceObject,
+ const llvm::GlobalVariable &originalObject,NativeInitializerPairs &active) {
+ using namespace llvm;
+ unsigned opcode=source.getOpcode();
+ if((opcode!=Instruction::PtrToInt && opcode!=Instruction::IntToPtr) ||
+    opcode!=original.getOpcode() || source.getType()!=original.getType() ||
+    source.getOperand(0)->getType()!=original.getOperand(0)->getType() ||
+    sourceObject.getParent()->getDataLayoutStr()!=originalObject.getParent()->getDataLayoutStr())return false;
+ auto *pointer=dyn_cast<PointerType>(opcode==Instruction::PtrToInt?
+  source.getOperand(0)->getType():source.getType());
+ auto *integer=dyn_cast<IntegerType>(opcode==Instruction::PtrToInt?
+  source.getType():source.getOperand(0)->getType());
+ const auto &layout=sourceObject.getParent()->getDataLayout();
+ if(!pointer || !integer || pointer->getAddressSpace() ||
+    layout.isNonIntegralPointerType(pointer) ||
+    integer->getBitWidth()!=layout.getPointerSizeInBits(pointer->getAddressSpace()))return false;
+ return sameNativePublicConstantImpl(dyn_cast<Constant>(source.getOperand(0)),
+  dyn_cast<Constant>(original.getOperand(0)),sourceObject,originalObject,0,0,active);
+}
+
 inline bool sameNativePublicConstantImpl(const llvm::Constant *source,const llvm::Constant *original,
  const llvm::GlobalVariable &sourceObject,const llvm::GlobalVariable &originalObject,
  uint64_t sourceOffset,uint64_t originalOffset,NativeInitializerPairs &active) {
@@ -212,7 +238,8 @@ inline bool sameNativePublicConstantImpl(const llvm::Constant *source,const llvm
  if(sameNativeMergeableBytes(source,original))return true;
  if(auto *expression=dyn_cast<ConstantExpr>(source)) {
   auto *other=dyn_cast<ConstantExpr>(original);
-  return other&&sameNativeDataOffset(*expression,*other,sourceObject,originalObject,active);
+  return other&&(sameNativeDataOffset(*expression,*other,sourceObject,originalObject,active)||
+   sameNativeAddressCast(*expression,*other,sourceObject,originalObject,active));
  }
  if(auto *global=dyn_cast<GlobalVariable>(source)) {
   auto *other=dyn_cast<GlobalVariable>(original);

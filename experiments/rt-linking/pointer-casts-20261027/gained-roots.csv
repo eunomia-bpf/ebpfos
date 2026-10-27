@@ -1,0 +1,6 @@
+cohort,function
+image,cpu_khz_from_msr
+image,devpts_parse_param
+image,ramfs_parse_param
+image,shmem_parse_one
+image,tracefs_parse_param

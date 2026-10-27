@@ -1,0 +1,7 @@
+variable
+acpi_gbl_pre_defined_names
+bpf_spin_lock_proto
+bpf_spin_unlock_proto
+bpf_tail_call_proto
+ramfs_fs_parameters
+shmem_fs_parameters

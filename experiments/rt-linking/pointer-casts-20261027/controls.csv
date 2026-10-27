@@ -1,0 +1,2 @@
+tests,returncode,skips,result
+325,0,0,pass; includes six new acceptance/refusal controls

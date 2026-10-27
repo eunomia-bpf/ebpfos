@@ -338,6 +338,80 @@ class NativeSource(unittest.TestCase):
                 'volatile int *entry(void){return *(volatile int *volatile const *)&shared;}'
                 'void set_target(int x){target=x;}')
 
+    def address_integer_text(self):
+        return ('static volatile int cells[3]={7,9,11};static volatile int other[3]={7,9,11};'
+                'const unsigned long shared=(unsigned long)(cells+1);'
+                'unsigned long entry(void){return *(const volatile unsigned long *)&shared;}'
+                'void set_target(int x){cells[1]=x;}')
+
+    def test_pointer_integer_initializer_uses_original_live_allocation(self):
+        text=self.address_integer_text()
+        q,ir=self.public_data_fixture(text,text.replace('{7,9,11}','{7,99,11}'))
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('@cells',ir)
+        (self.root/'main.c').write_text('unsigned long entry(void),version_0(void);void set_target(int);int main(void){if(entry()!=version_0()||*(volatile int *)version_0()!=9)return 1;set_target(31);return *(volatile int *)version_0()!=31;}')
+        q=self.run_command('clang-18',self.root/'native.bc',self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_pointer_integer_initializer_keeps_original_target_and_offset(self):
+        text=self.address_integer_text()
+        for changed in [text.replace('(cells+1)','(other+1)'),text.replace('(cells+1)','(cells+2)'),
+                        text.replace('(cells+1)','(cells-1)'),text.replace('(cells+1)','(cells+4)')]:
+            with self.subTest(changed=changed):
+                q,_=self.public_data_fixture(text,changed)
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
+
+    def test_pointer_integer_initializer_keeps_readonly_values_and_fields(self):
+        text=self.address_integer_text().replace('static volatile int','static const int').replace('void set_target(int x){cells[1]=x;}','')
+        q,_=self.public_data_fixture(text)
+        self.assertEqual(q.returncode,0,q.stderr)
+        for changed in [text.replace('{7,9,11}','{8,9,11}'),text.replace('static const int','static const unsigned int')]:
+            with self.subTest(changed=changed):
+                q,_=self.public_data_fixture(text,changed)
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
+
+    def test_pointer_integer_initializer_uses_original_private_import(self):
+        text=self.address_integer_text().replace('const unsigned long shared','static const unsigned long shared')
+        text+='extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        source,native,imports=self.record_fixture(text)
+        q,ir=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('@cells',ir)
+        self.assertIn('@__ebpfos_native_import_shared',ir)
+
+    def test_integer_pointer_initializer_keeps_exact_markers(self):
+        for marker in ['1','-1']:
+            with self.subTest(marker=marker):
+                text=('const void *const shared=(void *)'+marker+';'
+                      'const void *entry(void){return *(const void *volatile const *)&shared;}')
+                q,_=self.public_data_fixture(text)
+                self.assertEqual(q.returncode,0,q.stderr)
+                q,_=self.public_data_fixture(text,text.replace('(void *)'+marker,'(void *)2'))
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
+
+    def test_address_cast_initializer_refuses_pointer_width_mismatch(self):
+        text=self.address_integer_text();native=self.native_reference(text)
+        q=self.run_command('llvm-dis-18',native,'-o',self.root/'native.ll')
+        self.assertEqual(q.returncode,0,q.stderr)
+        (self.root/'input.c').write_text(text)
+        q=self.run_command('clang-18','-O2','-g','-Xclang','-disable-llvm-passes','-S','-emit-llvm',self.root/'input.c','-o',self.root/'source.ll')
+        self.assertEqual(q.returncode,0,q.stderr)
+        for name in ['source','native']:
+            p=self.root/(name+'.ll');ir=p.read_text()
+            self.assertIn('ptrtoint (ptr',ir)
+            # Keep the integer field at 64 bits while the target pointer
+            # representation becomes 32 bits. Matching casts alone is unsafe.
+            ir=ir.replace('target datalayout = "','target datalayout = "p:32:32-')
+            p.write_text(ir)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='shared')])))
+        q=self.run_command(self.tool,'prepare',self.root/'source.ll',self.root/'roots','version',self.root/'prepared.bc',self.root/'prepare.json',self.root/'native.ll',imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
     def offset_text(self):
         return ('static volatile int cells[3]={7,9,11};static volatile int other[3]={7,9,11};'
                 'volatile int *const shared=cells+1;'

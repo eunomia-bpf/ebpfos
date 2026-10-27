@@ -1,0 +1,7 @@
+source,rank,opcode,leaves,allocations
+canonical,1,ptrtoint,49,4
+canonical,2,inttoptr,12,9
+canonical,3,getelementptr,5,1
+configured,1,ptrtoint,20,2
+configured,2,getelementptr,11,11
+configured,3,inttoptr,10,8

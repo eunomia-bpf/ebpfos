@@ -1,0 +1,2 @@
+root,entries,original_imports,original_public_definitions,before,after,extract,cleanup,object,executable_definitions,data_definitions,undefined_original_symbols,data_export_installed,scope
+ramfs_parse_param,1,1,1,1,0,0,0,0,1,0,3,False,full unchanged C and actual SDK native IR host preflight; no module load or KVM

@@ -1,0 +1,11 @@
+input,path,sha256,retained
+canonical_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+source_preopt,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.0.preopt.bc,6e5d5e63beeaf4dee98571a6658d7e55ccd162a68b1aeeead7cbc991b597dbe8,results/rt-timekeeping-bindings-20261027-01/preopt-ir.gz
+native_ir,/var/tmp/ebpfos-rt-sockets/build/vmlinux.o.0.4.opt.bc,b572ff279f16e6f7193f6835e9171ee40f45fcc23814072a8d3d9a74b2be8eb2,results/rt-timekeeping-bindings-20261027-01/native-ir.gz
+native_elf,/var/tmp/ebpfos-rt-sockets/build/vmlinux,a3b603c81956971f5f6dde3e3869e9ba3bbcd86826ef3f79c06fe7fd11ffb86f,results/rt-timekeeping-bindings-20261027-01/vmlinux.gz
+config,/var/tmp/ebpfos-rt-sockets/build/.config,b04da0ca790ddf6ca4597a1de791226bd5f957e7533bc125bbc28074bd49b1f0,results/rt-timekeeping-bindings-20261027-01/config.gz
+symbols,/var/tmp/ebpfos-rt-sockets/build/Module.symvers,66ae076e240beb4f5b8c8136041a2ba1d5121ea6b886a91c8d995a19ed42906d,results/rt-timekeeping-bindings-20261027-01/Module.symvers.gz
+image_names,/var/tmp/ebpfos-rt-scheduler/symbolic-operands/image-roots,64ca085ecc4361185fc64ff9210b58d6d182b12e8ada769c93ad8d8dfb98c106,results/rt-pointer-casts-20261027-05/image-roots.gz
+3707_names,/var/tmp/ebpfos-rt-scheduler/symbolic-operands/3707-roots,11a12d3bd213ee61c478889b8900a92e52fae8dd6230a998ea8c7eade354b196,results/rt-pointer-casts-20261027-05/3707-roots.gz
+1997_names,/var/tmp/ebpfos-rt-scheduler/private-values/1997-roots,5a6bc9875f24cba5efa59cd3472fa03c870a9477e5a98892bd82518a20cdd8fa,results/rt-pointer-casts-20261027-05/1997-roots.gz
+1465_names,/var/tmp/ebpfos-rt-scheduler/symbolic-operands/1465-roots,5f89066675fa7e415a030a551254fc5097ad72ab77b89de70e0914b24230ba6e,results/rt-pointer-casts-20261027-05/1465-roots.gz

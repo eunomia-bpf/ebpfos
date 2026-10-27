@@ -1,0 +1,24 @@
+source,variable,leaves,opcode,scope
+canonical,tsc_msr_cpu_ids,7,ptrtoint,candidate only; final width/integral-pointer/type/storage checks still required
+canonical,ppin_cpuids,13,ptrtoint,candidate only; final width/integral-pointer/type/storage checks still required
+canonical,bpf_fs_parameters,1,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
+canonical,bpf_spin_lock_proto,1,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
+canonical,bpf_spin_unlock_proto,1,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
+canonical,bpf_tail_call_proto,1,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
+canonical,shmem_fs_parameters,1,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
+canonical,devpts_param_specs,2,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
+canonical,ramfs_fs_parameters,1,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
+canonical,tracefs_param_specs,1,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
+canonical,acpi_gbl_pre_defined_names,3,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
+canonical,__mod_device_table__kmod_intel_pstate__x86cpu__intel_pstate_cpu_ids,28,ptrtoint,candidate only; final width/integral-pointer/type/storage checks still required
+canonical,intel_pstate_cpu_ee_disable_ids,1,ptrtoint,candidate only; final width/integral-pointer/type/storage checks still required
+configured,tsc_msr_cpu_ids,7,ptrtoint,candidate only; final width/integral-pointer/type/storage checks still required
+configured,ppin_cpuids,13,ptrtoint,candidate only; final width/integral-pointer/type/storage checks still required
+configured,bpf_fs_parameters,1,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
+configured,bpf_spin_lock_proto,1,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
+configured,bpf_spin_unlock_proto,1,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
+configured,bpf_tail_call_proto,1,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
+configured,shmem_fs_parameters,1,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
+configured,ramfs_fs_parameters,1,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
+configured,tracefs_param_specs,1,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
+configured,acpi_gbl_pre_defined_names,3,inttoptr,candidate only; final width/integral-pointer/type/storage checks still required
