@@ -1,0 +1,8 @@
+raw_file,available_gb,required_gb
+epoch/epoch-memory.txt,27,6
+epoch/oracle-memory.txt,27,6
+f1-memory.txt,27,6
+memory-oracle.txt,27,6
+module/guest-memory.txt,27,6
+task/native-memory.txt,27,6
+task/task-memory.txt,27,6

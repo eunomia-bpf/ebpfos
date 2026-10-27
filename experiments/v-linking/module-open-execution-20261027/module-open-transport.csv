@@ -1,0 +1,2 @@
+mode,capacity,request_size,header_size,manager_calls,request_payload_bytes,response_payload_bytes,readback_ns,controller_ns
+mapped,20965,251672,88,125802,11573744,11573744,168756459,29216317920

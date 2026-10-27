@@ -1,0 +1,5 @@
+metric,value,scope
+host_tests,13,"native-mode refusals, task-unit preparation and body-entry classification"
+kernel_links,0,all images reused
+new_Linux_source_ebpf_admissions,0,native staged exceptions
+new_Linux_native_bindings,0,unchanged F1 manifests; extra fixture excluded
