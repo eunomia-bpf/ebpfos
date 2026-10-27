@@ -1,0 +1,4 @@
+scope,compiled_units,source_applied_A,retained_A_records,omitted_A_records,unrecorded_options,invalid_records,input_bytes_unchanged,final_tiers_recorded,admission_gain_measured
+originals,16538,3187,2888,299,13650,0,True,False,False
+helpers,487,103,93,10,394,0,True,False,False
+all,17025,3290,2981,309,14044,0,True,False,False

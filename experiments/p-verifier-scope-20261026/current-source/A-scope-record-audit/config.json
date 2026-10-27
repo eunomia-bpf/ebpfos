@@ -1,0 +1,78 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "raw": "results/p-verifier-scope-20261026/scope-record-reader-ABC-20261027T0237Z",
+  "metadata_records": "results/p-verifier-scope-20261026/scope-record-reader-ABC-20261027T0237Z/A.jsonl.gz",
+  "source_preparation_records": "results/p-verifier-scope-20261026/A-register-source/A-source.jsonl.gz",
+  "command": {
+    "argv": [
+      "/var/tmp/ebpfos-p/verifier-scope-20261026/scope-record-reader-20261027/scope-arguments",
+      "--records",
+      "/var/tmp/ebpfos-p/verifier-scope-20261026/scope-record-reader-20261027/manifests-ABC/A.tsv"
+    ],
+    "returncode": 0
+  },
+  "metadata_worker_PID": 2756112,
+  "compiler_input": "results/p-verifier-scope-20261026/A-whole-current/units",
+  "compiled_units": 17025,
+  "input_bytes_unchanged": true,
+  "source_applied_A_in_compiled_units": 3290,
+  "retained_A_records": 2981,
+  "omitted_A_records": 309,
+  "omission_classes": {
+    "scalar_argument_packet": 274,
+    "other": 35
+  },
+  "frozen": [
+    {
+      "cohort": "old",
+      "names": 3707,
+      "compiled_units_read": 3359,
+      "existing_compile_failures": 348,
+      "new_compiled_input_losses": 0,
+      "source_applied_A": 526,
+      "retained_A_records": 487,
+      "omitted_A_records": 39,
+      "input_bytes_unchanged": true,
+      "final_tiers_recorded": false,
+      "admission_replayed": false,
+      "binding_replayed": false
+    },
+    {
+      "cohort": "new",
+      "names": 1465,
+      "compiled_units_read": 1465,
+      "existing_compile_failures": 0,
+      "new_compiled_input_losses": 0,
+      "source_applied_A": 97,
+      "retained_A_records": 90,
+      "omitted_A_records": 7,
+      "input_bytes_unchanged": true,
+      "final_tiers_recorded": false,
+      "admission_replayed": false,
+      "binding_replayed": false
+    }
+  ],
+  "function_CSVs": [
+    "A-functions-00.csv",
+    "A-functions-01.csv",
+    "A-functions-02.csv",
+    "A-functions-03.csv",
+    "A-functions-04.csv"
+  ],
+  "compiler_changes": 0,
+  "new_kernel_body_compilations": 0,
+  "new_KVM_runs": 0,
+  "whole_image_admission_gain_measured": false,
+  "final_tiers_recorded": false,
+  "pending_metadata_labels": [
+    "B",
+    "C"
+  ],
+  "recorded_at": 1793070424.6918275,
+  "audit_sources": [
+    "results/p-verifier-scope-20261026/scope-record-reader-ABC-20261027T0237Z/A-marker-audit/audit-A-scope-markers.py.gz",
+    "results/p-verifier-scope-20261026/scope-record-reader-ABC-20261027T0237Z/A-marker-audit/report-A-scope-record-audit.py.gz"
+  ],
+  "omission_classes_are_interface_observations": true,
+  "first_dropping_pass_traced": false
+}
