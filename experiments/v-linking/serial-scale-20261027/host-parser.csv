@@ -1,0 +1,9 @@
+input_bytes,observer,elapsed_ns,QMP_commands,pending_tail_bytes,scope
+1048576,before,799319319,66,7208,one retained-prefix batch; fake QMP; host parser only
+1048576,after,244601747,66,7208,one retained-prefix batch; fake QMP; host parser only
+2097152,before,730922810,66,7192,one retained-prefix batch; fake QMP; host parser only
+2097152,after,211790067,66,7192,one retained-prefix batch; fake QMP; host parser only
+4194304,before,1459890730,66,7160,one retained-prefix batch; fake QMP; host parser only
+4194304,after,258110376,66,7160,one retained-prefix batch; fake QMP; host parser only
+272069879,before,2410642032,66,0,full retained transcript;64-KiB chunks;gzip and fake QMP;host only
+272069879,after,1844324854,66,0,full retained transcript;64-KiB chunks;gzip and fake QMP;host only

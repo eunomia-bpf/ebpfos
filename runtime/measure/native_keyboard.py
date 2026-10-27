@@ -27,9 +27,9 @@ class KeyboardInput:
         self.path.unlink(missing_ok=True)
 
     def serial(self, process, data):
-        self.pending += data
-        while b'\n' in self.pending:
-            line, self.pending = self.pending.split(b'\n', 1)
+        lines = (self.pending + data).split(b'\n')
+        self.pending = lines.pop()
+        for line in lines:
             line = line.strip()
             marker = b'native-keyboard-ready,'
             offset = line.find(marker)

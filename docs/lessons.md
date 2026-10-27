@@ -1260,6 +1260,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [Repeated line splits copied the remaining serial buffer](lessons/serial-line-suffix-copy.md) — Splitting a completed batch once preserves readiness events and partial tails while avoiding repeated suffix copies; paired timings remain host diagnostics.
 - [Completion preceded archive closure](lessons/archive-completion-before-close.md) — A consumer observed a completed trial before its compressed archive was readable.
 - [A section dump rewrote its input ELF](lessons/objcopy-dump-rewrites-input.md) — Implicit objcopy output changed container bytes during a diagnostic; explicit distinct output preserves canonical inputs.
 - [A generated BTF header was included twice](lessons/btf-fixture-header-repeat-inclusion.md) — A missing include guard stopped actual consumer compilation before KVM; the C++ generator now emits the guard.
