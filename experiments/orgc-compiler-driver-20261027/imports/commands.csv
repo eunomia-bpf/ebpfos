@@ -1,0 +1,3 @@
+area,command,check,before_rc,after_rc,identical
+imports,build-semantics,compiler_arguments,0,0,1
+imports,build-spin-regions,compiler_arguments,0,0,1
