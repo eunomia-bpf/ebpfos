@@ -10,6 +10,14 @@ separate from 1,176 rejected bodies and 4,568 compiler failures. Fourteen contro
 and both frozen name lists pass. The fixed option losses remain 391 observations;
 179 stale diagnostic labels normalize without changing verdicts, so these
 finite classes still cannot rank whole-image option gains.
+The [next 400 observations/CSV](../../experiments/p-verifier-scope-20261026/current-source/A547-B530-C678/results.csv)
+again distinguish body and complete-load changes: twelve body losses coexist
+with one additional complete-load loss that retains its body proof. The first
+observer’s twelve-change assertion fails before raw readback; the corrected
+extract retains all thirteen actual changes. Three cached observations whose
+two historical guest archives are absent repeat identically in one uncached,
+full-field KVM guest. Old ZIPs survive and cache origins refresh only after
+all three stable outcomes match; the absent historical archives are not restored.
 
 The October27 [completed-baseline comparison/CSVs](../../experiments/p-verifier-scope-20261026/current-source/completed-before-census/analysis.md)
 finds 73 before comparisons still pending after the sole census finished.
