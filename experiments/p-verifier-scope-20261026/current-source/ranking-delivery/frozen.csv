@@ -1,0 +1,9 @@
+option,list,names,inventory_names_present,before_compiled,compiled,compiler_gains,compiler_losses,body_admission_replayed,entry_bindings_replayed,final_tiers_recorded
+A,old,3707,3707,3359,3359,0,0,False,False,False
+A,new,1465,1465,1465,1465,0,0,False,False,False
+B,old,3707,3707,3359,3359,0,0,False,False,False
+B,new,1465,1465,1465,1465,0,0,False,False,False
+C,old,3707,3707,3359,3388,29,0,False,False,False
+C,new,1465,1465,1465,1465,0,0,False,False,False
+D,old,3707,3707,3359,3359,0,0,False,False,False
+D,new,1465,1465,1465,1465,0,0,False,False,False

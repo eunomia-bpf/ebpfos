@@ -1,0 +1,2 @@
+PID,started_at,argv,log,state,whole_image_gain_measured,compiler_calls,new_KVM_runs,option_defaults_changed,final_tiers_recorded
+4116108,1793095742.1711054,"['python3', '/var/tmp/ebpfos-p/verifier-scope-20261026/publish-complete-ranking.py']",/var/tmp/ebpfos-p/verifier-scope-20261026/complete-ranking-delivery.log,waiting for complete ranking,False,0,0,False,False
