@@ -122,6 +122,37 @@ class SourcePreparation(unittest.TestCase):
             context_records([candidate], {1: result})
             self.assertFalse(result['verifier_tier_complete'])
 
+    def test_closed_scalar_observation_completes_only_its_known_scope(self):
+        preparation = dict(scope_record_status='absent', verifier_scope_options=None,
+                           scope_body_without_narrowing=False,
+                           scope_closed_scalar_candidate=True, scope_closed_scalar_stop='')
+        record = dict(id=1, function='caller', D_candidate=False, D_context_sources=[],
+                      preparation_scope_record=preparation)
+        row = dict(function='caller', compiled=True, admitted=True)
+        context_records([record], {1: row})
+        self.assertEqual(row['verifier_scope_options'], [])
+        self.assertEqual(row['scope_derived_basis'], 'closed_scalar_body')
+        self.assertIsNone(row['scope_preparation_options'])
+        self.assertTrue(row['verifier_tier_complete'])
+        for change in ('unsupported_callee', 'invalid', 'known_option', 'context'):
+            updated = dict(record, preparation_scope_record=dict(preparation))
+            if change == 'unsupported_callee':
+                updated['preparation_scope_record'].update(scope_closed_scalar_candidate=False,
+                    scope_closed_scalar_stop='unsupported_defined_callee')
+            elif change == 'invalid':
+                updated['preparation_scope_record']['scope_record_status'] = 'invalid'
+            elif change == 'known_option':
+                updated['preparation_scope_record'].update(scope_record_status='recorded',
+                    verifier_scope_options=['C'])
+            else:
+                updated.update(D_candidate=True, D_context_sources=['bpf_this_cpu_ptr'])
+            stale = dict(row)
+            context_records([updated], {1: stale})
+            self.assertFalse(stale['verifier_tier_complete'])
+            self.assertIsNone(stale['verifier_scope_options'])
+            self.assertIsNone(stale['scope_derived_basis'])
+            self.assertTrue(stale['admitted'])
+
     def test_native_imports_require_a_registered_image_and_module(self):
         for option in ('A', 'B', 'D'):
             validate_options(SimpleNamespace(verifier_scope=[option], scope_native_module=None))

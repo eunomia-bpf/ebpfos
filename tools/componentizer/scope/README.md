@@ -308,3 +308,20 @@ A changed observation clears an older derived tier. Verifier admission,
 source equivalence, execution and entry bindings remain separate. Unknown
 records outside this class remain unknown, so the fully proven total is still
 unknown. [Whole-image coverage and frozen/current source counts](../../../experiments/p-verifier-scope-20261026/current-source/scalar-tier-records/analysis.md).
+
+The read-only `body_scope.h` observation also completes empty emitted-body
+scopes for integer functions with only private stack loads/stores, listed
+integer/debug/lifetime intrinsics and calls whose defined scalar closure
+qualifies. Unsupported callees propagate failure through cycles; weak
+interposable functions and aliases remain unknown. Native calls, shared
+memory, indirect calls, unlisted context intrinsics and nonempty preparation
+records cannot establish this class. This is a sufficient scope class, not
+a verifier, a stack-bound check or a termination proof. The ordinary verifier
+still decides admission. `scope_derived_basis` distinguishes this observation
+from the previous instruction-only rule; changed facts clear stale tiers.
+The shared `scope_body_records.py` reader measures every compiled input and
+ranks first scope-recording stops before enabling the rule. All four images
+add four complete records each, with no changed bytes, new admissions or
+entry bindings; no private-stack candidate occurs in the measured images.
+[Whole-image candidates](../../../experiments/p-verifier-scope-20261026/current-source/closed-scalar-inventory/analysis.md)
+and [tier records](../../../experiments/p-verifier-scope-20261026/current-source/closed-scalar-tiers/analysis.md).

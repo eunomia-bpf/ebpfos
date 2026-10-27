@@ -115,10 +115,15 @@ def context_records(report, rows):
         row['verifier_scope_options'] = None
         # This is a new complete emitted-body observation, independent of
         # whether the historical preparation metadata was written.
-        derived = (preparation.get('scope_body_without_narrowing', False)
+        derived = ((preparation.get('scope_body_without_narrowing', False)
+                    or preparation.get('scope_closed_scalar_candidate', False))
                    and preparation['scope_record_status'] in ('absent', 'recorded')
                    and not options and not context)
         row['scope_derived_options'] = [] if derived else None
+        row['scope_derived_basis'] = (
+            'scalar_instructions' if preparation.get('scope_body_without_narrowing', False)
+            else 'closed_scalar_body') if derived else None
+        row['scope_body_stop'] = preparation.get('scope_closed_scalar_stop')
         if derived:
             row['verifier_scope_options'] = []
             row['verifier_tier'] = 'no_scope_options'

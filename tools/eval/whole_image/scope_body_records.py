@@ -22,6 +22,82 @@ def table(path,rows):
     assert path.stat().st_size<=1000000,path
 
 
+def write_tiers(config, raw, out, tier_raw):
+    from tools.componentizer.scope.prepare import context_records
+    import tools.componentizer.scope.prepare as formatter
+    tier_raw.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
+    frozen=read(config['frozen_file']);summaries=[];frozen_rows=[];changes=[]
+    packed(tier_raw/'formatter.py.gz',Path(formatter.__file__).read_bytes())
+    packed(tier_raw/'reader.py.gz',Path(__file__).read_bytes())
+    for label,spec in config['inputs'].items():
+        rows={int(index):row for index,row in read(spec['rows']).items()}
+        before={index:dict(row) for index,row in rows.items()}
+        with gzip.open(spec['context_records'],'rt') as stream:
+            contexts={int(row['id']):row for line in stream if (row:=json.loads(line))}
+        observations={int(row['id']):row for path in sorted((raw/label).glob('*.jsonl.gz'))
+                      for line in gzip.open(path,'rt') if (row:=json.loads(line))}
+        with gzip.open(raw/'strict-positive-recheck'/f'{label}.jsonl.gz','rt') as stream:
+            strict={int(row['id']):row for line in stream if (row:=json.loads(line))}
+        assert set(strict)=={index for index,row in observations.items() if row['scope_closed_scalar_candidate']}
+        for index,row in strict.items():
+            assert row['function']==observations[index]['function']
+            assert row['scope_closed_scalar_candidate']
+            observations[index]=row
+        assert set(observations)==set(contexts)=={index for index,row in rows.items() if row['compiled']}
+        records=[]
+        for index,observation in sorted(observations.items()):
+            previous=contexts[index]['preparation_scope_record']
+            assert observation['function']==rows[index]['function']
+            assert observation['scope_record_status']==previous['scope_record_status']
+            assert observation['verifier_scope_options']==previous['verifier_scope_options']
+            records.append(dict(contexts[index],preparation_scope_record=observation))
+        context_records(records,rows)
+        selected=[row for index,row in sorted(rows.items()) if row['compiled']]
+        gains=[row for row in selected if row['verifier_tier_complete'] and not before[int(row['id'])]['verifier_tier_complete']]
+        losses=[row for row in selected if not row['verifier_tier_complete'] and before[int(row['id'])]['verifier_tier_complete']]
+        assert not losses
+        assert all(row['function']==before[index]['function'] and row['compiled']==before[index]['compiled']
+                   and row['admitted']==before[index]['admitted'] for index,row in rows.items())
+        compact=[]
+        for row in selected:
+            index=int(row['id']);previous=before[index]
+            compact.append(dict(id=index,function=row['function'],tier=row['verifier_tier'],
+                tier_complete=row['verifier_tier_complete'],derived_basis=row['scope_derived_basis'],
+                preparation_status=row['scope_preparation_status'],
+                preparation_options='unrecorded' if row['scope_preparation_options'] is None else '+'.join(row['scope_preparation_options']),
+                context_options='+'.join(row['scope_context_options']),
+                observed_body_stop=row['scope_body_stop'],body_admitted=row['admitted']))
+            if row['verifier_tier_complete'] and not previous['verifier_tier_complete']:
+                changes.append(dict(input=label,id=index,function=row['function'],
+                    tier_before=previous['verifier_tier'],tier_after=row['verifier_tier'],
+                    body_before=previous['admitted'],body_after=row['admitted']))
+        for offset in range(0,len(compact),2000):
+            table(out/f'{label}-functions-{offset//2000:02d}.csv',compact[offset:offset+2000])
+        complete=[row for row in selected if row['verifier_tier_complete']]
+        summary=dict(input=label,compiled=len(selected),
+            complete_tiers_before=sum(row['verifier_tier_complete'] for row in before.values() if row['compiled']),
+            complete_tiers_after=len(complete),tier_gains=len(gains),tier_losses=len(losses),
+            known_no_narrowing_body_proofs=sum(row['admitted'] for row in complete),
+            incomplete_tiers=len(selected)-len(complete),body_before=sum(row['admitted'] for row in selected),
+            body_after=sum(row['admitted'] for row in selected),programs_rewritten=0,
+            new_KVM_runs=0,new_admissions=0,fully_proven_total='unknown',in_place_bindings_replayed=False)
+        summaries.append(summary);print(json.dumps(summary),flush=True)
+        by_name={row['function']:row for row in rows.values()}
+        for cohort,names in frozen.items():
+            part=[by_name[name] for name in names if name in by_name and by_name[name]['compiled']]
+            frozen_rows.append(dict(input=label,cohort=cohort,names=len(names),compiled_before=len(part),
+                compiled_after=len(part),compile_losses=0,body_before=sum(row['admitted'] for row in part),
+                body_after=sum(row['admitted'] for row in part),body_losses=0,
+                complete_tiers_before=sum(before[int(row['id'])]['verifier_tier_complete'] for row in part),
+                complete_tiers_after=sum(row['verifier_tier_complete'] for row in part),
+                known_no_narrowing_body_proofs=sum(row['admitted'] and row['verifier_tier_complete'] for row in part),
+                in_place_bindings_replayed=False))
+        packed(tier_raw/label/'rows.json.gz',rows)
+        packed(tier_raw/label/'context-records.jsonl.gz',b''.join(json.dumps(record).encode()+b'\n' for record in records))
+    table(out/'results.csv',summaries);table(out/'frozen.csv',frozen_rows);table(out/'changes.csv',changes)
+    packed(tier_raw/'summary.json.gz',summaries)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config',type=Path,required=True)
@@ -31,7 +107,11 @@ def main():
     parser.add_argument('--tool',type=Path,required=True)
     parser.add_argument('--jobs',type=int,default=4)
     parser.add_argument('--report-only',action='store_true')
+    parser.add_argument('--write-tiers',type=Path)
     args=parser.parse_args();config=json.loads(args.config.read_text())
+    if args.write_tiers:
+        write_tiers(config,args.raw,args.out,args.write_tiers)
+        return
     memory=subprocess.check_output(['free','-g']);assert int(memory.splitlines()[1].split()[-1])>=6
     args.raw.mkdir(parents=True,exist_ok=True);args.out.mkdir(parents=True,exist_ok=True)
     packed(args.raw/'memory-before.txt.gz',memory)

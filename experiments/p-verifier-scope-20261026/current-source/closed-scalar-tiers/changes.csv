@@ -1,0 +1,17 @@
+input,id,function,tier_before,tier_after,body_before,body_after
+baseline,573,knc_pmu_event_map,unrecorded,no_scope_options,True,True
+baseline,639,p6_pmu_event_map,unrecorded,no_scope_options,True,True
+baseline,15578,HUF_selectDecoder,unrecorded,no_scope_options,True,True
+baseline,19622,rtc_month_days,unrecorded,no_scope_options,True,True
+C,573,knc_pmu_event_map,unrecorded,no_scope_options,True,True
+C,639,p6_pmu_event_map,unrecorded,no_scope_options,True,True
+C,15578,HUF_selectDecoder,unrecorded,no_scope_options,True,True
+C,19622,rtc_month_days,unrecorded,no_scope_options,True,True
+A,573,knc_pmu_event_map,unrecorded,no_scope_options,True,True
+A,639,p6_pmu_event_map,unrecorded,no_scope_options,True,True
+A,15578,HUF_selectDecoder,unrecorded,no_scope_options,True,True
+A,19622,rtc_month_days,unrecorded,no_scope_options,True,True
+B,573,knc_pmu_event_map,unrecorded,no_scope_options,True,True
+B,639,p6_pmu_event_map,unrecorded,no_scope_options,True,True
+B,15578,HUF_selectDecoder,unrecorded,no_scope_options,True,True
+B,19622,rtc_month_days,unrecorded,no_scope_options,True,True

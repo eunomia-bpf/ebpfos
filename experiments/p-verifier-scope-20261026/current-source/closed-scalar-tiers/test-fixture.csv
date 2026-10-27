@@ -1,0 +1,4 @@
+control,result,compiler_changed,verifier_changed
+initial synthetic clock before 1980,invalid ZIP fixture clock; retained diagnostic,False,False
+advancing clock; original regenerating expected logs,fails exact compressed-byte comparison,False,False
+same advancing clock; expected saved bytes reused,passes exact compressed-byte comparison,False,False

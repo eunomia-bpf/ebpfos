@@ -1,0 +1,5 @@
+input,compiled,complete_tiers_before,complete_tiers_after,tier_gains,tier_losses,known_no_narrowing_body_proofs,incomplete_tiers,body_before,body_after,programs_rewritten,new_KVM_runs,new_admissions,fully_proven_total,in_place_bindings_replayed
+baseline,17026,540,544,4,0,535,16482,3376,3376,0,0,0,unknown,False
+C,17355,540,544,4,0,535,16811,3387,3387,0,0,0,unknown,False
+A,17025,538,542,4,0,533,16483,3106,3106,0,0,0,unknown,False
+B,17026,540,544,4,0,535,16482,3097,3097,0,0,0,unknown,False
