@@ -1,0 +1,11 @@
+interface,phase,step,name,code_units_alive
+library,after-unlink-keep,16,keep,1
+library,after-unlink-revoke,17,revoke,1
+library,keep-last-instance,25,keep,1
+library,keep-after-unload,28,keep,0
+library,revoke-after-unload,29,revoke,0
+command,after-unlink-keep,16,keep,1
+command,after-unlink-revoke,17,revoke,1
+command,keep-last-instance,25,keep,1
+command,keep-after-unload,28,keep,0
+command,revoke-after-unload,29,revoke,0

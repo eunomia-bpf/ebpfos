@@ -1,0 +1,3 @@
+phase,tables,eligible,refused,eligible_method_candidates,new_ebpf_admissions
+before,53,31,22,102,0
+after,53,33,20,104,0

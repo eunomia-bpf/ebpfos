@@ -1,0 +1,3 @@
+interface,controller_exit,native_observations,initial_result_reader,final_result_reader,kernel_reruns
+library,0,9,refused incorrect global-table identity assertion,pass; restored method and retained private-table identity,0
+command,0,9,refused incorrect global-table identity assertion,pass; restored method and retained private-table identity,0

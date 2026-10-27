@@ -1,0 +1,15 @@
+phase,rank,refusal_class,affected_tables
+before,1,table_address_escape,16
+before,2,dynamic_table_comparison,8
+before,3,table_address_comparison,8
+before,4,dynamic_table_ordering,5
+before,5,table_address_ordering,5
+before,6,unresolved_table_address_use,5
+before,7,table_initializer_escape,3
+after,1,table_address_escape,14
+after,2,dynamic_table_comparison,8
+after,3,table_address_comparison,8
+after,4,dynamic_table_ordering,5
+after,5,table_address_ordering,5
+after,6,unresolved_table_address_use,5
+after,7,table_initializer_escape,3

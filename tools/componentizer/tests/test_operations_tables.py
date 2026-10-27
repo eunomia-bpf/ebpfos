@@ -72,6 +72,50 @@ int invoke(struct object *p) {return p->ops->method(p);}
         rows = self.analyze('extern void consume(const struct ops *); void escape(struct object *p) {consume(p->ops);}')
         self.assertTrue(all(not row['eligible'] for row in rows.values()))
 
+    def test_local_constructor_argument_reaches_object_field(self):
+        rows = self.analyze('''
+static __attribute__((noinline)) void helper(struct object *p, const struct ops *ops) {p->ops=ops;}
+void construct(struct object *p, int choose) {helper(p, choose?&first:&second);}
+''')
+        self.assertTrue(all(row['eligible'] for row in rows.values()))
+
+    def test_local_dispatch_argument_keeps_tables_copyable(self):
+        rows = self.analyze('''
+static __attribute__((noinline)) int helper(const struct ops *ops, void *p) {return ops->method(p);}
+int dispatch(struct object *p) {return helper(p->ops, p);}
+''')
+        self.assertTrue(all(row['eligible'] for row in rows.values()))
+
+    def test_local_helper_identity_is_still_observed(self):
+        rows = self.analyze('''
+static __attribute__((noinline)) int helper(const struct ops *ops) {return ops == &first;}
+int identify(struct object *p) {return helper(p->ops);}
+''')
+        self.assertFalse(rows['first']['eligible'])
+        self.assertTrue(rows['second']['eligible'])
+
+    def test_local_helper_external_escape_remains_refused(self):
+        rows = self.analyze('''
+extern void consume(const struct ops *);
+static __attribute__((noinline)) void helper(const struct ops *ops) {consume(ops);}
+void escape(struct object *p) {helper(p->ops);}
+''')
+        self.assertTrue(all(not row['eligible'] for row in rows.values()))
+
+    def test_local_helper_return_remains_refused(self):
+        rows = self.analyze('''
+static __attribute__((noinline)) const struct ops *helper(const struct ops *ops, int choose) {return choose?ops:&first;}
+const struct ops *escape(struct object *p, int choose) {return helper(p->ops, choose);}
+''')
+        self.assertTrue(all(not row['eligible'] for row in rows.values()))
+
+    def test_externally_visible_helper_remains_refused(self):
+        rows = self.analyze('''
+__attribute__((noinline)) int helper(const struct ops *ops, void *p) {return ops->method(p);}
+int dispatch(struct object *p) {return helper(p->ops, p);}
+''')
+        self.assertTrue(all(not row['eligible'] for row in rows.values()))
+
     def test_nontrivial_debug_expression_does_not_invent_an_owner(self):
         code = '''
 struct embedded {long flags; const struct ops *ops; long inode;};

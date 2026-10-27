@@ -170,6 +170,20 @@ class Tables {
     else reject(names, "table_storage_mutation");
    } else if (auto *gep = dyn_cast<GEPOperator>(user)) {
     if (!fieldRead(gep, names)) reject(names, "unresolved_table_address_use");
+   } else if (auto *call = dyn_cast<CallBase>(user)) {
+    // A direct local definition exposes every use of this formal argument.
+    // Follow it in the same fixed point as object fields. Returns, further
+    // unknown calls and identity observations still refuse the table. A
+    // declaration, replaceable binding or externally visible helper cannot
+    // establish this closed body, even with read-only/nocapture attributes.
+    auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts());
+    if (!call->isArgOperand(&use) || !callee || callee->isDeclaration() ||
+        callee->isInterposable() || !callee->hasLocalLinkage() || call->hasOperandBundles() ||
+        call->getArgOperandNo(&use) >= callee->arg_size()) {
+     reject(names, "table_address_escape");
+    } else {
+     mark(callee->getArg(call->getArgOperandNo(&use)), names);
+    }
    } else if (isa<PHINode>(user) || isa<SelectInst>(user) || isa<FreezeInst>(user) || isa<BitCastOperator>(user)) {
     mark(user, names);
    } else if (auto *global = dyn_cast<GlobalVariable>(user)) {

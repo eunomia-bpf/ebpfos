@@ -35,3 +35,14 @@ without names. Reopen, dup and fork preserve identity and method selection.
 The final retained name pins code with all file descriptors closed; removing
 it releases code while the receiver and mount remain alive. Both the library
 and command are compared with separate native boots. [Steps and CSVs](../../experiments/rt-linking/inode-tmpfile-20261026/analysis.md).
+
+`runtime.process.tracefs_check` uses `tracefs-client.c`, `tracefs-device.c`
+and `tracefs-control.h` to create real tracing instances under object views.
+The observer captures each directory's operations and setattr addresses,
+enters setattr and getattr 64 times from a kernel worker, and compares mode,
+size and block count with the actual inode. The client checks ordinary chmod,
+stat and negative lookup, existing global objects, cross-view access and code
+ownership after unlink/revocation. Removing the final retained instance must
+permit stock module removal. The boot-created instances parent stays global;
+this does not execute a new private instance-parent table. Separate native
+boots use the same image and observer. [Steps and CSVs](../../experiments/rt-linking/table-calls-20261027/analysis.md).

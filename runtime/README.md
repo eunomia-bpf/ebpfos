@@ -102,6 +102,16 @@ binding. Exclusive temporary files remain unnamed, and a final cached name
 retains code after all descriptors close. Both public interfaces use the
 existing creation hooks and unchanged-source native versions.
 
+[Tracefs directory steps and CSVs](../experiments/rt-linking/table-calls-20261027/analysis.md)
+exercise directory creation, cross-view access, revocation and cached code
+ownership through the same library and command. The operations-table reader
+follows arguments into defined local helpers; unknown calls, returned table
+addresses and identity-sensitive uses remain refused. The configured image
+has 33 copyable tables out of 53, up from 31. The instance-parent table is
+prepared but already exists before task selection; its methods stay global.
+New trace instances exercise the ordinary directory table. The versions are
+unchanged-source native staged exceptions, with no new eBPF admission.
+
 Scheduler-class tables remain at their original addresses because Linux uses
 their identity and address order. For an immutable shared table, pass
 `shared_object="stop_sched_class"` to `Session.link` (the same field in a
