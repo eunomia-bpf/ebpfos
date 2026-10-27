@@ -1,0 +1,33 @@
+# Components
+
+This section builds on "Components, data and versions" above. The function stays the unit of compilation and verification. The component is the unit a user replaces.
+
+- **What a component is.** A named set of functions, formed automatically from what Linux declares:
+  - the implementation of an operations table, meaning every static instance of an `*_operations`, `*_ops` or `sched_class` structure together with the functions stored in it;
+  - a syscall group;
+  - the object files of one Kconfig feature or driver;
+  - a subsystem directory.
+
+  Hot call edges are kept inside a component. A component also lists the types whose fields its functions own.
+- **Component version.** For each member function, one of three versions: the original native one, a verified eBPF one, or a staged native one built from changed source. Each owned type carries its layout version.
+- **Operations.**
+  - list components;
+  - load a version (compile and verify, or a native build);
+  - link it, which is one transaction over every member entry and its operations-table bindings;
+  - bind it globally, per process (a cgroup) or per object (at creation);
+  - update it atomically;
+  - unlink it;
+  - change a layout through the migration epoch for its owned types.
+- **Aligned with eBPF.** A component version is one BPF object with one program per member, opened through a libbpf skeleton.
+  - Linking creates one multi-target bpf_link, like `kprobe_multi`, that wraps the journal. Its update is `BPF_LINK_UPDATE`, it detaches like any link, and it can be pinned in bpffs.
+  - Per-process selection is a cgroup attachment.
+  - Per-object binding is an operations-table object typed automatically from the Linux structure's BTF, in the style of struct_ops but with no hand-written interface.
+  - bpftool lists components, versions and bindings.
+  - Native versions use the same interface, are marked as staged exceptions and need privilege.
+- **Checks at link time.**
+  - Each member gets the existing checks.
+  - The component as a whole must have its closure complete or bound to native code.
+  - Co-running versions must be compatible on the types they share.
+  - Owned layouts must match, unless a migration epoch runs.
+
+The interface is defined in [linking.md](linking.md).

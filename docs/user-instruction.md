@@ -726,3 +726,49 @@ Recorded 2026-10-25. All six verifier-scope options A–F are approved, with no 
 ### Coordinator, 2026-10-27 19:25 — node-disk guard and reusable inputs
 
 > Coordinator 2026-10-27 19:25: the node-disk guard removed scratch idle for 30 minutes to 6 hours while the node was short of space. That is how your inputs disappeared. It now removes only scratch idle for 12 to 24 hours. Rebuild what is missing. Keep inputs you will reuse (loaders, frozen inputs, prepared images) under /workspaces, which now has 86 GB free, and keep only regenerable caches in /var/tmp.
+> function 是编译单元, component 是替换的单元, 是不是得有区别? 为啥 16,539/20,965 能编成 BPF 有编译不了的? 汇编代码是不是变成 helper/kfunc? dyn link 怎么和 ebpf 的方式对齐, 而不是独立一套? 汇编里还有没翻译的指令我们不是说了翻译 kop 不着急吗, 不需要现在去翻译?
+
+> 启动和早期初始化、系统调用和中断入口的汇编、上下文切换、页表、MMIO、DMA 驱动，这个为啥没有更早做? 指针来源对不上…循环证明不了一定会结束…这些你的方案是啥?
+
+> 数据结构布局怎样?
+
+Coordinator actions, 2026-10-27:
+- P stops translating new assembly into KOperations. Assembly sites with no existing KOperation call automatically generated native kfunc stubs, counted as native exceptions (operator, 2026-10-12).
+- RT makes components first-class in the library and command, following the design. The function is the compile and verify unit; the component is the unit a user replaces.
+- Aligning dyn link with eBPF (a bpf_link type, per-cgroup selection, standard tooling) is proposed to the operator as a design change.
+
+> 这些问题是不是优先推进? 组件这个现在就要设计好, 并且确保实施? 间接调用的目标集合列不全 2,205; 汇编里的每 CPU 存储 1,901; 汇编指令还没处理 CLI、STI、PUSH、POP 等 约 150 这几个禁止 block? 干嘛 block?
+
+Recorded 2026-10-27:
+- Components are designed now (design.md, Components) and aligned with eBPF links, cgroups and bpftool. RT and V implement them.
+- No construct may block compilation. Unlowerable sites cross the native boundary as counted exceptions (design.md, AGENTS.md). P and U do this first.
+
+> 每种汇编写法自动生成一个原生 kfunc 小函数，按操作数定好类型，在原处调用它，并计入原生例外。???? 不是这样吧???? 应该说整个函数留在那里被调用? 我们的设计约束有没有性能接近原生? 不应该每一个 asm 一个 kfunc?
+
+Recorded 2026-10-27. Corrected: a function with unlowerable assembly stays native as a whole and is called across the native boundary. There are no per-site stubs, because P6 requires performance close to native. design.md, AGENTS.md, implementation.md and the P and U tasks are updated.
+
+> dyn link 怎么和 eBPF 的方式对齐 … 原生版本： 走同一个 link 接口，标成需要特权的阶段性例外，到终态归零。这个必须变成同一个形态, 确保同一个形态. 设计文档需要补充. 设计文档可以拆分成好几个, 确保清晰
+
+Recorded 2026-10-27. Dyn link takes eBPF's form for both eBPF and native versions (docs/design/linking.md). The design supplement is split into docs/design/; the original design.md text is unchanged. RT and V implement it.
+
+> KOperation 先不做. … 也不需要等验证, 现在就可以做? 现在确保先做 poc?
+
+Recorded 2026-10-27. No KOperation work for now. U starts the low-level dyn-link PoC now (syscall entry, page fault, context switch, virtio-blk) with native versions and without waiting for verification (docs/design/changes.md).
+
+> BPF 栈超过 512 字节	37
+> 不支持的参数调用约定	33 这两个要通过改 llvm 解决?
+
+> 办法一：编译器把这类循环改写成验证器原生支持的有界形式，用开放编码的迭代器，上限从源码字段推出，可以结合 B、F 方案。 这个这样做? 改编译器?
+
+> 你先把设计文档和代码整理好, 优先级的 list 也整理好, 我说的原话也都要记录下来, 设计文档不是推翻重写而是补充. 栈超 512 字节（37 个）和不支持的调用约定（33 个），要改 LLVM. AGENTS.md 禁止提高验证器的预算??? 不是说可以改编译器吗, 删掉这个莫名其妙的规则, 我们可以增加预算, 必须增加预算, 验证器也需要修改
+
+Recorded 2026-10-27:
+- AGENTS.md: the rule against raising verifier budgets is removed. Budgets may and must be raised, and the upstream verifier, JIT and LLVM may be changed; a separate project-specific verifier is still not built.
+- Design supplemented, not rewritten: docs/design/changes.md, compilation.md (frames and calling convention through LLVM, JIT and verifier) and verifier-scope.md (budgets, field-range facts).
+- docs/implementation.md now opens with one ordered priority list.
+
+> 还有哪些不能 scale up 的? 现在项目组织是什么样的? 是不是一堆莫名其妙脚本? 规则和要做的事情清晰吗? 被阻挡的应该怎么做? 再重新讲解一下
+
+> 我们这样改完是不是可以编译任意的? 编译的时候具体数据结构啥的怎么处理?
+
+Recorded 2026-10-27. Organization item added: one command per product replaces the 244 standalone scripts in tools/ and runtime/ (implementation.md, priority 0).

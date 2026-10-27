@@ -28,6 +28,13 @@
       "error": "Global latest transport directory belonged to another lane; its console.log was already compressed, producing FileNotFoundError",
       "repair": "Use owned process descendants for progress; owned phase exports remain the only execution evidence; no guest restarted",
       "raw": "results/v-recovered-execution-20261027/progress-diagnostic.txt"
+    },
+    {
+      "stage": "publication origin divergence",
+      "guest_started": false,
+      "error": "Origin advances with operator documentation; pull --rebase refuses unrelated working changes. Initial rebase preparation assertion stops, then its retry stops after another lane adds a local commit.",
+      "repair": "Preserve both local commits with a merge of origin, retain operator priorities plus current lane results, and preserve the unrelated working edit; no stash/reset or guest rerun",
+      "raw": "results/v-recovered-execution-20261027/publication-divergence"
     }
   ],
   "kernel_links": 0,
@@ -119,5 +126,12 @@
   "recovered_executable_inputs": 13,
   "recovered_kernel_images": 5,
   "guest_input_archive_members": 21,
-  "sampled_scratch_max_bytes": 889038787
+  "sampled_scratch_max_bytes": 889038787,
+  "lane_priority": "3: entry-replacement bpf_link over journals, native program type, cgroup selection, generated operations-table objects and bpftool; then 6 (migration epoch).",
+  "operator_plan_at_publication": {
+    "revision": "b21352b0afafffd3dd9bb51762d297369fbb4a73",
+    "document": "docs/design/linking.md",
+    "scope": "Completed measurements use the frozen ioctl-journal/per-task interface, not the newly required program-fd/bpf_link/cgroup interface",
+    "next": "Implement entry-replacement component bpf_link, native program type, cgroup selection and bpftool; then owned-type migration through update"
+  }
 }

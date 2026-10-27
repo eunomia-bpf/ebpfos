@@ -36,20 +36,18 @@ problem. Merge records of the same problem while preserving their content.
 
 ## Safety invariant
 
-- Never weaken verifier semantics and never build a project-specific verifier,
-  interpreter, JIT or code cache. The approved verifier extensions are the
-  generic, upstreamable typed-pointer-store rule (operator, 2026-10-10) and
-  kfunc-style argument contracts for compiled global functions (operator,
-  2026-10-12), both in `docs/idioms/memory-model.md`; they only add checks and
-  change no budget. On 2026-10-25 the operator also approved narrowing what
-  the verifier proves, by options A–F in `docs/design.md` (Verifier guarantee
-  scope). Option E, the protocol-bounded loop rule, is the only rule that
-  accepts more programs. Narrowing never inserts checks, and each function
-  records the options it relies on. Other
-  kernel changes are limited to the
-  policy-free L1 substrate in `docs/design.md` and should be upstreamable.
-  Raising verifier budgets, forking verifier analyses, or rewriting bytecode
-  to hide structure from the verifier is not a fix for a rejection.
+- The verifier may be changed, and its budgets may and must be raised where the
+  whole image needs it: stack size, instruction and state limits, call depth
+  (operator, 2026-10-27). Verifier rules are generic and recorded in
+  `docs/design/changes.md`. The approved rules are:
+  - the typed-pointer-store rule (2026-10-10);
+  - kfunc-style argument contracts for compiled global functions (2026-10-12);
+  - the verifier-scope options A–F (2026-10-25, `docs/design/verifier-scope.md`);
+  - the budget and rule changes of 2026-10-27.
+
+  Each function records the options it relies on. Change the upstream
+  verifier, JIT and LLVM; never build a separate project-specific verifier,
+  interpreter, JIT or code cache.
 - Add no run-time checks to any version. Nothing runs on the call path that
   the original Linux function did not run; every check happens at link time
   (operator, 2026-10-15, 2026-10-17, 2026-10-25).
@@ -59,12 +57,13 @@ problem. Merge records of the same problem while preserving their content.
 
 ## Product architecture
 
-The architecture is `docs/design.md`. Its end state is fixed: all kernel code is compiled, statically verified eBPF, except single-instruction KOperations (operator, 2026-10-25). The design's "Current staged plan" section is the current plan. Dyn link of the running kernel comes first. Until a function's verified eBPF version exists, the function may run a native version built from source, which is counted as a staged exception. Native Linux also runs separately as the differential oracle.
+The architecture is `docs/design.md`. Its end state is fixed: all kernel code is compiled, statically verified eBPF, except single-instruction KOperations (operator, 2026-10-25). The documents in `docs/design/` record the current staged plan (index: `docs/design/README.md`). Dyn link of the running kernel comes first. Until a function's verified eBPF version exists, the function may run a native version built from source, which is counted as a staged exception. Native Linux also runs separately as the differential oracle.
 
-The design is the frozen baseline. Change it only through a dated entry in its "Design changes" list, recording the operator's words. Never rewrite its original text. Implement only what it states.
+The design is the frozen baseline. Change it only through a dated entry in `docs/design/changes.md`, recording the operator's words. Never rewrite the original text of `docs/design.md`. Implement only what it states.
 
 ## Work rules
 
+- An unlowerable construct must not block other functions. A function the compiler cannot fully lower stays native as a whole, in place, called across the native boundary and counted in the declared native set. Never add a call per site (`docs/design/compilation.md`; P6).
 - Fixing function by function is forbidden (operator, 2026-10-15, 2026-10-25). Work in three steps:
   1. Rank all whole-image failures by class, largest first, in one table.
   2. Fix each class with one generic compiler rule, or with one generic, upstreamable verifier rule.

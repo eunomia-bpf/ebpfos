@@ -1,0 +1,25 @@
+# Design changes
+
+This file is baseline v1: the original text plus this supplement, as of 2026-10-25. Changes are added here as dated entries that record the operator's words. Implementation follows only what is written in this file.
+
+- **2026-10-25:** the current staged plan (this section). The end state is unchanged, and no run-time checks are added.
+- **2026-10-25:** fixing function by function is forbidden. The verified tier scales only through a whole-image failure table ranked by class, one generic compiler rule or one generic, upstreamable verifier rule per class, and acceptance by whole-image gain (rule in AGENTS.md).
+- **2026-10-25:** the layout-change epoch with migration ("Components, data and versions") must be implemented as part of dyn link, after the organization pass.
+- **2026-10-25** (operator: "放宽都可以放宽, 其他设计不要动"): the verifier guarantee scope narrows by options A–F (Verifier guarantee scope), with no inserted checks. Each function records its tier. Nothing else in the design changes.
+- **2026-10-27** (operator: "组件这个现在就要设计好, 并且确保实施"; "这几个禁止 block? 干嘛 block?"): components are designed and aligned with eBPF links, cgroups and bpftool (Components). No construct blocks compilation; unlowerable sites cross the native boundary (No construct blocks compilation).
+- **2026-10-27, correction** (operator: "应该说整个函数留在那里被调用? 我们的设计约束有没有性能接近原生? 不应该每一个 asm 一个 kfunc?"): a function with unlowerable assembly stays native as a whole and is called across the native boundary. There are no per-site kfunc stubs (P6, performance close to native).
+
+- **2026-10-25 (organization):** operator: "One guest module." The shared guest implementation is now `tools/kvm_guest.py`; the earlier code-map paths record the pre-organization layout. [Organization record](repo-layout.md#current-organization-2026-10-25).
+
+- **2026-10-25 (organization):** operator: "runtime/ grouped into link, process, native, measure and tests." Those groups are now the runtime source layout; [runtime navigation](../runtime/README.md) gives current paths. The earlier code map records the pre-organization layout.
+
+- **2026-10-25 (organization paths):** operator: "Update the paths in the code map and tools layout of the design supplement to the organized state (paths only)." The supplement now names the organized evaluation, guest, runtime and views paths; the design and delivery order are unchanged.
+
+- **2026-10-25 (organization paths):** operator: "tools/componentizer tests into tests/, only after P has stopped (P/STOP exists)." The compiler-root controls now live in `tools/componentizer/tests`; stage-specific controls retain their paths.
+- **2026-10-27** (operator: "这个必须变成同一个形态, 确保同一个形态. 设计文档需要补充. 设计文档可以拆分成好几个, 确保清晰"): dyn link uses eBPF's form for both eBPF and native versions (program fds, an entry-replacement bpf_link, cgroup selection, generated operations-table objects, bpftool), replacing the ioctl journal interface ([linking.md](linking.md)). The supplement is split into the files of this directory, and the original design text is unchanged.
+- **2026-10-27** (operator: "KOperation 先不做"; "也不需要等验证, 现在就可以做? 现在确保先做 poc?"): no KOperation work for now. The low-level paths get a dyn-link PoC now, without waiting for verification: the syscall entry C path, the page-fault handler, the context-switch C part (`__switch_to`) and one DMA driver (virtio-blk request path). Each is relinked live through the same link form with a native version built from source; its assembly stays native.
+- **2026-10-27** (operator: "栈超 512 字节（37 个）和不支持的调用约定（33 个），要改 LLVM. AGENTS.md 禁止提高验证器的预算??? 不是说可以改编译器吗, 删掉这个莫名其妙的规则, 我们可以增加预算, 必须增加预算, 验证器也需要修改"):
+  - the rule against raising verifier budgets is removed;
+  - verifier budgets are raised where the whole image needs it, and the verifier is modified with generic rules;
+  - the LLVM BPF backend, the JIT and the verifier gain frames larger than 512 bytes and the x86 calling convention (a sixth argument, aggregates by value);
+  - loop bounds that come from struct fields reach the verifier as field-range facts proven at every write ([compilation.md](compilation.md), [verifier-scope.md](verifier-scope.md)).
