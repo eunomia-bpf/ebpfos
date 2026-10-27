@@ -31,7 +31,7 @@ def main():
     r=subprocess.run(argv,capture_output=True);packed(out/'observer-build.log.gz',json.dumps(dict(argv=argv,rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr);r.check_returncode()
     deps={Path(s).resolve()for s in shlex.split((work/'observer.d').read_text().replace('\\\n',' ').split(':',1)[1])}
     with tarfile.open(out/'built-source.tar.gz','w:gz')as t:
-        for path in sorted(deps|{Path(__file__).resolve(),ROOT/'experiments/rt-live/component_run.py',ROOT/'tools/kvm_guest.py'}):t.add(path,arcname=str(path).lstrip('/'),recursive=False)
+        for path in sorted(deps|{Path(__file__).resolve(),ROOT/'experiments/rt-live/component_run.py',*sorted((ROOT/'tools/kvm_guest').glob('*.py')), ROOT/'tools/kvm_guest/export.c'}):t.add(path,arcname=str(path).lstrip('/'),recursive=False)
     packed(out/'compiler-versions.txt.gz',subprocess.check_output(['clang-18','--version']))
     packed(out/'method.json.gz',json.dumps(dict(argv=sys.argv,functions=['is_mergeable_anon_vma'],retained_workload='EV31 sodium_exec binary; no client rebuild',observer='fixed measured workers only; input checks before timestamp; case 4 retains unexpected readable input regimes; low-byte bool argument and return; 2048-sample reservoir per CPU/case/direction/return',input_regime='same populated anon_vma, mm_users=1, 0<=map_count<128',counter='not enabled: observed mode',configurations=['default-locked','explicit-unlock'],slot_order={'repeat-00':['original','revised'],'repeat-01':['revised','original']}),indent=2).encode())
     plans=[('repeat-00',['native-plain','policy-plain','native-observed','policy-observed']),('repeat-01',['policy-observed','native-observed','policy-plain','native-plain'])]

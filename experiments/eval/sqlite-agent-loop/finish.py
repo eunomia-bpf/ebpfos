@@ -26,7 +26,7 @@ def snapshot():
  sdk=ROOT/'.build/rt-scheduler-frontier-20261015-07'
  for p in [sdk/'tools/field_authority.o',sdk/'tools/field_authority_load.o',sdk/'libbpf/libbpf.a']:
   target=b/'link-inputs'/p.name;target.parent.mkdir(exist_ok=True);target.write_bytes(p.read_bytes())
- for name in ['experiments/rt-live/component_run.py','tools/kvm_guest.py']:
+ for name in ['experiments/rt-live/component_run.py','tools/kvm_guest/__init__.py']:
   saved=subprocess.check_output(['git','show',s['revision']+':'+name],cwd=ROOT);assert saved==(ROOT/name).read_bytes()
   target=b/'execution-source'/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(saved)
  run.packed(raw/'per-function.csv.gz',(HERE/'per-subprogram.csv').read_bytes());run.archive(raw)

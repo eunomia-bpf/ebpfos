@@ -11,7 +11,7 @@ STATE=ROOT/'.build/wk-whole-kernel/sqlite-scan-heavy-agent-current.json'
 def main():
  s=json.loads(STATE.read_text());raw=Path(s['raw']);runs=[name for name in ['counted','priced-1','priced-2','priced-3']if(raw/(name+'-exit.json.gz')).exists()and json.loads(gzip.decompress((raw/(name+'-exit.json.gz')).read_bytes()))['rc']==0]
  archives=[p for name in runs for p in sorted((raw/name).glob('*-output.tar.gz'))];normalized=[check_archive(p)for p in archives]
- files=['runtime/link/transactions.py','runtime/measure/measurement.py','runtime/link/pipeline.py','tools/kvm_guest.py','tools/eval/whole_image/publication.py','experiments/eval/sqlite-process-agent-20261019/report.py','experiments/eval/sqlite-scan-heavy-agent-20261019/price_context.py']
+ files=['runtime/link/transactions.py','runtime/measure/measurement.py','runtime/link/pipeline.py','tools/kvm_guest/__init__.py','tools/kvm_guest/__main__.py','tools/kvm_guest/memory.py','tools/kvm_guest/export.c','tools/eval/whole_image/publication.py','experiments/eval/sqlite-process-agent-20261019/report.py','experiments/eval/sqlite-scan-heavy-agent-20261019/price_context.py']
  with zipfile.ZipFile(raw/'frozen-readers.zip','w',zipfile.ZIP_DEFLATED)as z:
   z.writestr('runtime/__init__.py','')
   for name in files:z.write(ROOT/name,name)

@@ -109,7 +109,7 @@ def main():
         sources.add(HERE/'scale_argument_roles.cpp')
         packed(a.out/'argument-role-tool.gz', a.argument_role_tool.read_bytes())
     if a.domain == 'task': sources.add(HERE/'scale_task_calls.cpp')
-    sources.update([ROOT/'runtime/link/pipeline.py', ROOT/'tools/kvm_guest.py', files['workload'], ROOT/'experiments/rt-live/scheduler_load.c'])
+    sources.update([ROOT/'runtime/link/pipeline.py', *sorted((ROOT/'tools/kvm_guest').glob('*.py')), ROOT/'tools/kvm_guest/export.c', files['workload'], ROOT/'experiments/rt-live/scheduler_load.c'])
     sources.update(source for _, source in clients)
     with tarfile.open(a.out/'source.tar.gz', 'w:gz') as archive:
         for source in sorted(sources): archive.add(source, arcname=source.relative_to(ROOT), recursive=False)

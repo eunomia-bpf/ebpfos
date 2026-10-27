@@ -64,7 +64,7 @@ def main():
     for label in ['observer', 'workload']:
         dep = (work/(label+'.d')).read_text().replace('\\\n', ' ')
         dependencies.update(Path(s).resolve() for s in shlex.split(dep.split(':', 1)[1]))
-    dependencies.update([Path(__file__).resolve(), ROOT/'experiments/rt-live/component_run.py', ROOT/'tools/kvm_guest.py'])
+    dependencies.update([Path(__file__).resolve(), ROOT/'experiments/rt-live/component_run.py', *sorted((ROOT/'tools/kvm_guest').glob('*.py')), ROOT/'tools/kvm_guest/export.c'])
     with tarfile.open(out/'built-source.tar.gz', 'w:gz') as archive:
         for path in sorted(dependencies):
             archive.add(path, arcname=str(path).lstrip('/'), recursive=False)

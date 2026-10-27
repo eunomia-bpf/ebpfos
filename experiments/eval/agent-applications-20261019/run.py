@@ -36,10 +36,11 @@ def main():
   for n in ['runtime/link/pipeline.py','runtime/measure/measurement.py','runtime/link/kernel_switch.py','runtime/link/transactions.py']:
    p=work/'source'/n
    if not p.exists():p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes((ROOT/n).read_bytes())
- helper=work/'source/tools/kvm_guest.py'
- if not helper.exists():
-  helper.parent.mkdir(parents=True,exist_ok=True)
-  helper.write_bytes(subprocess.check_output(['git','show','HEAD:tools/kvm_guest.py'],cwd=ROOT))
+ for name in ('__init__.py','__main__.py','memory.py','export.c'):
+  relative='tools/kvm_guest/'+name;helper=work/'source'/relative
+  if not helper.exists():
+   helper.parent.mkdir(parents=True,exist_ok=True)
+   helper.write_bytes(subprocess.check_output(['git','show','HEAD:'+relative],cwd=ROOT))
  with zipfile.ZipFile(ROOT/'results/wk-agent-evolution-memory-20261018T212833Z/derived-inputs.zip')as z:
   for n in z.namelist():
    if n.startswith('sodium/usr/include/')and not n.endswith('/'):

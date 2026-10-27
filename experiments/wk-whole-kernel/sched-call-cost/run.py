@@ -19,7 +19,7 @@ def prepare():
   name='wk-sched-call-cost-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ');w=ROOT/'.build'/name;r=ROOT/'results'/name;w.mkdir();r.mkdir()
   state.write_text(json.dumps(dict(build=str(w),raw=str(r),phase='host preparation')))
  # Freeze just the complete controller include/launch closure, not image/IR/BTF.
- sources=[HERE/'controller.cpp',HERE/'run.py',ROOT/'tools/kvm_guest.py',ROOT/'experiments/rt-live/component_run.py',ROOT/'experiments/rt-live/entry_build.py',ROOT/'experiments/rt-live/ondemand_switch.cpp',ROOT/'experiments/rt-live/function_entries.bpf.c',ROOT/'experiments/rt-live/entry_counts.bpf.c',ROOT/'tools/componentizer/idioms/field_authority.h',*sorted((ROOT/'experiments/rt-live').glob('*.h'))]
+ sources=[HERE/'controller.cpp',HERE/'run.py',*sorted((ROOT/'tools/kvm_guest').glob('*.py')), ROOT/'tools/kvm_guest/export.c',ROOT/'experiments/rt-live/component_run.py',ROOT/'experiments/rt-live/entry_build.py',ROOT/'experiments/rt-live/ondemand_switch.cpp',ROOT/'experiments/rt-live/function_entries.bpf.c',ROOT/'experiments/rt-live/entry_counts.bpf.c',ROOT/'tools/componentizer/idioms/field_authority.h',*sorted((ROOT/'experiments/rt-live').glob('*.h'))]
  for p in sources:
   dest=w/'source'/p.relative_to(ROOT);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,dest)
  runtime=w/'source/experiments/rt-live'

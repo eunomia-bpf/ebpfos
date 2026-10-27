@@ -373,7 +373,7 @@ def main():
     revision = subprocess.check_output(['git', 'rev-parse', a.revision+'^{commit}'], cwd=ROOT, text=True).strip()
     snapshot = work/'source';snapshot.mkdir()
     paths = ['tools/componentizer', 'tools/ownership', 'tools/eval/whole_image', 'runtime',
-             'experiments/rt-live', 'experiments/wk-whole-kernel', 'tools/rt.py', 'tools/kvm_guest.py']
+             'experiments/rt-live', 'experiments/wk-whole-kernel', 'tools/rt.py', 'tools/kvm_guest','tools/kvm_guest.py']
     names = subprocess.check_output(['git','ls-tree','-r','--name-only',revision,'--',*paths],cwd=ROOT,text=True).splitlines()
     names = [name for name in names if Path(name).suffix in {'.h','.cpp','.c','.py','.inc','.def','.sh'}]
     data = subprocess.check_output(['git', 'archive', revision, *names], cwd=ROOT)

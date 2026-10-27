@@ -14,7 +14,7 @@ import tempfile
 
 PREFIXES = ('tools/componentizer', 'tools/ownership',
             'tools/eval/whole_image', 'experiments/wk-whole-kernel', 'experiments/p-asm-files',
-            'tools/kvm_guest.py')
+            'tools/kvm_guest', 'tools/kvm_guest.py')
 SOURCE_SUFFIXES = {'.c', '.cc', '.cpp', '.h', '.inc', '.def'}
 SOURCE_DATA = frozenset({'tools/eval/whole_image/source-callsite-types.json',
                          'experiments/wk-whole-kernel/source-callsite-types.json'})
@@ -63,7 +63,7 @@ def snapshot(repository, revision='HEAD', store=None):
         path = Path(name)
         if name not in SOURCE_DATA and path.suffix not in SOURCE_SUFFIXES and not (
                 path.suffix == '.py' and (name.startswith(('experiments/', 'tools/eval/whole_image/')) or
-                                         name == 'tools/kvm_guest.py')):
+                                         name == 'tools/kvm_guest.py' or name.startswith('tools/kvm_guest/'))):
             continue
         if metadata.split()[0] not in (b'100644', b'100755'):
             raise ValueError('compiler snapshot requires regular committed sources: ' + name)

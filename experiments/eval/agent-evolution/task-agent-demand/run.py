@@ -41,7 +41,7 @@ def finish_preparation(w,r):
  freeze_transport(w,r);task.source_archive(w,r);print(ROOT/'.build/wk-whole-kernel/task-agent-demand-current.json',flush=True)
 def freeze_transport(w,r):
  # Freeze the actually used orchestration along with compilation sources.
- for file in [HERE/'run.py',HERE/'report.py',ROOT/'experiments/rt-live/component_run.py',ROOT/'tools/kvm_guest.py']:
+ for file in [HERE/'run.py',HERE/'report.py',ROOT/'experiments/rt-live/component_run.py',*sorted((ROOT/'tools/kvm_guest').glob('*.py')), ROOT/'tools/kvm_guest/export.c']:
   target=w/'source'/file.relative_to(ROOT);target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(file,target)
 
 def arrival(w,r,arm):

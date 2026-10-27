@@ -128,7 +128,7 @@ def main():
             for path in sorted((ROOT / directory).rglob('*')):
                 if path.is_file() and '__pycache__' not in path.parts:
                     archive.add(path, arcname=str(path.relative_to(ROOT)))
-        for name in ['runtime/process/object_link.py', 'tools/kvm_guest.py', 'runtime/process/timekeeping_check.py']:
+        for name in ['runtime/process/object_link.py', 'tools/kvm_guest/__init__.py','tools/kvm_guest/__main__.py','tools/kvm_guest/memory.py','tools/kvm_guest/export.c', 'runtime/process/timekeeping_check.py']:
             archive.add(ROOT / name, arcname=name)
     includes = sdk_includes(source, work, run)
     client = work / 'time-workload'

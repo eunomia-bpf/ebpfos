@@ -10,7 +10,7 @@ def main():
  s=json.loads(STATE.read_text());w=Path(s['build']);raw=Path(s['raw'])
  spec=importlib.util.spec_from_file_location('app_report',HERE/'report.py');report=importlib.util.module_from_spec(spec);spec.loader.exec_module(report);result=report.report(raw,HERE)
  saved=w/'published-source';saved.mkdir(exist_ok=True)
- sources=list(HERE.glob('*.py'))+list(HERE.glob('*.cpp'))+list(HERE.glob('*.c'))+[ROOT/'tools/componentizer/component_link/guarded_specialize.cpp',ROOT/'tools/componentizer/component_link/test_guarded_specialize.py',ROOT/'experiments/rt-live/component_run.py',ROOT/'tools/kvm_guest.py']
+ sources=list(HERE.glob('*.py'))+list(HERE.glob('*.cpp'))+list(HERE.glob('*.c'))+[ROOT/'tools/componentizer/component_link/guarded_specialize.cpp',ROOT/'tools/componentizer/component_link/test_guarded_specialize.py',ROOT/'experiments/rt-live/component_run.py',*sorted((ROOT/'tools/kvm_guest').glob('*.py')), ROOT/'tools/kvm_guest/export.c']
  for p in sources:
   target=saved/p.relative_to(ROOT);target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(p.read_bytes())
  # The retained actual source explicitly refuses non-syscall task exports.

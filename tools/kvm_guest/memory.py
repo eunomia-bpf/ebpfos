@@ -76,7 +76,7 @@ def prepare(argv):
             framing=None
         script = script[:found.start()]+replacement+script[found.end():]
     helper = initrd.parent/'wk-export'
-    subprocess.run(['cc','-O2','-static',str(Path(__file__).with_name('kvm_guest_export.c')),
+    subprocess.run(['cc','-O2','-static',str(Path(__file__).with_name('export.c')),
                     '-o',str(helper)], check=True, capture_output=True)
     appended = cpio_entry('init',script.encode())+cpio_entry('wk-export',helper.read_bytes())
     appended += cpio_entry('TRAILER!!!',b'',0)
@@ -136,7 +136,7 @@ def fetch(qmp_path,folder,size,expected,extents):
 
 def supervise(prepared):
     argv,initrd,framing=prepared
-    raw=Path(__file__).resolve().parents[1]/'results'/time.strftime('kvm-fast-export-%Y%m%d')
+    raw=Path(__file__).resolve().parents[2]/'results'/time.strftime('kvm-fast-export-%Y%m%d')
     folder=raw/(time.strftime('%H%M%S')+'-'+str(os.getpid()));folder.mkdir(parents=True)
     console=folder/'console.log';receipt=initrd.parent/'fast-export.json'
     started=time.monotonic();metadata={'channel':'qmp-physical-memory','legacy_host_framing':framing,
@@ -144,7 +144,7 @@ def supervise(prepared):
     with tempfile.TemporaryDirectory(prefix='qmp-',dir='/var/tmp')as tmp:
         qmp_path=Path(tmp)/'control';argv=[*argv,'-qmp',f'unix:{qmp_path},server=on,wait=off']
         metadata['argv']=list(map(str,argv))
-        launcher=Path(__file__).with_name('kvm_guest.py')
+        launcher=Path(__file__).with_name('__init__.py')
         child=subprocess.Popen([sys.executable,str(launcher),'--owned-exec-direct',str(os.getpid()),
             *map(str,argv)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,stdin=subprocess.PIPE)
         selector=selectors.DefaultSelector();selector.register(child.stdout,selectors.EVENT_READ,'output')

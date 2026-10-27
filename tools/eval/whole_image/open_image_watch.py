@@ -60,7 +60,7 @@ def compiler_entries(data):
 def compiler_key(revision):
     data=subprocess.check_output(['git','ls-tree','-rz',revision,'--','tools/componentizer',
         'tools/ownership','tools/eval/whole_image','experiments/wk-whole-kernel','experiments/wk-busybox-open/scoped.py',
-        'experiments/p-asm-files','tools/kvm_guest.py'],cwd=ROOT)
+        'experiments/p-asm-files','tools/kvm_guest','tools/kvm_guest.py'],cwd=ROOT)
     return hashlib.sha256(b'\0'.join(compiler_entries(data))).hexdigest()
 
 def refresh_ready(started, now, interval, previous_key, current_key):

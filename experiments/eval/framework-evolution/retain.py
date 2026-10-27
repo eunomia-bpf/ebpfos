@@ -18,7 +18,7 @@ def archive(raw,build):
     add('build/'+str(p.relative_to(build)),p.read_bytes())
   for p in sorted(HERE.iterdir()):
    if p.suffix in ['.py','.c','.csv','.md','.json']:add('repository/'+str(p.relative_to(ROOT)),p.read_bytes())
-  for relative in ['runtime/measure/measurement.py','runtime/measure/measurement_build.py','runtime/measure/measure.py','runtime/link/host/function_measure.cpp','runtime/link/pipeline.py','tools/kvm_guest.py','tests/test_runtime_measurement_versions.py']:
+  for relative in ['runtime/measure/measurement.py','runtime/measure/measurement_build.py','runtime/measure/measure.py','runtime/link/host/function_measure.cpp','runtime/link/pipeline.py','tools/kvm_guest/__init__.py','tools/kvm_guest/__main__.py','tools/kvm_guest/memory.py','tools/kvm_guest/export.c','tests/test_runtime_measurement_versions.py']:
    p=ROOT/relative;add('repository/'+relative,p.read_bytes())
   # Cold-controller source context at its recorded build revision. The actual
   # executable and retained SDK are primary inputs; no rebuild is claimed.

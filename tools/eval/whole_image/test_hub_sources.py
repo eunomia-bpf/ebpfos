@@ -50,7 +50,7 @@ class CommittedSources(unittest.TestCase):
         self.write('tools/componentizer/idioms/rule.h', 'committed header\n')
         self.write('tools/ownership/btf_model.cpp', 'committed implementation\n')
         self.write('tools/eval/whole_image/run.py', 'committed runner\n')
-        self.write('tools/kvm_guest.py', 'committed guest lifecycle\n')
+        self.write('tools/kvm_guest/__init__.py', 'committed guest lifecycle\n')
         self.write('tools/eval/whole_image/cache.py', 'committed cache\n')
         self.write('experiments/p-asm-files/prepare-batch.py', 'committed preparation\n')
         self.write('tools/componentizer/data.csv', 'not a compiler input\n')
@@ -74,14 +74,14 @@ class CommittedSources(unittest.TestCase):
 
     def test_ignores_foreign_dirt_and_preserves_committed_relative_includes(self):
         self.write('tools/componentizer/idioms/rule.h', 'foreign unfinished rule\n')
-        self.write('tools/kvm_guest.py', 'foreign unfinished guest lifecycle\n')
+        self.write('tools/kvm_guest/__init__.py', 'foreign unfinished guest lifecycle\n')
         self.write('tools/componentizer/plan/untracked.h', 'foreign untracked rule\n')
         captured = self.capture()
         self.assertEqual(captured.revision, self.first)
         self.assertEqual((captured.root / 'tools/componentizer/plan/../idioms/rule.h').read_text(),
                          'committed header\n')
         self.assertEqual(captured.runner.read_text(), 'committed runner\n')
-        self.assertEqual((captured.root / 'tools/kvm_guest.py').read_text(),
+        self.assertEqual((captured.root / 'tools/kvm_guest/__init__.py').read_text(),
                          'committed guest lifecycle\n')
         self.assertFalse((captured.root / 'tools/componentizer/plan/untracked.h').exists())
         self.assertFalse((captured.root / 'tools/componentizer/data.csv').exists())

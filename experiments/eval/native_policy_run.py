@@ -27,7 +27,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     files = {p.name: p for p in inputs.iterdir() if p.is_file() and p.name != 'memory-only.json'}
     packed(out/'native_policy_run.py.gz', Path(__file__).read_bytes())
-    for name, path in [('component_run.py', ROOT/'experiments/rt-live/component_run.py'), ('kvm_guest.py', ROOT/'tools/kvm_guest.py')]:
+    for name, path in [('component_run.py', ROOT/'experiments/rt-live/component_run.py'), ('kvm_guest.py', ROOT/'tools/kvm_guest/__init__.py')]:
         packed(out/(name+'.gz'), path.read_bytes())
     for repetition in range(args.first_repetition, args.first_repetition+args.repeat):
         cases = args.case if repetition % 2 == 0 else list(reversed(args.case))

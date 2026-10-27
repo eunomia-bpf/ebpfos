@@ -1,0 +1,10 @@
+{
+  "raw": "results/orge-guest-20261027",
+  "image": "/workspaces/canonical/20261006-2d3e88d9f/image.bzImage",
+  "baseline": "/var/tmp/orge/before/tools/kvm_guest.py",
+  "candidate": "python3 -m tools.kvm_guest",
+  "baseline_transport": "serial",
+  "candidate_transport": "ram",
+  "guest_memory_mib": 1024,
+  "new_KVM_guests": 2
+}

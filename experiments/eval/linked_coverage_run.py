@@ -125,7 +125,7 @@ def main():
     with tarfile.open(out / 'built-source.tar.gz', 'w:gz') as t:
         for path in sorted(dependencies | {Path(__file__).resolve(),
                                             ROOT / 'experiments/rt-live/component_run.py',
-                                            ROOT / 'tools/kvm_guest.py'}):
+                                            *sorted((ROOT/'tools/kvm_guest').glob('*.py')), ROOT/'tools/kvm_guest/export.c'}):
             t.add(path, arcname=str(path).lstrip('/'), recursive=False)
     canonical = {r['function'] for r in csv.DictReader(
         (ROOT / 'experiments/m2-busybox-set/canonical-executed.tsv').open(), delimiter='\t')}

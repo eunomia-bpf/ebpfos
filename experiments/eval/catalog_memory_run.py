@@ -163,7 +163,7 @@ def main():
             (work / (label + '.d')).read_text().replace('\\\n', ' ').split(':', 1)[1]))
     with tarfile.open(out / 'built-source.tar.gz', 'w:gz') as t:
         for path in sorted(dependencies | {Path(__file__).resolve(),
-                                            ROOT / 'experiments/rt-live/component_run.py', ROOT / 'tools/kvm_guest.py'}):
+                                            ROOT / 'experiments/rt-live/component_run.py', *sorted((ROOT/'tools/kvm_guest').glob('*.py')), ROOT/'tools/kvm_guest/export.c'}):
             t.add(path, arcname=str(path).lstrip('/'), recursive=False)
     packed(out / 'compiler-versions.txt.gz', subprocess.check_output(['clang++-18', '--version'])
            + subprocess.check_output(['gcc', '--version']) + subprocess.check_output(['llc-18', '--version']))

@@ -9,7 +9,9 @@ def build(work,out,compiler,jobs=4,selected_tools=None,source_root=None,source_r
     census='tools/eval/whole_image'if(root/'tools/eval/whole_image').is_dir()else'tools/whole_image'
     paths=subprocess.check_output(['rg','--files','tools/componentizer','tools/ownership',census,'runtime','experiments/rt-live','experiments/wk-whole-kernel','kernel/tools/include','kernel/tools/lib','kernel/tools/arch','kernel/kernel/ebpfos'],cwd=root,text=True).splitlines()
     selected=[p for p in paths if Path(p).suffix in {'.h','.cpp','.c','.py','.inc','.def','.sh'}]+['tools/rt.py']
-    if(root/'tools/kvm_guest.py').exists():selected.append('tools/kvm_guest.py')
+    if(root/'tools/kvm_guest').is_dir():
+        selected += [str(p.relative_to(root)) for p in sorted((root/'tools/kvm_guest').iterdir()) if p.is_file() and p.suffix in {'.py','.c'}]
+    elif(root/'tools/kvm_guest.py').exists():selected.append('tools/kvm_guest.py')
     with tarfile.open(out/'source.tar.gz','w:gz')as archive:
         for name in selected:
             p=source/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/name,p);archive.add(p,arcname=name,recursive=False)

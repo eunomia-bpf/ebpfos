@@ -61,7 +61,7 @@ def main():
         for path in sorted(set(Path(s).resolve() for s in dependencies)):
             archive.add(path, arcname=str(path).lstrip('/'), recursive=False)
         archive.add(Path(__file__).resolve(), arcname='refusal_run.py', recursive=False)
-        for path in [ROOT/'experiments/rt-live/component_run.py', ROOT/'tools/kvm_guest.py']:
+        for path in [ROOT/'experiments/rt-live/component_run.py', *sorted((ROOT/'tools/kvm_guest').glob('*.py')), ROOT/'tools/kvm_guest/export.c']:
             archive.add(path, arcname=str(path.relative_to(ROOT)), recursive=False)
     packed(out/'method.json.gz', json.dumps(dict(argv=sys.argv, frozen_source=str(a.source_run), frozen_inputs=str(a.inputs_run),
                                                changed_file=str(header.relative_to(ROOT)), new_runtime_semantics=False,

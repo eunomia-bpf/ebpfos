@@ -70,7 +70,7 @@ def prepare(a,selected_functions=None,extra_source=None):
         result.check_returncode()
         dependencies.update(Path(s).resolve()for s in shlex.split((work/(label+'.d')).read_text().replace('\\\n',' ').split(':',1)[1]))
     with tarfile.open(out/'built-source.tar.gz','w:gz')as archive:
-        for path in sorted(dependencies|{Path(__file__).resolve(),ROOT/'experiments/rt-live/component_run.py',ROOT/'tools/kvm_guest.py'}):archive.add(path,arcname=str(path).lstrip('/'),recursive=False)
+        for path in sorted(dependencies|{Path(__file__).resolve(),ROOT/'experiments/rt-live/component_run.py',*sorted((ROOT/'tools/kvm_guest').glob('*.py')), ROOT/'tools/kvm_guest/export.c'}):archive.add(path,arcname=str(path).lstrip('/'),recursive=False)
     packed(out/'compiler-versions.txt.gz',subprocess.check_output(['clang++-18','--version'])+subprocess.check_output(['gcc','--version']))
     canonical={r['function']for r in csv.DictReader((ROOT/'docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/paths-01.csv').open())}
     labels='function,module,canonical_BusyBox_member\n'+''.join(r['function']+','+r['module']+','+str(int(r['function']in canonical))+'\n'for r in rows)

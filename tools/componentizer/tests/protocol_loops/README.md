@@ -25,7 +25,7 @@ python3 tools/componentizer/tests/protocol_loops/run.py \
   --out results/protocol-loop-controls --images results/paired-loop-images
 ```
 
-The command uses `tools/kvm_guest.py` with real KVM. It retains commands,
+The command uses `tools/kvm_guest/__init__.py` with real KVM. It retains commands,
 complete verifier logs, load verdicts and execution results. An interrupted
 arm can be rerun with `--arms candidate` and a new scratch directory after
 preserving its failed artifacts. Fixture executable sections are compared

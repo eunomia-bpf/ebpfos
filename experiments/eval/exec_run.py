@@ -33,7 +33,7 @@ def main():
         deps.update(Path(s).resolve()for s in shlex.split((work/(label+'.d')).read_text().replace('\\\n',' ').split(':',1)[1]))
     (inputs/'extra-bench').write_text('#!/bin/busybox sh\nexec /ld-linux-x86-64.so.2 --library-path / /exec-bench "$@"\n')
     with tarfile.open(out/'built-source.tar.gz','w:gz')as t:
-        for path in sorted(deps|{Path(__file__).resolve(),ROOT/'experiments/rt-live/component_run.py',ROOT/'tools/kvm_guest.py'}):t.add(path,arcname=str(path).lstrip('/'),recursive=False)
+        for path in sorted(deps|{Path(__file__).resolve(),ROOT/'experiments/rt-live/component_run.py',*sorted((ROOT/'tools/kvm_guest').glob('*.py')), ROOT/'tools/kvm_guest/export.c'}):t.add(path,arcname=str(path).lstrip('/'),recursive=False)
     packed(out/'compiler-versions.txt.gz',subprocess.check_output(['gcc','--version'])+subprocess.check_output(['clang-18','--version']))
     packed(out/'dynamic-dependencies.txt.gz',subprocess.check_output(['readelf','-d',str(inputs/'exec-bench')]))
     original=json.loads((inputs/'functions.json').read_text());reverse=json.loads(json.dumps(original));identical=json.loads(json.dumps(original));assert len(original)==1

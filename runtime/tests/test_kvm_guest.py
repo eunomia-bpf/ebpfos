@@ -36,7 +36,7 @@ class GuestLifecycle(unittest.TestCase):
             memory = folder/'meminfo'
             marker = folder/'started'
             script = folder/'kvm_guest.py'
-            source = (Path(__file__).resolve().parents[2]/'tools/kvm_guest.py').read_text()
+            source = (Path(__file__).resolve().parents[2]/'tools/kvm_guest/__init__.py').read_text()
             source = source.replace("Path('/proc/meminfo')", f'Path({str(memory)!r})')
             source = source.replace('time.sleep(10)', 'time.sleep(.01)')
             script.write_text(source)
@@ -77,12 +77,12 @@ class GuestLifecycle(unittest.TestCase):
         self.assertLess(time.monotonic() - started, 5)
 
     def test_shell_launcher_timeout(self):
-        child = subprocess.run([sys.executable, str(Path(__file__).resolve().parents[2]/'tools/kvm_guest.py'),
+        child = subprocess.run([sys.executable, str(Path(__file__).resolve().parents[2]/'tools/kvm_guest/__init__.py'),
                                 '--timeout', '.2', 'sleep', '60'], timeout=5)
         self.assertEqual(child.returncode, 124)
 
     def test_dead_parent_startup(self):
-        child = subprocess.run([sys.executable, str(Path(__file__).resolve().parents[2]/'tools/kvm_guest.py'),
+        child = subprocess.run([sys.executable, str(Path(__file__).resolve().parents[2]/'tools/kvm_guest/__init__.py'),
                                 '--owned-exec', str(os.getpid()+1), 'sleep', '60'],
                                capture_output=True, timeout=5)
         self.assertNotEqual(child.returncode, 0)
@@ -122,7 +122,7 @@ class GuestLifecycle(unittest.TestCase):
             code = ('import os,time; from pathlib import Path; '
                     f'Path({str(pidfile)!r}).write_text(str(os.getpid())); '
                     'time.sleep(60)')
-            argv = [sys.executable, str(Path(__file__).resolve().parents[2]/'tools/kvm_guest.py'),
+            argv = [sys.executable, str(Path(__file__).resolve().parents[2]/'tools/kvm_guest/__init__.py'),
                     '--timeout', '60', sys.executable, '-c', code]
             # The trailing command keeps the shell as the real controller.
             controller = subprocess.Popen(['sh', '-c', shlex.join(argv) + '; :'])

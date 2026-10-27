@@ -181,10 +181,10 @@ class HubChecks(unittest.TestCase):
         self.assertEqual(hub_checks.missing_global_checks({'root','real_helper'},checks),[])
 
     def test_snapshot_dependency_repair_restarts_failed_scopes(self):
-        paths='tools/eval/whole_image/hub_sources.py\ntools/kvm_guest.py\ntools/eval/whole_image/hub_checks.py\ndocs/lessons/frozen-compiler-header-layout.md'
+        paths='tools/eval/whole_image/hub_sources.py\ntools/kvm_guest/__init__.py\ntools/eval/whole_image/hub_checks.py\ndocs/lessons/frozen-compiler-header-layout.md'
         with patch.object(hub_checks,'git',return_value=paths):
             self.assertEqual(hub_checks.rule_change('before','after'),[
-                'tools/eval/whole_image/hub_sources.py','tools/kvm_guest.py',
+                'tools/eval/whole_image/hub_sources.py','tools/kvm_guest/__init__.py',
                 'tools/eval/whole_image/hub_checks.py'])
 
     def test_hub_delta_ignores_growth_in_real_callee_population(self):

@@ -177,7 +177,7 @@ def main():
             (work / (name + '.d')).read_text().replace('\\\n', ' ').split(':', 1)[1]))
     with tarfile.open(out / 'built-source.tar.gz', 'w:gz') as t:
         for path in sorted(dependencies | {Path(__file__).resolve(),
-                                            ROOT / 'experiments/rt-live/component_run.py', ROOT / 'tools/kvm_guest.py'}):
+                                            ROOT / 'experiments/rt-live/component_run.py', *sorted((ROOT/'tools/kvm_guest').glob('*.py')), ROOT/'tools/kvm_guest/export.c'}):
             t.add(path, arcname=str(path).lstrip('/'), recursive=False)
     (inputs / 'extra-bench').write_text('#!/bin/busybox sh\nexec /ld-linux-x86-64.so.2 --library-path / /exec-bench "$@"\n')
     packed(out / 'compiler-versions.txt.gz', subprocess.check_output(['clang++-18', '--version'])

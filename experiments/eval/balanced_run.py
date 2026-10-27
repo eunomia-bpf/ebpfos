@@ -40,7 +40,7 @@ def main():
     r=subprocess.run(argv,capture_output=True);packed(out/'controller-build.log.gz',json.dumps(dict(argv=argv,rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr);r.check_returncode()
     deps={Path(s).resolve()for s in shlex.split((work/'controller.d').read_text().replace('\\\n',' ').split(':',1)[1])}
     with tarfile.open(out/'built-source.tar.gz','w:gz')as t:
-        for path in sorted(deps|{Path(__file__).resolve(),ROOT/'experiments/rt-live/component_run.py',ROOT/'tools/kvm_guest.py'}):t.add(path,arcname=str(path).lstrip('/'),recursive=False)
+        for path in sorted(deps|{Path(__file__).resolve(),ROOT/'experiments/rt-live/component_run.py',*sorted((ROOT/'tools/kvm_guest').glob('*.py')), ROOT/'tools/kvm_guest/export.c'}):t.add(path,arcname=str(path).lstrip('/'),recursive=False)
     packed(out/'compiler-versions.txt.gz',subprocess.check_output(['clang++-18','--version']))
     original=json.loads((inputs/'functions.json').read_text());assert len(original)==1 and original[0]['function']=='is_mergeable_anon_vma'
     identical=json.loads(json.dumps(original));identical[0]['next_object']=identical[0]['object'];identical[0]['next_fields']=identical[0]['fields']

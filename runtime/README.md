@@ -10,7 +10,7 @@ The current source groups follow the staged code map in [the design](../docs/des
 | `measure/` | Workload measurement, timing and result readers. |
 | `tests/` | Runtime and guest controls and test support. |
 
-Guest transport is shared in [tools/kvm_guest.py](../tools/kvm_guest.py), and the command remains `python3 tools/rt.py`.
+Guest transport is shared in [tools/kvm_guest/__init__.py](../tools/kvm_guest/__init__.py), and the command remains `python3 tools/rt.py`.
 
 The object interface is `runtime.link.api.Session` and
 `python3 tools/rt.py session --plan PLAN --sdk SDK --libbpf LIBBPF --image IMAGE --work WORK --out OUT`.

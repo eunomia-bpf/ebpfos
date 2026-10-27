@@ -38,7 +38,10 @@ def owned_exec(parent, argv, *, direct=False):
         raise RuntimeError('guest controller exited while establishing ownership')
     if not direct and Path(argv[0]).name == 'qemu-system-x86_64':
         sys.path.insert(0,str(Path(__file__).resolve().parent))
-        from kvm_guest_memory import prepare, supervise
+        if __package__:
+            from .memory import prepare, supervise
+        else:
+            from memory import prepare, supervise
         prepared=prepare(argv)
         if prepared is not None:
             raise SystemExit(supervise(prepared))
@@ -147,7 +150,10 @@ echo RT_COMPONENT_RESULTS_END
     transport=os.environ.get('KVM_EXPORT_TRANSPORT','serial')
     if transport=='serial':return prefix+serial
     sys.path.insert(0,str(Path(__file__).resolve().parent))
-    from kvm_guest_memory import ram_export
+    if __package__:
+        from .memory import ram_export
+    else:
+        from memory import ram_export
     return prefix+(serial if transport=='compare' else '')+ram_export(archive)
 
 
@@ -295,7 +301,7 @@ def main():
 
 
 
-if __name__ == '__main__':
+def cli():
     if len(sys.argv) >= 4 and sys.argv[1] == '--timeout':
         seconds = float(sys.argv[2])
         if not math.isfinite(seconds) or seconds <= 0:
@@ -309,3 +315,7 @@ if __name__ == '__main__':
         main()
     else:
         raise SystemExit('usage: kvm_guest.py --timeout SECONDS COMMAND [ARG ...]')
+
+
+if __name__ == '__main__':
+    cli()

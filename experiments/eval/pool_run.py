@@ -49,7 +49,7 @@ def main():
         deps.update(Path(s).resolve()for s in shlex.split((work/(label+'.d')).read_text().replace('\\\n',' ').split(':',1)[1]))
     (inputs/'extra-bench').write_text('#!/bin/busybox sh\nexec /ld-linux-x86-64.so.2 --library-path / /pool-bench "$@"\n')
     with tarfile.open(out/'built-source.tar.gz','w:gz')as t:
-        for path in sorted(deps|{Path(__file__).resolve(),ROOT/'experiments/rt-live/component_run.py',ROOT/'tools/kvm_guest.py'}):t.add(path,arcname=str(path).lstrip('/'),recursive=False)
+        for path in sorted(deps|{Path(__file__).resolve(),ROOT/'experiments/rt-live/component_run.py',*sorted((ROOT/'tools/kvm_guest').glob('*.py')), ROOT/'tools/kvm_guest/export.c'}):t.add(path,arcname=str(path).lstrip('/'),recursive=False)
     packed(out/'compiler-versions.txt.gz',subprocess.check_output(['clang++-18','--version'])+subprocess.check_output(['gcc','--version']))
     packed(out/'method.json.gz',json.dumps(dict(argv=sys.argv,library='retained unmodified libsodium1.0.18',kernel_policy='retained full-source original/revised is_mergeable_anon_vma',pool_sizes=[1,8,32,64],configurations=['default locked','explicit unlock'],updates_per_case=16384,cow_checks_per_case=2,cow_timing='outside update loop',fixed_rounds=1,case_counts='timed named parent only; VMA regime observed at fexit'),indent=2).encode())
     files={p.name:p for p in inputs.iterdir()if p.is_file()and p.name not in ['field_authority.o','field_authority_load.o']}

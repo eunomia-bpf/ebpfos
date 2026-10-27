@@ -9,7 +9,7 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--state',type=Path,required=True);p.add_argument('--label',default='two-process');p.add_argument('--native',action='store_true');p.add_argument('--vma-budget',type=int,default=4);p.add_argument('--order',choices=['BP','PB'],default='BP');p.add_argument('--rounds',type=int,default=3);a=p.parse_args()
  if a.rounds<3 or a.rounds>31 or not a.rounds%2:p.error('--rounds must be odd and between3 and31')
  s=json.loads(a.state.read_text());work=Path(s['build']);raw=Path(s['raw'])
- exact=['tools/componentizer/component_link/process_version_router.cpp','experiments/eval/agent-evolution/controller.cpp','experiments/eval/agent-evolution/run.py','experiments/rt-live/component_run.py','tools/kvm_guest.py']
+ exact=['tools/componentizer/component_link/process_version_router.cpp','experiments/eval/agent-evolution/controller.cpp','experiments/eval/agent-evolution/run.py','experiments/rt-live/component_run.py','tools/kvm_guest/__init__.py','tools/kvm_guest/__main__.py','tools/kvm_guest/memory.py','tools/kvm_guest/export.c']
  with tarfile.open(raw/'experiment-source.tar.gz','w:gz')as t:
   for n in exact:t.add(ROOT/n,arcname=n,recursive=False)
  files={name:work/source for name,source in [('controller','controller'),('manager.o','manager.o'),('inactive.o','inactive.o'),('active.o','active.o'),('fields.tsv','original-fields.tsv'),('faulty.o','faulty-component.o'),('faulty-fields.tsv','faulty-fields.tsv'),('sites.json','sites.json')]}
