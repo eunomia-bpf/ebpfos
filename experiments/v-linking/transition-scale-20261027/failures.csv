@@ -1,0 +1,2 @@
+stage,guest_started,error,repair,raw
+host status diagnostic,0,SyntaxError in read-only file-size print: else0 instead of else 0,Corrected whitespace; no phase or guest rerun,results/v-transition-scale-20261027/host-status-diagnostic.txt

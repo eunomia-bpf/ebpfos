@@ -1,0 +1,10 @@
+phase,metric,before,after,scope
+F1,cycles,8,8,"same frozen source inputs; increased cycles/tasks, not new types or source units"
+F1,entry_states,1454904,1454904,"same frozen source inputs; increased cycles/tasks, not new types or source units"
+epoch,cycles,128,256,"same frozen source inputs; increased cycles/tasks, not new types or source units"
+epoch,transitions,384,768,"same frozen source inputs; increased cycles/tasks, not new types or source units"
+epoch,assertions,42118,84230,"same frozen source inputs; increased cycles/tasks, not new types or source units"
+task,changing_tasks,1024,2048,"same frozen source inputs; increased cycles/tasks, not new types or source units"
+task,transitions,3072,6144,"same frozen source inputs; increased cycles/tasks, not new types or source units"
+task,assertions,31774,63518,"same frozen source inputs; increased cycles/tasks, not new types or source units"
+task,stacks,7178,14346,"same frozen source inputs; increased cycles/tasks, not new types or source units"
