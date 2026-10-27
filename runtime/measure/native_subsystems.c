@@ -7,6 +7,7 @@
 #include <fcntl.h>
 #include <linux/bpf.h>
 #include <linux/kd.h>
+#include <linux/magic.h>
 #include <linux/vt.h>
 #include <net/if.h>
 #include <poll.h>
@@ -21,6 +22,7 @@
 #include <sys/eventfd.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
+#include <sys/mount.h>
 #include <sys/resource.h>
 #include <sys/signalfd.h>
 #include <sys/socket.h>
@@ -31,6 +33,7 @@
 #include <sys/uio.h>
 #include <sys/wait.h>
 #include <sys/utsname.h>
+#include <sys/vfs.h>
 #include <termios.h>
 #include <unistd.h>
 
@@ -382,6 +385,43 @@ static void console_calls(void)
  snprintf(path,sizeof(path),"/dev/vcs%d",number);require(access(path,F_OK)==-1&&errno==ENOENT,"released screen removed");
  close_fd(control);result("virtual-console",0);
 }
+static void mount_calls(void)
+{
+ char directory[]="/tmp/rt-mount-XXXXXX",mounted[256],bound[256],moved[256],path[512],alias[512];
+ require(mkdtemp(directory)!=NULL,"mount directory");
+ snprintf(mounted,sizeof(mounted),"%s/source",directory);snprintf(bound,sizeof(bound),"%s/bind",directory);snprintf(moved,sizeof(moved),"%s/moved",directory);
+ require(mkdir(mounted,0700)==0&&mkdir(bound,0700)==0&&mkdir(moved,0700)==0,"mount points");
+ struct statx original,source,target;
+ require(statx(AT_FDCWD,mounted,0,STATX_MNT_ID,&original)==0&&(original.stx_mask&STATX_MNT_ID),"original mount ID");
+ require(mount("none",mounted,"tmpfs",MS_NODEV|MS_NOSUID,"size=1048576,mode=0700")==0,"tmpfs mount");
+ require(mount(NULL,mounted,NULL,MS_PRIVATE,NULL)==0,"private mount propagation");
+ struct statfs filesystem;require(statfs(mounted,&filesystem)==0&&filesystem.f_type==TMPFS_MAGIC,"tmpfs type");
+ require(statx(AT_FDCWD,mounted,0,STATX_MNT_ID,&source)==0&&(source.stx_mask&STATX_MNT_ID)&&source.stx_mnt_id!=original.stx_mnt_id,"new mount ID");
+ snprintf(path,sizeof(path),"%s/data",mounted);int fd=open(path,O_CREAT|O_EXCL|O_RDWR|O_CLOEXEC,0600);require(fd>=0,"mounted file open");
+ const char text[]="mount-state";char expected[sizeof(text)],copy[sizeof(text)];memcpy(expected,text,sizeof(text));
+ require(write(fd,text,sizeof(text))==sizeof(text),"mounted file bytes");
+ require(mount(mounted,bound,NULL,MS_BIND,NULL)==0,"bind mount");
+ require(mount(bound,moved,NULL,MS_MOVE,NULL)==0,"move mount");
+ require(statx(AT_FDCWD,moved,0,STATX_MNT_ID,&target)==0&&(target.stx_mask&STATX_MNT_ID)&&target.stx_mnt_id!=source.stx_mnt_id&&target.stx_mnt_id!=original.stx_mnt_id,"bind mount ID");
+ struct stat a,b;snprintf(alias,sizeof(alias),"%s/data",moved);
+ require(fstat(fd,&a)==0&&stat(alias,&b)==0&&a.st_dev==b.st_dev&&a.st_ino==b.st_ino,"bind file identity");
+ int reader=open(alias,O_RDONLY|O_CLOEXEC);require(reader>=0,"bind file open");
+ require(read(reader,copy,sizeof(copy))==sizeof(copy)&&!memcmp(copy,expected,sizeof(copy)),"bind file bytes");close_fd(reader);
+ snprintf(alias,sizeof(alias),"%s/data",bound);require(access(alias,F_OK)==-1&&errno==ENOENT,"old bind point empty");
+ require(mount(NULL,moved,NULL,MS_REMOUNT|MS_BIND|MS_RDONLY|MS_NODEV|MS_NOSUID,NULL)==0,"read-only bind remount");
+ snprintf(alias,sizeof(alias),"%s/data",moved);int refused=open(alias,O_WRONLY|O_CLOEXEC);
+ require(refused==-1&&errno==EROFS,"read-only bind write refused");
+ expected[0]='M';require(pwrite(fd,expected,1,0)==1,"original mount remains writable");
+ reader=open(alias,O_RDONLY|O_CLOEXEC);require(reader>=0,"read-only bind read open");
+ require(read(reader,copy,sizeof(copy))==sizeof(copy)&&!memcmp(copy,expected,sizeof(copy)),"shared bytes after remount");close_fd(reader);
+ require(syncfs(fd)==0,"mounted syncfs");close_fd(fd);
+ require(umount2(moved,0)==0,"bind unmount");
+ require(statx(AT_FDCWD,moved,0,STATX_MNT_ID,&target)==0&&target.stx_mnt_id==original.stx_mnt_id,"bind mount ID restored");
+ require(unlink(path)==0&&umount2(mounted,0)==0,"source cleanup and unmount");
+ require(access(path,F_OK)==-1&&errno==ENOENT,"source mount detached");
+ require(statx(AT_FDCWD,mounted,0,STATX_MNT_ID,&target)==0&&target.stx_mnt_id==original.stx_mnt_id,"source mount ID restored");
+ require(rmdir(moved)==0&&rmdir(bound)==0&&rmdir(mounted)==0&&rmdir(directory)==0,"mount directory cleanup");result("mount-lifecycle",0);
+}
 int main(void)
 {
  const char *ready=getenv("RT_WORKLOAD_READY_FD");background=ready!=NULL;long descriptor=-1;
@@ -389,7 +429,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_program_calls();console_calls();++rounds;
+  sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_program_calls();console_calls();mount_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);
