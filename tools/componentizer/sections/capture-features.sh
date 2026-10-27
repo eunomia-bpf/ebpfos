@@ -1,4 +1,5 @@
-#!/bin/sh
+# Sourced by tools/compiler.py; arguments and $0 retain the original recipe.
+compiler_command() {
 # Capture the kernel's actual boot CPU feature words in a matching KVM guest.
 set -eu
 repo=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
@@ -80,3 +81,4 @@ print("captured 768 guest feature and bug bits")
 (run / "initramfs.cpio.gz").unlink()
 shutil.rmtree(run / "rootfs")
 PY
+}

@@ -1,0 +1,7 @@
+{
+  "capture-features": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "capture-features.sh"
+  }
+}
