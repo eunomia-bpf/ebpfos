@@ -1,0 +1,64 @@
+{
+  "raw": "results/u-low-level-20261027",
+  "kernel": "7cb2ec7ef4ec1b27262c8c5bcf77ee768fc89e28",
+  "source_root": "/workspaces/u-inputs/low-level-20261027/source",
+  "source_comparison": "results/u-low-level-20261027/committed-kernel-source-comparison-final.json",
+  "prepared_inputs": "/workspaces/u-inputs/low-level-20261027",
+  "scratch": "/var/tmp/ebpfos-u-low-level-20261027",
+  "compiler": "Clang/LLD 18.1.3; stock x86 native LTO at level 0; privileged unverified native program type",
+  "BTF_encoder": "pahole 1.31, retained shared libraries",
+  "assembly": "native and unchanged",
+  "programs": "two source-built resident native versions per target, using BPF_PROG_LOAD",
+  "link": "BPF_TRACE_ENTRY/BPF_LINK_TYPE_ENTRY; create, full update, final-reference close",
+  "workloads": [
+    "32768 getpid syscalls and one ENOSYS",
+    "512 anonymous faults and 512 fork COW writes",
+    "2048 pipe round trips with both processes on one CPU",
+    "64 x 4096-byte direct writes and reads plus flush on a dedicated 32-MiB virtio-blk guest disk"
+  ],
+  "native_reference": "same prepared image, before create and after close; separate native-baseline guest is functional only",
+  "runtime_checks_added": 0,
+  "new_KOperations": 0,
+  "priority_after_PoC": [
+    "verifier budgets",
+    "proved field-range BTF facts",
+    "owned-type tagged bounded scalar rule; typed pointers and lifetime unchanged",
+    "E, F, differential effects, gs per-CPU class"
+  ],
+  "image": {
+    "image": "/workspaces/u-inputs/low-level-20261027/poc-image-global/bzImage",
+    "manifest": "/workspaces/u-inputs/low-level-20261027/poc-image-global/poc-manifest.tsv",
+    "files": [
+      {
+        "file": "vmlinux",
+        "SHA256": "38cb5ff5fdf5d224f751fa2c4c36ae9bd4113e2504ab9478ba212d0b8219d56f"
+      },
+      {
+        "file": "bzImage",
+        "SHA256": "04a72caddef7ea3eb99ca3f57e23e1ce282b429fcc99253d00030a79b6f1c4f5"
+      }
+    ],
+    "native_source_functions": 6,
+    "native_versions": 12,
+    "new_KOperations": 0,
+    "native_lto_optimization": 0,
+    "scope": "same-source resident native versions; no verifier proof"
+  },
+  "guest": "results/u-low-level-20261027/poc-global",
+  "frozen_cloning": "results/u-low-level-20261027/frozen-native-versions/summary.json",
+  "BTF_completion": "results/u-low-level-20261027/versioned-image-global/contract-copy.json",
+  "owned_sources": {
+    "tools/componentizer/native_set/native_image_versions.cpp": "6c5ec745773ff4d3f53baf4b198c3f875d134a6da00acbdadb6659d943ccb62b",
+    "tools/componentizer/native_set/native_version_btf.cpp": "68d2ca8b1f9402cb1ff304466a3bb04f8bf6f7fa7618edb72477057bafaebd43",
+    "runtime/measure/low_level_link.cpp": "ddfab38a1363d7c455d042aed7e57475161881ab6f2bf303bfd257902359159d",
+    "runtime/measure/low_level_workload.c": "6f0ec7c7ed44c15f8bd4eb1fdec69a5611b643e0ec0459b199d4b0c1bbcc15a0",
+    "runtime/measure/entry_bytes.bpf.c": "043d265f3d38a85e0ca0e756806b89ded470dc750bcb98fabcd8c34f509de50d"
+  },
+  "runtime_inputs": {
+    "/workspaces/u-inputs/low-level-20261027/controller-headers/linux/bpf.h": "3da8f8b2376f8feb62d74ceda07c2732eaa2312a65f59c68e5740612c402be16",
+    "/workspaces/u-inputs/low-level-20261027/libbpf.a": "23259bb8338d6e8643252708a479b635f7ac2d6f439de173ce64125e9476f1d7",
+    "/workspaces/u-inputs/low-level-20261027/entry-bytes.o": "f20f9f9f1ccb3afb3333e5845b3b464054b4eb4a4474d036f213ec35ffb8fa9f",
+    "/workspaces/u-inputs/low-level-20261027/low-level-link": "16770e5f92aa844021ece9c3d06507ae19952e156f3a46944dff00ac9bf574bb",
+    "/workspaces/u-inputs/low-level-20261027/low-level-workload": "b4693e8cf7c069ed2b352c9b53c0f07fb751305a178ce68d07bb8b07337ffac4"
+  }
+}

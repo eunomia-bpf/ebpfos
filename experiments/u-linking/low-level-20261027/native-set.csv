@@ -1,0 +1,7 @@
+path,function,first,second,entry_offset,versions,verified
+syscall,do_syscall_64,__ebpfos_native_version1_0,__ebpfos_native_version2_0,4,2,False
+page-fault,exc_page_fault,__ebpfos_native_version1_1,__ebpfos_native_version2_1,4,2,False
+page-fault,do_user_addr_fault,__ebpfos_native_version1_2,__ebpfos_native_version2_2,4,2,False
+context-switch,__switch_to,__ebpfos_native_version1_3,__ebpfos_native_version2_3,4,2,False
+virtio-blk,virtio_queue_rq,__ebpfos_native_version1_4,__ebpfos_native_version2_4,4,2,False
+virtio-blk,virtio_queue_rqs,__ebpfos_native_version1_5,__ebpfos_native_version2_5,4,2,False

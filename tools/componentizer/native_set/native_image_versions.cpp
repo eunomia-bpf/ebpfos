@@ -103,6 +103,9 @@ int main(int argc,char **argv) {
    // entries, including recursive calls. Only this function body is copied.
    auto *version=CloneFunction(function,values);
    version->setName(target);version->setLinkage(GlobalValue::ExternalLinkage);
+   // Versions are named native program bodies. Linux's hidden source
+   // visibility would make the final ELF symbol local.
+   version->setVisibility(GlobalValue::DefaultVisibility);
    version->setDSOLocal(true);
    if(auto *scope=version->getSubprogram()) {
     scope->replaceOperandWith(2,MDString::get(context,target));

@@ -1,0 +1,14 @@
+measure,count,scope
+paths,4,KVM live native
+targets,6,native replacement entries
+native_program_objects,12,unverified staged
+link_creates,4,BPF_LINK_CREATE
+link_updates,4,BPF_LINK_UPDATE
+final_link_closes,4,original entries restored
+workloads,16,all values equal same-image native
+workload_parent_checks,1206916,reported checks; no proof
+exact_entry_readbacks,24,16 bytes per entry
+decoded_jump_targets,12,both versions of six entries
+restored_entries,6,exact original bytes
+BPF_source_admissions,0,not attempted
+new_KOperations,0,none

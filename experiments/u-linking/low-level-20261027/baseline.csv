@@ -1,0 +1,5 @@
+path,rc,checks,value,elapsed_ns,scope
+syscall,0,32771,32769,2006756,separate native functional control; LTO2
+page-fault,0,521,65280,157221154,separate native functional control; LTO2
+context-switch,0,6156,2048,5124768,separate native functional control; LTO2
+virtio-blk,0,262281,33423360,68858176,separate native functional control; LTO2

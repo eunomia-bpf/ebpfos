@@ -1,0 +1,17 @@
+path,phase,checks,value,elapsed_ns
+context-switch,native,6156,2048,4881643
+context-switch,version1,6156,2048,4817201
+context-switch,version2,6156,2048,5674292
+context-switch,restored,6156,2048,4633208
+page-fault,native,521,65280,39751001
+page-fault,version1,521,65280,31620603
+page-fault,version2,521,65280,2078938
+page-fault,restored,521,65280,2634001
+syscall,native,32771,32769,2109389
+syscall,version1,32771,32769,2193470
+syscall,version2,32771,32769,2092738
+syscall,restored,32771,32769,2145840
+virtio-blk,native,262281,33423360,62457278
+virtio-blk,version1,262281,33423360,26926194
+virtio-blk,version2,262281,33423360,78027149
+virtio-blk,restored,262281,33423360,51418472

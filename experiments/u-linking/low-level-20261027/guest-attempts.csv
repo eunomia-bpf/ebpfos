@@ -1,0 +1,7 @@
+run,outcome,driver_rc,entry_changed,evidence,explanation
+native-baseline,pass,0,False,results/u-low-level-20261027/native-baseline,"four native workload controls; separate LTO2 image, functional only"
+poc,fail,1,False,results/u-low-level-20261027/poc,native program-info EINVAL; source review finds positive name-copy return used as fd
+poc-name-fixed,fail,1,False,results/u-low-level-20261027/poc-name-fixed,native load EINVAL before any link
+poc-committed,fail,1,False,results/u-low-level-20261027/poc-committed,native load EINVAL before any link; static version BTF
+poc-loader-trace,fail,1,False,results/u-low-level-20261027/poc-loader-trace,cold stock function graph locates native-init BTF rejection; no link
+poc-global,pass,0,True,results/u-low-level-20261027/poc-global,"all four live paths create, update, compare and restore"

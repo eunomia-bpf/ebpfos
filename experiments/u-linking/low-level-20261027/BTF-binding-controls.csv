@@ -1,0 +1,13 @@
+function,ELF_binding,linkage_promoted
+__ebpfos_native_version1_0,t,False
+__ebpfos_native_version2_0,t,False
+__ebpfos_native_version1_1,t,False
+__ebpfos_native_version2_1,t,False
+__ebpfos_native_version1_2,T,True
+__ebpfos_native_version2_2,T,True
+__ebpfos_native_version1_3,t,False
+__ebpfos_native_version2_3,t,False
+__ebpfos_native_version1_4,T,True
+__ebpfos_native_version2_4,T,True
+__ebpfos_native_version1_5,T,True
+__ebpfos_native_version2_5,T,True

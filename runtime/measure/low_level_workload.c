@@ -1,0 +1,165 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Userspace reference workloads for live native entry replacement. */
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <linux/fs.h>
+#include <sched.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <sys/mman.h>
+#include <sys/resource.h>
+#include <sys/stat.h>
+#include <sys/syscall.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
+
+static unsigned checks;
+static void require(int okay, const char *operation)
+{
+ if (!okay) { perror(operation); exit(2); }
+ ++checks;
+}
+static uint64_t now(void)
+{
+ struct timespec ts;
+ require(clock_gettime(CLOCK_MONOTONIC, &ts) == 0, "clock_gettime");
+ return (uint64_t)ts.tv_sec * 1000000000 + ts.tv_nsec;
+}
+static void transfer(int fd, void *data, size_t bytes, int writing)
+{
+ unsigned char *p = data;
+ while (bytes) {
+  ssize_t n = writing ? write(fd, p, bytes) : read(fd, p, bytes);
+  if (n < 0 && errno == EINTR) continue;
+  require(n > 0, writing ? "write" : "read");
+  p += n; bytes -= (size_t)n;
+ }
+}
+static uint64_t syscalls(void)
+{
+ pid_t expected = getpid();
+ for (unsigned i = 0; i < 32768; ++i)
+  require(syscall(SYS_getpid) == expected, "getpid result");
+ errno = 0;
+ require(syscall(0x7fffffff) == -1 && errno == ENOSYS, "unknown syscall result");
+ return 32769;
+}
+static uint64_t faults(void)
+{
+ const size_t pages = 512, page = (size_t)sysconf(_SC_PAGESIZE);
+ size_t length = pages * page;
+ volatile unsigned char *p = mmap(NULL, length, PROT_READ | PROT_WRITE,
+                                MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+ require(p != MAP_FAILED, "fault mapping");
+ struct rusage before, after;
+ require(getrusage(RUSAGE_SELF, &before) == 0, "fault count before");
+ for (size_t i = 0; i < pages; ++i) p[i * page] = (unsigned char)(i * 17 + 31);
+ require(getrusage(RUSAGE_SELF, &after) == 0, "fault count after");
+ require(after.ru_minflt - before.ru_minflt >= (long)pages, "anonymous page faults");
+ pid_t child = fork(); require(child >= 0, "fault fork");
+ if (!child) {
+  for (size_t i = 0; i < pages; ++i) p[i * page] ^= 0xa5;
+  for (size_t i = 0; i < pages; ++i)
+   if (p[i * page] != (unsigned char)((i * 17 + 31) ^ 0xa5)) _exit(3);
+  _exit(0);
+ }
+ int status;
+ require(waitpid(child, &status, 0) == child && WIFEXITED(status) &&
+         WEXITSTATUS(status) == 0, "copy on write child");
+ uint64_t sum = 0;
+ for (size_t i = 0; i < pages; ++i) {
+  require(p[i * page] == (unsigned char)(i * 17 + 31), "copy on write parent");
+  sum += p[i * page];
+ }
+ require(munmap((void *)p, length) == 0, "fault unmap");
+ return sum;
+}
+static uint64_t switches(void)
+{
+ cpu_set_t allowed, selected;
+ require(sched_getaffinity(0, sizeof(allowed), &allowed) == 0, "get affinity");
+ int cpu = -1;
+ for (int i = 0; i < CPU_SETSIZE; ++i) if (CPU_ISSET(i, &allowed)) { cpu = i; break; }
+ require(cpu >= 0, "available CPU");
+ CPU_ZERO(&selected); CPU_SET(cpu, &selected);
+ require(sched_setaffinity(0, sizeof(selected), &selected) == 0, "pin switch pair");
+ int request[2], reply[2];
+ require(pipe(request) == 0 && pipe(reply) == 0, "switch pipes");
+ struct rusage before, after;
+ require(getrusage(RUSAGE_SELF, &before) == 0, "switch count before");
+ pid_t child = fork(); require(child >= 0, "switch fork");
+ const unsigned rounds = 2048;
+ if (!child) {
+  close(request[1]); close(reply[0]);
+  for (unsigned i = 0; i < rounds; ++i) {
+   uint32_t word;
+   transfer(request[0], &word, sizeof(word), 0);
+   require(word == i, "switch child sequence");
+   word ^= 0x6d31ab49;
+   transfer(reply[1], &word, sizeof(word), 1);
+  }
+  _exit(0);
+ }
+ close(request[0]); close(reply[1]);
+ for (unsigned i = 0; i < rounds; ++i) {
+  uint32_t word = i;
+  transfer(request[1], &word, sizeof(word), 1);
+  transfer(reply[0], &word, sizeof(word), 0);
+  require(word == (i ^ 0x6d31ab49), "switch parent sequence");
+ }
+ int status;
+ require(waitpid(child, &status, 0) == child && WIFEXITED(status) &&
+         WEXITSTATUS(status) == 0, "switch child exit");
+ require(getrusage(RUSAGE_SELF, &after) == 0, "switch count after");
+ require(after.ru_nvcsw + after.ru_nivcsw > before.ru_nvcsw + before.ru_nivcsw,
+         "observed context switches");
+ close(request[1]); close(reply[0]);
+ require(sched_setaffinity(0, sizeof(allowed), &allowed) == 0, "restore affinity");
+ return rounds;
+}
+static uint64_t block_io(const char *device)
+{
+ const size_t length = 4096, blocks = 64;
+ unsigned char *expected = NULL, *actual = NULL;
+ require(posix_memalign((void **)&expected, length, length) == 0, "aligned write buffer");
+ require(posix_memalign((void **)&actual, length, length) == 0, "aligned read buffer");
+ int fd = open(device, O_RDWR | O_DIRECT | O_CLOEXEC);
+ require(fd >= 0, "open dedicated test block device");
+ struct stat st; uint64_t size;
+ require(fstat(fd, &st) == 0 && S_ISBLK(st.st_mode), "dedicated block device");
+ require(ioctl(fd, BLKGETSIZE64, &size) == 0 && size >= length * blocks, "device extent");
+ uint64_t sum = 0;
+ for (size_t b = 0; b < blocks; ++b) {
+  for (size_t i = 0; i < length; ++i) expected[i] = (unsigned char)(b * 37 + i * 13 + 23);
+  require(pwrite(fd, expected, length, b * length) == (ssize_t)length, "direct block write");
+ }
+ require(fsync(fd) == 0, "block flush");
+ for (size_t b = 0; b < blocks; ++b) {
+  require(pread(fd, actual, length, b * length) == (ssize_t)length, "direct block read");
+  for (size_t i = 0; i < length; ++i) {
+   require(actual[i] == (unsigned char)(b * 37 + i * 13 + 23), "block data");
+   sum += actual[i];
+  }
+ }
+ require(close(fd) == 0, "close block device"); free(expected); free(actual);
+ return sum;
+}
+int main(int argc, char **argv)
+{
+ if (argc < 2 || argc > 3) return 2;
+ uint64_t start = now(), value;
+ if (!strcmp(argv[1], "syscall")) value = syscalls();
+ else if (!strcmp(argv[1], "page-fault")) value = faults();
+ else if (!strcmp(argv[1], "context-switch")) value = switches();
+ else if (!strcmp(argv[1], "virtio-blk") && argc == 3) value = block_io(argv[2]);
+ else return 2;
+ uint64_t elapsed = now() - start;
+ printf("%s,%u,%llu,%llu\n", argv[1], checks,
+        (unsigned long long)value, (unsigned long long)elapsed);
+ return 0;
+}

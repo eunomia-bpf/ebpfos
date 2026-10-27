@@ -20,7 +20,7 @@ int main(int argc,char **argv) {
  if(argc!=6 && !(argc==8&&StringRef(argv[6])=="--native-image")){
   errs()<<"native-version-btf VERSIONS_IR BTF MANIFEST OUTPUT_BTF REPORT [--native-image ELF]\n";return 2;
  }
- std::map<std::string,unsigned> live;
+ std::map<std::string,unsigned> live,globals;
  if(argc==8){
   auto object=object::ObjectFile::createObjectFile(argv[7]);
   if(!object){errs()<<toString(object.takeError());return 1;}
@@ -31,7 +31,11 @@ int main(int argc,char **argv) {
     if(!section)consumeError(section.takeError());continue;
    }
    if(*type==object::SymbolRef::ST_Function&&*section!=object->getBinary()->section_end()&&
-       (*section)->isText()&&object::ELFSymbolRef(symbol).getSize())++live[name->str()];
+       (*section)->isText()&&object::ELFSymbolRef(symbol).getSize()) {
+    ++live[name->str()];
+    auto flags=symbol.getFlags();if(!flags){consumeError(flags.takeError());return 1;}
+    if(*flags&object::SymbolRef::SF_Global)++globals[name->str()];
+   }
   }
  }
  LLVMContext context;SMDiagnostic diagnostic;
@@ -57,7 +61,9 @@ int main(int argc,char **argv) {
   auto *original=btf__type_by_id(types,ids[source][0]);
   for(auto &name:names){
    auto *target=ids[name].empty()?nullptr:btf__type_by_id(types,ids[name][0]);
-   if(target&&original->type==target->type)continue;
+   bool exported=live[name]==1&&globals[name]==1;
+   bool globalize=target&&exported&&BTF_INFO_VLEN(target->info)!=BTF_FUNC_GLOBAL;
+   if(target&&original->type==target->type&&!globalize)continue;
    if(!target&&live[name]!=1){errs()<<"missing native version code: "<<name<<'\n';return 1;}
    auto *a=module->getFunction(source),*b=module->getFunction(name);
    if(!a||!b||a->isDeclaration()||b->isDeclaration()||a->getFunctionType()!=b->getFunctionType()||
@@ -76,13 +82,21 @@ int main(int argc,char **argv) {
      (reinterpret_cast<const char *>(target)-first)+offsetof(btf_type,type);
     if(offset+sizeof(__u32)>output.size())return 1;
     memcpy(output.data()+offset,&original->type,sizeof(__u32));
+    // pahole can encode an exported native function with static linkage.
+    // Match its actual ELF binding, after checking its source body and ABI.
+    if(globalize) {
+     auto info_offset=header->hdr_len+header->type_off+
+      (reinterpret_cast<const char *>(target)-first)+offsetof(btf_type,info);
+     __u32 info=(target->info&~0xffffU)|BTF_FUNC_GLOBAL;
+     memcpy(output.data()+info_offset,&info,sizeof(info));
+    }
    }else{
     auto [where,inserted]=additions.emplace(name,original->type);
     if(!inserted&&where->second!=original->type)return 1;
    }
    records.push_back(json::Object{{"source",source},{"version",name},
     {"before",target?target->type:0},{"after",original->type},
-    {"added",target==nullptr}});++changed;
+    {"added",target==nullptr},{"linkage_updated",globalize}});++changed;
   }
  }
  if(!additions.empty()){
