@@ -236,11 +236,16 @@ class NativeSource(unittest.TestCase):
                 self.assertIn(b'original source storage',q.stderr)
 
     def test_public_named_constant_bytes_keep_their_identity(self):
-        text=('static const char bytes[]={1,2,3};const char *const shared=bytes;'
+        text=('static const char bytes[]={1,2,3},other[]={1,2,3};const char *const shared=bytes;'
               'const char *entry(void){return *(const char *volatile const *)&shared;}')
-        q,_=self.public_data_fixture(text)
-        self.assertNotEqual(q.returncode,0)
-        self.assertIn(b'original source storage',q.stderr)
+        q,ir=self.public_data_fixture(text)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('@bytes',ir)
+        for changed in [text.replace('shared=bytes','shared=other'),text.replace('bytes[]={1,2,3}','bytes[]={1,2,4}')]:
+            with self.subTest(changed=changed):
+                q,_=self.public_data_fixture(text,changed)
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
 
     def public_address_text(self):
         return ('volatile int target=7;volatile int other=7;'
@@ -327,6 +332,104 @@ class NativeSource(unittest.TestCase):
         self.assertEqual(q.returncode,0,q.stderr)
         self.assertEqual(self.run_command(self.root/'check').returncode,0)
 
+    def private_address_text(self):
+        return ('static volatile int target=7;static volatile int other=7;'
+                'volatile int *const shared=&target;'
+                'volatile int *entry(void){return *(volatile int *volatile const *)&shared;}'
+                'void set_target(int x){target=x;}')
+
+    def test_private_target_address_keeps_original_live_state(self):
+        text=self.private_address_text()
+        q,ir=self.public_data_fixture(text,text.replace('target=7','target=99'))
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('@target',ir)
+        (self.root/'main.c').write_text('volatile int *entry(void),*version_0(void);void set_target(int);int main(void){if(entry()!=version_0()||*version_0()!=7)return 1;set_target(31);return *version_0()!=31;}')
+        q=self.run_command('clang-18',self.root/'native.bc',self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_private_target_address_refuses_another_allocation(self):
+        text=self.private_address_text()
+        q,_=self.public_data_fixture(text,text.replace('shared=&target','shared=&other'))
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_private_target_address_keeps_storage_and_source_type(self):
+        text=self.private_address_text()
+        for changed in [text.replace('int target','unsigned int target'),
+                        text.replace('target=7','target __attribute__((aligned(64)))=7'),
+                        text.replace('target=7','target __attribute__((section(".other")))=7')]:
+            with self.subTest(changed=changed):
+                q,_=self.public_data_fixture(text,changed)
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
+
+    def test_private_target_address_preserves_readonly_graph(self):
+        text=('struct item {int left,right;};static const struct item target={7,9};'
+              'const void *const shared=&target;int entry(void){return ((const volatile struct item *)shared)->left;}')
+        q,_=self.public_data_fixture(text)
+        self.assertEqual(q.returncode,0,q.stderr)
+        for changed in [text.replace('target={7,9}','target={7,10}'),text.replace('left,right','right,left')]:
+            with self.subTest(changed=changed):
+                q,_=self.public_data_fixture(text,changed)
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
+
+    def test_private_target_cycles_compare_remaining_values(self):
+        text=('struct node {const struct node *next;int value;};static const struct node b;'
+              'static const struct node a={&b,7};static const struct node b={&a,9};'
+              'const struct node *const shared=&a;int entry(void){return shared->next->value;}')
+        q,ir=self.public_data_fixture(text)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('@a =',ir)
+        self.assertNotIn('@b =',ir)
+        for changed in [text.replace('b={&a,9}','b={&a,10}'),text.replace('b={&a,9}','b={&b,9}')]:
+            with self.subTest(changed=changed):
+                q,_=self.public_data_fixture(text,changed)
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
+
+    def test_private_target_address_needs_the_same_source_declaration(self):
+        text=self.private_address_text()
+        q,_=self.public_data_fixture(text,'\n'+text)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_private_target_address_uses_original_private_import_graph(self):
+        text=self.private_address_text().replace('volatile int *const shared','static volatile int *const shared')
+        text+='extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));'
+        source,native,imports=self.record_fixture(text)
+        q,ir=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('@target',ir)
+        self.assertIn('@__ebpfos_native_import_shared',ir)
+
+    def test_private_target_address_refuses_another_owning_unit(self):
+        text='#line 1 "target.h"\n'+self.private_address_text()
+        native=self.native_reference(text)
+        (self.root/'other.c').write_text('#line 1 "target.h"\nstatic __attribute__((used)) volatile int target=7;')
+        q=self.run_command('clang-18','-g','-O2','-emit-llvm','-c',self.root/'other.c','-o',self.root/'other.bc')
+        self.assertEqual(q.returncode,0,q.stderr)
+        q=self.run_command('llvm-link-18',native,self.root/'other.bc','-S','-o',self.root/'linked.ll')
+        self.assertEqual(q.returncode,0,q.stderr)
+        ir=(self.root/'linked.ll').read_text()
+        names=re.findall(r'^@(target(?:\.[0-9]+)?) =',ir,re.M)
+        self.assertEqual(len(names),2)
+        other=next(n for n in names if n!='target')
+        line=next(l for l in ir.splitlines()if l.startswith('@shared ='))
+        ir=ir.replace(line,line.replace('@target','@'+other))
+        (self.root/'wrong-unit.ll').write_text(ir)
+        imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='shared')])))
+        q,_=self.extract(text,native=self.root/'wrong-unit.ll',imports=imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+        # A real LLVM link may rename the right private target. Its own C
+        # declaration/unit still identifies it; do not strip an IR suffix.
+        q=self.run_command('llvm-link-18',self.root/'other.bc',native,'-o',self.root/'right-unit.bc')
+        self.assertEqual(q.returncode,0,q.stderr)
+        q,_=self.extract(text,native=self.root/'right-unit.bc',imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+
     def test_public_callback_initializer_uses_original_code_and_state(self):
         q,ir=self.public_data_fixture(self.public_callback_text())
         self.assertEqual(q.returncode,0,q.stderr)
@@ -387,13 +490,17 @@ class NativeSource(unittest.TestCase):
         self.assertNotEqual(q.returncode,0)
         self.assertIn(b'original source storage',q.stderr)
 
-    def test_public_callback_initializer_refuses_data_addresses_and_offsets(self):
+    def test_public_callback_initializer_refuses_private_data_offsets(self):
         text=self.public_callback_text().replace('struct ops {','static int cells[2];struct ops {')
-        for initializer in ['{callback,cells}','{callback,cells+1}']:
-            with self.subTest(initializer=initializer):
-                q,_=self.public_data_fixture(text.replace('{callback,0}',initializer))
-                self.assertNotEqual(q.returncode,0)
-                self.assertIn(b'original source storage',q.stderr)
+        q,_=self.public_data_fixture(text.replace('{callback,0}','{callback,cells+1}'))
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_callback_initializer_keeps_private_data_address(self):
+        text=self.public_callback_text().replace('struct ops {','static int cells[2];struct ops {')
+        q,ir=self.public_data_fixture(text.replace('{callback,0}','{callback,cells}'))
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertNotIn('@cells',ir)
 
     def test_public_callback_initializer_keeps_complete_table_type(self):
         text=self.public_callback_text()
@@ -999,8 +1106,10 @@ class NativeSource(unittest.TestCase):
         self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
 
     def test_native_constant_pointer_still_requires_initializer_binding(self):
-        source,native,imports=self.pointer_fixture('static int a=7;static int *const shared=&a;int entry(void){return *shared;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        source,native,imports=self.pointer_fixture('static int a=7,b=7;static int *const shared=&a;int entry(void){return *shared;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
         q,_=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        q,_=self.extract(source.replace('shared=&a','shared=&b'),native=native,imports=imports)
         self.assertNotEqual(q.returncode,0);self.assertIn(b'original initializer',q.stderr)
 
     def test_native_record_import_rejects_union_field(self):

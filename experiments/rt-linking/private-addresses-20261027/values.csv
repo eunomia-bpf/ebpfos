@@ -1,0 +1,5 @@
+cohort,names,before,after,gains,losses,scope
+image,20965,14592,14654,62,0,conditional private initializer subcheck; no installed binding or eBPF replay
+3707,3707,3035,3039,4,0,conditional private initializer subcheck; no installed binding or eBPF replay
+1997,1997,1831,1831,0,0,conditional private initializer subcheck; no installed binding or eBPF replay
+1465,1465,1349,1349,0,0,conditional private initializer subcheck; no installed binding or eBPF replay

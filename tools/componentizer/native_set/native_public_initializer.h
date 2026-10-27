@@ -106,6 +106,50 @@ inline bool sameNativePublicDataAddress(const llvm::GlobalVariable &source,
  active.erase(pair);return equal;
 }
 
+// A private pointer inside an imported original object stays an address in
+// that original allocation graph. The enclosing object anchors each target
+// to its own C unit; a private linker name alone is never an identity. This
+// grants no independent import, copy, dereference or callable contract.
+inline bool sameNativePrivateDataAddress(const llvm::GlobalVariable &source,
+ const llvm::GlobalVariable &original,const llvm::GlobalVariable &sourceObject,
+ const llvm::GlobalVariable &originalObject,NativeInitializerPairs &active) {
+ using namespace llvm;
+ auto &a=const_cast<GlobalVariable &>(source),&b=const_cast<GlobalVariable &>(original);
+ if(!source.hasLocalLinkage()||!original.hasLocalLinkage()||
+    !source.hasInitializer()||!original.hasInitializer()||
+    source.isInterposable()||original.isInterposable()||
+    source.isThreadLocal()||original.isThreadLocal()||
+    source.getAddressSpace()||original.getAddressSpace()||
+    source.isExternallyInitialized()||original.isExternallyInitialized()||
+    source.isConstant()!=original.isConstant()||source.getAlign()!=original.getAlign()||
+    source.getSection()!=original.getSection()||
+    source.getParent()->getDataLayoutStr()!=original.getParent()->getDataLayoutStr()||
+    !sameObjectStorage(source.getValueType(),original.getValueType(),source.getParent()->getDataLayout()))return false;
+ auto *x=nativeDataSource(a),*y=nativeDataSource(b);
+ auto *ownerX=nativeDataSource(const_cast<GlobalVariable &>(sourceObject));
+ auto *ownerY=nativeDataSource(const_cast<GlobalVariable &>(originalObject));
+ auto *unitX=ownerX?dyn_cast_or_null<DICompileUnit>(ownerX->getScope()):nullptr;
+ auto *unitY=ownerY?dyn_cast_or_null<DICompileUnit>(ownerY->getScope()):nullptr;
+ auto sameFile=[](const DIFile *left,const DIFile *right) {
+  return left&&right&&left->getFilename()==right->getFilename()&&
+   left->getDirectory()==right->getDirectory();
+ };
+ if(!x||!y||!x->isLocalToUnit()||!y->isLocalToUnit()||
+    !unitX||!unitY||x->getScope()!=unitX||y->getScope()!=unitY||
+    x->getName().empty()||x->getName()!=y->getName()||
+    !x->getLine()||x->getLine()!=y->getLine()||
+    !(sameFile(x->getFile(),y->getFile())||
+      (sameFile(x->getFile(),ownerX->getFile())&&sameFile(y->getFile(),ownerY->getFile()))))return false;
+ std::set<std::pair<DIType *,DIType *>> seen;
+ if(!component_link::sameSourceType(x->getType(),y->getType(),seen,true,true))return false;
+ if(!source.isConstant())return true;
+ auto pair=std::make_pair(&source,&original);
+ if(!active.insert(pair).second)return true;
+ bool equal=sameNativePublicConstantImpl(source.getInitializer(),original.getInitializer(),
+  source,original,0,0,active);
+ active.erase(pair);return equal;
+}
+
 inline bool sameNativePublicConstantImpl(const llvm::Constant *source,const llvm::Constant *original,
  const llvm::GlobalVariable &sourceObject,const llvm::GlobalVariable &originalObject,
  uint64_t sourceOffset,uint64_t originalOffset,NativeInitializerPairs &active) {
@@ -116,7 +160,8 @@ inline bool sameNativePublicConstantImpl(const llvm::Constant *source,const llvm
  if(sameNativeMergeableBytes(source,original))return true;
  if(auto *global=dyn_cast<GlobalVariable>(source)) {
   auto *other=dyn_cast<GlobalVariable>(original);
-  return other&&sameNativePublicDataAddress(*global,*other,active);
+  return other&&(sameNativePublicDataAddress(*global,*other,active)||
+   sameNativePrivateDataAddress(*global,*other,sourceObject,originalObject,active));
  }
  if(isa<ConstantPointerNull>(source))
   return isa<ConstantPointerNull>(original) && source->getType()==original->getType();

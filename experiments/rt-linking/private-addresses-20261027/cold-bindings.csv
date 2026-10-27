@@ -1,0 +1,6 @@
+variable,alias,scope
+pidfs_export_operations,__ebpfos_native_import_pidfs_export_operations,original data import; no private target allocation copied
+pidfs_sops,__ebpfos_native_import_pidfs_sops,original data import; no private target allocation copied
+pidfs_stashed_ops,__ebpfos_native_import_pidfs_stashed_ops,original data import; no private target allocation copied
+pidfs_xattr_handlers,__ebpfos_native_import_pidfs_xattr_handlers,original data import; no private target allocation copied
+pidfs_dentry_operations,pidfs_dentry_operations,original data import; no private target allocation copied

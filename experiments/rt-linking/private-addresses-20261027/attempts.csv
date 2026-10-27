@@ -1,0 +1,14 @@
+run,stage,returncode,detail,scope
+02,extractor-build,1,clang++-18: error: no such file or directory: 'tools/componentizer/native_set/native_version.cpp',host setup: wrong compiler source path
+06,before,1,native read-only import needs its original initializer: pidfs_sops,host cold fixture: missing original public callback definitions; expected refusal label too narrow
+07,before,1,native read-only import needs its original initializer: pidfs_sops,host cold fixture: missing original public callback definitions
+07,after,1,native read-only import needs its original initializer: pidfs_sops,host cold fixture: missing original public callback definitions
+08,before,1,native read-only import needs its original initializer: pidfs_xattr_handlers,host cold fixture: private initializer fixed; dentry reference still lacks stashed_dentry_prune
+08,after,1,native public data import needs its original source storage: pidfs_dentry_operations,host cold fixture: private initializer fixed; dentry reference still lacks stashed_dentry_prune
+09,before,1,native read-only import needs its original initializer: pidfs_xattr_handlers,host cold check: complete original definitions; no kernel publication
+09,after,0,pass,host cold check: complete original definitions; no kernel publication
+09,extract,0,pass,host cold check: complete original definitions; no kernel publication
+09,object,0,pass,host cold check: complete original definitions; no kernel publication
+11,cleanup,0,pass,normal final dead-code cleanup and native object; no kernel publication
+11,object,0,pass,normal final dead-code cleanup and native object; no kernel publication
+11,symbols,0,pass,normal final dead-code cleanup and native object; no kernel publication

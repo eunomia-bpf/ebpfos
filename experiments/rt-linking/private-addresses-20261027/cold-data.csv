@@ -1,0 +1,2 @@
+selected_root,entries,original_imports,original_private_imports,public_definitions,before,after,extract,object,scope
+pidfs_init_fs_context,1,5,4,1,1,0,0,0,full unchanged Linux C host preflight; no installed binding

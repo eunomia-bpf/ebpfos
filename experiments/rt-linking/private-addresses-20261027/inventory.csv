@@ -1,0 +1,3 @@
+source,readonly_records,before,after,gains,private_gains,losses,scope
+canonical,13589,13336,13428,92,84,0,initializer value predicate only; original import identity and storage still required
+configured,15560,12515,12564,49,41,0,initializer value predicate only; original import identity and storage still required

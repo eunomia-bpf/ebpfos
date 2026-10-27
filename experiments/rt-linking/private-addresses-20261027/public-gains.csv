@@ -1,0 +1,9 @@
+variable
+dev_attr_physical_location_group
+kernfs_xattr_handlers
+modinfo_attrs
+module_ktype
+netdev_page_pool_info_nl_policy
+platform_bus_type
+pnp_bus_type
+vdso64_image
