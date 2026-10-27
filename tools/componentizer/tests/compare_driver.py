@@ -6,6 +6,7 @@ import argparse
 import ast
 import csv
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -53,7 +54,7 @@ def normalized_python(text):
         if isinstance(node, ast.If) and '__main__' in ast.unparse(node.test):
             if any(isinstance(item, ast.FunctionDef) and item.name == 'main' for item in tree.body):
                 continue
-            node = ast.FunctionDef(name='main', args=ast.arguments(posonlyargs=[], args=[], kwonlyargs=[], kw_defaults=[], defaults=[]), body=node.body, decorator_list=[])
+            node = ast.FunctionDef(name='main', args=ast.arguments(posonlyargs=[], args=[], kwonlyargs=[], kw_defaults=[], defaults=[]), body=node.body, decorator_list=[], type_params=[])
         body.append(node)
     tree.body = body
     for node in ast.walk(tree):
@@ -71,7 +72,7 @@ def compare(before, area):
     for operation, entry in json.loads((folder/'commands.json').read_text()).items():
         if entry['kind'] == 'binary':
             continue
-        source = folder/entry['source']
+        source = (folder/entry['source']).resolve()
         original = before/source.relative_to(ROOT)
         old, new = original.read_text(), source.read_text()
         if entry['kind'] == 'python':
@@ -79,6 +80,7 @@ def compare(before, area):
         else:
             old = old.split('\n', 1)[1] if old.startswith('#!') else old
             new = new.split('compiler_command() {\n', 1)[1].rsplit('\n}', 1)[0]
+            old = re.sub(r'^exec sh (.+) "\$@"$', r'. \1\ncompiler_command "$@"', old, flags=re.M)
             identical = old.rstrip() == new.rstrip()
         rows.append(dict(area=area, command=operation, unchanged_implementation=int(identical)))
         if not identical:

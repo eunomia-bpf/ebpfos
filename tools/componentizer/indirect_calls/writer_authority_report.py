@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Read a saved WK writer ledger; authority membership is not effect closure."""
 import argparse
 import collections
@@ -116,11 +115,11 @@ def report(run, fields, libbpf, output):
     return summary
 
 
-if __name__ == '__main__':
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', type=Path, required=True)
     parser.add_argument('--field', action='append', required=True)
     parser.add_argument('--libbpf', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     report(args.run, args.field, args.libbpf, args.out)

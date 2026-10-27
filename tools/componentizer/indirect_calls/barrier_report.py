@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Rank call-target barriers from completed WK records; never compile an image."""
 import argparse
 from collections import Counter, defaultdict
@@ -134,7 +133,7 @@ def rank(run, core, trace, output, compilation_only=False, source_inventory=None
     return audit
 
 
-if __name__ == '__main__':
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', type=Path, required=True)
     parser.add_argument('--core', type=Path, default=ROOT / 'experiments/m2-busybox-set/CORE-132432.csv')
@@ -145,7 +144,7 @@ if __name__ == '__main__':
                         help='rank the saved WK compilation checkpoint without claiming admission')
     parser.add_argument('--source-inventory', type=Path,
                         help='WK original source functions TSV, required with --compilation-only')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.compilation_only and args.source_inventory is None:
         parser.error('--compilation-only requires --source-inventory')
     print(json.dumps(rank(args.run, args.core, args.trace, args.out,

@@ -1,0 +1,3 @@
+area,command,unchanged_implementation
+indirect_calls,barrier-report,1
+indirect_calls,writer-authority-report,1

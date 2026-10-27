@@ -1,0 +1,10 @@
+{
+  "barrier-report": {
+    "kind": "python",
+    "source": "barrier_report.py"
+  },
+  "writer-authority-report": {
+    "kind": "python",
+    "source": "writer_authority_report.py"
+  }
+}
