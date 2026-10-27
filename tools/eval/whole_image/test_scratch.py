@@ -37,7 +37,3 @@ class UnitScratchTests(unittest.TestCase):
             self.assertEqual(unit_directory(build, cache), work)
             self.assertTrue(work.is_dir())
             self.assertFalse(work.is_symlink())
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -92,6 +92,3 @@ class CompletedClosure(unittest.TestCase):
   self.assertFalse(self.capsule.exists())
   error=self.status.parent/'open-image'/self.raw.name/'closure-finalization-error.md'
   self.assertIn('No final closure count is established',error.read_text())
-
-
-if __name__=='__main__':unittest.main()

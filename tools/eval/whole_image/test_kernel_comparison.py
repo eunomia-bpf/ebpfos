@@ -115,6 +115,3 @@ class KernelComparison(unittest.TestCase):
         self.assertNotIn('Compiler/image-context delta versus ',text)
         self.assertIn('Stock/L1 comparison',text)
         self.assertEqual(len(text.splitlines()),len(status.splitlines()))
-
-
-if __name__ == '__main__':unittest.main()

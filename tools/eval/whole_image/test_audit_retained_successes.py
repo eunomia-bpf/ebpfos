@@ -19,7 +19,3 @@ class RetainedSuccessAudit(unittest.TestCase):
         success = "Func#1 ('encoded') is safe for any args that match its prototype"
         self.assertEqual(saved_successes({}, success, lambda name: 'source'), {'source'})
         self.assertEqual(saved_successes({}, success, lambda name: None), set())
-
-
-if __name__ == '__main__':
-    unittest.main()

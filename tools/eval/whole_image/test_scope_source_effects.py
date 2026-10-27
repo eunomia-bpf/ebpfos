@@ -84,7 +84,3 @@ def main():
         writer = csv.DictWriter(stream, list(rows[0]), lineterminator='\n')
         writer.writeheader(); writer.writerows(rows)
     print('source preparation controls:', len(rows))
-
-
-if __name__ == '__main__':
-    main()

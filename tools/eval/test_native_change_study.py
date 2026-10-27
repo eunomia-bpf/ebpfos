@@ -70,6 +70,3 @@ class NativeStudyTest(unittest.TestCase):
             result = subprocess.run([*compiler_command(recipe), '-S', '-emit-llvm', source, '-o', '-'], capture_output=True, check=True)
             self.assertIn(b'ret i32 2', result.stdout)
             self.assertEqual((root/'value.h').read_text(), '#define VALUE 1\n')
-
-
-if __name__ == '__main__':unittest.main()

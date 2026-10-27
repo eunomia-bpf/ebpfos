@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 from tools.eval.whole_image import link_census as census
 from tools.eval.whole_image import link_entries
-from tools.eval.whole_image.link_entries import completed_runtime_failure, candidate_counts, failure_clusters
+from link_entries import completed_runtime_failure, candidate_counts, failure_clusters
 
 
 class CompletedFailure(unittest.TestCase):
@@ -161,6 +161,3 @@ class Progress(unittest.TestCase):
                 killed.assert_called_once()
                 restarted.assert_not_called()
             finally: os.close(write)
-
-
-if __name__ == '__main__': unittest.main()

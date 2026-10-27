@@ -34,6 +34,8 @@ class Caching(unittest.TestCase):
         (tools/'pass.cpp').write_bytes(b'compiler pass')
         files = [ownership/name for name in ('btf_model.cpp', 'btf_model.h')]
         files.append(tools/'field_authority_load.c')
+        (tools/'scope').mkdir()
+        files += [tools/'scope'/name for name in ('prepare.py', 'argument_preparation.py')]
         for path in files: path.write_bytes(b'original linker dependency')
         scripts = self.root/'scripts'; scripts.mkdir()
         assembly = self.root/'experiments/p-asm-files'; assembly.mkdir(parents=True)
@@ -785,6 +787,3 @@ class Caching(unittest.TestCase):
         self.assertIn('3.00 minutes',updated)
         self.assertEqual([line for line in status.splitlines() if line.startswith('|')],
                          [line for line in updated.splitlines() if line.startswith('|')])
-
-
-if __name__=='__main__':unittest.main()

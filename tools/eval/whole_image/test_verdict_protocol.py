@@ -80,7 +80,3 @@ class VerdictProtocol(unittest.TestCase):
                 self.assertIsNone(changed_image)
             finally:
                 with_cache.close()
-
-
-if __name__ == '__main__':
-    unittest.main()

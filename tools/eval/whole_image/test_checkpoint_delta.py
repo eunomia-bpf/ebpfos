@@ -59,6 +59,3 @@ class CheckpointDelta(unittest.TestCase):
             current=Path(directory)/'wk-open-image-02';current.mkdir();before=Path('/retained-baseline')
             with patch('open_image_watch.published_run',return_value=current):
                 self.assertEqual(comparison_sources(before,current,True),(before,current))
-
-
-if __name__=='__main__':unittest.main()

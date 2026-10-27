@@ -1,0 +1,5 @@
+run,passed,subcases,skipped,failed,scope
+first_partial_eval,517,81,11,8,interrupted at a wrongly patched census-supervision mock
+full_eval_before_remaining_fixture_repairs,889,144,11,6,host diagnostics
+full_eval_after_fixture_repairs,904,148,0,0,host diagnostics with two obsolete source-only workflow subcases deleted
+codec_and_retained_body_pytest,2,0,0,0,additional host controls moved from script helpers into pytest

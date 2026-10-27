@@ -24,7 +24,9 @@ class ClosedPage(unittest.TestCase):
         self.assertEqual((rows[-1]['metric'],rows[-1]['value']),('cause 19','81'))
         self.assertTrue(all(row['examples']=='first; second; third' for row in rows))
         self.assertNotIn('fourth',table(self.summary()))
-        self.assertEqual(len(text.strip().split('\n\n')),1)
+        self.assertIn('100/20,965 compiled', text)
+        self.assertIn('50/20,965 own-body admitted', text)
+        self.assertIn('10/20,965 closure-complete', text)
         self.assertIn('per-function.jsonl.gz', text)
         self.assertNotIn('native kfunc calls satisfy', text)
 
@@ -36,7 +38,3 @@ class ClosedPage(unittest.TestCase):
         self.assertIn('Diagnostic only: 8/20,965 measured', text)
         self.assertIn('admitted -1 (2 gained/3 lost)', text)
         self.assertIn('All-eBPF boot/BusyBox untested', text)
-
-
-if __name__ == '__main__':
-    unittest.main()

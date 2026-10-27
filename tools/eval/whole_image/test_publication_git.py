@@ -159,7 +159,3 @@ class PublicationGitTests(unittest.TestCase):
             finally:
                 process.communicate(input=b'', timeout=5)
             self.assertEqual(process.returncode, 0)
-
-
-if __name__ == '__main__':
-    unittest.main()

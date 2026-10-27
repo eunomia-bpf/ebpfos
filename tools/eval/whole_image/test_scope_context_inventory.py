@@ -24,6 +24,3 @@ class ContextCandidate(unittest.TestCase):
         self.assertIsNone(self.check([],old_sources=['percpu_operation']))
         self.assertIsNone(self.check([],new_sources=['bpf_get_current_task']))
         self.assertEqual(self.check([]),[])
-
-
-if __name__=='__main__':unittest.main()

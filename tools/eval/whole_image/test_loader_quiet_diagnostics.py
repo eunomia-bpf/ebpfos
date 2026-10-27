@@ -33,7 +33,3 @@ class QuietLoaderDiagnostics(unittest.TestCase):
         row = self.apply('processed 100 insns (limit 1000000)\n')
         self.assertFalse(row['admitted'])
         self.assertEqual(row['own_body_verdict'], 'not_checked')
-
-
-if __name__ == '__main__':
-    unittest.main()

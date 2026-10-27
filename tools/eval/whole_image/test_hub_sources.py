@@ -265,7 +265,3 @@ class PrivateBuildRecipes(unittest.TestCase):
         for name, value in before.items():
             self.assertIs(getattr(runner, name), value)
         self.assertIs(self.cache.command, wrapper)
-
-
-if __name__ == '__main__':
-    unittest.main()

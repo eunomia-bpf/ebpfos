@@ -39,6 +39,3 @@ class SourceLoadPolicy(unittest.TestCase):
         source_affected={'caller','provider'};actual_affected={'provider'}
         self.assertEqual(actual_affected|(source_affected&closed),{'caller','provider'})
         self.assertEqual(closed_functions(inventory,dict(caller=True,provider=False)),set())
-
-
-if __name__=='__main__':unittest.main()

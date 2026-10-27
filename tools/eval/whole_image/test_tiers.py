@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from tools.eval.whole_image.tiers import project, tier
+from tiers import project, tier
 
 
 class TiersTest(unittest.TestCase):
@@ -66,7 +66,3 @@ class TiersTest(unittest.TestCase):
                 self.assertEqual(len(list(csv.DictReader(stream))), 3)
             missing=project(source, None, root/'unmeasured')
             self.assertFalse(missing['entries_supplied'])
-
-
-if __name__ == '__main__':
-    unittest.main()

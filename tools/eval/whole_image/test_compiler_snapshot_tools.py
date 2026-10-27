@@ -49,7 +49,3 @@ class CompilerSnapshotTools(unittest.TestCase):
             replacement.write_bytes(b'replacement driver')
             self.assertEqual(restore(root/'output', root, {'driver': replacement}), [])
             self.assertEqual((root/'output/driver').read_bytes(), replacement.read_bytes())
-
-
-if __name__ == '__main__':
-    unittest.main()

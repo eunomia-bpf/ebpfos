@@ -45,7 +45,3 @@ class HeadlineChanges(unittest.TestCase):
         result=change.differences(before,after,old)
         self.assertEqual({r['responsible_lane']for r in result},{'U'})
         self.assertTrue(all('entry-context tightening'not in r['reason']for r in result))
-
-
-if __name__=='__main__':
-    unittest.main()

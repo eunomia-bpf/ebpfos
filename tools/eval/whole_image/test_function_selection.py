@@ -3,8 +3,8 @@ from unittest.mock import patch
 import tempfile
 import gzip,json,hashlib
 from types import SimpleNamespace
-from tools.eval.whole_image.function_selection import select, extraction_ranges, restore_prepared, compile_native_selection
-from tools.eval.whole_image.rebuild_snapshot import rewrite
+from function_selection import select, extraction_ranges, restore_prepared, compile_native_selection
+from rebuild_snapshot import rewrite
 from pathlib import Path
 
 class Selection(unittest.TestCase):
@@ -55,7 +55,7 @@ class Selection(unittest.TestCase):
             self.assertEqual(argv[argv.index('--interval-seconds')+1],'43200')
 
     def test_controlled_attribution_keeps_missing_baselines_and_pending_cells_explicit(self):
-        from tools.eval.whole_image.regression_matrix import attribute
+        from regression_matrix import attribute
         def cells(oldold,newold,oldnew,newnew):
             return {key:dict(measured=True,linked=value)for key,value in zip(['old-old','new-old','old-new','new-new'],[oldold,newold,oldnew,newnew])}
         self.assertEqual(attribute({}),'pending')
@@ -146,10 +146,10 @@ class Selection(unittest.TestCase):
             target.unlink();runner.stages=lambda *_:[['changed-global-recipe',['pass'],'different,verify']]
             with self.assertRaisesRegex(ValueError,'lowering recipe'):restore_prepared(runner,build,raw,prior)
     def test_historical_image_borrows_explicit_library_and_existing_sdk(self):
-        from tools.eval.whole_image.link_entries import runtime_inputs
+        from link_entries import runtime_inputs
         with tempfile.TemporaryDirectory()as directory:
             root=Path(directory);image=root/'historical/image';image.mkdir(parents=True)
-            with patch('tools.eval.whole_image.link_entries.ROOT',root),patch.dict('os.environ',{'EBPFOS_LIBBPF_ARCHIVE':str(root/'common.a')}):
+            with patch('link_entries.ROOT',root),patch.dict('os.environ',{'EBPFOS_LIBBPF_ARCHIVE':str(root/'common.a')}):
                 values=runtime_inputs(image,root/'compiler',root/'framework')
             self.assertEqual(values['sdk'],str(root/'kernel'))
             self.assertEqual(values['libbpf'],str(root/'common.a'))

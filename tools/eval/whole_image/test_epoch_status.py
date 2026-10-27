@@ -71,6 +71,3 @@ Dependency0 belongs to the open-boundary recipe. Source-only counts overlap.
         self.assertIn('current/delta/functions.csv',body)
         self.assertNotIn('functions-01.csv',body)
         self.assertIn('Past classes: none',body)
-
-
-if __name__=='__main__':unittest.main()

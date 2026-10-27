@@ -98,7 +98,3 @@ class NativeDependencies(unittest.TestCase):
         self.assertNotIn('dependency_status',admitted)
         self.assertEqual(admitted['blocking_dependencies'],['missing'])
         self.assertEqual(complete_functions(rows,graph),{'closed'})
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -56,7 +56,3 @@ class ScratchTest(unittest.TestCase):
             self.assertNotEqual(code, 0)
             receipt = json.loads(gzip.decompress((raw / 'probe-scratch-stop.json.gz').read_bytes()))
             self.assertFalse(receipt['compiler_or_verifier_failure'])
-
-
-if __name__ == '__main__':
-    unittest.main()

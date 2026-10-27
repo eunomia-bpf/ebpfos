@@ -55,7 +55,3 @@ class SourceReachability(unittest.TestCase):
                          [('external', 2), ('failed', 2)])
         self.assertEqual([r for r in rows if r['function'] in {'entry', 'left'}],
                          [r for r in recorded if r['function'] in {'entry', 'left'}])
-
-
-if __name__ == '__main__':
-    unittest.main()

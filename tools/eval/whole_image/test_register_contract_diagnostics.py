@@ -36,7 +36,3 @@ class RegisterContractDiagnostics(unittest.TestCase):
         log = ('arg#0 type tag is not supported in static functions\n'
                '7: (7b) *(u64 *)(r1 +0) = r2\n' + diagnostic + '\n')
         self.assertEqual(verifier_failure(log), (diagnostic, 7))
-
-
-if __name__ == '__main__':
-    unittest.main()

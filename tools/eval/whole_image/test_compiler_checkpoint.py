@@ -107,8 +107,8 @@ class Checkpoint(unittest.TestCase):
             checkpoint.publish_checkpoint(self.run, {'root', 'callee'}, self.inventory, self.rows, self.metrics)
         publish.assert_called_once_with(self.root, [self.run])
         text, table = render(self.run.name, metadata(self.root, self.run))
-        self.assertIn('no compiler delta is inferred', text)
-        self.assertIn('not complete incremental latency', text)
+        self.assertIn('No entry execution or compiler delta is inferred', text)
+        self.assertIn('compile phase before preparation,cache_elapsed,12.5,seconds', table)
         self.assertIn('dependency not compiled', table)
         self.assertIn('types: unimplemented opcode', table)
         saved = [json.loads(line) for line in gzip.decompress((self.run/'compilation-only.jsonl.gz').read_bytes()).splitlines()]
@@ -134,8 +134,7 @@ class Checkpoint(unittest.TestCase):
         with patch('evidence.publish'):
             checkpoint.publish_checkpoint(self.run, {'root', 'callee'}, self.inventory, self.rows, self.metrics)
         text, table = render(self.run.name, metadata(self.root, self.run))
-        self.assertIn('1 load preparations stop at actual emitted calls', text)
-        self.assertIn('No placeholder or KVM rejection', text)
+        self.assertIn('full KVM admission and closure counts remain pending', text)
         self.assertIn('host load preparation,known uncompiled emitted callees,1,functions', table)
         self.assertTrue(all(row['verification'] == 'pending' for row in self.rows.values()))
 
@@ -150,7 +149,7 @@ class Checkpoint(unittest.TestCase):
             self.assertTrue(checkpoint.publish_checkpoint(self.run,{'root','callee'},self.inventory,self.rows,self.metrics))
         self.assertEqual(observed,['link','publish'])
         text,table=render(self.run.name,metadata(self.root,self.run))
-        self.assertIn('byte-identical existing compressed CAS',text)
+        self.assertIn('published immutable input retention,linked,2,files',table)
         self.assertIn('released_bytes,8192',table)
 
     def test_failed_publication_retains_shared_consumed_inputs_and_outcome(self):
@@ -167,6 +166,3 @@ class Checkpoint(unittest.TestCase):
         data['compiler_failure_causes'] = []
         _, table = render(self.run.name, {'compiler-checkpoint.json.gz': data})
         self.assertIn('unimplemented opcode,0', table)
-
-
-if __name__ == '__main__': unittest.main()

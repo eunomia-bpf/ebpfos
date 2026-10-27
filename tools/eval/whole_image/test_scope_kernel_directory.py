@@ -21,7 +21,3 @@ class KernelDirectory(unittest.TestCase):
             root = Path(tmp); build = root/'build'; build.mkdir()
             self.assertEqual(kernel_directory(dict(image_BTF=str(root/'candidate.vmlinux'),
                                                    kernel_build=str(build))), build)
-
-
-if __name__ == '__main__':
-    unittest.main()

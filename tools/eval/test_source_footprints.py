@@ -64,6 +64,3 @@ class InlineFootprintTest(unittest.TestCase):
         targets,_,external=source_targets({'helper'},dict(path='mm/memory.c',image_functions=['owner']),
             dict(functions=[dict(function='helper',begin=8,end=12)]),inventory)
         self.assertEqual(targets,set());self.assertEqual(external,{'foreign'})
-
-
-if __name__=='__main__':unittest.main()

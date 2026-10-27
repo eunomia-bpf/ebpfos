@@ -238,7 +238,3 @@ class ScopeFailures(unittest.TestCase):
         policy = recipe_policy(dict(lowering_stages=[['scope', [], 'ebpfos-check-scope<>,verify']]))
         self.assertTrue(policy['direct_recipe_recorded'])
         self.assertEqual(policy['retired_check_passes'], [])
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -268,6 +268,3 @@ class Publication(unittest.TestCase):
             self.assertTrue(publication.submit(self.root,['initial'],now=self.previous+1801))
             self.assertEqual(mutations,['add','push'])
         self.assertEqual(self.count(),1)
-
-
-if __name__=='__main__':unittest.main()

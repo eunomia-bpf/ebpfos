@@ -47,7 +47,3 @@ class InventoryCache(unittest.TestCase):
                     self.assertEqual(cache.counts['invalid_cached_output'],1)
             finally:
                 cache.close(False)
-
-
-if __name__ == '__main__':
-    unittest.main()

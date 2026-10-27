@@ -5,7 +5,7 @@ import tempfile
 from threading import Barrier, Lock
 import unittest
 
-from tools.eval.whole_image.work_pool import results
+from work_pool import results
 
 
 class WorkPoolTest(unittest.TestCase):
@@ -38,7 +38,3 @@ class WorkPoolTest(unittest.TestCase):
                     lambda index: shutil.rmtree(root / str(index), ignore_errors=True), 2))
             self.assertLessEqual(len(started), 2)
             self.assertEqual(list(root.iterdir()), [])
-
-
-if __name__ == '__main__':
-    unittest.main()

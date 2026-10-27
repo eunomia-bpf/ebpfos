@@ -49,5 +49,3 @@ class LinkedAuthority(unittest.TestCase):
             raw=Path(tmp);path=raw/'link/1';path.mkdir(parents=True)
             (path/'field-authority.tsv.gz').write_bytes(gzip.compress(b'bad\n'))
             with self.assertRaises(ValueError):table(raw,1)
-
-if __name__=='__main__':unittest.main()

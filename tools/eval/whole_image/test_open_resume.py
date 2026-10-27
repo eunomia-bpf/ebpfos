@@ -16,4 +16,3 @@ class Resume(unittest.TestCase):
   with tempfile.TemporaryDirectory()as d:
    raw=Path(d);self.batch(raw,0,['a','c'])
    with self.assertRaisesRegex(ValueError,'frozen root order'):restore_batches(raw,['a','b','c'],2,{})
-if __name__=='__main__':unittest.main()

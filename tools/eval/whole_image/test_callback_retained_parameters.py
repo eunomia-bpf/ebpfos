@@ -71,4 +71,3 @@ def main():
     (out/'results.json.gz').write_bytes(gzip.compress(json.dumps(results,sort_keys=True).encode(),mtime=0))
     (out/'test.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
     print(json.dumps(results))
-if __name__=='__main__':main()

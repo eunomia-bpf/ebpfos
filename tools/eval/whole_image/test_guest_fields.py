@@ -48,5 +48,3 @@ class GuestFields(unittest.TestCase):
             self.assertNotEqual(failed.returncode,0)
             self.assertFalse((fs/'output/1.observed').exists())
             self.assertFalse((fs/'output/1.fields').exists())
-
-if __name__=='__main__':unittest.main()

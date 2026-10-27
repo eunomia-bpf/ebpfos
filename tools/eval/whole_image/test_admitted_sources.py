@@ -40,7 +40,3 @@ class AdmittedSources(unittest.TestCase):
             with ZipFile(raw/'admitted-sources.zip') as archive:
                 self.assertEqual(archive.namelist(),['manifest.json'])
             self.assertEqual(extract(raw,Path(directory)/'out'),[])
-
-
-if __name__=='__main__':
-    unittest.main()

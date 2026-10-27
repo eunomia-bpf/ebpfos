@@ -37,7 +37,7 @@ class DeferredStages(unittest.TestCase):
     def lower(self, name):
         work = self.root/name; work.mkdir()
         with patch.object(run, 'CACHE', self.cache), \
-             patch.object(run, 'FROZEN_STAGES', self.stages), \
+             patch.object(run, 'stages', return_value=self.stages), \
              patch.object(run, 'environment', return_value={}), \
              patch.object(run, 'invoke', self.invoke):
             result = run.lower(self.build, self.source, work, work/'logs')
@@ -92,7 +92,7 @@ class DeferredStages(unittest.TestCase):
             run.packed(log, b'{"rc": 1}\nactual refusal')
             return 1, 'actual refusal'
         work = self.root/'failed'; work.mkdir()
-        with patch.object(run, 'CACHE', self.cache), patch.object(run, 'FROZEN_STAGES', self.stages), \
+        with patch.object(run, 'CACHE', self.cache), patch.object(run, 'stages', return_value=self.stages), \
              patch.object(run, 'environment', return_value={}), patch.object(run, 'invoke', refuse):
             self.assertEqual(run.lower(self.build, self.source, work, work/'logs'),
                              ('types', 'actual refusal', None))
@@ -108,7 +108,3 @@ class DeferredStages(unittest.TestCase):
         self.cache.materialize(path)
         self.assertEqual(path.read_bytes(), b'changed actual input')
         self.assertFalse(self.cache.deferred)
-
-
-if __name__ == '__main__':
-    unittest.main()

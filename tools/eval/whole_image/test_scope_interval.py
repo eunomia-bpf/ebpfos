@@ -98,7 +98,3 @@ class IntervalTests(unittest.TestCase):
             paths[1].write_bytes(gzip.compress((json.dumps(dict(row, rc=-13))+'\n').encode()))
             with self.assertRaisesRegex(ValueError, 'different baseline outcomes'):
                 load_baseline(paths)
-
-
-if __name__ == '__main__':
-    unittest.main()

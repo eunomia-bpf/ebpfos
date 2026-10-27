@@ -35,7 +35,7 @@ class InputMaterialization(unittest.TestCase):
                        verification='pending', input_ir_hash=input_hash)
             logs = {name+'.gz': gzip.compress(b'{"rc":0}\nactual fixture diagnostic',mtime=0)
                     for name in ['types', 'codegen']}
-            with patch.object(run, 'CACHE', cache), patch.object(run, 'FROZEN_STAGES', stages), \
+            with patch.object(run, 'CACHE', cache), patch.object(run, 'stages', return_value=stages), \
                  patch.object(run, 'environment', return_value={}), \
                  patch('compile_results.shutil.which', side_effect=lambda name: str(build/name)):
                 plan = CompileResults(run, build)
@@ -109,7 +109,7 @@ class InputMaterialization(unittest.TestCase):
                 after.write_bytes(data+mark);calls.append(after.name)
                 run.packed(log,b'{"rc":0}\nactual fixture pass receipt')
                 return 0,''
-            with patch.object(run,'CACHE',cache),patch.object(run,'FROZEN_STAGES',stages), \
+            with patch.object(run,'CACHE',cache),patch.object(run, 'stages', return_value=stages), \
                  patch.object(run,'environment',return_value={}), \
                  patch('compile_results.shutil.which',side_effect=lambda n:str(build/n)), \
                  patch.object(run,'instruction_count',return_value=4),patch.object(run,'invoke',invoke):
@@ -123,7 +123,3 @@ class InputMaterialization(unittest.TestCase):
                 self.assertTrue(rows[0]['compilation_cached'])
                 self.assertEqual(gzip.decompress((warm/'units/0.bc.gz').read_bytes()),expected)
                 self.assertFalse((build/'source-units/0').exists())
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -2,7 +2,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from tools.eval.whole_image.link_entries import packed,saved_preparations
+from link_entries import packed,saved_preparations
 
 
 class PreparationResume(unittest.TestCase):
@@ -34,6 +34,3 @@ class PreparationResume(unittest.TestCase):
             root=Path(directory);packed(root/'rows/1.json.gz',dict(id=1,function='first',status='native'))
             originals=[dict(id=1,function='first',compiled=False),dict(id=2,function='second',compiled=True)]
             self.assertEqual(saved_preparations(root,originals),[])
-
-
-if __name__=='__main__':unittest.main()

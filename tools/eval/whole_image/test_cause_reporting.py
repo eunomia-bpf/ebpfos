@@ -361,7 +361,6 @@ class LinkedCompilerCauses(unittest.TestCase):
         self.assertTrue(row['admitted'])
 
 
-if __name__=='__main__': unittest.main()
 
 
 class DurableIdiomLabels(unittest.TestCase):
@@ -381,7 +380,3 @@ class DurableIdiomLabels(unittest.TestCase):
         self.assertEqual(clusters[0]['functions'], 2)
         self.assertEqual({x['annotation_status'] for x in clusters[0]['idiom_breakdown']},
                          {'available', 'unavailable'})
-
-
-if __name__ == '__main__':
-    unittest.main()

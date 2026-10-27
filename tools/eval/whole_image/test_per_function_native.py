@@ -91,7 +91,3 @@ class NativeUnitTests(unittest.TestCase):
             units.update_graph(runner,base,inventory,{1:dict(native_source_graph=graph)})
             self.assertEqual(inventory,[graph])
             self.assertIn(b'caller\t\tcallee',packed[0])
-
-
-if __name__ == '__main__':
-    unittest.main()

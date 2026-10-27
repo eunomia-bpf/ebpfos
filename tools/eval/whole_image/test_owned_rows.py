@@ -134,5 +134,3 @@ class OwnedRowTests(unittest.TestCase):
     self.assertEqual(git('rev-parse','HEAD'),before)
    with patch.object(publication,'INTERVAL',0):publication.submit(r,['data.csv'])
    self.assertEqual(git('show','origin/main:data.csv'),b'count\n1\n')
-
-if __name__=='__main__':unittest.main()

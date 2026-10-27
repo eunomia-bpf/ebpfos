@@ -99,7 +99,3 @@ class DecodedBlobs(unittest.TestCase):
         self.assertEqual(self.cache.read_blob(identity), body)
         evidence = self.root/'raw/invalid-cache-outputs'/identity
         self.assertEqual(gzip.decompress((evidence/'bytes.gz').read_bytes()), bad)
-
-
-if __name__ == '__main__':
-    unittest.main()

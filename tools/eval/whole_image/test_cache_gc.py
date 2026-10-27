@@ -139,6 +139,3 @@ class Collection(unittest.TestCase):
         self.assertFalse(self.paths[0].exists())
         self.assertTrue(self.paths[2].exists())
         self.assertEqual(gzip.decompress(self.paths[2].read_bytes()), claimed[0])
-
-
-if __name__ == '__main__': unittest.main()

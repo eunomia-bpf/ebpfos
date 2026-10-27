@@ -101,7 +101,3 @@ class AuthorityProtocol(unittest.TestCase):
                 (root/'field-authority.tsv.gz').write_bytes(gzip.compress(table, mtime=stamp))
                 protocols.append(run.load_protocol(root))
             self.assertEqual(*protocols)
-
-
-if __name__ == '__main__':
-    unittest.main()

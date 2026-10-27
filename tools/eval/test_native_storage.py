@@ -1,3 +1,4 @@
+from tests.toolchain import build
 """Real Clang controls for the read-only storage diagnostic (no guest)."""
 import json
 import os
@@ -9,9 +10,7 @@ import unittest
 
 class NativeStorage(unittest.TestCase):
     def setUp(self):
-        self.tool = os.environ.get('RT_NATIVE_STORAGE_DIAGNOSTIC')
-        if not self.tool:
-            self.skipTest('set RT_NATIVE_STORAGE_DIAGNOSTIC to the LLVM diagnostic')
+        self.tool = os.environ.get('RT_NATIVE_STORAGE_DIAGNOSTIC') or str(build('../eval/native_storage.cpp'))
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
@@ -85,7 +84,3 @@ class NativeStorage(unittest.TestCase):
                 row = self.compare('const int shared=7;', native)['shared']
                 self.assertFalse(row['native_present'])
                 self.assertFalse(row['accepted'])
-
-
-if __name__ == '__main__':
-    unittest.main()

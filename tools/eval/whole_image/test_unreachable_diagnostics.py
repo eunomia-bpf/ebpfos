@@ -95,5 +95,3 @@ class UnreachableDiagnostics(unittest.TestCase):
             self.assertEqual(cause(row),
                              'native_catalog: referenced kernel BTF ID is not a function')
             self.assertEqual(owner(cause(row), []), 'P')
-
-if __name__=='__main__':unittest.main()

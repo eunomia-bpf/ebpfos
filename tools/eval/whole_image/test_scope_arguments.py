@@ -1,5 +1,5 @@
 import unittest
-from tools.eval.whole_image.scope_arguments import summarize
+from scope_arguments import summarize
 
 
 class ScopeArgumentsTest(unittest.TestCase):
@@ -21,7 +21,3 @@ class ScopeArgumentsTest(unittest.TestCase):
         self.assertEqual(counts['statuses']['physical_signature_mismatch'], 1)
         self.assertFalse(counts['admission_gain_measured'])
         self.assertFalse(counts['default_pipeline_changed'])
-
-
-if __name__ == '__main__':
-    unittest.main()

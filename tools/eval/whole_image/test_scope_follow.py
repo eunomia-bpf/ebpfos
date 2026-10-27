@@ -57,6 +57,3 @@ class FollowBatchTests(unittest.TestCase):
     def test_default_threshold_behavior_is_retained(self):
         launched,_,_=self.run_case(None,[4])
         self.assertEqual(launched,[[4]])
-
-
-if __name__=='__main__':unittest.main()

@@ -66,6 +66,3 @@ class PackedScopeRecords(unittest.TestCase):
                  patch('tools.kvm_guest.wait_for_guest_memory')as guard,patch('tools.kvm_guest.os.execvp',side_effect=RuntimeError('test exec')):
                 with self.assertRaisesRegex(RuntimeError,'test exec'):owned_exec(parent,['unused'])
                 guard.assert_called()
-
-
-if __name__=='__main__':unittest.main()

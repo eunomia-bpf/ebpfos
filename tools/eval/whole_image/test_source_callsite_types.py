@@ -159,6 +159,7 @@ class BundledCallsiteInputs(unittest.TestCase):
         here.mkdir(parents=True)
         (here/'run.py').write_text('fixed runner')
         names=['tools/ownership/btf_model.cpp','tools/ownership/btf_model.h',
+               'tools/componentizer/scope/prepare.py','tools/componentizer/scope/argument_preparation.py',
                'experiments/p-asm-files/prepare-batch.py','experiments/p-asm-files/rebind-objects.cpp',
                'experiments/p-asm-files/image_input.py']
         for name in names:
@@ -169,6 +170,3 @@ class BundledCallsiteInputs(unittest.TestCase):
             before=run._source_key()
             self.bundle.write_text('changed bundled frontend facts')
             self.assertNotEqual(before,run._source_key())
-
-
-if __name__=='__main__':unittest.main()

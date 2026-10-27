@@ -1,3 +1,4 @@
+from tests.toolchain import build
 #!/usr/bin/env python3
 """Completed-result transport retains binary records and rejects corruption."""
 import argparse
@@ -12,10 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from run import decode_results
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--tool', type=Path, required=True)
-    tool = parser.parse_args().tool.resolve()
+def test_result_codec():
+    tool = build('whole_kernel/result_codec.cpp')
     payloads = [b'', bytes(range(256)) * 8193, random.Random(7).randbytes(2_000_000)]
     for payload in payloads:
         encoded = subprocess.run([tool, 'encode'], input=payload,
@@ -34,7 +33,3 @@ def main():
             else:
                 raise AssertionError('corrupt completed-result stream accepted')
     print('PASS: empty, binary and multi-chunk records round-trip; old gzip preserved; nine corrupt streams rejected')
-
-
-if __name__ == '__main__':
-    main()

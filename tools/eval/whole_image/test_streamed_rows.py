@@ -38,7 +38,3 @@ class StreamedRows(unittest.TestCase):
             run.packed_rows(target, iter(records))
             expected = ''.join(json.dumps(row, sort_keys=True)+'\n' for row in records).encode()
             self.assertEqual(gzip.decompress(target.read_bytes()), expected)
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -295,6 +295,3 @@ class Evidence(unittest.TestCase):
         self.assertEqual(next(row['value'] for row in rows if row['metric']=='image_sha256'),'actual-image-hash')
         self.assertFalse(any(row['metric'] in {'own_body_admitted','closure_complete','compiled'} for row in rows))
         self.assertIn('not evidence of a completed KVM load',text)
-
-
-if __name__=='__main__':unittest.main()

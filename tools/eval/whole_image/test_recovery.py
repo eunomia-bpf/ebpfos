@@ -38,7 +38,9 @@ class RecoveryTest(unittest.TestCase):
                     self.assertEqual(link_census.recover(Mock()), {'completed': True})
                     entries.assert_called_once()
                 self.assertEqual(child.wait(timeout=5), 0)
-                self.assertEqual(gzip.decompress((raw / 'source-recovered.log.gz').read_bytes()),
+                recovered = list(raw.glob('source-recovered-*.log.gz'))
+                self.assertEqual(len(recovered), 1)
+                self.assertEqual(gzip.decompress(recovered[0].read_bytes()),
                                  b'original worker output\n')
                 receipt = json.loads(gzip.decompress((raw / 'source-recovery.json.gz').read_bytes()))
                 self.assertIn('unavailable', receipt['exit_status'])
@@ -80,7 +82,3 @@ class RecoveryTest(unittest.TestCase):
                 self.assertIn('--resume', execute.call_args.args[0])
                 self.assertIn(source, execute.call_args.args[0])
                 entries.assert_called_once()
-
-
-if __name__ == '__main__':
-    unittest.main()

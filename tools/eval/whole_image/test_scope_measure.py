@@ -112,7 +112,3 @@ class ScopeCompilerStates(unittest.TestCase):
     def test_changed_input_does_not_borrow_before_instruction_count(self):
         row = self.project(self.before(), dict(compiled=True, stage='compiled', diagnostic=''))
         self.assertIsNone(row['instructions'])
-
-
-if __name__ == '__main__':
-    unittest.main()

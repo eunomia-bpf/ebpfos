@@ -213,7 +213,3 @@ class EmittedObjects(unittest.TestCase):
             self.assertEqual(data['rows'][0]['object_sha256'], hashlib.sha256(self.obj.read_bytes()).hexdigest())
             self.assertEqual(self.rows[0]['verification'], 'dependency_not_compiled')
             self.assertIn(b'def refuse_missing_calls', gzip.decompress((run/'load-dependency-screen.py.gz').read_bytes()))
-
-
-if __name__ == '__main__':
-    unittest.main()

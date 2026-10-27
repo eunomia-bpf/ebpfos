@@ -117,7 +117,3 @@ class TerminalRetention(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, 'read failed'): retention.share(run, raw)
             self.assertTrue((raw/'selection.json.gz').exists())
             self.assertFalse((raw/'outcome.json.gz').exists())
-
-
-if __name__ == '__main__':
-    unittest.main()

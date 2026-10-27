@@ -110,7 +110,3 @@ class ScopeRanking(unittest.TestCase):
     def test_different_baseline_cannot_be_joined(self):
         packed(self.root/'B/identity.json.gz', dict(baseline=str(self.root/'other')))
         with self.assertRaisesRegex(ValueError, 'different baseline'): measure(self.config)
-
-
-if __name__ == '__main__':
-    unittest.main()

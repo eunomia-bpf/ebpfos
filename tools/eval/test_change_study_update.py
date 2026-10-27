@@ -168,6 +168,3 @@ class ReplayUpdateTest(unittest.TestCase):
         self.assertEqual(result['footprint_refresh'],1)
         with self.assertRaisesRegex(ValueError,'source cut'):
             merge([new],[old],'revision','raw',True)
-
-
-if __name__=='__main__':unittest.main()

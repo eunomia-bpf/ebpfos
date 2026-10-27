@@ -30,7 +30,3 @@ class NativeRerun(unittest.TestCase):
         self.assertIn('--preserve-source-bodies',argv)
         for field in ['native_set','native_preparation_set','native_boundary_data','preparation_linker_map']:
             self.assertEqual(argv[argv.index('--'+field.replace('_','-'))+1],identity[field])
-
-
-if __name__ == '__main__':
-    unittest.main()

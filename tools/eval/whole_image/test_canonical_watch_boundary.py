@@ -20,6 +20,3 @@ class CanonicalWatchBoundary(unittest.TestCase):
                 single_pass_benchmark.pending(SimpleNamespace(limit=0),runner)
             execute.assert_not_called()
             self.assertEqual(sorted(p.name for p in queue.iterdir()),['guest-refresh.json','kernel-transition.json'])
-
-
-if __name__=='__main__':unittest.main()

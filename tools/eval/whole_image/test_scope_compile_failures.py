@@ -93,7 +93,3 @@ class CompileFailures(unittest.TestCase):
         changed = apply_compiler_pairs(rows, pairs, 'B', lambda pair: outcome('changed'))
         self.assertNotEqual(changed[0].get('compiler_cause'), 'types: original cause')
         self.assertEqual(changed[0]['compiler_message'], '')
-
-
-if __name__ == '__main__':
-    unittest.main()

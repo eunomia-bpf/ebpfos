@@ -58,7 +58,3 @@ class Snapshot(unittest.TestCase):
         result = extend(prior, [row(2, 'helper')])
         self.assertEqual(result[0], prior[0])
         self.assertEqual(len(result), 2)
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -97,5 +97,3 @@ class Cadence(unittest.TestCase):
  def test_completed_zombie_does_not_block_next_epoch(self):
   with patch.object(Path,'read_bytes',return_value=b'python\0'+str(watch.ROOT/'results/live').encode()+b'\0'),patch.object(Path,'read_text',return_value='123 (python) Z 1 0'):
    self.assertFalse(watch.adopted_alive(dict(pid=123,raw='results/live')))
-
-if __name__=='__main__':unittest.main()

@@ -1478,13 +1478,3 @@ __attribute__((noinline,cold,section(".init.text"))) long wk_init_root(long n) {
     run.packed(out/'pair-verdicts.json.gz',json.dumps(dict(caller=caller,callee=callee,evidence=evidence)).encode())
     run.packed(out/'controls.json.gz',json.dumps(measured).encode())
     print('Canonical KVM controls: global admission, forbidden scalar-address write rejection, unresolved callee rejection, pure void retained, static root withheld, caller admitted despite failing real global callee, libc-named body retained with unknown scalar input, original init sections placed for libbpf; closure withheld.')
-
-
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(); parser.add_argument('--units',type=Path,required=True)
-    parser.add_argument('--guest-build',type=Path); parser.add_argument('--out',type=Path)
-    args = parser.parse_args(); extraction(args.units.resolve())
-    if args.guest_build:
-        if not args.out: parser.error('--out required with --guest-build')
-        guest_controls(args.guest_build,args.out)
-    unittest.main(argv=['test_batch.py'])

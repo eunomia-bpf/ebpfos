@@ -149,7 +149,7 @@ class ReportOnlyRecovery(unittest.TestCase):
                                ('functions.tsv.gz', 'id\tfunction\n1\tf\n'),
                                ('per-function.jsonl.gz', json.dumps({'id':1,'function':'f'})+'\n')]:
                 (raw/name).write_bytes(gzip.compress(data.encode()))
-            args = argparse.Namespace(resume_report=raw, watch=False, publish=False)
+            args = argparse.Namespace(resume_report=raw, watch=False, publish=False, limit=0)
             with patch('report.publish') as publish, patch.object(run,'audit_results') as audit, \
                  patch.object(run,'compile_all',side_effect=AssertionError('unexpected compile')), \
                  patch.object(run,'verify_all',side_effect=AssertionError('unexpected KVM')):
@@ -278,7 +278,3 @@ class PreparationInputRecovery(unittest.TestCase):
                 for path in raised.exception.paths:
                     path.parent.mkdir(parents=True,exist_ok=True); path.write_bytes(b'restored input')
                 run.require_preparation_inputs()
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -215,16 +215,3 @@ def kvm(args):
     if row['rc']:
         raise RuntimeError('matching-image WK load rejected: '+row['libbpf_log'])
     print(json.dumps(dict(kvm_cpus=4, stock_load_rc=row['rc'], image=identity)))
-
-
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--kernel-build', type=Path)
-    parser.add_argument('--kvm-object', type=Path)
-    parser.add_argument('--loader', type=Path)
-    parser.add_argument('--build', type=Path)
-    parser.add_argument('--out', type=Path)
-    args = parser.parse_args()
-    result = unittest.main(argv=[__file__], exit=False).result
-    if not result.wasSuccessful(): raise SystemExit(1)
-    if args.kvm_object: kvm(args)

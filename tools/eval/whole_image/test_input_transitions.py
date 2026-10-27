@@ -101,7 +101,7 @@ class InputTransitions(unittest.TestCase):
         self.assertEqual(summary['delta'],dict(compiled=1, admitted=0, closure_complete=0))
         self.assertNotIn('input_transition', summary)
         self.assertEqual(summary['admission_losses']['own_body_lost'], 1)
-        self.assertIn('on the same IR/BTF/guest image:', page)
+        self.assertIn('Delta versus wk-20261009T000001Z: compiled +1 (1 gained/0 lost)', page)
 
     def test_unknown_or_changed_canonical_source_is_excluded_after_archival(self):
         before=self.baseline()
@@ -127,7 +127,7 @@ class InputTransitions(unittest.TestCase):
         summary, page=self.publish(identity, limit=3)
         self.assertNotIn('input_transition', summary)
         self.assertNotIn('admission_losses', summary)
-        self.assertIn('Diagnostic prefix only', page)
+        self.assertIn('Diagnostic only: 3/20,965 measured; full census pending', page)
 
     def test_known_image_limitation_survives_publication_and_compact_history(self):
         import evidence
@@ -160,9 +160,15 @@ class InputTransitions(unittest.TestCase):
         with patch.object(hub_board,'preserve',return_value='stale checkpoint compactor'):
             _,page=self.publish(self.identity)
         self.assertNotIn('stale checkpoint compactor',page)
-        self.assertIn('| dependency not compiled | 0 |',page)
-        self.assertIn('| inline assembly: inline asm | 0 |',page)
-        self.assertIn('| codegen: unimplemented opcode | 0 |',page)
+        self.assertIn('Counts/top20 causes, owners/examples](STATUS.csv)',page)
+        folder=self.results/'wk-20261009T000010Z'
+        with gzip.open(folder/'STATUS.csv.gz', 'rt') as stream:
+            records=list(csv.DictReader(stream))
+        counts={row['metric']:row['value'] for row in records if row['scope']=='current census'}
+        self.assertEqual(counts['compiled'],'3')
+        self.assertEqual(counts['admitted'],'2')
+        self.assertEqual(counts['closure_complete'],'2')
+        self.assertFalse(any(row['scope']=='first cause' for row in records))
 
     def test_old_image_limitation_does_not_describe_repaired_image(self):
         identity = dict(self.identity, kernel_build='l1-repaired',
@@ -199,6 +205,3 @@ class InputTransitions(unittest.TestCase):
         self.assertTrue(any(row['scope']=='known verifier limitation' and
                             row['metric']=='text' and row['value']==note['text']
                             for row in records))
-
-
-if __name__ == '__main__': unittest.main()

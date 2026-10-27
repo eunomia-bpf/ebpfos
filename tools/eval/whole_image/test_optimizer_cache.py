@@ -50,7 +50,3 @@ class OptimizerDependencies(unittest.TestCase):
                     self.assertEqual(changed[:optimizer], original[:optimizer])
                     self.assertTrue(all(a != b for a, b in zip(changed[optimizer:], original[optimizer:])))
                     path.write_bytes(before)
-
-
-if __name__ == '__main__':
-    unittest.main()

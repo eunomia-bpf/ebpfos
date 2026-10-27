@@ -37,7 +37,3 @@ class LoadOwnership(unittest.TestCase):
                          'map_ownership: map is exclusively owned by another BPF program')
         self.assertEqual(clusters[0]['functions'], 2)
         self.assertEqual(clusters[0]['owner'], 'U')
-
-
-if __name__ == '__main__':
-    unittest.main()

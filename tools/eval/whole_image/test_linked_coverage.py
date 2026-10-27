@@ -457,5 +457,3 @@ class LaneUnion(unittest.TestCase):
                     self.assertTrue(all(r['execution_hits']==0 for r in ff))
                 else:
                     with self.assertRaises(AssertionError):coverage.checked_split_cohort(root,raw,Path(temporary)/'normal')
-
-if __name__=='__main__':unittest.main()

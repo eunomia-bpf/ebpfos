@@ -1,0 +1,123 @@
+path,action,reason
+tools/eval/test_change_study.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/test_change_study_bindings.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/test_change_study_update.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/test_native_change_study.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/test_native_private_values.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/test_native_storage.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/test_source_footprints.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/test_stable_compatibility.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_admission_losses.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_admitted_sources.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_audit_retained_successes.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_batch.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_blob_reuse.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_busybox_coverage.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_cache.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_cache_budget.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_cache_gc.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_call_free_closure.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_callback_retained_parameters.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_canonical_watch_boundary.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_cause_reporting.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_census_progress.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_checkpoint_delta.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_closed_status.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_compile_materialization.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries. Inject the synthetic stage list through stages() so fixture pipelines do not acquire real metadata passes.
+tools/eval/whole_image/test_compile_results.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_compiled_calls.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_compiler_checkpoint.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_compiler_snapshot_tools.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_completed_closure_watch.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_deferred_cache.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries. Inject the synthetic stage list through stages() so fixture pipelines do not acquire real metadata passes.
+tools/eval/whole_image/test_entry_resume.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_epoch_status.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_evidence.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_field_authority_protocol.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_field_metadata.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_frontier_phases.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_frozen_source_tiers.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_function_selection.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_guest_fields.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_headline_changes.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_hint_triage.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_hub_sources.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_image.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_input_transitions.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_inventory_cache.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_kernel_comparison.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_kernel_transition.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_leaf_symbols.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_libbpf_archive.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_library_selection.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_link_census.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_link_headline.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_linked_authority.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_linked_coverage.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_load_ownership.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_loader_quiet_diagnostics.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_native_callers.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_native_dependencies.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_native_rerun.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_object_closure_reuse.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_open_image_watch.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_open_resume.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_optimizer_cache.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_owned_rows.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_packed_scope_records.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_pending_lane_claim.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_per_function_native.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_pipeline.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_pointer_store_diagnostics.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_preparation_results.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_publication.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_publication_git.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_publish_selection.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_reachability.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_recovery.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_register_contract_diagnostics.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_regression_sources.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_report_module_paths.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_restore_unit_inputs.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_result_codec.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_resume_verification.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_retained_body_verdicts.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_retirement_extracts.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scope_affected.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scope_arguments.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scope_audit.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scope_btf_compare.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scope_compile_failures.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scope_context_inventory.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scope_failures.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scope_fields.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scope_follow.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scope_interval.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scope_kernel_directory.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scope_measure.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scope_rank.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scope_snapshot.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scope_source_effects.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scratch.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_scratch_space.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_source_callsite_types.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_source_dependency_frontier.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_streamed_rows.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_terminal_authority.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_terminal_retention.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_tiers.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_unreachable_diagnostics.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_verdict_protocol.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_work_pool.py,repair,Use pytest discovery without a per-file runner and use the same flat module names as the eval libraries.
+tools/eval/whole_image/test_preparation_results.py::test_warm_open_graph_skips_working_directory_but_miss_uses_real_body,delete obsolete subcase,"Assumes the removed source-body-only assembly route and fabricated driver inputs; current assembly uses retained compiled objects and providers. Independent terminal restore, corrupt-blob recovery and compiled-provider tests remain."
+tools/eval/whole_image/test_preparation_results.py::test_assembly_workflow_restores_failure_without_compiler_or_scratch,delete obsolete subcase,"Assumes the removed source-body-only assembly route and fabricated driver inputs; current assembly uses retained compiled objects and providers. Independent terminal restore, corrupt-blob recovery and compiled-provider tests remain."
+tools/eval/whole_image/test_cache.py,repair,Supply both required scope-preparation files in the synthetic source tree.
+tools/eval/whole_image/test_source_callsite_types.py,repair,Supply both required scope-preparation files in the synthetic source tree.
+tools/eval/whole_image/test_closed_status.py,repair,Check census counts instead of a retired one-paragraph layout.
+tools/eval/whole_image/test_compiler_checkpoint.py,repair,Check CSV retention and explicit pending KVM claims after captions were shortened.
+tools/eval/whole_image/test_input_transitions.py,repair,Check the comparable delta and CSV counts instead of retired caption/table wording.
+tools/eval/whole_image/test_link_census.py,repair,Patch the qualified scratch module used by the supervisor and preserve the qualified import in its child fixture.
+tools/eval/whole_image/test_recovery.py,repair,Read the unique recovery log name while keeping the original bytes and unavailable exit-status assertions.
+tools/eval/whole_image/test_resume_verification.py,repair,Supply the current report-only limit default in the synthetic CLI namespace.
+tools/eval/test_native_storage.py,repair,Build the existing storage reader through the shared fixture; six real Clang host controls now run without a manual environment path.
+tools/eval/test_native_private_values.py,repair,Build the existing initializer reader through the shared fixture; five real Clang host controls now run without a manual environment path.

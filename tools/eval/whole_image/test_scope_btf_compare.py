@@ -90,7 +90,3 @@ class BtfExtensionTests(unittest.TestCase):
         before, btf = self.fixture()
         after, _ = self.fixture(core_kind=3)
         self.assertNotEqual(extensions(before, btf), extensions(after, btf))
-
-
-if __name__ == '__main__':
-    unittest.main()

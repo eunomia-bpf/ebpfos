@@ -165,7 +165,3 @@ class PointerStoreDiagnostics(unittest.TestCase):
                 check = json.loads(records.readline())
             self.assertEqual(check['message'], FIELD_ERROR)
             self.assertEqual(check['function'], 'store_test')
-
-
-if __name__ == '__main__':
-    unittest.main()

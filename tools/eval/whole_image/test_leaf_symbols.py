@@ -128,7 +128,3 @@ class LeafSymbols(unittest.TestCase):
         self.assertEqual(rows[0]['blocking_callees'],['missing'])
         self.assertEqual(rows[0]['verification'],'link_failure')
         self.assertFalse((build/'loads/0').exists())
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -37,7 +37,3 @@ class SourceDependencies(unittest.TestCase):
         row['internal_callees'] = '1'
         with self.assertRaises(KeyError):
             project([row], {}, set(), set(), set())
-
-
-if __name__ == '__main__':
-    unittest.main()

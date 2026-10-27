@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.eval.whole_image.tiers import frozen_source_record, project_frozen_source
+from tiers import frozen_source_record, project_frozen_source
 
 
 class FrozenSourceTiers(unittest.TestCase):
@@ -36,6 +36,3 @@ class FrozenSourceTiers(unittest.TestCase):
             missing = next(row for row in saved if row['function'] == 'absent')
             self.assertEqual(missing['compiled'], '')
             self.assertEqual(missing['independent_body_verified'], '')
-
-
-if __name__ == '__main__':unittest.main()

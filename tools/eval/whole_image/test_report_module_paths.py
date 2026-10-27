@@ -59,8 +59,8 @@ class ReportModulePaths(unittest.TestCase):
                     patch.object(link_entries, 'CODE', code), \
                     patch.object(link_entries, 'failure_clusters', return_value=[]), \
                     patch.dict(sys.modules, {
-                        'tools.eval.whole_image.tiers': private_tiers,
-                        'tools.eval.whole_image.link_headline': private_headline,
+                        'tiers': private_tiers,
+                        'link_headline': private_headline,
                         'publication': publisher}), \
                     contextlib.redirect_stdout(io.StringIO()):
                 result = link_entries.finish(args, rows, [], [])
@@ -72,7 +72,3 @@ class ReportModulePaths(unittest.TestCase):
             self.assertIn('Study retained.', text)
             self.assertTrue((args.report/'tiers/results.csv').is_file())
             self.assertEqual(len(publications), 1)
-
-
-if __name__ == '__main__':
-    unittest.main()

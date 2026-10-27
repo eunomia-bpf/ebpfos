@@ -43,7 +43,3 @@ class LibrarySelection(unittest.TestCase):
                 self.assertEqual(run.libbpf_archive(), (root/'source/tools/lib/bpf/libbpf.a').resolve())
             with patch.dict(os.environ, {}, clear=True), patch.object(run, 'KERNEL_BUILD', None), patch.object(run, 'CANONICAL', root):
                 self.assertEqual(run.libbpf_archive(), (root/'libbpf-current-cc0b.a').resolve())
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -28,7 +28,3 @@ class FrontierPhases(unittest.TestCase):
         self.assertFalse(any(r['functions'] for r in phase_classes([])))
         self.assertIn('pointer \\| scalar', phase_table([
             dict(phase='compiled load', cause='pointer | scalar', functions=1, owner='V')]))
-
-
-if __name__ == '__main__':
-    unittest.main()

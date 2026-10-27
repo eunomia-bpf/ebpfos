@@ -225,6 +225,3 @@ class EffectsJoinTest(unittest.TestCase):
             artifact.write_bytes(gzip.compress(b'another version'))
             with self.assertRaisesRegex(ValueError,'different (?:executable )?source IR'):study.import_effects()
             self.assertEqual(report.read_bytes(),before)
-
-
-if __name__=='__main__':unittest.main()

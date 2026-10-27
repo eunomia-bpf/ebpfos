@@ -84,6 +84,3 @@ class StableBindings(unittest.TestCase):
             self.assertEqual(result['source'],str(source.resolve()))
             self.assertNotIn('source_c',result)
             self.assertEqual(result['captured_source_c'],row['source_c'])
-
-
-if __name__=='__main__':unittest.main()

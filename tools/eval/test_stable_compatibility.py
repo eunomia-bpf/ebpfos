@@ -60,6 +60,3 @@ class WholeFixJoin(unittest.TestCase):
             (raw/'fix/comparison.json').write_text(json.dumps(dict(required_functions=['getter'])))
             with self.assertRaisesRegex(ValueError,'changed-function list'):join_study(study,[result],raw)
             self.assertEqual(study.read_bytes(),before)
-
-
-if __name__=='__main__':unittest.main()

@@ -58,6 +58,3 @@ class ClosureReuse(unittest.TestCase):
             table(Path(directory),'mixed',[reused_readback('cached',1),fresh])
             rows=table_rows(Path(directory),'mixed')
             self.assertEqual([(r['closed_bodies'],r['real_helpers'])for r in rows],[('2','1'),('3','2')])
-
-
-if __name__=='__main__':unittest.main()

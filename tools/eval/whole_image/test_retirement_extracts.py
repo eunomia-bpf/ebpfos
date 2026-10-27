@@ -13,5 +13,3 @@ class RecursiveExtractTests(unittest.TestCase):
    self.assertEqual(pushed_extracts(root,out),{'study/analysis.md','study/nested/key.csv'})
    (out/'nested/key.csv').write_text('count\n2\n')
    with self.assertRaises(AssertionError):pushed_extracts(root,out)
-
-if __name__=='__main__':unittest.main()

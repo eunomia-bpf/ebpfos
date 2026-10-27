@@ -20,5 +20,3 @@ class PendingLaneClaim(unittest.TestCase):
        for row in result['pending']))
   self.assertTrue(any(row['function_table']==source and row['unaccounted']==name
        for row in result['audit']))
-
-if __name__=='__main__':unittest.main()

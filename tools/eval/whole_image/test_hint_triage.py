@@ -126,5 +126,3 @@ class HintTriage(unittest.TestCase):
     os.chdir(root);b=triage.render(Path('results/fixture'),root/'out-b')
    finally:os.chdir(old)
    self.assertEqual(a,b);self.assertEqual((root/'out-a/functions-01.csv').read_bytes(),(root/'out-b/functions-01.csv').read_bytes())
-
-if __name__=='__main__':unittest.main()

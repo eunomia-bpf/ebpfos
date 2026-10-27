@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.eval.whole_image.publish_step import verify_selection
+from publish_step import verify_selection
 
 
 class Selection(unittest.TestCase):
@@ -48,7 +48,3 @@ class Selection(unittest.TestCase):
             doc.write_text('| WK | verified |\n| RT | changed owned row |\n')
             with self.assertRaisesRegex(ValueError, 'owned row changed'):
                 verify_selection(root, selection)
-
-
-if __name__ == '__main__':
-    unittest.main()

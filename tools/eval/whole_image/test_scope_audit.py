@@ -52,7 +52,3 @@ class ScopeAuditTests(unittest.TestCase):
         self.assertEqual([r['id'] for r in records], [1, 2])
         self.assertEqual(records[0]['own_body_verdict'], 'not_checked')
         self.assertEqual(records[0]['rc'], -13)
-
-
-if __name__ == '__main__':
-    unittest.main()

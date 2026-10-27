@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.eval.whole_image.census_progress import observation
+from census_progress import observation
 
 
 class CensusProgressTest(unittest.TestCase):
@@ -100,7 +100,3 @@ class CensusProgressTest(unittest.TestCase):
                 self.assertNotIn('source_compile_attempts',progress)
                 self.assertNotIn('source_emitted_units',progress)
                 self.assertNotIn('source_need_kvm',progress)
-
-
-if __name__=='__main__':
-    unittest.main()

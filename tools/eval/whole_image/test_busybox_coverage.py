@@ -44,7 +44,3 @@ class BusyBoxCoverage(unittest.TestCase):
         self.assertEqual(data['blocking_callees'][0]['functions'], 2)
         self.assertEqual(data['retained_auxiliary_verdicts_unavailable'], [dict(callee='aux',functions=2)])
         self.assertFalse(any(d['callee']=='aux' for d in data['blocking_callees']))
-
-
-if __name__ == '__main__':
-    unittest.main()

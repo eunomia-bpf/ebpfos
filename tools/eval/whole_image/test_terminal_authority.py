@@ -81,7 +81,3 @@ class TerminalAuthority(unittest.TestCase):
             counts = publish_counts(raw, output)
             self.assertIn('added_rows,1\n', counts.read_text())
             self.assertIsNone(publish_counts(Path(directory)/'absent', output))
-
-
-if __name__ == '__main__':
-    unittest.main()

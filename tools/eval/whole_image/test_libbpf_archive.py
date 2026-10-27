@@ -31,7 +31,3 @@ class Library(unittest.TestCase):
         with patch.dict(os.environ, {'EBPFOS_LIBBPF_ARCHIVE': '/explicit/libbpf.a'}, clear=True):
             with patch.object(run, 'KERNEL_BUILD', Path('/image')):
                 self.assertEqual(run.libbpf_archive(), Path('/explicit/libbpf.a'))
-
-
-if __name__ == '__main__':
-    unittest.main()

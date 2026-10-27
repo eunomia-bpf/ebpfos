@@ -60,5 +60,3 @@ long branch(long x,long y){if(x>y)return x;return y;}
             fields=line.split('\t')
             if len(fields)>=3 and re.fullmatch(r'\s*[0-9a-f]+:',fields[0]):code.extend(bytes.fromhex(fields[1].strip()))
         self.assertEqual(code.hex(),elf_root(self.obj,'branch')['code_hex'])
-
-if __name__=='__main__':unittest.main()

@@ -66,5 +66,3 @@ class FieldMetadata(unittest.TestCase):
             generate(runner,root,root,root/'source.bc',discard=True)
             self.assertTrue((root/'field-authority.tsv.gz').exists())
             self.assertFalse((root/'field-hints.tsv').exists())
-
-if __name__=='__main__':unittest.main()

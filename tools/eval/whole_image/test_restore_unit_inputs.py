@@ -78,6 +78,3 @@ class RestoreInputs(unittest.TestCase):
             self.assertFalse((units/'1.bc.gz').exists())
             self.assertTrue((units/'1.bc.gz').is_symlink())
             self.assertFalse((variant/'19.bc.gz').exists())
-
-
-if __name__=='__main__':unittest.main()

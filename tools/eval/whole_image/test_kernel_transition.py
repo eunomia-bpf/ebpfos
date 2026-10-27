@@ -215,7 +215,3 @@ class Transition(unittest.TestCase):
                         execute.assert_not_called()
                     self.assertEqual(kernel_transition.os.environ['EBPFOS_LIBBPF_ARCHIVE'], 'prior.a')
                 self.assertTrue(marker.exists())
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -1,3 +1,4 @@
+from tests.toolchain import build
 """Host controls for initializer diagnostics; these do not admit bindings."""
 import json
 import os
@@ -9,9 +10,7 @@ import unittest
 
 class PrivateValues(unittest.TestCase):
     def setUp(self):
-        self.tool = os.environ.get('RT_NATIVE_PRIVATE_VALUES_DIAGNOSTIC')
-        if not self.tool:
-            self.skipTest('set RT_NATIVE_PRIVATE_VALUES_DIAGNOSTIC to the LLVM diagnostic')
+        self.tool = os.environ.get('RT_NATIVE_PRIVATE_VALUES_DIAGNOSTIC') or str(build('../eval/native_private_values.cpp'))
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
@@ -65,7 +64,3 @@ class PrivateValues(unittest.TestCase):
         self.assertTrue(row['original_present'])
         self.assertFalse(row['old_value'])
         self.assertFalse(row['candidate_value'])
-
-
-if __name__ == '__main__':
-    unittest.main()

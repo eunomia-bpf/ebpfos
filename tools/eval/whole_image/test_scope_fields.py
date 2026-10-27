@@ -50,6 +50,3 @@ class CompactFields(unittest.TestCase):
         self.assertIsNone(tables.compact_common(b'unknown ELF',protocols))
         tables,protocols=self.table(b'function\tbtf_id\toffset\tsize\n')
         self.assertIsNone(tables.compact_common(self.obj,protocols))
-
-
-if __name__=='__main__':unittest.main()

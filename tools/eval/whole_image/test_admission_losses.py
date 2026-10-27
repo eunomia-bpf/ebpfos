@@ -122,6 +122,3 @@ class AdmissionLosses(unittest.TestCase):
             self.assertEqual(archived['summary.json.gz']['admission_losses'], summary['admission_losses'])
             rebuilt=csv_parts(archived['summary.json.gz']['admission_losses'], run.name)
             self.assertEqual(rebuilt['wk-host-control-losses-01.csv'], (root/expected).read_text())
-
-
-if __name__ == '__main__': unittest.main()

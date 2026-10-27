@@ -68,9 +68,10 @@ class TerminalCompilation(unittest.TestCase):
                  patch.object(run,'NATIVE_SET',native),patch.object(run,'NATIVE_UNITS',None), \
                  patch.object(run,'KERNEL_BUILD',None):
                 stages=run.stages(self.root,None,None)
-            self.assertEqual(stages[0],
+            self.assertEqual(stages[0][0],'check-scope')
+            self.assertEqual(stages[1],
                 ('source-control',['source-control'],'ebpfos-source-control,verify'))
-            self.assertEqual(stages[1][0],'native-boundary'if native else'idioms')
+            self.assertEqual(stages[2][0],'native-boundary'if native else'idioms')
 
     def test_late_native_inline_handoff_invalidates_its_old_failure_only(self):
         self.runner.stages = lambda *_: [('early', ['early'], 'first,verify'),
@@ -416,7 +417,7 @@ class LoweringPrefix(TerminalCompilation):
             log.write_bytes(gzip.compress(b'{"rc":1}\nLLVM ERROR: actual suffix refusal'))
             return 1, 'LLVM ERROR: actual suffix refusal'
         with patch.object(run, 'CACHE', self.cache), \
-             patch.object(run, 'FROZEN_STAGES', self.runner.stages()), \
+             patch.object(run, 'stages', self.runner.stages), \
              patch.object(run, 'environment', self.runner.environment), \
              patch('compile_results.shutil.which', side_effect=lambda name:str(self.root/name)), \
              patch.object(run, 'cached_command', refusal):
@@ -427,7 +428,3 @@ class LoweringPrefix(TerminalCompilation):
         self.assertFalse(self.cache.deferred)
         self.assertFalse((self.root/'source-units/7').exists())
         self.assertFalse((self.root/'source-units/7.bc').exists())
-
-
-if __name__ == '__main__':
-    unittest.main()

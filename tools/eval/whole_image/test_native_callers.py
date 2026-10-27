@@ -58,7 +58,3 @@ class NativeCallers(unittest.TestCase):
         self.assertEqual(restored['failure_cause'], row['failure_cause'])
         self.assertEqual(restored['own_body_verdict'], 'not_checked')
         self.assertNotIn('unrelated_large_field', restored)
-
-
-if __name__ == '__main__':
-    unittest.main()

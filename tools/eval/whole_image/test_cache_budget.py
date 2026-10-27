@@ -11,7 +11,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools/eval/whole_image'))
 from cache import Cache, collect
-from tools.eval.whole_image.cache_budget import Budget, CacheCapacityError, MAX_BYTES
+from cache_budget import Budget, CacheCapacityError, MAX_BYTES
 
 
 class CapacityTest(unittest.TestCase):
@@ -94,7 +94,3 @@ class CapacityTest(unittest.TestCase):
                 self.assertEqual((root / 'output').read_bytes(), b'2')
             finally:
                 writer.close()
-
-
-if __name__ == '__main__':
-    unittest.main()

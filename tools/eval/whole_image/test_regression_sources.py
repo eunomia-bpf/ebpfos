@@ -74,7 +74,3 @@ class RegressionInputs(unittest.TestCase):
             self.assertEqual(summary['selected'], 0)
             with ZipFile(raw/'regression-typed-inputs.zip') as archive:
                 self.assertEqual(archive.namelist(), ['manifest.json'])
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -79,4 +79,3 @@ class HeadlineTest(unittest.TestCase):
    with patch('tools.eval.whole_image.link_headline.headline',return_value=expected),patch('closed_status.evaluation_caption',return_value='native trial unchanged'):
     self.assertEqual(closed_status.page(summary,{}).splitlines()[0],expected)
    (root/'V.csv').write_text('metric,value\nsource_prepared,14918\nwhole_image_relinkable,23\n');self.assertTrue(link_headline.headline(root).endswith('23/20,965 relinkable with native versions (V)'))
-if __name__=='__main__':unittest.main()
