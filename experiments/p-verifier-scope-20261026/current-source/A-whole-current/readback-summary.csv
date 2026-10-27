@@ -1,0 +1,2 @@
+prepared_functions,compiled_functions,body_changes,root_changes,root_only_changes,root_only_raw_checks,root_only_original_archives,no_root_body_losses,compiler_calls,reader_KVM_runs,whole_image_gain_measured,default_enabled,final_tiers_recorded
+21594,17025,338,303,16,16,14,7,0,0,True,False,False

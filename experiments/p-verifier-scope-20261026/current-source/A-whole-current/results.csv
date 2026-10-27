@@ -1,0 +1,4 @@
+option,scope,functions,before_compiled,compiled,own_before,own_after,own_gains,own_losses,own_net_gain,closure_before,closure_after,closure_gains,closure_losses,closure_net_gain,root_loads_before,root_loads_after,root_rc0_before,root_rc0_after,root_rc0_gains,root_rc0_losses,compiled_names_lost,rc0_without_independent_body_proof,whole_image_gain_measured,default_enabled,final_tiers_recorded,in_place_bindings_replayed
+A,originals,20965,16539,16538,3318,3048,33,303,-270,3070,2564,17,523,-506,11527,11628,3122,2832,6,296,1,1,True,False,False,False
+A,helpers,629,487,487,58,58,1,1,0,58,55,0,3,-3,248,264,58,57,0,1,0,0,True,False,False,False
+A,all,21594,17026,17025,3376,3106,34,304,-270,3128,2619,17,526,-509,11775,11892,3180,2889,6,297,1,1,True,False,False,False

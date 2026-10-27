@@ -1,0 +1,17 @@
+id,function,original,before_body,body,before_root_rc,root_rc,body_changed,root_changed,body_verdict,verification
+1095,e820__mapped_any,True,True,True,0,-22,False,True,admitted,admitted
+1099,e820__mapped_raw_any,True,True,True,0,-22,False,True,admitted,admitted
+4693,init_dl_rq,True,False,False,0,-13,False,True,rejected,verifier_failure
+6196,timespec64_add_safe,True,True,True,0,-13,False,True,admitted,admitted
+6428,tk_set_wall_to_mono,True,True,True,0,-13,False,True,admitted,admitted
+6916,ftrace_test_record,True,True,True,0,-13,False,True,admitted,admitted
+9621,btf_resolve_size,True,True,True,0,-22,False,True,admitted,admitted
+9935,bpf_cpumask_any_distribute,True,True,True,0,-22,False,True,admitted,admitted
+9963,btf__resolve_size,True,True,True,0,-22,False,True,admitted,admitted
+9971,bpf_core_calc_type_relo,True,True,True,0,-22,False,True,admitted,admitted
+12596,memblock_is_region_reserved,True,True,True,0,-13,False,True,admitted,admitted
+16141,acpi_get_resource_memory,True,True,True,0,-13,False,True,admitted,admitted
+19623,rtc_ktime_to_tm,True,True,True,0,-13,False,True,admitted,admitted
+19676,power_supply_batinfo_ocv2cap,True,True,True,0,-13,False,True,admitted,admitted
+19962,cpufreq_generic_frequency_table_verify,True,True,True,0,-13,False,True,admitted,admitted
+20419,cpumask_any_distribute,True,True,True,0,-22,False,True,admitted,admitted

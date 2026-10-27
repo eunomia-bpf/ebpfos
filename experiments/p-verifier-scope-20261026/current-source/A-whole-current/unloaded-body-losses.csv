@@ -1,0 +1,8 @@
+id,function,stage,return_code,diagnostic,verifier_attempted
+2467,__early_set_fixmap,assembly-requirements,1,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in __early_set_fixmap at line 2157086265,False
+6149,irqentry_nmi_enter,assembly-requirements,1,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in irqentry_nmi_enter at line 2158095013,False
+6150,irqentry_nmi_exit,assembly-requirements,1,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in irqentry_nmi_exit at line 2158096669,False
+6373,nanosleep_copyout,assembly-requirements,1,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in nanosleep_copyout at line 2158713056,False
+9660,env_type_is_resolve_sink,assembly-requirements,1,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in env_type_is_resolve_sink at line 2162994605,False
+15191,first_iovec_segment,assembly-requirements,1,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in first_iovec_segment at line 2155857997,False
+15258,memweight,assembly-requirements,1,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in memweight at line 2148779068,False
