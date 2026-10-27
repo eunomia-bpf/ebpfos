@@ -193,6 +193,13 @@ configured object for private callee lookup. Source selection follows existing
 import aliases when their old names disappear from the archive. A fair-class
 version checks accounting against original runqueues on all four guest CPUs
 through both public interfaces.
+Existing exported public data can also appear as definitions after source IR
+is linked. The native planner carries these as ordinary_definitions; native
+preparation compares their full C type and physical storage with the actual
+image, then removes their source initializer before optimization. Mutable
+state stays live in the original object; read-only values must match. Private
+aliases retain their narrower rules. [Steps and CSVs](../experiments/rt-linking/public-definitions-20261027/analysis.md).
+
 [CPU-hotplug steps and CSVs](../experiments/rt-linking/scheduler-hotplug-20261027/analysis.md)
 exercise two unchanged-source generations of the deadline and RT runqueue
 online/offline methods through the same library and command. Real CPU

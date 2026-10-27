@@ -106,3 +106,16 @@ body is copied into a helper replacement. The library and command each observe
 native per-CPU counts. The .smp_locks records survive ordinary module loading
 and removal; execution of every recorded lock branch is not established.
 The rebuilt image retains every earlier prepared name and ownership record.
+
+The [public-definition preparation step/CSVs](../../experiments/rt-linking/public-definitions-20261027/analysis.md)
+finds an ordinary exported-data reference misclassified as private after source
+IR linking exposes its definition. Existing public symbol identity does not
+make a private storage alias necessary. Carry the original exported name and
+compare both physical storage and the complete C type before removing that
+definition's initializer for native optimization. Mutable state remains in
+the original allocation; changed read-only initializers, bitfields, union
+alternatives, pointer pointees and field permutations still refuse. The exact
+whole-image native source plan gains 2,288 without losses and both frozen
+plans gain; 195 host controls pass. This is not an installed binding or new
+eBPF admission. Private-storage restrictions and ordinary declarations keep
+their previous scope.

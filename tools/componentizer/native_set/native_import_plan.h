@@ -54,7 +54,7 @@ static int planNativeImports(char **argv,int argc) {
  std::set<std::string> exportedAssemblyFunctions;
  std::set_intersection(native.begin(),native.end(),exported.begin(),exported.end(),
   std::inserter(exportedAssemblyFunctions,exportedAssemblyFunctions.end()));
- std::set<std::string> allFunctions,allPublicFunctions,allOrdinaryFunctions,allOrdinaryData,allInlineFunctions,allConstants,allAssemblyFunctions,found;
+ std::set<std::string> allFunctions,allPublicFunctions,allOrdinaryFunctions,allOrdinaryData,allOrdinaryDefinitions,allInlineFunctions,allConstants,allAssemblyFunctions,found;
  std::map<std::string,std::string> allData,allPublicData;
  json::Array refusals,rootPlans;
  auto names=[](const auto &values){json::Array result;for(auto &value:values)result.push_back(value);return result;};
@@ -71,7 +71,7 @@ static int planNativeImports(char **argv,int argc) {
   auto *function=module->getFunction(root);
   if(!function)if(auto *alias=module->getNamedAlias(root))function=ebpfos::native_set::nativeAliasTarget(*alias);
   if(!function||function->isDeclaration())continue;
-  std::set<std::string> functions,publicFunctions,ordinaryFunctions,ordinaryData,inlineFunctions,constants,selectedFunctions,assemblyFunctions;
+  std::set<std::string> functions,publicFunctions,ordinaryFunctions,ordinaryData,ordinaryDefinitions,inlineFunctions,constants,selectedFunctions,assemblyFunctions;
   std::map<std::string,std::string> data,publicData;
   auto refusalStart=refusals.size();
   found.insert(root);std::set<const Value *> seen;std::vector<const Value *> queue;
@@ -122,6 +122,12 @@ static int planNativeImports(char **argv,int argc) {
         ebpfos::native_set::nativePublicDataOwner(*const_cast<GlobalVariable *>(global),publicDataImage?*publicDataImage:*original,native):nullptr)
       publicData.emplace(global->getName().str(),owner->getName().str());
      else refuse(root,global->getName(),"unresolved_external_data_owner");
+    }else if(exported.count(global->getName().str())&&nativeData.count(global->getName().str())&&
+             ebpfos::native_set::nativePublicData(*const_cast<GlobalVariable *>(global))){
+     // Linked source IR retains definitions from other C units. An existing
+     // ordinary export still names that original allocation. Prepare must
+     // bind the definition before optimization can fold or copy its state.
+     ordinaryData.insert(global->getName().str());ordinaryDefinitions.insert(global->getName().str());
     }else if(auto *source=ebpfos::native_set::nativeDataSource(*const_cast<GlobalVariable *>(global));source&&!source->getName().empty()){
      auto *scope=function->getSubprogram();
      if(!scope||source->getFile()!=scope->getFile()||source->getName()!=global->getName()||
@@ -148,10 +154,12 @@ static int planNativeImports(char **argv,int argc) {
    {"selected_functions",names(selectedFunctions)},{"inline_helpers",names(inlineFunctions)},
    {"module_constants",names(constants)},{"status",refusals.size()==refusalStart?"prepared":"blocked"}};
   if(!publicStorage.empty())rootPlan["public_data"]=std::move(publicStorage);
+  if(!ordinaryDefinitions.empty())rootPlan["ordinary_definitions"]=names(ordinaryDefinitions);
   if(!assemblyFunctions.empty())rootPlan["assembly_functions"]=names(assemblyFunctions);
   rootPlans.push_back(std::move(rootPlan));
   allFunctions.insert(functions.begin(),functions.end());allPublicFunctions.insert(publicFunctions.begin(),publicFunctions.end());
   allOrdinaryFunctions.insert(ordinaryFunctions.begin(),ordinaryFunctions.end());allOrdinaryData.insert(ordinaryData.begin(),ordinaryData.end());
+  allOrdinaryDefinitions.insert(ordinaryDefinitions.begin(),ordinaryDefinitions.end());
   allInlineFunctions.insert(inlineFunctions.begin(),inlineFunctions.end());allConstants.insert(constants.begin(),constants.end());
   allData.insert(data.begin(),data.end());
   allPublicData.insert(publicData.begin(),publicData.end());
@@ -169,6 +177,7 @@ static int planNativeImports(char **argv,int argc) {
   {"status",refusals.empty()?"prepared":"blocked"},{"refusals",std::move(refusals)},
   {"scope","source import preparation only; existing ABI/storage/module admission remains required"}};
  if(!allAssemblyFunctions.empty())report["assembly_functions"]=names(allAssemblyFunctions);
+ if(!allOrdinaryDefinitions.empty())report["ordinary_definitions"]=names(allOrdinaryDefinitions);
  std::error_code error;raw_fd_ostream output(argv[7],error);if(error)return 1;
  output<<formatv("{0:2}\n",json::Value(std::move(report)));
  return 0;

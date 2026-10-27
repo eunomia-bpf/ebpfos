@@ -282,6 +282,32 @@ class NativeImportPlan(unittest.TestCase):
         self.assertEqual(part['status'], 'prepared')
         self.assertEqual(part['ordinary_data'], ['shared'])
 
+    def test_exported_public_definition_is_bound_instead_of_copied(self):
+        part = self.fixture('union item {int number;char bytes[4];};union item shared;int root(void){return shared.number;}', exports='shared')
+        self.assertEqual(part['status'], 'prepared')
+        self.assertEqual(part['ordinary_data'], ['shared'])
+        self.assertEqual(part['ordinary_definitions'], ['shared'])
+        self.assertEqual(part['data'], [])
+        plan = merge_plans([('one',part)], ['root'])
+        write_plan_requests(plan,self.root)
+        imports=json.loads((self.root/'imports.json').read_text())
+        self.assertEqual(imports['imports'], [dict(variable='shared',alias='shared')])
+        self.assertEqual(imports['exports'], [])
+
+    def test_exported_public_definition_needs_the_actual_data_symbol(self):
+        self.fixture('union item {int number;char bytes[4];};union item shared;int root(void){return shared.number;}', exports='shared')
+        subprocess.run(['llvm-objcopy-18','--strip-symbol=shared',self.root/'image'],check=True,capture_output=True)
+        q=subprocess.run([self.tool,'--plan',self.root/'source.bc',self.root/'original.bc',self.root/'image',self.root/'roots',self.root/'symbols',self.root/'part.json'],capture_output=True)
+        self.assertEqual(q.returncode,0,q.stderr)
+        part=json.loads((self.root/'part.json').read_text())
+        self.assertEqual(part['status'],'blocked')
+        self.assertNotIn('ordinary_definitions',part)
+
+    def test_unexported_public_definition_keeps_private_storage_rules(self):
+        part=self.fixture('union item {int number;char bytes[4];};union item shared;int root(void){return shared.number;}')
+        self.assertEqual(part['status'],'blocked')
+        self.assertNotIn('ordinary_definitions',part)
+
     def test_public_data_owner_requests_the_original_allocation(self):
         part = self.fixture('extern int shared;int root(void){return shared;}',
                             other='int shared=7;void owner(int x){shared=x;}', linked_original=True)

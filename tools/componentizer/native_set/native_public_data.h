@@ -16,6 +16,22 @@ inline bool nativePublicData(llvm::GlobalVariable &global) {
   global.getValueType()->isSized();
 }
 
+// Import an existing ordinary definition before optimization. This compares
+// both physical storage and the complete C type, including union alternatives,
+// bitfields and opaque-pointer pointees. It grants no new memory authority.
+inline bool sameNativePublicData(llvm::GlobalVariable &source,llvm::GlobalVariable &original) {
+ if(!nativePublicData(source)||!nativePublicData(original)||
+    source.getName()!=original.getName()||
+    source.getParent()->getDataLayoutStr()!=original.getParent()->getDataLayoutStr()||
+    source.isConstant()!=original.isConstant()||source.getAlign()!=original.getAlign()||
+    source.getSection()!=original.getSection()||
+    !sameObjectStorage(source.getValueType(),original.getValueType(),source.getParent()->getDataLayout()))return false;
+ std::set<std::pair<llvm::DIType *,llvm::DIType *>> seen;
+ if(!component_link::sameSourceType(nativeDataSource(source)->getType(),
+     nativeDataSource(original)->getType(),seen,true,true))return false;
+ return !source.isConstant()||sameNativeConstant(source.getInitializer(),original.getInitializer());
+}
+
 // The configured archive maps this real C definition to its owning source
 // unit. A same-file public function is only a source-unit selector, never a
 // replacement for the global or a permission to clone its initializer.

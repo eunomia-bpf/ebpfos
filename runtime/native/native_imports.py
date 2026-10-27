@@ -77,11 +77,12 @@ def extra_symbols(manifest, symbols, destination):
 
 def merge_plans(parts, roots):
     """Join complete source units; no partial import list escapes a refusal."""
-    functions = set(); data = {}; exports = set(); public_data = {}; found = set(); refusals = []
+    functions = set(); data = {}; exports = set(); public_data = {}; definitions = set(); found = set(); refusals = []
     for source, part in parts:
         duplicate = found.intersection(part['roots_found'])
         refusals.extend(dict(dependency=name, reason='duplicate_source_root') for name in sorted(duplicate))
         found.update(part['roots_found']); refusals.extend(part['refusals'])
+        definitions.update(part.get('ordinary_definitions', []))
         repeated = functions.intersection(part['functions'])
         refusals.extend(dict(dependency=name, reason='ambiguous_import_function') for name in sorted(repeated))
         functions.update(part['functions'])
@@ -98,12 +99,14 @@ def merge_plans(parts, roots):
                     refusals.append(dict(dependency=variable, reason='ambiguous_public_storage_owner'))
                 public_data[variable] = row
     refusals.extend(dict(dependency=name, reason='missing_source_root') for name in sorted(set(roots)-found))
-    return dict(roots=sorted(roots), functions=sorted(functions),
+    result = dict(roots=sorted(roots), functions=sorted(functions),
                 data=[data[name] for name in sorted(data)],
                 exports=[dict(function=name) for name in sorted(exports-functions)]+[public_data[name] for name in sorted(public_data)],
                 status='blocked' if refusals else 'prepared', refusals=refusals,
                 translation_units=[dict(source=str(source), **part) for source, part in parts],
                 scope='native import preparation; no effects or protected-admission claim')
+    if definitions: result['ordinary_definitions'] = sorted(definitions)
+    return result
 
 
 def write_plan_requests(plan, out):
@@ -115,6 +118,7 @@ def write_plan_requests(plan, out):
         (out/(name+'.json')).write_text(json.dumps(plan[name], indent=2)+'\n')
     imports = [dict(function=name, alias='__ebpfos_native_import_'+name) for name in plan['functions']]
     imports += [dict(row, alias='__ebpfos_native_import_'+row['variable']) for row in plan['data']]
+    imports += [dict(variable=name, alias=name) for name in plan.get('ordinary_definitions', [])]
     exports = [dict(symbol=row.get('function',row.get('variable')),
                     kind='function' if 'function' in row else 'data') for row in plan['exports']]
     (out/'imports.json').write_text(json.dumps(dict(imports=imports, exports=exports), indent=2)+'\n')

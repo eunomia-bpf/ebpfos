@@ -9,6 +9,7 @@
 #include <llvm/Support/JSON.h>
 #include <llvm/Support/MemoryBuffer.h>
 #include "../native_set/native_data.h"
+#include "../native_set/native_public_data.h"
 #include "../native_set/object_formals.h"
 #include <llvm/Transforms/Utils/Cloning.h>
 #include "../plan/asm_object_assembler.h"
@@ -84,7 +85,7 @@ int main(int argc,char **argv) {
  bool partial=operation.ends_with("-part");
  bool prepare=operation=="prepare"||operation=="prepare-part";
  if(!prepare&&operation!="extract"&&operation!="extract-part")return fail("unknown native version operation");
- unsigned importsBound=0;
+ unsigned importsBound=0,publicDataBound=0;
  if(prepare&&argc==9){
   auto bytes=MemoryBuffer::getFile(argv[8]);if(!bytes)return fail("native imports cannot be read");
   auto document=json::parse((*bytes)->getBuffer());if(!document)return fail(toString(document.takeError()));
@@ -95,6 +96,16 @@ int main(int argc,char **argv) {
    auto alias=row?row->getString("alias"):std::nullopt;
    if(row&&row->getString("variable")){
     auto variable=*row->getString("variable");auto owner=row->getString("owner");
+    if(alias&&*alias==variable){
+     auto *global=module->getGlobalVariable(variable,true);
+     // Other source units keep declarations at their original exported name.
+     if(!global||global->isDeclaration())continue;
+     auto *bound=native->getGlobalVariable(variable);
+     if(!bound||!ebpfos::native_set::sameNativePublicData(*global,*bound))
+      return fail("native public data import needs its original source storage: "+variable);
+     global->setInitializer(nullptr);global->setLinkage(GlobalValue::ExternalLinkage);
+     global->clearMetadata();++importsBound;++publicDataBound;continue;
+    }
     if(!alias||!owner||alias->str()!="__ebpfos_native_import_"+variable.str())return fail("invalid native data import");
     auto *global=module->getGlobalVariable(variable,true);
     if(!global || global->isDeclaration()){
@@ -192,6 +203,7 @@ int main(int argc,char **argv) {
  }
  json::Object report{{"entries",std::move(entries)},{"trust","native module"},
   {"private_native_source_abis",privateSourceABIs},{"private_native_constant_entries",constantEntries},{"private_native_table_entries",tableEntries},{"native_imports_bound",importsBound}};
+ if(publicDataBound)report["native_public_definitions_bound"]=publicDataBound;
  if(!prepare){
   // Constants used by these bodies belong to the new module. Mutable Linux
   // objects remain imports, so this cannot silently create private kernel state.

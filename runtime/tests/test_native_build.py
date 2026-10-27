@@ -48,6 +48,72 @@ class NativeSource(unittest.TestCase):
         self.assertEqual(q.returncode,0,q.stderr)
         return self.root/'native.bc'
 
+    def public_data_fixture(self, original, changed=None):
+        native=self.native_reference(original)
+        imports=self.root/'public-imports.json'
+        imports.write_text(json.dumps(dict(imports=[dict(variable='shared',alias='shared')])))
+        return self.extract(changed or original,native=native,imports=imports)
+
+    def test_public_union_definition_uses_original_storage(self):
+        text='union item {unsigned number;unsigned char bytes[4];};volatile union item shared={.number=7};void set(unsigned x){shared.number=x;}unsigned entry(void){return shared.number;}'
+        q,ir=self.public_data_fixture(text)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertRegex(ir,r'@shared = external')
+        self.assertNotIn('__ebpfos_native_import_shared',ir)
+        self.assertEqual(json.loads((self.root/'prepare.json').read_text())['native_public_definitions_bound'],1)
+        (self.root/'main.c').write_text('void set(unsigned);unsigned entry(void),version_0(void);int main(void){if(entry()!=7||version_0()!=7)return 1;set(31);return entry()!=31||version_0()!=31;}')
+        q=self.run_command('clang-18',self.root/'native.bc',self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_public_bitfields_keep_the_original_layout(self):
+        text='struct item {unsigned value:3;unsigned other:5;};volatile struct item shared={5,3};unsigned entry(void){return shared.value+shared.other;}'
+        q,_=self.public_data_fixture(text)
+        self.assertEqual(q.returncode,0,q.stderr)
+        q,_=self.public_data_fixture(text,text.replace('value:3','value:4').replace('other:5','other:4'))
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_same_sized_field_permutation_refuses(self):
+        text='struct item {int left,right;};volatile struct item shared={7,9};int entry(void){return shared.left;}'
+        q,_=self.public_data_fixture(text,text.replace('left,right','right,left'))
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_opaque_pointer_pointee_change_refuses(self):
+        text='static int value=7;int *shared=&value;int entry(void){return *shared;}'
+        q,_=self.public_data_fixture(text,text.replace('int *shared','char *shared').replace('=&value','=(char *)&value'))
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_mutable_initializer_does_not_replace_live_state(self):
+        text='volatile int shared=7;int entry(void){return shared;}'
+        q,ir=self.public_data_fixture(text,text.replace('shared=7','shared=19'))
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertRegex(ir,r'@shared = external')
+        (self.root/'main.c').write_text('extern volatile int shared;int version_0(void);int main(void){if(version_0()!=7)return 1;shared=31;return version_0()!=31;}')
+        q=self.run_command('clang-18',self.root/'native.bc',self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_public_readonly_initializer_change_refuses(self):
+        text='const int shared=7;int entry(void){return *(volatile const int *)&shared;}'
+        q,_=self.public_data_fixture(text,text.replace('shared=7','shared=19'))
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_section_change_refuses(self):
+        text='int shared __attribute__((section(".data..percpu")))=7;int entry(void){return shared;}'
+        q,_=self.public_data_fixture(text,text.replace('.data..percpu','.data..read_mostly'))
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
+    def test_public_union_alternative_type_change_refuses(self):
+        text='union item {unsigned value;unsigned char bytes[4];};volatile union item shared={7};int entry(void){return shared.value;}'
+        q,_=self.public_data_fixture(text,text.replace('unsigned char bytes','signed char bytes'))
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original source storage',q.stderr)
+
     def import_fixture(self, alias=True, wrong=False):
         source='static volatile int shared=7; static __attribute__((used,noinline)) int helper(int x){return shared+x;} void set_shared(int x){shared=x;} int entry(int x){return helper(x)*3;}'
         if wrong:source+='static __attribute__((used)) int other(int x){return 99+x;}'
