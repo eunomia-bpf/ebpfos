@@ -1,0 +1,4 @@
+attempt,tests,passed,errors,returncode,scope,reason
+broad_WK_recovery_and_pool,5,4,1,1,host only; includes unrelated WK recovery,WK recovery writes timestamped filenames; old test expects source-recovered.log.gz
+targeted_without_sibling_import_path,4,2,2,1,host only; two tests could not import,test_batch imports sibling report module; evaluator directory was absent from sys.path
+targeted_with_correct_import_path,7,7,0,0,"preparation recovery, worker cleanup and resource retries; host only",all selected controls pass

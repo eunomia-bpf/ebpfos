@@ -1,0 +1,4 @@
+option,workers_before,workers_after,guest_jobs,comparison_command_unchanged,only_measurement_argument_changed,start_available_GB,supervisor_PID,measurement_PID
+A,2,3,1,True,--jobs,22,2649726,2651479
+B,2,3,1,True,--jobs,22,2649727,2651481
+C,2,3,1,True,--jobs,22,2649728,2651480

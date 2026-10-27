@@ -1,0 +1,4 @@
+option,workers_before,workers_after,files_checked,load_objects_preserved,compiler_units_preserved,field_tables_preserved,differences,identity_unchanged,new_KVM_runs,whole_image_gain_measured,final_tiers_recorded
+A,2,3,46797,5548,17025,5548,0,True,0,False,False
+B,2,3,46399,5382,17026,5382,0,True,0,False,False
+C,2,3,41529,2371,17355,2371,0,True,0,False,False

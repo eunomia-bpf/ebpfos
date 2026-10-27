@@ -1,0 +1,10 @@
+option,list,names,present,before_compiled,compiled,gains,losses,in_place_binding_measured,receipt_reader_compiler_calls
+A,old,3707,3707,3359,3359,0,0,False,0
+A,new,1465,1465,1465,1465,0,0,False,0
+A,union,3806,3806,3458,3458,0,0,False,0
+B,old,3707,3707,3359,3359,0,0,False,0
+B,new,1465,1465,1465,1465,0,0,False,0
+B,union,3806,3806,3458,3458,0,0,False,0
+C,old,3707,3707,3359,3388,29,0,False,0
+C,new,1465,1465,1465,1465,0,0,False,0
+C,union,3806,3806,3458,3487,29,0,False,0
