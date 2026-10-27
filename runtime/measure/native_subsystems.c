@@ -6,6 +6,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/bpf.h>
+#include <linux/futex.h>
 #include <linux/kd.h>
 #include <linux/magic.h>
 #include <linux/perf_event.h>
@@ -326,6 +327,69 @@ static void task_context_calls(void)
  if(!child){execl("/bin/busybox","busybox","true",(char *)NULL);_exit(127);}
  do{reaped=waitpid(child,&status,0);}while(reaped<0&&errno==EINTR);
  require(reaped==child&&WIFEXITED(status)&&WEXITSTATUS(status)==0,"ELF exec status");result("task-contexts",0);
+}
+struct pi_waiter {
+ uint32_t *word;int private_flag;pid_t tid;
+ int try_result,try_error,foreign_unlock,foreign_error,lock_result,unlock_result;
+ uint32_t owner;int payload;
+};
+static void *pi_contender(void *argument)
+{
+ struct pi_waiter *state=argument;pid_t tid=syscall(SYS_gettid);__atomic_store_n(&state->tid,tid,__ATOMIC_RELEASE);
+ state->try_result=syscall(SYS_futex,state->word,FUTEX_TRYLOCK_PI|state->private_flag,0,NULL,NULL,0);state->try_error=errno;
+ state->foreign_unlock=syscall(SYS_futex,state->word,FUTEX_UNLOCK_PI|state->private_flag,0,NULL,NULL,0);state->foreign_error=errno;
+ state->lock_result=syscall(SYS_futex,state->word,FUTEX_LOCK_PI|state->private_flag,0,NULL,NULL,0);
+ if(state->lock_result==0){
+  state->owner=__atomic_load_n(state->word,__ATOMIC_ACQUIRE)&FUTEX_TID_MASK;
+  __atomic_add_fetch(&state->payload,12,__ATOMIC_RELEASE);
+  state->unlock_result=syscall(SYS_futex,state->word,FUTEX_UNLOCK_PI|state->private_flag,0,NULL,NULL,0);
+ }
+ return NULL;
+}
+static int pi_waiter_blocked(struct pi_waiter *state)
+{
+ pid_t tid=__atomic_load_n(&state->tid,__ATOMIC_ACQUIRE);if(!tid)return 0;
+ char path[96],bytes[1024];snprintf(path,sizeof(path),"/proc/self/task/%d/syscall",tid);
+ int fd=open(path,O_RDONLY|O_CLOEXEC);if(fd<0)return 0;
+ ssize_t count=read(fd,bytes,sizeof(bytes)-1);int closed=close(fd);if(count<=0||closed<0)return 0;bytes[count]=0;
+ long number;unsigned long long address,operation;
+ if(sscanf(bytes,"%ld %llx %llx",&number,&address,&operation)!=3||number!=SYS_futex||address!=(uintptr_t)state->word||operation!=(unsigned)(FUTEX_LOCK_PI|state->private_flag))return 0;
+ snprintf(path,sizeof(path),"/proc/self/task/%d/stat",tid);fd=open(path,O_RDONLY|O_CLOEXEC);if(fd<0)return 0;
+ count=read(fd,bytes,sizeof(bytes)-1);closed=close(fd);if(count<=0||closed<0)return 0;bytes[count]=0;
+ char *end=strrchr(bytes,')');return end&&end[1]==' '&&end[2]=='S';
+}
+static void pi_futex_calls(void)
+{
+ size_t page=sysconf(_SC_PAGESIZE);int fd=memfd_create("native-pi",MFD_CLOEXEC);require(fd>=0,"PI shared file");
+ require(ftruncate(fd,page)==0,"PI shared file extent");
+ uint32_t *shared=mmap(NULL,page,PROT_READ|PROT_WRITE,MAP_SHARED,fd,0);
+ uint32_t *alias=mmap(NULL,page,PROT_READ|PROT_WRITE,MAP_SHARED,fd,0);
+ require(shared!=MAP_FAILED&&alias!=MAP_FAILED&&shared!=alias,"PI distinct shared aliases");close_fd(fd);
+ uint32_t local=0;pid_t owner=syscall(SYS_gettid);
+ for(unsigned mode=0;mode<2;++mode){
+  uint32_t *word=mode?shared:&local;struct pi_waiter state={.word=mode?alias:word,.private_flag=mode?0:FUTEX_PRIVATE_FLAG,.payload=11};
+  require(__atomic_load_n(word,__ATOMIC_ACQUIRE)==0,"PI initially unlocked word");
+  require(syscall(SYS_futex,word,FUTEX_LOCK_PI|state.private_flag,0,NULL,NULL,0)==0,"PI owner acquire");
+  require(__atomic_load_n(word,__ATOMIC_ACQUIRE)==(uint32_t)owner,"PI owner TID");
+  pthread_t waiter;require(pthread_create(&waiter,NULL,pi_contender,&state)==0,"PI contender thread");
+  unsigned polls=0;int blocked=0;
+  while(!(blocked=pi_waiter_blocked(&state))&&polls<2000){struct timespec pause={.tv_nsec=1000000};nanosleep(&pause,NULL);++polls;}
+  require(blocked,"PI waiter sleeping in matching futex syscall");
+  uint32_t waiting=__atomic_load_n(word,__ATOMIC_ACQUIRE);
+  require(waiting==(FUTEX_WAITERS|(uint32_t)owner),"PI queued waiter retains owner");
+  int recursive=syscall(SYS_futex,word,FUTEX_LOCK_PI|state.private_flag,0,NULL,NULL,0),recursive_error=errno;
+  require(recursive==-1&&recursive_error==EDEADLK,"PI recursive lock refused");
+  require(syscall(SYS_futex,word,FUTEX_UNLOCK_PI|state.private_flag,0,NULL,NULL,0)==0,"PI owner handoff");
+  require(pthread_join(waiter,NULL)==0,"PI waiter join");
+  require(state.try_result==-1&&state.try_error==EAGAIN,"PI nonowner trylock busy");
+  require(state.foreign_unlock==-1&&state.foreign_error==EPERM,"PI nonowner unlock refused");
+  require(state.lock_result==0&&state.owner==(uint32_t)state.tid,"PI waiter owns lock after handoff");
+  require(state.unlock_result==0,"PI waiter releases lock");
+  int payload=__atomic_load_n(&state.payload,__ATOMIC_ACQUIRE);uint32_t final=__atomic_load_n(word,__ATOMIC_ACQUIRE);
+  require(payload==23&&final==0,"PI protected data and final owner");
+  if(!background){printf("native-pi-futex,%u,%d,%d,%d,%d,%u\n",mode,state.try_error,state.foreign_error,recursive_error,payload,final);fprintf(stderr,"native-pi-wait,%u,%u,%u\n",mode,polls,waiting&~FUTEX_TID_MASK);}
+ }
+ require(munmap(alias,page)==0&&munmap(shared,page)==0,"PI shared aliases close");result("pi-futex",0);
 }
 static void proc_system_calls(void)
 {
@@ -751,7 +815,7 @@ int main(void)
  unsigned long rounds=0;
  do{
   file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
-  terminal_discipline_calls();sparse_file_calls();task_context_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
+  terminal_discipline_calls();sparse_file_calls();task_context_calls();pi_futex_calls();proc_system_calls();bpf_map_calls();bpf_map_variants();bpf_program_calls();bpf_map_program_calls();console_calls();mount_calls();device_sysfs_calls();perf_event_calls();cpu_hotplug_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);

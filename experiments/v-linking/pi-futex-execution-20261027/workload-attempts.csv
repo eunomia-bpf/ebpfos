@@ -1,0 +1,2 @@
+attempt,controller_rc,errno,diagnostic,repair,scope
+oracle,0,0,all 869 foreground assertions pass,fresh native control complete,"PI futex handoff with retained maps, PTY, perf, sysfs and CPU lifecycle"
