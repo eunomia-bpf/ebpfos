@@ -32,6 +32,17 @@ class PublicExports(unittest.TestCase):
         self.assertEqual(q.returncode,0,q.stderr)
         self.assertEqual(subprocess.run([self.root/'check']).returncode,0)
 
+    def test_private_padding_record_export_preserves_original_address_and_state(self):
+        source='struct __attribute__((aligned(64))) record {int count;};static struct record shared={7};int entry(void){return shared.count;}'
+        q=self.export(source,'','shared\n',frontend=True)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(json.loads((self.root/'report.json').read_text())['imports'],[dict(variable='shared',alias='__ebpfos_native_import_shared')])
+        header=self.root/'linux';header.mkdir();(header/'export.h').write_text('#define EXPORT_SYMBOL_GPL(name)\n')
+        (self.root/'main.c').write_text('#include <stdint.h>\nstruct __attribute__((aligned(64))) record {int count;};extern struct record __ebpfos_native_import_shared;int entry(void);int main(void){if((uintptr_t)&__ebpfos_native_import_shared%64||entry()!=7)return 1;__ebpfos_native_import_shared.count=31;return entry()!=31;}')
+        q=subprocess.run(['clang-18','-O2','-I'+str(self.root),self.root/'wrapper.c',self.root/'main.c','-o',self.root/'check'],capture_output=True)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(subprocess.run([self.root/'check']).returncode,0)
+
     def test_public_function_and_array_share_original_storage(self):
         q=self.export('int shared[2]={7,9};int entry(int x){return shared[0]+x;}','shared\nentry\n')
         self.assertEqual(q.returncode,0,q.stderr)

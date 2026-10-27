@@ -113,13 +113,75 @@ inline std::optional<std::string> nativeDataType(llvm::DIType *source,llvm::Type
  }
  return result+"}";
 }
+// Some C records contain explicit LLVM byte arrays for alignment padding.
+// Map every C field to its actual cell, keeping the old field-type rules;
+// additional cells must be byte arrays entirely in gaps between those fields.
+inline std::optional<std::string> nativeDataRecordPadding(llvm::GlobalVariable &global) {
+ using namespace llvm;
+ auto *source=nativeDataSource(global);
+ if(!source || global.isThreadLocal() || global.getAddressSpace() ||
+    global.isExternallyInitialized() ||
+    (global.hasSection()&&global.getSection()!=".data..read_mostly"))return {};
+ DIType *type=source->getType();std::set<DIType *> seen;std::vector<unsigned> qualifiers;
+ while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+  auto tag=derived->getTag();
+  if(!seen.insert(type).second || !derived->getAnnotations().empty() ||
+     (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+      tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type))return {};
+  if(tag!=dwarf::DW_TAG_typedef)qualifiers.push_back(tag);
+  type=derived->getBaseType();
+ }
+ auto *record=dyn_cast_or_null<DICompositeType>(type);
+ auto *storage=dyn_cast<StructType>(global.getValueType());
+ if(!record || record->getTag()!=dwarf::DW_TAG_structure_type || record->isForwardDecl() ||
+    !record->getAnnotations().empty() || record->getElements().empty() ||
+    (record->getFlags()&DINode::FlagVector) || !storage || !storage->isSized())return {};
+ const auto &layout=global.getParent()->getDataLayout();auto bytes=layout.getTypeAllocSize(storage);
+ if(bytes.isScalable() || bytes.getFixedValue()>UINT64_MAX/8 || record->getSizeInBits()!=bytes.getFixedValue()*8)return {};
+ auto *offsets=layout.getStructLayout(storage);unsigned index=0,padding=0;
+ auto named=[](StringRef name){return std::to_string(name.size())+":"+name.str();};
+ std::string result="pad"+named(record->getName())+":"+std::to_string(record->getSizeInBits())+":"+
+  std::to_string(storage->isPacked())+":"+std::to_string(layout.getABITypeAlign(storage).value())+"{";
+ auto skip=[&](uint64_t limit) {
+  while(index<storage->getNumElements() && offsets->getElementOffsetInBits(index)<limit) {
+   auto *array=dyn_cast<ArrayType>(storage->getElementType(index));
+   if(!array || !array->getElementType()->isIntegerTy(8) || !array->getNumElements())return false;
+   uint64_t at=offsets->getElementOffsetInBits(index);
+   if(at>limit || array->getNumElements()>(limit-at)/8)return false;
+   result+="g"+std::to_string(at)+":"+std::to_string(array->getNumElements())+";";
+   ++index;++padding;
+  }
+  return true;
+ };
+ uint64_t cursor=0;
+ for(auto *element:record->getElements()) {
+  auto *field=dyn_cast<DIDerivedType>(element);
+  if(!field || field->getTag()!=dwarf::DW_TAG_member || field->isStaticMember() || field->isBitField() ||
+     !field->getAnnotations().empty() || !field->getSizeInBits())return {};
+  uint64_t at=field->getOffsetInBits(),bits=field->getSizeInBits();
+  if(at<cursor || at>record->getSizeInBits() || bits>record->getSizeInBits()-at || !skip(at) ||
+     index>=storage->getNumElements() || offsets->getElementOffsetInBits(index)!=at)return {};
+  auto *cell=storage->getElementType(index++);
+  if(!cell->isSized() || layout.getTypeAllocSize(cell).isScalable() ||
+     bits!=layout.getTypeAllocSize(cell).getFixedValue()*8)return {};
+  std::set<DIType *> active;auto child=nativeDataType(field->getBaseType(),cell,layout,active);
+  if(!child)return {};
+  result+=named(field->getName())+":"+std::to_string(at)+"("+*child+");";cursor=at+bits;
+ }
+ if(!skip(record->getSizeInBits()) || index!=storage->getNumElements() || !padding)return {};
+ result+="}";
+ for(auto i=qualifiers.rbegin();i!=qualifiers.rend();++i)result="q"+std::to_string(*i)+"("+result+")";
+ return result;
+}
+
 inline std::optional<std::string> nativeDataStorage(llvm::GlobalVariable &global) {
  auto *source=nativeDataSource(global);
  if(!source || global.isThreadLocal() || global.getAddressSpace() ||
     global.isExternallyInitialized() ||
     (global.hasSection()&&global.getSection()!=".data..read_mostly"))return {};
  std::set<llvm::DIType *> active;
- return nativeDataType(source->getType(),global.getValueType(),global.getParent()->getDataLayout(),active);
+ if(auto known=nativeDataType(source->getType(),global.getValueType(),global.getParent()->getDataLayout(),active))return known;
+ return nativeDataRecordPadding(global);
 }
 // Opaque LLVM pointers cannot distinguish int *, char *, a changed record or
 // callback prototype. Reuse the shared recursive source-type comparison; this

@@ -1,0 +1,4 @@
+stage,returncode,verdict,scope
+export-alias,0,pass,host source-built alias; no kernel publication
+wrapper-frontend,0,pass,host source-built alias; no kernel publication
+cold-prepare,1,readonly initializer refused,host source-built alias; no kernel publication

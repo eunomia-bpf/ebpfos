@@ -41,6 +41,18 @@ class NativeImportPlan(unittest.TestCase):
         self.assertEqual(part['inline_helpers'], ['folded'])
         self.assertEqual(part['status'], 'prepared')
 
+    def test_private_padding_record_requests_its_original_alias(self):
+        part=self.fixture('struct __attribute__((aligned(64))) record {int count;};static struct record shared={7};int root(int x){return shared.count+=x;}')
+        self.assertEqual(part['status'],'prepared')
+        self.assertEqual(part['data'],[dict(variable='shared',owner='root')])
+
+    def test_new_public_padding_shape_keeps_ordinary_export_route(self):
+        part=self.fixture('struct __attribute__((aligned(64))) record {int count;};struct record shared={7};int root(void){return ((volatile struct record *)&shared)->count;}')
+        self.assertEqual(part['status'],'prepared')
+        self.assertEqual(part['data'],[])
+        self.assertEqual(part['ordinary_definitions'],['shared'])
+        self.assertEqual([x['variable']for x in part['exports']],['shared'])
+
     def test_exported_alias_keeps_the_original_private_callee_boundary(self):
         part=self.fixture('static union {int value;char bytes[4];} hidden;static __attribute__((noinline)) int helper(int x){return hidden.value+x;}int root(int x){return helper(x);}extern typeof(helper) __ebpfos_native_import_helper __attribute__((alias("helper")));',exports='__ebpfos_native_import_helper')
         self.assertEqual(part['status'],'prepared')

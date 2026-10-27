@@ -131,7 +131,12 @@ static int planNativeImports(char **argv,int argc) {
     }else if(auto *source=ebpfos::native_set::nativeDataSource(*const_cast<GlobalVariable *>(global));source&&!source->getName().empty()){
      auto *scope=function->getSubprogram();
      if(scope&&source->getFile()==scope->getFile()&&source->getName()==global->getName()&&
-        ebpfos::native_set::nativeDataStorage(*const_cast<GlobalVariable *>(global)))
+        ebpfos::native_set::nativeDataStorage(*const_cast<GlobalVariable *>(global)) &&
+        // Newly described public records retain their ordinary export route.
+        // The extra private shapes must not turn an existing public-data
+        // request into a private alias with a different initializer contract.
+        !(ebpfos::native_set::nativePublicData(*const_cast<GlobalVariable *>(global)) &&
+          ebpfos::native_set::nativeDataRecordPadding(*const_cast<GlobalVariable *>(global))))
       data.emplace(global->getName().str(),root);
      else if(auto *owner=nativeData.count(global->getName().str())&&
                 ebpfos::native_set::nativePublicData(*const_cast<GlobalVariable *>(global))?

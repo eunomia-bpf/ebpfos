@@ -700,6 +700,50 @@ class NativeSource(unittest.TestCase):
     def test_native_record_import_keeps_original_reads_and_writes(self):
         self.check_record_storage(*self.record_fixture())
 
+    def padded_private_record(self):
+        return ('struct __attribute__((aligned(64))) record {int count;};'
+                'static struct record shared={7};void set_shared(int x){shared.count=x;}'
+                'int entry(int x){return shared.count+=x;}'
+                'extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+
+    def test_native_private_record_padding_keeps_live_original_state(self):
+        source,native,imports=self.record_fixture(self.padded_private_record())
+        q,ir=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertIn('@__ebpfos_native_import_shared = external',ir)
+        self.assertNotIn('@shared =',ir)
+        (self.root/'main.c').write_text('void set_shared(int);int entry(int),version_0(int);int main(void){if(version_0(2)!=9||entry(3)!=12)return 1;set_shared(31);return version_0(3)!=34||entry(0)!=34;}')
+        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+
+    def test_native_private_record_interior_and_trailing_padding(self):
+        source=('struct record {char first;char second __attribute__((aligned(8)));};'
+                'static struct record shared={1,2};int entry(int x){return (shared.first+=x)+shared.second;}'
+                'extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        source,native,imports=self.record_fixture(source)
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertEqual(q.returncode,0,q.stderr)
+
+    def test_native_private_record_padding_keeps_field_identity(self):
+        source,native,imports=self.record_fixture(self.padded_private_record())
+        for changed in [source.replace('int count;','unsigned int count;'),
+                        source.replace('int count;','int count;unsigned char named[60];')]:
+            with self.subTest(changed=changed):
+                q,_=self.extract(changed,native=native,imports=imports)
+                self.assertNotEqual(q.returncode,0)
+                self.assertIn(b'original source storage',q.stderr)
+
+    def test_native_private_record_padding_does_not_waive_readonly_values(self):
+        source=('struct __attribute__((aligned(64))) record {int count;};'
+                'static const struct record shared={7};'
+                'int entry(void){return ((const volatile struct record *)&shared)->count;}'
+                'extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
+        source,native,imports=self.record_fixture(source)
+        q,_=self.extract(source,native=native,imports=imports)
+        self.assertNotEqual(q.returncode,0)
+        self.assertIn(b'original initializer',q.stderr)
+
     def test_native_record_array_import_keeps_original_storage(self):
         source,_,_=self.record_fixture()
         source=source.replace('shared={2,10,{3,4},{5,6}}','shared[2]={{0},{2,10,{3,4},{5,6}}}').replace('shared.','shared[1].')
