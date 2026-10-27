@@ -1,0 +1,4 @@
+option,finite_observations,finite_body_gains,gains_with_baseline_terminal_host_stop,observations_with_baseline_terminal_host_stop,verdict_changes,whole_image_option_gain_measured
+A,5792,21,0,13,0,False
+B,5864,4,0,14,0,False
+C,2435,11,0,1,0,False

@@ -1,0 +1,3 @@
+list,names,present_names,before_compiled,after_compiled,before_body_proofs,after_body_proofs,host_preparation_stops,name_losses,body_proof_losses,new_binding_replay
+old,3707,3707,3359,3359,2065,2065,1,0,0,False
+new,1465,1465,1465,1465,1435,1435,0,0,0,False

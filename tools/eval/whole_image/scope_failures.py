@@ -19,6 +19,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from runtime.link.source_checks import CHECK_PASSES
+from retention import RawDirectory
 
 
 def recipe_policy(identity):
@@ -55,6 +56,36 @@ def writer_coverage(rows):
     return result
 
 
+def preparation_stops(run, rows, lowering_stages):
+    """Read terminal host commands separately from body or load verdicts."""
+    stages = list(dict.fromkeys(['compiled-dependencies', 'source', 'driver',
+        *[stage[0] for stage in lowering_stages], 'codegen']))
+    stops = {}
+    with RawDirectory(run/'link') as saved:
+        for row in rows:
+            if not row['compiled'] or row.get('rc') is not None:
+                continue
+            last = None
+            for stage in stages:
+                data = saved.read(str(row['id'])+'/'+stage+'.gz')
+                if data is None:
+                    continue
+                header, _, text = gzip.decompress(data).partition(b'\n')
+                command = json.loads(header)
+                last = stage, command, text
+            if last is None:
+                continue
+            stage, command, text = last
+            code = command['rc']
+            if code == -9 or (code == 124 and b'BATCH_TIMEOUT' in text):
+                stops[int(row['id'])] = dict(id=int(row['id']), function=row['function'],
+                    command_stage=stage, return_code=code,
+                    failure_class='host_killed' if code == -9 else 'host_timeout',
+                    own_body_verdict=row.get('own_body_verdict', 'not_checked'),
+                    command_is_verifier_rejection=False)
+    return stops
+
+
 def rank(rows, coverage=None, loops=None):
     counts = Counter()
     typed = Counter()
@@ -80,6 +111,11 @@ def rank(rows, coverage=None, loops=None):
                 stage = 'compiler'
                 category = row.get('compiler_stage') or 'unknown'
                 message = row.get('compiler_message', '')
+            elif row.get('host_preparation_stop') and row.get('rc') is None and (
+                    scope == 'load' or row.get('own_body_verdict') != 'rejected'):
+                stage = 'host preparation'
+                category = row['host_preparation_stop']['failure_class']
+                message = ''
             elif scope == 'load' and 'rc' in row and row['rc'] is None and \
                     not row.get('load_verification') and row.get('verification') == 'admitted':
                 stage = 'root load not recorded'
@@ -179,6 +215,16 @@ def main():
             rows = [json.loads(line) for line in stream]
     else:
         rows, originals = census_rows(run, include_helpers)
+    stops = {}
+    if config.get('preparation_commands'):
+        if selected:
+            parser.error('preparation_commands requires a completed census')
+        with gzip.open(run/'identity.json.gz', 'rt') as stream:
+            stages = json.load(stream).get('lowering_stages', [])
+        stops = preparation_stops(run, rows, stages)
+        for row in rows:
+            if int(row['id']) in stops:
+                row['host_preparation_stop'] = stops[int(row['id'])]
     coverage = None
     if config.get('write_types'):
         path = Path(config['write_types'])
@@ -205,6 +251,10 @@ def main():
         row.update(recipe_policy=policy['recipe_policy'], post_A_D=post_A_D,
                    whole_image=whole_image)
     args.out.mkdir(parents=True, exist_ok=True)
+    if config.get('preparation_commands'):
+        write(args.out/'host-preparation.csv', list(stops.values()),
+              ['id', 'function', 'command_stage', 'return_code', 'failure_class',
+               'own_body_verdict', 'command_is_verifier_rejection'])
     unit_counts = []
     if include_helpers:
         ranked = []
@@ -233,6 +283,10 @@ def main():
                   source_written_types_measured=coverage is not None,
                   source_loop_candidates_measured=loops is not None,
                   new_verifier_runs=0, new_links=0)
+    if config.get('preparation_commands'):
+        totals.update(host_preparation_stops=len(stops),
+            host_killed=sum(row['return_code'] == -9 for row in stops.values()),
+            host_timeouts=sum(row['return_code'] == 124 for row in stops.values()))
     (args.out / 'counts.json').write_text(json.dumps(totals, indent=2) + '\n')
     print(json.dumps(totals))
 

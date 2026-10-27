@@ -172,6 +172,11 @@ actual syscall return; an independent body proof does not imply a root load,
 and a zero return without a root proof does not admit the body. Missing load
 records, preparation stops and actual body rejections remain distinct.
 
+With `preparation_commands: true`, this completed-census reader also reads the
+last saved host compiler command. Killed tools and recorded host timeouts get
+separate failure classes. A later load or an independent body proof retains
+its own outcome. This flag adds no compiler attempt or verifier result.
+
 `tools/eval/whole_image/scope_input_replay.py` replays selected saved load
 preparations with their original closure, driver placement and frozen
 compiler. It retains the actual codegen input and compares the complete

@@ -1,0 +1,3 @@
+pattern,tests,returncode,host_only,new_compiler_calls,new_KVM_runs
+test_scope_*py,79,0,True,0,0
+test_open_image_watch.py,13,0,True,0,0

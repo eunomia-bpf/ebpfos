@@ -1,0 +1,137 @@
+unit_scope,scope,rank,stage,failure_class,functions,written_type_functions,unresolved_writer_functions,protocol_candidate_functions,examples,whole_image,post_A_D,recipe_policy
+originals,own,1,body not checked,unresolved_symbol,6520,,,,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish,True,False,direct recipe recorded
+originals,own,2,body not checked,uncompiled_callee,4396,,,,trace_event_raw_event_initcall_start;perf_trace_initcall_start;trace_event_raw_event_initcall_level,True,False,direct recipe recorded
+originals,own,3,compiler,types,2205,,,,__traceiter_initcall_start;__traceiter_initcall_level;__traceiter_initcall_finish,True,False,direct recipe recorded
+originals,own,4,compiler,assembly-requirements,2127,,,,trace_initcall_start_cb;do_mount_root;do_syscall_64,True,False,direct recipe recorded
+originals,own,5,verifier or load preparation,pointer_provenance,628,,,,split_fs_names;init_rootfs;early_initrdmem,True,False,direct recipe recorded
+originals,own,6,body not checked,load_entry,539,,,,decode_branch_type;intel_pmu_filter;bts_update,True,False,direct recipe recorded
+originals,own,7,body not checked,component_link,486,,,,__initstub__kmod_initramfs__455_784_populate_rootfsrootfs;populate_rootfs;amd_pmu_init,True,False,direct recipe recorded
+originals,own,8,verifier or load preparation,btf_prototype,111,,,,lpj_setup;hybrid_tsx_is_visible;arch_irq_stat_cpu,True,False,direct recipe recorded
+originals,own,9,verifier or load preparation,offset_bounds,99,,,,perf_assign_events;collect_event;perf_arch_instruction_pointer,True,False,direct recipe recorded
+originals,own,10,compiler,codegen,94,,,,initcall_blacklisted;perf_ibs_handle_irq;intel_pmu_drain_bts_buffer,True,False,direct recipe recorded
+originals,own,11,verifier or load preparation,loop_bound,88,,,,analyze_patch_site;__cyc2ns_read;cyc2ns_read_begin,True,False,direct recipe recorded
+originals,own,12,host preparation,host_killed,86,,,,process_irq_flag;bpf_task_work_schedule_resume;bpf_task_work_schedule_signal,True,False,direct recipe recorded
+originals,own,13,verifier or load preparation,return_abi,57,,,,gate_vma_name;amd_get_event_constraints_f15h;amd_get_event_constraints_f17h,True,False,direct recipe recorded
+originals,own,14,verifier or load preparation,memory_bounds,55,,,,set_init_arg;repair_env_string;intel_guest_get_msrs,True,False,direct recipe recorded
+originals,own,15,verifier or load preparation,verifier_limit,45,,,,xfeature_get_offset;ioperm_get;init_amd_cacheinfo,True,False,direct recipe recorded
+originals,own,16,body not checked,linked_types,30,,,,amd_pmu_lbr_hw_config;intel_pebs_constraints;__intel_pmu_pebs_enable,True,False,direct recipe recorded
+originals,own,17,verifier or load preparation,memory_write_authority,22,,,,idt_invalidate;default_init;collect_cpu_info,True,False,direct recipe recorded
+originals,own,18,host preparation,host_timeout,10,,,,do_basic_setup;acpi_boot_init;free_desc,True,False,direct recipe recorded
+originals,own,19,verifier or load preparation,global_linkage,8,,,,intel_pebs_isolation_quirk;ftrace_kill;ftrace_reset_array_ops,True,False,direct recipe recorded
+originals,own,20,verifier or load preparation,btf_metadata,7,,,,sched_idle_set_state;enqueue_pushable_dl_task;swiotlb_dev_init,True,False,direct recipe recorded
+originals,own,21,verifier or load preparation,memory_alignment,7,,,,tracer_tracing_disable;tracer_tracing_enable;bpf_prog_inc_not_zero,True,False,direct recipe recorded
+originals,own,22,verifier or load preparation,field_authority,5,,,,cyc2ns_init_secondary_cpus;hrtimers_cpu_starting;get_callchain_entry,True,False,direct recipe recorded
+originals,own,23,verifier or load preparation,no_diagnostic,5,,,,bpf_local_irq_restore;bpf_local_irq_save;match_number,True,False,direct recipe recorded
+originals,own,24,verifier or load preparation,other,5,,,,hrtimer_update_next_event;llist_del_first_this;llist_del_first,True,False,direct recipe recorded
+originals,own,25,body not checked,blocked_subprogram,4,,,,xstate_calculate_size;get_xsave_addr;__raw_xsave_addr,True,False,direct recipe recorded
+originals,own,26,body not checked,global_linkage,2,,,,init_dl_rq;clockevents_config,True,False,direct recipe recorded
+originals,own,27,body not checked,linked_codegen,2,,,,btf_parse_struct_metas;ebpfos_kprog_component_filter,True,False,direct recipe recorded
+originals,own,28,verifier or load preparation,stack,2,,,,zlib_inflate_table;ip6_addr_string,True,False,direct recipe recorded
+originals,own,29,body not checked,other,1,,,,acpi_ut_check_and_repair_ascii,True,False,direct recipe recorded
+originals,own,30,verifier or load preparation,no_diagnostic_store,1,,,,__hrtimer_setup,True,False,direct recipe recorded
+originals,load,1,verifier or load preparation,unresolved_symbol,6520,,,,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish,True,False,direct recipe recorded
+originals,load,2,verifier or load preparation,uncompiled_callee,4396,,,,trace_event_raw_event_initcall_start;perf_trace_initcall_start;trace_event_raw_event_initcall_level,True,False,direct recipe recorded
+originals,load,3,compiler,types,2205,,,,__traceiter_initcall_start;__traceiter_initcall_level;__traceiter_initcall_finish,True,False,direct recipe recorded
+originals,load,4,compiler,assembly-requirements,2127,,,,trace_initcall_start_cb;do_mount_root;do_syscall_64,True,False,direct recipe recorded
+originals,load,5,verifier or load preparation,pointer_provenance,864,,,,loglevel;split_fs_names;init_rootfs,True,False,direct recipe recorded
+originals,load,6,verifier or load preparation,component_link,486,,,,__initstub__kmod_initramfs__455_784_populate_rootfsrootfs;populate_rootfs;amd_pmu_init,True,False,direct recipe recorded
+originals,load,7,verifier or load preparation,btf_prototype,444,,,,root_delay_setup;lpj_setup;intel_pmu_filter,True,False,direct recipe recorded
+originals,load,8,verifier or load preparation,loop_bound,163,,,,vsyscall_setup;analyze_patch_site;tsc_read_refs,True,False,direct recipe recorded
+originals,load,9,verifier or load preparation,offset_bounds,108,,,,perf_assign_events;collect_event;perf_arch_instruction_pointer,True,False,direct recipe recorded
+originals,load,10,compiler,codegen,94,,,,initcall_blacklisted;perf_ibs_handle_irq;intel_pmu_drain_bts_buffer,True,False,direct recipe recorded
+originals,load,11,host preparation,host_killed,86,,,,process_irq_flag;bpf_task_work_schedule_resume;bpf_task_work_schedule_signal,True,False,direct recipe recorded
+originals,load,12,verifier or load preparation,verifier_limit,83,,,,__native_tlb_flush_global;xfeature_get_offset;xstate_calculate_size,True,False,direct recipe recorded
+originals,load,13,verifier or load preparation,memory_bounds,64,,,,set_init_arg;repair_env_string;intel_guest_get_msrs,True,False,direct recipe recorded
+originals,load,14,verifier or load preparation,return_abi,63,,,,gate_vma_name;amd_get_event_constraints_f15h;amd_get_event_constraints_f17h,True,False,direct recipe recorded
+originals,load,15,verifier or load preparation,linked_types,30,,,,amd_pmu_lbr_hw_config;intel_pebs_constraints;__intel_pmu_pebs_enable,True,False,direct recipe recorded
+originals,load,16,verifier or load preparation,memory_write_authority,23,,,,idt_invalidate;default_init;collect_cpu_info,True,False,direct recipe recorded
+originals,load,17,verifier or load preparation,no_diagnostic,16,,,,__apply_relocation;bpf_local_irq_restore;bpf_local_irq_save,True,False,direct recipe recorded
+originals,load,18,verifier or load preparation,call_structure,15,,,,get_cpu_cap;clear_cpu_cap;do_clear_cpu_cap,True,False,direct recipe recorded
+originals,load,19,host preparation,host_timeout,10,,,,do_basic_setup;acpi_boot_init;free_desc,True,False,direct recipe recorded
+originals,load,20,verifier or load preparation,btf_metadata,9,,,,sched_idle_set_state;enqueue_pushable_dl_task;rcu_segcblist_advance,True,False,direct recipe recorded
+originals,load,21,verifier or load preparation,global_linkage,8,,,,intel_pebs_isolation_quirk;ftrace_kill;ftrace_reset_array_ops,True,False,direct recipe recorded
+originals,load,22,verifier or load preparation,other,8,,,,i8259A_suspend;l1d_flush_parse_cmdline;hrtimer_update_next_event,True,False,direct recipe recorded
+originals,load,23,verifier or load preparation,field_authority,7,,,,cyc2ns_init_secondary_cpus;init_scattered_cpuid_features;init_rt_rq,True,False,direct recipe recorded
+originals,load,24,verifier or load preparation,memory_alignment,7,,,,tracer_tracing_disable;tracer_tracing_enable;bpf_prog_inc_not_zero,True,False,direct recipe recorded
+originals,load,25,verifier or load preparation,stack,3,,,,sync_regs;zlib_inflate_table;ip6_addr_string,True,False,direct recipe recorded
+originals,load,26,verifier or load preparation,linked_codegen,2,,,,btf_parse_struct_metas;ebpfos_kprog_component_filter,True,False,direct recipe recorded
+originals,load,27,root load not recorded,independent_body_proof,1,,,,cpufreq_frequency_table_verify,True,False,direct recipe recorded
+originals,load,28,verifier or load preparation,no_diagnostic_store,1,,,,__hrtimer_setup,True,False,direct recipe recorded
+helpers,own,1,body not checked,uncompiled_callee,209,,,,preempt_schedule_notrace_thunk;__ebpfos_callback_3;__ebpfos_callback_4,True,False,direct recipe recorded
+helpers,own,2,body not checked,unresolved_symbol,131,,,,preempt_schedule_thunk;__ebpfos_callback_22;__ebpfos_callback_23,True,False,direct recipe recorded
+helpers,own,3,compiler,types,64,,,,__ebpfos_callback_0;__ebpfos_callback_1;__ebpfos_callback_2,True,False,direct recipe recorded
+helpers,own,4,compiler,assembly-requirements,61,,,,__ebpfos_callback_15;__ebpfos_callback_41;__ebpfos_callback_43,True,False,direct recipe recorded
+helpers,own,5,body not checked,component_link,30,,,,__ebpfos_callback_95;__ebpfos_callback_96;__ebpfos_callback_97,True,False,direct recipe recorded
+helpers,own,6,body not checked,load_entry,28,,,,__memcpy;copy_page;copy_to_nontemporal,True,False,direct recipe recorded
+helpers,own,7,verifier or load preparation,pointer_provenance,26,,,,blake2s_compress_avx512;blake2s_compress_ssse3;sha256_transform_ssse3,True,False,direct recipe recorded
+helpers,own,8,compiler,codegen,17,,,,sha256_transform_rorx;__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001;__get_user_1,True,False,direct recipe recorded
+helpers,own,9,verifier or load preparation,offset_bounds,3,,,,__ebpfos_callback_285;__ebpfos_callback_286;__ebpfos_constant_args_proc_get_long_4_5_0,True,False,direct recipe recorded
+helpers,own,10,verifier or load preparation,memory_bounds,2,,,,__ebpfos_callback_146;__ebpfos_callback_147,True,False,direct recipe recorded
+helpers,load,1,verifier or load preparation,uncompiled_callee,209,,,,preempt_schedule_notrace_thunk;__ebpfos_callback_3;__ebpfos_callback_4,True,False,direct recipe recorded
+helpers,load,2,verifier or load preparation,unresolved_symbol,131,,,,preempt_schedule_thunk;__ebpfos_callback_22;__ebpfos_callback_23,True,False,direct recipe recorded
+helpers,load,3,compiler,types,64,,,,__ebpfos_callback_0;__ebpfos_callback_1;__ebpfos_callback_2,True,False,direct recipe recorded
+helpers,load,4,compiler,assembly-requirements,61,,,,__ebpfos_callback_15;__ebpfos_callback_41;__ebpfos_callback_43,True,False,direct recipe recorded
+helpers,load,5,verifier or load preparation,component_link,30,,,,__ebpfos_callback_95;__ebpfos_callback_96;__ebpfos_callback_97,True,False,direct recipe recorded
+helpers,load,6,verifier or load preparation,pointer_provenance,29,,,,blake2s_compress_avx512;blake2s_compress_ssse3;sha256_transform_ssse3,True,False,direct recipe recorded
+helpers,load,7,verifier or load preparation,btf_prototype,25,,,,__memcpy;copy_page;copy_to_nontemporal,True,False,direct recipe recorded
+helpers,load,8,compiler,codegen,17,,,,sha256_transform_rorx;__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001;__get_user_1,True,False,direct recipe recorded
+helpers,load,9,verifier or load preparation,offset_bounds,3,,,,__ebpfos_callback_285;__ebpfos_callback_286;__ebpfos_constant_args_proc_get_long_4_5_0,True,False,direct recipe recorded
+helpers,load,10,verifier or load preparation,memory_bounds,2,,,,__ebpfos_callback_146;__ebpfos_callback_147,True,False,direct recipe recorded
+all,own,1,body not checked,unresolved_symbol,6651,,,,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish,True,False,direct recipe recorded
+all,own,2,body not checked,uncompiled_callee,4605,,,,trace_event_raw_event_initcall_start;perf_trace_initcall_start;trace_event_raw_event_initcall_level,True,False,direct recipe recorded
+all,own,3,compiler,types,2269,,,,__traceiter_initcall_start;__traceiter_initcall_level;__traceiter_initcall_finish,True,False,direct recipe recorded
+all,own,4,compiler,assembly-requirements,2188,,,,trace_initcall_start_cb;do_mount_root;do_syscall_64,True,False,direct recipe recorded
+all,own,5,verifier or load preparation,pointer_provenance,654,,,,split_fs_names;init_rootfs;early_initrdmem,True,False,direct recipe recorded
+all,own,6,body not checked,load_entry,567,,,,decode_branch_type;intel_pmu_filter;bts_update,True,False,direct recipe recorded
+all,own,7,body not checked,component_link,516,,,,__initstub__kmod_initramfs__455_784_populate_rootfsrootfs;populate_rootfs;amd_pmu_init,True,False,direct recipe recorded
+all,own,8,compiler,codegen,111,,,,initcall_blacklisted;perf_ibs_handle_irq;intel_pmu_drain_bts_buffer,True,False,direct recipe recorded
+all,own,9,verifier or load preparation,btf_prototype,111,,,,lpj_setup;hybrid_tsx_is_visible;arch_irq_stat_cpu,True,False,direct recipe recorded
+all,own,10,verifier or load preparation,offset_bounds,102,,,,perf_assign_events;collect_event;perf_arch_instruction_pointer,True,False,direct recipe recorded
+all,own,11,verifier or load preparation,loop_bound,88,,,,analyze_patch_site;__cyc2ns_read;cyc2ns_read_begin,True,False,direct recipe recorded
+all,own,12,host preparation,host_killed,86,,,,process_irq_flag;bpf_task_work_schedule_resume;bpf_task_work_schedule_signal,True,False,direct recipe recorded
+all,own,13,verifier or load preparation,memory_bounds,57,,,,set_init_arg;repair_env_string;intel_guest_get_msrs,True,False,direct recipe recorded
+all,own,14,verifier or load preparation,return_abi,57,,,,gate_vma_name;amd_get_event_constraints_f15h;amd_get_event_constraints_f17h,True,False,direct recipe recorded
+all,own,15,verifier or load preparation,verifier_limit,45,,,,xfeature_get_offset;ioperm_get;init_amd_cacheinfo,True,False,direct recipe recorded
+all,own,16,body not checked,linked_types,30,,,,amd_pmu_lbr_hw_config;intel_pebs_constraints;__intel_pmu_pebs_enable,True,False,direct recipe recorded
+all,own,17,verifier or load preparation,memory_write_authority,22,,,,idt_invalidate;default_init;collect_cpu_info,True,False,direct recipe recorded
+all,own,18,host preparation,host_timeout,10,,,,do_basic_setup;acpi_boot_init;free_desc,True,False,direct recipe recorded
+all,own,19,verifier or load preparation,global_linkage,8,,,,intel_pebs_isolation_quirk;ftrace_kill;ftrace_reset_array_ops,True,False,direct recipe recorded
+all,own,20,verifier or load preparation,btf_metadata,7,,,,sched_idle_set_state;enqueue_pushable_dl_task;swiotlb_dev_init,True,False,direct recipe recorded
+all,own,21,verifier or load preparation,memory_alignment,7,,,,tracer_tracing_disable;tracer_tracing_enable;bpf_prog_inc_not_zero,True,False,direct recipe recorded
+all,own,22,verifier or load preparation,field_authority,5,,,,cyc2ns_init_secondary_cpus;hrtimers_cpu_starting;get_callchain_entry,True,False,direct recipe recorded
+all,own,23,verifier or load preparation,no_diagnostic,5,,,,bpf_local_irq_restore;bpf_local_irq_save;match_number,True,False,direct recipe recorded
+all,own,24,verifier or load preparation,other,5,,,,hrtimer_update_next_event;llist_del_first_this;llist_del_first,True,False,direct recipe recorded
+all,own,25,body not checked,blocked_subprogram,4,,,,xstate_calculate_size;get_xsave_addr;__raw_xsave_addr,True,False,direct recipe recorded
+all,own,26,body not checked,global_linkage,2,,,,init_dl_rq;clockevents_config,True,False,direct recipe recorded
+all,own,27,body not checked,linked_codegen,2,,,,btf_parse_struct_metas;ebpfos_kprog_component_filter,True,False,direct recipe recorded
+all,own,28,verifier or load preparation,stack,2,,,,zlib_inflate_table;ip6_addr_string,True,False,direct recipe recorded
+all,own,29,body not checked,other,1,,,,acpi_ut_check_and_repair_ascii,True,False,direct recipe recorded
+all,own,30,verifier or load preparation,no_diagnostic_store,1,,,,__hrtimer_setup,True,False,direct recipe recorded
+all,load,1,verifier or load preparation,unresolved_symbol,6651,,,,trace_raw_output_initcall_start;trace_raw_output_initcall_level;trace_raw_output_initcall_finish,True,False,direct recipe recorded
+all,load,2,verifier or load preparation,uncompiled_callee,4605,,,,trace_event_raw_event_initcall_start;perf_trace_initcall_start;trace_event_raw_event_initcall_level,True,False,direct recipe recorded
+all,load,3,compiler,types,2269,,,,__traceiter_initcall_start;__traceiter_initcall_level;__traceiter_initcall_finish,True,False,direct recipe recorded
+all,load,4,compiler,assembly-requirements,2188,,,,trace_initcall_start_cb;do_mount_root;do_syscall_64,True,False,direct recipe recorded
+all,load,5,verifier or load preparation,pointer_provenance,893,,,,loglevel;split_fs_names;init_rootfs,True,False,direct recipe recorded
+all,load,6,verifier or load preparation,component_link,516,,,,__initstub__kmod_initramfs__455_784_populate_rootfsrootfs;populate_rootfs;amd_pmu_init,True,False,direct recipe recorded
+all,load,7,verifier or load preparation,btf_prototype,469,,,,root_delay_setup;lpj_setup;intel_pmu_filter,True,False,direct recipe recorded
+all,load,8,verifier or load preparation,loop_bound,163,,,,vsyscall_setup;analyze_patch_site;tsc_read_refs,True,False,direct recipe recorded
+all,load,9,compiler,codegen,111,,,,initcall_blacklisted;perf_ibs_handle_irq;intel_pmu_drain_bts_buffer,True,False,direct recipe recorded
+all,load,10,verifier or load preparation,offset_bounds,111,,,,perf_assign_events;collect_event;perf_arch_instruction_pointer,True,False,direct recipe recorded
+all,load,11,host preparation,host_killed,86,,,,process_irq_flag;bpf_task_work_schedule_resume;bpf_task_work_schedule_signal,True,False,direct recipe recorded
+all,load,12,verifier or load preparation,verifier_limit,83,,,,__native_tlb_flush_global;xfeature_get_offset;xstate_calculate_size,True,False,direct recipe recorded
+all,load,13,verifier or load preparation,memory_bounds,66,,,,set_init_arg;repair_env_string;intel_guest_get_msrs,True,False,direct recipe recorded
+all,load,14,verifier or load preparation,return_abi,63,,,,gate_vma_name;amd_get_event_constraints_f15h;amd_get_event_constraints_f17h,True,False,direct recipe recorded
+all,load,15,verifier or load preparation,linked_types,30,,,,amd_pmu_lbr_hw_config;intel_pebs_constraints;__intel_pmu_pebs_enable,True,False,direct recipe recorded
+all,load,16,verifier or load preparation,memory_write_authority,23,,,,idt_invalidate;default_init;collect_cpu_info,True,False,direct recipe recorded
+all,load,17,verifier or load preparation,no_diagnostic,16,,,,__apply_relocation;bpf_local_irq_restore;bpf_local_irq_save,True,False,direct recipe recorded
+all,load,18,verifier or load preparation,call_structure,15,,,,get_cpu_cap;clear_cpu_cap;do_clear_cpu_cap,True,False,direct recipe recorded
+all,load,19,host preparation,host_timeout,10,,,,do_basic_setup;acpi_boot_init;free_desc,True,False,direct recipe recorded
+all,load,20,verifier or load preparation,btf_metadata,9,,,,sched_idle_set_state;enqueue_pushable_dl_task;rcu_segcblist_advance,True,False,direct recipe recorded
+all,load,21,verifier or load preparation,global_linkage,8,,,,intel_pebs_isolation_quirk;ftrace_kill;ftrace_reset_array_ops,True,False,direct recipe recorded
+all,load,22,verifier or load preparation,other,8,,,,i8259A_suspend;l1d_flush_parse_cmdline;hrtimer_update_next_event,True,False,direct recipe recorded
+all,load,23,verifier or load preparation,field_authority,7,,,,cyc2ns_init_secondary_cpus;init_scattered_cpuid_features;init_rt_rq,True,False,direct recipe recorded
+all,load,24,verifier or load preparation,memory_alignment,7,,,,tracer_tracing_disable;tracer_tracing_enable;bpf_prog_inc_not_zero,True,False,direct recipe recorded
+all,load,25,verifier or load preparation,stack,3,,,,sync_regs;zlib_inflate_table;ip6_addr_string,True,False,direct recipe recorded
+all,load,26,verifier or load preparation,linked_codegen,2,,,,btf_parse_struct_metas;ebpfos_kprog_component_filter,True,False,direct recipe recorded
+all,load,27,root load not recorded,independent_body_proof,1,,,,cpufreq_frequency_table_verify,True,False,direct recipe recorded
+all,load,28,verifier or load preparation,no_diagnostic_store,1,,,,__hrtimer_setup,True,False,direct recipe recorded

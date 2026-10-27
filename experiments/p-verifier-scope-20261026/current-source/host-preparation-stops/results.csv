@@ -1,0 +1,4 @@
+scope,functions,compiled,own_body_admitted,root_load_successes,host_preparation_stops,killed_host_commands,timed_out_host_commands,host_stops_with_body_proof,host_stops_with_body_rejection,verdict_changes,new_compiler_calls,new_KVM_runs,whole_image_option_gains_measured
+originals,20965,16539,3318,3122,96,86,10,0,0,0,0,0,False
+helpers,629,487,58,58,0,0,0,0,0,0,0,0,False
+all,21594,17026,3376,3180,96,86,10,0,0,0,0,0,False

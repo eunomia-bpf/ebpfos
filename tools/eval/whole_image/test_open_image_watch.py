@@ -65,13 +65,14 @@ class Cadence(unittest.TestCase):
            row('tools/eval/whole_image/owned_rows.py',b'owned-git-hunks')+
            row('tools/eval/whole_image/scope_rank.py',b'finished-scope-ranking')+
            row('tools/eval/whole_image/scope_interval.py',b'saved-scope-comparisons')+
+           row('tools/eval/whole_image/scope_failures.py',b'saved-failure-command-reader')+
            row('tools/eval/whole_image/retire_eval_raw.py',b'recursive-data-retirement')+
            row('tools/eval/whole_image/scheduler_current_gap.py',b'saved-scheduler-link-join')+
            row('tools/eval/whole_image/test_linked_coverage.py',b'test'))
   self.assertEqual(watch.compiler_entries(compiler+reports),watch.compiler_entries(compiler))
   self.assertNotEqual(watch.compiler_entries(compiler),watch.compiler_entries(row('tools/componentizer/native_set/native_pointer_contracts.h',b'changed')))
  def test_actual_receipt_commits_do_not_schedule_a_compiler_epoch(self):
-  for revision in ['d67df550d','70d259d82','0ccf95c3bc','bebf25e83b']:
+  for revision in ['d67df550d','70d259d82','0ccf95c3bc','bebf25e83b','eeccb81b2d']:
    import subprocess
    parent=subprocess.check_output(['git','rev-parse',revision+'^'],cwd=watch.ROOT,text=True).strip()
    self.assertEqual(watch.compiler_key(parent),watch.compiler_key(revision))

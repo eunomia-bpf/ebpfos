@@ -6,10 +6,90 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from scope_failures import observed_option, rank, writer_coverage, recipe_policy, census_rows
+from scope_failures import observed_option, rank, writer_coverage, recipe_policy, census_rows, preparation_stops
+from zipfile import ZipFile, ZIP_STORED
 
 
 class ScopeFailures(unittest.TestCase):
+    def test_host_commands_do_not_override_later_stages_or_completed_loads(self):
+        with tempfile.TemporaryDirectory(dir='/var/tmp') as directory:
+            root = Path(directory)
+            rows = [dict(id=i, function=str(i), compiled=i != 5, rc=-13 if i == 4 else None)
+                    for i in range(1, 7)]
+            with ZipFile(root/'link.zip', 'w', compression=ZIP_STORED) as archive:
+                for index, stage, code, text in [(1, 'compiled-dependencies', -9, ''),
+                        (2, 'driver', 124, 'BATCH_TIMEOUT'),
+                        (3, 'compiled-dependencies', -9, ''), (3, 'driver', 0, ''),
+                        (4, 'driver', -9, ''), (5, 'driver', -9, ''),
+                        (6, 'driver', 124, 'ordinary tool exit')]:
+                    data = (json.dumps(dict(argv=['compiler'], rc=code))+'\n'+text).encode()
+                    archive.writestr(f'{index}/{stage}.gz', gzip.compress(data))
+            stops = preparation_stops(root, rows, [])
+            self.assertEqual(set(stops), {1, 2})
+            self.assertEqual(stops[1]['failure_class'], 'host_killed')
+            self.assertEqual(stops[2]['failure_class'], 'host_timeout')
+            self.assertFalse(stops[1]['command_is_verifier_rejection'])
+
+    def test_host_stop_preserves_body_proof_from_another_load(self):
+        row = dict(function='body', compiled=True, rc=None, own_body_verdict='admitted',
+                   verification='admitted', host_preparation_stop=dict(failure_class='host_killed'))
+        ranked, candidates, totals = rank([row])
+        self.assertEqual(totals['own_admitted'], 1)
+        self.assertEqual([(r['scope'], r['stage'], r['failure_class']) for r in ranked],
+                         [('load', 'host preparation', 'host_killed')])
+        self.assertEqual(candidates, [])
+
+    def test_host_stop_does_not_replace_a_real_body_rejection(self):
+        row = dict(function='body', compiled=True, rc=None, own_body_verdict='rejected',
+                   verifier_class='pointer_provenance', verifier_message='actual pointer rejection',
+                   host_preparation_stop=dict(failure_class='host_timeout'))
+        ranked, _, _ = rank([row])
+        own = next(r for r in ranked if r['scope'] == 'own')
+        loaded = next(r for r in ranked if r['scope'] == 'load')
+        self.assertEqual(own['failure_class'], 'pointer_provenance')
+        self.assertEqual(loaded['failure_class'], 'host_timeout')
+
+    def test_unchecked_host_stop_does_not_infer_loop_or_field_reliance(self):
+        row = dict(function='body', compiled=True, rc=None, own_body_verdict='not_checked',
+                   verifier_message='infinite loop; pointer store: field authority missing',
+                   host_preparation_stop=dict(failure_class='host_timeout'))
+        ranked, candidates, totals = rank([row])
+        self.assertEqual({r['stage'] for r in ranked}, {'host preparation'})
+        self.assertEqual(candidates, [])
+        self.assertEqual(totals['functions'], 1)
+
+    def test_actual_load_supersedes_an_earlier_host_stop(self):
+        row = dict(function='body', compiled=True, rc=-2, own_body_verdict='not_checked',
+                   verifier_class='unresolved_symbol', verifier_message='actual load refusal',
+                   host_preparation_stop=dict(failure_class='host_killed'))
+        ranked, _, _ = rank([row])
+        self.assertEqual({r['failure_class'] for r in ranked}, {'unresolved_symbol'})
+
+    def test_completed_census_command_report_preserves_default_counts(self):
+        with tempfile.TemporaryDirectory(dir='/var/tmp') as directory:
+            root = Path(directory)
+            row = dict(id=1, function='body', compiled=True, own_body_verdict='not_checked',
+                       verification='link_failure', verifier_class='component_link')
+            for leaf, value in [('summary.json.gz', dict(denominator=1, measured=1)),
+                                ('identity.json.gz', dict(lowering_stages=[]))]:
+                (root/leaf).write_bytes(gzip.compress(json.dumps(value).encode()))
+            (root/'per-function.jsonl.gz').write_bytes(gzip.compress((json.dumps(row)+'\n').encode()))
+            folder = root/'link/1'; folder.mkdir(parents=True)
+            (folder/'driver.gz').write_bytes(gzip.compress(b'{"rc":124}\nBATCH_TIMEOUT\n'))
+            results = []
+            for flag in [False, True]:
+                config = root/'config.json'
+                config.write_text(json.dumps(dict(census=str(root), applied_options='',
+                                                  preparation_commands=flag)))
+                out = root/str(flag)
+                subprocess.run([sys.executable, str(Path(__file__).with_name('scope_failures.py')),
+                    '--config', str(config), '--out', str(out)], check=True, capture_output=True)
+                results.append(json.loads((out/'counts.json').read_text()))
+            self.assertNotIn('host_preparation_stops', results[0])
+            self.assertEqual(results[1]['host_timeouts'], 1)
+            for key in ['functions', 'compiled', 'own_admitted', 'load_admitted']:
+                self.assertEqual(results[0].get(key, 0), results[1].get(key, 0))
+
     def test_actual_load_return_is_separate_from_independent_body_proof(self):
         rows = [dict(function='other_load', compiled=True, rc=None,
                      own_body_verdict='admitted', verification='admitted'),
