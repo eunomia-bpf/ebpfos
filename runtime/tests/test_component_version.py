@@ -52,10 +52,14 @@ def test_incomplete_and_extra_programs_refuse_before_load(artifacts):
 def test_unsupported_scope_never_falls_back_to_global(artifacts):
     work, library = artifacts
     with ComponentVersion(COMPONENT, work/'same.o', library=library) as version:
-        for scope in ['cgroup', 'object']:
+        for scope in ['object']:
             with pytest.raises(OSError) as failure:
                 version.bind(scope=scope)
             assert failure.value.errno == errno.EOPNOTSUPP
+        with pytest.raises(ValueError, match='cgroup path'):
+            version.bind(scope='cgroup')
+        with pytest.raises(ValueError, match='requires cgroup scope'):
+            version.bind(cgroup='/sys/fs/cgroup')
         assert all(row['fd'] == -1 for row in version.programs())
 
 

@@ -1,0 +1,17 @@
+run,phase,member,calls
+kvm01/objects,api_first,__x64_sys_getpgid,5
+kvm01/objects,api_first,__x64_sys_getsid,5
+kvm01/objects,api_second,__x64_sys_getpgid,6
+kvm01/objects,api_second,__x64_sys_getsid,6
+kvm01/objects,command_first,__x64_sys_getpgid,2
+kvm01/objects,command_first,__x64_sys_getsid,2
+kvm01/objects,command_second,__x64_sys_getpgid,2
+kvm01/objects,command_second,__x64_sys_getsid,2
+global01/objects,api_first,rt_component_a,5
+global01/objects,api_first,rt_component_b,5
+global01/objects,api_second,rt_component_a,10
+global01/objects,api_second,rt_component_b,10
+global01/objects,cli_first,rt_component_a,5
+global01/objects,cli_first,rt_component_b,5
+global01/objects,cli_second,rt_component_a,15
+global01/objects,cli_second,rt_component_b,15

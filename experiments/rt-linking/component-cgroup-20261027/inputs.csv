@@ -1,0 +1,11 @@
+path,bytes,sha256
+/workspaces/rt-inputs/component-cgroup-20261027/libcomponent.so,703080,204be4812bea255d5718ed129da429e44cd0420bb28571da186bfb2e513077ce
+/workspaces/rt-inputs/component-cgroup-20261027/libobserver.so,672256,f78cbf3d87ed541dfcdf1025df2a5adfe78fb2b33207c74f8093e73bc4879eb9
+/workspaces/rt-inputs/component-cgroup-20261027/first.o,6088,b279606f3f0269aff0f4aa760aa197fb42531eee63bd3987048cb84369c91656
+/workspaces/rt-inputs/component-cgroup-20261027/second.o,6088,603ea80fa420854a1d374d5b4d269201b6ad5807d4641561a9cb487af3d1e89f
+/workspaces/rt-inputs/component-cgroup-20261027/fixture.bc,4984,a6951a392c878ba878d07149c344e105a4441b8a882b76bc8d8a8f349b3438e6
+/workspaces/rt-inputs/component-cgroup-20261027/catalog.json.gz,615,1262b5b8fe677c943ab14f4e0373a52e2117c953ad4081242b2dc6b4eb8e284f
+/workspaces/rt-inputs/component-cgroup-20261027/observer.o,5728,7048f4b8c63a11e90dc3d3448cf60b187107bb88e47f622db12dce69d00a6637
+/workspaces/rt-inputs/component-cgroup-20261027/python-runtime.tar.gz,12876765,36cddf05351081283aafc0b2c58482327c3514dcfce96154ac0e5d6907f8e12d
+/workspaces/v-inputs/cgroup-entry-20261027/bzImage,3257344,7c49c3207e59a425a59beb2a519a134f83d9abf094f8de0268b24a7d8e83fb34
+/workspaces/v-inputs/entry-link-20261027/bzImage,3257344,42fdb74745d3e6c7fcfac9da3e1fc746650727852f05dddb9a86f33e03a777dc

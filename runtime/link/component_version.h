@@ -23,14 +23,15 @@ size_t rt_component_version_count(const struct rt_component_version *version);
 const char *rt_component_version_member(const struct rt_component_version *version, size_t index);
 int rt_component_version_program(const struct rt_component_version *version, size_t index);
 int rt_component_version_link(struct rt_component_version *version, const char *module);
+int rt_component_version_bind_cgroup(struct rt_component_version *version, const char *directory);
 int rt_component_version_update(struct rt_component_version *version, int link,
                                 const struct rt_component_version *expected);
 int rt_component_link_open(const char *pin);
 int rt_component_link_pin(int link, const char *pin);
 int rt_component_link_detach(int link);
 int rt_component_link_info(int link, uint32_t *targets, uint32_t *programs,
-                           uint32_t *count, uint32_t *revision, uint32_t *detached,
-                           uint32_t *btf_object_id);
+                           uint32_t *count, uint64_t *revision, uint32_t *detached,
+                           uint32_t *btf_object_id, uint64_t *cgroup_id);
 int rt_component_program_info(int fd, uint32_t *id, uint32_t *type);
 const char *rt_component_program_type(uint32_t type);
 const char *rt_component_libbpf_version(void);

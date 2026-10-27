@@ -1,0 +1,4 @@
+run,checks,failed_checks,observations,jit_calls,controller_rc,complete
+kvm01/oracle,7,0,5,0,0,1
+kvm01/objects,55,0,27,30,0,1
+global01/objects,93,0,60,70,0,1

@@ -1,4 +1,4 @@
-"""Component BPF objects and global entry links through the libbpf C library."""
+"""Component BPF objects and global/cgroup entry links through the libbpf C library."""
 import ctypes as C
 import errno
 import fcntl
@@ -63,6 +63,8 @@ def _library(path=None):
     lib.rt_component_version_program.restype = C.c_int
     lib.rt_component_version_link.argtypes = [pointer, C.c_char_p]
     lib.rt_component_version_link.restype = C.c_int
+    lib.rt_component_version_bind_cgroup.argtypes = [pointer, C.c_char_p]
+    lib.rt_component_version_bind_cgroup.restype = C.c_int
     lib.rt_component_version_update.argtypes = [pointer, C.c_int, pointer]
     lib.rt_component_version_update.restype = C.c_int
     lib.rt_component_link_open.argtypes = [C.c_char_p]
@@ -71,7 +73,7 @@ def _library(path=None):
     lib.rt_component_link_pin.restype = C.c_int
     lib.rt_component_link_detach.argtypes = [C.c_int]
     lib.rt_component_link_detach.restype = C.c_int
-    lib.rt_component_link_info.argtypes = [C.c_int, u32, u32, u32, u32, u32, u32]
+    lib.rt_component_link_info.argtypes = [C.c_int, u32, u32, u32, C.POINTER(C.c_uint64), u32, u32, C.POINTER(C.c_uint64)]
     lib.rt_component_link_info.restype = C.c_int
     lib.rt_component_program_info.argtypes = [C.c_int, u32, u32]
     lib.rt_component_program_info.restype = C.c_int
@@ -154,9 +156,15 @@ class ComponentVersion:
     def link(self, *, module=None):
         return ComponentLink(_check(self.lib.rt_component_version_link(self._open(), _text(module))), self.lib)
 
-    def bind(self, *, scope='global', module=None):
+    def bind(self, *, scope='global', module=None, cgroup=None):
+        if scope == 'cgroup':
+            if cgroup is None or module is not None:
+                raise ValueError('cgroup binding requires a cgroup path and vmlinux targets')
+            return ComponentLink(_check(self.lib.rt_component_version_bind_cgroup(self._open(), _text(cgroup))), self.lib)
         if scope != 'global':
             raise OSError(errno.EOPNOTSUPP, 'unsupported component binding scope: '+scope)
+        if cgroup is not None:
+            raise ValueError('a cgroup path requires cgroup scope')
         return self.link(module=module)
 
     @property
@@ -199,11 +207,12 @@ class ComponentLink:
             os.unlink(pin)
 
     def info(self):
-        count, revision, detached, source = C.c_uint32(), C.c_uint32(), C.c_uint32(), C.c_uint32()
+        count, revision, detached, source = C.c_uint32(), C.c_uint64(), C.c_uint32(), C.c_uint32()
+        cgroup = C.c_uint64()
         function = self.lib.rt_component_link_info
-        _check(function(self.fd, None, None, C.byref(count), C.byref(revision), C.byref(detached), C.byref(source)))
+        _check(function(self.fd, None, None, C.byref(count), C.byref(revision), C.byref(detached), C.byref(source), C.byref(cgroup)))
         targets, programs = (C.c_uint32 * count.value)(), (C.c_uint32 * count.value)()
-        _check(function(self.fd, targets, programs, C.byref(count), C.byref(revision), C.byref(detached), C.byref(source)))
+        _check(function(self.fd, targets, programs, C.byref(count), C.byref(revision), C.byref(detached), C.byref(source), C.byref(cgroup)))
         return dict(count=count.value, revision=revision.value, detached=bool(detached.value),
-                    source_btf_id=source.value,
+                    source_btf_id=source.value, cgroup_id=cgroup.value,
                     members=[dict(target_btf_id=t, program_id=p) for t, p in zip(targets, programs)])

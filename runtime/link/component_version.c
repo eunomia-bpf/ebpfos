@@ -193,7 +193,7 @@ static int entry_programs(const struct rt_component_version *v, int **out)
  for (size_t i = 0; i < v->count; ++i) if (v->members[i].entry) programs[n++] = v->members[i].fd;
  *out = programs;return 0;
 }
-int rt_component_version_link(struct rt_component_version *v, const char *module)
+static int create_link(struct rt_component_version *v, const char *module, int cgroup)
 {
  struct btf *base = btf__load_vmlinux_btf(), *types = NULL;
  uint32_t *targets = NULL, id = 0;int btffd = 0, *programs = NULL, error;
@@ -220,9 +220,18 @@ int rt_component_version_link(struct rt_component_version *v, const char *module
  }
  LIBBPF_OPTS(bpf_link_create_opts, options,
   .entry.count = v->entry_count,.entry.target_btf_ids = targets,.entry.prog_fds = programs);
- error = bpf_link_create(0,btffd,BPF_TRACE_ENTRY,&options);
+ error = bpf_link_create(0,cgroup >= 0 ? cgroup : btffd,
+                         cgroup >= 0 ? BPF_CGROUP_ENTRY : BPF_TRACE_ENTRY,&options);
 done:
  if (btffd > 0) close(btffd);btf__free(types);btf__free(base);free(targets);free(programs);return error;
+}
+int rt_component_version_link(struct rt_component_version *v, const char *module)
+{ return create_link(v,module,-1); }
+int rt_component_version_bind_cgroup(struct rt_component_version *v, const char *directory)
+{
+ int fd = open(directory,O_RDONLY|O_DIRECTORY|O_CLOEXEC);
+ if (fd < 0) return -errno;
+ int result = create_link(v,NULL,fd);close(fd);return result;
 }
 int rt_component_version_update(struct rt_component_version *v, int link,
                                 const struct rt_component_version *expected)
@@ -239,15 +248,15 @@ int rt_component_link_open(const char *pin) {return bpf_obj_get(pin);}
 int rt_component_link_pin(int link, const char *pin) {return bpf_obj_pin(link,pin);}
 int rt_component_link_detach(int link) {return bpf_link_detach(link);}
 int rt_component_link_info(int link, uint32_t *targets, uint32_t *programs,
-                           uint32_t *count, uint32_t *revision, uint32_t *detached,
-                           uint32_t *btf_object_id)
+                           uint32_t *count, uint64_t *revision, uint32_t *detached,
+                           uint32_t *btf_object_id, uint64_t *cgroup_id)
 {
  struct bpf_link_info info = {};uint32_t size = sizeof(info);
  info.entry.count = *count;info.entry.target_btf_ids = (uintptr_t)targets;info.entry.prog_ids = (uintptr_t)programs;
  int error = bpf_link_get_info_by_fd(link,&info,&size);if (error) return error;
  if (info.type != BPF_LINK_TYPE_ENTRY) return -EINVAL;
  *count = info.entry.count;*revision = info.entry.revision;*detached = info.entry.detached;
- *btf_object_id = info.entry.target_btf_obj_id;return 0;
+ *btf_object_id = info.entry.target_btf_obj_id;*cgroup_id = info.entry.cgroup_id;return 0;
 }
 int rt_component_program_info(int fd, uint32_t *id, uint32_t *type)
 {

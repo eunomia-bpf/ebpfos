@@ -1,0 +1,13 @@
+log,processed_instructions,instruction_limit
+kvm01/objects/run/first-verifier/0.gz,7,1000000
+kvm01/objects/run/first-verifier/1.gz,7,1000000
+kvm01/objects/run/observer-cgroup-first-__x64_sys_getpgid.log.gz,11,1000000
+kvm01/objects/run/observer-cgroup-first-__x64_sys_getsid.log.gz,11,1000000
+kvm01/objects/run/observer-cgroup-second-__x64_sys_getpgid.log.gz,11,1000000
+kvm01/objects/run/observer-cgroup-second-__x64_sys_getsid.log.gz,11,1000000
+kvm01/objects/run/observer-command-first-__x64_sys_getpgid.log.gz,11,1000000
+kvm01/objects/run/observer-command-first-__x64_sys_getsid.log.gz,11,1000000
+kvm01/objects/run/observer-command-second-__x64_sys_getpgid.log.gz,11,1000000
+kvm01/objects/run/observer-command-second-__x64_sys_getsid.log.gz,11,1000000
+kvm01/objects/run/second-verifier/0.gz,7,1000000
+kvm01/objects/run/second-verifier/1.gz,7,1000000

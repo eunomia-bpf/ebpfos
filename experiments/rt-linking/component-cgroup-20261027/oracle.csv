@@ -1,0 +1,6 @@
+phase,worker,operation,pgid,sid
+native_peer,65,sample,0,0
+native_worker_a,66,sample,0,0
+native_worker_b,67,sample,0,0
+native_fork,66,fork,0,0
+native_exec,66,exec,0,0

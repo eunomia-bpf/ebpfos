@@ -119,6 +119,7 @@ def main(arguments=None):
             command.add_argument('--module')
         if operation == 'bind':
             command.add_argument('--scope', choices=['global', 'cgroup', 'object'], default='global')
+            command.add_argument('--cgroup', type=Path)
         if operation == 'update':
             command.add_argument('--link-pin', type=Path, required=True)
             command.add_argument('--expected-version-pin', type=Path)
@@ -159,7 +160,8 @@ def main(arguments=None):
                 if args.command == 'load':
                     version.load(logs=args.logs).pin(args.pin)
                 elif args.command in ['link', 'bind']:
-                    with version.bind(scope=getattr(args, 'scope', 'global'), module=args.module) as link:
+                    with version.bind(scope=getattr(args, 'scope', 'global'), module=args.module,
+                                      cgroup=getattr(args, 'cgroup', None)) as link:
                         link.pin(args.pin)
                         print(json.dumps(link.info()))
                     return

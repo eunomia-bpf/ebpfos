@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Diagnostic syscall versions; no authority to dereference the register frame. */
+#include <linux/bpf.h>
+#include <bpf/bpf_helpers.h>
+#ifndef FIRST
+#define FIRST 63001
+#endif
+#ifndef SECOND
+#define SECOND 63002
+#endif
+__attribute__((__noinline__,optnone)) long __x64_sys_getpgid(unsigned long frame) { return FIRST; }
+__attribute__((__noinline__,optnone)) long __x64_sys_getsid(unsigned long frame) { return SECOND; }
+SEC("component/__x64_sys_getpgid") int load_pgid(unsigned long *context) { return __x64_sys_getpgid(0); }
+SEC("component/__x64_sys_getsid") int load_sid(unsigned long *context) { return __x64_sys_getsid(0); }
+#ifdef DISCOVER_COMPONENT
+/* A source declaration supplies the two-method diagnostic component seed. */
+struct component_syscall_ops {long (*pgid)(unsigned long);long (*sid)(unsigned long);};
+static const struct component_syscall_ops component_syscall_operations __attribute__((used)) = {
+ .pgid = __x64_sys_getpgid, .sid = __x64_sys_getsid,
+};
+#endif
+char LICENSE[] SEC("license") = "GPL";

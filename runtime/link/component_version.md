@@ -6,8 +6,8 @@ from Linux operations tables, syscall groups, configured Kbuild objects and
 subsystems. See [components](../../docs/design/components.md) and
 [linking](../../docs/design/linking.md) for the complete target interface.
 
-This first BPF-object loader implements global entry links. Cgroup and object
-binding return EOPNOTSUPP; their integration is pending. Native program
+The BPF-object loader implements global entry links and cgroup attachments
+for syscall entry points. Object binding returns EOPNOTSUPP; native program
 descriptors and automatically generated operations-table objects are pending.
 The [execution report and CSVs](../../experiments/rt-linking/component-objects-20261027/analysis.md)
 cover an automatically discovered, two-method scalar fixture. The Linux catalog
@@ -44,7 +44,17 @@ with ComponentVersion(component, 'version.o') as version:
         print(link.info())
 ```
 
-Omit `module` for vmlinux targets. A version owns its program fds; a link owns
+Omit `module` for vmlinux targets. Use
+`version.bind(scope='cgroup', cgroup='/sys/fs/cgroup/example')` for cgroup v2
+syscall selection. The nearest attached ancestor supplies the selection;
+child attachments override it. Move, fork, exec and update publish the selected
+table at return to user mode. Closing/detaching an override restores the nearest
+ancestor. Interrupts and kernel threads retain the global binding. Only syscall
+entry points can currently use cgroup scope; the existing kernel interface
+refuses other targets. Cgroup binding requires vmlinux targets and no `module`.
+`link.info()` reports the kernel cgroup ID (zero for global) and a 64-bit revision.
+
+A version owns its program fds; a link owns
 one multi-target `bpf_link` fd. Closing Python/C owners closes those fds. Pins
 retain them independently. Reopen a version with `pinned=True`, or a link with
 `ComponentLink.open(pin)`. `link.update(version, expected=previous)` passes the
@@ -61,7 +71,8 @@ with `build_library(work, kernel_source=...)` against the matching kernel SDK,
 or supply an already built library using `RT_COMPONENT_LIBRARY` or `--library`.
 Rebuilding atomically replaces the shared library file so existing mappings
 remain valid. The libbpf changes are in kernel commit
-`0c22eaa5c537fcd7f02548e9c27b3c49866fefa6`.
+`0c22eaa5c537fcd7f02548e9c27b3c49866fefa6` (global) and
+`e1ad80cf63661e453a0d6bb979d59c2ab31bbb80` (cgroup).
 
 ## Command
 
@@ -78,7 +89,9 @@ python3 tools/rt.py components unlink --link-pin /sys/fs/bpf/example_link
 python3 tools/rt.py components unload --catalog catalog.json.gz --component operations:example_ops --version-pin /sys/fs/bpf/example_v1
 ```
 
-Load `example_v2` before update. `link` is the global spelling of `bind`.
+For cgroup binding, replace `--scope global --module example_provider` with
+`--scope cgroup --cgroup /sys/fs/cgroup/example`, and use a syscall-entry
+component. Load `example_v2` before update. `link` is the global spelling of `bind`.
 `list --catalog ... --component ... --version-pin ...` inspects pinned programs.
 Commands return JSON, including real program/link IDs and libbpf version;
 errors retain errno in stderr JSON. Failed pin creation removes only the new
