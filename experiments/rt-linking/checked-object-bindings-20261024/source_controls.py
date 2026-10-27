@@ -16,7 +16,7 @@ def main():
  def run(label,argv,cwd=ROOT):
   q=subprocess.run(list(map(str,argv)),cwd=cwd,capture_output=True,text=True)
   records.append(dict(label=label,argv=list(map(str,argv)),cwd=str(cwd),rc=q.returncode,stdout=q.stdout,stderr=q.stderr));(r/'commands.json.gz').write_bytes(gzip.compress(json.dumps(records).encode()));q.check_returncode();return q.stdout
- reader=w/'source-effects';run('reader-build',['sh',ROOT/'tools/componentizer/link_compat/build.sh',reader]);run('clang-identity',['clang-18','--version']);run('native-compiler-identity',['gcc','--version'])
+ reader=w/'source-effects';run('reader-build',['python3', ROOT/'tools/compiler.py', 'link-compat', 'build',reader]);run('clang-identity',['clang-18','--version']);run('native-compiler-identity',['gcc','--version'])
  kernel=a.kernel_work.resolve();raw=(kernel/'build/kernel/ebpfos/.object_test.o.cmd').read_text().splitlines()[0].split(':=',1)[1]
  command=shlex.split(raw);command=command[:command.index(';')]
  drop={'-mpreferred-stack-boundary=3','-mskip-rax-setup','-fno-allow-store-data-races','-fconserve-stack','-pg','-mrecord-mcount','-mfentry','-DCC_USING_FENTRY'}
