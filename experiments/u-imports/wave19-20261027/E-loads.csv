@@ -1,0 +1,45 @@
+image,function,source_id,variant,measurement_run,admitted,own_body_verdict,protocol_rule_used,rc,stock_verifier_attempted,verifier_class,verifier_message,verifier_log_full
+baseline,read_hpet,2293,plain,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 68,False
+baseline,read_hpet,2293,E,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 68,False
+baseline,cpuhp_ap_sync_alive,2890,plain,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 12,False
+baseline,cpuhp_ap_sync_alive,2890,E,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 12,False
+baseline,will_become_orphaned_pgrp,2926,plain,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 110,False
+baseline,will_become_orphaned_pgrp,2926,E,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 110,False
+baseline,tasklet_unlock_spin_wait,2985,plain,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 8,False
+baseline,tasklet_unlock_spin_wait,2985,E,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 8,False
+baseline,ns_tree_lookup_rcu,3927,plain,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 36,False
+baseline,ns_tree_lookup_rcu,3927,E,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 36,False
+baseline,is_rlimit_overlimit,4099,plain,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 39,False
+baseline,is_rlimit_overlimit,4099,E,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 39,False
+baseline,ftrace_lookup_ip,6831,plain,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 60,False
+baseline,ftrace_lookup_ip,6831,E,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 60,False
+baseline,ops_equal,6880,plain,results/u-wave19-20261027/E,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,ops_equal,6880,E,results/u-wave19-20261027/E,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,ftrace_find_tramp_ops_next,6912,plain,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 36,False
+baseline,ftrace_find_tramp_ops_next,6912,E,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 36,False
+candidate,read_hpet,2293,plain,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 68,False
+candidate,read_hpet,2293,E,results/u-wave19-20261027/E,True,admitted,True,0,True,,,False
+candidate,cpuhp_ap_sync_alive,2890,plain,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 12,False
+candidate,cpuhp_ap_sync_alive,2890,E,results/u-wave19-20261027/E,True,admitted,True,0,True,,,False
+candidate,will_become_orphaned_pgrp,2926,plain,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 110,False
+candidate,will_become_orphaned_pgrp,2926,E,results/u-wave19-20261027/E,True,admitted,True,0,True,,,False
+candidate,tasklet_unlock_spin_wait,2985,plain,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 8,False
+candidate,tasklet_unlock_spin_wait,2985,E,results/u-wave19-20261027/E,True,admitted,True,0,True,,,False
+candidate,ns_tree_lookup_rcu,3927,plain,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 36,False
+candidate,ns_tree_lookup_rcu,3927,E,results/u-wave19-20261027/E,False,rejected,True,-13,True,pointer_provenance,R4 invalid mem access 'scalar',False
+candidate,is_rlimit_overlimit,4099,plain,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 39,False
+candidate,is_rlimit_overlimit,4099,E,results/u-wave19-20261027/E,True,admitted,True,0,True,,,False
+candidate,ftrace_lookup_ip,6831,plain,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 60,False
+candidate,ftrace_lookup_ip,6831,E,results/u-wave19-20261027/E,True,admitted,True,0,True,,,False
+candidate,ops_equal,6880,plain,results/u-wave19-20261027/E,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+candidate,ops_equal,6880,E,results/u-wave19-20261027/E,True,admitted,True,0,True,,,False
+candidate,ftrace_find_tramp_ops_next,6912,plain,results/u-wave19-20261027/E,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 36,False
+candidate,ftrace_find_tramp_ops_next,6912,E,results/u-wave19-20261027/E,True,admitted,True,0,True,,,False
+baseline,native_write_cr4,1495,plain,results/u-wave19-20261027/E-rebind,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,native_write_cr4,1495,E,results/u-wave19-20261027/E-rebind,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+baseline,delay_with_tsc,2237,plain,results/u-wave19-20261027/E-rebind,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 9,False
+baseline,delay_with_tsc,2237,E,results/u-wave19-20261027/E-rebind,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 9,False
+candidate,native_write_cr4,1495,plain,results/u-wave19-20261027/E-rebind,False,rejected,False,-7,True,verifier_limit,The sequence of 8193 jumps is too complex.,False
+candidate,native_write_cr4,1495,E,results/u-wave19-20261027/E-rebind,True,admitted,True,0,True,,,False
+candidate,delay_with_tsc,2237,plain,results/u-wave19-20261027/E-rebind,False,rejected,False,-22,True,loop_bound,infinite loop detected at insn 9,False
+candidate,delay_with_tsc,2237,E,results/u-wave19-20261027/E-rebind,True,admitted,True,0,True,,,False

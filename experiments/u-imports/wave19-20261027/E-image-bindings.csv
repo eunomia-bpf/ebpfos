@@ -1,0 +1,6 @@
+function,before_id,after_id,before_types,after_types,complete_reachable_BTF_with_annotations_equal,source_equivalence_proved
+bpf_ebpfos_kop_cli_save,28815,28816,5,5,True,False
+bpf_ebpfos_kop_irq_restore_if,28847,28848,5,5,True,False
+bpf_ebpfos_kop_percpu_area_read32,28916,28917,7,7,True,False
+bpf_ebpfos_kop_rdtsc,28986,28987,6,6,True,False
+bpf_ebpfos_kop_write_cr4,29011,29012,6,6,True,False

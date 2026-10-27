@@ -66,6 +66,9 @@ def main():
             permissions = set(fields.splitlines()[1:])
             if variant == 'before':
                 old_permissions = permissions
+            elif config.get('authority_change', 'withdrawal') == 'extension':
+                if not old_permissions <= permissions:
+                    raise ValueError('extension comparison withdraws authority: ' + name)
             elif not permissions <= old_permissions:
                 raise ValueError('withdrawal comparison adds authority: ' + name)
             n = len(entries)
@@ -76,7 +79,8 @@ def main():
             (raw/(str(n)+'-load.o.gz')).write_bytes(gzip.compress(data))
             entries.append(dict(index=n, source_id=row['id'], function=name,
                 variant=variant, ELF_equal_saved=True, bound_rows=len(permissions),
-                removed_bound_rows=len(old_permissions-permissions)))
+                removed_bound_rows=len(old_permissions-permissions),
+                added_bound_rows=len(permissions-old_permissions)))
             launch += (f'/loader /{n}.o /output/{n} /{n}.fields > /output/{n}.libbpf 2>&1\n'
                        f'echo $? > /output/{n}.loader-rc\n')
     save(raw/'preparation.json', preparation); save(raw/'entries.json', entries)

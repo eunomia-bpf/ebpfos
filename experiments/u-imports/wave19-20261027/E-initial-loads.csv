@@ -1,0 +1,45 @@
+image,function,source_id,variant,admitted,own_body_verdict,protocol_rule_used,binding_valid,stock_verifier_attempted,verifier_class,verifier_message
+baseline,native_write_cr4,1495,plain,False,rejected,False,True,True,verifier_limit,The sequence of 8193 jumps is too complex.
+baseline,native_write_cr4,1495,E,False,rejected,False,True,True,verifier_limit,The sequence of 8193 jumps is too complex.
+baseline,delay_with_tsc,2237,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 9
+baseline,delay_with_tsc,2237,E,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 9
+baseline,read_hpet,2293,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 68
+baseline,read_hpet,2293,E,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 68
+baseline,cpuhp_ap_sync_alive,2890,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 12
+baseline,cpuhp_ap_sync_alive,2890,E,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 12
+baseline,will_become_orphaned_pgrp,2926,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 110
+baseline,will_become_orphaned_pgrp,2926,E,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 110
+baseline,tasklet_unlock_spin_wait,2985,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 8
+baseline,tasklet_unlock_spin_wait,2985,E,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 8
+baseline,ns_tree_lookup_rcu,3927,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 36
+baseline,ns_tree_lookup_rcu,3927,E,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 36
+baseline,is_rlimit_overlimit,4099,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 39
+baseline,is_rlimit_overlimit,4099,E,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 39
+baseline,ftrace_lookup_ip,6831,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 60
+baseline,ftrace_lookup_ip,6831,E,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 60
+baseline,ops_equal,6880,plain,False,rejected,False,True,True,verifier_limit,The sequence of 8193 jumps is too complex.
+baseline,ops_equal,6880,E,False,rejected,False,True,True,verifier_limit,The sequence of 8193 jumps is too complex.
+baseline,ftrace_find_tramp_ops_next,6912,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 36
+baseline,ftrace_find_tramp_ops_next,6912,E,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 36
+candidate,native_write_cr4,1495,plain,False,rejected,False,False,True,verifier_limit,The sequence of 8193 jumps is too complex.
+candidate,native_write_cr4,1495,E,True,admitted,True,False,True,,
+candidate,delay_with_tsc,2237,plain,False,rejected,False,False,True,other,variable ? access var_off=(0x0; 0xffffffffffffffff) disallowed
+candidate,delay_with_tsc,2237,E,False,rejected,False,False,True,other,variable ? access var_off=(0x0; 0xffffffffffffffff) disallowed
+candidate,read_hpet,2293,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 68
+candidate,read_hpet,2293,E,True,admitted,True,True,True,,
+candidate,cpuhp_ap_sync_alive,2890,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 12
+candidate,cpuhp_ap_sync_alive,2890,E,True,admitted,True,True,True,,
+candidate,will_become_orphaned_pgrp,2926,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 110
+candidate,will_become_orphaned_pgrp,2926,E,True,admitted,True,True,True,,
+candidate,tasklet_unlock_spin_wait,2985,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 8
+candidate,tasklet_unlock_spin_wait,2985,E,True,admitted,True,True,True,,
+candidate,ns_tree_lookup_rcu,3927,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 36
+candidate,ns_tree_lookup_rcu,3927,E,False,rejected,True,True,True,pointer_provenance,R4 invalid mem access 'scalar'
+candidate,is_rlimit_overlimit,4099,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 39
+candidate,is_rlimit_overlimit,4099,E,True,admitted,True,True,True,,
+candidate,ftrace_lookup_ip,6831,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 60
+candidate,ftrace_lookup_ip,6831,E,True,admitted,True,True,True,,
+candidate,ops_equal,6880,plain,False,rejected,False,True,True,verifier_limit,The sequence of 8193 jumps is too complex.
+candidate,ops_equal,6880,E,True,admitted,True,True,True,,
+candidate,ftrace_find_tramp_ops_next,6912,plain,False,rejected,False,True,True,loop_bound,infinite loop detected at insn 36
+candidate,ftrace_find_tramp_ops_next,6912,E,True,admitted,True,True,True,,

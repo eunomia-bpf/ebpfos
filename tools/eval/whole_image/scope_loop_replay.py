@@ -171,8 +171,9 @@ def main():
                     replayed_SHA256=runner.digest(prepared), saved_SHA256=saved['sha256'],
                     bytes_equal=runner.digest(prepared) == saved['sha256']))
             inputs = work / ('input-' + mode)
-            if mode == 'E':
-                memory(raw, 'matched-E-extract')
+            per_image = config.get('per_image_unit_lowering', False)
+            if mode == 'E' or per_image:
+                memory(raw, 'matched-' + mode + '-extract')
                 command([build / 'units', '--input', prepared, '--out', inputs,
                          '--select', ','.join(map(str, indices))])
             unit_folder, object_folder = work / ('units-' + mode), work / ('objects-' + mode)
@@ -181,7 +182,7 @@ def main():
                 for old in original.glob('*.gz'):
                     target = folder / old.name
                     if not target.exists(): target.symlink_to(old.resolve())
-            if mode == 'E':
+            if mode == 'E' and not per_image:
                 runner.KERNEL_BUILD = Path(config['source_image_BTF']).resolve().parent
                 for index in indices:
                     folder = work / ('compiled-E-' + str(index)); folder.mkdir(exist_ok=True)
@@ -195,6 +196,29 @@ def main():
             for arm in config.get('matched_images', ['baseline', 'candidate']):
                 runner.KERNEL_BUILD = work / (arm + '-image')
                 memory(raw, arm + '-' + mode + '-matched')
+                if per_image:
+                    # Terminal KOperation packets contain numeric image BTF
+                    # IDs. Recompile prepared source for this image rather
+                    # than reuse or edit packets emitted for another image.
+                    unit_folder = work / (arm + '-units-' + mode)
+                    object_folder = work / (arm + '-objects-' + mode)
+                    for folder, original in [(unit_folder, source / 'units'),
+                                             (object_folder, source / 'objects')]:
+                        folder.mkdir(exist_ok=True)
+                        for old in original.glob('*.gz'):
+                            target = folder / old.name
+                            if not target.exists(): target.symlink_to(old.resolve())
+                    for index in indices:
+                        label = arm + '-' + mode + '-' + str(index)
+                        folder = work / ('compiled-' + label); folder.mkdir(exist_ok=True)
+                        logs = raw / ('compiled-' + label); logs.mkdir(exist_ok=True)
+                        stage, diagnostic, obj = runner.lower(build, inputs / (str(index) + '.bc'), folder, logs)
+                        if obj is None:
+                            raise RuntimeError('per-image compilation: ' + stage + ': ' + diagnostic)
+                        final = runner.final_lowered_unit(folder, runner.FROZEN_STAGES)
+                        for target, data in [(unit_folder / (str(index) + '.bc.gz'), final.read_bytes()),
+                                             (object_folder / (str(index) + '.o.gz'), obj.read_bytes())]:
+                            target.unlink(missing_ok=True); target.write_bytes(gzip.compress(data))
                 run = raw / (arm + '-' + mode); run.mkdir(exist_ok=True)
                 (run / 'units').symlink_to(unit_folder)
                 (run / 'objects').symlink_to(object_folder)

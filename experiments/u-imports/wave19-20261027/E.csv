@@ -1,0 +1,12 @@
+function,source_id,historical_focused_comparison,source_recompiled_for_image,before_own,after_own,before_complete,after_complete,own_gain,own_loss,complete_gain,complete_loss,protocol_rule_used,exact_WK_instructions,within_image_instructions_equal,in_3707,in_1465,after_failure_class,source_call_bindings_audited,whole_image_gain_measured,native_progress_proved
+native_write_cr4,1495,False,True,rejected,admitted,False,True,1,0,1,0,True,False,True,True,False,,True,False,False
+delay_with_tsc,2237,True,True,rejected,admitted,False,True,1,0,1,0,True,False,True,False,False,,True,False,False
+read_hpet,2293,True,False,rejected,admitted,False,True,1,0,1,0,True,False,True,False,False,,True,False,False
+cpuhp_ap_sync_alive,2890,True,False,rejected,admitted,False,True,1,0,1,0,True,True,True,True,False,,True,False,False
+will_become_orphaned_pgrp,2926,True,False,rejected,admitted,False,True,1,0,1,0,True,True,True,True,False,,True,False,False
+tasklet_unlock_spin_wait,2985,True,False,rejected,admitted,False,True,1,0,1,0,True,True,True,True,False,,True,False,False
+ns_tree_lookup_rcu,3927,True,False,rejected,rejected,False,False,0,0,0,0,True,True,True,False,False,pointer_provenance,True,False,False
+is_rlimit_overlimit,4099,True,False,rejected,admitted,False,True,1,0,1,0,True,True,True,True,False,,True,False,False
+ftrace_lookup_ip,6831,True,False,rejected,admitted,False,True,1,0,1,0,True,True,True,False,False,,True,False,False
+ops_equal,6880,False,False,rejected,admitted,False,True,1,0,1,0,True,True,True,False,False,,True,False,False
+ftrace_find_tramp_ops_next,6912,True,False,rejected,admitted,False,True,1,0,1,0,True,True,True,False,False,,True,False,False

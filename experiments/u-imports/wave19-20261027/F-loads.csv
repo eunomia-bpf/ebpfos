@@ -1,0 +1,27 @@
+function,source_id,variant,own_body_verdict,admitted,stock_verifier_attempted,verifier_class,verifier_message,added_bound_rows,removed_bound_rows,ELF_equal_saved
+__rhltable_init_noprof,15318,before,not_checked,False,False,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [90] section: -2,0,0,True
+__rhltable_init_noprof,15318,after,not_checked,False,False,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [90] section: -2,0,0,True
+__rt_mutex_init,5084,before,admitted,True,True,,,0,0,True
+__rt_mutex_init,5084,after,admitted,True,True,,,0,0,True
+ftrace_func_mapper_remove_ip,6938,before,not_checked,False,False,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,0,0,True
+ftrace_func_mapper_remove_ip,6938,after,not_checked,False,False,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,0,0,True
+plist_add,20648,before,rejected,False,True,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_',0,0,True
+plist_add,20648,after,rejected,False,True,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_',1,0,True
+plist_requeue,20650,before,rejected,False,True,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",0,0,True
+plist_requeue,20650,after,rejected,False,True,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1,0,True
+sha224_final,15450,before,not_checked,False,False,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_sha256_blocks_x86': -2,0,0,True
+sha224_final,15450,after,not_checked,False,False,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_sha256_blocks_x86': -2,0,0,True
+sha224_init,15449,before,admitted,True,True,,,0,0,True
+sha224_init,15449,after,admitted,True,True,,,0,0,True
+sha256_final,15447,before,not_checked,False,False,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_sha256_blocks_x86': -2,0,0,True
+sha256_final,15447,after,not_checked,False,False,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_sha256_blocks_x86': -2,0,0,True
+sha256_init,15441,before,admitted,True,True,,,0,0,True
+sha256_init,15441,after,admitted,True,True,,,0,0,True
+timerqueue_add,20758,before,not_checked,False,True,load_entry,Caller passes invalid args into func#1 ('__wk_btf_74696d657271756575655f616464'),0,0,True
+timerqueue_add,20758,after,not_checked,False,True,load_entry,Caller passes invalid args into func#1 ('__wk_btf_74696d657271756575655f616464'),0,0,True
+timerqueue_del,20757,before,not_checked,False,True,load_entry,Caller passes invalid args into func#1 ('__wk_btf_74696d657271756575655f64656c'),0,0,True
+timerqueue_del,20757,after,not_checked,False,True,load_entry,Caller passes invalid args into func#1 ('__wk_btf_74696d657271756575655f64656c'),0,0,True
+vma_iter_store_overwrite,12408,before,not_checked,False,False,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,0,0,True
+vma_iter_store_overwrite,12408,after,not_checked,False,False,unresolved_symbol,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_contention_begin': -2,0,0,True
+vma_shrink,12374,before,not_checked,False,False,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [66] section: -2,0,0,True
+vma_shrink,12374,after,not_checked,False,False,unresolved_symbol,libbpf: failed to find BTF for extern '__alloc_frozen_pages_noprof' [66] section: -2,0,0,True
