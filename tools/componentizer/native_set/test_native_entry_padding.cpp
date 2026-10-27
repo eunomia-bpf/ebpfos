@@ -93,7 +93,7 @@ int main(int argc,char **argv) {
     check(ebpfos::native_set::reserveNativeEntryPadding(*f).empty() && f->hasFnAttribute(Attribute::NoCfCheck));
     f->eraseFromParent();
   }
-  for(StringRef section:{".noinstr.text",".entry.text",".head.text",".init.text"}) {
+  for(StringRef section:{".entry.text",".head.text",".init.text"}) {
     auto *f=make("context");f->setSection(section);auto attrs=f->getAttributes();
     check(ebpfos::native_set::reserveNativeEntryPadding(*f)=="native_entry_context" && f->getAttributes()==attrs);f->eraseFromParent();
   }
@@ -117,6 +117,21 @@ int main(int argc,char **argv) {
   auto *instrumented=make("instrumented");instrumented->addFnAttr("fentry-call","true");instrumented->addFnAttr("fentry-record","true");
   check(ebpfos::native_set::reserveNativeEntryPadding(*instrumented).empty());
   check(instrumented->getFnAttribute("fentry-call").getValueAsString()=="true" && instrumented->getFnAttribute("fentry-record").getValueAsString()=="true");instrumented->eraseFromParent();
+  auto *noinstr=make("noinstr_entry");noinstr->setSection(".noinstr.text");
+  noinstr->addFnAttr(Attribute::NoProfile);noinstr->addFnAttr(Attribute::NoInline);
+  noinstr->addFnAttr("patchable-function-prefix","16");
+  auto excluded=noinstr->getAttributes();
+  check(ebpfos::native_set::reserveNativeEntryPadding(*noinstr).empty());
+  auto reserved=noinstr->getAttributes();
+  noinstr->removeFnAttr("patchable-function-entry");
+  check(noinstr->getAttributes()==excluded && noinstr->getSection()==".noinstr.text");
+  noinstr->setAttributes(reserved);selected.push_back(noinstr);
+  for(StringRef section:{".entry.text",".head.text",".init.text"}) {
+    auto *early=make("early_entry");early->setSection(section);
+    auto attributes=early->getAttributes();
+    check(ebpfos::native_set::reserveNativeEntryPadding(*early)=="native_entry_context" &&
+      early->getAttributes()==attributes && early->getSection()==section);early->eraseFromParent();
+  }
   auto attrs=selected[0]->getAttributes();check(ebpfos::native_set::reserveNativeEntryPadding(*selected[0]).empty() && selected[0]->getAttributes()==attrs);
   auto globals=module.global_size();SmallVector<Function *,2> duplicates{selected[0],selected[0]};
   check(!ebpfos::native_set::publishNativeEntryReservations(module,duplicates) && module.global_size()==globals);
@@ -152,5 +167,5 @@ int main(int argc,char **argv) {
     check(!ebpfos::native_set::publishNativeEntryReservations(bad,{function}) && bad.global_size()==count);
   }
   std::error_code error;raw_fd_ostream out(argv[1],error);if(error)return 2;WriteBitcodeToFile(module,out);
-  outs()<<"native_entry_cases=14 controls="<<controls<<" kernel_execution=0\n";
+  outs()<<"native_entry_cases="<<selected.size()<<" controls="<<controls<<" kernel_execution=0\n";
 }

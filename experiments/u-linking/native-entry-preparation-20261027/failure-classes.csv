@@ -1,0 +1,4 @@
+failure_class,before,after,gain,scope
+native_entry_context,1704,1637,67,native_entry_preparation
+native_calling_convention,786,786,0,native_entry_preparation
+replaceable_definition,263,263,0,native_entry_preparation

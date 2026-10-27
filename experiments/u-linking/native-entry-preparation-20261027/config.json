@@ -1,0 +1,113 @@
+{
+  "raw": "results/u-low-level-20261027",
+  "source": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+  "tools": [
+    {
+      "arm": "before",
+      "tool": "reserve_entry_slots",
+      "argv": [
+        "clang++-18",
+        "-O1",
+        "-I/usr/lib/llvm-18/include",
+        "-std=c++17",
+        "-fno-exceptions",
+        "-funwind-tables",
+        "-D_GNU_SOURCE",
+        "-D__STDC_CONSTANT_MACROS",
+        "-D__STDC_FORMAT_MACROS",
+        "-D__STDC_LIMIT_MACROS",
+        "-L/usr/lib/llvm-18/lib",
+        "-lLLVM-18",
+        "-std=c++17",
+        "-fexceptions",
+        "/workspaces/u-inputs/low-level-20261027/compiler-before/tools/componentizer/native_set/reserve_entry_slots.cpp",
+        "-o",
+        "/workspaces/u-inputs/low-level-20261027/compiler-before/reserve_entry_slots"
+      ],
+      "rc": 0,
+      "seconds": 8.287479162216187,
+      "SHA256": "89975a4533fedc0bb74dbfcfef704efc3b3ed8fb8995306cc60cdea999ce2b21"
+    },
+    {
+      "arm": "after",
+      "tool": "reserve_entry_slots",
+      "argv": [
+        "clang++-18",
+        "-O1",
+        "-I/usr/lib/llvm-18/include",
+        "-std=c++17",
+        "-fno-exceptions",
+        "-funwind-tables",
+        "-D_GNU_SOURCE",
+        "-D__STDC_CONSTANT_MACROS",
+        "-D__STDC_FORMAT_MACROS",
+        "-D__STDC_LIMIT_MACROS",
+        "-L/usr/lib/llvm-18/lib",
+        "-lLLVM-18",
+        "-std=c++17",
+        "-fexceptions",
+        "/workspaces/u-inputs/low-level-20261027/compiler-after/tools/componentizer/native_set/reserve_entry_slots.cpp",
+        "-o",
+        "/workspaces/u-inputs/low-level-20261027/compiler-after/reserve_entry_slots"
+      ],
+      "rc": 0,
+      "seconds": 8.321259498596191,
+      "SHA256": "418434809ed6c3736d7e84ae2da99a6e1779be62b7e36200e44a3cac1c07531e"
+    },
+    {
+      "arm": "after",
+      "tool": "test_native_entry_padding",
+      "argv": [
+        "clang++-18",
+        "-O1",
+        "-I/usr/lib/llvm-18/include",
+        "-std=c++17",
+        "-fno-exceptions",
+        "-funwind-tables",
+        "-D_GNU_SOURCE",
+        "-D__STDC_CONSTANT_MACROS",
+        "-D__STDC_FORMAT_MACROS",
+        "-D__STDC_LIMIT_MACROS",
+        "-L/usr/lib/llvm-18/lib",
+        "-lLLVM-18",
+        "-std=c++17",
+        "-fexceptions",
+        "/workspaces/u-inputs/low-level-20261027/compiler-after/tools/componentizer/native_set/test_native_entry_padding.cpp",
+        "-o",
+        "/workspaces/u-inputs/low-level-20261027/compiler-after/test_native_entry_padding"
+      ],
+      "rc": 0,
+      "seconds": 7.414062261581421,
+      "SHA256": "53edaf1fbbeb5da4d0fa994bfdcc9ae9cd9a227911fa543b46799315f9527a09"
+    },
+    {
+      "arm": "after",
+      "tool": "test_native_entry_convention",
+      "argv": [
+        "clang++-18",
+        "-O1",
+        "-I/usr/lib/llvm-18/include",
+        "-std=c++17",
+        "-fno-exceptions",
+        "-funwind-tables",
+        "-D_GNU_SOURCE",
+        "-D__STDC_CONSTANT_MACROS",
+        "-D__STDC_FORMAT_MACROS",
+        "-D__STDC_LIMIT_MACROS",
+        "-L/usr/lib/llvm-18/lib",
+        "-lLLVM-18",
+        "-std=c++17",
+        "-fexceptions",
+        "/workspaces/u-inputs/low-level-20261027/compiler-after/tools/componentizer/native_set/test_native_entry_convention.cpp",
+        "-o",
+        "/workspaces/u-inputs/low-level-20261027/compiler-after/test_native_entry_convention"
+      ],
+      "rc": 0,
+      "seconds": 7.394843339920044,
+      "SHA256": "87bd843f1bc0ccd603fb70bb120464dcbf957c4dd8be4769e0e896e132dcf20a"
+    }
+  ],
+  "frozen_names": "/workspaces/u-inputs/low-level-20261027",
+  "rule": "C noinstr entries may reserve NOP5 without changing tracing or instrumentation attributes; early boot/assembly/unsupported ABI refusals remain",
+  "scope": "host compiler preparation only; KVM low-level link experiment pending"
+}

@@ -50,8 +50,13 @@ inline std::string reserveNativeEntryPadding(llvm::Function &function,
      function.hasAvailableExternallyLinkage())return "replaceable_definition";
   if(function.hasFnAttribute(Attribute::Naked))return "naked_body";
   auto section=function.getSection();
-  if(section.starts_with(".noinstr") || section.starts_with(".entry") ||
-     section.starts_with(".head") || section.starts_with(".init"))return "native_entry_context";
+  // A C noinstr body can reserve a NOP without enabling tracing, sanitizers
+  // or profiling. Keep its section and all instrumentation attributes. The
+  // linker still checks the replacement's ABI and execution context; this
+  // table only identifies patch space. Naked assembly and early boot code
+  // remain outside this ordinary C entry mechanism.
+  if(section.starts_with(".entry") || section.starts_with(".head") ||
+     section.starts_with(".init"))return "native_entry_context";
   auto padding=function.getFnAttribute("patchable-function-entry");
   if(padding.isStringAttribute()) {
     unsigned bytes=0;

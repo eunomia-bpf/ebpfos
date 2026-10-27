@@ -34,7 +34,7 @@ word bridge_recursive(struct object *a,unsigned n){return fixture_recursive(a,n)
     reservation=json.loads(run('reserve',[args.reservation_tool.resolve(),out/'before.bc',out/'members',out/'after.bc']))
     assert reservation['native_calling_conventions_restored']==3 and reservation['reserved']==3,reservation
     original=run('before-ir',['llvm-dis-18',out/'before.bc','-o','-']).decode()
-    protected='\n'.join(line.replace(' !dbg ', ' section ".noinstr.text" !dbg ',1)
+    protected='\n'.join(line.replace(' !dbg ', ' section ".init.text" !dbg ',1)
         if line.startswith('define ')and'@fixture_pointers('in line else line
         for line in original.splitlines())+'\n'
     (out/'protected.ll').write_text(protected)
