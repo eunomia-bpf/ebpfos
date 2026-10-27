@@ -1,0 +1,41 @@
+{
+  "raw": "results/p-verifier-scope-20261026/C-compiler-integration",
+  "measured": "results/p-verifier-scope-20261026/C-whole-width",
+  "source": "/var/tmp/ebpfos-wk/work-20261026T011808Z/prepared/linked.bc",
+  "comparison": {
+    "source_sha256": "1e0dce24d9c2cdfa82c8dcc60e8725ecda922d4489631c92b01c173e14880be1",
+    "measured_source_sha256": "1e0dce24d9c2cdfa82c8dcc60e8725ecda922d4489631c92b01c173e14880be1",
+    "identical": true,
+    "output": "/var/tmp/ebpfos-p/verifier-scope-20261026/C-compiler-integration/scope/C-source.bc",
+    "native.bc": {
+      "actual": "d430c882f9718ee37afdc6b911fc02aa04a5b6857044f6f86e7a6e6aa0cfc8bc",
+      "measured": "d430c882f9718ee37afdc6b911fc02aa04a5b6857044f6f86e7a6e6aa0cfc8bc",
+      "identical": true
+    },
+    "native.bc.def": {
+      "actual": "df541a416f80bbfbe7866fa0386ecdf38a8a8b11a9e7e394a00cac66f3dc6d06",
+      "measured": "df541a416f80bbfbe7866fa0386ecdf38a8a8b11a9e7e394a00cac66f3dc6d06",
+      "identical": true
+    }
+  },
+  "guest": {
+    "id": 6551,
+    "function": "ktime_get_real",
+    "root_rc": -22,
+    "body_admitted": true,
+    "protocol": {
+      "verifier_log_level": 2,
+      "section_layout": "ordinary BPF sections",
+      "guest_sysfs": "mounted before loading",
+      "guest_cpus": 1,
+      "guest_memory_mb": 4096,
+      "scope_native_module_sha256": "5654a8d74370e2fbbf4c576f6f8ad4c27853f05f316d702146a8ce2a797cef72"
+    },
+    "new_KVM_guests": 2,
+    "retained_complete_archives": 1,
+    "reader_KVM_guests": 0
+  },
+  "default_enabled": false,
+  "final_tiers_recorded": false,
+  "in_place_bindings_replayed": false
+}

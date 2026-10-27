@@ -1,0 +1,2 @@
+step,prepared_functions,C_source_functions,C_calls,native_interfaces,source_matches_measured,native_matches_measured,registrations_match_measured,whole_image_body_gain,whole_image_body_losses,host_controls,compiler_result_controls,pipeline_controls,new_KVM_attempts,retained_KVM_archives,default_enabled,final_tiers_recorded,in_place_bindings_replayed
+C compiler integration,21594,531,895,315,True,True,True,11,0,6,39,11,2,1,False,False,False

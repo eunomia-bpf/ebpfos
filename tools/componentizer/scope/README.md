@@ -239,3 +239,22 @@ comparisons do not establish a whole-image gain.
 `build_compare_records.sh OUTPUT` builds the read-only `compare_records.cpp` diagnostic. `--inventory INPUT` reports every defined function’s actual scope record; `--compare MANIFEST` reads tab-separated ID, function, before path and after path columns. It reports the two records and a hash of the remaining printed LLVM IR, preserving use-list order, attributes and other metadata. Only function scope records and the textual ModuleID comment are removed for that diagnostic comparison; source_filename stays intact. Inputs can be plain or compressed. It emits no bitcode, assigns no final tier and establishes no compiler or execution-equivalence proof.
 
 `tools/eval/whole_image/scope_audit.py` reads completed A/B/C comparison outcomes and reconstructs the named body-success union, including helpers. It checks changed bodies against their actual load witnesses, saved raw triplets and complete guest archives; successful root loads alone establish no body proof. Missing root-load receipts remain explicit. `--wait` audits each option when its complete comparison is available. The reader emits body counts, named changes and frozen source-name comparisons, without changing verdicts, defaults or tiers or replaying entry bindings.
+
+The shared whole-image compiler now accepts `--verifier-scope C` with
+`--kernel-build` and `--scope-native-module`. C runs on the prepared image,
+after image preparation and before per-function lowering, matching the measured
+whole-image experiment. The compiler retains its native bitcode, registrations
+and report under `scope/`. Build the ordinary interface module from those
+artifacts using `tools/eval/whole_image/scope_field_module.py`; its input
+native files use the `*-native.bc` naming convention. A prior standalone
+`scope-open-fields` invocation on the same prepared image can supply those
+artifacts before starting a census. The compiler's generated interface names
+mark open native dependencies in the call graph; they never count as compiled
+callee bodies or closed target sets. The guest loads the supplied module before
+BPF verification and stops if loading fails. Verdict cache keys include the
+actual module bytes. A missing interface or incompatible prototype still fails
+the ordinary loader/verifier. Historical compiler snapshots build the C tool
+from current source when needed; the resulting compiler is therefore mixed and
+its C tool is recorded separately in the raw command evidence. C remains off
+unless requested. These source metadata records do not establish final tiers,
+whole-load success or entry binding. [Integration checks and CSV](../../../experiments/p-verifier-scope-20261026/current-source/C-compiler-integration/analysis.md).
