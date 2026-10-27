@@ -14,5 +14,7 @@
   },
   "framework_changes_committed": false,
   "whole_image_frozen_replay": false,
-  "STATUS_changed": false
+  "STATUS_changed": true,
+  "STATUS_headline_changed": false,
+  "STATUS_publication_commit": "ebf216e64e309ca07fd715309917ec6c4aa2519a"
 }
