@@ -1,0 +1,7 @@
+option,scope,cohort_functions,compiled_functions,proven_functions,witness_objects,minimum_object_function_records,maximum_object_function_records,objects_above_256,missing_witness_objects,compiler_calls,new_KVM_runs,stock_256_replayed,whole_image_gain_measured,final_tiers_recorded
+baseline,originals,20965,16539,3318,3315,2,25,0,0,0,0,False,False,False
+baseline,helpers,629,487,58,59,2,10,0,0,0,0,False,False,False
+baseline,all,21594,17026,3376,3373,2,25,0,0,0,0,False,False,False
+A,finite body gains,23,23,23,21,2,16,0,0,0,0,False,False,False
+B,finite body gains,4,4,4,4,2,5,0,0,0,0,False,False,False
+C,finite body gains,11,11,11,11,4,23,0,0,0,0,False,False,False

@@ -1,0 +1,3 @@
+cohort,names,inventory_names_present,compiled_names,admitted_names,admitted_names_with_readable_witness,maximum_minimum_witness_function_records,new_input_losses,stock_256_replayed,binding_replayed,final_tiers_recorded
+old,3707,3707,3359,2065,2065,25,0,False,False,False
+new,1465,1465,1465,1435,1435,13,0,False,False,False

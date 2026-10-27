@@ -1,0 +1,56 @@
+scope,function_records,count,stock_256_replayed
+baseline witness objects,2,2107,False
+baseline witness objects,3,280,False
+baseline witness objects,4,270,False
+baseline witness objects,5,181,False
+baseline witness objects,6,120,False
+baseline witness objects,7,113,False
+baseline witness objects,8,101,False
+baseline witness objects,9,65,False
+baseline witness objects,10,27,False
+baseline witness objects,11,24,False
+baseline witness objects,12,22,False
+baseline witness objects,13,23,False
+baseline witness objects,14,12,False
+baseline witness objects,15,12,False
+baseline witness objects,16,3,False
+baseline witness objects,17,2,False
+baseline witness objects,18,1,False
+baseline witness objects,19,2,False
+baseline witness objects,20,3,False
+baseline witness objects,21,3,False
+baseline witness objects,22,1,False
+baseline witness objects,25,1,False
+baseline admitted bodies: minimum witness,2,2107,False
+baseline admitted bodies: minimum witness,3,280,False
+baseline admitted bodies: minimum witness,4,270,False
+baseline admitted bodies: minimum witness,5,182,False
+baseline admitted bodies: minimum witness,6,120,False
+baseline admitted bodies: minimum witness,7,115,False
+baseline admitted bodies: minimum witness,8,101,False
+baseline admitted bodies: minimum witness,9,65,False
+baseline admitted bodies: minimum witness,10,27,False
+baseline admitted bodies: minimum witness,11,24,False
+baseline admitted bodies: minimum witness,12,22,False
+baseline admitted bodies: minimum witness,13,23,False
+baseline admitted bodies: minimum witness,14,12,False
+baseline admitted bodies: minimum witness,15,12,False
+baseline admitted bodies: minimum witness,16,3,False
+baseline admitted bodies: minimum witness,17,2,False
+baseline admitted bodies: minimum witness,18,1,False
+baseline admitted bodies: minimum witness,19,2,False
+baseline admitted bodies: minimum witness,20,3,False
+baseline admitted bodies: minimum witness,21,3,False
+baseline admitted bodies: minimum witness,22,1,False
+baseline admitted bodies: minimum witness,25,1,False
+finite gain witness objects,2,2,False
+finite gain witness objects,3,3,False
+finite gain witness objects,4,2,False
+finite gain witness objects,5,6,False
+finite gain witness objects,8,4,False
+finite gain witness objects,9,6,False
+finite gain witness objects,10,4,False
+finite gain witness objects,11,4,False
+finite gain witness objects,14,1,False
+finite gain witness objects,16,3,False
+finite gain witness objects,23,1,False
