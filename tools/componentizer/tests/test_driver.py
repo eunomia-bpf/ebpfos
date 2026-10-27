@@ -40,6 +40,24 @@ class DriverTest(unittest.TestCase):
                 blocked, direct = blocked_functions(list(csv.DictReader(functions, delimiter='\t')), forms, table)
             self.assertEqual((len(blocked), direct), (2, 1))
 
+    def test_historical_source_interface(self):
+        sys.path.insert(0, str(ROOT / 'tools'))
+        from componentizer.driver import command
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            old = root/'tools/componentizer/plan/table_use_replay.py'
+            old.parent.mkdir(parents=True)
+            old.write_text('import sys; print(sys.argv[1]); sys.exit(9)')
+            argv = command('plan', 'table-use-replay', 'two words', source_root=root)
+            result = subprocess.run(argv, capture_output=True, text=True)
+            self.assertEqual((result.returncode, result.stdout), (9, 'two words\n'))
+            current = root/'tools/compiler.py'
+            current.write_text('import sys; print("|".join(sys.argv[1:]))')
+            old.with_name('commands.json').write_text('{}')
+            result = subprocess.run(command('plan', 'table-use-replay', 'two words', source_root=root),
+                                    capture_output=True, text=True)
+            self.assertEqual(result.stdout, 'plan|table-use-replay|two words\n')
+
     def test_binary_arguments_status_and_working_directory(self):
         result = self.run_driver('whole-kernel', 'bpf-codegen', '--executable', sys.executable,
                                  '--', '-c', 'import sys; print(sys.argv[1]); sys.exit(7)', 'two words', cwd='/var/tmp')

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare direct aggregate pointee layouts in same-build object DWARF."""
 
 import argparse
@@ -46,13 +45,13 @@ def scalar_typedef(pahole, obj, name, out):
     return None
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prototypes", type=Path, required=True)
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--pahole", default="pahole")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     with args.prototypes.open(newline="") as stream:
         pairs = list(csv.DictReader(stream, delimiter="\t"))
     args.out.mkdir(parents=True, exist_ok=True)
@@ -126,7 +125,3 @@ def main():
     summary += [f"nested_{status}\t{count}" for status, count in sorted(nested_counts.items())]
     (args.out / "counts.tsv").write_text("\n".join(summary) + "\n")
     print("\n".join(summary))
-
-
-if __name__ == "__main__":
-    main()

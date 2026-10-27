@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare direct type targets named by matched callback typedefs."""
 
 import argparse
@@ -36,12 +35,12 @@ def targets(declaration):
     return sorted(found)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--members", type=Path, required=True)
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     dumps = args.out / "dumps"
     dumps.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -89,7 +88,3 @@ def main():
         writer.writerows(rows)
     print(f"targets={len(rows)} " + " ".join(
         f"{status}={count}" for status, count in sorted(counts.items())))
-
-
-if __name__ == "__main__":
-    main()

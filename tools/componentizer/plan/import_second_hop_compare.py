@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare the next named pointer targets of matching one-hop import layouts."""
 
 import argparse
@@ -13,13 +12,13 @@ def object_path(build, source):
     return build / (source.removesuffix(".c") + ".o")
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--nested-report", type=Path, required=True)
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--pahole", default="pahole")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     dumps = args.out / "dumps"
     dumps.mkdir(exist_ok=True)
@@ -70,7 +69,3 @@ def main():
     lines += [f"{status}\t{count}" for status, count in sorted(counts.items())]
     (args.out / "counts.tsv").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
-
-
-if __name__ == "__main__":
-    main()

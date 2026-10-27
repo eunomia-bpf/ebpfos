@@ -17,7 +17,7 @@ cc -std=gnu11 -O2 -Wall -Wextra -Werror -I "$out/data" \
   -I "$root/kernel/tools/include" -I "$root/kernel/tools/include/uapi" \
   -I "$root/kernel/tools/lib" "$root/experiments/p-planner/kop-opcodes/intrinsic-runner.c" \
   -o "$out/rootfs/bin/runner" -l:libbpf.so.1 -lelf -lz
-sh "$root/tools/componentizer/plan/koperation_image_ids.sh" "$image" \
+python3 "$root/tools/compiler.py" plan koperation-image-ids "$image" \
   "$out/data/btf-bindings.tsv" > "$out/ids.tsv" 2> "$out/ids.log"
 tab=$(printf '\t')
 while IFS="$tab" read -r name id; do

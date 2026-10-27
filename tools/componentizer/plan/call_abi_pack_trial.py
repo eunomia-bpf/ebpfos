@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Try the optional direct-call frame pass on saved call ABI failures."""
 
 import argparse
@@ -9,12 +8,12 @@ import re
 import subprocess
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--round", type=Path, required=True)
     parser.add_argument("--plugin", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     units = args.round / "components"
     rows = []
@@ -54,7 +53,3 @@ def main():
     print(f"components={len(rows)} packed_calls={sum(int(row[3]) for row in rows if row[3] != '-')} "
           f"bpf_elf={sum(row[4] == 'bpf_elf' for row in rows)} "
           f"remaining_abi={sum(row[5] == 'yes' for row in rows)}")
-
-
-if __name__ == "__main__":
-    main()

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Report C++ provider inventories against saved lowering/operation metadata."""
 import argparse
 import collections
@@ -33,7 +32,7 @@ def scan(row, plugin, provider_root, out):
         return source.as_posix(), list(csv.reader(stream, delimiter="\t"))
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--providers", type=pathlib.Path, required=True)
     parser.add_argument("--baseline", type=pathlib.Path, required=True)
@@ -42,7 +41,7 @@ def main():
     parser.add_argument("--plugin", type=pathlib.Path, required=True)
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--workers", type=int, default=3)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     # Reusing a legacy report directory must not leave its generated policy
@@ -97,7 +96,3 @@ def main():
                              distinct, sites, len(units)))
     print(f"providers={len(providers)} callsites={sum(x['sites'] for x in forms.values())} "
           f"distinct_forms={len(forms)} new_forms={sum(key not in known for key in forms)}")
-
-
-if __name__ == "__main__":
-    main()

@@ -1,4 +1,5 @@
-#!/bin/sh
+# Sourced by tools/compiler.py; arguments and $0 retain the original recipe.
+compiler_command() {
 # SPDX-License-Identifier: GPL-2.0-only
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
@@ -8,3 +9,4 @@ clang++-18 -O2 -fPIC -shared "$root/tools/componentizer/plan/x86_ir_pass.cpp" \
   -std=c++17 -I "$root/kernel/tools/lib" -I "$root/kernel/tools/include" \
   "$libbpf" -lelf -lz -lzstd -Wl,-rpath,"$(dirname -- "$libbpf")" \
   -Wl,-z,defs -o "${1:?output shared library required}"
+}

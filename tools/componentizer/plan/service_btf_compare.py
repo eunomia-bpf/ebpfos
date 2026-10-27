@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare proposed L1 service ABIs and static kfunc-set membership in one image."""
 
 import argparse
@@ -10,7 +9,7 @@ import subprocess
 from btf_set8_membership import membership
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--services", type=Path, required=True,
                         help="service-dwarf.tsv from the same planner build")
@@ -18,7 +17,7 @@ def main():
     parser.add_argument("--probe", type=Path, required=True,
                         help="btf_function_probe built for this audit")
     parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     with args.services.open(newline="") as file:
         services = list(csv.DictReader(file, delimiter="\t"))
     names = sorted({row["callee"] for row in services})
@@ -65,7 +64,3 @@ def main():
     print(f"set8_symbols={sets} service_names={len(names)} pairs={len(services)}")
     for (btf_status, set_status), count in sorted(counts.items()):
         print(f"{btf_status} {set_status}: pairs={count}")
-
-
-if __name__ == "__main__":
-    main()

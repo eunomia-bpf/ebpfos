@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare consumer and provider C prototypes in same-build object DWARF."""
 
 import argparse
@@ -73,13 +72,13 @@ def render(proto):
     return f"{ret} ({', '.join(args)})"
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--imports", type=Path, required=True)
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--dwarfdump", default="llvm-dwarfdump")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     with args.imports.open(newline="") as stream:
         imports = list(csv.DictReader(stream, delimiter="\t"))
     groups = {}
@@ -116,7 +115,3 @@ def main():
     summary += [f"{status}\t{count}" for status, count in sorted(counts.items())]
     (args.out / "counts.tsv").write_text("\n".join(summary) + "\n")
     print("\n".join(summary))
-
-
-if __name__ == "__main__":
-    main()

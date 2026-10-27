@@ -56,7 +56,7 @@ class ReportTest(unittest.TestCase):
             for recorded in [False, True]:
                 with self.subTest(recorded=recorded):
                     out = root/('with-metadata' if recorded else 'without-metadata')
-                    args = ['python3', str(HERE/'global_preflight.py'),
+                    args = ['python3', str(HERE.parents[1] / 'compiler.py'), 'plan', 'global-preflight',
                             '--census', str(root), '--legacy-table', str(root/'legacy.tsv'),
                             '--strict-table', str(root/'strict.tsv'), '--out', str(out)]
                     if recorded:

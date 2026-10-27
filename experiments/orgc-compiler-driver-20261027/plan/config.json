@@ -1,0 +1,7 @@
+{
+  "area": "plan",
+  "raw": "results/orgc-driver-20261027/plan",
+  "before": "/workspaces/ebpfos-orgc-inputs/before",
+  "common_frozen_check": "../whole-kernel/frozen.csv",
+  "new_kvm_runs": 0
+}

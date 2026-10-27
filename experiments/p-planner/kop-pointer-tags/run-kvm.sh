@@ -8,7 +8,7 @@ data=${3:?C++ p-x86-koperation-data output directory required}
 mkdir -p "$out/rootfs/bin" "$out/rootfs/dev" "$out/rootfs/proc" "$out/rootfs/sys"
 out=$(CDPATH='' cd -- "$out" && pwd)
 cp "$data/pointer_tag.generated.h" "$out/pointer_tag.generated.h"
-sh "$root/tools/componentizer/plan/koperation_image_ids.sh" "$image" \
+python3 "$root/tools/compiler.py" plan koperation-image-ids "$image" \
   "$data/btf-bindings.tsv" > "$out/koperation-ids.tsv" 2> "$out/koperation-ids.log"
 tab=$(printf '\t')
 ptr_tag_id=

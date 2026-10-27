@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Replay saved Kbuild compile commands with the planner inventory plugin."""
 
 import argparse
@@ -8,13 +7,13 @@ import shlex
 import subprocess
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--plugin", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("sources", nargs="+", help="kernel source paths relative to Kbuild root")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     build, plugin, out = (path.resolve() for path in
                           (args.build, args.plugin, args.out))
     inventory = out / "inventory"
@@ -39,7 +38,3 @@ def main():
         env = dict(os.environ, P_PLAN_DIR=str(inventory))
         subprocess.run(command, cwd=build, env=env, check=True)
         print(f"{source}\t{target}")
-
-
-if __name__ == "__main__":
-    main()

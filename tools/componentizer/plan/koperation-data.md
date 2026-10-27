@@ -293,7 +293,7 @@ and all KOperation data emission remain in C++.
 Image-ID discovery consumes the C++ catalog's `btf-bindings.tsv`:
 
 ```sh
-sh tools/componentizer/plan/koperation_image_ids.sh MATCHING_BZIMAGE \
+python3 tools/compiler.py plan koperation-image-ids MATCHING_BZIMAGE \
   PATH_TO_DATA/btf-bindings.tsv > results/koperation-ids.tsv
 ```
 

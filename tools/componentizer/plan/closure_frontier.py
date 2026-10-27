@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Rank all observed machine-operation blockers in a saved codegen round.
 
 The compiler may stop before reporting every error. This reports residual asm
@@ -83,12 +82,12 @@ def observed(row, root):
     return groups, forms
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--coverage", required=True, type=pathlib.Path)
     parser.add_argument("--round", required=True, type=pathlib.Path)
     parser.add_argument("--out", required=True, type=pathlib.Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     with args.coverage.open() as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     args.out.mkdir(parents=True, exist_ok=True)
@@ -138,7 +137,3 @@ def main():
                              form_sites[(kind, body)], min(users)))
     print(f"failed_components={sum(row['codegen'] != 'pass' for row in rows)} "
           f"classified_components={len(classified)} groups={len(components)}")
-
-
-if __name__ == "__main__":
-    main()

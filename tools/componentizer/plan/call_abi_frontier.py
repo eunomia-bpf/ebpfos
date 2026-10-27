@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Audit over-limit IR calls in saved BPF codegen failures."""
 
 import argparse
@@ -14,12 +13,12 @@ import tempfile
 FIELDS = ("component", "caller", "kind", "callee", "arguments", "location")
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--round", type=Path, required=True)
     parser.add_argument("--audit", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     units = args.round / "components"
     rows = []
@@ -67,7 +66,3 @@ def main():
     lines += [f"{kind}\t{count}" for kind, count in sorted(calls.items())]
     (args.out / "counts.tsv").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
-
-
-if __name__ == "__main__":
-    main()

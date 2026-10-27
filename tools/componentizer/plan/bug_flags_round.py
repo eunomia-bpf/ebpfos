@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Inventory BUG/WARN callsite flags in saved component LLVM IR."""
 import argparse
 import collections
@@ -43,14 +42,14 @@ def classify(site):
     return "other_bug_asm"
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--coverage", type=Path, required=True)
     parser.add_argument("--components", type=Path, required=True)
     parser.add_argument("--plugin", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=3)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     with args.coverage.open(newline="") as stream:
         candidates = list(csv.DictReader(stream, delimiter="\t"))
@@ -85,7 +84,3 @@ def main():
                                            if site["class"] == kind and site["first_stop"] == stop})))
     print(f"candidates={len(candidates)} scanned={sum(records is not None for _, records in scanned)} "
           f"bug_sites={len(sites)}")
-
-
-if __name__ == "__main__":
-    main()

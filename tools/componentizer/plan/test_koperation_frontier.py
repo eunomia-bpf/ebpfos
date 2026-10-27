@@ -69,7 +69,7 @@ define void @second() {
                     report = out/('recorded' if metadata else 'missing')
                     report.mkdir()
                     (report/'merged-asm-table.tsv').write_text('stale generated policy\n')
-                    command = ['python3', str(HERE/'koperation_frontier.py'),
+                    command = ['python3', str(HERE.parents[1] / 'compiler.py'), 'plan', 'koperation-frontier',
                                '--providers', str(out/'providers.tsv'),
                                '--baseline', str(out/'baseline.tsv'),
                                '--plugin', str(PLUGIN), '--out', str(report), '--workers', '2']

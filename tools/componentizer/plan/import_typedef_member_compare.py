@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare typedef pointer members of already-matched direct pointee layouts."""
 
 import argparse
@@ -19,12 +18,12 @@ def pahole(obj, name):
     return result.stdout.strip() if result.returncode == 0 else ""
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--layouts", type=Path, required=True)
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     counts = collections.Counter()
     rows = []
@@ -71,7 +70,3 @@ def main():
         writer.writerows(rows)
     print(f"occurrences={len(rows)} " + " ".join(
         f"{status}={count}" for status, count in sorted(counts.items())))
-
-
-if __name__ == "__main__":
-    main()

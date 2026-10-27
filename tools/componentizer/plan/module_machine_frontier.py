@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Report executable module assembly retained by U's linked C closures."""
 
 import argparse
@@ -84,14 +83,14 @@ def type_audit(classified, inventory, image, probe, out):
     print("\n".join(lines))
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--inventory", type=Path)
     parser.add_argument("--btf-image", type=Path)
     parser.add_argument("--btf-function-probe", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if len([arg for arg in (args.inventory, args.btf_image, args.btf_function_probe)
             if arg]) not in (0, 3):
         parser.error("--inventory, --btf-image and --btf-function-probe go together")
@@ -130,7 +129,3 @@ def main():
     if args.inventory:
         type_audit(classified, args.inventory, args.btf_image,
                    args.btf_function_probe, args.out)
-
-
-if __name__ == "__main__":
-    main()

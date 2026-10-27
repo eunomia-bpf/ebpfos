@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Classify first BPF register-constraint failures from a whole-tree round.
 
 This is a report on saved compiler diagnostics, not a lowering rule. The
@@ -57,12 +56,12 @@ def first_failure(component, root):
     return constraint, semantic_class(asm.group(1), call), asm.group(1)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--coverage", type=pathlib.Path, required=True)
     parser.add_argument("--round", type=pathlib.Path, required=True)
     parser.add_argument("--out", type=pathlib.Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     with args.coverage.open() as stream:
         components = [row["component"] for row in csv.DictReader(stream, delimiter="\t")
                       if row["stop_reason"] == "x86_register_constraint"]
@@ -84,7 +83,3 @@ def main():
                          for kind, count in counts.most_common())
     print(f"register_stops={len(components)} classes={len(counts)} " +
           " ".join(f"{kind}={count}" for kind, count in counts.most_common()))
-
-
-if __name__ == "__main__":
-    main()

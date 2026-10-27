@@ -1,4 +1,5 @@
-#!/bin/sh
+# Sourced by tools/compiler.py; arguments and $0 retain the original recipe.
+compiler_command() {
 # SPDX-License-Identifier: GPL-2.0-only
 # Read KOperation BTF IDs from the image that will actually boot in KVM.
 set -eu
@@ -42,3 +43,4 @@ while IFS="$tab" read -r recipe opcode encoding operation descriptor service abi
     printf '%s\t%s\n' "$operation" "$id"
   fi
 done < "$bindings"
+}

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Audit provider BTF IDs against resolved set8 data in the same vmlinux."""
 
 import argparse
@@ -42,12 +41,12 @@ def membership(image):
     return sets, members
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--imports", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     sets, members = membership(args.image)
     providers = {}
     with args.imports.open(newline="") as stream:
@@ -66,7 +65,3 @@ def main():
                              ",".join(sorted(found))))
     present = sum(bool(members.get(func_id)) for func_id in providers.values())
     print(f"set8_symbols={sets} providers={len(providers)} present={present} absent={len(providers)-present}")
-
-
-if __name__ == "__main__":
-    main()

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare saved preflight tables and report their recorded KOperation metadata."""
 import argparse
 import base64
@@ -44,7 +43,7 @@ def first_forms(functions, forms, rules, reason_ids):
     return first
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--census", type=pathlib.Path, required=True)
     parser.add_argument("--legacy-table", type=pathlib.Path, required=True)
@@ -52,7 +51,7 @@ def main():
     parser.add_argument("--recorded-koperations", type=pathlib.Path,
                         help="saved candidates.tsv with form_id, semantic_class and status; IDs refer to --strict-table")
     parser.add_argument("--out", type=pathlib.Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     rules = table_rules(args.strict_table)
     operations = recorded_operations(args.recorded_koperations, rules)
@@ -119,7 +118,3 @@ def main():
             writer.writerow((digest, *counts, category, semantic, status,
                              signature, " ".join(asm.split())[:100]))
     print(" ".join(f"{name}={number}" for name, number in totals.items()))
-
-
-if __name__ == "__main__":
-    main()

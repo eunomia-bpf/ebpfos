@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compile every ready x86 asm form through the IR pass to BPF ELF."""
 import argparse
 import base64
@@ -14,7 +13,7 @@ def ir_string(text):
                    ord(char) < 32 else char for char in text)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--table", type=pathlib.Path, required=True)
     parser.add_argument("--plugin", type=pathlib.Path, required=True)
@@ -28,7 +27,7 @@ def main():
     parser.add_argument("--current-task-id", type=int)
     parser.add_argument("--cmp-mask-id", type=int)
     parser.add_argument("--out", type=pathlib.Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     with args.table.open() as file:
@@ -137,7 +136,3 @@ def main():
         print(f"cmp_mask_calls={counts[args.cmp_mask_id]}")
     if len(rows) != sum(counts.values()):
         raise SystemExit("KOperation call count differs from ready forms")
-
-
-if __name__ == "__main__":
-    main()

@@ -66,7 +66,7 @@ Build the plugins with:
 
 ```sh
 sh tools/ownership/build-ir-pass.sh results/p-planner-20261001/ownership-current.so
-sh tools/componentizer/plan/build.sh results/p-planner-20261001/inventory.so
+python3 tools/compiler.py plan build results/p-planner-20261001/inventory.so
 ```
 
 Run Kbuild with `LLVM=1`, both `-fpass-plugin` paths in `KCFLAGS`,
@@ -480,7 +480,7 @@ mkdir -p results/p-call-abi-20261002
 clang++ -O2 -Wall -Wextra -Werror -Wno-unused-parameter \
   tools/componentizer/plan/call_abi_audit.cpp -o results/p-call-abi-20261002/call-abi-audit \
   $(llvm-config --cxxflags --ldflags --libs core irreader support) -Wl,-z,defs
-python3 tools/componentizer/plan/call_abi_frontier.py \
+python3 tools/compiler.py plan call-abi-frontier \
   --round results/p-kop-20261001/whole-tree-round-16 \
   --audit results/p-call-abi-20261002/call-abi-audit \
   --out results/p-call-abi-20261002/audit
@@ -500,7 +500,7 @@ clang++ -fPIC -shared -O2 -Wall -Wextra -Werror -Wno-unused-parameter \
   $(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs
 python3 tools/componentizer/plan/test_call_abi_pack.py \
   --plugin results/p-call-abi-pack-20261002/call-abi-pack.so
-python3 tools/componentizer/plan/call_abi_pack_trial.py \
+python3 tools/compiler.py plan call-abi-pack-trial \
   --round results/p-kop-20261001/whole-tree-round-16 \
   --plugin results/p-call-abi-pack-20261002/call-abi-pack.so \
   --out results/p-call-abi-pack-20261002/trial

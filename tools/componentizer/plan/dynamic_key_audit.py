@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Audit which earlier E2 dynamic field keys match the planner's exact IR sites."""
 
 import argparse
@@ -9,13 +8,13 @@ from pathlib import Path
 import plan
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ir", type=Path, required=True)
     parser.add_argument("--inventory", type=Path, required=True)
     parser.add_argument("--dynamic", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     data = plan.read_ir(args.ir, args.inventory)
     measured = plan.dynamics(args.dynamic)
     exact = collections.defaultdict(set)
@@ -50,7 +49,3 @@ def main():
                              ",".join(sorted(nearby))))
     for (status, unit), count in sorted(counts.items()):
         print(f"{status}\t{unit}\t{count}")
-
-
-if __name__ == "__main__":
-    main()

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Vary one matched dynamic field key at a time in a combined cut."""
 import argparse
 import collections
@@ -39,7 +38,7 @@ def matched_keys(name, local, data, dynamic):
     return sorted(keys)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ir", type=pathlib.Path, required=True)
     parser.add_argument("--inventory", type=pathlib.Path, required=True)
@@ -48,7 +47,7 @@ def main():
     parser.add_argument("--reference-contract", type=pathlib.Path, required=True)
     parser.add_argument("--object", choices=plan.TARGET, required=True)
     parser.add_argument("--out", type=pathlib.Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     data = plan.read_ir(args.ir, args.inventory)
     measured = plan.dynamics(args.dynamic)
     providers = plan.exported_providers(data)
@@ -79,7 +78,3 @@ def main():
                 writer.writerow((args.object, *key, measured[key], factor,
                                  candidate["crossings_after"],
                                  candidate["weighted_cut_cost"], *changes))
-
-
-if __name__ == "__main__":
-    main()
