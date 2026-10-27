@@ -8,6 +8,7 @@
 #include <net/if.h>
 #include <poll.h>
 #include <pthread.h>
+#include <sched.h>
 #include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -17,12 +18,15 @@
 #include <sys/eventfd.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
+#include <sys/resource.h>
 #include <sys/signalfd.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
+#include <sys/sysinfo.h>
 #include <sys/timerfd.h>
 #include <sys/uio.h>
 #include <sys/wait.h>
+#include <sys/utsname.h>
 #include <termios.h>
 #include <unistd.h>
 
@@ -202,13 +206,77 @@ static void terminal_calls(void)
  require(sigaction(SIGUSR2,&action,&previous)==0,"signal action");delivered=0;
  require(raise(SIGUSR2)==0&&delivered==SIGUSR2,"signal delivery");require(sigaction(SIGUSR2,&previous,NULL)==0,"restore signal action");result("signals",0);
 }
+static void sparse_file_calls(void)
+{
+ size_t page=(size_t)sysconf(_SC_PAGESIZE),length=page*3;
+ int fd=memfd_create("native-sparse",MFD_CLOEXEC);require(fd>=0,"sparse memfd");
+ require(fallocate(fd,0,0,length)==0,"allocate file extent");
+ unsigned char *mapping=mmap(NULL,length,PROT_READ|PROT_WRITE,MAP_SHARED,fd,0);
+ require(mapping!=MAP_FAILED,"sparse shared mapping");memset(mapping,0x63,length);
+ require(fallocate(fd,FALLOC_FL_PUNCH_HOLE|FALLOC_FL_KEEP_SIZE,page,page)==0,"punch file hole");
+ require(mapping[0]==0x63&&mapping[page-1]==0x63&&mapping[page]==0&&mapping[page*2-1]==0&&mapping[page*2]==0x63,"hole and neighboring bytes");
+ struct stat status;require(fstat(fd,&status)==0&&status.st_size==(off_t)length,"hole preserves extent");
+ unsigned char *private=mmap(NULL,length,PROT_READ|PROT_WRITE,MAP_PRIVATE,fd,0);
+ require(private!=MAP_FAILED,"file private mapping");private[0]=0x19;
+ unsigned char byte;require(pread(fd,&byte,1,0)==1&&byte==0x63&&mapping[0]==0x63&&private[0]==0x19,"private file COW");
+ require(munmap(private,length)==0&&munmap(mapping,length)==0,"sparse unmap");
+ int duplicate=fcntl(fd,F_DUPFD_CLOEXEC,64);require(duplicate>=64&&(fcntl(duplicate,F_GETFD)&FD_CLOEXEC),"duplicate descriptor flags");
+ require(lseek(fd,17,SEEK_SET)==17&&lseek(duplicate,0,SEEK_CUR)==17,"duplicated file position");
+ close_fd(duplicate);close_fd(fd);result("sparse-cow-descriptors",0);
+}
+static void *robust_owner(void *argument)
+{
+ int error=pthread_mutex_lock(argument);return (void *)(intptr_t)error;
+}
+static void task_context_calls(void)
+{
+ pthread_mutexattr_t attributes;pthread_mutex_t lock;pthread_t owner;void *returned;
+ require(pthread_mutexattr_init(&attributes)==0&&pthread_mutexattr_setrobust(&attributes,PTHREAD_MUTEX_ROBUST)==0,"robust attributes");
+ require(pthread_mutex_init(&lock,&attributes)==0&&pthread_mutexattr_destroy(&attributes)==0,"robust mutex");
+ require(pthread_create(&owner,NULL,robust_owner,&lock)==0,"robust owner thread");
+ require(pthread_join(owner,&returned)==0&&returned==NULL,"robust owner exit");
+ require(pthread_mutex_lock(&lock)==EOWNERDEAD,"robust owner death");
+ require(pthread_mutex_consistent(&lock)==0&&pthread_mutex_unlock(&lock)==0&&pthread_mutex_destroy(&lock)==0,"robust recovery");
+ pid_t child=fork();require(child>=0,"waitid child");if(!child)_exit(29);
+ siginfo_t info={0};int waited;do{waited=waitid(P_PID,child,&info,WEXITED|WNOWAIT);}while(waited<0&&errno==EINTR);
+ require(waited==0&&info.si_pid==child&&info.si_code==CLD_EXITED&&info.si_status==29,"waitid preserves child");
+ struct rusage usage;int status;pid_t reaped;do{reaped=wait4(child,&status,0,&usage);}while(reaped<0&&errno==EINTR);
+ require(reaped==child&&WIFEXITED(status)&&WEXITSTATUS(status)==29,"wait4 after WNOWAIT");
+ require(getrusage(RUSAGE_SELF,&usage)==0&&usage.ru_utime.tv_sec>=0&&getrusage(RUSAGE_CHILDREN,&usage)==0,"resource accounting");
+ struct rlimit limit;require(getrlimit(RLIMIT_NOFILE,&limit)==0&&limit.rlim_cur<=limit.rlim_max,"descriptor limit");
+ require(setrlimit(RLIMIT_NOFILE,&limit)==0,"retain resource limit");
+ cpu_set_t affinity;require(sched_getaffinity(0,sizeof(affinity),&affinity)==0&&CPU_COUNT(&affinity)>0,"task affinity");
+ require(sched_setaffinity(0,sizeof(affinity),&affinity)==0&&sched_getscheduler(0)>=0&&sched_yield()==0,"scheduler operations");
+ child=fork();require(child>=0,"exec child");
+ if(!child){execl("/bin/busybox","busybox","true",(char *)NULL);_exit(127);}
+ do{reaped=waitpid(child,&status,0);}while(reaped<0&&errno==EINTR);
+ require(reaped==child&&WIFEXITED(status)&&WEXITSTATUS(status)==0,"ELF exec status");result("task-contexts",0);
+}
+static void proc_system_calls(void)
+{
+ const char *paths[]={"/proc/self/maps","/proc/self/status","/proc/self/stat","/proc/self/statm","/proc/self/limits","/proc/self/mountinfo","/proc/meminfo","/proc/vmstat","/proc/stat","/proc/uptime","/proc/loadavg","/proc/filesystems"};
+ for(unsigned i=0;i<sizeof(paths)/sizeof(paths[0]);++i){
+  int fd=open(paths[i],O_RDONLY|O_CLOEXEC);require(fd>=0,"proc open");char bytes[4096];ssize_t size;size_t total=0;
+  while((size=read(fd,bytes,sizeof(bytes)))>0)total+=(size_t)size;
+  require(size==0&&total>0,"proc complete read");close_fd(fd);
+ }
+ struct sysinfo memory;struct utsname identity;
+ require(sysinfo(&memory)==0&&memory.totalram>0&&memory.mem_unit>0,"system memory");
+ require(uname(&identity)==0&&!strcmp(identity.sysname,"Linux"),"system identity");
+ struct timespec before,after,delay={.tv_nsec=1000000};
+ require(clock_gettime(CLOCK_MONOTONIC,&before)==0,"monotonic clock");
+ int slept;do{slept=nanosleep(&delay,&delay);}while(slept<0&&errno==EINTR);
+ require(slept==0&&clock_gettime(CLOCK_MONOTONIC,&after)==0&&(after.tv_sec>before.tv_sec||(after.tv_sec==before.tv_sec&&after.tv_nsec>=before.tv_nsec)),"sleep and clock ordering");
+ result("proc-system",0);
+}
 int main(void)
 {
  const char *ready=getenv("RT_WORKLOAD_READY_FD");background=ready!=NULL;long descriptor=-1;
  if(ready){char *end;descriptor=strtol(ready,&end,10);require(!*end&&descriptor>=0&&descriptor<=INT32_MAX,"ready descriptor");checks=0;}
  unsigned long rounds=0;
  do{
-  file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();++rounds;
+  file_calls();memory_calls();pipe_calls();unix_calls();internet_calls();event_calls();process_calls();terminal_calls();
+  sparse_file_calls();task_context_calls();proc_system_calls();++rounds;
   if(background&&rounds==1){int64_t pid=getpid();require(write(descriptor,&pid,sizeof(pid))==sizeof(pid),"ready acknowledgement");close_fd(descriptor);checks=0;}
  }while(background&&access("/tmp/rt-native-stop",F_OK)!=0);
  if(background)printf("native-pressure,%lu,0\n",rounds);

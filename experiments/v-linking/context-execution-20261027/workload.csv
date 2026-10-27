@@ -1,0 +1,14 @@
+group,assertions,unavailable_errno
+files,25,0
+madvise-unavailable,0,38
+memory,12,0
+pipes-memfd,14,0
+unix-descriptors,0,38
+ipv4,1,38
+events-signals,0,38
+process-threads,8,0
+terminals,15,0
+signals,3,0
+sparse-cow-descriptors,13,0
+task-contexts,16,0
+proc-system,40,0
