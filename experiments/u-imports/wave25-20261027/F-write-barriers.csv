@@ -1,0 +1,9 @@
+option,function,source_types,positive_source_types,unresolved_source_rows,existing_common_authority_rows,first_stop,field_lookup_reached,type_level_field_grant_clears_stop,new_F_grant,new_KVM_load
+A,_aggregate_choices,aggregate_choices_data#27513,1,1,8,destination is not writable,False,False,False,False
+A,_remove_hidden_choices,,0,1,0,destination is not writable,False,False,False,False
+A,tty_termios_copy_hw,ktermios#38979,1,0,24,destination is not writable,False,False,False,False
+A,user_termio_to_kernel_termios,ktermios#38979,1,4,54,destination is not writable,False,False,False,False
+A,__init_ldsem,ld_semaphore#39195,1,0,41,destination is not writable,False,False,False,False
+A,tty_termios_encode_baud_rate,ktermios#38979,1,0,48,destination is not writable,False,False,False,False
+A,uart_get_baud_rate,ktermios#38979,1,3,8,destination is not writable,False,False,False,False
+A,input_default_getkeycode,input_keymap_entry#37549,1,0,20,destination is not writable,False,False,False,False

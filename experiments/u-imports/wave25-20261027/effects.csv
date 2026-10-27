@@ -1,0 +1,5 @@
+function,comparison,checkable,allowed,reason,differences,new_E_grant,target_body_execution
+match_device,unchanged_source,True,True,differential_effects_within_contract,0,False,False
+match_device,E_prepared_source,False,False,unresolved_affected_effects,4,False,False
+ucs_recompose,unchanged_source,True,True,differential_effects_within_contract,0,False,False
+ucs_recompose,E_prepared_source,True,True,differential_effects_within_contract,0,False,False

@@ -1,0 +1,301 @@
+{
+  "raw": "results/u-wave25-20261027",
+  "table": {
+    "frozen_names": "results/u-wave04-protocol-20261026/frozen-names.json",
+    "source_names": "results/wk-20261026T031352Z/source-names.gz",
+    "write_types": "results/u-wave18-20261027/F-canonical-types.tsv.gz",
+    "loops": "results/u-wave18-20261027/E-inventory.jsonl.gz",
+    "compiler_before": "results/u-helper-closure-20261026/compiler-before.json.gz",
+    "compiler_classes": "experiments/u-imports/wave06-loops-20261026/compiler-classes.csv",
+    "whole_image": false,
+    "post_A_D": false,
+    "cohorts": {
+      "WK": {
+        "prior": "results/u-wave24-20261027/WK-rows.jsonl.gz",
+        "additions": []
+      },
+      "A": {
+        "prior": "results/u-wave24-20261027/A-rows.jsonl.gz",
+        "additions": [
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0561/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0562/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0563/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0564/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0565/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0566/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0567/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0568/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0569/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0570/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0571/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0572/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0573/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0574/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0575/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0576/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-follow-0577/functions.jsonl.gz"
+        ]
+      },
+      "B": {
+        "prior": "results/u-wave24-20261027/B-rows.jsonl.gz",
+        "additions": [
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0547/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0548/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0549/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0550/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0551/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0552/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0553/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0554/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0555/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0556/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0557/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0558/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0559/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0560/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0561/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0562/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-follow-0563/functions.jsonl.gz"
+        ]
+      },
+      "C": {
+        "prior": "results/u-wave24-20261027/C-rows.jsonl.gz",
+        "additions": [
+          "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0689/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0690/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0691/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0692/functions.jsonl.gz",
+          "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-follow-0693/functions.jsonl.gz"
+        ]
+      }
+    },
+    "before_preparation": "results/u-wave08-20261026/baseline-preparation-refusals.json.gz"
+  },
+  "prior_report": "experiments/u-imports/wave24-20261027/analysis.md",
+  "new_observations": 1443,
+  "total_separate_observations": 29752,
+  "cohorts": [
+    {
+      "functions": "11775",
+      "compiled": "11775",
+      "own_admitted": "3373",
+      "load_admitted": "3180",
+      "cohort": "WK",
+      "whole_image": "False",
+      "post_A_D": "False",
+      "canonical_originals": "11527",
+      "canonical_originals_own_admitted": "3315",
+      "canonical_originals_complete_loads": "3120",
+      "added_units": "248",
+      "added_units_own_admitted": "58",
+      "added_units_complete_loads": "58"
+    },
+    {
+      "functions": "7383",
+      "compiled": "7383",
+      "own_admitted": "503",
+      "load_admitted": "358",
+      "cohort": "A",
+      "whole_image": "False",
+      "post_A_D": "False",
+      "canonical_originals": "7376",
+      "canonical_originals_own_admitted": "503",
+      "canonical_originals_complete_loads": "357",
+      "added_units": "7",
+      "added_units_own_admitted": "0",
+      "added_units_complete_loads": "0"
+    },
+    {
+      "functions": "7474",
+      "compiled": "7474",
+      "own_admitted": "419",
+      "load_admitted": "314",
+      "cohort": "B",
+      "whole_image": "False",
+      "post_A_D": "False",
+      "canonical_originals": "7468",
+      "canonical_originals_own_admitted": "419",
+      "canonical_originals_complete_loads": "313",
+      "added_units": "6",
+      "added_units_own_admitted": "0",
+      "added_units_complete_loads": "0"
+    },
+    {
+      "functions": "3120",
+      "compiled": "3120",
+      "own_admitted": "12",
+      "load_admitted": "1",
+      "cohort": "C",
+      "whole_image": "False",
+      "post_A_D": "False",
+      "canonical_originals": "3120",
+      "canonical_originals_own_admitted": "12",
+      "canonical_originals_complete_loads": "1",
+      "added_units": "0",
+      "added_units_own_admitted": "0",
+      "added_units_complete_loads": "0"
+    }
+  ],
+  "comparison_deltas": [
+    {
+      "option": "A",
+      "selected": "7383",
+      "known_before": "7298",
+      "known_compiler_stops": "0",
+      "known_preparation_stops": "0",
+      "pending_before": "85",
+      "own_gain": "27",
+      "own_loss": "249",
+      "load_gain": "5",
+      "load_loss": "239",
+      "whole_image": "False",
+      "causal_rule_attribution": "False"
+    },
+    {
+      "option": "B",
+      "selected": "7474",
+      "known_before": "7435",
+      "known_compiler_stops": "0",
+      "known_preparation_stops": "0",
+      "pending_before": "39",
+      "own_gain": "5",
+      "own_loss": "244",
+      "load_gain": "4",
+      "load_loss": "222",
+      "whole_image": "False",
+      "causal_rule_attribution": "False"
+    },
+    {
+      "option": "C",
+      "selected": "3120",
+      "known_before": "3119",
+      "known_compiler_stops": "188",
+      "known_preparation_stops": "369",
+      "pending_before": "1",
+      "own_gain": "11",
+      "own_loss": "0",
+      "load_gain": "0",
+      "load_loss": "0",
+      "whole_image": "False",
+      "causal_rule_attribution": "False"
+    }
+  ],
+  "raw_triplets_read_back": 41,
+  "new_changed_option_pairs": 39,
+  "raw_readback_initial_stop": "results/u-wave25-20261027/raw-readback-initial-stop.json",
+  "E_candidates": [
+    {
+      "option": "A",
+      "function": "match_device",
+      "source_id": 17477,
+      "failure_class": "verifier_limit",
+      "E_candidate": false,
+      "unknown_loops": 1,
+      "unknown_calls": 1,
+      "unknown_assembly": 0,
+      "plain_unknown_loops": 1,
+      "prepared_unknown_loops": 1,
+      "plain_E_declared": false,
+      "prepared_E_declared": false,
+      "new_E_grant": false,
+      "new_KVM_load": false,
+      "rule_changed": false,
+      "selector_changed": false
+    },
+    {
+      "option": "A",
+      "function": "ucs_recompose",
+      "source_id": 18106,
+      "failure_class": "verifier_limit",
+      "E_candidate": false,
+      "unknown_loops": 1,
+      "unknown_calls": 0,
+      "unknown_assembly": 0,
+      "plain_unknown_loops": 1,
+      "prepared_unknown_loops": 1,
+      "plain_E_declared": false,
+      "prepared_E_declared": false,
+      "new_E_grant": false,
+      "new_KVM_load": false,
+      "rule_changed": false,
+      "selector_changed": false
+    }
+  ],
+  "current_frozen_list": "experiments/wk-whole-kernel/link-census/20261026T031352Z/next-frozen-names.json",
+  "F_current_command": {
+    "argv": [
+      "python3",
+      "tools/eval/whole_image/scope_fields_check.py",
+      "--source-raw",
+      "results/p-verifier-scope-20261026/A-whole-current",
+      "--source",
+      "results/wk-20261026T031352Z",
+      "--raw",
+      "results/u-wave25-20261027/F-current",
+      "--work",
+      "/var/tmp/ebpfos-u-wave25-20261027/F-current",
+      "--build",
+      "/var/tmp/ebpfos-u-wave24-20261027/compiler-after",
+      "--kernel-build",
+      ".build/wk-link-image/image",
+      "--selection",
+      "results/u-wave25-20261027/A-rows.jsonl.gz",
+      "--report",
+      "experiments/u-imports/wave25-20261027/F-current",
+      "--compact",
+      "--frozen",
+      "results/u-wave25-20261027/current-frozen-names.json.gz",
+      "--frozen-only",
+      "--frozen-run",
+      "A=results/p-verifier-scope-20261026/A-whole-current",
+      "--frozen-run",
+      "B=results/p-verifier-scope-20261026/B-whole-current",
+      "--frozen-run",
+      "C=results/p-verifier-scope-20261026/C-whole-width"
+    ],
+    "rc": 0,
+    "seconds": 145.64008601009846,
+    "stdout": "[{\"option\": \"A\", \"list\": \"current1997\", \"names\": 1997, \"unfiltered_field_tables_equal\": 1997, \"compiled_objects_retained\": 1997, \"projected_common_rows_equal\": 1997, \"verifier_binding_replay\": false}, {\"option\": \"B\", \"list\": \"current1997\", \"names\": 1997, \"unfiltered_field_tables_equal\": 1997, \"compiled_objects_retained\": 1997, \"projected_common_rows_equal\": 1997, \"verifier_binding_replay\": false}, {\"option\": \"C\", \"list\": \"current1997\", \"names\": 1997, \"unfiltered_field_tables_equal\": 1997, \"compiled_objects_retained\": 1997, \"projected_common_rows_equal\": 1997, \"verifier_binding_replay\": false}]\n",
+    "stderr": ""
+  },
+  "F_source_retention": {
+    "input": "results/u-wave18-20261027/F-canonical-types.tsv.gz",
+    "SHA256": "1aedce33bfc150fef1d522f0f463e1741db81898bafe9eaf1a9118bde6100439",
+    "positive_function_type_pairs": 12370,
+    "verifier_excerpt_source": "/var/tmp/ebpfos-u-wave23-20261027/actual-verifier.c",
+    "verifier_excerpt_source_SHA256": "4bbe801739022db49b54fa17fdb556596d5164de6d5075148b6ced6d54e3c517",
+    "new_type_inference": false
+  },
+  "effects": {
+    "functions": [
+      "match_device",
+      "ucs_recompose"
+    ],
+    "decisions": 4,
+    "allowed": 3,
+    "binaries": {
+      "reader": "124b08a23141f145ed19ca63cd56c72590449b7f9152f606eb8d3d610e75c9c2",
+      "checker": "e099825bc80df393a8478ad8187f7ef4da150a9a79cb6d760ff9d543e09812d5",
+      "loops": "94ba0739c3e029d56a845a1ba30260a1cfb1d78483df32632d8dbe8865f18e2a"
+    }
+  },
+  "source_unit_compiler": "/var/tmp/ebpfos-u-wave24-20261027/compiler-after/units",
+  "source_unit_compiler_SHA256": "a241ee4726dbb153446b81a47183a639a3561502f3d659b0cf7f93c397b0a60c",
+  "new_compiler": false,
+  "new_verifier_rule": false,
+  "new_KVM": false,
+  "combined_A_D": false,
+  "whole_image_gain": false,
+  "E_default": false,
+  "F_default": false,
+  "new_binding": false,
+  "final_tiers_assigned": false,
+  "target_body_execution": false,
+  "source_tools": [
+    "tools/eval/whole_image/scope_snapshot.py",
+    "tools/eval/whole_image/scope_fields_check.py",
+    "tools/eval/whole_image/run.py",
+    "tools/eval/whole_image/subprograms.py",
+    "tools/eval/whole_image/verifier_diagnostics.py"
+  ]
+}

@@ -1,0 +1,3 @@
+function,llvm_diff_rc,llvm_diff_empty,root_E_eligible,root_E_declared,root_source_id,prepared_source_id,raw_IR_diff,compiler_or_execution_proof
+match_device,0,True,False,False,17493,17477,results/u-wave25-20261027/source-effects/match_device-IR.diff.gz,False
+ucs_recompose,0,True,False,False,18123,18106,results/u-wave25-20261027/source-effects/ucs_recompose-IR.diff.gz,False

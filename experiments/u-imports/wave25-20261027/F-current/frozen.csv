@@ -1,0 +1,4 @@
+option,list,names,unfiltered_field_tables_equal,compiled_objects_retained,projected_common_rows_equal,verifier_binding_replay
+A,current1997,1997,1997,1997,1997,False
+B,current1997,1997,1997,1997,1997,False
+C,current1997,1997,1997,1997,1997,False
