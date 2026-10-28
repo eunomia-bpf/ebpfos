@@ -178,6 +178,15 @@ static int load_object(struct object *object)
  object->bpf = bpf_object__open_file(object->path, NULL);
  rc = libbpf_get_error(object->bpf);
  if (rc) {object->bpf = NULL;return rc;}
+ /* Entry replacement keeps native operations tables and their function
+  * addresses. The packager's operations maps are placeholders for table
+  * version publication, which this owner does not request. A real program
+  * reference still fails relocation when its map has no file descriptor.
+  */
+ struct bpf_map *map;
+ bpf_object__for_each_map(map, object->bpf)
+  if (bpf_map__type(map) == BPF_MAP_TYPE_OPERATIONS)
+   bpf_map__set_autocreate(map, false);
  bpf_object__for_each_program(program, object->bpf) bpf_program__set_autoload(program, false);
  for (size_t i = 0; i < count; ++i) {
   struct entry *entry = &entries[i];

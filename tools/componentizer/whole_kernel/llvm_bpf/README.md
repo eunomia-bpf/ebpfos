@@ -7,8 +7,10 @@ loading its output. The whole-image compiler build uses this target by default.
 Obtain `llvm/lib/Target/BPF` from
 [LLVM 18.1.3](https://github.com/llvm/llvm-project/tree/llvmorg-18.1.3/llvm/lib/Target/BPF),
 retaining its directory structure. Apply `native-abi.patch` at the LLVM project
-root. Apply `stack-args.patch` after it to add native stack arguments, by-value
-records and hidden result buffers. This second patch emits BTF frame-layout tags;
+root. Apply `enum-forward.patch` to encode forward enum declarations without sizes
+as the empty four-byte enums used by libbpf. Complete enum sizes remain unchanged.
+Apply `stack-args.patch` after the native ABI patch to add native stack arguments,
+by-value records and hidden result buffers. This second patch emits BTF frame-layout tags;
 ordinary global verification supports the integer forms. Native kfunc/callx
 stack values and pointer-bearing value contracts remain C4 work. Run the compiler
 driver:

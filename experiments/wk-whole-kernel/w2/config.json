@@ -82,5 +82,19 @@
     "host_tests": "results/wk-w2-current-build/make-test-exact.log.gz",
     "entry_abi": "entries whose actual LLVM register interface differs from C debug types remain native as whole components",
     "encoder_test": "real two-translation-unit LTO executable with distinct native symbols sharing one source spelling"
+  },
+  "source_btf_codegen": {
+    "inputs": "/workspaces/wk-inputs/w2-enum",
+    "recipe": "/workspaces/wk-inputs/w2-enum/recipe.json",
+    "codegen": "/workspaces/wk-inputs/w2-enum/bpf-codegen",
+    "upstream_target": "LLVM 18.1.3 BPF; stock five-register argument ABI",
+    "patch": "tools/componentizer/whole_kernel/llvm_bpf/enum-forward.patch",
+    "standalone_header": "unused private config header removed as in native-abi.patch; native ABI changes not applied",
+    "observed_failure": "whole-link-02 rejects a forward enum emitted with size zero before entry publication",
+    "scope": "full source recompiles; KVM loads the formerly rejected forward enum and operation-table components; next failure is native pointer forward-type compatibility before publication",
+    "raw": "results/wk-w2-current-build",
+    "host_tests": "results/wk-w2-current-build/make-test-enum-02.log.gz",
+    "entry_loader": "/workspaces/wk-inputs/w2-enum/image-link",
+    "native_tables": "in-place entry replacement retains native table addresses; unused table-version marker maps are not created"
   }
 }

@@ -1,0 +1,7 @@
+--- a/llvm/lib/Target/BPF/BTFDebug.cpp
++++ b/llvm/lib/Target/BPF/BTFDebug.cpp
+@@ -171,0 +172,4 @@
++  // BTF represents an enum declaration by an empty four-byte enum, as in
++  // libbpf's BTF_FWD_ENUM. DWARF does not assign that declaration a size.
++  if (ETy->isForwardDecl() && !BTFType.Size)
++    BTFType.Size = 4;
