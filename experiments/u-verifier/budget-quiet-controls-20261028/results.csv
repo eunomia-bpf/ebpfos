@@ -1,0 +1,5 @@
+image,id,function,load_fields_equal,before_rc,quiet_rc,before_complete_load,quiet_complete_load,before_own_verdict,quiet_own_verdict,quiet_log_level
+baseline,1431,ioperm_get,1,-7,-7,0,0,rejected,rejected,1
+baseline,1495,native_write_cr4,1,-7,-7,0,0,rejected,rejected,1
+candidate,1431,ioperm_get,1,0,0,1,1,admitted,not_checked,1
+candidate,1495,native_write_cr4,1,-7,-7,0,0,rejected,rejected,1

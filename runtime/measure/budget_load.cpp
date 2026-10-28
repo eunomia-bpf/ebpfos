@@ -8,9 +8,15 @@
 
 int main(int argc, char **argv)
 {
+ unsigned level = 2;
+ if (argc > 1 && !strcmp(argv[1], "--quiet")) {
+  level = 1;
+  for (int n = 1; n + 1 < argc; ++n) argv[n] = argv[n + 1];
+  --argc;
+ }
  VerifierSuccesses successes;
  bool retry = false;
- int result = load_once(argc, argv, MaxLogBytes, retry, successes);
+ int result = load_once(argc, argv, MaxLogBytes, retry, successes, level);
  if (result || !retry) return result;
  for (size_t bytes = InitialLogBytes;; bytes *= 2) {
   result = load_once(argc, argv, bytes, retry, successes, 1);

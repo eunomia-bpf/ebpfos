@@ -1,0 +1,47 @@
+{
+  "raw": "results/u-priority4-20261027/quiet-log",
+  "durable": "/workspaces/u-inputs/priority4-20261027/quiet-log",
+  "baseline": "state-budget-class/baseline-reused.json; exact original objects",
+  "candidate": "state-budget-class/candidate-loads.json; same 16384-state image",
+  "compared_fields": [
+    "rc",
+    "errno",
+    "stage",
+    "load_instructions",
+    "global_functions"
+  ],
+  "quiet_flag": "--quiet",
+  "log_level": {
+    "default": 2,
+    "quiet": 1
+  },
+  "compiler_changed": false,
+  "census_defaults_changed": false,
+  "Linux_gain": 0,
+  "complete_frozen_binding_replay": false,
+  "build": {
+    "argv": [
+      "clang++-18",
+      "-std=c++17",
+      "-O2",
+      "-static",
+      "-I/workspaces/u-inputs/low-level-20261027/libbpf-headers",
+      "-I/workspaces/u-inputs/priority4-20261027/source/tools/include/uapi",
+      "/workspaces/u-inputs/priority4-20261027/quiet-log/source/runtime/measure/budget_load.cpp",
+      "/workspaces/u-inputs/wave38-20261027/compiler/field_authority.o",
+      "/workspaces/u-inputs/wave38-20261027/compiler/field_authority_load.o",
+      "/workspaces/u-inputs/low-level-20261027/libbpf.a",
+      "-lelf",
+      "-lz",
+      "-lzstd",
+      "-o",
+      "/workspaces/u-inputs/priority4-20261027/quiet-log/loader"
+    ],
+    "rc": 0
+  },
+  "identities": {
+    "runtime/measure/budget_load.cpp": "af2a2adf13ce82bfa59bd1504284ad409af2f60abad16180fce22f51a1998de4",
+    "/workspaces/u-inputs/priority4-20261027/quiet-log/loader": "98714106409fca5cffa671cd4b6d3083f76df0bb68918400f30dff046476397e"
+  },
+  "post_export_reader_failure": "Initial control exports a complete raw triplet, then a missing function name causes KeyError; corrected readback reuses that exact archive without rerunning the guest"
+}
