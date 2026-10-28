@@ -1,5 +1,6 @@
 # Lessons
 
+- [Lean indexed state projections](lessons/lean-indexed-state-projections.md) — Formal: eliminate indexed transitions over plain state variables before lifting through containing records.
 - [Split BTF shared a borrowed string](lessons/btf-shared-base-string-copy.md) — A cold libbpf copy must retain a base name before building its destination string index.
 
 ## Must read

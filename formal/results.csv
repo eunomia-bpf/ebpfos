@@ -25,3 +25,4 @@ F3,merged_instances,passed,cd4d7e803f,Source/ISA and scoped-entry certificates m
 F4,scalar_paper_host,passed,/var/tmp/ebpfos-formal/paper-scalar.log,Paper includes checked scalar source/ISA and scoped-entry theorems plus precise native platform assumptions
 F4,scalar_paper_guest,passed,results/formal-f4-scalar/paper/status.txt.gz,Updated paper and full proof project compile in KVM; kernel scalar execution is separately retained under formal-f3-scalar-callable
 F4,scalar_paper_merged,passed,3eff5c5d57,Updated theorem statements and related-work positioning merged; make formal and full make test pass; revised Lean project and LaTeX paper compile in KVM
+F1,object_lifetime,reopened,formal/Core/Objects.lean,Creation and final release were outside the fixed-object fragment; implement lifetime and draining in the general theory

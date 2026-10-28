@@ -53,8 +53,10 @@ addresses. Its command lemma shows the transported update is a raw physical
 load/store, with identical results. Layout epochs require all threads to be
 outside operations and install relocated code together with memory. This is
 an extension for field relocation, not a proof of the BTF migration generator.
-Added/deleted fields, width changes, selective per-type epochs, first-access
-migration and object allocation/free/draining remain open. Core object
+Added/deleted fields, width changes, selective per-type epochs and first-access
+migration remain open. Object method/layout lifetime and code retention now
+have a separate creation/draining extension in `Core/Objects.lean`; physical
+allocation, byte initialization and allocator reuse still need instance proofs. Core object
 bindings are fixed for the modeled object lifetime.
 
 Cordis connection: [arXiv 2608.25512](https://arxiv.org/pdf/2608.25512),
@@ -122,6 +124,33 @@ accepted-state envelope. All theorem assumptions remain explicit.
 ## Instances
 
 `PluginHost.tenant_guarantees` proves scoped private-memory refinement and shared representation preservation from local certificates, with either version in either tenant. `Rolling.rolling_composition` instantiates resource composition over storage and replies; `Rolling.rolling_history` also keeps node request versions fixed across rolling changes. Their native C illustrations exercise overlapping operations, upgrade and retained return. They have no mechanized C/compiler bridge. The eBPFOS scalar-leaf instance checks actual LLVM/ELF instruction data, proves source/ISA and scoped-operation refinement, and derives its local contracts. Its native kernel/JIT and cold lifecycle interfaces remain trusted; arbitrary kernel bodies still need further bridges.
+
+## Object creation and draining
+
+`Core/Objects.lean` extends the fixed-object fragment with creation, reference
+transfer/release and final removal. Calls borrow an existing reference. New
+objects may use a new layout and table; a live object's descriptor cannot be
+rebound by a caller-view switch. Its methods retain resident code, even after
+its last external reference is released while an operation is still running.
+Final removal requires references and operations to have drained.
+`CallsLive` is preserved from a safe initial state. Fresh object creation
+derives the absence of callers and active dependencies from that invariant;
+it requires no new allocation-time stack or dependency scan. References
+and descriptors are ghost descriptions of existing ownership, not new call
+counters or access checks.
+
+`preservation`, `version_consistency`, `running_system` and
+`infinite_running_system` prove fixed-configuration traces, local representation
+composition and isolated scope traces across these lifetimes. `descriptor_history`,
+`selected_method`, `method_resident`, `object_prevents_retirement` and
+`active_keeps_descriptor` state the object guarantees directly.
+`TypedStep` checks only newly allocated tables against their methods' expected
+layouts. `layouts_history` and `method_layout_after_history` prove that method
+selection agrees with the object's retained layout across caller-view changes.
+`Core/ObjectSystem.lean` couples the same bindings to dependency leases and
+proves `object_system_guarantees`. Neither module claims a byte allocator,
+a stale-pointer recovery mechanism or correctness of arbitrary generated
+migrations; the native/verified lifetime contracts still have to match reality.
 
 ## Checked eBPFOS fragment
 
