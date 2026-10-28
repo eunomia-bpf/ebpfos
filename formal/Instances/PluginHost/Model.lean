@@ -154,6 +154,7 @@ theorem fixed_action_uses_snapshot {s u : State} {t sc e p c result}
     exact ⟨o, active, bound⟩
   | finish => cases hevent
   | publish => cases hevent
+  | load => cases hevent
   | retire => cases hevent
 
 theorem mixed_has_no_fixed_action :

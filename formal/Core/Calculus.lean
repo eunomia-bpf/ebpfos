@@ -140,6 +140,8 @@ inductive Step (body : Body) (mode : Mode) : State → Option Event → State �
         { s with threads := put s.threads t none }
   | publish (s : State) (tx : Transaction) :
       Step body mode s none { s with bindings := applyPatch tx.writes s.bindings }
+  | load (s : State) (p : Provider) :
+      Step body mode s none { s with resident := fun q => s.resident q ∨ q = p }
   | retire (s : State) (p : Provider) :
       Step body mode s none { s with resident := fun q => s.resident q ∧ q ≠ p }
 

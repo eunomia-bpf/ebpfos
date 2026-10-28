@@ -56,7 +56,7 @@ busybox-kernel: check-submodule
 	@KERNEL_OUT="$(ROOT)/.build/kernel-busybox-min" ./scripts/build-busybox-kernel.sh "$(KERNEL)" "$(JOBS)"
 
 # The general Lean project also builds independently of this repository.
-LAKE ?= lake
+LAKE ?= $(if $(wildcard /workspaces/elan/bin/lake),/workspaces/elan/bin/lake,lake)
 .PHONY: formal
 formal:
 	@$(MAKE) -C formal check LAKE="$(LAKE)"

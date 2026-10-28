@@ -99,6 +99,10 @@ The following modules extend the original foundation without adding checks to
 | Module | Checked results and exact scope |
 |---|---|
 | `Core/Separation.lean` | `per_scope_refinement` projects entire traces to a system containing only the chosen scope's threads/bindings and its own plus shared memory. Foreign private actions stutter; only declared shared writes are external transitions. `local_noninterference` proves equal results and visible post-heaps when invisible memory changes. |
+| `Core/Admission.lean` | `admission_composition` supports admitting future versions while operations continue, requiring the new invariant on current data and new local pairs without re-proving old code. Loading is an explicit cold transition. |
+| `Core/Resources.lean` | `resource_composition` proves representation preservation for arbitrary resources, including storage and messages; `memory_resource_certificates` connects the direct-memory calculus to it. |
+| `Core/TwoVersion.lean` | `TwoVersionObligations` states own/peer representation preservation and identical-or-independent effects. `extend_local_certificates` reuses old proofs and checks new coexisting pairs; `extend_accepted_state` requires the new invariant on current data. `two_version_composition` derives the running-system guarantees. |
+| `Core/Staged.lean`, `Core/CertifiedStaged.lean` | `local_staged_composition` couples operations, dependency leases and staged switches through the same table, deriving atomic switch histories together with the scoped and representation guarantees. |
 | `Core/Composition.lean` | `extend_covered` retains the predecessor's common invariant envelope; `system_invariant` and `backward_acceptance` compose data contracts across arbitrary members/interleavings. `running_system_guarantees` combines version consistency, invariant preservation and per-scope refinement. Trusted/native contracts are explicit; promotion reduces assumptions. |
 | `Core/Availability.lean` | `controller_bound`, `preparation_completes`, `abort_available`, `controller_runnable`: bounded scheduled controller work and no missing required resident entries. `rollback_available`: an actual admissible return step at quiescence while old providers are retained. Current heap data remains current. |
 | `Core/Linearization.lean` | `switch_linearizability` refines interleaved staged invocation/preparation/commit/response histories to an atomic switch specification. This is a protocol model, not a text-patching implementation proof. |
@@ -125,9 +129,6 @@ accepted-state envelope. All theorem assumptions remain explicit.
 - Controller bounds count scheduled controller transitions after the relevant
   boundaries/leases permit publication. They do not prove fairness or
   termination of arbitrary source waits. Old providers must remain retained.
-- Mechanize the link between the staged switch protocol and the full running
-  thread/registry model; each is currently checked, with its shared-table
-  conditions explicit, but they are not yet one joint trace theorem.
 - Automatic effect summaries must be sound for the real compiled bodies. The
   representation/invariant and translation certificates are not inferred from
   a passing verifier load or finite differential comparisons.

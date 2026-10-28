@@ -77,6 +77,8 @@ inductive AdmissibleStep (body : Body) : State → Option Event → State → Pr
       (quiet : Quiescent s tx.writes) (coherent : ResolutionMatches tx s.bindings)
       (resident : ∀ k p, applyPatch tx.writes s.bindings k = some p → s.resident p) :
       AdmissibleStep body s none { s with bindings := applyPatch tx.writes s.bindings }
+  | load (s : State) (p : Provider) :
+      AdmissibleStep body s none { s with resident := fun q => s.resident q ∨ q = p }
   | retire (s : State) (p : Provider) (quiet : Unreferenced s p) :
       AdmissibleStep body s none { s with resident := fun q => s.resident q ∧ q ≠ p }
 

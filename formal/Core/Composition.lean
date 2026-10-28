@@ -41,6 +41,7 @@ theorem invariant_step {body : Body} {env : Envelope} {s u : State} {a : Option 
   cases step with
   | begin => exact valid
   | finish => exact valid
+  | load => exact valid
   | retire => exact valid
   | publish => exact valid
   | action t o e p c next active declared bound run =>

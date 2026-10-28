@@ -1,0 +1,4 @@
+item,phase,status,evidence,detail
+F1,initial_proof_guest,passed,results/formal-f1/proof/formal-build.log.gz,Lean project built in a real KVM guest; the final source adds infinite and resource-parametric composition
+F1,make_test,passed,results/formal-f1/make-test.log,Full make test passed with the workspace test interpreter; the default-interpreter rerun is additional and still running
+F1,accepted_source_guest,passed,results/formal-f1-accepted/proof/formal-build.log.gz,"Current local-pair, staged, resource and dynamic-admission sources built with make formal in a real KVM guest"

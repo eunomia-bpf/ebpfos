@@ -226,6 +226,9 @@ theorem scope_step {body : Body} (cert : ScopeCertificate body) (sc : Scope)
     simpa [scopeView, scopeLabel] using
       (IsolatedStep.rebind (body := body) (regions := cert.regions) (sc := sc)
         (scopeView cert.regions sc s) (fun e => applyPatch tx.writes s.bindings ⟨sc, e⟩))
+  | load p =>
+    simpa [scopeView, scopeLabel] using
+      (IsolatedStep.idle (body := body) (regions := cert.regions) (sc := sc) (scopeView cert.regions sc s))
   | retire p quiet =>
     simpa [scopeView, scopeLabel] using
       (IsolatedStep.idle (body := body) (regions := cert.regions) (sc := sc) (scopeView cert.regions sc s))

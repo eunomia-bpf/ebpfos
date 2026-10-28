@@ -62,6 +62,8 @@ theorem preservation {body : Body} {s u : State} {a : Option Event}
     intro t o active e he
     exact (stable t o active e he).trans
       (patch_frame tx.writes s.bindings ⟨o.scope, e⟩ (quiet t o active e he)).symm
+  | load p =>
+    exact ⟨fun k q bound => Or.inl (resident k q bound), stable⟩
   | retire p quiet =>
     refine ⟨?_, stable⟩
     intro k q hq
@@ -81,6 +83,7 @@ theorem fixed_step {body : Body} {s u : State} {a : Option Event}
       ((wf.2 t o active e declared).trans bound) run
   | finish t o active => exact .finish s t o active
   | publish tx scopeOk objects quiet coherent loaded => exact .publish s tx
+  | load p => exact .load s p
   | retire p quiet => exact .retire s p
 
 theorem live_step {body : Body} {s u : State} {a : Option Event}
@@ -91,6 +94,7 @@ theorem live_step {body : Body} {s u : State} {a : Option Event}
     exact .action s t o e p c next active declared bound run
   | finish t o active => exact .finish s t o active
   | publish tx scopeOk objects quiet coherent loaded => exact .publish s tx
+  | load p => exact .load s p
   | retire p quiet => exact .retire s p
 
 theorem execution_preservation {body : Body} {s u : State} {tr : List Event}
@@ -159,6 +163,7 @@ theorem object_binding_step {body : Body} {s u : State} {a : Option Event}
   | begin => rfl
   | action => rfl
   | finish => rfl
+  | load => rfl
   | retire => rfl
   | publish tx scopeOk objects quiet coherent loaded =>
     apply patch_frame
