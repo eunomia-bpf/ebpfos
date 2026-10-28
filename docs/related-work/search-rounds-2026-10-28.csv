@@ -69,3 +69,9 @@ round,query,method,outcome,added_ids
 9,"""kernel"" ""link-time"" ""state transfer"" ""verification""",recent-work follow-up; state-transfer lead,MCR versions followed,mcr14;mcr17
 9,"""dynamic software updating"" ""unmodified"" ""mechanized""",recent-work follow-up; state-transfer lead,No closer result; known proof foundations or unrelated name collisions,
 9,"""Mutable Checkpoint-Restart: Automating Live Update for Generic Server Programs""",recent-work follow-up; state-transfer lead,MCR versions followed,mcr14;mcr17
+10,"""automatic components"" ""unmodified"" kernel verification",targeted combination and closest-work follow-up,No new work/guarantee: known mechanisms; plugin implementations without additional static theorem; unrelated results,
+10,"""per-process"" ""link-time"" ""live update""",targeted combination and closest-work follow-up,No new work/guarantee: known mechanisms; plugin implementations without additional static theorem; unrelated results,
+10,"""per-object"" ""static verification"" kernel update",targeted combination and closest-work follow-up,No new work/guarantee: known mechanisms; plugin implementations without additional static theorem; unrelated results,
+10,"""shared memory"" ""live replacement"" mechanized",targeted combination and closest-work follow-up,No new work/guarantee: known mechanisms; plugin implementations without additional static theorem; unrelated results,
+10,"""scope"" ""state migration"" ""Cordis""",targeted combination and closest-work follow-up,No new work/guarantee: known mechanisms; plugin implementations without additional static theorem; unrelated results,
+10,"""Heimdall"" ""scope"" ""concurrency"" eBPF",targeted combination and closest-work follow-up,No new work/guarantee: known mechanisms; plugin implementations without additional static theorem; unrelated results,
