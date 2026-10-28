@@ -1,0 +1,13 @@
+{
+  "item": "C1",
+  "rule": "Existing per-CPU KOperation, then typed inlined this_cpu_ptr, then whole-function native retention",
+  "prior_whole_image": "experiments/u-verifier/percpu-20261028",
+  "raw": "results/p-c1",
+  "guest_case": "tools/componentizer/tests/percpu",
+  "kernel_image": "/workspaces/u-inputs/percpu-20261028/native-image/arch/x86/boot/bzImage",
+  "image_btf": "/workspaces/u-inputs/percpu-20261028/native-image/vmlinux",
+  "compiler": "Clang and LLVM 18.1.3; current production C++ passes; upstream BPF backend",
+  "new_rule": "An external this_cpu_off declaration does not require an initializer to recognize its GS offset read; template identity and layout still come from the matching image",
+  "whole_image_census": "WK runs the next census at milestone completion; no new Linux function total claimed",
+  "static_member_fallbacks": "not measured by this focused entry-program fixture"
+}

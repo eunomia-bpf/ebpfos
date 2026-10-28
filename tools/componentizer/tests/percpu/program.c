@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#define SEC(name) __attribute__((section(name), used))
+#ifdef EXTERNAL_OFFSET
+#define STORAGE extern
+#else
+#define STORAGE
+#endif
+int cpu_number __attribute__((section(".data..percpu")));
+STORAGE unsigned long this_cpu_off __attribute__((section(".data..percpu")));
+
+SEC("syscall") int existing(void *ctx)
+{
+	int number;
+	asm volatile("movl %%gs:%1,%0" : "=r"(number) : "m"(cpu_number));
+	return number;
+}
+
+SEC("syscall") int selected(void *ctx)
+{
+	unsigned long offset;
+	asm volatile("movq %%gs:%1,%0" : "=r"(offset) : "m"(this_cpu_off));
+	return *(volatile int *)((unsigned long)&cpu_number + offset);
+}
+
+char _license[] SEC("license") = "GPL";

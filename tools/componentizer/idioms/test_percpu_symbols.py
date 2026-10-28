@@ -57,6 +57,15 @@ def main():
  assert 'inttoptr (i64 154 to ptr)' not in shared and shared.count('inttoptr i64')==2
  checks.append(dict(case='shared-delta-not-reselected',passed=True))
  assert '.ksyms' in text and '__ebpfos_percpu_' not in text
+ # DECLARE_PER_CPU supplies an external slot. Its initializer is unrelated
+ # to selecting the current instance of a matching native template object.
+ (a.out/'external.c').write_text(source.replace('word this_cpu_off __attribute__','extern word this_cpu_off __attribute__'))
+ run('external-source',['clang-18','-O2','-g','-fno-delete-null-pointer-checks','-emit-llvm','-c',a.out/'external.c','-o',a.out/'external.bc'])
+ run('external-lower',args+['-passes=ebpfos-koperation-bindings,p-x86-lower,verify',a.out/'external.bc','-o',a.out/'external-lowered.bc'],env)
+ run('external-dis',['llvm-dis-18',a.out/'external-lowered.bc','-o',a.out/'external-lowered.ll'])
+ external=(a.out/'external-lowered.ll').read_text().split('@selected(',1)[1].split('\n}',1)[0]
+ assert external.count('inttoptr (i64 154 to ptr)')==1 and 'inttoptr i64' not in external
+ checks.append(dict(case='external-offset-slot-selects-native-template',passed=True))
  run('repeat',args+['-passes=ebpfos-koperation-bindings,p-x86-lower,verify',a.out/'lowered.bc','-o',a.out/'repeat.bc'],env)
  assert assert_same_ir(a.out/'lowered.bc', a.out/'repeat.bc') is None;checks.append(dict(case='repeat-identical',passed=True))
  # The same source spelling cannot authorize a different native layout.

@@ -1,0 +1,4 @@
+item,run,event,status,comparisons,failures,seconds,detail
+C1,p-c1,external-offset-baseline,compiler_refused,1,1,,Previous production matcher misses external this_cpu_off; selected retains unlowered GS MOV
+C1,p-c1/production-external-offset,production-KVM,passed,512,0,6.64,Defined and external offset; existing KOperation and typed helper; four CPUs; actual JIT has GS and no calls
+C1,p-native-order-20261028;p-callx-20261027,raw-retirement,published_raw_removed,,,,Published analysis and CSVs already on origin/main; retained inputs have no links into removed raw

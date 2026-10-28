@@ -5,8 +5,8 @@
 namespace x86_effects {
 // arch_raw_cpu_ptr in the pinned x86 header adds a GS read of this_cpu_off
 // to a template address. This operand is an instance selector, not an integer
-// that can authorize arbitrary address arithmetic. Static-call target analysis
-// recognizes the exact MOV to follow the original template-address selection;
+// that can authorize arbitrary address arithmetic. The compiler recognizes
+// the exact MOV to follow the original template-address selection;
 // recognition grants no memory capability and does not rebind storage.
 inline llvm::CallInst *currentCpuOffset(llvm::Value *value, llvm::Module &module,
                                       llvm::StringMap<bool> &cache) {
@@ -17,7 +17,7 @@ inline llvm::CallInst *currentCpuOffset(llvm::Value *value, llvm::Module &module
   if (!assembly || !source || !call->getType()->isIntegerTy(64) ||
       call->arg_size() != 1 || call->getNumOperandBundles() ||
       assembly->getDialect() != InlineAsm::AD_ATT || assembly->canThrow() ||
-      source->getAddressSpace() || !source->hasInitializer() || source->isConstant() ||
+      source->getAddressSpace() || source->isConstant() ||
       !source->getValueType()->isIntegerTy(64) ||
       !source->getSection().starts_with(".data..percpu") ||
       call->getArgOperand(0) != source ||
