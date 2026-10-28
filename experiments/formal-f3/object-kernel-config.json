@@ -1,0 +1,43 @@
+{
+  "image": "/workspaces/v-inputs/l3/bzImage",
+  "files": {
+    "controller": "/workspaces/formal-inputs/examples/object-factory-controller-current",
+    "fixture.ko": "/workspaces/v-inputs/l4/fixture.ko",
+    "first.o": "/workspaces/v-inputs/l4/v_ops_step-330.o",
+    "next.o": "/workspaces/v-inputs/l4/v_ops_step-3330.o"
+  },
+  "launch": [
+    "/bin/busybox ln -s /bin/busybox /bin/sh",
+    "/bin/busybox mkdir -p /sys/fs/bpf",
+    "/bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr || exit 1",
+    "/controller > /output/controller.stdout 2> /output/controller.stderr",
+    "status=$?",
+    "/bin/busybox echo \"$status\" > /output/controller.rc",
+    "attempt=0",
+    "while ! /bin/busybox rmmod operations_entry_fixture >> /output/rmmod.stdout 2>> /output/rmmod.stderr; do",
+    " attempt=$((attempt+1)); if [ \"$attempt\" -ge 100 ]; then exit 1; fi",
+    " /bin/busybox sleep 0.1",
+    "done",
+    "exit \"$status\""
+  ],
+  "scope": "Generated verified BPF operation tables, creation-time object selection, factory return, dup reference transfer and code retention after version/link handles close. Arithmetic source/JIT and native lifetime interfaces remain trusted.",
+  "build": [
+    "clang-18",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-static",
+    "-I/workspaces/v-inputs/l1/sdk/include",
+    "runtime/tests/object_factory_check.c",
+    "runtime/link/component_version.c",
+    "runtime/link/entry_bpf.c",
+    "/workspaces/v-inputs/l1/sdk/libbpf.a",
+    "-lelf",
+    "-lz",
+    "-lzstd",
+    "-pthread",
+    "-o",
+    "/workspaces/formal-inputs/examples/object-factory-controller-current"
+  ]
+}

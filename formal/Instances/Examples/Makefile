@@ -2,7 +2,7 @@ CC ?= cc
 OUT ?= /var/tmp/formal-examples
 CFLAGS ?= -O2 -std=c11 -Wall -Wextra -Werror
 .PHONY: all run
-all: $(OUT)/plugin-v1.so $(OUT)/plugin-v2.so $(OUT)/plugin-host $(OUT)/rolling
+all: $(OUT)/plugin-v1.so $(OUT)/plugin-v2.so $(OUT)/plugin-host $(OUT)/rolling $(OUT)/object-host
 $(OUT):
 	mkdir -p $@
 $(OUT)/plugin-v1.so: plugin.c plugin.h | $(OUT)
@@ -13,6 +13,9 @@ $(OUT)/plugin-host: plugin_host.c plugin.h | $(OUT)
 	$(CC) $(CFLAGS) plugin_host.c -o $@ -ldl -pthread
 $(OUT)/rolling: rolling.c | $(OUT)
 	$(CC) $(CFLAGS) rolling.c -o $@
+$(OUT)/object-host: object_host.c | $(OUT)
+	$(CC) $(CFLAGS) object_host.c -o $@ -pthread
 run: all
 	$(OUT)/plugin-host $(OUT)/plugin-v1.so $(OUT)/plugin-v2.so
 	$(OUT)/rolling
+	$(OUT)/object-host

@@ -24,3 +24,20 @@ or machine crashes. Network delivery is reliable for these TCP runs; eventual
 delivery under partitions, crash recovery, schema-incompatible wire formats,
 and distributed consensus are outside the proved fragment. The model retains
 already sent replies and does not claim to reverse external I/O.
+
+## Version-labelled trace equivalence
+
+`Consistency.lean` distinguishes live selection from the reference machine's
+captured request configuration. `versioned_trace_equivalence` derives exact
+node/version/response trace equivalence from the initial invariant and drained
+replacement; it does not assume snapshot/current equality on action steps.
+`infinite_versioned_consistency` handles explicit infinite runs. The labels
+include node identity and producing version, matching the reply version exposed
+by the executable. These are node-local requests, not distributed multi-node
+transactions or consensus.
+
+The native example uses separately compiled old/new worker functions selected
+once on deployment, with no per-message version test or safety dispatcher.
+After a worker change, it reads previously acknowledged data before new writes
+can mask a lost store. The storage and reliable-TCP/native execution assumptions
+remain as stated above; no C-to-Lean or crash-recovery proof is implied.

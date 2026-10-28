@@ -50,15 +50,26 @@ static void storage(int fd)
   m.stored=cells[m.key]; transfer(client,&m,sizeof(m),1); close(client);
  }
 }
+/* Separate compiled worker implementations. Version selection happens once
+ * during deployment; each request executes its version's ordinary loop. */
+#define WORKER(NAME, VERSION) \
+__attribute__((noinline,noreturn)) static void NAME(int fd,unsigned short store) \
+{ \
+ for (;;) { \
+  int client=accept(fd,NULL,NULL);if(client<0){if(errno==EINTR)continue;fail("accept");} \
+  struct message m; transfer(client,&m,sizeof(m),0); \
+  m=request(store,m); m.version=VERSION; \
+  transfer(client,&m,sizeof(m),1); close(client); \
+ } \
+}
+WORKER(old_worker,1)
+WORKER(new_worker,2)
+#undef WORKER
 static pid_t node(int fd,unsigned short store,unsigned version)
 {
  pid_t child=fork(); if(child<0)fail("fork"); if(child)return child;
- for (;;) {
-  int client=accept(fd,NULL,NULL);if(client<0){if(errno==EINTR)continue;fail("accept");}
-  struct message m; transfer(client,&m,sizeof(m),0);
-  m=request(store,m); m.version=version;
-  transfer(client,&m,sizeof(m),1); close(client);
- }
+ if(version==1)old_worker(fd,store);
+ new_worker(fd,store);
 }
 static void stop(pid_t child)
 {
@@ -73,6 +84,13 @@ int main(void)
  pid_t nodes[2]={node(fds[0],store_port,1),node(fds[1],store_port,2)};
  const unsigned versions[3][2]={{1,2},{2,2},{1,2}};
  for(unsigned phase=0;phase<3;++phase){
+  /* Check retained work before new writes can mask a lost store. */
+  if(phase){
+   for(unsigned i=0;i<64;++i){
+    struct message m=request(ports[0],(struct message){.operation=0,.key=i});
+    if(m.stored!=1||m.version!=versions[phase][0])return 1;
+   }
+  }
   pid_t clients[2];
   for(unsigned t=0;t<2;++t){
    clients[t]=fork();if(clients[t]<0)fail("fork");

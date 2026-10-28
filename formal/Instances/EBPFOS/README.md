@@ -49,6 +49,37 @@ and dependency contracts remain explicit as required by mixed trust. The
 scalar body has no memory accesses; this does not extend its certificate to
 arbitrary changed bodies or imply general source/LLVM/JIT correctness.
 
+## Object lifetime and factory return
+
+The general extension is `Core/Objects.lean`; `Core/ObjectSystem.lean` shares
+its bindings with dependency leases, and `Core/ObjectRecovery.lean` proves
+factory return without changing existing objects, layouts, references or data.
+Only affected required entries need checkpoint values. Methods of objects born
+after the checkpoint stay runnable through framing.
+
+| General rule | eBPFOS implementing code | Exact contract |
+|---|---|---|
+| `Step.create`, `Descriptor`, `Fits` | [operations.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/operations.c), `ebpfos_operations_reserve/resolve`, captures creation-time selection and retains the resolved map. `cell_callable`/`cell_layout` in [function_contract.h](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_contract.h) and operations-map BTF checks compare method interfaces. | Fresh logical identity and correct initialized object storage come from the native allocator/type contract. The model does not add an allocation-time stack or dependency scan. General generated owned-layout correctness is not supplied by a nominal tag. |
+| `EntryReference`, `retain`, `release` | Linux `get_file`, `fget` and `fput` in [fs/file.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/fs/file.c) and [fs/file_table.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/fs/file_table.c); operations-map `ebpfos_operations_get/put`. | References describe existing ownership, including active borrows; there is no new per-call counter. The concrete ownership inventory must include every escaped pointer/callback. |
+| `descriptor_history`, `selected_method`, `method_layout_after_history` | Objects retain `owner->bound` or `file->ebpfos_operations`; ordinary operation-table calls use the stored table directly. | Caller-view changes cannot rebind a live object. The type fact connecting compiled field offsets to the retained representation is a separate source/verifier contract. |
+| `method_resident`, `object_prevents_retirement` | `ebpfos_operations_get`, operations-map function bindings/program references, and `operations_owner_rcu`. | Closing the controller's version fd is not permission to reclaim code still owned by an object. |
+| `Step.remove`, `system_removal_available` | `ebpfos_operations_owner_put`, `operations_owner_rcu`, `ebpfos_file_view_free`, and original final-file-release ordering. | Original references, callers and dependencies must drain. Logical removal erases freed-object bindings; it is not a new entry-link transaction inserted into `free`. |
+| `factory_return` | `rt_component_version_update` and the existing entry/table journal publish a restored factory. Existing object tables retain their original maps. | Saved providers are retained; dependency and boundary conditions remain required. No old heap snapshot or pre-birth object list replaces current state. |
+
+The executable [object_factory_check.c](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/tests/object_factory_check.c)
+uses the production component library and generated verified BPF tables. It
+creates objects under both generations, returns the factory, duplicates a file
+reference, closes version handles and detaches the factory. Existing objects
+continue to invoke their old/new methods; future objects use the restored
+native factory. Final close drains the retained code and allows module removal.
+These are real kernel executions, separate from Lean builds.
+
+That kernel case keeps one object layout and changes method implementations.
+The in-process instance additionally exercises different live layouts. The
+arithmetic source/JIT bridge for the kernel operation-table fixture is not
+claimed by the scalar LLVM/ELF certificate; normal verifier memory admission,
+native platform and cold lifetime contracts are stated separately.
+
 ## Rules and mechanisms
 
 | Lean rule or definition | eBPFOS source and mechanism | What remains to connect |
@@ -56,7 +87,7 @@ arbitrary changed bodies or imply general source/LLVM/JIT correctness.
 | `Component`, `Version`, `Provider`, entry footprint | [components.py](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/link/components.py), `Components.open/get`, reads component records; [component_link/link.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/component_link/link.cpp), `ComponentPlan`, resolves imports and type versions; [component_version.c](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/link/component_version.c) opens and loads members. | Complete source/inline/indirect-call closure is an obligation, not a consequence of grouping. Catalog fields are not a mechanized completeness certificate; `Components` only reads them. |
 | `Scope.global`, `Scoped`, `scope_isolation` | [function_entries.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_entries.c), `entry_lock`, `entry_ownership`, `entry_switch`; [operations.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/operations.c), `bpf_operations_global_prepare`. | Show that every concrete patch is in its declared logical scope and enumerate all aliases of a physical binding. |
 | `Scope.process`, `Step.begin`, `Step.finish` | [views.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/views.c), `ebpfos_task_view_resume`, changes syscall selection at return to user mode; cgroup selection retains the chosen view. | The model uses a fully resolved scope table. Nearest-ancestor cgroups, nested scopes, fork/exec and interrupts need a refinement proof. Syscall support does not cover every entry kind in the calculus. |
-| `Scope.object`, `ObjectBound` | [operations.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/operations.c), `ebpfos_operations_reserve`, `ebpfos_operations_resolve`, `ebpfos_operations_owner_put`, `ebpfos_file_view_open/free`, retain creation-time selection and the bound map. | Model allocation, transfer, destruction and generation draining; prove all object creation/delegation paths use the binding. The current core treats existing object scopes as fixed. |
+| `Scope.object`, `ObjectBound` | [operations.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/operations.c), `ebpfos_operations_reserve`, `ebpfos_operations_resolve`, `ebpfos_operations_owner_put`, `ebpfos_file_view_open/free`, retain creation-time selection and the bound map. | The object extension proves creation, reference transfer, destruction and generation draining for its logical ownership model. A concrete refinement must establish that every allocation/delegation path maintains that ownership and immutable selection. |
 | `Command`, `execute`, `Step.action` | [verifier.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/bpf/verifier.c), `check_component_field_authority` and typed memory checks; compiled bodies perform the source loads/stores directly. | Connect machine addresses, typed pointer/lifetime facts and source function identities to the abstract address and body relation. The model does not prove memory safety or source lowering. |
 | `Step.publish`, `applyPatch`, `undoPatch` | [function_entries.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_entries.c), `entry_tables_apply`, `entry_tables_publish`, `entry_tables_undo`, `entry_apply`, `entry_switch`, `bpf_entry_link_update`; [operations.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/operations.c), `bpf_operations_global_publish/undo`. | Atomicity and inverse laws of the machine-code/table transactions need a refinement argument. Failed inverse application can poison the concrete journal; Lean's exact-recovery result assumes a successful valid inverse. |
 | `Step.retire`, `Unreferenced` | [function_entries.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_entries.c), `entry_quiescent`, `entry_retire_work`, `entry_release_work`; [function_lifetime.h](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_lifetime.h), `ebpfos_code_quiescent`, scans running/sleeping/interrupted frames after grace periods. | Establish that every reachable code/data reference is covered. The proof's stack map is ghost state, not a proposed per-call counter. |
@@ -87,7 +118,7 @@ arbitrary changed bodies or imply general source/LLVM/JIT correctness.
 | `StaticConditions.sharedEffects`, `CompatibleState` | [effects/contract.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/effects/contract.cpp), [effects/differential.h](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/effects/differential.h) compare source-derived effects; shared-type/lock/protocol compatibility must be checked before co-running. | Effect inclusion alone does not prove `Independent`, which includes both memory and returned observations. There is no general implemented commutation checker or checked translation to Lean certificates. |
 | `Provided`, resident entries and complete footprints | `entry_prepare`, BTF prototypes and program references; `ComponentPlan` import/closure and type-version checks. | Source manifest completeness, every indirect target and native exception remain obligations. `Body` is an abstract relation, not compiled eBPF semantics. |
 | `Quiescent` | Task return boundaries and stack scans above, together with complete effect/entry footprints. | The core uses the conservative rule that a changed entry is not in any active operation's footprint. Global `entry_switch` permits retained old frames; those paths need an immutable-generation refinement before this core theorem applies. |
-| `ObjectBound` | Creation-time operations-map retention and destruction release. | All creation sites and lifetime/reachability facts must be covered; no automatic lifetime theorem is claimed. |
+| `ObjectBound` | Creation-time operations-map retention and destruction release. | The logical lifetime theorem is checked. Covering all concrete creation sites, escaped references and native allocator facts remains an extraction/refinement obligation. |
 | `Unreferenced` | Program/map ownership plus reliable-stack retirement and Linux's reference/RCU discipline. | Completeness of the concrete reference inventory is outside Lean. |
 | `ResolutionMatches`, `DependentsGone` | Expected-generation checks, serialized entry/table publication, and a complete dependency registry. | General dependency registry and withdrawal checks remain open as described above. |
 | Layout bijection and epoch quiescence | Field relocation and stopped-code epoch checks above. | A generated proof of field/default/value preservation for add/remove/rename/widen is open. The current theorem covers invertible address rearrangement. |

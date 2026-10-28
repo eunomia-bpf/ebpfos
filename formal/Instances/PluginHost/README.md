@@ -27,3 +27,30 @@ bridge. The Lean result proves the stated abstract protocol; the KVM run tests
 the concrete illustration. General C memory safety and compiler correctness
 are explicit trust assumptions. No weak-memory theorem is claimed; the example
 only loads fixed private values and stores an identical shared atomic value.
+
+## Object layouts and draining
+
+`Objects.lean` instantiates the new lifetime calculus. Its concrete history
+creates an old object, changes the factory, and creates a new-layout object.
+Both required object entries are absent from the checkpoint;
+`return_preserves_newborn_objects` still constructs an actual factory return
+that keeps their methods, layouts and runnable entries. `localContracts` and
+`object_host_guarantees` give scoped direct-read and representation guarantees
+for arbitrary admitted histories, rather than only the finite witness.
+
+`../Examples/object_host.c` uses separate C structs with different value-field
+offsets and immutable operation tables. Two workers retain borrowed references
+while the factory returns to its original constructor. The creator releases
+its references; an old object drains on its worker's final release, while a
+transferred reference keeps the new object usable. A third object is created
+by the returned factory. The read methods have no permission, version or layout
+test. Reference counting is the host's ordinary ownership protocol, outside
+the method call loop; the theory adds no per-call accounting.
+
+The model's factory entry denotes selection metadata, not a verified allocator
+or native pointer-return trace. The C allocator, constructor field initialization
+and compiler are native trust
+interfaces. The logical field addresses encode object identity and selected
+layout; this is not a mechanized C memory-layout or allocator proof. The
+distributed instance remains separate and retains its earlier message/storage
+contract and explicit crash/partition limits.

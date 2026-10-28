@@ -9,10 +9,22 @@ ROOT = Path(__file__).resolve().parents[3]
 
 def main():
     source = (ROOT / 'kernel/kernel/ebpfos/function_contract.h').read_text()
-    comparator = source[source.index('static bool cell_layout('):
-                        source.index('static bool cell_callable(')]
+    def definition(name):
+        start = source.index('static bool ' + name + '(')
+        return source[start:source.index('\n}\n', start) + 3]
+    comparator = definition('cell_layout') + definition('cell_register_type')
+    # The comparator now calls the common aggregate-return classifier. Compile
+    # its real implementation and size resolver rather than stub the result.
+    btf_source = (ROOT / 'kernel/kernel/bpf/btf.c').read_text()
+    start = btf_source.index('static const struct btf_type *\n__btf_resolve_size(')
+    sizes = btf_source[start:btf_source.index('\nstatic u32 btf_resolved_type_id(', start)]
+    start = btf_source.index('static u32 btf_integer_return_mask(')
+    returns = btf_source[start:btf_source.index('\nint btf_distill_func_proto(', start)]
+    depth = next(line for line in btf_source.splitlines() if line.startswith('#define MAX_RESOLVE_DEPTH '))
     native = r'''
 #include <stdbool.h>
+#include <errno.h>
+#include <stdint.h>
 #include <string.h>
 #include <bpf/btf.h>
 typedef __u32 u32;
@@ -24,6 +36,17 @@ typedef __u32 u32;
 #define btf_type_kflag btf_kflag
 #define btf_type_is_ptr btf_is_ptr
 #define btf_type_is_int btf_is_int
+#define btf_type_is_array btf_is_array
+#define btf_type_is_struct btf_is_struct
+#define btf_type_array btf_array
+#define btf_type_member btf_members
+#define __btf_member_bit_offset(t,m) btf_member_bit_offset(t,(m)-btf_members(t))
+#define __btf_member_bitfield_size(t,m) btf_member_bitfield_size(t,(m)-btf_members(t))
+#define is_power_of_2(x) ((x) && !((x) & ((x)-1)))
+#define GENMASK(high,low) ((~0UL << (low)) & (~0UL >> (63-(high))))
+#define hweight32(x) __builtin_popcount(x)
+#define ERR_PTR(error) ((void *)(intptr_t)(error))
+#define IS_ERR(pointer) ((uintptr_t)(pointer) >= (uintptr_t)-4095)
 #define btf_is_any_enum(t) (btf_is_enum(t) || btf_is_enum64(t))
 static const struct btf_type *skip(struct btf *b, u32 id, u32 *unused) {
  const struct btf_type *t = btf__type_by_id(b, id);
@@ -32,6 +55,7 @@ static const struct btf_type *skip(struct btf *b, u32 id, u32 *unused) {
 }
 #define btf_type_skip_modifiers skip
 '''
+    native += depth + '\n' + sizes + returns
     native += '#include "function_scalar_record_abi.h"\n#include "function_scalar_span.h"\n'
     native += comparator
     native += r'''

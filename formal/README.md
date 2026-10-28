@@ -199,3 +199,15 @@ the retained source archive in KVM. F1 used a root archive and did run Lake corr
 The corrected F3 guest run builds the Lean project and executes the native
 plugin and TCP rolling examples, including upgrade and return. Those executions
 do not supply a compiler or Linux execution proof.
+
+The object extension also has an explicit plugin-host allocation/return witness
+and scoped direct-read contracts in `Instances/PluginHost/Objects.lean`. Its
+native example co-runs different live layouts. The kernel object experiment
+uses production generated operation tables and tests code retention after
+version/link-handle closure. The kernel case has one layout; the C host has
+two. Neither observation is promoted into a missing allocator/source proof.
+
+`Instances/RollingUpgrade/Consistency.lean` now also derives exact node/version
+labelled request traces in a fixed-configuration reference machine, for finite
+and infinite histories. Its live actions select current code; agreement with
+the captured request version follows from preservation, not a step premise.
