@@ -11,11 +11,19 @@ __bpf_kfunc word p_abi_sum6(word a, word b, word c, word d, word e, word f)
 {
  return a*7 + b*11 + c*13 + d*17 + e*19 + f*23;
 }
-static const struct p_abi_ops operations = { p_abi_sum6 };
+__bpf_kfunc struct abi_pair p_abi_pair(word input) { return abi_pair_expected(input); }
+static word one(word input) { return input*13; }
+static struct abi_padded padded(word input)
+{
+ struct abi_padded result = { input*31 ^ 0x47d9a206bf351c8eUL };
+ return result;
+}
+static const struct p_abi_ops operations = { p_abi_sum6, p_abi_pair, one, padded };
 __bpf_kfunc const struct p_abi_ops *p_abi_operations(void) { return &operations; }
 __bpf_kfunc_end_defs();
 BTF_KFUNCS_START(p_abi_ids)
 BTF_ID_FLAGS(func, p_abi_sum6)
+BTF_ID_FLAGS(func, p_abi_pair)
 BTF_ID_FLAGS(func, p_abi_operations)
 BTF_KFUNCS_END(p_abi_ids)
 static const struct btf_kfunc_id_set p_abi_set = { .owner = THIS_MODULE, .set = &p_abi_ids };
@@ -42,11 +50,18 @@ static long abi_ioctl(struct file *file, unsigned int command, unsigned long add
   const struct btf_type *proto;
   if (!fn || !btf_type_is_func(fn) || btf_func_linkage(fn) != BTF_FUNC_GLOBAL) continue;
   proto = btf_type_by_id(program->aux->btf, fn->type);
-  if (!proto || !btf_type_is_func_proto(proto) || btf_type_vlen(proto) != 6) continue;
+  if (!proto || !btf_type_is_func_proto(proto) || (btf_type_vlen(proto) != 6 && btf_type_vlen(proto) != 1)) continue;
   if (!program->aux->func_info_aux[i].verified || !program->aux->func[i]->jited ||
       program->aux->func[i]->aux->priv_stack_ptr) goto out;
-  entry = (six_fn)(unsigned long)program->aux->func[i]->bpf_func;
-  request.result = entry(x, x+1, x^0x55, x*3, x>>3, x^0x8a645c3e72b10d9fUL);
+  if (btf_type_vlen(proto) == 6) {
+   entry = (six_fn)(unsigned long)program->aux->func[i]->bpf_func;
+   request.result = entry(x, x+1, x^0x55, x*3, x>>3, x^0x8a645c3e72b10d9fUL);
+  } else {
+   pair_fn pair_entry = (pair_fn)(unsigned long)program->aux->func[i]->bpf_func;
+   struct abi_pair result = pair_entry(x);
+   request.result = result.lo;
+   request.result2 = result.hi;
+  }
   error = copy_to_user((void __user *)address, &request, sizeof(request)) ? -EFAULT : 0;
   break;
  }

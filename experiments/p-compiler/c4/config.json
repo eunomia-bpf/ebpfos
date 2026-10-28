@@ -1,22 +1,27 @@
 {
   "tools/componentizer/tests/native_abi": [
     "--work",
-    "/var/tmp/ebpfos-p/c4/guest-test",
+    "/var/tmp/ebpfos-p/c4/record-v3",
     "--out",
-    "/workspaces/repository/results/p-c4/production-v5",
+    "/workspaces/repository/results/p-c4/record-v3",
     "--image",
-    "/workspaces/ebpfos-p-inputs/c4/register-image/bzImage",
+    "/workspaces/ebpfos-p-inputs/c4/record-image/bzImage",
     "--kernel-build",
     "/var/tmp/ebpfos-p/c4/kernel-build",
     "--codegen",
     "/workspaces/ebpfos-p-inputs/c4/bpf-codegen"
   ],
   "configuration": {
-    "status": "in progress; six-register portion; C4 remains open",
+    "status": "in progress; sixth argument and integer record returns tested; aggregate arguments and stack ABI pending",
     "llvm": "LLVM 18.1.3 upstream BPF target plus whole_kernel/llvm_bpf/native-abi.patch; unchanged installed LLVM core static libraries",
     "source": "/workspaces/ebpfos-p-inputs/c4/llvm-18.1.3/llvm/lib/Target/BPF",
     "kernel_source": "/workspaces/ebpfos-p-inputs/c4/kernel-source",
-    "kernel_patch": "/workspaces/ebpfos-p-inputs/c4/register-kernel.patch",
-    "production_default": "stock LLVM target until the whole ABI work is complete"
+    "production_default": "stock LLVM target until the whole ABI work is complete",
+    "kernel_patches": [
+      "/workspaces/ebpfos-p-inputs/c4/register-kernel.patch",
+      "/workspaces/ebpfos-p-inputs/c4/record-kernel.patch"
+    ],
+    "kernel_commit": "e0e4d8e0ddf7ec36b461cfe51123dc083d4bebda (merged source; actual KVM image built from the preserved source archive plus listed P patches, excluding concurrent owned-type edits)",
+    "full_suite": "results/p-c4/make-test-record-v3.log passed; 1566 host and 346 lit tests"
   }
 }

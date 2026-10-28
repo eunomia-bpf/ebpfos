@@ -23,7 +23,7 @@ int main(int argc,char **argv)
  int native=open("/dev/p_native_abi",O_RDWR);
  if(native<0)return 3;
  std::puts("program,load_rc,expected_admission,passed,comparisons,native_entry_comparisons,failures");
- for(const char *name:{"direct6","native6","indirect6","pointer6","indirect_pointer6","uninitialized6"}) {
+ for(const char *name:{"direct6","native6","indirect6","pointer6","indirect_pointer6","uninitialized6","direct_pair","native_pair","indirect_pair","pointer_pair","wrong_pair","direct_padded","indirect_padded","wrong_padding_pair"}) {
   auto *object=bpf_object__open_file(argv[1],nullptr);
   if(libbpf_get_error(object))return 4;
   bpf_program *program,*selected=nullptr;
@@ -44,7 +44,9 @@ int main(int argc,char **argv)
   int rc=bpf_object__load(object);
   std::string prefix=std::string(argv[2])+"/"+name;
   if(!save(prefix+".verifier",log.data(),strnlen(log.data(),log.size())))return 7;
-  bool expected=!baseline && (!std::strcmp(name,"direct6") || !std::strcmp(name,"native6") || !std::strcmp(name,"indirect6"));
+  bool expected=!baseline && (!std::strcmp(name,"direct6") || !std::strcmp(name,"native6") || !std::strcmp(name,"indirect6") || !std::strcmp(name,"direct_pair") ||
+      !std::strcmp(name,"native_pair") || !std::strcmp(name,"indirect_pair") || !std::strcmp(name,"direct_padded") ||
+      !std::strcmp(name,"indirect_padded"));
   unsigned comparisons=0,entry_comparisons=0,failures=0;
   if(!rc && expected) {
    bpf_prog_info info{};std::vector<unsigned char> jit(65536);unsigned size=sizeof(info);
@@ -62,11 +64,16 @@ int main(int argc,char **argv)
     if(bpf_map_update_elem(map,&key,&state,BPF_ANY))return 10;
     bpf_test_run_opts run{};run.sz=sizeof(run);run.ctx_in=&context;run.ctx_size_in=sizeof(context);
     if(bpf_prog_test_run_opts(bpf_program__fd(selected),&run) || run.retval || bpf_map_lookup_elem(map,&key,&state))return 11;
-    failures+=state.result!=abi_expected(x);comparisons++;
-    if(!std::strcmp(name,"direct6")) {
+    auto pair=abi_pair_expected(x);
+    bool pair_case=std::strstr(name,"pair")!=nullptr;
+    bool padded=std::strstr(name,"padded")!=nullptr;
+    failures+=state.result!=(padded ? (x*31 ^ 0x47d9a206bf351c8eUL) :
+                            pair_case ? pair.lo*3+pair.hi*7 : abi_expected(x));comparisons++;
+    if(!std::strcmp(name,"direct6") || !std::strcmp(name,"direct_pair")) {
      abi_request request{static_cast<unsigned>(bpf_program__fd(selected)),0,x,0};
      if(ioctl(native,ABI_REQUEST,&request))return 12;
-     failures+=request.result!=abi_expected(x);entry_comparisons++;
+     failures+=pair_case ? request.result!=pair.lo || request.result2!=pair.hi :
+                         request.result!=abi_expected(x);entry_comparisons++;
     }
    }
   }

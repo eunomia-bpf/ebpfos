@@ -32,11 +32,13 @@ No new KOperation is written. The same whole-function rule applies to every othe
 
 ## Implemented ABI subset
 
-The October 28 record-result rule supports x86-64 single-register INTEGER C
-records from native kfunc and field-typed indirect calls. It preserves logical
-BTF record types and the frontend's existing integer result; R0 has unknown
-scalar bits, with no pointer capability or inferred field/boolean range.
-Pointer-bearing records and SSE/MEMORY returns are outside this rule.
-Other aggregate interfaces, a sixth argument and larger frames remain
-separate work; this subset is not complete ABI support or a Linux-source
-admission claim.
+The October 28 INTEGER record-result rule supports x86-64 C records up to
+16 bytes from compiled globals, native kfuncs and field-typed indirect calls.
+It preserves logical BTF record types and the frontend's existing integer
+results in R0 and, when occupied, R3. Each result word has unknown scalar bits,
+with no pointer capability or inferred field/boolean range. Padding alone does
+not create a return register. Pointer-bearing records and SSE/MEMORY returns
+remain outside this rule.
+The sixth native argument uses BPF register 12, mapped directly to x86 R9.
+Stack arguments, aggregate arguments and hidden result buffers remain C4 work;
+this subset is not complete ABI support or a Linux-source admission claim.

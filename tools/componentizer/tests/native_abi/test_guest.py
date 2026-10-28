@@ -52,7 +52,7 @@ def test_guest(guest_arguments):
     assert gzip.decompress((data / 'module.rc.gz').read_bytes()).strip() == b'0'
     assert gzip.decompress((data / 'rc.gz').read_bytes()).strip() == b'0'
     rows = list(csv.DictReader(io.StringIO(gzip.decompress((data / 'results.csv.gz').read_bytes()).decode())))
-    assert len(rows) == 6 and all(row['passed'] == '1' for row in rows)
+    assert len(rows) == 14 and all(row['passed'] == '1' for row in rows)
     for row in rows:
         if row['load_rc'] != '0':
             continue
@@ -61,6 +61,7 @@ def test_guest(guest_arguments):
                                  input=' '.join(hex(byte) for byte in code).encode(), capture_output=True, check=True)
         (out / (row['program'] + '-jit.log.gz')).write_bytes(gzip.compress(decoded.stdout + decoded.stderr))
         assert not decoded.stderr
-        assert b'%r9' in decoded.stdout
-        if row['program'] == 'indirect6':
+        if row['program'] in ['direct6', 'native6', 'indirect6']:
+            assert b'%r9' in decoded.stdout
+        if row['program'] in ['indirect6', 'indirect_pair', 'indirect_padded']:
             assert len(re.findall(rb'\bcallq?\s+\*%r[a-z0-9]+', decoded.stdout)) == 1

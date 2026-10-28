@@ -22,3 +22,11 @@ C4,p-c4/production,guest-fixture-build,setup_failed,0,1,,Module.symvers absent a
 C4,p-c4/production-v4,guest-fixture-build,setup_failed,0,1,,Fixture used non-exported btf_name_by_offset; replaced fixture lookup with its single global six-argument member; no product export added
 C4,p-c4/production-v5,sixth-argument-KVM,passed,2048,0,8.68,Compiled direct; native kfunc; field-typed callx; native C entry into independently verified member; three unsafe controls rejected; C4 remains open for aggregates and stack arguments
 C4,p-c4/production-v5,global-member-tier,passed,1,0,,Fixture compiled_sum6 verified once as a global; zero members fall back to static caller-context verification; not a whole-image count
+C4,p-c4/record-v1,record-return-KVM,setup_failed,,1,4.61,Reused guest scratch directory stopped setup before boot; corrected to a fresh run directory
+C4,p-c4/record-v2,record-return-KVM,control_failed,,1,8.49,Clang folded the noinline negative helper result and removed its call; expected rejection was not exercised; no unexpected admission was executed
+C4,p-c4/record-v3,record-return-KVM,passed,5120,0,9.12,Eight positive and six negative loads; two-word returns across compiled/kfunc/callx/native-C entry; padded one-word record; bad second-word pointer and wrong return shapes rejected; C4 remains open
+C4,p-c4/record-v3,global-member-tier,passed,3,0,,compiled_sum6; compiled_pair; compiled_padded each independently global; zero static caller-context fallback members; fixture only
+C4,p-c4/make-test-record,test-suite,failed,,1,,Shared trusted_component LLVM API compile failure; corrected shared source passes focused image-source test; no P change to that file
+C4,p-c4/make-test-record-v2,test-suite,failed,,1,,Host tests passed; one lit comparator source extraction failed during shared edits; corrected live comparator passes focused test; full make test running again
+C4,p-c4,integer-record-ABI-controls,passed,88,0,,Native import result layouts cover occupied integer words and padding through 16 bytes; pointer/floating/malformed controls retained
+C4,p-c4/make-test-record-v3,test-suite-summary,passed,1912,0,,1566 host and 346 lit tests passed; 5 host skips and 201 unsupported; suite times 587.27 and 129.79 seconds; C4 remains open

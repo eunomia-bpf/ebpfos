@@ -1,5 +1,11 @@
 # Concurrent Git operations needed explicit-path commits and retries
 
+P C4 repeats the shared-file trap: kernel commit `c2fe0b523` includes pending
+record-return edits from `btf.c` and `verifier.c` before their companion headers
+and precision tracking were committed. Preserve the committed code and complete
+the companion change; the [lane CSV](../../experiments/p-compiler/results.csv)
+retains the actual compiler, kernel build and KVM outcomes.
+
 The [P callx publication and CSVs](../../experiments/p-callx-20261027/analysis.md) exposes two private-index edge cases before either could enter a commit: default rename detection omitted the old paths of two staged test moves, and an already-staged owned test edit overlapped another lane's adjacent main-block deletion. Enumerate both rename paths with --no-renames; retain the separately reviewed staged bytes when the owned edit is already present. Real Git controls cover both cases, submodule gitfiles and preserved foreign staged/working content. Compiler inputs and KVM results are unchanged.
 
 The [October21 WK audit-order repair and CSV](../../experiments/wk-whole-kernel/headline-audit-order-20261021/analysis.md) catch an earlier exposure: report generation updated shared STATUS before its saved-record audit, letting a concurrent owned checkpoint publish the new counts early. The later audit passes unchanged. Keep prospective pages compressed inside their run; only the existing post-audit publication installs the shared headline and CSV. All69 batch host controls pass, including preservation of prior shared pages across a failed audit; no compiler or KVM rerun is needed.

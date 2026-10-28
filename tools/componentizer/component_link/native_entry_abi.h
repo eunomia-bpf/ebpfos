@@ -116,6 +116,13 @@ inline bool entryRegisterType(const btf *native, unsigned a,
   if (singleScalarRecordRegister(native,a,compiled,b)) return true;
   const auto *x = entryUnqualified(native, a), *y = entryUnqualified(compiled, b);
   if (!x || !y) return false;
+  if (!input && (btf_is_struct(x) || btf_is_union(x)) &&
+      (btf_is_struct(y) || btf_is_union(y))) {
+    unsigned nativeBytes = 0, compiledBytes = 0;
+    return integerRecordAlignment(native, a, nativeBytes, 0, 16) &&
+        integerRecordAlignment(compiled, b, compiledBytes, 0, 16) &&
+        entryLayout(native, a, compiled, b);
+  }
   if (btf_is_ptr(x)) {
     // Global subprogram verification establishes scalar results only. Matching
     // pointer BTF cannot supply a return capability to an unchecked C caller.

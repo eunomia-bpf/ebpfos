@@ -29,8 +29,24 @@ int main() {
     llvm::Type *physical = llvm::Type::getIntNTy(context, mode == 14 ? bytes * 8 + 1 : bytes * 8);
     if (mode == 15) physical = llvm::PointerType::get(context, 0);
     if (mode == 16) physical = llvm::Type::getVoidTy(context);
-    bool expected = mode == 0 || mode == 5 || mode == 11 || mode == 13 || mode == 17;
+    bool expected = mode == 0 || mode == 5 || mode == 6 || mode == 11 || mode == 13 || mode == 17;
     assert(ebpfos::native_set::integerRecordResult(types, physical, input) == expected);
+    ++checks; btf__free(types);
+  }
+  // Every byte of these records carries an integer field, across either
+  // one or two native return registers. Reordered or truncated words fail.
+  for (unsigned bytes = 1; bytes <= 16; ++bytes) {
+    auto *types = btf__new_empty();
+    int byte = btf__add_int(types, "byte", 1, 0);
+    int array = btf__add_array(types, byte, byte, bytes);
+    int record = btf__add_struct(types, "bytes", bytes);
+    assert(btf__add_field(types, "data", array, 0, 0) == 0);
+    llvm::Type *physical = llvm::Type::getIntNTy(context, bytes * 8);
+    if (bytes > 8) physical = llvm::StructType::get(context,
+        {llvm::Type::getInt64Ty(context), llvm::Type::getIntNTy(context, (bytes - 8) * 8)});
+    assert(ebpfos::native_set::integerRecordResult(types, physical, record));
+    if (bytes > 8) assert(!ebpfos::native_set::integerRecordResult(types,
+        llvm::Type::getInt64Ty(context), record));
     ++checks; btf__free(types);
   }
   std::printf("integer_record_result_controls,%u\n", checks);
