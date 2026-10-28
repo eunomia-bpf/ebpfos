@@ -249,6 +249,14 @@ the scheduling gap. `completed_step` preserves the observation through later
 episodes, and `fair_running_system` keeps the full joined infinite safety
 guarantees over this same stream. No observation flag is added to runtime code.
 
+`Core/EvolutionObserve.lean` removes an annotation premise. `actual_partition`
+classifies every actual retained step of an outstanding episode as work or
+request-preserving interference. `observe_run` derives the observation from
+ordinary traces; `observe_equivalence` proves exact erasure and lifting, and
+`observation_unique` proves every valid watch has that same response history.
+`seen_iff` identifies the latch with an earlier response event. These statements
+are proved, without runtime observation storage or a scheduler assumption.
+
 `unfair_stutter` constructs an admissible infinite run that never schedules an
 outstanding controller. This checked counterexample rules out unconditional
 liveness from static safety alone. The executing-code interface would also
