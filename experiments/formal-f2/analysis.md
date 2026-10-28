@@ -1,5 +1,31 @@
 # F2: rollback, transfer and mixed trust
 
+The mixed-trust complete-return extension is merged in
+`5c3ab8d4a654295589bad732818716a8fe14d8f4`. `Core/EvolutionTrustRecovery.lean`
+constructs the retained return after arbitrary live admission and promotion.
+It keeps the current admitted family and current tiers at every transition,
+while restoring saved touched bindings. No former native assumption or old
+heap snapshot is reinstated. Required entries remain runnable; current objects,
+references, layouts, data and untouched bindings survive. The complete private
+abort preserves the same current evidence while operations run.
+
+The proof derives its actual retained history from the mixed-trust history.
+It needs neither a pre-prepared request nor post-state safety as a premise.
+The existing retention, affected boundary, dependency release and required
+saved-provider conditions remain explicit. The bound counts scheduled model
+work, not native instructions, source waits or wall-clock time.
+
+`make formal` passes. The full `make test LIT_JOBS=8` completed during this
+extension's theory work: 1,574 host tests, six skips, 65 deselections, 346
+supported lit cases and 201 unsupported. Its raw output remains
+`results/formal-local-trust-endpoint/make-test.log`; subsequent owned changes
+are Lean and documentation only. The final source, including per-transition
+tier/family preservation, builds in real KVM under
+`results/formal-trust-return-availability/proof/`, using
+trust-availability-config.json. The earlier incremental proof run remains
+under `results/formal-trust-return/`. These runs check proofs; they do not
+supply a general native/compiler or physical allocator bridge.
+
 Complete return and abort episodes are merged in
 `9daef2828d2bfa6c3a4070b799e49432e635ddda`. Core/EvolutionEpisodes.lean no
 longer requires an already prepared request. After a held-checkpoint history,
