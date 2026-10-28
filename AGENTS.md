@@ -79,10 +79,10 @@ The design is the frozen baseline. Change it only through a dated entry in `docs
 ## Execution evidence
 
 Execution claims require a real KVM run (host builds and mocks are
-diagnostics) with raw output under `results/<run>/` (untracked). Every
-`results/<run>/` needs a committed analysis that cites it (what was run, what
-it shows); small key data (tables of counts, verdicts, timings) is extracted
-as CSV of at most 1 MB and committed next to that analysis. Raw output is
+diagnostics) with raw output under `results/<run>/` (untracked). Each run appends its key
+data (counts, verdicts, timings) to the lane's CSV, at most 1 MB per file.
+One analysis.md is written only when a milestone finishes; there are no
+per-step reports (operator, 2026-10-28). Raw output is
 deleted only after its analysis and extract are pushed. Add no check,
 gate, signature, identity binding or provenance list that does not protect a
 real safety property or catch a real observed bug; delete such checks when

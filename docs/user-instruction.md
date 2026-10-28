@@ -862,3 +862,7 @@ Recorded 2026-10-28. One object per component version and one program per entry 
 > 组件把多个函数组织成一个程序后，程序变大，验证器要跟踪的状态会急剧增多，验证时间和内存都会涨???? 为啥? 不应该还是一个函数一个程序吗?
 
 Recorded 2026-10-28. Yes: the verification unit stays the function (global subprogram verified once). Packaging does not change it, and static caller-context verification is a counted fallback.
+
+> 你确定现在实现是这样的吗? 是不是分析一下? … 干嘛整天写报告?
+
+Recorded 2026-10-28. Temporary lane VUNIT analyses how verification actually works: per-function roots, global versus static members, re-verification across programs, cost. Per-step reports stop: results go to lane CSVs, an analysis is written only per milestone, and turn messages are two lines (AGENTS.md).
