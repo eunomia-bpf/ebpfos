@@ -165,7 +165,7 @@ including unrelated entries that have legitimately changed in the meantime. -/
 theorem retained_return_runnable {body : Body} (s : CapabilityState) (capability : RollbackCapability)
     (wf : CapabilityWellFormed s) (held : capability ∈ s.held)
     (quiet : Quiescent s.machine capability.transaction.writes) (required : List Key)
-    (oldProvided : ∀ key ∈ required, ∃ p, capability.before key = some p)
+    (oldProvided : ∀ key ∈ required, touches capability.transaction.writes key → ∃ p, capability.before key = some p)
     (current : Runnable required s.machine.resident s.machine.bindings) :
     ∃ u, CapabilityStep body s none u ∧ u.machine.heap = s.machine.heap ∧
       Runnable required u.machine.resident u.machine.bindings := by
@@ -174,7 +174,7 @@ theorem retained_return_runnable {body : Body} (s : CapabilityState) (capability
   refine ⟨u, step, data, ?_⟩
   intro key member
   by_cases touched : touches capability.transaction.writes key
-  · obtain ⟨p, bound⟩ := oldProvided key member
+  · obtain ⟨p, bound⟩ := oldProvided key member touched
     have target := (restored key touched).trans bound
     exact ⟨p, target, next.1.1 key p target⟩
   · obtain ⟨p, bound, resident⟩ := current key member
@@ -193,7 +193,8 @@ theorem retained_system_return {body : Body} (s : SystemState) (capability : Rol
     (quiet : Quiescent s.machine capability.transaction.writes)
     (ordered : DependentsGone s.registry capability.transaction.writes) :
     ∃ u, SystemStep body s none u ∧ SystemWellFormed u ∧ u.machine.heap = s.machine.heap ∧
-      (∀ key, touches capability.transaction.writes key → u.machine.bindings key = capability.before key) := by
+      (∀ key, touches capability.transaction.writes key → u.machine.bindings key = capability.before key) ∧
+      (∀ key, ¬ touches capability.transaction.writes key → u.machine.bindings key = s.machine.bindings key) := by
   let patch := inversePatch capability.transaction.writes capability.before
   let machine := rollbackBindings s.machine capability.transaction.writes capability.before
   let registry := { s.registry with bindings := applyPatch patch s.registry.bindings }
@@ -213,8 +214,10 @@ theorem retained_system_return {body : Body} (s : SystemState) (capability : Rol
     exact ordered i lease found phase e declared ⟨original, originalMember, sameKey.symm.trans key⟩
   have lifecycle := RegistryStep.publish s.registry patch inverseOrdered
   refine ⟨u, .link s u actual lifecycle,
-    ⟨preservation wf.1 actual, registry_preservation wf.2 lifecycle⟩, rfl, ?_⟩
-  intro key touched
-  exact undo_restores _ _ _ key touched
+    ⟨preservation wf.1 actual, registry_preservation wf.2 lifecycle⟩, rfl, ?_, ?_⟩
+  · intro key touched
+    exact undo_restores _ _ _ key touched
+  · intro key untouched
+    exact undo_frame _ _ _ key untouched
 
 end Replacement

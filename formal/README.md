@@ -147,6 +147,11 @@ composition and isolated scope traces across these lifetimes. `descriptor_histor
 `TypedStep` checks only newly allocated tables against their methods' expected
 layouts. `layouts_history` and `method_layout_after_history` prove that method
 selection agrees with the object's retained layout across caller-view changes.
+`Core/ObjectRecovery.lean`, `factory_return`, proves return to an old factory
+without changing existing objects, references, layouts or current data. Required
+object entries created since the checkpoint need no old snapshot value; only
+the factory keys actually restored need saved providers. Coupled final removal
+is available after callers, references and dependency consumers drain.
 `Core/ObjectSystem.lean` couples the same bindings to dependency leases and
 proves `object_system_guarantees`. Neither module claims a byte allocator,
 a stale-pointer recovery mechanism or correctness of arbitrary generated
