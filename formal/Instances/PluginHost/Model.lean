@@ -67,7 +67,7 @@ def trace : List Event :=
    .action 1 (.process 20) 0 v2 (.emit 2) 2,
    .action 0 (.process 10) 0 v1 (.write 7 1) 1,
    .action 1 (.process 20) 0 v2 (.write 7 1) 1,
-   .finish 0, .finish 1]
+   .finish 0 (.process 10), .finish 1 (.process 20)]
 
 def startRequest (s : State) (t : ThreadId) (sc : Scope) : State :=
   { s with threads := put s.threads t (some ⟨sc, .syscall, [0], s.bindings, 0⟩) }

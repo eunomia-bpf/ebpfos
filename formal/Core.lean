@@ -6,3 +6,9 @@ import Core.Lifecycle
 import Core.Recovery
 import Core.Soundness
 import Core.System
+import Core.Separation
+import Core.Composition
+import Core.Availability
+import Core.Transfer
+import Core.Linearization
+import Core.Verified

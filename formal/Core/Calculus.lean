@@ -107,7 +107,7 @@ inductive Event where
   | begin (thread : ThreadId) (scope : Scope) (boundary : Boundary)
   | action (thread : ThreadId) (scope : Scope) (entry : Entry)
       (provider : Provider) (command : Command) (result : Nat)
-  | finish (thread : ThreadId)
+  | finish (thread : ThreadId) (scope : Scope)
   deriving DecidableEq, Repr
 
 /-- The two machines differ only in how an action resolves its provider. -/
@@ -136,7 +136,7 @@ inductive Step (body : Body) (mode : Mode) : State → Option Event → State �
         { s with heap := (execute c s.heap).1, threads := put s.threads t (some { o with localState := next }) }
   | finish (s : State) (t : ThreadId) (o : Operation)
       (active : s.threads t = some o) :
-      Step body mode s (some (.finish t))
+      Step body mode s (some (.finish t o.scope))
         { s with threads := put s.threads t none }
   | publish (s : State) (tx : Transaction) :
       Step body mode s none { s with bindings := applyPatch tx.writes s.bindings }

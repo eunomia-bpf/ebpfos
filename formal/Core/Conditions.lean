@@ -70,7 +70,7 @@ inductive AdmissibleStep (body : Body) : State → Option Event → State → Pr
         { s with heap := (execute c s.heap).1, threads := put s.threads t (some { o with localState := next }) }
   | finish (s : State) (t : ThreadId) (o : Operation)
       (active : s.threads t = some o) :
-      AdmissibleStep body s (some (.finish t))
+      AdmissibleStep body s (some (.finish t o.scope))
         { s with threads := put s.threads t none }
   | publish (s : State) (tx : Transaction)
       (scopeOk : Scoped tx) (objects : ObjectBound tx.writes)

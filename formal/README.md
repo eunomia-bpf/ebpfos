@@ -72,8 +72,7 @@ patch lemmas discharge both for disjoint key journals, including duplicate
 writes within one journal. Conflicting/entangled journals require additional
 commutation proofs and are not silently admitted. Ordering is a safety result:
 providers are present at begin and cannot withdraw a depended-on key while
-an active/unloading consumer remains. No fairness, termination of unloading,
-progress, serializability or confluence theorem is claimed.
+an active/unloading consumer remains. No fairness, termination of arbitrary unloading, serializability or confluence theorem is claimed; scheduled controller progress is proved separately.
 
 The implementation mapping exposed a required distinction: `Body` and the
 write-authority certificate carry the source function/entry as well as the
@@ -92,31 +91,49 @@ and fixed extant-object binding explicit proved statements.
 | [System.lean](Core/System.lean) | `system_simulation`, `system_soundness` |
 | [Plugin.lean](Instances/PluginHost/Model.lean) | `checks`, `interleaved_execution`, `consistent`, `swap_twice`, `unsafe_boundary_rejected`, `mixed_has_no_fixed_action`, `independence_not_transitive` |
 
-## Open work in the expanded design
+## Running-system results
 
-The running-system and mixed-version goals set
-stronger targets. The checked trace theorem above is a foundation for those
-targets, not a proof of them. Still open:
+The following modules extend the original foundation without adding checks to
+`execute`:
 
-- Per-scope refinement against a separate system, and cross-scope memory
-  non-interference except through declared shared state. Scope isolation of
-  **bindings** is proved; it does not imply isolation of heap observations.
-- Two-version representation invariants and backward data compatibility;
-  composition across arbitrarily many versions from local predecessor checks.
-  `independence_not_transitive` proves why adjacent commutation checks alone
-  cannot discharge the current pairwise coexistence premise. Additional
-  invariant/history conditions must be stated and proved.
-- A history-based switch-linearizability theorem. The current semantics
-  assumes atomic publication; implementation linearizability is not proved.
-- Rollback **availability** while operations and dependencies drain. Exactness
-  of an allowed inverse is proved; its eventual eligibility is not. Arbitrary
-  nonterminating operations can prevent quiescence without a progress premise.
-- A mixed-trust theorem connecting verifier, trusted/native contracts and
-  whole-system guarantees; automatic certificates extracted from real code;
-  real-code/KVM evaluation. A checked-theorem working paper is maintained by the host project; this library does not depend on it.
+| Module | Checked results and exact scope |
+|---|---|
+| `Core/Separation.lean` | `per_scope_refinement` projects entire traces to a system containing only the chosen scope's threads/bindings and its own plus shared memory. Foreign private actions stutter; only declared shared writes are external transitions. `local_noninterference` proves equal results and visible post-heaps when invisible memory changes. |
+| `Core/Composition.lean` | `extend_covered` retains the predecessor's common invariant envelope; `system_invariant` and `backward_acceptance` compose data contracts across arbitrary members/interleavings. `running_system_guarantees` combines version consistency, invariant preservation and per-scope refinement. Trusted/native contracts are explicit; promotion reduces assumptions. |
+| `Core/Availability.lean` | `controller_bound`, `preparation_completes`, `abort_available`, `controller_runnable`: bounded scheduled controller work and no missing required resident entries. `rollback_available`: an actual admissible return step at quiescence while old providers are retained. Current heap data remains current. |
+| `Core/Linearization.lean` | `switch_linearizability` refines interleaved staged invocation/preparation/commit/response histories to an atomic switch specification. This is a protocol model, not a text-patching implementation proof. |
+| `Core/Transfer.lean` | Generic transfer preserves decoded state; one-step simulations lift to traces. Concrete field addition initializes its default and preserves retained future histories; the earlier module covers reversible address relocation. |
+| `Core/Verified.lean` | `verified_tier_end_to_end` transports actual execution through an explicit compiler/verifier bridge, retaining memory safety and running-system guarantees under stated tier contracts. The Linux bridge is not yet supplied. |
 
-The broader layout and lifetime obligations are listed above. No open item
-is represented by an axiom or a placeholder proof.
+The updated observation includes the scope on completion events, so a scope
+trace is an ordinary filter of the original history. Local certificates are
+a proof method for the whole running system, not a claim that compatibility
+is transitive between adjacent concrete versions. They preserve an inherited
+accepted-state envelope. All theorem assumptions remain explicit.
+
+## Remaining instance and liveness obligations
+
+- Discharge the eBPFOS executing-code bridge, complete source/inline/indirect
+  footprints, concrete stack/lifetime correspondence and the Linux memory
+  model. The sequentially consistent calculus alone cannot establish them.
+- Instantiate the stronger results on real kernel changes and evaluate static
+  check cost. A code map is not such a certificate and Lean builds are not KVM
+  execution evidence.
+- Generalize supported migrations beyond the proved address relocation and
+  retained-state-plus-default-field instances; connect generated migrations,
+  selective epochs, first-access migration and object allocation/free/draining.
+- Controller bounds count scheduled controller transitions after the relevant
+  boundaries/leases permit publication. They do not prove fairness or
+  termination of arbitrary source waits. Old providers must remain retained.
+- Mechanize the link between the staged switch protocol and the full running
+  thread/registry model; each is currently checked, with its shared-table
+  conditions explicit, but they are not yet one joint trace theorem.
+- Automatic effect summaries must be sound for the real compiled bodies. The
+  representation/invariant and translation certificates are not inferred from
+  a passing verifier load or finite differential comparisons.
+
+The host project maintains the LaTeX paper using RELWORK's supplied sources.
+The library has no dependency on that paper or on the host repository.
 
 ## Validation
 

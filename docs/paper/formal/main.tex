@@ -2,6 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
 \newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{3em}
 \newcommand{\lean}[1]{{\small\urlstyle{tt}\nolinkurl{#1}}}
 \newcommand{\scope}{\mathsf{s}}
 \title{Static Guarantees for Scoped Versions over Shared Memory}
@@ -14,9 +15,11 @@ A running system may execute different component versions for different tasks,
 objects, or tenants while they access one shared memory directly. We study
 static conditions under which this system admits fixed-configuration operation
 traces, separation between scopes except through declared shared state, and
-safe return to retained configurations. The Lean development currently proves
-configuration consistency, conditional recovery and dependency ordering, and
-invertible address relocation. This draft distinguishes checked results from
+safe return to retained configurations. The Lean development proves scoped trace refinement, private-memory
+non-interference, inherited-invariant composition, conditional rollback
+availability and bounded controller progress. It also proves a staged
+switch-history refinement, transfer simulations and a conditional
+verified-tier endpoint. This draft distinguishes checked results from
 remaining goals and from implementation obligations. It makes no claim that
 the Linux implementation already discharges all these obligations.
 \end{abstract}
@@ -51,7 +54,8 @@ LLVM or JIT soundness theorem is asserted.
 Every theorem below names its checked Lean declaration; arguments in prose
 are explanatory and do not replace proof checking.
 
-\begin{theorem}[Configuration consistency; \lean{Replacement.core_soundness}]
+\begin{theorem}[Configuration consistency]
+\lean{Replacement.core_soundness}.\quad
 From a well-formed state, every finite admissible execution has the same
 observable trace as an execution in which each operation uses its entry
 configuration. The corresponding infinite-run statement is
@@ -63,7 +67,8 @@ cannot touch an active footprint. The proof first establishes preservation,
 then converts each live action to a reference action. A joint thread and
 dependency-registry result is \lean{Replacement.system_soundness}.
 
-\begin{theorem}[Recovery; \lean{Replacement.episode_recovery}]
+\begin{theorem}[Recovery]
+\lean{Replacement.episode_recovery}.\quad
 For an episode whose saved inverses undo the actual own steps and commute
 with every admitted foreign step, applying the accumulator to the current
 binding projection yields exactly the foreign-only result.
@@ -84,7 +89,8 @@ or activate (\lean{Replacement.stale_cannot_iterate} and
 \lean{Replacement.stale_cannot_activate}).
 \end{theorem}
 
-\begin{theorem}[Invertible field relocation; \lean{Replacement.layout_soundness}]
+\begin{theorem}[Invertible field relocation]
+\lean{Replacement.layout_soundness}.\quad
 A quiescent epoch that changes an address bijection preserves abstract
 execution traces. Relocated commands are direct physical accesses with the
 same results (\lean{Replacement.direct_memory}), and migration has an exact
@@ -92,22 +98,134 @@ inverse (\lean{Replacement.migration_exact_inverse}).
 \end{theorem}
 This does not prove a general field-addition, deletion or width-change generator.
 
-\section{Stronger system guarantees and proof obligations}
-The target is per-scope refinement with an explicit shared-state environment,
-cross-scope non-interference except through declared shared keys, scoped
-switch linearizability, bounded update progress once operations quiesce,
-rollback availability, transfer simulation, and compositional mixed-trust
-contracts. These are targets until corresponding checked declarations are
-added below. An atomic-publication rule alone is not a linearizability proof;
-rollback exactness alone is not availability; binding isolation alone is not
-memory non-interference.
+\section{Static running-system guarantees}
+A region classification maps each address either to one private scope or to a
+declared shared region. A scope certificate constrains every command of a
+version admitted in that scope. The command interpreter does not read this
+classification. A scope view keeps its own bindings and thread control,
+keeps private and shared visible memory, and erases other private memory.
 
-Local obligations must carry a persistent shared invariant and backward
-acceptance condition. Checking only adjacent commands does not establish
-compatibility of all coexisting versions:
-\lean{Replacement.Plugin.independence_not_transitive} supplies a checked
-counterexample. An inherited summary or stronger invariant is needed rather
-than an unstated transitivity assumption.
+\begin{theorem}[Per-scope refinement]
+\lean{Replacement.per_scope_refinement}.\quad
+Every separated execution projects to an execution of an isolated system
+containing only the chosen scope's threads and bindings. It has the same
+scope-labelled trace and a fixed configuration per operation. The isolated
+system's only external memory transitions are writes to declared shared
+addresses.
+\end{theorem}
+The proof derives the simulation command by command. Own accesses commute
+with projection; foreign private commands stutter; foreign shared writes become
+explicit environment steps. A completion event includes its scope, so the
+trace projection requires no hidden history lookup.
+
+\begin{theorem}[Private-memory non-interference]
+\lean{Replacement.local_noninterference}.\quad
+For an admitted own command, any two heaps equal on visible addresses give
+equal returned values and equal updated visible heaps.
+\end{theorem}
+Together with \lean{Replacement.scope_step}, this confines cross-scope effects
+to the declared shared-memory channel. Timing, termination and scheduler
+channels are outside the observation model. Shared writes are explicit
+interference, not falsely claimed to be absent.
+
+\section{Local obligations and composition}
+An inherited envelope carries a common accepted-state invariant and the
+versions whose bodies preserve it. A replacement proves preservation of that
+same envelope. It cannot silently weaken the predecessor's accumulated
+obligations. Footprint certificates provide the separate memory-separation
+premise.
+
+\begin{theorem}[Incremental composition]
+\lean{Replacement.extend_covered}.\quad
+An existing covered envelope and one new body certificate establish coverage
+for their union, without reproving the old bodies.
+\end{theorem}
+\lean{Replacement.system_invariant} lifts these local preservation certificates
+over arbitrary thread interleavings and any number of admitted versions.
+\lean{Replacement.backward_acceptance} proves that a historical version accepting
+the envelope can resume from current data after any such execution. Checking
+only adjacent concrete commands is insufficient:
+\lean{Replacement.Plugin.independence_not_transitive} supplies a counterexample.
+The local proof method therefore retains the inherited summary explicitly.
+
+\begin{theorem}[Running-system composition]
+\lean{Replacement.running_system_guarantees}.\quad
+A well-formed running system with scope certificates and covered mixed-tier
+contracts preserves its shared invariant, has fixed-configuration operation
+traces, and refines each isolated scope system with its declared shared-memory
+environment.
+\end{theorem}
+For verified bodies the evidence is proved; trusted and native bodies have
+explicit contract assumptions. \lean{Replacement.promotion_reduces_assumptions}
+shows that promoting a member to verified can only shrink those assumptions.
+This theorem does not infer behavior preservation merely from load success.
+
+\section{Switch histories, progress and return}
+A staged switch has an invocation, private preparation steps, one commit or
+abort, and a response. Several scopes' switches may interleave. Its abstract
+specification omits preparation and publishes the whole patch in one step.
+
+\begin{theorem}[Switch-history linearizability]
+\lean{Replacement.switch_linearizability}.\quad
+Every staged switch execution has an execution of the atomic switch
+specification with exactly the same invocation and response history.
+\end{theorem}
+Preparation is a silent stutter, successful publication is the linearization
+point, and success cannot be committed again in the same episode
+(\lean{Replacement.commit_at_most_once}). This is at calculus granularity;
+no theorem about the kernel's text-patching implementation is inferred.
+
+\begin{theorem}[Bounded preparation and runnable entries]
+The controller makes at most its initial remaining-edit count plus one
+scheduled transitions (\lean{Replacement.controller_bound}). A valid candidate
+can commit in exactly that many transitions
+(\lean{Replacement.preparation_completes}); an unfinished candidate can abort
+in one (\lean{Replacement.abort_available}). Required resident entries remain
+runnable throughout (\lean{Replacement.controller_runnable}).
+\end{theorem}
+The bound excludes arbitrary scheduler stutters and waits for operations to
+reach boundaries. It is not unconditional liveness of nonterminating or
+blocked kernel operations.
+
+\begin{theorem}[Available retained return]
+\lean{Replacement.rollback_available}.\quad
+Once affected operations are quiescent, an inverse patch whose old providers
+are retained is an admissible return to the saved bindings. Current data is
+retained, not rewound.
+\end{theorem}
+The coupled dependency registry additionally requires releasing dependent
+leases. Backward acceptance follows from the common envelope, not from
+restoring a stale heap snapshot. This is availability under explicit retention
+and quiescence conditions, not an unqualified ability to reclaim code and then
+return to it.
+
+\section{State transfer and the executing-code interface}
+A representation decodes concrete state into an abstract accepted state and
+encodes an abstract state into a valid concrete state. Encoding followed by
+decoding is identity; concrete representations may contain new private fields.
+A behavioral simulation certificate relates the commands after transfer.
+
+\begin{theorem}[Transfer and future history]
+Representation transfer preserves abstract state
+(\lean{Replacement.transfer_preserves_state}). A one-step forward simulation
+lifts to whole observable traces (\lean{Replacement.transfer_trace}). Adding a
+private field initializes its declared default and preserves future retained
+memory histories (\lean{Replacement.added_field_default} and
+\lean{Replacement.added_field_history}).
+\end{theorem}
+The added-field instance and the address-relocation theorem are concrete
+checked cases. The result is not a proof of every BTF migration generator.
+
+\begin{theorem}[Conditional verified-tier endpoint]
+\lean{Replacement.verified_tier_end_to_end}.\quad
+Given an executing-code bridge that simulates each actual step and preserves
+memory safety, and explicit contracts for the other tiers, executions retain
+memory safety, configuration consistency, the shared invariant and per-scope
+refinement.
+\end{theorem}
+The bridge is an exposed compiler/verifier obligation. The current eBPFOS
+instance has not discharged it; the theorem does not turn differential effects
+or an unverified native body into a semantics-preservation proof.
 
 \section{Instances and implementation boundary}
 The self-contained Lean project places the general theory in \texttt{Core/},
@@ -131,7 +249,7 @@ Lean 4.19.0 checks the development without third-party proof libraries or
 project axioms. The existing 60-theorem foundation passed a clean
 \texttt{lake build --wfail}; the earlier measurement was 45.458 seconds and
 439,968 KiB peak child RSS on a loaded workspace. These are proof-build
-measurements, not kernel performance. Later additions require new checks.
+measurements, not kernel performance. The stronger results above are also checked by the same build; fresh totals are recorded in the proof README.
 The root command is \texttt{make formal}; the Lean directory also builds alone.
 Real-code acceptance and KVM evaluation remain open and will be reported with
 their actual trust tiers and inputs.
