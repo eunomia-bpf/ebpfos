@@ -1,29 +1,23 @@
 # eBPFOS
 
-eBPFOS asks whether a running Linux machine can replace the operating system
-beneath unmodified applications, one live object at a time, until Linux is
-only the bootstrap implementation.
+eBPFOS aims to compile unmodified Linux source into statically verified eBPF
+and replace components while the kernel runs. The end state leaves only
+single-instruction KOperations outside compiled eBPF. Objects stay in place,
+with typed access and no added checks on ordinary call paths.
 
-> Object identity and abstract state persist; implementations may die.
+The current stages start with dyn link of the running kernel, then grow the
+compiled and verified tiers. Verified eBPF, trusted eBPF and native code are
+reported separately. Components start as individual functions; functions
+that cannot be replaced alone are attached to their component. Native Linux
+runs separately as the differential oracle.
 
-Every file, pipe, socket, task policy and device queue is reached through a
-stable handle and a typed contract. Its implementation can be swapped at run
-time with checked state migration, atomic cutover and rollback. Linux boots
-the machine, supplies the first implementation of every object, and serves as
-the semantic oracle for its successors.
-
-Two problems are solved together:
-
-1. **Replaceable components** — the runtime that admits, publishes, migrates
-   and rolls back component packages (L1).
-2. **Automatic componentization** — turning Linux code into isolated compat
-   components by discovering object ownership and replacing cross-boundary
-   pointers with handles (L2), which verifier-strict clean components then
-   replace (L3).
-
-See [`docs/design.md`](docs/design.md) for the architecture and the arena
-trade-off, and [`docs/implementation.md`](docs/implementation.md) for the
-current lanes and experiments. This is an early research prototype.
+See the [current design](docs/design/README.md), the
+[frozen end-state design](docs/design.md), and the
+[current work](docs/implementation.md). The formal design is in
+[formal/design.md](formal/design.md), and its paper is in
+`formal/paper/`. Current results are in
+[WK STATUS](experiments/wk-whole-kernel/STATUS.md).
+This is a research prototype.
 
 ## Build and test in KVM
 

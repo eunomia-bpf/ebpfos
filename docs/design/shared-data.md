@@ -42,7 +42,7 @@ Proving pointer origin, nullness, lifetime and write authority is what makes ver
 ## Hybrid object access
 
 - **Scalar fields of owned types.**
-  - The rule applies to the types a component owns ([component discovery](components.md#discovery)).
+  - The rule applies to the types a component owns ([component ownership](components.md#discovery)).
   - The verifier treats a trusted pointer to such an object as a bounded region of `sizeof(type)`, and scalar loads and stores anywhere inside it are allowed. No per-field type match and no copy are needed; access stays direct.
   - Write authority for these fields is type-level (option F).
 - **Pointer fields** keep the typed rules:
@@ -50,13 +50,3 @@ Proving pointer origin, nullness, lifetime and write authority is what makes ver
   - a store must write a pointer of the field's type, or NULL.
 - **Object lifetime** keeps the existing RCU and reference-count rules.
 - **The change is minimal.** It adds one generic verifier rule that reuses the existing bounded-memory checking, keyed by a BTF tag on owned types that the compiler emits. Nothing is added at run time, and no other verifier logic changes.
-
-## Implementation evidence
-
-The epoch is required as part of dyn link. Current
-[V migration results](../../experiments/v-linking/composition-20261028/analysis.md)
-and [RT callback results](../../experiments/rt-linking/results.csv) are scoped
-fixture evidence. Complete source/shared-type and owned-layout admission,
-dynamic or pointer populations, per-object/cgroup layouts and first-access
-migration remain open. Refuse a requested layout change outside implemented
-and checked support; do not infer general migration from a fixture.

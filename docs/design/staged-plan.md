@@ -45,5 +45,4 @@ first-access migration work.
 Excluded routes are private kernel text per address space, private copies of
 whole callee graphs, executor-root/handle dispatch per invocation, inserted
 index guards or loop budgets, and whole-module replacement under
-stop-machine. The specific call-site update for `noinstr` entries is in
-[linking.md](linking.md).
+stop-machine.

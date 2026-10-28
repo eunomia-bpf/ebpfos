@@ -48,26 +48,16 @@ The entry-replacement link type, the cgroup attachment and the generated operati
 [Components](components.md) defines the switch points. Internal members need
 no separate entry patch, including their `notrace`, `noinstr` and inline code.
 
-- **Entry without a NOP (`notrace`).** Build a patchable entry NOP in the
-  link's own section, separate from ftrace's. Functions already traced have
-  a five-byte NOP; only the remaining entries gain one.
-- **`noinstr` entry.** Patch its known call sites under stop_machine while no
-  CPU occupies the region, or switch it with its caller's link unit.
-- **Init code.** Count freed `__init` text as boot only. Bootstrap can apply
-  a boot-time link set before init calls run; it cannot relink freed text.
-- **Cross-component inline copies.** Complete the link unit transitively
-  through every caller holding a copy. Report holders that remain incomplete
-  because they are init or `noinstr` code.
+- **Entries.** Coverage is required at component entry points. Functions
+  without a patchable entry and `noinstr` functions join their caller's
+  component; callers holding inline copies join the inlined function's
+  component.
+- **Init code.** Count freed `__init` text as boot only; it cannot be relinked.
 - **Per-process internal direct calls.** Include the private caller chain up
   to its syscall or operations-table binding point. This is the needed chain,
   not a private whole callee graph. Calls inside it stay direct; the cost is
   code size. Interrupts, softirqs and shared workers use the global binding;
   object work follows its object's binding.
-
-Extra NOPs consume decode bandwidth and instruction-cache bytes even though
-NOP execution needs no execution unit. Compare builds on syscall
-microbenchmarks, a kernel compile and the evaluation workloads. If a hot
-entry's cost is measurable, switch its call sites instead.
 
 ## Packaging and verification
 

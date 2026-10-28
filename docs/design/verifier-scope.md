@@ -17,15 +17,7 @@ The operator approved all six options below on 2026-10-25, with no inserted chec
 
 ## Implemented rules and remaining work
 
-The generic processed-instruction/program-size limit is 8,000,000 and the
-pending jump-state limit is 16,384. The [83-root comparison](../../experiments/u-verifier/budgets-20261028/analysis.md)
-records four causal body gains, five new complete loads, zero observed losses
-and one diagnostic-limited root. Stack/backend and field-range writer proofs
-remain pending; no call-depth failure class was observed.
-
 Option E's `loop:kernel_protocol` contract uses stock SCC state coverage while
-retaining memory and resource checks. Its [66-root comparison](../../experiments/u-verifier/protocol-rule-20261028/analysis.md)
-records 130 KVM loads, 50 causal body gains and 48 complete-load gains among
-60 comparable pairs, with all exceptions retained. Native progress remains
+retaining memory and resource checks. Native progress remains
 an assumption. Default compiler integration and joint post-A–D tiers remain
 pending; load success does not claim execution of those bodies.

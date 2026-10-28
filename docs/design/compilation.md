@@ -37,7 +37,6 @@ records from native kfunc and field-typed indirect calls. It preserves logical
 BTF record types and the frontend's existing integer result; R0 has unknown
 scalar bits, with no pointer capability or inferred field/boolean range.
 Pointer-bearing records and SSE/MEMORY returns are outside this rule.
-[Class results](../../experiments/p-native-record-20261028/analysis.md) retain
-the measured gains and negative controls. Other aggregate interfaces, a sixth
-argument and larger frames remain separate work; this subset is not complete
-ABI support or a Linux-source admission claim.
+Other aggregate interfaces, a sixth argument and larger frames remain
+separate work; this subset is not complete ABI support or a Linux-source
+admission claim.
