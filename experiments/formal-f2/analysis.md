@@ -1,5 +1,33 @@
 # F2: rollback, transfer and mixed trust
 
+The combined ownership/return extension is merged in
+`8ae2cbda3fb803104ac5cd0fc9de5c10a13bc4f2`. `Core/EvolutionRetention.lean`
+adds explicit cold keep/load/retire forms: retirement requires that a provider
+is absent from held checkpoints. Finite and infinite preservation derive saved
+code residency through code admissions, object lifetimes and staged switches.
+Checkpoint capture is the initial running table of the episode; later code
+families remain monotone, so old providers retain their admission facts.
+
+`return_after_evolution` constructs an actual prepared successful switch after
+an arbitrary such history. Its scope/provider facts follow from capture and
+framing, rather than a target-safety premise. The return preserves current
+memory, object descriptors and references, their expected layouts, required
+runnable entries and all untouched bindings. Required objects born since
+capture need no checkpoint entry. Existing old-reader acceptance follows from
+the combined representation theorem. Private abort remains constructible in
+one step while object calls run. Retaining a checkpoint does not imply eventual
+quiescence or reverse completed I/O.
+
+`make formal` passes. The full repository suite for this combined-model step
+passes under `results/formal-evolution-theory/make-test.log`: 1,566 host tests,
+five skips, 60 deselections, 346 supported lit cases and 201 unsupported.
+These pure Lean additions do not change its host/compiler code paths. The full
+new proof project builds with Lake in actual KVM under
+`results/formal-evolution-retention/proof/`; `evolution-config.json` records the
+fresh source and guest recipe. No kernel execution claim is inferred from that
+proof build. Behavioral migration and native extraction/compiler/JIT interfaces
+retain their separately stated assumptions.
+
 The theory is merged on main in `053335ebe3`. `make formal` passes.
 The full `make test LIT_JOBS=8` passes with the default Python interpreter:
 1,554 host tests pass, five skip for unavailable prepared inputs, and 48 are

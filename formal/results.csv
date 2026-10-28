@@ -42,3 +42,4 @@ F1,evolving_system_guest,passed,results/formal-evolution-theory/proof/formal-bui
 F1,evolving_system_tests,passed,results/formal-evolution-theory/make-test.log,Full make test and make formal pass with the unified admission/lifetime/staged-switch theorem
 F1,evolving_system_merged,passed,b6d9b13032f63f9a1dee2385d885ff07c973c518,Combined evolution proofs merged; make formal/full make test and fresh KVM Lake build pass
 F2,evolving_return_guest,passed,results/formal-evolution-retention/proof/formal-build.log.gz,Combined cold ownership and actual staged return proofs build in KVM; latest full repository tests remain passing under results/formal-evolution-theory/make-test.log
+F2,evolving_return_merged,passed,8ae2cbda3fb803104ac5cd0fc9de5c10a13bc4f2,Combined ownership and prepared return merged; full tests and make formal pass; complete new proof project builds in KVM

@@ -44,8 +44,8 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | W4 | The page-fault, context-switch and syscall C paths running as eBPF. Pending the preceding items; retained privileged-instruction/exception lowerings need P C5, while new KOperations remain operator-deferred ([lane CSV](../experiments/wk-whole-kernel/w4/runs.csv)). | WK |
 | W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance. Pending the preceding items; the cgroup canary is implemented and KVM tested. | WK |
 | F1 | **Done:** one finite/infinite composition theorem joins live admission, typed object lifetime, dependency leases and staged switches over the running bindings; full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
-| F2 | **In progress:** derive retained-code ownership and actual factory-return availability after combined admission/object/switch histories. | FORMAL |
-| F3 | **Done:** all three instances include typed object lifetime, factory return and draining, plus exact version-labelled distributed traces; full tests and KVM pass; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
+| F2 | **Done:** cold ownership derives retained-code residency and actual staged factory return after mixed admission/object/switch histories; current data and newborn entries survive; full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
+| F3 | **In progress:** instantiate the joined evolving-system and retained-return theorems, and map their cold rules to the existing implementations. | FORMAL |
 | F4 | **Done:** paper and RELWORK positioning include checked typed object lifetime, newborn-safe factory return/draining and exact distributed request traces; Lean, full tests and KVM builds pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 
 Later, and not scheduled now:
