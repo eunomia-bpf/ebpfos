@@ -203,6 +203,20 @@ scheduler stutters and waits for boundaries are outside the counted work;
 no fairness or source termination theorem is claimed. Counted histories are
 proof witnesses, not call-path counters or permission checks.
 
+`Core/EvolutionEpisodes.lean`, `complete_return`, removes the ready-request
+premise from return availability. After any allowed held-checkpoint history,
+it constructs fresh invocation, private preparation, inverse commit and response
+in exactly inverse-edit count plus three transitions. `AvailableStep` records
+proved runnable-entry facts before and after each constructed step; it adds no
+runtime checks. Objects, references, current data and untouched bindings survive,
+including required object entries created after capture. Publication still
+requires the affected boundary and released dependency leases.
+
+`complete_abort` constructs invocation, private abort and response in three
+steps without publication quiescence. Its whole path preserves the running
+system. These are controller-work bounds in the same evolving machine, not
+wall-clock guarantees or proofs of eventual scheduling.
+
 ## Checked eBPFOS fragment
 
 `Instances/EBPFOS/Scalar.lean` proves instruction-level trace refinement, heap
