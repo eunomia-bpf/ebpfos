@@ -46,7 +46,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | F1 | **Done:** one finite/infinite composition theorem joins live admission, typed object lifetime, dependency leases and staged switches over the running bindings; full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** cold ownership derives retained-code residency and actual staged factory return after mixed admission/object/switch histories; current data and newborn entries survive; full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | **Done:** joined plugin and scalar instances discharge live-admission obligations and saved-factory ownership; all three instances retain their code maps and exact scope; full tests and KVM pass; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
-| F4 | **In progress:** update the paper and RELWORK positioning for one evolving system with live admission, object lifetime, staged switches and derived retained return. | FORMAL |
+| F4 | **Done:** paper and RELWORK positioning state joined finite/infinite evolution, ownership-derived retained return and the checked instances; full tests, Lean and KVM paper/proof builds pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 
 Later, and not scheduled now:
 - bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;
