@@ -1,0 +1,4 @@
+run,population,requested,completed,compiler_before,compiler_after,KVM_guests,admission_gain,scope,details
+percpu-class-20261028,original 1901-function GS class,1901,1901,0,1790,0,not measured,paired compiler results; frozen union still running; production compiler unchanged,existing inline KOperation route 1752; stock this_cpu_ptr route 38; whole-function native 111
+percpu-route-audit-20261028,newly compiled class ELF objects,1790,1790,,,0,not measured,actual code sections against the matching retained native BTF,this_cpu_ptr roots 38; remote per_cpu_ptr roots 0; invalid native function IDs 0; every compiled root has a CPU lowering
+percpu-read-producer-controls-20261028,existing host controls,9,9,,,0,not measured,read capability remains independent of writable storage authority,all nine expected controls pass
