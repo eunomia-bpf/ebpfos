@@ -45,8 +45,8 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance. Pending the preceding items; the cgroup canary is implemented and KVM tested. | WK |
 | F1 | **Done:** joined finite/infinite composition now includes constructive private preparation and a bound on every scheduled controller episode; full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** complete retained return now runs from fresh invocation through bounded preparation, commit and response with required entries runnable throughout; complete private abort is proved; tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
-| F3 | **In progress:** instantiate complete controller episodes after factory upgrade and object birth, and map bounded private work to the three implementations. | FORMAL |
-| F4 | **Done:** paper and RELWORK positioning state joined finite/infinite evolution, ownership-derived retained return and the checked instances; full tests, Lean and KVM paper/proof builds pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
+| F3 | **Done:** complete plugin factory upgrade/birth/return and scalar episode specialization are checked; three code maps state exact controller and network limits; full tests and KVM pass; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
+| F4 | **In progress:** state the joined controller-work bound and complete runnable return/abort episodes in the paper and related-work positioning. | FORMAL |
 
 Later, and not scheduled now:
 - bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;

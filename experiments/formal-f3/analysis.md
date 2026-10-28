@@ -1,5 +1,33 @@
 # F3: three running-system instances
 
+The complete-episode instances are merged in
+`c5cbe789eb6486503ded17cfa244aea78f0c71f1`. The plugin constructs a real
+forward factory invocation, preparation, publication, new-layout object birth
+and response in the joined machine. It then constructs a four-transition full
+return, with required entries runnable before and after every step. The request
+closes, the old factory is restored, both object layouts survive and their
+direct-read values stay unchanged. The new-layout object did not exist at
+checkpoint capture. Both code generations are loaded in this example; the
+earlier live-call admission prefix separately covers a growing family.
+
+The scalar eBPFOS specialization derives its body-side obligations from the
+existing LLVM/ELF certificate family and constructs complete return without a
+ready-request assumption. Its native boundary, dependency and ownership
+contracts remain explicit. The source map names cold preparation, retained
+handles, inverse publication/cleanup and response. The distributed instance
+keeps its storage/message trace theorem: control-plane work does not bound
+TCP retries or delivery, and no network liveness is claimed.
+
+`make formal` passes. The full root suite passes in
+`results/formal-controller-progress/make-test.log`: 1,568 host passes, five
+skips, 63 deselections, 346 supported lit passes and 201 unsupported. The new
+changes are Lean and documentation, not host/compiler changes. The full fresh
+proof project and native object-host/distributed examples pass in real KVM
+under `results/formal-complete-episodes-instances/`; episodes-config.json
+records the inputs and recipe. Prior actual verified kernel cases remain
+separate evidence below, not a source/JIT or native allocator proof supplied
+by this proof build.
+
 The joined instances are merged in `8085f62ba3d6bd84b423818a5f125ed4ede9b41e`
 and `a51b6fb12a271002f1636e52afaab59a9e4312b4`. The plugin starts with only
 generation one admitted and an old live object. A checked prefix begins an old
