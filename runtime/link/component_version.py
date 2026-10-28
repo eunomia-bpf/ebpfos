@@ -169,6 +169,33 @@ class ComponentVersion:
                         work/'component.bc', '-o', out], check=True)
         return out
 
+    @classmethod
+    def build_layout(cls, component, original_ir, new_ir, *, image, work, out, tools=None):
+        """Try static field CO-RE, then additions, before native binding.
+
+        Unsupported representation changes stop preparation. The existing epoch
+        API needs its complete ownership/population contract; this helper does
+        not invent one from a pair of layouts.
+        """
+        work = Path(work).resolve()
+        work.mkdir(parents=True, exist_ok=True)
+        if tools is None:
+            tools = work/'layout-tools'
+            subprocess.run(['python3', ROOT/'tools/compiler.py', 'migrate',
+                            'build-layout-fields', tools], check=True)
+        tools = Path(tools).resolve()
+        current = Path(new_ir).resolve()
+        reference = Path(original_ir).resolve()
+        for name in ('core-fields', 'side-fields'):
+            output = work/(name+'.bc')
+            subprocess.run([tools/name, reference, current, output,
+                            work/(name+'.json')], check=True)
+            current = output
+        bound = work/'native-bound.bc'
+        subprocess.run([tools/'typed-kernel-globals', current, Path(image).resolve(),
+                        bound, '--require-bound'], check=True)
+        return cls.build(component, bound, work=work/'package', out=out)
+
     def __init__(self, component, path, *, library=None, pinned=False):
         self.component = component
         self.lib = _library(library)

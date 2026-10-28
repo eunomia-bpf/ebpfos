@@ -311,6 +311,14 @@ operations with one returns `EOPNOTSUPP` without falling back to an ordinary
 link or update. The existing C entry helpers use the same BPF commands; no
 journal ioctl or separate control interface is introduced.
 
+`ComponentVersion.build_layout` prepares static scalar global layouts in the
+required order: standard CO-RE field relocation, added-field storage, then
+native binding and component packaging. Its `original_ir` and `image` describe
+the running objects. The optional `tools` directory comes from
+`migrate build-layout-fields`; the default builds it in the supplied work
+directory. Changed representations and escaping objects refuse preparation;
+a migration still requires the existing epoch API and its ownership contract.
+
 Added scalar fields of static objects can be lowered by
 `migrate/side_fields.cpp` before the ordinary native storage binder and component
 packager. `load(previous=old)` shares only `.data.side.*` maps with compatible

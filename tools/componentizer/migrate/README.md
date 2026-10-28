@@ -1,5 +1,23 @@
 # BTF migration compiler
 
+`ComponentVersion.build_layout(component, original_ir, new_ir, image=...,
+work=..., out=...)` runs `core_fields.cpp`, then `side_fields.cpp`, then the
+native storage binder and the existing component packager. Original IR and
+the image BTF describe the running allocation. Both transforms share source
+record/access discovery and the original writer collector in `field_records.h`.
+`migrate build-layout-fields DIRECTORY` builds the three compiler tools.
+
+`core_fields.cpp` handles named static scalar records with the same fields at
+changed offsets. It emits standard preserve-access intrinsics and runs LLVM's
+upstream BPF O0 pipeline to produce CO-RE relocation constants. libbpf resolves
+them against live kernel/module BTF before verification. Only the original
+allocation is imported; atomic/volatile instructions retain their ordering.
+Added fields continue to the side-field pass. Representation changes and
+escaping record addresses refuse preparation; the general owned-type epoch
+still needs complete users and populations. These static cases do not complete
+dynamic object lifetime support.
+
+
 `side_fields.cpp ORIGINAL_SOURCE.bc NEW_SOURCE.bc OUTPUT.bc REPORT.json`
 handles added full-width integer fields in static struct objects. It matches
 source member names and rewrites every retained access to the original native

@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 typedef unsigned long side_word;
 struct side_object {
+#if defined(SIDE_CORE_LAYOUT) && SIDE_CORE_LAYOUT
+ side_word other;
+#endif
 #ifdef SIDE_ADDED
 #ifdef SIDE_BAD_WIDTH
  unsigned extra;
@@ -11,12 +14,20 @@ struct side_object {
 #endif
 #endif
  side_word value;
+#if defined(SIDE_CORE_LAYOUT) && !SIDE_CORE_LAYOUT
+ side_word other;
+#endif
 };
 struct side_object rt_side_state = {
 #ifdef SIDE_ADDED
  .extra=7, .value=999
+#elif defined(SIDE_CORE_LAYOUT) && SIDE_CORE_LAYOUT
+ .value=999, .other=999
 #else
  .value=5
+#ifdef SIDE_CORE_LAYOUT
+ , .other=19
+#endif
 #endif
 };
 #ifndef SIDE_STEP
@@ -30,6 +41,8 @@ SIDE_ENTRY side_word rt_side_add(side_word x)
 #ifdef SIDE_ADDED
  rt_side_state.extra+=SIDE_STEP*x;
  return rt_side_state.value+rt_side_state.extra;
+#elif defined(SIDE_CORE_LAYOUT) && SIDE_CORE_LAYOUT
+ return rt_side_state.value+3*rt_side_state.other;
 #else
  return rt_side_state.value;
 #endif
@@ -39,6 +52,8 @@ SIDE_ENTRY side_word rt_side_read(side_word x)
  (void)x;
 #ifdef SIDE_ADDED
  return rt_side_state.value+rt_side_state.extra;
+#elif defined(SIDE_CORE_LAYOUT) && SIDE_CORE_LAYOUT
+ return rt_side_state.value+3*rt_side_state.other;
 #else
  return rt_side_state.value;
 #endif

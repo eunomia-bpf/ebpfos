@@ -64,6 +64,7 @@ inline llvm::json::Array unboundKernelStorage(llvm::Module &module) {
   for(GlobalVariable &global:module.globals()) {
     if(global.getSection()==".ksyms" || global.getSection()==".maps" ||
         anonymousKernelConstant(global) || ebpfos::isProgramStorage(global) ||
+        ebpfos::isBPFFieldRelocation(global) ||
         ebpfos::isSideStorage(global,true))continue;
     SmallVector<DIGlobalVariableExpression *,2> source;ebpfos::sourceGlobalDebug(global,source);
     if(!uses.live.contains(&global) &&

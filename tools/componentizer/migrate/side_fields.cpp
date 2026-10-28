@@ -17,99 +17,8 @@
 #include <set>
 #include <stdexcept>
 using namespace llvm;
+#include "field_records.h"
 namespace {
-DIType *plain(DIType *type) {
- while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
-  auto tag=derived->getTag();
-  if(tag!=dwarf::DW_TAG_const_type&&tag!=dwarf::DW_TAG_volatile_type&&
-     tag!=dwarf::DW_TAG_restrict_type&&tag!=dwarf::DW_TAG_typedef)break;
-  type=derived->getBaseType();
- }
- return type;
-}
-std::set<std::string> names(GlobalVariable &global) {
- SmallVector<DIGlobalVariableExpression *,2> info;global.getDebugInfo(info);
- std::set<std::string> result;if(info.size()!=1)return result;
- auto *type=dyn_cast_or_null<DICompositeType>(plain(info[0]->getVariable()->getType()));
- if(type)for(auto *node:type->getElements())if(auto *field=dyn_cast<DIDerivedType>(node))
-  if(field->getTag()==dwarf::DW_TAG_member)result.insert(field->getName().str());
- return result;
-}
-struct Field {std::string name;uint64_t offset,size;unsigned index;DIType *debug;Type *type;};
-struct Record {GlobalVariable *global;DIGlobalVariableExpression *debug;std::map<std::string,Field> fields;};
-Record record(GlobalVariable &global,const DataLayout &layout) {
- auto *type=dyn_cast<StructType>(global.getValueType());
- SmallVector<DIGlobalVariableExpression *,2> info;global.getDebugInfo(info);
- if(!type||!type->isSized()||info.size()!=1)throw std::runtime_error("record needs one source declaration");
- auto *debug=dyn_cast_or_null<DICompositeType>(plain(info[0]->getVariable()->getType()));
- if(!debug||debug->getTag()!=dwarf::DW_TAG_structure_type||debug->isForwardDecl()||
-    debug->getSizeInBits()!=layout.getTypeAllocSizeInBits(type))throw std::runtime_error("incomplete source record");
- Record result{&global,info[0],{}};auto *positions=layout.getStructLayout(type);
- for(auto *node:debug->getElements())if(auto *member=dyn_cast<DIDerivedType>(node)) {
-  if(member->getTag()!=dwarf::DW_TAG_member)continue;
-  auto *scalar=dyn_cast_or_null<DIBasicType>(plain(member->getBaseType()));
-  auto bits=member->getSizeInBits();
-  if(!scalar||!member->getName().size()||member->isBitField()||member->getOffsetInBits()%8||
-     (bits!=8&&bits!=16&&bits!=32&&bits!=64)||scalar->getSizeInBits()!=bits||
-     (scalar->getEncoding()!=dwarf::DW_ATE_unsigned&&scalar->getEncoding()!=dwarf::DW_ATE_signed))
-   throw std::runtime_error("side fields require byte-aligned full-width integers");
-  unsigned index=type->getNumElements();
-  for(unsigned i=0;i<type->getNumElements();++i)
-   if(positions->getElementOffsetInBits(i)==member->getOffsetInBits()&&type->getElementType(i)->isIntegerTy(bits))index=i;
-  if(index==type->getNumElements())throw std::runtime_error("source field has no exact IR cell");
-  Field field{member->getName().str(),member->getOffsetInBits()/8,bits/8,index,member->getBaseType(),type->getElementType(index)};
-  if(!result.fields.emplace(field.name,field).second)throw std::runtime_error("ambiguous field name");
- }
- if(result.fields.empty())throw std::runtime_error("empty scalar record");
- return result;
-}
-bool retention(User *value,std::set<User *> seen={}) {
- if(!seen.insert(value).second)return false;
- if(auto *global=dyn_cast<GlobalVariable>(value))return global->getName()=="llvm.used"||global->getName()=="llvm.compiler.used";
- if(!isa<Constant>(value)||value->use_empty())return false;
- for(auto *user:value->users())if(!retention(user,seen))return false;
- return true;
-}
-struct Access {Instruction *instruction;Field *field;};
-std::vector<Access> accesses(Record &record,const DataLayout &layout) {
- std::vector<Access> result;std::set<Value *> seen;SmallVector<Value *,16> pending{record.global};
- while(!pending.empty()) {
-  auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
-  for(auto *user:value->users()) {
-   if(retention(user))continue;
-   if(auto *gep=dyn_cast<GEPOperator>(user)) {
-    if(gep->getPointerOperand()!=value||!gep->hasAllConstantIndices())throw std::runtime_error("dynamic object reference needs another side-storage policy");
-    pending.push_back(cast<Value>(user));continue;
-   }
-   Instruction *memory=dyn_cast<Instruction>(user);Value *pointer=nullptr;Type *type=nullptr;
-   if(auto *load=dyn_cast_or_null<LoadInst>(memory)){pointer=load->getPointerOperand();type=load->getType();}
-   else if(auto *store=dyn_cast_or_null<StoreInst>(memory)){pointer=store->getPointerOperand();type=store->getValueOperand()->getType();}
-   else if(auto *atomic=dyn_cast_or_null<AtomicRMWInst>(memory)){pointer=atomic->getPointerOperand();type=atomic->getValOperand()->getType();}
-   else if(auto *atomic=dyn_cast_or_null<AtomicCmpXchgInst>(memory)){pointer=atomic->getPointerOperand();type=atomic->getNewValOperand()->getType();}
-   else if(isa<DbgInfoIntrinsic>(user))continue;
-   if(pointer!=value||!type||!type->isIntegerTy())throw std::runtime_error("escaping or aggregate object reference needs another policy");
-   int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(pointer,offset,layout);
-   Field *field=nullptr;
-   for(auto &[name,candidate]:record.fields)if(offset>=0&&candidate.offset==uint64_t(offset)&&
-      candidate.size*8==type->getIntegerBitWidth())field=&candidate;
-   if(base!=record.global||!field)throw std::runtime_error("access is not one complete scalar field");
-   result.push_back({memory,field});
-  }
- }
- return result;
-}
-void unit(Module &module,DIGlobalVariableExpression *variable) {
- DIScope *scope=variable->getVariable()->getScope();DICompileUnit *cu=nullptr;
- while(scope) {
-  if((cu=dyn_cast<DICompileUnit>(scope)))break;
-  if(auto *function=dyn_cast<DISubprogram>(scope)){cu=function->getUnit();break;}
-  scope=scope->getScope();
- }
- if(!cu)throw std::runtime_error("original storage has no compile unit");
- auto *units=module.getOrInsertNamedMetadata("llvm.dbg.cu");
- for(auto *existing:units->operands())if(existing==cu)return;
- units->addOperand(cu);
-}
 struct Plan {Record before,after;std::vector<Access> memory;std::set<std::string> added;};
 }
 int main(int argc,char **argv) {
@@ -155,16 +64,7 @@ int main(int argc,char **argv) {
    unit(*next,plan.before.debug);native->addDebugInfo(plan.before.debug);
    // Preserve the original source's writer set, never infer authority from
    // the changed body. The native binder resolves this object before BTF tags.
-   for(auto access:accesses(plan.before,old->getDataLayout())) {
-    if(isa<LoadInst>(access.instruction))continue;
-    auto *function=next->getFunction(access.instruction->getFunction()->getName());
-    if(!function||function->isDeclaration())continue;
-    SmallVector<Metadata *,8> writes;
-    if(auto *existing=function->getMetadata("ebpfos.side.writes"))
-     for(auto &entry:existing->operands())writes.push_back(entry.get());
-    writes.push_back(MDNode::get(context,{ValueAsMetadata::get(native),MDString::get(context,access.field->name)}));
-    function->setMetadata("ebpfos.side.writes",MDNode::get(context,writes));
-   }
+   originalWrites(plan.before,old->getDataLayout(),native,*next);
    std::map<std::string,GlobalVariable *> sides;
    for(auto &name:plan.added) {
     auto &field=plan.after.fields.at(name);auto label="__side_"+object+"_"+name;

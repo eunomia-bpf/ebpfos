@@ -75,3 +75,13 @@ The October 15 [timestamp runtime step/CSVs](../../experiments/rt-component-runt
 ## An emitted instruction retargeted only the provider, October 15
 
 The [pending-signal preparation/CSVs](../../experiments/rt-component-runtime/native-entry/pending-analysis.md) reaches incompatible compiled target after preserving the original byte atomic. The provider has taken the existing BPF instruction lowering while its adapter still has an x86 target. Apply the existing adapter lowering before import binding, retaining the target compatibility check. Both target descriptions and the failed preparation remain raw; no ABI mismatch is ignored.
+
+The static-field CO-RE compiler repeats the target-pipeline obligation in
+`results/v-l5-core/prepare.log`: valid preserve-struct-access intrinsics added
+after frontend optimization reach llc without upstream BPF lowering and fail
+instruction selection. Constructing the BPF target machine and running its
+upstream O0 module pipeline emits the ordinary `btf_ama` relocation constants.
+They are compiler pseudo globals, not native allocations. The native storage
+binder recognizes that role; libbpf relocates the resulting object against
+live module BTF in `results/v-l5-core/guest02`. The ordered builder's added-field
+path also executes in `results/v-l5-core/side-guest`.

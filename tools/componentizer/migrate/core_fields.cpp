@@ -1,0 +1,108 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Emit standard field CO-RE relocations for static scalar record users.
+#include "field_records.h"
+#include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/IRReader/IRReader.h"
+#include "llvm/Support/JSON.h"
+#include "llvm/Support/SourceMgr.h"
+#include "llvm/Support/Alignment.h"
+#include "llvm/MC/TargetRegistry.h"
+#include "llvm/Support/TargetSelect.h"
+#include "llvm/Target/TargetMachine.h"
+#include "llvm/Passes/PassBuilder.h"
+namespace {
+unsigned sourceIndex(Record &record,const std::string &name) {
+ auto *type=cast<DICompositeType>(plain(record.debug->getVariable()->getType()));
+ unsigned index=0;
+ for(auto *node:type->getElements())if(auto *field=dyn_cast<DIDerivedType>(node)) {
+  if(field->getTag()!=dwarf::DW_TAG_member)continue;
+  if(field->getName()==name)return index;
+  ++index;
+ }
+ throw std::runtime_error("field has no source member index");
+}
+struct Relocation {Record before,after;std::vector<Access> memory;};
+}
+int main(int argc,char **argv) {
+ if(argc!=5){errs()<<"core-fields ORIGINAL_SOURCE.bc NEW_SOURCE.bc OUTPUT.bc REPORT.json\n";return 2;}
+ try {
+  LLVMContext context;SMDiagnostic diagnostic;
+  auto before=parseIRFile(argv[1],diagnostic,context),after=parseIRFile(argv[2],diagnostic,context);
+  if(!before||!after){diagnostic.print(argv[0],errs());return 2;}
+  auto &layout=after->getDataLayout();std::vector<Relocation> plans;
+  for(auto &global:after->globals()) {
+   auto *original=before->getGlobalVariable(global.getName(),true);
+   if(!original||!isa<StructType>(global.getValueType())||!isa<StructType>(original->getValueType()))continue;
+   auto oldNames=names(*original),newNames=names(global);
+   if(oldNames.empty()||oldNames!=newNames||offsets(*original)==offsets(global))continue;
+   auto old=record(*original,before->getDataLayout()),next=record(global,layout);
+   auto *oldType=cast<DICompositeType>(plain(old.debug->getVariable()->getType()));
+   auto *newType=cast<DICompositeType>(plain(next.debug->getVariable()->getType()));
+   if(newType->getName().empty()||newType->getName()!=oldType->getName())
+    throw std::runtime_error("CO-RE needs the same named source record");
+   bool moved=false;
+   for(auto &[name,field]:old.fields) {
+    auto &other=next.fields.at(name);
+    auto *a=cast<DIBasicType>(plain(field.debug)),*b=cast<DIBasicType>(plain(other.debug));
+    if(field.size!=other.size||a->getEncoding()!=b->getEncoding())
+     throw std::runtime_error("changed field representation requires migration");
+    moved|=field.offset!=other.offset;
+   }
+   if(!moved)continue;
+   if(global.isThreadLocal()||global.getAddressSpace()||global.isConstant()!=original->isConstant())
+    throw std::runtime_error("CO-RE needs the original storage class");
+   auto memory=accesses(next,layout);plans.push_back({std::move(old),std::move(next),std::move(memory)});
+  }
+  json::Array rewritten;
+  for(auto &plan:plans) {
+   auto *source=plan.after.global;auto object=source->getName().str();
+   auto *native=new GlobalVariable(*after,plan.before.global->getValueType(),source->isConstant(),
+    GlobalValue::ExternalLinkage,nullptr,object+".native");
+   native->setDSOLocal(false);native->setAlignment(plan.before.global->getAlign());
+   native->addDebugInfo(plan.before.debug);unit(*after,plan.before.debug);
+   auto *description=cast<DICompositeType>(plain(plan.after.debug->getVariable()->getType()));
+   for(auto access:plan.memory) {
+    IRBuilder<> builder(access.instruction);
+    auto *pointer=builder.CreatePreserveStructAccessIndex(source->getValueType(),native,
+      access.field->index,sourceIndex(plan.after,access.field->name),description);
+    if(auto *load=dyn_cast<LoadInst>(access.instruction))load->setOperand(0,pointer);
+    else if(auto *store=dyn_cast<StoreInst>(access.instruction))store->setOperand(1,pointer);
+    else access.instruction->setOperand(0,pointer);
+    Align available=commonAlignment(plan.before.global->getAlign().valueOrOne(),plan.before.fields.at(access.field->name).offset);
+    if(auto *load=dyn_cast<LoadInst>(access.instruction)) {
+     if(load->isAtomic()&&load->getAlign()>available)throw std::runtime_error("native atomic field alignment is insufficient");
+     load->setAlignment(std::min(load->getAlign(),available));
+    } else if(auto *store=dyn_cast<StoreInst>(access.instruction)) {
+     if(store->isAtomic()&&store->getAlign()>available)throw std::runtime_error("native atomic field alignment is insufficient");
+     store->setAlignment(std::min(store->getAlign(),available));
+    } else if((isa<AtomicRMWInst>(access.instruction)&&cast<AtomicRMWInst>(access.instruction)->getAlign()>available)||
+              (isa<AtomicCmpXchgInst>(access.instruction)&&cast<AtomicCmpXchgInst>(access.instruction)->getAlign()>available))
+     throw std::runtime_error("native atomic field alignment is insufficient");
+    rewritten.push_back(json::Object{{"object",object},{"field",access.field->name},
+     {"source_offset",int64_t(access.field->offset)},{"native_offset",int64_t(plan.before.fields.at(access.field->name).offset)}});
+   }
+   originalWrites(plan.before,before->getDataLayout(),native,*after);
+   source->replaceAllUsesWith(native);source->eraseFromParent();native->setName(object);
+  }
+  if(verifyModule(*after,&errs()))return 1;
+  // Upstream BPF's required O0 pipeline lowers preserve-access intrinsics.
+  LLVMInitializeBPFTargetInfo();LLVMInitializeBPFTarget();LLVMInitializeBPFTargetMC();
+  std::string targetError;
+  const auto *target=TargetRegistry::lookupTarget(after->getTargetTriple(),targetError);
+  if(!target)throw std::runtime_error(targetError);
+  std::unique_ptr<TargetMachine> machine(target->createTargetMachine(after->getTargetTriple(),"generic","",TargetOptions(),std::nullopt));
+  LoopAnalysisManager loops;FunctionAnalysisManager functions;
+  CGSCCAnalysisManager calls;ModuleAnalysisManager modules;
+  PassBuilder passes(machine.get());passes.registerModuleAnalyses(modules);
+  passes.registerCGSCCAnalyses(calls);passes.registerFunctionAnalyses(functions);
+  passes.registerLoopAnalyses(loops);passes.crossRegisterProxies(loops,functions,calls,modules);
+  auto pipeline=passes.buildPerModuleDefaultPipeline(OptimizationLevel::O0);pipeline.run(*after,modules);
+  if(verifyModule(*after,&errs()))return 1;
+  std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*after,output);output.close();
+  raw_fd_ostream report(argv[4],error);if(error)return 2;
+  report<<json::Value(json::Object{{"relocations",std::move(rewritten)},
+   {"scope","static scalar records; standard libbpf CO-RE field relocation; no side storage or epoch"}})<<'\n';
+ }catch(const std::exception &error){errs()<<error.what()<<'\n';return 1;}
+ return 0;
+}
