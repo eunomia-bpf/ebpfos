@@ -931,3 +931,14 @@ Recorded 2026-10-28. The coordinator's proposal to make a single change the obje
 - the second instance is an in-process shared-memory system.
 
 FORMAL was told.
+
+> 过时的清理一下? 形式化验证单独一个顶层文件夹, 文档也丢进去? 读者要自己拼出当前立场。 consistency.md 叠了五段补充，后面的推翻了前面的一部分：论文章节列表出现了两次，分布式实例先加后撤，主题措辞也改了几回。也整理一下? 分布式实例 干嘛删掉? 留着是不是更好?
+
+> 我觉得应该全部整理一下?
+
+Recorded 2026-10-28. The coordinator did the following:
+- wrote one consolidated formal design in formal/design.md, with the distributed instance restored as the third instance;
+- left a pointer in docs/design/consistency.md;
+- added the consolidation rule to AGENTS.md.
+
+Lane FORMAL moves the paper into formal/paper/. Temporary lane ORGA consolidates the rest of the documentation and the remaining leftovers.

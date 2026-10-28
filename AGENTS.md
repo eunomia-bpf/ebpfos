@@ -59,7 +59,7 @@ problem. Merge records of the same problem while preserving their content.
 
 The architecture is `docs/design.md`. Its end state is fixed: all kernel code is compiled, statically verified eBPF, except single-instruction KOperations (operator, 2026-10-25). The documents in `docs/design/` record the current staged plan (index: `docs/design/README.md`). Dyn link of the running kernel comes first. Until a function's verified eBPF version exists, the function may run a native version built from source, which is counted as a staged exception. Native Linux also runs separately as the differential oracle.
 
-The design is the frozen baseline. Change it only through a dated entry in `docs/design/changes.md`, recording the operator's words. Never rewrite the original text of `docs/design.md`. Implement only what it states.
+The design is the frozen baseline. Change it only through a dated entry in `docs/design/changes.md`, recording the operator's words. Never rewrite the original text of `docs/design.md`. Implement only what it states. Each file under `docs/design/` and `formal/design.md` states its current position as one text. When a change is approved, edit that text to the new position and add the dated entry. Superseded text stays in git history.
 
 ## Work rules
 
