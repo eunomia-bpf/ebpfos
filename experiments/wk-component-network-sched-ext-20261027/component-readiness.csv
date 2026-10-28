@@ -1,0 +1,4 @@
+capability,observed_state,evidence
+generated operations maps,V kernel API published;188 operation/196 global/284 cgroup/93 component fixture checks; no Linux-source component coverage,experiments/v-linking/operations-entry-20261027/analysis.md
+native/mixed component objects,RT fixture72 checks with30 native and15 JIT calls; native stays unverified/staged,experiments/rt-linking/component-native-20261027/analysis.md
+Linux component evaluation,"automatic native build/install,source contracts,shared types,owned layouts and full inline/entry coverage still pending",experiments/rt-linking/component-native-20261027/analysis.md

@@ -1,0 +1,7 @@
+option,value
+NET,y
+UNIX,y
+INET,y
+SCHED_CLASS_EXT,y
+CGROUP_SCHED,y
+LIVEPATCH,y

@@ -1,0 +1,14 @@
+workload,round,socket_type,checks,unsupported_errno,first_payload_bytes,completion_reads,complete_payload_bytes,SCM_RIGHTS_and_CLOEXEC,exit_status
+unix-stream,0,SOCK_STREAM,15,0,3,1,19,True,0
+unix,0,SOCK_SEQPACKET,13,0,,,19,True,0
+unix-stream,1,SOCK_STREAM,15,0,3,1,19,True,0
+unix,1,SOCK_SEQPACKET,13,0,,,19,True,0
+unix-stream,2,SOCK_STREAM,15,0,3,1,19,True,0
+unix,2,SOCK_SEQPACKET,13,0,,,19,True,0
+unix-stream,3,SOCK_STREAM,15,0,3,1,19,True,0
+unix,3,SOCK_SEQPACKET,13,0,,,19,True,0
+unix-stream,4,SOCK_STREAM,15,0,3,1,19,True,0
+unix,4,SOCK_SEQPACKET,13,0,,,19,True,0
+files,0,,25,0,,,,,0
+scheduler,0,,61,0,,,,,0
+internet,0,,10,0,,,,,0

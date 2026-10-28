@@ -1,0 +1,13 @@
+wave,stage,label,seconds
+3,guest staging/boot/verifier/export,batch-parallel-1,199.28897794056684
+3,complete batch including input/output staging,parallel-1,210.92688520811498
+3,guest staging/boot/verifier/export,batch-parallel-2,293.64307117369026
+3,complete batch including input/output staging,parallel-2,310.0251057324931
+3,guest staging/boot/verifier/export,batch-parallel-0,369.4486239720136
+3,complete batch including input/output staging,parallel-0,379.68884711898863
+4,guest staging/boot/verifier/export,batch-parallel-0,231.6340563846752
+4,complete batch including input/output staging,parallel-0,239.62884243112057
+4,guest staging/boot/verifier/export,batch-parallel-1,280.95008636731654
+4,complete batch including input/output staging,parallel-1,288.6758054513484
+4,guest staging/boot/verifier/export,batch-parallel-2,438.0351333208382
+4,complete batch including input/output staging,parallel-2,452.0953599438071

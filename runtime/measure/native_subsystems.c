@@ -121,26 +121,49 @@ static void pipe_calls(void)
  require(pwrite(fd,message,1,0)==-1&&errno==EPERM,"sealed write refused");
  close_fd(fd);for(unsigned i=0;i<2;++i){close_fd(channel[i]);close_fd(duplicate[i]);}result("pipes-memfd",0);
 }
-static void unix_calls(void)
+static void unix_calls_mode(int type,const char *label)
 {
- int pair[2],opened=socketpair(AF_UNIX,SOCK_SEQPACKET|SOCK_CLOEXEC,0,pair);
- if(opened<0&&errno==ENOSYS){result("unix-descriptors",ENOSYS);return;}
+ int pair[2],opened=socketpair(AF_UNIX,type|SOCK_CLOEXEC,0,pair);
+ if(opened<0&&errno==ENOSYS){result(label,ENOSYS);return;}
  require(opened==0,"Unix socketpair");
  int original[2];require(pipe2(original,O_CLOEXEC)==0,"passed descriptor");
  char payload[]="descriptor payload",copy[sizeof(payload)];struct iovec vector={payload,sizeof(payload)};
  union {struct cmsghdr align;char bytes[CMSG_SPACE(sizeof(int))];} control={0};
  struct msghdr message={.msg_iov=&vector,.msg_iovlen=1,.msg_control=control.bytes,.msg_controllen=sizeof(control)};
  struct cmsghdr *header=CMSG_FIRSTHDR(&message);header->cmsg_level=SOL_SOCKET;header->cmsg_type=SCM_RIGHTS;header->cmsg_len=CMSG_LEN(sizeof(int));memcpy(CMSG_DATA(header),&original[1],sizeof(int));
- require(sendmsg(pair[0],&message,MSG_NOSIGNAL)==sizeof(payload),"send descriptor");
- memset(&control,0,sizeof(control));vector.iov_base=copy;
- require(recvmsg(pair[1],&message,MSG_CMSG_CLOEXEC)==sizeof(copy)&&!memcmp(copy,payload,sizeof(copy)),"receive bytes");
+ if(type==SOCK_STREAM)vector.iov_len=3;
+ require(sendmsg(pair[0],&message,MSG_NOSIGNAL)==vector.iov_len,"send descriptor");
+ if(type==SOCK_STREAM){
+  size_t sent=vector.iov_len;
+  while(sent<sizeof(payload)){
+   ssize_t more;
+   do{more=write(pair[0],payload+sent,sizeof(payload)-sent);}while(more<0&&errno==EINTR);
+   require(more>0,"stream payload remainder");sent+=(size_t)more;
+  }
+ }
+ memset(&control,0,sizeof(control));vector.iov_base=copy;vector.iov_len=sizeof(copy);
+ ssize_t received_bytes;
+ do{received_bytes=recvmsg(pair[1],&message,MSG_CMSG_CLOEXEC);}while(received_bytes<0&&errno==EINTR);
+ ssize_t first_bytes=received_bytes;unsigned completion_reads=0;
+ /* A stream may deliver the ancillary data before all payload bytes. */
+ if(type==SOCK_STREAM&&received_bytes>0){
+  while((size_t)received_bytes<sizeof(copy)){
+   ssize_t more;
+   do{more=read(pair[1],copy+received_bytes,sizeof(copy)-(size_t)received_bytes);}while(more<0&&errno==EINTR);
+   require(more>0,"stream payload completion");received_bytes+=more;++completion_reads;
+  }
+ }
+ require(received_bytes==sizeof(copy)&&!memcmp(copy,payload,sizeof(copy)),"receive bytes");
  header=CMSG_FIRSTHDR(&message);require(header&&header->cmsg_level==SOL_SOCKET&&header->cmsg_type==SCM_RIGHTS&&header->cmsg_len==CMSG_LEN(sizeof(int)),"receive descriptor");
  int received;memcpy(&received,CMSG_DATA(header),sizeof(received));uint64_t number=7,value;
  require(write(received,&number,sizeof(number))==sizeof(number),"passed event write");
  require(read(original[0],&value,sizeof(value))==sizeof(value)&&value==number,"passed pipe identity");
  require(fcntl(received,F_GETFD)&FD_CLOEXEC,"received close-on-exec");
- close_fd(received);close_fd(original[0]);close_fd(original[1]);close_fd(pair[0]);close_fd(pair[1]);result("unix-descriptors",0);
+ close_fd(received);close_fd(original[0]);close_fd(original[1]);close_fd(pair[0]);close_fd(pair[1]);
+ if(type==SOCK_STREAM&&!background)printf("native-unix-stream,%zd,%u,%zu\n",first_bytes,completion_reads,sizeof(copy));
+ result(label,0);
 }
+static void unix_calls(void){unix_calls_mode(SOCK_SEQPACKET,"unix-descriptors");}
 static void internet_calls(void)
 {
  int receiver=socket(AF_INET,SOCK_DGRAM|SOCK_CLOEXEC,0);
@@ -1271,6 +1294,7 @@ int main(int argc,char **argv)
    if(!strcmp(argv[i],"files"))file_calls();
    else if(!strcmp(argv[i],"scheduler"))scheduler_calls();
    else if(!strcmp(argv[i],"unix"))unix_calls();
+   else if(!strcmp(argv[i],"unix-stream"))unix_calls_mode(SOCK_STREAM,"unix-stream-descriptors");
    else if(!strcmp(argv[i],"internet"))internet_calls();
    else{fprintf(stderr,"unknown workload: %s\n",argv[i]);return 2;}
   }
