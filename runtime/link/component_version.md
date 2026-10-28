@@ -9,7 +9,7 @@ subsystems. See [components](../../docs/design/components.md) and
 The BPF-object loader implements global entry links and cgroup attachments
 for syscall entry points. Native descriptors and verified members can share
 one object. Operations maps supply per-object binding for the supported creation paths.
-The lifetime controls use real files; inode, socket and scheduler consumers
+The lifetime controls use real files and inodes. Socket and scheduler consumers
 still require their own execution coverage.
 The [execution report and CSVs](../../experiments/rt-linking/component-objects-20261027/analysis.md)
 cover an automatically discovered, two-method scalar fixture. The Linux catalog
@@ -135,7 +135,7 @@ table. A marker does not declare its own Linux layout. Nested table paths are
 not supported by this client yet. Historical entry-only objects remain usable.
 
 Use `version.bind(scope='object')` for the global object-creation selection,
-or add `cgroup='/sys/fs/cgroup/example'` for a creator-cgroup override. A file
+or add `cgroup='/sys/fs/cgroup/example'` for a creator-cgroup override. A file or inode
 keeps its selected operations table across update, detach, process movement,
 program unpin and version-owner close. Future objects use the updated selection.
 `tables()` and `link.info()['operations_ids']` expose the real map IDs; table
@@ -153,3 +153,10 @@ kernel currently refuses a global transaction mixing patched text entries
 and operations maps; object scope publishes tables without patching text.
 Source contracts, shared types, owned layouts and complete inline/entry
 coverage remain required before a Linux component can be called replaceable.
+
+The [inode controls and CSVs](../../experiments/rt-linking/component-inode-20261028/analysis.md)
+use ordinary VFS fstat/fchmod and reopen existing inodes through new file
+descriptors. Inode creation reserves selection until its actual operations
+table is known. The owner then retains only the matching map, releasing the
+temporary selection sets. Unrelated inodes therefore do not keep component
+modules alive. Existing selected inodes keep their map until destruction.

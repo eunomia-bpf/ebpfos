@@ -4,6 +4,10 @@
   "image_base": "deee9be2b plus RT library fixes from a4e399d76",
   "baseline_guest_memory_mib": 2048,
   "baseline_guest_cpus": 4,
-  "repair": "prepared; kernel execution pending memory availability",
-  "scope": "two scalar inode methods; no Linux-source admission"
+  "repair": "KVM verified and kernel patch pushed",
+  "scope": "two scalar inode methods; no Linux-source admission",
+  "kernel_patch_commit": "6d07d54b0011f42c7aac9b8f4f128850e9058267",
+  "guest_starts": 7,
+  "successful_guests": 5,
+  "failed_guests": 2
 }

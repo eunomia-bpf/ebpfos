@@ -1,0 +1,6 @@
+step,checks,observations,jit_calls,module_unload
+inode baseline,58,32,46,"failed: 101 attempts, 6 references"
+inode repaired,58,32,46,passed: second attempt
+file regression on repaired image,53,27,40,passed
+native oracle on repaired image,5,5,0,passed
+host controls,8,,0,not applicable
