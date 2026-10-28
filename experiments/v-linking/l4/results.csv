@@ -1,0 +1,11 @@
+item,step,status,result,raw
+L4,guest02,passed,33 checks;3 BPF program versions over2 functions;verified3/trusted0/native program fds0;3 generated maps;1 entry link;unmodified native layout,results/v-l4/guest02/run
+L4,guest03,passed,36 checks;3 BPF program versions over2 functions;verified3/trusted0/native program fds0;3 generated maps;1 entry link;missing field refusal plus unmodified layout,results/v-l4/guest03/run
+L4,guest04-padded,passed,36 checks;3 BPF program versions over2 functions;verified3/trusted0/native program fds0;3 generated maps;1 entry link;native padding changes LLVM versus BTF member indices,results/v-l4/guest04-padded/run
+L4,guest05-components,passed,44 checks;3 BPF program versions over2 functions;verified3/trusted0/native program fds0;3 generated maps;1 entry link;padded Native layout; both independent components selected across object generations,results/v-l4/guest05-components/run
+L4,make-test-first,failed_transient,trusted component declaration assertion changed during WK correction; current focused regression passes; full rerun follows,results/v-l4/make-test.log
+L4,reader-build,failed_then_fixed,sibling namespace shadowed global component_link::sameSourceType; qualified it; JSON array copy made explicit,results/v-l4/reader-build.log
+L4,prepare-first,failed_then_fixed,llvm.compiler.used initializer array was classified as runtime address escape; shared table reader now recognizes linker-only retention,results/v-l4/prepare.log
+L4,guest-first,failed_setup,devtmpfs had already created device; setup now accepts the existing node,results/v-l4/guest
+L4,focused-host,passed,39 tests and2 subtests; latest Python named-field object test also passed,results/v-l4/host.log
+L4,make-test-final,passed,1563 host passed;5 skipped;346 compiler passed;201 unsupported;4 pytest workers,results/v-l4/make-test02.log

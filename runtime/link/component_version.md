@@ -2,8 +2,8 @@
 
 `runtime.link.api` exposes `Components`, `ComponentVersion` and `ComponentLink`.
 `tools/rt.py components` is their command interface. Discovery forms the catalog
-from Linux operations tables, syscall groups, configured Kbuild objects and
-subsystems. See [components](../../docs/design/components.md) and
+from one function per component, joining inline holders and callers of
+unpatchable or `noinstr` bodies. See [components](../../docs/design/components.md) and
 [linking](../../docs/design/linking.md) for the complete target interface.
 
 The BPF-object loader implements global entry links and cgroup attachments
@@ -18,7 +18,9 @@ entry/inline coverage are complete.
 
 `Components.open(path)` reads an explicit compiler-produced catalog.
 The former seed, dominance and Kconfig discovery interface is removed.
-Minimal-boundary discovery is scheduled in `docs/implementation.md`.
+`components discover --ir SOURCE.bc --image VMLINUX --work WORK --out CATALOG`
+uses the shared reader. It also records eligible constant operations tables
+and their named method fields.
 Catalog type observations describe dependencies; they do not establish write
 permission, owned types or layout-change compatibility.
 
@@ -48,7 +50,11 @@ without loading. `ComponentVersion.build(component, ir, work=..., out=...)`
 is the library operation. The LLVM packager retains the existing ABI entry
 programs, removes internal descriptor roots, promotes member bodies to global
 subprograms and preserves their argument annotations. It does not infer new
-pointer authority or fabricate bodies missing from the input IR.
+pointer authority or fabricate bodies missing from the input IR. Operations
+map markers are generated for BPF and Native objects alike. The loader gets
+the actual structure and callback prototypes from the running BTF; named
+fields are resolved there, rather than treating LLVM indices as C members.
+The table-use reader retains refusals for address comparisons and escapes.
 
 `version.programs()` lists entries; `version.members()` and
 `version.verification()` report all members and actual BTF global/static

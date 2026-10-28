@@ -38,6 +38,8 @@ int rt_component_version_link_epoch(struct rt_component_version *version, const 
 int rt_component_version_bind_cgroup(struct rt_component_version *version, const char *directory);
 int rt_component_version_add_table(struct rt_component_version *, const char *name,
                                    const uint32_t *slots, const char *const *members, size_t count);
+int rt_component_version_add_table_fields(struct rt_component_version *, const char *name,
+ const char *const *fields, const char *const *members, size_t count);
 int rt_component_version_bind_objects(struct rt_component_version *, const char *cgroup);
 size_t rt_component_version_table_count(const struct rt_component_version *);
 const char *rt_component_version_table_name(const struct rt_component_version *, size_t index);

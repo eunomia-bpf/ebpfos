@@ -30,7 +30,7 @@ struct member {
  int fd, entry, kind; /* BTF global=1, static=2; staged native=3 */
  char *log;
 };
-struct table_binding {uint32_t slot;struct member *member;};
+struct table_binding {uint32_t slot;char *field;struct member *member;};
 struct operations_table {
  char *name;struct bpf_map *map;int fd;uint32_t size;
  struct table_binding *bindings;size_t count;
@@ -95,6 +95,7 @@ void rt_component_version_close(struct rt_component_version *version)
  }
  for (size_t i = 0; i < version->table_count; ++i) {
   if (!version->skeleton && version->tables[i].fd >= 0) close(version->tables[i].fd);
+  for (size_t b = 0; b < version->tables[i].count; ++b) free(version->tables[i].bindings[b].field);
   free(version->tables[i].name);free(version->tables[i].bindings);
  }
  free(version->directory);free(version->tables);
@@ -455,20 +456,29 @@ int rt_component_program_info(int fd, uint32_t *id, uint32_t *type)
 const char *rt_component_libbpf_version(void) {return libbpf_version_string();}
 const char *rt_component_program_type(uint32_t type) {return libbpf_bpf_prog_type_str(type);}
 
-int rt_component_version_add_table(struct rt_component_version *v, const char *name,
-                                   const uint32_t *slots, const char *const *members, size_t count)
+static int add_table(struct rt_component_version *v, const char *name,
+                     const uint32_t *slots, const char *const *fields,
+                     const char *const *members, size_t count)
 {
  struct operations_table table = {.fd = -1};int error = -ENOMEM;
  table.name = strdup(name);table.bindings = calloc(count ? count : 1,sizeof(*table.bindings));
  if (!table.name || !table.bindings) goto fail;
  table.count = count;
  for (size_t i = 0; i < count; ++i) {
-  for (size_t j = 0; j < i; ++j) if (slots[i] == slots[j]) {error = -EEXIST;goto fail;}
-  table.bindings[i].member = find_member(v,members[i]);table.bindings[i].slot = slots[i];
+  for (size_t j = 0; j < i; ++j)
+   if (fields ? !strcmp(fields[i],fields[j]) : slots[i] == slots[j]) {error = -EEXIST;goto fail;}
+  table.bindings[i].member = find_member(v,members[i]);
+  if (fields) {
+   table.bindings[i].field = strdup(fields[i]);if (!table.bindings[i].field) goto fail;
+  } else table.bindings[i].slot = slots[i];
   if (!table.bindings[i].member || !table.bindings[i].member->entry) {error = -ENOENT;goto fail;}
  }
  if (v->object) {
   table.map = bpf_object__find_map_by_name(v->object,name);
+  if (!table.map) {
+   char marker[PATH_MAX];snprintf(marker,sizeof(marker),"__ops_%s",name);
+   table.map = bpf_object__find_map_by_name(v->object,marker);
+  }
   if (!table.map) {
    struct bpf_map *map;size_t markers = 0;
    bpf_object__for_each_map(map,v->object) if (bpf_map__type(map) == BPF_MAP_TYPE_OPERATIONS) ++markers;
@@ -484,8 +494,16 @@ int rt_component_version_add_table(struct rt_component_version *v, const char *n
  if (!grown) {error = -ENOMEM;goto fail;}
  v->tables = grown;v->tables[v->table_count++] = table;return 0;
 fail:
- if (table.fd >= 0) close(table.fd);free(table.name);free(table.bindings);return error;
+ if (table.fd >= 0) close(table.fd);
+ for (size_t i = 0; i < table.count; ++i) free(table.bindings[i].field);
+ free(table.name);free(table.bindings);return error;
 }
+int rt_component_version_add_table(struct rt_component_version *v, const char *name,
+ const uint32_t *slots, const char *const *members, size_t count)
+{ return add_table(v,name,slots,NULL,members,count); }
+int rt_component_version_add_table_fields(struct rt_component_version *v, const char *name,
+ const char *const *fields, const char *const *members, size_t count)
+{ return add_table(v,name,NULL,fields,members,count); }
 static int table_btf(const char *module, struct btf *base, struct btf **out)
 {
  *out = NULL;if (!module) return 0;
@@ -532,6 +550,16 @@ static int prepare_tables(struct rt_component_version *v, const char *module)
   table->fd = bpf_map__fd(table->map);
   /* Resolve field positions from the actual Linux BTF, not the marker's size. */
   for (size_t b = 0; b < table->count; ++b) {
+   if (table->bindings[b].field) {
+    uint32_t found = btf_vlen(record);
+    for (uint32_t slot = 0; slot < btf_vlen(record); ++slot)
+     if (!strcmp(table->bindings[b].field,btf__name_by_offset(btf,btf_members(record)[slot].name_off))) {
+      if (found != btf_vlen(record)) {error = -EINVAL;goto done;}
+      found = slot;
+     }
+    if (found == btf_vlen(record)) {error = -ENOENT;goto done;}
+    table->bindings[b].slot = found;
+   }
    uint32_t slot = table->bindings[b].slot;
    if (slot >= btf_vlen(record) || btf_member_bitfield_size(record,slot) ||
        btf_member_bit_offset(record,slot) % 8) {error = -EINVAL;goto done;}

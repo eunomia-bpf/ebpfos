@@ -32,7 +32,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | L1 | **Done:** entry-replacement bpf_link, native and trusted program ABI, one journal transaction for reserved/ftrace entries, update/detach/pin; ioctl interface removed. Merged; make test and KVM pass. [CSV](../experiments/v-linking/l1/results.csv). | V |
 | L2 | **Blocked:** minimal function partitioning and single-component BPF packaging are implemented; focused KVM passes. Whole-image compiled dependency and logical ABI entry preparation remains incomplete (WK W2). Native-only inline holders stay explicit blockers. [CSV](../experiments/v-linking/l2/results.csv). | V |
 | L3 | **Done:** cgroup entry attachments compose disjoint syscall and operations selections; update, pin/reopen, detach, fork/exec, inheritance and retirement pass KVM. Merged; make test passes. [CSV](../experiments/v-linking/l3/results.csv). | V |
-| L4 | Generated operations-table objects for selection per object, and bpftool listing | V |
+| L4 | **Done:** eligible constant tables supply generated Native/BPF operations-map objects; live BTF resolves named fields; per-object update/pin/detach and bpftool listing pass KVM, including native padding. Merged; make test passes. [CSV](../experiments/v-linking/l4/results.csv). | V |
 | L5 | Owned-type layout changes: CO-RE relocation, side tables, the migration epoch | V |
 | X1 | **In progress.** Production ownership analysis and owned-type BTF emission work through preparation, extraction and codegen in KVM. Finish transport to pointers carrying kernel BTF. | U |
 | X2 | Field-range facts from whole-image writers, emitted as BTF tags and consumed by the upstream verifier. | U |

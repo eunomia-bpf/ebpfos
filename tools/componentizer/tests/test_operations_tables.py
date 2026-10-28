@@ -60,6 +60,10 @@ int invoke(struct object *p) {return p->ops->method(p);}
         self.assertFalse(rows['first']['eligible'])
         self.assertIn('table_address_comparison',rows['first']['barriers'])
 
+    def test_linker_retention_does_not_observe_the_table_address(self):
+        rows = self.analyze('static const struct ops kept __attribute__((used)) = {method};')
+        self.assertTrue(rows['kept']['eligible'])
+
     def test_method_dispatch_keeps_both_tables_copyable(self):
         self.assertTrue(all(row['eligible'] for row in self.analyze('').values()))
 

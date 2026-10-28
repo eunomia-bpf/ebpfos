@@ -279,6 +279,15 @@ class Tables {
     auto *type = aggregate->getType();std::set<Constant *> seen;
     if (!type->isSized() || layout.getTypeAllocSize(type).isScalable()) reject(names, "table_initializer_escape");
     else initializer(aggregate, type, layout.getStructLayout(type)->getElementOffset(use.getOperandNo()), names, seen);
+   } else if (auto *array = dyn_cast<ConstantArray>(user)) {
+    // llvm.used retains an address for the linker, without observing it.
+    // Its initializer array is the immediate user in opaque-pointer IR.
+    bool metadata=!array->use_empty();
+    for(auto *owner:array->users()) {
+     auto *global=dyn_cast<GlobalVariable>(owner);
+     metadata&=global&&(global->getName()=="llvm.used"||global->getName()=="llvm.compiler.used");
+    }
+    if(!metadata)reject(names,"table_address_escape");
    } else if (auto *global = dyn_cast<GlobalVariable>(user)) {
     if (global->getName() != "llvm.used" && global->getName() != "llvm.compiler.used")
      reject(names, "table_initializer_escape");
@@ -341,7 +350,28 @@ public:
    auto &table = entry.second;json::Array methods, barriers;
    for (auto &method : table.methods) methods.push_back(method);
    for (auto &barrier : table.barriers) barriers.push_back(barrier);
-   json::Object row{{"symbol", entry.first}, {"type", typeName(table.type)},
+   // Debug member names connect an IR operand to the running BTF field.
+   // LLVM aggregate indices are not C/BTF member indices (padding/bitfields).
+   SmallVector<DIGlobalVariableExpression *,2> debug;
+   table.global->getDebugInfo(debug);
+   std::map<uint64_t,Names> fields;
+   for(auto *expression:debug)
+    if(auto *record=dyn_cast_or_null<DICompositeType>(unqualified(expression->getVariable()->getType())))
+     for(auto *element:record->getElements())
+      if(auto *field=dyn_cast<DIDerivedType>(element))
+       if(field->getTag()==dwarf::DW_TAG_member&&!field->getName().empty())
+        fields[field->getOffsetInBits()].insert(field->getName().str());
+   json::Array bindings;bool complete=true;
+   auto *initializer=cast<ConstantStruct>(table.global->getInitializer());
+   auto *positions=layout.getStructLayout(table.type);
+   for(unsigned i=0;i<initializer->getNumOperands();++i)
+    if(auto *function=dyn_cast<Function>(initializer->getOperand(i)->stripPointerCastsAndAliases())) {
+     auto &names=fields[positions->getElementOffsetInBits(i)];
+     if(names.size()!=1){complete=false;continue;}
+     bindings.push_back(json::Object{{"slot",*names.begin()},{"function",function->getName().str()}});
+    }
+   json::Object row{{"bindings",std::move(bindings)},{"bindings_complete",complete},
+    {"symbol", entry.first}, {"type", typeName(table.type)},
     {"eligible", table.barriers.empty()}, {"methods", std::move(methods)}, {"barriers", std::move(barriers)}};
    if(native)if(auto *bound=ebpfos::native_set::nativeTableDefinition(*table.global,*native))
     if(bound->getName()!=entry.first)row["native_symbol"]=bound->getName().str();
@@ -352,6 +382,7 @@ public:
  }
 };
 
+#ifndef EBPFOS_OPERATIONS_TABLES_LIBRARY
 int main(int argc, char **argv) {
  if (argc < 2) {errs() << "usage: operations-tables IMAGE.bc [--native-ir ORIGINAL.bc] [TABLE_TYPE ...]\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;
@@ -367,3 +398,5 @@ int main(int argc, char **argv) {
  }
  outs() << Tables(*module).run(types,native.get()) << '\n';
 }
+
+#endif

@@ -40,6 +40,8 @@ One section per trap or learned fact; related records share a topic file. Read a
 
 ## Compilation and lifting
 
+- [LLVM retention is not address observation](lessons/llvm-used-retention.md) — `llvm.used` initializer arrays preserve symbols without observing table identity; ordinary arrays still escape.
+
 - [Unnamed assembly symbols are not source references](lessons/unnamed-assembly-symbol-references.md) — MC temporary symbols with empty names falsely joined unnamed debug declarations; named targets remain.
 
 - [An optional native import scan stopped in LLVM](lessons/native-planner-instcombine-fixpoint.md) — The import prepass aborts on the full random32 unit; the ordinary source-ABI/module path succeeds for its import-free selected body.

@@ -65,6 +65,8 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  }
  std::map<unsigned,std::set<unsigned>> groups;
  for(unsigned id=0;id<nodes.size();++id)groups[root(id)].insert(id);
+ auto tableAnalysis=Tables(module).run({});
+ const auto &tableRows=*tableAnalysis.getAsObject()->getArray("tables");
  json::Array components,assignments;
  for(auto &[group,ids]:groups) {
   std::set<std::string> members,sourceMembers,entryNames,imports,unbound,nativeHolders;
@@ -103,13 +105,33 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   }
   std::string name="function:"+*members.begin();
   for(auto &member:members)assignments.push_back(json::Object{{"function",member},{"component",name}});
+  json::Array tables,bindings,tableRefusals;
+  for(auto &value:tableRows) {
+   const auto &table=*value.getAsObject();json::Array selected;
+   for(auto &binding:*table.getArray("bindings"))
+    if(members.count(binding.getAsObject()->getString("function")->str()))selected.push_back(binding);
+   bool relevant=false;
+   for(auto &method:*table.getArray("methods"))relevant|=members.count(method.getAsString()->str());
+   if(!relevant)continue;
+   if(!table.getBoolean("eligible").value_or(false)||!table.getBoolean("bindings_complete").value_or(false)) {
+    tableRefusals.push_back(json::Object{{"symbol",table.getString("symbol")->str()},
+     {"barriers",json::Array(*table.getArray("barriers"))},{"bindings_complete",table.getBoolean("bindings_complete").value_or(false)}});
+    continue;
+   }
+   auto symbol=table.getString("native_symbol").value_or(*table.getString("symbol"));
+   tables.push_back(json::Object{{"symbol",symbol.str()},{"type",table.getString("type")->str()},{"path",""}});
+   for(auto &binding:selected) {
+    auto row=*binding.getAsObject();row["table"]=symbol.str();bindings.push_back(std::move(row));
+   }
+  }
   components.push_back(json::Object{{"id",name},{"kind","function"},
    {"members",strings(members)},{"source_functions",strings(sourceMembers)},
    {"entry_points",strings(entryNames)},{"imports",strings(imports)},
    {"unbound_entries",strings(unbound)},{"native_only_holders",strings(nativeHolders)},{"boot_only",boot},
    {"inline_ranges_complete",!missing},{"open_indirect_calls",int64_t(indirect)},
    {"assembly_sites",int64_t(assembly)},{"owned_types",json::Array{}},
-   {"owned_types_complete",false},{"operations_tables",json::Array{}},{"bindings",json::Array{}},
+   {"owned_types_complete",false},{"operations_tables",std::move(tables)},{"bindings",std::move(bindings)},
+   {"operations_table_refusals",std::move(tableRefusals)},
    {"replaceable",!boot&&!missing&&unbound.empty()&&nativeHolders.empty()&&!entryNames.empty()}});
  }
  return json::Object{{"components",std::move(components)},{"component_assignments",std::move(assignments)},

@@ -58,6 +58,8 @@ static json::Array strings(const std::set<std::string> &values) {
  json::Array out;for (auto &value:values)out.push_back(value);return out;
 }
 struct Native {std::string name,section;uint64_t address,size;};
+#define EBPFOS_OPERATIONS_TABLES_LIBRARY
+#include "../operations_tables.cpp"
 #include "minimal_components.h"
 int main(int argc,char **argv) {
  if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...]\n";return 2;}

@@ -61,6 +61,10 @@ def _library(path=None):
         function.restype = C.c_int
     lib.rt_component_version_add_table.argtypes = [pointer, C.c_char_p, u32, names, C.c_size_t]
     lib.rt_component_version_add_table.restype = C.c_int
+    fields = getattr(lib, 'rt_component_version_add_table_fields', None)
+    if fields is not None:
+        fields.argtypes = [pointer, C.c_char_p, names, names, C.c_size_t]
+        fields.restype = C.c_int
     lib.rt_component_version_bind_objects.argtypes = [pointer, C.c_char_p]
     lib.rt_component_version_bind_objects.restype = C.c_int
     lib.rt_component_version_table_count.argtypes = [pointer]
@@ -176,10 +180,16 @@ class ComponentVersion:
                 bindings = [b for b in component['bindings'] if b['table'] == table['symbol']]
                 if any('.' in b['slot'] for b in bindings):
                     raise OSError(errno.EOPNOTSUPP, 'nested method slots require native BTF support')
-                slots = (C.c_uint32 * len(bindings))(*[int(b['slot']) for b in bindings])
                 bound = (C.c_char_p * len(bindings))(*[b['function'].encode() for b in bindings])
-                _check(self.lib.rt_component_version_add_table(self.handle, _text(table['symbol']),
-                                                               slots, bound, len(bindings)))
+                if any(not str(b['slot']).isdigit() for b in bindings):
+                    function = getattr(self.lib, 'rt_component_version_add_table_fields', None)
+                    if function is None:
+                        raise OSError(errno.EOPNOTSUPP, 'component library lacks BTF field-name binding')
+                    slots = (C.c_char_p * len(bindings))(*[str(b['slot']).encode() for b in bindings])
+                else:
+                    function = self.lib.rt_component_version_add_table
+                    slots = (C.c_uint32 * len(bindings))(*[int(b['slot']) for b in bindings])
+                _check(function(self.handle, _text(table['symbol']), slots, bound, len(bindings)))
         except BaseException:
             self.close()
             raise

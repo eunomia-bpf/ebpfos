@@ -28,6 +28,41 @@ static std::string text(const json::Object &object, StringRef key) {
   if (!value || value->empty()) report_fatal_error("missing native component name");
   return value->str();
 }
+static bool operationsMaps(Module &module, const json::Object &component,
+ DIBuilder &debug, DIFile *file, DIType *integer, bool prefixed) {
+  auto &context=module.getContext();auto *pointer=PointerType::getUnqual(context);
+  // A standard BTF map definition is sufficient: the loader obtains the real
+  // operations layout from the native VAR, never from this placeholder.
+  auto *mapType = StructType::create(context,{pointer,pointer,pointer,pointer},"component_operations_map");
+  SmallVector<Metadata *,4> fields;
+  unsigned fieldIndex = 0;
+  for (auto [name,value] : {std::pair<const char *,unsigned>{"type",BPF_MAP_TYPE_OPERATIONS},
+                           {"key_size",4},{"value_size",1},{"max_entries",1}}) {
+    auto *array = debug.createArrayType(uint64_t(value)*32,32,integer,
+      debug.getOrCreateArray({debug.getOrCreateSubrange(0,value)}));
+    auto *member = debug.createMemberType(file,name,file,1,64,64,64*fieldIndex++,DINode::FlagZero,
+      debug.createPointerType(array,64));fields.push_back(member);
+  }
+  auto *mapDebug = debug.createStructType(file,"component_operations_map",file,1,256,64,
+    DINode::FlagZero,nullptr,debug.getOrCreateArray(fields));
+  if (auto *tables = component.getArray("operations_tables")) for (auto &value : *tables) {
+    auto *table = value.getAsObject();if (!table) return false;
+    auto path = table->getString("path");
+    if (!path || !path->empty()) {errs() << "nested operations table needs native BTF support\n";return false;}
+    auto name = text(*table,"symbol");
+    if (prefixed) {
+      auto *existing=module.getNamedGlobal(name);
+      if(existing&&existing->getSection()==".maps")continue;
+      name="__ops_"+name;
+    }
+    if(module.getNamedGlobal(name)){errs()<<"duplicate operations marker\n";return false;}
+    auto *global = new GlobalVariable(module,mapType,false,GlobalValue::ExternalLinkage,
+      ConstantAggregateZero::get(mapType),name);
+    global->setSection(".maps");global->setAlignment(Align(8));
+    global->addDebugInfo(debug.createGlobalVariableExpression(file,name,name,file,1,mapDebug,false));
+  }
+  return true;
+}
 static int packageIR(const char *catalog, const char *input, const char *output) {
   auto value = read(catalog);auto *component = value.getAsObject();if (!component) return 2;
   std::set<std::string> members, entries;
@@ -85,6 +120,13 @@ static int packageIR(const char *catalog, const char *input, const char *output)
       !members.count(function.getName().str()) && !programs.count(&function)) {
     function.deleteBody();function.setSection("");
     function.setLinkage(GlobalValue::ExternalLinkage);
+  }
+  if (auto *tables=component->getArray("operations_tables");tables&&!tables->empty()) {
+    DIBuilder debug(*module);auto *file=debug.createFile("component-operations",".");
+    debug.createCompileUnit(dwarf::DW_LANG_C11,file,"LLVM component packager",false,"",0);
+    auto *integer=debug.createBasicType("int",32,dwarf::DW_ATE_signed);
+    if(!operationsMaps(*module,*component,debug,file,integer,true))return 2;
+    debug.finalize();
   }
   if (verifyModule(*module,&errs())) return 2;
   std::error_code error;raw_fd_ostream file(output,error);if (error) return 2;
@@ -148,30 +190,7 @@ int main(int argc, char **argv) {
     builder.SetCurrentDebugLocation(DILocation::get(context,1,1,scope));
     builder.CreateRet(builder.getInt32(0));
   }
-  // A standard BTF map definition is sufficient: the loader obtains the real
-  // operations layout from the native VAR, never from this placeholder.
-  auto *mapType = StructType::create(context,{pointer,pointer,pointer,pointer},"component_operations_map");
-  SmallVector<Metadata *,4> fields;
-  unsigned fieldIndex = 0;
-  for (auto [name,value] : {std::pair<const char *,unsigned>{"type",BPF_MAP_TYPE_OPERATIONS},
-                           {"key_size",4},{"value_size",1},{"max_entries",1}}) {
-    auto *array = debug.createArrayType(uint64_t(value)*32,32,integer,
-      debug.getOrCreateArray({debug.getOrCreateSubrange(0,value)}));
-    auto *member = debug.createMemberType(file,name,file,1,64,64,64*fieldIndex++,DINode::FlagZero,
-      debug.createPointerType(array,64));fields.push_back(member);
-  }
-  auto *mapDebug = debug.createStructType(file,"component_operations_map",file,1,256,64,
-    DINode::FlagZero,nullptr,debug.getOrCreateArray(fields));
-  if (auto *tables = component->getArray("operations_tables")) for (auto &value : *tables) {
-    auto *table = value.getAsObject();if (!table) return 2;
-    auto path = table->getString("path");
-    if (!path || !path->empty()) {errs() << "nested operations table needs native BTF support\n";return 2;}
-    auto name = text(*table,"symbol");
-    auto *global = new GlobalVariable(module,mapType,false,GlobalValue::ExternalLinkage,
-      ConstantAggregateZero::get(mapType),name);
-    global->setSection(".maps");global->setAlignment(Align(8));
-    global->addDebugInfo(debug.createGlobalVariableExpression(file,name,name,file,1,mapDebug,false));
-  }
+  if (!operationsMaps(module,*component,debug,file,integer,false)) return 2;
   auto *license = ConstantDataArray::getString(context,"GPL");
   auto *global = new GlobalVariable(module,license->getType(),false,GlobalValue::ExternalLinkage,license,"LICENSE");
   global->setSection("license");debug.finalize();

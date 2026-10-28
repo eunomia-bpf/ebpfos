@@ -26,6 +26,9 @@ def test_minimal_partition_and_single_component_object(tmp_path):
     assert set(joined['members']) == {'rt_min_a','rt_min_b','rt_min_bridge','rt_min_noinstr'}
     assert joined['entry_points'] == ['rt_min_a','rt_min_b']
     assert joined['replaceable'] and not joined['unbound_entries']
+    assert joined['operations_tables'] == [dict(symbol='rt_min_operations',type='rt_min_table',path='')]
+    assert joined['bindings'] == [dict(table='rt_min_operations',slot='first',function='rt_min_a'),
+                                  dict(table='rt_min_operations',slot='second',function='rt_min_b')]
     assert any(name.endswith(':rt_min_inline') for name in joined['source_functions'])
     assert separate['members'] == separate['entry_points'] == ['rt_min_c']
     assert separate['replaceable']
@@ -51,6 +54,10 @@ def test_minimal_partition_and_single_component_object(tmp_path):
     assert all('rt_min_c' not in line and '@third(' not in line for line in definitions)
     assert all('.noinstr.text' not in line for line in definitions)
     assert sum('section "component/' in line for line in definitions) == 2
+
+    with ComponentVersion(joined,tmp_path/'component.o') as version:
+        assert version.tables() == [dict(name='rt_min_operations',fd=-1)]
+        assert version.verification()['global_members'] == 4
 
     with pytest.raises(subprocess.CalledProcessError):
         ComponentVersion.build(incomplete,tmp_path/'input.bc',

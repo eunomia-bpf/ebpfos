@@ -256,7 +256,7 @@ inline bool sameNativeDataPointers(llvm::DIType *a,llvm::DIType *b) {
  if(left.size()!=right.size())return false;
  for(unsigned i=0;i<left.size();++i){
   std::set<std::pair<DIType *,DIType *>> seen;
-  if(!component_link::sameSourceType(left[i],right[i],seen,true,true))return false;
+  if(!::component_link::sameSourceType(left[i],right[i],seen,true,true))return false;
  }
  return true;
 }

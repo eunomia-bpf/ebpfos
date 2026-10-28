@@ -15,7 +15,16 @@
 static int hold;
 static atomic_t ready = ATOMIC_INIT(0);
 module_param(hold, int, 0600);
-struct v_operations { long (*step)(long); long (*other)(long); };
+struct v_operations {
+#ifdef V_OPS_PADDING
+ unsigned int state;
+#endif
+ long (*step)(long);
+#ifdef V_OPS_PADDING
+ unsigned char padding[7];
+#endif
+ long (*other)(long);
+};
 BODY long v_ops_step(long value) { return value + 30; }
 BODY long v_ops_other(long value) { return value + 40; }
 BODY long v_ops_step_v1(long value) { return value + 330; }

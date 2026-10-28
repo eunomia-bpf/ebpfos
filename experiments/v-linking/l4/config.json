@@ -1,0 +1,17 @@
+{
+  "item": "L4",
+  "status": "done",
+  "inputs": "/workspaces/v-inputs/l4",
+  "raw": "results/v-l4",
+  "image": "/workspaces/v-inputs/l3/bzImage",
+  "compiler": "Clang/LLVM18.1.3; Native padded fixture compiled with Clang18.1.3 and pahole1.31",
+  "sources": [
+    "tools/componentizer/operations_tables.cpp",
+    "tools/componentizer/component_link/minimal_components.h",
+    "tools/componentizer/component_link/native_component.cpp",
+    "runtime/link/component_version.c"
+  ],
+  "scope": "top-level eligible constant tables; existing supported object creation paths; no whole-image execution or source closure claim",
+  "per_table_ownership": "competing links to the same original table still refuse EBUSY",
+  "member_indices": "LLVM debug member names; running BTF finds actual method indices and offsets"
+}

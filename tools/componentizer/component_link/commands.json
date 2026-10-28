@@ -32,5 +32,10 @@
   "build-symbol-result-fixture": {
     "kind": "python",
     "source": "build_symbol_result_fixture.py"
+  },
+  "build-operations-tables": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-operations-tables.sh"
   }
 }
