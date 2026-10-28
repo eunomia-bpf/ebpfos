@@ -1,0 +1,12 @@
+{
+  "source": "results/wk-component-ramfs-native-prepare-20261028",
+  "failed_module": "/var/tmp/ebpfos-wk/component-ramfs-native-prepare-20261028/build/native/wk_ramfs_native_prepare_v1_tu4.optimized.bc",
+  "entry_receipt": "/var/tmp/ebpfos-wk/component-ramfs-native-prepare-20261028/build/native/wk_ramfs_native_prepare_v1_tu4.prepare.json",
+  "selected_native_targets": [
+    "wk_ramfs_native_prepare_v1_7"
+  ],
+  "source_members": [
+    "iter_file_splice_write"
+  ],
+  "scope": "upstream LLVM extraction and disassembly of actual retained failed source input; no compiler fix, source change or execution"
+}

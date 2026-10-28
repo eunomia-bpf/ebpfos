@@ -1,0 +1,2 @@
+selected_native_entry_roots,observed_direct_non_C_calls,original_native_definitions_found,original_ELF_local_symbols_found,stock_exports_or_import_aliases_found,new_source_compiles,new_KVM_guests,extractor_refusal_changed,new_bindings,new_source_admissions
+1,2,2,2,0,0,0,False,0,0

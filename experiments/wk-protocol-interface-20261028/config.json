@@ -1,0 +1,16 @@
+{
+  "images": {
+    "protocol": "/workspaces/u-inputs/E-20261028/image/bzImage"
+  },
+  "module": "/workspaces/repository/results/wk-20261027T160117Z/reused-inputs/native-interface.ko",
+  "module_sha256": "5654a8d74370e2fbbf4c576f6f8ad4c27853f05f316d702146a8ce2a797cef72",
+  "launch": "set -u\n/bin/busybox insmod /scope_fields.ko > /output/insmod.stdout 2> /output/insmod.stderr\nrc=$?\necho $rc > /output/insmod.rc\n/bin/busybox dmesg > /output/dmesg\nif [ $rc != 0 ]; then exit $rc; fi\n/bin/busybox cat /proc/modules > /output/modules\n/bin/busybox cp /sys/kernel/btf/vmlinux /output/kernel.btf\n/bin/busybox cp /sys/kernel/btf/scope_fields /output/module.btf\n/bin/busybox rmmod scope_fields > /output/rmmod.stdout 2> /output/rmmod.stderr\nrc=$?\necho $rc > /output/rmmod.rc\nexit $rc\n",
+  "guests": 1,
+  "memory_mib": 2048,
+  "verifier_loads": 0,
+  "scope": "module registration only; native BTF IDs differ; no prepared source replay",
+  "baseline_BTF_source": "results/wk-budget-interface-20261028/baseline/interface",
+  "baseline_guest_reused": true,
+  "new_baseline_guests": 0,
+  "candidate_image_sha256": "903d17cc344908acb2af00b2f9781d8129015d8067054ae9814c44c1bcc9b73a"
+}

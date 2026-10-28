@@ -1,0 +1,13 @@
+check,value
+verdict,PASS
+cold_attempts,2
+each_target_attempted_once,True
+raw_recipe_source_pairs,4
+native_objects,2
+both_failures_in_retained_archives,True
+new_kernel_builds,0
+new_KVM_guests,0
+complete_native_components,0
+modules_installed,0
+links_bound,0
+whole_image_count_changed,False

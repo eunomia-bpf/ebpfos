@@ -1,0 +1,10 @@
+check,value
+verdict,PASS
+actual_module_registration_and_removal,True
+actual_live_BTF_captured,True
+base_type_ID_graphs_identical,False
+module_graph_counts_are_not_compatibility_proof,True
+resume_guard_refusal_retained,True
+source_body_or_entry_proof,False
+cross_image_verifier_proof_reuse,False
+export_archive_checksum_matches,True

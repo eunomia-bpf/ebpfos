@@ -1,0 +1,4 @@
+component,source,target,native_object_produced,installed
+operations:fair_sched_class,cpus_share_resources,wk_fair_native_prepare_v1_3,True,False
+operations:unix_stream_ops,sk_set_peek_off,wk_unix_native_prepare_v1_3,True,False
+operations:unix_stream_ops,sock_no_mmap,wk_unix_native_prepare_v1_4,True,False

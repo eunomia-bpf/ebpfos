@@ -2463,3 +2463,34 @@ opt-in endpoint changes native selection and image metadata; not active canonica
 actual Linux ramfs file-operations cold native preparation; first ABI stop; no installed component,20261028_ramfs_native_prepare_seconds,167.31941364426166,WK,,experiments/wk-component-ramfs-native-prepare-20261028/results.csv
 actual Linux ramfs file-operations cold native preparation; first ABI stop; no installed component,20261028_ramfs_native_objects_prepared,3,WK,,experiments/wk-component-ramfs-native-prepare-20261028/results.csv
 actual Linux ramfs file-operations cold native preparation; first ABI stop; no installed component,20261028_ramfs_native_modules_installed,0,WK,,experiments/wk-component-ramfs-native-prepare-20261028/results.csv
+"finished finite subset, originals/helpers separate; no final whole-image or entry count",20261028_next7_wave15_complete,384,WK,,experiments/wk-compact-stream-next7-20261028/results.csv
+"finished finite subset, originals/helpers separate; no final whole-image or entry count",20261028_next7_wave15_body_admitted,78,WK,,experiments/wk-compact-stream-next7-20261028/results.csv
+"finished finite subset, originals/helpers separate; no final whole-image or entry count",20261028_next7_wave15_guest_phase_seconds,260.9557784385979,WK,,experiments/wk-compact-stream-next7-20261028/results.csv
+"finished finite subset, originals/helpers separate; no final whole-image or entry count",20261028_next7_wave15_warm_reused,384,WK,,experiments/wk-compact-stream-next7-20261028/results.csv
+"finished finite subset, originals/helpers separate; no final whole-image or entry count",20261028_next7_wave15_warm_lookup_seconds,15.398663144558668,WK,,experiments/wk-compact-stream-next7-20261028/results.csv
+"finished finite subset, originals/helpers separate; no final whole-image or entry count",20261028_next7_wave16_complete,384,WK,,experiments/wk-compact-stream-next7-20261028/results.csv
+"finished finite subset, originals/helpers separate; no final whole-image or entry count",20261028_next7_wave16_body_admitted,84,WK,,experiments/wk-compact-stream-next7-20261028/results.csv
+"finished finite subset, originals/helpers separate; no final whole-image or entry count",20261028_next7_wave16_guest_phase_seconds,247.7801128961146,WK,,experiments/wk-compact-stream-next7-20261028/results.csv
+"finished finite subset, originals/helpers separate; no final whole-image or entry count",20261028_next7_wave16_warm_reused,384,WK,,experiments/wk-compact-stream-next7-20261028/results.csv
+"finished finite subset, originals/helpers separate; no final whole-image or entry count",20261028_next7_wave16_warm_lookup_seconds,15.425315524451435,WK,,experiments/wk-compact-stream-next7-20261028/results.csv
+actual scope; incomplete stays unrecorded,20261028_next7_helper_no_scope_options_body_admissions,23,WK,,experiments/wk-compact-stream-next7-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next7_helper_unrecorded_body_admissions,1,WK,,experiments/wk-compact-stream-next7-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next7_original_no_scope_options_body_admissions,19,WK,,experiments/wk-compact-stream-next7-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next7_original_unrecorded_body_admissions,119,WK,,experiments/wk-compact-stream-next7-20261028/tiers.csv
+current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_selected_original_roots,66,WK,,experiments/wk-protocol-class-intake-20261028/results.csv
+current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_current_compiled,66,WK,,experiments/wk-protocol-class-intake-20261028/results.csv
+current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_current_prepared,40,WK,,experiments/wk-protocol-class-intake-20261028/results.csv
+current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_current_frozen_image_verdicts_recorded,39,WK,,experiments/wk-protocol-class-intake-20261028/results.csv
+current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_current_frozen_image_body_proofs_observed,0,WK,,experiments/wk-protocol-class-intake-20261028/results.csv
+current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_candidate_E_Linux_verdicts_measured,0,WK,,experiments/wk-protocol-class-intake-20261028/results.csv
+module registration only; native BTF IDs differ; no source program load,20261028_protocol_interface_KVM_guests,1,WK,,experiments/wk-protocol-interface-20261028/results.csv
+module registration only; native BTF IDs differ; no source program load,20261028_protocol_interface_module_load_rc,0,WK,,experiments/wk-protocol-interface-20261028/results.csv
+module registration only; native BTF IDs differ; no source program load,20261028_protocol_interface_module_unload_rc,0,WK,,experiments/wk-protocol-interface-20261028/results.csv
+module registration only; native BTF IDs differ; no source program load,20261028_protocol_interface_candidate_base_BTF_types,62990,WK,,experiments/wk-protocol-interface-20261028/results.csv
+module registration only; native BTF IDs differ; no source program load,20261028_protocol_interface_frozen_census_resume_refused,True,WK,,experiments/wk-protocol-interface-20261028/results.csv
+failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_fair_sched_class_whole_attempt_seconds,139.00569084100425,WK,,experiments/wk-component-native-target-preparations-20261028/results.csv
+failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_fair_sched_class_native_objects_prepared,1,WK,,experiments/wk-component-native-target-preparations-20261028/results.csv
+failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_fair_sched_class_modules_installed,0,WK,,experiments/wk-component-native-target-preparations-20261028/results.csv
+failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_unix_stream_ops_whole_attempt_seconds,183.69352656509727,WK,,experiments/wk-component-native-target-preparations-20261028/results.csv
+failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_unix_stream_ops_native_objects_prepared,1,WK,,experiments/wk-component-native-target-preparations-20261028/results.csv
+failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_unix_stream_ops_modules_installed,0,WK,,experiments/wk-component-native-target-preparations-20261028/results.csv

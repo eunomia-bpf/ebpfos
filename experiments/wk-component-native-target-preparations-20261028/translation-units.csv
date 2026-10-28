@@ -1,0 +1,5 @@
+component,source,prepare_rc,native_object_produced,disposition,retry
+operations:fair_sched_class,/workspaces/repository/results/wk-component-operations-network-image-20261028/inputs/kernel-source/kernel/sched/core.c,0,True,native object prepared,False
+operations:fair_sched_class,/workspaces/repository/results/wk-component-operations-network-image-20261028/inputs/kernel-source/kernel/sched/fair.c,1,False,source-entry ABI stop,False
+operations:unix_stream_ops,/workspaces/repository/results/wk-component-operations-network-image-20261028/inputs/kernel-source/net/core/sock.c,0,True,native object prepared,False
+operations:unix_stream_ops,/workspaces/repository/results/wk-component-operations-network-image-20261028/inputs/kernel-source/net/unix/af_unix.c,1,False,source-entry ABI stop,False

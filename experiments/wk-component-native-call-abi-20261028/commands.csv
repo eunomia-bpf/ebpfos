@@ -1,0 +1,6 @@
+label,argv,rc,seconds
+selected-extract,"['llvm-extract-18', '--func=wk_ramfs_native_prepare_v1_7', '/var/tmp/ebpfos-wk/component-ramfs-native-prepare-20261028/build/native/wk_ramfs_native_prepare_v1_tu4.optimized.bc', '-o', '/var/tmp/ebpfos-wk/component-native-call-abi-20261028/selected.bc']",0,
+selected-disassembly,"['llvm-dis-18', '/var/tmp/ebpfos-wk/component-native-call-abi-20261028/selected.bc', '-o', '/var/tmp/ebpfos-wk/component-native-call-abi-20261028/selected.ll']",0,
+native-helper-extract,"['llvm-extract-18', '--func=splice_from_pipe_next', '--func=wakeup_pipe_writers', '/var/tmp/ebpfos-wk/component-source-image-20261028/native-source.bc', '-o', '/var/tmp/ebpfos-wk/component-native-call-abi-20261028/native-helpers.bc']",0,29.870356093160808
+native-helper-disassembly,"['llvm-dis-18', '/var/tmp/ebpfos-wk/component-native-call-abi-20261028/native-helpers.bc', '-o', '/var/tmp/ebpfos-wk/component-native-call-abi-20261028/native-helpers.ll']",0,
+native-ELF-symbols,"['llvm-nm-18', '--defined-only', '/workspaces/repository/results/wk-component-operations-network-image-20261028/inputs/vmlinux']",0,0.6295499894768

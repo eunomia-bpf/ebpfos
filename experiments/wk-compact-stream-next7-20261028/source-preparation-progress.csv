@@ -1,0 +1,2 @@
+observed_utc,compiled_rows,ready_objects,dependency_refusals,recorded_preparation_stops,unfinished_preparations,source_verification_complete,entry_pass_complete,observation_seconds
+2026-10-28T03:11:48.666753+00:00,17354,7651,4293,396,5014,False,False,6.814196805469692

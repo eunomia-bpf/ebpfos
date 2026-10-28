@@ -1,0 +1,20 @@
+{
+  "raws": [
+    "results/wk-20261027T160117Z/parallel-compact-stream-15-3x128",
+    "results/wk-20261027T160117Z/parallel-compact-stream-16-3x128"
+  ],
+  "source_census": "results/wk-20261027T160117Z",
+  "existing_API": "scope_load.load(compact_fields=True, packed_records=True)",
+  "guest_jobs": 3,
+  "guest_cpus": 4,
+  "guest_memory_mib": 4096,
+  "loads_per_boot": 128,
+  "terminal_failures_retried": false,
+  "image_sha256": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+  "new_KVM_guests": 6,
+  "compiler_invocations": 0,
+  "kernel_links": 0,
+  "source_recipe_changed": false,
+  "ORGE_STOP_present": false,
+  "new_entry_checks": 0
+}

@@ -1,0 +1,67 @@
+id,function,unit_kind,compiled,current_preparation_phase,reason,current_scope_tier,scope_complete,current_frozen_image_verdict_recorded,current_frozen_image_body_proof,new_candidate_E_body_proof,observed_utc
+1844,__acpi_acquire_global_lock,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+15353,__genradix_iter_peek,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+15352,__genradix_iter_peek_prev,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+13618,__lookup_mnt,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+5195,__printk_cpu_sync_wait,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+20665,__radix_tree_lookup,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+16391,acpi_data_get_property,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+15936,acpi_map_vaddr_lookup,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+16905,acpi_ps_get_depth_next,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+11831,anon_vma_interval_tree_iter_first,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+8532,bpf_link_inc_not_zero,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+8913,bpf_task_acquire,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+2890,cpuhp_ap_sync_alive,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+2237,delay_with_tsc,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+5238,devkmsg_llseek,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+9995,ebpfos_binding_invocation_enter,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+9996,ebpfos_binding_invocation_exit,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+10000,ebpfos_binding_retire,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+10020,ebpfos_component_gate_try_enter,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+15343,errseq_set,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+13600,find_filesystem,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+10791,find_uprobe_rcu,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+6912,ftrace_find_tramp_ops_next,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+6831,ftrace_lookup_ip,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+6675,get_pi_state,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+6837,hash_contains_ip,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+13924,inode_maybe_inc_iversion,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+13923,inode_query_iversion,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+13465,inode_set_flags,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+9863,is_range_tree_set,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+4099,is_rlimit_overlimit,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+14821,kernfs_get_active,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+20492,klist_iter_init_node,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+5179,kmsg_dump_rewind,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+20511,kobject_get_unless_zero,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+6438,ktime_expiry_to_cycles,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+6418,ktime_get_coarse_real_ts64,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+6451,ktime_get_coarse_real_ts64_mg,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+6416,ktime_get_coarse_with_offset,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+6409,ktime_get_resolution_ns,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+6399,ktime_real_to_base_clock,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+17794,ldsem_down_read_trylock,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+4803,local_clock_noinstr,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+9197,lookup_elem_raw,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+9192,lookup_nulls_elem_raw,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+1495,native_write_cr4,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+3927,ns_tree_lookup_rcu,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+6880,ops_equal,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+6829,ops_references_ip,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+14169,pipe_clear_nowait,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+17486,pnp_possible_config,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+11016,process_shares_mm,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+14139,propagate_mount_busy,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+20653,radix_tree_tag_get,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+20693,rb_first_postorder,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+20690,rb_next_postorder,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+2293,read_hpet,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+15333,refcount_dec_not_one,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+10533,refcount_inc_not_zero,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+14258,refcount_inc_not_zero.15179,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+14359,refcount_inc_not_zero.15343,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+2985,tasklet_unlock_spin_wait,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+7527,trace_pid_list_is_set,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
+21462,try_get_uprobe,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+11825,vma_interval_tree_iter_first,original,True,preparation unfinished,not yet a completed preparation outcome,unrecorded,False,False,unknown,not measured,2026-10-28T03:22:24.158611+00:00
+2926,will_become_orphaned_pgrp,original,True,prepared object,ready; not a candidate-E verdict,unrecorded,False,True,False,not measured,2026-10-28T03:22:24.158611+00:00
