@@ -1,5 +1,24 @@
 # F1: local obligations and composition
 
+The mixed-trust/hidden-work extension is merged in
+`b80f150274b6789a89be2af34ea6702d35ef0f90`.
+`Core/EvolutionTrustProgress.lean` proves fair response and all joined infinite
+guarantees across admissions and promotions. Checked obligations persist from
+any trace position; admissions and promotions cannot masquerade as productive
+request work. Its bounded response theorem retains the explicit scheduling gap.
+`Core/HiddenProgress.lean` proves fair/bounded primary completion when productive
+steps may consume only private implementation work. The ghost rank while pending
+is F*(B+1)+R. Abstract progress can reset private work within B; otherwise that
+work must not increase. Neither counters nor checks are inserted into execution.
+
+`make formal` and full `make test LIT_JOBS=8` pass: 1,581 host passes, seven
+skips, 75 deselections, 346 lit passes and 201 unsupported. Raw tests are at
+`results/formal-trust-hidden-progress/make-test.log`. The frozen complete Lean
+project builds in real KVM at `results/formal-trust-hidden-progress/proof/`;
+trust-progress-config.json retains its source and launch. This proves finite
+hidden work under explicit certificates, not arbitrary native termination.
+F2 next transports those certificates through an executing-code bridge.
+
 The canonical-observation extension is merged in
 `8279aeed3b70695a55da37aa88bff4819724de74`. `Core/EvolutionObserve.lean`
 classifies every actual retained step of an outstanding episode as productive
