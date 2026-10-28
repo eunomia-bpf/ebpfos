@@ -914,3 +914,7 @@ Recorded 2026-10-28. The coordinator stopped its own research. Temporary assista
 > 还有没有更大的? 等他搜索结束, 让它想想, 你也想想, 更重要的是什么?
 
 Recorded 2026-10-28. A final step was added to lane RELWORK: after the search, write the section "Bigger contribution and what matters most" in the positioning document. The coordinator answers separately, and the two answers are compared when RELWORK finishes.
+
+> 不是, 我也问形式化的部分能不能是一个通用的更大的更难的但是实际上很重要的问题?
+
+Recorded 2026-10-28. The question is about the formal contribution itself. The RELWORK final step was clarified to match.
