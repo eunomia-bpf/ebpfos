@@ -1,0 +1,29 @@
+{
+  "lane": "V",
+  "action": "operator-authorized deletion of pushed raw outputs",
+  "checked_origin": "2b99a284ae8bfc48f6d04b6a0e76b88bd17e9702",
+  "before_free_bytes": 81677221888,
+  "after_free_bytes": 102011424768,
+  "deleted_bundles": 103,
+  "deleted_exclusive_allocated_bytes": 20581449728,
+  "deleted_regular_files": 20682,
+  "retained_busy": {},
+  "unmatched": [
+    [
+      "v-type-closure-refresh-20261019.archive-readback.json",
+      "no_exact_pushed_analysis_and_adjacent_CSV"
+    ]
+  ],
+  "canonical_inputs": "/workspaces/v-inputs",
+  "new_outputs_over_1GB": 0,
+  "new_compiler_or_KVM_jobs": 0,
+  "earlier_attempts": [
+    "read-only walk interrupted before deletion for excessive metadata work",
+    "first deletion attempt found first source already absent; no deletion attributed"
+  ],
+  "external_capacity_change": "workspace size changed from314GiB to346GiB before successful deletion; not a cleanup gain",
+  "concurrent_archives_removed": 3,
+  "scan_scope": "active process paths and file descriptors; canonical V input symlinks; direct results/v-* links in other canonical input roots; no protected input modified",
+  "unmatched_retained_bytes": 126,
+  "primary_deletion_seconds": 7.423525810241699
+}
