@@ -257,6 +257,17 @@ ordinary traces; `observe_equivalence` proves exact erasure and lifting, and
 `seen_iff` identifies the latch with an earlier response event. These statements
 are proved, without runtime observation storage or a scheduler assumption.
 
+`Core/EvolutionTraceProgress.lean` states liveness directly on ordinary machine
+and event streams. `trace_fair_response`, `trace_bounded_response` and
+`trace_fair_running_system` derive their annotation rather than assume one.
+`traceWork` is strict decrease of the existing request measure before its first
+response. `suffix_fair_response` and `suffix_bounded_response` start a new
+observation at any pending state; `invocation_fair_response` and
+`invocation_bounded_response` derive that pending state from an actual
+invocation. Thus repeated identifiers are tracked by trace positions. Each
+suffix retains its explicit productive scheduling assumption. These are proved;
+no native scheduler, step termination or eventual commit is inferred.
+
 `unfair_stutter` constructs an admissible infinite run that never schedules an
 outstanding controller. This checked counterexample rules out unconditional
 liveness from static safety alone. The executing-code interface would also

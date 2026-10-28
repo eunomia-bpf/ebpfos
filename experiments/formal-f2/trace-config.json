@@ -1,0 +1,24 @@
+{
+  "files": {
+    "runtime.tar.gz": "/workspaces/formal-inputs/lean-kvm-runtime.tar.gz",
+    "make": "/usr/bin/make",
+    "source.tar.gz": "/workspaces/formal-inputs/formal-trace-progress.tar.gz"
+  },
+  "launch": [
+    "/bin/busybox ip link set lo up || exit 1",
+    "/bin/busybox tar -xzf /runtime.tar.gz -C / || exit 1",
+    "/bin/busybox mkdir -p /proof",
+    "/bin/busybox tar -xzf /source.tar.gz -C /proof || exit 1",
+    "/bin/busybox ln -s /bin/busybox /bin/sh",
+    "/bin/busybox ln -s /bin/busybox /bin/uname",
+    "/bin/busybox ln -s /make /bin/make",
+    "export PATH=/lean/bin:/bin",
+    "cd /proof/formal || exit 1",
+    "/lean/bin/lean --version > /output/lean-version.txt 2>&1",
+    "/make formal LAKE=/lean/bin/lake ELAN_HOME=/tmp/elan > /output/formal-build.log 2>&1",
+    "formal_status=$?",
+    "/bin/busybox echo \"$formal_status\" > /output/launch.rc",
+    "exit \"$formal_status\""
+  ],
+  "image": "/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage"
+}
