@@ -186,6 +186,23 @@ one step even during object calls. Behavioral state transfer retains its
 separately stated simulation results; it is not identified with this machine. Concrete allocator, weak-memory
 and general compiler bridges retain their stated instance obligations.
 
+## Controller progress in the evolving machine
+
+`Core/EvolutionProgress.lean` counts actual labelled transitions, including
+silent preparation. `preparation_completes` constructs exactly one private
+step per remaining edit in the joined machine. Those steps preserve its whole
+running system, admitted providers and other controller requests; existing
+operations need not be quiescent. `private_runnable` preserves required resident
+entries throughout such private work. Invocation and response have actual
+constructive steps as well.
+
+`work_bound` bounds every scheduled work history of one invoked episode by
+its remaining preparation count plus commit-or-abort and response. Reusing a
+request identifier after response begins a new episode. Foreign threads,
+scheduler stutters and waits for boundaries are outside the counted work;
+no fairness or source termination theorem is claimed. Counted histories are
+proof witnesses, not call-path counters or permission checks.
+
 ## Checked eBPFOS fragment
 
 `Instances/EBPFOS/Scalar.lean` proves instruction-level trace refinement, heap
