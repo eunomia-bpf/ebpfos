@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Inventory target-dependent calls in normal x86 Kbuild IR.
 #include "../idioms/local_suffix_sets.h"
+#include "../scope/callx.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -1566,6 +1567,9 @@ struct Lower : PassInfoMixin<Lower> {
       }
     }
     runtime_capture::widenReaders(M);
+    // Every remaining indirect call goes to LLVM's callx instruction.
+    // Record the field-prototype guarantee without resolving any target.
+    ebpfos::scope::preserveCallx(M);
     errs() << "P_X86_LOWER changed=" << changed << " unmapped=" << unmapped << '\n';
     return PreservedAnalyses::none();
   }

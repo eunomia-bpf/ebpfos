@@ -40,7 +40,7 @@ int main(int argc,char **argv) {
   return text;};
  auto old=instructionsText();unsigned checks=0,failures=0;
  auto check=[&](const char *name,bool ok){++checks;failures+=!ok;std::cout<<name<<','<<ok<<'\n';};
- check("stock_mode_unchanged",!ebpfos::scope::usesCallx(*module));
+ check("unrecorded_before_lowering",!module->getFunction("field")->getMetadata("ebpfos.verifier.scope"));
  ebpfos::scope::record(*module->getFunction("field"),"A");
  check("all_register_calls_preserved",ebpfos::scope::preserveCallx(*module)==3);
  check("no_instruction_rewrite",instructionsText()==old);
@@ -52,7 +52,8 @@ int main(int argc,char **argv) {
  check("idempotent",ebpfos::scope::preserveCallx(*module)==3 &&
        module->getFunction("field")->getMetadata("ebpfos.verifier.scope")->getNumOperands()==2);
  auto clone=CloneModule(*module);
- check("extracted_module_retains_ABI",ebpfos::scope::usesCallx(*clone));
+ check("extracted_function_retains_scope",clone->getFunction("field")->getMetadata("ebpfos.verifier.scope") &&
+       clone->getFunction("field")->getMetadata("ebpfos.verifier.scope")->getNumOperands()==2);
 
  std::cout<<"controls,"<<checks<<",failures,"<<failures<<'\n';
  return failures?1:0;

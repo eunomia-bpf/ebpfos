@@ -1,11 +1,11 @@
-Option C preserves indirect calls as `callx`. The whole-image driver applies
-`callx.cpp` before field-target lowering. It records option C on the functions
-using register calls and emits no dispatcher, target list or native stub.
+The production `p-x86-lower` pass preserves indirect calls as `callx` and
+records option C on functions using register calls. It emits no dispatcher,
+target list or native stub, and requires no opt-in marker.
 LLVM 18 already emits the instruction; the kernel checks the field's BTF
 prototype and the x86 JIT emits one register-indirect call. The source's NULL
 tests remain. Targets are unverified, and the metadata is an incomplete tier
-record. The former `open_field_calls.cpp` tool remains for archived experiments;
-new C preparations need no generated native module.
+record. The standalone `callx.cpp` command records the same assumption on
+prepared IR without generating a native module.
 
 ```sh
 python3 tools/compiler.py scope build-callx /var/tmp/ebpfos-p/scope-callx
@@ -258,25 +258,13 @@ comparisons do not establish a whole-image gain.
 
 `tools/eval/whole_image/scope_audit.py` reads completed A/B/C comparison outcomes and reconstructs the named body-success union, including helpers. It checks changed bodies against their actual load witnesses, saved raw triplets and complete guest archives; successful root loads alone establish no body proof. Missing root-load receipts remain explicit. `--wait` audits each option when its complete comparison is available. The reader emits body counts, named changes and frozen source-name comparisons, without changing verdicts, defaults or tiers or replaying entry bindings.
 
-The shared whole-image compiler now accepts `--verifier-scope C` with
-`--kernel-build` and `--scope-native-module`. C runs on the prepared image,
-after image preparation and before per-function lowering, matching the measured
-whole-image experiment. The compiler retains its native bitcode, registrations
-and report under `scope/`. Build the ordinary interface module from those
-artifacts using `tools/eval/whole_image/scope_field_module.py`; its input
-native files use the `*-native.bc` naming convention. A prior standalone
-`scope-open-fields` invocation on the same prepared image can supply those
-artifacts before starting a census. The compiler's generated interface names
-mark open native dependencies in the call graph; they never count as compiled
-callee bodies or closed target sets. The guest loads the supplied module before
-BPF verification and stops if loading fails. Verdict cache keys include the
-actual module bytes. A missing interface or incompatible prototype still fails
-the ordinary loader/verifier. C uses the current compiler because historical compiler snapshots lack the
-measured native scalar return ABI repair; `--compiler-snapshot` is refused for
-C. Retained prepared source remains usable with a current compiler. The actual
-C tool is retained separately in the raw command evidence. C remains off
-unless requested. These source metadata records do not establish final tiers,
-whole-load success or entry binding. [Integration checks and CSV](../../../experiments/p-verifier-scope-20261026/current-source/C-compiler-integration/analysis.md).
+The whole-image compiler's `--verifier-scope C` additionally records C on
+the prepared image before extracting function units. Ordinary production
+lowering records it without that flag. Both routes preserve the actual call
+and leave prototype checks to the verifier; neither generates a native
+interface module. These source metadata records do not establish final tiers,
+whole-load success or entry binding. Historical experiments retain their
+original compiler recipes separately.
 
 `--verifier-scope D` records the existing CPU/context assumptions after all
 functions have compiled. It invokes the shared C++ analysis on every emitted

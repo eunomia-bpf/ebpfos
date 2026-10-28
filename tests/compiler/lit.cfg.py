@@ -41,6 +41,7 @@ for case in json.loads((root / 'tests/compiler/cases.json').read_text()):
 config.substitutions.extend([
     ('%python', sys.executable),
     ('%constant_loops', str(plugin)),
+    ('%x86_lower', str(assembly)),
     ('%opt', 'opt-18'),
     ('%FileCheck', 'FileCheck-18'),
 ])
