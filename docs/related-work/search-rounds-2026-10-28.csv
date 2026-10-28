@@ -43,3 +43,11 @@ round,query,method,outcome,added_ids
 6,"""dynamic update"" ""no runtime"" ""static""",independent conjunction query; primary follow-up,New comparator followed,luci
 6,"""version consistency"" ""unmodified"" ""concurrent""",independent conjunction query; primary follow-up,New comparator followed,request-correctness
 6,"""Correctness of request executions in online updates of concurrent programs"" pdf",independent conjunction query; primary follow-up,New comparator followed,request-correctness
+7,"""Luci"" ""scoped"" ""verification"" live update",closest-work and joint-property search,No new comparator or material guarantee; empty/unrelated or agent mediation outside live OS-code evolution,
+7,"""DynAMOS"" ""mechanized"" OR ""static verification""",closest-work and joint-property search,No new comparator or material guarantee; empty/unrelated or agent mediation outside live OS-code evolution,
+7,"""MultiK"" ""live update"" ""proof""",closest-work and joint-property search,No new comparator or material guarantee; empty/unrelated or agent mediation outside live OS-code evolution,
+7,"""Cordis"" ""unmediated"" memory",closest-work and joint-property search,No new comparator or material guarantee; empty/unrelated or agent mediation outside live OS-code evolution,
+7,"""live replacement"" ""link-time"" ""shared memory""",closest-work and joint-property search,No new comparator or material guarantee; empty/unrelated or agent mediation outside live OS-code evolution,
+7,"""kernel"" ""per-process"" ""per-object"" ""mechanized""",closest-work and joint-property search,No new comparator or material guarantee; empty/unrelated or agent mediation outside live OS-code evolution,
+7,"""eBPF"" ""original program"" ""live update"" ""equivalence""",closest-work and joint-property search,No new comparator or material guarantee; empty/unrelated or agent mediation outside live OS-code evolution,
+7,"""kernel evolution"" ""OSFoundry"" ""live"" ""proof""",closest-work and joint-property search,No new comparator or material guarantee; empty/unrelated or agent mediation outside live OS-code evolution,

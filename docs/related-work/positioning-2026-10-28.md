@@ -345,5 +345,14 @@ basic BPF attachment, eBPF implementation proofs rather than live-update proofs,
 and unrelated object-storage or CORDIS uses. Their existence is not denied;
 they add no closer live-replacement mechanism to the present comparison.
 
+Round 7: eight searches tested the closest systems by name against the missing
+proof/scope properties and tested the joint direct-memory/link-time claim.
+No new comparator or material guarantee was added; 87 rows remain. Hits were
+empty or unrelated Chromium LUCI, EU CORDIS, storage and textbook material, plus
+agent authorization/runtime mediation leads that do not concern live OS-code
+evolution. This is the first empty comparison round. Hard conjunction searches
+have low recall; they supplement the earlier broad and citation rounds and
+cannot prove absence of prior work.
+
 The two-empty-round stopping condition is **not yet satisfied**. Full-text
 access and reading gaps are independent of search saturation.
