@@ -1,5 +1,37 @@
 # F3: three running-system instances
 
+The queued-resource instances are merged in
+`fdf3f64b4b30c5af6d05bad887a740453e66de76`.
+`Rolling.Queued` joins captured node/request versions, queued decoder values,
+local format admission and the stored/acknowledged-key invariant. Finite and
+infinite histories retain one reference stream; drained rollback changes only
+node selection while preserving current messages/storage and accepting every
+pending value with the old retained reader. `Plugin.Queued` instantiates shared
+records. `EBPFOS.Queued` proves the retained-field resource contract, with a
+code map naming queue ownership, cold admission, producer shutdown and draining
+counterparts. General native queue/serializer/compiler correspondence remains
+explicitly open; BTF types alone are not logical compatibility proofs.
+
+The new native queued_messages.c first exercises shared records across reader
+threads, then submits old-producer bytes before new-reader deployment on an
+existing TCP listening socket and submits new-producer bytes before old-reader
+return. The separate storage service retains both acknowledged keys. Its
+original decoder bodies are direct field reads without version discriminators.
+The incompatible original decoder separately reproduces expected 11/decoded 12.
+This unchanged-layout uint32 protocol is an illustration, not a C-to-Lean,
+arbitrary serializer, crash durability or delivery-time proof.
+
+`make formal` passes. Full root tests passed at
+`results/formal-channels/make-test.log`: 1,581 host passes, eight skips, 76
+deselections, 346 lit passes and 201 unsupported. Later owned changes are
+Lean, documentation and the standalone formal C example; that new target
+builds with -Wall -Wextra -Werror -static and passes real KVM. At
+`results/formal-queued-instances/instances/`, the full proof project and all
+five native illustrations exit zero; queued-messages.log.gz retains both
+cross-version queued deliveries and the mismatch diagnostic. queued-config.json
+records retained sources, binaries, build and launch. F4 next incorporates
+these checked results and their explicit native/network limits in the paper.
+
 The private-step instances are merged in
 `ed2c073cb40f569411286f0c4214f8022004e905`.
 `Plugin.Implementation` discharges the execution bridge and `PrivateProgress`
