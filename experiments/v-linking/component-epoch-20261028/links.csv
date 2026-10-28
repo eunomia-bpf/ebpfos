@@ -1,0 +1,7 @@
+mode,phase,count,revision,detached,epoch_flags,migration_prog_id,reverse_prog_id
+api,create,2,1,0,1,0,0
+api,forward,2,4,0,1,10,11
+api,detach,2,0,1,1,10,11
+cli,create,2,1,0,1,0,0
+cli,forward,2,4,0,1,11,12
+cli,detach,2,0,1,1,11,12

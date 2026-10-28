@@ -30,6 +30,7 @@ size_t rt_component_version_count(const struct rt_component_version *version);
 const char *rt_component_version_member(const struct rt_component_version *version, size_t index);
 int rt_component_version_program(const struct rt_component_version *version, size_t index);
 int rt_component_version_link(struct rt_component_version *version, const char *module);
+int rt_component_version_link_epoch(struct rt_component_version *version, const char *module);
 int rt_component_version_bind_cgroup(struct rt_component_version *version, const char *directory);
 int rt_component_version_add_table(struct rt_component_version *, const char *name,
                                    const uint32_t *slots, const char *const *members, size_t count);
@@ -41,6 +42,9 @@ int rt_component_map_info(int fd, uint32_t *id, uint32_t *source, uint32_t *type
 int rt_component_link_tables(int fd, uint32_t *ids, uint32_t *count);
 int rt_component_version_update(struct rt_component_version *version, int link,
                                 const struct rt_component_version *expected);
+int rt_component_version_update_epoch(struct rt_component_version *, int link,
+ const struct rt_component_version *expected, int migration, int reverse);
+int rt_component_link_epoch_info(int link, uint32_t *flags, uint32_t *migration, uint32_t *reverse);
 int rt_component_link_open(const char *pin);
 int rt_component_link_pin(int link, const char *pin);
 int rt_component_link_detach(int link);

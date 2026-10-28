@@ -164,12 +164,17 @@ def main(arguments=None):
         if operation in ['link', 'bind']:
             command.add_argument('--pin', type=Path, required=True)
             command.add_argument('--module')
+            command.add_argument('--epoch', action='store_true', help='Create an owned-layout epoch link')
         if operation == 'bind':
             command.add_argument('--scope', choices=['global', 'cgroup', 'object'], default='global')
             command.add_argument('--cgroup', type=Path)
         if operation == 'update':
             command.add_argument('--link-pin', type=Path, required=True)
             command.add_argument('--expected-version-pin', type=Path)
+            command.add_argument('--migration-member')
+            command.add_argument('--reverse-member')
+            command.add_argument('--migration-version-pin', type=Path,
+                                 help='Retained callback version; defaults to the new version')
         if operation == 'unload':
             command.add_argument('--native-bundle', type=Path,
                                  help='Also remove its source-built module after retirement')
@@ -233,18 +238,21 @@ def main(arguments=None):
                     version.load(logs=args.logs, module=args.module).pin(args.pin)
                 elif args.command in ['link', 'bind']:
                     with version.bind(scope=getattr(args, 'scope', 'global'), module=args.module,
-                                      cgroup=getattr(args, 'cgroup', None)) as link:
+                                      cgroup=getattr(args, 'cgroup', None), epoch=args.epoch) as link:
                         link.pin(args.pin)
                         print(json.dumps(link.info()))
                     return
                 elif args.command == 'update':
                     with ComponentLink.open(args.link_pin, library=args.library) as link:
-                        if args.expected_version_pin:
-                            with ComponentVersion(component, args.expected_version_pin,
-                                                  library=args.library, pinned=True) as previous:
-                                link.update(version, expected=previous)
-                        else:
-                            link.update(version)
+                        from contextlib import ExitStack
+                        with ExitStack() as stack:
+                            previous = (stack.enter_context(ComponentVersion(component, args.expected_version_pin,
+                                        library=args.library, pinned=True)) if args.expected_version_pin else None)
+                            callbacks = (stack.enter_context(ComponentVersion(component, args.migration_version_pin,
+                                         library=args.library, pinned=True)) if args.migration_version_pin else version)
+                            migration = callbacks.program_fd(args.migration_member) if args.migration_member else None
+                            reverse = callbacks.program_fd(args.reverse_member) if args.reverse_member else None
+                            link.update(version, expected=previous, migration=migration, reverse=reverse)
                         print(json.dumps(link.info()))
                     return
                 elif args.command == 'unload':

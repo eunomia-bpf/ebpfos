@@ -1,0 +1,7 @@
+attempt,outcome,detail
+SDK01,failed,missing root scripts/bpf_doc.py; restored with its UAPI input
+descriptor01,failed,helper/type headers omitted; frozen failed source and diagnostic retained
+kvm01,no_KVM_started,three host preparation failures because first.o was absent; no QEMU command or guest execution
+host01,deselected,guest-only selector excluded four host cases; host-only retry passes four
+kvm02,passed,all three candidate guests complete
+regressions,passed,all four ordinary component guests complete

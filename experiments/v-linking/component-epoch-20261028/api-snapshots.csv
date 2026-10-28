@@ -1,0 +1,10 @@
+phase,layout,objects,bytes,a,b,last_b,passed
+initial,original,256,4096,3,7,7,1
+after-cancellation,original,256,4096,3,7,7,1
+forward,wide,256,4096,3,7,7,1
+new-mutated,wide,256,4096,8,7,7,1
+reverse-current,original,256,4096,8,7,7,1
+before-range-refusal,wide,256,4096,8,7,1099511627776,1
+after-range-refusal,wide,256,4096,8,7,1099511627776,1
+detach-current,original,256,4096,8,7,7,1
+last-close-current,original,256,4096,10,7,7,1

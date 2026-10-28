@@ -1,0 +1,5 @@
+cohort,field,names,before_present,after_present,lost,gained,scope
+old-3707,members,3707,3707,3707,0,0,retained compiler catalog; no new discovery or install admission
+old-3707,entry_points,3707,3539,3539,0,0,retained compiler catalog; no new discovery or install admission
+latest-1997,members,1997,1997,1997,0,0,retained compiler catalog; no new discovery or install admission
+latest-1997,entry_points,1997,1893,1893,0,0,retained compiler catalog; no new discovery or install admission

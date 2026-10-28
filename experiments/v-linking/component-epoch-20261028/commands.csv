@@ -1,0 +1,9 @@
+argv,returncode,errno,epoch_flags,migration_prog_id,reverse_prog_id,staged_native
+"[""load"",""--catalog"",""/inputs/catalog.json.gz"",""--component"",""fixture:owned-epoch"",""--object"",""/inputs/first.o"",""--pin"",""/sys/fs/bpf/epoch_first""]",0,,,,,4
+"[""load"",""--catalog"",""/inputs/catalog.json.gz"",""--component"",""fixture:owned-epoch"",""--object"",""/inputs/second.o"",""--pin"",""/sys/fs/bpf/epoch_second""]",0,,,,,4
+"[""link"",""--catalog"",""/inputs/catalog.json.gz"",""--component"",""fixture:owned-epoch"",""--version-pin"",""/sys/fs/bpf/epoch_first"",""--module"",""owned_epoch_fixture"",""--epoch"",""--pin"",""/sys/fs/bpf/epoch_link""]",0,,1,0,0,
+"[""update"",""--catalog"",""/inputs/catalog.json.gz"",""--component"",""fixture:owned-epoch"",""--version-pin"",""/sys/fs/bpf/epoch_second"",""--link-pin"",""/sys/fs/bpf/epoch_link"",""--expected-version-pin"",""/sys/fs/bpf/epoch_first"",""--migration-member"",""v_epoch_forward"",""--reverse-member"",""v_epoch_reverse""]",0,,1,11,12,
+"[""update"",""--catalog"",""/inputs/catalog.json.gz"",""--component"",""fixture:owned-epoch"",""--version-pin"",""/sys/fs/bpf/epoch_first"",""--link-pin"",""/sys/fs/bpf/epoch_link"",""--expected-version-pin"",""/sys/fs/bpf/epoch_second"",""--migration-member"",""v_epoch_reverse"",""--reverse-member"",""v_epoch_forward""]",1,16,,,,
+"[""update"",""--catalog"",""/inputs/catalog.json.gz"",""--component"",""fixture:owned-epoch"",""--version-pin"",""/sys/fs/bpf/epoch_first"",""--link-pin"",""/sys/fs/bpf/epoch_link"",""--expected-version-pin"",""/sys/fs/bpf/epoch_second"",""--migration-version-pin"",""/sys/fs/bpf/epoch_second"",""--migration-member"",""v_epoch_reverse"",""--reverse-member"",""v_epoch_forward""]",0,,1,0,0,
+"[""unlink"",""--link-pin"",""/sys/fs/bpf/epoch_link""]",1,22,,,,
+"[""unlink"",""--link-pin"",""/sys/fs/bpf/epoch_link""]",0,,,,,

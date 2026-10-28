@@ -1,0 +1,122 @@
+{
+  "lane": "V",
+  "step": "component-library and command migration epochs through libbpf",
+  "source_base": {
+    "parent": "f3f4fcc3ac74eaf10a134db368e7759bfbf4ea36",
+    "kernel": "0696e6f25eba6b24c49ad46a271e9c0b5b2806ba",
+    "image": "/workspaces/v-inputs/call-sites-20261028/bzImage",
+    "module": "the existing caller-site epoch variant; no new kernel build"
+  },
+  "SDK_commit": "dd63794408383f2a271afeaceff0c5d4d4438e72",
+  "kernel_image_commit": "0696e6f25eba6b24c49ad46a271e9c0b5b2806ba",
+  "kernel_version": "Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-c4tqv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #16 SMP PREEMPT Wed Oct 28 02:08:50 UTC 2026",
+  "kernel_image_rebuilt": false,
+  "compiler": "component library and BPF descriptors: Clang18.1.3; libbpf objects: GCC13.3.0",
+  "canonical_inputs": "/workspaces/v-inputs/component-epoch-20261028",
+  "raw": "results/v-component-epoch-20261028",
+  "KVM": {
+    "starts": 7,
+    "complete": 7,
+    "cpus": 4,
+    "memory_mib": 2048,
+    "checks": 250,
+    "api": 48,
+    "cli": 60,
+    "native_oracle": 7
+  },
+  "population": {
+    "objects": 256,
+    "bytes_each": 16,
+    "snapshots": 21,
+    "total_snapshot_bytes": 86016,
+    "native_programs_per_epoch_guest": 8,
+    "scope": "supplied closed native scalar fixture; no Linux-source/type admission"
+  },
+  "API": [
+    "version.link(module=...,epoch=True)",
+    "version.program_fd(member)",
+    "link.update(version,expected=...,migration=fd,reverse=fd)",
+    "link.info() epoch fields"
+  ],
+  "command_flags": [
+    "link --epoch",
+    "update --migration-member --reverse-member",
+    "update --migration-version-pin"
+  ],
+  "fixtures": "existing caller-site owned-epoch module; native descriptor ELF roots are not executed",
+  "source_policy": "compiler/source integration must choose CO-RE/current headers, then added-field side tables, then migration; these flags do not infer ownership or automatically admit the choice",
+  "compatibility": "old-sized libbpf options produce zero callbacks; old component libraries preserve ordinary operations and explicitly refuse epoch requests",
+  "regressions": "native oracle5/native-mixed72; file oracle5/objects53, with actual Native/JIT call observations and module retirement",
+  "host": "8 transport diagnostics,4 actual library/ELF controls,41 source controls,12 saved source-plan rows,4 retained-catalog rows",
+  "retained_catalog": {
+    "source": "/workspaces/repository/results/rt-component-types-20261028-01/canonical/catalog.json.gz",
+    "components": 1674,
+    "functions": 34170,
+    "unchanged": true,
+    "coverage": [
+      {
+        "kind": "kconfig",
+        "components": 190,
+        "empty_components": 0,
+        "functions": 20537,
+        "entry_points": 17566,
+        "replaceable_components": 0,
+        "replaceable_functions": 0
+      },
+      {
+        "kind": "object",
+        "components": 972,
+        "empty_components": 0,
+        "functions": 34170,
+        "entry_points": 22419,
+        "replaceable_components": 0,
+        "replaceable_functions": 0
+      },
+      {
+        "kind": "operations",
+        "components": 369,
+        "empty_components": 7,
+        "functions": 2164,
+        "entry_points": 1226,
+        "replaceable_components": 0,
+        "replaceable_functions": 0
+      },
+      {
+        "kind": "subsystem",
+        "components": 86,
+        "empty_components": 0,
+        "functions": 34170,
+        "entry_points": 20299,
+        "replaceable_components": 0,
+        "replaceable_functions": 0
+      },
+      {
+        "kind": "syscalls",
+        "components": 57,
+        "empty_components": 0,
+        "functions": 1388,
+        "entry_points": 371,
+        "replaceable_components": 0,
+        "replaceable_functions": 0
+      }
+    ]
+  },
+  "scope": [
+    "no new kernel image or runtime checks",
+    "native callbacks remain unverified staged exceptions",
+    "global module-owned scalar populations only; cgroup/operations-object layouts, pointers/dynamic populations and first-access migration remain pending",
+    "source/shared-type ownership, differential and automatic policy checks remain pending",
+    "no new F1 execution or whole-image verifier/binding replay; no Linux-source admission or replaceable-component gain"
+  ],
+  "inputs_archives": [
+    "reusable-inputs-final.tar.gz",
+    "product-sources-final.tar.gz"
+  ],
+  "compilers": {
+    "clang-18": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "llc-18": "Ubuntu LLVM version 18.1.3",
+    "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "libbpf_compile_command": "/workspaces/v-inputs/component-epoch-20261028/libbpf-compile-command.txt",
+  "frozen_catalog_input": "/workspaces/v-inputs/component-epoch-20261028/frozen/catalog.json.gz"
+}

@@ -84,6 +84,16 @@ def _library(path=None):
     lib.rt_component_version_bind_cgroup.restype = C.c_int
     lib.rt_component_version_update.argtypes = [pointer, C.c_int, pointer]
     lib.rt_component_version_update.restype = C.c_int
+    # Existing libraries keep their ordinary operations. Epoch operations
+    # require these additive symbols; old libraries omit epoch listing fields.
+    for name, arguments in {
+        'rt_component_version_link_epoch': [pointer, C.c_char_p],
+        'rt_component_version_update_epoch': [pointer, C.c_int, pointer, C.c_int, C.c_int],
+        'rt_component_link_epoch_info': [C.c_int, u32, u32, u32],
+    }.items():
+        function = getattr(lib, name, None)
+        if function is not None:
+            function.argtypes, function.restype = arguments, C.c_int
     lib.rt_component_link_open.argtypes = [C.c_char_p]
     lib.rt_component_link_open.restype = C.c_int
     lib.rt_component_link_pin.argtypes = [C.c_int, C.c_char_p]
@@ -104,6 +114,13 @@ def _check(result):
     if result < 0:
         raise OSError(-result, os.strerror(-result))
     return result
+
+
+def _epoch_function(library, name):
+    function = getattr(library, name, None)
+    if function is None:
+        raise OSError(errno.EOPNOTSUPP, 'component library lacks epoch operations')
+    return function
 
 
 def _text(value):
@@ -199,10 +216,20 @@ class ComponentVersion:
             result.append(row)
         return result
 
-    def link(self, *, module=None):
-        return ComponentLink(_check(self.lib.rt_component_version_link(self._open(), _text(module))), self.lib)
+    def program_fd(self, member):
+        for program in self.programs():
+            if program['member'] == member:
+                return program['fd']
+        raise OSError(errno.ENOENT, 'component member is absent: '+member)
 
-    def bind(self, *, scope='global', module=None, cgroup=None):
+    def link(self, *, module=None, epoch=False):
+        function = (_epoch_function(self.lib, 'rt_component_version_link_epoch')
+                    if epoch else self.lib.rt_component_version_link)
+        return ComponentLink(_check(function(self._open(), _text(module))), self.lib)
+
+    def bind(self, *, scope='global', module=None, cgroup=None, epoch=False):
+        if epoch and scope != 'global':
+            raise OSError(errno.EOPNOTSUPP, 'layout epochs require global binding')
         if scope == 'object':
             if module is not None:
                 raise ValueError('object binding resolves modules when the version is loaded')
@@ -215,7 +242,7 @@ class ComponentVersion:
             raise OSError(errno.EOPNOTSUPP, 'unsupported component binding scope: '+scope)
         if cgroup is not None:
             raise ValueError('a cgroup path requires cgroup scope')
-        return self.link(module=module)
+        return self.link(module=module, epoch=epoch)
 
     @property
     def libbpf_version(self):
@@ -246,9 +273,13 @@ class ComponentLink:
         _check(self.lib.rt_component_link_pin(self.fd, _text(path)))
         return self
 
-    def update(self, version, *, expected=None):
-        _check(self.lib.rt_component_version_update(version._open(), self.fd,
-                                                   expected._open() if expected else None))
+    def update(self, version, *, expected=None, migration=None, reverse=None):
+        previous = expected._open() if expected else None
+        if migration is not None or reverse is not None:
+            function = _epoch_function(self.lib, 'rt_component_version_update_epoch')
+            _check(function(version._open(), self.fd, previous, migration or 0, reverse or 0))
+        else:
+            _check(self.lib.rt_component_version_update(version._open(), self.fd, previous))
         return self
 
     def unlink(self, *, pin=None):
@@ -267,6 +298,13 @@ class ComponentLink:
         _check(self.lib.rt_component_link_tables(self.fd, None, C.byref(tables)))
         ids = (C.c_uint32 * tables.value)()
         _check(self.lib.rt_component_link_tables(self.fd, ids, C.byref(tables)))
-        return dict(operations_ids=list(ids), count=count.value, revision=revision.value, detached=bool(detached.value),
+        epoch = {}
+        function = getattr(self.lib, 'rt_component_link_epoch_info', None)
+        if function is not None:
+            flags, migration, reverse = C.c_uint32(), C.c_uint32(), C.c_uint32()
+            _check(function(self.fd, C.byref(flags), C.byref(migration), C.byref(reverse)))
+            epoch = dict(epoch_flags=flags.value, migration_prog_id=migration.value,
+                         reverse_prog_id=reverse.value)
+        return dict(**epoch, operations_ids=list(ids), count=count.value, revision=revision.value, detached=bool(detached.value),
                     source_btf_id=source.value, cgroup_id=cgroup.value,
                     members=[dict(target_btf_id=t, program_id=p) for t, p in zip(targets, programs)])

@@ -251,3 +251,40 @@ operations map. Original native cleanup code must already be installed before
 its descriptor is loaded. The command reports one staged member for each such
 version. These controls cover a custom protocol fixture; complete Linux protocol
 source/type checks and accept/socketpair inheritance are still pending.
+
+Owned-layout epochs use the same component object, program pins and entry link.
+`version.link(module=..., epoch=True)` creates a `BPF_F_ENTRY_EPOCH` link;
+`link.update(version, expected=..., migration=fd, reverse=fd)` passes both
+callback program fds through libbpf's entry update options. `program_fd(member)`
+selects a loaded member, including internal migration members that are not
+ordinary entry points. Native callback descriptors remain unverified staged
+programs, with their real source function's BTF checked by the kernel. This
+first kernel mode is global and module-local, supports reserved entries and
+the supported direct callers of `noinstr` entries, and excludes operations
+maps and cgroup layouts.
+
+For the command, add `--epoch` to `components link` (or global `bind`). Update
+accepts `--migration-member` and `--reverse-member`; the members normally come
+from the new pinned version. An explicit reversal must reuse the retained
+program objects, rather than load another pair naming the same native
+functions. `--migration-version-pin` selects that retained version:
+
+```sh
+python3 tools/rt.py components link --catalog catalog.json.gz --component NAME --version-pin /sys/fs/bpf/first --module MODULE --epoch --pin /sys/fs/bpf/link
+python3 tools/rt.py components update --catalog catalog.json.gz --component NAME --version-pin /sys/fs/bpf/second --expected-version-pin /sys/fs/bpf/first --link-pin /sys/fs/bpf/link --migration-member forward --reverse-member reverse
+python3 tools/rt.py components update --catalog catalog.json.gz --component NAME --version-pin /sys/fs/bpf/first --expected-version-pin /sys/fs/bpf/second --link-pin /sys/fs/bpf/link --migration-version-pin /sys/fs/bpf/second --migration-member reverse --reverse-member forward
+```
+
+Link listings expose `epoch_flags`, `migration_prog_id` and `reverse_prog_id`.
+Ordinary updates keep an outstanding inverse. Detach and final close use the
+kernel's existing inverse/retirement protocol. Older component libraries keep
+their ordinary operations and omit epoch listing fields; requesting epoch
+operations with one returns `EOPNOTSUPP` without falling back to an ordinary
+link or update. The existing C entry helpers use the same BPF commands; no
+journal ioctl or separate control interface is introduced.
+
+These options expose the protocol and do not establish ownership, complete
+live populations, source equivalence or layout-policy admission. Source/type
+integration must still choose current-layout relocation or added-field side
+tables before an epoch when those suffice. The native scalar fixture is not
+admission of a Linux component or a verified migration callback.

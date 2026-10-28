@@ -1,0 +1,6 @@
+control,checks,passed,scope
+libbpf_transport_and_old_options,8,8,host syscall interception; not kernel execution
+component_new_and_old_libraries,4,4,real ELF/library host controls
+source_units,41,41,source unit controls; not new image verification
+saved_frozen_source_rows,12,12,unchanged saved source preparation
+retained_catalog_frozen_rows,4,4,unchanged catalog names and entry points

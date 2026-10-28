@@ -235,7 +235,7 @@ static int entry_programs(const struct rt_component_version *v, int **out)
  for (size_t i = 0; i < v->count; ++i) if (v->members[i].entry) programs[n++] = v->members[i].fd;
  *out = programs;return 0;
 }
-static int create_link(struct rt_component_version *v, const char *module, int cgroup, int objects)
+static int create_link(struct rt_component_version *v, const char *module, int cgroup, int objects, unsigned int flags)
 {
  struct btf *base = btf__load_vmlinux_btf(), *types = NULL;
  uint32_t *targets = NULL, id = 0;int btffd = 0, *programs = NULL, error;
@@ -266,7 +266,7 @@ static int create_link(struct rt_component_version *v, const char *module, int c
   tables = calloc(v->table_count,sizeof(*tables));if (!tables) {error = -ENOMEM;goto done;}
   for (size_t i = 0; i < v->table_count; ++i) tables[i] = v->tables[i].fd;
  }
- LIBBPF_OPTS(bpf_link_create_opts, options,
+ LIBBPF_OPTS(bpf_link_create_opts, options, .flags = flags,
   .entry.count = count,.entry.target_btf_ids = targets,.entry.prog_fds = programs,
   .entry.operations_count = v->table_count,.entry.operations_fds = tables);
  error = bpf_link_create(0,cgroup >= 0 ? cgroup : btffd,
@@ -276,22 +276,24 @@ done:
  if (btffd > 0) close(btffd);btf__free(types);btf__free(base);free(targets);free(programs);return error;
 }
 int rt_component_version_link(struct rt_component_version *v, const char *module)
-{ return create_link(v,module,-1,0); }
+{ return create_link(v,module,-1,0,0); }
+int rt_component_version_link_epoch(struct rt_component_version *v, const char *module)
+{ return create_link(v,module,-1,0,BPF_F_ENTRY_EPOCH); }
 int rt_component_version_bind_cgroup(struct rt_component_version *v, const char *directory)
 {
  int fd = open(directory,O_RDONLY|O_DIRECTORY|O_CLOEXEC);
  if (fd < 0) return -errno;
- int result = create_link(v,NULL,fd,0);close(fd);return result;
+ int result = create_link(v,NULL,fd,0,0);close(fd);return result;
 }
 int rt_component_version_bind_objects(struct rt_component_version *v, const char *directory)
 {
  if (!v->table_count) return -EINVAL;
  int fd = -1;
  if (directory) {fd = open(directory,O_RDONLY|O_DIRECTORY|O_CLOEXEC);if (fd < 0) return -errno;}
- int result = create_link(v,NULL,fd,1);if (fd >= 0) close(fd);return result;
+ int result = create_link(v,NULL,fd,1,0);if (fd >= 0) close(fd);return result;
 }
-int rt_component_version_update(struct rt_component_version *v, int link,
-                                const struct rt_component_version *expected)
+static int update_link(struct rt_component_version *v, int link,
+ const struct rt_component_version *expected, int migration, int reverse)
 {
  struct bpf_link_info info = {};uint32_t size = sizeof(info);
  int error = bpf_link_get_info_by_fd(link,&info,&size);if (error) return error;
@@ -312,10 +314,25 @@ int rt_component_version_update(struct rt_component_version *v, int link,
  LIBBPF_OPTS(bpf_link_update_opts, options,.flags = expected ? BPF_F_REPLACE : 0,
   .entry.count = info.entry.count,.entry.prog_fds = programs,.entry.old_prog_fds = previous,
   .entry.operations_count = v->table_count,.entry.operations_fds = tables,
-  .entry.old_operations_fds = expected ? old_tables : NULL);
+  .entry.old_operations_fds = expected ? old_tables : NULL,
+  .entry.migration_prog_fd = migration,.entry.reverse_prog_fd = reverse);
  error = bpf_link_update(link,0,&options);
 done:
  free(programs);free(previous);free(tables);free(old_tables);return error;
+}
+int rt_component_version_update(struct rt_component_version *v, int link,
+ const struct rt_component_version *expected)
+{ return update_link(v,link,expected,0,0); }
+int rt_component_version_update_epoch(struct rt_component_version *v, int link,
+ const struct rt_component_version *expected, int migration, int reverse)
+{ return update_link(v,link,expected,migration,reverse); }
+int rt_component_link_epoch_info(int link, uint32_t *flags, uint32_t *migration, uint32_t *reverse)
+{
+ struct bpf_link_info info = {};uint32_t size = sizeof(info);
+ int error = bpf_link_get_info_by_fd(link,&info,&size);if (error) return error;
+ if (info.type != BPF_LINK_TYPE_ENTRY) return -EINVAL;
+ *flags = info.entry.epoch_flags;*migration = info.entry.migration_prog_id;
+ *reverse = info.entry.reverse_prog_id;return 0;
 }
 int rt_component_link_open(const char *pin) {return bpf_obj_get(pin);}
 int rt_component_link_pin(int link, const char *pin) {return bpf_obj_pin(link,pin);}
