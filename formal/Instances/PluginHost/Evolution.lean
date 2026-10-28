@@ -74,6 +74,28 @@ theorem live_admission_prefix :
       [RunningObservation.operation (.begin 0 (.object 10) .objectCall)] bothLoaded :=
   .cons begin_old_call (.cons admit_factory (.cons admit_object (.nil _)))
 
+def savedFactory : RollbackCapability :=
+  { Replacement.Plugin.Objects.checkpoint with before := initial.system.world.machine.bindings }
+
+/-- The same concrete admissions retain the old factory, rather than assuming
+it is still resident at the time of a later return. -/
+theorem retained_admission_prefix :
+    Execution (Evolution.RetainedStep scopeCertificate invariants expectedLayout [savedFactory]) initial
+      [RunningObservation.operation (.begin 0 (.object 10) .objectCall)] bothLoaded :=
+  by
+    have begin : Evolution.RetainedStep scopeCertificate invariants expectedLayout [savedFactory] initial
+        (some (.operation (.begin 0 (.object 10) .objectCall))) busy := ⟨begin_old_call, .keep _⟩
+    have factory : Evolution.RetainedStep scopeCertificate invariants expectedLayout [savedFactory] busy none factoryLoaded :=
+      ⟨admit_factory, .load _ ⟨0, 2⟩⟩
+    have object : Evolution.RetainedStep scopeCertificate invariants expectedLayout [savedFactory] factoryLoaded none bothLoaded :=
+      ⟨admit_object, .load _ ⟨20, 2⟩⟩
+    exact .cons begin (.cons factory (.cons object (.nil _)))
+
+theorem saved_factory_retained :
+    ∀ provider, ProtectedCode [savedFactory] provider → bothLoaded.system.world.machine.resident provider :=
+  (Evolution.captured_retention scopeCertificate invariants expectedLayout savedFactory rfl
+    initial_wellFormed retained_admission_prefix).2.1
+
 /-- Both generations are admitted while the old object call remains active.
 No future generation was included in the initial provider family. -/
 theorem new_code_during_old_call :

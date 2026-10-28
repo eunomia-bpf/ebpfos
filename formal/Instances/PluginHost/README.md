@@ -62,6 +62,8 @@ Its initial state has an old live object and admits only generation one.
 It constructs an old object call, admits generation-two factory and object
 code while that call is active, and proves the old method still reads its
 original field. The new code was absent from the initial admitted family.
+The same prefix also follows the cold residency rules while holding a saved
+factory checkpoint; saved_factory_retained derives its code residency.
 The local read-only body obligations are discharged in the instance.
 Continuing histories, including later factory switches, births and draining,
 retain the common-table fixed-operation and atomic-switch projections.

@@ -2,7 +2,7 @@
   "files": {
     "runtime.tar.gz": "/workspaces/formal-inputs/lean-kvm-runtime.tar.gz",
     "make": "/usr/bin/make",
-    "source.tar.gz": "/workspaces/formal-inputs/formal-evolution-instances.tar.gz",
+    "source.tar.gz": "/workspaces/formal-inputs/formal-evolution-instances-accepted.tar.gz",
     "object-host": "/workspaces/formal-inputs/examples/object-host",
     "rolling": "/workspaces/formal-inputs/examples/rolling"
   },
