@@ -1,5 +1,28 @@
 # F2: rollback, transfer and mixed trust
 
+The executing-code progress endpoint is merged in
+`a6e519bd399a4694463be9099b993ea7d5f278dc`.
+`Core/ExecutionProgress.lean` extends an actual execution bridge with
+`PrivateProgress`: bounded ghost private work, stability between abstract
+advances and strict lexicographic decrease on productive implementation steps.
+The endpoint assumes scheduling of those implementation steps, including steps
+that leave the abstract machine unchanged. It does not assume abstract fairness.
+`fair_endpoint` transports actual response events together with bridge safety,
+all joined mixed-trust guarantees and checked obligations from any trace point.
+`bounded_endpoint` places the response before initial hidden rank times the
+implementation scheduling gap. Later identifier reuse remains allowed.
+
+These are conditional execution results. Actual machine simulation, safety,
+finite private work and productive native steps remain certificates to supply;
+verifier admission and ordinary CPU fairness do not prove them. There are no
+new runtime counters or tests. `make formal` passes. Full root tests passed
+under `results/formal-trust-hidden-progress/make-test.log`: 1,581 host passes,
+seven skips, 75 deselections, 346 lit passes and 201 unsupported. Subsequent
+owned changes are Lean and documentation only. The final frozen source builds
+in real KVM at `results/formal-execution-progress/proof/`, using
+execution-config.json. F3 next supplies a finite private-step model instance
+and the scalar mixed-body specialization, keeping native/compiler limits.
+
 The raw-trace progress extension is merged in
 `53284df5b87129c6574c75b449c192565e6fd9c7`.
 `Core/EvolutionTraceProgress.lean` proves fair and bounded response events on
