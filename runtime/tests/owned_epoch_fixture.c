@@ -7,6 +7,10 @@
 #include <linux/bpf.h>
 #include <linux/proc_fs.h>
 #include <linux/uaccess.h>
+#ifdef V_EPOCH_BPF_KFUNCS
+#include <linux/btf.h>
+#include <linux/btf_ids.h>
+#endif
 #define BODY __attribute__((__noinline__,optnone)) __visible
 #define ENTRY BODY __attribute__((patchable_function_entry(5,0))) notrace
 /* The caller-site variant exercises the same generated epoch with an
@@ -81,6 +85,19 @@ static int conversion(unsigned int action,bool reverse)
 }
 BODY int v_epoch_forward(unsigned int action) { return conversion(action,false); }
 BODY int v_epoch_reverse(unsigned int action) { return conversion(action,true); }
+#ifdef V_EPOCH_BPF_KFUNCS
+/* Test-only native conversion boundary. The callback itself is verified eBPF;
+ * these staged conversion bodies still use the BTF-generated native emitter. */
+__bpf_kfunc_start_defs();
+__bpf_kfunc int bpf_v_epoch_forward(unsigned int action) { return conversion(action,false); }
+__bpf_kfunc int bpf_v_epoch_reverse(unsigned int action) { return conversion(action,true); }
+__bpf_kfunc_end_defs();
+BTF_KFUNCS_START(v_epoch_kfunc_ids)
+BTF_ID_FLAGS(func,bpf_v_epoch_forward)
+BTF_ID_FLAGS(func,bpf_v_epoch_reverse)
+BTF_KFUNCS_END(v_epoch_kfunc_ids)
+static const struct btf_kfunc_id_set v_epoch_kfunc_set={.owner=THIS_MODULE,.set=&v_epoch_kfunc_ids};
+#endif
 BODY int v_epoch_bad(void) { return 0; }
 BODY int v_epoch_signed(int action) { return 0; }
 ENTRY unsigned long v_epoch_unused(unsigned long value) { return value; }
@@ -103,7 +120,7 @@ static const u8 offsets[]={0,0,0};
 const void *const *const ebpfos_native_entry_functions=entries;
 const u8 *const ebpfos_native_entry_offsets=offsets;
 const u32 ebpfos_native_entry_function_count=ARRAY_SIZE(entries);
-NOKPROBE_SYMBOL(v_epoch_sum);NOKPROBE_SYMBOL(v_epoch_add);
+NOKPROBE_SYMBOL(v_epoch_sum);NOKPROBE_SYMBOL(v_epoch_add);NOKPROBE_SYMBOL(v_epoch_unused);
 static ssize_t observe_read(struct file *file,char __user *buffer,size_t length,loff_t *offset)
 {
  char result[32];int count;
@@ -131,6 +148,10 @@ static ssize_t population_read(struct file *file,char __user *buffer,size_t leng
 static const struct proc_ops population_ops={.proc_read=population_read},observe_ops={.proc_read=observe_read};
 static int __init start(void)
 {
+#ifdef V_EPOCH_BPF_KFUNCS
+ int error=register_btf_kfunc_id_set(BPF_PROG_TYPE_TRACING,&v_epoch_kfunc_set);
+ if(error)return error;
+#endif
  unsigned int i;for(i=0;i<COUNT;++i){objects[i].a=3;objects[i].b=7;}
  if(!proc_create("owned_epoch_population",0400,NULL,&population_ops))return -ENOMEM;
  if(!proc_create("owned_epoch_observe",0400,NULL,&observe_ops)){

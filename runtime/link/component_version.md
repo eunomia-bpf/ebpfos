@@ -285,8 +285,18 @@ The CLI selects that catalog entry with `--migration-component NAME` and its
 loaded version with `--migration-version-pin`. The component selector requires
 the version pin; omitting the selector retains the main component's names.
 Old bundles with non-entry callback programs need repackaging. Native callback descriptors remain unverified staged
-programs, with their real source function's BTF checked by the kernel. This
-first kernel mode is global and module-local, supports reserved entries and
+programs, with their real source function's BTF checked by the kernel.
+
+Epoch callback fds may also name verified or trusted `component/<member>`
+programs. The journal resolves the callable export by the source module's BTF
+`int(unsigned int)` declaration and retains the complete program graph. It
+never calls the tracing context entry as a native callback. The same native
+execution-context check used for entry replacement applies before publication.
+Callbacks run only inside the stopped update, including UNDO after failure;
+ordinary member calls are unchanged. Population closure, ownership and the
+migration's state-preservation contract remain preparation obligations.
+
+This first kernel mode is global and module-local, supports reserved entries and
 the supported direct callers of `noinstr` entries, and excludes operations
 maps and cgroup layouts.
 
@@ -342,8 +352,9 @@ check to a call. Allocation/free integration for dynamic objects is unfinished.
 These options expose the protocol and do not establish ownership, complete
 live populations, source equivalence or layout-policy admission. Source/type
 integration must still choose current-layout relocation or added-field side
-tables before an epoch when those suffice. The native scalar fixture is not
-admission of a Linux component or a verified migration callback.
+tables before an epoch when those suffice. The native scalar fixture and its
+verified callback variant do not establish Linux component admission or a
+verified conversion body.
 
 Unpadded module entry points can also use the entry link when the source
 contract closes their direct callers within that module. The linker decodes

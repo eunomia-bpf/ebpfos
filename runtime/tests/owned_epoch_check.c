@@ -15,6 +15,9 @@
 #include <string.h>
 #include <errno.h>
 #include "../link/entry_bpf.h"
+#ifdef V_EPOCH_BPF_CALLBACKS
+#include "../link/component_version.h"
+#endif
 static FILE *checks,*attempts;static unsigned passed;
 static void check(const char *name,long actual,long wanted)
 {
@@ -95,6 +98,21 @@ int main(int argc,char **argv)
  int btf=module_btf();check("module_fd",btf>=0,1);
  const char *names[]={"v_epoch_sum_v1","v_epoch_add_v1","v_epoch_sum_v2","v_epoch_add_v2","v_epoch_forward","v_epoch_reverse","v_epoch_bad","v_epoch_unused_version","v_epoch_signed"};int programs[9];
  for(int i=0;i<9;++i){int id=btf__find_by_name_kind(types,names[i],BTF_KIND_FUNC);check("native_function",id>0,1);programs[i]=rt_native_program_load(btf,id,names[i]);check("native_load",programs[i]>=0,1);}
+#ifdef V_EPOCH_BPF_CALLBACKS
+ struct rt_component_version *callbacks=NULL;
+ const char *callback_names[]={"v_epoch_forward","v_epoch_reverse"};
+ check("open_BPF_callbacks",rt_component_version_open("/callbacks.o",callback_names,2,callback_names,2,&callbacks),0);
+ check("load_BPF_callbacks",rt_component_version_load(callbacks,"/output/bpf-logs","owned_epoch_fixture"),0);
+ for(int i=0;i<2;++i){
+  close(programs[4+i]);programs[4+i]=rt_component_version_program(callbacks,i);
+  /* Own a separate fd just as the native branch does. */
+  programs[4+i]=dup(programs[4+i]);check("callback_fd",programs[4+i]>=0,1);
+  struct bpf_prog_info state={};uint32_t bytes=sizeof(state);
+  check("callback_info",bpf_prog_get_info_by_fd(programs[4+i],&state,&bytes),0);
+  check("callback_verified_type",state.type,BPF_PROG_TYPE_TRACING);
+  check("callback_verified_tier",state.tier,BPF_PROG_TIER_VERIFIED);
+ }
+#endif
  uint32_t targets[]={btf__find_by_name_kind(types,"v_epoch_sum",BTF_KIND_FUNC),btf__find_by_name_kind(types,"v_epoch_add",BTF_KIND_FUNC)};
  int first[]={programs[0],programs[1]},second[]={programs[2],programs[3]};
  check("native_sum",value("observe"),2560);
@@ -142,6 +160,19 @@ int main(int argc,char **argv)
  check("migration_apply_count",value("applies"),8);check("migration_undo_count",value("undoes"),2);
  FILE *stats=fopen("/output/epoch-stats.csv","w");if(!stats)return 5;
  fprintf(stats,"objects,stride,apply_calls,undo_calls,successful_joint_transitions,layout,final_sum\n256,16,%lu,%lu,6,%lu,%lu\n",value("applies"),value("undoes"),value("layout"),value("observe"));fclose(stats);
+#ifdef V_EPOCH_BPF_CALLBACKS
+ /* The two roots share one plain scalar counter map. The value distinguishes actual
+  * JIT callback execution from selecting the native conversion entry by error. */
+ struct bpf_prog_info callback_info={};uint32_t info_bytes=sizeof(callback_info);
+ check("callback_maps_info",bpf_prog_get_info_by_fd(programs[4],&callback_info,&info_bytes),0);
+ check("callback_map_count",callback_info.nr_map_ids,1);
+ uint32_t map_id=0;memset(&callback_info,0,sizeof(callback_info));callback_info.nr_map_ids=1;callback_info.map_ids=(uintptr_t)&map_id;info_bytes=sizeof(callback_info);
+ check("callback_map_id",bpf_prog_get_info_by_fd(programs[4],&callback_info,&info_bytes),0);
+ int map=bpf_map_get_fd_by_id(map_id);check("callback_map_fd",map>=0,1);
+ uint32_t key=0;uint64_t calls=0;check("callback_counts",bpf_map_lookup_elem(map,&key,&calls),0);
+ check("verified_JIT_calls",calls,505);close(map);
+ rt_component_version_close(callbacks);
+#endif
  for(int i=0;i<9;++i)close(programs[i]);
  close(btf);btf__free(types);btf__free(base);
  int gone=0;for(int i=0;i<1000;++i){int fd=bpf_prog_get_fd_by_id(migration_id);if(fd<0&&errno==ENOENT){gone=1;break;}if(fd>=0)close(fd);usleep(10000);}check("migration_program_retired",gone,1);

@@ -83,3 +83,8 @@ map IDs returns EFAULT. A fresh `bpf_prog_info` with only `nr_map_ids` and
 `map_ids` retrieves the maps without requesting absent instruction, tag or
 line buffers. `results/v-l5-pinned/guest02` then passes the pinned-version
 state recovery; later runs also exercise publication refusal for fresh state.
+The epoch callback counter query repeats the same error in
+`results/v-l5-bpf-epoch/guest03`: the second request inherits unallocated JIT
+and instruction lengths and returns EFAULT. The controller now clears the
+request before supplying its map-ID buffer; the native and verified callback
+runs in `results/v-l5-bpf-epoch/guest05` pass complete population comparisons.

@@ -54,5 +54,19 @@
     "kernel_source": "/workspaces/v-inputs/l2-bindings/kernel-source",
     "scope": "static side fields across active journals; dynamic lifetime and complete migration remain unfinished",
     "tests": "1579 host passed;7 skipped;346 compiler passed;201 unsupported; KVM passes"
+  },
+  "bpf_epoch_callbacks": {
+    "inputs": "/workspaces/v-inputs/l5-bpf-epoch",
+    "raw": "results/v-l5-bpf-epoch",
+    "executed_kernel_base": "a2e8ab443 plus V static-map, pin-recovery, independent-link and BPF epoch export changes",
+    "kernel_source": "/workspaces/v-inputs/l2-bindings/kernel-source",
+    "compiler": "Clang/LLVM 18.1.3; upstream BPF verifier and JIT in Linux 7.1.8",
+    "callback_tiers": [
+      "verified eBPF",
+      "staged native"
+    ],
+    "conversion_tier": "staged native BTF-generated conversion called as a declared native kfunc",
+    "scope": "closed scalar fixture; source users, dynamic object lifetimes and general migration remain unfinished",
+    "tests": "1579 host passed;7 skipped;346 compiler passed;201 unsupported; Native and verified KVM pass"
   }
 }
