@@ -170,6 +170,25 @@ already statically checks that a computed value depends on one resource version.
 That per-value condition is distinct from a joint fixed configuration for an
 entire operation. Both readings are partial.
 
+Another close baseline is [Heinloth, Wägemann and Schröder-Preikschat,
+*Luci: Loader-based Dynamic Software Updates for Off-the-shelf Shared Objects*,
+USENIX ATC 2023](https://www.usenix.org/system/files/atc23-heinloth.pdf).
+LUCI uses existing position-independent-code indirection for unchanged binaries;
+old and new versions can run concurrently on compatible shared data. Its
+structural checks cannot reject every semantic incompatibility: §6 gives a
+changed-lock-convention example. Escaped function pointers can also retain old
+code. Thus “unchanged input, shared concurrent state and no added steady DSU
+overhead” alone is already too broad a novelty claim. Reading covered the
+introduction and these limitation sections, not the whole paper.
+
+[Murarka and Bellur, *Correctness of Request Executions in Online Updates of
+Concurrent Object Oriented Programs*, APSEC 2008](https://doi.org/10.1109/APSEC.2008.33)
+is an additional request-correctness predecessor. The author-uploaded June 2008
+report describes dependency analysis and coordinated update calls, and claims
+termination under its model. Only indexed primary portions were read; the
+publisher body was unavailable. Do not claim first request-correct concurrent
+updating or infer a full audit of that result from this screening.
+
 ## Corrections needed when positioning the formal result
 
 The final paragraph of `design/consistency.md` is a list of leads, not a reliable
@@ -318,6 +337,13 @@ evolution added KFuse and Legato, for 85 rows. This is not an empty round.
 Other hits were existing PROTEOS/LUO work, reviews of DSU, basic BPF attachment
 mechanisms, unrelated CORDIS projects and GPU code generation. Reviews and
 secondary summaries were used as leads, not as evidence of a primary theorem.
+
+Round 6: six conjunction searches added LUCI and request-correct concurrent
+updating, for 87 rows. LUCI materially strengthens the closest-work comparison,
+so this round is not empty. Other results were known Xkernel/POLUS/BCF work,
+basic BPF attachment, eBPF implementation proofs rather than live-update proofs,
+and unrelated object-storage or CORDIS uses. Their existence is not denied;
+they add no closer live-replacement mechanism to the present comparison.
 
 The two-empty-round stopping condition is **not yet satisfied**. Full-text
 access and reading gaps are independent of search saturation.

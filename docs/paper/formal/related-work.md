@@ -52,6 +52,15 @@ the original implementation is preserved. Type compatibility or equal retained
 fields alone cannot discharge that obligation. [Hayden et al., *Specifying and
 Verifying the Correctness of Dynamic Software Updates*, VSTTE 2012](https://www.cs.umd.edu/~mwh/papers/hayden12dsucorrect.html).
 
+LUCI offers a useful counterexample to equating structural compatibility with
+semantic compatibility. It updates unmodified shared-library binaries using
+existing indirection while threads can run old and new code on shared data.
+Its discussion exhibits a lock-convention change that passes structural
+checks, and escaped code pointers complicate retirement. Our static obligations
+must address these semantic and lifetime cases explicitly. [Heinloth, Wägemann
+and Schröder-Preikschat, *Luci: Loader-based Dynamic Software Updates for
+Off-the-shelf Shared Objects*, USENIX ATC 2023](https://www.usenix.org/system/files/atc23-heinloth.pdf).
+
 Mechanized update safety has substantial precedents. ReCaml proves type safety
 for continuation-based reconfiguration in Coq. Certified Self-Modifying Code
 provides a Coq foundation for reasoning about mutable code memory. These results

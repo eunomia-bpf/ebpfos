@@ -36,3 +36,10 @@ round,query,method,outcome,added_ids
 5,"""per-cgroup"" ""kernel"" ""live"" ""verification""",independent query; primary follow-up,New comparator followed,kfuse
 5,"""agent-driven"" ""kernel evolution"" verification",independent query; primary follow-up,Known mechanisms; secondary leads or unrelated uses; see round 5 assessment,
 5,"""Legato: An At-Most-Once Analysis with Applications to Dynamic Configuration Updates""",independent query; primary follow-up,New comparator followed,legato
+6,"""kernel live update"" ""mechanized""",independent conjunction query; primary follow-up,Known mechanisms or less direct implementation/attachment proofs; see assessment,
+6,"""scoped"" ""dynamic software updating"" ""shared memory""",independent conjunction query; primary follow-up,Known mechanisms or less direct implementation/attachment proofs; see assessment,
+6,"""eBPF"" ""replacement"" ""refinement""",independent conjunction query; primary follow-up,Known mechanisms or less direct implementation/attachment proofs; see assessment,
+6,"""kernel"" ""per-object versions"" verification",independent conjunction query; primary follow-up,Known mechanisms or less direct implementation/attachment proofs; see assessment,
+6,"""dynamic update"" ""no runtime"" ""static""",independent conjunction query; primary follow-up,New comparator followed,luci
+6,"""version consistency"" ""unmodified"" ""concurrent""",independent conjunction query; primary follow-up,New comparator followed,request-correctness
+6,"""Correctness of request executions in online updates of concurrent programs"" pdf",independent conjunction query; primary follow-up,New comparator followed,request-correctness
