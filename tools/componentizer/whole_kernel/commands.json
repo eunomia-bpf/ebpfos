@@ -43,5 +43,10 @@
   "bpf-codegen": {
     "kind": "binary",
     "source": "bpf-codegen"
+  },
+  "build-native-backend": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-native-backend.sh"
   }
 }

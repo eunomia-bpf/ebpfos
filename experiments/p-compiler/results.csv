@@ -15,3 +15,7 @@ C3,p-c3/production-v4,paired-production-KVM-test,passed,1792,0,15.65,Before: 256
 C3,p-c3/production-v4/frames/after,global-member-verification,independent,1,0,,part verified once globally; zero static caller-context fixture members; whole-image count unmeasured
 C3,p-c3/make-test.log,test-suite-summary,passed,1902,0,1103.47,1556 host and 346 compiler tests; 5 skips and 201 unsupported; reported suite seconds exclude startup
 C3,p-c3,item,done,,,,Configurable native-stack support; kernel and compiler code; make test and real KVM pass
+C4,p-c4,LLVM-native-target-build,passed,,,,Upstream LLVM 18.1.3 BPF target with sixth argument and two return registers; linked unchanged installed core libraries; compiler driver build passes; production default unchanged
+C4,p-c4,compiler-baseline,compiler_refused,,,,C3 compiler rejects six-argument fixture; modified LLVM target emits its object; compiler-only diagnostic
+C4,p-c4,test-suite-summary,passed,1906,0,,1560 host and 346 lit passed; 5 host skips and 201 unsupported; suite times 585.70 and 526.84 seconds; no KVM claim
+C4,p-c4/production,guest-fixture-build,setup_failed,0,1,,Module.symvers absent after bzImage-only build; fixture modpost stopped before boot; kernel modules target now running

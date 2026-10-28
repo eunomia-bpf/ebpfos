@@ -34,7 +34,8 @@ int main(int argc,char **argv) {
  if(input.empty() || outputPath.empty() || (cpu!="v3" && cpu!="v4")) {
   errs()<<"usage: bpf-codegen [-mtriple=bpf] [-mcpu=v3|v4] [-filetype=obj] [--bpf-stack-size=BYTES] INPUT.bc -o OUTPUT.o\n";return 2;
  }
- InitializeAllTargetInfos();InitializeAllTargets();InitializeAllTargetMCs();InitializeAllAsmPrinters();InitializeAllAsmParsers();
+ LLVMInitializeBPFTargetInfo();LLVMInitializeBPFTarget();LLVMInitializeBPFTargetMC();
+ LLVMInitializeBPFAsmPrinter();LLVMInitializeBPFAsmParser();
  // LLVM already supports larger frames. Its historical 512-byte policy
  // must not prevent emission of representable BPF stack offsets; the
  // receiving kernel enforces its configured per-frame and call-stack budget.
