@@ -1,0 +1,4 @@
+wave,guest,archive_bytes,actual_console_bytes,export_seconds,memory_read_seconds,guest_lifetime_seconds,complete_batch_seconds,outside_recorded_guest_interval_seconds,channel,actual_transport_raw,archive_checksum_matches
+19,0,388842,3100,1.48721688054502,0.6776187000796199,132.59052497241646,461.5267263893038,328.93620141688734,qmp-physical-memory,results/kvm-fast-export-20261028/044258-2728082,True
+19,1,232836,2055,0.4991232957690954,0.3473203722387552,94.22801486961544,368.67572379112244,274.447708921507,qmp-physical-memory,results/kvm-fast-export-20261028/044205-2723873,True
+19,2,987167,4452,0.8961355201900005,0.5647553373128176,112.29591040313244,436.0873690256849,323.79145862255245,qmp-physical-memory,results/kvm-fast-export-20261028/044253-2727761,True
