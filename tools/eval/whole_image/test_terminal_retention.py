@@ -25,8 +25,7 @@ class TerminalRetention(unittest.TestCase):
         return run
 
     def publisher(self, root, run):
-        with patch.object(retention, 'last_publication', return_value=100):
-            return retention.PhasePublisher(run)
+        return retention.PhasePublisher(run)
 
     def test_collection_shares_validated_bytes_without_git_or_raw_deletion(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -41,7 +40,7 @@ class TerminalRetention(unittest.TestCase):
             self.assertEqual(gzip.decompress((run/'units/1.bc.gz').read_bytes()), b'units1')
             self.assertFalse((run/'units/2.bc.gz').is_symlink())
 
-    def test_two_collections_one_phase_commit_with_thirty_minute_cooldown(self):
+    def test_completed_collections_publish_without_a_timer(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); run = self.fixture(root)
             with patch.object(retention, 'ROOT', root), patch.object(retention, 'commit_publication') as commit:
@@ -49,44 +48,31 @@ class TerminalRetention(unittest.TestCase):
                 (run/'rows/2.json.gz').write_bytes(gzip.compress(json.dumps(dict(id=2, compiled=True)).encode()))
                 publisher.collect(); raw = publisher.active
                 self.assertEqual(len(list((raw/'steps').iterdir())), 2)
-                self.assertFalse(publisher.flush(now=1899)); commit.assert_not_called()
-                self.assertTrue(publisher.flush(now=1900)); commit.assert_called_once()
+                self.assertTrue(publisher.flush()); commit.assert_called_once()
                 self.assertFalse(raw.exists())
                 extract = (root/'docs/history/wk-runs'/(raw.name+'.csv')).read_text()
                 self.assertIn('total,steps,2,', extract); self.assertIn('total,unique_inputs,4,', extract)
                 self.assertEqual(len(commit.call_args.args[0]), 2)
                 self.assertLess(len(extract.encode()), 1_000_000)
-                # A further phase cannot publish during the next thirty minutes.
-                pending = root/'results/wk-input-retention-phase-next'; pending.mkdir()
-                publisher.pending.append(pending)
-                self.assertFalse(publisher.flush(now=3699)); commit.assert_called_once()
 
-    def test_failed_push_retains_entire_phase_and_cooldown_does_not_advance(self):
+    def test_failed_push_retains_entire_phase(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); run = self.fixture(root)
             with patch.object(retention, 'ROOT', root), patch.object(retention, 'commit_publication', side_effect=RuntimeError('push failed')):
                 publisher = self.publisher(root, run); publisher.collect(); raw = publisher.active
-                with self.assertRaisesRegex(RuntimeError, 'push failed'): publisher.flush(now=1900)
-                self.assertTrue(raw.exists()); self.assertEqual(publisher.last, 100)
+                with self.assertRaisesRegex(RuntimeError, 'push failed'): publisher.flush()
+                self.assertTrue(raw.exists())
                 self.assertTrue((raw/'steps/000000/operation.json.gz').exists())
                 self.assertEqual(gzip.decompress((run/'units/1.bc.gz').read_bytes()), b'units1')
 
-    def test_restart_recovers_pending_readbacks_and_does_not_commit_early(self):
+    def test_restart_recovers_pending_phase(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); run = self.fixture(root)
             with patch.object(retention, 'ROOT', root), patch.object(retention, 'commit_publication') as commit:
                 publisher = self.publisher(root, run); publisher.collect(); raw = publisher.active
                 restarted = self.publisher(root, run)
                 self.assertEqual(restarted.active, raw)
-                self.assertFalse(restarted.flush(now=1899)); commit.assert_not_called()
-                self.assertTrue(restarted.flush(now=1900)); commit.assert_called_once()
-
-    def test_persisted_completion_time_extends_git_timestamp_cooldown(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp); marker = root/'.build/wk-whole-kernel/retention-publication-time.json'
-            marker.parent.mkdir(parents=True); marker.write_text(json.dumps(dict(completed_at=110)))
-            with patch.object(retention, 'ROOT', root), patch('publication.last_publication',return_value=100):
-                self.assertEqual(retention.last_publication(), 110)
+                self.assertTrue(restarted.flush()); commit.assert_called_once()
 
     def test_missing_blob_keeps_original_and_reports_only_verified_links(self):
         with tempfile.TemporaryDirectory() as tmp:

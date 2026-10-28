@@ -209,7 +209,7 @@ class Evidence(unittest.TestCase):
             prune(results,publisher=lambda *args:None)
             self.assertFalse(runs[0].exists())
 
-    def test_shared_publication_cooldown_keeps_raw_and_generated_inputs(self):
+    def test_pending_publication_keeps_raw_and_generated_inputs(self):
         with tempfile.TemporaryDirectory() as tmp:
             results=Path(tmp);run=results/'wk-20261010T000001Z';run.mkdir()
             (run/'objects').mkdir();(run/'objects/real.o.gz').write_bytes(gzip.compress(b'actual object'))

@@ -93,46 +93,38 @@ def publish(root,paths,row_edits,note,*,pending_whole_files=(),patch_edits=None,
   return _publish_reserved(root,paths,row_edits,note,pending_whole_files=pending_whole_files,patch_edits=patch_edits,coalesce_pending=coalesce_pending)
 
 def _publish_reserved(root,paths,row_edits,note,*,pending_whole_files=(),patch_edits=None,coalesce_pending=False):
- """Honor the existing WK interval and pending-push recovery."""
- from publication import locked,save,state_path,last_publication,INTERVAL,_push,digest
+ """Publish selected changes after recovering any pending push."""
+ from publication import locked,save,state_path,_push,digest
  root=Path(root);patch_edits=patch_edits or{}
- while True:
-  with locked(root)as phase:
-   state=json.loads(phase.read_text());now=time.time()
-   if state.get('committed'):_push(root,phase,state,now)
-   delay=INTERVAL-(now-max(state.get('last',0),last_publication(root)))
-   if 0<delay<=20:
-    # Reserve only the final short interval; scientific workers keep running.
-    # Otherwise the regular watcher can win every publication deadline.
-    time.sleep(delay);now=time.time();delay=INTERVAL-(now-max(state.get('last',0),last_publication(root)))
-   if delay<=0:
-    selected=set(paths);rows=dict(row_edits);notes=[]
-    if coalesce_pending:
-     # Take the existing explicit queue in this same mutation phase. An owned
-     # document step must not postpone all census/headline tables another30min.
-     # Shared documents still use owned hunks;only declared whole-file owners
-     # may publish their complete current bytes. Preserve the normal digest
-     # refusal for every other queued path,including explicit deletions.
-     for name,expected in state.get('paths',{}).items():
-      if name in selected or name in patch_edits or(name in rows and name not in pending_whole_files):continue
-      source=root/name
-      if (expected is None and source.exists())or(expected is not None and(not source.is_file()or digest(source.read_bytes())!=expected)):
-       raise RuntimeError('WK pending publication changed before coalescing: '+name)
-      selected.add(name);rows.pop(name,None)
-     notes=list(state.get('notes',[]))
-    selected=sorted(selected)
-    subject=note.splitlines()[0]if note.startswith('WK: ')else'WK: publish verified lane evidence'
-    commit=commit_selected(root,selected,rows,subject+'\n\n'+note+(''if not notes else'\n\n'+'\n'.join(notes)),patch_edits=patch_edits)
-    expected={}
-    for path in sorted(set(selected)|set(rows)|set(patch_edits)):
-     present=_git(root,'ls-tree','--name-only',commit,'--',path)
-     expected[path]=digest(_git(root,'show',commit+':'+path))if present else None
-    for name in selected:state.setdefault('paths',{})[name]=expected[name]
-    for name in set(rows)|set(patch_edits):
-     # A formerly queued shared document must not later publish foreign rows.
-     # Explicit whole-file owners (e.g.the WK census status) retain their
-     # newer outside-line data with its actual live hash.
-     if name in pending_whole_files:state.setdefault('paths',{})[name]=digest((root/name).read_bytes())
-     else:state.setdefault('paths',{}).pop(name,None)
-    state['committed']=dict(commit=commit,paths=expected,notes=notes);state['last']=now;save(phase,state);return _push(root,phase,state,now)
-  time.sleep(min(20,max(1,delay)))
+ with locked(root)as phase:
+  state=json.loads(phase.read_text());now=time.time()
+  if state.get('committed'):_push(root,phase,state,now)
+  selected=set(paths);rows=dict(row_edits);notes=[]
+  if coalesce_pending:
+   # Take the existing explicit queue in this same mutation phase. An owned
+   # document step includes the queued census/headline tables.
+   # Shared documents still use owned hunks;only declared whole-file owners
+   # may publish their complete current bytes. Preserve the normal digest
+   # refusal for every other queued path,including explicit deletions.
+   for name,expected in state.get('paths',{}).items():
+    if name in selected or name in patch_edits or(name in rows and name not in pending_whole_files):continue
+    source=root/name
+    if (expected is None and source.exists())or(expected is not None and(not source.is_file()or digest(source.read_bytes())!=expected)):
+     raise RuntimeError('WK pending publication changed before coalescing: '+name)
+    selected.add(name);rows.pop(name,None)
+   notes=list(state.get('notes',[]))
+  selected=sorted(selected)
+  subject=note.splitlines()[0]if note.startswith('WK: ')else'WK: publish verified lane evidence'
+  commit=commit_selected(root,selected,rows,subject+'\n\n'+note+(''if not notes else'\n\n'+'\n'.join(notes)),patch_edits=patch_edits)
+  expected={}
+  for path in sorted(set(selected)|set(rows)|set(patch_edits)):
+   present=_git(root,'ls-tree','--name-only',commit,'--',path)
+   expected[path]=digest(_git(root,'show',commit+':'+path))if present else None
+  for name in selected:state.setdefault('paths',{})[name]=expected[name]
+  for name in set(rows)|set(patch_edits):
+   # A formerly queued shared document must not later publish foreign rows.
+   # Explicit whole-file owners (e.g.the WK census status) retain their
+   # newer outside-line data with its actual live hash.
+   if name in pending_whole_files:state.setdefault('paths',{})[name]=digest((root/name).read_bytes())
+   else:state.setdefault('paths',{}).pop(name,None)
+  state['committed']=dict(commit=commit,paths=expected,notes=notes);state['last']=now;save(phase,state);return _push(root,phase,state,now)

@@ -5990,7 +5990,10 @@ tools/eval/whole_image/link_census.py,retired replay controller,"Runs frozen rec
 tools/eval/whole_image/link_entries.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
 tools/eval/whole_image/linked_coverage.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
 tools/eval/whole_image/open_image_watch.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/eval/whole_image/owned_rows.py,publication and raw-retention workflow,Delete the old time gate; keep pending-push recovery and protection of foreign edits.,keep: publish ready work
 tools/eval/whole_image/pipeline.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/eval/whole_image/publication.py,publication and raw-retention workflow,Delete the old time gate; keep pending-push recovery and protection of foreign edits.,keep: publish ready work
+tools/eval/whole_image/publish_step.py,publication and raw-retention workflow,Delete the old time gate; keep pending-push recovery and protection of foreign edits.,keep: publish ready work
 tools/eval/whole_image/rebuild_snapshot.py,current safety control or diagnostic,Rebuilds committed sources for actual compiler regression diagnosis; no mandatory replay.,keep
 tools/eval/whole_image/run.py,current callx preparation or loader,"Delete generated field modules, interface lists and their load gates; callx needs neither.",keep: direct callx route
 tools/eval/whole_image/scope_audit.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
@@ -6013,20 +6016,24 @@ tools/eval/whole_image/scope_ready.py,current callx preparation or loader,"Delet
 tools/eval/whole_image/scope_recompile.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
 tools/eval/whole_image/source-callsite-types.json,retired target-set provenance,Source indirect calls use callx and field prototypes; no compiler target-set consumer remains,delete
 tools/eval/whole_image/source_callsite_types.py,retired target-set provenance,Source indirect calls use callx and field prototypes; no compiler target-set consumer remains,delete
+tools/eval/whole_image/terminal_retention.py,publication and raw-retention workflow,Delete the old time gate; keep pending-push recovery and protection of foreign edits.,keep: publish ready work
 tools/eval/whole_image/test_audit_retained_successes.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
 tools/eval/whole_image/test_batch.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/eval/whole_image/test_cache.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/eval/whole_image/test_census_progress.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
 tools/eval/whole_image/test_compile_results.py,current cache controls,Clock-dependent gzip fixture bytes made exact cache-output checks flaky.,keep: deterministic fixture
 tools/eval/whole_image/test_entry_resume.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+tools/eval/whole_image/test_evidence.py,publication and raw-retention workflow,Delete the old time gate; keep pending-push recovery and protection of foreign edits.,keep: publish ready work
 tools/eval/whole_image/test_function_selection.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/eval/whole_image/test_headline_changes.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/eval/whole_image/test_hub_sources.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/eval/whole_image/test_link_census.py,retired replay control,Producer was deleted with the retired route,delete
 tools/eval/whole_image/test_linked_coverage.py,retired replay control,Producer was deleted with the retired route,delete
+tools/eval/whole_image/test_owned_rows.py,publication and raw-retention workflow,Delete the old time gate; keep pending-push recovery and protection of foreign edits.,keep: publish ready work
 tools/eval/whole_image/test_pending_lane_claim.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
 tools/eval/whole_image/test_per_function_native.py,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
 tools/eval/whole_image/test_pipeline.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/eval/whole_image/test_publication.py,publication and raw-retention workflow,Delete the old time gate; keep pending-push recovery and protection of foreign edits.,keep: publish ready work
 tools/eval/whole_image/test_recovery.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
 tools/eval/whole_image/test_report_module_paths.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
 tools/eval/whole_image/test_restore_unit_inputs.py,host test scratch directory,Tests required a private scratch directory left by a different lane; standard node scratch exists on a fresh worker.,keep: use /var/tmp directly
@@ -6037,6 +6044,7 @@ tools/eval/whole_image/test_scope_class_compile.py,host test scratch directory,T
 tools/eval/whole_image/test_scope_measure.py,retired replay control,Producer was deleted with the retired route,delete
 tools/eval/whole_image/test_scratch_space.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/eval/whole_image/test_source_callsite_types.py,retired target-set provenance,Source indirect calls use callx and field prototypes; no compiler target-set consumer remains,delete
+tools/eval/whole_image/test_terminal_retention.py,publication and raw-retention workflow,Delete the old time gate; keep pending-push recovery and protection of foreign edits.,keep: publish ready work
 tools/eval/whole_image/test_tiers.py,host test scratch directory,Tests required a private scratch directory left by a different lane; standard node scratch exists on a fresh worker.,keep: use /var/tmp directly
 tools/ownership/README.md,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
 tools/ownership/btf_c_enums.h,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf

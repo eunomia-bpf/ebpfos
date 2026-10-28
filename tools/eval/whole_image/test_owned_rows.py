@@ -87,7 +87,7 @@ class OwnedRowTests(unittest.TestCase):
    (r/'shared.md').write_text('| WK | new |\n| RT | staged |\n');git('add','--','shared.md');(r/'shared.md').write_text('| WK | new |\n| RT | working |\n')
    (r/'status.md').write_text('| WK | new |\ncurrent census:64\n');(r/'census.csv').write_text('count\n64\n')
    state=r/'.build/wk-whole-kernel/publication.json';state.parent.mkdir(parents=True);state.write_text(json.dumps(dict(last=0,notes=['census advanced'],paths={n:publication.digest((r/n).read_bytes())for n in ['shared.md','status.md','census.csv']})))
-   with patch.object(publication,'INTERVAL',0):commit=publish(r,[],{n:('| WK |','| WK | new |')for n in ['shared.md','status.md']},'owned step',pending_whole_files=('status.md',),coalesce_pending=True)
+   commit=publish(r,[],{n:('| WK |','| WK | new |')for n in ['shared.md','status.md']},'owned step',pending_whole_files=('status.md',),coalesce_pending=True)
    self.assertEqual(git('show','origin/main:census.csv'),b'count\n64\n');self.assertEqual(git('show','origin/main:status.md'),(r/'status.md').read_bytes());self.assertEqual(git('show','origin/main:shared.md'),b'| WK | new |\n| RT | old |\n')
    self.assertEqual(git('show',':shared.md'),b'| WK | new |\n| RT | staged |\n');self.assertEqual((r/'shared.md').read_bytes(),b'| WK | new |\n| RT | working |\n');self.assertEqual(json.loads(state.read_text())['paths'],{});self.assertEqual(json.loads(state.read_text())['notes'],[])
 
@@ -98,7 +98,7 @@ class OwnedRowTests(unittest.TestCase):
    def git(*args):return subprocess.check_output(['git',*args],cwd=r,stderr=subprocess.DEVNULL)
    git('init','-b','main');git('config','user.email','test@example.invalid');git('config','user.name','control');(r/'census.csv').write_text('count\n0\n');git('add','--','census.csv');git('commit','-m','initial');before=git('rev-parse','HEAD')
    state=r/'.build/wk-whole-kernel/publication.json';state.parent.mkdir(parents=True);state.write_text(json.dumps(dict(last=0,paths={'census.csv':publication.digest((r/'census.csv').read_bytes())})));(r/'census.csv').write_text('count\n64\n')
-   with patch.object(publication,'INTERVAL',0),self.assertRaisesRegex(RuntimeError,'changed before coalescing'):publish(r,[],{},'must refuse',coalesce_pending=True)
+   with self.assertRaisesRegex(RuntimeError,'changed before coalescing'):publish(r,[],{},'must refuse',coalesce_pending=True)
    self.assertEqual(git('rev-parse','HEAD'),before);self.assertFalse((r/'.git/index.lock').exists())
 
  def test_foreign_working_and_staged_rows_and_unrelated_stage_survive(self):
@@ -146,7 +146,7 @@ class OwnedRowTests(unittest.TestCase):
    (r/'data.csv').write_text('count\n0\n');git('add','--','table.md','status.md','data.csv');git('commit','-m','initial');git('init','--bare',str(remote));git('remote','add','origin',str(remote));git('push','-u','origin','main')
    state=r/'.build/wk-whole-kernel/publication.json';state.parent.mkdir(parents=True);state.write_text(json.dumps(dict(last=0,notes=[],paths={n:publication.digest((r/n).read_bytes())for n in ['table.md','status.md','data.csv']})))
    (r/'table.md').write_text('| WK | new |\n| RT | foreign |\n');(r/'status.md').write_text('| WK | new |\n| RT | newer WK status data |\n');(r/'data.csv').write_text('count\n1\n')
-   with patch.object(publication,'INTERVAL',0):commit=publish(r,['data.csv'],{n:('| WK |','| WK | new |')for n in ['table.md','status.md']},'local checked control',pending_whole_files=('status.md',))
+   commit=publish(r,['data.csv'],{n:('| WK |','| WK | new |')for n in ['table.md','status.md']},'local checked control',pending_whole_files=('status.md',))
    queued=json.loads(state.read_text());self.assertEqual(queued['paths'],{'status.md':publication.digest((r/'status.md').read_bytes())})
    self.assertEqual(git('show','origin/main:table.md'),b'| WK | new |\n| RT | old |\n');self.assertEqual(git('rev-parse','origin/main').decode().strip(),commit)
 
@@ -173,7 +173,7 @@ class OwnedRowTests(unittest.TestCase):
    directory=r/'.build/wk-whole-kernel';directory.mkdir(parents=True)
    with (directory/'publication-owned.lock').open('a')as owner:
     fcntl.flock(owner,fcntl.LOCK_EX)
-    with patch.object(publication,'INTERVAL',0):publication.submit(r,['data.csv'])
+    publication.submit(r,['data.csv'])
     self.assertEqual(git('rev-parse','HEAD'),before)
-   with patch.object(publication,'INTERVAL',0):publication.submit(r,['data.csv'])
+   publication.submit(r,['data.csv'])
    self.assertEqual(git('show','origin/main:data.csv'),b'count\n1\n')

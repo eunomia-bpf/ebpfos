@@ -7,8 +7,6 @@ from pathlib import Path
 import subprocess
 import time
 
-INTERVAL = 30 * 60
-
 
 def git_running():
     for entry in Path('/proc').glob('[0-9]*/comm'):
@@ -81,13 +79,6 @@ def locked(root):
         yield path
 
 
-def last_publication(root):
-    # Include manual WK steps and the old publishers, not only this service.
-    rows = git(root, 'log', '-1000', '--format=%ct %s').decode().splitlines()
-    return max((float(row.split(' ', 1)[0]) for row in rows
-                if row.split(' ', 1)[1].lower().startswith('wk:')), default=0)
-
-
 def published(root, paths, revision='origin/main'):
     for path, expected in paths.items():
         path=relative_name(root,path)
@@ -148,7 +139,7 @@ def _push(root, path, state, now):
 
 
 def _flush(root, path, state, now, completed_run=None):
-    # Retry an existing commit's push even during cooldown; never commit twice.
+    # Retry a pending push without making another commit.
     if state.get('committed'):
         _push(root, path, state, now)
         return True
@@ -156,19 +147,12 @@ def _flush(root, path, state, now, completed_run=None):
     if not paths:
         return False
     # An owned-row publisher has a concrete shared-document step pending.
-    # Let it take the next interval rather than repeatedly losing to this
-    # watcher. Kernel releases this lock if that worker exits or is stopped.
+    # The kernel releases its lock if that worker exits or is stopped.
     with state_path(root).with_name('publication-owned.lock').open('a') as priority:
         try:
             fcntl.flock(priority, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             return False
-    # Every WK publisher shares this limit, including completed full runs.
-    # The state timestamp avoids even a Git history read during cooldown.
-    if now-state.get('last', 0) < INTERVAL:
-        return False
-    if now-last_publication(root) < INTERVAL:
-        return False
     # A changed shared file must be submitted again; never overwrite its edits.
     for name, expected in paths.items():
         source = root/name
@@ -185,7 +169,7 @@ def _flush(root, path, state, now, completed_run=None):
     if difference.returncode not in (0, 1):
         raise RuntimeError('WK staged phase comparison failed')
     if difference.returncode == 1:
-        message = 'WK: publish batched lane evidence and verified steps'
+        message = 'WK: publish verified lane evidence'
         notes = list(state.get('notes', []))
         if notes:
             message += '\n\n' + '\n'.join(notes)
@@ -201,8 +185,7 @@ def _flush(root, path, state, now, completed_run=None):
         save(path, state)
         _push(root, path, state, now)
     else:
-        # A completed no-change flush also holds the shared mutation interval.
-        # Otherwise unchanged reporters stage/push again on every watch tick.
+        # Confirm the queued paths are already published before clearing them.
         state['committed'] = dict(commit=git(root, 'rev-parse', 'HEAD').decode().strip(),
                                   paths=dict(paths), notes=list(state.get('notes', [])))
         state['last'] = now

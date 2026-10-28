@@ -43,17 +43,13 @@ def main():
     if not args.selection or not args.receipt:
         parser.error('--selection and --receipt are required for one verified step')
     selection = json.loads(gzip.decompress(args.selection.read_bytes()))
-    from publication import INTERVAL, last_publication, index_ready
+    from publication import index_ready
     from owned_rows import _publish_reserved
     priority = (ROOT / '.build/wk-whole-kernel/publication-owned.lock').open('a')
     fcntl.flock(priority, fcntl.LOCK_EX)
     while True:
         try:
             index_ready(ROOT)
-            delay = last_publication(ROOT) + INTERVAL - time.time()
-            if delay > 0:
-                time.sleep(min(20, delay))
-                continue
             verify_selection(ROOT, selection)
             commit = _publish_reserved(ROOT, selection['paths'], selection['row_edits'], selection['note'],
                 patch_edits={path: value.encode() for path, value in selection.get('patch_edits', {}).items()},

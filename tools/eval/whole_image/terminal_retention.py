@@ -38,7 +38,6 @@ def selection(run):
                 selected_paths=len(records), captured_allocated_bytes=sum(p['allocated_bytes'] for p in records))
 
 
-from publication import INTERVAL as PUBLICATION_INTERVAL
 
 
 def commit_publication(paths):
@@ -95,19 +94,9 @@ def publish_phase(raw):
     return commit_publication(paths)
 
 
-def last_publication():
-    """Persist cooldown across restarts, including the former publisher's commits."""
-    from publication import last_publication as latest
-    marker = ROOT/'.build/wk-whole-kernel/retention-publication-time.json'
-    completed = json.loads(marker.read_text())['completed_at'] if marker.exists() else 0
-    return max(latest(ROOT), completed)
-
-
-
 class PhasePublisher:
     def __init__(self, run):
         self.run = run
-        self.last = last_publication()
         pending = sorted((ROOT/'results').glob('wk-input-retention-phase-*'))
         self.pending = [p for p in pending if p.is_dir() and (p/'phase.json.gz').exists()]
         self.active = None
@@ -127,19 +116,11 @@ class PhasePublisher:
         step = self.active/'steps'/f'{len(list((self.active/"steps").iterdir())):06d}'
         return share(self.run, step, selected)
 
-    def flush(self, now=None):
-        supplied_time = now is not None
-        now = time.time() if now is None else now
-        if not self.pending or now-self.last < PUBLICATION_INTERVAL: return False
+    def flush(self):
+        if not self.pending: return False
         raw = self.pending[0]
-        if publish_phase(raw) is False:  # Shared cooldown retains raw for this phase.
+        if publish_phase(raw) is False:  # A pending push retains the raw phase.
             return False
-        self.last = now if supplied_time else time.time()
-        marker = ROOT/'.build/wk-whole-kernel/retention-publication-time.json'
-        marker.parent.mkdir(parents=True, exist_ok=True)
-        temporary = marker.with_suffix('.tmp')
-        temporary.write_text(json.dumps(dict(completed_at=self.last)))
-        temporary.replace(marker)
         shutil.rmtree(raw)
         self.pending.pop(0)
         if self.active == raw: self.active = None
