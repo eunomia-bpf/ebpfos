@@ -23,3 +23,8 @@ W2,source-import-kvm04,source_execution_pass,1,1,0,6.0,final batched source extr
 W2,source-import-kvm02,host_setup_failure,0,0,0,1.54,fixture bundle treated compiler directory as a guest file; fixed file selection,results/wk-w2-imports/import-kvm-02.log.gz
 W2,source-import-kvm05,source_execution_pass,1,1,0,5.19,final native import spelling and catalog preparation execute Linux source and restore,results/wk-w2-imports/kvm05
 W2,source-import-host-tests,host_test_pass,0,,,,make test passes; source component and import naming focused tests pass,results/wk-w2-imports/make-test.log.gz
+W2,matching-source-kvm,source_execution_pass,1,1,0,5.77,matching native image/IR and referenced-value component extraction execute core Linux source and restore,results/wk-w2-current-build/source-kvm
+W2,referenced-values-tests,host_test_pass,0,,,,make test passes; focused source extraction and native storage declaration tests pass,results/wk-w2-current-build/make-test-02.log.gz
+W2,full-source-clone-route,build_restarted,0,,,,whole-image clone per component repeated unrelated work; replaced by referenced-value cloning,results/wk-w2-current-build
+W2,native-data-visibility,compiler_bug_fixed,0,,,,cut native storage declarations retained hidden visibility after becoming nonlocal; set default import visibility,results/wk-w2-current-build/referenced-source-tests-04.log.gz
+W2,seq-hex-ctlz,native_exception,0,0,0,,unmodified source reaches unsupported LLVM ctlz_zero_undef; entire component remains native,results/wk-w2-current-build/ctlz-codegen.log.gz

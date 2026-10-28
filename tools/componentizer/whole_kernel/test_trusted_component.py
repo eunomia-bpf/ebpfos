@@ -75,3 +75,17 @@ def test_specialized_native_import_stays_native(tmp_path):
     assert result.returncode == 1
     assert 'native import needs its original C register ABI: native' in result.stderr
     assert not (tmp_path/'after.bc').exists()
+
+
+def test_hidden_native_storage_declaration(tmp_path):
+    source = tmp_path/'source.c'
+    source.write_text('__attribute__((visibility("hidden"))) long state; long entry(long x){return state+x;}')
+    ir, output = tmp_path/'source.bc', tmp_path/'after.bc'
+    subprocess.run(['clang-18', '-g', '-O2', '-emit-llvm', '-c', source, '-o', ir], check=True)
+    component = tmp_path/'component.json'
+    component.write_text(json.dumps(dict(members=['entry'], entry_points=['entry'])))
+    subprocess.run([build('whole_kernel/trusted_component.cpp'), ir, component, output], check=True)
+    subprocess.run(['opt-18', '-passes=verify', output, '-disable-output'], check=True)
+    text = subprocess.check_output(['llvm-dis-18', output, '-o', '-'], text=True)
+    declaration = next(line for line in text.splitlines() if line.startswith('@state ='))
+    assert 'external' in declaration.split() and 'hidden' not in declaration

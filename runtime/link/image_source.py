@@ -8,7 +8,9 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
+import tempfile
 
 from .components import Components
 from .image import compile_trusted, prepare
@@ -22,17 +24,26 @@ def compile_components(catalog, source, out, *, extractor, lowering, storage,
     {output} path placeholders. Every command and raw compiler refusal is kept.
     No failed group contributes entries to the publication transaction.
     """
+    with tempfile.TemporaryDirectory(prefix='wk-source-', dir='/var/tmp') as work:
+        return _compile_components(catalog, source, out, Path(work), extractor=extractor,
+            lowering=lowering, storage=storage, driver=driver, packager=packager,
+            codegen=codegen, environment=environment)
+
+
+def _compile_components(catalog, source, out, work, *, extractor, lowering, storage,
+                        driver, packager, codegen, environment):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     (out/'image.tsv').unlink(missing_ok=True)
     source = Path(source).resolve(strict=True)
     description = out/'catalog.json'
     description.write_text(json.dumps(catalog.catalog)+'\n')
-    extraction = [str(extractor), '--catalog', str(source), str(description), str(out)]
+    extraction = [str(extractor), '--catalog', str(source), str(description), str(work)]
     (out/'extract.json').write_text(json.dumps(extraction)+'\n')
     with (out/'extract.log').open('wb') as log:
         subprocess.run(extraction, env={**os.environ, **(environment or {})},
                        stdout=log, stderr=subprocess.STDOUT, check=True)
+    shutil.copyfile(work/'source-status.json', out/'source-status.json')
     extracted_status = {s['index']: s['returncode'] for s in json.loads((out/'source-status.json').read_text())}
     entries, native = [], []
     for ordinal, component in enumerate(catalog.list()):
@@ -51,7 +62,8 @@ def compile_components(catalog, source, out, *, extractor, lowering, storage,
             continue
         description = directory/'component.json'
         description.write_text(json.dumps(component)+'\n')
-        extracted, lowered, bound = (directory/(n+'.bc') for n in ('source', 'lowered', 'bound'))
+        scratch = work/f'component-{ordinal}'
+        extracted, lowered, bound = (scratch/(n+'.bc') for n in ('source', 'lowered', 'bound'))
         commands = [
             ('lower', [str(arg).replace('{input}', str(extracted)).replace('{output}', str(lowered)) for arg in lowering]),
             ('storage', [str(arg).replace('{input}', str(lowered)).replace('{output}', str(bound)) for arg in storage]),
@@ -64,19 +76,22 @@ def compile_components(catalog, source, out, *, extractor, lowering, storage,
                                    stdout=log, stderr=subprocess.STDOUT, check=True)
             roots = [dict(ir=str(bound), function=name, target=name, tier='trusted', component=component)
                      for name in component['entry_points']]
-            compiled = compile_trusted(roots, directory, driver=driver, packager=packager,
+            compiled = compile_trusted(roots, scratch, driver=driver, packager=packager,
                                        codegen=codegen, environment=environment)
         except subprocess.CalledProcessError as error:
             native.append(dict(component=component['id'], members=members,
                                reason='compiler refused component', command=list(map(str, error.cmd)),
                                returncode=error.returncode, logs=str(directory)))
         else:
+            for entry in compiled:
+                entry['object'] = str(directory/Path(entry['object']).name)
             entries.extend(compiled)
         finally:
-            # IR is a regenerable intermediate; retaining one full native
-            # debug inventory per component would exhaust the lane disk.
-            for path in directory.glob('*.bc'):
-                path.unlink()
+            # Keep reusable objects and raw diagnostics; bitcode is scratch.
+            for path in scratch.iterdir():
+                if path.suffix != '.bc':
+                    shutil.copyfile(path, directory/path.name)
+            shutil.rmtree(scratch)
     (out/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
     (out/'native.json').write_text(json.dumps(native, indent=2)+'\n')
     if entries:

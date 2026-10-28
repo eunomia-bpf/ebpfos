@@ -6,6 +6,7 @@
 #include "../native_import_names.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/JSON.h"
@@ -13,9 +14,41 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Transforms/Utils/Cloning.h"
-#include "llvm/Transforms/Utils/ModuleUtils.h"
+#include "llvm/Transforms/Utils/ValueMapper.h"
 #include <set>
 using namespace llvm;
+
+class TrustedReferences : public ValueMaterializer {
+  Module &module;
+public:
+  SmallVector<std::pair<GlobalVariable *, GlobalVariable *>,16> globals;
+  explicit TrustedReferences(Module &module) : module(module) {}
+  Value *materialize(Value *value) override {
+    if (auto *function=dyn_cast<Function>(value)) {
+      auto *copy=Function::Create(function->getFunctionType(),GlobalValue::ExternalLinkage,
+          function->getAddressSpace(),function->getName(),&module);
+      copy->copyAttributesFrom(function);copy->setLinkage(GlobalValue::ExternalLinkage);
+      copy->setComdat(nullptr);copy->setSection("");return copy;
+    }
+    if (auto *global=dyn_cast<GlobalVariable>(value)) {
+      auto *copy=new GlobalVariable(module,global->getValueType(),global->isConstant(),
+          GlobalValue::ExternalLinkage,nullptr,global->getName(),nullptr,
+          global->getThreadLocalMode(),global->getAddressSpace());
+      copy->copyAttributesFrom(global);copy->setComdat(nullptr);
+      copy->setLinkage(GlobalValue::ExternalLinkage);
+      globals.emplace_back(global,copy);return copy;
+    }
+    if (auto *alias=dyn_cast<GlobalAlias>(value)) {
+      if (auto *type=dyn_cast<FunctionType>(alias->getValueType()))
+        return Function::Create(type,GlobalValue::ExternalLinkage,
+            alias->getAddressSpace(),alias->getName(),&module);
+      return new GlobalVariable(module,alias->getValueType(),false,
+          GlobalValue::ExternalLinkage,nullptr,alias->getName(),nullptr,
+          GlobalVariable::NotThreadLocal,alias->getAddressSpace());
+    }
+    return nullptr;
+  }
+};
 
 static int extractComponent(Module *source, const json::Object *component, StringRef outputPath) {
   std::set<std::string> members, entries;
@@ -35,35 +68,38 @@ static int extractComponent(Module *source, const json::Object *component, Strin
     }
   }
   for (auto &name : entries) if (!members.count(name)) return 2;
-  ValueToValueMapTy map;
-  auto module = CloneModule(*source, map, [&](const GlobalValue *value) {
-    if (isa<Function>(value)) return members.count(value->getName().str()) != 0;
-    // Unnamed constants have program-local value semantics. All named Linux
-    // storage remains a declaration for the existing native-storage binder.
-    auto *global = dyn_cast<GlobalVariable>(value);
-    return global && global->isConstant() && global->hasLocalLinkage() &&
-        global->hasGlobalUnnamedAddr();
-  });
-  // These roots describe the original image's boot/assembly inventory. They
-  // are not registrations or assembly definitions in a component object.
-  for (auto name : {"llvm.used", "llvm.compiler.used"})
-    if (auto *global = module->getNamedGlobal(name)) global->eraseFromParent();
-  module->setModuleInlineAsm("");
-  // Drop unrelated declarations/initializers cloned for debug inventories.
-  bool changed;
-  do {
-    changed = false;
-    for (auto it=module->global_begin(); it!=module->global_end();) {
-      auto &global=*it++;global.removeDeadConstantUsers();
-      if (global.use_empty()) {global.eraseFromParent();changed=true;}
+  auto module=std::make_unique<Module>(source->getModuleIdentifier(),context);
+  module->setSourceFileName(source->getSourceFileName());
+  module->setTargetTriple(source->getTargetTriple());module->setDataLayout(source->getDataLayout());
+  if (auto *flags=source->getModuleFlagsMetadata())
+    for (auto *node:flags->operands()) module->getOrInsertNamedMetadata("llvm.module.flags")->addOperand(node);
+  ValueToValueMapTy map;TrustedReferences references(*module);
+  // Materialize only operands reached from these bodies. Cloning the full
+  // image and deleting its unrelated declarations repeats whole-image work
+  // for every small component, even after debug inventories are stripped.
+  for (auto &name:members) {
+    auto *original=source->getFunction(name);
+    auto *copy=cast<Function>(references.materialize(original));map[original]=copy;
+    auto argument=copy->arg_begin();
+    for (auto &value:original->args()) {argument->setName(value.getName());map[&value]=&*argument++;}
+  }
+  for (auto &name:members) {
+    auto *original=source->getFunction(name);SmallVector<ReturnInst *,8> returns;
+    CloneFunctionInto(cast<Function>(map[original]),original,map,
+        CloneFunctionChangeType::DifferentModule,returns,"",nullptr,nullptr,&references);
+  }
+  for (size_t index=0;index<references.globals.size();++index) {
+    auto [original,copy]=references.globals[index];
+    // Only source constants with insignificant addresses can be local
+    // values. Named Linux storage is left for the existing native binder.
+    if (original->hasInitializer() && original->isConstant() &&
+        original->hasLocalLinkage() && original->hasGlobalUnnamedAddr()) {
+      copy->setLinkage(original->getLinkage());
+      copy->setInitializer(cast<Constant>(MapValue(original->getInitializer(),map,RF_None,nullptr,&references)));
     }
-    for (auto it=module->begin(); it!=module->end();) {
-      auto &function=*it++;function.removeDeadConstantUsers();
-      if (function.isDeclaration() && function.use_empty()) {
-        function.eraseFromParent();changed=true;
-      }
-    }
-  } while (changed);
+    SmallVector<std::pair<unsigned,MDNode *>,4> metadata;original->getAllMetadata(metadata);
+    for (auto [kind,node]:metadata) copy->addMetadata(kind,*MapMetadata(node,map,RF_None,nullptr,&references));
+  }
   DIBuilder debug(*module, true);
   for (auto &function : *module) {
     if (!function.isDeclaration()) {
@@ -106,7 +142,8 @@ static int extractComponent(Module *source, const json::Object *component, Strin
       global.getDebugInfo(existing);
       if (existing.empty()) for (auto *description:descriptions) global.addDebugInfo(description);
     }
-    global.setLinkage(GlobalValue::ExternalLinkage);global.setDSOLocal(false);
+    global.setLinkage(GlobalValue::ExternalLinkage);
+    global.setVisibility(GlobalValue::DefaultVisibility);global.setDSOLocal(false);
   }
   debug.finalize();
   // A literal ___ in a native symbol is not a BTF type flavor. Use the
