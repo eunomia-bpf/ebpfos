@@ -1,0 +1,27 @@
+"""Compiler metadata for trusted image transactions, without kernel execution."""
+import shutil
+import subprocess
+
+import pytest
+
+from runtime.link.image import prepare
+
+
+def test_compiler_frames(tmp_path):
+    clang, readelf = shutil.which('clang-18'), shutil.which('llvm-readelf-18')
+    if not clang or not readelf:
+        pytest.skip('requires LLVM 18')
+    source = tmp_path / 'source.c'
+    source.write_text('long body(long v) { volatile long a[4]; a[0]=v; a[3]=v+3; return a[0]+a[3]; }')
+    obj = tmp_path / 'source.o'
+    subprocess.run([clang, '-target', 'bpf', '-O2', '-g', '-fstack-size-section',
+                    '-c', source, '-o', obj], check=True)
+    entries = [dict(object=str(obj), program='root', target='body', tier='trusted')]
+    plan = prepare(entries, tmp_path / 'plan', readelf=readelf)
+    sizes = dict(line.split('\t') for line in (plan.parent/'frames-0.tsv').read_text().splitlines())
+    assert int(sizes['body']) >= 16
+    assert (plan.parent/'object-0.o').resolve() == obj
+    # Missing compiler records must not silently give a trusted frame size of zero.
+    subprocess.run([clang, '-target', 'bpf', '-O2', '-g', '-c', source, '-o', obj], check=True)
+    with pytest.raises(ValueError, match='lacks compiler stack sizes'):
+        prepare(entries, tmp_path / 'missing', readelf=readelf)

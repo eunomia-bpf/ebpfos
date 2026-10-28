@@ -1,0 +1,5 @@
+workload,matched,coverage
+busybox,True,module_fixture_only
+syscalls,True,module_fixture_only
+page-faults,True,module_fixture_only
+context-switches,True,module_fixture_only

@@ -1,0 +1,15 @@
+{
+  "item": "W5",
+  "inputs": "/workspaces/wk-inputs/w2",
+  "image": "/workspaces/v-inputs/l1/bzImage",
+  "scope": "cgroup syscall fixture; no whole-kernel performance claim",
+  "loader": "runtime/link/image_link.c --cgroup",
+  "programs": "runtime/tests/cgroup_entry_versions.bpf.c",
+  "probe": "runtime/tests/image_canary_probe.c",
+  "test": "runtime/tests/test_image_canary_kvm.py",
+  "whole_kernel_evaluation_complete": false,
+  "blocker": "no complete W2 image for matched whole-kernel, livepatch and sched_ext comparisons",
+  "target_btf_id": {
+    "__x64_sys_getpgid": 28182
+  }
+}

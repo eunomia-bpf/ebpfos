@@ -1,0 +1,8 @@
+item,run,result,kvm_runs,published_trusted_entries,published_verified_entries,seconds,reason,raw
+W2,kvm01,host_setup_failure,0,0,0,1.31,guest packager lacked parent directories,results/wk-w2/kvm01
+W2,kvm02,cleanup_failure,1,3,1,5.5,transaction and restore worked; target-module retirement was still pending,results/wk-w2/kvm02
+W2,kvm03,fixture_pass,1,3,1,5.95,whole-image item remains blocked,results/wk-w2/kvm03
+W2,whole-image,blocked,0,,,,compiled dependency closure and source ABI preparation remain unresolved; minimal component packaging is L2,experiments/wk-whole-kernel/entry-preparation-final-20261027/whole-image.csv
+W2,kvm04,fixture_pass,1,3,1,6.05,cgroup-enabled loader; global module transactions and restoration,results/wk-w2/kvm04
+W2,kvm05,fixture_pass,1,5,1,13.65,also runs a command with no arguments,results/wk-w2/kvm05
+W2,kvm06,fixture_pass,1,5,1,6.28,final loader including explicit target BTF IDs,results/wk-w2/kvm06

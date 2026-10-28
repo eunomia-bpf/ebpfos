@@ -1,0 +1,67 @@
+{
+  "kernel_image": "/workspaces/v-inputs/l1/bzImage",
+  "loader": "/workspaces/wk-inputs/w2/image-link",
+  "bundle": "/workspaces/wk-inputs/w2/trusted",
+  "module": "entry_link_fixture",
+  "coverage": "module_fixture_only",
+  "files": {
+    "fixture.ko": "/workspaces/wk-inputs/w2/fixture.ko",
+    "low-level": "/workspaces/wk-inputs/w2/low-level"
+  },
+  "setup": [
+    "/bin/busybox insmod /fixture.ko"
+  ],
+  "workloads": [
+    {
+      "name": "busybox",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+      ]
+    },
+    {
+      "name": "syscalls",
+      "argv": [
+        "/low-level",
+        "syscall"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ],
+      "elapsed_column": 3,
+      "operations": 32769,
+      "unit": "ns/syscall-workload-operation"
+    },
+    {
+      "name": "page-faults",
+      "argv": [
+        "/low-level",
+        "page-fault"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "context-switches",
+      "argv": [
+        "/low-level",
+        "context-switch"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "item": "W3",
+  "whole_kernel_complete": false,
+  "blocker": "W2 has no complete whole-image transaction; these workloads exercise the runner with module fixture bindings only"
+}

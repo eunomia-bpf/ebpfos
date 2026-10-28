@@ -1,0 +1,3 @@
+item,run,result,kvm_runs,seconds,reason,raw
+W3,kvm01,runner_fixture_pass,2,17.79,separate native/linked guests; no whole-kernel or compiled low-level execution claim,results/wk-w3/kvm01
+W3,whole-kernel,blocked,0,,complete whole-image transaction is unavailable (W2),experiments/wk-whole-kernel/w2/runs.csv

@@ -39,10 +39,10 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | X3 | Options E and F on by default, with the options each function relies on recorded | U |
 | X4 | Remaining verifier-failure classes, largest first, one upstreamable rule each | U |
 | W1 | **Done.** Privileged trusted load path: rewriting and fixups without the safety proof, with the tier recorded; [code and KVM evidence](../experiments/wk-whole-kernel/w1/analysis.md) | WK |
-| W2 | Every compiled function linked in place as eBPF through L1, in one transaction, then restored | WK |
-| W3 | Boot, BusyBox and the evaluation workloads running on the eBPF kernel, compared with native Linux for output and per-call cost | WK |
-| W4 | The page-fault, context-switch and syscall C paths running as eBPF | WK |
-| W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance | WK |
+| W2 | Every compiled function linked in place as eBPF through L1, in one transaction, then restored. **Blocked:** the transaction loader works in KVM; whole-image component packaging and dependency/ABI entry preparation remain incomplete ([lane CSV](../experiments/wk-whole-kernel/w2/runs.csv)). | WK |
+| W3 | Boot, BusyBox and the evaluation workloads running on the eBPF kernel, compared with native Linux for output and per-call cost. **Blocked:** the separate-boot comparison runner works in KVM; a complete W2 image is unavailable ([lane CSV](../experiments/wk-whole-kernel/w3/runs.csv)). | WK |
+| W4 | The page-fault, context-switch and syscall C paths running as eBPF. **Blocked:** retained source compilation stops at privileged instructions, exception recovery and CPU/context storage; new KOperations remain deferred ([lane CSV](../experiments/wk-whole-kernel/w4/runs.csv)). | WK |
+| W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance. **Blocked:** the cgroup canary works in KVM; matched whole-kernel/livepatch/sched_ext evaluation needs the complete W2 image ([lane CSV](../experiments/wk-whole-kernel/w5/runs.csv)). | WK |
 | F1 | **Done:** local two-version obligations, live admission and same-table staged composition in Lean; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** retained rollback availability and runnable return, state-transfer histories and explicit mixed trust in Lean; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | Three instances: eBPFOS (each rule mapped to its code), an in-process shared-memory system, and a distributed rolling upgrade | FORMAL |

@@ -1,0 +1,11 @@
+{
+  "item": "W4",
+  "source_run": "results/wk-20261027T160117Z",
+  "scope": "retained compiler blockers; no new compiler or KVM run",
+  "functions": [
+    "do_syscall_64",
+    "__switch_to",
+    "do_user_addr_fault"
+  ],
+  "new_koperations": "deferred by staged plan"
+}

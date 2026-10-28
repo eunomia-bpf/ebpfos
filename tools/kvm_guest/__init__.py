@@ -162,6 +162,7 @@ def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=()
     for name in ['bin','dev','proc','sys','output','trace','tmp']:(fs/name).mkdir()
     shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
     for name,source in files.items():
+        (fs/name).parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(source,fs/name);(fs/name).chmod(0o755)
     (fs/'init').write_text('''#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev

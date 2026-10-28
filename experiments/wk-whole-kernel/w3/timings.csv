@@ -1,0 +1,9 @@
+arm,workload,returncode,nanoseconds,operations,ns_per_operation,unit,coverage
+native,busybox,0,,,,,module_fixture_only
+native,syscalls,0,1868941,32769,57.03381244468858,ns/syscall-workload-operation,module_fixture_only
+native,page-faults,0,,,,,module_fixture_only
+native,context-switches,0,,,,,module_fixture_only
+linked,busybox,0,,,,,module_fixture_only
+linked,syscalls,0,1834651,32769,55.98739662485886,ns/syscall-workload-operation,module_fixture_only
+linked,page-faults,0,,,,,module_fixture_only
+linked,context-switches,0,,,,,module_fixture_only

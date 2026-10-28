@@ -1,0 +1,4 @@
+item,run,result,kvm_runs,seconds,reason,raw
+W5,kvm01,canary_fixture_pass,1,5.13,per-cgroup syscall selection; native peer; rollback after command status 7,results/wk-w5/kvm01
+W5,whole-kernel-evaluation,blocked,0,,complete W2 image unavailable for matched livepatch/sched_ext/whole-kernel prices,experiments/wk-whole-kernel/w2/runs.csv
+W5,kvm02,canary_fixture_pass,1,5.1,explicit load/link target BTF ID; per-cgroup selection and rollback,results/wk-w5/kvm02
