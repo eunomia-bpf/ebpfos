@@ -38,7 +38,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | X2 | Field-range facts as BTF tags  **Blocked:** no closed all-writer proof or production field-range tags.| U |
 | X3 | Options E and F on by default, with the options each function relies on recorded | U |
 | X4 | Remaining verifier-failure classes, largest first, one upstreamable rule each | U |
-| W1 | Privileged trusted load path: rewriting and fixups without the safety proof, with the tier recorded | WK |
+| W1 | **Done.** Privileged trusted load path: rewriting and fixups without the safety proof, with the tier recorded; [code and KVM evidence](../experiments/wk-whole-kernel/w1/analysis.md) | WK |
 | W2 | Every compiled function linked in place as eBPF through L1, in one transaction, then restored | WK |
 | W3 | Boot, BusyBox and the evaluation workloads running on the eBPF kernel, compared with native Linux for output and per-call cost | WK |
 | W4 | The page-fault, context-switch and syscall C paths running as eBPF | WK |

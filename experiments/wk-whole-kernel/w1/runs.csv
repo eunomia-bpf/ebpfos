@@ -1,0 +1,6 @@
+item,run,result,verified_programs,trusted_programs,native_programs,checks_passed,seconds,reason,raw
+W1,kvm02,fail,1,4,0,50,52.13,native fixture used a static vmlinux BTF function,results/wk-w1-20261028/kvm02/trusted-load
+W1,kvm03,fail,1,4,1,55,27.46,guest lacked /bin/sh for system(bpftool),results/wk-w1-20261028/kvm03/trusted-load
+W1,kvm04,fail,1,4,1,56,43.38,host parser expected optional program names,results/wk-w1-20261028/kvm04/trusted-load
+W1,kvm05,fail,1,4,1,56,31.01,host parser expected optional program names,results/wk-w1-20261028/kvm05/trusted-load
+W1,kvm06,pass,1,4,1,56,27.37,,results/wk-w1-20261028/kvm06/trusted-load

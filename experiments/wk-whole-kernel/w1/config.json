@@ -1,0 +1,24 @@
+{
+  "item": "W1",
+  "kernel_source_base": "68eb6cac071c1c1097ebf07e077fc727952f1356",
+  "kernel_patch": "privileged trusted load, upstream verifier and JIT preparation",
+  "kernel_image": "/workspaces/wk-inputs/w1/bzImage",
+  "kernel_config": "/workspaces/wk-inputs/w1/kernel.config",
+  "kernel_image_sha256": "9387a367e2d0d7bb05b58153528b5401022b94d22d526094ab1bf4065b4b32c4",
+  "kernel_build": [
+    "make",
+    "-C",
+    "/workspaces/wk-inputs/w1/kernel-source",
+    "O=/var/tmp/ebpfos-wk/w1/kernel",
+    "LLVM=-18",
+    "PAHOLE=/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+    "-j2",
+    "bzImage",
+    "modules"
+  ],
+  "host_test": "make test PYTHON=/workspaces/wk-inputs/w1/venv/bin/python",
+  "guest_test": "EBPFOS_TRUSTED_LOAD_INPUTS=/workspaces/wk-inputs/w1 /workspaces/wk-inputs/w1/venv/bin/python -m pytest --guest --kernel-image=/workspaces/wk-inputs/w1/bzImage --guest-results=results/wk-w1-20261028/kvm06 runtime/tests/test_trusted_load_kvm.py",
+  "module_source": "runtime/tests/trusted_load_fixture.c",
+  "module_makefile": "obj-m := trusted_load_fixture.o",
+  "scope": "trusted load and preparation fixtures; no whole-kernel execution claim"
+}
