@@ -37,6 +37,14 @@ incomplete. Candidates grant no write authority and do not populate
 `owned_types_complete` and `replaceable` remain false. Omitting BTF/ELF preserves
 the original discovery output.
 
+The catalog's `imports` also retain direct calls to external LLVM declarations
+and declared operations-table methods whose bodies are absent from the image.
+`declaration_imports` lists that subset; LLVM intrinsics are excluded. These
+names describe dependencies that still need a binding, not verified providers
+or complete closure. `call_sites` counts defined direct calls, external direct
+calls, intrinsics, assembly, aliases and indirect calls (absent classes have no
+entry). The same fields are available through the library and `components list`.
+
 ## Object and library
 
 One ELF object contains one program per catalog member. Its program sections

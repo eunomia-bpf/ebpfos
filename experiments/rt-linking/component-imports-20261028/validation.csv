@@ -1,0 +1,6 @@
+check,count,passed,lost,scope
+host_component_controls,7,7,0,host IR and command controls; no execution admission
+component_fields_except_imports_equal,1484,1484,0,paired image catalogs
+function_records_equal,34170,34170,0,exact records including units and bodies
+old_frozen_names,3707,3707,0,discovery name coverage
+current_frozen_names,1997,1997,0,discovery name coverage

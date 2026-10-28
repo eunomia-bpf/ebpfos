@@ -1,0 +1,5 @@
+kind,components,affected_components,added_imports,unique_declaration_imports,members_before,members_after,entry_points_before,entry_points_after,replaceable_components
+object,972,115,428,359,34170,34170,22419,22419,0
+operations,369,8,23,20,2164,2164,1226,1226,0
+subsystem,86,37,387,359,34170,34170,20299,20299,0
+syscalls,57,2,2,2,1388,1388,371,371,0

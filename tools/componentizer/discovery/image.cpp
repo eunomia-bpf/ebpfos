@@ -3,6 +3,7 @@
 #include "component_graph.h"
 #include "llvm/ADT/SmallString.h"
 #include "llvm/IR/DebugInfoMetadata.h"
+#include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -35,6 +36,7 @@ static cl::opt<std::string> elfPath("elf", cl::desc("native ELF for the BTF poin
 struct FunctionInfo {
   std::string name, file, unit;
   Names units;
+  Names externalCallees;
   bool body = false, addressTaken = false;
   unsigned indirect = 0, assembly = 0;
 };
@@ -42,7 +44,7 @@ struct Component {
   std::string id, kind;
   std::set<unsigned> seeds;
   json::Array bindings, tables;
-  Names objects, declarations;
+  Names objects, declarations, externalMethods;
 };
 static std::string source(const DIFile *file) {
   if (!file) return "";
@@ -118,6 +120,7 @@ int main(int argc, char **argv) {
     }
   }
   std::map<std::string, Component> components;
+  std::map<std::string, int64_t> callSites;
   auto component = [&](const std::string &kind, const std::string &name) -> Component & {
     std::string id = kind + ":" + name;
     auto [it, added] = components.try_emplace(id);
@@ -139,6 +142,7 @@ int main(int argc, char **argv) {
             c.bindings.push_back(json::Object{{"table",global.getName()},{"type",type},
               {"slot",field},{"function",function->getName()},{"defined",found != definitions.end()}});
             if (found != definitions.end()) c.seeds.insert(found->second);
+            else if (!function->isIntrinsic()) c.externalMethods.insert(function->getName().str());
           } else if (isa<ConstantAggregate>(slot))
             for (unsigned index = 0;index < slot->getNumOperands();++index)
               slots(cast<Constant>(slot->getOperand(index)),field + "." + std::to_string(index));
@@ -184,11 +188,17 @@ int main(int argc, char **argv) {
         if (!functions[real].unit.empty()) functions[caller].units.insert(functions[real].unit);
       }
       if (auto *call = dyn_cast<CallBase>(&instruction)) {
-        if (call->isInlineAsm()) {++functions[caller].assembly;continue;}
+        if (call->isInlineAsm()) {++callSites["assembly"];++functions[caller].assembly;continue;}
         auto *target = dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts());
         if (target) {
-          if (auto found = definitions.find(target);found != definitions.end()) edges[caller].insert(found->second);
+          if (auto found = definitions.find(target);found != definitions.end()) {
+            ++callSites["defined_direct"];edges[caller].insert(found->second);
+          } else {
+            ++callSites[target->isIntrinsic() ? "intrinsic" : "external_direct"];
+            if (!target->isIntrinsic()) functions[caller].externalCallees.insert(target->getName().str());
+          }
         } else {
+          ++callSites[isa<GlobalAlias>(call->getCalledOperand()->stripPointerCasts()) ? "alias" : "indirect"];
           // This is an over-approximation, not a closed target-set proof.
           // Address-taken functions also have external incoming paths below.
           ++functions[caller].indirect;
@@ -237,19 +247,23 @@ int main(int argc, char **argv) {
       auto &c = *selected[index];std::set<unsigned> members = c.seeds;
       for (unsigned id = 0;id < owner.size();++id) if (owner[id] == int(index)) members.insert(id);
       Names memberNames,entryNames,imports,inlineNames;unsigned indirect = 0,assembly = 0;
+      Names declarations = c.externalMethods;
       for (auto id : members) {
         memberNames.insert(functions[id].name);indirect += functions[id].indirect;assembly += functions[id].assembly;
         bool outside = llvm::any_of(callers[id], [&](unsigned from){return !members.count(from);});
         if (outside || (c.seeds.count(id) && (c.kind == "operations" || c.kind == "syscalls" || roots.count(id))))
           entryNames.insert(functions[id].name);
         for (auto target : edges[id]) if (!members.count(target)) imports.insert(functions[target].name);
+        declarations.insert(functions[id].externalCallees.begin(),functions[id].externalCallees.end());
         for (auto holder : holders[id]) if (!members.count(holder)) {
           entryNames.insert(functions[holder].name);inlineNames.insert(functions[holder].name);
         }
       }
+      imports.insert(declarations.begin(),declarations.end());
       json::Object result{{"id",c.id},{"kind",c.kind},{"members",strings(memberNames)},
         {"entry_points",strings(entryNames)},{"inline_callers",strings(inlineNames)},
-        {"imports",strings(imports)},{"bindings",std::move(c.bindings)},
+        {"imports",strings(imports)},{"declaration_imports",strings(declarations)},
+        {"bindings",std::move(c.bindings)},
         {"operations_tables",std::move(c.tables)},
         {"build_objects",strings(c.objects)},{"build_declarations",strings(c.declarations)},
         {"open_indirect_calls",int64_t(indirect)},{"assembly_sites",int64_t(assembly)},
@@ -263,7 +277,9 @@ int main(int argc, char **argv) {
   json::Array declarations;
   for (auto &f : functions) declarations.push_back(json::Object{{"function",f.name},{"file",f.file},
     {"unit",f.unit},{"units",strings(f.units)},{"body",f.body}});
-  json::Object result{{"schema",1},
+  json::Object callCounts;
+  for (auto &[kind, count] : callSites) callCounts[kind] = count;
+  json::Object result{{"schema",1},{"call_sites",std::move(callCounts)},
     {"source_root",sourceRoot.getValue()},
     {"graph_scope","IR calls and debug inline scopes; signature over-approximation for open indirect calls"},
     {"components",std::move(output)},{"functions",std::move(declarations)},

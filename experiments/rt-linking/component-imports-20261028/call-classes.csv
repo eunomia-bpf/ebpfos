@@ -1,0 +1,7 @@
+rank,class,call_sites,baseline_status
+1,intrinsic,726929,LLVM intrinsic; no external symbol import
+2,defined_direct,60344,represented in graph
+3,assembly,32837,reported assembly; native targets unresolved
+4,indirect,3468,reported open; target-set overapproximation
+5,external_direct,650,omitted from component imports
+6,alias,0,no alias call sites observed

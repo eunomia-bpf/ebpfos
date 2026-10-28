@@ -114,6 +114,41 @@ int main() {
     subprocess.run([binary], check=True)
 
 
+def test_external_calls_and_table_methods_remain_imports(reader, tmp_path):
+    source = tmp_path/'imports.c'
+    source.write_text('''
+struct dependency_ops { int (*run)(unsigned); int (*other)(unsigned); };
+extern int outside(unsigned);
+extern int external_method(unsigned);
+extern int unused(unsigned);
+__attribute__((noinline)) static int helper(unsigned n) { return outside(n); }
+int method(unsigned n) { return helper(n) + __builtin_popcount(n); }
+const struct dependency_ops table = {method, external_method};
+long sys_one(void) { return outside(1); }
+long (*const sys_call_table[])(void) = {sys_one};
+''')
+    ir = tmp_path/'imports.bc'
+    subprocess.run(['clang-18', '-g', '-O1', '-emit-llvm', '-c', source, '-o', ir], check=True)
+    catalog = Components(json.loads(subprocess.check_output([reader, ir, '--source-root', tmp_path])))
+    component = catalog.get('operations:table')
+    assert component['members'] == ['helper', 'method']
+    assert component['entry_points'] == ['method']
+    assert component['imports'] == component['declaration_imports'] == ['external_method', 'outside']
+    assert not next(b for b in component['bindings'] if b['function'] == 'external_method')['defined']
+    assert catalog.get('syscalls:imports.c')['declaration_imports'] == ['outside']
+    assert catalog.catalog['call_sites']['external_direct'] == 2
+    assert catalog.catalog['call_sites']['defined_direct'] == 1
+    assert catalog.catalog['call_sites']['intrinsic'] > 0
+    assert all(not f['function'].startswith('llvm.') for f in catalog.catalog['functions'])
+    assert all('unused' not in c['imports'] for c in catalog.list())
+    assert not component['replaceable'] and not component['owned_types_complete']
+    catalog.report(tmp_path/'out')
+    result = subprocess.check_output([
+        'python3', ROOT/'tools/rt.py', 'components', 'list',
+        '--catalog', tmp_path/'out/catalog.json.gz', '--name', 'operations:table'])
+    assert json.loads(result)['declaration_imports'] == ['external_method', 'outside']
+
+
 def test_configured_make_expansion_and_compiled_inline_units(reader, tmp_path):
     tree = tmp_path/'source'
     directory = tree/'fs/demo'
@@ -143,7 +178,7 @@ __attribute__((always_inline)) static inline int inline_value(int n) {
 }
 ''')
     sources = {
-        'first.c': '#include "../../common.h"\nint first(int n) { return inline_value(n); }\n',
+        'first.c': '#include "../../common.h"\nextern int external(int);\nint first(int n) { return external(inline_value(n)); }\n',
         'second.c': '#include "../../common.h"\nint second(int n) { return inline_value(n) - 1; }\n',
         'forbidden.c': 'int forbidden(void) { return 0; }\n',
         'nested/leaf.c': 'int leaf(void) { return 1; }\n',
@@ -165,6 +200,7 @@ __attribute__((always_inline)) static inline int inline_value(int n) {
     assert {'first', 'second', 'leaf'} <= set(driver['members'])
     assert 'forbidden' not in driver['members']
     assert driver['build_objects'] == ['fs/demo/first.o', 'fs/demo/nested/leaf.o', 'fs/demo/second.o']
+    assert driver['declaration_imports'] == ['external']
     assert catalog.get('kconfig:CONFIG_EXTRA')['build_objects'] == ['fs/demo/second.o']
     assert not any(c['id'] == 'kconfig:CONFIG_DISABLED' for c in catalog.list())
     assert catalog.catalog['kconfig_features_complete']
