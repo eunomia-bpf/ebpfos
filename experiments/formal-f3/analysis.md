@@ -1,5 +1,40 @@
 # F3: three running-system instances
 
+The fair-response instance extension is merged in
+`6b56df26c3ccd0534fdfc205c50d3ee06876de75`. PluginHost/Progress.lean constructs
+a real direct old-object read between preparation and abort, followed by a
+response and identifier reuse. Its chosen infinite schedule has gap two and
+initial fuel three, so the observed response is before transition six. The
+old call remains active at response and its field remains 11. Later execution
+reuses the identifier while the first episode's ghost completion remains true.
+This is a proved model schedule, not a bound on POSIX or Linux scheduling.
+
+EBPFOS/Progress.lean derives the scalar body's obligations from existing
+LLVM/ELF certificates while keeping native cold-step progress and scheduling
+explicit. Each rule names its concrete controller counterpart or ghost
+observation. The distributed resource instance retains separate drain/storage/
+network assumptions; no eventual message delivery follows from controller
+fairness in the shared-memory model.
+
+The new native Examples/control_progress.c prepares and privately aborts twice
+with the same identifier while an original blocking operation waits between
+direct reads. Both responses occur before the host releases that operation,
+which returns 22. Synchronization is part of this original workload; no version
+or permission test is added to it. This is an execution illustration with an
+explicit C/compiler interface, not a native controller instruction-count proof.
+
+`make formal` passes. Full root tests passed under
+`results/formal-fair-progress/make-test.log`: 1,579 host tests, seven skips,
+67 deselections, 346 supported lit cases and 201 unsupported. No owned
+host/compiler test path changed afterwards; the standalone native example
+builds with -Wall -Wextra -Werror and passes KVM. Full current proofs and the
+object/TCP/retained-field/control-progress examples pass together under
+`results/formal-fair-instances/instances/`, with all five statuses zero.
+control-progress.log.gz records both abort responses before operation release.
+fair-config.json retains the source/runtime recipe and new native build.
+No Linux scheduling bound, blocked-call termination or distributed liveness
+claim is inferred from these runs.
+
 The physical-memory instances are merged in
 `bf4f07aa10028ae36b4c91f2ff72f172b2273619`. PluginHost/Memory.lean realizes
 promotion, factory upgrade and newborn-object creation in one physical heap,
