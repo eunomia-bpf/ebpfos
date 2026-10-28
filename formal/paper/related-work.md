@@ -211,6 +211,9 @@ rollback availability. Keep those distinctions in the paper's claims.
 The LaTeX section now uses the eleven-round assessment, including the bigger
 running-system contribution and its implementation boundary. F1 supplies
 local own/peer invariants, incremental admission and joined staged composition;
-F2 supplies retained return and mixed trust. The two native examples do not
-discharge the eBPFOS executing-code bridge. These changes update the proof
+F2 supplies retained return and mixed trust. The new eBPFOS scalar fragment
+adds LLVM/ELF instruction/source certificates and a scoped-entry bridge,
+checked before deployment and exercised in the kernel. The two native examples
+do not supply C/compiler bridges; arbitrary kernel bodies and native platform
+interfaces retain their stated obligations. These changes update the proof
 status, not RELWORK's readings or its bounded search result.

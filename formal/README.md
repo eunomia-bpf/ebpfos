@@ -137,7 +137,7 @@ This is a restricted verified-body instance, not whole-kernel verification.
 
 ## Remaining instance and liveness obligations
 
-- Discharge the eBPFOS executing-code bridge, complete source/inline/indirect
+- Extend the scalar eBPFOS bridge to general bodies, complete source/inline/indirect
   footprints, concrete stack/lifetime correspondence and the Linux memory
   model. The sequentially consistent calculus alone cannot establish them.
 - Instantiate the stronger results on real kernel changes and evaluate static

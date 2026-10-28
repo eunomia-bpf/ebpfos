@@ -22,3 +22,5 @@ F3,scalar_source_isa,passed,results/formal-f3-scalar-proofs/proof/formal-build.l
 F3,scalar_kernel_execution,passed,results/formal-f3-scalar-callable/scalar/controller.stdout.gz,Verified JIT leaves coexist in separate cgroups; upgrade and retained return succeed while the native peer keeps its original results
 F3,scalar_full_test,passed,results/formal-f3-scalar-callable/make-test.log,Full make test passed; source/ISA fragment also passes make formal and actual kernel execution
 F3,merged_instances,passed,cd4d7e803f,Source/ISA and scoped-entry certificates merged; make formal and make test pass; verified scalar kernel coexistence/upgrade/return and native plugin/distributed executions pass in KVM
+F4,scalar_paper_host,passed,/var/tmp/ebpfos-formal/paper-scalar.log,Paper includes checked scalar source/ISA and scoped-entry theorems plus precise native platform assumptions
+F4,scalar_paper_guest,passed,results/formal-f4-scalar/paper/status.txt.gz,Updated paper and full proof project compile in KVM; kernel scalar execution is separately retained under formal-f3-scalar-callable

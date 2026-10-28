@@ -9,6 +9,11 @@ Build the paper here with `make TECTONIC=tectonic`. Output defaults to
 and copies the PDF only after success; an older PDF cannot masquerade as this
 build's output. No generated PDF or TeX cache is committed.
 
+The eBPFOS instance includes compiler-emitted scalar instruction/source
+certificates and a scoped-entry bridge, exercised in the kernel. Native
+extraction, JIT and lifecycle contracts remain explicit; arbitrary kernel
+bodies are outside that checked fragment.
+
 The related-work section uses RELWORK's supplied primary-source assessment,
 including its reading limits. `related-work.md` preserves the handoff. The
 host repository's `docs/related-work/` contains the search rounds and full table.

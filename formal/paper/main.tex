@@ -301,9 +301,11 @@ memory safety, and explicit contracts for the other tiers, executions retain
 memory safety, configuration consistency, the shared invariant and per-scope
 refinement.
 \end{theorem}
-The bridge is an exposed compiler/verifier obligation. The current eBPFOS
-instance has not discharged it; the theorem does not turn differential effects
-or an unverified native body into a semantics-preservation proof.
+The bridge is an exposed compiler/verifier obligation. The eBPFOS scalar fragment below discharges instruction/source and scoped-entry
+refinement for its selected bodies. The native platform and extraction
+interfaces remain explicit contracts. Arbitrary bodies still require their
+own certificates; neither differential effects nor an unverified native body
+becomes a universal semantics-preservation proof.
 
 \section{Mixed trust}
 A verified component's body proof does not constrain an arbitrary native writer
@@ -335,13 +337,56 @@ entry publication, saved generations and retirement are in
 \texttt{function\_entries.c} and \texttt{function\_lifetime.h}.
 The component loader invokes the normal verifier. The source effect comparison
 and typed field authority are link/admission mechanisms.
-These correspondences do not instantiate the executing-code bridge.
-In particular, complete source/inline/indirect footprints, peer representation
-proofs, general observation-preserving commutation, concrete dependency leases,
-migration populations and weak-memory correspondence remain open.
+These correspondences alone do not instantiate the executing-code bridge.
+The checked scalar fragment supplies the selected bodies' source/ISA and
+scoped-entry simulation; broader source/inline/indirect footprints, peer
+representation proofs, general commutation, concrete dependency leases,
+migration populations and weak-memory correspondence require more work.
 The original saved population is retained specially; arbitrary later historical
 generations are not automatically protected after retirement. The source map
 states this gap instead of claiming unconditional historical return.
+
+\begin{theorem}[Compiled scalar leaves and scoped entry histories]
+\lean{Replacement.EBPFOS.Scalar.scalar_trace}.\quad
+Every execution of an instruction-certified scalar leaf preserves every memory
+address and refines its constant-return source. A complete instruction run
+exists for every initial register value and heap
+(\lean{Replacement.EBPFOS.Scalar.scalar_terminates}).
+\lean{Replacement.EBPFOS.certified_entry_guarantees} maps its instruction
+history to scoped operation commands and the running-system guarantees.
+\end{theorem}
+The supported whole-function class is a constant-returning LLVM definition,
+compiled to a nonnegative MOV64 immediate or a zero-extending MOV32 followed
+by EXIT. The shared LLVM effects tool reads the source definition and complete
+ELF function extent. It emits the instruction fields and source result; Lean
+checks the certificate before deployment. Other executable source instructions,
+extra binary instructions, wrong results and unsupported immediates acquire
+no certificate. The compiler tool is a functional translation validator, not
+another kernel safety verifier. The ordinary verifier still admits the object.
+The generated family has a checked certificate
+(\lean{Replacement.EBPFOS.CertifiedLeaves.deployed_certificate}) and local
+contracts (\lean{Replacement.EBPFOS.CertifiedLeaves.deployed_local_contracts}).
+These hold for arbitrary accepted data, rather than sampled return values.
+
+The native-callable global subprograms retain the Linux entry names. Separate
+load anchors make them reachable to the normal verifier; the entry link calls
+the named subprogram directly, so those anchors add no call to the patched
+Linux path. LLVM parsing/object extraction and the C frontend, the x86 JIT,
+and native ABI, boundary and lifetime mechanisms remain trusted interfaces.
+The proof derives admissibility for the selected body's instructions, rather
+than assuming it as an instruction-step premise. It does not prove all native
+kernel instructions or silently remove surrounding-code contracts.
+
+The kernel experiment loads both versions in the verified tier, co-runs them
+in separate cgroups, upgrades one scope and returns to its retained old code.
+The other scope keeps its generation and a native peer keeps its results.
+The current Lean project also builds in KVM on the full development kernel.
+Lake segfaulted in the minimal entry-link kernel, so proof compilation and
+actual BPF execution use separate guests. A first program layout passed the
+verifier but failed linking with a prototype mismatch; using the existing
+named-subprogram ABI fixed it without weakening the check. Raw failures and
+the successful run remain recorded. This is a restricted verified-body
+instance under explicit native platform contracts, not whole-kernel verification.
 
 \paragraph{In-process shared memory.}
 \lean{Replacement.Plugin.tenant_guarantees} applies local certificates to
@@ -390,9 +435,11 @@ and guest runs exercise separate concerns and are not substituted for proofs.
 The native examples are native/trusted illustrations rather than verified-tier
 instances. Their build recipes and exact limits live with the instance sources.
 
-The eBPFOS executing-code bridge remains blocked. Consequently this paper
-reports checked sufficient conditions and model instances, not a completed
-static checker for arbitrary changed Linux code. It also makes no universal
+The eBPFOS scalar instruction/source and entry bridge is checked and exercised
+in the kernel. Extending it to arbitrary bodies remains implementation work,
+not an external blocker. This paper reports checked sufficient conditions,
+a restricted verified-body instance and the two additional models, not a
+completed static checker for arbitrary changed Linux code. It also makes no universal
 priority claim, no proof-size or checking-cost comparison without a current
 measurement, and no runtime performance claim from a proof build.
 Model controller bounds do not establish fairness or eventual quiescence.

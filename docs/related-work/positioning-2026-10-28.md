@@ -272,8 +272,12 @@ non-interference, local two-version representation obligations, incremental
 admission, finite/infinite composition, same-table staged switch histories,
 conditional retained rollback availability, and mixed-trust results. Their
 names and scope are in the [formal development](../../formal/README.md).
-These are model results: they do not discharge the eBPFOS executing-code bridge.
-The additional plugin and storage/message instances retain that distinction.
+The eBPFOS scalar-leaf instance now adds a checked instruction/source bridge
+from LLVM/ELF data, explicit termination and a scoped-entry simulation. Its
+native kernel/JIT, extraction and cold lifecycle contracts remain explicit;
+it does not establish a bridge for arbitrary kernel bodies. The additional
+plugin and storage/message instances retain their native implementation
+boundaries.
 Binding isolation is not heap isolation; exactness of an eligible inverse does
 not establish eventual eligibility. Controller bounds count scheduled work
 after boundaries, not arbitrary scheduler or source waits. The development's
@@ -392,12 +396,14 @@ Third, progress and return require scheduled controller work, reachable
 boundaries, released dependency leases and retained old code. Reclaimed code
 and irreversible I/O cannot silently be undone.
 
-A larger implemented result would discharge those bridges and local obligations
-on real eBPFOS changes using link-time checks alone, with no added ordinary-call
-checks, and demonstrate scoped versions and retained return under KVM. That
-remains an implementation obligation, not a consequence of the literature
-search or the native examples. The current paper can claim the checked theory
-and precisely identified instance gaps. It cannot claim the completed Linux
+The scalar eBPFOS fragment now exports actual LLVM/ELF proof data, checks body
+refinement and local contracts, and demonstrates scoped versions and retained
+return in the kernel under KVM. It uses the existing native-callable global
+subprogram ABI; verifier load alone is not its source proof. Extending this to
+arbitrary kernel changes and discharging the remaining native/extraction/JIT
+interfaces remains implementation work, not an external blocker or a consequence
+of the literature search. The current paper can claim the checked theory and
+that restricted instance, with precisely stated remaining gaps. It cannot claim the completed Linux
 system or a universal priority result. RELWORK's eleven rounds and stated
 partial-reading limits are preserved below; no new search was performed here.
 
