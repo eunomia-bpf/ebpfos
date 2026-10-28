@@ -19,7 +19,10 @@ cxx=${CXX:-clang++-18};config=${LLVM_CONFIG:-llvm-config-18}
   "$root/tools/componentizer/native_set/source_declarations.cpp" \
   "${CLANG_CPP_LIBRARY:-$("$config" --libdir)/libclang-cpp.so.18.1}" \
   $("$config" --ldflags --system-libs --libs core) -Wl,-z,defs -o "$build/source-declarations.so"
-for name in native_context_contracts native_reference_contracts stock_scope_aliases apply_context_flags; do
+"$cxx" -O1 -shared -fPIC $("$config" --cxxflags) -std=c++17 \
+  "$root/tools/componentizer/native_set/native_retention.cpp" \
+  $("$config" --ldflags --system-libs --libs core passes) -Wl,-z,defs -o "$build/native-retention.so"
+for name in native_context_contracts native_reference_contracts stock_scope_aliases apply_context_flags native_abi_inventory; do
   "$cxx" -O1 $("$config" --cxxflags) -std=c++17 -I "$root/kernel/tools/lib" \
     "$root/tools/componentizer/native_set/$name.cpp" \
     $("$config" --ldflags --system-libs --libs core irreader object) \

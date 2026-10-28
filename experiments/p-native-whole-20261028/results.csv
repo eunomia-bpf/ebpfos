@@ -1,0 +1,7 @@
+metric,before,after,gains,losses,scope
+assembly candidates with native registration,15,2004,1989,0,all 2256 assembly failures
+registered native entries,186,2175,1989,0,actual image; includes existing non-assembly interfaces
+C calling convention,1574,1989,415,0,all added native entries
+BTF and physical argument counts equal,1954,1981,27,0,diagnostic only; C aggregate and variadic representations can differ
+compiled functions,6829,6437,0,392,complete affected caller and compiled frozen-name union; refreshed image and native selection
+compiled affected callers,3587,3220,0,367,all affected current compiled callers

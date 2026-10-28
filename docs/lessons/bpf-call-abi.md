@@ -1,5 +1,21 @@
 # Native call ABIs exceeded BPF registers and return forms
 
+The October28 [whole-function native C ABI replay/CSVs](../../experiments/p-native-whole-20261028/analysis.md)
+finds 415 of 1,989 proposed native targets using LLVM fastcc. Retaining their
+original addresses before native optimization preserves the original C entry
+slots; all 1,989 become C entries, and 27 physical/BTF argument-count differences
+disappear. The eight remaining count differences include ordinary C aggregate
+and variadic representations, so arity equality is not a general ABI proof.
+Retaining every header-local copy first makes `native_apic_mem_write` ambiguous;
+matching the original source file and compilation unit retains the intended
+definition. Native frontend plugins also cannot be inherited by generated BTF
+metadata C compilations: these have no native selection job. Final KVM controls
+register 2,175 entries and pass 8,192 fixture comparisons plus 64 pointer runs.
+The separate 6,829-root compiler replay loses 392 names, including ten older and
+twenty current frozen names; it changes image metadata and native selection
+together. Those losses and retained legacy-C inputs keep routing opt-in, with
+no new Linux-source admission claim. Raw `results/p-native-whole-20261028/`.
+
 An unmodified Linux source prototype need not fit the BPF backend’s callable ABI. Backend failure must be handled in IR without native argument helpers or semantic truncation.
 
 ## What happened

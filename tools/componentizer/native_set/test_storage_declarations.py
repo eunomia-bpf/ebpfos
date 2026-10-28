@@ -50,12 +50,15 @@ def main():
     os.environ['EBPFOS_NATIVE_SET'] = str(root / 'absent-native-job')
     os.environ['EBPFOS_SOURCE_ROOTS'] = str(root / 'absent-roots-job')
     output = module.capture_storage_declarations(
-        ['clang-18', '-g', '-O2', '-I' + str(fallback.parent)], source, root, run)
+        ['clang-18', '-g', '-O2', '-I' + str(fallback.parent),
+         '-fpass-plugin='+str(root/'absent-native-job.so')], source, root, run)
     text = run('inspect', ['llvm-dis-18', output, '-o', '-']).decode()
     declaration = next(line for line in text.splitlines() if line.startswith('@unused ='))
     assert 'external global i32' in declaration and '!dbg ' in declaration, declaration
     assert 'DIGlobalVariable(name: "unused"' in text
     assert '__ebpfos_source_decl_' not in text
     assert not any(line.startswith('define ') for line in text.splitlines())
+    capture=next(row for row in commands if row['stage']=='storage-declarations')
+    assert not any('absent-native-job.so' in argument for argument in capture['argv'])
     print(json.dumps(dict(unused_extern_retained=True, selected_header_width=32,
                           inherited_selection_ignored=True, executable_definitions=0)))

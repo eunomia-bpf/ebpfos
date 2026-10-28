@@ -1,0 +1,13 @@
+attempt,result,observation,raw
+old-image registration link,failed,do_check has no original code symbol in the callx image,image-link
+current-image registration link,completed,2175 entries; physical native ABI inventory still required,image-link-v2
+initial class extraction,failed,one selected-name argument exceeded Linux argument-size limit,compile-controller-first.log
+old-image compiler replay,stopped,retained diagnostic; refreshed storage descriptions required,compile-partial-stop.json
+old-image remainder replay,stopped,refreshed image replay replaces it,old-image-replay-stop.json
+unqualified native retention build,failed,retained header copies made native_apic_mem_write FUNC ambiguous,retained-kernel-build/make.log
+owner-qualified native build,completed,native source C ABI retained; stock kernel build 9,retained-kernel-build/make-owner.log
+first metadata package,failed,generated BTF object inherited native frontend plugin without its selection inputs,image-link-v3
+cached metadata retry,failed,requested completed-storage.btf had not survived Linux cleanup; no image,image-link-v4
+fresh metadata package,completed,native frontend flags excluded from generated metadata objects,image-link-v5
+unretained native fixture KVM,registration failed,retention_unused FUNC was not emitted; no BPF attempt or execution,abi-kvm-before
+owner-qualified fixture KVM,completed,4096 matching comparisons; zero errors,abi-controls-final

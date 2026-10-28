@@ -3,10 +3,30 @@ import csv,gzip,sys,tempfile,unittest,json,hashlib
 from unittest.mock import patch
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from scope_class_compile import canonical_function_ids,main
+from scope_class_compile import canonical_function_ids,main,saved_baseline
 
 
 class CanonicalClassIds(unittest.TestCase):
+    def test_saved_baseline_preserves_original_bytes_and_failed_rows(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);raw=root/'raw';raw.mkdir()
+            for name in ['units','objects']:(root/name).mkdir()
+            rows=[dict(function='failed',compiled=False,compiler_stage='assembly'),
+                  dict(function='caller',compiled=True,compiler_stage='compiled')]
+            with gzip.open(root/'compilation-only.jsonl.gz','wt') as stream:
+                for row in rows:stream.write(json.dumps(row)+'\n')
+            for folder,suffix in [('units','.bc.gz'),('objects','.o.gz')]:
+                (root/folder/('23'+suffix)).write_bytes(gzip.compress(folder.encode()))
+            result=saved_baseline(root,raw,['caller','failed'],dict(caller=23,failed=9))
+            self.assertEqual([(r['function'],r['source_id'],r['compiled']) for r in result],
+                             [('caller',23,True),('failed',9,False)])
+            self.assertEqual((raw/'before-23-object.o.gz').read_bytes(),(root/'objects/23.o.gz').read_bytes())
+            self.assertEqual((raw/'before-23-lowered.bc.gz').read_bytes(),(root/'units/23.bc.gz').read_bytes())
+            self.assertFalse((raw/'before-9-object.o.gz').exists())
+            (root/'objects/23.o.gz').unlink()
+            with self.assertRaises(FileNotFoundError):
+                saved_baseline(root,raw,['caller'],dict(caller=23))
+
     def test_native_body_removal_keeps_original_census_ids(self):
         with tempfile.TemporaryDirectory(dir='/var/tmp/ebpfos-p') as directory:
             source=Path(directory)

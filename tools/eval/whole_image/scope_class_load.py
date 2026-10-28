@@ -4,6 +4,7 @@ Keep original source/compiled closures, authority and actual driver inputs.
 Preparation stops remain distinct from verifier attempts and admissions.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import csv
 import gzip
 import json
@@ -38,6 +39,11 @@ def kernel_directory(config):
     return Path(config.get('kernel_build', Path(config['image_BTF']).parent)).resolve()
 
 
+def variant_facts(facts, extra_facts, mode):
+    """A failed variant supersedes its saved successful baseline too."""
+    return {row['source_id']: row for row in [*facts, *extra_facts] if row['mode'] == mode}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['config', 'work', 'raw']:
@@ -60,7 +66,7 @@ def main():
         originals = {int(r['id']): r for r in map(json.loads, gzip.open(source/'compilation-only.jsonl.gz', 'rt'))}
         tables, protocols = FieldTables(source), VerdictProtocols(source, {})
         entries = []; stops = []; commands = []
-        for mode in ['before', 'after']:
+        for mode in config.get('modes', ['before', 'after']):
             build = Path(config['compiler_'+mode]); runner.SOURCE_CALLSITE_TYPES = SourceCallsiteTypes(build/'source-callsite-types.json')
             directory = raw/mode; directory.mkdir(exist_ok=True)
             units, objects = work/(mode+'-units'), work/(mode+'-objects')
@@ -69,7 +75,9 @@ def main():
                 for old in original.glob('*.gz'):
                     target = folder/old.name
                     if not target.exists(): target.symlink_to(old.resolve())
-            available = [r for r in facts if r['mode']==mode and r['compiled']]
+            observations = variant_facts(facts, extra_facts, mode)
+            available = [observations[r['source_id']] for r in facts
+                         if r['mode']==mode and observations[r['source_id']]['compiled']]
             selected = [r for r in available if not config.get('selected_names') or r['function'] in config['selected_names']]
             providers = [(r, compiled) for r in available]
             providers += [(r, extra) for r in extra_facts if r['mode']==mode and r['compiled']]
@@ -82,7 +90,13 @@ def main():
             for leaf in ['functions.tsv.gz', 'field-authority.tsv.gz']:
                 shutil.copyfile(source/leaf, directory/leaf)
             rows = {i: dict(r, verification='pending') for i,r in originals.items()}
-            for row, _ in providers: rows[row['source_id']]['compiled'] = True
+            for index, row in observations.items():
+                rows[index]['compiled'] = row['compiled']
+                if not row['compiled']:
+                    # These are work-directory symlinks, not saved artifacts.
+                    # Keeping a baseline provider would mix compiler variants.
+                    (units/(str(index)+'.bc.gz')).unlink(missing_ok=True)
+                    (objects/(str(index)+'.o.gz')).unlink(missing_ok=True)
             original_command = runner.cached_command
             def capture(kind, argv, log, inputs, outputs, *extra, **kwargs):
                 result = original_command(kind, argv, log, inputs, outputs, *extra, **kwargs)
@@ -98,11 +112,11 @@ def main():
                     config.get('jobs', 2), indices=[r['source_id'] for r in selected], retry_resources=False)
             finally: runner.cached_command = original_command
             save(raw/(mode+'-assembly.json'), [rows[r['source_id']] for r in selected])
-            for row in selected:
+            def prepare_fields(row):
                 index = row['source_id']; obj = raw/(mode+'-'+str(index)+'-load.o.gz')
                 if not obj.exists():
-                    stops.append(dict(mode=mode, function=row['function'], source_id=index,
-                                      preparation=rows[index])); continue
+                    return None, dict(mode=mode, function=row['function'], source_id=index,
+                                      preparation=rows[index]), None
                 folder = work/(mode+'-'+str(index)); folder.mkdir(exist_ok=True)
                 blob = gzip.decompress(obj.read_bytes()); (folder/'load.o').write_bytes(blob)
                 driver = raw/(mode+'-'+str(index)+'-driver.bc.gz')
@@ -114,14 +128,23 @@ def main():
                 argv = [str(build/'field-relocate'), config['source_image_BTF'], config['image_BTF'],
                         str(original), str(relocated), str(mapping)]
                 p = subprocess.run(argv, capture_output=True, text=True)
-                commands.append(dict(argv=argv, rc=p.returncode, stdout=p.stdout, stderr=p.stderr))
-                save(raw/'field-commands.json', commands); p.check_returncode()
+                command = dict(argv=argv, rc=p.returncode, stdout=p.stdout, stderr=p.stderr)
+                if p.returncode:
+                    return None, dict(mode=mode, function=row['function'], source_id=index,
+                                      preparation=dict(stage='field-relocation', rc=p.returncode,
+                                                       diagnostic=p.stderr)), command
                 emit(runner, build, folder/'driver.bc', folder, raw/(mode+'-fields-'+str(index)))
                 header, _, body = (folder/'linked-fields.tsv').read_bytes().partition(b'\n')
                 if header != b'function\tbtf_id\toffset\tsize': raise RuntimeError('invalid fields')
                 fields = relocated.read_bytes()+body; (folder/'fields.tsv').write_bytes(fields)
                 (raw/(mode+'-'+str(index)+'-fields.tsv.gz')).write_bytes(gzip.compress(fields))
-                entries.append(dict(mode=mode, function=row['function'], source_id=index, index=len(entries)))
+                return dict(mode=mode, function=row['function'], source_id=index), None, command
+            with ThreadPoolExecutor(max_workers=config.get('jobs', 2)) as pool:
+                for entry, stop, command in pool.map(prepare_fields, selected):
+                    if entry is not None: entries.append(dict(entry, index=len(entries)))
+                    if stop is not None: stops.append(stop)
+                    if command is not None: commands.append(command)
+            save(raw/'field-commands.json', commands)
             save(raw/'entries.json', entries); save(raw/'preparation-stops.json', stops)
             print(mode, 'prepared', len([e for e in entries if e['mode']==mode]), flush=True)
         return

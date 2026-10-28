@@ -69,6 +69,11 @@ def configured_objtool_command(base, obj):
     return [*command, str(obj)]
 
 
+def metadata_compiler_flags(flags):
+    """Linker-generated metadata has no native frontend selection job."""
+    return [argument for argument in flags if not str(argument).startswith('-fpass-plugin=')]
+
+
 def capture_storage_declarations(flags, source, output, run):
     """Recover extern types from the configured C headers, without linking them.
 
@@ -76,6 +81,10 @@ def capture_storage_declarations(flags, source, output, run):
     The storage completer still requires a real strong, sized ELF allocation
     and an exactly matching existing BTF scalar type for each description.
     """
+    # The native build may retain callable bodies using its own frontend
+    # plugin. This capture has no native-body selection job; use only the
+    # declaration plugins below, just as we clear the native environment.
+    flags = metadata_compiler_flags(flags)
     tools = Path(__file__).resolve().parent
     plugins = output / "storage-declarations"
     plugins.mkdir()
@@ -503,7 +512,7 @@ def main(argv=None):
         del command[at:at + 2]
         command.pop()
         command.remove("-c")
-        flags[mode] = command
+        flags[mode] = metadata_compiler_flags(command)
     (output / "compiler-flags.json").write_text(json.dumps(flags))
     if args.refresh_exports:
         # Regenerate normal Linux export records from the actual linked ELF.

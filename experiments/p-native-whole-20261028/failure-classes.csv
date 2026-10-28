@@ -1,0 +1,5 @@
+rank,stage,functions
+1,kernel-globals,210
+2,native-boundary,120
+3,codegen,60
+4,types,2

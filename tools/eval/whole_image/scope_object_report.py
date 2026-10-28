@@ -15,7 +15,7 @@ def code_sections(data):
     stride,count,names=struct.unpack_from('<HHH',data,58)
     headers=[struct.unpack_from('<IIQQQQIIQQ',data,offset+i*stride)for i in range(count)]
     strings=headers[names];strings=data[strings[4]:strings[4]+strings[5]]
-    return {strings[h[0]:].split(b'\0')[0].decode():data[h[4]:h[4]+h[5]]
+    return {strings[h[0]:strings.index(b'\0',h[0])].decode():data[h[4]:h[4]+h[5]]
             for h in headers if h[2]&4}
 
 

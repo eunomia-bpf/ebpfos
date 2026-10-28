@@ -1,0 +1,1001 @@
+native_symbol,added,before_convention,after_convention,before_physical_arguments,after_physical_arguments,BTF_arguments,source_arguments,scalar_source_layout_observed,observation
+__SCT__amd_pmu_test_overflow,False,,,,,1,,,no native IR body
+__SCT__apic_call_eoi,False,,,,,0,,,no native IR body
+__SCT__apic_call_icr_read,False,,,,,0,,,no native IR body
+__SCT__apic_call_icr_write,False,,,,,2,,,no native IR body
+__SCT__apic_call_native_eoi,False,,,,,0,,,no native IR body
+__SCT__apic_call_read,False,,,,,1,,,no native IR body
+__SCT__apic_call_send_IPI,False,,,,,2,,,no native IR body
+__SCT__apic_call_send_IPI_all,False,,,,,1,,,no native IR body
+__SCT__apic_call_send_IPI_allbutself,False,,,,,1,,,no native IR body
+__SCT__apic_call_send_IPI_mask,False,,,,,2,,,no native IR body
+__SCT__apic_call_send_IPI_mask_allbutself,False,,,,,2,,,no native IR body
+__SCT__apic_call_send_IPI_self,False,,,,,1,,,no native IR body
+__SCT__apic_call_wait_icr_idle,False,,,,,0,,,no native IR body
+__SCT__apic_call_wakeup_secondary_cpu,False,,,,,3,,,no native IR body
+__SCT__apic_call_wakeup_secondary_cpu_64,False,,,,,3,,,no native IR body
+__SCT__apic_call_write,False,,,,,2,,,no native IR body
+__SCT__fgraph_func,False,,,,,3,,,no native IR body
+__SCT__intel_pmu_set_topdown_event_period,False,,,,,1,,,no native IR body
+__SCT__intel_pmu_update_topdown_event,False,,,,,2,,,no native IR body
+__SCT__x86_pmu_add,False,,,,,1,,,no native IR body
+__SCT__x86_pmu_assign,False,,,,,2,,,no native IR body
+__SCT__x86_pmu_commit_scheduling,False,,,,,3,,,no native IR body
+__SCT__x86_pmu_del,False,,,,,1,,,no native IR body
+__SCT__x86_pmu_disable,False,,,,,1,,,no native IR body
+__SCT__x86_pmu_disable_all,False,,,,,0,,,no native IR body
+__SCT__x86_pmu_drain_pebs,False,,,,,2,,,no native IR body
+__SCT__x86_pmu_enable,False,,,,,1,,,no native IR body
+__SCT__x86_pmu_enable_all,False,,,,,1,,,no native IR body
+__SCT__x86_pmu_get_event_constraints,False,,,,,3,,,no native IR body
+__SCT__x86_pmu_late_setup,False,,,,,0,,,no native IR body
+__SCT__x86_pmu_limit_period,False,,,,,2,,,no native IR body
+__SCT__x86_pmu_pebs_disable,False,,,,,1,,,no native IR body
+__SCT__x86_pmu_pebs_disable_all,False,,,,,0,,,no native IR body
+__SCT__x86_pmu_pebs_enable,False,,,,,1,,,no native IR body
+__SCT__x86_pmu_pebs_enable_all,False,,,,,0,,,no native IR body
+__SCT__x86_pmu_put_event_constraints,False,,,,,2,,,no native IR body
+__SCT__x86_pmu_read,False,,,,,1,,,no native IR body
+__SCT__x86_pmu_sched_task,False,,,,,3,,,no native IR body
+__SCT__x86_pmu_set_period,False,,,,,1,,,no native IR body
+__SCT__x86_pmu_start_scheduling,False,,,,,1,,,no native IR body
+__SCT__x86_pmu_stop_scheduling,False,,,,,1,,,no native IR body
+__SCT__x86_pmu_update,False,,,,,1,,,no native IR body
+___migrate_enable,True,0,0,0,0,0,0,True,source C registers
+___ratelimit,True,0,0,2,2,2,2,True,source C registers
+___slab_alloc,True,8,0,3,5,5,5,True,source C registers
+__alloc_frozen_pages_noprof,True,0,0,4,4,4,4,True,source C registers
+__alloc_pages_slowpath,True,8,0,3,3,3,3,True,source C registers
+__anon_inode_getfd,True,8,0,5,6,6,6,True,source C registers
+__arch_hweight32,False,0,0,1,1,1,1,True,source C registers
+__arch_hweight64,False,0,0,1,1,1,1,True,source C registers
+__bad_area_nosemaphore,True,8,0,5,5,5,5,True,source C registers
+__bpf_arch_text_poke,True,8,0,5,5,5,5,True,source C registers
+__bpf_get_stack,True,8,0,7,7,7,7,False,source register layout not established
+__bpf_list_add,True,8,0,5,5,5,5,True,source C registers
+__bpf_prog_enter,True,0,0,2,2,2,2,True,source C registers
+__bpf_prog_enter_lsm_cgroup,True,0,0,2,2,2,2,True,source C registers
+__bpf_prog_enter_sleepable,True,0,0,2,2,2,2,True,source C registers
+__bpf_prog_exit,True,0,0,3,3,3,3,True,source C registers
+__bpf_prog_exit_lsm_cgroup,True,0,0,3,3,3,3,True,source C registers
+__bpf_prog_exit_recur,True,0,0,3,3,3,3,True,source C registers
+__bpf_prog_exit_recur_rcu,True,0,0,3,3,3,3,True,source C registers
+__bpf_prog_exit_sleepable,True,0,0,3,3,3,3,True,source C registers
+__bpf_prog_exit_sleepable_recur,True,0,0,3,3,3,3,True,source C registers
+__bpf_prog_select_runtime,True,0,0,3,3,3,3,True,source C registers
+__bpf_strncasecmp,True,8,0,4,4,4,4,True,source C registers
+__bpf_strnstr,True,8,0,4,4,4,4,True,source C registers
+__bpf_tramp_enter,True,0,0,1,1,1,1,True,source C registers
+__bpf_tramp_exit,True,0,0,1,1,1,1,True,source C registers
+__cancel_work,True,8,0,2,2,2,2,True,source C registers
+__check_sticky,True,0,0,3,3,3,3,True,source C registers
+__clocksource_register_scale,True,0,0,3,3,3,3,True,source C registers
+__component_add,True,8,0,3,3,3,3,True,source C registers
+__const_udelay,False,0,0,1,1,1,1,True,source C registers
+__cpuhp_remove_state_cpuslocked,True,0,0,2,2,2,2,True,source C registers
+__cpuhp_setup_state_cpuslocked,True,0,0,6,6,6,6,True,source C registers
+__cpuhp_state_add_instance_cpuslocked,True,0,0,3,3,3,3,True,source C registers
+__cpuhp_state_remove_instance,True,0,0,3,3,3,3,True,source C registers
+__create_xol_area,True,8,0,1,1,1,1,True,source C registers
+__d_lookup_rcu_op_compare,False,8,0,3,3,3,3,True,source C registers
+__default_send_IPI_dest_field,False,0,0,3,3,3,3,True,source C registers
+__default_send_IPI_shortcut,False,8,0,2,2,2,2,True,source C registers
+__device_attach,True,8,0,2,2,2,2,False,source register layout not established
+__device_attach_async_helper,True,0,0,2,2,2,2,True,source C registers
+__device_driver_lock,True,8,0,2,2,2,2,True,source C registers
+__device_driver_unlock,True,8,0,2,2,2,2,True,source C registers
+__die_body,True,8,0,3,3,3,3,True,source C registers
+__do_loopback,True,8,0,3,3,3,3,True,source C registers
+__do_once_sleepable_done,True,0,0,3,3,3,3,True,source C registers
+__do_once_sleepable_start,True,0,0,1,1,1,1,True,source C registers
+__do_pipe_flags,True,8,0,3,3,3,3,True,source C registers
+__do_trace_sys_enter,True,8,0,2,2,2,2,True,source C registers
+__do_trace_sys_exit,True,8,0,2,2,2,2,True,source C registers
+__do_wait,True,0,0,1,1,1,1,True,source C registers
+__down_common,True,8,0,3,3,3,3,True,source C registers
+__drain_all_pages,True,8,0,2,2,2,2,True,source C registers
+__emulate_vsyscall,True,8,0,2,2,2,2,True,source C registers
+__f_setown,True,0,0,4,4,4,4,True,source C registers
+__f_unlock_pos,True,0,0,1,1,1,1,True,source C registers
+__fd_array_map_delete_elem,True,8,0,3,3,3,3,True,source C registers
+__filename_parentat,True,8,0,7,7,7,7,False,source register layout not established
+__finish_swait,True,0,0,2,2,2,2,True,source C registers
+__fls,False,0,0,1,1,1,1,True,source C registers
+__flush_work,True,8,0,2,2,2,2,True,source C registers
+__flush_workqueue,True,0,0,1,1,1,1,True,source C registers
+__folio_batch_add_and_move,True,8,0,4,4,4,4,False,source register layout not established
+__folio_mark_dirty,True,0,0,3,3,3,3,True,source C registers
+__fput_deferred,True,8,0,1,1,1,1,True,source C registers
+__free_rcu,True,0,0,1,1,1,1,True,source C registers
+__ftrace_set_clr_event,True,8,0,6,6,6,6,True,source C registers
+__ftrace_trace_stack,True,0,0,5,5,5,5,True,source C registers
+__futex_queue,True,0,0,3,3,3,3,True,source C registers
+__futex_wait,True,0,0,5,5,5,5,False,source register layout not established
+__genradix_free,True,0,0,1,1,1,1,True,source C registers
+__get_user_pages,True,8,0,6,6,6,6,True,source C registers
+__get_wchan,True,0,0,1,1,1,1,True,source C registers
+__gup_longterm_locked,True,8,0,6,6,6,6,True,source C registers
+__inb,False,0,0,1,1,1,1,True,source C registers
+__inl,False,0,0,1,1,1,1,True,source C registers
+__input_unregister_device,True,8,0,1,1,1,1,True,source C registers
+__intel_pmu_snapshot_branch_stack,True,8,0,3,3,3,3,True,source C registers
+__inw,False,0,0,1,1,1,1,True,source C registers
+__irq_alloc_descs,True,0,0,6,6,6,6,True,source C registers
+__irq_disable,False,8,0,2,2,2,2,True,source C registers
+__irq_domain_activate_irq,False,8,0,2,2,2,2,True,source C registers
+__irq_domain_alloc_irqs,True,0,0,7,7,7,7,False,source register layout not established
+__is_local_mountpoint,True,0,0,1,1,1,1,True,source C registers
+__kmem_cache_create_args,True,0,0,4,4,4,4,True,source C registers
+__kthread_parkme,True,8,0,1,1,1,1,True,source C registers
+__loadsegment_fs,False,0,0,1,1,1,1,True,source C registers
+__lru_add_drain_all,True,8,0,1,1,1,1,True,source C registers
+__migrate_enable,True,8,0,0,0,0,0,True,source C registers
+__mm_populate,True,0,0,3,3,3,3,True,source C registers
+__mmap_complete,True,8,0,2,2,2,2,True,source C registers
+__mmdrop,True,0,0,1,1,1,1,True,source C registers
+__mod_zone_page_state,False,0,0,3,3,3,3,True,source C registers
+__modify_ftrace_direct,True,8,0,2,2,2,2,True,source C registers
+__mutex_lock,True,8,0,2,5,5,5,True,source C registers
+__mwait,False,0,0,2,2,2,2,True,source C registers
+__mwaitx,False,0,0,3,3,3,3,True,source C registers
+__native_read_cr3,False,0,0,0,0,0,0,True,source C registers
+__ns_ref_active_get,False,0,0,1,1,1,1,True,source C registers
+__ns_ref_active_put,False,0,0,1,1,1,1,True,source C registers
+__outb,False,0,0,2,2,2,2,True,source C registers
+__outl,False,0,0,2,2,2,2,True,source C registers
+__outw,False,0,0,2,2,2,2,True,source C registers
+__perf_event_header__init_id,True,8,0,3,3,3,3,True,source C registers
+__perf_event_read_value,True,8,0,3,3,3,3,True,source C registers
+__perf_install_in_context,True,0,0,1,1,1,1,True,source C registers
+__perf_sw_event,True,0,0,4,4,4,4,True,source C registers
+__preempt_count_add,False,0,0,1,1,1,1,True,source C registers
+__preempt_count_dec_and_test,False,0,0,0,0,0,0,True,source C registers
+__preempt_count_sub,False,0,0,1,1,1,1,True,source C registers
+__prepare_to_swait,True,0,0,2,2,2,2,True,source C registers
+__proc_set_tty,True,8,0,1,1,1,1,True,source C registers
+__ps2_command,True,0,0,3,3,3,3,True,source C registers
+__ptrace_may_access,True,8,0,2,2,2,2,True,source C registers
+__put_cred,True,0,0,1,1,1,1,True,source C registers
+__put_task_struct,True,0,0,1,1,1,1,True,source C registers
+__queue_work,True,8,0,3,3,3,3,True,source C registers
+__rb_allocate_pages,True,8,0,3,3,3,3,True,source C registers
+__rb_inc_dec_mapped,True,8,0,2,2,2,2,True,source C registers
+__rdgsbase_inactive,False,8,0,0,0,0,0,True,source C registers
+__rdmsr,False,0,0,1,1,1,1,True,source C registers
+__register_chrdev_region,True,8,0,4,4,4,4,True,source C registers
+__request_region,True,0,0,5,5,5,5,True,source C registers
+__rmqueue_pcplist,True,8,0,6,6,6,6,True,source C registers
+__rt_mutex_slowtrylock,True,8,0,1,1,1,1,True,source C registers
+__save_altstack,True,0,0,2,2,2,2,False,source register layout not established
+__sched_setscheduler,True,0,0,4,4,4,4,True,source C registers
+__schedule_bug,True,8,0,1,1,1,1,True,source C registers
+__send_signal_locked,True,8,0,5,5,5,5,True,source C registers
+__set_cpus_allowed_ptr_locked,True,8,0,4,4,4,4,True,source C registers
+__set_current_blocked,True,0,0,1,1,1,1,True,source C registers
+__set_oom_adj,True,8,0,3,3,3,3,True,source C registers
+__set_task_blocked,True,8,0,2,2,2,2,True,source C registers
+__shmem_file_setup,True,8,0,5,5,5,5,False,source register layout not established
+__show_regs,True,0,0,3,3,3,3,True,source C registers
+__show_trace_log_lvl,True,8,0,4,4,4,4,True,source C registers
+__start,True,8,0,3,3,3,3,True,source C registers
+__start_renaming,True,8,0,4,4,4,4,True,source C registers
+__static_call_transform,True,8,0,3,4,4,4,True,source C registers
+__static_call_update,True,0,0,3,3,3,3,True,source C registers
+__static_call_update_early,True,0,0,2,2,2,2,True,source C registers
+__sti_mwait,False,0,0,2,2,2,2,True,source C registers
+__switch_to,True,0,0,2,2,2,2,True,source C registers
+__synchronize_irq,True,8,0,1,1,1,1,True,source C registers
+__sys_setfsgid,True,0,0,1,1,1,1,True,source C registers
+__sys_setfsuid,True,0,0,1,1,1,1,True,source C registers
+__sys_setgid,True,0,0,1,1,1,1,True,source C registers
+__sys_setregid,True,0,0,2,2,2,2,True,source C registers
+__sys_setresgid,True,0,0,3,3,3,3,True,source C registers
+__sys_setresuid,True,0,0,3,3,3,3,True,source C registers
+__sys_setreuid,True,0,0,2,2,2,2,True,source C registers
+__sys_setuid,True,0,0,1,1,1,1,True,source C registers
+__task_pid_nr_ns,True,0,0,3,3,3,3,True,source C registers
+__tasklet_schedule_common,True,8,0,3,3,3,3,False,source register layout not established
+__tlb_gather_mmu,True,8,0,2,3,3,3,True,source C registers
+__trace_array_puts,True,0,0,4,4,4,4,True,source C registers
+__trace_array_vprintk,True,8,0,4,4,4,4,True,source C registers
+__trace_bputs,True,0,0,2,2,2,2,True,source C registers
+__trace_early_add_events,True,0,0,1,1,1,1,True,source C registers
+__trace_eprobe_create,True,0,0,2,2,2,2,True,source C registers
+__trace_set_current_state,True,0,0,1,1,1,1,True,source C registers
+__tty_check_change,True,0,0,2,2,2,2,True,source C registers
+__tty_fasync,True,8,0,3,3,3,3,True,source C registers
+__unregister_chrdev_region,True,8,0,3,3,3,3,True,source C registers
+__usermodehelper_disable,True,0,0,1,1,1,1,True,source C registers
+__vm_enough_memory,True,0,0,3,3,3,3,True,source C registers
+__vm_munmap,True,0,0,3,3,3,3,True,source C registers
+__vma_start_exclude_readers,True,8,0,1,1,1,1,True,source C registers
+__vmalloc_node_range_noprof,True,0,0,9,9,9,9,False,source register layout not established
+__vt_event_wait,True,8,0,1,1,1,1,True,source C registers
+__wait_on_freeing_inode,True,8,0,3,3,3,3,True,source C registers
+__warn,True,0,0,6,6,6,6,True,source C registers
+__wrgsbase_inactive,False,8,0,1,1,1,1,True,source C registers
+__wrmsrq,False,0,0,2,2,2,2,True,source C registers
+__ww_mutex_wound,True,8,0,4,4,4,4,True,source C registers
+__x64_sys_arch_prctl,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_brk,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_capget,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_capset,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_chdir,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_chroot,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_clock_nanosleep,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_close,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_close_range,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_dup,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_dup2,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_fchdir,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_fsconfig,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_fsmount,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_get_robust_list,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_getcwd,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_getdents,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_getdents64,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_getgroups,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_gethostname,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_getpriority,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_getresgid,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_getresuid,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_getrlimit,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_getrusage,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_getsid,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_gettimeofday,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_kill,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_listmount,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_memfd_create,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_mincore,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_mlockall,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_move_mount,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_mremap,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_munlock,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_nanosleep,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_newuname,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_nice,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_old_getrlimit,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_old_readdir,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_olduname,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_open_tree,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_open_tree_attr,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_perf_event_open,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_personality,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_pidfd_send_signal,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_pkey_alloc,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_pkey_free,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_poll,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_prctl,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_prlimit64,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_ptrace,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_reboot,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_remap_file_pages,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_rt_sigprocmask,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_rt_sigqueueinfo,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_rt_sigsuspend,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_rt_sigtimedwait,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_rt_tgsigqueueinfo,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_sched_getattr,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_sched_getparam,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_sched_getscheduler,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_sendfile,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_sendfile64,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_set_robust_list,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_set_tid_address,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_setdomainname,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_setgroups,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_sethostname,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_setpgid,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_setpriority,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_setrlimit,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_sigaltstack,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_sigprocmask,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_statmount,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_time,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_times,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_umask,True,0,0,1,1,1,1,True,source C registers
+__x64_sys_uname,True,0,0,1,1,1,1,True,source C registers
+__xfd_enable_feature,True,0,0,2,2,2,2,True,source C registers
+__zap_vma_range,True,8,0,5,5,5,5,True,source C registers
+_copy_from_iter_nocache,True,0,0,3,3,3,3,True,source C registers
+_copy_from_user,False,0,0,3,3,3,3,False,source register layout not established
+_copy_to_user,False,0,0,3,3,3,3,False,source register layout not established
+_free_event,True,8,0,1,1,1,1,True,source C registers
+_prb_commit,False,8,0,2,2,2,2,True,source C registers
+_prb_read_valid,False,8,0,4,4,4,4,True,source C registers
+_raw_read_lock_irq,True,0,0,1,1,1,1,True,source C registers
+_raw_read_lock_irqsave,True,0,0,1,1,1,1,True,source C registers
+_raw_read_unlock_irq,True,0,0,1,1,1,1,True,source C registers
+_raw_read_unlock_irqrestore,True,0,0,2,2,2,2,True,source C registers
+_raw_spin_lock_irq,True,0,0,1,1,1,1,True,source C registers
+_raw_spin_lock_irqsave,True,0,0,1,1,1,1,True,source C registers
+_raw_spin_rq_lock_irqsave,True,8,0,1,1,1,1,True,source C registers
+_raw_spin_unlock_irq,True,0,0,1,1,1,1,True,source C registers
+_raw_spin_unlock_irqrestore,True,0,0,2,2,2,2,True,source C registers
+_raw_write_lock_irq,True,0,0,1,1,1,1,True,source C registers
+_raw_write_lock_irqsave,True,0,0,1,1,1,1,True,source C registers
+_raw_write_unlock_irq,True,0,0,1,1,1,1,True,source C registers
+_raw_write_unlock_irqrestore,True,0,0,2,2,2,2,True,source C registers
+_vm_unmap_aliases,True,8,0,3,3,3,3,True,source C registers
+account_locked_vm,True,0,0,3,3,3,3,True,source C registers
+acct_arg_size,True,8,0,2,2,2,2,True,source C registers
+acpi_acquire_global_lock,True,0,0,2,2,2,2,True,source C registers
+acpi_add_single_object,True,8,0,4,4,4,4,True,source C registers
+acpi_battery_notify,True,0,0,3,3,3,3,True,source C registers
+acpi_battery_probe,True,0,0,1,1,1,1,True,source C registers
+acpi_battery_remove,True,0,0,1,1,1,1,True,source C registers
+acpi_bind_one,True,0,0,2,2,2,2,True,source C registers
+acpi_bus_offline,True,0,0,4,4,4,4,True,source C registers
+acpi_bus_online,True,0,0,4,4,4,4,True,source C registers
+acpi_bus_scan,True,0,0,1,1,1,1,True,source C registers
+acpi_button_remove,True,0,0,1,1,1,1,True,source C registers
+acpi_debug_print,True,0,0,6,6,7,7,False,source register layout not established
+acpi_dev_found,True,0,0,1,1,1,1,True,source C registers
+acpi_device_add,True,0,0,1,1,1,1,True,source C registers
+acpi_device_power_add_dependent,True,0,0,2,2,2,2,True,source C registers
+acpi_disable_wakeup_device_power,True,0,0,1,1,1,1,True,source C registers
+acpi_ds_begin_method_execution,True,0,0,3,3,3,3,True,source C registers
+acpi_ec_add_query_handler,True,0,0,5,5,5,5,True,source C registers
+acpi_ec_block_transactions,True,0,0,0,0,0,0,True,source C registers
+acpi_ec_event_handler,True,0,0,1,1,1,1,True,source C registers
+acpi_ec_remove_query_handlers,True,8,0,3,3,3,3,True,source C registers
+acpi_ec_space_handler,True,0,0,6,6,6,6,True,source C registers
+acpi_ec_stop,True,8,0,2,2,2,2,True,source C registers
+acpi_ec_transaction,True,8,0,2,2,2,2,True,source C registers
+acpi_enable_wakeup_device_power,True,0,0,2,2,2,2,True,source C registers
+acpi_ex_acquire_global_lock,True,0,0,1,1,1,1,True,source C registers
+acpi_get_first_physical_node,True,0,0,1,1,1,1,True,source C registers
+acpi_idle_enter_bm,True,8,0,4,4,4,4,True,source C registers
+acpi_idle_play_dead,True,0,0,2,2,2,2,True,source C registers
+acpi_initialize_hp_context,True,0,0,4,4,4,4,True,source C registers
+acpi_lid_open,True,0,0,0,0,0,0,True,source C registers
+acpi_lock_hp_context,True,0,0,0,0,0,0,True,source C registers
+acpi_mp_play_dead,True,0,0,0,0,0,0,True,source C registers
+acpi_os_get_iomem,True,0,0,2,2,2,2,True,source C registers
+acpi_os_map_iomem,True,0,0,2,2,2,2,True,source C registers
+acpi_os_unmap_generic_address,True,0,0,1,1,1,1,True,source C registers
+acpi_os_unmap_iomem,True,0,0,2,2,2,2,True,source C registers
+acpi_power_add_resource_to_list,True,8,0,1,1,1,1,True,source C registers
+acpi_power_get_inferred_state,True,0,0,2,2,2,2,True,source C registers
+acpi_power_on,True,8,0,1,1,1,1,True,source C registers
+acpi_power_resource_remove_dependent,True,8,0,2,2,2,2,True,source C registers
+acpi_power_wakeup_list_init,True,0,0,2,2,2,2,True,source C registers
+acpi_processor_ffh_cstate_enter,True,0,0,1,1,1,1,True,source C registers
+acpi_processor_ffh_cstate_probe,True,0,0,3,3,3,3,True,source C registers
+acpi_processor_get_throttling_fadt,True,0,0,1,1,1,1,True,source C registers
+acpi_processor_preregister_performance,True,0,0,1,1,1,1,False,source register layout not established
+acpi_processor_register_performance,True,0,0,2,2,2,2,True,source C registers
+acpi_processor_set_throttling_fadt,True,0,0,3,3,3,3,True,source C registers
+acpi_processor_unregister_performance,True,0,0,1,1,1,1,True,source C registers
+acpi_register_gsi_ioapic,True,0,0,4,4,4,4,True,source C registers
+acpi_register_wakeup_handler,True,0,0,3,3,3,3,True,source C registers
+acpi_release_power_resource,True,0,0,1,1,1,1,True,source C registers
+acpi_safe_halt,True,8,0,0,0,0,0,True,source C registers
+acpi_scan_add_dep,True,0,0,2,2,2,2,True,source C registers
+acpi_scan_clear_dep_fn,True,0,0,2,2,2,2,True,source C registers
+acpi_scan_drop_device,True,0,0,2,2,2,2,True,source C registers
+acpi_scan_hotplug_enabled,True,0,0,2,2,2,2,True,source C registers
+acpi_scan_is_offline,True,0,0,2,2,2,2,True,source C registers
+acpi_scan_lock_acquire,True,0,0,0,0,0,0,True,source C registers
+acpi_scan_lock_release,True,0,0,0,0,0,0,True,source C registers
+acpi_table_events_fn,True,0,0,1,1,1,1,True,source C registers
+acpi_thermal_check_fn,True,0,0,1,1,1,1,True,source C registers
+acpi_turn_off_unused_power_resources,True,0,0,0,0,0,0,True,source C registers
+acpi_unbind_one,True,0,0,1,1,1,1,True,source C registers
+acpi_unlock_hp_context,True,0,0,0,0,0,0,True,source C registers
+acpi_unregister_gsi_ioapic,True,0,0,1,1,1,1,True,source C registers
+acpi_unregister_wakeup_handler,True,0,0,2,2,2,2,True,source C registers
+acpi_ut_acquire_mutex,True,0,0,1,1,1,1,True,source C registers
+acpi_ut_create_thread_state,True,0,0,0,0,0,0,True,source C registers
+acpi_ut_release_mutex,True,0,0,1,1,1,1,True,source C registers
+active_load_balance_cpu_stop,True,0,0,1,1,1,1,True,source C registers
+add_hwgenerator_randomness,True,0,0,4,4,4,4,True,source C registers
+add_to_pipe,True,0,0,2,2,2,2,True,source C registers
+alloc_anon_inode,True,0,0,1,1,1,1,True,source C registers
+alloc_bprm,True,8,0,3,3,3,3,True,source C registers
+alloc_fd,True,8,0,3,3,3,3,True,source C registers
+alloc_file,True,8,0,3,3,3,3,True,source C registers
+alloc_file_pseudo_noaccount,True,0,0,5,5,5,5,True,source C registers
+alloc_frozen_pages_nolock_noprof,True,0,0,3,3,3,3,True,source C registers
+alloc_fs_context,True,8,0,5,5,5,5,True,source C registers
+alloc_mnt_ns,True,8,0,2,2,2,2,False,source register layout not established
+alloc_pages_bulk_noprof,True,0,0,5,5,5,5,True,source C registers
+alloc_pid,True,0,0,3,3,3,3,True,source C registers
+alloc_pipe_info,True,0,0,0,0,0,0,True,source C registers
+alloc_workqueue_va,True,8,0,4,4,4,4,True,source C registers
+alps_register_bare_ps2_mouse,True,0,0,1,1,1,1,True,source C registers
+alternatives_enable_smp,True,0,0,0,0,0,0,True,source C registers
+alternatives_smp_module_add,True,0,0,6,6,6,6,True,source C registers
+alternatives_smp_module_del,True,0,0,1,1,1,1,True,source C registers
+amd_e400_c1e_apic_setup,True,0,0,0,0,0,0,True,source C registers
+amd_get_event_constraints,True,0,0,3,3,3,3,True,source C registers
+amd_pstate_update,True,8,0,6,6,6,6,True,source C registers
+amd_put_event_constraints,True,0,0,2,2,2,2,True,source C registers
+analyze_subprog,True,8,0,5,5,5,5,True,source C registers
+apic_mem_wait_icr_idle,False,0,0,0,0,0,0,True,source C registers
+apic_mem_wait_icr_idle_timeout,False,0,0,0,0,0,0,True,source C registers
+apply_mlockall_flags,True,8,0,1,1,1,1,True,source C registers
+apply_subsystem_event_filter,True,0,0,2,2,2,2,True,source C registers
+apply_vma_lock_flags,True,8,0,3,3,3,3,True,source C registers
+apply_workqueue_attrs,True,0,0,2,2,2,2,True,source C registers
+apply_wqattrs_commit,True,8,0,1,1,1,1,True,source C registers
+arch_align_stack,True,0,0,1,1,1,1,True,source C registers
+arch_atomic_add,False,0,0,2,2,2,2,True,source C registers
+arch_atomic_cmpxchg,False,0,0,3,3,3,3,True,source C registers
+arch_atomic_dec,False,0,0,1,1,1,1,True,source C registers
+arch_atomic_fetch_add,False,0,0,2,2,2,2,True,source C registers
+arch_atomic_inc,False,0,0,1,1,1,1,True,source C registers
+arch_atomic_sub,False,0,0,2,2,2,2,True,source C registers
+arch_atomic_xchg,False,0,0,2,2,2,2,True,source C registers
+arch_do_signal_or_restart,True,0,0,1,1,1,1,True,source C registers
+arch_ftrace_update_trampoline,True,0,0,1,1,1,1,True,source C registers
+arch_get_unmapped_area,True,0,0,6,6,6,6,True,source C registers
+arch_get_unmapped_area_topdown,True,0,0,6,6,6,6,True,source C registers
+arch_install_hw_breakpoint,True,0,0,1,1,1,1,True,source C registers
+arch_mmap_rnd,True,0,0,0,0,0,0,True,source C registers
+arch_pick_mmap_layout,True,0,0,2,2,2,2,True,source C registers
+arch_prctl_spec_ctrl_set,True,0,0,3,3,3,3,True,source C registers
+arch_setup_new_exec,True,0,0,0,0,0,0,True,source C registers
+arch_static_call_transform,True,0,0,4,4,4,4,True,source C registers
+arch_syscall_is_vdso_sigreturn,True,0,0,1,1,1,1,True,source C registers
+arch_tlbbatch_flush,True,0,0,1,1,1,1,True,source C registers
+arch_uninstall_hw_breakpoint,True,0,0,1,1,1,1,True,source C registers
+arch_uprobe_exception_notify,True,0,0,3,3,3,3,True,source C registers
+arch_uprobe_get_xol_area,True,0,0,0,0,0,0,True,source C registers
+arch_uprobe_optimize,True,0,0,2,2,2,2,True,source C registers
+arch_uretprobe_hijack_return_addr,True,0,0,2,2,2,2,False,source register layout not established
+arch_uretprobe_trampoline,True,0,0,1,1,1,1,True,source C registers
+arena_free_worker,True,0,0,1,1,1,1,True,source C registers
+arena_map_mmap,True,0,0,2,2,2,2,True,source C registers
+arena_vm_close,True,0,0,1,1,1,1,True,source C registers
+asm_load_gs_index,False,,,,,1,,,no native IR body
+async_synchronize_cookie_domain,True,0,0,2,2,2,2,True,source C registers
+atkbd_event_work,True,0,0,1,1,1,1,True,source C registers
+atkbd_reconnect,True,0,0,1,1,1,1,True,source C registers
+atomic_dec_and_mutex_lock,True,0,0,2,2,2,2,True,source C registers
+attach_recursive_mnt,True,8,0,2,2,2,2,True,source C registers
+attach_task_ctx_data,True,8,0,4,4,4,4,True,source C registers
+attribute_container_register,True,0,0,1,1,1,1,True,source C registers
+attribute_container_unregister,True,0,0,1,1,1,1,True,source C registers
+auxiliary_device_sysfs_irq_add,True,0,0,2,2,2,2,True,source C registers
+available_clocksource_show,True,0,0,3,3,3,3,True,source C registers
+bad_page,True,8,0,2,2,2,2,True,source C registers
+balance_dirty_pages,True,8,0,3,3,3,3,True,source C registers
+balance_dirty_pages_ratelimited_flags,True,0,0,2,2,2,2,True,source C registers
+battery_hook_unregister,True,0,0,1,1,1,1,True,source C registers
+battery_notify,True,0,0,3,3,3,3,True,source C registers
+begin_new_exec,True,0,0,1,1,1,1,True,source C registers
+bh_pool_kick_highpri,True,0,0,1,1,1,1,True,source C registers
+bh_pool_kick_normal,True,0,0,1,1,1,1,True,source C registers
+bit_wait,True,0,0,2,2,2,2,True,source C registers
+bit_wait_io,True,0,0,2,2,2,2,True,source C registers
+bit_wait_timeout,True,0,0,2,2,2,2,True,source C registers
+bp_constraints_lock,True,8,0,1,1,1,1,True,source C registers
+bp_constraints_unlock,True,8,0,1,1,1,1,True,source C registers
+bpf_async_irq_worker,True,0,0,1,1,1,1,True,source C registers
+bpf_async_update_prog_callback,True,8,0,3,3,3,3,True,source C registers
+bpf_bprintf_prepare,True,0,0,5,5,5,5,True,source C registers
+bpf_btf_get_fd_by_id,True,8,0,1,1,1,1,True,source C registers
+bpf_check,True,0,0,5,5,4,4,False,source register layout not established
+bpf_core_apply,True,0,0,4,4,4,4,True,source C registers
+bpf_d_path,True,0,0,5,5,5,5,True,source C registers
+bpf_disable_instrumentation,True,8,0,0,0,0,0,True,source C registers
+bpf_dispatcher_change_prog,True,0,0,3,3,3,3,True,source C registers
+bpf_enable_stats,True,8,0,1,1,1,1,True,source C registers
+bpf_fd_array_map_update_elem,True,0,0,5,5,5,5,True,source C registers
+bpf_fill_super,True,0,0,2,2,2,2,True,source C registers
+bpf_get_attach_cookie_kprobe_multi,True,0,0,5,5,5,5,True,source C registers
+bpf_get_attach_cookie_trace,True,0,0,5,5,5,5,True,source C registers
+bpf_get_attach_cookie_tracing,True,0,0,5,5,5,5,True,source C registers
+bpf_get_attach_cookie_uprobe_multi,True,0,0,5,5,5,5,True,source C registers
+bpf_get_btf_vmlinux,True,0,0,0,0,0,0,True,source C registers
+bpf_get_current_comm,True,0,0,5,5,5,5,True,source C registers
+bpf_get_current_pid_tgid,True,0,0,5,5,5,5,True,source C registers
+bpf_get_current_task,True,0,0,5,5,5,5,True,source C registers
+bpf_get_current_task_btf,True,0,0,5,5,5,5,True,source C registers
+bpf_get_current_uid_gid,True,0,0,5,5,5,5,True,source C registers
+bpf_get_func_ip_kprobe,True,0,0,5,5,5,5,True,source C registers
+bpf_get_func_ip_kprobe_multi,True,0,0,5,5,5,5,True,source C registers
+bpf_get_func_ip_uprobe_multi,True,0,0,5,5,5,5,True,source C registers
+bpf_get_ns_current_pid_tgid,True,0,0,5,5,5,5,True,source C registers
+bpf_init_fs_context,True,0,0,1,1,1,1,True,source C registers
+bpf_insn_array_init,True,0,0,2,2,2,2,True,source C registers
+bpf_iter_attach_task,True,0,0,3,3,3,3,True,source C registers
+bpf_iter_ksym_init,True,0,0,2,2,2,2,True,source C registers
+bpf_iter_link_replace,True,0,0,3,3,3,3,True,source C registers
+bpf_iter_new_fd,True,0,0,1,1,1,1,True,source C registers
+bpf_iter_prog_supported,True,0,0,1,1,1,1,True,source C registers
+bpf_iter_reg_target,True,0,0,1,1,1,1,True,source C registers
+bpf_iter_unreg_target,True,0,0,1,1,1,1,True,source C registers
+bpf_jit_charge_modmem,True,0,0,1,1,1,1,True,source C registers
+bpf_kallsyms_lookup_name,True,0,0,5,5,5,5,True,source C registers
+bpf_link_get_fd_by_id,True,8,0,1,1,1,1,True,source C registers
+bpf_link_prime,True,0,0,2,2,2,2,True,source C registers
+bpf_list_head_free,True,0,0,3,3,3,3,True,source C registers
+bpf_local_storage_map_free,True,0,0,2,2,2,2,True,source C registers
+bpf_map_free,True,8,0,1,1,1,1,True,source C registers
+bpf_map_get_fd_by_id,True,8,0,1,1,1,1,True,source C registers
+bpf_map_update_value,True,8,0,5,5,5,5,True,source C registers
+bpf_mem_refill,True,0,0,1,1,1,1,True,source C registers
+bpf_mprog_detach_empty,True,8,0,0,1,1,1,True,source C registers
+bpf_obj_get_next_id,True,8,0,4,4,4,4,False,source register layout not established
+bpf_obj_pin_user,True,0,0,3,3,3,3,False,source register layout not established
+bpf_parse_param,True,0,0,2,2,2,2,True,source C registers
+bpf_probe_read_compat,True,0,0,5,5,5,5,True,source C registers
+bpf_probe_read_compat_str,True,0,0,5,5,5,5,True,source C registers
+bpf_probe_write_user,True,0,0,5,5,5,5,True,source C registers
+bpf_prog_assoc_struct_ops,True,0,0,2,2,2,2,True,source C registers
+bpf_prog_bind_map,True,8,0,1,1,1,1,True,source C registers
+bpf_prog_disassoc_struct_ops,True,0,0,1,1,1,1,True,source C registers
+bpf_prog_get_fd_by_id,True,8,0,1,1,1,1,True,source C registers
+bpf_prog_load,True,8,0,4,4,3,3,False,source register layout not established
+bpf_prog_pack_free,True,0,0,2,2,2,2,True,source C registers
+bpf_prog_query,True,8,0,1,3,3,3,False,source register layout not established
+bpf_prog_stream_free,True,0,0,1,1,1,1,True,source C registers
+bpf_prog_stream_read,True,0,0,4,4,4,4,False,source register layout not established
+bpf_rb_root_free,True,0,0,3,3,3,3,True,source C registers
+bpf_selem_unlink_storage_nolock_misc,False,8,0,5,5,5,5,True,source C registers
+bpf_send_signal_common,True,8,0,4,4,4,4,True,source C registers
+bpf_spin_lock,True,0,0,5,5,5,5,True,source C registers
+bpf_spin_unlock,True,0,0,5,5,5,5,True,source C registers
+bpf_stackmap_extract,True,0,0,4,4,4,4,True,source C registers
+bpf_stats_handler,True,0,0,5,5,5,5,True,source C registers
+bpf_stats_release,True,0,0,2,2,2,2,True,source C registers
+bpf_stream_stage_dump_stack,True,0,0,1,1,1,1,True,source C registers
+bpf_stream_stage_free,True,0,0,1,1,1,1,True,source C registers
+bpf_struct_ops_map_link_detach,True,0,0,1,1,1,1,True,source C registers
+bpf_struct_ops_map_link_update,True,0,0,3,3,3,3,True,source C registers
+bpf_task_fd_query,True,8,0,2,2,2,2,False,source register layout not established
+bpf_task_fd_query_copy,True,8,0,7,7,7,7,False,source register layout not established
+bpf_task_work_cancel_and_free,True,0,0,1,1,1,1,True,source C registers
+bpf_token_capable,True,0,0,2,2,2,2,True,source C registers
+bpf_tracing_func_proto,True,8,0,2,2,2,2,True,source C registers
+bpf_tracing_prog_attach,True,8,0,5,5,5,5,True,source C registers
+bpf_tramp_ftrace_ops_func,True,0,0,3,3,3,3,True,source C registers
+bpf_trampoline_get,True,0,0,2,2,2,2,True,source C registers
+bpf_trampoline_link_prog,True,0,0,3,3,3,3,True,source C registers
+bpf_trampoline_put,True,0,0,1,1,1,1,True,source C registers
+bpf_trampoline_unlink_prog,True,0,0,3,3,3,3,True,source C registers
+bpf_unpriv_handler,True,0,0,5,5,5,5,True,source C registers
+bpf_uprobe_multi_link_fill_link_info,True,0,0,2,2,2,2,True,source C registers
+bpf_uprobe_multi_show_fdinfo,True,0,0,2,2,2,2,True,source C registers
+btf_get_info_by_fd,True,0,0,3,3,3,3,False,source register layout not established
+bus_rescan_devices_helper,True,0,0,2,2,2,2,True,source C registers
+calculate_sigpending,True,0,0,0,0,0,0,True,source C registers
+call_cpuidle,True,8,0,3,3,3,3,True,source C registers
+call_rcu_tasks_generic,True,8,0,3,3,3,3,True,source C registers
+call_usermodehelper_exec_work,True,0,0,1,1,1,1,True,source C registers
+can_do_mlock,True,0,0,0,0,0,0,True,source C registers
+can_move_mount_beneath,True,8,0,3,3,3,3,True,source C registers
+can_nice,True,0,0,2,2,2,2,True,source C registers
+cap_bprm_creds_from_file,True,0,0,2,2,2,2,True,source C registers
+cap_capset,True,0,0,5,5,5,5,True,source C registers
+cap_convert_nscap,True,0,0,4,4,4,4,True,source C registers
+cap_inode_removexattr,True,0,0,3,3,3,3,True,source C registers
+cap_inode_setxattr,True,0,0,5,5,5,5,True,source C registers
+cap_mmap_addr,True,0,0,1,1,1,1,True,source C registers
+cap_ptrace_access_check,True,0,0,2,2,2,2,True,source C registers
+cap_ptrace_traceme,True,0,0,1,1,1,1,True,source C registers
+cap_safe_nice,True,8,0,1,1,1,1,True,source C registers
+cap_settime,True,0,0,2,2,2,2,True,source C registers
+cap_task_fix_setuid,True,0,0,3,3,3,3,True,source C registers
+cap_task_prctl,True,0,0,5,5,5,5,True,source C registers
+cap_validate_magic,True,8,0,2,2,2,2,True,source C registers
+cap_vm_enough_memory,True,0,0,2,2,2,2,True,source C registers
+check_brk_limits,True,8,0,2,2,2,2,True,source C registers
+check_flush_dependency,True,8,0,2,3,3,3,True,source C registers
+check_kfunc_call,True,8,0,3,3,3,3,True,source C registers
+check_kill_permission,True,8,0,3,3,3,3,True,source C registers
+check_null_seg_clears_base,True,0,0,1,1,1,1,True,source C registers
+check_prep_vma,True,8,0,1,1,1,1,True,source C registers
+check_same_owner,True,8,0,1,1,1,1,True,source C registers
+check_vma_flags,True,8,0,2,2,2,2,True,source C registers
+check_zeroed_user,False,0,0,2,2,2,2,False,source register layout not established
+chrdev_show,True,0,0,2,2,2,2,True,source C registers
+class_interface_register,True,0,0,1,1,1,1,True,source C registers
+class_interface_unregister,True,0,0,1,1,1,1,True,source C registers
+cleanup_glue_dir,True,8,0,2,2,2,2,True,source C registers
+clear_bhb_loop,False,,,,,0,,,no native IR body
+clear_tracing_err_log,True,8,0,1,1,1,1,True,source C registers
+clockevents_exchange_device,False,0,0,2,2,2,2,True,source C registers
+clockevents_shutdown,False,0,0,1,1,1,1,True,source C registers
+clockevents_unbind_device,True,0,0,2,2,2,2,True,source C registers
+clocksource_unregister,True,0,0,1,1,1,1,True,source C registers
+clocksource_watchdog_kthread,True,0,0,1,1,1,1,True,source C registers
+clone_private_mount,True,0,0,1,1,1,1,True,source C registers
+close_fd,True,0,0,1,1,1,1,True,source C registers
+collect_paths,True,0,0,3,3,3,3,True,source C registers
+comm_write,True,0,0,4,4,4,4,False,source register layout not established
+commit_creds,True,0,0,1,1,1,1,True,source C registers
+common_interrupt,True,0,0,2,2,2,2,True,source C registers
+component_del,True,0,0,2,2,2,2,True,source C registers
+component_master_add_with_match,True,0,0,3,3,3,3,True,source C registers
+component_master_del,True,0,0,2,2,2,2,True,source C registers
+component_master_is_bound,True,0,0,2,2,2,2,True,source C registers
+cond_local_irq_disable,True,8,0,1,1,1,1,True,source C registers
+cond_local_irq_enable,True,8,0,1,1,1,1,True,source C registers
+console_list_lock,True,0,0,0,0,0,0,True,source C registers
+console_list_unlock,True,0,0,0,0,0,0,True,source C registers
+console_lock_spinning_enable,True,0,0,0,0,0,0,True,source C registers
+console_resume,True,0,0,1,1,1,1,True,source C registers
+console_resume_all,True,0,0,0,0,0,0,True,source C registers
+console_show,True,0,0,3,3,3,3,True,source C registers
+console_store,True,0,0,4,4,4,4,True,source C registers
+console_suspend,True,0,0,1,1,1,1,True,source C registers
+console_suspend_all,True,0,0,0,0,0,0,True,source C registers
+copy_files,True,8,0,3,3,3,3,True,source C registers
+copy_folio_from_iter_atomic,True,0,0,4,4,4,4,True,source C registers
+copy_fpstate_to_sigframe,True,0,0,4,4,4,4,False,source register layout not established
+copy_from_kernel_nofault,False,0,0,3,3,3,3,True,source C registers
+copy_from_user_nmi,True,0,0,3,3,3,3,False,source register layout not established
+copy_from_user_nofault,True,0,0,3,3,3,3,False,source register layout not established
+copy_fs,True,8,0,2,2,2,2,True,source C registers
+copy_map_value_locked,True,0,0,4,4,4,4,True,source C registers
+copy_mm,True,8,0,2,2,2,2,True,source C registers
+copy_oom_score_adj,True,8,0,2,2,2,2,True,source C registers
+copy_page_range,True,0,0,2,2,2,2,True,source C registers
+copy_process,True,0,0,4,4,4,4,True,source C registers
+copy_sighand,True,8,0,2,2,2,2,True,source C registers
+copy_signal,True,8,0,2,2,2,2,True,source C registers
+copy_splice_read,True,0,0,5,5,5,5,True,source C registers
+copy_strings,True,8,0,3,3,3,3,False,source register layout not established
+copy_strings_kernel,True,8,0,3,3,3,3,True,source C registers
+copy_thread,True,0,0,2,2,2,2,True,source C registers
+copy_to_kernel_nofault,True,0,0,3,3,3,3,True,source C registers
+copy_to_user_nofault,True,0,0,3,3,3,3,False,source register layout not established
+copy_user_flushcache,True,0,0,3,3,3,3,False,source register layout not established
+core_sys_select,True,0,0,5,5,5,5,False,source register layout not established
+coredump_task_exit,True,8,0,2,2,2,2,True,source C registers
+count,True,8,0,1,2,2,2,False,source register layout not established
+count_strings_kernel,True,8,0,1,1,1,1,True,source C registers
+cp_old_stat,True,8,0,2,2,2,2,False,source register layout not established
+cppc_set_perf,True,0,0,2,2,2,2,True,source C registers
+cpu_bugs_smt_update,True,0,0,0,0,0,0,True,source C registers
+cpu_down,True,8,0,2,2,2,2,True,source C registers
+cpu_hotplug_disable,True,0,0,0,0,0,0,True,source C registers
+cpu_hotplug_disable_offlining,True,0,0,0,0,0,0,True,source C registers
+cpu_hotplug_enable,True,0,0,0,0,0,0,True,source C registers
+cpu_idle_poll,True,8,0,0,0,0,0,True,source C registers
+cpu_init,True,0,0,0,0,0,0,True,source C registers
+cpu_init_exception_handling,True,0,0,1,1,1,1,True,source C registers
+cpu_maps_update_begin,True,0,0,0,0,0,0,True,source C registers
+cpu_maps_update_done,True,0,0,0,0,0,0,True,source C registers
+cpu_startup_entry,True,0,0,1,1,1,1,True,source C registers
+cpu_store,True,0,0,4,4,4,4,True,source C registers
+cpu_up,True,8,0,2,2,2,2,True,source C registers
+cpufreq_disable_fast_switch,True,0,0,1,1,1,1,True,source C registers
+cpufreq_enable_fast_switch,True,0,0,1,1,1,1,True,source C registers
+cpufreq_freq_transition_begin,True,0,0,2,2,2,2,True,source C registers
+cpufreq_register_governor,True,0,0,1,1,1,1,True,source C registers
+cpufreq_register_notifier,True,0,0,2,2,2,2,True,source C registers
+cpufreq_unregister_governor,True,0,0,1,1,1,1,True,source C registers
+cpufreq_unregister_notifier,True,0,0,2,2,2,2,True,source C registers
+cpuhp_smt_disable,True,0,0,1,1,1,1,True,source C registers
+cpuhp_smt_enable,True,0,0,0,0,0,0,True,source C registers
+cpuhp_thread_fun,True,0,0,1,1,1,1,True,source C registers
+cpuidle_driver_state_disabled,True,0,0,3,3,3,3,True,source C registers
+cpuidle_pause,True,0,0,0,0,0,0,True,source C registers
+cpuidle_pause_and_lock,True,0,0,0,0,0,0,True,source C registers
+cpuidle_play_dead,False,0,0,0,0,0,0,True,source C registers
+cpuidle_register_device,True,0,0,1,1,1,1,True,source C registers
+cpuidle_register_governor,True,0,0,1,1,1,1,True,source C registers
+cpuidle_resume,True,0,0,0,0,0,0,True,source C registers
+cpuidle_resume_and_unlock,True,0,0,0,0,0,0,True,source C registers
+cpuidle_unregister_device,True,0,0,1,1,1,1,True,source C registers
+cpuidle_unregister_driver,True,0,0,1,1,1,1,True,source C registers
+cpumask_store,True,0,0,4,4,4,4,True,source C registers
+cr4_update_irqsoff,False,0,0,2,2,2,2,True,source C registers
+create_elf_tables,True,8,0,5,5,5,5,True,source C registers
+create_init_stack_vma,True,0,0,3,3,3,3,True,source C registers
+create_pipe_files,True,0,0,2,2,2,2,True,source C registers
+csum_and_copy_from_user,True,0,0,3,3,3,3,False,source register layout not established
+csum_and_copy_to_user,True,0,0,3,3,3,3,False,source register layout not established
+csum_fold,False,0,0,1,1,1,1,True,source C registers
+ct_kernel_exit,True,8,0,0,2,2,2,True,source C registers
+current_chrooted,True,0,0,0,0,0,0,True,source C registers
+current_clocksource_show,True,0,0,3,3,3,3,True,source C registers
+current_clocksource_store,True,0,0,4,4,4,4,True,source C registers
+current_is_async,True,0,0,0,0,0,0,True,source C registers
+current_is_single_threaded,True,0,0,0,0,0,0,True,source C registers
+current_is_workqueue_rescuer,True,0,0,0,0,0,0,True,source C registers
+current_save_fsgs,False,0,0,0,0,0,0,True,source C registers
+current_work,True,0,0,0,0,0,0,True,source C registers
+d_alloc_parallel,True,0,0,3,3,3,3,True,source C registers
+default_abort_op,True,0,0,2,2,2,2,True,source C registers
+default_idle,False,0,0,0,0,0,0,True,source C registers
+default_idle_call,True,0,0,0,0,0,0,True,source C registers
+default_post_xol_op,True,0,0,2,2,2,2,True,source C registers
+default_pre_xol_op,True,0,0,2,2,2,2,True,source C registers
+deferred_probe_timeout_work_func,True,0,0,1,1,1,1,True,source C registers
+deferred_probe_work_func,True,0,0,1,1,1,1,True,source C registers
+delay_halt_mwaitx,True,0,0,2,2,2,2,True,source C registers
+delay_halt_tpause,True,0,0,2,2,2,2,True,source C registers
+delayed_vfree_work,True,0,0,1,1,1,1,True,source C registers
+dentry_create,True,0,0,4,4,4,4,True,source C registers
+dequeue_signal,True,0,0,3,3,3,3,True,source C registers
+dequeue_task_idle,True,0,0,3,3,3,3,True,source C registers
+destroy_workqueue,True,0,0,1,1,1,1,True,source C registers
+device_link_add,True,0,0,3,3,3,3,True,source C registers
+device_link_del,True,0,0,1,1,1,1,True,source C registers
+device_link_remove,True,0,0,2,2,2,2,True,source C registers
+device_links_busy,True,0,0,1,1,1,1,True,source C registers
+device_links_check_suppliers,True,0,0,1,1,1,1,True,source C registers
+device_links_driver_bound,True,0,0,1,1,1,1,True,source C registers
+device_links_driver_cleanup,True,0,0,1,1,1,1,True,source C registers
+device_links_force_bind,True,0,0,1,1,1,1,True,source C registers
+device_links_no_driver,True,0,0,1,1,1,1,True,source C registers
+device_links_supplier_sync_state_pause,True,0,0,0,0,0,0,True,source C registers
+device_links_supplier_sync_state_resume,True,0,0,0,0,0,0,True,source C registers
+device_links_unbind_consumers,True,0,0,1,1,1,1,True,source C registers
+device_set_deferred_probe_reason,True,0,0,2,2,2,2,True,source C registers
+devkmsg_open,True,0,0,2,2,2,2,True,source C registers
+devkmsg_read,True,0,0,4,4,4,4,False,source register layout not established
+devkmsg_release,True,0,0,2,2,2,2,True,source C registers
+devkmsg_write,True,0,0,2,2,2,2,True,source C registers
+devpts_fill_super,True,0,0,2,2,2,2,True,source C registers
+devpts_init_fs_context,True,0,0,1,1,1,1,True,source C registers
+devpts_pty_new,True,0,0,3,3,3,3,True,source C registers
+devtmpfs_work_loop,True,8,0,0,0,0,0,True,source C registers
+disable_TSC,True,0,0,0,0,0,0,True,source C registers
+disable_trace_on_warning,True,0,0,0,0,0,0,True,source C registers
+disassociate_ctty,True,0,0,1,1,1,1,True,source C registers
+dma_pool_alloc,True,0,0,3,3,3,3,True,source C registers
+dma_pool_create_node,True,0,0,6,6,6,6,True,source C registers
+dma_pool_destroy,True,0,0,1,1,1,1,True,source C registers
+do_add_mount,True,8,0,3,3,3,3,True,source C registers
+do_adjtimex,True,0,0,1,1,1,1,True,source C registers
+do_arch_prctl_64,True,0,0,3,3,3,3,True,source C registers
+do_brk_flags,True,0,0,5,5,5,5,False,source register layout not established
+do_error_trap,True,8,0,7,7,7,7,False,source register layout not established
+do_execveat_common,True,8,0,5,5,5,5,False,source register layout not established
+do_exit,True,0,0,1,1,1,1,True,source C registers
+do_faccessat,True,8,0,4,4,4,4,False,source register layout not established
+do_file_open,True,0,0,3,3,3,3,True,source C registers
+do_file_open_root,True,0,0,3,3,3,3,True,source C registers
+do_freezer_trap,True,8,0,0,0,0,0,True,source C registers
+do_getpgid,True,8,0,1,1,1,1,True,source C registers
+do_group_exit,True,0,0,1,1,1,1,True,source C registers
+do_int3_user,True,8,0,1,1,1,1,True,source C registers
+do_jobctl_trap,True,8,0,0,0,0,0,True,source C registers
+do_mlock,True,8,0,3,3,3,3,True,source C registers
+do_mmap,True,0,0,9,9,9,9,False,source register layout not established
+do_mseal,True,0,0,3,3,3,3,True,source C registers
+do_nanosleep,True,8,0,2,2,2,2,True,source C registers
+do_pagemap_cmd,True,0,0,3,3,3,3,True,source C registers
+do_pidfd_send_signal,True,8,0,5,5,5,5,False,source register layout not established
+do_preadv,True,8,0,5,5,5,5,False,source register layout not established
+do_prlimit,True,8,0,4,4,4,4,True,source C registers
+do_pwritev,True,8,0,5,5,5,5,False,source register layout not established
+do_readv,True,8,0,4,4,4,4,False,source register layout not established
+do_sendfile,True,8,0,5,5,5,5,True,source C registers
+do_sigaction,True,0,0,3,3,3,3,True,source C registers
+do_sigaltstack,True,8,0,3,4,4,4,True,source C registers
+do_sigbus,True,8,0,3,4,4,4,True,source C registers
+do_signal_stop,True,8,0,1,1,1,1,True,source C registers
+do_sigpending,True,8,0,1,1,1,1,True,source C registers
+do_softirq,True,0,0,0,0,0,0,True,source C registers
+do_sync_core,True,0,0,1,1,1,1,True,source C registers
+do_sys_openat2,True,8,0,3,3,3,3,False,source register layout not established
+do_syscall_64,True,0,0,2,2,2,2,True,source C registers
+do_syslog,True,0,0,4,4,4,4,False,source register layout not established
+do_task_dead,True,0,0,0,0,0,0,True,source C registers
+do_tee,True,0,0,4,4,4,4,True,source C registers
+do_tkill,True,8,0,3,3,3,3,True,source C registers
+do_trap,True,8,0,7,7,7,7,False,source register layout not established
+do_user_addr_fault,True,8,0,3,3,3,3,True,source C registers
+do_vmi_munmap,True,0,0,6,6,6,6,True,source C registers
+do_wait,True,8,0,1,1,1,1,True,source C registers
+do_wait_intr,True,0,0,2,2,2,2,True,source C registers
+do_wait_intr_irq,True,0,0,2,2,2,2,True,source C registers
+do_writev,True,8,0,4,4,4,4,False,source register layout not established
+domain_dirty_limits,True,8,0,1,1,1,1,True,source C registers
+down_read,True,0,0,1,1,1,1,True,source C registers
+down_read_interruptible,True,0,0,1,1,1,1,True,source C registers
+down_read_killable,True,0,0,1,1,1,1,True,source C registers
+down_read_trylock,True,0,0,1,1,1,1,True,source C registers
+down_write,True,0,0,1,1,1,1,True,source C registers
+down_write_killable,True,0,0,1,1,1,1,True,source C registers
+down_write_trylock,True,0,0,1,1,1,1,True,source C registers
+downgrade_write,True,0,0,1,1,1,1,True,source C registers
+drain_mem_cache,True,8,0,1,1,1,1,True,source C registers
+drain_vmap_area_work,True,0,0,1,1,1,1,True,source C registers
+drain_workqueue,True,0,0,1,1,1,1,True,source C registers
+driver_deferred_probe_add,True,0,0,1,1,1,1,True,source C registers
+driver_deferred_probe_del,True,0,0,1,1,1,1,True,source C registers
+driver_deferred_probe_trigger,True,0,0,0,0,0,0,True,source C registers
+driver_set_override,True,0,0,4,4,4,4,True,source C registers
+drop_caches_sysctl_handler,True,0,0,5,5,5,5,True,source C registers
+drop_pagecache_sb,True,0,0,2,2,2,2,True,source C registers
+drop_slab,True,0,0,0,0,0,0,True,source C registers
+dump_header,True,8,0,1,1,1,1,True,source C registers
+dump_mapping,True,0,0,1,1,1,1,True,source C registers
+dump_pagetable,True,8,0,1,1,1,1,True,source C registers
+dump_stack_lvl,True,0,0,1,1,1,1,True,source C registers
+dump_stack_print_info,True,0,0,1,1,1,1,True,source C registers
+dup_xol_work,True,0,0,1,1,1,1,True,source C registers
+dyn_event_create,True,0,0,2,2,2,2,True,source C registers
+dyn_event_register,True,0,0,1,1,1,1,True,source C registers
+dyn_event_seq_start,True,0,0,2,2,2,2,True,source C registers
+dyn_event_seq_stop,True,0,0,2,2,2,2,True,source C registers
+dynamic_epp_store,True,0,0,4,4,4,4,True,source C registers
+ebpfos_admission_gate_lock,True,0,0,0,0,0,0,True,source C registers
+ebpfos_admission_gate_unlock,True,0,0,0,0,0,0,True,source C registers
+ebpfos_admission_get_from_fd,True,0,0,1,1,1,1,True,source C registers
+ebpfos_admission_info_ioctl,True,0,0,1,1,1,1,False,source register layout not established
+ebpfos_admission_put,True,0,0,1,1,1,1,True,source C registers
+ebpfos_admission_seal_ioctl,True,0,0,1,1,1,1,False,source register layout not established
+ebpfos_check_program,True,8,0,4,4,4,4,True,source C registers
+ebpfos_component_gate_engage,True,0,0,1,1,1,1,True,source C registers
+ebpfos_component_gate_enter,True,0,0,1,1,1,1,True,source C registers
+ebpfos_executor_root_publish_ioctl,True,0,0,1,1,1,1,False,source register layout not established
+ebpfos_executor_root_slot_get,True,8,0,1,1,1,1,True,source C registers
+ebpfos_ioctl,True,0,0,3,3,3,3,True,source C registers
+ebpfos_native_get_user_1,False,0,0,2,2,2,2,False,source register layout not established
+ebpfos_native_get_user_2,False,0,0,2,2,2,2,False,source register layout not established
+ebpfos_native_get_user_4,False,0,0,2,2,2,2,False,source register layout not established
+ebpfos_native_get_user_8,False,0,0,2,2,2,2,False,source register layout not established
+ebpfos_native_put_user_1,False,0,0,2,2,2,2,False,source register layout not established
+ebpfos_native_put_user_2,False,0,0,2,2,2,2,False,source register layout not established
+ebpfos_native_put_user_4,False,0,0,2,2,2,2,False,source register layout not established
+ebpfos_native_put_user_8,False,0,0,2,2,2,2,False,source register layout not established
+ec_guard,True,8,0,1,1,1,1,True,source C registers
+elf_load,True,8,0,6,6,6,6,True,source C registers
+enable_c02_store,True,0,0,4,4,4,4,True,source C registers
+enable_cpuid,True,8,0,0,0,0,0,True,source C registers
+enable_work,True,0,0,1,1,1,1,True,source C registers
+eprobe_trigger_func,True,0,0,4,4,4,4,True,source C registers
+event_enable_func,True,0,0,6,6,6,6,False,source register layout not established
+event_enable_read,True,0,0,4,4,4,4,False,source register layout not established
+event_enable_write,True,0,0,4,4,4,4,False,source register layout not established
+event_filter_pid_sched_wakeup_probe_post,True,0,0,2,2,2,2,True,source C registers
+event_filter_read,True,0,0,4,4,4,4,False,source register layout not established
+event_filter_write,True,0,0,4,4,4,4,False,source register layout not established
+event_pid_write,True,8,0,5,5,5,5,False,source register layout not established
+event_sched_in,True,8,0,2,2,2,2,True,source C registers
+event_sched_out,False,8,0,2,2,2,2,True,source C registers
+event_trigger_write,True,0,0,4,4,4,4,False,source register layout not established
+eventfs_remount_lock,True,0,0,0,0,0,0,True,source C registers
+eventfs_remount_unlock,True,0,0,1,1,1,1,True,source C registers
+eventfs_remove_dir,True,0,0,1,1,1,1,True,source C registers
+eventfs_set_attr,True,0,0,3,3,3,3,True,source C registers
+evict_inodes,True,0,0,1,1,1,1,True,source C registers
+ex_handler_msr,True,8,0,5,5,5,5,True,source C registers
+exc_alignment_check,True,0,0,2,2,2,2,True,source C registers
+exc_debug,True,0,0,1,1,1,1,True,source C registers
+exc_debug_kernel,True,8,0,2,2,2,2,True,source C registers
+exc_debug_user,True,8,0,2,2,2,2,True,source C registers
+exc_double_fault,True,0,0,2,2,2,2,True,source C registers
+exc_int3,True,0,0,1,1,1,1,True,source C registers
+exc_nmi,True,0,0,1,1,1,1,True,source C registers
+exc_page_fault,True,0,0,2,2,2,2,True,source C registers
+exec_mmap,True,8,0,1,1,1,1,True,source C registers
+exec_task_namespaces,True,0,0,0,0,0,0,True,source C registers
+exit_oom_victim,True,0,0,0,0,0,0,True,source C registers
+exit_pi_state_list,True,8,0,1,1,1,1,True,source C registers
+exit_tasks_rcu_finish,True,0,0,0,0,0,0,True,source C registers
+exit_tasks_rcu_start,True,0,0,0,0,0,0,True,source C registers
+exit_thread,True,0,0,1,1,1,1,True,source C registers
+exit_to_user_mode_loop,True,0,0,2,2,2,2,True,source C registers
+expand_downwards,True,0,0,2,2,2,2,True,source C registers
+expand_files,True,8,0,2,2,2,2,True,source C registers
+f_dupfd,True,0,0,3,3,3,3,True,source C registers
+f_start,True,0,0,2,2,2,2,True,source C registers
+f_stop,True,0,0,2,2,2,2,True,source C registers
+fail_store,True,0,0,4,4,4,4,True,source C registers
+fault_in_safe_writeable,True,0,0,2,2,2,2,False,source register layout not established
+fault_in_user_writeable,True,0,0,1,1,1,1,False,source register layout not established
+fd_install,True,0,0,2,2,2,2,True,source C registers
+fd_install_slowpath,True,8,0,2,2,2,2,True,source C registers
+fdget,True,0,0,1,1,1,1,False,source register layout not established
+fdget_pos,True,0,0,1,1,1,1,False,source register layout not established
+fdget_raw,True,0,0,1,1,1,1,False,source register layout not established
+fetch_store_strlen_user,True,8,0,1,1,1,1,True,source C registers
+fget,True,0,0,1,1,1,1,True,source C registers
+fget_raw,True,0,0,1,1,1,1,True,source C registers
+fgraph_get_task_var,True,0,0,1,1,1,1,True,source C registers
+fgraph_pid_func,True,0,0,3,3,3,3,True,source C registers
+fgraph_reserve_data,True,0,0,2,2,2,2,True,source C registers
+fgraph_retrieve_parent_data,True,0,0,3,3,3,3,True,source C registers
+fifo_open,True,0,0,2,2,2,2,True,source C registers
+file_close_fd,True,0,0,1,1,1,1,True,source C registers
+file_ioctl,True,8,0,3,3,3,3,False,source register layout not established
+filemap_splice_read,True,0,0,5,5,5,5,True,source C registers
+filemap_unaccount_folio,True,8,0,2,2,2,2,True,source C registers
+filename_lookup,True,0,0,5,5,5,5,True,source C registers
+filename_mkdirat,True,0,0,3,3,3,3,True,source C registers
+filename_mknodat,True,0,0,4,4,4,4,True,source C registers
+filldir,True,0,0,6,6,6,6,True,source C registers
+filldir64,True,0,0,6,6,6,6,True,source C registers
+finalize_exec,True,0,0,1,1,1,1,True,source C registers
+find_active_uprobe_rcu,True,8,0,2,2,2,2,True,source C registers
+find_get_context,True,8,0,2,2,2,2,True,source C registers
+find_get_task,True,8,0,1,1,1,1,True,source C registers
+find_lively_task_by_vpid,True,8,0,1,1,1,1,True,source C registers
+find_task_by_vpid,True,0,0,1,1,1,1,True,source C registers
+find_vpid,True,0,0,1,1,1,1,True,source C registers
+finish_rcuwait,True,0,0,1,1,1,1,True,source C registers
+finish_swait,True,0,0,2,2,2,2,True,source C registers
+finish_wait,True,0,0,2,2,2,2,True,source C registers
+fixup_exception,True,0,0,4,4,4,4,True,source C registers
+fixup_iopl_exception,True,8,0,0,1,1,1,True,source C registers
+fixup_pi_owner,True,0,0,3,3,3,3,False,source register layout not established
+fixup_user_fault,True,0,0,4,4,4,4,True,source C registers
+fixup_vdso_exception,True,0,0,4,4,4,4,True,source C registers
+flag_nproc_exceeded,True,8,0,1,1,1,1,True,source C registers
+fls,False,0,0,1,1,1,1,True,source C registers
+fls64,False,0,0,1,1,1,1,True,source C registers
+flush_all_cpus_locked,True,8,0,0,1,1,1,True,source C registers
+flush_all_rcu_sheaves,True,0,0,0,0,0,0,True,source C registers
+flush_delayed_work,True,0,0,1,1,1,1,True,source C registers
+flush_rcu_sheaves_on_cache,True,0,0,1,1,1,1,True,source C registers
+flush_thread,True,0,0,0,0,0,0,True,source C registers
+flush_tlb_func,True,0,0,1,1,1,1,True,source C registers
+flush_tlb_kernel_range,True,0,0,2,2,2,2,True,source C registers
+flush_tlb_mm_range,True,0,0,5,5,5,5,True,source C registers
+fnpid_start,True,0,0,2,2,2,2,True,source C registers
+folio_mark_dirty,False,0,0,1,1,1,1,True,source C registers
+folio_redirty_for_writepage,True,0,0,2,2,2,2,True,source C registers
+folio_wait_bit_common,True,8,0,4,4,4,4,True,source C registers
+force_exit_sig,True,0,0,1,1,1,1,True,source C registers
+force_fatal_sig,True,0,0,1,1,1,1,True,source C registers
+force_sig,True,0,0,1,1,1,1,True,source C registers
+force_sig_bnderr,True,0,0,3,3,3,3,False,source register layout not established
+force_sig_fault,True,0,0,3,3,3,3,False,source register layout not established
+force_sig_fault_trapno,True,0,0,4,4,4,4,False,source register layout not established
+force_sig_info,True,0,0,1,1,1,1,True,source C registers
+force_sig_mceerr,True,0,0,3,3,3,3,False,source register layout not established
+force_sig_pkuerr,True,0,0,2,2,2,2,False,source register layout not established
+force_sig_ptrace_errno_trap,True,0,0,2,2,2,2,False,source register layout not established
+force_sig_seccomp,True,0,0,3,3,3,3,True,source C registers
+force_sigsegv,True,0,0,1,1,1,1,True,source C registers
+fpid_start,True,0,0,2,2,2,2,True,source C registers
+fpid_stop,True,0,0,2,2,2,2,True,source C registers
+fpregs_lock_and_load,True,0,0,0,0,0,0,True,source C registers
+fpregs_mark_activate,True,0,0,0,0,0,0,True,source C registers
+fpu__alloc_mathframe,True,0,0,4,4,4,4,True,source C registers
+fpu__clear_user_states,True,0,0,1,1,1,1,True,source C registers
+fpu__drop,True,0,0,1,1,1,1,True,source C registers
+fpu__init_cpu,True,0,0,0,0,0,0,True,source C registers
+fpu__init_cpu_xstate,True,0,0,0,0,0,0,True,source C registers
+fpu__restore_sig,True,0,0,2,2,2,2,False,source register layout not established
+fpu__resume_cpu,True,0,0,0,0,0,0,True,source C registers
+fpu_clone,True,0,0,4,4,4,4,True,source C registers
+fpu_flush_thread,True,0,0,0,0,0,0,True,source C registers
+fpu_sync_fpstate,True,0,0,1,1,1,1,True,source C registers
+fpu_xstate_prctl,True,0,0,2,2,2,2,True,source C registers
+fred_sysvec_apic_timer_interrupt,True,0,0,1,1,1,1,True,source C registers
+fred_sysvec_call_function,True,0,0,1,1,1,1,True,source C registers
+fred_sysvec_call_function_single,True,0,0,1,1,1,1,True,source C registers
+fred_sysvec_error_interrupt,True,0,0,1,1,1,1,True,source C registers
+fred_sysvec_irq_work,True,0,0,1,1,1,1,True,source C registers
+fred_sysvec_reboot,True,0,0,1,1,1,1,True,source C registers
+fred_sysvec_reschedule_ipi,True,0,0,1,1,1,1,True,source C registers
+fred_sysvec_spurious_apic_interrupt,True,0,0,1,1,1,1,True,source C registers
+fred_sysvec_thermal,True,0,0,1,1,1,1,True,source C registers
+fred_sysvec_x86_platform_ipi,True,0,0,1,1,1,1,True,source C registers
+free_bprm,True,8,0,1,1,1,1,True,source C registers
+free_one_page,True,8,0,5,5,5,5,True,source C registers
+free_pgtables,True,0,0,2,2,2,2,True,source C registers
+freeze_on_smi_store,True,0,0,4,4,4,4,True,source C registers
+fscontext_read,True,0,0,4,4,4,4,False,source register layout not established
+fserror_unmount,True,0,0,1,1,1,1,True,source C registers
+ftrace_arch_code_modify_post_process,True,0,0,0,0,0,0,True,source C registers
+ftrace_arch_code_modify_prepare,True,0,0,0,0,0,0,True,source C registers
+ftrace_clear_pids,True,0,0,1,1,1,1,True,source C registers
+ftrace_destroy_filter_files,True,0,0,1,1,1,1,True,source C registers
+ftrace_enable_sysctl,True,0,0,5,5,5,5,True,source C registers
+ftrace_event_set_npid_open,True,0,0,2,2,2,2,True,source C registers
+ftrace_event_set_open,True,0,0,2,2,2,2,True,source C registers
+ftrace_event_set_pid_open,True,0,0,2,2,2,2,True,source C registers
+ftrace_free_mem,True,0,0,3,3,3,3,True,source C registers
+ftrace_graph_func,True,0,0,4,4,4,4,True,source C registers
+ftrace_graph_notrace_open,True,0,0,2,2,2,2,True,source C registers
+ftrace_graph_open,True,0,0,2,2,2,2,True,source C registers
+ftrace_graph_release,True,0,0,2,2,2,2,True,source C registers
+ftrace_graph_set_hash,True,8,0,2,2,2,2,True,source C registers
+ftrace_graph_write,True,0,0,4,4,4,4,False,source register layout not established
+ftrace_modify_code_direct,True,8,0,3,3,3,3,True,source C registers
+ftrace_ops_assist_func,True,0,0,4,4,4,4,True,source C registers
+ftrace_pid_func,True,0,0,4,4,4,4,True,source C registers
+ftrace_profile_set_filter,True,0,0,3,3,3,3,True,source C registers
+ftrace_regex_open,True,0,0,4,4,4,4,True,source C registers

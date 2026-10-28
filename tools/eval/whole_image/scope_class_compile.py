@@ -23,7 +23,9 @@ from source_callsite_types import SourceCallsiteTypes
 
 
 def save(path, value):
-    path.write_text(json.dumps(value, indent=2)+'\n')
+    pending = path.with_name(path.name+'.tmp')
+    pending.write_text(json.dumps(value, indent=2)+'\n')
+    pending.replace(path)
 
 
 def canonical_function_ids(source, names):
@@ -37,6 +39,23 @@ def canonical_function_ids(source, names):
     if missing:
         raise ValueError('class function absent from source census: ' + ','.join(sorted(missing)))
     return {name: ids[name] for name in names}
+
+
+def saved_baseline(source, raw, names, canonical_ids):
+    """Reuse completed baseline artifacts under their original census IDs."""
+    with gzip.open(source/'compilation-only.jsonl.gz', 'rt') as stream:
+        saved = {r['function']: r for line in stream if (r := json.loads(line))}
+    records = []
+    for name in names:
+        row = saved[name]; index = str(canonical_ids[name])
+        records.append(dict(mode='before', function=name, source_id=int(index),
+                            compiled=row['compiled'], stage=row['compiler_stage'],
+                            diagnostic=row.get('compiler_diagnostic', ''), reused_saved_unit=True))
+        if row['compiled']:
+            for directory, suffix, leaf in [('units', '.bc.gz', 'lowered.bc'),
+                                            ('objects', '.o.gz', 'object.o')]:
+                shutil.copyfile(source/directory/(index+suffix), raw/('before-'+index+'-'+leaf+'.gz'))
+    return records
 
 
 def main():
@@ -61,25 +80,38 @@ def main():
     runner.KERNEL_BUILD = Path(config['source_image_BTF']).resolve().parent
     records = []; lock = threading.Lock()
 
-    for mode in ['before', 'after']:
+    if config.get('reuse_saved_before'):
+        # Reuse a completed compiler phase rather than recompiling identical
+        # baseline inputs. The config still identifies its preparation phase.
+        records.extend(saved_baseline(source, raw, names, canonical_ids))
+        save(raw/'compilation.json', records)
+
+    for mode in (['after'] if config.get('reuse_saved_before') else ['before', 'after']):
         runner.FROZEN_STAGES = config.get('stages_'+mode, identity['lowering_stages'])
         native_set = config.get('native_set_'+mode)
         runner.NATIVE_SET = Path(native_set) if native_set else None
         build = Path(config['compiler_'+mode])
         runner.SOURCE_CALLSITE_TYPES = SourceCallsiteTypes(build/'source-callsite-types.json')
-        inputs = work/('inputs-'+mode); inputs.mkdir(exist_ok=True)
+        retained_inputs = config.get('extracted_inputs_'+mode)
+        inputs = Path(retained_inputs) if retained_inputs else work/('inputs-'+mode)
+        inputs.mkdir(exist_ok=True)
         memory = subprocess.check_output(['free', '-g'], text=True)
         (raw/(mode+'-memory.txt')).write_text(memory)
         if int(memory.splitlines()[1].split()[-1]) < 6: raise RuntimeError('insufficient available memory')
         prepared = config.get('prepared_'+mode, config['prepared'])
+        # Repeated list options avoid Linux's per-argument size limit.
         argv = [str(build/'units'), '--input', prepared, '--out', str(inputs),
-                '--select-function', ','.join(names)]
-        p = subprocess.run(argv, stdin=subprocess.DEVNULL, capture_output=True)
-        (raw/(mode+'-extract.log.gz')).write_bytes(gzip.compress(
-            json.dumps(dict(argv=argv, rc=p.returncode)).encode()+b'\n'+p.stdout+p.stderr))
-        p.check_returncode()
+                *('--select-function='+name for name in names)]
+        if not retained_inputs:
+            p = subprocess.run(argv, stdin=subprocess.DEVNULL, capture_output=True)
+            (raw/(mode+'-extract.log.gz')).write_bytes(gzip.compress(
+                json.dumps(dict(argv=argv, rc=p.returncode)).encode()+b'\n'+p.stdout+p.stderr))
+            p.check_returncode()
+        else:
+            save(raw/(mode+'-retained-inputs.json'), dict(directory=str(inputs), prepared=prepared))
         inventory = {r['function']: r['id'] for r in csv.DictReader((inputs/'functions-0.tsv').open(), delimiter='\t')}
-        if set(inventory) != set(names): raise ValueError('incomplete source class extraction')
+        if not set(names) <= set(inventory) or (not retained_inputs and set(inventory) != set(names)):
+            raise ValueError('incomplete source class extraction')
         def compile_one(name):
             extraction_id = inventory[name]
             index = str(canonical_ids[name])

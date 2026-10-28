@@ -1,0 +1,6 @@
+control,cases,result,raw
+class replay helpers,7,passed,host-controls.log
+native source retention,2,passed; 4096 host result pairs and a separate header-copy control,retention-owner-controls
+configured storage capture,1,passed; unused extern retained with correct 32-bit type; native plugin and selection ignored,storage-capture-controls
+compiler driver build,1,passed; builds frontend pass and ABI inventory,build-contexts-final.log
+native IR versus linked code,20291,equal after same stock objtool; 4292419 code bytes,native-abi/machine-code-after-objtool.json

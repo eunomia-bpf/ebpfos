@@ -1,0 +1,257 @@
+function,native_symbol,status,declared_native_exception,observed_tier,tier_complete,reason
+rx_trig_bytes_store,rx_trig_bytes_store,selected,True,native,False,
+read_iter_zero,read_iter_zero,selected,True,native,False,
+read_zero,read_zero,selected,True,native,False,
+wait_for_random_bytes,wait_for_random_bytes,selected,True,native,False,
+try_to_generate_entropy,try_to_generate_entropy,selected,True,native,False,
+mix_interrupt_randomness,mix_interrupt_randomness,selected,True,native,False,
+add_hwgenerator_randomness,add_hwgenerator_randomness,selected,True,native,False,
+get_random_bytes_user,get_random_bytes_user,selected,True,native,False,
+random_ioctl,random_ioctl,selected,True,native,False,
+write_pool_user,write_pool_user,selected,True,native,False,
+urandom_read_iter,urandom_read_iter,selected,True,native,False,
+misc_register,misc_register,selected,True,native,False,
+misc_deregister,misc_deregister,selected,True,native,False,
+misc_seq_start,misc_seq_start,selected,True,native,False,
+misc_seq_stop,misc_seq_stop,selected,True,native,False,
+component_master_is_bound,component_master_is_bound,selected,True,native,False,
+component_master_del,component_master_del,selected,True,native,False,
+component_master_add_with_match,component_master_add_with_match,selected,True,native,False,
+component_del,component_del,selected,True,native,False,
+__component_add,__component_add,selected,True,native,False,
+cleanup_glue_dir,cleanup_glue_dir,selected,True,native,False,
+online_show,online_show,selected,True,native,False,
+online_store,online_store,selected,True,native,False,
+lock_device_hotplug_sysfs,lock_device_hotplug_sysfs,selected,True,native,False,
+waiting_for_supplier_show,waiting_for_supplier_show,selected,True,native,False,
+fwnode_links_purge_consumers,fwnode_links_purge_consumers,selected,True,native,False,
+get_device_parent,get_device_parent,selected,True,native,False,
+fw_devlink_link_device,fw_devlink_link_device,selected,True,native,False,
+fw_devlink_unblock_consumers,fw_devlink_unblock_consumers,selected,True,native,False,
+device_link_add,device_link_add,selected,True,native,False,
+device_link_remove,device_link_remove,selected,True,native,False,
+device_link_del,device_link_del,selected,True,native,False,
+device_links_supplier_sync_state_resume,device_links_supplier_sync_state_resume,selected,True,native,False,
+fwnode_link_add,fwnode_link_add,selected,True,native,False,
+fwnode_links_purge_suppliers,fwnode_links_purge_suppliers,selected,True,native,False,
+fw_devlink_pickup_dangling_consumers,fw_devlink_pickup_dangling_consumers,selected,True,native,False,
+device_links_check_suppliers,device_links_check_suppliers,selected,True,native,False,
+device_links_supplier_sync_state_pause,device_links_supplier_sync_state_pause,selected,True,native,False,
+device_links_force_bind,device_links_force_bind,selected,True,native,False,
+device_links_driver_bound,device_links_driver_bound,selected,True,native,False,
+device_links_no_driver,device_links_no_driver,selected,True,native,False,
+device_links_driver_cleanup,device_links_driver_cleanup,selected,True,native,False,
+device_links_busy,device_links_busy,selected,True,native,False,
+device_links_unbind_consumers,device_links_unbind_consumers,selected,True,native,False,
+fw_devlink_drivers_done,fw_devlink_drivers_done,selected,True,native,False,
+fw_devlink_probing_done,fw_devlink_probing_done,selected,True,native,False,
+lock_device_hotplug,lock_device_hotplug,selected,True,native,False,
+unlock_device_hotplug,unlock_device_hotplug,selected,True,native,False,
+bus_rescan_devices_helper,bus_rescan_devices_helper,selected,True,native,False,
+subsys_interface_unregister,subsys_interface_unregister,selected,True,native,False,
+subsys_interface_register,subsys_interface_register,selected,True,native,False,
+wait_for_device_probe,wait_for_device_probe,selected,True,native,False,
+deferred_probe_work_func,deferred_probe_work_func,selected,True,native,False,
+driver_deferred_probe_add,driver_deferred_probe_add,selected,True,native,False,
+__device_driver_lock,__device_driver_lock,selected,True,native,False,
+__device_driver_unlock,__device_driver_unlock,selected,True,native,False,
+driver_deferred_probe_trigger,driver_deferred_probe_trigger,selected,True,native,False,
+driver_deferred_probe_del,driver_deferred_probe_del,selected,True,native,False,
+state_synced_show,state_synced_show,selected,True,native,False,
+__device_attach,__device_attach,selected,True,native,False,
+__device_attach_async_helper,__device_attach_async_helper,selected,True,native,False,
+deferred_probe_timeout_work_func,deferred_probe_timeout_work_func,selected,True,native,False,
+device_set_deferred_probe_reason,device_set_deferred_probe_reason,selected,True,native,False,
+unregister_syscore,unregister_syscore,selected,True,native,False,
+register_syscore,register_syscore,selected,True,native,False,
+driver_set_override,driver_set_override,selected,True,native,False,
+class_interface_unregister,class_interface_unregister,selected,True,native,False,
+class_interface_register,class_interface_register,selected,True,native,False,
+kobj_map,kobj_map,selected,True,native,False,
+kobj_unmap,kobj_unmap,selected,True,native,False,
+attribute_container_unregister,attribute_container_unregister,selected,True,native,False,
+attribute_container_register,attribute_container_register,selected,True,native,False,
+devtmpfs_work_loop,devtmpfs_work_loop,selected,True,native,False,
+auxiliary_device_sysfs_irq_add,auxiliary_device_sysfs_irq_add,selected,True,native,False,
+serio_disconnect_driver,serio_disconnect_driver,selected,True,native,False,
+serio_unregister_port,serio_unregister_port,selected,True,native,False,
+serio_unregister_driver,serio_unregister_driver,selected,True,native,False,
+serio_unregister_child_port,serio_unregister_child_port,selected,True,native,False,
+i8042_unlock_chip,i8042_unlock_chip,selected,True,native,False,
+i8042_lock_chip,i8042_lock_chip,selected,True,native,False,
+serport_ldisc_open,serport_ldisc_open,selected,True,native,False,
+serport_ldisc_read,serport_ldisc_read,selected,True,native,False,
+ps2_sliced_command,ps2_sliced_command,selected,True,native,False,
+__ps2_command,__ps2_command,selected,True,native,False,
+ps2_end_command,ps2_end_command,selected,True,native,False,
+ps2_drain,ps2_drain,selected,True,native,False,
+ps2_command,ps2_command,selected,True,native,False,
+ps2_begin_command,ps2_begin_command,selected,True,native,False,
+input_unregister_handler,input_unregister_handler,selected,True,native,False,
+input_unregister_handle,input_unregister_handle,selected,True,native,False,
+__input_unregister_device,__input_unregister_device,selected,True,native,False,
+input_reset_device,input_reset_device,selected,True,native,False,
+input_release_device,input_release_device,selected,True,native,False,
+input_register_handler,input_register_handler,selected,True,native,False,
+input_grab_device,input_grab_device,selected,True,native,False,
+input_handlers_seq_start,input_handlers_seq_start,selected,True,native,False,
+input_seq_stop,input_seq_stop,selected,True,native,False,
+input_devices_seq_start,input_devices_seq_start,selected,True,native,False,
+input_dev_set_poll_interval,input_dev_set_poll_interval,selected,True,native,False,
+input_ff_upload,input_ff_upload,selected,True,native,False,
+input_ff_flush,input_ff_flush,selected,True,native,False,
+input_ff_erase,input_ff_erase,selected,True,native,False,
+atkbd_reconnect,atkbd_reconnect,selected,True,native,False,
+atkbd_event_work,atkbd_event_work,selected,True,native,False,
+alps_register_bare_ps2_mouse,alps_register_bare_ps2_mouse,selected,True,native,False,
+power_supply_deferred_register_work,power_supply_deferred_register_work,selected,True,native,False,
+thermal_zone_get_zone_by_name,thermal_zone_get_zone_by_name,selected,True,native,False,
+thermal_zone_device_update,thermal_zone_device_update,selected,True,native,False,
+thermal_zone_device_unregister,thermal_zone_device_unregister,selected,True,native,False,
+thermal_zone_init_governor,thermal_zone_init_governor,selected,True,native,False,
+thermal_zone_init_complete,thermal_zone_init_complete,selected,True,native,False,
+thermal_cooling_device_init_complete,thermal_cooling_device_init_complete,selected,True,native,False,
+thermal_cooling_device_update,thermal_cooling_device_update,selected,True,native,False,
+thermal_cooling_device_unregister,thermal_cooling_device_unregister,selected,True,native,False,
+thermal_register_governor,thermal_register_governor,selected,True,native,False,
+thermal_zone_device_set_policy,thermal_zone_device_set_policy,selected,True,native,False,
+thermal_build_list_of_policies,thermal_build_list_of_policies,selected,True,native,False,
+thermal_zone_get_by_id,thermal_zone_get_by_id,selected,True,native,False,
+thermal_pm_prepare,thermal_pm_prepare,selected,True,native,False,
+thermal_pm_complete,thermal_pm_complete,selected,True,native,False,
+trip_point_hyst_store,trip_point_hyst_store,selected,True,native,False,
+mode_show.24003,mode_show.24003,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
+thermal_trip_is_bound_to_cdev,thermal_trip_is_bound_to_cdev,selected,True,native,False,
+thermal_cdev_update,thermal_cdev_update,selected,True,native,False,
+thermal_cdev_update_nocheck,thermal_cdev_update_nocheck,selected,True,native,False,
+step_wise_manage,step_wise_manage,selected,True,native,False,
+cpufreq_freq_transition_begin,cpufreq_freq_transition_begin,selected,True,native,False,
+cpufreq_unregister_notifier,cpufreq_unregister_notifier,selected,True,native,False,
+cpufreq_unregister_governor,cpufreq_unregister_governor,selected,True,native,False,
+get_governor,get_governor,selected,True,native,False,
+show_scaling_available_governors,show_scaling_available_governors,selected,True,native,False,
+cpufreq_register_notifier,cpufreq_register_notifier,selected,True,native,False,
+cpufreq_register_governor,cpufreq_register_governor,selected,True,native,False,
+cpufreq_enable_fast_switch,cpufreq_enable_fast_switch,selected,True,native,False,
+cpufreq_disable_fast_switch,cpufreq_disable_fast_switch,selected,True,native,False,
+gov_attr_set_put,gov_attr_set_put,selected,True,native,False,
+gov_attr_set_get,gov_attr_set_get,selected,True,native,False,
+amd_pstate_update,amd_pstate_update,selected,True,native,False,
+dynamic_epp_store,dynamic_epp_store,selected,True,native,False,
+status_show.24297,status_show.24297,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias
+intel_cpufreq_cpu_offline,intel_cpufreq_cpu_offline,selected,True,native,False,
+intel_pstate_resume,intel_pstate_resume,selected,True,native,False,
+set_power_ctl_ee_state,set_power_ctl_ee_state,selected,True,native,False,
+hybrid_update_capacity,hybrid_update_capacity,selected,True,native,False,
+intel_cpufreq_trace,intel_cpufreq_trace,selected,True,native,False,
+intel_pstate_set_policy,intel_pstate_set_policy,selected,True,native,False,
+intel_pstate_register_driver,intel_pstate_register_driver,selected,True,native,False,
+store_min_perf_pct,store_min_perf_pct,selected,True,native,False,
+store_max_perf_pct,store_max_perf_pct,selected,True,native,False,
+show_turbo_pct,show_turbo_pct,selected,True,native,False,
+show_num_pstates,show_num_pstates,selected,True,native,False,
+show_no_turbo,show_no_turbo,selected,True,native,False,
+store_no_turbo,store_no_turbo,selected,True,native,False,
+show_status,show_status,selected,True,native,False,
+store_status,store_status,selected,True,native,False,
+store_hwp_dynamic_boost,store_hwp_dynamic_boost,selected,True,native,False,
+hybrid_refresh_cpu_capacity_scaling,hybrid_refresh_cpu_capacity_scaling,selected,True,native,False,
+cpuidle_unregister_device,cpuidle_unregister_device,selected,True,native,False,
+cpuidle_resume_and_unlock,cpuidle_resume_and_unlock,selected,True,native,False,
+cpuidle_register_device,cpuidle_register_device,selected,True,native,False,
+cpuidle_pause_and_lock,cpuidle_pause_and_lock,selected,True,native,False,
+cpuidle_pause,cpuidle_pause,selected,True,native,False,
+cpuidle_resume,cpuidle_resume,selected,True,native,False,
+cpuidle_unregister_driver,cpuidle_unregister_driver,selected,True,native,False,
+cpuidle_driver_state_disabled,cpuidle_driver_state_disabled,selected,True,native,False,
+cpuidle_register_governor,cpuidle_register_governor,selected,True,native,False,
+show_current_governor,show_current_governor,selected,True,native,False,
+store_current_governor,store_current_governor,selected,True,native,False,
+show_available_governors,show_available_governors,selected,True,native,False,
+store_state_disable,store_state_disable,selected,True,native,False,
+poll_idle,poll_idle,selected,True,native,False,
+hid_field_extract,hid_field_extract,selected,True,native,False,
+hid_output_report,hid_output_report,selected,True,native,False,
+hid_quirks_init,hid_quirks_init,selected,True,native,False,
+hid_quirks_exit,hid_quirks_exit,selected,True,native,False,
+hid_lookup_quirk,hid_lookup_quirk,selected,True,native,False,
+mbox_controller_unregister,mbox_controller_unregister,selected,True,native,False,
+mbox_controller_register,mbox_controller_register,selected,True,native,False,
+mbox_bind_client,mbox_bind_client,selected,True,native,False,
+dump_stack_lvl,dump_stack_lvl,selected,True,native,False,
+dump_stack_print_info,dump_stack_print_info,selected,True,native,False,
+current_is_single_threaded,current_is_single_threaded,selected,True,native,False,
+klist_remove,klist_remove,selected,True,native,False,
+logic_pio_register_range,logic_pio_register_range,selected,True,native,False,
+logic_pio_unregister_range,logic_pio_unregister_range,selected,True,native,False,
+___ratelimit,___ratelimit,selected,True,native,False,
+restricted_pointer,restricted_pointer,selected,True,native,False,
+csum_and_copy_from_user,csum_and_copy_from_user,selected,True,native,False,
+csum_and_copy_to_user,csum_and_copy_to_user,selected,True,native,False,
+delay_halt_mwaitx,delay_halt_mwaitx,selected,True,native,False,
+delay_halt_tpause,delay_halt_tpause,selected,True,native,False,
+copy_from_user_nmi,copy_from_user_nmi,selected,True,native,False,
+copy_user_flushcache,copy_user_flushcache,selected,True,native,False,
+__ebpfos_callback_15,__ebpfos_callback_15,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_41,__ebpfos_callback_41,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_43,__ebpfos_callback_43,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_47,__ebpfos_callback_47,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_48,__ebpfos_callback_48,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_59,__ebpfos_callback_59,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_71,__ebpfos_callback_71,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_72,__ebpfos_callback_72,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_73,__ebpfos_callback_73,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_87,__ebpfos_callback_87,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_109,__ebpfos_callback_109,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_112,__ebpfos_callback_112,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_115,__ebpfos_callback_115,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_117,__ebpfos_callback_117,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_118,__ebpfos_callback_118,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_119,__ebpfos_callback_119,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_120,__ebpfos_callback_120,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_121,__ebpfos_callback_121,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_122,__ebpfos_callback_122,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_123,__ebpfos_callback_123,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_124,__ebpfos_callback_124,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_125,__ebpfos_callback_125,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_126,__ebpfos_callback_126,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_127,__ebpfos_callback_127,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_128,__ebpfos_callback_128,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_129,__ebpfos_callback_129,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_132,__ebpfos_callback_132,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_134,__ebpfos_callback_134,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_135,__ebpfos_callback_135,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_142,__ebpfos_callback_142,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_143,__ebpfos_callback_143,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_144,__ebpfos_callback_144,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_145,__ebpfos_callback_145,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_214,__ebpfos_callback_214,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_215,__ebpfos_callback_215,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_268,__ebpfos_callback_268,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_callback_315,__ebpfos_callback_315,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+mm_init,mm_init,selected,True,native,False,
+__ebpfos_callback_11,__ebpfos_callback_11,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_1,__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_1,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_2,__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_2,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_4,__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_4,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_5,__ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_5,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_16,__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_16,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_19,__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_19,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_21,__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_21,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_22,__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_22,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_23,__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_23,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_24,__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_24,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_25,__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_25,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_kobj_map_3_4_5_26,__ebpfos_constant_args_kobj_map_3_4_5_26,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_27,__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_27,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_29,__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_29,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_30,__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_30,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_event_alloc_5_6_7_31,__ebpfos_constant_args_perf_event_alloc_5_6_7_31,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_null_args_perf_event_alloc_2_4_5_6,__ebpfos_null_args_perf_event_alloc_2_4_5_6,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_event_alloc_4_5_6_7_33,__ebpfos_constant_args_perf_event_alloc_4_5_6_7_33,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_perf_event_alloc_3_4_7_34,__ebpfos_constant_args_perf_event_alloc_3_4_7_34,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_null_args_perf_trace_run_bpf_submit_7,__ebpfos_null_args_perf_trace_run_bpf_submit_7,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_constant_args_alternatives_smp_module_add_0_1_49,__ebpfos_constant_args_alternatives_smp_module_add_0_1_49,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+warn_alloc,warn_alloc,selected,True,native,False,
+__ebpfos_direct_varargs_set_worker_desc,__ebpfos_direct_varargs_set_worker_desc,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)
+__ebpfos_direct_varargs_acpi_debug_print,__ebpfos_direct_varargs_acpi_debug_print,failed,False,uncompiled,False,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only)

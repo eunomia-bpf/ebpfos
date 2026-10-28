@@ -1,0 +1,17 @@
+control,load_rc,passed,comparisons,pointer_runs,scope
+scalar_ok,0,1,,,existing callx regression
+native_oracle,0,1,,,existing callx regression
+pointer_argument,0,1,,,existing callx regression
+pointer_result,0,1,,,existing callx regression
+small_arguments,0,1,,,existing callx regression
+native_small_oracle,0,1,,,existing callx regression
+small_result,0,1,,,existing callx regression
+native_byte_oracle,0,1,,,existing callx regression
+callback_argument,0,1,,,existing callx regression
+missing_null_test,-13,1,,,existing callx regression
+scalar_target,-13,1,,,existing callx regression
+wrong_argument,-22,1,,,existing callx regression
+changed_target,-13,1,,,existing callx regression
+mismatched_callback,-13,1,,,existing callx regression
+retained unused C argument,0,True,4096,0,whole native fixture function
+callx execution comparisons,0,True,4096,64,existing callx fixtures
