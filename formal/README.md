@@ -494,3 +494,13 @@ monotonic checked obligations. The bound is the initial hidden-work rank times
 the implementation scheduling gap. These statements are proved, conditional
 on the actual bridge and progress certificate. They do not assert that generic
 kernel/JIT code supplies either certificate, nor bound wall-clock waits.
+
+The private-work interface has a checked model instance in
+`Instances/PluginHost/Implementation.lean`: `bridge`, `progress`, `run`,
+`bounded_turns` and `response_after_hidden_work` cover source stutters and a
+promotion during a pending request. Its safety predicate is the model's source
+invariant and finite private bound, not an extracted C memory proof.
+`EBPFOS.MixedTrust.certified_implementation_response` initializes the endpoint
+from scalar/native body evidence, leaving native implementation/progress and
+scheduling certificates explicit. Distributed storage/delivery progress is not
+inferred from this shared-memory witness.

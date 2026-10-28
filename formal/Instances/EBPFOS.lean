@@ -13,6 +13,7 @@ import Instances.EBPFOS.Evolution
 import Instances.EBPFOS.MixedTrust
 import Instances.EBPFOS.Memory
 import Instances.EBPFOS.Progress
+import Instances.EBPFOS.ImplementationProgress
 
 /-! The eBPFOS source map is in Instances/EBPFOS/README.md. This import
 exposes the general results but asserts no unchecked kernel refinement. -/

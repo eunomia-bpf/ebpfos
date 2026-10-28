@@ -78,3 +78,10 @@ request-phase implementation for this separate node/storage transition model,
 or derive network delivery from controller scheduling. The existing distributed
 version-labelled request/reply refinement and acknowledged-state preservation
 remain its checked guarantees.
+
+The conditional implementation endpoint additionally permits finite private
+controller work between abstract transitions. This instance has no supplied
+certificate for a queued network controller or storage/delivery waits. A finite
+local private-work measure cannot establish progress through arbitrary network
+partitions. Its existing drained-node and acknowledged-state results keep
+that boundary explicit.

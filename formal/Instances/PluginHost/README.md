@@ -134,3 +134,15 @@ this strict ordering. These scheduling witnesses are mathematical schedules,
 not guarantees of pthread barriers or the host scheduler. The existing native
 control example independently exercises both abort responses before releasing
 the original blocking operation; no C-to-model progress bridge is claimed.
+
+`Implementation.lean` discharges the new private-work certificate for a lower
+controller model. One private step precedes each control transition; foreign
+steps may include admissions or proof promotions. Its actual bridge projects
+private work to a source stutter and preserves the source invariant and the
+private bound. A concrete infinite witness promotes the old read method while
+a request is pending, performs private work, aborts, performs private work and
+responds. `response_after_hidden_work` derives the response bound and retains
+the promotion and old field value. The bridge's safety predicate is the stated
+model invariant, not a physical C memory-safety proof. This is a semantic
+implementation witness, not extracted pthread/C code; the existing native
+control illustration retains its independent compiler and scheduling limits.

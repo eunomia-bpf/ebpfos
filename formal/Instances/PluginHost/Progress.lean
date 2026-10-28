@@ -52,7 +52,7 @@ theorem foreign_read : Evolution.RetainedStep scopeCertificate invariants expect
     rw [absent] at present
     contradiction
 
-private theorem read_wellFormed : Evolution.WellFormed scopeCertificate invariants expectedLayout read :=
+theorem read_wellFormed : Evolution.WellFormed scopeCertificate invariants expectedLayout read :=
   Evolution.preservation prepared_wellFormed foreign_read.actual
 
 private theorem abortPrivate : Evolution.PrivateStep scopeCertificate invariants expectedLayout [] read none aborted :=
