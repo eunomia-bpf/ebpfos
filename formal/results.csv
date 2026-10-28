@@ -21,3 +21,4 @@ F3,scalar_entry_interface,failed,results/formal-f3-scalar-execution/scalar/contr
 F3,scalar_source_isa,passed,results/formal-f3-scalar-proofs/proof/formal-build.log.gz,Current scalar ISA/source and scoped-entry proofs build in KVM; generated certificates come from LLVM source definitions and ELF subprogram extents
 F3,scalar_kernel_execution,passed,results/formal-f3-scalar-callable/scalar/controller.stdout.gz,Verified JIT leaves coexist in separate cgroups; upgrade and retained return succeed while the native peer keeps its original results
 F3,scalar_full_test,passed,results/formal-f3-scalar-callable/make-test.log,Full make test passed; source/ISA fragment also passes make formal and actual kernel execution
+F3,merged_instances,passed,cd4d7e803f,Source/ISA and scoped-entry certificates merged; make formal and make test pass; verified scalar kernel coexistence/upgrade/return and native plugin/distributed executions pass in KVM

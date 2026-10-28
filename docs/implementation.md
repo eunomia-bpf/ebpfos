@@ -45,8 +45,8 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance. **Blocked:** the cgroup canary works in KVM; matched whole-kernel/livepatch/sched_ext evaluation needs the complete W2 image ([lane CSV](../experiments/wk-whole-kernel/w5/runs.csv)). | WK |
 | F1 | **Done:** local two-version obligations, live admission and same-table staged composition in Lean; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** retained rollback availability and runnable return, state-transfer histories and explicit mixed trust in Lean; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
-| F3 | **In progress:** eBPFOS instruction/source certificates and bridge; checked plugin and rolling-upgrade models and native examples already landed. The executing-code bridge is FORMAL work, not a blocker. | FORMAL |
-| F4 | **Done:** LaTeX paper and bibliography in formal/paper/, with checked theorem names, three instance boundaries and completed related-work positioning; [completed item](../experiments/formal-f4/analysis.md). F3 implementation gaps remain explicit. | FORMAL |
+| F3 | **Done:** three instances: checked eBPFOS scalar LLVM/ELF and scoped-entry bridge with native platform contracts, in-process shared memory, and distributed storage/messages; [completed item](../experiments/formal-f3/analysis.md). General kernel bodies remain outside the proved fragment. | FORMAL |
+| F4 | **In progress:** update the paper and related-work assessment for the new checked eBPFOS fragment and its exact native platform contracts. | FORMAL |
 
 Later, and not scheduled now:
 - bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;
