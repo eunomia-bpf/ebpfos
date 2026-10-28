@@ -5,11 +5,13 @@
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/LegacyPassManager.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/Utils/ValueMapper.h"
+#include "llvm/Transforms/IPO/AlwaysInliner.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
@@ -75,6 +77,12 @@ static int packageIR(const char *catalog, const char *input, const char *output)
   LLVMContext context;SMDiagnostic diagnostic;auto module = parseIRFile(input,diagnostic,context);
   if (!module) {diagnostic.print("component",errs());return 2;}
   if (!StringRef(module->getTargetTriple()).starts_with("bpf")) {errs()<<"BPF IR required\n";return 2;}
+  // Instruction lowering can introduce private always-inline definitions.
+  // Fold them into their callers before cutting other component bodies;
+  // they are source operations, not imports or extra calls at each site.
+  legacy::PassManager inlineOperations;
+  inlineOperations.add(createAlwaysInlinerLegacyPass());
+  inlineOperations.run(*module);
   std::map<std::string,Function *> roots;
   std::set<std::string> nativeEntries;
   SmallVector<Function *,16> remove;

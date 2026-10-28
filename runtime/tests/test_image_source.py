@@ -9,7 +9,8 @@ from tests.toolchain import build
 
 def test_source_components_transaction(tmp_path):
     source = tmp_path/'source.c'
-    source.write_text('long native(long x){return x*3;} long entry(long x){return native(x)+7;}')
+    source.write_text('long native(long x){return x*3;} '
+                      'long entry(long x){while(x>=64){__asm__("":"+rm"(x));x-=64;}return native(x)+7;}')
     ir = tmp_path/'source.bc'
     subprocess.run(['clang-18', '-g', '-O2', '-fno-inline', '-emit-llvm', '-c', source, '-o', ir], check=True)
     components = [dict(id='function:'+name, members=[name], entry_points=[name], replaceable=True)
@@ -34,3 +35,5 @@ def test_source_components_transaction(tmp_path):
     # private copy of that other component's body or an added call adapter.
     symbols = subprocess.check_output(['llvm-nm-18', entries[1]['object']], text=True)
     assert any(line.split()==['U', 'native'] for line in symbols.splitlines())
+    undefined = subprocess.check_output(['llvm-nm-18', '--undefined-only', entries[1]['object']], text=True)
+    assert [line.split()[-1] for line in undefined.splitlines()] == ['native']

@@ -111,7 +111,8 @@
     "packager": "/workspaces/wk-inputs/w2-inline/native-component",
     "recipe": "/workspaces/wk-inputs/w2-inline/recipe.json",
     "rule": "run upstream AlwaysInliner before component cuts; compiler-generated operations remain in the source body",
-    "scope": "source regression passes without unresolved compiler helpers; full source rebuild and KVM transaction pending",
-    "raw": "results/wk-w2-current-build"
+    "scope": "full source recompiles and KVM loads past previously missing instruction helper; next failure is native cold-text section layout before publication",
+    "raw": "results/wk-w2-current-build",
+    "host_tests": "results/wk-w2-current-build/make-test-inline.log.gz"
   }
 }
