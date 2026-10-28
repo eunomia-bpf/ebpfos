@@ -34,8 +34,8 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | L3 | **Done:** cgroup entry attachments compose disjoint syscall and operations selections; update, pin/reopen, detach, fork/exec, inheritance and retirement pass KVM. Merged; make test passes. [CSV](../experiments/v-linking/l3/results.csv). | V |
 | L4 | **Done:** eligible constant tables supply generated Native/BPF operations-map objects; live BTF resolves named fields; per-object update/pin/detach and bpftool listing pass KVM, including native padding. Merged; make test passes. [CSV](../experiments/v-linking/l4/results.csv). | V |
 | L5 | **Blocked:** complete owned-type users depend on L2/WK preparation; generic added-field side storage lacks allocation/free handling and access lowering. Existing relocation and module-local scalar epoch support do not complete the required ordered layout path. [CSV](../experiments/v-linking/l5/results.csv). | V |
-| X1 | **In progress.** Production ownership analysis and owned-type BTF emission work through preparation, extraction and codegen in KVM. Finish transport to pointers carrying kernel BTF. | U |
-| X2 | Field-range facts from whole-image writers, emitted as BTF tags and consumed by the upstream verifier. | U |
+| X1 | **Done.** Production ownership analysis and BTF tag emission feed the upstream bounded scalar-region rule for allocated and kernel-BTF objects. Merged; make test and KVM pass. [Evidence](../experiments/u-verifier/x1-production/analysis.md). | U |
+| X2 | **In progress.** Compute field-range facts from whole-image writers, emit BTF tags and consume them in the upstream verifier. | U |
 | X3 | Default compiler progress contracts and options E/F, with each function's relied-on options recorded. | U |
 | X4 | Remaining verifier-failure classes, largest first, one upstreamable rule each. Instruction-work budget raise is merged and tested. | U |
 | W1 | **Done.** Privileged trusted load path: rewriting and fixups without the safety proof, with the tier recorded; [code and KVM evidence](../experiments/wk-whole-kernel/w1/analysis.md) | WK |

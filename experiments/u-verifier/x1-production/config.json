@@ -4,6 +4,12 @@
   "inputs": "/workspaces/u-inputs/x1-production",
   "raw": "results/u-x1-production",
   "compiler_KVM": "kvm-final-compiler",
-  "make_test": "passed",
-  "scope": "Compiler emission and allocated-object execution pass. Kernel-BTF pointer transport is still in progress. No whole-image admission gain is claimed."
+  "make_test": "make-test-native-exit.json: passed",
+  "scope": "Production tags and allocated/native pointer admission work in KVM. Allocated fixture execution passes. Native task writers are load-only. Whole-image gain awaits the central census.",
+  "status": "done",
+  "compiler_commit": "4c4949354e9c15ef9e8ac3abc9d1c59db7308eb6",
+  "kernel_commit": "c2fe0b523de1a956ae25e2545ed01c0efe944c20",
+  "kernel_build_base": "68cb0e922365567ec2f82fedc4838c947dc14912",
+  "kernel_build_patch": "/workspaces/u-inputs/x1-production/kernel.patch",
+  "native_KVM": "kvm-native-safety"
 }
