@@ -83,8 +83,10 @@ static void move(const char *group)
 {
  char path[128],value[32];snprintf(path,sizeof(path),"%s/cgroup.procs",group);snprintf(value,sizeof(value),"%d",getpid());int fd=open(path,O_WRONLY);check("group_move_open",fd>=0,1);check("group_move",write(fd,value,strlen(value)),strlen(value));close(fd);
 }
+#include "cgroup_composition_check.h"
 int main(int argc,char **argv)
 {
+ if(argc==3&&!strcmp(argv[1],"--cgroup-exec")){struct cg_sample sample=cg_sample(-1);return write(atoi(argv[2]),&sample,sizeof(sample))==sizeof(sample)?0:17;}
  mixed=argc>1&&!strcmp(argv[1],"--mixed");
  int baseline=argc>1&&!strcmp(argv[1],"--baseline"),epoch=argc>1&&!strcmp(argv[1],"--migration");
  checks=fopen("/output/composition.csv","w");observations=fopen("/output/composition-observations.csv","w");if(!checks||!observations)return 2;
@@ -100,6 +102,7 @@ int main(int argc,char **argv)
  int original=opened();observe("original",original,10,20,30,40);
  struct rt_entry_objects a1={.operations=&maps[0],.operations_count=1},b1={.operations=&maps[1],.operations_count=1},a2=a1,b2=b1;a2.operations=&maps[2];b2.operations=&maps[3];
  int entry_btf=-1,entry_programs[4]={-1,-1,-1,-1},entry_first[2],entry_second[2];uint32_t entry_targets[2];struct btf *entry_types=NULL;
+ if(argc>1&&!strncmp(argv[1],"--cgroup",8)){close(original);cgroup_composition(base,btf,files,a1,b1,a2,b2,programs[1],!strcmp(argv[1],"--cgroup-baseline"),!strcmp(argv[1],"--cgroup-migration"));goto native_cleanup;}
  if(mixed){
   entry_types=btf__parse_split("/sys/kernel/btf/entry_link_fixture",base);check("entry_btf",libbpf_get_error(entry_types),0);entry_btf=module_fd("entry_link_fixture");check("entry_module_fd",entry_btf>=0,1);
   const char *targets[]={"entry_target_a","entry_target_b"},*versions[]={"entry_version_a1","entry_version_b1","entry_version_a2","entry_version_b2"};

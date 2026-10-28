@@ -1,0 +1,9 @@
+# Cgroup component selection
+
+Independent entry links now compose one immutable selection per cgroup. Creating, updating, detaching or closing one owner preserves the other owners. Syscall slots and original operations-table variables with competing owners are refused before publication. The nearest child selection remains a complete view, with global fallback for unspecified entries; fork, exec and membership movement use the existing syscall-boundary selection. Ordinary syscall and method calls gain no new checks.
+
+The shared operations composition routine prepares the merged selection under the existing cgroup lock. Publication and task queueing remain under css_set_lock. Explicit detach leaves the old selection intact on allocation failure. Last close retains independent program and table leases while retrying; cgroup removal clears the selection without allocation. Allocation failure was reviewed, not deterministically injected.
+
+Both real KVM cases pass on the L1 source with the committed verifier instruction-budget, default-F and native-stack updates recorded in config.json, plus the V cgroup changes. The ordinary and reserved-entry cases exercise Native and JIT syscall/table selection, disjoint owners, conflicting owners, expected-version updates, pin/reopen, retained old objects, fork/exec, child inheritance, detach in either order, last close, cgroup removal and concurrent reads during updates. Their checks and reader counts are in results.csv. All modules unload after retirement. Native bodies are staged exceptions; this does not establish verification or whole-image component execution.
+
+`make test` passes. An early module preparation ran before the final kernel; those binaries were discarded and every guest module was relinked against the final image BTF before KVM. Layout migration and generic component preparation remain separate work; this item changes same-layout cgroup selection.

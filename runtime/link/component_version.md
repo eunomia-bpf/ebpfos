@@ -328,8 +328,10 @@ BTF table variables. Creating, updating, detaching or closing one link keeps
 the other bindings. The kernel prepares an immutable combined selection and
 publishes it with any direct entry changes; existing objects retain the
 methods selected at creation. Two global owners of the same original table
-still refuse with EBUSY. A cgroup attachment still supplies one complete
-selection for that cgroup, with matching entries overriding the global ones.
+still refuse with EBUSY. Independent links in the same cgroup also compose:
+each update or detach preserves the other syscall and operations bindings.
+Matching entries override the global selection; a child cgroup with its own
+binding selects that child's complete view.
 Disjoint table bindings do not establish source or shared-data compatibility.
 [Composition, migration and execution CSVs](../../experiments/v-linking/composition-20261028/analysis.md)
 record the supported scope.

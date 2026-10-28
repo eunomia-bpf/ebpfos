@@ -1,0 +1,25 @@
+{
+  "item": "L3",
+  "status": "done",
+  "inputs": "/workspaces/v-inputs/l3",
+  "raw": "results/v-l3",
+  "reference": "/workspaces/v-inputs/l1/kernel-source",
+  "integration": {
+    "kernel_head": "2dd4ad70a6565483841558485b457c8691b60d96",
+    "committed_overlay": [
+      "include/linux/bpf.h",
+      "include/linux/bpf_verifier.h",
+      "include/linux/filter.h",
+      "kernel/bpf/Kconfig",
+      "kernel/bpf/backtrack.c",
+      "kernel/bpf/states.c",
+      "kernel/bpf/verifier.c"
+    ],
+    "excluded": "uncommitted foreign files; source otherwise L1 protected plus V cgroup changes"
+  },
+  "image": "/workspaces/v-inputs/l3/bzImage",
+  "compiler": "Clang/LLVM/LLD 18.1.3; pahole 1.31",
+  "test": "runtime/tests/test_cgroup_composition_kvm.py",
+  "scope": "same-layout syscall and operations selections; source-built Native programs remain unverified; no whole-image admission",
+  "layout_changes": "L5; unsupported cgroup layouts still refuse"
+}

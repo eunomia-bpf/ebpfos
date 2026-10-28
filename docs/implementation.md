@@ -31,7 +31,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | C5 | Remaining compile-failure classes, largest first, one generic rule each | P |
 | L1 | **Done:** entry-replacement bpf_link, native and trusted program ABI, one journal transaction for reserved/ftrace entries, update/detach/pin; ioctl interface removed. Merged; make test and KVM pass. [CSV](../experiments/v-linking/l1/results.csv). | V |
 | L2 | **Blocked:** minimal function partitioning and single-component BPF packaging are implemented; focused KVM passes. Whole-image compiled dependency and logical ABI entry preparation remains incomplete (WK W2). Native-only inline holders stay explicit blockers. [CSV](../experiments/v-linking/l2/results.csv). | V |
-| L3 | Cgroup attachment for selection per process | V |
+| L3 | **Done:** cgroup entry attachments compose disjoint syscall and operations selections; update, pin/reopen, detach, fork/exec, inheritance and retirement pass KVM. Merged; make test passes. [CSV](../experiments/v-linking/l3/results.csv). | V |
 | L4 | Generated operations-table objects for selection per object, and bpftool listing | V |
 | L5 | Owned-type layout changes: CO-RE relocation, side tables, the migration epoch | V |
 | X1 | Hybrid owned-type access: the compiler emits an owned-type BTF tag, and the verifier applies a bounded-region rule to scalar fields  **Blocked:** verifier implemented and make test/KVM pass; production compiler ownership tags are missing.| U |

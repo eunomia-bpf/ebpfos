@@ -1,0 +1,5 @@
+item,step,status,result,raw
+L3,composition,passed,460 checks;26518306 concurrent reads;0 errors;disjoint syscall and operations bindings;update/pin/detach/offline,results/v-l3/guest/composition/cgroup-composition
+L3,reserve,passed,460 checks;22585074 concurrent reads;0 errors;disjoint syscall and operations bindings;update/pin/detach/offline,results/v-l3/guest/reserve/cgroup-composition
+L3,preparation,discarded,first module build began before the final kernel; all modules relinked and BTF regenerated after the final image,results/v-l3/prepare.log
+L3,make-test,passed,full make test passed before publication:1558 host;346 compiler; focused latest component test also passed,results/v-l2/make-test.log
