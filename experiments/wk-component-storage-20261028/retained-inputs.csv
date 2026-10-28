@@ -1,0 +1,9 @@
+path,reason,bytes,directory
+results/wk-component-operations-network-image-20261028/inputs/kernel-source,reusable frozen input; retained under workspaces,,True
+results/wk-component-operations-network-image-20261028/inputs/prepared-build.tar.gz,reusable frozen input; retained under workspaces,456173523,False
+results/wk-component-operations-network-image-20261028/inputs/vmlinux,reusable frozen input; retained under workspaces,110108760,False
+results/wk-component-operations-network-image-20261028/inputs/bzImage,reusable frozen input; retained under workspaces,4432896,False
+results/wk-component-operations-network-image-20261028/inputs/config,reusable frozen input; retained under workspaces,60407,False
+results/wk-component-operations-network-image-20261028/inputs/vmlinux.symvers,reusable frozen input; retained under workspaces,330825,False
+results/wk-component-operations-network-image-20261028/inputs/native-subsystems,reusable frozen input; retained under workspaces,1165248,False
+results/wk-component-operations-network-image-20261028/inputs/low-level-workload,reusable frozen input; retained under workspaces,842800,False

@@ -1,0 +1,3 @@
+path,action,before_bytes,after_bytes,logical_bytes_reclaimed
+results/wk-component-operations-network-image-20261028/kernel-build.log,lossless gzip; original bytes retained in kernel-build.log.gz,193457170,4875234,188581936
+results/wk-component-operations-network-image-20261028/inputs/first-prepared-build.tar.gz,retire failed redundant SDK archive after published analysis/CSV,456190372,0,456190372

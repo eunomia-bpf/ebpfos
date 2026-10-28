@@ -10,5 +10,9 @@
   "fixture_candidate_image": "903d17cc344908acb2af00b2f9781d8129015d8067054ae9814c44c1bcc9b73a",
   "candidate_rule_status": "working tree candidate; not adopted into canonical census",
   "new_WK_execution": false,
-  "scope": "saved source effects/fixture intake and active source preparation snapshot; not joint Linux E admission"
+  "scope": "saved source effects/fixture intake and active source preparation snapshot; not joint Linux E admission",
+  "peer_raw_retired_after_peer_publication": true,
+  "retained_source_effect_extract": "results/wk-protocol-class-intake-20261028/effects-inputs.json.gz",
+  "retained_current_source_snapshot": "results/wk-protocol-class-intake-20261028/source-snapshot.json.gz",
+  "fixture_records_read_before_retirement": "experiments/wk-protocol-class-intake-20261028/fixture-results.csv"
 }
