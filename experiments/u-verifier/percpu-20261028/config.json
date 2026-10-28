@@ -266,5 +266,16 @@
       "stderr": "Per-CPU initializer violates field obligation: current_task\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU initializer violates field obligation: current_task\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU initializer violates field obligation: current_task\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU initializer violates field obligation: current_task\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\n"
     },
     "broader_intake_note": "PCPU scanned 2458 pointer-valued per-CPU users, then 2484 including bound symbols and aliases at a different source checkpoint. Its partial larger-class results are not substituted for this completed 1901-root comparison."
+  },
+  "raw_retirement": {
+    "path": "results/u-percpu-20261028",
+    "pushed_evidence": "fff6e905bd68cbfc006734b21ae4763df847bdb6;5af424c7bca34779ee92c15fda614c308b785978",
+    "regular_files": 189256,
+    "regular_file_bytes": 77518225,
+    "reusable_inputs_retained": true,
+    "accepted_unit_index": "/workspaces/u-inputs/percpu-20261028/accepted-unit-index.jsonl.gz",
+    "start": 1793165889.5876892,
+    "end": 1793165913.6538343,
+    "removed": true
   }
 }

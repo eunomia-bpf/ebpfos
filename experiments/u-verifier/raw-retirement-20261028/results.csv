@@ -4,3 +4,4 @@ results/u-low-level-20261027,completed published run,6d7cbad2f27f1a0ce9620288751
 results/u-wave38-20261027,completed published run,60026b2054d9946260ee79a3e95570fff4e98f7f,,False,True
 results/u-E-20261028,completed published run,9a967459ed7f6f7af68222af9b45ec149f2879a5,128971465,False,True
 "results/u-percpu-20261028/compilation/{before,after}",2564 completed stage folders only,9a967459ed7f6f7af68222af9b45ec149f2879a5,13693033,True,True
+results/u-percpu-20261028,completed compiler class and production acceptance; PCPU stopped,fff6e905bd68cbfc006734b21ae4763df847bdb6;5af424c7bca34779ee92c15fda614c308b785978,77518225,False,True
