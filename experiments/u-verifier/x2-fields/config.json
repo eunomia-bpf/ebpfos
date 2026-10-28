@@ -1,10 +1,16 @@
 {
   "item": "X2",
-  "status": "in progress",
+  "status": "done",
   "producer": "Whole-source static constructors, bounded scalar assignments and closed typed pointer roots. All mutable writers must close; unknown constructors, aliases, calls and writes leave no fact.",
   "tag": "field:umax:<unsigned maximum>",
   "raw": "results/u-x2-fields",
   "inputs": "/workspaces/u-inputs/x2-fields",
-  "test": "make-test-merge-exit.json rc=0; kvm-native-facts field-range-compiler passed; kvm-native-bounded-loop passed; final buffer regression pending",
-  "scope": "Producer only; the upstream consumer and field-bounded loop admission remain X2 work."
+  "test": "make-test-merge-exit.json rc=0; kvm-final compiler/native/owned/authority passed; kvm-rule-2k passed",
+  "scope": "Production field tags and the upstream consumer work in KVM. Constructor and writer proof is conservative; whole-image gain awaits the central census.",
+  "kernel_commit": "a2e8ab4439d6549636e5ed99aaf8265c2f4e0a26",
+  "compiler_commits": [
+    "cd3e40e57e96b9aac8e7e9c0acf262578a106a7c",
+    "05713c03d38e2ee20123d78962a11ff70e52fa09"
+  ],
+  "kernel_source_base": "68cb0e922365567ec2f82fedc4838c947dc14912 + X1 kernel.patch + X2 verifier-owned.patch and btf_field_range.h"
 }

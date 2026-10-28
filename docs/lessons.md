@@ -1,5 +1,7 @@
 # Lessons
 
+- [Kernel BTF resolution caches](lessons/kernel-btf-resolution-caches.md) — Qualified native members need modifier and size resolution that does not require user-BTF caches.
+
 - [Lean indexed state projections](lessons/lean-indexed-state-projections.md) — Formal: eliminate indexed transitions over plain state variables before lifting through containing records.
 - [Split BTF shared a borrowed string](lessons/btf-shared-base-string-copy.md) — A cold libbpf copy must retain a base name before building its destination string index.
 

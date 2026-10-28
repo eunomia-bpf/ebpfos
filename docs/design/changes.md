@@ -22,7 +22,7 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
   - the rule against raising verifier budgets is removed;
   - verifier budgets are raised where the whole image needs it, and the verifier is modified with generic rules;
   - the LLVM BPF backend, the JIT and the verifier gain frames larger than 512 bytes and the x86 calling convention (a sixth argument, aggregates by value); the stack part now uses the configurable x86-64 budget in [compilation.md](compilation.md), with [C3 execution evidence](../../experiments/p-compiler/c3/analysis.md); calling convention support remains separate work;
-  - loop bounds that come from struct fields reach the verifier as field-range facts proven at every write ([compilation.md](compilation.md), [verifier-scope.md](verifier-scope.md)).
+  - loop bounds that come from struct fields reach the verifier as field-range facts proven at every write ([compilation.md](compilation.md), [verifier-scope.md](verifier-scope.md)). The [X2 producer and upstream rule](../../experiments/u-verifier/x2-fields/analysis.md) implement the first conservative constructor/writer class.
 - **2026-10-27** (operator: "我们现在的方案是什么? 为啥这些做不到?"): there is now a plan for each coverage limit ([linking.md](linking.md), Coverage limits):
   - every function gets an entry NOP in the link's own section;
   - `noinstr` functions switch at their call sites;
