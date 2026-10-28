@@ -882,3 +882,9 @@ Recorded 2026-10-28. The plan is a general formal semantics (calculus, property,
 > 为什么能做成通用的、大一点的贡献 … 计划的四层贡献 … 这个是不是还能有更强的保证? 你想想? 这个 lane 要让它直接去写论文
 
 Recorded 2026-10-28. Stronger guarantees and the paper plan were added to docs/design/consistency.md. FORMAL writes the paper with the proofs.
+
+> 也得进一步搜索 related work, 按照 auto research 的流程
+
+> 干嘛是你来? 别人来
+
+Recorded 2026-10-28. The coordinator stopped its own research. Temporary assistant lane RELWORK does the systematic related-work search and feeds docs/related-work/ and the formal paper.
