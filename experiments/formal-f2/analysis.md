@@ -1,5 +1,30 @@
 # F2: rollback, transfer and mixed trust
 
+The observed-response extension is merged in
+`298d7140647303c717106e4a9ad0cc64016ae14d`. Core/EvolutionResponse.lean tracks
+one episode with a ghost response observation. After its actual response,
+arbitrary actual execution continues, including identifier reuse. Weak
+fairness guarantees a success-or-abort response event, not merely absence of
+request metadata. A bounded scheduling gap places that event before initial
+work fuel times the gap. Joined invariant, fixed-operation, atomic-switch and
+scope guarantees hold over the same infinite stream.
+
+The completed observation persists through later episodes. It is not a runtime
+flag, generation guard or call counter. A checked counterexample constructs
+an admissible infinite run that starves a pending request; static safety alone
+does not imply liveness. Fairness is per tracked episode. The concrete
+controller also needs progress-preserving step refinement: forward safety
+simulation alone proves neither native termination nor fair CPU scheduling.
+The completion result may abort and does not promise commit.
+
+`make formal` passes. Full `make test LIT_JOBS=8` passed under
+`results/formal-fair-progress/make-test.log`: 1,579 host tests, seven skips,
+67 deselections, 346 supported lit cases and 201 unsupported. Subsequent owned
+changes are proofs and documentation only. The full current proof project
+builds with Lake in real KVM under `results/formal-fair-response/proof/`,
+using fair-config.json. This is model proof checking, not a Linux scheduling
+or native instruction bound.
+
 The joint representation/code return is merged in
 `f366919ab5dd3f4328945547e3f845081e5d8561`. `Core/EvolutionMemoryRecovery.lean`
 constructs a global representation epoch followed by the complete retained
