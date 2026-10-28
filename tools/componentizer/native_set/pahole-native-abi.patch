@@ -1,0 +1,151 @@
+--- a/dwarf_loader.c
++++ b/dwarf_loader.c
+@@ -1793,0 +1794,131 @@
++/* The x86 integer ABI assigns whole records to GPRs or to the stack.
++ * Source parameter numbers remain unchanged in BTF and declaration tags.
++ * Only the expected DWARF entry register follows this physical layout.
++ */
++#define X86_ABI_MEMORY (-1)
++#define X86_ABI_UNKNOWN (-2)
++static int dwarf__x86_integer_words(Dwarf_Die *die, Dwarf_Word offset,
++                                    unsigned int *words, unsigned int depth)
++{
++ Dwarf_Die type, child, member_type;
++ Dwarf_Attribute attr;
++ Dwarf_Word size, value, bits;
++ int tag;
++
++ if (depth > 32 || dwarf_peel_type(die, &type) != 0 ||
++     dwarf_aggregate_size(&type, &size) != 0)
++  return X86_ABI_UNKNOWN;
++ tag = dwarf_tag(&type);
++ if (size > 16)
++  return tag == DW_TAG_structure_type || tag == DW_TAG_class_type ||
++         tag == DW_TAG_union_type || tag == DW_TAG_array_type ?
++         X86_ABI_MEMORY : X86_ABI_UNKNOWN;
++ if (offset > 16 - size) return X86_ABI_MEMORY;
++ switch (tag) {
++ case DW_TAG_base_type:
++  if (!dwarf_attr_integrate(&type, DW_AT_encoding, &attr) ||
++      dwarf_formudata(&attr, &value))
++   return X86_ABI_UNKNOWN;
++  if (value != DW_ATE_signed && value != DW_ATE_unsigned &&
++      value != DW_ATE_signed_char && value != DW_ATE_unsigned_char &&
++      value != DW_ATE_boolean && value != DW_ATE_address)
++   return X86_ABI_UNKNOWN;
++  /* fall through */
++ case DW_TAG_pointer_type:
++ case DW_TAG_reference_type:
++ case DW_TAG_rvalue_reference_type:
++ case DW_TAG_enumeration_type:
++  if (!size || (size & (size - 1)))
++   return X86_ABI_UNKNOWN;
++  if (offset % size)
++   return X86_ABI_MEMORY;
++  for (Dwarf_Word word = offset / 8; word <= (offset + size - 1) / 8; word++)
++   *words |= 1U << word;
++  return 0;
++ case DW_TAG_array_type: {
++  Dwarf_Word element_size;
++  if (!dwarf_attr_integrate(&type, DW_AT_type, &attr) ||
++      !dwarf_formref_die(&attr, &member_type) ||
++      dwarf_aggregate_size(&member_type, &element_size) || !element_size ||
++      size % element_size)
++   return X86_ABI_UNKNOWN;
++  for (Dwarf_Word element = 0; element < size / element_size; element++) {
++   int err = dwarf__x86_integer_words(&member_type, offset + element * element_size, words, depth + 1);
++   if (err) return err;
++  }
++  return 0;
++ }
++ case DW_TAG_structure_type:
++ case DW_TAG_class_type:
++ case DW_TAG_union_type:
++  if (dwarf_child(&type, &child)) return size ? X86_ABI_UNKNOWN : 0;
++  do {
++   Dwarf_Word member_offset = 0;
++   int err;
++
++   if (dwarf_tag(&child) != DW_TAG_member) continue;
++   if (!dwarf_attr_integrate(&child, DW_AT_type, &attr) ||
++       !dwarf_formref_die(&attr, &member_type))
++    return X86_ABI_UNKNOWN;
++   if (dwarf_attr_integrate(&child, DW_AT_bit_size, &attr)) {
++    if (dwarf_formudata(&attr, &bits) ||
++        !dwarf_attr_integrate(&child, DW_AT_data_bit_offset, &attr) ||
++        dwarf_formudata(&attr, &value)) return X86_ABI_UNKNOWN;
++    if (!bits) continue;
++    value += offset * 8;
++    if (value >= 128 || bits > 128 - value) return X86_ABI_MEMORY;
++    for (Dwarf_Word word = value / 64; word <= (value + bits - 1) / 64; word++)
++     *words |= 1U << word;
++    continue;
++   }
++   if (tag != DW_TAG_union_type) {
++    if (!dwarf_attr_integrate(&child, DW_AT_data_member_location, &attr) ||
++        dwarf_formudata(&attr, &member_offset)) return X86_ABI_UNKNOWN;
++   }
++   if (member_offset > 16 - offset) return X86_ABI_MEMORY;
++   err = dwarf__x86_integer_words(&member_type, offset + member_offset, words, depth + 1);
++   if (err) return err;
++  } while (dwarf_siblingof(&child, &child) == 0);
++  return 0;
++ default:
++  return X86_ABI_UNKNOWN;
++ }
++}
++
++static int die__x86_native_first_register(Dwarf_Die *die, struct cu *cu)
++{
++ Dwarf_Attribute attr;
++ Dwarf_Die result;
++ GElf_Ehdr ehdr;
++ unsigned int words = 0;
++
++ if (dwarf_tag(die) != DW_TAG_subprogram || !gelf_getehdr(cu->elf, &ehdr) ||
++     ehdr.e_machine != EM_X86_64) return -1;
++ if (!dwarf_attr_integrate(die, DW_AT_type, &attr)) return 0;
++ if (!dwarf_formref_die(&attr, &result)) return -1;
++ return dwarf__x86_integer_words(&result, 0, &words, 0) == X86_ABI_MEMORY ? 1 : 0;
++}
++
++static int die__x86_native_parameter_register(Dwarf_Die *die, int logical, int *next)
++{
++ Dwarf_Attribute attr;
++ Dwarf_Die type;
++ unsigned int words = 0, count;
++ int err, first;
++
++ if (*next < 0) return logical;
++ if (!dwarf_attr_integrate(die, DW_AT_type, &attr) ||
++     !dwarf_formref_die(&attr, &type)) goto unknown;
++ err = dwarf__x86_integer_words(&type, 0, &words, 0);
++ if (err == X86_ABI_MEMORY) return -1;
++ if (err) goto unknown;
++ count = (words & 1) + ((words >> 1) & 1);
++ if (*next + count > 6) return -1;
++ first = *next;
++ *next += count;
++ return count ? first : -1;
++unknown:
++ *next = -1;
++ return logical;
++}
++
+@@ -1798,3 +1929,3 @@
+-					     int param_idx)
+-{
+-	struct parameter *parm = parameter__new(die, cu, conf, param_idx);
++					     int param_idx, int native_idx)
++{
++	struct parameter *parm = parameter__new(die, cu, conf, native_idx);
+@@ -1887 +2018 @@
+-			tag = die__create_new_parameter(die, ftype, NULL, cu, conf, -1);
++			tag = die__create_new_parameter(die, ftype, NULL, cu, conf, -1, -1);
+@@ -2246,0 +2378 @@
++	int native_reg = die__x86_native_first_register(die, cu);
+@@ -2318 +2450,3 @@
+-			tag = die__create_new_parameter(die, ftype, lexblock, cu, conf, param_idx++);
++			tag = die__create_new_parameter(die, ftype, lexblock, cu, conf, param_idx,
++				die__x86_native_parameter_register(die, param_idx, &native_reg));
++			param_idx++;

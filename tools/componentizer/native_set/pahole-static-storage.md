@@ -9,6 +9,11 @@ fallback and matches an actual ELF symbol. Suffixed functions keep separate
 entries rather than sharing a source-name prefix; each retains its own prototype
 and address checks. Repeated descriptions of the same exact symbol still have
 to agree. The change describes functions; it adds no pointer authority.
+Apply `pahole-native-abi.patch` before the linkage-name patch when compiling the native x86 value ABI.
+It maps expected entry registers from the source type layout, including hidden
+result pointers, multiword records and whole-record stack placement. Logical
+parameter numbers and BTF prototypes stay unchanged. Keep `consistent_func`
+enabled; incompatible entry registers and conflicting prototypes still refuse.
 Ordinary `prepare_global_vars.cpp`, storage views, native contract
 preparation and BTF ID resolution still run before loading the image.
 

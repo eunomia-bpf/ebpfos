@@ -1,0 +1,2 @@
+obj-m += p_value_calls.o
+p_value_calls-y := aggregate_module.o

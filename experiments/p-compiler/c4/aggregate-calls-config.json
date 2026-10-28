@@ -1,0 +1,28 @@
+{
+  "tools/componentizer/tests/native_abi": [
+    "--work",
+    "/var/tmp/ebpfos-p/c4/aggregate-calls-v3",
+    "--out",
+    "/workspaces/repository/results/p-c4/aggregate-calls-v3",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/aggregate-calls-v1-image/bzImage",
+    "--kernel-build",
+    "/var/tmp/ebpfos-p/c4/kernel-build",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c4/production-codegen",
+    "--pahole",
+    "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole"
+  ],
+  "configuration": {
+    "tier": "ordinary verifier; registered native functions and field-typed callx",
+    "status": "C4 native pointer-bearing value contracts remain open",
+    "module_btf": "upstream pahole v1.31 with static-storage, linkage-name and native-ABI patches; optimized_func and consistent_func enabled",
+    "kernel_source": "/workspaces/ebpfos-p-inputs/c4/kernel-source",
+    "kernel_patch": "/workspaces/ebpfos-p-inputs/c4/aggregate-calls-kernel.patch",
+    "image": "/workspaces/ebpfos-p-inputs/c4/aggregate-calls-v1-image",
+    "image_scope": "Preserved source archive with P patches; excludes concurrent U/V changes",
+    "full_suite": "results/p-c4/make-test-aggregate-calls-v1.log",
+    "native_encoder": "pahole v1.31 1f2805b6 with native-ABI, static-storage and linkage-name patches; embedded libbpf 374f7807e197ff35b5c234478e89fddd03e6d0ef",
+    "kernel_commit": "766c77ba7413df99172a7023c9300c74ea8f0a55; merged source; preserved image excludes concurrent U/V changes"
+  }
+}
