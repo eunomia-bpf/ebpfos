@@ -17,20 +17,41 @@ libc = C.CDLL(None, use_errno=True)
 libc.ioctl.restype = C.c_long
 
 
-def main(mode):
+def main(mode, kind='file'):
+    inode = kind == 'inode'
+    name = 'operations:rt_component_inode_ops' if inode else NAME
+    module = 'component_inode_fixture' if inode else 'component_object_fixture'
+    members = ['rt_component_getattr', 'rt_component_setattr'] if inode else ['rt_component_ioctl', 'rt_component_seek']
     checks, observations, observers, calls, files = [], [], [], [], []
+    paths = {}
     def check(name, condition):
         checks.append(dict(check=name, passed=int(bool(condition))))
         if not condition:
             raise AssertionError(name)
-    def opened():
-        fd = os.open('/dev/rt-component', os.O_RDWR)
+    def opened(existing=None):
+        path = paths[existing] if existing is not None else '/mnt/component/'+str(len(files))
+        fd = os.open(path, os.O_CREAT|os.O_RDWR, 0o600) if inode else os.open('/dev/rt-component', os.O_RDWR)
+        paths[fd] = path
         files.append(fd)
         return fd
     def observe(phase, fd, delta=(10, 20)):
-        values = [os.lseek(fd, 7, os.SEEK_SET), libc.ioctl(fd, 7, 0)]
-        observations.append(dict(phase=phase, fd=fd, seek=values[0], ioctl=values[1]))
-        check(phase, values == [7+delta[0], 7+delta[1]])
+        if inode:
+            values = []
+            for operation in [lambda: os.fstat(fd), lambda: os.fchmod(fd, 0o600)]:
+                try:
+                    operation()
+                    values.append(0)
+                except OSError as error:
+                    values.append(error.errno)
+            expected = {(10,20): [errno.ENOMSG,errno.EINVAL],
+                        (110,220): [errno.EOVERFLOW,errno.EFBIG],
+                        (1110,2220): [errno.ENOSPC,errno.EROFS]}[delta]
+            observations.append(dict(phase=phase, fd=fd, getattr_errno=values[0], setattr_errno=values[1]))
+        else:
+            values = [os.lseek(fd, 7, os.SEEK_SET), libc.ioctl(fd, 7, 0)]
+            expected = [7+delta[0], 7+delta[1]]
+            observations.append(dict(phase=phase, fd=fd, seek=values[0], ioctl=values[1]))
+        check(phase, values == expected)
     def refused(name, function, expected):
         try:
             function()
@@ -50,20 +71,21 @@ def main(mode):
         return json.loads(process.stdout if success else process.stderr)
     root = Path('/sys/fs/cgroup');group = root/'component'
     try:
-        major, minor = map(int, Path('/sys/class/misc/rt-component/dev').read_text().split(':'))
-        if not Path('/dev/rt-component').exists():
-            os.mknod('/dev/rt-component', stat.S_IFCHR|0o600, os.makedev(major,minor))
+        if not inode:
+            major, minor = map(int, Path('/sys/class/misc/rt-component/dev').read_text().split(':'))
+            if not Path('/dev/rt-component').exists():
+                os.mknod('/dev/rt-component', stat.S_IFCHR|0o600, os.makedev(major,minor))
         original = opened();observe('native', original)
         if mode == 'oracle':
             for i in range(4):observe('native_new_'+str(i), opened())
             return
-        component = Components.open(CATALOG).get(NAME)
-        check('discovered_members', component['members'] == ['rt_component_ioctl','rt_component_seek'])
+        component = Components.open(CATALOG).get(name)
+        check('discovered_members', component['members'] == members)
         with ComponentVersion(component, '/inputs/first.o') as first, \
              ComponentVersion(component, '/inputs/second.o') as second:
             check('embedded_map_marker', len(first.tables()) == 1 and first.tables()[0]['fd'] == -1)
-            first.load(module='component_object_fixture', logs='/output/first-logs').pin('/sys/fs/bpf/api_first')
-            second.load(module='component_object_fixture', logs='/output/second-logs').pin('/sys/fs/bpf/api_second')
+            first.load(module=module, logs='/output/first-logs').pin('/sys/fs/bpf/api_first')
+            second.load(module=module, logs='/output/second-logs').pin('/sys/fs/bpf/api_second')
             table = first.tables()[0]
             check('native_btf_map', table['source_btf_id'] > 1 and table['type_btf_id'] > 0 and table['variable_btf_id'] > 0)
             one, two = Observer(first, 'object-first'), Observer(second, 'object-second')
@@ -71,15 +93,20 @@ def main(mode):
             check('loaded_unselected', one.counts() == two.counts() == [0,0])
             with first.bind(scope='object') as link:
                 link.pin('/sys/fs/bpf/api_link')
+                if inode:
+                    # An unrelated live inode must not retain this component's maps.
+                    Path('/output/unrelated-inode').write_text('retained through module unload\n')
                 check('complete_table_link', link.info()['count'] == 0 and link.info()['operations_ids'] == [table['id']])
                 refused('owner_conflict', lambda: second.bind(scope='object'), errno.EBUSY)
                 observe('old_native_file', original)
+                if inode: observe('reopen_old_native_inode', opened(original))
                 selected = opened();observe('selected_global', selected, (110,220))
                 duplicate = os.dup(selected);files.append(duplicate)
                 observe('duplicate_selected_file', duplicate, (110,220))
                 link.update(second, expected=first)
                 refused('stale_update', lambda: link.update(first, expected=first), errno.EPERM)
                 observe('retained_first', selected, (110,220))
+                if inode: observe('reopen_first_inode_after_update', opened(selected), (110,220))
                 changed = opened();observe('new_second', changed, (1110,2220))
                 check('updated_map_ids', link.info()['operations_ids'] == [second.tables()[0]['id']])
             with ComponentLink.open('/sys/fs/bpf/api_link') as link:
@@ -88,6 +115,7 @@ def main(mode):
             observe('detach_future_native', opened())
             observe('detach_keeps_first_file', selected, (110,220))
             observe('detach_keeps_second_file', changed, (1110,2220))
+            if inode: observe('reopen_second_inode_after_detach', opened(changed), (1110,2220))
             group.mkdir()
             with first.bind(scope='object') as global_link, second.bind(scope='object', cgroup=group) as local:
                 observe('global_fallback', opened(), (110,220))
@@ -104,9 +132,9 @@ def main(mode):
             calls += [dict(phase='api_first', counts=one.counts()), dict(phase='api_second', counts=two.counts())]
             check('api_jit_executed', all(v > 0 for v in one.counts()+two.counts()))
             one.close();two.close()
-        common = ['--catalog', CATALOG, '--component', NAME]
+        common = ['--catalog', CATALOG, '--component', name]
         for version in ['first','second']:
-            command('load', *common, '--module', 'component_object_fixture', '--object', '/inputs/'+version+'.o',
+            command('load', *common, '--module', module, '--object', '/inputs/'+version+'.o',
                     '--pin', '/sys/fs/bpf/cli_'+version)
         listed = command('list', *common, '--version-pin', '/sys/fs/bpf/cli_first')
         check('command_lists_table', len(listed['tables']) == 1 and listed['tables'][0]['id'] > 0)
@@ -119,6 +147,7 @@ def main(mode):
             command('update', *common, '--version-pin', '/sys/fs/bpf/cli_second', '--expected-version-pin', '/sys/fs/bpf/cli_first',
                     '--link-pin', '/sys/fs/bpf/cli_link')
             observe('command_retained_first', a, (110,220))
+            if inode: observe('command_reopen_first_inode', opened(a), (110,220))
             b = opened();observe('command_second', b, (1110,2220))
             failed = command('update', *common, '--version-pin', '/sys/fs/bpf/cli_first', '--expected-version-pin', '/sys/fs/bpf/cli_first',
                              '--link-pin', '/sys/fs/bpf/cli_link', success=False)
@@ -141,15 +170,18 @@ def main(mode):
             command('unload', *common, '--version-pin', '/sys/fs/bpf/'+pin)
         check('pins_removed', not list(Path('/sys/fs/bpf').iterdir()))
         observe('existing_object_after_unpin', selected, (110,220))
+        if inode: observe('reopen_inode_after_unpin', opened(selected), (110,220))
     finally:
         move(root)
         for fd in files:os.close(fd)
         for observer in observers:observer.close()
+        fields = ['phase','fd','getattr_errno','setattr_errno'] if inode else ['phase','fd','seek','ioctl']
         for name, fields, rows in [('checks.csv',['check','passed'],checks),
-            ('observations.csv',['phase','fd','seek','ioctl'],observations)]:
+            ('observations.csv',fields,observations)]:
             with (Path('/output')/name).open('w',newline='')as stream:
                 writer = csv.DictWriter(stream,fields,lineterminator='\n');writer.writeheader();writer.writerows(rows)
         Path('/output/jit-hits.json').write_text(json.dumps(calls)+'\n')
 
 
-main(sys.argv[1])
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else 'file')

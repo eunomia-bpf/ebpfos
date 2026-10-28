@@ -1,0 +1,5 @@
+run,controller_rc,checks,observations,jit_calls,rmmod_rc
+kvm01/oracle,0,5,5,0,0
+kvm01/objects,0,58,32,46,1
+kvm02/objects,0,58,32,46,1
+file01/objects,0,53,27,40,0
