@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../scope/tiers.h"
 // Shared source read-only argument proof. Describe it before outlining hides
 // the original uses; the resulting untrusted interface grants no write,
 // trust, bounds or lifetime permission.
@@ -235,6 +236,7 @@ inline unsigned retainPreparedPrimitiveReadContracts(Module &module) {
             scalarMemoryReads(argument))selected.insert(&argument);
       }
       if(selected.empty())continue;
+      ebpfos::scope::record(function,"A");
       auto &context=module.getContext();
       auto *annotations=MDTuple::get(context,{MDTuple::get(context,{
           MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:untrusted")})});
@@ -371,6 +373,7 @@ inline unsigned memoryPointeeABI(Function &function,
       for (DPValue &value:instruction.getDbgValueRange())value.setVariable(remap(value.getVariable()));
     }
     SmallVector<Metadata *,1> tags;
+    if(retainReads)ebpfos::scope::record(function,"A");
     if(retainReads)tags.push_back(MDTuple::get(context,{
         MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:untrusted")}));
     auto annotations=retainReads ? debug.getOrCreateArray(tags) : DINodeArray();
