@@ -5995,7 +5995,7 @@ tools/eval/whole_image/pipeline.py,current build or compiler wiring,Current cons
 tools/eval/whole_image/publication.py,publication and raw-retention workflow,Delete the old time gate; keep pending-push recovery and protection of foreign edits.,keep: publish ready work
 tools/eval/whole_image/publish_step.py,publication and raw-retention workflow,Delete the old time gate; keep pending-push recovery and protection of foreign edits.,keep: publish ready work
 tools/eval/whole_image/rebuild_snapshot.py,current safety control or diagnostic,Rebuilds committed sources for actual compiler regression diagnosis; no mandatory replay.,keep
-tools/eval/whole_image/run.py,current callx preparation or loader,"Delete generated field modules, interface lists and their load gates; callx needs neither.",keep: direct callx route
+tools/eval/whole_image/run.py,whole-image build plan,Delete retired packet-pass build entry that stopped compiler preparation.,keep: current pipeline; delete retired route
 tools/eval/whole_image/scope_audit.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
 tools/eval/whole_image/scope_authority_replay.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
 tools/eval/whole_image/scope_baseline.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
@@ -6032,7 +6032,7 @@ tools/eval/whole_image/test_linked_coverage.py,retired replay control,Producer w
 tools/eval/whole_image/test_owned_rows.py,publication and raw-retention workflow,Delete the old time gate; keep pending-push recovery and protection of foreign edits.,keep: publish ready work
 tools/eval/whole_image/test_pending_lane_claim.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
 tools/eval/whole_image/test_per_function_native.py,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
-tools/eval/whole_image/test_pipeline.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/eval/whole_image/test_pipeline.py,build-plan regression control,Catches the observed failure before any compilation or external inputs are needed.,keep: current pipeline; delete retired route
 tools/eval/whole_image/test_publication.py,publication and raw-retention workflow,Delete the old time gate; keep pending-push recovery and protection of foreign edits.,keep: publish ready work
 tools/eval/whole_image/test_recovery.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
 tools/eval/whole_image/test_report_module_paths.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete

@@ -11,6 +11,33 @@ import run
 
 
 class PipelineRecovery(unittest.TestCase):
+    def test_current_build_plan_has_live_sources_for_every_stage(self):
+        # A removed packet pass left a malformed entry that stopped build_all
+        # before any compiler ran. Exercise task construction, then check the
+        # sources and libraries actually requested by the current pipeline.
+        built = set()
+        def compile_command(kind, argv, *args, **kwargs):
+            for value in argv:
+                source = Path(value)
+                if source.suffix in {'.c', '.cpp'}:
+                    self.assertTrue(source.is_file(), str(source))
+            built.add(Path(argv[-1]).name)
+            return 0, ''
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch.object(run, 'CACHE', None), \
+                 patch.object(run, 'flags', return_value=[]), \
+                 patch.object(run, 'libbpf_archive', return_value=root/'libbpf.a'), \
+                 patch.object(run.subprocess, 'check_output', return_value='output: \n'), \
+                 patch.object(run, 'cached_command', side_effect=compile_command):
+                run.build_all(root/'build', root/'raw', jobs=2)
+        with patch.object(run, 'FROZEN_STAGES', None), \
+             patch.object(run, 'NATIVE_SET', None), \
+             patch.object(run, 'NATIVE_UNITS', None):
+            for _, libraries, _ in run.stages(None, None, None):
+                for library in libraries:
+                    self.assertIn(library+'.so', built)
+
     def test_native_retry_follows_initializer_retirement(self):
         # Module cuts provide their own per-function subsets and do not use
         # NativeUnits. The registered native set still needs the late retry.

@@ -64,7 +64,6 @@ PLUGINS = [
     ('types', 'btf_type_pass.cpp', 'core analysis passes'),
     ('kernel-globals', 'native_set/kernel_global_storage_pass.cpp', 'core analysis passes'),
     ('abi', 'abi/abi_debug_pass.cpp', 'core passes'),
-    ('idioms/scalar_arg_packets.cpp', 'core analysis passes transformutils'),
     ('subprograms', 'whole_kernel/subprograms.cpp', 'core analysis passes transformutils ipo'),
     ('returns', 'source_return_types.cpp', 'core passes'),
     ('induction', 'idioms/pointer_induction.cpp', 'core analysis passes'),
