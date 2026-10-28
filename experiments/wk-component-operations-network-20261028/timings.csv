@@ -1,0 +1,5 @@
+stage,seconds,rc,scope
+configure,0.20619596913456917,0,host preparation; no execution evidence
+olddefconfig,9.457747261039913,0,host preparation; no execution evidence
+kernel-build,1456.7262825798243,0,host preparation; no execution evidence
+native KVM staging/boot/control/export,28.4661844400689,0,one actual guest

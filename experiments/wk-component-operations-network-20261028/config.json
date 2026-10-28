@@ -1,0 +1,63 @@
+{
+  "raw": "results/wk-component-operations-network-image-20261028",
+  "image_sha256": "e7eb95e43348ce2970f6d50f05073765abc2fa1ea735f5ed5172a46892f74cc3",
+  "kernel_builds": 1,
+  "build_jobs": 2,
+  "source": {
+    "kernel_commit": "a4e399d76e760990ca550671a94cc2a56f90f978",
+    "source": "/workspaces/repository/results/wk-component-operations-network-image-20261028/inputs/kernel-source",
+    "source_method": "archive of the published parent gitlink; excludes uncommitted submodule edits",
+    "operations_base_config": "/workspaces/v-inputs/operations-entry-20261027/kernel.config",
+    "jobs": 2,
+    "whole_image_census": false
+  },
+  "tools": {
+    "clang": {
+      "argv": [
+        "clang-18",
+        "--version"
+      ],
+      "rc": 0,
+      "stdout": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin\n",
+      "stderr": ""
+    },
+    "lld": {
+      "argv": [
+        "ld.lld-18",
+        "--version"
+      ],
+      "rc": 0,
+      "stdout": "Ubuntu LLD 18.1.3 (compatible with GNU linkers)\n",
+      "stderr": ""
+    },
+    "pahole": {
+      "argv": [
+        "/workspaces/repository/.build/wk-link-image/pahole/build/pahole",
+        "--version"
+      ],
+      "rc": 0,
+      "stdout": "v1.31\n",
+      "stderr": ""
+    }
+  },
+  "configuration": [
+    "NET",
+    "UNIX",
+    "INET",
+    "SCHED_CLASS_EXT",
+    "CGROUP_SCHED",
+    "LIVEPATCH",
+    "EBPFOS_ENTRY_LINK"
+  ],
+  "guest_cpus": 4,
+  "guest_memory_mib": 4096,
+  "native_KVM_guests": 1,
+  "component_replacements": 0,
+  "frozen_census_sha256": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+  "prepared_build_archive": "results/wk-component-operations-network-image-20261028/inputs/prepared-build.tar.gz",
+  "prepared_build_archive_bytes": 456173523,
+  "prepared_build_archive_sha256": "f9375131aec5c464c2b55e435a24a39b4dd406078279c66fe8163b2d08fd6b3d",
+  "archive_portable_module_build_tested": false,
+  "raw_kernel_links_counter": "one complete kernel build,not an exact count of LD subprocesses",
+  "native_workload_source": "results/wk-component-operations-network-image-20261028/inputs/native_subsystems.c"
+}

@@ -1,0 +1,17 @@
+check,value
+successful_KVM_guests,2
+workload_jobs,72
+paired_cycles_per_workload,12
+policy_attaches,12
+policy_clean_detaches,12
+matching_hash_outputs,768
+scheduler_policy_assertions,1464
+context_switch_assertions,147744
+pipe_round_trips,49152
+byte_identical_native_workload_binaries,True
+source_or_kernel_builds,0
+userspace_control_builds,0
+userspace_control_reuses,1
+component_replacement_claim,False
+STATUS_changed,False
+STATUS_headline_changed,False

@@ -1,0 +1,7 @@
+copy,workload,paired_cycles,native_median_ns,sched_ext_median_ns,paired_wall_ratio_median,paired_wall_ratio_min,paired_wall_ratio_max,scope
+1,policy,6,24052416.5,25756736.0,1.0665140694296236,0.7199674749427659,1.8571172188981828,upstream scx_simple versus native; wall includes process launch/workload/wait
+1,context-switch,6,11424843.0,16748857.0,2.3850011099905455,0.1789876427081659,5.160275548037623,upstream scx_simple versus native; wall includes process launch/workload/wait
+1,parallel-hash,6,501696119.5,480251606.0,0.9739191846152775,0.7417698114814407,1.6357013628960555,upstream scx_simple versus native; wall includes process launch/workload/wait
+2,policy,6,23554611.5,23489560.0,0.8739237779286256,0.45625612236719354,1.5821803893608568,upstream scx_simple versus native; wall includes process launch/workload/wait
+2,context-switch,6,20344068.5,13503652.5,0.6070815322750638,0.28988980865265485,1.5720172469335303,upstream scx_simple versus native; wall includes process launch/workload/wait
+2,parallel-hash,6,524970134.0,499279678.5,0.9986515045943345,0.5050859561012515,1.731528904202271,upstream scx_simple versus native; wall includes process launch/workload/wait

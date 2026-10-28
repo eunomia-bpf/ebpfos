@@ -1,0 +1,4 @@
+component,symbol,present,control,component_replacements
+scheduler class,fair_sched_class,True,scheduler/context-switch; no complete method coverage claim,0
+ramfs,ramfs_file_operations,True,five file lifecycles on confirmed ramfs,0
+Unix stream protocol,unix_stream_ops,True,five explicit Unix stream descriptor/payload controls,0

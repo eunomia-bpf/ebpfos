@@ -1,0 +1,6 @@
+rank,stage,cause,stops,retry,scope
+1,compiled-dependencies,host command timed out,132,False,all244 stops in the00:25:47 snapshot; not every whole-image failure
+2,compiled-dependencies,source interface mismatch,96,False,all244 stops in the00:25:47 snapshot; not every whole-image failure
+3,compiled-dependencies,duplicate shared state needs binding,10,False,all244 stops in the00:25:47 snapshot; not every whole-image failure
+4,types,compiler argument contract refusal,5,False,all244 stops in the00:25:47 snapshot; not every whole-image failure
+5,codegen,BPF backend calling convention refusal,1,False,all244 stops in the00:25:47 snapshot; not every whole-image failure

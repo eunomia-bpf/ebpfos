@@ -1,0 +1,10 @@
+check,value
+archive_attempts,2
+first_archive_rc,1
+second_archive_rc,0
+archive_bytes,456173523
+archive_seconds,28.15632490068674
+selected_actual_build_members_match,5
+kernel_build_retries,0
+guest_retries,0
+portable_module_build_tested,False

@@ -1,0 +1,3 @@
+copy,export_channel,export_bytes,export_seconds,guest_total_seconds
+1,qmp-physical-memory,9322,0.015999206341803074,21.471273684874177
+2,qmp-physical-memory,9320,0.016975037753582,20.526783911511302

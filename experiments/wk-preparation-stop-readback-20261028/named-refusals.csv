@@ -1,0 +1,24 @@
+reason,stops
+component unit ABI mismatch: shmem_write_begin,23
+component unit ABI mismatch: mt_destroy_walk,19
+component unit ABI mismatch: __probestub_devres_log,15
+component unit duplicate state needs binding: pmu,7
+component unit ABI mismatch: verbose,7
+component unit ABI mismatch: report_descriptor_read,6
+component unit ABI mismatch: may_delete_dentry,4
+component unit ABI mismatch: sysfs_bin_attr_simple_read,3
+component unit duplicate state needs binding: init_uts_ns,3
+component unit ABI mismatch: ramfs_create,3
+component unit ABI mismatch: acpi_ex_cmos_space_handler,3
+component unit ABI mismatch: cap_inode_getsecurity,2
+component unit ABI mismatch: xstateregs_set,1
+component unit ABI mismatch: __probestub_cpuhp_multi_enter,1
+component unit ABI mismatch: ftrace_trace_onoff_callback,1
+component unit ABI mismatch: simple_rename,1
+component unit ABI mismatch: bpf_lru_init,1
+component unit ABI mismatch: __probestub_mm_shrink_slab_start,1
+component unit ABI mismatch: bad_inode_rename2,1
+component unit ABI mismatch: kernfs_vfs_xattr_get,1
+component unit ABI mismatch: vgacon_build_attr,1
+component unit ABI mismatch: acpi_cmos_rtc_space_handler,1
+component unit ABI mismatch: n_null_read,1
