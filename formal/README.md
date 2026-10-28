@@ -157,6 +157,29 @@ proves `object_system_guarantees`. Neither module claims a byte allocator,
 a stale-pointer recovery mechanism or correctness of arbitrary generated
 migrations; the native/verified lifetime contracts still have to match reality.
 
+## One evolving running system
+
+`Core/Evolution.lean` joins code-family admission, typed object lifetimes,
+dependency leases and staged switches over one binding store. It records only
+the controller request map, deriving its switch view from the actual running
+table. `composition` and `infinite_composition` prove fixed-configuration
+operation traces, atomic switch histories with explicit object lifecycle
+interference, private-scope refinement, current admitted representations,
+call lifetime and method/layout preservation. Future versions acquire their
+invariant on current data at admission; they need no initial-state invariant.
+`backward_acceptance` and `selected_layout` retain the old reader and object
+facts across later admissions. `publication_available` constructs a real
+prepared commit from the actual cold publication; `protocol_available` supplies
+private invocation/preparation/abort/response transitions while calls run.
+
+The atomic specification includes object-only binding patches for birth/death.
+`factory_change_is_commit` proves these cannot hide a process/global factory
+change: every such changed key identifies an atomic commit. These are ghost
+proof conditions, not extra ordinary-call checks. Retained checkpoint ownership
+and behavioral state transfer still have their earlier separate results;
+they are not yet included in this combined state. Concrete allocator, weak-memory
+and general compiler bridges retain their stated instance obligations.
+
 ## Checked eBPFOS fragment
 
 `Instances/EBPFOS/Scalar.lean` proves instruction-level trace refinement, heap
