@@ -52,5 +52,5 @@ An omitted prepared case is reported as skipped. These cases neither replace
 nor rebuild the kernel image automatically.
 
 Host tests and mocks are diagnostics. Kernel execution evidence comes from
-real KVM tests, with an analysis and a small result CSV committed separately
-from raw output, as required by [AGENTS.md](../AGENTS.md).
+real KVM tests, with each run appended to the lane CSV and a milestone analysis when the
+milestone finishes, as required by [AGENTS.md](../AGENTS.md).

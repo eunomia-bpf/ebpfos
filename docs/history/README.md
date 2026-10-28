@@ -116,3 +116,18 @@ Follow-up: five additional planner trial directories (18 files) archived; V’s 
 | Related lessons merged into twelve topics | [Merge record](2026-10-27-lessons-by-topic.md), [source mapping](2026-10-27-lessons-by-topic.csv) |
 | Remaining one-off experiment code retired | [Cleanup record](2026-10-27-experiment-record.md), [every removal](2026-10-27-experiment-removals.csv) |
 | ORGD completion counts and checks | [Summary CSV](2026-10-27-ORGD.csv) |
+
+## 2026-10-28 documentation organization
+
+| Retained material | Location |
+|---|---|
+| Detailed tracker and completed lane results | [Previous tracker](2026-10-28-implementation-before-current-index.md) |
+| October 1 compiler choices, measurements and reasoning | [Algorithm record](2026-10-01-algorithm-and-evidence.md), [lane status](2026-10-01-algorithm-lane-status.md) |
+| Superseded handle-based component runtime | [Component record](2026-10-28-handle-component-model.md) |
+| All 717 reviewed prototype records | [October 17 review](2026-10-17-prototype-review.md) |
+| Earlier repository moves, inventories and measurements | [Layout record](2026-10-28-repository-layout-record.md) |
+
+Canonical document paths retain short pointers for their existing consumers.
+`docs/native-set.md` retains its full dated body and anchors for active P
+consumers, with a current-policy pointer at the top. Formal sources, the formal
+paper, lane experiments and active measurement tables are left in place.

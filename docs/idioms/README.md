@@ -1,3 +1,9 @@
+> Current compiler and verifier decisions are in [compilation](../design/compilation.md),
+> [verifier scope](../design/verifier-scope.md) and [shared data](../design/shared-data.md).
+> The dated idiom records below retain measured mechanisms and limitations;
+> earlier dispatch, inserted-guard or verifier-budget policies are historical,
+> superseded by [the decision log](../design/changes.md).
+
 # Kernel idioms: end-state designs and closure tests
 
 These notes implement the [end-state design](../design.md), especially

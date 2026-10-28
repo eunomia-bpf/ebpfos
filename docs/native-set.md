@@ -1,3 +1,11 @@
+> Current native-boundary policy is in [compilation](design/compilation.md),
+> indirect-call guarantees in [verifier scope](design/verifier-scope.md), and
+> current counts in [WK STATUS](../experiments/wk-whole-kernel/STATUS.md).
+> The dated decisions and results below are historical. Later decisions in
+> [changes.md](design/changes.md) supersede the 200-entry target, checked
+> dispatch, per-site assembly wrappers and old limits. This full record and
+> its anchors remain in place because running lane P still names it.
+
 # Declared native set
 
 Operator decision, 2026-10-12:
