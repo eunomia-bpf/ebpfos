@@ -1,0 +1,2 @@
+component,translation_units,source_members,declared_entries,native_objects_prepared,failed_translation_units,translation_units_not_attempted,complete_native_bundle,whole_attempt_seconds,first_stop,retries,new_kernel_builds,new_KVM_guests,modules_installed,links_bound,new_source_admissions
+operations:ramfs_file_operations,5,10,8,3,1,1,False,167.31941364426166,fs/splice.c: non-C imported call ABI,0,0,0,0,0,0

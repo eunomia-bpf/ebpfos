@@ -1,0 +1,6 @@
+translation_unit,frontend_completed,native_object_produced,extracted_entries,disposition,retry
+fs/libfs.c,True,True,1,native object prepared,False
+fs/ramfs/file-mmu.c,True,True,1,native object prepared,False
+fs/read_write.c,True,True,1,native object prepared,False
+fs/splice.c,True,False,0,non-C imported call ABI,False
+mm/filemap.c,False,False,0,not attempted after first stop,False

@@ -1,0 +1,9 @@
+check,value
+verdict,PASS
+saved_source_recipe_pairs,5
+native_receipts_and_objects_match,3
+first_failure_raw_retained,True
+attempt_archive_contains_objects_and_failure,True
+no_identical_retry,True
+no_module_install_or_link,True
+no_BPF_or_native_execution_claim,True

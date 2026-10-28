@@ -1,0 +1,18 @@
+{
+  "existing_API": "NativeComponent.build",
+  "interface_commit": "11dcb57d02",
+  "component": "operations:ramfs_file_operations",
+  "translation_units": [
+    "fs/libfs.c",
+    "fs/ramfs/file-mmu.c",
+    "fs/read_write.c",
+    "fs/splice.c",
+    "mm/filemap.c"
+  ],
+  "source_image": "e7eb95e43348ce2970f6d50f05073765abc2fa1ea735f5ed5172a46892f74cc3",
+  "kernel_source": "a4e399d76e760990ca550671a94cc2a56f90f978",
+  "prepare_only": true,
+  "new_kernel_builds": 0,
+  "new_KVM_guests": 0,
+  "source_admission_claim": false
+}

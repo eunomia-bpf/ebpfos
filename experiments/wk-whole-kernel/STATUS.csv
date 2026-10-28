@@ -2437,3 +2437,29 @@ actual KVM native registration compatibility; no source body load,20261028_budge
 actual KVM native registration compatibility; no source body load,20261028_budget_interface_budget_unload_rc,0,WK,,experiments/wk-budget-interface-20261028/results.csv
 actual KVM native registration compatibility; no source body load,20261028_budget_interface_budget_module_BTF_bytes,87941,WK,,experiments/wk-budget-interface-20261028/results.csv
 actual KVM native registration compatibility; no source body load,20261028_budget_interface_budget_guest_lifetime_seconds,4.151007426902652,WK,,experiments/wk-budget-interface-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave13_complete,384,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave13_body_admitted,107,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave13_guest_phase_seconds,144.23178376350552,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave13_warm_reused,384,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave13_warm_lookup_seconds,5.161601627245545,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave14_complete,384,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave14_body_admitted,92,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave14_guest_phase_seconds,285.45442290138453,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave14_warm_reused,384,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave14_warm_lookup_seconds,11.707516881637275,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
+actual scope; incomplete stays unrecorded,20261028_next6_helper_no_scope_options_body_admissions,2,WK,,experiments/wk-compact-stream-next6-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next6_helper_unrecorded_body_admissions,0,WK,,experiments/wk-compact-stream-next6-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next6_original_no_scope_options_body_admissions,32,WK,,experiments/wk-compact-stream-next6-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next6_original_unrecorded_body_admissions,165,WK,,experiments/wk-compact-stream-next6-20261028/tiers.csv
+changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_complete_paired_raw_records,12,WK,,experiments/wk-current-budget-replay-20261028/tiers.csv
+changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_baseline_body_proofs_in_paired_subset,3,WK,,experiments/wk-current-budget-replay-20261028/tiers.csv
+changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_candidate_body_proofs_in_paired_subset,3,WK,,experiments/wk-current-budget-replay-20261028/tiers.csv
+changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_observed_body_gains,0,WK,,experiments/wk-current-budget-replay-20261028/tiers.csv
+changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_observed_body_losses,0,WK,,experiments/wk-current-budget-replay-20261028/tiers.csv
+changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_candidate_verdicts_missing,23,WK,,experiments/wk-current-budget-replay-20261028/tiers.csv
+opt-in endpoint changes native selection and image metadata; not active canonical census,20261028_native_boundary_intake_compiler_requests,6829,WK,,experiments/wk-native-boundary-intake-20261028/results.csv
+opt-in endpoint changes native selection and image metadata; not active canonical census,20261028_native_boundary_intake_after_compiled,6437,WK,,experiments/wk-native-boundary-intake-20261028/results.csv
+opt-in endpoint changes native selection and image metadata; not active canonical census,20261028_native_boundary_intake_compiled_losses,392,WK,,experiments/wk-native-boundary-intake-20261028/results.csv
+actual Linux ramfs file-operations cold native preparation; first ABI stop; no installed component,20261028_ramfs_native_prepare_seconds,167.31941364426166,WK,,experiments/wk-component-ramfs-native-prepare-20261028/results.csv
+actual Linux ramfs file-operations cold native preparation; first ABI stop; no installed component,20261028_ramfs_native_objects_prepared,3,WK,,experiments/wk-component-ramfs-native-prepare-20261028/results.csv
+actual Linux ramfs file-operations cold native preparation; first ABI stop; no installed component,20261028_ramfs_native_modules_installed,0,WK,,experiments/wk-component-ramfs-native-prepare-20261028/results.csv

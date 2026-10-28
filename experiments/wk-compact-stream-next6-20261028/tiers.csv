@@ -1,0 +1,5 @@
+unit_kind,tier,whole_metadata_population,measured_roots,independent_body_admissions,successful_root_loads,unmeasured_roots,new_entry_checks
+helper,no_scope_options,48,2,2,2,46,0
+helper,unrecorded,581,0,0,0,581,0
+original,no_scope_options,494,32,32,32,462,0
+original,unrecorded,20471,734,165,151,19737,0

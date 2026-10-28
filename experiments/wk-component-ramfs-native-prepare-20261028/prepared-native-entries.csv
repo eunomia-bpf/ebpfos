@@ -1,0 +1,4 @@
+translation_unit,source,target,native_object_produced,installed
+fs/libfs.c,noop_fsync,wk_ramfs_native_prepare_v1_8,True,False
+fs/ramfs/file-mmu.c,ramfs_mmu_get_unmapped_area,wk_ramfs_native_prepare_v1_9,True,False
+fs/read_write.c,generic_file_llseek,wk_ramfs_native_prepare_v1_1,True,False
