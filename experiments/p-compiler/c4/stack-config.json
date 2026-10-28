@@ -1,0 +1,24 @@
+{
+  "tools/componentizer/tests/native_abi": [
+    "--work",
+    "/var/tmp/ebpfos-p/c4/stack-trusted-v7",
+    "--out",
+    "/workspaces/repository/results/p-c4/stack-trusted-v7",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/aligned-frame-image/bzImage",
+    "--kernel-build",
+    "/var/tmp/ebpfos-p/c4/kernel-build",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c4/stack-codegen",
+    "--trusted"
+  ],
+  "configuration": {
+    "tier": "trusted kernel diagnostic; no register, pointer, lifetime or termination proof",
+    "status": "C4 remains open; ordinary verifier admission for stack arguments and hidden result buffers pending",
+    "llvm": "LLVM 18.1.3 BPF target with native-abi.patch then stack-args.patch",
+    "kernel_commit": "181a66a7f041760ba7b21f343ad43b1c6cbe45b3; image uses preserved source archive plus P patches and excludes concurrent U/V changes",
+    "kernel_patch": "/workspaces/ebpfos-p-inputs/c4/stack-kernel.patch",
+    "image": "/workspaces/ebpfos-p-inputs/c4/aligned-frame-image",
+    "full_suite": "results/p-c4/make-test-stack-v1.log"
+  }
+}

@@ -1,0 +1,2 @@
+obj-m += p_native_stack.o
+p_native_stack-y := stack_module.o

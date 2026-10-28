@@ -8,7 +8,10 @@ compiler's default.
 Obtain `llvm/lib/Target/BPF` from
 [LLVM 18.1.3](https://github.com/llvm/llvm-project/tree/llvmorg-18.1.3/llvm/lib/Target/BPF),
 retaining its directory structure. Apply `native-abi.patch` at the LLVM project
-root, then run the compiler driver:
+root. Apply `stack-args.patch` after it to add native stack arguments, by-value
+records and hidden result buffers. This second patch emits BTF frame-layout tags;
+normal verifier admission for those layouts is still C4 work. Run the compiler
+driver:
 
 ```
 python3 tools/compiler.py whole-kernel build-native-backend \

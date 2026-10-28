@@ -1,0 +1,275 @@
+diff --git a/llvm/lib/Target/BPF/BPFCallingConv.td b/llvm/lib/Target/BPF/BPFCallingConv.td
+--- a/llvm/lib/Target/BPF/BPFCallingConv.td
++++ b/llvm/lib/Target/BPF/BPFCallingConv.td
+@@ -16,4 +16,5 @@
+ // BPF 64-bit C Calling convention.
+ def CC_BPF64 : CallingConv<[
++  CCIfByVal<CCPassByVal<8, 8>>,
+   // Promote i8/i16/i32 args to i64
+   CCIfType<[ i8, i16, i32 ], CCPromoteToType<i64>>,
+@@ -22,5 +23,5 @@
+   CCIfType<[i64], CCAssignToReg<[ R1, R2, R3, R4, R5, R12 ]>>,
+
+-  // Could be assigned to the stack in 8-byte aligned units, but unsupported
++  // Native stack arguments follow the six integer registers.
+   CCAssignToStack<8, 8>
+ ]>;
+@@ -34,4 +35,5 @@
+ // Calling convention when -mattr=+alu32 enabled
+ def CC_BPF32 : CallingConv<[
++  CCIfByVal<CCPassByVal<8, 8>>,
+   // Promote i8/i16/i32 args to i64
+   CCIfType<[i32], CCAssignToRegWithShadow<[W1, W2, W3, W4, W5, W12],
+@@ -42,5 +44,5 @@
+                                           [W1, W2, W3, W4, W5, W12]>>,
+
+-  // Could be assigned to the stack in 8-byte aligned units, but unsupported
++  // Native stack arguments follow the six integer registers.
+   CCAssignToStack<8, 8>
+ ]>;
+diff --git a/llvm/lib/Target/BPF/BPFFrameLowering.h b/llvm/lib/Target/BPF/BPFFrameLowering.h
+--- a/llvm/lib/Target/BPF/BPFFrameLowering.h
++++ b/llvm/lib/Target/BPF/BPFFrameLowering.h
+@@ -28,4 +28,5 @@
+
+   bool hasFP(const MachineFunction &MF) const override;
++  bool hasReservedCallFrame(const MachineFunction &) const override { return true; }
+   void determineCalleeSaves(MachineFunction &MF, BitVector &SavedRegs,
+                             RegScavenger *RS) const override;
+diff --git a/llvm/lib/Target/BPF/BPFISelLowering.cpp b/llvm/lib/Target/BPF/BPFISelLowering.cpp
+--- a/llvm/lib/Target/BPF/BPFISelLowering.cpp
++++ b/llvm/lib/Target/BPF/BPFISelLowering.cpp
+@@ -13,4 +13,5 @@
+
+ #include "BPFISelLowering.h"
++#include "BPFMachineFunctionInfo.h"
+ #include "BPF.h"
+ #include "BPFSubtarget.h"
+@@ -342,5 +343,5 @@
+   CCInfo.AnalyzeFormalArguments(Ins, getHasAlu32() ? CC_BPF32 : CC_BPF64);
+
+-  bool HasMemArgs = false;
++  MF.getInfo<BPFMachineFunctionInfo>()->IncomingStack = CCInfo.getStackSize();
+   for (size_t I = 0; I < ArgLocs.size(); ++I) {
+     auto &VA = ArgLocs[I];
+@@ -383,17 +384,29 @@
+       }
+     } else {
+-      if (VA.isMemLoc())
+-        HasMemArgs = true;
+-      else
++      if (!VA.isMemLoc())
+         report_fatal_error("unhandled argument location");
+-      InVals.push_back(DAG.getConstant(0, DL, VA.getLocVT()));
++      bool ByVal = Ins[I].Flags.isByVal();
++      uint64_t Size = ByVal ? Ins[I].Flags.getByValSize() : VA.getLocVT().getStoreSize();
++      int FI = MF.getFrameInfo().CreateFixedObject(Size, 16 + VA.getLocMemOffset(), !ByVal);
++      SDValue Address = DAG.getFrameIndex(FI, getPointerTy(MF.getDataLayout()));
++      if (ByVal) {
++        InVals.push_back(Address);
++      } else {
++        SDValue Value = DAG.getLoad(VA.getLocVT(), DL, Chain, Address,
++                                   MachinePointerInfo::getFixedStack(MF, FI));
++        Chain = Value.getValue(1);
++        if (VA.getLocInfo() != CCValAssign::Full)
++          Value = DAG.getNode(ISD::TRUNCATE, DL, VA.getValVT(), Value);
++        InVals.push_back(Value);
++      }
+     }
+   }
+-  if (HasMemArgs)
+-    fail(DL, DAG, "stack arguments are not supported");
+   if (IsVarArg)
+     fail(DL, DAG, "variadic functions are not supported");
+-  if (MF.getFunction().hasStructRetAttr())
+-    fail(DL, DAG, "aggregate returns are not supported");
++  if (MF.getFunction().hasStructRetAttr()) {
++    Register Result = RegInfo.createVirtualRegister(&BPF::GPRRegClass);
++    MF.getInfo<BPFMachineFunctionInfo>()->SRetReturnReg = Result;
++    Chain = DAG.getCopyToReg(Chain, DL, Result, InVals.front());
++  }
+
+   return Chain;
+@@ -434,14 +447,6 @@
+   unsigned NumBytes = CCInfo.getStackSize();
+
+-  if (Outs.size() > MaxArgs)
+-    fail(CLI.DL, DAG, "too many arguments", Callee);
+-
+-  for (auto &Arg : Outs) {
+-    ISD::ArgFlagsTy Flags = Arg.Flags;
+-    if (!Flags.isByVal())
+-      continue;
+-    fail(CLI.DL, DAG, "pass by value not supported", Callee);
+-    break;
+-  }
++  auto *Info = MF.getInfo<BPFMachineFunctionInfo>();
++  Info->OutgoingStack = std::max<uint64_t>(Info->OutgoingStack, NumBytes);
+
+   auto PtrVT = getPointerTy(MF.getDataLayout());
+@@ -451,5 +456,5 @@
+
+   // Walk arg assignments
+-  for (size_t i = 0; i < std::min(ArgLocs.size(), MaxArgs); ++i) {
++  for (size_t i = 0; i < ArgLocs.size(); ++i) {
+     CCValAssign &VA = ArgLocs[i];
+     SDValue &Arg = OutVals[i];
+@@ -475,6 +480,19 @@
+     if (VA.isRegLoc())
+       RegsToPass.push_back(std::make_pair(VA.getLocReg(), Arg));
+-    else
+-      report_fatal_error("stack arguments are not supported");
++    else {
++      SDValue Address = DAG.getNode(ISD::ADD, CLI.DL, PtrVT,
++          DAG.getRegister(BPF::R11, PtrVT),
++          DAG.getConstant(VA.getLocMemOffset(), CLI.DL, PtrVT));
++      if (Outs[i].Flags.isByVal()) {
++        MF.getFrameInfo().ensureMaxAlignment(Outs[i].Flags.getNonZeroByValAlign());
++        Chain = DAG.getMemcpy(Chain, CLI.DL, Address, Arg,
++            DAG.getConstant(Outs[i].Flags.getByValSize(), CLI.DL, PtrVT),
++            Outs[i].Flags.getNonZeroByValAlign(), false, true, false,
++            MachinePointerInfo::getStack(MF, VA.getLocMemOffset()), MachinePointerInfo());
++      } else {
++        Chain = DAG.getStore(Chain, CLI.DL, Arg, Address,
++                             MachinePointerInfo::getStack(MF, VA.getLocMemOffset()));
++      }
++    }
+   }
+
+@@ -569,4 +587,11 @@
+     Glue = Chain.getValue(1);
+     RetOps.push_back(DAG.getRegister(VA.getLocReg(), VA.getLocVT()));
++  }
++
++  if (Register Result = MF.getInfo<BPFMachineFunctionInfo>()->SRetReturnReg) {
++    SDValue Address = DAG.getCopyFromReg(Chain, DL, Result, getPointerTy(MF.getDataLayout()));
++    Chain = DAG.getCopyToReg(Address.getValue(1), DL, BPF::R0, Address, Glue);
++    Glue = Chain.getValue(1);
++    RetOps.push_back(DAG.getRegister(BPF::R0, getPointerTy(MF.getDataLayout())));
+   }
+
+diff --git a/llvm/lib/Target/BPF/BPFMachineFunctionInfo.h b/llvm/lib/Target/BPF/BPFMachineFunctionInfo.h
+new file mode 100644
+--- /dev/null
++++ b/llvm/lib/Target/BPF/BPFMachineFunctionInfo.h
+@@ -0,0 +1,13 @@
++// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
++#ifndef LLVM_LIB_TARGET_BPF_MACHINEFUNCTIONINFO_H
++#define LLVM_LIB_TARGET_BPF_MACHINEFUNCTIONINFO_H
++#include "llvm/CodeGen/MachineFunction.h"
++namespace llvm {
++class BPFMachineFunctionInfo : public MachineFunctionInfo {
++public:
++  uint64_t IncomingStack = 0, OutgoingStack = 0;
++  Register SRetReturnReg;
++  BPFMachineFunctionInfo(const Function &, const TargetSubtargetInfo *) {}
++};
++}
++#endif
+diff --git a/llvm/lib/Target/BPF/BPFRegisterInfo.cpp b/llvm/lib/Target/BPF/BPFRegisterInfo.cpp
+--- a/llvm/lib/Target/BPF/BPFRegisterInfo.cpp
++++ b/llvm/lib/Target/BPF/BPFRegisterInfo.cpp
+@@ -46,4 +46,5 @@
+   markSuperRegs(Reserved, BPF::W11); // [W|R]11 is pseudo stack pointer
+   markSuperRegs(Reserved, BPF::W12); // fixed native sixth argument
++  markSuperRegs(Reserved, BPF::W14); // read-only incoming argument frame
+   return Reserved;
+ }
+@@ -90,4 +91,6 @@
+   Register FrameReg = getFrameRegister(MF);
+   int FrameIndex = MI.getOperand(i).getIndex();
++  if (MF.getFrameInfo().isFixedObjectIndex(FrameIndex))
++    FrameReg = BPF::R14;
+   const TargetInstrInfo &TII = *MF.getSubtarget().getInstrInfo();
+
+diff --git a/llvm/lib/Target/BPF/BPFRegisterInfo.td b/llvm/lib/Target/BPF/BPFRegisterInfo.td
+--- a/llvm/lib/Target/BPF/BPFRegisterInfo.td
++++ b/llvm/lib/Target/BPF/BPFRegisterInfo.td
+@@ -29,5 +29,5 @@
+ }
+
+-foreach I = 0-12 in {
++foreach I = 0-14 in {
+   // 32-bit Integer (alias to low part of 64-bit register).
+   def W#I  : Wi<I,  "w"#I>,  DwarfRegNum<[I]>;
+@@ -41,4 +41,5 @@
+   W0, // Return value
+   W12, // Native sixth argument
++  W14, // Incoming native argument frame
+   W11, // Stack Ptr
+   W10  // Frame Ptr
+@@ -49,4 +50,5 @@
+   R0, // Return value
+   R12, // Native sixth argument
++  R14, // Incoming native argument frame
+   R11, // Stack Ptr
+   R10  // Frame Ptr
+diff --git a/llvm/lib/Target/BPF/BPFTargetMachine.cpp b/llvm/lib/Target/BPF/BPFTargetMachine.cpp
+--- a/llvm/lib/Target/BPF/BPFTargetMachine.cpp
++++ b/llvm/lib/Target/BPF/BPFTargetMachine.cpp
+@@ -12,4 +12,5 @@
+
+ #include "BPFTargetMachine.h"
++#include "BPFMachineFunctionInfo.h"
+ #include "BPF.h"
+ #include "BPFTargetTransformInfo.h"
+@@ -209,2 +210,8 @@
+   return false;
+ }
++
++MachineFunctionInfo *BPFTargetMachine::createMachineFunctionInfo(
++    BumpPtrAllocator &Allocator, const Function &F,
++    const TargetSubtargetInfo *STI) const {
++  return MachineFunctionInfo::create<BPFMachineFunctionInfo>(Allocator, F, STI);
++}
+diff --git a/llvm/lib/Target/BPF/BPFTargetMachine.h b/llvm/lib/Target/BPF/BPFTargetMachine.h
+--- a/llvm/lib/Target/BPF/BPFTargetMachine.h
++++ b/llvm/lib/Target/BPF/BPFTargetMachine.h
+@@ -35,4 +35,7 @@
+   }
+
++  MachineFunctionInfo *createMachineFunctionInfo(BumpPtrAllocator &Allocator,
++      const Function &F, const TargetSubtargetInfo *STI) const override;
++
+   TargetPassConfig *createPassConfig(PassManagerBase &PM) override;
+
+diff --git a/llvm/lib/Target/BPF/BTFDebug.cpp b/llvm/lib/Target/BPF/BTFDebug.cpp
+--- a/llvm/lib/Target/BPF/BTFDebug.cpp
++++ b/llvm/lib/Target/BPF/BTFDebug.cpp
+@@ -12,4 +12,6 @@
+
+ #include "BTFDebug.h"
++#include "BPFMachineFunctionInfo.h"
++#include "llvm/CodeGen/MachineFrameInfo.h"
+ #include "BPF.h"
+ #include "BPFCORE.h"
+@@ -444,5 +446,5 @@
+ BTFTypeDeclTag::BTFTypeDeclTag(uint32_t BaseTypeId, int ComponentIdx,
+                                StringRef Tag)
+-    : Tag(Tag) {
++    : Tag(Tag.str()) {
+   Kind = BTF::BTF_KIND_DECL_TAG;
+   BTFType.Info = Kind << 24;
+@@ -1218,4 +1220,12 @@
+   uint8_t Scope = SP->isLocalToUnit() ? BTF::FUNC_STATIC : BTF::FUNC_GLOBAL;
+   uint32_t FuncTypeId = processDISubprogram(SP, ProtoTypeId, Scope);
++  const auto *Info = MF->getInfo<BPFMachineFunctionInfo>();
++  {
++    uint64_t Local = MF->getFrameInfo().getStackSize() - alignTo(Info->OutgoingStack, uint64_t(8));
++    std::string Contract = "bpf:stack-args:" + std::to_string(Info->IncomingStack) +
++                           ":" + std::to_string(Info->OutgoingStack) + ":" + std::to_string(Local) +
++                           ":" + std::to_string(std::max(uint64_t(8), MF->getFrameInfo().getMaxAlign().value()));
++    addType(std::make_unique<BTFTypeDeclTag>(FuncTypeId, -1, Contract));
++  }
+
+   for (const auto &TypeEntry : TypeEntries)
+diff --git a/llvm/lib/Target/BPF/BTFDebug.h b/llvm/lib/Target/BPF/BTFDebug.h
+--- a/llvm/lib/Target/BPF/BTFDebug.h
++++ b/llvm/lib/Target/BPF/BTFDebug.h
+@@ -210,5 +210,5 @@
+ class BTFTypeDeclTag : public BTFTypeBase {
+   uint32_t Info;
+-  StringRef Tag;
++  std::string Tag;
+
+ public:

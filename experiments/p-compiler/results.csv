@@ -30,3 +30,13 @@ C4,p-c4/make-test-record,test-suite,failed,,1,,Shared trusted_component LLVM API
 C4,p-c4/make-test-record-v2,test-suite,failed,,1,,Host tests passed; one lit comparator source extraction failed during shared edits; corrected live comparator passes focused test; full make test running again
 C4,p-c4,integer-record-ABI-controls,passed,88,0,,Native import result layouts cover occupied integer words and padding through 16 bytes; pointer/floating/malformed controls retained
 C4,p-c4/make-test-record-v3,test-suite-summary,passed,1912,0,,1566 host and 346 lit tests passed; 5 host skips and 201 unsupported; suite times 587.27 and 129.79 seconds; C4 remains open
+C4,p-c4/stack-trusted-v1,stack-ABI-KVM,setup_failed,,1,12.18,Trusted load flag omitted required component flag; no programs executed
+C4,p-c4/stack-trusted-v2,stack-ABI-KVM,load_failed,,5,13.27,Component map ownership rejected four programs; a fifth needed stack alignment; no programs executed
+C4,p-c4/stack-trusted-v3,stack-ABI-KVM,fixture_failed,2048,1,8.61,Two scalar-stack cases passed; bare ioctl 2 reached FIGETBSZ before the module; remaining forms not established
+C4,p-c4/stack-trusted-v4,stack-ABI-KVM,fixture_failed,2048,1,,Two scalar-stack cases passed; bare ioctl 2 reached FIGETBSZ before the module; remaining forms not established
+C4,p-c4/stack-trusted-v5,stack-ABI-KVM,fixture_failed,2048,1,,Two scalar-stack cases passed; bare ioctl 2 reached FIGETBSZ before the module; remaining forms not established
+C4,p-c4/stack-trusted-v6,stack-ABI-KVM,trusted_kernel,5120,0,,Five forms passed compiled-call and actual native-C entry comparisons; seven and ten scalars; 24-byte by-value record; register rollback; 24-byte hidden result buffer; safety proof skipped and C4 remains open
+C4,p-c4/stack-trusted-v7,stack-ABI-KVM,trusted_kernel,5120,0,35.15,Shared private ioctl definitions; five ABI forms passed compiled and actual native C calls; safety proof skipped; ordinary verifier support remains open
+C4,p-c4/make-test-stack-v1,test-suite-summary,passed,1918,0,,1572 host and 346 lit tests passed; 6 skips and 201 unsupported; suite times 640.18 and 196.03 seconds; C4 remains open
+C4,p-c4/kernel-verified-stack-v1,verifier-build,failed,,1,,Upstream register state has no off field; changed new region initialization to the existing known-offset operation
+C4,p-c4/stack-verified-v1,ordinary-verifier-KVM,rejected,0,5,,No programs executed; scalar-stack and by-value forms exposed argument-count width and stack-liveness gaps; hidden result buffer return typing is pending
