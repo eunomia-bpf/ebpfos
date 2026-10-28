@@ -942,3 +942,15 @@ Recorded 2026-10-28. The coordinator did the following:
 - added the consolidation rule to AGENTS.md.
 
 Lane FORMAL moves the paper into formal/paper/. Temporary lane ORGA consolidates the rest of the documentation and the remaining leftovers.
+
+> 14,646 个可重链接 干嘛没增加? 另外是不是基础的 boot / page 啥的代码也改成 ebpf 了?
+
+> 不要浪费 token 检查各种东西, 最快速度做任务
+
+Recorded 2026-10-28. Temporary lane COVER implements the coverage-limit plans:
+- entry NOPs;
+- noinstr call-site switching;
+- complete inline units;
+- a boot-time link set for init code.
+
+ALLBPF reports the page-fault, context-switch and syscall C paths in the eBPF run by tier. The coordinator keeps its checks minimal.
