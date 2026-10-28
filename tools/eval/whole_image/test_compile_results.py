@@ -42,7 +42,7 @@ class TerminalCompilation(unittest.TestCase):
 
     def logs(self, compiled=True, rc=1):
         names = ['early', 'types', 'codegen'] if compiled else ['early']
-        return {name+'.gz': gzip.compress(json.dumps(dict(rc=0 if compiled else rc)).encode()+b'\nraw compiler output')
+        return {name+'.gz': gzip.compress(json.dumps(dict(rc=0 if compiled else rc)).encode()+b'\nraw compiler output', mtime=0)
                 for name in names}
 
     def test_legacy_runner_keeps_v3_recipe(self):

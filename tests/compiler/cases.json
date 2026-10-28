@@ -1,5 +1,388 @@
 [
   {
+    "path": "tools/componentizer/btf/test_btf_c_enums.py",
+    "required": [
+      {
+        "options": [
+          "--write-contract"
+        ],
+        "dest": "write_contract"
+      },
+      {
+        "options": [
+          "--imports"
+        ],
+        "dest": "imports"
+      }
+    ],
+    "args": {
+      "write_contract": {
+        "source": "idioms/write_contract.cpp",
+        "plugin": false
+      },
+      "imports": {
+        "source": "component_link/compiled_imports.cpp",
+        "plugin": false
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
+    "path": "tools/componentizer/btf/test_btf_c_layouts.py",
+    "required": [
+      {
+        "options": [
+          "--write-contract"
+        ],
+        "dest": "write_contract"
+      },
+      {
+        "options": [
+          "--previous-write-contract"
+        ],
+        "dest": "previous_write_contract"
+      },
+      {
+        "options": [
+          "--imports"
+        ],
+        "dest": "imports"
+      }
+    ],
+    "args": {
+      "write_contract": {
+        "source": "idioms/write_contract.cpp",
+        "plugin": false
+      },
+      "imports": {
+        "source": "component_link/compiled_imports.cpp",
+        "plugin": false
+      }
+    },
+    "external": [
+      "retained input: previous_write_contract"
+    ],
+    "unknown": []
+  },
+  {
+    "path": "tools/componentizer/btf/test_btf_cpp.py",
+    "required": [
+      {
+        "options": [],
+        "dest": "tools"
+      }
+    ],
+    "args": {
+      "tools": {
+        "bundle": {
+          "btf-versions": {
+            "source": "btf/btf_versions.cpp",
+            "plugin": false
+          },
+          "field-ownership": {
+            "source": "btf/field_ownership.cpp",
+            "plugin": false
+          }
+        }
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
+    "path": "tools/componentizer/component_link/test-caller-context.py",
+    "required": [
+      {
+        "options": [
+          "--linker"
+        ],
+        "dest": "linker"
+      },
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "linker": {
+        "source": "component_link/link.cpp",
+        "plugin": false
+      },
+      "out": {
+        "temporary": "out"
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
+    "path": "tools/componentizer/component_link/test-data-aliases.py",
+    "required": [
+      {
+        "options": [
+          "--tool"
+        ],
+        "dest": "tool"
+      }
+    ],
+    "args": {
+      "tool": {
+        "source": "component_link/link.cpp",
+        "plugin": false
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
+    "path": "tools/componentizer/component_link/test-import-debug.py",
+    "required": [
+      {
+        "options": [
+          "--linker"
+        ],
+        "dest": "linker"
+      },
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "linker": {
+        "source": "component_link/link.cpp",
+        "plugin": false
+      },
+      "out": {
+        "temporary": "out"
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
+    "path": "tools/componentizer/component_link/test-plan.py",
+    "required": [
+      {
+        "options": [
+          "--linker"
+        ],
+        "dest": "linker"
+      },
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "linker": {
+        "source": "component_link/link.cpp",
+        "plugin": false
+      },
+      "out": {
+        "temporary": "out"
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
+    "path": "tools/componentizer/component_link/test-private-subprograms.py",
+    "required": [
+      {
+        "options": [
+          "--plugin"
+        ],
+        "dest": "plugin"
+      },
+      {
+        "options": [
+          "--lifter"
+        ],
+        "dest": "lifter"
+      },
+      {
+        "options": [
+          "--btf-versions"
+        ],
+        "dest": "btf_versions"
+      },
+      {
+        "options": [
+          "--build"
+        ],
+        "dest": "build"
+      },
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "plugin": {
+        "source": "component_link/subprograms.cpp",
+        "plugin": true
+      },
+      "lifter": {
+        "source": "plan/x86_ir_pass.cpp",
+        "plugin": true
+      },
+      "out": {
+        "temporary": "out"
+      },
+      "btf_versions": {
+        "source": "btf/btf_versions.cpp",
+        "plugin": false
+      },
+      "build": {
+        "temporary": "build"
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
+    "path": "tools/componentizer/component_link/test-scope-effects.py",
+    "required": [
+      {
+        "options": [
+          "--inventory"
+        ],
+        "dest": "inventory"
+      },
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "out": {
+        "temporary": "out"
+      },
+      "inventory": {
+        "source": "component_link/scope_inventory.cpp",
+        "plugin": false
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
+    "path": "tools/componentizer/component_link/test-unit-constants.py",
+    "required": [
+      {
+        "options": [
+          "--linker"
+        ],
+        "dest": "linker"
+      },
+      {
+        "options": [
+          "--splitter"
+        ],
+        "dest": "splitter"
+      },
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "linker": {
+        "source": "component_link/link.cpp",
+        "plugin": false
+      },
+      "out": {
+        "temporary": "out"
+      },
+      "splitter": {
+        "source": "whole_kernel/split.cpp",
+        "plugin": false
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
+    "path": "tools/componentizer/component_link/test-unit-pointees.py",
+    "required": [
+      {
+        "options": [
+          "--linker"
+        ],
+        "dest": "linker"
+      },
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "linker": {
+        "source": "component_link/link.cpp",
+        "plugin": false
+      },
+      "out": {
+        "temporary": "out"
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
+    "path": "tools/componentizer/component_link/test-unit-types.py",
+    "required": [
+      {
+        "options": [
+          "--linker"
+        ],
+        "dest": "linker"
+      },
+      {
+        "options": [
+          "--splitter"
+        ],
+        "dest": "splitter"
+      },
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "linker": {
+        "source": "component_link/link.cpp",
+        "plugin": false
+      },
+      "out": {
+        "temporary": "out"
+      },
+      "splitter": {
+        "source": "whole_kernel/split.cpp",
+        "plugin": false
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
     "path": "tools/componentizer/component_link/test_argument_extensions.py",
     "required": [
       {
@@ -10242,6 +10625,61 @@
     "unknown": []
   },
   {
+    "path": "tools/componentizer/indirect/test-module-asm.py",
+    "required": [
+      {
+        "options": [
+          "--work"
+        ],
+        "dest": "work"
+      }
+    ],
+    "args": {
+      "work": {
+        "temporary": "work"
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
+    "path": "tools/componentizer/indirect/test-runtime-constants.py",
+    "required": [
+      {
+        "options": [
+          "--plugin"
+        ],
+        "dest": "plugin"
+      }
+    ],
+    "args": {
+      "plugin": {
+        "source": "indirect/module_asm.cpp",
+        "plugin": true
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
+    "path": "tools/componentizer/indirect/test-stack-calls.py",
+    "required": [
+      {
+        "options": [
+          "--work"
+        ],
+        "dest": "work"
+      }
+    ],
+    "args": {
+      "work": {
+        "temporary": "work"
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
     "path": "tools/componentizer/migrate/test_bitfield_graph.py",
     "required": [
       {
@@ -11235,25 +11673,6 @@
     "unknown": []
   },
   {
-    "path": "tools/componentizer/native_set/test_export_body_abi.py",
-    "required": [
-      {
-        "options": [
-          "--tool"
-        ],
-        "dest": "tool"
-      }
-    ],
-    "args": {
-      "tool": {
-        "source": "native_set/export_body_abi.cpp",
-        "plugin": false
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
     "path": "tools/componentizer/native_set/test_export_catalog_composition.py",
     "required": [
       {
@@ -11280,25 +11699,6 @@
       },
       "out": {
         "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/native_set/test_export_unused_formals.py",
-    "required": [
-      {
-        "options": [
-          "--tool"
-        ],
-        "dest": "tool"
-      }
-    ],
-    "args": {
-      "tool": {
-        "source": "native_set/export_unused_formals.cpp",
-        "plugin": false
       }
     },
     "external": [],
@@ -12086,6 +12486,34 @@
     ]
   },
   {
+    "path": "tools/componentizer/native_set/test_merge_exports.py",
+    "required": [
+      {
+        "options": [
+          "--tool"
+        ],
+        "dest": "tool"
+      },
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "tool": {
+        "source": "native_set/merge_exports.cpp",
+        "plugin": false
+      },
+      "out": {
+        "temporary": "out"
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
     "path": "tools/componentizer/native_set/test_merge_provider_exports.py",
     "required": [
       {
@@ -12484,34 +12912,6 @@
     ]
   },
   {
-    "path": "tools/componentizer/native_set/test_pointer_record_abi.py",
-    "required": [
-      {
-        "options": [
-          "--tool"
-        ],
-        "dest": "tool"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "tool": {
-        "source": "native_set/export_body_abi.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
     "path": "tools/componentizer/native_set/test_prepare_flexible_storage.py",
     "required": [
       {
@@ -12610,30 +13010,6 @@
     "args": {
       "tool": {
         "source": "native_set/export_scalar_loads.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/native_set/test_public_record_formals.py",
-    "required": [
-      {
-        "options": [],
-        "dest": "tool"
-      },
-      {
-        "options": [],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "tool": {
-        "source": "native_set/export_body_abi.cpp",
         "plugin": false
       },
       "out": {
@@ -13098,34 +13474,6 @@
     "unknown": []
   },
   {
-    "path": "tools/componentizer/native_set/test_scalar_array_records.py",
-    "required": [
-      {
-        "options": [
-          "--exporter"
-        ],
-        "dest": "exporter"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "exporter": {
-        "source": "native_set/export_body_abi.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
     "path": "tools/componentizer/native_set/test_scalar_global_declarations.py",
     "required": [
       {
@@ -13148,25 +13496,6 @@
       },
       "pahole": {
         "source": "path:/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
-        "plugin": false
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/native_set/test_scalar_imports.py",
-    "required": [
-      {
-        "options": [
-          "--tool"
-        ],
-        "dest": "tool"
-      }
-    ],
-    "args": {
-      "tool": {
-        "source": "native_set/export_body_abi.cpp",
         "plugin": false
       }
     },
@@ -16557,6 +16886,44 @@
     "unknown": []
   },
   {
+    "path": "tools/componentizer/whole_kernel/test-function-units.py",
+    "required": [
+      {
+        "options": [
+          "--splitter"
+        ],
+        "dest": "splitter"
+      },
+      {
+        "options": [
+          "--linker"
+        ],
+        "dest": "linker"
+      },
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "linker": {
+        "source": "component_link/link.cpp",
+        "plugin": false
+      },
+      "out": {
+        "temporary": "out"
+      },
+      "splitter": {
+        "source": "whole_kernel/split.cpp",
+        "plugin": false
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
     "path": "tools/componentizer/whole_kernel/test_assembly_declarations.py",
     "required": [
       {
@@ -17616,481 +17983,5 @@
       "compiler",
       "loops"
     ]
-  },
-  {
-    "path": "tools/componentizer/indirect/test-runtime-constants.py",
-    "required": [
-      {
-        "options": [
-          "--plugin"
-        ],
-        "dest": "plugin"
-      }
-    ],
-    "args": {
-      "plugin": {
-        "source": "indirect/module_asm.cpp",
-        "plugin": true
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/indirect/test-stack-calls.py",
-    "required": [
-      {
-        "options": [
-          "--work"
-        ],
-        "dest": "work"
-      }
-    ],
-    "args": {
-      "work": {
-        "temporary": "work"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/indirect/test-module-asm.py",
-    "required": [
-      {
-        "options": [
-          "--work"
-        ],
-        "dest": "work"
-      }
-    ],
-    "args": {
-      "work": {
-        "temporary": "work"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/component_link/test-unit-constants.py",
-    "required": [
-      {
-        "options": [
-          "--linker"
-        ],
-        "dest": "linker"
-      },
-      {
-        "options": [
-          "--splitter"
-        ],
-        "dest": "splitter"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "linker": {
-        "source": "component_link/link.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      },
-      "splitter": {
-        "source": "whole_kernel/split.cpp",
-        "plugin": false
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/component_link/test-scope-effects.py",
-    "required": [
-      {
-        "options": [
-          "--inventory"
-        ],
-        "dest": "inventory"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "out": {
-        "temporary": "out"
-      },
-      "inventory": {
-        "source": "component_link/scope_inventory.cpp",
-        "plugin": false
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/component_link/test-import-debug.py",
-    "required": [
-      {
-        "options": [
-          "--linker"
-        ],
-        "dest": "linker"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "linker": {
-        "source": "component_link/link.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/component_link/test-caller-context.py",
-    "required": [
-      {
-        "options": [
-          "--linker"
-        ],
-        "dest": "linker"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "linker": {
-        "source": "component_link/link.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/component_link/test-plan.py",
-    "required": [
-      {
-        "options": [
-          "--linker"
-        ],
-        "dest": "linker"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "linker": {
-        "source": "component_link/link.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/component_link/test-unit-types.py",
-    "required": [
-      {
-        "options": [
-          "--linker"
-        ],
-        "dest": "linker"
-      },
-      {
-        "options": [
-          "--splitter"
-        ],
-        "dest": "splitter"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "linker": {
-        "source": "component_link/link.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      },
-      "splitter": {
-        "source": "whole_kernel/split.cpp",
-        "plugin": false
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/component_link/test-private-subprograms.py",
-    "required": [
-      {
-        "options": [
-          "--plugin"
-        ],
-        "dest": "plugin"
-      },
-      {
-        "options": [
-          "--lifter"
-        ],
-        "dest": "lifter"
-      },
-      {
-        "options": [
-          "--btf-versions"
-        ],
-        "dest": "btf_versions"
-      },
-      {
-        "options": [
-          "--build"
-        ],
-        "dest": "build"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "plugin": {
-        "source": "component_link/subprograms.cpp",
-        "plugin": true
-      },
-      "lifter": {
-        "source": "plan/x86_ir_pass.cpp",
-        "plugin": true
-      },
-      "out": {
-        "temporary": "out"
-      },
-      "btf_versions": {
-        "source": "btf/btf_versions.cpp",
-        "plugin": false
-      },
-      "build": {
-        "temporary": "build"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/component_link/test-unit-pointees.py",
-    "required": [
-      {
-        "options": [
-          "--linker"
-        ],
-        "dest": "linker"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "linker": {
-        "source": "component_link/link.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/component_link/test-data-aliases.py",
-    "required": [
-      {
-        "options": [
-          "--tool"
-        ],
-        "dest": "tool"
-      }
-    ],
-    "args": {
-      "tool": {
-        "source": "component_link/link.cpp",
-        "plugin": false
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/whole_kernel/test-function-units.py",
-    "required": [
-      {
-        "options": [
-          "--splitter"
-        ],
-        "dest": "splitter"
-      },
-      {
-        "options": [
-          "--linker"
-        ],
-        "dest": "linker"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "linker": {
-        "source": "component_link/link.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      },
-      "splitter": {
-        "source": "whole_kernel/split.cpp",
-        "plugin": false
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/btf/test_btf_c_enums.py",
-    "required": [
-      {
-        "options": [
-          "--write-contract"
-        ],
-        "dest": "write_contract"
-      },
-      {
-        "options": [
-          "--imports"
-        ],
-        "dest": "imports"
-      }
-    ],
-    "args": {
-      "write_contract": {
-        "source": "idioms/write_contract.cpp",
-        "plugin": false
-      },
-      "imports": {
-        "source": "component_link/compiled_imports.cpp",
-        "plugin": false
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/btf/test_btf_c_layouts.py",
-    "required": [
-      {
-        "options": [
-          "--write-contract"
-        ],
-        "dest": "write_contract"
-      },
-      {
-        "options": [
-          "--previous-write-contract"
-        ],
-        "dest": "previous_write_contract"
-      },
-      {
-        "options": [
-          "--imports"
-        ],
-        "dest": "imports"
-      }
-    ],
-    "args": {
-      "write_contract": {
-        "source": "idioms/write_contract.cpp",
-        "plugin": false
-      },
-      "imports": {
-        "source": "component_link/compiled_imports.cpp",
-        "plugin": false
-      }
-    },
-    "external": [
-      "retained input: previous_write_contract"
-    ],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/btf/test_btf_cpp.py",
-    "required": [
-      {
-        "options": [],
-        "dest": "tools"
-      }
-    ],
-    "args": {
-      "tools": {
-        "bundle": {
-          "btf-versions": {
-            "source": "btf/btf_versions.cpp",
-            "plugin": false
-          },
-          "field-ownership": {
-            "source": "btf/field_ownership.cpp",
-            "plugin": false
-          }
-        }
-      }
-    },
-    "external": [],
-    "unknown": []
   }
 ]

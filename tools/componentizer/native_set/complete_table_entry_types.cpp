@@ -18,7 +18,7 @@
 #include <stdexcept>
 #include <iostream>
 #include "native_alias.h"
-#include "../component_link/unused_native_tail.h"
+#include "../component_link/unused_argument.h"
 using namespace llvm;
 using namespace llvm::object;
 static unsigned peel(const btf *b,unsigned id){

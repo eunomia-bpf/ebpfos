@@ -9,7 +9,7 @@
 #include "../component_link/unreachable_exits.h"
 #include "../component_link/code_address_arguments.h"
 #include "../component_link/native_query_scopes.h"
-#include "../component_link/unused_native_tail.h"
+#include "../component_link/unused_argument.h"
 #include "../component_link/native_entry_contracts.h"
 #include "../btf_debug_types.h"
 #include "../idioms/writable_byte_arguments.h"
