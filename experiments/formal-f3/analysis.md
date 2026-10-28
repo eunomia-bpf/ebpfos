@@ -1,5 +1,43 @@
 # F3: three running-system instances
 
+The physical-memory instances are merged in
+`bf4f07aa10028ae36b4c91f2ff72f172b2273619`. PluginHost/Memory.lean realizes
+promotion, factory upgrade and newborn-object creation in one physical heap,
+then adds a private field, writes it and constructs complete representation/code
+return. The five-transition return restores the original format and factory,
+retains both object descriptors and read values and keeps the old method's
+promoted tier. The scalar instance constructs the actual exported instruction
+run after transfer. Its no-access body needs no changed field instruction;
+this is not a general kernel pointer or migration certificate.
+
+The new native Examples/retained_fields.c has two concurrent readers of one
+shared value. Workers drain before each transfer. Old and new struct value
+offsets are 0 and 4 bytes. Transfer initializes private data to 99; later code
+sets it to 123 and the retained value to 22. Return copies current value 22
+into the original layout, instead of the original value 11. Methods are direct
+loads with code/pointer selection once per phase. This is a native illustration,
+not C trace extraction. Existing object-host and distributed illustrations
+retain their separate platform contracts.
+
+Every new eBPFOS rule names direct field code, CO-RE/migration counterparts,
+stopped epoch routines or the retained entry journal. The map explicitly does
+not turn a cold transaction snapshot into a delayed current-data conversion
+proof, nor logical-provider residency into matching compiled artifacts. The
+resource instance keeps its storage/message and delivery contracts.
+
+`make formal` passes. The full root suite completed under
+`results/formal-memory-refinement/make-test.log`: 1,578 host tests, seven skips,
+66 deselections, 346 supported lit cases and 201 unsupported. Changed owned
+host/compiler test paths are absent; the new standalone native example compiles
+with -Wall -Wextra -Werror and runs in KVM. The final full proofs and native
+object-host, TCP rolling and retained-field examples pass together under
+`results/formal-memory-instances/instances/`, with
+`formal=0 object_host=0 rolling=0 retained_fields=0` in status.txt.gz.
+memory-config.json records source, toolchains, native build and runtime inputs.
+Raw retained-fields.log.gz records the current-value return. No new kernel
+migration execution or arbitrary-body bridge is claimed; earlier scalar and
+object-table kernel evidence remains separate below.
+
 The mixed-trust instance extension is merged in
 `6b82b2a037423f6e8c8a56025c5794088be0dbc7`. `Instances/EBPFOS/MixedTrust.lean`
 puts the actual exported scalar bodies beside an arbitrary native body
