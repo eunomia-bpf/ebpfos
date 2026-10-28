@@ -462,3 +462,23 @@ The raw-trace instance results are also proved: `Plugin.Progress.raw_run`,
 earlier response as the reused request's completion. The scalar instance's
 `EBPFOS.Progress.certified_trace_response` derives the annotation from actual
 running traces. Each instance still states its native step/scheduling bridge.
+
+## Mixed-trust progress and hidden implementation work
+
+`Core/EvolutionTrustProgress.lean` proves `fair_composition` on actual infinite
+mixed-trust runs, including admission and promotion during an outstanding
+request. Response, joined safety and monotonic checked obligations hold on one
+stream. `checked_later` keeps proofs established at any chosen position;
+`bounded_response` retains the total-transition bound. Admissions and proof
+promotions are proved nonproductive for request work. Scheduler fairness is
+still explicit and is not implied by proof-tier promotion.
+
+`Core/HiddenProgress.lean` proves finite descent when productive steps can
+consume private implementation work without advancing the abstract request.
+For primary fuel F, private bound B and remaining private work R, its ghost
+rank is F*(B+1)+R while pending and zero after completion. Abstract progress
+permits a private reset within B; otherwise private work must not increase.
+`fair_completion` and `bounded_completion` prove eventual primary completion
+and the rank-times-gap transition bound. These statements are proved; the
+private measure is proof data, not a runtime counter or guard. A concrete
+implementation must still supply the bounded private work and progress facts.

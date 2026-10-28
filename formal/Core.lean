@@ -38,3 +38,5 @@ import Core.EvolutionFair
 import Core.EvolutionResponse
 import Core.EvolutionObserve
 import Core.EvolutionTraceProgress
+import Core.EvolutionTrustProgress
+import Core.HiddenProgress
