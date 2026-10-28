@@ -210,3 +210,11 @@ The [RT same-source KVM replay](../../experiments/rt-live/unused-entry-20261019-
 The [October19 complete residual-entry application/CSVs](../../experiments/v-verifier/ENTRY-UNUSED-REGISTERS-20261019/analysis.md) reproduces all5 remaining UNKNOWN reference-size entries with a borrowed CLI that predates b0da5edeb. Rebuilding the current compiler pass alone is insufficient:the actual entry-restoration executable recreates their ignored void pointers. A matched CLI build reverses only b0da5edeb in the same complete header tree;linked1→6 includes the unchanged address-word control. All5 residuals link with no added NULL guard and one extra BPF slot each;64 actual input_seq_stop calls accompany192 separate-native-equal procfs readbacks. Current-source dependency mtimes and77 committed-source hash records identify what was built. The LZ4 address-word application adds the sixth new name;its body is cold. Raw: `results/v-entry-bounds-20261019/`;no new verifier,argument privilege or hint follows.
 
 The [October21 RT terminal operations batch](../../experiments/rt-live/terminal-operations-batches-20261021/analysis.md) retains a separate entry-ABI refusal for the no-op console open/close callbacks. Both native and compiled signatures have two arguments, but only one address formal erases; logical_argument_layout stops preparation before any guest load. A no-op body does not justify forcing the remaining signature match. Three independent helpers publish, with 1,024 observed pseudoterminal write-space calls; the two callback refusals retain their original diagnostics.
+
+The static side-field KVM run repeats the prototype duty for an unused integer:
+Clang passes `poison` to the unobserved scalar formal, leaving R1 as a context
+pointer and causing "R1 is not a scalar". Component packaging chooses zero
+only for a poison/undef integer operand whose defined callee has no uses of
+that formal. Observed operands, declarations and source argument-producing
+effects stay unchanged. `results/v-l5/guest04` retains the refusal and
+`results/v-l5/guest05` the executing replacement/update path.

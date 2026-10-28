@@ -151,6 +151,17 @@ static int packageIR(const char *catalog, const char *input, const char *output)
     if(!operationsMaps(*module,*component,debug,file,integer,true))return 2;
     debug.finalize();
   }
+  // Clang replaces unobserved scalar operands with poison. Independently
+  // checked global subprograms still require a scalar at their ABI entry;
+  // choose zero only when the defined callee never observes that formal.
+  for(auto &function:*module)for(auto &block:function)for(auto &instruction:block)
+    if(auto *call=dyn_cast<CallBase>(&instruction))if(auto *callee=call->getCalledFunction();callee&&!callee->isDeclaration())
+      for(unsigned i=0;i<call->arg_size()&&i<callee->arg_size();++i) {
+        auto *value=call->getArgOperand(i);
+        if(value->getType()->isIntegerTy()&&callee->getArg(i)->use_empty()&&
+            (isa<PoisonValue>(value)||isa<UndefValue>(value)))
+          call->setArgOperand(i,ConstantInt::get(value->getType(),0));
+      }
   if (verifyModule(*module,&errs())) return 2;
   std::error_code error;raw_fd_ostream file(output,error);if (error) return 2;
   WriteBitcodeToFile(*module,file);return 0;

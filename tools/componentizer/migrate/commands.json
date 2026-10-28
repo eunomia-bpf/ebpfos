@@ -3,5 +3,10 @@
     "kind": "shell",
     "shell": "sh",
     "source": "build-version-pass.sh"
+  },
+  "build-side-fields": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-side-fields.sh"
   }
 }

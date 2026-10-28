@@ -14,6 +14,6 @@
     "scope": "actual native symbols distinct from source entries; one program may target multiple original entries",
     "pahole": "1.31 plus existing static-storage and new linkage-name patches",
     "stable_test_reference": "/workspaces/v-inputs/l3/kernel-source",
-    "integration": "current committed kernel build in progress"
+    "integration": "current committed kernel and explicit target bindings pass KVM: results/v-l2-bindings/guest04-current"
   }
 }

@@ -30,6 +30,7 @@ struct member {
  struct bpf_program *program;
  int fd, entry, kind; /* BTF global=1, static=2; staged native=3 */
  char *log;
+ struct bpf_ebpfos_field_access *writes;size_t write_count;
 };
 struct table_binding {uint32_t slot;char *field;struct member *member;};
 struct operations_table {
@@ -43,6 +44,7 @@ struct rt_component_version {
  struct member *members;
  size_t count, entry_count;
  struct operations_table *tables;size_t table_count;char *directory;
+ char *module,*side_source;
 };
 static pthread_once_t handlers_once = PTHREAD_ONCE_INIT;
 static int handler_error;
@@ -93,6 +95,7 @@ void rt_component_version_close(struct rt_component_version *version)
  for (size_t i = 0; i < version->count; ++i) {
   if (!version->skeleton && version->members[i].fd >= 0) close(version->members[i].fd);
   for(size_t b=0;b<version->members[i].binding_count;++b)free(version->members[i].bindings[b]);
+  free(version->members[i].writes);
   free(version->members[i].bindings);
   free(version->members[i].name);free(version->members[i].target);free(version->members[i].log);
  }
@@ -101,6 +104,7 @@ void rt_component_version_close(struct rt_component_version *version)
   for (size_t b = 0; b < version->tables[i].count; ++b) free(version->tables[i].bindings[b].field);
   free(version->tables[i].name);free(version->tables[i].bindings);
  }
+ free(version->module);free(version->side_source);
  free(version->directory);free(version->tables);
  free(version->data);free(version->members);free(version);
 }
@@ -183,6 +187,45 @@ int rt_component_version_open(const char *path, const char *const *members, size
 fail:
  rt_component_version_close(v);return error;
 }
+static const struct btf_type *side_scalar(const struct btf *btf,uint32_t id,uint32_t bytes)
+{
+ const struct btf_type *section=btf__type_by_id(btf,id);
+ if(!section||!btf_is_datasec(section)||btf_vlen(section)!=1)return NULL;
+ const struct btf_var_secinfo *cell=btf_var_secinfos(section);
+ const struct btf_type *variable=btf__type_by_id(btf,cell->type);
+ if(!variable||!btf_is_var(variable)||cell->offset||cell->size!=bytes)return NULL;
+ int resolved=btf__resolve_type(btf,variable->type);
+ const struct btf_type *scalar=resolved>0?btf__type_by_id(btf,resolved):NULL;
+ if(!scalar||!btf_is_int(scalar)||scalar->size!=cell->size||btf_int_offset(scalar)||
+    btf_int_bits(scalar)!=scalar->size*8)return NULL;
+ return scalar;
+}
+int rt_component_version_reuse_side_fields(struct rt_component_version *next,
+ const struct rt_component_version *previous)
+{
+ if(!next||!previous||!next->object||!previous->object||!previous->module)return -EOPNOTSUPP;
+ struct bpf_map *map;
+ bpf_object__for_each_map(map,next->object) {
+  const char *name=bpf_map__name(map);
+  if(strncmp(name,".data.side.",11))continue;
+  struct bpf_map *old=bpf_object__find_map_by_name(previous->object,name);
+  if(!old)continue; /* A newly introduced field retains its initializer. */
+  if(bpf_map__fd(map)>=0||bpf_map__fd(old)<0)return -EINVAL;
+  const struct btf_type *a=side_scalar(bpf_object__btf(next->object),
+   bpf_map__btf_value_type_id(map),bpf_map__value_size(map));
+  struct bpf_map_info info={};uint32_t size=sizeof(info);
+  int error=bpf_map_get_info_by_fd(bpf_map__fd(old),&info,&size);if(error)return error;
+  struct btf *types=info.btf_id?btf__load_from_kernel_by_id(info.btf_id):NULL;
+  error=libbpf_get_error(types);if(error)return error;
+  const struct btf_type *b=types?side_scalar(types,info.btf_value_type_id,info.value_size):NULL;
+  int same=a&&b&&a->size==b->size&&btf_int_encoding(a)==btf_int_encoding(b);
+  btf__free(types);if(!same)return -EXDEV;
+  if(next->side_source&&strcmp(next->side_source,previous->module))return -EXDEV;
+  if(!next->side_source){next->side_source=strdup(previous->module);if(!next->side_source)return -ENOMEM;}
+  error=bpf_map__reuse_fd(map,bpf_map__fd(old));if(error)return error;
+ }
+ return 0;
+}
 static int pin_path(char *buffer, size_t size, const char *directory, size_t index)
 { return snprintf(buffer,size,"%s/%zu",directory,index) >= (int)size ? -ENAMETOOLONG : 0; }
 int rt_component_version_reopen(const char *directory, const char *const *members, size_t count,
@@ -249,12 +292,71 @@ static size_t target_count(const struct rt_component_version *v)
   count+=v->members[i].binding_count?v->members[i].binding_count:1;
  return count;
 }
+/* Compiler tags carry the original source writes. Resolve their actual
+ * kernel object/field before verification and bind the final func_info owner.
+ */
+static int prepare_writes(struct rt_component_version *v,const char *module)
+{
+ const struct btf *program=bpf_object__btf(v->object);int tagged=0,error;
+ for(uint32_t id=1;id<btf__type_cnt(program);++id) {
+  const struct btf_type *type=btf__type_by_id(program,id);
+  if(btf_is_decl_tag(type)&&!strncmp(btf__name_by_offset(program,type->name_off),"component.write/",16))tagged=1;
+ }
+ if(!tagged)return 0;
+ error=bpf_object__prepare(v->object);if(error)return error;
+ program=bpf_object__btf(v->object);
+ struct btf *base=btf__load_vmlinux_btf(),*native;
+ error=libbpf_get_error(base);if(error)return error;
+ native=module?btf__load_module_btf(module,base):base;
+ error=libbpf_get_error(native);if(error){btf__free(base);return error;}
+ for(size_t m=0;m<v->count&&!error;++m) {
+  struct member *member=&v->members[m];if(!member->entry||member->kind==3)continue;
+  const struct bpf_func_info *info=bpf_program__func_info(member->program);
+  uint32_t count=bpf_program__func_info_cnt(member->program);
+  for(uint32_t id=1;id<btf__type_cnt(program)&&!error;++id) {
+   const struct btf_type *tag=btf__type_by_id(program,id);
+   if(!btf_is_decl_tag(tag)||btf_decl_tag(tag)->component_idx!=-1)continue;
+   const char *text=btf__name_by_offset(program,tag->name_off);
+   if(strncmp(text,"component.write/",16))continue;
+   uint32_t owner=count;
+   for(uint32_t j=0;j<count;++j)if(info[j].type_id==tag->type)owner=j;
+   if(owner==count)continue;
+   const char *split=strchr(text+16,'/');
+   if(!split||split==text+16||!split[1]||strchr(split+1,'/')){error=-EINVAL;break;}
+   char *object=strndup(text+16,split-text-16);if(!object){error=-ENOMEM;break;}
+   int variable=btf__find_by_name_kind(native,object,BTF_KIND_VAR);free(object);
+   if(variable<0){error=variable;break;}
+   const struct btf_type *var=btf__type_by_id(native,variable);
+   int record_id=btf__resolve_type(native,var->type);
+   const struct btf_type *record=record_id>0?btf__type_by_id(native,record_id):NULL;
+   if(!record||!btf_is_struct(record)){error=-EINVAL;break;}
+   unsigned field=btf_vlen(record);
+   for(unsigned j=0;j<btf_vlen(record);++j)
+    if(!strcmp(split+1,btf__name_by_offset(native,btf_members(record)[j].name_off)))field=j;
+   if(field==btf_vlen(record)){error=-ENOENT;break;}
+   struct btf_member cell=btf_members(record)[field];
+   int leaf_id=btf__resolve_type(native,cell.type);
+   const struct btf_type *leaf=leaf_id>0?btf__type_by_id(native,leaf_id):NULL;
+   if(!leaf||!btf_is_int(leaf)||!leaf->size||leaf->size>8||btf_member_bitfield_size(record,field)||
+      btf_member_bit_offset(record,field)%8){error=-EINVAL;break;}
+   struct bpf_ebpfos_field_access *grown=realloc(member->writes,(member->write_count+1)*sizeof(*grown));
+   if(!grown){error=-ENOMEM;break;}member->writes=grown;
+   member->writes[member->write_count++]=(struct bpf_ebpfos_field_access){
+    .btf_id=record_id,.offset=btf_member_bit_offset(record,field)/8,.size=leaf->size,.func_info_idx=owner};
+  }
+  if(!error&&member->write_count)error=bpf_program__set_ebpfos_field_accesses(member->program,member->writes,member->write_count);
+ }
+ if(native!=base)btf__free(native);btf__free(base);return error;
+}
 static int prepare_tables(struct rt_component_version *v, const char *module);
 static int populate_tables(struct rt_component_version *v);
 int rt_component_version_load(struct rt_component_version *v, const char *logs, const char *module)
 {
  int error;char path[PATH_MAX];
  if (!v->skeleton) return -EINVAL;
+ if (v->side_source&&strcmp(v->side_source,module?module:""))return -EXDEV;
+ if(v->module)return -EALREADY;
+ v->module=strdup(module?module:"");if(!v->module)return -ENOMEM;
  for (size_t i = 0; i < v->count; ++i) if (!v->members[i].entry && v->members[i].kind == 3) {
   char *target = strdup(v->members[i].target);if (!target) return -ENOMEM;
   char *name = strchr(target,':');if (!name) {free(target);return -EINVAL;}*name++ = 0;
@@ -284,7 +386,8 @@ int rt_component_version_load(struct rt_component_version *v, const char *logs, 
    bpf_program__set_log_level(v->members[i].program,2);
   }
  }
- error = bpf_object__load_skeleton(v->skeleton);
+ error = prepare_writes(v,module);
+ if(!error)error = bpf_object__load_skeleton(v->skeleton);
  for (size_t i = 0; i < v->count; ++i) {
   if (!v->members[i].entry) continue;
   if (!error) v->members[i].fd = bpf_program__fd(v->members[i].program);

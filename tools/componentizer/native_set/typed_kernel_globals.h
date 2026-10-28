@@ -15,6 +15,7 @@
 #include "kernel_storage_assembly.h"
 #include "data_descriptions.h"
 #include "../program_storage.h"
+#include "../side_storage.h"
 #include "program_string_storage.h"
 #include "../scalar_storage_expression.h"
 #include "llvm/IR/DebugInfo.h"
@@ -62,7 +63,8 @@ inline llvm::json::Array unboundKernelStorage(llvm::Module &module) {
   json::Array failures;
   for(GlobalVariable &global:module.globals()) {
     if(global.getSection()==".ksyms" || global.getSection()==".maps" ||
-        anonymousKernelConstant(global) || ebpfos::isProgramStorage(global))continue;
+        anonymousKernelConstant(global) || ebpfos::isProgramStorage(global) ||
+        ebpfos::isSideStorage(global,true))continue;
     SmallVector<DIGlobalVariableExpression *,2> source;ebpfos::sourceGlobalDebug(global,source);
     if(!uses.live.contains(&global) &&
         (global.isDeclaration() || !uses.opaque || source.empty()))continue;
@@ -250,7 +252,8 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     // ordinary IR use disappears. The liveness check retains that obligation;
     // bind it to the real object under the same layout/allocation checks.
     if(source.empty() || (global.use_empty() && !storageUses.opaque) || global.getSection()==".ksyms" ||
-        global.getSection().contains("percpu") || global.getSection()==".maps")return;
+        global.getSection().contains("percpu") || global.getSection()==".maps" ||
+        ebpfos::isSideStorage(global))return;
     if(!inspected.insert({&global,true}).second)return;
     std::string refusal;
     std::string symbol=global.getName().str();bool capture=false;
@@ -425,6 +428,8 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
         {"status","original per-CPU storage"},{"selected_instances",selections},
         {"template_addresses",templates}});
   }
+  for(auto &global:module.globals())ebpfos::bindSideStorage(global);
+  for(auto &function:module)ebpfos::bindSideWrites(function);
   // Native allocations own their original initializers. A source-only cycle
   // left behind by binding one must not become a private Linux object in the
   // BPF ELF. Retain its compiler evidence, while following every executable

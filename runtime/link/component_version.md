@@ -311,6 +311,16 @@ operations with one returns `EOPNOTSUPP` without falling back to an ordinary
 link or update. The existing C entry helpers use the same BPF commands; no
 journal ioctl or separate control interface is introduced.
 
+Added scalar fields of static objects can be lowered by
+`migrate/side_fields.cpp` before the ordinary native storage binder and component
+packager. `load(previous=old)` shares only `.data.side.*` maps with compatible
+integer BTF; new fields keep their initializer. Retained fields stay in the
+native allocation. The loader checks the module binding at load time and
+carries the compiler's original write tags to each final function before
+verification. Attachment BTF supplies module field IDs; ordinary vmlinux
+write records keep their existing scope. The static case adds no lookup or
+check to a call. Allocation/free integration for dynamic objects is unfinished.
+
 These options expose the protocol and do not establish ownership, complete
 live populations, source equivalence or layout-policy admission. Source/type
 integration must still choose current-layout relocation or added-field side

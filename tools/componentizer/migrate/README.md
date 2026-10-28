@@ -1,5 +1,24 @@
 # BTF migration compiler
 
+`side_fields.cpp ORIGINAL_SOURCE.bc NEW_SOURCE.bc OUTPUT.bc REPORT.json`
+handles added full-width integer fields in static struct objects. It matches
+source member names and rewrites every retained access to the original native
+object, including changed offsets; only additions become `.data.side.*`
+integer cells. Atomic and volatile instructions retain their ordering. It
+refuses escaping addresses, partial/aggregate accesses and changed retained
+representations; unrelated unchanged globals do not block this class. The
+original source's writes are carried to the native storage binder, which emits
+function BTF tags only after resolving the original allocation. The component
+loader binds those tags to final `func_info` owners before verification.
+
+`ComponentVersion.load(previous=old)` reuses the added-field maps before load;
+retained fields are never copied into maps. The key uses the final native
+object symbol and field, within the loaded module, and map BTF checks scalar
+representation. Existing program/module references retain static storage.
+Dynamic objects still need allocation/free integration; this does not complete
+the CO-RE, side-table, migration, refusal policy for arbitrary owned types.
+
+
 `source_population.cpp` is a Clang frontend plugin named
 `ebpfos-source-population`. Its first plugin argument is an output JSON path.
 It discovers main-file named C records with at least two fields, using their

@@ -57,6 +57,10 @@ def _library(path=None):
     if target is not None:
         target.argtypes = [pointer, C.c_char_p, C.c_char_p]
         target.restype = C.c_int
+    sharing = getattr(lib, 'rt_component_version_reuse_side_fields', None)
+    if sharing is not None:
+        sharing.argtypes = [pointer, pointer]
+        sharing.restype = C.c_int
     lib.rt_component_version_load.argtypes = [pointer, C.c_char_p, C.c_char_p]
     lib.rt_component_version_load.restype = C.c_int
     for name in ('pin', 'unpin'):
@@ -219,7 +223,12 @@ class ComponentVersion:
             self.lib.rt_component_version_close(self.handle)
             self.handle = C.c_void_p()
 
-    def load(self, *, logs=None, module=None):
+    def load(self, *, logs=None, module=None, previous=None):
+        if previous is not None:
+            sharing = getattr(self.lib, 'rt_component_version_reuse_side_fields', None)
+            if sharing is None:
+                raise OSError(errno.EOPNOTSUPP, 'component library lacks side-field sharing')
+            _check(sharing(self._open(), previous._open()))
         _check(self.lib.rt_component_version_load(self._open(), _text(logs), _text(module)))
         return self
 

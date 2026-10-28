@@ -25,6 +25,10 @@ int rt_component_version_reopen(const char *directory, const char *const *member
                                size_t count, const char *const *entries, size_t entry_count,
                                struct rt_component_version **out);
 int rt_component_version_add_target(struct rt_component_version *,const char *member,const char *target);
+/* Reuse only added-field scalar maps before loading the next version.
+ * Retained Linux objects are never program maps. The previous version must
+ * be loaded and open; its ordinary program/module references retain storage. */
+int rt_component_version_reuse_side_fields(struct rt_component_version *,const struct rt_component_version *);
 int rt_component_version_load(struct rt_component_version *version, const char *log_directory, const char *module);
 int rt_component_version_pin(struct rt_component_version *version, const char *directory);
 int rt_component_version_unpin(struct rt_component_version *version, const char *directory);

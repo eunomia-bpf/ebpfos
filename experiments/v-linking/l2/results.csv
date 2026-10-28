@@ -12,3 +12,4 @@ L2,module-BTF,failed_then_rebuilt,distilled address_space matched multiple base 
 L2,prepare-debug,failed_then_fixed,RemapFunction cloned a compile unit not in llvm.dbg.cu; shared rebaseDebugSubprogram preserves source types and units,results/v-l2-bindings/prepare.log
 L2,make-test-bindings,passed,1566 host passed;5 skipped;346 compiler passed;201 unsupported; latest named and mixed-tier tests also pass,results/v-l2-bindings/make-test.log
 L2,dependency,P_C4_unfinished,whole-image entry ABI still depends on P C4 aggregate/calling-convention completion; V symbol binding and packaging are implemented; WK owns W2 full-set integration,docs/implementation.md:C4;experiments/wk-whole-kernel/w2/config.json
+L2,current-committed-kernel,passed,native-name and multi-target fixture; create/update/pin/detach and retirement pass; no whole-image claim,results/v-l2-bindings/guest04-current

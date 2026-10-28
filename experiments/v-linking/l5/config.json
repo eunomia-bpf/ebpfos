@@ -1,18 +1,13 @@
 {
   "item": "L5",
-  "status": "blocked",
+  "status": "in progress",
   "layout_order": [
     "CO-RE relocation",
     "added-field side tables",
     "owned-type migration epoch",
     "refuse"
   ],
-  "implemented": "existing field relocation and module-local stopped scalar migration through entry links",
-  "blockers": [
-    "minimal component catalog has no complete owned-type or type-user set; whole-image dependency/ABI preparation remains L2/WK work",
-    "added-field side storage lacks generic allocation/free handling and compiler access lowering",
-    "dynamic populations and first-access migration are not implemented; no execution claim is added"
-  ],
+  "implemented": "static added-integer-field lowering; native common-field imports; original writer transport; shared scalar maps across independently verified entries and generations",
   "evidence": [
     "tools/componentizer/component_link/minimal_components.h",
     "tools/componentizer/migrate/README.md",
@@ -20,5 +15,17 @@
     "kernel/kernel/ebpfos/function_entry_epoch.h",
     "experiments/wk-whole-kernel/w2/config.json"
   ],
-  "tests": "preceding L4 make test passes; this step changes only status/config/CSV; no new KVM run"
+  "tests": "make test:1568 host passed;5 skipped;346 compiler passed;201 unsupported; KVM guest06 passes",
+  "pending": [
+    "dynamic object allocation/free and first-access storage",
+    "complete owned-type users and layout-policy integration",
+    "general migration epoch beyond module-local scalar populations"
+  ],
+  "inputs": "/workspaces/v-inputs/l5",
+  "raw": "results/v-l5",
+  "kernel": "current committed 5c3236910 plus V scalar-map sharing and attachment-BTF field authority",
+  "compiler": "Clang/LLVM 18.1.3; pahole 1.31 with existing static-storage and linkage-name fixes",
+  "prepare": "/workspaces/v-inputs/l5/prepare.py",
+  "scope": "static storage only; two fixture functions; no new Linux body or whole-image admission count",
+  "kernel_source": "/workspaces/v-inputs/l2-bindings/kernel-source"
 }
