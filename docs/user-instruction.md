@@ -984,3 +984,11 @@ Recorded 2026-10-28. The coordinator did the following:
 - made design edits local in AGENTS.md: no rewrites and no appended sections.
 
 Two temporary assistant lanes inventory and delete old and blocking material: CLEANC for code and CLEAND for documentation. New lanes start after they finish.
+
+> 搞定之后继续5 个 lane 的研究, 每小时必须有进展, 不能只是 check 了啥, 数字没动.
+
+> 不是按照函数数量吧? 是不是你先把要实现的都排期? 不要那么纠结数量? 代码写的咋样了?
+
+> 现在还差啥功能?
+
+Recorded 2026-10-28. docs/implementation.md is now a schedule of the features still to build, with an owner lane and a target date for each. An item counts as done when it is merged, `make test` passes and it works in KVM, not by function counts. Five lanes (P, V, U, WK, FORMAL) start on it after CLEANC and CLEAND finish.

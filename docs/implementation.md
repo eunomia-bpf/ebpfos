@@ -1,65 +1,57 @@
 # Current implementation work
 
-The [current design](design/README.md) owns decisions; [AGENTS.md](../AGENTS.md)
-owns work rules. [WK STATUS](../experiments/wk-whole-kernel/STATUS.md) owns
-whole-image counts and timings, and [acceptance-pocs.md](acceptance-pocs.md)
-owns claim boundaries. The goal remains the BusyBox kernel running as verified
-eBPF except KOperations, followed by larger configurations.
+Decisions are in [design/README.md](design/README.md) and [../formal/design.md](../formal/design.md). Rules are in [../AGENTS.md](../AGENTS.md).
 
-## Priority order
+This file is the schedule. An item is done when three things hold:
+- it is merged on main;
+- `make test` passes;
+- it works in a KVM run.
 
-0. **Finish organization.** ORGA organizes current documents and leftovers.
-   Keep one command per product; the compiler and evaluation command, guest
-   package and shared test framework are completed work, linked below.
-1. **Whole kernel in eBPF form now (ALLBPF).** Finish the trusted load path and
-   live entry integration, run a workload against native Linux, and publish
-   [separate program tiers](design/staged-plan.md#program-tiers).
-2. **Formal work (FORMAL), in parallel.** Finish the running-system guarantees,
-   local obligations, composition, rollback, mixed trust and automatic
-   checkability in Lean and the paper. [Formal design](design/consistency.md).
-3. **Unblock callers (P, CALLX, PCPU).** Complete the whole-native boundary and
-   generic indirect-call/per-CPU class work in [compilation](design/compilation.md).
-4. **Low-level dyn link (U).** The four-path native PoC is complete; retain its
-   [evidence](../experiments/u-linking/low-level-20261027/analysis.md) and carry
-   integration gaps into the common link interface rather than repeat it.
-5. **Complete the link interface (V, RT).** Finish component discovery,
-   entry coverage, shared-state/layout checks and composition through the
-   interfaces in [linking](design/linking.md) and [components](design/components.md).
-6. **LLVM and verifier (P, U).** Finish frames, native ABI, field-range proofs
-   and hybrid owned access. Budget raises are implemented; their results and
-   remaining work are in [verifier scope](design/verifier-scope.md).
-7. **Census after each step (WK).** Report all tiers, body proofs, closures
-   and entry bindings separately. Improve reuse, batching and guest throughput
-   toward [the census targets](design/scale.md); use measured STATUS timings.
-8. **Remaining integration and evaluation.** Finish A–F tiers, default E/F and
-   differential integration, owned-type migration (V), final per-CPU class
-   acceptance (PCPU), and component comparisons with livepatch and sched_ext
-   (WK). Scoped fixtures do not close these whole-system tasks.
+Progress is measured by items done, not by function counts (operator, 2026-10-28).
 
-## Active lanes
+## What exists
 
-| Lane | Current assignment and result owner |
-|---|---|
-| ORGA (temporary) | Consolidate current documentation and audit leftover files; stop after the final result. |
-| ALLBPF (temporary) | Trusted load preparation and entry integration; [results](../experiments/allbpf-20261028/results.csv). Trusted export eligibility and the whole-image transaction need V integration. |
-| FORMAL | Running-system semantics, Lean proofs and paper; [proof status](../formal/README.md), [design](design/consistency.md), [implementation obligations](../formal/Instances/EBPFOS/README.md). Expanded guarantees and implementation discharge remain open; checked models are not kernel execution evidence. |
-| P | 1/4: [Native C record results and CSVs](../experiments/p-native-record-20261028/analysis.md) gain 35 compilations across the complete 6,829-name caller/frozen union (6,437 to 6,472), with zero additional frozen losses. All 6,437 retained instruction sections match; three ELF differences are checked BTF type-ID permutations. The native-only matcher restores six unintended broad-matcher changes. Final KVM passes ten expectations and 8,192 fixture comparisons; no Linux-source admission is claimed. [Whole-function native C entries](../experiments/p-native-whole-20261028/analysis.md) remain opt-in: fresh early-C preparation and caller admission are pending, and earlier closure preparation stopped at 1,300/3,587 without a verdict. [Field-typed callx](../experiments/p-callx-20261027/analysis.md) retains 1,782/2,205 compiler-class results and six fixture gains. Then 4: large frames, the remaining x86 calling convention and owned-type BTF tag; 114 backend source inputs are prepared. Then 6: A–D gain ordering and complete tiers. |
-| CALLX (temporary) | Complete the current indirect-call class, Linux load preparation and frozen-list checks; [class results](../experiments/callx-20261028/analysis.md). |
-| PCPU (temporary) | Finish acceptance of the typed per-CPU/context class using U's retained paired evidence; [U comparison](../experiments/u-verifier/percpu-20261028/analysis.md). No duplicate full run. |
-| U | Field-range writer proofs, owned-scalar integration, default E/F integration, differential checks and final tiers; [budget results](../experiments/u-verifier/budgets-20261028/analysis.md), [protocol results](../experiments/u-verifier/protocol-rule-20261028/analysis.md), [differential results](../experiments/u-verifier/differential-20261028/analysis.md). Low-level linking and the per-CPU comparison are finished evidence. |
-| RT | Source/shared-type and owned-layout checks, complete inline/entry coverage, nested table and protocol/scheduler bindings; [lane results](../experiments/rt-linking/results.csv). Callback selection and entry packaging are published; cross-program proof/JIT sharing remains open. |
-| V | Trusted-tier and whole-image entry integration, shared-type/layout admission, general migration and coverage; [composition evidence](../experiments/v-linking/composition-20261028/analysis.md). Multiple links within one cgroup, pointer/dynamic populations and first-access migration remain open. |
-| WK | One whole-image census, tier/closure/entry counts, incremental reuse and component comparisons; [STATUS](../experiments/wk-whole-kernel/STATUS.md). Published fixture timings are not matched Linux-component prices. |
-| VUNIT (temporary) | Read-only measurement of proof units, global/static members, repeated proofs and verifier cost; `experiments/vunit-20261028/`. |
+- **Compiler.** The compiler builds the whole image from unmodified source through one driver. A function that cannot be lowered stays native as a whole.
+- **Verifier.** Its rules include the typed-pointer store, kfunc-style argument contracts and raised budgets. The protocol-loop rule (option E) is implemented but is not yet the default.
+- **Entry links.** The kernel journal patches function entries in place, with generations, multi-function transactions, rollback and stack-checked retirement.
+- **Binding.** Binding works per task (through the syscall table) and per object (at open).
+- **Native versions.** Native versions are built from source and relinked live, including syscall entry, page fault, `__switch_to` and virtio-blk.
+- **Components.** The component command packages entry programs with their members. It checks callback selection and link-time compatibility. Disjoint table bindings compose.
+- **Formal.** The Lean development has the core consistency results and a plugin-host instance, and the paper is started.
+- **Tooling.** There is one evaluation command, a KVM guest package, and the pytest and lit tests.
 
-## Completed work and detailed handoffs
+## Schedule
 
-The [previous tracker](history/2026-10-28-implementation-before-current-index.md)
-retains every lane's detailed evidence, counts, limitations and completed
-items. Earlier phases are in the [October 25 tracker](history/2026-10-25-implementation-before-organization.md).
+| # | Item | Lane | Target |
+|---|---|---|---|
+| C1 | Per-CPU `%gs` rule in the production compiler: existing KOperation, then inlined `bpf_this_cpu_ptr`, then the whole function stays native | P | 10-29 |
+| C2 | Indirect calls as callx: LLVM emits callx, the verifier types the call by the field's BTF prototype at load time, the JIT emits a native indirect call | P | 10-29 |
+| C3 | Frames over 512 bytes in LLVM, the JIT and the verifier | P | 10-31 |
+| C4 | x86 calling convention: a sixth argument, and aggregates by value | P | 10-31 |
+| C5 | Remaining compile-failure classes, largest first, one generic rule each | P | 11-03 |
+| L1 | Entry-replacement bpf_link (create over BTF IDs, update, detach, pin) and the native program type, on the journal; the ioctl interface is removed | V | 10-29 |
+| L2 | Minimal components for the whole image: one function each, with inline holders, `noinstr` functions and functions without a patchable entry joining the component they are attached to; one BPF object per component and one program per entry | V | 10-31 |
+| L3 | Cgroup attachment for selection per process | V | 10-31 |
+| L4 | Generated operations-table objects for selection per object, and bpftool listing | V | 11-02 |
+| L5 | Owned-type layout changes: CO-RE relocation, side tables, the migration epoch | V | 11-03 |
+| X1 | Hybrid owned-type access: the compiler emits an owned-type BTF tag, and the verifier applies a bounded-region rule to scalar fields | U | 10-29 |
+| X2 | Field-range facts as BTF tags | U | 10-31 |
+| X3 | Options E and F on by default, with the options each function relies on recorded | U | 11-01 |
+| X4 | Remaining verifier-failure classes, largest first, one upstreamable rule each | U | 11-03 |
+| W1 | Privileged trusted load path: rewriting and fixups without the safety proof, with the tier recorded | WK | 10-29 |
+| W2 | Every compiled function linked in place as eBPF through L1, in one transaction, then restored | WK | 10-30 |
+| W3 | Boot, BusyBox and the evaluation workloads running on the eBPF kernel, compared with native Linux for output and per-call cost | WK | 10-31 |
+| W4 | The page-fault, context-switch and syscall C paths running as eBPF | WK | 11-01 |
+| W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance | WK | 11-03 |
+| F1 | Local two-version obligations and the composition theorem in Lean | FORMAL | 10-30 |
+| F2 | Rollback availability, state-transfer correctness and mixed trust | FORMAL | 11-01 |
+| F3 | Three instances: eBPFOS (each rule mapped to its code), an in-process shared-memory system, and a distributed rolling upgrade | FORMAL | 11-02 |
+| F4 | The paper in formal/paper/, with the related work | FORMAL | 11-03 |
 
-Completed temporary lanes: ORGC (compiler command), ORGE (evaluation command
-and guest package), ORGT (test framework), ORGD (claim/lesson/experiment
-records), ORGR (refusal cleanup) and RELWORK (literature search). Their reports
-remain in the previous tracker and [history index](history/README.md).
-Their completed deliverables are not another current priority list.
+Later, and not scheduled now:
+- bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;
+- new KOperations, which are deferred.
+
+## Lanes
+
+Five lanes work the items above in order: P, V, U, WK and FORMAL. Each lane lands code for its current item every hour. When an item is blocked, the lane moves to its next item and records the blocker in its lane CSV.
