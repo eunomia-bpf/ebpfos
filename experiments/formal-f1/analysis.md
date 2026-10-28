@@ -1,5 +1,26 @@
 # F1: local obligations and composition
 
+The canonical-observation extension is merged in
+`8279aeed3b70695a55da37aa88bff4819724de74`. `Core/EvolutionObserve.lean`
+classifies every actual retained step of an outstanding episode as productive
+work or interference preserving the request without responding to it.
+Productive work is equivalent to strict decrease of the finite request measure.
+The trace alone determines the completion observation: `seen_iff`,
+`observe_run`, `observe_equivalence` and `observation_unique` prove exact
+lifting, erasure and uniqueness, including arbitrary later identifier reuse.
+Without held checkpoints every running-system step also lifts directly.
+No annotation premise, runtime flag or scheduler assumption is needed for
+these safety statements.
+
+`make formal` and full `make test LIT_JOBS=8` pass: 1,581 host tests,
+seven skips, 70 deselections, 346 supported lit passes and 201 unsupported.
+Raw tests are `results/formal-observe-final/make-test.log`. The final frozen
+source builds with Lake in real KVM under `results/formal-observe-final/proof/`;
+`observe-config.json` records the retained inputs and launch. The earlier guest
+under `results/formal-observe/` checked the initial lifting fragment. These
+are proof-checking runs, not a general native scheduler or compiler proof.
+F2 next derives response guarantees directly from ordinary running traces.
+
 The fair-controller extension is merged in
 `df883f2938915330d623d6ed5cc90ef7cee96b83`. Core/FairProgress.lean proves
 finite descent under weak fairness and a total-transition bound under bounded
