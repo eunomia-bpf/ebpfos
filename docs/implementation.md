@@ -34,10 +34,10 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | L3 | **Done:** cgroup entry attachments compose disjoint syscall and operations selections; update, pin/reopen, detach, fork/exec, inheritance and retirement pass KVM. Merged; make test passes. [CSV](../experiments/v-linking/l3/results.csv). | V |
 | L4 | Generated operations-table objects for selection per object, and bpftool listing | V |
 | L5 | Owned-type layout changes: CO-RE relocation, side tables, the migration epoch | V |
-| X1 | Hybrid owned-type access: the compiler emits an owned-type BTF tag, and the verifier applies a bounded-region rule to scalar fields  **Blocked:** verifier implemented and make test/KVM pass; production compiler ownership tags are missing.| U |
-| X2 | Field-range facts as BTF tags  **Blocked:** no closed all-writer proof or production field-range tags.| U |
-| X3 | Options E and F on by default, with the options each function relies on recorded. **Blocked:** F is the default verifier policy and records each relying function; make test and KVM pass. Automatic E contracts and complete compiler scope records are missing. | U |
-| X4 | Remaining verifier-failure classes, largest first, one upstreamable rule each. **Blocked:** instruction-work budget raised; make test and KVM pass. Whole-image gain and the next class need the central census. | U |
+| X1 | **In progress.** Production ownership analysis and owned-type BTF emission work through preparation, extraction and codegen in KVM. Finish transport to pointers carrying kernel BTF. | U |
+| X2 | Field-range facts from whole-image writers, emitted as BTF tags and consumed by the upstream verifier. | U |
+| X3 | Default compiler progress contracts and options E/F, with each function's relied-on options recorded. | U |
+| X4 | Remaining verifier-failure classes, largest first, one upstreamable rule each. Instruction-work budget raise is merged and tested. | U |
 | W1 | **Done.** Privileged trusted load path: rewriting and fixups without the safety proof, with the tier recorded; [code and KVM evidence](../experiments/wk-whole-kernel/w1/analysis.md) | WK |
 | W2 | Every compiled function linked in place as eBPF through L1, in one transaction, then restored. **In progress:** trusted component IR intake and native callback linking execute Linux source in KVM. V L2 discovery/packaging code is available; WK owns whole-image import and transaction integration. P C4 native entry ABI is the remaining external dependency ([lane CSV](../experiments/wk-whole-kernel/w2/runs.csv)). | WK |
 | W3 | Boot, BusyBox and the evaluation workloads running on the eBPF kernel, compared with native Linux for output and per-call cost. Pending W2; the separate-boot runner is implemented and KVM tested. | WK |

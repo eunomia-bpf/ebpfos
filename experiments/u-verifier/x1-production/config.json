@@ -1,0 +1,9 @@
+{
+  "item": "X1",
+  "compiler_rule": "Whole-image allocation owners and exclusive source writers; shared allocation types and opaque writer graphs remain conservative. Carry source facts only with their owning functions; emit normal LLVM owned_type:component BTF declaration tags after type recovery.",
+  "inputs": "/workspaces/u-inputs/x1-production",
+  "raw": "results/u-x1-production",
+  "compiler_KVM": "kvm-final-compiler",
+  "make_test": "passed",
+  "scope": "Compiler emission and allocated-object execution pass. Kernel-BTF pointer transport is still in progress. No whole-image admission gain is claimed."
+}

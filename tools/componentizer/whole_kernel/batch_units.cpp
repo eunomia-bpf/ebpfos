@@ -29,6 +29,7 @@
 #include "../idioms/finite_symbol_results.h"
 #include "../plan/asm_direction_abi.h"
 #include "assembly_declarations.h"
+#include "owned_types.h"
 #include "../native_set/extracted_declarations.h"
 #include "../native_set/call_witness.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -237,6 +238,8 @@ int main(int argc, char **argv) {
                      : parseIRFile(Input, error, context);
   if (!source) { error.print(argv[0], errs()); return 1; }
   ebpfos::resolveLinkerDataAliases(*source, LinkerMap);
+  if (Prepare)
+    errs()<<"OWNED_TYPES types="<<ebpfos::owned_types::analyze(*source)<<'\n';
   // RAUW of a function alias must also update references in unread bodies.
   // Preserve the existing eager canonicalization for such modules. Prepared
   // image inputs have already had these aliases canonicalized.
@@ -498,6 +501,14 @@ int main(int argc, char **argv) {
         global->addMetadata(kind, *MapMetadata(node, mapping, RF_None, nullptr, &references));
     }
     ebpfos::retainUnitInitializerWitnesses(*unit);
+    if (auto *facts=source->getNamedMetadata("ebpfos.owned.types"))
+      for (MDNode *fact:facts->operands()) {
+        auto *name=fact->getNumOperands()==3 ? dyn_cast<MDString>(fact->getOperand(0)):nullptr;
+        auto *owner=name ? source->getFunction(name->getString()):nullptr;
+        if (owner && llvm::is_contained(bodies,owner))
+          unit->getOrInsertNamedMetadata("ebpfos.owned.types")->addOperand(
+              MapMetadata(fact,mapping,RF_None,nullptr,&references));
+      }
     StripDeadDebugInfoPass().run(*unit, analyses);
     if (verifyModule(*unit, &errs())) return 1;
     raw_fd_ostream stream(Out + "/" + std::to_string(index) + ".bc", ec);
