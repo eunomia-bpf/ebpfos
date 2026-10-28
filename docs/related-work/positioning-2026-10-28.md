@@ -425,6 +425,19 @@ scheduler stutters remain excluded. The plugin supplies a checked forward
 factory episode, post-capture object birth and complete return preserving both
 layouts. The scalar instance specializes complete return with its body
 certificates; neither closes the stated native/compiler interfaces.
+The mixed-trust extension now distinguishes the writer's directed preservation
+proof from a two-body effect comparison. Local proof evidence is composed
+through admission and promotion in the same evolving history. Promotion drops
+only newly discharged assumptions; an effect pair with a native peer still
+needs its contract. Retained return restores saved bindings while keeping
+current proof tiers, the admitted family and current data. This makes the
+proof dependencies explicit within the joint contract; it does not replace
+rely--guarantee or infer native behavior from another body's verifier result.
+The scalar/native body instance proves the checked scalar obligations from
+the existing LLVM/ELF exports. The plugin witness keeps its promoted old method
+through upgrade, a new-layout birth and complete return. Neither supplies a
+compiler or allocator bridge for native peers, and the distributed instance
+retains its separate storage/message contracts and delivery assumptions.
 Its typed lifetime model connects method selection to a surviving object's
 layout, while ordinary reference ownership permits transfer and final draining.
 Returning the factory preserves objects created since capture. This is part of

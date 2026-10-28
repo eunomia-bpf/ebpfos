@@ -41,3 +41,12 @@ entry availability at every intermediate step. The plugin instance constructs
 a forward factory episode and post-capture object birth before a full return.
 The counts concern model controller transitions, with the native timing and
 network delivery limits stated separately.
+
+The mixed-trust section names the directed local evidence, incremental
+admission and promotion proofs, the finite/infinite joined histories and the
+conditional joined verified endpoint. Complete retained return preserves
+current proof tiers and the admitted family throughout. The instance section
+names checked scalar/native-body obligations and the promoted two-layout host
+return, retaining the native compiler, allocation and transport interfaces.
+The supplied RELWORK assessment's larger-contribution section includes these
+results without changing its eleven search rounds or reading limits.

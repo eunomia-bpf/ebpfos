@@ -22,7 +22,8 @@ episodes in the evolving machine. An object extension proves
 creation, retained method/layout compatibility, ownership transfer and draining;
 factory return preserves objects born after the checkpoint. A single evolving
 machine joins live code admission, typed object lifetimes, dependency leases
-and staged switches over the running bindings. It also proves a staged
+and staged switches over the running bindings. Directed local trust evidence
+also supports live proof promotion and survives retained return. It also proves a staged
 switch-history refinement, transfer simulations and a conditional
 verified-tier endpoint. A resource-parametric result also covers storage and
 messages, including version-labelled rolling-request traces; native object,
@@ -490,6 +491,12 @@ refinement for its selected bodies. The native platform and extraction
 interfaces remain explicit contracts. Arbitrary bodies still require their
 own certificates; neither differential effects nor an unverified native body
 becomes a universal semantics-preservation proof.
+The joined endpoint is \lean{Replacement.EvolutionTrust.verified_end_to_end}:
+an actual execution bridge into the mixed-trust evolving machine preserves
+memory safety along with current local evidence, object/layout and dependency
+invariants, fixed operation traces, atomic switch histories and scope refinement.
+Its bridge is likewise explicit; no whole-kernel discharge follows from a
+proof-tier label.
 
 \section{Mixed trust}
 A verified component's body proof does not constrain an arbitrary native writer
@@ -507,6 +514,60 @@ invariant. No unconditional whole-kernel safety follows from verifying only the
 extension. \lean{Replacement.promoted_coverage} needs the newly verified proof
 and assumptions only for the remaining unverified providers. Promotion removes
 the old assumption; it never removes the environment's still-needed contracts.
+
+The joined development separates three obligations
+(\lean{Replacement.LocalTrust.Obligation} and
+\lean{Replacement.LocalTrust.Holds}): a body's own representation preservation,
+its directed preservation of a peer's declared invariant, and compatibility
+of two actual effect bodies. The reader's invariant is a specification, even
+when its implementation is native. A verified writer must prove that it
+preserves that specification. An effect comparison requires both bodies;
+when either remains unverified its contract is still explicit. The classifier
+\lean{Replacement.LocalTrust.Checked} expresses this distinction. Calling an
+obligation checked requires its semantic proof, not merely a successful load.
+
+\begin{theorem}[Directed evidence, admission and promotion]
+\lean{Replacement.LocalTrust.mixed_certificates} reconstructs the local
+two-version certificates from separately proved and assumed obligations.
+\lean{Replacement.LocalTrust.extend_evidence} reuses all old obligations and
+requires evidence only for those made relevant by an admission.
+\lean{Replacement.LocalTrust.promotion} takes old checked proofs, new proofs
+for newly checked obligations, and assumptions only for obligations that remain
+unchecked. It takes no obsolete native assumption.
+\end{theorem}
+\lean{Replacement.LocalTrust.assumptions_shrink} proves that promotion can only
+shrink this assumption set for the existing obligations.
+\lean{Replacement.LocalTrust.promoted_writer_checked} covers own and directed
+peer preservation; \lean{Replacement.LocalTrust.native_peer_still_assumed}
+keeps an effect pair with an unverified peer outside the checked set. This is
+a semantic proof interface, not an automatic checker for arbitrary native code.
+
+\begin{theorem}[Mixed trust in the evolving system]
+\lean{Replacement.EvolutionTrust.composition} preserves current tier evidence
+and the joined running-system guarantees through arbitrary finite histories
+of code admission, object lifetimes, switches and proof promotion.
+\lean{Replacement.EvolutionTrust.infinite_composition} proves the explicit
+infinite-stream form. Previously checked obligations remain checked through
+all such histories (\lean{Replacement.EvolutionTrust.history_checked}).
+\end{theorem}
+Admission may introduce new obligations. Promotion is a ghost annotation
+change that projects to an actual stutter of the same running machine
+(\lean{Replacement.EvolutionTrust.actual_step}); it changes no code body,
+binding, operation, heap, object, lease or pending controller request.
+The native scope, structural, compiler and lifetime contracts remain exposed.
+
+\begin{theorem}[Return keeps current trust evidence]
+\lean{Replacement.EvolutionTrust.complete_return} constructs the complete
+$N+3$-transition retained return after a mixed-trust history. Every transition
+keeps the current tiers and admitted family and required runnable entries.
+The saved touched bindings are restored; current objects, references and data,
+and untouched bindings, survive. \lean{Replacement.EvolutionTrust.complete_abort}
+constructs the three-step private abort while calls run, keeping current evidence.
+\end{theorem}
+Returning to old code therefore does not restore an obsolete proof
+classification. The successful return still requires retained saved providers,
+affected operation boundaries and released dependency leases; the counts are
+scheduled controller transitions, with the timing limits stated earlier.
 
 \section{Instances and implementation boundary}
 The self-contained project puts the general theory in \texttt{Core/} and
@@ -529,6 +590,23 @@ migration populations and weak-memory correspondence require more work.
 The original saved population is retained specially; arbitrary later historical
 generations are not automatically protected after retirement. The source map
 states this gap instead of claiming unconditional historical return.
+
+\begin{theorem}[Certified scalar bodies beside native code]
+\lean{Replacement.EBPFOS.MixedTrust.checked_contracts} derives checked own
+and directed peer preservation for the exported scalar bodies, and compatible
+effects when both selected bodies are verified leaves.
+\lean{Replacement.EBPFOS.MixedTrust.checked_leaf_run} supplies each selected
+leaf's complete instruction execution from the actual LLVM/ELF exports.
+\lean{Replacement.EBPFOS.MixedTrust.initial_world} constructs the joined
+initial evidence with assumptions only for still-unchecked local obligations,
+plus explicit native scope, structure, lifetime and accepted-state facts.
+\end{theorem}
+The other body relation is arbitrary native code. The fixed scalar-body
+classification is independent of its proof tier; it is a mathematical case
+split, not a new executable branch. Native writers and effect pairs involving
+them retain their contracts. Kernel tier reporting records an admission route;
+it is not the semantic certificate or a claim that promotion retags a loaded
+program. No general native-body execution bridge is supplied by this result.
 
 The object extension names creation-time map retention in
 \texttt{operations.c}, original Linux file ownership and final release,
@@ -666,6 +744,20 @@ This instance starts with both code generations loaded and creates the new
 object after capture. The preceding admission prefix covers growth of the
 provider family. Neither instance supplies C allocation or field-lowering
 correctness beyond its explicit platform contract.
+
+\begin{theorem}[Promoted object code survives complete return]
+\lean{Replacement.Plugin.MixedTrust.promotion_then_upgrade} promotes the old
+object method in the proof metadata, then performs the actual forward factory
+episode and new-layout birth.
+\lean{Replacement.Plugin.MixedTrust.promoted_two_layout_return} constructs
+the complete four-transition return. The old method stays verified, its new
+peer stays native, the old factory is restored, and both live descriptors and
+their direct-read results survive.
+\end{theorem}
+\lean{Replacement.Plugin.MixedTrust.native_peer_effects_explicit} distinguishes
+the checked directed preservation obligation from the still-assumed native-peer
+effect pair. These are checked semantic proofs for the abstract host body;
+they do not close its native C, allocator, offset or memory-model interfaces.
 
 \paragraph{Distributed rolling upgrade.}
 \lean{Replacement.Rolling.rolling_composition} instantiates resource
