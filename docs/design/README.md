@@ -12,6 +12,7 @@
 | [shared-data.md](shared-data.md) | Data in place, layout versions, the migration epoch |
 | [scale.md](scale.md) | Scale as a constraint, current numbers |
 | [code-map.md](code-map.md) | Code map and tools layout |
+| [consistency.md](consistency.md) | Spatiotemporal consistency: the Cordis mapping, the property, the gaps and the model plan |
 | [changes.md](changes.md) | Dated design changes with the operator's words |
 
 Rules for agents live in [../../AGENTS.md](../../AGENTS.md). The current TODO is [../implementation.md](../implementation.md).
