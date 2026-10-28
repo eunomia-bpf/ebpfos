@@ -858,3 +858,7 @@ Recorded 2026-10-28. Temporary lanes PCPU (per-CPU, 2,011) and CALLX (indirect c
 > 一个组件打成一个 BPF 对象? 一个函数一个 bpf prog?
 
 Recorded 2026-10-28. One object per component version and one program per entry point; internal members are subprograms (docs/design/linking.md).
+
+> 组件把多个函数组织成一个程序后，程序变大，验证器要跟踪的状态会急剧增多，验证时间和内存都会涨???? 为啥? 不应该还是一个函数一个程序吗?
+
+Recorded 2026-10-28. Yes: the verification unit stays the function (global subprogram verified once). Packaging does not change it, and static caller-context verification is a counted fallback.
