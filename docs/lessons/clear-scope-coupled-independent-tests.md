@@ -21,3 +21,5 @@ The historical plan separated registries and the mechanism was later retired. [D
 ## Notice it early
 
 List the complete object set each cleanup operation can affect. Match fixture isolation to the real owner, rather than merely giving each cell a different object name.
+
+The [October28 V composed-binding run and CSVs](../../experiments/v-linking/composition-20261028/analysis.md) encounter the assertion form of this same ownership error. The epoch helper completes its data transitions, eight APPLY/two UNDO calls and nine full population snapshots, then falsely requires the entire bpffs root to be empty although two unrelated component links deliberately remain pinned. No unrelated pin is deleted. Check only the helper's three own pin paths. A fresh KVM rerun passes 280 composition and 60 epoch checks, including both unrelated bindings after migration and later pin removal. The failed guest remains distinct; the helper repair changes no kernel cleanup operation or migration ABI.

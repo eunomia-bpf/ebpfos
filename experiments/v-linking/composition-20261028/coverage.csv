@@ -1,0 +1,6 @@
+class,fixture_total,before,after,gain,scope
+independent_global_operations_links,2,1,2,1,two separately controlled disjoint table bindings from one fixture; not Linux component admission
+table_variables_in_one_joint_link,2,2,2,0,both tables already fit one complete link; unchanged
+method_entry_points_in_fixture_tables,4,4,4,0,four original methods; independent-owner support is the gain
+mixed_entry_table_with_unrelated_table,2,1,2,1,one link has two reserved direct entries and one table; another owns a disjoint table
+replaceable_Linux_components,0,0,0,0,automatic source/shared-type/ownership admission remains pending

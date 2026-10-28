@@ -1,0 +1,3 @@
+mode,checks,objects,stride,apply_calls,undo_calls,final_layout,other_global_links
+command,60,256,16,8,2,0,2
+native_oracle,7,256,16,0,0,0,0

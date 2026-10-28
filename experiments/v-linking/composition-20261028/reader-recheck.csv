@@ -1,0 +1,4 @@
+mode,checks,passed,scope
+composition,272,1,"existing real KVM export; corrected host phase-name reader, no guest rerun"
+reserve,272,1,"existing real KVM export; corrected host phase-name reader, no guest rerun"
+mixed,304,1,"existing real KVM export; corrected host phase-name reader, no guest rerun"

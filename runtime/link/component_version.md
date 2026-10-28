@@ -335,3 +335,14 @@ mutable, NMI/MCE and transaction users are outside this first caller form;
 the decoder does not prove their absence or automatic component completeness.
 [Coverage and execution CSVs](../../experiments/v-linking/notrace-20261028/analysis.md)
 record the fixture gain and unchanged Linux-component admission scope.
+
+Global operations-table links can coexist when they target disjoint original
+BTF table variables. Creating, updating, detaching or closing one link keeps
+the other bindings. The kernel prepares an immutable combined selection and
+publishes it with any direct entry changes; existing objects retain the
+methods selected at creation. Two global owners of the same original table
+still refuse with EBUSY. A cgroup attachment still supplies one complete
+selection for that cgroup, with matching entries overriding the global ones.
+Disjoint table bindings do not establish source or shared-data compatibility.
+[Composition, migration and execution CSVs](../../experiments/v-linking/composition-20261028/analysis.md)
+record the supported scope.

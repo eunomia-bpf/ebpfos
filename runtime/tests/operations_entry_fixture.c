@@ -25,20 +25,38 @@ BODY long v_ops_other_v2(long value) { return value + 4440; }
 static const struct v_operations v_ops_callbacks = {.step=v_ops_step,.other=v_ops_other};
 BTF_ID_LIST_SINGLE(v_ops_type, struct, v_operations)
 static u32 live_type;
-struct object { struct ebpfos_operations *lease; const struct v_operations *methods; };
+struct object {
+#ifdef V_OPS_RESERVE
+ struct ebpfos_operations_owner *owner;
+#else
+ struct ebpfos_operations *lease;
+#endif
+ const struct v_operations *methods;
+};
 static int fixture_open(struct inode *inode, struct file *file)
 {
  struct object *object = kzalloc(sizeof(*object), GFP_KERNEL);
  if (!object) return -ENOMEM;
+#ifdef V_OPS_RESERVE
+ object->owner = ebpfos_operations_reserve(live_type, GFP_KERNEL);
+ if (IS_ERR(object->owner)) {int error=PTR_ERR(object->owner);kfree(object);return error;}
+ object->methods = ebpfos_operations_resolve(object->owner, &v_ops_callbacks);
+#else
  object->lease = ebpfos_operations_current(&v_ops_callbacks, live_type, sizeof(v_ops_callbacks), THIS_MODULE);
  if (IS_ERR(object->lease)) {int error=PTR_ERR(object->lease);kfree(object);return error;}
  object->methods = object->lease ? ebpfos_operations_table(object->lease) : &v_ops_callbacks;
+#endif
  file->private_data = object;return 0;
 }
 static int fixture_release(struct inode *inode, struct file *file)
 {
  struct object *object = file->private_data;
- ebpfos_operations_put(object->lease);kfree(object);return 0;
+#ifdef V_OPS_RESERVE
+ ebpfos_operations_owner_put(object->owner);
+#else
+ ebpfos_operations_put(object->lease);
+#endif
+ kfree(object);return 0;
 }
 BODY loff_t v_ops_seek(struct file *file, loff_t offset, int whence) { return offset + 10; }
 BODY loff_t v_ops_seek_v1(struct file *file, loff_t offset, int whence)

@@ -1,0 +1,4 @@
+control,checks,passed,scope
+source_unit_controls,41,41,host source controls; no new admission
+saved_frozen_source_rows,12,12,old3707/latest1997/historical/canonical prepared-name controls
+corrected_saved_KVM_readers,3,3,same completed KVM exports; no guest rerun or new execution credit

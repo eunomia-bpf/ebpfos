@@ -1,0 +1,13 @@
+mode,phase,layout,objects,bytes,expected_a,expected_b,expected_last_b,passed
+native_oracle,initial,original,256,4096,3,7,7,1
+native_oracle,oracle-first,original,256,4096,8,7,7,1
+native_oracle,oracle-second,original,256,4096,10,7,7,1
+cli_with_other_bindings,initial,original,256,4096,3,7,7,1
+cli_with_other_bindings,after-cancellation,original,256,4096,3,7,7,1
+cli_with_other_bindings,forward,wide,256,4096,3,7,7,1
+cli_with_other_bindings,new-mutated,wide,256,4096,8,7,7,1
+cli_with_other_bindings,reverse-current,original,256,4096,8,7,7,1
+cli_with_other_bindings,before-range-refusal,wide,256,4096,8,7,1099511627776,1
+cli_with_other_bindings,after-range-refusal,wide,256,4096,8,7,1099511627776,1
+cli_with_other_bindings,detach-current,original,256,4096,8,7,7,1
+cli_with_other_bindings,last-close-current,original,256,4096,10,7,7,1

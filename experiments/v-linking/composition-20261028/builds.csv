@@ -1,0 +1,3 @@
+attempt,outcome,execution,detail
+build01,complete,0,unexecuted diagnostic before creation-time RCU acquisition correction
+build02,complete,1,final source with disjoint snapshots and live-reference retry; both source overlays restored

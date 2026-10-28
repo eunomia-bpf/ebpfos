@@ -1,0 +1,11 @@
+attempt,status,checks,passed,detail
+baseline01,preliminary_pass,58,58,earlier controller stages retained separately; final matched controller is baseline04
+baseline02,preliminary_pass,58,58,earlier controller stages retained separately; final matched controller is baseline04
+baseline03,preliminary_pass,58,58,earlier controller stages retained separately; final matched controller is baseline04
+candidate01/composition,guest_complete_host_reader_failed,272,all,controller and unload pass; phase name incorrectly required in check column; corrected reader rechecks same export
+candidate01/reserve,guest_complete_host_reader_failed,272,all,controller and unload pass; phase name incorrectly required in check column; corrected reader rechecks same export
+candidate01/mixed,guest_complete_host_reader_failed,304,all,controller and unload pass; phase name incorrectly required in check column; corrected reader rechecks same export
+candidate01/migration,fixture_cleanup_failure,224,223,epoch completes8APPLY/2UNDO and9 snapshots; helper falsely requires all bpffs pins absent while two unrelated pins remain
+candidate01/migration/epoch,fixture_cleanup_failure,58,57,all_pins_removed fails; original data layout restored; not a complete migration guest
+candidate02/migration,pass,340,340,helper checks only its three own pin names; unrelated pins and bindings survive
+saved_reader_system_python,host_preparation_failure,0,0,pytest import unavailable in system Python; corrected audit uses existing test venv; no QEMU start

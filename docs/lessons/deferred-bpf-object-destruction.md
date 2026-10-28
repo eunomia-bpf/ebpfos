@@ -93,3 +93,5 @@ arm admits both unchanged bodies,counts1,024 selected calls with zero native
 or inactive hits,and restores native entry words while both IDs remain live.
 It records retention and makes no graph reclamation,whole-call drain or pause
 claim. No old reference is removed and no verifier/kernel policy is changed.
+
+The [October28 V global-selection composition and CSVs](../../experiments/v-linking/composition-20261028/analysis.md) expose the acquisition side during source review: an RCU reader can still see a removed selection whose storage awaits a grace period after its reference count reached zero. Unconditional refcount_inc cannot revive that object. Creation-time selection instead uses refcount_inc_not_zero and retries the published pointer while still inside RCU. Cold publication retains both complete snapshots so that no last-reference put occurs in a stopped-CPU callback. The dedicated deferred-resolution fixture races object creation with 64 updates without refcount warnings; that bounded control is not a general reclamation or liveness proof. Ordinary method calls gain no checks.

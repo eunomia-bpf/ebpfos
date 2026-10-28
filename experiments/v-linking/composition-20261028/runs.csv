@@ -1,0 +1,11 @@
+run,controller_checks,migration_checks,total_checks,complete,actual_KVM_command
+baseline04/baseline,58,0,58,1,results/v-composition-20261028/baseline04/baseline/composition-command.json.gz
+candidate01/composition,272,0,272,1,results/v-composition-20261028/candidate01/composition/composition-command.json.gz
+candidate01/reserve,272,0,272,1,results/v-composition-20261028/candidate01/reserve/composition-command.json.gz
+candidate01/mixed,304,0,304,1,results/v-composition-20261028/candidate01/mixed/composition-command.json.gz
+candidate02/migration,280,60,340,1,results/v-composition-20261028/candidate02/migration/composition-command.json.gz
+global,196,0,196,1,results/v-composition-20261028/global/entry-command.json.gz
+cgroup,284,0,284,1,results/v-composition-20261028/cgroup/cgroup-command.json.gz
+mixed,172,0,172,1,results/v-composition-20261028/mixed/mixed-command.json.gz
+operations,188,0,188,1,results/v-composition-20261028/operations/operations-command.json.gz
+epoch-oracle/oracle,7,0,7,1,results/v-composition-20261028/epoch-oracle/oracle/component-epoch-command.json.gz

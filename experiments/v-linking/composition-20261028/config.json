@@ -1,0 +1,87 @@
+{
+  "lane": "V",
+  "step": "disjoint global operations links with immutable publication",
+  "raw": "results/v-composition-20261028",
+  "canonical_inputs": "/workspaces/v-inputs/composition-20261028",
+  "image_source": {
+    "base_image": "/workspaces/v-inputs/notrace-20261028/bzImage",
+    "base_source": "/workspaces/v-inputs/notrace-20261028/kernel-source",
+    "base": "0696e6f25+982137677",
+    "delta": [
+      "include/linux/bpf_operations.h",
+      "kernel/ebpfos/operations.c",
+      "kernel/ebpfos/function_entries.c"
+    ],
+    "isolated_delta": "/workspaces/v-inputs/composition-20261028/source",
+    "subsequent_P_U_RT_changes_not_in_image": true
+  },
+  "kernel_version": "Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-c4tqv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #19 SMP PREEMPT Wed Oct 28 04:50:59 UTC 2026",
+  "compiler": "Clang/LLVM/LLD18.1.3; pahole1.31/global_var; prebuilt libbpf dependencies GCC13.3.0",
+  "build": [
+    "make",
+    "-s",
+    "-C",
+    "/workspaces/v-inputs/notrace-20261028/kernel-source",
+    "O=/var/tmp/ebpfos-v-entry-link/build",
+    "LLVM=-18",
+    "LD=ld.lld-18 --threads=1",
+    "PAHOLE=/workspaces/repository/.build/wk-link-image/pahole/build/pahole",
+    "-j2",
+    "vmlinux",
+    "bzImage",
+    "modules"
+  ],
+  "KVM": {
+    "primary_success_guests": 10,
+    "primary_checks": 2093,
+    "all_guest_starts": 14,
+    "preliminary_baselines": 3,
+    "failed_migration_guest": 1,
+    "post_reader_failures_rechecked": 3,
+    "cpus": 4,
+    "memory_mib": 2048
+  },
+  "migration": {
+    "objects": 256,
+    "stride": 16,
+    "snapshots": 12,
+    "snapshot_bytes": 49152,
+    "apply_calls": 8,
+    "undo_calls": 2,
+    "changed_representation": "u32 to u64 in retained sixteen-byte object; current-layout relocation cannot supply it; no added field needs a side table"
+  },
+  "frozen": {
+    "source_controls": 41,
+    "source_rows": 12,
+    "older_names": 3707,
+    "latest_names": 1997,
+    "V_losses": 0
+  },
+  "scope": [
+    "only disjoint global table bindings compose; overlapping original VARs refuse",
+    "multiple independent links within one cgroup remain unsupported; existing single cgroup selection still overrides matching global tables",
+    "ordinary method calls unchanged; global snapshot references acquired once at object creation",
+    "Native fixture bodies and migration callbacks remain unverified staged exceptions",
+    "automatic source/shared-type/ownership and layout-policy admission, core/indirect/mutable/NMI coverage, ftrace mixtures, operations-object/cgroup layouts, dynamic/pointer populations and first-access migration remain pending",
+    "no new Linux component admission, F1 execution or whole-image verifier/binding replay",
+    "the journal ioctl remains removed"
+  ],
+  "source_overlay": {
+    "restored": [
+      "include/linux/bpf_operations.h",
+      "kernel/ebpfos/operations.c",
+      "kernel/ebpfos/function_entries.c"
+    ],
+    "all_original_bytes_and_mtimes": true,
+    "source_delta": "/workspaces/v-inputs/composition-20261028/source",
+    "base_image": "notrace-20261028:0696e6f25+982137677",
+    "output_cache_needs_owned_rebuild": true,
+    "notes": "Only three V-owned baseline source files are overlaid during each build, then their original bytes and mtimes are restored. Image delta files are retained separately. No full new source copy or output over1GB is written."
+  },
+  "archives": [
+    "product-sources.tar.gz",
+    "reusable-inputs.tar.gz"
+  ],
+  "kernel_commit": "b5c3d948446754f563fcbbfe426149eb22eefdd0",
+  "helper_runtime": "component epoch Python/library bundle retained from the previous component API step; only the helper pin assertion changes. No source/library/ABI admission claim follows."
+}

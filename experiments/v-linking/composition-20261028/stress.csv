@@ -1,0 +1,5 @@
+mode,cycles,link_updates,reader_iterations,errors,scope
+composition,16,64,781669,0,concurrent object open/method/close; each table stays a complete v1 or v2 pair
+reserve,16,64,76196,0,concurrent object open/method/close; each table stays a complete v1 or v2 pair
+mixed,16,64,6582208,0,concurrent object open/method/close; each table stays a complete v1 or v2 pair
+migration,16,64,1005798,0,concurrent object open/method/close; each table stays a complete v1 or v2 pair

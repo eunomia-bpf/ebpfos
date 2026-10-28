@@ -171,7 +171,7 @@ def main(mode):
             snapshot('last-close-current',False,10);observe('last_close_current',4352)
             check('apply_count',parameter('applies')==8);check('undo_count',parameter('undoes')==2)
             for version,pin in [(first,first_pin),(second,second_pin)]:version.unpin(pin)
-        check('all_pins_removed',not list(Path('/sys/fs/bpf').iterdir()))
+        check('all_pins_removed',not any(pin.exists() for pin in [first_pin,second_pin,link_pin]))
         for command_name in ['prog','link']:
             p=subprocess.run(['/bpftool','-j',command_name,'show'],capture_output=True,text=True)
             (OUTPUT/('final-'+command_name+'.json')).write_text(p.stdout);check('bpftool_'+command_name,p.returncode==0)

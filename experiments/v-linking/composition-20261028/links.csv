@@ -1,0 +1,13 @@
+mode,id,entry_count,revision,cgroup_id,operations_ids
+composition,1,0,34,0,3
+composition,2,0,35,0,2
+composition,5,0,1,11,4
+reserve,1,0,34,0,3
+reserve,2,0,35,0,2
+reserve,5,0,1,11,4
+mixed,1,2,34,0,3
+mixed,2,0,35,0,2
+mixed,5,0,1,11,4
+migration,1,0,34,0,3
+migration,2,0,35,0,2
+migration,5,0,1,11,4
