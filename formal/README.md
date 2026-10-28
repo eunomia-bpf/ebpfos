@@ -218,6 +218,27 @@ steps without publication quiescence. Its whole path preserves the running
 system. These are controller-work bounds in the same evolving machine, not
 wall-clock guarantees or proofs of eventual scheduling.
 
+## Completion with interleaved work
+
+`Core/FairProgress.lean` proves eventual termination of a finite decreasing
+work measure under weak fairness, and a transition bound under bounded
+scheduling gaps. `Core/EvolutionFair.lean` applies it to the actual joined
+controller: ordinary threads, admissions, object work and other controllers
+may interleave while preserving this request. A new invocation with the same
+identifier starts a separate episode after closure.
+
+`work_enabled` constructs a private abort for any pending request and a
+response for a decided request, even while calls run. `fair_completion` proves
+eventual closure under the explicit fair-scheduling assumption.
+`bounded_completion` gives initial work fuel times the maximum scheduling gap
+as a bound on total model transitions, including foreign work. With N pending
+edits the fuel is N+2. `fair_running_system` keeps the same infinite fixed
+operation, atomic-switch, scope and invariant guarantees alongside completion.
+
+These are assumptions about the scheduler, not extra call-path counters or
+checks, and no bound on Linux scheduling, blocked native work or wall-clock
+time is supplied. Completion may abort; fairness does not promise commit.
+
 ## Local obligations under mixed trust
 
 `Core/LocalTrust.lean` separates own preservation, directed peer preservation

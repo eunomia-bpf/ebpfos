@@ -33,3 +33,5 @@ import Core.EvolutionTrust
 import Core.EvolutionTrustRecovery
 import Core.EvolutionMemory
 import Core.EvolutionMemoryRecovery
+import Core.FairProgress
+import Core.EvolutionFair
