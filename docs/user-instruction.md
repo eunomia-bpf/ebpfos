@@ -844,3 +844,17 @@ Continue your temporary task. ORGR: remove compiler-side refusals. The compiler 
 ## Coordinator, 2026-10-28 03:25: disk emergency
 
 > Coordinator 2026-10-28 03:25, disk emergency: /workspaces has under 5 GB free. Delete your own raw outputs as soon as their analysis and CSV are pushed (AGENTS.md). Write no new outputs larger than 1 GB until the hourly check reports more than 30 GB free. P: results/p-native-whole-20261028 (14 GB) and p-native-order, p-callx. WK: results/wk-component-operations-network-image-20261028.
+
+> 不能再扩容了 … 可以增加 32 gb, 只需要保留更少的?
+
+Recorded 2026-10-28. The Longhorn minimal-available setting was lowered from 10% to 7% and the volume grew to 352 GiB. The six system snapshots (about 600 GB) are the cause of node pressure; deleting them is left to the operator.
+
+> 编译怎么只增加了一点?
+
+> 汇编里的每 CPU 存储 2,011 … 间接调用的目标集合列不全 1,870 … 现在立刻开始?
+
+Recorded 2026-10-28. Temporary lanes PCPU (per-CPU, 2,011) and CALLX (indirect calls via callx, 1,870) started now.
+
+> 一个组件打成一个 BPF 对象? 一个函数一个 bpf prog?
+
+Recorded 2026-10-28. One object per component version and one program per entry point; internal members are subprograms (docs/design/linking.md).
