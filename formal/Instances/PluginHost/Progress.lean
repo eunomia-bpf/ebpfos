@@ -145,4 +145,141 @@ theorem observed_abort_with_reuse :
   · simpa [states, invoked, request, Evolution.invocation, factoryPatch, Evolution.workFuel, Evolution.requestOnly, put] using response
   · simp [states, reused, Evolution.requestOnly, put]
 
+/-- Ordinary machines alone, with no hand-supplied completed flags. -/
+def rawStates (n : Nat) : Evolution.Machine := (states n).running
+
+theorem raw_run : Run (Evolution.RetainedStep scopeCertificate invariants expectedLayout []) rawStates labels := by
+  intro n
+  cases n with
+  | zero => exact Evolution.work_actual prepare_work
+  | succ n => cases n with
+    | zero => exact foreign_read
+    | succ n => cases n with
+      | zero => exact Evolution.work_actual abort_work
+      | succ n => cases n with
+        | zero => exact Evolution.work_actual respond_work
+        | succ n => cases n with
+          | zero => exact reinvoke.actual
+          | succ n => exact EvolutionTrust.idle reused_wellFormed
+
+theorem canonical_observation (n : Nat) :
+    Evolution.Response.observe 7 rawStates labels n = states n := by
+  have same := Evolution.Response.observation_unique states labels rfl
+    (by simp [states, invoked, Evolution.requestOnly, put]) interleaved_run n
+  cases state : states n with
+  | mk running completed =>
+    simp only [Evolution.Response.observe, rawStates, state]
+    congr 1
+    simpa [state] using same.symm
+
+theorem raw_bounded_turns : FairProgress.BoundedTurns (Evolution.Response.traceFuel 7 rawStates labels)
+    (Evolution.Response.traceWork 7 rawStates labels) 2 := by
+  intro n pending
+  have fuel_same (time : Nat) : Evolution.Response.traceFuel 7 rawStates labels time =
+      Evolution.Response.fuel (states time) 7 := by
+    change Evolution.Response.fuel (Evolution.Response.observe 7 rawStates labels time) 7 = _
+    rw [canonical_observation]
+  obtain ⟨turn, after, before, unfinished, work⟩ := bounded_turns n (by simpa [fuel_same] using pending)
+  refine ⟨turn, after, before, ?_, Evolution.work_decreases work⟩
+  have seen_same := congrArg Evolution.Response.Watch.completed (canonical_observation turn)
+  exact seen_same.trans unfinished
+
+theorem raw_response_with_reuse :
+    (∃ turn decision, turn < 6 ∧ labels turn = some (.switching (.response 7 decision))) ∧
+    (rawStates 5).requests 7 = some request ∧
+    (rawStates 4).system.world.machine.threads 0 =
+      some ⟨.object 10, .objectCall, [0], first.machine.bindings, 11⟩ ∧
+    (rawStates 4).system.world.machine.heap 40 = 11 := by
+  have response := Evolution.Response.trace_bounded_response rawStates labels 2
+    (by simp [rawStates, states, invoked, Evolution.requestOnly, put]) raw_run raw_bounded_turns
+  refine ⟨?_, ?_, rfl, rfl⟩
+  · simpa [rawStates, states, invoked, request, Evolution.invocation, factoryPatch, Evolution.workFuel, Evolution.requestOnly, put] using response
+  · simp [rawStates, states, reused, Evolution.requestOnly, put]
+
+def secondAborted : Evolution.Machine := Evolution.requestOnly reused
+  (put reused.requests 7 (some { request with outcome := some false }))
+def secondResponded : Evolution.Machine := Evolution.requestOnly secondAborted (put secondAborted.requests 7 none)
+
+private theorem second_abort : Evolution.PrivateStep scopeCertificate invariants expectedLayout [] reused none secondAborted :=
+  Evolution.private_protocol scopeCertificate invariants expectedLayout [] reused reused_wellFormed _ none
+    (SwitchStep.abort (Evolution.switches reused) 7 request
+      (by simp [Evolution.switches, reused, Evolution.requestOnly, put]) rfl)
+
+private theorem second_abort_work : Evolution.WorkStep scopeCertificate invariants expectedLayout [] 7 reused none secondAborted :=
+  .abort reused secondAborted request (by simp [reused, Evolution.requestOnly, put]) rfl
+    (by simp [secondAborted, Evolution.requestOnly, put]) second_abort.actual
+
+private theorem second_aborted_wellFormed : Evolution.WellFormed scopeCertificate invariants expectedLayout secondAborted :=
+  Evolution.preservation reused_wellFormed second_abort.actual.actual
+
+private theorem second_response : Evolution.PrivateStep scopeCertificate invariants expectedLayout [] secondAborted
+    (some (.switching (.response 7 false))) secondResponded :=
+  Evolution.respond_available scopeCertificate invariants expectedLayout [] secondAborted second_aborted_wellFormed 7
+    { request with outcome := some false } false (by simp [secondAborted, Evolution.requestOnly, put]) rfl
+
+private theorem second_response_work : Evolution.WorkStep scopeCertificate invariants expectedLayout [] 7 secondAborted
+    (some (.switching (.response 7 false))) secondResponded :=
+  .respond secondAborted secondResponded { request with outcome := some false } false
+    (by simp [secondAborted, Evolution.requestOnly, put]) rfl
+    (by simp [secondResponded, Evolution.requestOnly, put]) second_response.actual
+
+/-- Both episodes actually respond. The raw stream carries no watch flags. -/
+def twiceStates : Nat → Evolution.Machine
+  | 0 => invoked
+  | 1 => prepared
+  | 2 => read
+  | 3 => aborted
+  | 4 => responded
+  | 5 => reused
+  | 6 => secondAborted
+  | _ + 7 => secondResponded
+
+def twiceLabels : Nat → Option RunningObservation
+  | 1 => labels 1
+  | 3 => some (.switching (.response 7 false))
+  | 4 => some (.switching (.invoke 7 (.process 0)))
+  | 6 => some (.switching (.response 7 false))
+  | _ => none
+
+theorem twice_run : Run (Evolution.RetainedStep scopeCertificate invariants expectedLayout []) twiceStates twiceLabels := by
+  intro n
+  cases n with
+  | zero => exact Evolution.work_actual prepare_work
+  | succ n => cases n with
+    | zero => exact foreign_read
+    | succ n => cases n with
+      | zero => exact Evolution.work_actual abort_work
+      | succ n => cases n with
+        | zero => exact Evolution.work_actual respond_work
+        | succ n => cases n with
+          | zero => exact reinvoke.actual
+          | succ n => cases n with
+            | zero => exact second_abort.actual
+            | succ n => cases n with
+              | zero => exact second_response.actual
+              | succ n => exact EvolutionTrust.idle (Evolution.preservation second_aborted_wellFormed second_response.actual.actual)
+
+theorem second_bounded_turns : FairProgress.BoundedTurns
+    (Evolution.Response.traceFuel 7 (fun n => twiceStates (5 + n)) (fun n => twiceLabels (5 + n)))
+    (Evolution.Response.traceWork 7 (fun n => twiceStates (5 + n)) (fun n => twiceLabels (5 + n))) 1 := by
+  intro n pending
+  cases n with
+  | zero => exact ⟨0, by omega, by omega, rfl, Evolution.work_decreases second_abort_work⟩
+  | succ n => cases n with
+    | zero => exact ⟨1, by omega, by omega, rfl, Evolution.work_decreases second_response_work⟩
+    | succ n =>
+      have index : 5 + (n + 1 + 1) = n + 7 := by omega
+      simp only [Evolution.Response.traceFuel, index, twiceStates] at pending
+      simp [Evolution.workFuel, secondResponded, Evolution.requestOnly, put] at pending
+
+/-- The response after the second invocation is obtained from the suffix
+liveness theorem, not mistaken for the earlier response at turn three. -/
+theorem reused_invocation_responds :
+    (∃ turn decision, 4 < turn ∧ turn < 8 ∧ twiceLabels turn = some (.switching (.response 7 decision))) ∧
+    (twiceStates 7).requests 7 = none ∧ (twiceStates 7).system.world.machine.heap 40 = 11 := by
+  have response := Evolution.Response.invocation_bounded_response twiceStates twiceLabels 4 1 rfl twice_run second_bounded_turns
+  refine ⟨?_, ?_, rfl⟩
+  · simpa [twiceStates, reused, request, Evolution.invocation, factoryPatch, Evolution.workFuel, Evolution.requestOnly, put] using response
+  · simp [twiceStates, secondResponded, Evolution.requestOnly, put]
+
 end Replacement.Plugin.Progress

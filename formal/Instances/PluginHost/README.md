@@ -122,3 +122,15 @@ preparation and abort respond twice, reusing the identifier, before the host
 releases that operation. No version or permission check is added to the
 operation. The run illustrates available private control while source work
 is blocked; it proves neither a C/compiler bridge nor a native scheduling bound.
+
+`raw_run` constructs the same actual machine history without using observation
+flags. `canonical_observation` proves the earlier explicit annotation is exactly
+the one derived from the raw trace. `raw_response_with_reuse` obtains its first
+response from the raw-trace bounded theorem. `twice_run` extends the history so
+the reused identifier also responds; `reused_invocation_responds` applies the
+invocation-suffix theorem at the second invocation, giving a later response
+while retaining the old object's field. Its earlier response cannot satisfy
+this strict ordering. These scheduling witnesses are mathematical schedules,
+not guarantees of pthread barriers or the host scheduler. The existing native
+control example independently exercises both abort responses before releasing
+the original blocking operation; no C-to-model progress bridge is claimed.

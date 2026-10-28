@@ -455,3 +455,10 @@ original blocking operation is still active. `EBPFOS.Progress.certified_fair_res
 discharges the scalar bodies' contracts while retaining the external scheduling
 and native cold-step assumptions. The rolling instance keeps its separate
 drain, storage and network progress scope.
+
+The raw-trace instance results are also proved: `Plugin.Progress.raw_run`,
+`canonical_observation`, `raw_response_with_reuse`, `twice_run` and
+`reused_invocation_responds` track two responding episodes without treating an
+earlier response as the reused request's completion. The scalar instance's
+`EBPFOS.Progress.certified_trace_response` derives the annotation from actual
+running traces. Each instance still states its native step/scheduling bridge.

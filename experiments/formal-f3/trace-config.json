@@ -1,0 +1,44 @@
+{
+  "files": {
+    "runtime.tar.gz": "/workspaces/formal-inputs/lean-kvm-runtime.tar.gz",
+    "make": "/usr/bin/make",
+    "source.tar.gz": "/workspaces/formal-inputs/formal-trace-instances.tar.gz",
+    "object-host": "/workspaces/formal-inputs/examples/object-host",
+    "rolling": "/workspaces/formal-inputs/examples/rolling",
+    "retained-fields": "/workspaces/formal-inputs/examples/retained-fields",
+    "control-progress": "/workspaces/formal-inputs/examples/control-progress"
+  },
+  "launch": [
+    "/bin/busybox ip link set lo up || exit 1",
+    "/bin/busybox tar -xzf /runtime.tar.gz -C / || exit 1",
+    "/bin/busybox mkdir -p /proof",
+    "/bin/busybox tar -xzf /source.tar.gz -C /proof || exit 1",
+    "/bin/busybox ln -s /bin/busybox /bin/sh",
+    "/bin/busybox ln -s /bin/busybox /bin/uname",
+    "export PATH=/lean/bin:/bin",
+    "cd /proof/formal || exit 1",
+    "/make formal LAKE=/lean/bin/lake ELAN_HOME=/tmp/elan > /output/formal-build.log 2>&1",
+    "formal_status=$?",
+    "/object-host > /output/object-host.log 2>&1",
+    "host_status=$?",
+    "/rolling > /output/rolling.log 2>&1",
+    "rolling_status=$?",
+    "/retained-fields > /output/retained-fields.log 2>&1",
+    "retained_status=$?",
+    "/control-progress > /output/control-progress.log 2>&1",
+    "control_status=$?",
+    "/bin/busybox echo \"formal=$formal_status object_host=$host_status rolling=$rolling_status retained_fields=$retained_status control_progress=$control_status\" > /output/status.txt",
+    "if [ \"$formal_status\" -eq 0 ] && [ \"$host_status\" -eq 0 ] && [ \"$rolling_status\" -eq 0 ] && [ \"$retained_status\" -eq 0 ] && [ \"$control_status\" -eq 0 ]; then status=0; else status=1; fi",
+    "/bin/busybox echo \"$status\" > /output/launch.rc",
+    "exit \"$status\""
+  ],
+  "image": "/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage",
+  "native_build": [
+    "make",
+    "-C",
+    "formal/Instances/Examples",
+    "OUT=/workspaces/formal-inputs/examples",
+    "CFLAGS=-O2 -std=c11 -Wall -Wextra -Werror -static",
+    "/workspaces/formal-inputs/examples/control-progress"
+  ]
+}

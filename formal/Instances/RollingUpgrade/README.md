@@ -71,3 +71,10 @@ a message, or storage finishes an operation under a network partition. The
 node replacement here remains a drained atomic transition. A concrete queued
 distributed controller would need its own progress measure and scheduling/
 delivery assumptions; they are not inferred from the shared-memory example.
+
+The raw-trace lifting and invocation-suffix results remove a supplied ghost
+annotation from the shared-memory controller theorem. They do not supply a
+request-phase implementation for this separate node/storage transition model,
+or derive network delivery from controller scheduling. The existing distributed
+version-labelled request/reply refinement and acknowledged-state preservation
+remain its checked guarantees.
