@@ -1359,6 +1359,8 @@ def apply_verdict(row, measured, raw, libbpf):
                    verifier_message=failure, verifier_instruction=instruction, verifier_class=classify(failure))
     from subprograms import own_verdict
     own_verdict(row, raw, verifier_failure, classify)
+    from runtime_scopes import record_runtime_scopes
+    record_runtime_scopes(row, raw)
 
 
 def publish_status(run):
@@ -1959,7 +1961,7 @@ def main():
     p.add_argument('--native-preparation-set', type=Path, help='measured baseline imports for global preparation; open imports are marked per function')
     p.add_argument('--preserve-source-bodies',action='store_true',default=None,help='replay independent-body preparation; retain source bodies until their per-root native boundary')
     p.add_argument('--preparation-linker-map',type=Path,help='replay an explicitly recorded linker-map preparation input')
-    p.add_argument('--verifier-scope', action='append', choices=['C', 'D', 'A', 'B'], default=[],
+    p.add_argument('--verifier-scope', action='append', choices=['C', 'D', 'A', 'B', 'E', 'F'], default=[],
                    help='C: field-prototype callx; D: source context records; A: typed reads; B: mandatory source pointer invariants')
     p.add_argument('--native-boundary-data', type=Path, help='scoped boundary JSON; retain each root while marking its native calls')
     p.add_argument('--native-support', type=Path, help='retain named admitted bodies from this audited scoped run as real eBPF callees')

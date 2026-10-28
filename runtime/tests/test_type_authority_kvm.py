@@ -10,6 +10,7 @@ import pytest
 
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
+from tools.eval.whole_image.runtime_scopes import record_runtime_scopes
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -56,3 +57,11 @@ def test_type_authority_default(request, tmp_path):
         (output / 'run/results.csv.gz').read_bytes()).decode())))
     assert len(rows) == 9
     assert all(row['loaded'] == row['expected'] for row in rows)
+
+    for case, owner in [('new_scalar_field', 'entry'), ('callee_authority', 'writer')]:
+        log = gzip.decompress((output / 'run' / (case + '.verifier.gz')).read_bytes()).decode()
+        record = dict(function='entry', verifier_scope_options=[])
+        record_runtime_scopes(record, log)
+        assert record['function_verifier_scope_options'].get(owner) == ['F']
+        assert record['scope_runtime_options'] == (['F'] if owner == 'entry' else [])
+        assert not record['scope_runtime_unmapped']

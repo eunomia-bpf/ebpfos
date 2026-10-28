@@ -134,6 +134,34 @@ static json::Object scopeRecord(Function &function, ebpfos::scope::BodyScope &bo
     }
     if(valid)report["verifier_scope_enabled"]=std::move(values);
   }
+  // The source unit contains this function and its retained callees, before
+  // a diagnostic loader can add argument factories. Their assumptions belong
+  // to this unit's call closure, not to unrelated functions in a load object.
+  json::Array members;std::set<std::string> unitOptions;bool complete=true;
+  for(Function &member:*function.getParent())if(!member.isDeclaration()) {
+    members.push_back(member.getName());
+    for(Instruction &instruction:instructions(member))if(auto *call=dyn_cast<CallBase>(&instruction))
+      if(auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases()))
+        if(callee->isDeclaration() && !callee->isIntrinsic() && !ebpfos::koperationFunction(instruction))
+          complete=false;
+
+    auto *record=member.getMetadata("ebpfos.verifier.scope");
+    auto argument=argumentContracts(member);
+    auto *arguments=argument.getArray("options");
+    bool known=record && member.getMetadata("ebpfos.verifier.enabled") && arguments;
+    if(record)for(auto &operand:record->operands()) {
+      auto *value=dyn_cast_or_null<MDString>(operand.get());
+      if(value && value->getString().size()==1 && StringRef("ABCDEF").contains(value->getString()))
+        unitOptions.insert(value->getString().str());
+      else known=false;
+    }
+    if(arguments)for(auto &option:*arguments)if(auto value=option.getAsString())unitOptions.insert(value->str());
+    complete &= known || bodies.facts.at(&member).complete();
+  }
+  json::Array unitValues;for(auto &option:unitOptions)unitValues.push_back(option);
+  report["scope_unit_members"]=std::move(members);
+  report["scope_unit_options"]=std::move(unitValues);
+  report["scope_unit_complete"]=complete;
   auto &body=bodies.facts.at(&function);
   report["scope_closed_scalar_candidate"]=body.complete();
   report["scope_closed_scalar_stop"]=body.stop;

@@ -19,5 +19,7 @@ The operator approved all six options below on 2026-10-25, with no inserted chec
 
 Option E's `loop:kernel_protocol` contract uses stock SCC state coverage while
 retaining memory and resource checks. Native progress remains
-an assumption. Default compiler integration and joint post-A–D tiers remain
-pending; load success does not claim execution of those bodies.
+an assumption. The production compiler emits source protocol contracts by
+default, and F is the default authority policy. Per-function records combine
+source-unit assumptions with named verifier uses; unknown native bodies or
+missing metadata remain incomplete ([X3 evidence](../../experiments/u-verifier/x3-defaults/analysis.md)).

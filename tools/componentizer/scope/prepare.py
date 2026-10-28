@@ -23,8 +23,8 @@ def prepare_c(source, tool, out, command):
 def validate_options(args):
     """Callx needs no generated native interface or target enumeration."""
     options = getattr(args, 'verifier_scope', [])
-    if not set(options) <= {'A', 'B', 'C', 'D'}:
-        raise ValueError('only the measured A-D rules are available here')
+    if not set(options) <= {'A', 'B', 'C', 'D', 'E', 'F'}:
+        raise ValueError('verifier scope options are A-F; E/F are enabled by default')
 
 
 def direct_stages(planned):
@@ -46,6 +46,9 @@ def context_records(report, rows):
         context = ['D'] if record['D_candidate'] else []
         argument_record = preparation.get('scope_argument_contracts') or {}
         argument_options = argument_record.get('options')
+        row['verifier_scope_enabled'] = preparation.get('verifier_scope_enabled')
+        row['scope_unit_members'] = preparation.get('scope_unit_members')
+        row['scope_unit_options'] = preparation.get('scope_unit_options')
         row['scope_argument_options'] = argument_options
         row['scope_argument_status'] = argument_record.get('status', 'unrecorded')
         row['scope_argument_details'] = argument_record.get('arguments')
@@ -70,7 +73,21 @@ def context_records(report, rows):
             'scalar_instructions' if preparation.get('scope_body_without_narrowing', False)
             else 'closed_scalar_body') if derived else None
         row['scope_body_stop'] = preparation.get('scope_closed_scalar_stop')
-        if derived:
+        current = (row['verifier_scope_enabled'] == ['E', 'F']
+                   and preparation['scope_record_status'] == 'recorded'
+                   and isinstance(options, list)
+                   and argument_record.get('status') == 'observed'
+                   and isinstance(argument_options, list)
+                   and preparation.get('scope_unit_complete') is True)
+        row['scope_metadata_complete'] = current
+        if current:
+            combined = set(options + argument_options + context + (row['scope_unit_options'] or []))
+            row['verifier_scope_options'] = sorted(combined)
+            row['verifier_tier'] = '+'.join(sorted(combined)) or 'no_scope_options'
+            # Actual E/F use is appended by the verifier. Admission, rather
+            # than compilation alone, completes this new source record.
+            row['verifier_tier_complete'] = False
+        if derived and not current:
             row['verifier_scope_options'] = []
             row['verifier_tier'] = 'no_scope_options'
             row['verifier_tier_complete'] = True

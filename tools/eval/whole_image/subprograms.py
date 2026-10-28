@@ -101,6 +101,11 @@ def collect_evidence(rows):
                 target.pop('verifier_note', None)
                 if target.get('own_body_evidence', {}).get('verdict') != 'admitted':
                     target['own_body_evidence'] = record
+                    if 'function_verifier_scope_options' in load:
+                        from runtime_scopes import apply_function_scope, function_options
+                        options = function_options(target, load['function_verifier_scope_options'])
+                        incomplete = bool(load.get('scope_runtime_unmapped') or load.get('verifier_log_full'))
+                        apply_function_scope(target, options, incomplete)
             elif check['verdict'] == 'rejected' and not target['admitted']:
                 if 'own_body_evidence' in target: continue
                 from run import classify

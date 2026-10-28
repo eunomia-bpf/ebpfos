@@ -1,8 +1,14 @@
 {
   "item": "X3",
-  "status": "in progress",
+  "status": "done",
   "rule": "Default E declaration on source protocol loops; F remains the default verifier write-authority policy. Enabled defaults and per-function used options are distinct.",
   "raw": "results/u-x3-defaults",
   "inputs": "/workspaces/u-inputs/x3-defaults",
-  "test": "make-test-exit.json passed; kvm-mapped-exit.json passed; named F and final result integration pending"
+  "test": "make-test-release-exit.json passed; kvm-caller-profile-exit.json passed; kvm-F-records-exit.json passed; final-profile-tests.rc=0",
+  "kernel_commit": "62a79a703fc0dcc4dafaceacfbfab51a7bdcb9f7",
+  "compiler_commits": [
+    "9cba1c44b162b99a1414747cdc7388e4c25e1840",
+    "ff0940ffa0bc31f62df42349806570590b439b7f"
+  ],
+  "scope": "E/F defaults, source-unit assumptions and named verifier uses are recorded. Unknown native bodies, signatures or historical metadata remain incomplete. Whole-image gain awaits central census."
 }

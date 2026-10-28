@@ -12,9 +12,11 @@ FIELDS = ['tier', 'functions', 'compiled', 'own_body_admitted', 'closure_complet
 
 def scope_observations(row):
     """Retain known partial options without changing the complete-tier group."""
+    if row.get('verifier_tier_complete') is True:
+        return dict(recorded_scope_options=tier(row), scope_record_complete=1)
     options = set()
     for field in ('verifier_scope_options', 'scope_preparation_options',
-                  'scope_context_options', 'scope_argument_options'):
+                  'scope_context_options', 'scope_argument_options', 'scope_runtime_options'):
         value = row.get(field)
         if isinstance(value, list) and all(isinstance(option, str) and option in OPTIONS for option in value):
             options.update(value)
@@ -113,7 +115,7 @@ def project(source, entries, out, frozen=None):
                         'compiled', 'admitted', 'closure_complete', 'rc',
                         'own_body_verdict', 'failure_cause', 'verifier_scope_options',
                         'verifier_tier_complete', 'scope_preparation_options',
-                        'scope_context_options', 'scope_argument_options') if key in row}
+                        'scope_context_options', 'scope_argument_options', 'scope_runtime_options') if key in row}
                 group = groups.setdefault(value, Counter())
                 record = dict(function=name, tier=value, **scope_observations(row),
                     compiled=int(bool(row.get('compiled'))),
