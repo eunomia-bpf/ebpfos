@@ -1,0 +1,9 @@
+check,value
+all_prior_functions_unchanged,True
+all_prior_component_fields_unchanged,True
+Kbuild104_resolutions_unchanged,True
+only_Kbuild_log_paths_changed,True
+allocation_ownership_complete,False
+type_user_inventory_complete,False
+frozen_source_denominator_changed,False
+new_executed_source_bodies,0

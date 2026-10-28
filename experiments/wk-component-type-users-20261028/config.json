@@ -1,0 +1,16 @@
+{
+  "ir": "/var/tmp/ebpfos-wk/component-source-image-20261028/native-source.bc",
+  "retained_ir": "results/wk-component-source-image-20261028/inputs/native-source.bc.gz",
+  "btf": "/workspaces/repository/results/wk-component-operations-network-image-20261028/inputs/vmlinux",
+  "elf": "/workspaces/repository/results/wk-component-operations-network-image-20261028/inputs/vmlinux",
+  "source_root": "/workspaces/repository/results/wk-component-operations-network-image-20261028/inputs/kernel-source",
+  "kbuild_source": "/workspaces/repository/results/wk-component-operations-network-image-20261028/inputs/kernel-source",
+  "kbuild_config": "/workspaces/repository/results/wk-component-operations-network-image-20261028/inputs/config",
+  "baseline_catalog": "results/wk-component-source-image-20261028/inputs/catalog.json.gz",
+  "kernel_source": "a4e399d76e760990ca550671a94cc2a56f90f978",
+  "image_sha256": "e7eb95e43348ce2970f6d50f05073765abc2fa1ea735f5ed5172a46892f74cc3",
+  "existing_API": "Components.discover(btf=elf,elf=elf)",
+  "new_kernel_build": false,
+  "new_KVM_guest": false,
+  "source_instrumentation": false
+}

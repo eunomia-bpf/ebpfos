@@ -1,0 +1,2 @@
+function_identities,components,observed_types,versioned_types,unresolved_types,ambiguous_writer_types,exact_access_records,bulk_access_records,may_alias_records_excluded,types_read,types_written,component_records_with_candidates,writer_candidates,replaceable_Linux_components,seconds,new_kernel_builds,new_KVM_guests,new_source_admissions
+47074,2240,2829,2767,62,165,185865,18966,0,2613,2333,876,5693,0,425.5940149407834,0,0,0

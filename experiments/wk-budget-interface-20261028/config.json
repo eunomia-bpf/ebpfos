@@ -1,0 +1,13 @@
+{
+  "images": {
+    "baseline": "/workspaces/repository/.build/wk-link-image/image/arch/x86/boot/bzImage",
+    "budget": "/workspaces/u-inputs/priority4-20261027/state-budget-image/arch/x86/boot/bzImage"
+  },
+  "module": "/workspaces/repository/results/wk-20261027T160117Z/reused-inputs/native-interface.ko",
+  "module_sha256": "5654a8d74370e2fbbf4c576f6f8ad4c27853f05f316d702146a8ce2a797cef72",
+  "launch": "set -u\n/bin/busybox insmod /scope_fields.ko > /output/insmod.stdout 2> /output/insmod.stderr\nrc=$?\necho $rc > /output/insmod.rc\n/bin/busybox dmesg > /output/dmesg\nif [ $rc != 0 ]; then exit $rc; fi\n/bin/busybox cat /proc/modules > /output/modules\n/bin/busybox cp /sys/kernel/btf/vmlinux /output/kernel.btf\n/bin/busybox cp /sys/kernel/btf/scope_fields /output/module.btf\n/bin/busybox rmmod scope_fields > /output/rmmod.stdout 2> /output/rmmod.stderr\nrc=$?\necho $rc > /output/rmmod.rc\nexit $rc\n",
+  "guests": 2,
+  "memory_mib": 2048,
+  "verifier_loads": 0,
+  "scope": "kernel/module BTF and registration compatibility only; not source admission"
+}

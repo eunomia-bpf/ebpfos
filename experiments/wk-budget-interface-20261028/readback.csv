@@ -1,0 +1,13 @@
+check,value
+verdict,PASS
+kernel_type_records,50584
+kernel_type_ID_graphs_equal,True
+module_records,1740
+module_function_records,317
+module_graphs_equal,True
+base_BTF_encoding_bytes_equal,False
+kernel_BTF_headers_equal,False
+KVM_guests,2
+module_loads,2
+module_unloads,2
+source_body_admissions_measured,0

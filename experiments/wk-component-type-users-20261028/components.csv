@@ -1,0 +1,5 @@
+component,members,entries,read_types,write_types,unique_read_layouts,unique_write_layouts,observed_writer_candidates,shared_or_unresolved_write_types,owned_types,owned_types_complete,replaceable,prior_component_fields_unchanged
+operations:fair_sched_class,90,25,19,11,19,11,0,11,0,False,False,True
+operations:ramfs_file_operations,10,8,14,7,13,7,0,7,0,False,False,True
+operations:unix_stream_ops,21,18,22,14,21,13,1,13,0,False,False,True
+subsystem:fs/ramfs,27,1392,6,5,6,5,0,5,0,False,False,True

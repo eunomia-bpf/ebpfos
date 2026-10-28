@@ -2383,3 +2383,57 @@ different configured native image; source records only; no BPF admission or fina
 different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_unix_stream_ops_entry_identities,18,WK,,experiments/wk-component-source-image-20261028/results.csv
 completed real KVM native controls; no component replacement,20261028_operations_network_native_jobs,30,WK,,experiments/wk-component-operations-network-20261028/results.csv
 completed real KVM native/scx_simple controls; policy comparison,20261028_operations_network_SCX_jobs,72,WK,,experiments/wk-component-operations-network-sched-ext-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave9_complete,384,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave9_body_admitted,93,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave9_guest_phase_seconds,1140.9880698462948,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave9_warm_reused,384,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave9_warm_lookup_seconds,20.420611870475113,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave10_complete,384,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave10_body_admitted,82,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave10_guest_phase_seconds,311.5081422198564,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave10_warm_reused,384,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave10_warm_lookup_seconds,17.41211490612477,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
+actual scope; incomplete stays unrecorded,20261028_next4_helper_no_scope_options_body_admissions,0,WK,,experiments/wk-compact-stream-next4-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next4_helper_unrecorded_body_admissions,0,WK,,experiments/wk-compact-stream-next4-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next4_original_no_scope_options_body_admissions,33,WK,,experiments/wk-compact-stream-next4-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next4_original_unrecorded_body_admissions,142,WK,,experiments/wk-compact-stream-next4-20261028/tiers.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave11_complete,384,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave11_body_admitted,80,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave11_guest_phase_seconds,290.4191825427115,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave11_warm_reused,384,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave11_warm_lookup_seconds,18.279144233092666,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave12_complete,384,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave12_body_admitted,71,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave12_guest_phase_seconds,980.1322088045999,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave12_warm_reused,384,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave12_warm_lookup_seconds,16.696080048568547,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
+actual scope; incomplete stays unrecorded,20261028_next5_helper_no_scope_options_body_admissions,0,WK,,experiments/wk-compact-stream-next5-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next5_helper_unrecorded_body_admissions,0,WK,,experiments/wk-compact-stream-next5-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next5_original_no_scope_options_body_admissions,19,WK,,experiments/wk-compact-stream-next5-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next5_original_unrecorded_body_admissions,132,WK,,experiments/wk-compact-stream-next5-20261028/tiers.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_function_identities,47074,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_components,2240,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_observed_types,2829,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_versioned_types,2767,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_unresolved_types,62,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_ambiguous_writer_types,165,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_exact_access_records,185865,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_bulk_access_records,18966,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_may_alias_records_excluded,0,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_types_read,2613,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_types_written,2333,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_component_records_with_candidates,876,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_writer_candidates,5693,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_replaceable_Linux_components,0,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_seconds,425.5940149407834,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_new_kernel_builds,0,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_new_KVM_guests,0,WK,,experiments/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_new_source_admissions,0,WK,,experiments/wk-component-type-users-20261028/results.csv
+actual KVM native registration compatibility; no source body load,20261028_budget_interface_baseline_load_rc,0,WK,,experiments/wk-budget-interface-20261028/results.csv
+actual KVM native registration compatibility; no source body load,20261028_budget_interface_baseline_unload_rc,0,WK,,experiments/wk-budget-interface-20261028/results.csv
+actual KVM native registration compatibility; no source body load,20261028_budget_interface_baseline_module_BTF_bytes,87941,WK,,experiments/wk-budget-interface-20261028/results.csv
+actual KVM native registration compatibility; no source body load,20261028_budget_interface_baseline_guest_lifetime_seconds,6.265866208821535,WK,,experiments/wk-budget-interface-20261028/results.csv
+actual KVM native registration compatibility; no source body load,20261028_budget_interface_budget_load_rc,0,WK,,experiments/wk-budget-interface-20261028/results.csv
+actual KVM native registration compatibility; no source body load,20261028_budget_interface_budget_unload_rc,0,WK,,experiments/wk-budget-interface-20261028/results.csv
+actual KVM native registration compatibility; no source body load,20261028_budget_interface_budget_module_BTF_bytes,87941,WK,,experiments/wk-budget-interface-20261028/results.csv
+actual KVM native registration compatibility; no source body load,20261028_budget_interface_budget_guest_lifetime_seconds,4.151007426902652,WK,,experiments/wk-budget-interface-20261028/results.csv
