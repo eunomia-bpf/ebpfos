@@ -1,0 +1,57 @@
+"""Minimal partitioning follows real IR calls and final native inline copies."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import pytest
+
+from runtime.link.component_version import ComponentVersion
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_minimal_partition_and_single_component_object(tmp_path):
+    source = ROOT/'runtime/tests/minimal_components_source.c'
+    subprocess.run(['clang-18','-g','-O2','-fno-pie','-no-pie',source,
+                    '-o',tmp_path/'native'],check=True)
+    subprocess.run([tmp_path/'native'],check=True)
+    subprocess.run(['clang-18','-g','-O2','-DSOURCE_IR','-emit-llvm','-c',source,
+                    '-o',tmp_path/'source.bc'],check=True)
+    catalog = json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc',tmp_path/'native','--components']))
+    components = catalog['components']
+    joined = next(c for c in components if 'rt_min_a' in c['members'])
+    separate = next(c for c in components if 'rt_min_c' in c['members'])
+    assert len(components) == 2
+    assert set(joined['members']) == {'rt_min_a','rt_min_b','rt_min_bridge','rt_min_noinstr'}
+    assert joined['entry_points'] == ['rt_min_a','rt_min_b']
+    assert joined['replaceable'] and not joined['unbound_entries']
+    assert any(name.endswith(':rt_min_inline') for name in joined['source_functions'])
+    assert separate['members'] == separate['entry_points'] == ['rt_min_c']
+    assert separate['replaceable']
+    # A surviving inline holder missing from the BPF module must not disappear
+    # from the replacement obligation.
+    subprocess.run(['clang-18','-g','-O2','-fno-pie','-no-pie','-DNATIVE_INLINE_HOLDER',
+                    source,'-o',tmp_path/'native-holder'],check=True)
+    incomplete = json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc',tmp_path/'native-holder','--components']))
+    incomplete = next(c for c in incomplete['components'] if 'rt_min_a' in c['members'])
+    assert incomplete['native_only_holders'] == ['rt_min_native_holder']
+    assert not incomplete['replaceable']
+    assert 'rt_min_native_holder' in incomplete['members']
+    assert 'rt_min_native_holder' in incomplete['entry_points']
+    subprocess.run(['clang-18','-g','-O2','-target','bpf' ,'-emit-llvm',
+        '-I'+str(ROOT/'kernel/tools/include/uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
+        '-I/usr/include/x86_64-linux-gnu','-c',ROOT/'runtime/tests/minimal_components.bpf.c',
+        '-o',tmp_path/'input.bc'],check=True)
+    ComponentVersion.build(joined,tmp_path/'input.bc',work=tmp_path/'package',out=tmp_path/'component.o')
+    ir = subprocess.check_output(['llvm-dis-18',tmp_path/'package/component.bc','-o','-'],text=True)
+    definitions = [line for line in ir.splitlines() if line.startswith('define ')]
+    assert len(definitions) == 6
+    assert all('rt_min_c' not in line and '@third(' not in line for line in definitions)
+    assert all('.noinstr.text' not in line for line in definitions)
+    assert sum('section "component/' in line for line in definitions) == 2
+
+    with pytest.raises(subprocess.CalledProcessError):
+        ComponentVersion.build(incomplete,tmp_path/'input.bc',
+                               work=tmp_path/'incomplete',out=tmp_path/'incomplete.o')

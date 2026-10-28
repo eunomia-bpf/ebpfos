@@ -8,6 +8,7 @@ import csv
 import gzip
 import json
 import sys
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,6 +23,20 @@ class Components:
         path = Path(path)
         data = path.read_bytes()
         return cls(json.loads(gzip.decompress(data) if path.suffix == '.gz' else data))
+
+    @classmethod
+    def discover(cls, ir, image, *, work, remarks=(), after_initmem=False):
+        """Partition compiler functions using final native entries and inline copies."""
+        work = Path(work).resolve()
+        work.mkdir(parents=True, exist_ok=True)
+        tool = work/"link-units"
+        subprocess.run([sys.executable, ROOT/"tools/compiler.py", "component-link",
+                        "build-link-units", tool], check=True)
+        command = [tool, Path(ir).resolve(), Path(image).resolve(), "--components",
+                   *map(str, remarks)]
+        if after_initmem:
+            command.append("--after-initmem")
+        return cls(json.loads(subprocess.check_output(command)))
 
     def list(self, *, kind=None):
         return [c for c in self.catalog['components'] if kind is None or c['kind'] == kind]
@@ -74,6 +89,13 @@ class Components:
 def main(arguments=None):
     parser = argparse.ArgumentParser(description='Manage component catalogs, BPF objects and entry links.')
     commands = parser.add_subparsers(dest='command', required=True)
+    discover = commands.add_parser('discover')
+    discover.add_argument('--ir', type=Path, required=True)
+    discover.add_argument('--image', type=Path, required=True)
+    discover.add_argument('--work', type=Path, required=True)
+    discover.add_argument('--out', type=Path, required=True)
+    discover.add_argument('--remarks', type=Path, action='append', default=[])
+    discover.add_argument('--after-initmem', action='store_true')
     listing = commands.add_parser('list')
     listing.add_argument('--catalog', type=Path)
     listing.add_argument('--kind')
@@ -124,6 +146,10 @@ def main(arguments=None):
     unlink.add_argument('--link-pin', type=Path, required=True)
     unlink.add_argument('--library', type=Path)
     args = parser.parse_args(arguments)
+    if args.command == 'discover':
+        Components.discover(args.ir, args.image, work=args.work, remarks=args.remarks,
+                            after_initmem=args.after_initmem).write(args.out)
+        return
     if args.command == 'update' and args.migration_component and not args.migration_version_pin:
         parser.error('--migration-component requires --migration-version-pin')
     from runtime.link.component_version import ComponentVersion, ComponentLink

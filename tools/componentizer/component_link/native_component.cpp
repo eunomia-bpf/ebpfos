@@ -46,7 +46,10 @@ static int packageIR(const char *catalog, const char *input, const char *output)
     StringRef section = function.getSection();bool native = section.consume_front("component.native/");
     if (native) section = section.split('/').first;
     else if (!section.consume_front("component/")) continue;
-    if (!members.count(section.str())) {errs()<<"extra component program\n";return 2;}
+    if (!members.count(section.str())) {
+      // Another component's ABI root is not a program in this object.
+      function.deleteBody();function.setSection("");continue;
+    }
     if (entries.count(section.str())) {
       if (!roots.emplace(section.str(),&function).second) return 2;
       if (native) nativeEntries.insert(section.str());
@@ -61,6 +64,7 @@ static int packageIR(const char *catalog, const char *input, const char *output)
     if (nativeEntries.count(name)) continue;
     auto *function = module->getFunction(name);
     if (!function || function->isDeclaration()) {errs()<<"missing member body: "<<name<<"\n";return 2;}
+    if (!entries.count(name) || roots[name] != function) function->setSection("");
     function->setLinkage(GlobalValue::ExternalLinkage);
     function->removeFnAttr(Attribute::AlwaysInline);function->addFnAttr(Attribute::NoInline);
     if (auto *s = function->getSubprogram();s && s->isLocalToUnit()) {
@@ -72,6 +76,15 @@ static int packageIR(const char *catalog, const char *input, const char *output)
       ValueToValueMapTy map;map.MD()[s]=TrackingMDRef(replacement);
       RemapFunction(*function,map,RF_IgnoreMissingLocals);
     }
+  }
+  // Keep other components behind their existing imported declarations. Their
+  // bodies must not be emitted as unrelated resident subprograms.
+  std::set<Function *> programs;
+  for (auto &[name,function] : roots) programs.insert(function);
+  for (auto &function : *module) if (!function.isDeclaration() &&
+      !members.count(function.getName().str()) && !programs.count(&function)) {
+    function.deleteBody();function.setSection("");
+    function.setLinkage(GlobalValue::ExternalLinkage);
   }
   if (verifyModule(*module,&errs())) return 2;
   std::error_code error;raw_fd_ostream file(output,error);if (error) return 2;

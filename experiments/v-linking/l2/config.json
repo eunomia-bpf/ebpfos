@@ -1,0 +1,12 @@
+{
+  "item": "L2",
+  "status": "partial; whole-image packaging blocked",
+  "inputs": "/workspaces/v-inputs/l2",
+  "raw": "results/v-l2",
+  "image": "/workspaces/v-inputs/l1/bzImage",
+  "source": "runtime/tests/minimal_functions.h",
+  "compiler": "Clang/LLVM 18.1.3",
+  "scope": "real IR/native component partition and real KVM entry transactions; no whole-image or verification-closure claim",
+  "blocker": "Whole-image compiled dependency and logical-ABI preparation remains incomplete in WK W2; automatic native-only inline holders remain explicit blocked members.",
+  "blocker_evidence": "experiments/wk-whole-kernel/entry-preparation-final-20261027/whole-image.csv"
+}

@@ -58,12 +58,14 @@ static json::Array strings(const std::set<std::string> &values) {
  json::Array out;for (auto &value:values)out.push_back(value);return out;
 }
 struct Native {std::string name,section;uint64_t address,size;};
+#include "minimal_components.h"
 int main(int argc,char **argv) {
  if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...]\n";return 2;}
  std::vector<std::string> recordPaths;
  std::map<std::string,std::vector<std::string>> recordInputs;
- bool afterInitmem=false;
+ bool afterInitmem=false,components=false;
  for(int index=3;index<argc;++index) {
+  if(StringRef(argv[index])=="--components") {components=true;continue;}
   if(StringRef(argv[index])=="--after-initmem") {afterInitmem=true;continue;}
   if(StringRef(argv[index])!="--inline-input") {recordPaths.emplace_back(argv[index]);continue;}
   if(index+2>=argc){errs()<<"inline input requires a record and its compiler input\n";return 2;}
@@ -402,6 +404,10 @@ int main(int argc,char **argv) {
  for(auto &n:natives){
   std::string kind="missing_entry";uint64_t site=0;
   if(n.section==".init.text"||n.section==".exit.text")kind="discarded_text";
+  else if(n.section==".noinstr.text" ||
+    (globals.count("__noinstr_text_start") && globals.count("__noinstr_text_end") &&
+     n.address>=globals["__noinstr_text_start"][0].address &&
+     n.address<globals["__noinstr_text_end"][0].address))kind="noinstr";
   else if(reservations.count(n.address+4)){site=n.address+4;kind="reserved_instruction";}
   else if(reservations.count(n.address)){site=n.address;kind="reserved_instruction";}
   else {auto i=ftrace.lower_bound(n.address);if(i!=ftrace.end()&&*i-n.address<=4){site=*i;kind="ftrace";}}
@@ -456,7 +462,9 @@ int main(int argc,char **argv) {
    {"unresolved_inline_records",int64_t(recordUnresolved[key])},
    {"native_definitions",strings(definitions[key])},{"native_copies",strings(owners)}});
  }
- outs()<<formatv("{0:2}\n",json::Value(json::Object{{"schema",3},
+ json::Object catalog;
+ if(components)catalog=minimalComponents(*module,functions,entries,assemblySymbols.references,!assemblySymbols.parseFailed);
+ json::Object result{{"schema",3},
   {"llvm_definitions",int64_t(roots.size())},
   {"functions",std::move(functions)},{"entries",std::move(entries)},
   {"inline_ranges",int64_t(inlineDies)},{"unresolved_native_ranges",int64_t(unresolvedRanges)},
@@ -469,5 +477,7 @@ int main(int argc,char **argv) {
   {"unresolved_inline_record_owners",int64_t(unresolvedRecordOwners)},
   {"inline_record_failures",std::move(recordFailures)},
   {"ir_instructions_without_location",int64_t(missingLocations)},
-  {"scope","Source-derived preparation inventory; observed provenance is not a complete live-frame or source-dependency proof."}}));
+  {"scope","Source-derived preparation inventory; observed provenance is not a complete live-frame or source-dependency proof."}};
+ for(auto &field:catalog)result[field.first]=std::move(field.second);
+ outs()<<formatv("{0:2}\n",json::Value(std::move(result)));
 }

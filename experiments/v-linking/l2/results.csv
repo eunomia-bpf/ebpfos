@@ -1,0 +1,7 @@
+item,step,status,result,raw
+L2,host-first,failed,LLVM IR section assertion used C syntax; fixed test expression,results/v-l2/host.log
+L2,kvm-first,failed_after_transaction,all transaction checks passed; module unload raced asynchronous retirement; added bounded unload retry,results/v-l2/guest
+L2,kvm-second,passed,two components; five BPF members; three entry programs; joined update/pin/detach; original native values restored,results/v-l2/guest02
+L2,whole-image,blocked,WK W2 compiled dependency and logical ABI entry preparation incomplete; Native-only inline holders cannot be silently omitted,experiments/wk-whole-kernel/w2/config.json
+L2,missing-native-inline-holder,passed,Native-only holders remain required members and entries; incomplete BPF object preparation refuses,results/v-l2/host03.log
+L2,make-test,passed,1558 host passed;5 skipped;53 guest deselections;346 compiler passed;201 unsupported; later Native-holder packaging test also passed,results/v-l2/make-test.log
