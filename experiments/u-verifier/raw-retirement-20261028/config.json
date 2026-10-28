@@ -1,0 +1,43 @@
+{
+  "retirement": {
+    "published_commit": "9a967459ed7f6f7af68222af9b45ec149f2879a5",
+    "retired": 1793159288.3320253,
+    "completed_compiler_prefix_pairs": 1282,
+    "completed_stage_folders_removed": 2564,
+    "completed_stage_file_bytes": 13693033,
+    "active_result_stream_retained": true,
+    "inputs_retained": "/workspaces/u-inputs/priority4-20261027/percpu/inputs",
+    "stopped_worker_pid": 2388256,
+    "E_raw_directory_removed": "results/u-E-20261028",
+    "E_raw_file_bytes": 128971465
+  },
+  "earlier": [
+    {
+      "raw": "/workspaces/repository/results/u-priority4-20261027",
+      "pushed_evidence": [
+        "293862c37eff4869bc716fd9ec49c606c1d7021b",
+        "5e8a79d28e974b05e7a71617610812ce2955606f",
+        "b066612c4bd8a8025343f434184665ff131c3992"
+      ],
+      "deleted": 1793158686.7191327
+    },
+    {
+      "raw": "/workspaces/repository/results/u-low-level-20261027",
+      "pushed_evidence": [
+        "6d7cbad2f27f1a0ce962028875192e542983fd3b"
+      ],
+      "deleted": 1793158686.9054391
+    },
+    {
+      "raw": "/workspaces/repository/results/u-wave38-20261027",
+      "pushed_evidence": [
+        "60026b2054d9946260ee79a3e95570fff4e98f7f"
+      ],
+      "deleted": 1793158687.0770102
+    }
+  ],
+  "retained_inputs": "/workspaces/u-inputs",
+  "active_worker": "/workspaces/u-inputs/percpu-20261028/resume.json",
+  "disk_condition": "Coordinator 03:25: no new outputs above 1 GB until the hourly check reports more than 30 GB free",
+  "measurement": "Known byte counts are regular-file lengths; no allocated-disk-space claim is made for earlier deleted runs."
+}
