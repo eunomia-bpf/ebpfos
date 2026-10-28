@@ -53,8 +53,9 @@ addresses. Its command lemma shows the transported update is a raw physical
 load/store, with identical results. Layout epochs require all threads to be
 outside operations and install relocated code together with memory. This is
 an extension for field relocation, not a proof of the BTF migration generator.
-Added/deleted fields, width changes, selective per-type epochs and first-access
-migration remain open. Object method/layout lifetime and code retention now
+General added/deleted-field and width-change generators, selective per-type
+epochs and first-access migration remain open; the retained-state/default-field
+instance in `Transfer.lean` is checked. Object method/layout lifetime and code retention now
 have a separate creation/draining extension in `Core/Objects.lean`; physical
 allocation, byte initialization and allocator reuse still need instance proofs. Core object
 bindings are fixed for the modeled object lifetime.
@@ -113,7 +114,7 @@ The following modules extend the original foundation without adding checks to
 | `Core/Trust.lean` | `promoted_coverage` removes the assumption for a newly proved component. `verified_with_environment` states the surrounding-code contract; `unverified_environment_counterexample` refutes an unconditional whole-system claim. |
 | `Core/Linearization.lean` | `switch_linearizability` refines interleaved staged invocation/preparation/commit/response histories to an atomic switch specification. This is a protocol model, not a text-patching implementation proof. |
 | `Core/Transfer.lean` | Generic transfer preserves decoded state; one-step simulations lift to traces. Concrete field addition initializes its default and preserves retained future histories; `private_field_history` allows arbitrary changes to the new private field while preserving the old retained-state history; the earlier module covers reversible address relocation. |
-| `Core/Verified.lean` | `verified_tier_end_to_end` transports actual execution through an explicit compiler/verifier bridge, retaining memory safety and running-system guarantees under stated tier contracts. The Linux bridge is not yet supplied. |
+| `Core/Verified.lean` | `verified_tier_end_to_end` transports actual execution through an explicit compiler/verifier bridge, retaining memory safety and running-system guarantees under stated tier contracts. The general Linux bridge remains open; the restricted scalar instruction/entry bridge below is checked. |
 
 The updated observation includes the scope on completion events, so a scope
 trace is an ordinary filter of the original history. Local certificates are

@@ -289,6 +289,18 @@ node/version/response trace refinement for finite and infinite request
 histories (Replacement.Rolling.Versioned.versioned_trace_equivalence and
 infinite_versioned_consistency). These additions do not prove native
 allocation, C field initialization, general compilation or Linux weak memory.
+The joined evolution development now removes the earlier separation between
+code-family admission, object lifetime and staged switches.
+Replacement.Evolution.composition and infinite_composition use one running
+binding store and preserve typed ownership, currently admitted representations,
+fixed-operation histories and atomic switch histories with explicit object
+lifecycle interference. New providers establish their invariant on current
+data; unproposed code needs no initial invariant. Captured checkpoint ownership
+also derives an actual prepared return after these mixed histories
+(Replacement.Evolution.return_after_evolution). The plugin supplies a concrete
+live-call admission/read/retention prefix; the scalar family supplies its
+admission obligations from actual LLVM/ELF proof data. Native extraction,
+boundary, ownership and compiler/JIT contracts remain explicit.
 Binding isolation is not heap isolation; exactness of an eligible inverse does
 not establish eventual eligibility. Controller bounds count scheduled work
 after boundaries, not arbitrary scheduler or source waits. The development's
@@ -399,6 +411,11 @@ instance preserves the old reader's contract and request version through
 node-local changes, with exact version-labelled live/reference traces, without
 implying consensus or partition-tolerant liveness.
 The in-process instance is distinct and retains direct shared-memory access.
+The combined theorem permits the admitted family to grow during the same
+object and switch history, rather than proving each mechanism for disconnected
+state. Its atomic reference permits object-only lifecycle publication;
+process/global factory changes still use commit. Retained return derives saved
+code residency from cold ownership while preserving the current population.
 Its typed lifetime model connects method selection to a surviving object's
 layout, while ordinary reference ownership permits transfer and final draining.
 Returning the factory preserves objects created since capture. This is part of

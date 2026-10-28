@@ -19,7 +19,9 @@ safe return to retained configurations. The Lean development proves scoped trace
 non-interference, local two-version composition with live admission, conditional rollback
 availability and bounded controller progress. An object extension proves
 creation, retained method/layout compatibility, ownership transfer and draining;
-factory return preserves objects born after the checkpoint. It also proves a staged
+factory return preserves objects born after the checkpoint. A single evolving
+machine joins live code admission, typed object lifetimes, dependency leases
+and staged switches over the running bindings. It also proves a staged
 switch-history refinement, transfer simulations and a conditional
 verified-tier endpoint. A resource-parametric result also covers storage and
 messages, including version-labelled rolling-request traces; native object,
@@ -279,9 +281,46 @@ Freshness derives the absence of active users and dependent consumers; it does
 not ask the allocator to perform those checks. The object-world finite and
 infinite forms are \lean{Replacement.Objects.running_system} and
 \lean{Replacement.Objects.infinite_running_system}. These quantify over a
-certified provider family; the earlier admission results separately treat
-growth of that family. The theorems do not silently identify the object world
-with the staged controller or with a physical migration implementation.
+certified provider family. The joined result below also permits growth of that
+family during the same object and switch history. Physical migration retains
+its separately stated simulation model.
+
+\section{One evolving running system}
+The combined machine contains an object world, dependency leases, the currently
+admitted providers and private switch requests. The request map contains no
+second binding table: its switch view is computed from the running table.
+An admission loads a provider, checks its invariant on current data and supplies
+its own and peer certificates. Ordinary transitions reuse the existing family.
+Only newborn objects need a new method/layout certificate.
+
+The atomic switch specification permits explicit object-only publication
+between controller steps. This accounts for creation and final removal without
+mistaking them for factory switches. It cannot supply a process/global factory
+change (\lean{Replacement.Evolution.factory_change_is_commit}); those changes
+use the reference machine's commit rule. Ordinary memory effects remain
+interleaved in the operation projection.
+
+\begin{theorem}[Combined evolution]
+\lean{Replacement.Evolution.composition}.\\
+From a well-formed evolving state, every admitted finite history preserves
+dependency and call lifetime, typed object layouts, all currently admitted
+representation invariants and their local certificates. The same history has
+fixed-configuration operation traces, an atomic switch trace with explicit
+object-lifecycle interference, and each scope's isolated trace.
+The explicit infinite-stream result is
+\lean{Replacement.Evolution.infinite_composition}.
+\end{theorem}
+The initial invariant ranges over initially admitted code. Future providers
+establish their invariant when admitted, rather than assuming it before
+proposal. \lean{Replacement.Evolution.backward_acceptance} keeps an earlier
+reader's invariant on current data through later admissions.
+\lean{Replacement.Evolution.selected_layout} preserves the layout expected by
+a selected method after such histories.
+Private controller transitions are constructible while calls run
+(\lean{Replacement.Evolution.protocol_available}); a ready request can commit
+an actual admitted publication
+(\lean{Replacement.Evolution.publication_available}). Neither construction
+takes fixed-view execution or whole-system preservation as a step premise.
 
 \section{Switch histories, progress and return}
 A staged switch has an invocation, private preparation steps, one commit or
@@ -363,6 +402,27 @@ object's entries and keeps the current heap.
 \end{theorem}
 Code retirement still obeys residency and ownership. Neither final removal nor
 factory return reverses completed application work.
+
+\begin{theorem}[Retained return after combined evolution]
+\lean{Replacement.Evolution.captured_retention} derives checkpoint code
+residency through mixed admission, object and switch histories. Its cold
+ownership relation keeps code, loads code, or retires a provider absent from
+the held checkpoint. The infinite preservation statement is
+\lean{Replacement.Evolution.infinite_retention}.
+At affected boundaries, after affected dependency leases release, a prepared
+inverse request has an actual successful switch
+(\lean{Replacement.Evolution.return_after_evolution}). It preserves current
+data, object descriptors and references, layout validity, required runnable
+entries and untouched bindings.
+\end{theorem}
+The checkpoint is captured from the running table at the start of its held
+episode; later captures can start new episodes. Saved scope and provider facts
+follow from capture and monotone admission. They are not assumed as target
+safety. Newborn required entries remain framed. The ownership rules describe
+existing cold program references, not added ordinary-call counters.
+\lean{Replacement.Evolution.abort_available} constructs private abort in one
+step even while object calls remain active. Scheduled preparation bounds above
+still exclude scheduler stutters, source waits and eventual quiescence.
 
 \section{State transfer and the executing-code interface}
 A representation decodes concrete state into an abstract accepted state and
@@ -470,6 +530,18 @@ The generated family has a checked certificate
 contracts (\lean{Replacement.EBPFOS.CertifiedLeaves.deployed_local_contracts}).
 These hold for arbitrary accepted data, rather than sampled return values.
 
+\begin{theorem}[Certified scalar admission and evolution]
+\lean{Replacement.EBPFOS.Evolving.certified_admission} discharges admission's
+own/peer obligations from the deployed LLVM/ELF certificate family and constructs
+each entry's complete instruction run and source command.
+\lean{Replacement.EBPFOS.Evolving.certified_evolution} applies the combined
+running-system theorem from initial structure, ownership, published membership
+and accepted data, under the actual cold-transition contract.
+\end{theorem}
+This preserves the restricted scalar fragment and its extraction/native
+interfaces; it does not assert source refinement for every operations-table
+body or discharge an arbitrary native transition.
+
 The native-callable global subprograms retain the Linux entry names. Separate
 load anchors make them reachable to the normal verifier; the entry link calls
 the named subprogram directly, so those anchors add no call to the patched
@@ -527,6 +599,21 @@ keeps the new one usable. A subsequent construction uses the old factory.
 The model's factory entry denotes selection metadata, and logical addresses
 encode object identity and layout. C allocation, constructor initialization and
 field lowering remain explicit native contracts.
+
+\begin{theorem}[Admission during an old object call]
+\lean{Replacement.Plugin.Evolving.new_code_during_old_call} constructs
+admission of generation-two factory and object code while an old object call
+remains active. Neither new provider belonged to the initial admitted family.
+The old method still performs its direct field read
+(\lean{Replacement.Plugin.Evolving.old_read_after_admission}).
+The same prefix derives saved-factory residency
+(\lean{Replacement.Plugin.Evolving.saved_factory_retained}).
+\lean{Replacement.Plugin.Evolving.continuing_guarantees} covers arbitrary
+admitted continuations in the joined model.
+\end{theorem}
+The checked prefix and continuation theorem are distinct from extraction of
+a C execution. The native host's factory return and overlapping layouts retain
+the platform contracts above.
 
 \paragraph{Distributed rolling upgrade.}
 \lean{Replacement.Rolling.rolling_composition} instantiates resource

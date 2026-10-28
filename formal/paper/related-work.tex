@@ -69,6 +69,11 @@ The contribution supported here is a joint contract for the running system:
 scoped operation configurations, private-memory refinement, mutual accepted
 representations, typed object lifetime, staged switches, retained return and
 explicit mixed trust.
+The joined evolution theorem also lets the provider family grow during object
+lifetimes and staged switch episodes, over one running binding store. New code
+establishes its invariant on current data; captured ownership derives retained
+return after the mixed history. Atomic switch refinement includes explicit
+object-lifecycle interference rather than hiding it in another table.
 Local two-version checks are its proof method. The resource interpretation
 shows what part survives outside shared memory. Existing work supplies
 substantial foundations for each ingredient. The larger implemented result

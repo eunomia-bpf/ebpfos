@@ -21,6 +21,13 @@ host also exercises differing layouts. Native allocation, field initialization
 and ownership extraction stay explicit contracts. The distributed section names
 finite and infinite proofs for exact node/version/response traces.
 
+The joined evolution theorem now covers a growing admitted code family,
+typed object lifetimes, dependency leases and staged switches over the same
+binding store. Checkpoint ownership derives retained return after those mixed
+histories. The plugin supplies a live-call admission/read/retention prefix;
+the deployed scalar family discharges its admission obligations from LLVM/ELF
+certificates. Object lifecycle interference is explicit in the atomic reference.
+
 The related-work section uses RELWORK's supplied primary-source assessment,
 including its reading limits. `related-work.md` preserves the handoff. The
 host repository's `docs/related-work/` contains the search rounds and full table.
