@@ -9,8 +9,8 @@ subsystems. See [components](../../docs/design/components.md) and
 The BPF-object loader implements global entry links and cgroup attachments
 for syscall entry points. Native descriptors and verified members can share
 one object. Operations maps supply per-object binding for the supported creation paths.
-The lifetime controls use real files and inodes. Socket and scheduler consumers
-still require their own execution coverage.
+The lifetime controls use real files, inodes and sockets. Scheduler-class
+consumers still require their own execution coverage.
 The [execution report and CSVs](../../experiments/rt-linking/component-objects-20261027/analysis.md)
 cover an automatically discovered, two-method scalar fixture. The Linux catalog
 continues to report zero replaceable components until owned types and final
@@ -160,3 +160,12 @@ descriptors. Inode creation reserves selection until its actual operations
 table is known. The owner then retains only the matching map, releasing the
 temporary selection sets. Unrelated inodes therefore do not keep component
 modules alive. Existing selected inodes keep their map until destruction.
+
+The [socket controls and CSVs](../../experiments/rt-linking/component-socket-20261028/analysis.md)
+load a proto_ops version containing verified scalar getsockopt/shutdown members
+and a staged native release member. The native member frees the actual socket
+state; it is required alongside the verified members in the same object and
+operations map. Original native cleanup code must already be installed before
+its descriptor is loaded. The command reports one staged member for each such
+version. These controls cover a custom protocol fixture; complete Linux protocol
+source/type checks and accept/socketpair inheritance are still pending.

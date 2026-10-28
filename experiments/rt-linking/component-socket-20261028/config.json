@@ -1,0 +1,14 @@
+{
+  "raw": "results/rt-component-socket-20261028-01",
+  "inputs": "/workspaces/rt-inputs/component-socket-20261028",
+  "network_image_source": "results/wk-component-operations-network-image-20261028/inputs",
+  "kernel_commit": "a4e399d76e760990ca550671a94cc2a56f90f978",
+  "kernel_builds": 0,
+  "kernel_changes": 0,
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "guest_starts": 6,
+  "failed_guests": 0,
+  "host_controls": 11,
+  "scope": "custom socket protocol fixture; two verified scalar members and one staged native cleanup member; no Linux-source admission"
+}

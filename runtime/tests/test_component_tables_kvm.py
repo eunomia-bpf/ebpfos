@@ -21,7 +21,8 @@ def test_component_table_commands(request, tmp_path):
 
 
 def run_table_commands(request, tmp_path, inputs, *, kind='file'):
-    module = 'component_inode_fixture' if kind == 'inode' else 'component_object_fixture'
+    module = {'file':'component_object_fixture', 'inode':'component_inode_fixture',
+              'socket':'component_socket_fixture'}[kind]
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
     assert image and output
@@ -35,13 +36,13 @@ def run_table_commands(request, tmp_path, inputs, *, kind='file'):
         memory = subprocess.check_output(['free', '-g'], text=True)
         (raw/'memory.txt').write_text(memory)
         assert int(memory.splitlines()[1].split()[-1]) >= 6
-        setup = '' if kind == 'file' else '''/bin/busybox mkdir -p /mnt/component
+        setup = '' if kind != 'inode' else '''/bin/busybox mkdir -p /mnt/component
 /bin/busybox mount -t rt-component-inode none /mnt/component > /output/mount.stdout 2> /output/mount.stderr
 mount_rc=$?
 echo "$mount_rc" > /output/mount.rc
 if [ "$mount_rc" != 0 ]; then exit "$mount_rc"; fi
 '''
-        teardown = '' if kind == 'file' else '''/bin/busybox umount /mnt/component > /output/umount.stdout 2> /output/umount.stderr
+        teardown = '' if kind != 'inode' else '''/bin/busybox umount /mnt/component > /output/umount.stdout 2> /output/umount.stderr
 echo "$?" > /output/umount.rc
 '''
         launch = '''/bin/busybox ln -s busybox /bin/sh
