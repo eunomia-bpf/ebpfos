@@ -1,5 +1,40 @@
 # F3: three running-system instances
 
+The joined instances are merged in `8085f62ba3d6bd84b423818a5f125ed4ede9b41e`
+and `a51b6fb12a271002f1636e52afaab59a9e4312b4`. The plugin starts with only
+generation one admitted and an old live object. A checked prefix begins an old
+call, admits new factory and object code while it remains active, and permits
+its original direct read afterward. The new code is absent from the initial
+admitted family. The same prefix obeys checkpoint ownership, deriving residency
+of its saved old factory. Arbitrary admitted continuations have the joined
+fixed-operation and atomic-switch projections over the actual binding store.
+
+The eBPFOS deployed scalar family discharges admission's own/peer obligations
+from its LLVM/ELF certificates and constructs complete instruction runs and
+source commands. Its joined running-system theorem requires only initial
+structure, ownership, published membership and accepted data, plus actual cold
+transitions under the stated native contracts. The rule map names loading,
+object ownership, prepared publication, retirement and inverse-return code.
+This is not an arbitrary-body compiler or native lifecycle proof. The existing
+storage/message rolling instance remains resource-based, with its exact
+node/version/response traces and explicit native implementation boundary.
+
+`make formal` passes. The full repository suite passes in
+`results/formal-evolution-theory/make-test.log`: 1,566 host tests, five skips,
+60 deselections, 346 supported lit passes and 201 unsupported. These changes
+are Lean definitions/proofs and instance documentation; host/compiler paths
+remain unchanged. The complete accepted project builds in KVM, and native
+object-host and distributed-worker executions pass, under
+`results/formal-evolution-instances-accepted/`. The earlier source also passes
+under `results/formal-evolution-instances/`. One guest was started prematurely
+with missing Lean type annotations; its real failure remains in
+`results/formal-evolution-instances-final/` and its source archive is retained.
+The corrected host and guest builds pass; no failed build is credited.
+
+The earlier actual verified scalar and object-table kernel executions below
+remain separate implementation evidence. No new kernel behavior or C-to-Lean
+bridge is inferred from the new proof builds.
+
 The object-lifetime and distributed-trace extension is merged in
 `e1d94289263684655ffb0d782755146275a6b21e`. The plugin instance constructs
 creation under an old factory, a factory change, and creation with a different
