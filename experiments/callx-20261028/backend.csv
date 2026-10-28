@@ -1,0 +1,6 @@
+compiler,cpu,return_code,emits_callx,fork_patch_needed
+Ubuntu LLVM 18.1.3,generic,0,True,False
+Ubuntu LLVM 18.1.3,v1,0,True,False
+Ubuntu LLVM 18.1.3,v2,0,True,False
+Ubuntu LLVM 18.1.3,v3,0,True,False
+Ubuntu LLVM 18.1.3,v4,0,True,False
