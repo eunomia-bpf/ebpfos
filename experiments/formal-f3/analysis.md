@@ -1,5 +1,42 @@
 # F3: three running-system instances
 
+The mixed-trust instance extension is merged in
+`6b82b2a037423f6e8c8a56025c5794088be0dbc7`. `Instances/EBPFOS/MixedTrust.lean`
+puts the actual exported scalar bodies beside an arbitrary native body
+relation. It derives checked own/directed-peer contracts and checked effect
+pairs from the scalar semantics, connects each verified leaf to its complete
+LLVM/ELF instruction execution, and requires only still-unchecked native
+contracts at initialization. The compiled-body classification is fixed
+independently of proof tiers. It is not a runtime branch or a general bridge
+for native code.
+
+`Instances/PluginHost/MixedTrust.lean` promotes the old object's method in the
+proof metadata, executes the real forward factory episode and new-layout
+birth, then constructs the complete four-transition return. The old method
+remains verified and its peer native; both descriptors and direct-read values
+survive. A separate statement shows that the directed writer preservation
+obligation becomes checked while a native-peer effect pair still needs its
+contract. These are proofs for the abstract read-only host body, not a
+mechanized C allocator or compiler bridge.
+
+The eBPFOS rule map names kernel tier reporting, scalar proof export and cold
+publication/return code, with their exact undischarged premises. The distributed
+instance keeps its resource/storage/message contracts and native transport
+assumptions; shared-memory proof promotion establishes no TCP or durability
+property. No literature search, native example code or kernel runtime path was
+changed by this extension.
+
+`make formal` passes. The full root suite remains the completed run under
+`results/formal-local-trust-endpoint/make-test.log`: 1,574 host tests, six
+skips, 65 deselections, 346 supported lit cases and 201 unsupported. Subsequent
+owned changes are proofs and documentation. The final proofs and native
+object-host/TCP rolling examples pass together in real KVM under
+`results/formal-mixed-trust-instances/instances/`, with
+`formal=0 object_host=0 rolling=0` in status.txt.gz. trust-config.json retains
+the source/toolchain/native-binary recipe. Earlier actual scalar and generated
+kernel object-table executions retain their separate evidence below; the new
+proofs do not expand the scope of those experiments.
+
 The complete-episode instances are merged in
 `c5cbe789eb6486503ded17cfa244aea78f0c71f1`. The plugin constructs a real
 forward factory invocation, preparation, publication, new-layout object birth
