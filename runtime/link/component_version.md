@@ -314,7 +314,13 @@ journal ioctl or separate control interface is introduced.
 Added scalar fields of static objects can be lowered by
 `migrate/side_fields.cpp` before the ordinary native storage binder and component
 packager. `load(previous=old)` shares only `.data.side.*` maps with compatible
-integer BTF; new fields keep their initializer. Retained fields stay in the
+integer BTF; a pinned previous version also supplies its maps through the
+programs' map IDs and their full DATASEC names. Map BTF remains the original
+map's BTF after several generations. New fields keep their initializer.
+Same-layout entry-link updates refuse a fresh map for an existing side field;
+this includes generated operations-table methods, using their native BTF field
+indices. A validated migration epoch may replace the representation. These are
+cold publication checks. Retained fields stay in the
 native allocation. The loader checks the module binding at load time and
 carries the compiler's original write tags to each final function before
 verification. Attachment BTF supplies module field IDs; ordinary vmlinux

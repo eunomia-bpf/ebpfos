@@ -12,7 +12,11 @@ function BTF tags only after resolving the original allocation. The component
 loader binds those tags to final `func_info` owners before verification.
 
 `ComponentVersion.load(previous=old)` reuses the added-field maps before load;
-retained fields are never copied into maps. The key uses the final native
+retained fields are never copied into maps. The previous version can be
+reopened from program pins; the loader recovers full DATASEC names from each
+map's own BTF. Entry-link publication checks that common side fields share
+one map across entries and operations methods, and across a same-layout update.
+The key uses the final native
 object symbol and field, within the loaded module, and map BTF checks scalar
 representation. Existing program/module references retain static storage.
 Dynamic objects still need allocation/free integration; this does not complete

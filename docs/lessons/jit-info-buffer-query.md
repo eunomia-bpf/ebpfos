@@ -76,3 +76,10 @@ The [October17 native reference family/diagnostics](../../experiments/p-asm-file
 The [October17 native context integration/attempts](../../experiments/p-asm-files/native-context-registration-20261017/analysis.md) recurs in a diagnostic JIT reader:replaying the sizing result with only two allocated outputs stops both context controls at driver rc2. Its errno was not logged,so no numeric errno is claimed. Independent copy/lifetime/scheduler checks pass. A fresh zeroed request containing only the owned JIT buffer and one symbol slot repairs both29/59-byte exports;the completed context rerun and derived-image run pass. Keep returned descriptive counts separate from the next request’s owned capacities.
 
 The [October20 WK no-op call readback/CSV](../../experiments/eval/witnessed-void-20261020/analysis.md) repeats the query failure: a size result carried unrequested counts into the next call, which returns EFAULT. A fresh zeroed request names only allocated instruction, symbol, function-length and function-info arrays. The corrected KVM readback returns155 caller bytes and22 source bytes, with the ordinary source call retained. Earlier failed reader boots remain separate from four priced native/BPF boots under `results/wk-witnessed-void-20261020-01/jit*/`; matching constant outputs alone are not call-engagement evidence.
+
+The V static side-field pin recovery repeats this in
+`results/v-l5-pinned/guest`: replaying the sizing result while requesting only
+map IDs returns EFAULT. A fresh `bpf_prog_info` with only `nr_map_ids` and
+`map_ids` retrieves the maps without requesting absent instruction, tag or
+line buffers. `results/v-l5-pinned/guest02` then passes the pinned-version
+state recovery; later runs also exercise publication refusal for fresh state.

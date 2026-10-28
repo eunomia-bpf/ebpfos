@@ -200,29 +200,85 @@ static const struct btf_type *side_scalar(const struct btf *btf,uint32_t id,uint
     btf_int_bits(scalar)!=scalar->size*8)return NULL;
  return scalar;
 }
+/* Pinned programs retain their used maps. Recover the complete DATASEC
+ * name from map BTF; kernel map names alone are truncated to 15 bytes.
+ */
+static int pinned_side_map(const struct rt_component_version *version,const char *name,int *owner)
+{
+ int found=-ENOENT;uint32_t found_id=0;
+ for(size_t m=0;m<version->count;++m) {
+  if(!version->members[m].entry)continue;
+  int program=version->members[m].fd,error;
+  struct bpf_prog_info info={};uint32_t size=sizeof(info);
+  error=bpf_prog_get_info_by_fd(program,&info,&size);if(error){if(found>=0)close(found);return error;}
+  uint32_t *ids=calloc(info.nr_map_ids,sizeof(*ids));
+  if(info.nr_map_ids&&!ids){if(found>=0)close(found);return -ENOMEM;}
+  info=(struct bpf_prog_info){.nr_map_ids=info.nr_map_ids,.map_ids=(uintptr_t)ids};
+  size=sizeof(info);error=bpf_prog_get_info_by_fd(program,&info,&size);
+  if(error){free(ids);if(found>=0)close(found);return error;}
+  for(uint32_t n=0;n<info.nr_map_ids;++n) {
+   int fd=bpf_map_get_fd_by_id(ids[n]);if(fd<0){error=fd;break;}
+   struct bpf_map_info map={};uint32_t bytes=sizeof(map);
+   error=bpf_map_get_info_by_fd(fd,&map,&bytes);if(error){close(fd);break;}
+   struct btf *types=map.btf_id?btf__load_from_kernel_by_id(map.btf_id):NULL;
+   error=libbpf_get_error(types);if(error){close(fd);break;}
+   const struct btf_type *section=types?btf__type_by_id(types,map.btf_value_type_id):NULL;
+   int matches=section&&btf_is_datasec(section)&&!strcmp(name,btf__name_by_offset(types,section->name_off));
+   btf__free(types);
+   if(!matches){close(fd);continue;}
+   if(found>=0&&found_id!=map.id){close(fd);error=-EXDEV;break;}
+   if(found>=0)close(fd);
+   else {found=fd;found_id=map.id;*owner=program;}
+  }
+  free(ids);if(error){if(found>=0)close(found);return error;}
+ }
+ return found;
+}
+static int side_module(int program,char **out)
+{
+ struct bpf_prog_info info={};uint32_t size=sizeof(info);
+ int error=bpf_prog_get_info_by_fd(program,&info,&size);if(error)return error;
+ if(!info.attach_btf_obj_id)return -EINVAL;
+ int fd=bpf_btf_get_fd_by_id(info.attach_btf_obj_id);if(fd<0)return fd;
+ char name[256]={};struct bpf_btf_info native={.name=(uintptr_t)name,.name_len=sizeof(name)};
+ size=sizeof(native);error=bpf_btf_get_info_by_fd(fd,&native,&size);close(fd);if(error)return error;
+ if(!native.kernel_btf||!native.name_len||native.name_len>sizeof(name))return -EINVAL;
+ *out=strdup(!strcmp(name,"vmlinux")?"":name);return *out?0:-ENOMEM;
+}
 int rt_component_version_reuse_side_fields(struct rt_component_version *next,
  const struct rt_component_version *previous)
 {
- if(!next||!previous||!next->object||!previous->object||!previous->module)return -EOPNOTSUPP;
+ if(!next||!previous||!next->object)return -EOPNOTSUPP;
+ if(previous->object&&!previous->module)return -EINVAL;
  struct bpf_map *map;
  bpf_object__for_each_map(map,next->object) {
   const char *name=bpf_map__name(map);
   if(strncmp(name,".data.side.",11))continue;
-  struct bpf_map *old=bpf_object__find_map_by_name(previous->object,name);
-  if(!old)continue; /* A newly introduced field retains its initializer. */
-  if(bpf_map__fd(map)>=0||bpf_map__fd(old)<0)return -EINVAL;
+  int owner=-1,old=-ENOENT;
+  if(previous->object) {
+   struct bpf_map *existing=bpf_object__find_map_by_name(previous->object,name);
+   if(existing)old=fcntl(bpf_map__fd(existing),F_DUPFD_CLOEXEC,3);
+   if(existing&&old<0)return -errno;
+  } else old=pinned_side_map(previous,name,&owner);
+  if(old==-ENOENT)continue; /* A newly introduced field keeps its initializer. */
+  if(old<0)return old;
+  if(bpf_map__fd(map)>=0){close(old);return -EINVAL;}
   const struct btf_type *a=side_scalar(bpf_object__btf(next->object),
    bpf_map__btf_value_type_id(map),bpf_map__value_size(map));
   struct bpf_map_info info={};uint32_t size=sizeof(info);
-  int error=bpf_map_get_info_by_fd(bpf_map__fd(old),&info,&size);if(error)return error;
+  int error=bpf_map_get_info_by_fd(old,&info,&size);if(error){close(old);return error;}
   struct btf *types=info.btf_id?btf__load_from_kernel_by_id(info.btf_id):NULL;
-  error=libbpf_get_error(types);if(error)return error;
+  error=libbpf_get_error(types);if(error){close(old);return error;}
   const struct btf_type *b=types?side_scalar(types,info.btf_value_type_id,info.value_size):NULL;
   int same=a&&b&&a->size==b->size&&btf_int_encoding(a)==btf_int_encoding(b);
-  btf__free(types);if(!same)return -EXDEV;
-  if(next->side_source&&strcmp(next->side_source,previous->module))return -EXDEV;
-  if(!next->side_source){next->side_source=strdup(previous->module);if(!next->side_source)return -ENOMEM;}
-  error=bpf_map__reuse_fd(map,bpf_map__fd(old));if(error)return error;
+  btf__free(types);if(!same){close(old);return -EXDEV;}
+  char *source=NULL;
+  if(previous->module){source=strdup(previous->module);error=source?0:-ENOMEM;}
+  else error=side_module(owner,&source);
+  if(error){close(old);return error;}
+  if(next->side_source&&strcmp(next->side_source,source)){free(source);close(old);return -EXDEV;}
+  if(!next->side_source)next->side_source=source;else free(source);
+  error=bpf_map__reuse_fd(map,old);close(old);if(error)return error;
  }
  return 0;
 }

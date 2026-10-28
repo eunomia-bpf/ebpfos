@@ -20,7 +20,7 @@ def test_side_fields(request,tmp_path):
     raw.mkdir(parents=True,exist_ok=True)
     memory=subprocess.check_output(['free','-g'],text=True);(raw/'memory.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1])>=6
-    files={name:inputs/name for name in ['controller','fixture.ko','first.o','next.o','third.o','refused.o','bad.o']}
+    files={name:inputs/name for name in ['controller','fixture.ko','first.o','next.o','third.o','refused.o','bad.o','operations.o']}
     launch='''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
 rc=$?; echo "$rc" > /output/insmod.rc

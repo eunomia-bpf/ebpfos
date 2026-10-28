@@ -27,5 +27,14 @@
   "compiler": "Clang/LLVM 18.1.3; pahole 1.31 with existing static-storage and linkage-name fixes",
   "prepare": "/workspaces/v-inputs/l5/prepare.py",
   "scope": "static storage only; two fixture functions; no new Linux body or whole-image admission count",
-  "kernel_source": "/workspaces/v-inputs/l2-bindings/kernel-source"
+  "kernel_source": "/workspaces/v-inputs/l2-bindings/kernel-source",
+  "pinned_storage": {
+    "inputs": "/workspaces/v-inputs/l5-pinned",
+    "raw": "results/v-l5-pinned",
+    "kernel_base": "a2e8ab4439d6549636e5ed99aaf8265c2f4e0a26",
+    "kernel_source": "/workspaces/v-inputs/l2-bindings/kernel-source",
+    "scope": "static objects; pin/reopen map reuse; same-link create/update coherence including operations methods; no whole-image or general lifetime claim",
+    "pending": "cross-component owned-type closure, dynamic allocation/free integration and general migration remain V work",
+    "tests": "make test:1574 host passed;6 skipped;346 compiler passed;201 unsupported; KVM guest04 passes"
+  }
 }
