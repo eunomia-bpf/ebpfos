@@ -104,3 +104,34 @@ Related work to position against:
 - Cordis: sequential interleaving, mediated context, no scopes or versions per process;
 - DSU version consistency: Neamtiu et al. (POPL'08), Hayden et al. (VSTTE'12), Kitsune and Ginseng; these have one active version and no spatial dimension;
 - DynAMOS and livepatch: no formal guarantee.
+
+## Stronger guarantees (supplement, 2026-10-28)
+
+Operator: "这个是不是还能有更强的保证? 你想想?"
+
+Spatiotemporal version consistency is the floor. The target is the following stronger set. Each guarantee states what it adds and the static condition that carries it.
+
+1. **Per-scope refinement.** Every scope observes behaviour that a single-version system running that scope's configuration could produce, as if the scope had its own kernel. Shared state interacts only through declared contracts. This is stronger than consistency because it relates whole observable traces, not single operations.
+2. **Cross-scope non-interference.** A version bound in scope A cannot change what scope B observes, except through declared shared keys and within their contracts. This bounds the blast radius of a faulty canary. It needs memory safety (the verified tier) and effect confinement. For the trusted and native tiers it holds under the trust assumption, which must be stated.
+3. **Switch linearizability.** A version change appears to take effect at one instant per scope, and every logical operation is entirely before or entirely after it.
+4. **Progress and rollback availability.** Every switch either completes or rolls back in bounded steps once operations reach their boundaries. A previous configuration is always restorable, and the system is never left without a runnable version for any entry point.
+5. **State-transfer correctness.** A migration is a simulation between old and new states, so the new version continues from the migrated state exactly as it would from its own history.
+6. **Compositionality.** Proofs for components compose by rely-guarantee: adding or replacing a component needs only its own obligations, never a re-proof of the system.
+7. **End to end, for the verified tier.** The compiled eBPF version is memory safe (the verifier) and refines its source semantics (translation validation for unmodified source, differential effects for changed source), so the guarantees above hold for the code that actually runs.
+
+## The paper (supplement, 2026-10-28)
+
+Operator: "这个 lane 要让它直接去写论文".
+
+Lane FORMAL writes the paper together with the proofs. It is a LaTeX paper under `docs/paper/formal/`, aimed at a PL venue (POPL, PLDI or OOPSLA style).
+- **Theorems.** Every theorem in the paper names its Lean theorem, and nothing is claimed without a checked proof.
+- **Sections.**
+  1. Problem: live multi-version replacement in kernels, plugin hosts and agent harnesses.
+  2. The calculus.
+  3. The properties above.
+  4. The static conditions.
+  5. The metatheory.
+  6. Mechanization.
+  7. Instances: eBPFOS, and a plugin host or agent harness.
+  8. Evaluation: proof size; checking cost; and eBPFOS link-time checks applied to real kernel components and fixes.
+  9. Related work: Cordis, DSU version consistency, livepatch and DynAMOS, rely-guarantee, and non-interference.
