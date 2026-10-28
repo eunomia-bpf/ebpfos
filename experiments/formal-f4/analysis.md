@@ -1,5 +1,39 @@
 # F4: paper and related work
 
+The mixed-trust/private-work paper extension is merged in
+`f1e9586163145c8480c581fc374d14676bfc6bf7`. The paper names the mixed-trust
+fair/bounded response theorem and checked-obligation persistence from any
+trace position, as well as the nonproductivity of admission and promotion.
+It states weighted descent through finite private work and the conditional
+executing-code fair/bounded endpoint. Implementation scheduling concerns
+private steps as well as abstract advances; no abstract-fairness premise is
+substituted for the implementation certificate. Each added theorem names its
+checked Lean theorem.
+
+The instance section names the plugin controller's private-step bridge,
+progress certificate and pending-promotion witness, and the scalar/native
+eBPFOS specialization. It distinguishes the model safety invariant from
+physical C memory safety. Native simulation, safety, finite-work and productive
+scheduling certificates remain explicit; no kernel-loop, blocking-wait or
+network delivery bound is inferred. The supplied RELWORK positioning and
+larger-contribution section incorporate this stronger conditional interface,
+preserve all eleven rounds and partial readings, and claim no new foundation
+for weighted descent/refinement. No additional literature search was run.
+
+`make formal` and host Tectonic pass. The host log is
+`results/formal-private-progress-paper/host-paper-build.log`. The final frozen
+proofs and paper build together in real KVM at
+`results/formal-private-progress-paper/paper/`, formal=0 and paper=0;
+private-progress-config.json records retained inputs and launch. Existing
+underfull/rerun warnings remain in the raw output. Full root tests for this
+continuation passed at `results/formal-trust-hidden-progress/make-test.log`:
+1,581 host passes, seven skips, 75 deselections, 346 lit passes and 201
+unsupported. Later owned changes are Lean and documentation only. The final
+instance guest at `results/formal-implementation-instances/instances/` also
+passes the full proofs and all four native illustrations. This completes F1
+through F4 for the mixed-trust/private-step extension, with the general native
+execution/progress obligations still stated as open instance certificates.
+
 The raw-trace paper extension is merged in
 `4cbb433c480da6fc77387acfb6ce872320d58bc3`. The progress section names the
 checked step classification, finite-measure equivalence, exact observation

@@ -46,7 +46,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | F1 | **Done:** mixed-trust fair/bounded response retains joined guarantees and checked proofs across admission/promotion; finite hidden-work descent is proved; full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** executing-code fair/bounded response follows from an explicit bounded private-work certificate and implementation scheduling, with joined mixed-trust guarantees; full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | **Done:** private-step controller certificate and pending-promotion witness plus scalar/native specialization are proved; code maps retain native/network limits; full tests, KVM proofs and native illustrations pass; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
-| F4 | **In progress:** paper/RELWORK positioning name mixed-trust response, finite private work and conditional executing-code endpoints with model/native limits; host builds/full tests pass; final joint KVM build is running. | FORMAL |
+| F4 | **Done:** paper/RELWORK positioning name mixed-trust response, finite private work and conditional executing-code endpoints with model/native limits; full tests and final proofs/paper KVM builds pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 
 Later, and not scheduled now:
 - bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;
