@@ -8,9 +8,9 @@ Indirect calls use the field-typed rule below; an open target set alone does not
 
 ## Stack frames and calling convention
 
-- **Frames over 512 bytes.** The LLVM BPF backend, the JIT and the verifier get a larger, configurable frame limit. Large locals stay on the stack with their source layout.
+- **Frames over 512 bytes.** The compiler uses LLVM's configurable BPF frame limit, defaulting to the 32 KiB range of BPF stack offsets. On x86-64 with the JIT always enabled, `CONFIG_BPF_STACK_SHIFT` sets the verifier and JIT budget from 512 bytes through 8 KiB, defaulting to 8 KiB. Both individual frames and the combined BPF call stack obey that budget. Large locals stay on the native stack with their source layout.
 - **The x86 calling convention.** Native callers can pass six register arguments and aggregates by value. The LLVM BPF backend, the x86 JIT and the verifier gain a sixth argument register and aggregate arguments and returns, so a compiled function keeps the original ABI at its entry.
-- Until these land, such functions stay native as a whole and their callers compile against them.
+- Until the calling convention support lands, functions using its unsupported forms stay native as a whole and their callers compile against them.
 
 ## Indirect calls stay indirect calls
 

@@ -21,7 +21,7 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
 - **2026-10-27** (operator: "栈超 512 字节（37 个）和不支持的调用约定（33 个），要改 LLVM. AGENTS.md 禁止提高验证器的预算??? 不是说可以改编译器吗, 删掉这个莫名其妙的规则, 我们可以增加预算, 必须增加预算, 验证器也需要修改"):
   - the rule against raising verifier budgets is removed;
   - verifier budgets are raised where the whole image needs it, and the verifier is modified with generic rules;
-  - the LLVM BPF backend, the JIT and the verifier gain frames larger than 512 bytes and the x86 calling convention (a sixth argument, aggregates by value);
+  - the LLVM BPF backend, the JIT and the verifier gain frames larger than 512 bytes and the x86 calling convention (a sixth argument, aggregates by value); the stack part now uses the configurable x86-64 budget in [compilation.md](compilation.md), with [C3 execution evidence](../../experiments/p-compiler/c3/analysis.md); calling convention support remains separate work;
   - loop bounds that come from struct fields reach the verifier as field-range facts proven at every write ([compilation.md](compilation.md), [verifier-scope.md](verifier-scope.md)).
 - **2026-10-27** (operator: "我们现在的方案是什么? 为啥这些做不到?"): there is now a plan for each coverage limit ([linking.md](linking.md), Coverage limits):
   - every function gets an entry NOP in the link's own section;

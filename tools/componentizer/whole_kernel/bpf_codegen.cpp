@@ -9,27 +9,36 @@
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/MC/TargetRegistry.h"
 #include "llvm/Support/FileSystem.h"
+#include "llvm/Support/CommandLine.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/TargetSelect.h"
 #include "llvm/InitializePasses.h"
 #include "llvm/IR/DiagnosticInfo.h"
 #include "llvm/IR/DiagnosticPrinter.h"
 int main(int argc,char **argv) {
- StringRef input,outputPath,cpu="v4";
+ StringRef input,outputPath,cpu="v4",stackLimit="32768";
  bool stackSizes=false;
  for(int i=1;i<argc;++i) {
   StringRef argument=argv[i];
   if(argument=="-mtriple=bpf" || argument=="-filetype=obj")continue;
   if(argument=="-stack-size-section"){stackSizes=true;continue;}
   if(argument.consume_front("-mcpu=")){cpu=argument;continue;}
+  if(argument.consume_front("--bpf-stack-size=") || argument.consume_front("-bpf-stack-size=")) {
+   stackLimit=argument;continue;
+  }
   if(argument=="-o" && i+1<argc){outputPath=argv[++i];continue;}
   if(!argument.starts_with("-") && input.empty()){input=argument;continue;}
   errs()<<"unsupported codegen argument: "<<argv[i]<<'\n';return 2;
  }
  if(input.empty() || outputPath.empty() || (cpu!="v3" && cpu!="v4")) {
-  errs()<<"usage: bpf-codegen [-mtriple=bpf] [-mcpu=v3|v4] [-filetype=obj] INPUT.bc -o OUTPUT.o\n";return 2;
+  errs()<<"usage: bpf-codegen [-mtriple=bpf] [-mcpu=v3|v4] [-filetype=obj] [--bpf-stack-size=BYTES] INPUT.bc -o OUTPUT.o\n";return 2;
  }
  InitializeAllTargetInfos();InitializeAllTargets();InitializeAllTargetMCs();InitializeAllAsmPrinters();InitializeAllAsmParsers();
+ // LLVM already supports larger frames. Its historical 512-byte policy
+ // must not prevent emission of representable BPF stack offsets; the
+ // receiving kernel enforces its configured per-frame and call-stack budget.
+ auto *stackOption=cl::getRegisteredOptions().lookup("bpf-stack-size");
+ if(!stackOption || stackOption->addOccurrence(0,"bpf-stack-size",stackLimit))return 2;
  auto &registry=*PassRegistry::getPassRegistry();initializeCore(registry);initializeCodeGen(registry);
  bool failed=false;LLVMContext context;
  context.setDiagnosticHandlerCallBack([](const DiagnosticInfo &diagnostic,void *opaque){

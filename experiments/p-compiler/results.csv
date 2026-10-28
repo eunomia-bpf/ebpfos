@@ -9,3 +9,9 @@ C2,p-c2/default-callx-v2.log,default-production-lowering,passed,1,0,0.06,No mark
 C2,p-c2/make-test.log,test-suite-summary,passed,1899,0,1056.78,1553 host and 346 compiler tests pass; 5 host skips and 201 unsupported compiler cases; suite-reported seconds exclude tool startup
 C2,p-c2/scope-controls.log,scope-record-controls,passed,10,0,,Function scope records survive extraction without rewriting instructions
 C2,p-c2,item,done,,,,Default production rule and KVM execution pass; full make test passes; next whole-image census belongs to WK
+C3,p-c3/kernel-build.log,kernel-build,compile_error,0,1,,One old empty-history argument in states.c; repaired generic history interface
+C3,p-c3/production,KVM-fixture,relocation_error,0,1,5.97,Fixture omitted always-inline; no verifier verdict claimed for initial libbpf relocation refusal
+C3,p-c3/production-v4,paired-production-KVM-test,passed,1792,0,15.65,Before: 256 comparisons; after: 1536; 18 load expectations; reported pytest seconds include preparation and both guests
+C3,p-c3/production-v4/frames/after,global-member-verification,independent,1,0,,part verified once globally; zero static caller-context fixture members; whole-image count unmeasured
+C3,p-c3/make-test.log,test-suite-summary,passed,1902,0,1103.47,1556 host and 346 compiler tests; 5 skips and 201 unsupported; reported suite seconds exclude startup
+C3,p-c3,item,done,,,,Configurable native-stack support; kernel and compiler code; make test and real KVM pass

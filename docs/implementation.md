@@ -26,7 +26,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 |---|---|---|
 | C1 | **Done.** Per-CPU `%gs` rule in the production compiler: existing KOperation, then inlined `bpf_this_cpu_ptr`, then the whole function stays native; [compiler and KVM evidence](../experiments/p-compiler/c1/analysis.md) | P |
 | C2 | **Done.** Indirect calls as callx: LLVM emits callx, the verifier types the call by the field's BTF prototype at load time, the JIT emits a native indirect call; [production compiler and KVM evidence](../experiments/p-compiler/c2/analysis.md) | P |
-| C3 | Frames over 512 bytes in LLVM, the JIT and the verifier | P |
+| C3 | **Done.** Frames over 512 bytes in LLVM, the JIT and the verifier; configurable native-stack budget and full-width slot tracking; [compiler and KVM evidence](../experiments/p-compiler/c3/analysis.md) | P |
 | C4 | x86 calling convention: a sixth argument, and aggregates by value | P |
 | C5 | Remaining compile-failure classes, largest first, one generic rule each | P |
 | L1 | **Done:** entry-replacement bpf_link, native and trusted program ABI, one journal transaction for reserved/ftrace entries, update/detach/pin; ioctl interface removed. Merged; make test and KVM pass. [CSV](../experiments/v-linking/l1/results.csv). | V |
