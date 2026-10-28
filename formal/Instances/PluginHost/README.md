@@ -71,3 +71,11 @@ retain the common-table fixed-operation and atomic-switch projections.
 This is a checked prefix and a theorem over arbitrary admitted continuations,
 not a C trace extraction. The native illustrations above continue to exercise
 factory return and overlapping layouts under their explicit platform contracts.
+
+The module Episodes.lean constructs a forward factory invocation, preparation,
+publication, new-layout object birth and response in the joined machine.
+Its two_layout_complete_return then constructs a whole four-transition return
+episode. Required entries remain runnable on every return step, the request
+closes, and both object layouts and direct-read results survive. This example
+starts with both code generations loaded; the live-admission prefix above is
+the separate growing-family instance. Neither claims to extract C allocation.

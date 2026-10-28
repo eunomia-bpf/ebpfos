@@ -279,3 +279,11 @@ two. Neither observation is promoted into a missing allocator/source proof.
 labelled request traces in a fixed-configuration reference machine, for finite
 and infinite histories. Its live actions select current code; agreement with
 the captured request version follows from preservation, not a step premise.
+
+`Instances/PluginHost/Episodes.lean` now constructs forward factory publication,
+new-layout object birth and response, then a complete return episode with
+required-entry availability at every step. Both layouts and direct-read values
+survive. The deployed scalar instance also specializes complete return while
+deriving its body contracts from the LLVM/ELF certificate family. The distributed
+instance retains its separate storage/message model and unbounded delivery;
+controller-work counts are not network liveness claims.

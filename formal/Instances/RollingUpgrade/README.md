@@ -41,3 +41,10 @@ once on deployment, with no per-message version test or safety dispatcher.
 After a worker change, it reads previously acknowledged data before new writes
 can mask a lost store. The storage and reliable-TCP/native execution assumptions
 remain as stated above; no C-to-Lean or crash-recovery proof is implied.
+
+The shared-memory controller bounds count control-plane work, not network
+latency. In this instance, the checked replacement transition occurs after the
+node drains. The native coordinator uses `stop` and `node` in Examples/rolling.c
+after clients finish; `storage` outlives worker replacement. TCP transfer,
+retries and eventual delivery are not bounded by the controller theorem.
+The exact version-labelled protocol results above keep their existing scope.

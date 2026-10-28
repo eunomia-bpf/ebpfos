@@ -84,6 +84,8 @@ native platform and cold lifetime contracts are stated separately.
 
 The joined model in Core/Evolution.lean and Core/EvolutionRetention.lean uses
 one running binding store for admission, object lifetimes and switch requests.
+Core/EvolutionProgress.lean and Core/EvolutionEpisodes.lean add bounded private
+work and whole request/response episodes over that same store.
 Evolution.lean in this directory instantiates admission from the deployed scalar
 family: own/peer obligations and complete instruction runs come from the
 LLVM/ELF certificates, with the new representation invariant checked on current
@@ -99,6 +101,12 @@ operations-table code.
 | Evolution.atomic, factory_change_is_commit | Existing entry/table store and private preparation journal | This is a derived proof view of the common store, not another runtime table or a binding-identity test. |
 | ResidencyStep.keep/load/retire, captured_retention | Program/map references, retained controller handles, object-owned operation maps and entry_retire_work | A held saved generation cannot be retired. Stack quiescence alone cannot justify reclaiming a checkpoint's code. |
 | return_after_evolution, abort_available | rt_component_version_update with retained old version; private preparation cleanup and the existing inverse journal | Return requires affected boundaries and released dependency leases; only touched keys restore saved values. Current objects and data survive. |
+| preparation_completes, work_bound | entry_prepare and the component library's cold entry/table preparation loops, followed by bpf_entry_link_update and completion | Counts refer to model controller transitions per episode, not native instructions, syscalls or wall-clock time. Running calls gain no counter. |
+| complete_return, complete_abort | retained version handles, private preparation, inverse journal publication or pre-publication cleanup, then response to the caller | Fresh invocation through response is constructed; required entries are proved runnable at every return step. Boundaries and dependency release still govern successful publication. |
+
+Evolving.certified_complete_return specializes the complete episode to the
+deployed scalar certificate family. It discharges the initial body contracts;
+it retains the same native extraction/JIT and cold protocol assumptions.
 
 | Lean rule or definition | eBPFOS source and mechanism | What remains to connect |
 |---|---|---|

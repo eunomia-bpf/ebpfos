@@ -55,4 +55,31 @@ theorem certified_evolution (regions : Regions) (invariants : RepresentationInva
   Evolution.composition (leafScope result regions) invariants layout
     (initial_world regions invariants layout s wf calls types published accepted) run
 
+/-- The deployed body obligations also support a whole retained-return
+episode. Native boundary, lease and ownership contracts remain explicit;
+the caller need not supply an already prepared request. -/
+theorem certified_complete_return (regions : Regions) (invariants : RepresentationInvariants)
+    (layout : Provider → Entry → Nat) {s current : Evolution.Machine} {trace : List RunningObservation}
+    (capability : RollbackCapability) (captured : capability.before = s.system.world.machine.bindings)
+    (wf : Objects.SystemWellFormed s.system) (calls : Objects.CallsLive s.system.world)
+    (types : Objects.LayoutsValid layout s.system.world)
+    (published : ∀ key provider, s.system.world.machine.bindings key = some provider → s.admitted provider)
+    (accepted : allRepresentations s.admitted invariants s.system.world.machine.heap)
+    (run : Execution (Evolution.RetainedStep (leafScope result regions) invariants layout [capability]) s trace current)
+    (quiet : Quiescent current.system.world.machine capability.transaction.writes)
+    (ordered : DependentsGone current.system.registry capability.transaction.writes)
+    (required : List Key)
+    (oldProvided : ∀ key ∈ required, touches capability.transaction.writes key → ∃ provider, capability.before key = some provider)
+    (runnable : Runnable required current.system.world.machine.resident current.system.world.machine.bindings)
+    (id : Nat) (fresh : current.requests id = none) :
+    ∃ final, Evolution.Steps (Evolution.AvailableStep (leafScope result regions) invariants layout [capability] required)
+      ((inversePatch capability.transaction.writes capability.before).length + 3) current
+      [.switching (.invoke id capability.transaction.scope), .switching (.response id true)] final ∧
+      final.requests id = none ∧ final.system.world.machine.heap = current.system.world.machine.heap := by
+  obtain ⟨final, episode, safe, closed, objects, references, data, restored, frame⟩ := Evolution.complete_return
+    (leafScope result regions) invariants layout capability captured
+    (initial_world regions invariants layout s wf calls types published accepted) run quiet ordered required
+    oldProvided runnable id fresh
+  exact ⟨final, episode, closed, data⟩
+
 end Replacement.EBPFOS.Evolving
