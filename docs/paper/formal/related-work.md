@@ -194,8 +194,14 @@ the Code: A Case for Generative File System with SYSSPEC*, FAST
 2026](https://www.usenix.org/system/files/fast26-liu-qingyuan.pdf).
 
 Reading qualifications are in the CSV. The unloading paper was read in full;
-the other new proof comparisons are partial readings. The current Lean README
+the other proof comparisons are partial readings or abstract/record screenings.
+Two final search rounds added no new comparator; this does not close full-text
+reading gaps. The current Lean README
 reports core soundness, bijective layout transport and conditional recovery,
 ordering and scoped coherence proofs. Align the final prose with the exact
 theorems. A sequentially consistent calculus does not establish Linux weak
 memory, implementation refinement, arbitrary layout migration or progress.
+Its expanded targets also distinguish binding isolation from heap-observation
+isolation, pairwise coexistence from local predecessor checks, atomic modeled
+publication from implementation linearizability, and rollback exactness from
+rollback availability. Keep those distinctions in the paper's claims.

@@ -30,6 +30,13 @@ different activities. Missing or inaccessible bodies remain explicit, even when
 an abstract or indexed primary excerpt is available. No paper's reported
 experiment was rerun, and this lane ran no kernel experiment.
 
+Final reading coverage: 99 entries, comprising 89 partial primary readings,
+eight abstract/record screenings, one full paper (FM 2011 unloading), and one
+full cited documentation page (Linux Livepatch overview). Thus 97 entries are
+explicitly **not read in full**. The undated journal listing is a lead, and
+separate conference/journal rows do not imply independent systems. Search
+saturation does not close these reading or artifact-audit gaps.
+
 Inclusion: a work contributes a mechanism, correctness condition, proof method or
 close system relevant to live replacement, scoped versions, static admission,
 state transfer or agent-driven evolution. Exclusion: unrelated meanings of
@@ -260,6 +267,17 @@ at a quiescent epoch, rather than arbitrary field addition/deletion or a Linux
 migrator. Recovery depends on valid inverses and independence. Implementation
 refinement, weak memory and general progress remain separate obligations.
 
+The final README inspection also reports a checked plugin-host instance and a
+source/check mapping. Its expanded targets remain open: per-scope observational
+refinement and heap non-interference, two-version representation invariants,
+many-version composition from local predecessor checks, switch linearizability,
+and rollback availability. Binding isolation is not heap isolation; exactness
+of an eligible inverse does not establish that it eventually becomes eligible.
+The development explicitly supplies an independence-not-transitive
+counterexample. Do not infer all-version coexistence from adjacent-version
+checks. These are limits reported by the current [formal development](../../formal/README.md),
+not missing guarantees silently credited to eBPFOS.
+
 The following are our proof obligations, not claims about defects in the cited
 papers:
 
@@ -418,5 +436,18 @@ no additional static replacement theorem established. Other hits concerned
 general monitoring, distributed replication, browsers and unrelated name
 collisions. This is the first empty round after round 9.
 
-The two-empty-round stopping condition is **not yet satisfied**. Full-text
-access and reading gaps are independent of search saturation.
+Round 11: six alternative queries targeted per-cgroup equivalence, static-only
+DSU, scoped multiversion proofs, link-time consistency, mechanized shared-memory
+updating and agent-driven state transfer. They added no live-replacement
+comparator or material guarantee; 99 rows remain. Known Xkernel, ordinary
+kernel API/monitoring documentation, database multiversion proofs, offline
+patch/backporting leads, general agent authorization and GPU kernel generation
+did not add a closer replacement protocol. Those discovery hits were screened,
+not read or cited as proof of an absent feature.
+
+Rounds **10 and 11** satisfy the requested stopping rule within this search's
+stated scope: two consecutive rounds added no relevant work or guarantee. This
+is a stopping decision, not a proof of literature completeness. The broader
+rounds and explicit reading gaps remain part of the result. Before a strong
+priority claim in either paper, finish the closest full texts and audit the
+specific proof artifacts on which that claim depends.
