@@ -1,0 +1,2 @@
+run,observed_utc,retired_files,retired_logical_bytes,workspace_available_bytes_before,workspace_available_bytes_after,reusable_input_groups_retained,reusable_inputs_removed,active_census_outputs_removed,new_outputs_over_1GB,new_KVM_guests,details
+component-network-published-raw-retirement-20261028,2026-10-28T04:42:05.218257+00:00,111,5567836,94590107648,94596038656,8,0,0,0,0,"all completed non-input raw retired after pushed analysis/CSVs; byte totals are logical, not net filesystem reclamation"
