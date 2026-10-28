@@ -1,0 +1,3 @@
+wave,requests,complete,body_admitted,guest_phase_seconds,warm_reused,warm_lookup_seconds,total_seconds,unchanged_cached_skipped,compiler_invocations,identical_failure_retries,new_entry_checks
+7,384,384,91,348.62539375107735,384,20.44014626275748,536.6668532369658,3585,0,0,0
+8,384,384,81,364.0814517233521,384,15.29665116313845,603.6803590264171,3970,0,0,0

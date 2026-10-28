@@ -1,0 +1,15 @@
+unit_kind,tier,phase,functions
+helper,no_scope_options,preparation unfinished,30
+helper,no_scope_options,prepared object,18
+helper,unrecorded,compiled dependency screen stopped,186
+helper,unrecorded,preparation command stopped,15
+helper,unrecorded,preparation unfinished,169
+helper,unrecorded,prepared object,99
+helper,unrecorded,source compilation stopped,112
+original,no_scope_options,preparation unfinished,287
+original,no_scope_options,prepared object,207
+original,unrecorded,compiled dependency screen stopped,4107
+original,unrecorded,preparation command stopped,254
+original,unrecorded,preparation unfinished,6865
+original,unrecorded,prepared object,5117
+original,unrecorded,source compilation stopped,4128

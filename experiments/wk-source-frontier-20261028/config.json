@@ -1,0 +1,11 @@
+{
+  "raw": "results/wk-20261027T160117Z/source-frontier-20261028",
+  "source": "results/wk-20261027T160117Z",
+  "source_originals": 20965,
+  "helper_units": 629,
+  "canonical_image_sha256": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+  "observed_utc": "2026-10-28T00:54:44.326316+00:00",
+  "reader": "existing report.enrich_compiler_failures plus saved preparation command exits; no verifier reread",
+  "frontier_is_snapshot": true,
+  "fully_proven_total": "unknown"
+}

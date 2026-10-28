@@ -1,0 +1,5 @@
+component,members,IR_definitions,inline_only_identities,entry_identities,inline_callers,imports,method_bindings,open_indirect_calls,assembly_sites,owned_types_complete,final_native_inline_ranges_complete,replaceable
+operations:fair_sched_class,90,39,51,25,0,389,25,2,7,False,False,False
+subsystem:fs/ramfs,27,15,12,1392,1367,27,0,0,933,False,False,False
+operations:ramfs_file_operations,10,8,2,8,0,180,8,2,0,False,False,False
+operations:unix_stream_ops,21,20,1,18,0,3443,18,10,5,False,False,False

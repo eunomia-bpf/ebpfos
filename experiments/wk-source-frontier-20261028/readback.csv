@@ -1,0 +1,14 @@
+check,value
+original_functions,20965
+helper_functions,629
+compiled_objects,17354
+source_compiler_stops,4240
+prepared_objects,5441
+dependency_screen_stops,4293
+preparation_command_stops,269
+unfinished_preparations,7351
+new_compilations,0
+new_KVM_guests,0
+source_or_verifier_inputs_changed,False
+identical_failures_retried,False
+whole_verifier_or_entry_result_claimed,False

@@ -1,0 +1,6 @@
+kind,component_records,member_identity_union,entry_identity_union,replaceable_components,scope
+kconfig,216,28859,23701,0,source catalog records overlap between component kinds; no final entry coverage
+object,1213,47074,30956,0,source catalog records overlap between component kinds; no final entry coverage
+operations,651,3393,2136,0,source catalog records overlap between component kinds; no final entry coverage
+subsystem,101,47074,28000,0,source catalog records overlap between component kinds; no final entry coverage
+syscalls,59,1597,369,0,source catalog records overlap between component kinds; no final entry coverage

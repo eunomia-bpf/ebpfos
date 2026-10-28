@@ -2341,3 +2341,45 @@ actual recorded scope; incomplete remains unrecorded; no entry checks,20261028_n
 actual recorded scope; incomplete remains unrecorded; no entry checks,20261028_next2_helper_unrecorded_body_admissions,0,WK,,experiments/wk-compact-stream-next2-20261028/tiers.csv
 actual recorded scope; incomplete remains unrecorded; no entry checks,20261028_next2_original_no_scope_options_body_admissions,26,WK,,experiments/wk-compact-stream-next2-20261028/tiers.csv
 actual recorded scope; incomplete remains unrecorded; no entry checks,20261028_next2_original_unrecorded_body_admissions,165,WK,,experiments/wk-compact-stream-next2-20261028/tiers.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave7_complete,384,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave7_body_admitted,91,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave7_guest_phase_seconds,348.62539375107735,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave7_warm_reused,384,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave7_warm_lookup_seconds,20.44014626275748,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave8_complete,384,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave8_body_admitted,81,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave8_guest_phase_seconds,364.0814517233521,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave8_warm_reused,384,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave8_warm_lookup_seconds,15.29665116313845,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
+actual recorded scope; incomplete stays unrecorded; no new entry checks,20261028_next3_helper_no_scope_options_body_admissions,0,WK,,experiments/wk-compact-stream-next3-20261028/tiers.csv
+actual recorded scope; incomplete stays unrecorded; no new entry checks,20261028_next3_helper_unrecorded_body_admissions,0,WK,,experiments/wk-compact-stream-next3-20261028/tiers.csv
+actual recorded scope; incomplete stays unrecorded; no new entry checks,20261028_next3_original_no_scope_options_body_admissions,34,WK,,experiments/wk-compact-stream-next3-20261028/tiers.csv
+actual recorded scope; incomplete stays unrecorded; no new entry checks,20261028_next3_original_unrecorded_body_admissions,138,WK,,experiments/wk-compact-stream-next3-20261028/tiers.csv
+00:54:44UTC preparation snapshot; no inferred verifier outcomes,20261028_frontier_helper_compiled_dependency_screen_stopped,186,WK,,experiments/wk-source-frontier-20261028/summary.csv
+00:54:44UTC preparation snapshot; no inferred verifier outcomes,20261028_frontier_helper_preparation_command_stopped,15,WK,,experiments/wk-source-frontier-20261028/summary.csv
+00:54:44UTC preparation snapshot; no inferred verifier outcomes,20261028_frontier_helper_preparation_unfinished,199,WK,,experiments/wk-source-frontier-20261028/summary.csv
+00:54:44UTC preparation snapshot; no inferred verifier outcomes,20261028_frontier_helper_prepared_object,117,WK,,experiments/wk-source-frontier-20261028/summary.csv
+00:54:44UTC preparation snapshot; no inferred verifier outcomes,20261028_frontier_helper_source_compilation_stopped,112,WK,,experiments/wk-source-frontier-20261028/summary.csv
+00:54:44UTC preparation snapshot; no inferred verifier outcomes,20261028_frontier_original_compiled_dependency_screen_stopped,4107,WK,,experiments/wk-source-frontier-20261028/summary.csv
+00:54:44UTC preparation snapshot; no inferred verifier outcomes,20261028_frontier_original_preparation_command_stopped,254,WK,,experiments/wk-source-frontier-20261028/summary.csv
+00:54:44UTC preparation snapshot; no inferred verifier outcomes,20261028_frontier_original_preparation_unfinished,7152,WK,,experiments/wk-source-frontier-20261028/summary.csv
+00:54:44UTC preparation snapshot; no inferred verifier outcomes,20261028_frontier_original_prepared_object,5324,WK,,experiments/wk-source-frontier-20261028/summary.csv
+00:54:44UTC preparation snapshot; no inferred verifier outcomes,20261028_frontier_original_source_compilation_stopped,4128,WK,,experiments/wk-source-frontier-20261028/summary.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_fair_sched_class_members,90,WK,,experiments/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_fair_sched_class_IR_definitions,39,WK,,experiments/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_fair_sched_class_inline_only_identities,51,WK,,experiments/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_fair_sched_class_entry_identities,25,WK,,experiments/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_subsystem_fs_ramfs_members,27,WK,,experiments/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_subsystem_fs_ramfs_IR_definitions,15,WK,,experiments/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_subsystem_fs_ramfs_inline_only_identities,12,WK,,experiments/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_subsystem_fs_ramfs_entry_identities,1392,WK,,experiments/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_ramfs_file_operations_members,10,WK,,experiments/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_ramfs_file_operations_IR_definitions,8,WK,,experiments/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_ramfs_file_operations_inline_only_identities,2,WK,,experiments/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_ramfs_file_operations_entry_identities,8,WK,,experiments/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_unix_stream_ops_members,21,WK,,experiments/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_unix_stream_ops_IR_definitions,20,WK,,experiments/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_unix_stream_ops_inline_only_identities,1,WK,,experiments/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_unix_stream_ops_entry_identities,18,WK,,experiments/wk-component-source-image-20261028/results.csv
+completed real KVM native controls; no component replacement,20261028_operations_network_native_jobs,30,WK,,experiments/wk-component-operations-network-20261028/results.csv
+completed real KVM native/scx_simple controls; policy comparison,20261028_operations_network_SCX_jobs,72,WK,,experiments/wk-component-operations-network-sched-ext-20261028/results.csv

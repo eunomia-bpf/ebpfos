@@ -1,0 +1,11 @@
+unit_kind,phase,functions,observed_utc
+helper,compiled dependency screen stopped,186,2026-10-28T00:54:44.326316+00:00
+helper,preparation command stopped,15,2026-10-28T00:54:44.326316+00:00
+helper,preparation unfinished,199,2026-10-28T00:54:44.326316+00:00
+helper,prepared object,117,2026-10-28T00:54:44.326316+00:00
+helper,source compilation stopped,112,2026-10-28T00:54:44.326316+00:00
+original,compiled dependency screen stopped,4107,2026-10-28T00:54:44.326316+00:00
+original,preparation command stopped,254,2026-10-28T00:54:44.326316+00:00
+original,preparation unfinished,7152,2026-10-28T00:54:44.326316+00:00
+original,prepared object,5324,2026-10-28T00:54:44.326316+00:00
+original,source compilation stopped,4128,2026-10-28T00:54:44.326316+00:00

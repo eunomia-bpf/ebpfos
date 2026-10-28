@@ -1,0 +1,82 @@
+rank,unit_kind,phase,cause,functions,observed_utc
+1,original,preparation unfinished,not yet a completed preparation outcome,7152,2026-10-28T00:54:44.326316+00:00
+2,original,prepared object,prepared; verifier outcomes reported separately,5324,2026-10-28T00:54:44.326316+00:00
+3,original,compiled dependency screen stopped,compiled dependency unavailable,4107,2026-10-28T00:54:44.326316+00:00
+4,original,source compilation stopped,assembly: typed CPU/context storage binding required,1963,2026-10-28T00:54:44.326316+00:00
+5,original,source compilation stopped,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1836,2026-10-28T00:54:44.326316+00:00
+6,original,preparation command stopped,compiled-dependencies: host command timed out,143,2026-10-28T00:54:44.326316+00:00
+7,original,preparation command stopped,compiled-dependencies: source interface mismatch,96,2026-10-28T00:54:44.326316+00:00
+8,original,source compilation stopped,assembly: opcode=CLI; effect instruction requires its lowering: CLI,84,2026-10-28T00:54:44.326316+00:00
+9,original,source compilation stopped,codegen: BPF stack limit exceeded,38,2026-10-28T00:54:44.326316+00:00
+10,original,source compilation stopped,assembly: opcode=STI; effect instruction requires its lowering: STI,32,2026-10-28T00:54:44.326316+00:00
+11,original,source compilation stopped,codegen: unsupported argument ABI,32,2026-10-28T00:54:44.326316+00:00
+12,original,source compilation stopped,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,14,2026-10-28T00:54:44.326316+00:00
+13,original,source compilation stopped,codegen: only small returns supported,14,2026-10-28T00:54:44.326316+00:00
+14,original,source compilation stopped,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,13,2026-10-28T00:54:44.326316+00:00
+15,original,source compilation stopped,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,12,2026-10-28T00:54:44.326316+00:00
+16,original,preparation command stopped,compiled-dependencies: duplicate shared state needs binding,8,2026-10-28T00:54:44.326316+00:00
+17,original,source compilation stopped,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,8,2026-10-28T00:54:44.326316+00:00
+18,original,source compilation stopped,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,8,2026-10-28T00:54:44.326316+00:00
+19,original,source compilation stopped,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,7,2026-10-28T00:54:44.326316+00:00
+20,original,preparation command stopped,types: compiler argument contract refusal,6,2026-10-28T00:54:44.326316+00:00
+21,original,source compilation stopped,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,5,2026-10-28T00:54:44.326316+00:00
+22,original,source compilation stopped,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",4,2026-10-28T00:54:44.326316+00:00
+23,original,source compilation stopped,assembly: opcode=MOV64cr; control-register transfer lacks its reviewed full-width operation,4,2026-10-28T00:54:44.326316+00:00
+24,original,source compilation stopped,assembly: opcode=STAC; effect instruction requires its lowering: STAC,4,2026-10-28T00:54:44.326316+00:00
+25,original,source compilation stopped,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,4,2026-10-28T00:54:44.326316+00:00
+26,original,source compilation stopped,codegen: unsupported LLVM opcode,4,2026-10-28T00:54:44.326316+00:00
+27,original,source compilation stopped,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,3,2026-10-28T00:54:44.326316+00:00
+28,original,source compilation stopped,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,3,2026-10-28T00:54:44.326316+00:00
+29,original,source compilation stopped,codegen: aggregate returns are not supported,3,2026-10-28T00:54:44.326316+00:00
+30,original,source compilation stopped,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,2,2026-10-28T00:54:44.326316+00:00
+31,original,source compilation stopped,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,2,2026-10-28T00:54:44.326316+00:00
+32,original,source compilation stopped,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",2,2026-10-28T00:54:44.326316+00:00
+33,original,source compilation stopped,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,2,2026-10-28T00:54:44.326316+00:00
+34,original,source compilation stopped,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",2,2026-10-28T00:54:44.326316+00:00
+35,original,source compilation stopped,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",2,2026-10-28T00:54:44.326316+00:00
+36,original,source compilation stopped,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,2,2026-10-28T00:54:44.326316+00:00
+37,original,preparation command stopped,codegen: BPF backend calling convention refusal,1,2026-10-28T00:54:44.326316+00:00
+38,original,source compilation stopped,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,1,2026-10-28T00:54:44.326316+00:00
+39,original,source compilation stopped,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,1,2026-10-28T00:54:44.326316+00:00
+40,original,source compilation stopped,assembly: opcode=INT3; memory instruction requires its lowering: INT3,1,2026-10-28T00:54:44.326316+00:00
+41,original,source compilation stopped,assembly: opcode=LTRr; effect instruction requires its lowering: LTRr,1,2026-10-28T00:54:44.326316+00:00
+42,original,source compilation stopped,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,1,2026-10-28T00:54:44.326316+00:00
+43,original,source compilation stopped,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,1,2026-10-28T00:54:44.326316+00:00
+44,original,source compilation stopped,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1,2026-10-28T00:54:44.326316+00:00
+45,original,source compilation stopped,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,1,2026-10-28T00:54:44.326316+00:00
+46,original,source compilation stopped,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,1,2026-10-28T00:54:44.326316+00:00
+47,original,source compilation stopped,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1,2026-10-28T00:54:44.326316+00:00
+48,original,source compilation stopped,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1,2026-10-28T00:54:44.326316+00:00
+49,original,source compilation stopped,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1,2026-10-28T00:54:44.326316+00:00
+50,original,source compilation stopped,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,1,2026-10-28T00:54:44.326316+00:00
+51,original,source compilation stopped,"codegen: aggregate returns are not supported
+
+bpf_natural_spills find_cpio_data slots=#",1,2026-10-28T00:54:44.326316+00:00
+52,original,source compilation stopped,"codegen: only small returns supported
+
+bpf_natural_spills __x64_sys_mount slots=#",1,2026-10-28T00:54:44.326316+00:00
+53,original,source compilation stopped,"codegen: only small returns supported
+
+bpf_natural_spills bpf_uprobe_multi_link_attach slots=#",1,2026-10-28T00:54:44.326316+00:00
+54,original,source compilation stopped,"codegen: only small returns supported
+
+bpf_natural_spills copy_mnt_id_req slots=#",1,2026-10-28T00:54:44.326316+00:00
+55,original,source compilation stopped,"codegen: only small returns supported
+
+bpf_natural_spills exit_robust_list slots=#",1,2026-10-28T00:54:44.326316+00:00
+56,original,source compilation stopped,"codegen: only small returns supported
+
+bpf_natural_spills genregs_set slots=#",1,2026-10-28T00:54:44.326316+00:00
+57,helper,preparation unfinished,not yet a completed preparation outcome,199,2026-10-28T00:54:44.326316+00:00
+58,helper,compiled dependency screen stopped,compiled dependency unavailable,186,2026-10-28T00:54:44.326316+00:00
+59,helper,prepared object,prepared; verifier outcomes reported separately,117,2026-10-28T00:54:44.326316+00:00
+60,helper,source compilation stopped,assembly: typed CPU/context storage binding required,48,2026-10-28T00:54:44.326316+00:00
+61,helper,source compilation stopped,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,34,2026-10-28T00:54:44.326316+00:00
+62,helper,source compilation stopped,codegen: aggregate returns are not supported,13,2026-10-28T00:54:44.326316+00:00
+63,helper,source compilation stopped,assembly: opcode=CLI; effect instruction requires its lowering: CLI,11,2026-10-28T00:54:44.326316+00:00
+64,helper,preparation command stopped,compiled-dependencies: host command timed out,9,2026-10-28T00:54:44.326316+00:00
+65,helper,preparation command stopped,compiled-dependencies: source interface mismatch,4,2026-10-28T00:54:44.326316+00:00
+66,helper,source compilation stopped,codegen: BPF stack limit exceeded,3,2026-10-28T00:54:44.326316+00:00
+67,helper,preparation command stopped,compiled-dependencies: duplicate shared state needs binding,2,2026-10-28T00:54:44.326316+00:00
+68,helper,source compilation stopped,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,2,2026-10-28T00:54:44.326316+00:00
+69,helper,source compilation stopped,codegen: unsupported argument ABI,1,2026-10-28T00:54:44.326316+00:00

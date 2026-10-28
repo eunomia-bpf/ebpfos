@@ -1,0 +1,3 @@
+stage,seconds,rc
+link actual native-build LLVM bitcode,145.44247191492468,0
+existing discovery including helper build and Kbuild evaluation,241.56976100243628,0

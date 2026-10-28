@@ -1,0 +1,17 @@
+check,value
+source_function_identities,47074
+IR_definitions,29172
+inline_only_identities,17902
+component_records,2240
+bitcode_archive_members,1247
+non_IR_machine_or_data_members,37
+kconfig_evaluations,104
+kconfig_features_complete,True
+unresolved_Kbuild_evaluations,0
+unmapped_source_units,0
+native_inline_ranges_complete,False
+replaceable_Linux_components,0
+new_verified_source_admissions,0
+new_KVM_guests,0
+STATUS_changed_by_discovery,False
+STATUS_updated_with_finished_measurements,True
