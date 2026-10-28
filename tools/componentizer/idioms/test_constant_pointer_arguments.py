@@ -237,17 +237,11 @@ define i64 @tail_caller(ptr %a, ptr %b, ptr %c, ptr %d, ptr %e, i64 %seed, i1 %a
             assert len(re.findall(r'^define[^\n]*@__ebpfos_constant_args_constant_step',
                                   lowered, re.MULTILINE)) == 3
             constant_cases[label] = dict(bound_bodies=3, invalid_address_not_bound=True)
-    # Five pointer registers need no scalar packet when every scalar input
-    # is fixed at the call. Keep two distinct values, narrow extension attrs,
+    # Fixed scalar inputs leave five original pointer registers. Keep two
+    # distinct values, narrow extension attrs,
     # a NULL-only six-pointer case, and an unfixed scalar tail separate.
     memory_fixture = fixture.with_name('memory_call_arguments.c')
     memory_source = memory_fixture.read_text()
-    # This suite varies the fixed C interface. The shared fixture also has a
-    # variadic interface; normalize only that signature before deriving cases.
-    signature_start = memory_source.index('word seed,\n#ifdef VARIADIC_MEMORY_CONTROL')
-    signature_end = memory_source.index('\n#endif', signature_start) + len('\n#endif')
-    memory_source = (memory_source[:signature_start] + 'word seed,word flags) {' +
-                     memory_source[signature_end:])
     five_register_cases = {}
     for variant in ('fixed', 'narrow', 'scalar-remains', 'missing-debug', 'null-six'):
         source = args.out / ('five-register-' + variant + '.c')

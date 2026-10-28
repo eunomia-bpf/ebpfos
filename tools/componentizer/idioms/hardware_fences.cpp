@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Full x86 source barriers, then verifier-visible BPF full-order exchanges.
 #include "../plan/asm_lifter.h"
-#include "native_varargs.h"
-#include "../native_set/forward_varargs.h"
+#include "va_list_copies.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -10,17 +9,6 @@
 #include "llvm/Transforms/Scalar/SROA.h"
 using namespace llvm;
 namespace {
-struct NativeVarargs : PassInfoMixin<NativeVarargs> {
-  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
-    unsigned changed=ebpfos::lowerNativeVarargs(module);
-    if(const char *definition=std::getenv("EBPFOS_NATIVE_SET")) {
-      auto forwarded=ebpfos::native_set::forwardVariadicCalls(module,ebpfos::native_set::read(definition));
-      changed+=forwarded.getInteger("forwarded_calls").value_or(0);
-      errs()<<json::Value(std::move(forwarded))<<'\n';
-    }
-    return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
-  }
-};
 void synchronizationEffects(Module &module, SmallPtrSetImpl<Function *> &sync) {
   bool changed;
   do {
@@ -202,10 +190,8 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
       builder.registerPipelineParsingCallback([](StringRef name,
           ModulePassManager &manager, ArrayRef<PassBuilder::PipelineElement>) {
         if (name == "ebpfos-hardware-fences") {
-          manager.addPass(NativeVarargs());
           manager.addPass(HardwareFences());
         }
-        else if (name == "ebpfos-native-varargs") manager.addPass(NativeVarargs());
         else if (name == "ebpfos-bpf-fences") manager.addPass(BPFFences());
         else return false;
         return true;

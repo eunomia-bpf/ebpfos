@@ -5085,13 +5085,14 @@ scripts/build-kernel-image.sh,kernel builder,Implicit GCC cannot retain the comp
 scripts/data-upkeep-round.py,old data-lane publication automation,No current caller; historical automatic audits and commit throttling are not current lane workflow,delete
 scripts/result-record-batches.py,old data-lane publication automation,No current caller; historical automatic audits and commit throttling are not current lane workflow,delete
 scripts/results-records.py,old data-lane publication automation,No current caller; historical automatic audits and commit throttling are not current lane workflow,delete
-tests/compiler/cases.json,current source ABI support,Retain current controls; remove deleted ABI projection cases.,keep
+tests/compiler/cases.json,current compiler wiring,Keep native va_list byte copies and fences; delete guarded ABI and dispatcher stages.,keep: current source operations
 tests/compiler/cases/tools__componentizer__btf__test_btf_c_enums.test,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
 tests/compiler/cases/tools__componentizer__btf__test_btf_c_layouts.test,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
 tests/compiler/cases/tools__componentizer__btf__test_btf_cpp.test,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
 tests/compiler/cases/tools__componentizer__component_link__test_equal_packet_argument_extensions.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__component_link__test_equal_packet_convention.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__component_link__test_incoming_record_bits.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_live_entry.test,retired guarded call route,"Adds generated argument storage, null returns or a call-path dispatcher.",delete
 tests/compiler/cases/tools__componentizer__component_link__test_native_packet_imports.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__component_link__test_native_result_registers.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__component_link__test_native_sixth_argument.test,retired test registration,Its test source was deleted with the route,delete
@@ -5139,6 +5140,7 @@ tests/compiler/cases/tools__componentizer__idioms__test_local_pointer_storage.te
 tests/compiler/cases/tools__componentizer__idioms__test_local_record_observations.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__idioms__test_loop_integer_storage.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__idioms__test_multidigit_induction.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_native_varargs.test,retired guarded call route,"Adds generated argument storage, null returns or a call-path dispatcher.",delete
 tests/compiler/cases/tools__componentizer__idioms__test_nested_record_writers.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__idioms__test_numeric_address_arguments.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__idioms__test_periodic_read_loops.test,retired test registration,Its test source was deleted with the route,delete
@@ -5161,6 +5163,7 @@ tests/compiler/cases/tools__componentizer__idioms__test_stack_numeric_arguments.
 tests/compiler/cases/tools__componentizer__idioms__test_switch_loop_exits.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__idioms__test_unused_pointer_abi.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__idioms__test_user_address_values.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_varargs_fixed_scalars.test,retired variadic transport control,Only tests generated variadic frames and inserted null returns.,delete
 tests/compiler/cases/tools__componentizer__idioms__test_wide_loop_callbacks.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__indirect_calls__test.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__indirect_calls__test_callback_assembly.test,retired test registration,Its test source was deleted with the route,delete
@@ -5179,6 +5182,7 @@ tests/compiler/cases/tools__componentizer__native_set__test_cpu_instances.test,r
 tests/compiler/cases/tools__componentizer__native_set__test_export_body_abi.test,retired ABI projection,The original source ABI replaces narrower or repacked native interfaces.,delete
 tests/compiler/cases/tools__componentizer__native_set__test_export_unused_formals.test,retired ABI projection,The original source ABI replaces narrower or repacked native interfaces.,delete
 tests/compiler/cases/tools__componentizer__native_set__test_formatted_list_entries.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tests/compiler/cases/tools__componentizer__native_set__test_forward_varargs.test,retired guarded call route,"Adds generated argument storage, null returns or a call-path dispatcher.",delete
 tests/compiler/cases/tools__componentizer__native_set__test_image_preference.test,retired test registration,Its test source was deleted with the route,delete
 tests/compiler/cases/tools__componentizer__native_set__test_inline_register_entries.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tests/compiler/cases/tools__componentizer__native_set__test_inline_variadic_entries.test,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
@@ -5397,14 +5401,17 @@ tools/componentizer/component_link/compiled_imports.cpp,current build or compile
 tools/componentizer/component_link/composed_source_loops.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
 tools/componentizer/component_link/decreasing_source_loops.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
 tools/componentizer/component_link/elf_link.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/component_link/guarded_specialize.cpp,retired guarded call route,"Adds generated argument storage, null returns or a call-path dispatcher.",delete
 tools/componentizer/component_link/import_abi.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/component_link/library_audit.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/component_link/link.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/component_link/live_entry.cpp,retired guarded call route,"Adds generated argument storage, null returns or a call-path dispatcher.",delete
 tools/componentizer/component_link/native_packet_import.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
 tools/componentizer/component_link/packet_import.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
 tools/componentizer/component_link/packet_layout.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
 tools/componentizer/component_link/packet_result_import.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
 tools/componentizer/component_link/private_packet_identity.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/process_version_router.cpp,retired guarded call route,"Adds generated argument storage, null returns or a call-path dispatcher.",delete
 tools/componentizer/component_link/register_entry.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
 tools/componentizer/component_link/runtime_contract.cpp,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 tools/componentizer/component_link/subprograms.h,unresolved indirect target-set refusal,callx leaves producer and prototype checking to the verifier,delete: target-set refusal; record callx scope at finalization
@@ -5413,9 +5420,11 @@ tools/componentizer/component_link/test_composed_finite_state_loops.cpp,"retired
 tools/componentizer/component_link/test_decreasing_source_loops.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
 tools/componentizer/component_link/test_equal_packet_argument_extensions.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
 tools/componentizer/component_link/test_equal_packet_convention.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_guarded_specialize.py,retired guarded call route,"Adds generated argument storage, null returns or a call-path dispatcher.",delete
 tools/componentizer/component_link/test_image_link.cpp,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/component_link/test_incoming_record_bits.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
 tools/componentizer/component_link/test_library_call_abi.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/component_link/test_live_entry.py,retired guarded call route,"Adds generated argument storage, null returns or a call-path dispatcher.",delete
 tools/componentizer/component_link/test_native_entry_addresses.cpp,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/component_link/test_native_entry_addresses.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/component_link/test_native_packet_imports.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
@@ -5488,7 +5497,12 @@ tools/componentizer/idioms/checked_task_fault.h,"retired inserted guards, per-re
 tools/componentizer/idioms/checked_typed_words.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
 tools/componentizer/idioms/constant_loop_counts.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/idioms/finite_memory_loop_iterators.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/fixtures/memory_call_arguments.c,current memory-call controls,Remove the variadic transport case; retain real source-effect and call checks.,keep: current controls
+tools/componentizer/idioms/fixtures/native_varargs.c,retired guarded call route,"Adds generated argument storage, null returns or a call-path dispatcher.",delete
+tools/componentizer/idioms/fixtures/varargs_fixed_scalars.c,retired variadic transport control,Only tests generated variadic frames and inserted null returns.,delete
+tools/componentizer/idioms/hardware_fences.cpp,current compiler wiring,Keep native va_list byte copies and fences; delete guarded ABI and dispatcher stages.,keep: current source operations
 tools/componentizer/idioms/iterator_induction.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/native_varargs.h,retired guarded call route,"Adds generated argument storage, null returns or a call-path dispatcher.",delete
 tools/componentizer/idioms/read_address_offsets.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
 tools/componentizer/idioms/read_loads.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
 tools/componentizer/idioms/returning_call_steps.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
@@ -5503,6 +5517,7 @@ tools/componentizer/idioms/test_buffer_suffix_sets.py,current test wiring or con
 tools/componentizer/idioms/test_call_targets.py,retired static target-set route,"callx uses a field prototype; no target-set table, bound dispatcher, static publication command or target enumeration is needed",delete
 tools/componentizer/idioms/test_callback_debug.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
 tools/componentizer/idioms/test_code_value_arguments.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_constant_pointer_arguments.py,current constant-input controls,Remove parsing of the deleted variadic fixture variant.,keep: source specialization controls
 tools/componentizer/idioms/test_extracted_read_graphs.py,retired reader or checked-loop replay controls,Per-read helper calls and inserted BPF escape branches were removed,delete
 tools/componentizer/idioms/test_finite_memory_loop_iterators.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
 tools/componentizer/idioms/test_finite_read_calls.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
@@ -5522,8 +5537,10 @@ tools/componentizer/idioms/test_loaded_word_reads.py,"retired inserted guards, p
 tools/componentizer/idioms/test_local_pointer_storage.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
 tools/componentizer/idioms/test_local_record_observations.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
 tools/componentizer/idioms/test_loop_integer_storage.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_memory_call_arguments.py,current memory-call controls,Remove the variadic transport case; retain real source-effect and call checks.,keep: current controls
 tools/componentizer/idioms/test_multidigit_induction.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
 tools/componentizer/idioms/test_native_atomic_arguments.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_native_varargs.py,retired guarded call route,"Adds generated argument storage, null returns or a call-path dispatcher.",delete
 tools/componentizer/idioms/test_nested_loop_iterators.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
 tools/componentizer/idioms/test_nested_record_writers.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
 tools/componentizer/idioms/test_numeric_address_arguments.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
@@ -5569,11 +5586,13 @@ tools/componentizer/idioms/test_switch_loop_exits.py,"retired inserted guards, p
 tools/componentizer/idioms/test_union_pointer_slots.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/idioms/test_unused_pointer_abi.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
 tools/componentizer/idioms/test_user_address_values.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_varargs_fixed_scalars.py,retired variadic transport control,Only tests generated variadic frames and inserted null returns.,delete
 tools/componentizer/idioms/test_wide_loop_callbacks.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
 tools/componentizer/idioms/test_writable_byte_arguments.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/idioms/test_writable_record_arguments.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/idioms/test_x86_locked_effects.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/idioms/test_zero_pointer_fills.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/va_list_copies.h,current compiler wiring,Keep native va_list byte copies and fences; delete guarded ABI and dispatcher stages.,keep: current source operations
 tools/componentizer/idioms/write_contract.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/indirect/fixtures/module_asm.ll,current wiring or retired consumer,"Remove deleted-route references; retain current compiler, entry-link and safety controls",keep; update current wiring
 tools/componentizer/indirect/module_asm.cpp,obsolete static-call discovery prerequisite,Linux trampoline symbols are already excluded by the main assembler; no target/provenance list is needed,delete list gate; keep mutable-code exclusion
@@ -5707,6 +5726,8 @@ tools/componentizer/native_set/formatted_list_composition.h,retired ABI wrapper 
 tools/componentizer/native_set/formatted_list_entries.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/formatted_list_name.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/formatted_list_words.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/forward_varargs.cpp,retired guarded call route,"Adds generated argument storage, null returns or a call-path dispatcher.",delete
+tools/componentizer/native_set/forward_varargs.h,retired guarded call route,"Adds generated argument storage, null returns or a call-path dispatcher.",delete
 tools/componentizer/native_set/header_prototype_capture.c,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
 tools/componentizer/native_set/inline_packet_body.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/inline_packet_entries.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
@@ -5758,6 +5779,7 @@ tools/componentizer/native_set/test_final_storage.py,current test wiring or cont
 tools/componentizer/native_set/test_finalize_btf.cpp,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/native_set/test_formatted_list_calls.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/test_formatted_list_entries.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
+tools/componentizer/native_set/test_forward_varargs.py,retired guarded call route,"Adds generated argument storage, null returns or a call-path dispatcher.",delete
 tools/componentizer/native_set/test_forwarded_trusted_arguments.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/native_set/test_image_preference.py,retired static route frontend,Required compiled control served the deleted target-set route,delete
 tools/componentizer/native_set/test_inline_register_entries.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
@@ -5868,7 +5890,7 @@ tools/componentizer/tests/test_native_object_transport.py,retired reader transpo
 tools/componentizer/tests/test_promoted_pointer_args.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
 tools/componentizer/tests/test_shift_threshold_bounds.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/whole_kernel/batch_driver.cpp,current source ABI support,Keep current prototype checks; remove the unused ABI tail eraser.,keep
-tools/componentizer/whole_kernel/batch_units.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/whole_kernel/batch_units.cpp,current compiler wiring,Keep native va_list byte copies and fences; delete guarded ABI and dispatcher stages.,keep: current source operations
 tools/componentizer/whole_kernel/returning_steps.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
 tools/componentizer/whole_kernel/split.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/whole_kernel/test_code_dependencies.cpp,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
@@ -5943,7 +5965,7 @@ tools/eval/whole_image/linked_coverage.py,retired replay controller,"Runs frozen
 tools/eval/whole_image/open_image_watch.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/eval/whole_image/pipeline.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/eval/whole_image/rebuild_snapshot.py,current safety control or diagnostic,Rebuilds committed sources for actual compiler regression diagnosis; no mandatory replay.,keep
-tools/eval/whole_image/run.py,"inserted NULL, loop and bounds stages",No version may insert run-time guards,delete: checked stages from the whole-image pipeline
+tools/eval/whole_image/run.py,current compiler wiring,Keep native va_list byte copies and fences; delete guarded ABI and dispatcher stages.,keep: current source operations
 tools/eval/whole_image/scope_audit.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
 tools/eval/whole_image/scope_authority_replay.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
 tools/eval/whole_image/scope_baseline.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete

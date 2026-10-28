@@ -1731,23 +1731,6 @@
     "unknown": []
   },
   {
-    "path": "tools/componentizer/component_link/test_live_entry.py",
-    "required": [
-      {
-        "options": [],
-        "dest": "tool"
-      }
-    ],
-    "args": {
-      "tool": {
-        "source": "component_link/live_entry.cpp",
-        "plugin": false
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
     "path": "tools/componentizer/component_link/test_loaded_memory_inlining.py",
     "required": [
       {
@@ -7854,44 +7837,6 @@
     "unknown": []
   },
   {
-    "path": "tools/componentizer/idioms/test_native_varargs.py",
-    "required": [
-      {
-        "options": [
-          "--plugin"
-        ],
-        "dest": "plugin"
-      },
-      {
-        "options": [
-          "--linker"
-        ],
-        "dest": "linker"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "plugin": {
-        "source": "idioms/hardware_fences.cpp",
-        "plugin": true
-      },
-      "linker": {
-        "source": "component_link/link.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
     "path": "tools/componentizer/idioms/test_nested_constant_tables.py",
     "required": [
       {
@@ -10300,44 +10245,6 @@
     "unknown": []
   },
   {
-    "path": "tools/componentizer/idioms/test_varargs_fixed_scalars.py",
-    "required": [
-      {
-        "options": [
-          "--plugin"
-        ],
-        "dest": "plugin"
-      },
-      {
-        "options": [
-          "--linker"
-        ],
-        "dest": "linker"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "plugin": {
-        "source": "idioms/hardware_fences.cpp",
-        "plugin": true
-      },
-      "linker": {
-        "source": "component_link/link.cpp",
-        "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
     "path": "tools/componentizer/idioms/test_wide_integer.py",
     "required": [
       {
@@ -11923,44 +11830,6 @@
       "bind": {
         "source": "native_set/typed_kernel_globals.cpp",
         "plugin": false
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
-    "path": "tools/componentizer/native_set/test_forward_varargs.py",
-    "required": [
-      {
-        "options": [
-          "--plugin"
-        ],
-        "dest": "plugin"
-      },
-      {
-        "options": [
-          "--forward-plugin"
-        ],
-        "dest": "forward_plugin"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "plugin": {
-        "source": "idioms/hardware_fences.cpp",
-        "plugin": true
-      },
-      "forward_plugin": {
-        "source": "native_set/forward_varargs.cpp",
-        "plugin": true
       },
       "out": {
         "temporary": "out"

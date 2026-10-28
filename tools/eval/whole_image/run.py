@@ -1563,9 +1563,7 @@ def run_once(args):
         if rc: raise RuntimeError('whole-image file assembly: '+text[-2000:])
         if assembly_source != CANONICAL/'linked-ir.bc': assembly_source.unlink()
         packed(run/'assembly-report.json.gz', (build/'assembly-report.json').read_bytes())
-        # Call target sets include the calls and stores emitted by source assembly
-        # lifting. The assembly batch excludes static-call trampoline definitions;
-        # they acquire only their typed runtime bindings here.
+        # Preserve source indirect calls after assembly lifting.
         call_source = prepare_scope_source(args, build, run, build/'assembly.bc')
         prepared = prepare_native_boundaries(build, run, source=call_source, catalog=PRESERVE_SOURCE_BODIES,
                                          preserve_source_bodies=PRESERVE_SOURCE_BODIES)
@@ -1573,15 +1571,11 @@ def run_once(args):
         argv = [build/'units','--input',prepared,'--out',build/'prepared','--prepare']
         if PRESERVE_SOURCE_BODIES:argv+=['--preserve-source-bodies']
         if linker_map is not None: argv += ['--linker-map',linker_map]
-        native_forwarding = NATIVE_SET if (NATIVE_SET and
-            (TOOLS/'native_set/forward_varargs.h').is_file()) else None
-        if native_forwarding: argv += ['--native-set',native_forwarding]
         if CACHE is None: rc,text = invoke(argv,run/'prepare.gz')
         if CACHE is not None:
             # --out names a directory, but only the derived linked unit is a result.
             recipe = dict(kind='image/prepare',input=CACHE.file(prepared),reader=CACHE.file(build/'units'),
                           linker_map=CACHE.file(linker_map) if linker_map is not None else None,
-                          native_set=CACHE.file(native_forwarding) if native_forwarding else None,
                           context=CACHE.context)
             rc,text = CACHE.command(recipe,argv,run/'prepare.gz',{'unit':build/'prepared/linked.bc'},invoke)
         if rc: raise RuntimeError(text)
