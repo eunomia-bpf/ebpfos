@@ -1,0 +1,8 @@
+measure,count
+KVM_guests_completed,2
+load_expectations_passed,22
+valid_loop_admissions_gained,2
+invalid_contract_or_missing_admin_refused_candidate,3
+BPF_target_executions,0
+initial_unsupported_socket_loads,7
+initial_fixture_environment_failures,1

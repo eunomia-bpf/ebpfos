@@ -1,0 +1,26 @@
+{
+  "raw": "results/u-E-20261028/controls-syscall",
+  "initial_raw": "results/u-E-20261028/controls",
+  "compiler": "clang/llc 18.1.3; fixture driver cc 13.3.0",
+  "kernel": "Linux 7.1.8 retained source and config; candidate adds the generic protocol-loop rule; both images use 8M processed instructions and 16384 pending jump states",
+  "baseline_image_sha256": "6f567b8de8e5d37ccc7d2e8f02d99199d0a5d050995e3ed7e56764ac8e6735c1",
+  "candidate_image_sha256": "903d17cc344908acb2af00b2f9781d8129015d8067054ae9814c44c1bcc9b73a",
+  "source_snapshot": "/workspaces/u-inputs/E-20261028/controls/source",
+  "program_type": "syscall",
+  "source_selector": "/workspaces/u-inputs/E-20261028/scope-loops",
+  "body_execution": false,
+  "initial_failures": [
+    "System Python has no pytest; rerun uses retained /var/tmp/orgt-venv/bin/python.",
+    "Socket program type is unsupported by the minimal image: the first seven loads all return EINVAL with empty verifier logs; these supply no body verdict. Corrected syscall load-only fixture passes."
+  ],
+  "paired_fixture_instruction_checks": {
+    "plain_protocol_equal": true,
+    "finite_annotated_equal": true,
+    "automatically_annotated_loop_objects": 5,
+    "section": "syscall",
+    "load_only": true,
+    "section_sha256": "ff1be2464749ca33ac382def5a35b506213e53d1054e635c2184bfb399531b5d"
+  },
+  "whole_image_acceptance": "not supplied by fixtures; full affected 66-root comparison is separate",
+  "rule_status": "working-tree candidate; not committed by this step"
+}
