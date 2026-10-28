@@ -1,4 +1,14 @@
 {
+  "build-source-image": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-source-image.sh"
+  },
+  "build-trusted-component": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-trusted-component.sh"
+  },
   "audit-refusals": {
     "kind": "python",
     "source": "refusal_inventory.py"

@@ -33,5 +33,33 @@
   },
   "unfinished_external_items": [
     "P C4: sixth argument and aggregate native entry ABI"
-  ]
+  ],
+  "source_imports": {
+    "inputs": "/workspaces/wk-inputs/w2-imports",
+    "recipe": "/workspaces/wk-inputs/w2-imports/recipe.json",
+    "source_ir": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+    "image": "/workspaces/wk-inputs/w2-source/bzImage",
+    "target": "seq_put_decimal_ull_width",
+    "scope": "focused core Linux source function; manually selected component for KVM; full catalog orchestration is host tested, not whole-image execution",
+    "native_imports": [
+      "strlen",
+      "num_to_str"
+    ],
+    "native_data_binding": "existing ebpfos-native-kernel-globals pass",
+    "packaging": "existing V native-component --ir",
+    "raw": "results/wk-w2-imports",
+    "timing": "whole observer loop includes expected-output formatting and buffer comparison; not isolated native/eBPF call cost",
+    "prepared_inputs": "/workspaces/wk-inputs/w2-imports/release",
+    "host_test_raw": "results/wk-w2-imports/make-test.log.gz",
+    "focused_test_raw": "results/wk-w2-imports/import-final-focused-04.log.gz"
+  },
+  "source_image_build": {
+    "source": "/workspaces/wk-inputs/w2-current/kernel-source",
+    "kernel_commit": "c28339f096669611f32854076591aae479447054",
+    "inputs": "/workspaces/wk-inputs/w2-current",
+    "build": "/var/tmp/ebpfos-wk/w2-current/kernel",
+    "command": "PAHOLE=/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole python3 tools/compiler.py whole-kernel build-source-image SOURCE CONFIG BUILD INPUTS",
+    "raw": "results/wk-w2-current-build",
+    "scope": "matching native image, BTF and full-LTO optimizer IR for further whole-image integration; no whole-image execution claimed"
+  }
 }

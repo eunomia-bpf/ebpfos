@@ -17,3 +17,9 @@ W2,blocker-correction,in_progress,0,,,,"Earlier generic preparation gaps were WK
 W2,host-tests-first,host_test_failure,0,,,,proc stat read raced with process exit and raised ESRCH; fixed the liveness observer,results/wk-w2-source/make-test.log.gz
 W2,source-codegen-initial,host_codegen_failure,0,0,0,,native fentry metadata reached BPF asm printer (MCInst26); used existing architecture-lowering pass,results/wk-w2-source/seq-native-attributes-failure.log.gz
 W2,component-intake,in_progress,0,,,,V L2 code is available; WK is responsible for consuming it. P C4 remains unfinished.,docs/implementation.md
+W2,source-import-kvm01,source_execution_pass,1,1,0,5.23,core Linux source executes direct native imports and restores,results/wk-w2-imports/kvm01
+W2,source-import-kvm03,source_execution_pass,1,1,0,9.47,catalog source intake with V packager and native storage binder executes and restores,results/wk-w2-imports/kvm03
+W2,source-import-kvm04,source_execution_pass,1,1,0,6.0,final batched source extractor and catalog pipeline execute direct native imports and restore,results/wk-w2-imports/kvm04
+W2,source-import-kvm02,host_setup_failure,0,0,0,1.54,fixture bundle treated compiler directory as a guest file; fixed file selection,results/wk-w2-imports/import-kvm-02.log.gz
+W2,source-import-kvm05,source_execution_pass,1,1,0,5.19,final native import spelling and catalog preparation execute Linux source and restore,results/wk-w2-imports/kvm05
+W2,source-import-host-tests,host_test_pass,0,,,,make test passes; source component and import naming focused tests pass,results/wk-w2-imports/make-test.log.gz

@@ -28,6 +28,45 @@ directly. The callers never run and supply no verifier proof or valid source
 invocation contract. Architecture lowering, native storage/import binding and
 component membership must already be complete in the supplied IR.
 
+`python3 -m runtime.link.image_source --config RECIPE.json --out OUTPUT`
+connects a discovered component catalog to that preparation. The recipe gives
+`source_ir`, `catalog`, `extractor`, `driver`, `packager`, and `lowering` and
+`storage` compiler command arrays. The last two use `{input}` and `{output}`
+path placeholders. `environment` supplies compiler inputs such as
+`EBPFOS_TYPE_BTF`; `codegen` defaults to `llc-18`. Use the shared architecture
+lowering and native kernel storage passes, with the matching image BTF.
+The extractor is built by
+`tools/compiler.py whole-kernel build-trusted-component OUTPUT_EXECUTABLE`.
+The packager is V's `component-link build-native-component` tool.
+
+The C++ extractor reads source IR once and cuts catalog members together.
+Calls leaving a group keep their source instructions and C register ABI,
+and become typed `.ksyms` imports of the original native entries. In the
+trusted tier the upstream loader resolves those imports without a safety
+proof or a new kfunc registration. It still performs ordinary relocation,
+prototype preparation and JIT fixups. These imports target entries covered
+by the same image transaction when the callee also has an eBPF version.
+Specialized or missing source prototypes remain compiler refusals.
+Named Linux data remains for the existing native storage binder; it is not
+copied into private maps.
+
+The output contains `entries.json`, the explicit native groups in
+`native.json`, compiler commands and raw errors, and `image.tsv` when there
+are compiled entries. An unresolved discovered group or failed compiler
+stage leaves the entire inseparable group native. IR intermediates are
+removed after compilation to keep scratch bounded. This is preparation;
+only running the loader publishes the resulting entries in one transaction.
+
+`tools/compiler.py whole-kernel build-source-image SOURCE CONFIG BUILD INPUTS`
+builds a native Linux image and saves its full-LTO `linked-ir.bc`, `vmlinux`,
+`vmlinux.btf`, `bzImage` and kernel config together. It uses LLVM 18 and the
+source build's ordinary configuration; `LLVM`, `LD`, `OBJCOPY`, `PAHOLE` and
+`JOBS` can select the installed tools. The supplied config needs
+`CONFIG_LTO_CLANG_FULL`. The IR is the native optimizer's
+output, before any verifier preparation. Use this matching IR and image for
+component discovery and the source recipe. Scratch build files belong on
+the node disk, and the saved inputs stay under `/workspaces`.
+
 ```sh
 python3 -m runtime.link.image entries.json --out /workspaces/image
 image-link /workspaces/image/image.tsv -- /bin/busybox sh /workload

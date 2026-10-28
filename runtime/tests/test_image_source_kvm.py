@@ -21,11 +21,14 @@ def test_image_source(request, tmp_path):
     module = Path(os.environ.get('EBPFOS_IMAGE_SOURCE_MODULE', inputs/'module/image_source_fixture.ko'))
     files = {'image-link': inputs/'image-link', 'probe.ko': module}
     callback = os.environ.get('EBPFOS_SOURCE_CALLBACK') == '1'
-    for path in (inputs/('callback' if callback else 'core')).iterdir():
-        files['image/'+path.name] = path
+    target = os.environ.get('EBPFOS_SOURCE_TARGET', 'image_source_bsearch' if callback else 'seq_putc')
+    decimal = target == 'seq_put_decimal_ull_width'
+    for path in (inputs/('image' if decimal else 'callback' if callback else 'core')).iterdir():
+        if path.is_file():
+            files['image/'+path.name] = path
     launch = '''set -e
 /bin/busybox ln -s busybox /bin/sh
-/bin/busybox insmod /probe.ko
+/bin/busybox insmod /probe.ko @PARAMETERS@
 /bin/busybox cat @PROC@ > /output/native.csv
 set +e
 /image-link @MODULE@ /image/image.tsv -- /bin/busybox sh -c '/bin/busybox cat @PROC@ > /output/linked.csv' > /output/owner.stdout 2> /output/owner.stderr
@@ -38,7 +41,8 @@ while ! /bin/busybox rmmod image_source_fixture 2> /output/rmmod.stderr; do
  if [ "$attempt" -ge 100 ]; then exit 1; fi
  /bin/busybox usleep 100000
 done
-'''.replace('@PROC@', '/proc/wk_source_probe' if callback else '/proc/wk_source_seq').replace(
+'''.replace('@PARAMETERS@', 'decimal_address=0x$(/bin/busybox awk \'$3=="seq_put_decimal_ull_width" {print $1}\' /proc/kallsyms)' if decimal else '').replace(
+        '@PROC@', '/proc/wk_source_decimal' if decimal else '/proc/wk_source_probe' if callback else '/proc/wk_source_seq').replace(
         '@MODULE@', '--module image_source_fixture' if callback else '')
     guest(tmp_path, output, request.config.getoption('--kernel-image'), files, launch,
           'source', memory_mib=2048, timeout_seconds=180, retire_staging=True)
@@ -62,5 +66,5 @@ done
     # Same outputs alone could come from native fallback. The caller imports
     # the actual kernel symbol; its entry must have changed and been restored.
     assert linked[4] != native[4]
-    assert 'loaded\t'+('image_source_bsearch' if callback else 'seq_putc')+'\ttrusted\t' in read('owner.stdout')
+    assert 'loaded\t'+target+'\ttrusted\t' in read('owner.stdout')
     assert 'linked\t1\n' in read('owner.stdout') and 'restored\t1\n' in read('owner.stdout')

@@ -1,0 +1,27 @@
+{
+  "source_ir": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+  "catalog": "/workspaces/wk-inputs/w2-imports/catalog.json",
+  "extractor": "/workspaces/wk-inputs/w2-imports/trusted-component",
+  "driver": "/var/tmp/orgt-test-tools/whole_kernel-batch_driver",
+  "packager": "/var/tmp/orgt-test-tools/component_link-native_component",
+  "codegen": "llc-18",
+  "lowering": [
+    "opt-18",
+    "-load-pass-plugin=/var/tmp/orgt-test-tools/plan-x86_ir_pass.so",
+    "-passes=p-x86-lower,verify",
+    "{input}",
+    "-o",
+    "{output}"
+  ],
+  "storage": [
+    "opt-18",
+    "-load-pass-plugin=/var/tmp/orgt-test-tools/native_set-kernel_global_storage_pass.so",
+    "-passes=ebpfos-native-kernel-globals,verify",
+    "{input}",
+    "-o",
+    "{output}"
+  ],
+  "environment": {
+    "EBPFOS_TYPE_BTF": "/workspaces/wk-inputs/w2-source/vmlinux"
+  }
+}

@@ -1,0 +1,100 @@
+"""Compile discovered source components for a trusted image transaction.
+
+Source transformations run only in the shared C++ compiler tools. A failed
+component stays native as a whole, including its inseparable inline holders.
+The result lists both executable entries and the explicit native exceptions.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+
+from .components import Components
+from .image import compile_trusted, prepare
+
+
+def compile_components(catalog, source, out, *, extractor, lowering, storage,
+                       driver, packager, codegen='llc-18', environment=None):
+    """Use V's component membership and packager, P's lowering and native data binding.
+
+    ``lowering`` and ``storage`` are compiler command arrays with {input} and
+    {output} path placeholders. Every command and raw compiler refusal is kept.
+    No failed group contributes entries to the publication transaction.
+    """
+    out = Path(out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    (out/'image.tsv').unlink(missing_ok=True)
+    source = Path(source).resolve(strict=True)
+    description = out/'catalog.json'
+    description.write_text(json.dumps(catalog.catalog)+'\n')
+    extraction = [str(extractor), '--catalog', str(source), str(description), str(out)]
+    (out/'extract.json').write_text(json.dumps(extraction)+'\n')
+    with (out/'extract.log').open('wb') as log:
+        subprocess.run(extraction, env={**os.environ, **(environment or {})},
+                       stdout=log, stderr=subprocess.STDOUT, check=True)
+    extracted_status = {s['index']: s['returncode'] for s in json.loads((out/'source-status.json').read_text())}
+    entries, native = [], []
+    for ordinal, component in enumerate(catalog.list()):
+        members = component['members']
+        if not component['replaceable']:
+            native.append(dict(component=component['id'], members=members,
+                               reason='component is not replaceable in the discovered image',
+                               discovery=component))
+            continue
+        directory = out/f'component-{ordinal}'
+        directory.mkdir(exist_ok=True)
+        if extracted_status[ordinal]:
+            native.append(dict(component=component['id'], members=members,
+                               reason='source extraction refused component',
+                               returncode=extracted_status[ordinal], logs=str(out/'extract.log')))
+            continue
+        description = directory/'component.json'
+        description.write_text(json.dumps(component)+'\n')
+        extracted, lowered, bound = (directory/(n+'.bc') for n in ('source', 'lowered', 'bound'))
+        commands = [
+            ('lower', [str(arg).replace('{input}', str(extracted)).replace('{output}', str(lowered)) for arg in lowering]),
+            ('storage', [str(arg).replace('{input}', str(lowered)).replace('{output}', str(bound)) for arg in storage]),
+        ]
+        try:
+            for step, command in commands:
+                (directory/(step+'.json')).write_text(json.dumps(command)+'\n')
+                with (directory/(step+'.log')).open('wb') as log:
+                    subprocess.run(command, env={**os.environ, **(environment or {})},
+                                   stdout=log, stderr=subprocess.STDOUT, check=True)
+            roots = [dict(ir=str(bound), function=name, target=name, tier='trusted', component=component)
+                     for name in component['entry_points']]
+            compiled = compile_trusted(roots, directory, driver=driver, packager=packager,
+                                       codegen=codegen, environment=environment)
+        except subprocess.CalledProcessError as error:
+            native.append(dict(component=component['id'], members=members,
+                               reason='compiler refused component', command=list(map(str, error.cmd)),
+                               returncode=error.returncode, logs=str(directory)))
+        else:
+            entries.extend(compiled)
+        finally:
+            # IR is a regenerable intermediate; retaining one full native
+            # debug inventory per component would exhaust the lane disk.
+            for path in directory.glob('*.bc'):
+                path.unlink()
+    (out/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
+    (out/'native.json').write_text(json.dumps(native, indent=2)+'\n')
+    if entries:
+        prepare(entries, out)
+    return entries, native
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', type=Path, required=True,
+                        help='source_ir, catalog, extractor, lowering/storage command arrays, driver, packager, optional codegen/environment')
+    parser.add_argument('--out', type=Path, required=True)
+    args = parser.parse_args()
+    config = json.loads(args.config.read_text())
+    catalog = Components.open(config.pop('catalog'))
+    source = config.pop('source_ir')
+    compile_components(catalog, source, args.out, **config)
+
+
+if __name__ == '__main__':
+    main()

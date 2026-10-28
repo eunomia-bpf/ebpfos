@@ -6,11 +6,12 @@ records supply trusted frames; no bound is guessed from BPF instructions.
 """
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 
 
-def compile_trusted(entries, out, *, driver, codegen):
+def compile_trusted(entries, out, *, driver, codegen, packager=None, environment=None):
     """Package final compiler-produced component IR, then prepare its entries.
 
     Component discovery, source lowering and native import binding precede this
@@ -32,14 +33,27 @@ def compile_trusted(entries, out, *, driver, codegen):
         obj = out/f'component-{index}.o'
         commands = [
             [str(driver), '--input', str(ir), '--entry-list', str(roots), '--trusted-entry', '--out', str(load)],
-            [str(codegen), '-mtriple=bpf', '-mcpu=v4', '-stack-size-section', '-filetype=obj', str(load), '-o', str(obj)],
         ]
-        for step, command in zip(('driver', 'codegen'), commands):
+        steps = ['driver']
+        component = group[0].get('component')
+        if component is not None:
+            if not packager or any(e.get('component') != component for e in group):
+                raise ValueError('component IR requires one component and its shared packager')
+            catalog = out/f'component-{index}.json'
+            catalog.write_text(json.dumps(component)+'\n')
+            packaged = out/f'component-{index}.package.bc'
+            commands.append([str(packager), '--ir', str(catalog), str(load), str(packaged)])
+            steps.append('package')
+            load = packaged
+        commands.append([str(codegen), '-mtriple=bpf', '-mcpu=v4', '-stack-size-section', '-filetype=obj', str(load), '-o', str(obj)])
+        steps.append('codegen')
+        for step, command in zip(steps, commands):
             (out/f'component-{index}.{step}.json').write_text(json.dumps(command)+'\n')
             with (out/f'component-{index}.{step}.log').open('wb') as stream:
-                subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
+                subprocess.run(command, env={**os.environ, **(environment or {})},
+                               stdout=stream, stderr=subprocess.STDOUT, check=True)
         for ordinal, entry in enumerate(group):
-            record = {k: v for k, v in entry.items() if k not in ('ir', 'function')}
+            record = {k: v for k, v in entry.items() if k not in ('ir', 'function', 'component')}
             record.update(object=str(obj), program=f'__wk_load_test_{ordinal}')
             prepared.append(record)
     return prepared
@@ -107,12 +121,14 @@ def main():
     parser.add_argument('--readelf', default='llvm-readelf-18')
     parser.add_argument('--driver', type=Path, help='shared compiler load driver, required for IR entries')
     parser.add_argument('--codegen', default='llc-18')
+    parser.add_argument('--packager', type=Path, help='shared native-component packager for discovered component records')
     args = parser.parse_args()
     entries = json.loads(args.entries.read_text())
     if any('ir' in e for e in entries):
         if not args.driver:
             parser.error('IR entries require --driver')
-        entries = compile_trusted(entries, args.out, driver=args.driver.resolve(), codegen=args.codegen)
+        entries = compile_trusted(entries, args.out, driver=args.driver.resolve(), codegen=args.codegen,
+                                  packager=args.packager.resolve() if args.packager else None)
     print(prepare(entries, args.out, readelf=args.readelf))
 
 
