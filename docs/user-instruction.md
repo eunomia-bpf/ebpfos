@@ -964,3 +964,7 @@ Recorded 2026-10-28. COVER was stopped and V keeps entry-point switchability for
 > 14,646 这里你应该报编译成 ebpf 的, 不是连接的? 我们是不是要求编译成 bpf 的就等于可以 dyn link 的? dyn link 的单元是 component? component 先尽可能小, 可以接近单个函数, 不能单个替换的, 比如说 inline 或者noinstr 算是 componet 一部分, 不单独替换?
 
 Recorded 2026-10-28. The decision is in docs/design/changes.md. RT rebuilds minimal components, V reports compiled-but-not-linkable counts, WK changes the headline and ORGA folds the decision into components.md and linking.md.
+
+> 间接调用目标集合解析不了 这个干嘛还在纠结? 现在的方案是啥?
+
+Recorded 2026-10-28. CALLX was told to delete the target-set resolution step, a leftover of the static-calls route, and to emit callx for every indirect call. The verifier types the call by the BTF prototype at load time, the JIT emits a native indirect call, and nothing is checked at run time. It lands this and reruns the whole image.
