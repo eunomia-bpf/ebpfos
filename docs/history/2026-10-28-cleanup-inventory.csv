@@ -4141,6 +4141,672 @@ experiments/rt-linking/private-text-pages-20261024/native.c,retired experiment c
 experiments/rt-linking/private-text-pages-20261024/prepare.py,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
 experiments/rt-linking/private-text-pages-20261024/report.py,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
 experiments/rt-linking/private-text-pages-20261024/run.py,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-live/,saved live-run evidence,"Keep configuration, declarations, CSV and analysis of prior runs.",keep: evidence
+experiments/rt-live/active-sibling-exec-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/active-sibling-exec-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/active-sibling-exec-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/active-sibling-exec-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/arrivals_review.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/batch.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/batch_manager.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/batch_manager.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/borrowed-mm-exec-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/borrowed-mm-exec-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/borrowed-mm-exec-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/borrowed-mm-exec-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/build.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/build_image.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/busybox_link_review.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cloned-mapping-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cloned-mapping-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cloned-mapping-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cloned-mapping-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cloned-mapping-views-20261021/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/close-range-exec-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/close-range-exec-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/close-range-exec-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/close-range-exec-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cohort_inputs.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/complete-process-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/complete-process-views-20261021/probe.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/complete-process-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/complete-process-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/complete-process-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/component.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/component_artifact.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/component_extract.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/component_run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/concurrent-mm-exec-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/concurrent-mm-exec-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/concurrent-mm-exec-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/concurrent-mm-exec-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/control.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cooperative-delivery/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cooperative-delivery/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cooperative-delivery/plan.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cooperative-views/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cooperative-views/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cooperative-views/plan.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cow-policy/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cow-policy/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cow-policy/observer.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cow-policy/plan.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cpu-output-source-batches-20261022/console.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cpu-output-source-batches-20261022/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cpu-output-source-batches-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/cpu-output-source-batches-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/credential-state-views-20261022/probe.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/credential-state-views-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/credential-state-views-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/credential-write-source-batches-20261022/console.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/credential-write-source-batches-20261022/image.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/credential-write-source-batches-20261022/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/credential-write-source-batches-20261022/repair.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/credential-write-source-batches-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/credential-write-source-batches-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/descriptor-free-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/descriptor-free-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/descriptor-free-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/descriptor-free-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/descriptor-free-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/detached-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/detached-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/detached-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/detached-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/detached-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/direct_storage_review.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/entry_build.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/entry_context_fixture.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/entry_context_probe.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/entry_counts.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/entry_extract.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/entry_prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/entry_run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/evolving-credentials/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/evolving-credentials/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/evolving-credentials/entry_counts.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/evolving-credentials/plan.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/exec-file-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/exec-file-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/exec-file-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/exec-file-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/exec-file-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/exec-locked-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/exec-locked-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/exec-locked-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/exec-locked-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/exec-locked-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/exec-sealed-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/exec-sealed-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/exec-sealed-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/exec-sealed-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/exec-sealed-views-20261021/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/extract.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/failed-shared-mm-exec-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/failed-shared-mm-exec-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/failed-shared-mm-exec-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/failed-shared-mm-exec-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fault_feedback.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fifo-rebind-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fifo-rebind-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fifo-rebind-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fifo-rebind-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/file_abi_report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/file_append_probe.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/file_arrival_workload.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/file_arrivals_report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/file_effects_demo.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/file_flags_demo.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/file_handover.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/file_journal_demo.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/file_operations_demo.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/file_owner_fork.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/file_resize_demo.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/file_snapshot.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/file_snapshot_fork.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/file_trial_analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/file_trial_plan.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/file_trial_workload.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fixed-address-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fixed-address-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fixed-address-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fixed-address-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fixed-address-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fixed-permission-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fixed-permission-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fixed-permission-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fixed-permission-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fixed-permission-views-20261021/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fork-pending-signal-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fork-pending-signal-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fork-pending-signal-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/fork-pending-signal-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-cpu-output-views-20261022/probe.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-cpu-output-views-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-cpu-output-views-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-file-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-file-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-file-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-file-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-file-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-locked-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-locked-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-locked-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-locked-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-locked-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-sealed-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-sealed-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-sealed-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-sealed-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/forked-sealed-views-20261021/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/framework_port_report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_entries.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_entries.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_entries_observe.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_entries_observe.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_link_demo.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_link_service.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_measure.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_measure_build.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_measure_report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_view_compose.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_view_compose.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_view_compose_client.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_view_create.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_view_effect.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_view_evolve_client.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_view_process.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_view_resolver.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_view_update.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_views.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_views.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/function_views_client.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/gap-workload.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/global_refresh_report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/global_refresh_workload.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/group-query-changing-credentials-20261022/both_group_copy.inc,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/group-query-changing-credentials-20261022/groups.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/group-query-changing-credentials-20261022/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/group-query-changing-credentials-20261022/repair.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/group-query-changing-credentials-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/group-query-changing-credentials-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/group-query-common-compiler-20261022/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/group-query-common-compiler-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/group-query-common-compiler-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/group-query-process-benefit-20261022/groups.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/group-query-process-benefit-20261022/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/group-query-process-benefit-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/group-query-process-benefit-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/group-query-process-benefit-20261022/small_group_copy.inc,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/groups-batch-retained-credentials-20261022/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/groups-batch-retained-credentials-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/groups-batch-retained-credentials-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/groups-batch-retained-credentials-20261022/shared_groups.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/groups-writers/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/groups-writers/provider_analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/groups-writers/workload.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/groups-writers/workload.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/grown-locked-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/grown-locked-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/grown-locked-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/grown-locked-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/grown-locked-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/last-sibling-exec-views-20261022/console.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/last-sibling-exec-views-20261022/credential_alias.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/last-sibling-exec-views-20261022/credential_bytes.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/last-sibling-exec-views-20261022/group_faults.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/last-sibling-exec-views-20261022/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/last-sibling-exec-views-20261022/probe.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/last-sibling-exec-views-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/last-sibling-exec-views-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/last-thread-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/last-thread-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/last-thread-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/last-thread-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/last-thread-views-20261021/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/late-offer/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/lazy-locked-fork-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/lazy-locked-fork-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/lazy-locked-fork-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/lazy-locked-fork-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/lazy-locked-fork-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/live-catalog-batches-20261020/background.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/live-catalog-batches-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/live-catalog-batches-20261020/wrong_result.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/live-credential-batch-process-20261022/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/live-credential-batch-process-20261022/priority.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/live-credential-batch-process-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/live-credential-batch-process-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/live-credential-batch-process-20261022/shared_race.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/live-credential-batch-process-20261022/state_fields.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/live-delegation/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/live-leader-exec-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/live-leader-exec-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/live-leader-exec-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/live-leader-exec-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/load_context_control.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/locked-mapping-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/locked-mapping-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/locked-mapping-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/locked-mapping-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/locked-mapping-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/log_retry_fixture.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/log_retry_probe.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/machine_code.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/manager.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/manager.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/map-accounting-batches-20261021/maps.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/map-accounting-batches-20261021/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/map-accounting-batches-20261021/queries.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/map-accounting-batches-20261021/query.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/map-accounting-batches-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/map-accounting-batches-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/map-accounting-batches-20261021/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/mapping-interval-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/mapping-interval-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/mapping-interval-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/mapping-interval-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/mapping-interval-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/memory-component/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/memory-generation/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/memory-helper/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/memory-imports/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/memory-release/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/memory-retirement/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/memory-source/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/memory-versions/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/memory-writer/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/memory_shared_demo.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/module_build.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/module_recover.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/moved-locked-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/moved-locked-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/moved-locked-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/moved-locked-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/moved-locked-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/named-source/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/named_refresh_report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/named_shared_file.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/native_context_extract.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/native_delta_control.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/native_delta_control.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/native_forwarder_review.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/native_forwarders.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/native_load.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/native_switch.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/nested-signal-exec-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/nested-signal-exec-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/nested-signal-exec-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/nested-signal-exec-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/nonroot-views-20261020/dump_uids.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/nonroot-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/nonroot-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/nonroot-views-20261020/sqlite_user.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/nonroot-views-20261020/uid_counts.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/null_placement_report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/ondemand_code.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/ondemand_collect.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/ondemand_failures.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/ondemand_intake.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/ondemand_merge.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/ondemand_observe.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/ondemand_prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/ondemand_review.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/ondemand_run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/ondemand_samples.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/ondemand_switch.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/orphan-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/orphan-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/orphan-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/orphan-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/orphan-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/owner-alias/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/page-reader-views-20261020/harness.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/page-reader-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/page-reader-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/page-reader-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/parser-size-batches-20261020/policy.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/parser-size-batches-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/parser-size-batches-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/parser-size-batches-20261020/widths.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/parser-size-batches-20261020/widths.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pending-signal-exec-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pending-signal-exec-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pending-signal-exec-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pending-signal-exec-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pending_interface_report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/permission-file-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/permission-file-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/permission-file-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/permission-file-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/permission-file-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/personality_demo.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-async-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-async-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-async-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-async-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-conversion/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-conversion/workload.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-endpoint-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-endpoint-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-endpoint-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-endpoint-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-exec-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-exec-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-exec-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-exec-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-fault-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-fault-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-fault-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-fault-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-flags-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-flags-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-flags-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-flags-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-imports/continuous.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-packet-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-packet-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-packet-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-packet-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-pinned-pages-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-pinned-pages-views-20261021/probe-initializers.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-pinned-pages-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-pinned-pages-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-pinned-pages-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-pressure-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-pressure-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-pressure-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-pressure-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-refusal-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-refusal-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-refusal-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-refusal-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-shared-buffers-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-shared-buffers-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-shared-buffers-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-shared-buffers-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-transfer-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-transfer-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-transfer-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-transfer-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-vector-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-vector-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-vector-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/pipe-vector-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/placement/demo.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/placement/policies.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/placement/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/placement/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/policy-conflict/applications.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/policy-conflict/policies.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/policy-conflict/rollback.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/preflight.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/private_arguments_review.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/process-benefit-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/process-init-batches-20261021/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/process-init-batches-20261021/processes.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/process-init-batches-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/process-init-batches-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/program-array-batches-20261020/arrays.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/program-array-batches-20261020/build.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/program-array-batches-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/program-array-batches-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/protection-failure-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/protection-failure-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/protection-failure-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/protection-failure-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/protection-failure-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/provider_review.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/publication_extract.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/punched-file-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/punched-file-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/punched-file-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/punched-file-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/punched-file-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/racing-fs-batch-process-benefit-20261022/benefit_run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/racing-fs-batch-process-benefit-20261022/dual_priority.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/racing-fs-batch-process-benefit-20261022/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/racing-fs-batch-process-benefit-20261022/priority.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/racing-fs-batch-process-benefit-20261022/probe.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/racing-fs-batch-process-benefit-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/racing-fs-batch-process-benefit-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/racing-fs-batch-process-benefit-20261022/shared_fs.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/racing-fs-batch-process-benefit-20261022/shared_race.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/racing-fs-batch-process-benefit-20261022/state_fields.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/rebound-file-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/rebound-file-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/rebound-file-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/rebound-file-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/rebound-file-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/reemit_extract.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/refresh_review.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/register_class_analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/register_review.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/regroup-after-exec-views-20261022/probe.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/regroup-after-exec-views-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/regroup-after-exec-views-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/rejected_global_forwarders.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/remapped-file-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/remapped-file-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/remapped-file-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/remapped-file-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/remapped-file-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/resid-batch-retained-uid-process-20261022/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/resid-batch-retained-uid-process-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/resid-batch-retained-uid-process-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/resid-batch-retained-uid-process-20261022/shared_resid.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/resized-file-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/resized-file-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/resized-file-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/resized-file-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/resized-file-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/retained-address-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/retained-address-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/retained-address-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/retained-address-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/retained-address-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/scheduler_arrivals_analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/scheduler_load.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sealed-file-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sealed-file-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sealed-file-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sealed-file-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sealed-file-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sealed-mapping-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sealed-mapping-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sealed-mapping-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sealed-mapping-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sealed-mapping-views-20261021/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/serial-frame-batches-20261021/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/serial-frame-batches-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/serial-frame-batches-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/serial-frame-batches-20261021/serial.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/session-ownership/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-batch-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-batch-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-cow-views-20261020/advice.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-cow-views-20261020/advice_run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-cow-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-cow-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-cow-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-directory-views-20261022/probe.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-directory-views-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-directory-views-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-directory-views-20261022/seek-probe.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-files-exec-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-files-exec-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-files-exec-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-files-exec-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-groups/adaptive.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-groups/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-groups/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-groups/application_analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-groups/application_plan.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-groups/batched.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-groups/entry_counts.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-groups/incompatible.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-groups/inflight_plan.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-groups/pairs.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-groups/scalar.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-groups/worker.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-hole-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-hole-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-hole-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm-offer-retirement-20261023/directory.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm-offer-retirement-20261023/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm-offer-retirement-20261023/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm-offer-retirement-20261023/resume.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm-offer-retirement-20261023/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm-offer-retirement-20261023/selection.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm/clock_probe.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm/death_report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm/demo.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm/exec_worker.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm/lease_demo.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm/lease_report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm/lease_worker.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm/lease_worker.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm/shared_mm_report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm/worker.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-mm/worker.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-sighand-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-sighand-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-sighand-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-sighand-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-write-views-20261020/application_trace.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-write-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-write-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared-write-views-20261020/shared_test.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/shared_readback_report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sighand-exec-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sighand-exec-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sighand-exec-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sighand-exec-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/split-locked-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/split-locked-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/split-locked-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/split-locked-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/split-locked-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/cli_analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/cli_process.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/crash_analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/eager.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/effect_trials.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/inverse_trials.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/memory_unmap.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/mutable.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/mutable_analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/mutable_plan.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/open_retry.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/owner_alias.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/plan.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/recovery_analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/thread_analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/sqlite-named/transfer_alias.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/storage_identities_review.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/storage_read.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/storage_review.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/stream_review.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/surviving-exec-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/surviving-exec-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/surviving-exec-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/surviving-exec-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/surviving-exec-views-20261021/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/syscall_domain_workload.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/system-query-source-batches-20261022/console.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/system-query-source-batches-20261022/image.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/system-query-source-batches-20261022/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/system-query-source-batches-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/system-query-source-batches-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/table_type_controls.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task-route-reason/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task-state-replacement-batches-20261022/later.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task-state-replacement-batches-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task-state-replacement-batches-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task_components.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task_derive_demo.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task_sleeping_demo.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task_syscall_demo.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task_view_contracts.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task_view_derive.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task_view_effects.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task_view_trial.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task_views.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task_views.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task_views_client.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task_views_demo.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task_views_observe.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task_views_report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/task_views_run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/terminal-input.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/test_build_image_support.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/test_component_instruction_context.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/test_component_preflight.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/test_instruction_context.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/test_module_recover.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/test_named_pipeline.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/test_native_forwarders.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/test_offer_source_image.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/test_preparation_refusals.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/test_preparation_versions.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/test_rejected_global_forwarders.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/threaded-sealed-views-20261021/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/threaded-sealed-views-20261021/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/threaded-sealed-views-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/threaded-sealed-views-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/threaded-sealed-views-20261021/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/timer_precondition.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/transfer-alias/analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/transferred-file-views-20261020/application.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/transferred-file-views-20261020/reader.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/transferred-file-views-20261020/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/transferred-file-views-20261020/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/transferred-file-views-20261020/state.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/transport_controls.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/transport_extract.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/tty-flush-workload.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/tty-ioctl-batches-20261021/console.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/tty-ioctl-batches-20261021/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/tty-ioctl-batches-20261021/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/tty-ioctl-batches-20261021/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/tty-workload.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/uid-addition-live-batch-process-20261022/prepare.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/uid-addition-live-batch-process-20261022/report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/uid-addition-live-batch-process-20261022/run.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/uid-addition-live-batch-process-20261022/shared_uid.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/unshare_demo.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/unused_entry_analyze.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/unused_marker_report.py,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workload.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workload_processes.h,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workload_processes_control.cpp,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/bpf-admission.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/bpf-admission.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/bpf-cpumask.bpf.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/bpf-cpumask.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/btf-types.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/console-palette.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/console-palette.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/credential-permissions.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/credential-permissions.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/memory-map-traffic.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/perf-branch-contract.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/perf-branch-contract.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/proc-readback.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/process-census.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/process-tsc.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/process-tsc.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/signal-round.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/signal-traffic.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/terminal-speeds.c,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/terminal-speeds.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/trace-pid-fork.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
+experiments/rt-live/workloads/trace-pipe-read.sh,retired live-run program,"Uses deleted sessions, journals or ABI wrapper builders.",delete
 kernel,pinned kernel gitlink,Pin the verified kernel cleanup after pushing its commit,keep; advance pin after kernel push
 kernel-module/ebpfos_uapi.h,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
 kernel/include/linux/bpf.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
@@ -4235,11 +4901,16 @@ runtime/link/ebpfos_control.c,retired executor or checked-dispatch client/contro
 runtime/link/ebpfos_runtime.c,retired executor or checked-dispatch client/control,Only exercises the deleted kernel path,delete
 runtime/link/host/command_catalog.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/link/host/complete_selection.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/current_task_workload.cpp,retired host workload helper,No current consumer after deletion of legacy runtime runners.,delete
 runtime/link/host/entry_observer.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/link/host/function_candidate.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/link/host/function_link_service.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/link/host/function_measure.cpp,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/job_counts.h,retired host workload helper,No current consumer after deletion of legacy runtime runners.,delete
+runtime/link/host/kernel_lifecycle_types.cpp,retired host workload helper,No current consumer after deletion of legacy runtime runners.,delete
 runtime/link/host/layout_journal.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/map_workload.cpp,retired host workload helper,No current consumer after deletion of legacy runtime runners.,delete
+runtime/link/host/native_btf.h,retired host workload helper,No current consumer after deletion of legacy runtime runners.,delete
 runtime/link/host/native_entries.bpf.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/link/host/native_epoch.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/link/host/native_epoch.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
@@ -4248,10 +4919,13 @@ runtime/link/host/native_link.cpp,retired runtime route,"Executor/handle selecti
 runtime/link/host/native_policy.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/link/host/object_link.cpp,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/link/host/object_views.bpf.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/prog_load_workload.cpp,retired host workload helper,No current consumer after deletion of legacy runtime runners.,delete
+runtime/link/host/record_result_workload.cpp,retired host workload helper,No current consumer after deletion of legacy runtime runners.,delete
 runtime/link/host/retirement_wait.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/link/host/scheduler_faults.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/link/host/scheduler_policy.cpp,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/link/host/selection_transport.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/source_compatibility.h,current safety control or diagnostic,Current source-effects controls use the type compatibility code.,keep
 runtime/link/host/source_registry.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/link/host/task_image.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/link/host/task_link_service.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
@@ -4286,12 +4960,14 @@ runtime/link/transactions.py,retired runtime route,"Executor/handle selection, j
 runtime/measure/file_overhead.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/measure/measure.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/measure/measurement.py,retired runtime report extractors,Keep generic CSV reader/writer consumed by current whole-image analysis; delete reports and gates for retired runtime,keep CSV library; delete retired reports
-runtime/measure/measurement_build.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+runtime/measure/measurement_build.py,retired runtime build or report,Only supports the deleted experiment runtime.,delete
 runtime/measure/native_keyboard.py,old guest-library import,References a removed flat module and prevents test collection,delete: old import; use tools.kvm_guest.memory
 runtime/native/native_image_report.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 runtime/native/native_image_versions.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 runtime/native/native_link.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/native/native_object_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/native/native_prandom.py,current safety control or diagnostic,Independent Linux PRNG known-answer checks still have current controls.,keep
+runtime/native/native_report.py,retired runtime build or report,Only supports the deleted experiment runtime.,delete
 runtime/native/native_scale.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/native/native_unit_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/process/file_evolution.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
@@ -4365,7 +5041,8 @@ runtime/tests/test_file_overhead.py,retired runtime test,Exercises removed runti
 runtime/tests/test_file_trials.py,retired named-runtime reports,Producers and their handle/journal protocols were removed,delete
 runtime/tests/test_generation_commit.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
 runtime/tests/test_guest_output.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
-runtime/tests/test_image_support.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+runtime/tests/test_image_support.py,retired runtime build or report,Only supports the deleted experiment runtime.,delete
+runtime/tests/test_inlining_records.py,current inlining controls,Delete the retired image-builder case; keep current relinker and unchanged-code checks.,keep: current controls
 runtime/tests/test_kernel_selection.py,retired named-runtime reports,Producers and their handle/journal protocols were removed,delete
 runtime/tests/test_kernel_switch.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
 runtime/tests/test_kernel_trace.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
@@ -4527,6 +5204,133 @@ tests/component-closure-entrypoints/caller-dispatch.bpf.c,"legacy command, loade
 tests/component-closure-entrypoints/clokvm.bpf.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
 tests/component-closure-entrypoints/test-closure.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
 tests/elf-program-set/test.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tests/file-errors/global_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/file-errors/scheduler_workload.cpp,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/file-errors/workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/file-evolution/dd_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/README.md,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/control.h,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/device.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/namespace-control.h,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/namespace-device.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/namespace.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/pidfs-client.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/pidfs-control.h,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/pidfs-device.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/proc-base-control.h,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/proc-base-device.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/proc-base.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/proc-client.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/proc-control.h,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/proc-device.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/proc-root-client.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/proc-root-control.h,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/proc-root-device.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/ramfs.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/shared-client.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/shared-control.h,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/shared-device.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/symlink.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/tmpfile.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/tracefs-client.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/tracefs-control.h,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/tracefs-device.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/inode-views/workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/layout-transaction/driver.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/layout-transaction/journal.bpf.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/layout-transaction/journal.h,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/layout-transaction/oracle.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/layout-transaction/versions.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/mount-parameters/README.md,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/mount-parameters/workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/cmdline_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/cmdline_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/constant_array_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/cppc_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/cppc_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/devkmsg_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/devkmsg_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/finite_format_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/guid_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/guid_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/image_workload.sh,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/journal_fixture.py,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/loadavg_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/loadavg_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/logbuf_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/logbuf_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/ntp_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/ntp_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/prandom_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/prandom_vectors.h,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/prandom_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/ratelimit_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/ratelimit_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/record_abi_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/result_predicate_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/scale_hold.sh,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/scale_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/scale_workload.sh,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/sha256_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/sha256_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/sized_format_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/stack_audit.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/string_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/string_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/syscall_observer.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/test_guest.py,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/threads_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/threads_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/unbound_callees.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/unit_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/unit_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/unit_workload.sh,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/uuid_probe.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/uuid_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/variadic_string_probe.bpf.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/native-source/workload.sh,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/object-exec/workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/object-views/commands.h,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/object-views/component_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/object-views/context_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/object-views/device.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/object-views/differential_controller.cpp,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/object-views/native_journal.sh,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/object-views/native_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/object-views/retirement.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/object-views/table_workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/object-views/version.bpf.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/object-views/workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/operations-views/client.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/operations-views/control.h,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/operations-views/device.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/operations-views/min.config,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/operations-views/versions.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/scheduler-views/README.md,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/scheduler-views/affinity.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/scheduler-views/control.h,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/scheduler-views/device.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/scheduler-views/entries.cpp,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/scheduler-views/fair.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/scheduler-views/hotplug.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/scheduler-views/interval.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/scheduler-views/preempt.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/scheduler-views/priority.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/scheduler-views/state.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/scheduler-views/trace.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/scheduler-views/trace.h,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/scheduler-views/workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/socket-views/README.md,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/socket-views/control.h,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/socket-views/device.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/socket-views/queued.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/socket-views/workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/task-revocation/hold.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/task-revocation/launch.sh,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/task-revocation/version.bpf.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/task-revocation/workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/task-transition/version.bpf.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
 tests/test_elf.py,custom ELF-loader tests,Tests only the deleted command loader,delete
 tests/test_runtime_measurement.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
 tests/test_runtime_measurement_peers.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
@@ -4535,6 +5339,10 @@ tests/test_runtime_resident_measurement.py,retired route control or sampler,"Use
 tests/test_runtime_resident_versions.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
 tests/test_runtime_task_cohort.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
 tests/test_runtime_task_measurement.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+tests/timekeeping-views/README.md,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/timekeeping-views/control.h,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/timekeeping-views/device.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
+tests/timekeeping-views/workload.c,retired runtime fixture,"Only deleted journal, selection or native-link runners used it.",delete
 tests/toolchain.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/component-gen,untracked retired generator or scratch,No current tracked source; remove local stale files,delete
 tools/componentizer/abi/abi_debug_pass.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
@@ -5013,7 +5821,7 @@ tools/eval/test_stable_compatibility.py,flat historical change/storage study,Cur
 tools/eval/whole_image/audit.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
 tools/eval/whole_image/caller_triage_readback.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
 tools/eval/whole_image/census_progress.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
-tools/eval/whole_image/entry_tools.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/eval/whole_image/entry_tools.py,current entry tool builder,The source key must not include the deleted live-run code.,keep: remove retired source input
 tools/eval/whole_image/hub_checks.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/eval/whole_image/hub_sources.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/eval/whole_image/link_census.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
@@ -5021,6 +5829,7 @@ tools/eval/whole_image/link_entries.py,retired replay controller,"Runs frozen re
 tools/eval/whole_image/linked_coverage.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
 tools/eval/whole_image/open_image_watch.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/eval/whole_image/pipeline.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/eval/whole_image/rebuild_snapshot.py,current safety control or diagnostic,Rebuilds committed sources for actual compiler regression diagnosis; no mandatory replay.,keep
 tools/eval/whole_image/run.py,"inserted NULL, loop and bounds stages",No version may insert run-time guards,delete: checked stages from the whole-image pipeline
 tools/eval/whole_image/scope_audit.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
 tools/eval/whole_image/scope_authority_replay.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete

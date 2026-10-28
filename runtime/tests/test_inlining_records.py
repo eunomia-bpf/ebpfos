@@ -12,11 +12,6 @@ from runtime.link.link_units import units, transaction
 
 
 class InliningRecords(unittest.TestCase):
-    def test_copied_headers_keep_one_unit_without_changing_file_strings_or_code(self):
-        from runtime.tests.test_image_support import image
-        self.check_copied_headers(lambda base, copied, original, target:
-            image.support_command(base, copied, original, 'second', target))
-
     def test_relinker_helpers_keep_the_same_source_unit(self):
         import importlib.util
         path = Path(__file__).resolve().parents[2]/'tools/componentizer/native_set/relink_registered_image.py'
