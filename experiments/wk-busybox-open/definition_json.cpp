@@ -38,7 +38,6 @@ static void contract(const char *macro, std::initializer_list<const char *> args
 int main() {
 #define NATIVE_FUNCTION(s, n, f) entry("NATIVE_FUNCTION", {#s, #n, #f});
 #define NATIVE_INLINE_FUNCTION(s, n, f) entry("NATIVE_INLINE_FUNCTION", {#s, #n, #f});
-#define NATIVE_STATIC_CALL(s, n, r, t, f) entry("NATIVE_STATIC_CALL", {#s, #n, #r, #t, #f});
 #define NATIVE_ALIAS(s, n) source(token(#s), token(#n));
 #define NATIVE_PROTOTYPE(s)
 #define NATIVE_ARG(n, i, t) contract("NATIVE_ARG", {#n, #i, #t});

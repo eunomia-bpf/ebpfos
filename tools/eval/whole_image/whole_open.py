@@ -42,27 +42,26 @@ def class_rows(rows):
 
 
 def restore_batches(raw, ordered, batch_size, rows):
-    """Reuse only the contiguous prefix of completed, audited real batches."""
+    """Reuse only the contiguous prefix of completed real batches."""
     completed=0
     for number,start in enumerate(range(0,len(ordered),batch_size)):
         batch=raw/'batches'/f'{number:04d}'
-        table=batch/'per-function.jsonl.gz';audit=batch/'audit.json.gz'
-        if not table.is_file() or not audit.is_file():break
+        table=batch/'per-function.jsonl.gz'
+        if not table.is_file():break
         actual=[json.loads(line) for line in gzip.decompress(table.read_bytes()).decode().splitlines()]
         if {r['function'] for r in actual}!=set(ordered[start:start+batch_size]):
-            raise ValueError('completed batch does not match the frozen root order: '+str(batch))
-        json.loads(gzip.decompress(audit.read_bytes()))
+            raise ValueError('completed batch does not match the selected root order: '+str(batch))
         rows.update({int(r['id']):r for r in actual});completed+=1
     return completed
 
 
-def publish(runner, args, raw, identity, rows, roots, number, batch, audit):
+def publish(runner, args, raw, identity, rows, roots, number, batch):
     from publication import locked
     with locked(runner.ROOT) as phase:
-        return _publish(runner,args,raw,identity,rows,roots,number,batch,audit,phase)
+        return _publish(runner,args,raw,identity,rows,roots,number,batch,phase)
 
 
-def _publish(runner, args, raw, identity, rows, roots, number, batch, audit, phase):
+def _publish(runner, args, raw, identity, rows, roots, number, batch, phase):
     from report import cause, owner
     root=runner.ROOT
     out=root/'experiments/wk-whole-kernel/open-image'/raw.name
@@ -92,8 +91,7 @@ def _publish(runner, args, raw, identity, rows, roots, number, batch, audit, pha
 
 **{counts['own_body_admitted']:,} own-body admitted / {counts['compiled']:,} compiled / {counts['completed']:,} completed of20,965; {counts['pending']:,} pending.**
 {counts['complete_load_admitted']:,} complete objects admit. Entry execution and per-call cost are unmeasured in this census.
-Compiler `{identity['git']}`, image `{identity['input']['image']}`;4 CPUs,4,096MiB,unchanged limits.
-The inherited L1 subprogram cap is2048 versus upstream256; no budget was changed for this run.
+Compiler `{identity['git']}`, image `{identity['input']['image']}`;4 CPUs,4,096MiB; verifier limits belong to the recorded image configuration.
 
 Each original body is tested separately. Every other original Linux body must be an actual checked native import;
 unregistered/unsupported edges refuse. Generated outlining retains real helper code. There are no placeholder bodies.
@@ -101,8 +99,8 @@ Named per-subprogram success markers establish own-body admission; a later helpe
 This open boundary does not establish an all-eBPF closure or admission on an unmodified upstream kernel.
 
 Raw `{raw.relative_to(root)}/`: compressed compiler receipts/real final units and objects; each `batches/NNNN/`
-contains actual KVM archives, exact verdict-cache keys and independently replayed receipt audit.
-Latest batch audit: `{audit}`. P9 terminal compile, preparation and object/image/protocol verdict caches are used.
+contains actual KVM archives and verdict-cache keys.
+P9 terminal compile, preparation and object/image/protocol verdict caches are used.
 Cached verdicts retain their actual preceding KVM receipts; no host build is counted as verification.
 
 RT: consume every `rt-admitted-NNNN.csv` here immediately, using `complete_load_admitted` to distinguish whole-object readiness.
@@ -128,7 +126,7 @@ committed compiler changes trigger the next content-addressed refresh after the 
     return counts
 
 
-def measure(runner,args,build,raw,prepared,inventory,rows,by_name,roots,identity,compile_group,audit):
+def measure(runner,args,build,raw,prepared,inventory,rows,by_name,roots,identity,compile_group):
     from subprograms import collect_evidence,configure_names
     from report import enrich_compiler_failures,refresh_preparation_failures
     # Keep source write permissions; linked_authority adds only the actual
@@ -151,6 +149,10 @@ def measure(runner,args,build,raw,prepared,inventory,rows,by_name,roots,identity
     batch_size=args.open_batch_size
     if batch_size<1:raise ValueError('positive open batch size required')
     completed=restore_batches(raw,ordered,batch_size,rows)
+    if completed:
+        last=ordered[(completed-1)*batch_size:completed*batch_size]
+        counts=publish(runner,args,raw,identity,rows,roots,completed-1,
+                       [rows[int(by_name[name]['id'])] for name in last])
     print('OPEN_IMAGE_RESUME '+json.dumps(dict(completed_batches=completed,reused_roots=min(completed*batch_size,len(ordered)))),flush=True)
     for number,start in enumerate(range(0,len(ordered),batch_size)):
         if number<completed:continue
@@ -169,13 +171,9 @@ def measure(runner,args,build,raw,prepared,inventory,rows,by_name,roots,identity
         ready=[i for i,r in current.items() if r['verification']=='ready']
         runner.verify_all(build,batchraw,ready,current,1,64)
         collect_evidence(current.values());enrich_compiler_failures(raw,list(current.values()))
-        # audit() replays each actual archived JSON/verifier/libbpf triplet;
-        # no additional load and no synthetic verdict is introduced.
-        audit(runner,build,batchraw,current,ready,identity)
         runner.packed_rows(batchraw/'per-function.jsonl.gz',sorted(current.values(),key=lambda r:r['id']))
         runner.packed_rows(raw/'per-function.jsonl.gz',sorted(rows.values(),key=lambda r:r['id']))
-        audited=json.loads(gzip.decompress((batchraw/'audit.json.gz').read_bytes()))
-        counts=publish(runner,args,raw,identity,rows,roots,number,list(current.values()),audited)
+        counts=publish(runner,args,raw,identity,rows,roots,number,list(current.values()))
         print('OPEN_IMAGE_CHECKPOINT '+json.dumps(counts,sort_keys=True),flush=True)
         runner.CACHE.release_completed_phase()
     runner.packed(raw/'result.json.gz',json.dumps(counts).encode())

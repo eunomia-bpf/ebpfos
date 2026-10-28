@@ -5989,7 +5989,7 @@ tools/eval/whole_image/hub_sources.py,current build or compiler wiring,Current c
 tools/eval/whole_image/link_census.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
 tools/eval/whole_image/link_entries.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
 tools/eval/whole_image/linked_coverage.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
-tools/eval/whole_image/open_image_watch.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/eval/whole_image/open_image_watch.py,current census and native metadata support,"Remove receipt replay, frozen support, callback stubs and old type-input gates.",keep: current consumer; delete retired gates
 tools/eval/whole_image/owned_rows.py,publication and raw-retention workflow,Delete the old time gate; keep pending-push recovery and protection of foreign edits.,keep: publish ready work
 tools/eval/whole_image/pipeline.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/eval/whole_image/publication.py,publication and raw-retention workflow,Delete the old time gate; keep pending-push recovery and protection of foreign edits.,keep: publish ready work
@@ -20580,3 +20580,16 @@ experiments/eval/livepatch-tty-20261024/probe.cpp,native baseline input,"Shared 
 experiments/eval/livepatch-tty-20261024/report.py,retired TTY comparison runner,Uses deleted runtime pipeline; shared baselines supply current runners.,delete
 experiments/eval/livepatch-tty-20261024/run.py,retired TTY comparison runner,Uses deleted runtime pipeline; shared baselines supply current runners.,delete
 experiments/eval/stable-tty-process-20261024/probe.cpp,native TTY workload,Included by current livepatch baseline probe.,keep: live consumer
+experiments/wk-busybox-open/queue_scoped.py,old scoped publication or audit route,"Frozen BusyBox support, static bindings and replay gates are retired.",delete
+experiments/wk-busybox-open/publish_scoped.py,old scoped publication or audit route,"Frozen BusyBox support, static bindings and replay gates are retired.",delete
+experiments/wk-busybox-open/verify_prepared.py,old scoped publication or audit route,"Frozen BusyBox support, static bindings and replay gates are retired.",delete
+experiments/wk-busybox-open/test_queue_scoped.py,old scoped publication or audit route,"Frozen BusyBox support, static bindings and replay gates are retired.",delete
+experiments/wk-busybox-open/test_publish_scoped.py,old scoped publication or audit route,"Frozen BusyBox support, static bindings and replay gates are retired.",delete
+experiments/wk-busybox-open/test_verify_prepared.py,old scoped publication or audit route,"Frozen BusyBox support, static bindings and replay gates are retired.",delete
+experiments/wk-busybox-open/test_physical_authority.py,old scoped publication or audit route,"Frozen BusyBox support, static bindings and replay gates are retired.",delete
+experiments/wk-busybox-open/test_scoped_audit.py,old scoped publication or audit route,"Frozen BusyBox support, static bindings and replay gates are retired.",delete
+experiments/wk-busybox-open/edge-census.cpp,old scoped publication or audit route,"Frozen BusyBox support, static bindings and replay gates are retired.",delete
+experiments/wk-busybox-open/scoped.py,current census and native metadata support,"Remove receipt replay, frozen support, callback stubs and old type-input gates.",keep: current consumer; delete retired gates
+tools/eval/whole_image/whole_open.py,current census and native metadata support,"Remove receipt replay, frozen support, callback stubs and old type-input gates.",keep: current consumer; delete retired gates
+experiments/wk-busybox-open/definition_json.cpp,current census and native metadata support,"Remove receipt replay, frozen support, callback stubs and old type-input gates.",keep: current consumer; delete retired gates
+tools/eval/whole_image/test_open_resume.py,completed-batch resume control,Primary verdicts resume without replay markers; source mismatches and incomplete gaps still fail.,keep: current behavior control

@@ -255,7 +255,7 @@ def main():
         controller=ROOT/'.build/wk-whole-kernel'/(name+'-controller.py')
         code=subprocess.check_output(['git','show',revision+':experiments/wk-busybox-open/scoped.py'],cwd=ROOT)
         controller.write_bytes(code);(raw/'controller.py.gz').write_bytes(gzip.compress(code,mtime=0))
-        argv=[sys.executable,'-P',str(controller),'--whole-image-open','--build',str(build),'--raw',str(raw),
+        argv=[sys.executable,'-P',str(controller),'--build',str(build),'--raw',str(raw),
             '--revision',revision,'--jobs',str(a.jobs),'--load-jobs',str(a.load_jobs),'--open-batch-size',str(a.batch_size)]
         for flag in ['kernel-build','native-set','definition-json','inventory-reader','original-inventory']:
             argv.extend(['--'+flag,str(getattr(a,flag.replace('-','_')).resolve())])

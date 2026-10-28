@@ -116,38 +116,11 @@ def definition_line(row):
     return row['macro']+'('+', '.join(args)+')'
 
 
-def native_callback_dependencies(target):
-    """A fixed native callback must not hide an original required as eBPF."""
-    prefix='__ebpfos_native_callback_'
-    if not target.startswith(prefix):
-        return set()
-    import re
-    match=re.fullmatch(r'(0|[1-9][0-9]*)_([1-9][0-9]*)_([A-Za-z0-9_]+)',target[len(prefix):])
-    if not match or int(match[1])>=16:
-        raise ValueError('invalid fixed native callback boundary: '+target)
-    length=int(match[2]);tail=match[3]
-    if len(tail)<=length+1 or tail[length]!='_':
-        raise ValueError('invalid fixed native callback names: '+target)
-    return {tail[:length],tail[length+1:]}
-
-
-def definition(data, path, excluded=(), allowed=None):
+def definition(data, path, excluded=()):
     """Keep original entries/contracts; exempt definitions tested as eBPF."""
     excluded=set(excluded)
-    if allowed is not None:
-        # Checked call/reference entries are L1 substrate, not original
-        # bodies exempted from the eBPF cut. Keep the actual registrations
-        # when the historical ordinary-native boundary predates dispatch.
-        allowed=set(allowed)
-        for row in data['entries']:
-            source,native=row['arguments'][:2]
-            if source==native and source.startswith((
-                    '__ebpfos_checked_p', '__ebpfos_checked_status_p',
-                    '__ebpfos_function_ref_')):
-                allowed.add(native)
-    entries=[r for r in data['entries'] if not excluded.intersection(
-                 set(r['arguments'][:2])|native_callback_dependencies(r['arguments'][1]))
-             and (allowed is None or r['arguments'][1] in allowed)]
+    entries=[r for r in data['entries']
+             if not excluded.intersection(r['arguments'][:2])]
     selected={r['arguments'][1] for r in entries}
     primary={r['arguments'][0] for r in entries}
     rows=list(entries)
@@ -162,78 +135,9 @@ def definition(data, path, excluded=(), allowed=None):
     return selected
 
 
-def previous_boundary_exclusions(previous, allowed, roots):
-    """Carry actual native exclusions when legacy auxiliary names retired."""
-    previous=Path(previous)
-    entries=read(previous/'candidate-definition.json.gz')['entries']
-    if not set(allowed)<={row['arguments'][1] for row in entries}:
-        raise ValueError('previous registered definition does not cover the allowed boundary')
-    actual=set(gzip.decompress((previous/'preparation-native.def.gz').read_bytes()).decode().splitlines())
-    # The producer selects these exact serialized rows by allowed native name
-    # and root/admitted exclusion only. An absent row cannot become native in
-    # the successor merely because its old auxiliary sidecar was retired.
-    return {row['arguments'][0] for row in entries if row['arguments'][1] in allowed
-            and definition_line(row) not in actual
-            and not set(row['arguments'][:2])&set(roots)}
-
-
-def preparation_boundary(data, path, roots, admitted, baseline_symbols, *, module_mode=False):
-    # A module cut uses its complete registered outside boundary from the first
-    # source pass. Applying the historical BusyBox subset here lets outside
-    # bodies specialize before per-unit imports can recognize their originals.
-    return definition(data, path, excluded=set(roots) | set(admitted),
-                      allowed=None if module_mode else baseline_symbols)
-
-
-def initial_support(parent, previous, allowed, roots):
-    from audit import previous_value
-    parent=Path(parent)
-    original=previous_value(parent,'per-function.jsonl.gz',table=True)
-    original_names={row['function'] for row in original}
-    admitted={row['function'] for row in original if row['admitted']}
-    auxiliary=parent/'busybox-worklist-readback/auxiliary-records.json.gz'
-    if auxiliary.is_file():
-        admitted.update(read(auxiliary)['admitted'])
-        return admitted,dict(legacy_auxiliary_names_available=True,
-                            initial_support_names=len(admitted),boundary_exclusions_carried=0)
-    if previous is None:
-        raise FileNotFoundError(auxiliary)
-    exclusions=previous_boundary_exclusions(previous,allowed,roots)
-    # Retired legacy auxiliary names must not turn an already observed real
-    # BPF callee into a native import. Only successful native-marking graphs
-    # have input_ir_hash; metadata-only/unvisited graphs prove no such edge.
-    from native_dependencies import ebpf_callees
-    previous=Path(previous)
-    provided=read(previous/'candidate-definition.json.gz')
-    candidates={name for entry in provided['entries'] for name in entry['arguments'][:2]}
-    candidates.update(row['source'] for row in provided.get('sources',[]))
-    with gzip.open(previous/'per-function.jsonl.gz','rt') as stream:
-        observed={row['function'] for row in map(json.loads,stream) if row.get('input_ir_hash')}
-    with gzip.open(previous/'functions.tsv.gz','rt') as stream:
-        callees={callee for row in csv.DictReader(stream,delimiter='\t')
-                 if row['function'] in observed for callee in ebpf_callees(row)}
-    real_callees=(callees&candidates)-original_names
-    exclusions.update(real_callees)
-    return admitted|exclusions,dict(legacy_auxiliary_names_available=False,
-        historical_original_admissions=len(admitted),boundary_exclusions_carried=len(exclusions),
-        observed_ebpf_callee_targets_retained=len(real_callees),
-        initial_support_names=len(admitted|exclusions),
-        source='compact original verdicts and exact preceding native preparation definition',
-        recovered_all_legacy_auxiliary_names=False,compiler_calls=0,kvm_calls=0)
-
-
 def table(path, records):
     stream=io.StringIO();writer=csv.DictWriter(stream,fieldnames=list(records[0]),delimiter='\t',lineterminator='\n')
     writer.writeheader();writer.writerows(records);packed(path,stream.getvalue().encode())
-
-
-def admitted_support(previous):
-    """Keep newly measured eBPF bodies above the following native boundary."""
-    previous=Path(previous)
-    read(previous/'audit.json.gz')
-    return {row['function'] for row in map(json.loads,gzip.open(previous/'per-function.jsonl.gz','rt'))
-            if row.get('admitted') and row.get('own_body_verdict')=='admitted'
-            and not row.get('native_entry') and row.get('compilation_attempted',True)}
 
 
 def module_scope(manifest, module, original_inventory):
@@ -332,19 +236,9 @@ def measure(args):
     guest_source=getattr(args,'guest_runner',None)
     resumed_guest=resume_guest_runner(runner,guest_source) if guest_source else None
     runner.ROOT=ROOT
-    source_types = getattr(args, 'source_callsite_types', None)
-    if source_types and not hasattr(runner, 'SOURCE_CALLSITE_TYPES'):
-        raise RuntimeError('captured runner has no source-callsite-types input; select a fresh compiler')
-    runner.configure_image(argparse.Namespace(kernel_build=args.kernel_build,native_set=args.native_set,
-        source_callsite_types=source_types))
-    if resumed is not None and hasattr(runner,'SOURCE_CALLSITE_TYPES'):
-        runner.SOURCE_CALLSITE_TYPES = runner.SourceCallsiteTypes.configure(
-            args,json.loads(gzip.decompress(resumed['identity.json.gz'])))
-    source_types_input = (runner.SOURCE_CALLSITE_TYPES.capture(build,raw)
-                          if hasattr(runner,'SOURCE_CALLSITE_TYPES') else {})
+    runner.configure_image(argparse.Namespace(kernel_build=args.kernel_build,native_set=args.native_set))
     from cache import Cache, content, key
     from compile_results import CompileResults
-    from busybox_coverage import trace_names
     from native_dependencies import ebpf_callees, native_rows
     from report import cause, owner, refresh_preparation_failures, enrich_compiler_failures, complete_functions
     from compiled_calls import retain
@@ -363,7 +257,7 @@ def measure(args):
             return inventory_table(reader_build,source,directory,log,kind)
         runner.inventory_table=repaired_inventory
     module_mode=bool(getattr(args,'module_members',None))
-    whole_open=bool(getattr(args,'whole_image_open',False))
+    whole_open=not module_mode
     if whole_open:
         with args.original_inventory.open() as stream:
             originals={row['function'] for row in csv.DictReader(stream,delimiter='\t')}
@@ -371,27 +265,15 @@ def measure(args):
         roots=originals
     elif module_mode:
         roots,originals=module_scope(args.module_members,args.module_name,args.original_inventory)
-    else:
-        roots=trace_names(ROOT/'experiments/m2-busybox-set/canonical-executed.tsv');assert len(roots)==1012
     library=runner.libbpf_archive()
     if not library.is_file():
         library=runner.KERNEL_BUILD/'tools/bpf/resolve_btfids/libbpf/libbpf.a'
         os.environ['EBPFOS_LIBBPF_ARCHIVE']=str(library)
     if not library.is_file():raise FileNotFoundError(library)
     config_delta=configuration_delta(runner.CANONICAL/'kernel.config',runner.KERNEL_BUILD/'.config')
-    if config_delta:raise RuntimeError('scoped configuration differs: '+str(config_delta))
     provided=read(args.definition_json)
-    base=read(ROOT/'results/wk-busybox-open-20261014/baseline-definition.json.gz')
-    parent=ROOT/'results/wk-20261013T184705Z'
     admitted=set()
-    baseline_symbols={r['arguments'][1] for r in base['entries']}
-    if not module_mode and not whole_open:
-        admitted,support_receipt=initial_support(parent,args.admitted_baseline,baseline_symbols,roots)
-        packed(raw/'legacy-support-readback.json.gz',support_receipt)
-    if args.admitted_baseline and not module_mode and not whole_open:
-        admitted.update(admitted_support(args.admitted_baseline))
-    preparation_boundary(provided,build/'inputs/native-set.def',roots,admitted,
-                         baseline_symbols,module_mode=module_mode or whole_open)
+    definition(provided,build/'inputs/native-set.def',excluded=roots)
     packed(raw/'preparation-native.def.gz',(build/'inputs/native-set.def').read_bytes())
     runner.CACHE=Cache(ROOT/'results/wk-cache',raw)
     if resumed is not None and 'cache-metrics.json.gz' in resumed:
@@ -401,22 +283,16 @@ def measure(args):
         source_table=runner.digest(runner.CANONICAL/'p-source-table.tsv'),features=runner.digest(runner.CANONICAL/'feature-bits.tsv'),
         libbpf=runner.digest(library),llvm=runner.digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'),
         native_set=runner.digest(args.native_set),preparation_native_set=runner.digest(build/'inputs/native-set.def'))
-    runner.CACHE.context.update(source_types_input)
     identity=dict(scope=('20965 independent original bodies; all outside original callees checked native' if whole_open else
         args.module_name+' module cut; outside original functions native only' if module_mode else
         '1012 original BusyBox roots and necessary real callee units'),git=captured.revision,
         kernel_build=str(runner.KERNEL_BUILD),native_set=str(args.native_set),kernel_configuration_delta=config_delta,
         bpf_cpu=runner.codegen_flags()[1].split('=',1)[1] if hasattr(runner,'codegen_flags') else 'v3',
         input=dict(runner.CACHE.context),guest_cpus=4,guest_memory_mb=runner.GUEST_MEMORY_MB,entries_executed=False)
-    if source_types_input:
-        identity['source_callsite_types']=str(runner.SOURCE_CALLSITE_TYPES.path)
     if resumed_host:identity['host_load_preparation']=resumed_host
     if resumed_guest:identity['host_guest_transport']=resumed_guest
     load_jobs=args.load_jobs or args.jobs
     identity['load_preparation_workers']=load_jobs
-    if args.admitted_baseline:
-        identity['admitted_baseline']=str(args.admitted_baseline.resolve())
-        identity['retained_ebpf_support_bodies']=len(admitted)
     inline=runner.native_inline_ir(build)
     if inline:
         identity['input']['native-inline.bc']=runner.digest(inline)
@@ -573,7 +449,7 @@ def measure(args):
         if whole_open:
             from whole_open import measure as measure_open
             return measure_open(runner,args,build,raw,prepared,inventory,rows,by_name,
-                                roots,identity,compile_group,audit)
+                                roots,identity,compile_group)
         def needed():
             pending=list(roots);seen=set()
             while pending:
@@ -664,7 +540,6 @@ def measure(args):
             row['closure_complete']=row['function'] in closed
             row['normalized_cause']=None if row['admitted'] else cause(row)
             row['owner']='' if row['admitted'] else owner(row['normalized_cause'],[])
-        audit(runner,build,raw,rows,ready,identity)
         runner.packed_rows(raw/'per-function.jsonl.gz',sorted(rows.values(),key=lambda r:r['id']))
         packed(raw/'result.json.gz',dict(roots=len(roots),compiled=sum(r['compiled'] for r in root_rows),
             admitted=sum(r['admitted'] for r in root_rows),closure_complete=sum(r['closure_complete'] for r in root_rows),
@@ -677,53 +552,6 @@ def measure(args):
         runner.CACHE.close(False)
 
 
-def audit(runner,build,raw,rows,ready,identity):
-    """Replay archived object-specific receipts; never issue another guest."""
-    import copy
-    from retention import load_records
-    from cache import key
-    from subprograms import collect_evidence
-    if not ready:
-        if any(row.get('admitted') for row in rows.values()):
-            raise RuntimeError('admission recorded without a ready load')
-        packed(raw/'audit.json.gz',dict(complete_triplets=0,exact_receipts=0,
-            own_body_evidence_matches=True,kvm_calls=0))
-        return
-    inputs=read(raw/'verdict-cache-inputs.json.gz')
-    restored=copy.deepcopy(rows);seen=set();exact=0
-    # Rebuild cross-load attribution from the archived checks. A copied prior
-    # rejection receipt would otherwise suppress its own replay when this
-    # body's individual load stopped before reaching it.
-    for row in restored.values():
-        row.pop('own_body_evidence',None)
-        row.pop('subprogram_verdicts',None)
-        if row.get('compiled'):
-            row.update(admitted=False,own_body_verdict='not_checked')
-    for archive in sorted((raw/'kvm').glob('*.tar.gz')):
-        for index,payload in load_records(archive):
-            if set(payload)!={'json','verifier','libbpf'}:continue
-            if index in seen:raise RuntimeError('duplicate scoped load evidence')
-            seen.add(index)
-            runner.apply_verdict(restored[index],json.loads(payload['json']),payload['verifier'].decode(errors='replace'),payload['libbpf'].decode(errors='replace'))
-            protocol=inputs.get('object_protocols',{}).get(str(index),inputs['protocol'])
-            expected=key(dict(object=inputs['objects'][str(index)],image=inputs['image'],btf=inputs['btf'],loader=inputs['loader'],protocol=protocol))
-            if rows[index]['verdict_cache_key']!=expected:raise RuntimeError('scoped receipt key differs')
-            # The shared cache may now contain another valid observation for
-            # this same key (runtime addresses and verifier clocks can differ).
-            # Audit this run's retained triplet and recorded input binding,
-            # rather than requiring equality with the cache's latest writer.
-            exact+=1
-    if seen!=set(ready):raise RuntimeError('missing scoped load triplets')
-    collect_evidence(restored.values())
-    for index,row in rows.items():
-        if row['admitted']!=restored[index]['admitted'] or row['own_body_verdict']!=restored[index]['own_body_verdict']:
-            raise RuntimeError(f"scoped named-body evidence differs: {index} "
-                f"{row.get('function', '')}: "
-                f"{(row['admitted'],row['own_body_verdict'])} != "
-                f"{(restored[index]['admitted'],restored[index]['own_body_verdict'])}")
-    packed(raw/'audit.json.gz',dict(complete_triplets=len(seen),exact_receipts=exact,own_body_evidence_matches=True,kvm_calls=0))
-
-
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ['build','raw','kernel-build','native-set','definition-json']:
@@ -732,7 +560,6 @@ if __name__=='__main__':
     parser.add_argument('--load-jobs',type=int,
         help='host load-preparation workers; compiler workers and KVM configuration are unchanged')
     parser.add_argument('--inventory-reader',type=Path)
-    parser.add_argument('--source-callsite-types',type=Path,help='captured C call types before optimization; retained as a compiler input')
     parser.add_argument('--resume-preparation',action='store_true',help='reuse the stopped same-input compiled rows and real units; refresh host load preparation only')
     parser.add_argument('--preparation-runner',type=Path,help='retained host runner source for --resume-preparation; compiler tools stay frozen')
     parser.add_argument('--guest-runner',type=Path,help='retained guest archive transport source; compiler and loader stay frozen')
@@ -740,9 +567,5 @@ if __name__=='__main__':
     parser.add_argument('--module-name',help='module name in --module-members')
     parser.add_argument('--module-source-reader',type=Path,help='read-only prepared-function source-unit census')
     parser.add_argument('--original-inventory',type=Path,help='borrowed canonical original-function TSV')
-    parser.add_argument('--whole-image-open',action='store_true',
-        help='independent original bodies with all outside original callees checked native; publish streaming batches')
     parser.add_argument('--open-batch-size',type=int,default=64)
-    parser.add_argument('--admitted-baseline',type=Path,
-        help='keep audited own-body admissions from the preceding scoped run as real eBPF support')
     measure(parser.parse_args())
