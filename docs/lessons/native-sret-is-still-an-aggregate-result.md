@@ -20,7 +20,7 @@ The measurement driver needs the same physical/logical distinction before ABI lo
 
 ## Decision and rule location
 
-[The integer-result idiom](../idioms/unions-bitfields.md) owns the private result-storage rule; [the C++ pass](../../tools/componentizer/idioms/integer_result_abi.h) implements it. Host controls preserve native ABI, repeated lowering, seven excluded forms and separate-unit logical/physical mismatch refusals. Those controls and the source result comparison remain distinct in [the report](../../experiments/v-verifier/INTEGER-SRET-ABI-20261010.md). No pointer-provenance or kernel-object exception is introduced.
+[The integer-result idiom](../history/idioms/unions-bitfields.md) owns the private result-storage rule; [the C++ pass](../../tools/componentizer/idioms/integer_result_abi.h) implements it. Host controls preserve native ABI, repeated lowering, seven excluded forms and separate-unit logical/physical mismatch refusals. Those controls and the source result comparison remain distinct in [the report](../../experiments/v-verifier/INTEGER-SRET-ABI-20261010.md). No pointer-provenance or kernel-object exception is introduced.
 
 The pre-lowering entry-storage repair lives in [batch_driver.cpp](../../tools/componentizer/whole_kernel/batch_driver.cpp), separately from that result-ABI pass. Its [8.272626-second stock phase](../history/wk-runs/wk-20261010T162136Z-driver-sret-storage.md) admits the two selected RTC bodies but executes neither. The completed [162136 whole-image report](../history/wk-runs/wk-20261010T162136Z.md) retains its original frozen rows; the later driver repair cannot be added to that report's six-admission gain.
 

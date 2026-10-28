@@ -20,7 +20,7 @@ Restricting this rule to a proven byte GEP is inexpensive and preserves the supp
 
 ## Decision and rule location
 
-The August implementation moved to LLVM discovery and explicit stock kfunc calls, but the scoped repair did not supply the missing original-GEP scale check. The non-byte consequence remains a historical source-inferred obligation, not a newly observed failure. Today's [Design Compilation and P4](../design.md) requires generic source-faithful C++ lowering; the [constant-table idiom](../idioms/constant-tables.md) records exact offset/index arithmetic for its own supported address transformations. That current rule is not evidence that the old compiler was repaired or that a pointer chain is admitted.
+The August implementation moved to LLVM discovery and explicit stock kfunc calls, but the scoped repair did not supply the missing original-GEP scale check. The non-byte consequence remains a historical source-inferred obligation, not a newly observed failure. Today's [Design Compilation and P4](../design.md) requires generic source-faithful C++ lowering; the [constant-table idiom](../history/idioms/constant-tables.md) records exact offset/index arithmetic for its own supported address transformations. That current rule is not evidence that the old compiler was repaired or that a pointer chain is admitted.
 
 ## Notice it early
 

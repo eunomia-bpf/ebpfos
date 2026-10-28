@@ -15,7 +15,7 @@ return-slot and saved-stack dependencies before cloning, including selected
 children and reused implementations. The valid BPF object remains exact and
 2,048 native/BPF records match; real fault/exhaustion/cleanup acceptance and
 new replacements remain open. The compiler mechanism stays in the existing
-[constant-loop-counts idiom](../idioms/constant-loop-counts.md).
+[constant-loop-counts idiom](../history/idioms/constant-loop-counts.md).
 
 The October17 [returning-source binding repair/CSVs](../../experiments/u-imports/retry-source-bindings-20261017/analysis.md)
 adds a separate completion counterexample:cloning a weak callee bypassed the
@@ -26,7 +26,7 @@ Require retained source and forwarding definitions throughout the selected
 graph before emission or reuse. The final2,048 native/BPF fixture pairs match
 and valid BPF bytes remain exact,but real fault/exhaustion/cleanup acceptance
 and new kernel replacements remain0. The compiler rule stays in the existing
-[constant-loop-counts idiom](../idioms/constant-loop-counts.md).
+[constant-loop-counts idiom](../history/idioms/constant-loop-counts.md).
 
 The October17 [loop pointer-origin repair/CSVs](../../experiments/u-imports/loop-pointer-origins-20261017/analysis.md)
 separates the first list-head iteration from later loaded nodes without
@@ -61,7 +61,7 @@ at95 because callback analysis widens scalars. Exact private encoding of the
 source intervals1..64 and0..63 retains all64 iterations and admits at166;
 2048 complete calls match separate native Linux. This changes private saved
 integers, not source fields or iteration limits. Allocator publication and
-outer restart remain open. The compiler rule stays in [constant-loop-counts.md](../idioms/constant-loop-counts.md).
+outer restart remain open. The compiler rule stays in [constant-loop-counts.md](../history/idioms/constant-loop-counts.md).
 
 The October14 [complete read-loop regression check/CSV](../../experiments/u-imports/loop-reader-regressions-20261014/analysis.md) finds ten lost bitmap admissions after an earlier ABI pass outlines ordinary reads and conservatively widens memory attributes. Inspecting the real reader bodies restores the existing source bound without reverting the ABI order or supplying a work cap. All sixteen U losses and five V controls are checked together; ten complete loads recover, and 2,048 bitmap/clump executions match separate native Linux. Five unrelated U budget losses remain. The rule stays in the existing idiom document.
 
@@ -79,7 +79,7 @@ progress. Full16-bit host periods and2,048 separate-native pairs support the
 implemented shape; invalid/racing memory and arbitrary retry loops gain no
 bound. The original bitmap and clump caller admit; allocator metadata and
 outer restart remain open. The rule and exact limitations live in
-[constant loop counts](../idioms/constant-loop-counts.md); this is not a
+[constant loop counts](../history/idioms/constant-loop-counts.md); this is not a
 general numeric guarantee from `mustprogress` alone.
 
 
@@ -137,17 +137,18 @@ A cache-capacity label and aggregate branch count bound a compiler's chosen work
 
 ## Options and trade-offs
 
-Increasing a source quantum fixes a finite tested range but is not general termination proof. Silent short results violate P4. Native fallback preserves oversized requests but fails the all-eBPF architecture. Compiled continuations can preserve partial progress, error and fault ordering at greater compiler/runtime effort and some re-entry cost. Stock budgets remain unchanged.
+Increasing a source quantum fixes a finite tested range but is not general termination proof. Silent short results violate P4. Native fallback preserves oversized requests but fails the all-eBPF architecture. Compiled continuations can preserve partial progress, error and fault ordering at greater compiler/runtime effort and some re-entry cost.
 
 Inlining the real state transitions can expose source progress to the stock verifier, at code-growth and compiler-analysis cost; it cannot prove another CPU will eventually make a retry succeed. Selecting a fixed attempt count is cheaper and bounds submitted work, but early return changes Linux cleanup. Retaining exact work and references in a compiled continuation costs state transport and re-entry, and requires a legal lock/IRQ/RCU boundary plus actual eventual completion. No timing comparison or general continuation implementation accompanies the August repair. Today's [P4/P7 and Execution](../design.md) owns that choice; the source-independent cap remains a retired diagnostic. [Then-current options and unimplemented obligations](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/verifier-model.md).
 
 Keeping the inserted counter in both admitted and executed BPF avoids a byte mismatch but still changes when the operation returns. A real source-permitted unsuccessful try may return at its original condition; using a compiler deadline requires a separate argument that this return is allowed and pending work will be performed. Faithful compiled steps can retain the source condition, state, resources and eventual effects, at added analysis and re-entry cost, only at a legal OS context boundary. Treating every integer zero-success call as an acquisition contract is cheaper but supplies no lock/IRQ/RCU proof. The patch measured no performance advantage for any option. Today's [P4/P7 and Execution](../design.md) require those contracts with unchanged stock admission. [Historical cap](https://github.com/eunomia-bpf/ebpfos/commit/5502d326c2f2ece4c2ae9c75ab5ae93094066b41), [live-resource transport](continuation-live-resource-transport.md).
 
-The earlier outer/inner caps cheaply limit code submitted to stock analysis and keep the counters visible in LLVM, but a positive counter test cannot justify a new source exit. Recovering an actual container limit and its mutation/lifetime contract costs compiler analysis; a faithful compiled continuation costs retained cursor/resource state and re-entry while completing all pending effects. Inlining can expose real transitions at a code-size cost. None of these patches measures a runtime benefit, and branch-count division alone predicts neither verifier state exploration nor workload performance. Today's [P4/P7 and Execution](../design.md) requires source behavior and legal continuation boundaries; changing stock budgets is excluded by [AGENTS.md](../../AGENTS.md). [Contemporary alternatives and limits](https://github.com/eunomia-bpf/ebpfos/blob/1d8586bc2193eb5ea57c548fb29dd09376413053/docs/verifier-model.md).
+The earlier outer/inner caps cheaply limit code submitted to stock analysis and keep the counters visible in LLVM, but a positive counter test cannot justify a new source exit. Recovering an actual container limit and its mutation/lifetime contract costs compiler analysis; a faithful compiled continuation costs retained cursor/resource state and re-entry while completing all pending effects. Inlining can expose real transitions at a code-size cost. None of these patches measures a runtime benefit, and branch-count division alone predicts neither verifier state exploration nor workload performance. Today's [P4/P7 and Execution](../design.md) requires source behavior and legal continuation boundaries. [Contemporary alternatives and limits](https://github.com/eunomia-bpf/ebpfos/blob/1d8586bc2193eb5ea57c548fb29dd09376413053/docs/verifier-model.md).
 
 ## Decision and rule location
 
-[Design Execution](../design.md) requires bounded steps re-entered until completion; P4 preserves source behavior. [AGENTS.md](../../AGENTS.md) prohibits raising verifier budgets.
+P4 preserves source behavior; the current loop contracts are in
+[verifier scope](../design/verifier-scope.md).
 
 ## Notice it early
 

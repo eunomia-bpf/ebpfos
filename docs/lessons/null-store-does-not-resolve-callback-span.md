@@ -62,7 +62,7 @@ can replace the unchanged stock admission obligation.
 
 ## Decision and rule location
 
-[Function-pointer calls](../idioms/function-pointer-calls.md) and the
+[Function-pointer calls](../history/idioms/function-pointer-calls.md) and the
 [C++ analysis](../../tools/componentizer/static_calls/indirect_calls.h) own
 target closure and source effects. [Design Components](../design.md) owns
 publication of verified dispatch; [AGENTS.md](../../AGENTS.md) owns honest

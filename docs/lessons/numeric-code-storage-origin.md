@@ -18,7 +18,7 @@ Trusting the decoded native type is cheap but repeats the observed unsafe exclus
 
 ## Decision and rule location
 
-`static_calls/indirect_calls.h` retains code-storage marks across these operations. The [function-pointer idiom](../idioms/function-pointer-calls.md) owns complete effect/target analysis. Numeric origin tracking remains a refusal mechanism, not typed pointer recovery or general target closure.
+`static_calls/indirect_calls.h` retains code-storage marks across these operations. The [function-pointer idiom](../history/idioms/function-pointer-calls.md) owns complete effect/target analysis. Numeric origin tracking remains a refusal mechanism, not typed pointer recovery or general target closure.
 
 ## Notice it early
 

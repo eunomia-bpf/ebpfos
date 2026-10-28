@@ -74,7 +74,7 @@ Check copied index links from the report's actual directory, including targets c
 <a id="archive-relocation--themed-prototype-archive-2026-10-17"></a>
 ## Themed prototype archive, 2026-10-17
 
-The [repository organization record](../repo-layout.md) relocates 711 reviewed
+The [repository organization record](../history/2026-10-28-repository-layout-record.md) relocates 711 reviewed
 S/N prototypes. Checking directory existence and Python syntax alone misses
 cross-theme sibling references, relative C++ includes and copied-source
 snapshots. The retained sources now discover the repository marker, keep

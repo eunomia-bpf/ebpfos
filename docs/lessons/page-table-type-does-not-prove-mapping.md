@@ -91,7 +91,7 @@ approved memory rule nor this pilot establishes a complete MM representation.
 ## Decision and rule location
 
 [Design P1/P3/P4/P7/P8](../design.md) owns policy-free machine operations and
-faithful compiled MM; [approved memory model](../idioms/memory-model.md) owns
+faithful compiled MM; [approved memory model](../history/idioms/memory-model.md) owns
 typed stores. This lesson adds no rule or second verifier extension. Mapping
 proof, exact entry eligibility and complete MM execution remain open.
 

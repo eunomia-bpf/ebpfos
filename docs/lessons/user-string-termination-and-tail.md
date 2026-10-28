@@ -82,7 +82,7 @@ cost. [Case and admission evidence](../../experiments/proto/archive/native-abi/s
 ## Decision and rule location
 
 [Design P4](../design.md) owns preservation of source bytes and returns;
-[the user-copy idiom](../idioms/user-copies.md) owns its compiler treatment.
+[the user-copy idiom](../history/idioms/user-copies.md) owns its compiler treatment.
 This prototype changes no product policy or verifier rule.
 
 ## Notice it early

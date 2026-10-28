@@ -4,7 +4,7 @@ Admission of a typed read does not prove that its fault behavior matches the nat
 
 ## What happened
 
-The original lessons records PTR_TO_BTF_ID loads using the JIT exception table and returning zero on fault. The pinned [execution/core studies](../history/before-end-state/core-design.md) and [user-copy idiom](../idioms/user-copies.md) retain machine and recovery obligations. The 2026-10-01 [arena fault probe](../history/toolchain-before-end-state/arena-compat-probes/arena-fault-semantics.md) independently observed zero and discarded stores on an unpopulated arena page; this is a separate pointer class, not universal proof of all faults.
+The original lessons records PTR_TO_BTF_ID loads using the JIT exception table and returning zero on fault. The pinned [execution/core studies](../history/before-end-state/core-design.md) and [user-copy idiom](../history/idioms/user-copies.md) retain machine and recovery obligations. The 2026-10-01 [arena fault probe](../history/toolchain-before-end-state/arena-compat-probes/arena-fault-semantics.md) independently observed zero and discarded stores on an unpopulated arena page; this is a separate pointer class, not universal proof of all faults.
 
 The 2026-10-10 [untrusted BTF fault prototype](../../experiments/proto/archive/native-abi/untrusted-btf-faults/README.md)
 provides a current stock typed-pointer control: ten native addresses and
@@ -34,7 +34,7 @@ Using fault-tolerant reads eases acceptance but can change errors and control fl
 
 ## Decision and rule location
 
-[Design P4](../design.md) requires original observable behavior; [user-copy idiom](../idioms/user-copies.md) distinguishes source recovery paths.
+[Design P4](../design.md) requires original observable behavior; [user-copy idiom](../history/idioms/user-copies.md) distinguishes source recovery paths.
 
 ## Notice it early
 
@@ -42,6 +42,6 @@ Include inaccessible and partially accessible memory in deciding controls. Compa
 
 ## Related lessons
 
-[exception table types](exception-table-types.md), [arena confinement](arena-confinement.md), [copy in staging](copy-in-staging.md).
+[exception table types](exception-table-types.md), [arena confinement](../history/lessons/arena-confinement.md), [copy in staging](copy-in-staging.md).
 
 The [changing-credential group-query batch](../../experiments/rt-live/group-query-changing-credentials-20261022/analysis.md) initially stops before verification on two checked put_user calls whose complete status/stack tuples meet at an LLVM PHI before extraction. The register binder only inspected direct extracts, so the assembly fallback correctly refused their nonstandard return ABI. Track the exact low-word status leaf through the existing aggregate SSA walk; whole-tuple escape, wide status bits and pointer dereference still refuse, and stack identity keeps its separate proof. The new control fails on the old binder and all 56 write/14 read controls pass after repair; KVM then verifies the combined source and checks ordered partial copies through actual callers. An IR-producer diagnostic invoked without arguments returns 2 and executes no controls; the proper read controls are recorded separately. No verifier or native store semantics change.

@@ -4,7 +4,7 @@ Linux barriers are observable ordering constraints even when they do not compute
 
 ## What happened
 
-[349334ab](https://github.com/eunomia-bpf/ebpfos/commit/349334ab) records LLVM 18’s BPF plain-fence failure, preserved in the original index. The [locking design](../idioms/locking.md), [RCU design](../idioms/rcu-protected-pointers.md) and [KOperation archive](../history/2026-10-10-p-planner-kop-opcodes-rounds.md) state source ordering and machine-operation obligations. This is a backend fact for the recorded compiler, not a claim about every later LLVM.
+[349334ab](https://github.com/eunomia-bpf/ebpfos/commit/349334ab) records LLVM 18’s BPF plain-fence failure, preserved in the original index. The [locking design](../history/idioms/locking.md), [RCU design](../history/idioms/rcu-protected-pointers.md) and [KOperation archive](../history/2026-10-10-p-planner-kop-opcodes-rounds.md) state source ordering and machine-operation obligations. This is a backend fact for the recorded compiler, not a claim about every later LLVM.
 
 ## Root cause
 

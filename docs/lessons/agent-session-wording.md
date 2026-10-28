@@ -24,4 +24,4 @@ When a session is flagged, retain the exact notice if available and distinguish 
 
 ## Related lessons
 
-[workspace dev image](workspace-dev-image.md), [transitional removal](transitional-removal.md), [successor verifier frontier](successor-verifier-frontier.md).
+[workspace dev image](workspace-dev-image.md), [transitional removal](transitional-removal.md), [successor verifier frontier](../history/lessons/successor-verifier-frontier.md).

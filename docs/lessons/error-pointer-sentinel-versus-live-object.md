@@ -18,7 +18,7 @@ Refusing every numeric pointer return is conservative for dereference authority 
 
 ## Decision and rule location
 
-The historical classifier recognized the constant sentinel window; the arena route is retired. Current [design verification](../design.md#verification), [allocation](../idioms/allocation.md) and [BPF call ABI lesson](bpf-call-abi.md) own the separate memory and representation obligations. General source-faithful pointer/error returns remain open; the constant fixture is not a delivered general rule.
+The historical classifier recognized the constant sentinel window; the arena route is retired. Current [design verification](../design.md#verification), [allocation](../history/idioms/allocation.md) and [BPF call ABI lesson](bpf-call-abi.md) own the separate memory and representation obligations. General source-faithful pointer/error returns remain open; the constant fixture is not a delivered general rule.
 
 ## Notice it early
 

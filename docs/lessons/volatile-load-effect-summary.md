@@ -12,7 +12,7 @@ The fixture confused the source instruction’s direction with the precision gua
 
 ## Options and trade-offs
 
-Changing the analysis to force the fixture’s preferred answer would understate effects. Accepting LLVM’s conservative summary preserves optimization ordering and costs some descriptive precision. A finer classifier requires a separate sound volatile/atomic/call argument and retained raw instruction evidence; it cannot turn a summary into write permission. Today’s [source write model](../idioms/kernel-writes.md) preserves exact operations and unchanged stock checks. This expectation repair establishes no runtime performance result. [October 6 round](../history/m2-busybox-unified-rounds.md#2026-10-06-inlined-native-callee-api-effect-census), [commit](https://github.com/eunomia-bpf/ebpfos/commit/18bde08e).
+Changing the analysis to force the fixture’s preferred answer would understate effects. Accepting LLVM’s conservative summary preserves optimization ordering and costs some descriptive precision. A finer classifier requires a separate sound volatile/atomic/call argument and retained raw instruction evidence; it cannot turn a summary into write permission. Today’s [source write model](../history/idioms/kernel-writes.md) preserves exact operations and unchanged stock checks. This expectation repair establishes no runtime performance result. [October 6 round](../history/m2-busybox-unified-rounds.md#2026-10-06-inlined-native-callee-api-effect-census), [commit](https://github.com/eunomia-bpf/ebpfos/commit/18bde08e).
 
 ## Decision and rule location
 

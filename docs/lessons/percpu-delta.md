@@ -18,7 +18,7 @@ at its separate register-entry ABI refusal, despite complete admission.
 
 ## What happened
 
-The 2026-10-09 [per-CPU control](../idioms/per-cpu-pointers.md), raw `results/u-percpu-base-20261009.tar.gz`, admits an eight-byte `this_cpu_off` slot read as `rdonly_mem(sz=8)` and reports the loaded delta as scalar. Writes reject with `cannot write into rdonly_mem`; dereferencing the delta rejects `invalid mem access scalar`. [a6bd9913](https://github.com/eunomia-bpf/ebpfos/commit/a6bd9913) records the retirement and audit.
+The 2026-10-09 [per-CPU control](../history/idioms/per-cpu-pointers.md), raw `results/u-percpu-base-20261009.tar.gz`, admits an eight-byte `this_cpu_off` slot read as `rdonly_mem(sz=8)` and reports the loaded delta as scalar. Writes reject with `cannot write into rdonly_mem`; dereferencing the delta rejects `invalid mem access scalar`. [a6bd9913](https://github.com/eunomia-bpf/ebpfos/commit/a6bd9913) records the retirement and audit.
 
 The [2026-10-10 regression checkpoint](../../experiments/u-imports/wk-regression-checkpoint-20261010.md) finds the same obligation in `init_cea_offsets` and `nr_processes`: saved WK emission already selects constant slots from the eight-entry offset table, then adds the loaded scalar delta to the per-CPU template address. The [two-row extract](../../experiments/u-imports/wk-percpu-regression-addresses-20261010.csv) records original sections and saved-unit hashes. Completed WK rejects unbounded map-pointer arithmetic; active IR inspection is diagnostic only. Fixing the table index cannot establish the resulting CPU-area address's provenance.
 
@@ -32,7 +32,7 @@ Relabeling a scalar or casting it is cheap but supplies no provenance. Returning
 
 ## Decision and rule location
 
-[Per-CPU idiom](../idioms/per-cpu-pointers.md) states the delta/origin and capability obligations; [design P3/P4](../design.md) requires static safety and unchanged addresses.
+[Per-CPU idiom](../history/idioms/per-cpu-pointers.md) states the delta/origin and capability obligations; [design P3/P4](../design.md) requires static safety and unchanged addresses.
 
 ## Notice it early
 

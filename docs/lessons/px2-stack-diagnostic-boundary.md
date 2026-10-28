@@ -18,7 +18,7 @@ Treating every diagnostic as oversize is simple but overcounts and can induce se
 
 ## Decision and rule location
 
-[Design Compilation and P3/P4](../design.md) own faithful lowering and stock verification; [AGENTS.md](../../AGENTS.md) owns real identities and prohibits budget raises. The emission setting remains a host diagnostic only.
+[Design Compilation and P3/P4](../design.md) own faithful lowering and stock verification; [AGENTS.md](../../AGENTS.md) owns real identities. The emission setting remains a host diagnostic only.
 
 ## Notice it early
 

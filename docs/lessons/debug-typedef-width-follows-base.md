@@ -35,7 +35,7 @@ Resolving only supported typedef/volatile/restrict wrappers costs a bounded meta
 
 ## Decision and rule location
 
-[integerObservationWidth and integerObservationField](../../tools/componentizer/idioms/integer_field_observations.h) own alias-width and exact-field checks. The [tagged-pointer idiom](../idioms/tagged-pointers.md) owns numeric argument transport; alias recovery grants no pointer capability or write authority.
+[integerObservationWidth and integerObservationField](../../tools/componentizer/idioms/integer_field_observations.h) own alias-width and exact-field checks. The [tagged-pointer idiom](../history/idioms/tagged-pointers.md) owns numeric argument transport; alias recovery grants no pointer capability or write authority.
 
 ## Notice it early
 

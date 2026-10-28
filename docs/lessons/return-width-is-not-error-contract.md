@@ -28,4 +28,4 @@ Inspect every new return, failure branch and skipped effect in transformed IR. C
 
 ## Related lessons
 
-[Source error result channels](source-error-result-channel.md), [encoded error pointers](error-pointer-sentinel-versus-live-object.md), [arena confinement](arena-confinement.md), [missing producer effects](dropped-out-parameter-effects.md).
+[Source error result channels](source-error-result-channel.md), [encoded error pointers](error-pointer-sentinel-versus-live-object.md), [arena confinement](../history/lessons/arena-confinement.md), [missing producer effects](dropped-out-parameter-effects.md).

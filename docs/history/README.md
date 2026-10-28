@@ -127,7 +127,10 @@ Follow-up: five additional planner trial directories (18 files) archived; V’s 
 | All 717 reviewed prototype records | [October 17 review](2026-10-17-prototype-review.md) |
 | Earlier repository moves, inventories and measurements | [Layout record](2026-10-28-repository-layout-record.md) |
 
-Canonical document paths retain short pointers for their existing consumers.
-`docs/native-set.md` retains its full dated body and anchors for active P
-consumers, with a current-policy pointer at the top. Formal sources, the formal
-paper, lane experiments and active measurement tables are left in place.
+Retired forwarding pages were deleted. The records above retain their full text.
+The retired [native-boundary policy](2026-10-28-native-set.md),
+[idiom notes](idioms/README.md), [lane reports](reports/README.md),
+[paper evaluation status](2026-10-28-paper-evaluation-status.md), and
+[lessons about retired routes](lessons/) are historical.
+Current decisions are in [the design topics](../design/README.md), and
+current results are in [WK STATUS](../../experiments/wk-whole-kernel/STATUS.md).

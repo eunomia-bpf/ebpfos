@@ -48,7 +48,7 @@ All17 complete source/machine bodies and writer tables remain equal. The
 ownership group gains0 admissions: add_wait_queue clears its native lock
 argument, then rejects a nullable list reload. An allocation precondition
 does not establish the list's linked phase or authorize a write through it.
-The rule lives with [checked global contracts](../idioms/memory-model.md).
+The rule lives with [checked global contracts](../history/idioms/memory-model.md).
 
 The [October 13 VMA path/CSV](../../experiments/v-verifier/VMA-REAL-CALLERS-20261013.md)
 finds the reverse attribution loss: the prepared source records an enclosing
@@ -94,7 +94,7 @@ than additional measured compiler alternatives.
 The prototype retains 2,294 layout-only candidates separately and excludes
 them from its BTF-identified field facts. It introduces no product rule,
 annotation or read promotion. [Design](../design.md#verification) and
-[memory model](../idioms/memory-model.md) own exact source write authority.
+[memory model](../history/idioms/memory-model.md) own exact source write authority.
 The [analysis and CSVs](../../experiments/proto/archive/typed-memory/list-tree-writer-phases/analysis.md)
 also retain unresolved writers and legitimate NULL/poison states. Its 36-case
 native KVM control is separate evidence about node states, not this fallback's

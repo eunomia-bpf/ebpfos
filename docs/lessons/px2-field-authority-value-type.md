@@ -36,7 +36,7 @@ Destination-only tables are easy to check but cannot prove typed pointer stores.
 
 ## Decision and rule location
 
-[Design Safety](../design.md), [the kernel-write idiom](../idioms/kernel-writes.md) and [AGENTS.md](../../AGENTS.md) own typed safety and unchanged verifier semantics; the U lane owns the memory-model decision. This negative diagnostic supplies no product acceptance rule.
+[Design Safety](../design.md), [the kernel-write idiom](../history/idioms/kernel-writes.md) and [AGENTS.md](../../AGENTS.md) own typed safety and unchanged verifier semantics; the U lane owns the memory-model decision. This negative diagnostic supplies no product acceptance rule.
 
 ## Notice it early
 

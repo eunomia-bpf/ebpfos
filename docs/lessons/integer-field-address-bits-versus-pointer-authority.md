@@ -18,7 +18,7 @@ Keeping the argument as a sized pointer is conservative but blocks this numeric-
 
 ## Decision and rule location
 
-[integer_field_observations.h](../../tools/componentizer/idioms/integer_field_observations.h) supplies a terminal consumed only by [address_value_arguments.h](../../tools/componentizer/idioms/address_value_arguments.h). The [tagged-pointer idiom](../idioms/tagged-pointers.md) owns the numeric observation argument; [Design](../design.md) retains source write authority and logical component types. Pointer-read analysis and the held typed-store rollout remain separate.
+[integer_field_observations.h](../../tools/componentizer/idioms/integer_field_observations.h) supplies a terminal consumed only by [address_value_arguments.h](../../tools/componentizer/idioms/address_value_arguments.h). The [tagged-pointer idiom](../history/idioms/tagged-pointers.md) owns the numeric observation argument; [Design](../design.md) retains source write authority and logical component types. Pointer-read analysis and the held typed-store rollout remain separate.
 
 ## Notice it early
 

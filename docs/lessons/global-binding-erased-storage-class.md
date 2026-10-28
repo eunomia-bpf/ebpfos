@@ -83,7 +83,7 @@ Delaying binding can preserve the fact but constrains pass order. Retaining desc
 
 ## Decision and rule location
 
-The historical passes preserved the source section; [Design compilation and in-place data](../design.md) owns source identity, and [the per-CPU idiom](../idioms/per-cpu-pointers.md) owns instance semantics. No restored native import or blanket pointer grant follows.
+The historical passes preserved the source section; [Design compilation and in-place data](../design.md) owns source identity, and [the per-CPU idiom](../history/idioms/per-cpu-pointers.md) owns instance semantics. No restored native import or blanket pointer grant follows.
 
 ## Notice it early
 

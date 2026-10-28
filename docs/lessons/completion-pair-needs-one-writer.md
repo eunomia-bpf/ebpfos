@@ -28,8 +28,8 @@ general detection of source return. Stable inventory membership, allocation
 lifetime and pointer association remain owner obligations. Unbound completion
 keeps its separate contract.
 
-[Design Safety](../design.md#safety) and the [switching obligations](../idioms/component-switching.md)
-own conservation and source progress. [Execution ticket namespace](execution-ticket-namespace.md)
+[Design Safety](../design.md#safety) and the [switching obligations](../history/idioms/component-switching.md)
+own conservation and source progress. [Execution ticket namespace](../history/lessons/execution-ticket-namespace.md)
 describes the prerequisite ticket repair. No new verifier or kernel rule follows.
 
 ## Pending reservation returned without its input, 2026-10-13

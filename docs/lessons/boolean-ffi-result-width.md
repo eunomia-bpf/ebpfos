@@ -16,7 +16,7 @@ Masking the returned byte diagnoses the bit computation but bypasses the interfa
 
 ## Decision and rule location
 
-[The constant-storage host control](../../tools/componentizer/idioms/test_constant_storage_tables.py) owns its declaration and FFI match. [Design Measurement](../design.md) owns the difference between diagnostics and execution evidence. The independently checked global input-width rule remains in its [scalar-entry idiom](../idioms/scalar-entry-extension.md); input normalization and this host result declaration are different boundaries.
+[The constant-storage host control](../../tools/componentizer/idioms/test_constant_storage_tables.py) owns its declaration and FFI match. [Design Measurement](../design.md) owns the difference between diagnostics and execution evidence. The independently checked global input-width rule remains in its [scalar-entry idiom](../history/idioms/scalar-entry-extension.md); input normalization and this host result declaration are different boundaries.
 
 ## Notice it early
 

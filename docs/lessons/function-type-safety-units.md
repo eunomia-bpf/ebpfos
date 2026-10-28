@@ -16,7 +16,7 @@ Components as safety boundaries offer simple packaging but make poor grouping a 
 
 ## Decision and rule location
 
-[Design Components, data and versions](../design.md) owns the function/type rule; [kernel-write idiom](../idioms/kernel-writes.md) details source writes. The residual Safety wording should be read against the explicit function/type rule and remains visible for design review.
+[Design Components, data and versions](../design.md) owns the function/type rule; [kernel-write idiom](../history/idioms/kernel-writes.md) details source writes. The residual Safety wording should be read against the explicit function/type rule and remains visible for design review.
 
 ## Notice it early
 

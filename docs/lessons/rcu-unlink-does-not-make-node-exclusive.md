@@ -40,7 +40,7 @@ The prototype measures no performance benefit or implementation of that model.
 
 ## Decision and rule location
 
-[The approved memory model](../idioms/memory-model.md) owns checked construction,
+[The approved memory model](../history/idioms/memory-model.md) owns checked construction,
 mutation and publication facts; U owns its implementation. This finding adds a
 source constraint, not a new verifier exception, budget or unchecked annotation.
 [Design P3/P4/P5](../design.md) requires preserving source memory, reader lifetime

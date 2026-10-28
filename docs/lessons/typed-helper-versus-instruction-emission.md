@@ -13,7 +13,7 @@ The canonical global-call variant rejects with `reference type('STRUCT
 task_struct') is ambiguous`. These are distinct admission outcomes, not a
 general memory-model result. The current-task-only compiler binding was held
 and removed; the combined write-model decision remains negative. Raw:
-`results/u-current-task-control-20261010.tar.gz`; [combined verdicts](../idioms/kernel-writes.md).
+`results/u-current-task-control-20261010.tar.gz`; [combined verdicts](../history/idioms/kernel-writes.md).
 
 ## Root cause
 

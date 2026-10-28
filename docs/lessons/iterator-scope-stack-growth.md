@@ -12,11 +12,11 @@ The source report identifies storage allocated per discovered loop rather than p
 
 ## Options and trade-offs
 
-Keeping only top-level loops avoids the new frame cost but misses useful bounded inner loops. Separate slots simplify lowering but waste stack on mutually exclusive lifetimes. Lifetime-based slot reuse costs CFG and cleanup analysis, preserves source predicates and stock limits, and reduces private storage without runtime copying. Sharing across overlapping or suspended scopes is unsound. Raising stack budgets is excluded. Today's compiled runtime still needs faithful iterator cleanup and typed continuation state; the historical native-entry replay supplies no complete kernel closure or performance result.
+Keeping only top-level loops avoids the new frame cost but misses useful bounded inner loops. Separate slots simplify lowering but waste stack on mutually exclusive lifetimes. Lifetime-based slot reuse costs CFG and cleanup analysis, preserves source predicates and stock limits, and reduces private storage without runtime copying. Sharing across overlapping or suspended scopes is unsound. Today's compiled runtime still needs faithful iterator cleanup and typed continuation state; the historical native-entry replay supplies no complete kernel closure or performance result.
 
 ## Decision and rule location
 
-[Design Compilation and Execution](../design.md) require faithful compiled steps and source effects. [AGENTS.md](../../AGENTS.md) prohibits budget increases and limits execution claims to real KVM evidence. The historical slot repair is a compiler technique, not a new repository rule.
+[Design Compilation and Execution](../design.md) require faithful compiled steps and source effects. [AGENTS.md](../../AGENTS.md) limits execution claims to real KVM evidence. The historical slot repair is a compiler technique, not a new repository rule.
 
 ## Notice it early
 

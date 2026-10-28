@@ -146,7 +146,7 @@ belongs to this metadata repair. [Source DF results and CSV](../../experiments/p
 
 ## Decision and rule location
 
-[Design P1/P4](../design.md) requires per-instruction semantics and original ordering. [Per-CPU idiom](../idioms/per-cpu-pointers.md) preserves width, volatility and atomicity.
+[Design P1/P4](../design.md) requires per-instruction semantics and original ordering. [Per-CPU idiom](../history/idioms/per-cpu-pointers.md) preserves width, volatility and atomicity.
 
 ## Notice it early
 

@@ -34,4 +34,4 @@ Inspect prepare/finish and their imports as well as top-level script names. Rege
 
 ## Related lessons
 
-[two pipelines](two-pipelines.md), [successor verifier frontier](successor-verifier-frontier.md), [transitional removal](transitional-removal.md).
+[two pipelines](two-pipelines.md), [successor verifier frontier](../history/lessons/successor-verifier-frontier.md), [transitional removal](transitional-removal.md).

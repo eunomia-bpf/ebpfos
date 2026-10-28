@@ -39,7 +39,7 @@ property absent from the source and contradicted by the task control.
 Replacing it with preemption or IRQ disable would change scheduling or
 interrupt behavior. Preserve the source's actual scopes and locks instead.
 [Source](https://github.com/eunomia-bpf/ebpfos-linux/blob/b809cfaaf37b/include/linux/sched.h),
-[design P4/P7](../design.md), [per-CPU idiom](../idioms/per-cpu-pointers.md).
+[design P4/P7](../design.md), [per-CPU idiom](../history/idioms/per-cpu-pointers.md).
 
 ## Options and trade-offs
 
@@ -47,7 +47,7 @@ Treating migration disable as an exclusive borrow is simple but contradicts the 
 
 ## Decision and rule location
 
-Preserve the source's actual migration, preemption, interrupt and synchronization effects under [design P4/P7](../design.md) and the [per-CPU idiom](../idioms/per-cpu-pointers.md). No product lowering or verifier rule was changed by this native control.
+Preserve the source's actual migration, preemption, interrupt and synchronization effects under [design P4/P7](../design.md) and the [per-CPU idiom](../history/idioms/per-cpu-pointers.md). No product lowering or verifier rule was changed by this native control.
 
 ## Notice it early
 

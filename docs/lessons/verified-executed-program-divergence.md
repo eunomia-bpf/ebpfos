@@ -138,6 +138,6 @@ Pair preservation of a load body with inspection of every incoming call in the s
 
 ## Related lessons
 
-[Successor verifier frontier](successor-verifier-frontier.md), [source-less admissions](source-less-admissions.md), [two pipelines](two-pipelines.md).
+[Successor verifier frontier](../history/lessons/successor-verifier-frontier.md), [source-less admissions](source-less-admissions.md), [two pipelines](two-pipelines.md).
 
 For a bounded sentinel scan, inspect a zero in the first byte, a zero after a nonzero prefix, no zero within the bound and a zero-length input. Compare read positions, returned distance and the actual submitted/restored branch before interpreting progress metadata as equivalence. These are proposed source controls derived from the [authored fixture](https://github.com/eunomia-bpf/ebpfos/commit/68a6600191c9b6323ebb21c3eeb5f87d87c2caa6); this audit executed none.

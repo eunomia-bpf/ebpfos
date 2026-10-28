@@ -70,7 +70,7 @@ match/input/order. All seven executed sources match the published snapshots.
 
 ## Decision and rule location
 
-No generic Linux lowering was selected. The [prototype](../../experiments/proto/archive/loops/bpf-loop-zero-stride/README.md) establishes the finite count/stride case; [design.md](../design.md#measurement-and-testing), [implementation.md](../history/2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster) and [AGENTS.md](../../AGENTS.md) own fidelity, whole-image attribution and unchanged verifier limits.
+No generic Linux lowering was selected. The [prototype](../../experiments/proto/archive/loops/bpf-loop-zero-stride/README.md) establishes the finite count/stride case; [design.md](../design.md#measurement-and-testing), [implementation.md](../history/2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster) and [AGENTS.md](../../AGENTS.md) own fidelity, whole-image attribution and the current verifier rules.
 
 ## Notice it early
 

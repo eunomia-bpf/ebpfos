@@ -51,7 +51,7 @@ equality and operand effects, and must leave unknown calls unresolved under
 
 ## Decision and rule location
 
-The [function-pointer idiom](../idioms/function-pointer-calls.md) owns
+The [function-pointer idiom](../history/idioms/function-pointer-calls.md) owns
 analysis before rewriting; the [C++ argument pass](../../tools/componentizer/idioms/address_value_arguments.h)
 implements that order. This transports existing code bits and logical types;
 it proves no target set, data-pointer access or destination-write permission.

@@ -39,7 +39,7 @@ Keeping the pointer prototype preserves its spelling and the observed stock reje
 
 ## Decision and rule location
 
-The [function-pointer idiom](../idioms/function-pointer-calls.md) owns the argument and effect contract; [the C++ pass](../../tools/componentizer/idioms/address_value_arguments.h) owns physical transport and definition rechecking. Every eventual call and destination write still needs its existing proof. [Implementation](../implementation.md) assigns whole-image admission credit to WK; the focused admissions do not yet establish a WK delta.
+The [function-pointer idiom](../history/idioms/function-pointer-calls.md) owns the argument and effect contract; [the C++ pass](../../tools/componentizer/idioms/address_value_arguments.h) owns physical transport and definition rechecking. Every eventual call and destination write still needs its existing proof. [Implementation](../implementation.md) assigns whole-image admission credit to WK; the focused admissions do not yet establish a WK delta.
 
 ## Notice it early
 

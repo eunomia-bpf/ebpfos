@@ -22,7 +22,7 @@ Selecting both roots together is a small diagnostic repair that preserves one so
 
 ## Decision and rule location
 
-The recorded control selects both canonical functions in one extraction. [Design Compilation](../design.md) owns source units and data identity; [AGENTS.md](../../AGENTS.md) distinguishes host diagnostics from execution. The [per-CPU idiom](../idioms/per-cpu-pointers.md) retains the unresolved stock producer obligation.
+The recorded control selects both canonical functions in one extraction. [Design Compilation](../design.md) owns source units and data identity; [AGENTS.md](../../AGENTS.md) distinguishes host diagnostics from execution. The [per-CPU idiom](../history/idioms/per-cpu-pointers.md) retains the unresolved stock producer obligation.
 
 ## Notice it early
 

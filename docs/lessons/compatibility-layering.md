@@ -24,4 +24,4 @@ For each claimed guarantee, name the actual verifier pointer class and what acce
 
 ## Related lessons
 
-[arena confinement](arena-confinement.md), [typed memory model](typed-memory-model.md), [native imports](native-imports.md).
+[arena confinement](../history/lessons/arena-confinement.md), [typed memory model](typed-memory-model.md), [native imports](native-imports.md).

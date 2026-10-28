@@ -622,7 +622,7 @@ equal callback histories. [Analysis and 56-row CSV](../../experiments/proto/arch
 
 No compiled switching rule was implemented. [Design Safety and per-process
 object operations](../design.md) owns original-call epochs, waits and owner
-binding; [user-copy idiom](../idioms/user-copies.md) owns source progress and
+binding; [user-copy idiom](../history/idioms/user-copies.md) owns source progress and
 stores. The [prototype](../../experiments/proto/archive/process-versions/mapping-copy-second-rebind/README.md)
 retains the measured native obligation without claiming migration, retirement
 or stock admission. [Implementation order](../implementation.md) keeps

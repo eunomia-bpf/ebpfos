@@ -16,7 +16,7 @@ Leaving the source intact retains fidelity and the measured rejection. Capping i
 
 ## Decision and rule location
 
-[The table idiom](../idioms/constant-tables.md) owns the soundness conditions; [the record pass](../../tools/componentizer/idioms/constant_record_tables.h) implements them. Stock limits and the original effects remain unchanged. WK owns whole-image accounting.
+[The table idiom](../history/idioms/constant-tables.md) owns the soundness conditions; [the record pass](../../tools/componentizer/idioms/constant_record_tables.h) implements them. Stock limits and the original effects remain unchanged. WK owns whole-image accounting.
 
 ## Notice it early
 

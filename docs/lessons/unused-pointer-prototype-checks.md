@@ -58,7 +58,7 @@ Keeping the pointer interface preserves its spelling and retains the measured re
 
 ## Decision and rule location
 
-[The tagged-pointer idiom](../idioms/tagged-pointers.md) and [C++ argument pass](../../tools/componentizer/idioms/address_value_arguments.h) own the unobserved-input proof and retained source signature. Logical BTF types/tags still govern linking; a zero physical word grants no pointer permission. WK owns full-image admission accounting.
+[The tagged-pointer idiom](../history/idioms/tagged-pointers.md) and [C++ argument pass](../../tools/componentizer/idioms/address_value_arguments.h) own the unobserved-input proof and retained source signature. Logical BTF types/tags still govern linking; a zero physical word grants no pointer permission. WK owns full-image admission accounting.
 
 ## Notice it early
 

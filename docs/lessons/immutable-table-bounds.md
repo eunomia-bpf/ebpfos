@@ -12,7 +12,7 @@ also exceeded the compiler's former 32-entry folding limit.
 Packing logical cells into 64-bit constants keeps 32 selectable words, without
 new memory contracts; source values and modular addresses remain unchanged.
 Evidence: `results/v-packed-tables-20261010.tar.gz`; rule and limits:
-[immutable integer tables](../idioms/constant-tables.md). Full WK gain is pending.
+[immutable integer tables](../history/idioms/constant-tables.md). Full WK gain is pending.
 
 The [packed-result repair/CSVs](../../experiments/v-verifier/PACKED-CELL-BOUNDS-20261010.md)
 finds another loss after packing: the shifted byte is bounded by 255 even
@@ -59,12 +59,12 @@ original load and folds both reads completely, avoiding speculative access
 to an unselected allocation. Mutable `kmalloc_size_roundup` storage cannot
 use its initialization-time values as permanent bounds. Keeping that refusal
 preserves Linux behavior, at the cost of an unresolved admission barrier.
-The [idiom](../idioms/constant-tables.md) retains these exclusions and the
+The [idiom](../history/idioms/constant-tables.md) retains these exclusions and the
 32-word budget; no verifier budget or memory permission changes.
 
 ## Decision and rule location
 
-[Immutable table idiom](../idioms/constant-tables.md) owns the supported bounds and packing rule; [design Measurement](../design.md) keeps whole-image gain separate.
+[Immutable table idiom](../history/idioms/constant-tables.md) owns the supported bounds and packing rule; [design Measurement](../design.md) keeps whole-image gain separate.
 
 ## Notice it early
 

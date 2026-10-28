@@ -16,7 +16,7 @@ Requiring ptrtoint is precise for local construction but loses stored encodings.
 
 ## Decision and rule location
 
-The read-only detector added stored-address flow. [Tagged-pointer design](../idioms/tagged-pointers.md) requires producer/storage contracts and source discriminators. [Value versus control dependence](value-flow-versus-control-dependence.md) separately limits which SSA operands carry the value. [October 6 round](../history/m2-busybox-unified-rounds.md#2026-10-06-census-of-stored-integer-pointer-tags), [commit](https://github.com/eunomia-bpf/ebpfos/commit/03192afa).
+The read-only detector added stored-address flow. [Tagged-pointer design](../history/idioms/tagged-pointers.md) requires producer/storage contracts and source discriminators. [Value versus control dependence](value-flow-versus-control-dependence.md) separately limits which SSA operands carry the value. [October 6 round](../history/m2-busybox-unified-rounds.md#2026-10-06-census-of-stored-integer-pointer-tags), [commit](https://github.com/eunomia-bpf/ebpfos/commit/03192afa).
 
 ## Notice it early
 

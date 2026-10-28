@@ -48,7 +48,7 @@ version selection and lifetime protection are separate obligations.
 
 ## Decision and rule location
 
-[Design Safety](../design.md) owns whole-call epochs, effect rebinding and retirement after quiescence; the [effect ledger catalog](../idioms/effect-ledger-catalog.md) records source registration relationships. The prototype supplies a bounded native counterexample, not a general lowering. The compiler must also preserve Linux updates that intentionally change callback identity, rather than enforce stable identity for every source operation.
+[Design Safety](../design.md) owns whole-call epochs, effect rebinding and retirement after quiescence; the [effect ledger catalog](../history/idioms/effect-ledger-catalog.md) records source registration relationships. The prototype supplies a bounded native counterexample, not a general lowering. The compiler must also preserve Linux updates that intentionally change callback identity, rather than enforce stable identity for every source operation.
 
 ## Notice it early
 

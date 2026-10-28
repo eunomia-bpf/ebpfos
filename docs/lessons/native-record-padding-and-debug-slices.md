@@ -44,7 +44,7 @@ source descriptions cannot establish a return layout. Complete fragment
 coverage establishes which existing register bits belong to the source
 record. Repacking fields by name could change union, padding or signed byte
 values. Pointer payloads would need the held memory model. The private result
-storage follows [the ABI idiom](../idioms/unions-bitfields.md); these integer
+storage follows [the ABI idiom](../history/idioms/unions-bitfields.md); these integer
 rules do not add a kernel memory contract.
 
 Keeping the exact-allocation restriction is simpler and conservative but leaves
@@ -58,7 +58,7 @@ in [design](../design.md) require generic faithful lowering and actual admission
 ## Decision and rule location
 
 The C++ integer-result lowering retains physical allocation and complete logical
-link types; [unions/bitfields](../idioms/unions-bitfields.md) states the exact
+link types; [unions/bitfields](../history/idioms/unions-bitfields.md) states the exact
 padding and fragment rule. The containing WK admission comparison remains
 pending in the cited report. No source-object write authority follows.
 

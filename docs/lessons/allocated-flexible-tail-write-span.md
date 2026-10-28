@@ -59,7 +59,7 @@ and supplies no runtime-checked fallback.
 [indirect_calls.h](../../tools/componentizer/static_calls/indirect_calls.h)
 owns this source-span analysis, exercised by
 [test_object_types.cpp](../../tools/componentizer/static_calls/test_object_types.cpp).
-[Function-pointer calls](../idioms/function-pointer-calls.md) owns target/effect
+[Function-pointer calls](../history/idioms/function-pointer-calls.md) owns target/effect
 closure; [implementation.md](../implementation.md) owns the required whole-image
 admission comparison. Recovering one callback-bearing span is a prerequisite,
 not an admission or a proof that its binding is closed.

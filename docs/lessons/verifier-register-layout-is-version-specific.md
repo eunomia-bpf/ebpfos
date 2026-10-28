@@ -16,7 +16,7 @@ Reading the pin's actual definitions and offset helpers takes source-review effo
 
 ## Decision and rule location
 
-The API correction is confined to the archived [test patch](../../tests/typed-pointer-stores/l1-control.patch); no kernel-submodule change landed. [Memory-model decision](../idioms/memory-model.md) owns the later stop and operator question. Host compilation is no proof of effective nullability or persistent lifetime.
+The API correction is confined to the archived [test patch](../../tests/typed-pointer-stores/l1-control.patch); no kernel-submodule change landed. [Memory-model decision](../history/idioms/memory-model.md) owns the later stop and operator question. Host compilation is no proof of effective nullability or persistent lifetime.
 
 ## Notice it early
 

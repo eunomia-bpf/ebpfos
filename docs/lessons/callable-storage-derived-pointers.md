@@ -4,7 +4,7 @@ Marking an object as carrying an unresolved function address is insufficient if 
 
 ## What happened
 
-On 2026-10-10 [c981adb4](https://github.com/eunomia-bpf/ebpfos/commit/c981adb4) recorded an indexed-storage control: an unaligned code-address store marked the whole native object, but a variable record GEP reported `data=true` and `complete_domain=true`. The repair retains the mark through GEP/PHI/select/freeze origins; both results become false, while native pointer identity and unmarked data spans stay unchanged. See [the function-pointer idiom](../idioms/function-pointer-calls.md) and `results/sc-indexed-code-erasure-20261010.tar.gz`.
+On 2026-10-10 [c981adb4](https://github.com/eunomia-bpf/ebpfos/commit/c981adb4) recorded an indexed-storage control: an unaligned code-address store marked the whole native object, but a variable record GEP reported `data=true` and `complete_domain=true`. The repair retains the mark through GEP/PHI/select/freeze origins; both results become false, while native pointer identity and unmarked data spans stay unchanged. See [the function-pointer idiom](../history/idioms/function-pointer-calls.md) and `results/sc-indexed-code-erasure-20261010.tar.gz`.
 
 The C++ source-effect control is compiler evidence. It ran no KVM program and claims no whole-image admission gain. The lessons review did not rerun it.
 
@@ -20,7 +20,7 @@ Trusting the derived data type is simple but loses a real effect and may falsely
 
 ## Decision and rule location
 
-[The function-pointer idiom](../idioms/function-pointer-calls.md) owns effect propagation and closed target sets; [design Components](../design.md) requires verified dispatch. No per-function exception or runtime fallback is introduced.
+[The function-pointer idiom](../history/idioms/function-pointer-calls.md) owns effect propagation and closed target sets; [design Components](../design.md) requires verified dispatch. No per-function exception or runtime fallback is introduced.
 
 ## Notice it early
 

@@ -59,7 +59,7 @@ the scalar rule.
 [value_debug.h](../../tools/componentizer/component_link/value_debug.h) owns
 the wrapper exclusions and physical description;
 [scalar_source_bits.h](../../tools/componentizer/idioms/scalar_source_bits.h)
-owns shared record eligibility. The [union/bitfield idiom](../idioms/unions-bitfields.md)
+owns shared record eligibility. The [union/bitfield idiom](../history/idioms/unions-bitfields.md)
 owns the source argument. [AGENTS.md](../../AGENTS.md) governs the actual
 execution/admission scope. This change describes existing values, not new
 write authority or a proven heap-lifetime rule.

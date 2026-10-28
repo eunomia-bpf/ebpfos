@@ -32,7 +32,7 @@ The source's recoverable instruction can retain a sentinel and fault flag, while
 
 ## Decision and rule location
 
-[The prototype](../../experiments/proto/archive/native-abi/hard-interrupt-faults/README.md) records the three contracts and inherited states. [Design P4/P7](../design.md) owns faithful recovery and context obligations, and the [user-copy idiom](../idioms/user-copies.md) owns source exception distinctions. No product instruction, verifier or context rule changed.
+[The prototype](../../experiments/proto/archive/native-abi/hard-interrupt-faults/README.md) records the three contracts and inherited states. [Design P4/P7](../design.md) owns faithful recovery and context obligations, and the [user-copy idiom](../history/idioms/user-copies.md) owns source exception distinctions. No product instruction, verifier or context rule changed.
 
 ## Notice it early
 

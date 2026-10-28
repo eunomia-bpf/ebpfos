@@ -34,7 +34,7 @@ Appending a return is small but creates an impossible successor and changes the 
 The source-return trial was removed; valid no-return calls stayed terminal. [AGENTS.md Safety invariant](../../AGENTS.md) prohibits hiding bytecode structure, and [Design Verification](../design.md) retains stock semantics. The observed wrong turn was resolved; complete trap/fault compilation remains **open**.
 
 The current restricted compiler rule lives in
-[source-unreachable exits](../idioms/unreachable-exits.md). It distinguishes
+[source-unreachable exits](../history/idioms/unreachable-exits.md). It distinguishes
 undefined source continuation from real verifier termination; the two must
 not share an unconditional return rewrite.
 

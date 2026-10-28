@@ -38,7 +38,7 @@ Adding workers alone can repeat the same scans and increase memory pressure; thi
 
 ## Decision and rule location
 
-The September generator adopted indexing, scoped body reuse, necessary-shape filtering and dependency-aware reuse in the cited patches. The current rule lives in [design Compilation/P9](../design.md) and [AGENTS.md](../../AGENTS.md): generic C++ compilation, faithful Linux semantics, unchanged verifier limits and shared canonical inputs. These source repairs are historical; their numerical build benefit is **unmeasured in the retained patch evidence**. Efficient full-kernel compilation remains a current implementation objective, not a speedup established by this audit. [Current work](../implementation.md).
+The September generator adopted indexing, scoped body reuse, necessary-shape filtering and dependency-aware reuse in the cited patches. The current rule lives in [design Compilation/P9](../design.md) and [AGENTS.md](../../AGENTS.md): generic C++ compilation, faithful Linux semantics, the current verifier rules and shared canonical inputs. These source repairs are historical; their numerical build benefit is **unmeasured in the retained patch evidence**. Efficient full-kernel compilation remains a current implementation objective, not a speedup established by this audit. [Current work](../implementation.md).
 
 ## Notice it early
 

@@ -27,7 +27,7 @@ Carry each source storage origin and modular offset through the selection, then 
 
 ## Decision and rule location
 
-The original overflow-control failure remains retained. The 2026-10-10 rule handles a single select, or a two-input PHI of constant addresses, whose two arms independently satisfy the existing immutable scalar-table matcher; general pointer merges remain outside it. The complete-address argument lives in [the constant-table idiom](../idioms/constant-tables.md); the product pass is [constant_table_loads.cpp](../../tools/componentizer/idioms/constant_table_loads.cpp). Apply the faithful static-lowering requirement in [Design Verification](../design.md#verification), and distinguish focused admission from WK's pending full-image measurement.
+The original overflow-control failure remains retained. The 2026-10-10 rule handles a single select, or a two-input PHI of constant addresses, whose two arms independently satisfy the existing immutable scalar-table matcher; general pointer merges remain outside it. The complete-address argument lives in [the constant-table idiom](../history/idioms/constant-tables.md); the product pass is [constant_table_loads.cpp](../../tools/componentizer/idioms/constant_table_loads.cpp). Apply the faithful static-lowering requirement in [Design Verification](../design.md#verification), and distinguish focused admission from WK's pending full-image measurement.
 
 ## Notice it early
 

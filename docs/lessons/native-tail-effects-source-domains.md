@@ -30,7 +30,7 @@ Keeping unknown effects preserves the unresolved Linux writes with no semantic s
 
 ## Decision and rule location
 
-The candidate is withheld. [Function-pointer idiom](../idioms/function-pointer-calls.md) owns closed target/effect obligations; [Design function/type safety](../design.md) owns exact source write authority. [SC status](../../experiments/sc-static-calls/STATUS.md) retains the assembly/context prerequisite and zero gain, rather than using the footprint as a substitute body.
+The candidate is withheld. [Function-pointer idiom](../history/idioms/function-pointer-calls.md) owns closed target/effect obligations; [Design function/type safety](../design.md) owns exact source write authority. [SC status](../../experiments/sc-static-calls/STATUS.md) retains the assembly/context prerequisite and zero gain, rather than using the footprint as a substitute body.
 
 ## Notice it early
 

@@ -42,4 +42,4 @@ Follow external JIT return thunks, allocator and publication prerequisites befor
 
 ## Related lessons
 
-[zero c donor handoff](zero-c-donor-handoff.md), [offline cache validity](offline-cache-validity.md).
+[zero c donor handoff](../history/lessons/zero-c-donor-handoff.md), [offline cache validity](offline-cache-validity.md).

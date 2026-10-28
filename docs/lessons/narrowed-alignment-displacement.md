@@ -20,7 +20,7 @@ Keeping every narrowed flow opaque is conservative but blocks an original Linux 
 
 ## Decision and rule location
 
-The numeric-terminal classification lives in [numeric_address_uses.h](../../tools/componentizer/idioms/numeric_address_uses.h), with original read-graph handling in [address_value_arguments.h](../../tools/componentizer/idioms/address_value_arguments.h). [Design Verification](../design.md) owns static admission and [pointer identities](../idioms/pointer-identities.md) describe the separate origin obligation. The published report leaves WK attribution pending and prioritizes the actual AVX map-bounds regression. It grants no completed Linux closure. [Scoped outcomes](../../experiments/v-verifier/NARROWED-OFFSETS-20261010.md).
+The numeric-terminal classification lives in [numeric_address_uses.h](../../tools/componentizer/idioms/numeric_address_uses.h), with original read-graph handling in [address_value_arguments.h](../../tools/componentizer/idioms/address_value_arguments.h). [Design Verification](../design.md) owns static admission and [pointer identities](../history/idioms/pointer-identities.md) describe the separate origin obligation. The published report leaves WK attribution pending and prioritizes the actual AVX map-bounds regression. It grants no completed Linux closure. [Scoped outcomes](../../experiments/v-verifier/NARROWED-OFFSETS-20261010.md).
 
 ## Notice it early
 

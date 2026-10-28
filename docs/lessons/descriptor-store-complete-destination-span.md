@@ -18,7 +18,7 @@ Keeping the unknown writer is conservative but loses source attribution. Droppin
 
 ## Decision and rule location
 
-Decoded effects live in [asm_memory_effects.h](../../tools/componentizer/indirect_calls/asm_memory_effects.h); complete storage/refusal cases live in [test_object_types.cpp](../../tools/componentizer/static_calls/test_object_types.cpp). [Design function-pointer calls](../design.md) and the [function-pointer idiom](../idioms/function-pointer-calls.md) retain complete write/target obligations. The report leaves containing WK and differential evidence pending.
+Decoded effects live in [asm_memory_effects.h](../../tools/componentizer/indirect_calls/asm_memory_effects.h); complete storage/refusal cases live in [test_object_types.cpp](../../tools/componentizer/static_calls/test_object_types.cpp). [Design function-pointer calls](../design.md) and the [function-pointer idiom](../history/idioms/function-pointer-calls.md) retain complete write/target obligations. The report leaves containing WK and differential evidence pending.
 
 ## Notice it early
 

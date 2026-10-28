@@ -16,7 +16,7 @@ A fixed slot and sequence service is inexpensive for a one-queue experiment but 
 
 ## Decision and rule location
 
-W retained the queue/variant limits rather than claiming generic wait lowering. [Design Execution, Components and Verification](../design.md) and [locking idiom](../idioms/locking.md) own the current compiled protocol; the native wait service is retired. Complete queue identity and faithful compiled wait/wake/signal closure remain **open**. [Whole initial W record](https://github.com/eunomia-bpf/ebpfos/blob/aa9462b2/experiments/w-blocking/STATUS.md), [whole final W record](https://github.com/eunomia-bpf/ebpfos/blob/03319dab/experiments/w-blocking/STATUS.md).
+W retained the queue/variant limits rather than claiming generic wait lowering. [Design Execution, Components and Verification](../design.md) and [locking idiom](../history/idioms/locking.md) own the current compiled protocol; the native wait service is retired. Complete queue identity and faithful compiled wait/wake/signal closure remain **open**. [Whole initial W record](https://github.com/eunomia-bpf/ebpfos/blob/aa9462b2/experiments/w-blocking/STATUS.md), [whole final W record](https://github.com/eunomia-bpf/ebpfos/blob/03319dab/experiments/w-blocking/STATUS.md).
 
 ## Notice it early
 

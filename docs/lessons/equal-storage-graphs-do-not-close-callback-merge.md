@@ -46,7 +46,7 @@ The later [compatible-union dispatcher](../../experiments/sc-static-calls/MERGE-
 
 ## Decision and rule location
 
-SC adds no nominal identity-merging rule. [Function-pointer idiom](../idioms/function-pointer-calls.md) and [Design Components](../design.md) require closed source-derived target sets with the actual BTF prototype. The [C++ lowerer](../../tools/componentizer/indirect_calls/lower.h) now dispatches compatible closed field alternatives while publishing each field's producers, readers and dispatcher. The actual firmware unknown writers and APIC/clock effects remain open; host repair does not establish a closed Linux root.
+SC adds no nominal identity-merging rule. [Function-pointer idiom](../history/idioms/function-pointer-calls.md) and [Design Components](../design.md) require closed source-derived target sets with the actual BTF prototype. The [C++ lowerer](../../tools/componentizer/indirect_calls/lower.h) now dispatches compatible closed field alternatives while publishing each field's producers, readers and dispatcher. The actual firmware unknown writers and APIC/clock effects remain open; host repair does not establish a closed Linux root.
 
 ## Notice it early
 

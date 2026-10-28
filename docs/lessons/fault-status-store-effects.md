@@ -37,7 +37,7 @@ The explicit helper status preserved the tested success/store decision at the co
 
 ## Decision and rule location
 
-[The prototype and CSV](../../experiments/proto/archive/native-abi/fault-conditional-store/README.md) own the bounded protocol comparisons. [Design P4](../design.md) and the [user-copy idiom](../idioms/user-copies.md) own exact source success and exception continuation semantics. No product helper substitution rule was adopted.
+[The prototype and CSV](../../experiments/proto/archive/native-abi/fault-conditional-store/README.md) own the bounded protocol comparisons. [Design P4](../design.md) and the [user-copy idiom](../history/idioms/user-copies.md) own exact source success and exception continuation semantics. No product helper substitution rule was adopted.
 
 ## Notice it early
 

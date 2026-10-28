@@ -86,8 +86,8 @@ collection latency was measured. [Native scope](../../experiments/proto/archive/
 ## Decision and rule location
 
 [Design Safety](../design.md) owns effect reversal and retirement after actual
-completion; [the effect-ledger catalog](../idioms/effect-ledger-catalog.md) and
-[reference-count idiom](../idioms/reference-counts.md) keep ownership/lifetime
+completion; [the effect-ledger catalog](../history/idioms/effect-ledger-catalog.md) and
+[reference-count idiom](../history/idioms/reference-counts.md) keep ownership/lifetime
 obligations. This prototype adds a scheduling witness, not a new collector
 policy or admission rule. A collector return counter alone is not proof that
 all native frames have left; unload tears down the probe instances separately.
@@ -345,7 +345,7 @@ general release bound. [Measured limits](../../experiments/proto/archive/process
 ## Decision and rule location
 
 [Design Safety and per-process objects](../design.md) own reachability, original
-methods and retirement; [the effect-ledger catalog](../idioms/effect-ledger-catalog.md)
+methods and retirement; [the effect-ledger catalog](../history/idioms/effect-ledger-catalog.md)
 owns recorded effects. The control selects no new collector policy or product
 accounting scheme. Probe teardown at unload is separate from observing its
 return counter. [Analysis](../../experiments/proto/archive/process-versions/scm-rights-cycle-retained-reader/analysis.md).
@@ -452,7 +452,7 @@ establish neither fairness nor switching overhead. [Scope](../../experiments/pro
 ## Decision and rule location
 
 [Design Safety](../design.md) owns whole-call versions, defined wait restart
-points and retirement after quiescence; [wait handover](../idioms/wait-handover.md)
+points and retirement after quiescence; [wait handover](../history/idioms/wait-handover.md)
 records the continuation obligations. The native witness adds no product
 cancel/restart mechanism or verifier exception. [Analysis](../../experiments/proto/archive/process-versions/scm-rights-cycle-sleeping-reader/analysis.md).
 
@@ -558,8 +558,8 @@ eventual-completion guarantee. [Scope](../../experiments/proto/archive/process-v
 ## Decision and rule location
 
 [Design Safety/Performance](../design.md) owns whole-call retirement and no
-ordinary per-call switch cost; [wait handover](../idioms/wait-handover.md) and
-[effect ledger](../idioms/effect-ledger-catalog.md) own continuation/effect
+ordinary per-call switch cost; [wait handover](../history/idioms/wait-handover.md) and
+[effect ledger](../history/idioms/effect-ledger-catalog.md) own continuation/effect
 obligations. This native pipe-like fixture ignores file position and is not
 the full Linux pipe closure or an eBPF replacement implementation.
 [Analysis](../../experiments/proto/archive/process-versions/scm-rights-cycle-two-readers/analysis.md).
@@ -659,7 +659,7 @@ overhead, switching cost or general release latency. [Measured scope](../../expe
 ## Decision and rule location
 
 [Design per-process objects and Safety](../design.md) own object-bound methods,
-effect reversal and retirement. [The effect-ledger catalog](../idioms/effect-ledger-catalog.md)
+effect reversal and retirement. [The effect-ledger catalog](../history/idioms/effect-ledger-catalog.md)
 records ownership obligations; no new native takeover or per-call staging is
 introduced. The prototype supplies the indirect ownership witness and leaves
 compiled switching/closure admission open. [README](../../experiments/proto/archive/process-versions/scm-rights-nested-receiver/README.md).

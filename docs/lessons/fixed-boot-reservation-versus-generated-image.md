@@ -4,7 +4,7 @@ A boot memory reservation must cover the actual image placed into it. A fixed ca
 
 ## What happened
 
-On September 23, [a4484682](https://github.com/eunomia-bpf/ebpfos/commit/a448468246521d66c7474038e86524da65c53b30) replaced `ebpfos_successor=24M@32M` in both committed and returning QEMU paths. The runner reads the actual `successor-runtime.bin` byte length and rounds up by 1,048,576 bytes to form the reservation at the same 32 MiB base. The complete patch includes no fixture, failing image length, raw result directory or passing KVM rerun. The [whole later stage runner](https://github.com/eunomia-bpf/ebpfos/blob/25347f50cf96905e9b701018b3a119ec8b516477/scripts/run-selfhost-successor-stage-qemu.sh) retains this calculation. Neither rounding nor a launched QEMU proves that every image object has a correct mapping; [the alias lesson](arena-aliases-missing-page-tables.md) records that separate failure.
+On September 23, [a4484682](https://github.com/eunomia-bpf/ebpfos/commit/a448468246521d66c7474038e86524da65c53b30) replaced `ebpfos_successor=24M@32M` in both committed and returning QEMU paths. The runner reads the actual `successor-runtime.bin` byte length and rounds up by 1,048,576 bytes to form the reservation at the same 32 MiB base. The complete patch includes no fixture, failing image length, raw result directory or passing KVM rerun. The [whole later stage runner](https://github.com/eunomia-bpf/ebpfos/blob/25347f50cf96905e9b701018b3a119ec8b516477/scripts/run-selfhost-successor-stage-qemu.sh) retains this calculation. Neither rounding nor a launched QEMU proves that every image object has a correct mapping; [the alias lesson](../history/lessons/arena-aliases-missing-page-tables.md) records that separate failure.
 
 ## Root cause
 

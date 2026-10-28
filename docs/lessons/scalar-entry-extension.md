@@ -4,7 +4,7 @@ A narrow source parameter may arrive at independent global verification as an un
 
 ## What happened
 
-On 2026-10-10 [2e0fe919](https://github.com/eunomia-bpf/ebpfos/commit/2e0fe919) traces WK `212020` failures in `inat_get_opcode_attribute` and `inat_get_last_prefix_id` to real `i8 zeroext` formals. LLVM 18 emitted a 32-bit copy instead of a byte mask. Removing extension attributes at independently checked global definitions after optimization caused `r1 &= 255`; the two real functions retained their source prototypes, tables and instruction counts (7/11). Static callers and extern interfaces retained their ABI. See [the idiom](../idioms/scalar-entry-extension.md) and `results/v-table-fields-20261010.tar.gz`.
+On 2026-10-10 [2e0fe919](https://github.com/eunomia-bpf/ebpfos/commit/2e0fe919) traces WK `212020` failures in `inat_get_opcode_attribute` and `inat_get_last_prefix_id` to real `i8 zeroext` formals. LLVM 18 emitted a 32-bit copy instead of a byte mask. Removing extension attributes at independently checked global definitions after optimization caused `r1 &= 255`; the two real functions retained their source prototypes, tables and instruction counts (7/11). Static callers and extern interfaces retained their ABI. See [the idiom](../history/idioms/scalar-entry-extension.md) and `results/v-table-fields-20261010.tar.gz`.
 
 The initial signed-address failure and revised value-only control are retained separately in [the signed-index lesson](signed-index-bounds-folding.md). Whole-image gains remain WK’s measurement; this lane reran none.
 
@@ -20,7 +20,7 @@ Trusting the attribute is cheap but omits a necessary width operation at this bo
 
 ## Decision and rule location
 
-[The scalar-entry idiom](../idioms/scalar-entry-extension.md) owns the boundary normalization; [design Compilation/Verification](../design.md) owns generic source-faithful lowering and stock admission.
+[The scalar-entry idiom](../history/idioms/scalar-entry-extension.md) owns the boundary normalization; [design Compilation/Verification](../design.md) owns generic source-faithful lowering and stock admission.
 
 ## Notice it early
 
@@ -36,7 +36,7 @@ The separate [Boolean host-result ABI lesson](boolean-ffi-result-width.md) recor
 
 ## Compiled-unit imports, October15
 
-The [narrow-import repair/CSVs](../../experiments/sc-static-calls/NARROW-IMPORTS-20261015.md) finds the definition-side rule working as intended, but12 scheduler callers still importing its old native extension promises. The ordinary compiled-unit linker rejected those declaration/definition pairs. Reconcile only the unnecessary input promise against the actual compiled BPF definition, retaining full source/register/result checks and unchanged call attributes. Reintroducing the promise at the definition would suppress its required source-width normalization. All34 current ABI-stop pairs are checked:12 advance and emit BPF,17 previous joins stay byte-identical and five other mismatches refuse. Actual provider bodies compare unchanged;35 controls/10,250 native host pairs retain BPF normalization across five integer widths. No new KVM/admission follows. Rule location remains the existing [scalar-entry idiom](../idioms/scalar-entry-extension.md); compressed commands, terminal-unit recipe chains and failed harness attempts are in `results/sc-argument-extensions-20261015/`.
+The [narrow-import repair/CSVs](../../experiments/sc-static-calls/NARROW-IMPORTS-20261015.md) finds the definition-side rule working as intended, but12 scheduler callers still importing its old native extension promises. The ordinary compiled-unit linker rejected those declaration/definition pairs. Reconcile only the unnecessary input promise against the actual compiled BPF definition, retaining full source/register/result checks and unchanged call attributes. Reintroducing the promise at the definition would suppress its required source-width normalization. All34 current ABI-stop pairs are checked:12 advance and emit BPF,17 previous joins stay byte-identical and five other mismatches refuse. Actual provider bodies compare unchanged;35 controls/10,250 native host pairs retain BPF normalization across five integer widths. No new KVM/admission follows. Rule location remains the existing [scalar-entry idiom](../history/idioms/scalar-entry-extension.md); compressed commands, terminal-unit recipe chains and failed harness attempts are in `results/sc-argument-extensions-20261015/`.
 
 ## Ordinary C imports, October16
 

@@ -91,7 +91,7 @@ The initial XADD image returned `xadd_register=-7` (E2BIG): duplicate syscall/ra
 
 ## Open-boundary bulk registration, 2026-10-14
 
-The operator's later [open BusyBox boundary](../native-set.md#open-boundary-for-busybox-operator-decision-2026-10-14)
+The operator's later [open BusyBox boundary](../history/2026-10-28-native-set.md#open-boundary-for-busybox-operator-decision-2026-10-14)
 authorizes a generic allocation-sized ordinary kfunc registry. This supersedes
 the historical fixed-table decision above for ordinary registrations; it does
 not change verifier budgets, per-program kfunc descriptors, KOperation bounds,

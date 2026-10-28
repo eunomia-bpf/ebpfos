@@ -160,7 +160,7 @@ eight-byte `jiffies_64` object and its BTF VAR. The scalar source description
 can have a synthesized spelling rather than the native C typedef. Comparing
 the actual integer representation recovers that storage identity without a
 private initializer, fabricated boundary extent or integer-built pointer.
-The existing [memory rule](../idioms/memory-model.md) retains the independent
+The existing [memory rule](../history/idioms/memory-model.md) retains the independent
 write/value obligations. [Paired controls and selected cohort](../../experiments/u-imports/scalar-linker-aliases-20261019/analysis.md) distinguish host binding/instruction checks from subsequent real KVM admission and linking.
 
 ## Focused L1 extraction recurrence, 2026-10-26

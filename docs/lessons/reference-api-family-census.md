@@ -12,7 +12,7 @@ The API-family inventory was incomplete. Name-based candidates also describe rea
 
 ## Options and trade-offs
 
-A short name list is cheap but undercounts protocols. Marking all atomics as references produces false positives and invented lifetime. Checking actual family definitions gives useful descriptive coverage with ongoing maintenance; complete counter/control-flow and destructor analysis costs more. Today’s [reference design](../idioms/reference-counts.md) preserves saturation, last-put cleanup, failure and synchronization; stock acquired-reference identities still require genuine producer contracts. No measured performance gain followed. [October 6 round](../history/m2-busybox-unified-rounds.md#2026-10-06-file-pagefolio-and-namespace-reference-census), [commit](https://github.com/eunomia-bpf/ebpfos/commit/954a6f43).
+A short name list is cheap but undercounts protocols. Marking all atomics as references produces false positives and invented lifetime. Checking actual family definitions gives useful descriptive coverage with ongoing maintenance; complete counter/control-flow and destructor analysis costs more. Today’s [reference design](../history/idioms/reference-counts.md) preserves saturation, last-put cleanup, failure and synchronization; stock acquired-reference identities still require genuine producer contracts. No measured performance gain followed. [October 6 round](../history/m2-busybox-unified-rounds.md#2026-10-06-file-pagefolio-and-namespace-reference-census), [commit](https://github.com/eunomia-bpf/ebpfos/commit/954a6f43).
 
 ## Decision and rule location
 

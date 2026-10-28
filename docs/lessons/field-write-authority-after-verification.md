@@ -88,7 +88,7 @@ The required authority existed at the wrong stage: a post-load descriptor was un
 
 ## Decision and rule location
 
-The historical lane withheld field grants and published a zero admission delta. [Updated report](https://github.com/eunomia-bpf/ebpfos/blob/485ed5bfa369/experiments/u-imports/FIELD-DECLARATIONS.md). Today's [Design, Components, data and versions](../design.md) assigns each function exactly its source write set, and [the memory-model decision](../idioms/memory-model.md) owns typed-store enforcement. Native coexistence and its descriptor scheme were retired in [the October 6 removal](../history/2026-10-06-transitional-removal.md). The historical timing defect does not establish completed enforcement of today's function-specific rule; that remains an implementation obligation rather than a measured result of these reports.
+The historical lane withheld field grants and published a zero admission delta. [Updated report](https://github.com/eunomia-bpf/ebpfos/blob/485ed5bfa369/experiments/u-imports/FIELD-DECLARATIONS.md). Today's [Design, Components, data and versions](../design.md) assigns each function exactly its source write set, and [the memory-model decision](../history/idioms/memory-model.md) owns typed-store enforcement. Native coexistence and its descriptor scheme were retired in [the October 6 removal](../history/2026-10-06-transitional-removal.md). The historical timing defect does not establish completed enforcement of today's function-specific rule; that remains an implementation obligation rather than a measured result of these reports.
 
 The implemented binder resolves final function records rather than assuming
 source enumeration equals linked subprogram order. That costs load preparation
@@ -282,7 +282,7 @@ stores become one word access. Joining writer rows clears authority but the
 stock BTF checker rejects the access across the `on_rq` boundary. That attempt
 is withdrawn. Retaining the original scalar widths admits the body with
 37 processed instructions; padding in `mm_init` remains refused. The
-[memory model](../idioms/memory-model.md) holds the rule. Raw before,
+[memory model](../history/idioms/memory-model.md) holds the rule. Raw before,
 source-layout, widened-span and final receipts remain compressed under
 `results/u-source-write-completion-20261014/`; no budget or verifier semantics
 change.

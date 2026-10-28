@@ -16,7 +16,7 @@ Nofault access avoids resolving faults and can suit source operations with that 
 
 ## Decision and rule location
 
-[Design P4/P7](../design.md) and [user-copy idiom](../idioms/user-copies.md) own faithful access/context semantics. The native carrier remains diagnostic.
+[Design P4/P7](../design.md) and [user-copy idiom](../history/idioms/user-copies.md) own faithful access/context semantics. The native carrier remains diagnostic.
 
 ## Notice it early
 

@@ -25,7 +25,7 @@ An assignment marker must name that exact allocation, with empty address and var
 
 Reading both metadata forms preserves source-layout evidence at additional compiler-analysis cost. Treating every assignment as a declaration would invent complete bounds for partial storage; ignoring assignments can leave a real source obligation unresolved. Neither form grants pointee type, ownership, lifetime or write authority. Copying address bits still leaves subsequent read graphs and stock verification required. The old type pass on the final control continues to reject nullable memory.
 
-The compiler owns metadata interpretation; [AGENTS.md safety](../../AGENTS.md#safety-invariant) and [typed memory obligations](../idioms/memory-model.md) own authority and verifier constraints. No verifier budget/rule changes follow from this fact. Separate historical image/compiler identities remain in the record; boot/BusyBox and general concurrent equivalence are untested.
+The compiler owns metadata interpretation; [AGENTS.md safety](../../AGENTS.md#safety-invariant) and [typed memory obligations](../history/idioms/memory-model.md) own authority and verifier constraints. No verifier budget/rule changes follow from this fact. Separate historical image/compiler identities remain in the record; boot/BusyBox and general concurrent equivalence are untested.
 
 ## Decision and rule location
 

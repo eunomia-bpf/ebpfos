@@ -20,7 +20,7 @@ Ignoring the declaration would shrink unresolved sets cheaply but lose Linux eff
 
 ## Decision and rule location
 
-The [source-effect/target report](../../experiments/sc-static-calls/STATUS.md) keeps these bindings open; the [function-pointer idiom](../idioms/function-pointer-calls.md) owns closed target/effect obligations. [Design function/type safety and mutable call bindings](../design.md) requires verified targets and source-exact writes. [Implementation](../implementation.md) assigns assembly/context and callback work to their existing owners. No new gate or native coexistence route is introduced.
+The [source-effect/target report](../../experiments/sc-static-calls/STATUS.md) keeps these bindings open; the [function-pointer idiom](../history/idioms/function-pointer-calls.md) owns closed target/effect obligations. [Design function/type safety and mutable call bindings](../design.md) requires verified targets and source-exact writes. [Implementation](../implementation.md) assigns assembly/context and callback work to their existing owners. No new gate or native coexistence route is introduced.
 
 ## Notice it early
 

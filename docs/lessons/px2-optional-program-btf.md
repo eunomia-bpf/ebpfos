@@ -20,7 +20,7 @@ The memory-model review re-read those corrected archived logs: they explicitly
 say `Validating device_is_bound() func#1...` and `Validating task_prio() func#1...`,
 with distinct trusted/untrusted argument states. Those global read contracts
 are tested; PX2's later optional-BTF fallback remains a separate, static-context
-result. The [options and decisive control](../idioms/memory-model.md) and its
+result. The [options and decisive control](../history/idioms/memory-model.md) and its
 adjacent CSV preserve that distinction; no new KVM run or extension is claimed.
 
 The earlier October 4 linker census met the same evidence distinction with cached R objects that omitted entry BTF, rather than losing it through fallback. [7b4086ed](https://github.com/eunomia-bpf/ebpfos/commit/7b4086ed) and its [whole census record](https://github.com/eunomia-bpf/ebpfos/blob/7b4086ed/experiments/lk-component-linker/STATUS.md#incremental-cohort-census-and-sixth-composed-source) report that some objects stock-loaded and were then refused by LK's member inspection. A diagnostic `load-only` mode reported `LK_OBJECT_ADMITTED`, closed the object, and performed no member inspection, sealing, publication or execution. Live components kept their member BTF checks. The paired thirteen-source probes reported 3/13 individual admissions versus 1/13 in complete linked objects, with no rejected members dropped and no source workload or call timing in those probes. Raw: `results/lk-cohort-fixed-20261004/`; the separate six-member composed package in that directory was a different experiment.

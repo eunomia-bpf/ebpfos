@@ -81,8 +81,7 @@ No product rule, Linux-function speed or cross-entry text sharing follows.
 Faithful Linux lowering also needs dynamic store, fault and ordering effects,
 not only the aggregate oracle used here. A compiler can select inline or
 shared groups after matching those effects, at additional placement-analysis
-effort. All tested choices use unchanged stock admission; altering proof
-budgets to favor a width is excluded. Runtime call/loop costs remain unpriced
+effort. All tested choices use unchanged stock admission. Runtime call/loop costs remain unpriced
 in this experiment. [Prototype scope](../../experiments/proto/archive/loops/loop-group-width-reuse/README.md).
 
 ## Decision and rule location

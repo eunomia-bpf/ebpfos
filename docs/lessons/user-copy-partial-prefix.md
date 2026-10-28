@@ -16,7 +16,7 @@ Using the helper is compact and stock-admissible where the source truly observes
 
 ## Decision and rule location
 
-[The user-copy idiom](../idioms/user-copies.md) and [design P4](../design.md) own partial-copy semantics. The prototype adds evidence rather than a product entry or blanket substitution.
+[The user-copy idiom](../history/idioms/user-copies.md) and [design P4](../design.md) own partial-copy semantics. The prototype adds evidence rather than a product entry or blanket substitution.
 
 ## Notice it early
 

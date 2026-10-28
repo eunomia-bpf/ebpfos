@@ -16,7 +16,7 @@ Detach/re-add is simple but loses this wakeup. Rechecking after re-addition and 
 
 ## Decision and rule location
 
-[Design Safety](../design.md) owns effect rebinding and faithful wait behavior. [The wait handover idiom](../idioms/wait-handover.md) supplies the current design discussion; the diagnostic introduces no admission rule or product runtime.
+[Design Safety](../design.md) owns effect rebinding and faithful wait behavior. [The wait handover idiom](../history/idioms/wait-handover.md) supplies the current design discussion; the diagnostic introduces no admission rule or product runtime.
 
 ## Notice it early
 

@@ -16,7 +16,7 @@ Global helpers reduce duplicated verification and support reuse, but do not carr
 
 ## Decision and rule location
 
-[Design Loading and linking](../design.md) keeps static caller-context members where necessary; [locking and RCU idioms](../idioms/locking.md) state actual scope obligations.
+[Design Loading and linking](../design.md) keeps static caller-context members where necessary; [locking and RCU idioms](../history/idioms/locking.md) state actual scope obligations.
 
 ## Notice it early
 

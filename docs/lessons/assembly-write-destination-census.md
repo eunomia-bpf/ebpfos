@@ -14,7 +14,7 @@ An IR-store-only view omitted source writes represented by assembly constraints 
 
 ## Options and trade-offs
 
-Explicit-store counting is simple but incomplete. Treating every operand or memory clobber as a destination invents writes. Parsed indirect outputs identify actual destinations with compiler-analysis effort; input-only operands, bare clobbers and stack outputs do not grant field authority. Preserving actual widths, ordering and per-CPU context fits [kernel writes](../idioms/kernel-writes.md); stock acceptance still requires real pointer bounds and permission. No runtime speed result follows. [October 6 round](../history/m2-busybox-unified-rounds.md#2026-10-06-census-of-assembly-memory-outputs-and-global-writes), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8a6a710a).
+Explicit-store counting is simple but incomplete. Treating every operand or memory clobber as a destination invents writes. Parsed indirect outputs identify actual destinations with compiler-analysis effort; input-only operands, bare clobbers and stack outputs do not grant field authority. Preserving actual widths, ordering and per-CPU context fits [kernel writes](../history/idioms/kernel-writes.md); stock acceptance still requires real pointer bounds and permission. No runtime speed result follows. [October 6 round](../history/m2-busybox-unified-rounds.md#2026-10-06-census-of-assembly-memory-outputs-and-global-writes), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8a6a710a).
 
 ## Decision and rule location
 

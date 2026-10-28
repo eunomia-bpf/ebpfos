@@ -18,7 +18,7 @@ Retaining source loads preserves updates with runtime load cost and possible sto
 
 ## Decision and rule location
 
-[Design P4](../design.md) owns source memory effects; [the constant-table idiom](../idioms/constant-tables.md) distinguishes immutable source storage from mutable observations. This lesson adds no runtime immutability gate or new compiler rule. The native control is evidence for an obligation, not implementation of a current compiled kernel memory model.
+[Design P4](../design.md) owns source memory effects; [the constant-table idiom](../history/idioms/constant-tables.md) distinguishes immutable source storage from mutable observations. This lesson adds no runtime immutability gate or new compiler rule. The native control is evidence for an obligation, not implementation of a current compiled kernel memory model.
 
 ## Notice it early
 

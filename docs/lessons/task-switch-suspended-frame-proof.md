@@ -71,7 +71,7 @@ neither a successful isolated transfer nor a typed store discharges it.
 ## Decision and rule location
 
 [Design P1/P3/P4/P7 and Execution](../design.md) owns compiled task switching,
-context typing and source behavior; [memory model](../idioms/memory-model.md)
+context typing and source behavior; [memory model](../history/idioms/memory-model.md)
 owns the approved store checks. No new rule or verifier extension is added.
 The end-state stock representation of the whole task switch remains open.
 

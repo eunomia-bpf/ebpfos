@@ -14,7 +14,7 @@ attributes differ. All22 host cases pass. A complete17-original paired KVM
 scope retains1 admission, new0/lost0, with every ELF and writer table equal;
 four modified sharing programs admit load-only. No corrupting execution,
 new original admission, pointer lifetime or runtime speedup is claimed.
-The canonical contract remains in [memory-model.md](../idioms/memory-model.md);
+The canonical contract remains in [memory-model.md](../history/idioms/memory-model.md);
 this record does not turn call-site optimization facts into BTF authority.
 
 ## What happened

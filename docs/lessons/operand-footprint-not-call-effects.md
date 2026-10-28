@@ -57,7 +57,7 @@ measured runtime-speed result or permission to delete error effects.
 ## Decision and rule location
 
 [Design source write authority](../design.md) and the
-[function-pointer idiom](../idioms/function-pointer-calls.md) retain complete
+[function-pointer idiom](../history/idioms/function-pointer-calls.md) retain complete
 effect obligations. Individual operand metadata supplies neither an absence
 of other writes nor a closed target set. Related:
 [unavailable callee effects](unavailable-callee-effects-keep-bindings-open.md).

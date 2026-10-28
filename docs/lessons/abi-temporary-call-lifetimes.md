@@ -12,7 +12,7 @@ The record identifies missing compiler-owned temporary lifetimes. Inference: agg
 
 ## Options and trade-offs
 
-Separate function-wide slots simplify lowering but waste stock stack capacity. Marking exact lifetimes costs compiler analysis and allows backend reuse without copying original Linux data. It is sound here because arguments are decoded into SSA before the source body and the private frame address does not escape; result storage ends only after its SSA load. Aliased or suspended storage needs a longer real lifetime. Blind reuse risks corruption, while per-CPU spilling changes reentrancy and raising budgets is prohibited. This fits today's generic compiled-call ABI; emission improvements alone establish neither admission nor runtime speed.
+Separate function-wide slots simplify lowering but waste stock stack capacity. Marking exact lifetimes costs compiler analysis and allows backend reuse without copying original Linux data. It is sound here because arguments are decoded into SSA before the source body and the private frame address does not escape; result storage ends only after its SSA load. Aliased or suspended storage needs a longer real lifetime. Blind reuse risks corruption, while per-CPU spilling changes reentrancy. This fits today's generic compiled-call ABI; emission improvements alone establish neither admission nor runtime speed.
 
 ## Decision and rule location
 

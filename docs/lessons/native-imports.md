@@ -278,7 +278,7 @@ Compare the actual admitted IDs and next diagnostics when changing native availa
 
 [per function compilation](per-function-compilation.md), [global verification attribution](global-verification-attribution.md), [transitional removal](transitional-removal.md).
 
-The operator's October 12 [declared native-set stage](../native-set.md) is a
+The operator's October 12 [declared native-set stage](../history/2026-10-28-native-set.md) is a
 later, explicit exception to the historical decision above. RT's
 [publication differential/CSVs](../../experiments/rt-component-runtime/kfunc-analysis.md)
 retains `.ksyms` imports for libbpf/L1 while ordinary component imports still

@@ -265,7 +265,7 @@ Investigating the same-L1 lost bodies first can locate a changed compiler
 fact; blaming the stricter verifier from the headline cannot explain a
 body that no longer compiles. Returning to an older image may recover counts
 while changing the measured contracts. Repair requires faithful generic
-lowering and unchanged budgets under [Design P3/P4/P9](../design.md#required-properties);
+lowering under [Design P3/P4/P9](../design.md#required-properties);
 no source execution, runtime benefit or causal repair is established here.
 
 ## Decision and rule location

@@ -28,7 +28,7 @@ Keeping the exact load permission and every source read/write in the analysis co
 
 ## Decision and rule location
 
-The old packer added the self-move for its recognized cases. The arena route is retired; [design Compilation/Verification](../design.md) own current representation and admission. The narrow-spill constraint remains a compiler fact, and the historical scan's unproved scope remains open rather than being promoted to a general Linux rule. [Arena confinement lesson](arena-confinement.md) explains the separate absence of object authority.
+The old packer added the self-move for its recognized cases. The arena route is retired; [design Compilation/Verification](../design.md) own current representation and admission. The narrow-spill constraint remains a compiler fact, and the historical scan's unproved scope remains open rather than being promoted to a general Linux rule. [Arena confinement lesson](../history/lessons/arena-confinement.md) explains the separate absence of object authority.
 
 ## Notice it early
 

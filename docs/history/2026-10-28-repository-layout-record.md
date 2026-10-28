@@ -3,9 +3,9 @@
 
 # Repository layout
 
-This one-time organization follows the [2026-10-17 prototype review](../poc-review-2026-10-17.md).
+This one-time organization follows the [2026-10-17 prototype review](2026-10-17-prototype-review.md).
 Its A/S/N classifications describe adoption of a mechanism, not whether its
-experiment succeeded. The [path catalog](../repo-layout-prototypes.csv) retains
+experiment succeeded. The [path catalog](repo-layout-prototypes.csv) retains
 all 717 reviewed prototypes and their original and current locations.
 The repository's existing workflow, safety and evidence rules remain in
 [AGENTS.md](../../AGENTS.md); this page owns placement and size guidance.
@@ -58,8 +58,8 @@ Must read list and the grouped catalog in `docs/lessons.md` as the entry point.
 
 Host filesystem and source diagnostics only: no verifier, prototype execution
 or KVM experiment was run. Raw measurements and work records live in
-`results/repo-layout-20261017/`. The adjacent [sizes](../repo-layout-sizes.csv),
-[largest paths](../repo-layout-largest.csv) and [prototype catalog](../repo-layout-prototypes.csv)
+`results/repo-layout-20261017/`. The adjacent [sizes](repo-layout-sizes.csv),
+[largest paths](repo-layout-largest.csv) and [prototype catalog](repo-layout-prototypes.csv)
 are the small committed extracts. The initial snapshot is
 `88b9379c799c7eaf01b603c3ec15bc1072e42795`; other lanes continue committing,
 so final totals also reflect their independently published work.
@@ -93,14 +93,14 @@ counter width, optional-loop elimination, ordinal strength reduction, static
 dispatch work exhaustion, and scalar/volatile grouping. Each original record
 retains its complete prose, evidence, limitations and related links; distinct
 scalar/pointer and load/timing controls are not combined into one result.
-The [lesson map](../repo-layout-lessons.csv) records the eight moved records and
+The [lesson map](repo-layout-lessons.csv) records the eight moved records and
 their stable anchors. Incoming links and the individual catalog entries were
 updated in the same commit. `docs/lessons.md` remains the entry point, its
 28-entry Must read list is unchanged, and its unrelated entries are preserved.
 
 ## Generated data and build-artifact audit
 
-The [data cleanup extract](../repo-layout-data.csv) records every affected file,
+The [data cleanup extract](repo-layout-data.csv) records every affected file,
 its retained identical table, row count and bytes. The historical-data scan
 found 77 exact-content groups; duplicate CSV copies are consolidated onto the
 most-cited retained copy, with incoming document citations updated together.
@@ -135,7 +135,7 @@ and 55 performance). Six A controls remain at the top level. The
 controls; two untracked README-bearing additions were left in place without
 assigning them an adoption status or committing their owners' work.
 
-The [validation extract](../repo-layout-checks.csv) retains host check counts:
+The [validation extract](repo-layout-checks.csv) retains host check counts:
 1,411 Python files parse; 750 repository roots, 228 relative includes and
 87 enumerated plugin paths resolve; three mirrored-source C++ syntax checks
 and three existing guest-consumer host tests pass. All **5,388 prototype CSV

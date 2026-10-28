@@ -48,7 +48,7 @@ stock proofs, without inventing pointer/write authority.
 
 ## Decision and rule location
 
-[Scalar table reads](../idioms/constant-tables.md) owns the soundness argument;
+[Scalar table reads](../history/idioms/constant-tables.md) owns the soundness argument;
 [finite_global_loads.h](../../tools/componentizer/idioms/finite_global_loads.h)
 implements the separate rule. It handles actual arrays of at most 32 rows,
 selecting complete i8/i16/i32/i64 cells or supported constant record fields

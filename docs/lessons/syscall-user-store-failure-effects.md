@@ -65,11 +65,11 @@ Linux's valid nonresident-page behavior. A runtime guess from EFAULT cannot
 recover the byte count; adding a direct scalar store would fail unchanged
 stock checking. The small helper's 30 instructions/160 JIT bytes do not price
 the faithful alternative, whose performance was not measured.
-[Design P3/P4/P7](../design.md), [user-copy contract](../idioms/user-copies.md).
+[Design P3/P4/P7](../design.md), [user-copy contract](../history/idioms/user-copies.md).
 
 ## Decision and rule location
 
-[Design P3/P4/P7](../design.md) and [user-copy idiom](../idioms/user-copies.md)
+[Design P3/P4/P7](../design.md) and [user-copy idiom](../history/idioms/user-copies.md)
 own authority, faithful effects and context. This is a prototype observation,
 not a product helper substitution or new verifier policy. [AGENTS.md](../../AGENTS.md)
 requires unchanged stock admission and faithful source behavior; the full

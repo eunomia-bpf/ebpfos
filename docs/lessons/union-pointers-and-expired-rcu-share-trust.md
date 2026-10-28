@@ -30,7 +30,7 @@ The [ad4b9007 publication](https://github.com/eunomia-bpf/ebpfos/commit/ad4b9007
 
 ## Root cause
 
-Stock union walking and RCU expiry both leave `PTR_UNTRUSTED`. Matching pointer bits and pointee type cannot recover which source path established a live permitted subobject. The diagnostic correctly refuses that modifier, so repairing ordinary publication alone does not admit the union-derived real writer. This is the source/trace explanation in the [memory-model analysis](../idioms/memory-model.md), not an executed false admission or general object-lifetime proof.
+Stock union walking and RCU expiry both leave `PTR_UNTRUSTED`. Matching pointer bits and pointee type cannot recover which source path established a live permitted subobject. The diagnostic correctly refuses that modifier, so repairing ordinary publication alone does not admit the union-derived real writer. This is the source/trace explanation in the [memory-model analysis](../history/idioms/memory-model.md), not an executed false admission or general object-lifetime proof.
 
 ## Options and trade-offs
 
@@ -39,7 +39,7 @@ Rejecting it remains conservative and blocks the real writer. A source-derived
 subobject view checked by stock global-call contracts is a possible compiler
 route, **not tested here**; a union exception or read-trust waiver is not a fix.
 The dynamic LRU `counts[]` offset and current-task/scalar CPU-slot rules are
-separate unresolved issues. [Current decision](../idioms/memory-model.md).
+separate unresolved issues. [Current decision](../history/idioms/memory-model.md).
 
 The previous diagnostic added a stronger blanket same-allocation requirement
 than [design.md](../design.md#verification) authorized. It blocked ordinary
@@ -47,7 +47,7 @@ publication without measuring the actual read-side gap. Follow the stated
 modeled-lifetime boundary while reporting the general Linux lifetime assumption
 explicitly; do not promote these finite controls to a general lifetime proof.
 
-A source-derived subobject view would preserve Linux layout and let stock global-call checking validate a supported nominal pointer, but needs compiler/type analysis and must not turn expiry into authority. At this source cut it is proposed, not validated. A union-specific exception is easier but loses the required expiry distinction; changing storage to avoid the union changes the configured source layout. Conservatively retaining rejection costs admission progress while preserving stock read facts. No writer speed, real LRU execution or WK gain was measured. [Approved boundary and open route](../idioms/memory-model.md), [design P3/P4](../design.md).
+A source-derived subobject view would preserve Linux layout and let stock global-call checking validate a supported nominal pointer, but needs compiler/type analysis and must not turn expiry into authority. At this source cut it is proposed, not validated. A union-specific exception is easier but loses the required expiry distinction; changing storage to avoid the union changes the configured source layout. Conservatively retaining rejection costs admission progress while preserving stock read facts. No writer speed, real LRU execution or WK gain was measured. [Approved boundary and open route](../history/idioms/memory-model.md), [design P3/P4](../design.md).
 
 ## Decision and rule location
 
@@ -62,11 +62,11 @@ reject at seven/nine instructions. The remaining matrix and 64/64 read and
 insertion differentials pass with unchanged budgets. This repairs a generic
 modeled-lifetime check, not a new field permission or a blanket trust waiver.
 
-[Memory-model.md](../idioms/memory-model.md) owns the approved modeled-lifetime boundary and unresolved subobject typing. The temporary kernel patch was removed and retained under tests only; no kernel gitlink, function-specific exception, read-trust waiver or compiler rollout landed. [Published cleanup and scope](../../experiments/u-imports/typed-store-modeled-lifetime-20261010.md).
+[Memory-model.md](../history/idioms/memory-model.md) owns the approved modeled-lifetime boundary and unresolved subobject typing. The temporary kernel patch was removed and retained under tests only; no kernel gitlink, function-specific exception, read-trust waiver or compiler rollout landed. [Published cleanup and scope](../../experiments/u-imports/typed-store-modeled-lifetime-20261010.md).
 
 ## Notice it early
 
-Compare the actual rejected register state with both a valid union-subobject load and an expired-scope negative. Keep real writer admission distinct from raw insertion, read-only comparisons and native-only LRU outputs. A proposed source-view control must reject invalid global arguments and expired values as well as accepting its positive; this review executed no such control. [Actual matrix and proposed route](../idioms/memory-model.md).
+Compare the actual rejected register state with both a valid union-subobject load and an expired-scope negative. Keep real writer admission distinct from raw insertion, read-only comparisons and native-only LRU outputs. A proposed source-view control must reject invalid global arguments and expired values as well as accepting its positive; this review executed no such control. [Actual matrix and proposed route](../history/idioms/memory-model.md).
 
 ## Related lessons
 

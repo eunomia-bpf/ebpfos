@@ -8,11 +8,11 @@ On 2026-10-10 [04ddaef7](https://github.com/eunomia-bpf/ebpfos/commit/04ddaef7) 
 
 The [host control](../../tools/componentizer/idioms/test_constant_field_tables.py) retains 61 paired cases, five exclusions, a wrapped cross-field counterexample, unchanged native IR and repeated-pass stability. Pointer, partial-width, volatile, atomic and unsupported wide-index/24-byte-stride reads remain loads. Raw evidence is `results/v-constant-fields-20261010.tar.gz`, including `summary.json`, `host/`, `differential-{baseline,original,control}/` and `regression-*/`. Whole-image admission gain and runtime speed remain unmeasured by this control; this lane did not rerun it.
 
-The [October18 complete storage comparison](../../experiments/u-imports/constant-storage-20261018/analysis.md) finds a related early-binding case in fixed memory copies. Ordinary optimization had not yet materialized their immutable bytes when storage import required a real source allocation. Exact byte-range materialization removes41 source obligations across40 functions in the complete774-root class, advances1 to a missing native-callee binding, admits0 and loses0. All11 preceding complete-load admissions remain. Six copy shapes/twenty exclusions,12,288 host full-buffer cases and2,048 separate-native KVM histories pass. Mixed records may contain pointers elsewhere; their representation and padding are still excluded from the copied range. This supplies no field invariant or in-place replacement gain. The existing [constant-data idiom](../idioms/constant-tables.md) owns the rule; raw sources/commands/guests are under `results/u-constant-storage-20261018/`.
+The [October18 complete storage comparison](../../experiments/u-imports/constant-storage-20261018/analysis.md) finds a related early-binding case in fixed memory copies. Ordinary optimization had not yet materialized their immutable bytes when storage import required a real source allocation. Exact byte-range materialization removes41 source obligations across40 functions in the complete774-root class, advances1 to a missing native-callee binding, admits0 and loses0. All11 preceding complete-load admissions remain. Six copy shapes/twenty exclusions,12,288 host full-buffer cases and2,048 separate-native KVM histories pass. Mixed records may contain pointers elsewhere; their representation and padding are still excluded from the copied range. This supplies no field invariant or in-place replacement gain. The existing [constant-data idiom](../history/idioms/constant-tables.md) owns the rule; raw sources/commands/guests are under `results/u-constant-storage-20261018/`.
 
 ## Root cause
 
-The dense-storage matcher answered whether every cell could be flattened, while this source operation needed only one precisely identified field. The repaired analysis follows the record member and actual row offsets, requiring each selected initializer to be an integer constant of exactly the loaded type. The [idiom design](../idioms/constant-tables.md) distinguishes this projection from homogeneous storage flattening and retains the modular-address proof.
+The dense-storage matcher answered whether every cell could be flattened, while this source operation needed only one precisely identified field. The repaired analysis follows the record member and actual row offsets, requiring each selected initializer to be an integer constant of exactly the loaded type. The [idiom design](../history/idioms/constant-tables.md) distinguishes this projection from homogeneous storage flattening and retains the modular-address proof.
 
 ## Options and trade-offs
 
@@ -20,7 +20,7 @@ Keeping the source load preserves Linux semantics but retains the observed verif
 
 ## Decision and rule location
 
-[The table idiom](../idioms/constant-tables.md), [field analysis](../../tools/componentizer/idioms/finite_global_loads.h) and [immutable-table pass](../../tools/componentizer/idioms/constant_table_loads.cpp) own exact field/type and offset requirements. [Design Measurement](../design.md) owns admission accounting. No new object-lifetime or pointer-authority rule follows from constant scalar values.
+[The table idiom](../history/idioms/constant-tables.md), [field analysis](../../tools/componentizer/idioms/finite_global_loads.h) and [immutable-table pass](../../tools/componentizer/idioms/constant_table_loads.cpp) own exact field/type and offset requirements. [Design Measurement](../design.md) owns admission accounting. No new object-lifetime or pointer-authority rule follows from constant scalar values.
 
 ## Notice it early
 

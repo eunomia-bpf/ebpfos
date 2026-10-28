@@ -4,7 +4,7 @@ Nested immutable arrays are not necessarily accessed with independently valid ro
 
 ## What happened
 
-On 2026-10-10 [abe004d0](https://github.com/eunomia-bpf/ebpfos/commit/abe004d0) extended the immutable-table pass after `inat_get_escape_attribute` and `inat_get_group_attribute` escaped its one-dimensional matcher. Nested GEPs included row-base loads with implicit trailing zeroes. Flattening removed four table reads; the bodies grew from 38 to 103 and from 43 to 432 instruction slots. The owner reports 181 host pairs, including signed/wrapped indices and lookup-dependent indices, plus 4,096 separate native/eBPF KVM pairs with no mismatches. Three globals independently admitted; whole-image gain remains pending. Evidence: `results/v-nested-tables-20261010.tar.gz`, [table idiom](../idioms/constant-tables.md), and [regression controls](../../tools/componentizer/idioms/test_nested_constant_tables.py).
+On 2026-10-10 [abe004d0](https://github.com/eunomia-bpf/ebpfos/commit/abe004d0) extended the immutable-table pass after `inat_get_escape_attribute` and `inat_get_group_attribute` escaped its one-dimensional matcher. Nested GEPs included row-base loads with implicit trailing zeroes. Flattening removed four table reads; the bodies grew from 38 to 103 and from 43 to 432 instruction slots. The owner reports 181 host pairs, including signed/wrapped indices and lookup-dependent indices, plus 4,096 separate native/eBPF KVM pairs with no mismatches. Three globals independently admitted; whole-image gain remains pending. Evidence: `results/v-nested-tables-20261010.tar.gz`, [table idiom](../history/idioms/constant-tables.md), and [regression controls](../../tools/componentizer/idioms/test_nested_constant_tables.py).
 
 ## Root cause
 
@@ -16,11 +16,11 @@ Keeping the original lookup preserves Linux but leaves its pointer/bounds barrie
 
 ## Decision and rule location
 
-The supported address calculation and selection limits live in the [immutable-table idiom](../idioms/constant-tables.md) and its [C++ pass](../../tools/componentizer/idioms/constant_table_loads.cpp). The [design](../design.md) remains the owner of semantic fidelity and unchanged stock verification.
+The supported address calculation and selection limits live in the [immutable-table idiom](../history/idioms/constant-tables.md) and its [C++ pass](../../tools/componentizer/idioms/constant_table_loads.cpp). The [design](../design.md) remains the owner of semantic fidelity and unchanged stock verification.
 
 ## Notice it early
 
-Test negative indices, a column crossing into an adjacent row, modular wrap, omitted trailing indices, and a second lookup whose index is produced by a first lookup. Compare the original scalar address, not just each dimension’s range. Atomic, volatile and function tables remain excluded; mutable reads use the separate rule in the [scalar-table idiom](../idioms/constant-tables.md).
+Test negative indices, a column crossing into an adjacent row, modular wrap, omitted trailing indices, and a second lookup whose index is produced by a first lookup. Compare the original scalar address, not just each dimension’s range. Atomic, volatile and function tables remain excluded; mutable reads use the separate rule in the [scalar-table idiom](../history/idioms/constant-tables.md).
 
 The 2026-10-10 [record-stride counterexample](record-stride-wrap.md) has its own file: a wrapped 24-byte row stride can reach another field in row zero. Mutable record selection needs the complete-offset proof, not row selection alone.
 
