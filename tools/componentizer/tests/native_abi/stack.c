@@ -17,6 +17,13 @@ __attribute__((noinline)) struct abi_wide compiled_sret(word input)
  struct abi_wide value={input*3+7,input*5+11,input*13+17};
  return value;
 }
+__attribute__((noinline)) word compiled_pairarg(struct abi_pair value,word input)
+{ return value.lo*3+value.hi*5+input*7; }
+__attribute__((noinline)) struct abi_packed compiled_packed(word input)
+{
+ struct abi_packed value={(unsigned char)input,input*7+11};
+ return value;
+}
 #ifdef P_STACK_LINK
 #define P_STACK_SECTION "socket"
 #else
@@ -70,5 +77,17 @@ SEC(P_STACK_SECTION) int result24(void *ctx)
  struct fixture_context *state=ctx;
  struct abi_wide value=compiled_sret(fixture_input(state));
  return fixture_result(state,value.a*19+value.b*23+value.c*29);
+}
+SEC(P_STACK_SECTION) int pairarg16(void *ctx)
+{
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ struct abi_pair value={x,x+1};
+ return fixture_result(state,compiled_pairarg(value,x+2));
+}
+SEC(P_STACK_SECTION) int result9(void *ctx)
+{
+ struct fixture_context *state=ctx;
+ struct abi_packed value=compiled_packed(fixture_input(state));
+ return fixture_result(state,value.tag*19+value.value*23);
 }
 char _license[] SEC("license")="GPL";

@@ -16,6 +16,7 @@ def test_stack(guest_arguments):
     for name in ['work', 'out', 'image', 'kernel-build', 'codegen']:
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--trusted', action='store_true')
+    parser.add_argument("--pahole", type=Path)
     args = parser.parse_args(guest_arguments)
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -34,7 +35,7 @@ def test_stack(guest_arguments):
                   '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'source.bc', '-o', work / 'bpf.bc'])
     run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'])
     entries = work / 'entries'
-    entries.write_text('compiled7\ncompiled10\ncompiled_byval\ncompiled_rollback\ncompiled_sret\n')
+    entries.write_text('compiled7\ncompiled10\ncompiled_byval\ncompiled_rollback\ncompiled_sret\ncompiled_pairarg\ncompiled_packed\n')
     entry_abi = build('component_link/entry_abi.cpp')
     run('entry-abi', [entry_abi, work / 'source.bc', work / 'program.o',
                       entries, work / 'entry-abi.json'])
@@ -45,7 +46,8 @@ def test_stack(guest_arguments):
     for name in ['stack_module.c', 'types.h', 'stack_types.h']:
         (module / name).write_bytes((here / name).read_bytes())
     (module / 'Makefile').write_bytes((here / 'StackMakefile').read_bytes())
-    run('module', ['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module), '-j2', 'modules'])
+    run('module', ['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module), '-j2', 'modules'] +
+        (['PAHOLE=' + str(args.pahole.resolve())] if args.pahole else []))
     guest(work / 'guest', out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_native_stack.ko'},
           '/bin/busybox insmod /fixture.ko > /output/module.log 2>&1\n'
@@ -57,7 +59,7 @@ def test_stack(guest_arguments):
     assert gzip.decompress((data / 'module.rc.gz').read_bytes()).strip() == b'0'
     assert gzip.decompress((data / 'rc.gz').read_bytes()).strip() == b'0'
     rows = list(csv.DictReader(io.StringIO(gzip.decompress((data / 'results.csv.gz').read_bytes()).decode())))
-    assert len(rows) == 5 and all(row['passed'] == '1' for row in rows)
+    assert len(rows) == 7 and all(row['passed'] == '1' for row in rows)
     assert all(row['tier'] == ('trusted_kernel' if args.trusted else 'verified') for row in rows)
 
     if not args.trusted:

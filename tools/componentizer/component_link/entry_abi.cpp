@@ -62,8 +62,6 @@ int main(int argc,char **argv) {
     row["scalar_record_registers"]=int(source.arg_size());
    }
    else if([&] {
-    bool hidden=source.arg_size() && source.getArg(0)->hasStructRetAttr();
-    if(source.arg_size()!=count+unsigned(hidden))return false;
     if(!ebpfos::native_set::nativeValueABI(source,types.image.data,prototype,
         [&](Type *type,unsigned id){return x86_effects::matches(types,type,id);},
         [&](Type *type,unsigned id){return x86_effects::matchesStorage(types,type,id);}))return false;

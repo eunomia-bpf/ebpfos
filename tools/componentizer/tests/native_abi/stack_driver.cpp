@@ -22,17 +22,19 @@ static word expected(unsigned kind,word x)
  if(kind==1)return expected(0,x)+(x+7)*23+(x+8)*29+(x+9)*31;
  if(kind==2)return x*3+(x+1)*5+(x+2)*7+(x+3)*11;
  if(kind==3)return x*3+(x+1)*5+(x+2)*7+(x+3)*11+(x+4)*13+(x+5)*17+(x+6)*19+(x+7)*23;
+ if(kind==5)return x*3+(x+1)*5+(x+2)*7;
+ if(kind==6)return (unsigned char)x*19+(x*7+11)*23;
  return (x*3+7)*19+(x*5+11)*23+(x*13+17)*29;
 }
 int main(int argc,char **argv)
 {
  if(argc!=3 && argc!=4)return 2;
  bool trusted=argc==4;
- const char *names[]={"scalar7","scalar10","byval24","byval_rollback","result24"};
+ const char *names[]={"scalar7","scalar10","byval24","byval_rollback","result24","pairarg16","result9"};
  unsigned errors=0;int native=open("/dev/p_native_stack",O_RDWR);
  if(native<0)return 3;
  std::puts("program,tier,load_rc,passed,comparisons,native_C_calls,errors");
- for(unsigned n=0;n<5;n++) {
+ for(unsigned n=0;n<7;n++) {
   auto *object=bpf_object__open_file(argv[1],nullptr);
   if(libbpf_get_error(object))return 4;
   bpf_program *program,*selected=nullptr;
@@ -63,7 +65,7 @@ int main(int argc,char **argv)
     if(request.tier!=static_cast<unsigned>(trusted)){
      std::fprintf(stderr,"tier mismatch %s iteration %u got %u expected %u\n",names[n],i,request.tier,trusted);return 11;
     }
-    word result=n==4 ? request.result*19+request.result2*23+request.result3*29 : request.result;
+    word result=n==4 ? request.result*19+request.result2*23+request.result3*29 : n==6 ? request.result*19+request.result2*23 : request.result;
     failures+=result!=expected(n,x);calls++;
     bpf_test_run_opts run{};run.sz=sizeof(run);run.ctx_in=context;run.ctx_size_in=sizeof(context);
     if(bpf_prog_test_run_opts(bpf_program__fd(selected),&run) || run.retval)return 9;

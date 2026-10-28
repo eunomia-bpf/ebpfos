@@ -1,0 +1,27 @@
+{
+  "tools/componentizer/tests/native_abi": [
+    "--work",
+    "/var/tmp/ebpfos-p/c4/pointer-calls-v2",
+    "--out",
+    "/workspaces/repository/results/p-c4/pointer-calls-v2",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/pointer-calls-v2-image/bzImage",
+    "--kernel-build",
+    "/var/tmp/ebpfos-p/c4/kernel-build",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c4/production-codegen",
+    "--pahole",
+    "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole"
+  ],
+  "configuration": {
+    "tier": "ordinary verifier; registered native functions and field-typed callx",
+    "status": "C4 pointer-bearing records and stack count-pair contracts remain open",
+    "module_btf": "upstream pahole v1.31 with static-storage, linkage-name and native-ABI patches; optimized_func and consistent_func enabled",
+    "kernel_source": "/workspaces/ebpfos-p-inputs/c4/kernel-source",
+    "kernel_patch": "/workspaces/ebpfos-p-inputs/c4/pointer-calls-kernel.patch",
+    "image": "/workspaces/ebpfos-p-inputs/c4/pointer-calls-v2-image",
+    "image_scope": "Preserved source archive with P patches; excludes concurrent U/V changes",
+    "full_suite": "results/p-c4/make-test-pointer-calls-v2.log",
+    "kernel_commit": "5e7db7e9524d966431cfbe31e70e2c5eba498800; merged source; preserved images exclude concurrent U/V changes"
+  }
+}

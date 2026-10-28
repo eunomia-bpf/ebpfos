@@ -1,0 +1,24 @@
+{
+  "tools/componentizer/tests/native_abi": [
+    "--work",
+    "/var/tmp/ebpfos-p/c4/scalar-calls-v3",
+    "--out",
+    "/workspaces/repository/results/p-c4/scalar-calls-v3",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/pointer-calls-v2-image/bzImage",
+    "--kernel-build",
+    "/var/tmp/ebpfos-p/c4/kernel-build",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c4/production-codegen"
+  ],
+  "configuration": {
+    "tier": "ordinary verifier; registered native functions and field-typed callx",
+    "status": "C4 remains open for native aggregate/hidden-buffer and pointer stack contracts",
+    "kernel_source": "/workspaces/ebpfos-p-inputs/c4/kernel-source",
+    "kernel_patch": "/workspaces/ebpfos-p-inputs/c4/pointer-calls-kernel.patch",
+    "image": "/workspaces/ebpfos-p-inputs/c4/pointer-calls-v2-image",
+    "image_scope": "Preserved source archive with P patches; excludes concurrent U/V changes",
+    "full_suite": "results/p-c4/make-test-pointer-calls-v2.log",
+    "kernel_commit": "5e7db7e9524d966431cfbe31e70e2c5eba498800; merged source; preserved images exclude concurrent U/V changes"
+  }
+}

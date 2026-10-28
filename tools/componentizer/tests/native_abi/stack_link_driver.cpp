@@ -17,6 +17,8 @@ static word expected(unsigned kind,word x)
  if(kind==1)return expected(0,x)+(x+7)*23+(x+8)*29+(x+9)*31;
  if(kind==2)return x*3+(x+1)*5+(x+2)*7+(x+3)*11;
  if(kind==3)return x*3+(x+1)*5+(x+2)*7+(x+3)*11+(x+4)*13+(x+5)*17+(x+6)*19+(x+7)*23;
+ if(kind==5)return x*3+(x+1)*5+(x+2)*7;
+ if(kind==6)return (unsigned char)x*19+(x*7+11)*23;
  return (x*3+7)*19+(x*5+11)*23+(x*13+17)*29;
 }
 static int module_btf()
@@ -40,11 +42,11 @@ int main(int argc,char **argv)
  if(libbpf_get_error(base))return 4;
  btf *native=btf__parse_split("/sys/kernel/btf/p_native_stack",base);
  if(libbpf_get_error(native))return 5;
- const char *roots[]={"scalar7","scalar10","byval24","byval_rollback","result24"};
- const char *targets[]={"compiled7","compiled10","compiled_byval","compiled_rollback","compiled_sret"};
+ const char *roots[]={"scalar7","scalar10","byval24","byval_rollback","result24","pairarg16","result9"};
+ const char *targets[]={"compiled7","compiled10","compiled_byval","compiled_rollback","compiled_sret","compiled_pairarg","compiled_packed"};
  unsigned errors=0;
  std::puts("program,load_rc,link_rc,native_linked_calls,errors,passed");
- for(unsigned n=0;n<5;n++) {
+ for(unsigned n=0;n<7;n++) {
   bpf_object *object=bpf_object__open_file(argv[1],nullptr);
   if(libbpf_get_error(object))return 6;
   bpf_program *program,*selected=nullptr;
@@ -78,7 +80,7 @@ int main(int argc,char **argv)
      word x=i*0x9e3779b97f4a7c15UL^((i+1UL)<<47);
      stack_request request{fd,0,x,0,0,0};
      if(ioctl(device,STACK_REQUEST_BASE+0x100U+n,&request))return 11;
-     word result=n==4?request.result*19+request.result2*23+request.result3*29:request.result;
+     word result=n==4?request.result*19+request.result2*23+request.result3*29:n==6?request.result*19+request.result2*23:request.result;
      failures+=result!=expected(n,x)||request.tier!=0;calls++;
     }
     close(link);

@@ -1,0 +1,2 @@
+obj-m += p_pointer_calls.o
+p_pointer_calls-y := pointer_module.o

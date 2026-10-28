@@ -18,7 +18,7 @@ inline bool nativeValueABI(llvm::Function &function, const btf *types,
   if (hidden) {
     auto &buffer = *function.getArg(physical++);
     if (!function.getReturnType()->isVoidTy() || !result ||
-        (!btf_is_struct(result) && !btf_is_union(result)) || result->size <= 16 ||
+        (!btf_is_struct(result) && !btf_is_union(result)) ||
         !storage(buffer.getParamStructRetType(), prototype->type))return false;
     registers = 1;
   } else if (!scalar(function.getReturnType(), prototype->type) &&

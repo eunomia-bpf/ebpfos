@@ -1,0 +1,21 @@
+{
+  "tools/componentizer/tests/native_abi": [
+    "--work",
+    "/var/tmp/ebpfos-p/c4/value-entry-v1",
+    "--out",
+    "/workspaces/repository/results/p-c4/value-entry-v1",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/pointer-calls-v1-image/bzImage",
+    "--kernel-build",
+    "/var/tmp/ebpfos-p/c4/kernel-build",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c4/production-codegen",
+    "--pahole",
+    "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole"
+  ],
+  "configuration": {
+    "tier": "ordinary verifier; native INTEGER record registers and packed hidden result",
+    "status": "C4 pointer-bearing records and stack count pairs remain open",
+    "kernel_commit": "8aa8d5d66f1177e27cec0f266ac17d1fd6cff2a6; preserved image predates the caller-stack liveness follow-up and excludes concurrent U/V changes"
+  }
+}
