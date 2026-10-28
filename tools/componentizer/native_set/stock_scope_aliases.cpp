@@ -33,7 +33,7 @@ int main(int argc,char **argv) {
  auto registry=ebpfos::native_set::read(argv[3],false);std::set<std::string> bound;
  for(auto &row:registry.directives)
   if(row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_INLINE_FUNCTION" ||
-     row.macro=="NATIVE_STATIC_CALL" || row.macro=="NATIVE_ALIAS")bound.insert(row.arguments[0]);
+     row.macro=="NATIVE_ALIAS")bound.insert(row.arguments[0]);
  using Key=std::tuple<std::string,std::string,int64_t>;
  std::map<Key,std::map<std::string,json::Object>> candidates;json::Array refused;
  for(int input=6;input<argc;++input) {

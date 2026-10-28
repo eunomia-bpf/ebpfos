@@ -851,17 +851,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       if(auto *source=module.getFunction(mapping.first))
         if(ebpfos::native_set::nativeDataInitializer(*source)) {
           auto prior=source->getFnAttribute(pendingInitializer);
-          bool callableBinding=bool(source->getMetadata("ebpfos.binding"));
-          callableBinding |= list.entries.at(mapping.second).macro=="NATIVE_STATIC_CALL";
-          // Extraction can retain the binding on the outgoing call while
-          // cutting its function body and declaration metadata.
-          for(User *user:source->users())
-            if(auto *call=dyn_cast<CallBase>(user);call && call->getMetadata("ebpfos.binding") &&
-                call->getCalledOperand()->stripPointerCasts()==source)callableBinding=true;
-          // A generated callable binding can have no body yet. Its stored
-          // source value still needs materialization before a native import;
-          // treating the declaration as a ksym would erase that obligation.
-          if(!source->isDeclaration() || callableBinding ||
+          if(!source->isDeclaration() ||
              (prior.isStringAttribute() && prior.getValueAsString()==mapping.second))
             pendingSymbols.insert(mapping.second);
         }
@@ -1054,14 +1044,13 @@ struct NativeSet : PassInfoMixin<NativeSet> {
           }
           ebpfos::native_set::markNativeCall(*call,callRecord);
           call->setCallingConv(CallingConv::C);
-          call->setMetadata("ebpfos.binding",nullptr);++calls;
+          ++calls;
         }
       SmallVector<std::pair<unsigned,MDNode *>,8> metadata;source->getAllMetadata(metadata);
       if(!source->isDeclaration()) {
         source->deleteBody();++bodies;
         for(auto &old:metadata)source->setMetadata(old.first,old.second);
       }
-      source->setMetadata("ebpfos.binding",nullptr);
       auto *target=module.getFunction(entry.native);
       if(!target) {
         target=Function::Create(source->getFunctionType(),GlobalValue::ExternalLinkage,entry.native,module);
@@ -1073,7 +1062,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       target->setLinkage(GlobalValue::ExternalLinkage);target->setVisibility(GlobalValue::DefaultVisibility);
       target->setCallingConv(CallingConv::C);
       target->setDSOLocal(false);target->setComdat(nullptr);target->setSection(".ksyms");
-      target->setMetadata("ebpfos.binding",nullptr);target->setMetadata("ebpfos.native.entry",record);
+      target->setMetadata("ebpfos.native.entry",record);
       bool noAddressableMemory=(originalMemoryReads && !*originalMemoryReads) ||
           nativeEffects.addressableMemoryFree(entry.native,target->getFunctionType());
       target->setMetadata("ebpfos.native.addressable-memory-free",

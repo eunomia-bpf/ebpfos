@@ -65,9 +65,9 @@ inline List read(const char *path,bool bindSources=true) {
     }
     unsigned count=row.arguments.size();
     list.directives.push_back(row);
-    bool entry=row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_INLINE_FUNCTION" || row.macro=="NATIVE_STATIC_CALL";
+    bool entry=row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_INLINE_FUNCTION";
     if(entry) {
-      if(count!=(row.macro=="NATIVE_STATIC_CALL" ? 5u : 3u))fail();
+      if(count!=3u)fail();
       if(!list.entries.emplace(row.arguments[1],row).second)fail();
       if(row.macro=="NATIVE_INLINE_FUNCTION") {
         if(row.arguments[0]!=row.arguments[1])fail();

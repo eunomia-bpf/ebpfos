@@ -273,7 +273,7 @@ int main(int argc, char **argv) {
     // complete registration includes alternative ABIs for other originals.
     List existing=registry;
     std::set<std::string> ambiguous;
-    for(auto &row:registry.directives)if(row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_INLINE_FUNCTION" || row.macro=="NATIVE_STATIC_CALL") {
+    for(auto &row:registry.directives)if(row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_INLINE_FUNCTION") {
       if(ambiguous.count(row.arguments[0]))continue;
       auto [at,added]=existing.sources.emplace(row.arguments[0],row.arguments[1]);
       if(!added && at->second!=row.arguments[1]){ambiguous.insert(row.arguments[0]);existing.sources.erase(at);}

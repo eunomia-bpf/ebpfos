@@ -46,7 +46,7 @@ class NativeUnitTests(unittest.TestCase):
     def test_mixed_spellings_remove_only_matching_aliases_and_contracts(self):
         text='NATIVE_INLINE_FUNCTION("original", native, KF_DESTRUCTIVE)\r\n'
         text+='NATIVE_ALIAS(alias, "native")\r\nNATIVE_ENUM_MAX("native", 0, 3)\r\n'
-        kept='NATIVE_STATIC_CALL("other", "other", 0)\r\nNATIVE_ARG(other, 0, "x")\r\n'
+        kept='NATIVE_FUNCTION("other", "other", 0)\r\nNATIVE_ARG(other, 0, "x")\r\n'
         self.assertEqual(without_root(text+kept,'original'),kept)
         self.assertEqual(without_root(text+kept,'native'),kept)
         self.assertEqual(without_root(text+kept,'alias'),(text+kept).replace('NATIVE_ALIAS(alias, "native")\r\n',''))

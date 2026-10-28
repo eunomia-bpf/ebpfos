@@ -7,8 +7,7 @@
 
 using namespace ebpfos::native_set;
 static bool entry(const Row &row) {
-  return row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_INLINE_FUNCTION" ||
-      row.macro=="NATIVE_STATIC_CALL";
+  return row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_INLINE_FUNCTION";
 }
 static void emit(llvm::raw_ostream &output,const Row &row) {
   output<<row.macro<<'(';

@@ -812,13 +812,6 @@ def main():
         assert assert_same_ir(work / 'disabled.bc', work / 'noop.bc') is None
         print('disabled_noop PASS')
         forwarded_address_controls(work, plugin, env)
-        static = LIST.replace('NATIVE_FUNCTION(native_read, native_read, KF_TRUSTED_ARGS)',
-                              'NATIVE_STATIC_CALL(native_read, native_read, item, value, 0)')
-        (work / 'set.def').write_text(static)
-        run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'source.bc',
-            '-disable-output', env=env)
-        (work / 'set.def').write_text(LIST)
-        print('static_call_schema PASS')
         (work / 'set.def').write_text('NATIVE_FUNCTION(source_alias, native_read, 0)\n')
         renamed = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'source.bc',
                       '-o', work / 'renamed.bc', env=env)
@@ -902,34 +895,6 @@ define i1 @caller(i64 %n) {
                          '-disable-output', env=env, good=False)
             assert 'unmaterialized native function address in global initializer slot' in failed.stderr, failed.stderr
             print('native_initializer_' + name + '_refusal PASS')
-            # Unresolved callable bindings retain the same stored-value
-            # obligation even though their source function is a declaration.
-            binding_path = work / ('binding-initializer-' + name + '.ll')
-            binding_path.write_text(identity_prefix + initializer +
-                '\ndefine i1 @caller(i32 %n) {\n' +
-                '  %r = call i1 @native_bool(i32 %n), !ebpfos.binding !0\n' +
-                '  ret i1 %r\n}\n' +
-                '\n!0 = !{i32 0, i32 0, !"key", !1}\n!1 = !{}\n')
-            result = run('opt', plugin, '-passes=ebpfos-native-set,ebpfos-native-set,verify',
-                         binding_path, '-o', work / 'binding-initializer.bc', env=env)
-            ir = run('llvm-dis', work / 'binding-initializer.bc', '-o', '-').stdout
-            assert 'section ".ksyms"' not in ir and '!ebpfos.native.entry' not in ir, ir
-            assert '"ebpfos.native.pending-initializer"="native_bool"' in ir, ir
-            assert 'native_deferred_initializers' in result.stdout, result.stdout
-            print('binding_initializer_' + name + '_declaration_deferred PASS')
-            # A static-call registration also retains that obligation when
-            # extraction leaves only the declaration and stored source value.
-            static_list = work / 'static-initializer.def'
-            static_list.write_text(LIST.replace(
-                'NATIVE_FUNCTION(native_bool, native_bool, 0)',
-                'NATIVE_STATIC_CALL(native_bool, native_bool, BTF_FUNC, native_bool, 0)'))
-            static_env = {**env, 'EBPFOS_NATIVE_SET': str(static_list)}
-            run('opt', plugin, '-passes=ebpfos-native-set,ebpfos-native-set,verify',
-                path, '-o', work / 'static-initializer.bc', env=static_env)
-            ir = run('llvm-dis', work / 'static-initializer.bc', '-o', '-').stdout
-            assert 'section ".ksyms"' not in ir and '!ebpfos.native.entry' not in ir, ir
-            assert '"ebpfos.native.pending-initializer"="native_bool"' in ir, ir
-            print('static_initializer_' + name + '_declaration_deferred PASS')
         for name, initializers in (
                 ('chain', '@slot = global ptr @native_bool\n@outer = global ptr @slot\n'),
                 ('cycle', '@slot = global {ptr, ptr} {ptr @native_bool, ptr @outer}\n@outer = global ptr @slot\n@root = global ptr @outer\n')):

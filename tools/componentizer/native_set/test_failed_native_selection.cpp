@@ -12,8 +12,7 @@ int main(int argc,char **argv) {
   List catalog;
   catalog.entries.emplace("plain",Row{"NATIVE_FUNCTION",{"plain","plain","KF_DESTRUCTIVE"}});
   catalog.entries.emplace("inline",Row{"NATIVE_INLINE_FUNCTION",{"inline","inline","KF_SLEEPABLE"}});
-  catalog.entries.emplace("trampoline",Row{"NATIVE_STATIC_CALL",{"static_source","trampoline","ops","method","KF_RCU_PROTECTED"}});
-  catalog.sources={{"plain","plain"},{"alias","plain"},{"inline","inline"},{"static_source","trampoline"}};
+  catalog.sources={{"plain","plain"},{"alias","plain"},{"inline","inline"}};
   catalog.inlineSources.insert("inline");
   catalog.contracts={{"NATIVE_ARG",{"plain","0","arg:trusted"}},
                      {"NATIVE_POINTEE_TAG",{"inline","0","user"}}};
@@ -36,12 +35,9 @@ int main(int argc,char **argv) {
   auto oneAlias=selectFailedNativeFunctions(catalog,{"alias"});
   check("compiled_source_not_selected",oneAlias.sources.size()==1 && !oneAlias.sources.count("plain") &&
         oneAlias.entries.at("plain").arguments[0]=="alias");
-  auto statics=selectFailedNativeFunctions(catalog,{"static_source"});
-  check("static_call_contract_retained",statics.entries.at("trampoline").macro=="NATIVE_STATIC_CALL" &&
-        statics.entries.at("trampoline").arguments==catalog.entries.at("trampoline").arguments);
   check("empty_failure_set",selectFailedNativeFunctions(catalog,{}).entries.empty());
   check("catalog_unchanged",catalog.entries.at("inline").macro=="NATIVE_INLINE_FUNCTION" &&
-        catalog.entries.at("plain").arguments[0]=="plain" && catalog.contracts.size()==2 && catalog.sources.size()==4);
+        catalog.entries.at("plain").arguments[0]=="plain" && catalog.contracts.size()==2 && catalog.sources.size()==3);
   if(argc==3) {
     std::string root=argv[2];llvm::sys::fs::create_directories(root);
     auto path=[&](const char *name){return root+"/"+name;};

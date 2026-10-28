@@ -121,7 +121,7 @@ int main(int argc,char **argv) {
  auto retainCatalog=[&](const List &catalog) {
   for(auto &row:catalog.directives)
    if(row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_INLINE_FUNCTION" ||
-       row.macro=="NATIVE_STATIC_CALL" || row.macro=="NATIVE_ALIAS") {
+       row.macro=="NATIVE_ALIAS") {
     if(auto *source=native->getFunction(row.arguments[0]))
      sourceFunctions[row.arguments[1]].push_back(source);
    }
@@ -247,7 +247,7 @@ int main(int argc,char **argv) {
  // Emit every original directive; only positive stock context checks change.
  std::ofstream output(argv[5]);if(!output)return 4;
  for(auto row:registry.directives) {
-  if(row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_INLINE_FUNCTION" || row.macro=="NATIVE_STATIC_CALL")
+  if(row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_INLINE_FUNCTION")
    row.arguments.back()=registry.entries.at(row.arguments[1]).arguments.back();
   output<<row.macro<<'(';for(unsigned i=0;i<row.arguments.size();++i){if(i)output<<", ";
    bool literal=i==2 && (row.macro=="NATIVE_ARG" || row.macro=="NATIVE_POINTEE_TAG");

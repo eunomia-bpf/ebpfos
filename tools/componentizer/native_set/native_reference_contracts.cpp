@@ -125,7 +125,7 @@ int main(int argc,char **argv)
  }
  std::ofstream definition(argv[5]);if (!definition) return 4;
  for (auto row : registry.directives) {
-  if (row.macro == "NATIVE_FUNCTION" || row.macro == "NATIVE_INLINE_FUNCTION" || row.macro == "NATIVE_STATIC_CALL")
+  if (row.macro == "NATIVE_FUNCTION" || row.macro == "NATIVE_INLINE_FUNCTION")
    row.arguments.back() = registry.entries.at(row.arguments[1]).arguments.back();
   definition << row.macro << '(';
   for (unsigned i = 0; i < row.arguments.size(); ++i) {

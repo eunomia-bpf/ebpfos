@@ -431,7 +431,7 @@ unsigned long pointer_original(void *p) { return pointer_helper((struct pointer_
                       'NATIVE_ALIAS("source.alias", helper)\n'
                       'NATIVE_FUNCTION(other, other, KF_SLEEPABLE)\n'
                       'NATIVE_PROTOTYPE(other)\n'
-                      'NATIVE_STATIC_CALL(source_call, native_call, ops, slot, 0)\n')
+                      'NATIVE_FUNCTION(source_call, native_call, 0)\n')
             replacement=('NATIVE_FUNCTION(helper, exported, KF_DESTRUCTIVE)\n'
                          'NATIVE_ARG(exported, 1, "arg:nonnull")\n')
             (work/'merge-original.def').write_text(original)
@@ -446,7 +446,7 @@ unsigned long pointer_original(void *p) { return pointer_helper((struct pointer_
             merged=(work/'merged.def').read_text()
             assert 'NATIVE_PROTOTYPE(other)' in merged
             assert 'NATIVE_ALIAS("source.alias", exported)' in merged
-            assert 'NATIVE_STATIC_CALL(source_call, native_call, ops, slot, 0)' in merged
+            assert 'NATIVE_FUNCTION(source_call, native_call, 0)' in merged
             assert 'NATIVE_ARG(exported, 1, "arg:nonnull")' in merged
             merge_check('lost buffer or lifetime contract refuses',replacement.splitlines()[0]+'\n',False)
             merge_check('changed parameter contract refuses',replacement.replace('arg:nonnull','arg:nullable'),False)

@@ -9,7 +9,6 @@
 		ebpfos_native_proto_capture_##source = { .fn = &source };
 #define NATIVE_FUNCTION(source, native, flags)
 #define NATIVE_INLINE_FUNCTION(source, native, flags)
-#define NATIVE_STATIC_CALL(source, native, record, field, flags)
 #define NATIVE_ALIAS(source, native)
 #define NATIVE_ARG(native, index, tag)
 #define NATIVE_ENUM_MAX(native, index, record, sentinel)

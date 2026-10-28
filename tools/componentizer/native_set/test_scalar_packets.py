@@ -102,10 +102,6 @@ word __ebpfos_native_packet_packet_original(word seed,struct box *box,
                                           a.out/'bulk-repeat.bc',a.out/'bulk-repeat.def']))
     assert repeated==dict(exported=0,entries=[]),repeated
     assert not (a.out/'bulk-repeat.bc').exists()
-    check('static-call-effect', definition=
-          'NATIVE_STATIC_CALL(packet_original, packet_original, key, initial, KF_DESTRUCTIVE)\n',
-          exported=True)
-    assert (a.out/'static-call-effect.def').read_text().strip().endswith('KF_DESTRUCTIVE)')
     first = next(line for line in text.splitlines() if 'call void @llvm.dbg.value(metadata i64 %0,' in line)
     killed = first.replace('metadata i64 %0,', 'metadata !{},', 1)
     check('killed-source-location', ir=text.replace(first, killed, 1))

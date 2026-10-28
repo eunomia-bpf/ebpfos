@@ -7,7 +7,7 @@ import csv,gzip,io,json,re,subprocess
 from collections import defaultdict
 from pathlib import Path
 
-REGISTRATIONS={'NATIVE_FUNCTION','NATIVE_INLINE_FUNCTION','NATIVE_STATIC_CALL'}
+REGISTRATIONS={'NATIVE_FUNCTION','NATIVE_INLINE_FUNCTION'}
 def kernel_directive(line,kind):
  """Compiler catalogs quote tokens; the kernel's token-pasting macros cannot.
 
