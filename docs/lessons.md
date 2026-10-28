@@ -44,6 +44,8 @@ One section per trap or learned fact; related records share a topic file. Read a
 
 ## Compilation and lifting
 
+- [Immediate stores need the x86 stack-address suffix](lessons/x86-native-stack-immediate-store.md) — Native outgoing stack arguments exposed a separate immediate-store encoder missing the SIB byte.
+
 - [LLVM retention is not address observation](lessons/llvm-used-retention.md) — `llvm.used` initializer arrays preserve symbols without observing table identity; ordinary arrays still escape.
 
 - [Unnamed assembly symbols are not source references](lessons/unnamed-assembly-symbol-references.md) — MC temporary symbols with empty names falsely joined unnamed debug declarations; named targets remain.

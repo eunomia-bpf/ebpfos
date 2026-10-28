@@ -1,0 +1,2 @@
+obj-m += p_scalar_calls.o
+p_scalar_calls-y := scalar_module.o
