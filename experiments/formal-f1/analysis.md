@@ -1,5 +1,29 @@
 # F1: local obligations and composition
 
+The joined-controller progress extension is merged in
+`39725841a7f1da331773d6e44491dd4a57928394`. Core/EvolutionProgress.lean counts
+actual labelled transitions, including silent preparation. It constructs
+invocation and response, and exactly one preparation step per remaining edit
+in the evolving machine. All private states preserve the actual running system,
+admitted providers and unrelated requests, so required entries stay resident
+without requiring operations to be quiescent during preparation.
+
+`work_bound` covers every scheduled work history of one invoked episode:
+remaining edits plus commit-or-abort and response. It includes early abort and
+ends before a fresh invocation reuses the request identifier. Foreign threads,
+scheduler stutters, source waits and eventual quiescence are not bounded.
+These counts are proof witnesses, not added runtime counters.
+
+`make formal` and the full `make test LIT_JOBS=8` pass: 1,568 host tests,
+five skips, 63 deselections, 346 supported lit cases and 201 unsupported.
+Raw output is `results/formal-controller-progress/make-test.log`. The complete
+fresh project also builds with Lake in real KVM under
+`results/formal-controller-progress/proof/`; progress-config.json retains the
+recipe. This validates the mathematical controller theorem, not native
+publication latency. Complete retained return from fresh invocation is the
+next F2 extension; source/compiler and physical migration limits remain as
+stated below.
+
 The combined evolution theorem is merged in
 `b6d9b13032f63f9a1dee2385d885ff07c973c518`. `Core/Evolution.lean` joins growing
 code families, typed object creation/draining, dependency leases and staged
