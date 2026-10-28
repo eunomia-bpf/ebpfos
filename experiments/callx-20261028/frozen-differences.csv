@@ -1,0 +1,5 @@
+function,source_id,instructions_equal,changed_sections,BTF_type_graph_equal,BTF_extensions_equal
+init_srcu_struct_fast_updown,5775,True,.BTF,True,True
+alarm_cancel,6548,True,.BTF,True,True
+task_dump_owner,14523,True,.BTF,True,True
+class_is_registered,18754,True,.BTF,True,True
