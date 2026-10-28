@@ -16,6 +16,27 @@ cover an automatically discovered, two-method scalar fixture. The Linux catalog
 continues to report zero replaceable components until owned types and final
 entry/inline coverage are complete.
 
+Discovery can also run the existing E2 LLVM memory analysis and join its
+observed type users to each component, with layouts read through libbpf:
+
+```sh
+python3 tools/rt.py components discover --ir linked-ir.bc --btf vmlinux.btf --elf vmlinux --work /var/tmp/component-discovery --out catalog
+```
+
+The library spelling is `Components.discover(ir, work=work, btf=btf, elf=elf)`;
+Kbuild arguments can be supplied alongside these. The catalog and `list` show
+`read_type_versions`, `write_type_versions`, `observed_writer_candidates` and
+`shared_or_unresolved_write_types`. The report adds `component-types.csv`.
+A writer candidate means every observed exact writer belongs to the component,
+its BTF layout version is unique, and E2 reported no ambiguous writer identity.
+Readers can belong to other components. Recorded bulk writes count alongside
+stores and atomics. These are facts about emitted IR functions; opaque writes,
+aliasing, assembly, allocation ownership and final native inline users remain
+incomplete. Candidates grant no write authority and do not populate
+`owned_types`, emit verifier tags, or establish layout-change compatibility.
+`owned_types_complete` and `replaceable` remain false. Omitting BTF/ELF preserves
+the original discovery output.
+
 ## Object and library
 
 One ELF object contains one program per catalog member. Its program sections
@@ -149,8 +170,10 @@ python3 tools/rt.py components bind --catalog catalog.json.gz --component operat
 
 Add `--cgroup /sys/fs/cgroup/example` to select tables for objects created by
 that cgroup. Entry-only cgroup links remain restricted to syscall roots. The
-kernel currently refuses a global transaction mixing patched text entries
-and operations maps; object scope publishes tables without patching text.
+image used for the file/inode/socket controls refuses a global transaction
+mixing patched text entries and operations maps; object scope publishes tables
+without patching text. The newer [kernel mixed-publication step](../../experiments/v-linking/mixed-entry-20261028/analysis.md)
+supports their joint transaction separately.
 Source contracts, shared types, owned layouts and complete inline/entry
 coverage remain required before a Linux component can be called replaceable.
 

@@ -1,0 +1,10 @@
+metric,value
+types,1997
+unversioned_types,46
+allocation_ownership_complete,False
+ambiguous_types,104
+bulk_access_records,12442
+complete,False
+exact_access_records,124788
+may_alias_records_excluded,0
+versioned_types,1951

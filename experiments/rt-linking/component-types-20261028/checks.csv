@@ -1,0 +1,8 @@
+check,passed,failed,scope
+discovery_host_tests,6,0,includes real Clang IR/BTF; API and command; ambiguity and missing layout; stale facts
+operations_object_host_tests,3,0,ELF/table controls; no execution claim
+native_descriptor_host_tests,3,0,ELF/native descriptor controls; no execution claim
+canonical_function_identity_comparison,34170,0,exact prior discovery array
+canonical_component_boundary_comparison,1674,0,prior component fields match exactly
+frozen_old,3707,0,discovery names; not new verifier admission
+frozen_current,1997,0,discovery names; not new verifier admission

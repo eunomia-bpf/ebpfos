@@ -19,7 +19,8 @@ def reader(tmp_path_factory):
         '--libs', 'core', 'irreader', 'support'], text=True))
     binary = work/'reader'
     subprocess.run(['clang++-18', '-O1', ROOT/'tools/componentizer/discovery/image.cpp',
-                    *flags, '-std=c++17', '-o', binary], check=True)
+                    ROOT/'tools/ownership/btf_model.cpp', '-I'+str(ROOT/'kernel/tools/lib'),
+                    *flags, '-std=c++17', '-l:libbpf.so.1', '-lelf', '-lz', '-o', binary], check=True)
     return binary
 
 
@@ -230,6 +231,7 @@ def test_failed_build_directory_preserves_other_feature_groups(reader, tmp_path)
     assert Components(result).get('kconfig:CONFIG_GOOD')['members'] == ['good']
     assert any(e['status'] for e in result['kbuild_evaluations'])
     assert not result['kconfig_features_complete']
+
     # An included conditional part of an actual composite object must stay
     # explicit when its Kconfig attribution has not been instrumented.
     (tree/'broken/Makefile').write_text('obj-y := part.o\ninclude $(src)/parts.mk\n')
@@ -241,3 +243,81 @@ def test_failed_build_directory_preserves_other_feature_groups(reader, tmp_path)
     assert any(e['reason'] == 'config_object_assignment_in_included_makefile'
                for e in result['kbuild_unresolved'])
     assert not result['kconfig_features_complete']
+
+
+def test_observed_type_users_are_joined_without_granting_ownership(tmp_path):
+    source = tmp_path/'types.c'
+    source.write_text('''
+struct private_state { int pad, value; };
+struct shared_state { long pad; int value; };
+struct read_state { long pad[2]; int value; };
+struct first_ops { int (*run)(struct private_state *, struct shared_state *, struct read_state *); };
+struct second_ops { void (*run)(struct shared_state *); };
+__attribute__((noinline)) static void clear(struct private_state *p) {
+    if (p->value) __builtin_memset(p, 0, sizeof(*p));
+}
+int first(struct private_state *p, struct shared_state *s, struct read_state *r) {
+    clear(p); p->value = 1; s->value = 2; return r->value;
+}
+void second(struct shared_state *s) { s->value = 3; }
+int outside_reader(struct private_state *p) { return p->value; }
+void outside_writer(struct read_state *r) { r->value = 4; }
+const struct first_ops first_table = {first};
+const struct second_ops second_table = {second};
+''')
+    ir, btf = tmp_path/'types.bc', tmp_path/'types.o'
+    subprocess.run(['clang-18', '-g', '-O0', '-Xclang', '-disable-O0-optnone',
+                    '-emit-llvm', '-c', source, '-o', ir], check=True)
+    subprocess.run(['opt-18', '-passes=mem2reg', ir, '-o', ir], check=True)
+    subprocess.run(['clang-18', '-target', 'bpf', '-g', '-O0', '-c', source, '-o', btf], check=True)
+    # Exercise the complete automatic library path, including the existing
+    # E2 pass and libbpf BTF reader, rather than supplying invented facts.
+    catalog = Components.discover(ir, work=tmp_path/'work', source_root=tmp_path, btf=btf, elf=btf)
+    first = catalog.get('operations:first_table')
+    assert set(first['members']) == {'first', 'clear'}
+    assert first['observed_writer_candidates'] == ['private_state']
+    assert first['shared_or_unresolved_write_types'] == ['shared_state']
+    assert set(first['read_type_versions']) == {'private_state', 'read_state'}
+    assert set(first['write_type_versions']) == {'private_state', 'shared_state'}
+    assert all(first['write_type_versions'].values())
+    assert catalog.get('operations:second_table')['observed_writer_candidates'] == []
+    assert catalog.get('object:types.c')['observed_writer_candidates'] == ['private_state', 'read_state', 'shared_state']
+    facts = catalog.catalog['type_accesses']
+    private = next(t for t in facts['types'] if t['type'] == 'private_state')
+    assert private['writers'] == ['clear', 'first']
+    assert private['readers'] == ['clear', 'outside_reader']
+    assert facts['bulk_access_records'] >= 2
+    assert not facts['complete'] and not facts['allocation_ownership_complete']
+    assert all(not c['owned_types'] and not c['owned_types_complete'] and not c['replaceable'] for c in catalog.list())
+    catalog.report(tmp_path/'out')
+    assert (tmp_path/'out/component-types.csv').is_file()
+    listed = json.loads(subprocess.check_output([
+        'python3', ROOT/'tools/rt.py', 'components', 'list', '--catalog', tmp_path/'out/catalog.json.gz',
+        '--name', 'operations:first_table']))
+    assert listed == first
+    facts_directory = next((tmp_path/'work').glob('type-facts-*'))
+    # The existing folded-source-type trap must suppress even a single
+    # observed writer candidate. Exercise the structured E2 ambiguity record.
+    with next(facts_directory.glob('*.tsv')).open('a') as stream:
+        stream.write('E2IR\tidentity_ambiguous\tfixture\tfirst\tprivate_state\tvalue\n')
+    command = [tmp_path/'work/component-discovery', ir, '--source-root', tmp_path,
+               '--type-facts', facts_directory, '--btf', btf, '--elf', btf]
+    ambiguous = Components(json.loads(subprocess.check_output(command)))
+    assert not ambiguous.get('operations:first_table')['observed_writer_candidates']
+    assert 'private_state' in ambiguous.get('operations:first_table')['shared_or_unresolved_write_types']
+    # Reusing a work directory through the command must not merge old facts
+    # (including the ambiguity above) into a fresh analysis of this image.
+    subprocess.run(['python3', ROOT/'tools/rt.py', 'components', 'discover', '--ir', ir,
+                    '--btf', btf, '--elf', btf, '--source-root', tmp_path,
+                    '--work', tmp_path/'work', '--out', tmp_path/'command-out'], check=True)
+    fresh = Components.open(tmp_path/'command-out/catalog.json.gz')
+    assert fresh.catalog == catalog.catalog
+    # Missing layouts remain visible as null versions, with no candidates.
+    other = tmp_path/'unrelated.c'
+    other.write_text('struct unrelated { long value; }; long other(struct unrelated *p) { return p->value; }\n')
+    other_btf = tmp_path/'unrelated.o'
+    subprocess.run(['clang-18', '-target', 'bpf', '-g', '-O0', '-c', other, '-o', other_btf], check=True)
+    missing = Components(json.loads(subprocess.check_output([
+        *command[:-4], '--btf', other_btf, '--elf', other_btf])))
+    assert set(missing.get('operations:first_table')['write_type_versions'].values()) == {None}
+    assert all(not c['observed_writer_candidates'] for c in missing.list())

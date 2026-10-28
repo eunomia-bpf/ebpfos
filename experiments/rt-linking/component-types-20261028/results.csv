@@ -1,0 +1,6 @@
+kind,components,with_read_types,with_write_types,with_writer_candidates,writer_candidates,owned_types_complete,replaceable
+kconfig,190,170,168,119,1608,0,0
+object,972,820,753,413,1135,0,0
+operations,369,338,270,35,53,0,0
+subsystem,86,81,81,70,1312,0,0
+syscalls,57,55,46,17,30,0,0

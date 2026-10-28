@@ -15,6 +15,7 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
 #include "kbuild.h"
+#include "type_inventory.h"
 #include <map>
 #include <functional>
 #include <set>
@@ -28,6 +29,9 @@ static cl::opt<std::string> kbuildSource("kbuild-source", cl::desc("configured L
 static cl::opt<std::string> kbuildConfig("kbuild-config", cl::desc("configured image .config"));
 static cl::opt<std::string> kbuildWork("kbuild-work", cl::desc("GNU make inventory scratch directory"));
 static cl::opt<std::string> kbuildArch("kbuild-arch", cl::init("x86"));
+static cl::opt<std::string> typeFacts("type-facts", cl::desc("E2 exact IR memory inventory directory"));
+static cl::opt<std::string> btfPath("btf", cl::desc("BTF for type layout versions"));
+static cl::opt<std::string> elfPath("elf", cl::desc("native ELF for the BTF pointer size"));
 struct FunctionInfo {
   std::string name, file, unit;
   Names units;
@@ -70,6 +74,10 @@ int main(int argc, char **argv) {
   LLVMContext context;SMDiagnostic diagnostic;
   auto module = parseIRFile(input, diagnostic, context);
   if (!module) {diagnostic.print(argv[0], errs());return 1;}
+  if (!typeFacts.empty() && (btfPath.empty() || elfPath.empty())) {
+    errs() << "type facts require --btf and --elf\n";return 2;
+  }
+  ebpfos::components::TypeInventory typeInventory(typeFacts,btfPath,elfPath);
   if (sourceRoot.empty()) {
     std::string common;
     for (auto *unit : module->debug_compile_units()) {
@@ -239,20 +247,23 @@ int main(int argc, char **argv) {
           entryNames.insert(functions[holder].name);inlineNames.insert(functions[holder].name);
         }
       }
-      output.push_back(json::Object{{"id",c.id},{"kind",c.kind},{"members",strings(memberNames)},
+      json::Object result{{"id",c.id},{"kind",c.kind},{"members",strings(memberNames)},
         {"entry_points",strings(entryNames)},{"inline_callers",strings(inlineNames)},
         {"imports",strings(imports)},{"bindings",std::move(c.bindings)},
         {"operations_tables",std::move(c.tables)},
         {"build_objects",strings(c.objects)},{"build_declarations",strings(c.declarations)},
         {"open_indirect_calls",int64_t(indirect)},{"assembly_sites",int64_t(assembly)},
         {"owned_types",json::Array{}},{"owned_types_complete",false},
-        {"replaceable",false}});
+        {"replaceable",false}};
+      if (typeInventory.enabled())
+        for (auto &field : typeInventory.component(memberNames)) result[field.first] = std::move(field.second);
+      output.push_back(std::move(result));
     }
   }
   json::Array declarations;
   for (auto &f : functions) declarations.push_back(json::Object{{"function",f.name},{"file",f.file},
     {"unit",f.unit},{"units",strings(f.units)},{"body",f.body}});
-  outs() << formatv("{0}\n",json::Value(json::Object{{"schema",1},
+  json::Object result{{"schema",1},
     {"source_root",sourceRoot.getValue()},
     {"graph_scope","IR calls and debug inline scopes; signature over-approximation for open indirect calls"},
     {"components",std::move(output)},{"functions",std::move(declarations)},
@@ -261,5 +272,7 @@ int main(int argc, char **argv) {
     {"kbuild_unmapped_units",strings(build.unmappedUnits)},
     {"kbuild_generated_units",strings(build.generatedUnits)},
     {"native_inline_ranges_complete",false},
-    {"boundary_refinement","dominance partition only; no call-frequency profile"}}));
+    {"boundary_refinement","dominance partition only; no call-frequency profile"}};
+  if (typeInventory.enabled()) result["type_accesses"] = typeInventory.report();
+  outs() << formatv("{0}\n",json::Value(std::move(result)));
 }

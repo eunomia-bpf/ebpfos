@@ -7,9 +7,11 @@ import argparse
 import csv
 import gzip
 import json
+import os
 import shlex
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,7 +29,7 @@ class Components:
 
     @classmethod
     def discover(cls, ir, *, work, source_root=None, kbuild_source=None, kbuild_config=None,
-                 kbuild_arch='x86'):
+                 kbuild_arch='x86', btf=None, elf=None):
         """Run the LLVM analysis; keep generated tools on the node disk."""
         work = Path(work).resolve()
         work.mkdir(parents=True, exist_ok=True)
@@ -36,8 +38,32 @@ class Components:
         flags = shlex.split(subprocess.check_output([
             'llvm-config-18', '--cxxflags', '--ldflags', '--system-libs',
             '--libs', 'core', 'irreader', 'support'], text=True))
-        subprocess.run(['clang++-18', '-O2', source, *flags, '-std=c++17', '-o', tool], check=True)
+        subprocess.run(['clang++-18', '-O2', source, ROOT/'tools/ownership/btf_model.cpp',
+                        '-I'+str(ROOT/'kernel/tools/lib'), *flags, '-std=c++17',
+                        '-l:libbpf.so.1', '-lelf', '-lz', '-o', tool], check=True)
         command = [str(tool), str(Path(ir).resolve())]
+        if bool(btf) != bool(elf):
+            raise ValueError('type discovery requires both BTF and its native ELF')
+        if btf:
+            # Reuse the existing LLVM field analysis; Python only runs tools.
+            plugin = work/'ownership.so'
+            plugin_flags = shlex.split(subprocess.check_output([
+                'llvm-config-18', '--cxxflags', '--ldflags', '--system-libs',
+                '--libs', 'core', 'analysis', 'passes'], text=True))
+            subprocess.run(['clang++-18', '-O2', '-fPIC', '-shared',
+                            ROOT/'tools/ownership/ir_pass.cpp', *plugin_flags,
+                            '-Wl,-z,defs', '-o', plugin], check=True)
+            # A fresh directory prevents records from a previous image being
+            # read together with this one. Keep each diagnostic inventory.
+            facts = Path(tempfile.mkdtemp(prefix='type-facts-', dir=work))
+            env = dict(os.environ, E2_WHOLE_IR='1', E2_OWNERSHIP_DIR=str(facts))
+            for name in ['E2_INSTRUMENT', 'E2_SYNC_INSTRUMENT']:
+                env.pop(name, None)
+            subprocess.run(['opt-18', '-load-pass-plugin='+str(plugin),
+                            '-passes=default<O0>', '-disable-output', str(Path(ir).resolve())],
+                           env=env, check=True)
+            command += ['--type-facts', str(facts), '--btf', str(Path(btf).resolve()),
+                        '--elf', str(Path(elf).resolve())]
         if source_root:
             command += ['--source-root', str(source_root).rstrip('/')]
         if kbuild_source:
@@ -82,6 +108,18 @@ class Components:
             writer = csv.DictWriter(stream, fields, lineterminator='\n')
             writer.writeheader()
             writer.writerows(self.coverage())
+        if 'type_accesses' in self.catalog:
+            with (out/'component-types.csv').open('w', newline='') as stream:
+                fields = ['component', 'read_types', 'write_types', 'observed_writer_candidates',
+                          'shared_or_unresolved_write_types', 'owned_types_complete']
+                writer = csv.DictWriter(stream, fields, lineterminator='\n')
+                writer.writeheader()
+                for component in self.list():
+                    writer.writerow(dict(component=component['id'],
+                        read_types=len(component['read_type_versions']),
+                        write_types=len(component['write_type_versions']),
+                        **{key: len(component[key]) for key in fields[3:-1]},
+                        owned_types_complete=component['owned_types_complete']))
 
 
 def main(arguments=None):
@@ -93,6 +131,8 @@ def main(arguments=None):
     discover.add_argument('--kbuild-source', type=Path)
     discover.add_argument('--kbuild-config', type=Path)
     discover.add_argument('--kbuild-arch', default='x86')
+    discover.add_argument('--btf', type=Path, help='Include observed type users and BTF layout versions')
+    discover.add_argument('--elf', type=Path, help='Native ELF corresponding to --btf')
     discover.add_argument('--work', type=Path, required=True)
     discover.add_argument('--out', type=Path, required=True)
     listing = commands.add_parser('list')
@@ -131,7 +171,7 @@ def main(arguments=None):
     if args.command == 'discover':
         catalog = Components.discover(args.ir, work=args.work, source_root=args.source_root,
                                       kbuild_source=args.kbuild_source, kbuild_config=args.kbuild_config,
-                                      kbuild_arch=args.kbuild_arch)
+                                      kbuild_arch=args.kbuild_arch, btf=args.btf, elf=args.elf)
         catalog.report(args.out)
         print(json.dumps(catalog.coverage()))
     else:
