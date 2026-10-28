@@ -248,6 +248,17 @@ scope, native boundary, lifetime and compiler contracts remain explicit.
 joined endpoint, including memory safety. Supplying such a bridge for general
 kernel bodies remains instance work; the theorem does not infer it from tiers.
 
+`Core/EvolutionTrustRecovery.lean`, `complete_return`, constructs the whole
+bounded return episode after an arbitrary mixed-trust history. It restores
+saved touched bindings while keeping the current admitted family and its
+current proof tiers throughout the path. Objects, references, current data and
+untouched bindings survive, with required entries runnable at each step.
+Returning to old code does not restore obsolete trust annotations or require
+new evidence for an unchanged admitted family. `complete_abort` gives the
+corresponding private three-step episode while operations run. These results
+still require retained code, affected publication boundaries and released
+dependency leases for a successful return.
+
 ## Checked eBPFOS fragment
 
 `Instances/EBPFOS/Scalar.lean` proves instruction-level trace refinement, heap

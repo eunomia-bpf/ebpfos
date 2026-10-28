@@ -30,3 +30,4 @@ import Core.EvolutionRetention
 import Core.EvolutionProgress
 import Core.EvolutionEpisodes
 import Core.EvolutionTrust
+import Core.EvolutionTrustRecovery

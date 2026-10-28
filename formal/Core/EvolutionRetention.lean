@@ -162,7 +162,8 @@ theorem return_after_evolution {body : Body} (certificate : ScopeCertificate bod
       next.system.world.machine.heap = u.system.world.machine.heap ∧
       Runnable required next.system.world.machine.resident next.system.world.machine.bindings ∧
       (∀ key, touches capability.transaction.writes key → next.system.world.machine.bindings key = capability.before key) ∧
-      (∀ key, ¬ touches capability.transaction.writes key → next.system.world.machine.bindings key = u.system.world.machine.bindings key) := by
+      (∀ key, ¬ touches capability.transaction.writes key → next.system.world.machine.bindings key = u.system.world.machine.bindings key) ∧
+      next.admitted = u.admitted := by
   obtain ⟨final, retained, history⟩ := captured_retention certificate invariants layout capability captured wf run
   obtain ⟨target, actual, targetWF, calls, types, objects, references, data, runnable, restored, frame⟩ :=
     Objects.factory_return body u.system capability [capability] (by simp) final.system final.calls
@@ -204,6 +205,6 @@ theorem return_after_evolution {body : Body} (certificate : ScopeCertificate bod
     exact targetWF.1.1.1 key provider ((restored key touched).trans bound)
   exact ⟨next, ⟨step, system_ownership (system_step step) codeHeld⟩,
     preservation final step, response, system ▸ objects, system ▸ references, system ▸ data,
-    system ▸ runnable, system ▸ restored, system ▸ frame⟩
+    system ▸ runnable, system ▸ restored, system ▸ frame, members⟩
 
 end Replacement.Evolution

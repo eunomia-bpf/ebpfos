@@ -17,6 +17,7 @@ structure AvailableStep {body : Body} (certificate : ScopeCertificate body) (inv
   actual : RetainedStep certificate invariants layout held s event u
   before : Runnable required s.system.world.machine.resident s.system.world.machine.bindings
   after : Runnable required u.system.world.machine.resident u.system.world.machine.bindings
+  members : u.admitted = s.admitted
 
 theorem private_available {body certificate invariants layout held required n s u trace}
     (current : Runnable required s.system.world.machine.resident s.system.world.machine.bindings)
@@ -26,7 +27,7 @@ theorem private_available {body certificate invariants layout held required n s 
   | nil => exact .nil _
   | @cons n before mid after event trace first rest ih =>
     have next : Runnable required mid.system.world.machine.resident mid.system.world.machine.bindings := by rw [first.system]; exact current
-    exact .cons ⟨first.actual, current, next⟩ (ih next)
+    exact .cons ⟨first.actual, current, next, first.members⟩ (ih next)
 
 theorem inverse_scope (capability : RollbackCapability) :
     ∀ edit ∈ inversePatch capability.transaction.writes capability.before, edit.key.scope = capability.transaction.scope := by
@@ -77,7 +78,7 @@ theorem complete_return {body : Body} (certificate : ScopeCertificate body)
   have readyQuiet : Quiescent ready.system.world.machine capability.transaction.writes := by rw [same]; exact quiet
   have readyOrdered : DependentsGone ready.system.registry capability.transaction.writes := by rw [same]; exact ordered
   have readyRunnable : Runnable required ready.system.world.machine.resident ready.system.world.machine.bindings := by rw [same]; exact runnable
-  obtain ⟨committed, commit, committedWF, outcome, objects, references, data, committedRunnable, restored, untouched⟩ :=
+  obtain ⟨committed, commit, committedWF, outcome, objects, references, data, committedRunnable, restored, untouched, committedMembers⟩ :=
     return_after_evolution certificate invariants layout capability captured wf mixed readyQuiet readyOrdered required
       oldProvided readyRunnable id { request with remaining := [] } found rfl rfl rfl
   let response := requestOnly committed (put committed.requests id none)
@@ -85,16 +86,16 @@ theorem complete_return {body : Body} (certificate : ScopeCertificate body)
     { request with remaining := [], outcome := some true } true outcome rfl
   have responseRunnable : Runnable required response.system.world.machine.resident response.system.world.machine.bindings := committedRunnable
   have invokeSafe : AvailableStep certificate invariants layout [capability] required current
-      (some (.switching (.invoke id capability.transaction.scope))) invoked := ⟨invoke.actual, runnable, invokedRunnable⟩
+      (some (.switching (.invoke id capability.transaction.scope))) invoked := ⟨invoke.actual, runnable, invokedRunnable, rfl⟩
   have invocationPath : Steps (AvailableStep certificate invariants layout [capability] required) 1 current
       [.switching (.invoke id capability.transaction.scope)] invoked := .cons invokeSafe (.nil _)
   have preparationPath := private_available invokedRunnable preparations
   have commitSafe : AvailableStep certificate invariants layout [capability] required ready none committed :=
-    ⟨commit, readyRunnable, committedRunnable⟩
+    ⟨commit, readyRunnable, committedRunnable, committedMembers⟩
   have commitPath : Steps (AvailableStep certificate invariants layout [capability] required) 1 ready [] committed :=
     .cons commitSafe (.nil _)
   have respondSafe : AvailableStep certificate invariants layout [capability] required committed
-      (some (.switching (.response id true))) response := ⟨respond.actual, committedRunnable, responseRunnable⟩
+      (some (.switching (.response id true))) response := ⟨respond.actual, committedRunnable, responseRunnable, rfl⟩
   have responsePath : Steps (AvailableStep certificate invariants layout [capability] required) 1 committed
       [.switching (.response id true)] response := .cons respondSafe (.nil _)
   have path := ((invocationPath.append preparationPath).append commitPath).append responsePath
