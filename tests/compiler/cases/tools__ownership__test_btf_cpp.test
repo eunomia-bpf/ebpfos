@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__ownership__test_btf_cpp
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/ownership/test_btf_cpp.py')" | %FileCheck %s
-# CHECK: PASS: tools/ownership/test_btf_cpp.py

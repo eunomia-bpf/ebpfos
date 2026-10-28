@@ -166,9 +166,6 @@ struct ModuleAssembly : PassInfoMixin<ModuleAssembly> {
     if (!nativePath) nativePath = std::getenv("EBPFOS_TYPE_BTF");
     if (module.getModuleInlineAsm().empty() && (!nativePath || calledWrappers.empty()))
       return lifted ? PreservedAnalyses::none() : PreservedAnalyses::all();
-    auto *keys = module.getNamedMetadata("ebpfos.static.calls");
-    if (!keys)
-      report_fatal_error("module assembly requires static-call candidate discovery first");
     static bool initialized = [] {
       InitializeAllTargetInfos();
       InitializeAllTargetMCs();
@@ -210,9 +207,6 @@ struct ModuleAssembly : PassInfoMixin<ModuleAssembly> {
         MemoryBufferRef(StringRef(bytes.data(), bytes.size()), "module assembly"));
     if (!object) report_fatal_error(Twine(toString(object.takeError())));
     std::unique_ptr<MCDisassembler> decoder(target->createMCDisassembler(*subtarget, context));
-    std::set<std::string> mutableEntries;
-    for (MDNode *key : keys->operands())
-      mutableEntries.insert(cast<MDString>(key->getOperand(0))->getString().str());
     std::map<std::string, Function *> wrappers;
     // Assembly .S files are outside the C LTO module. Decode only wrappers
     // actually referenced by constraint-bound CALL sites in the matching
@@ -238,7 +232,7 @@ struct ModuleAssembly : PassInfoMixin<ModuleAssembly> {
       for (const object::SymbolRef &symbol : elf.symbols()) {
         auto name = symbol.getName();
         if (!name) { consumeError(name.takeError()); continue; }
-        if (!calledWrappers.count(name->str()) || mutableEntries.count(name->str())) continue;
+        if (!calledWrappers.count(name->str()) || name->starts_with("__SCT__")) continue;
         object::ELFSymbolRef function(symbol);
         if (function.getELFType() != ELF::STT_FUNC || !function.getSize()) continue;
         auto section = symbol.getSection(); auto address = symbol.getAddress();
@@ -272,7 +266,7 @@ struct ModuleAssembly : PassInfoMixin<ModuleAssembly> {
       }
       // A wrapper may have no IR declaration: its only users are CALL inline
       // asms. Attach the typed effect to those sites before the per-function cut.
-      if (!mutableEntries.count(name->str()) && *section != (*object)->section_end() &&
+      if (!name->starts_with("__SCT__") && *section != (*object)->section_end() &&
           (**section).isText()) {
         auto contents = (**section).getContents();
         if (!contents) consumeError(contents.takeError());
@@ -292,7 +286,7 @@ struct ModuleAssembly : PassInfoMixin<ModuleAssembly> {
           function->getCallingConv() != CallingConv::C ||
           function->hasFnAttribute(Attribute::Naked) ||
           function->hasFnAttribute(Attribute::NoReturn) ||
-          mutableEntries.count(name->str()) ||
+          name->starts_with("__SCT__") ||
           *section == (*object)->section_end() || !(**section).isText()) continue;
       auto contents = (**section).getContents();
       if (!contents) { consumeError(contents.takeError()); continue; }

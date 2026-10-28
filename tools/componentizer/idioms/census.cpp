@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Measurement only: inspect the native IR; never change it or grant authority.
-#include "../static_calls/binding.h"
 #include "stock_helper_reads.h"
 #include "llvm/Analysis/LoopInfo.h"
 #include "llvm/Analysis/ScalarEvolution.h"
@@ -336,25 +335,13 @@ struct Census : PassInfoMixin<Census> {
           if (callee) {
             if (callee->isIntrinsic()) intrinsic.insert(callee->getName().str());
             else direct.insert(callee->getName().str());
-            // Publication selects a direct callee, but the source binding
-            // retains its complete target closure for later permitted updates.
-            if (!ebpfos::binding(*callee))
-              if (auto *record = call->getMetadata("ebpfos.binding")) {
-                for (auto *target : ebpfos::bindingTargets(*record)) direct.insert(target->getName().str());
-                indirect += !ebpfos::bindingComplete(*record);
-              }
           } else if (call->isInlineAsm()) ++assembly;
           else if (!ebpfos::stockScalarHelperRead(*call)) ++indirect;
         }
-      auto *binding = ebpfos::binding(f);
-      if (binding) {
-        for (auto *target : ebpfos::bindingTargets(*binding)) direct.insert(target->getName().str());
-        indirect += !ebpfos::bindingComplete(*binding);
-      }
       graph.push_back(json::Object{{"function", f.getName()},
           // A closed candidate set is not an executable entry. Publication
           // must provide the body, and its admission needs its own evidence.
-          {"declaration", f.isDeclaration()}, {"binding", binding != nullptr}, {"callees", strings(direct)},
+          {"declaration", f.isDeclaration()}, {"callees", strings(direct)},
           {"intrinsics", strings(intrinsic)}, {"indirect_sites", indirect},
           {"assembly_sites", assembly}});
       if (!selected.count(f.getName().str()) && !(wholeKernel && !f.isDeclaration())) continue;

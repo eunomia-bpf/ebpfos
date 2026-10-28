@@ -4,7 +4,7 @@
 // Direct calls retain the complete object base, so every changed callee maps
 // its own fields exactly once. Escapes, dynamic addresses and by-value users
 // are refused rather than receiving an incomplete relayout.
-#include "../../ownership/btf_model.h"
+#include "../btf/btf_model.h"
 #include "layout_metadata.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/Analysis/ValueTracking.h"

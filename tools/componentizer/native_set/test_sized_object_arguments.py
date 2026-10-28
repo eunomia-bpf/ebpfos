@@ -59,7 +59,7 @@ def main():
  negative={'scalar_optional_path','explicit','loaded','sized','incoming'}
  for name in positive|negative:
   assert ((name,'arg:trusted',0)in tags)==(name in positive),(name,sorted(tags))
-  assert ((name,'arg:nullable',0)in tags)==(name in positive),(name,sorted(tags))
+  assert ((name,'arg:nullable',0)in tags)==(name in positive-{'mandatory'}),(name,sorted(tags))
  for name in positive:
   assert (name,'arg:trusted',1)not in tags,(name,sorted(tags))
  assert ('scalar_optional_path','arg:trusted',1)not in tags

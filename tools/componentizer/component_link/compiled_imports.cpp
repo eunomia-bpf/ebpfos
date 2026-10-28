@@ -37,7 +37,7 @@ static bool sourceCRegisterABI(const Function &declaration,const Function &provi
    auto right=provider.getAttributes().getAttributeAtIndex(index,kind);
    if(left==right)continue;
    if(!index || (kind!=Attribute::SExt && kind!=Attribute::ZExt) ||
-       !packetInputABI(declaration,provider,declaration.getArg(index-1)->getType(),
+       !compiledInputExtensionABI(declaration,provider,declaration.getArg(index-1)->getType(),
        kind,left.isValid(),right.isValid()))return false;
   }
  return true;
@@ -197,31 +197,21 @@ int main(int argc,char **argv)
  for(Function *candidate:declarations){
   auto found=definitions.find(candidate->getName().str());if(found==definitions.end())continue;
   auto &provider=*found->second;
-  // Equal opaque-pointer register lists do not imply equal argument roles.
-  // Reuse the ordinary unit linker's proof of private packet reconstruction
-  // before LLVM coalesces the declaration with the real provider definition.
-  bool packet=candidate->getFnAttribute("ebpfos.scalar-tail")!=provider.getFnAttribute("ebpfos.scalar-tail") ||
-      (candidate->hasFnAttribute("ebpfos.scalar-tail") && provider.hasFnAttribute("ebpfos.scalar-tail") &&
-       candidate->getCallingConv()!=provider.getCallingConv());
-  if(packet) {
-   candidate=adapt(*candidate,provider);
-   if(!candidate){errs()<<"incompatible compiled packet transport: "<<provider.getName()<<'\n';return 1;}
-  }
   Function &function=*candidate;
   if(function.getCallingConv()!=provider.getCallingConv())directSourceCImport(function,provider,sourceClosure);
   // Ordinary C imports and equal private packets need the same one-way
   // narrow-input reconciliation. A real BPF definition normalizes its own
   // inputs; retain the caller's operands/promises and every result distinction.
   // Full source records and the existing normalization proof remain required.
-  if(!packet &&
+  if(
      function.getCallingConv()==provider.getCallingConv() &&
      provider.getSection()!=".ksyms" &&
      completeArgumentRecords(function) && completeArgumentRecords(provider))
    normalizeArgumentExtensions(function,provider,replaceNative);
   bool discard=discardedResult(function,provider);
   bool unobserved=unusedPointerArguments(function,provider);
-  bool records=(completeArgumentRecords(function,packet) && completeArgumentRecords(provider,packet)) ||
-      (!packet && completeSourceArgumentRecords(function,provider,sourceClosure));
+  bool records=(completeArgumentRecords(function) && completeArgumentRecords(provider)) ||
+      completeSourceArgumentRecords(function,provider,sourceClosure);
   if((function.getFunctionType()!=provider.getFunctionType() && !discard && !unobserved) || function.getCallingConv()!=provider.getCallingConv() ||
      function.getAddressSpace()!=provider.getAddressSpace() || !function.getSubprogram() || !provider.getSubprogram() ||
      function.getFnAttribute("ebpfos.scalar-tail")!=provider.getFnAttribute("ebpfos.scalar-tail") ||

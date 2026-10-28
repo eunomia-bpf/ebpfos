@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "../../ownership/btf_model.h"
+#include "../btf/btf_model.h"
 #include <algorithm>
 #include <stdexcept>
 namespace value_layout {

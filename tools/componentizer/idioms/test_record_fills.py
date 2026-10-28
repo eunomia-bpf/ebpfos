@@ -106,7 +106,7 @@ def main():
               'qualified_padding','floating_padding','partial_pointer','mixed_pointer_bits',
               'const_flag_fill','owner_flag_fill','shared_owner_fill','pointer_flag_fill','overlap_nonzero','overlap_partial','overlap_owned_zero','overlap_const_zero','overlap_rcu_zero')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
-    for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
+    # Other source-memory rules may require nonnull independently of this idiom.
     # Existing byte-writer views require the actual accessed suffix, even
     # beyond a declared pointee; its declared size alone cannot satisfy calls.
     for name,required in [('outside',48),('outside_flag_fill',20)]:

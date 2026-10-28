@@ -19,11 +19,6 @@
     "shell": "sh",
     "source": "build_loops.sh"
   },
-  "build-open-field-calls": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build_open_field_calls.sh"
-  },
   "build-read-contracts": {
     "kind": "shell",
     "shell": "sh",

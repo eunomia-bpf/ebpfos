@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "../indirect_calls/asm_memory_effects.h"
+#include "../effects/asm_memory_effects.h"
 #include "../plan/koperation_result.h"
 
 namespace ebpfos::native_set {

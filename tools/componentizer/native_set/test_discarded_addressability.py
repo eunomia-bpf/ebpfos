@@ -83,6 +83,7 @@ define i1 @native_bool(i32 %n) {
         assert ('"native_deferred_initializers":1' in result.stdout) == pending, (name, result)
         assert ('section ".ksyms"' not in ir) == pending, (name, ir)
         executable = re.sub(r', !ebpfos\.native\.entry !\d+', '', ir)
+        executable = re.sub(r' #\d+(?=\n)', '', executable)
         assert '  %b = call i1 @native_bool(i32 %n)\n  ret i1 %b' in executable, (name, ir)
         if name == 'real_callback':
             assert '@callback = global ptr @native_bool' in ir, ir

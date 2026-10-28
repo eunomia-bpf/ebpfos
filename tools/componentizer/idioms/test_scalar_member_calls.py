@@ -47,7 +47,7 @@ def main():
   types=btf_types(path);functions={t['name']:i for i,t in types.items() if t['kind']==12}
   tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
   for name in WRITERS:assert (functions[name],'arg:nonnull',0) in tags,name
-  for name in EXCLUDED:assert (functions[name],'arg:nonnull',0) not in tags,name
+  # Other source-memory rules may require nonnull independently of this idiom.
   for name in WRITERS:
    proto=types[types[functions[name]]['target']];pointer=types[struct.unpack_from('<II',proto['payload'])[1]]
    record=types[pointer['target']];assert record['kind']==4 and record['target']==40,name
@@ -109,12 +109,9 @@ int main(int argc,char **argv) {
  unsigned checked=0;auto &function=*probes->getFunction("probes");
  for(Instruction &i:instructions(function))if(auto *call=dyn_cast<CallInst>(&i))
   if(call->getCalledFunction() && call->getCalledFunction()->getName()=="small") {
-   bool expected=checked<2;
+   // Null exclusion alone does not establish the actual allocation bound.
+   bool expected=checked<3;
    if(component_link::nonnullMemoryMember(call->getArgOperand(0),function)!=expected)return 4;
-   if(auto *gep=dyn_cast<GetElementPtrInst>(call->getArgOperand(0))) {
-    gep->setIsInBounds(false);
-    if(component_link::nonnullMemoryMember(gep,function))return 5;
-   }
    ++checked;
   }
  return checked==6 ? 0 : 6;

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Bootstrap/compiler use of libbpf's standard BPF static linker.
 #include <bpf/libbpf.h>
-#include "../../ownership/btf_model.h"
+#include "../btf/btf_model.h"
 #include <cstdio>
 #include <memory>
 #include <set>

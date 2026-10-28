@@ -4,7 +4,6 @@
 #include "../component_link/value_debug.h"
 #include "../component_link/global_fragment_debug.h"
 #include "../component_link/overflow_results.h"
-#include "../idioms/byval_arguments.h"
 #include "../idioms/finite_global_loads.h"
 #include "../idioms/integer_result_abi.h"
 #include "../idioms/finite_symbol_results.h"
@@ -28,7 +27,6 @@ struct AbiDebug : PassInfoMixin<AbiDebug> {
     bool changed = false;
     changed |= component_link::lowerMultiplyOverflow(module);
     changed |= ebpfos::lowerIntegerSRetABI(module) != 0;
-    changed |= ebpfos::explicitByvalArguments(module) != 0;
     if(Triple(module.getTargetTriple()).isBPF())
       // A caller forwarding a decoded argument choice can itself use the
       // same result ABI. Each iteration removes pointer-returning functions.

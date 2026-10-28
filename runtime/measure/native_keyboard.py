@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from tools.kvm_guest_memory import QMP
+from tools.kvm_guest.memory import QMP
 
 
 class KeyboardInput:

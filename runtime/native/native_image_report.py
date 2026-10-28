@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import statistics
 from runtime.link.link_units import read, units, transactions
-from runtime.link.pipeline import ROOT
+ROOT = Path(__file__).resolve().parents[2]
 from runtime.measure.native_trace import body_counts
 
 

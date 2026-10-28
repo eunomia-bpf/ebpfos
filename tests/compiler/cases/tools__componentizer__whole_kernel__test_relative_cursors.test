@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__whole_kernel__test_relative_cursors
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/whole_kernel/test_relative_cursors.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/whole_kernel/test_relative_cursors.py

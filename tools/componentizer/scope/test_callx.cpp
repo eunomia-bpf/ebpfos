@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "callx.h"
-#include "../indirect_calls/ready.h"
 #include <llvm/AsmParser/Parser.h>
 #include <llvm/Support/SourceMgr.h>
 #include <llvm/Transforms/Utils/Cloning.h>
@@ -54,21 +53,6 @@ int main(int argc,char **argv) {
        module->getFunction("field")->getMetadata("ebpfos.verifier.scope")->getNumOperands()==2);
  auto clone=CloneModule(*module);
  check("extracted_module_retains_ABI",ebpfos::scope::usesCallx(*clone));
- ebpfos::requireResolvedCalls(*clone);
- check("register_call_finalization",true);
- if(argc==2) {
-  auto plugin=PassPlugin::Load(argv[1]);
-  if(!plugin){errs()<<toString(plugin.takeError());return 3;}
-  PassBuilder builder;plugin->registerPassBuilderCallbacks(builder);
-  ModuleAnalysisManager analyses;builder.registerModuleAnalyses(analyses);
-  ModulePassManager pipeline;
-  if(auto error=builder.parsePassPipeline(pipeline,
-    "ebpfos-indirect-lower,ebpfos-checked-indirect-lower,ebpfos-checked-indirect-requests")) {
-    errs()<<toString(std::move(error));return 3;
-  }
-  pipeline.run(*module,analyses);
-  check("target_analysis_not_required",instructionsText()==old && module->size()==5);
- }
 
  std::cout<<"controls,"<<checks<<",failures,"<<failures<<'\n';
  return failures?1:0;

@@ -18,8 +18,6 @@ import sys
 sys.path.insert(0, str(root))
 from tests.toolchain import build
 plugin = build('idioms/constant_loop_counts.cpp', plugin=True)
-ownership_ir = build('../ownership/ir_pass.cpp', plugin=True)
-ownership_scan = build('../ownership/scan.cc')
 assembly = build('plan/x86_ir_pass.cpp', plugin=True)
 loop_steps = build('plan/loop_steps.cpp', plugin=True)
 config.environment['PYTHONPATH'] = str(root) + os.pathsep + str(root / 'tools/eval/whole_image')
@@ -41,8 +39,6 @@ for case in json.loads((root / 'tests/compiler/cases.json').read_text()):
         name = case['path'].removesuffix('.py').replace('/', '__')
         config.available_features.add('case-' + name)
 config.substitutions.extend([
-    ('%ownership_ir', str(ownership_ir)),
-    ('%ownership_scan', str(ownership_scan)),
     ('%python', sys.executable),
     ('%constant_loops', str(plugin)),
     ('%opt', 'opt-18'),

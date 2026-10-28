@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__whole_kernel__test_prefix_locals
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/whole_kernel/test_prefix_locals.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/whole_kernel/test_prefix_locals.py

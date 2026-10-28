@@ -43,9 +43,5 @@
   "run-protocol-controls": {
     "kind": "python",
     "source": "run_protocol_controls.py"
-  },
-  "user-window-run": {
-    "kind": "python",
-    "source": "user_window_run.py"
   }
 }

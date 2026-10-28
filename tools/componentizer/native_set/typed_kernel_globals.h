@@ -8,7 +8,6 @@
 #include "source_static_variables.h"
 #include "encoded_storage_values.h"
 #include "kernel_percpu_storage.h"
-#include "bound_cpu_nulls.h"
 #include "kernel_symbol_addresses.h"
 #include "kernel_linker_arrays.h"
 #include "scalar_linker_aliases.h"
@@ -90,15 +89,6 @@ inline bool kernelGlobalEqualityOnly(llvm::GlobalVariable &global) {
     compared=true;
   }
   return compared;
-}
-
-inline bool hasKernelStorageViews(const ebpfos::BTF &image) {
-  if(!image.data)return false;
-  for(unsigned id=1;id<btf__type_cnt(image.data);++id) {
-    auto *variable=image.type(id);
-    if(btf_is_var(variable) && globalStorageValue(image.data,variable->type))return true;
-  }
-  return false;
 }
 
 // BTF's flexible-array walk does not carry a static allocation's tail bound.
@@ -435,12 +425,6 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
         {"status","original per-CPU storage"},{"selected_instances",selections},
         {"template_addresses",templates}});
   }
-  // Retained units may already contain bound storage and checked producers.
-  // Recheck the offset array against its actual persistent image allocation
-  // before reusing a producer for an integer-spelled source NULL test.
-  unsigned comparisons=reuseBoundCpuInstanceNullComparisons(module,types,imagePath,storageMatches);
-  if(comparisons)rows.push_back(json::Object{{"status","original CPU instance NULL comparisons"},
-      {"comparisons",comparisons}});
   // Native allocations own their original initializers. A source-only cycle
   // left behind by binding one must not become a private Linux object in the
   // BPF ELF. Retain its compiler evidence, while following every executable

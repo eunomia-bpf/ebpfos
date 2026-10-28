@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 
 IR = '''
-declare i64 @native_func(i64) section ".ksyms"
+declare !ebpfos.native.entry !0 i64 @native_func(i64) section ".ksyms"
 define i64 @lowered(i64 %x) {
   %r = call i64 @native_func(i64 %x), !ebpfos.native.entry !0
   ret i64 %r
@@ -35,8 +35,8 @@ define i64 @partial_binding_caller(i64 %x) {
   %r = call i64 @partial_binding(i64 %x)
   ret i64 %r
 }
-declare i64 @native_func___ebpfos_compiler(i64) section ".ksyms"
-declare i64 @native___original___ebpfos_compiler(i64) section ".ksyms"
+declare !ebpfos.native.entry !0 i64 @native_func___ebpfos_compiler(i64) section ".ksyms"
+declare !ebpfos.native.entry !6 i64 @native___original___ebpfos_compiler(i64) section ".ksyms"
 declare i64 @other___ebpfos_compiler(i64) section ".ksyms"
 declare i64 @native_func___wrong_section(i64)
 define i64 @native_body(i64 %x) section ".ksyms" { ret i64 %x }
@@ -99,9 +99,6 @@ def main():
             assert not (work/'units'/(rows[name]['id']+'.bc')).exists()
         for name in ('lowered','ordinary','mixed'):
             assert (work/'units'/(rows[name]['id']+'.bc')).exists()
-        for name in ('missing_binding','missing_binding_caller','partial_binding','partial_binding_caller'):
-            assert int(rows[name]['indirect']) > 0, name
-        assert 'ordinary' in rows['partial_binding_caller']['callees'].split(',')
         assert rows['flavored']['native_callees'] == 'native_func___ebpfos_compiler'
         assert rows['nested_flavor']['native_callees'] == 'native___original___ebpfos_compiler'
         for name in ('wrong_flavor', 'flavored_unmarked', 'flavored_mixed', 'wrong_section', 'marked_definition'):

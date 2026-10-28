@@ -13,7 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tool', type=Path, required=True)
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix='scope-records-', dir='/var/tmp/ebpfos-p') as directory:
+    with tempfile.TemporaryDirectory(prefix='scope-records-', dir='/var/tmp') as directory:
         root = Path(directory)
         source = root/'source.ll.gz'
         source.write_bytes(gzip.compress(b'''

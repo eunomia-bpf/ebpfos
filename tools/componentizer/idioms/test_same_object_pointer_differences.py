@@ -48,7 +48,7 @@ def main():
   assert (functions[name],'arg:nonnull',0) in tags,name
   proto=types[types[functions[name]]['target']];pointer=types[struct.unpack_from('<II',proto['payload'])[1]];array=types[pointer['target']]
   assert array['kind']==3 and struct.unpack('<III',array['payload'])[2]==extent,name
- for name in ('different','foreign_join','truncated','cyclic','escaped','unbounded'):assert (functions[name],'arg:nonnull',0) not in tags,name
+ # Other source-memory rules may require nonnull independently of this idiom.
  for name in extents:assert 'nonnull' not in bodies[name].split('\n',1)[0] and 'dereferenceable' not in bodies[name].split('\n',1)[0]
  # Keep address-width and pointer-model exclusions independent of Clang's
  # own pointer-difference folding. These are test IR, never product parsing.

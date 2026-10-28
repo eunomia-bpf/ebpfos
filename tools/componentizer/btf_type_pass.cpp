@@ -4,7 +4,6 @@
 #include "btf_image_types.h"
 #include "btf_debug_types.h"
 #include "native_set/call_witness.h"
-#include "native_set/bound_cpu_nulls.h"
 #include "native_set/call_sites.h"
 #include "native_set/source_boundary_calls.h"
 #include "whole_kernel/btf_function_names.h"
@@ -21,7 +20,6 @@
 #include "idioms/numeric_address_uses.h"
 #include "idioms/checked_pointer_reads.h"
 #include "idioms/finite_symbol_results.h"
-#include "idioms/read_loads.h"
 #include "idioms/global_read_address_cells.h"
 #include "idioms/indexed_global_scalar_reads.h"
 #include "idioms/loaded_word_reads.h"
@@ -31,7 +29,6 @@
 #include "idioms/container_argument_contracts.h"
 #include "idioms/typed_scalar_store_widths.h"
 #include "idioms/typed_memory_fields.h"
-#include "idioms/checked_record_bounds.h"
 #include "idioms/percpu_store_footprint.h"
 #include "idioms/percpu_symbol_types.h"
 #include "idioms/optional_record_writers.h"
@@ -55,15 +52,12 @@
 #include "native_set/source_abi_views.h"
 #include "native_set/call_declarations.h"
 #include "native_set/variadic_word_calls.h"
-#include "native_set/register_results.h"
-#include "native_set/user_write_results.h"
 #include "native_set/forwarded_addresses.h"
 #include "native_set/forwarded_scalar_bounds.h"
 #include "native_set/forwarded_trusted_arguments.h"
 #include "native_set/formatted_list_calls.h"
 #include "native_set/string_contract_calls.h"
 #include "native_set/bound_object_consumers.h"
-#include "native_set/scalar_packet_calls.h"
 #include "native_set/result_predicate_calls.h"
 #include "native_set/scalar_result_calls.h"
 #include "native_set/data_descriptions.h"
@@ -774,9 +768,6 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     if(nativeScalarResults)outs()<<"{\"native_scalar_results\":"<<nativeScalarResults<<"}\n";
     unsigned nativeResultPredicates=ebpfos::native_set::bindResultPredicateCalls(module,list);
     if(nativeResultPredicates)outs()<<"{\"native_result_predicates\":"<<nativeResultPredicates<<"}\n";
-    unsigned nativeScalarPackets=ebpfos::native_set::bindScalarPacketCalls(module,list,types,
-        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto,true);});
-    if(nativeScalarPackets)outs()<<"{\"native_scalar_packets\":"<<nativeScalarPackets<<"}\n";
     unsigned variadicWords=ebpfos::native_set::bindVariadicWordCalls(module,list);
     if(variadicWords)outs()<<"{\"native_variadic_word_calls\":"<<variadicWords<<"}\n";
     unsigned assemblyDeclarations=ebpfos::native_set::materializeNativeVoidCallDeclarations(module,list,types.image);
@@ -786,8 +777,6 @@ struct NativeSet : PassInfoMixin<NativeSet> {
         module,std::getenv("EBPFOS_SOURCE_ELF"),nativeSources);
     if(discardedAddressability)
       outs()<<"{\"native_discarded_addressability\":"<<discardedAddressability<<"}\n";
-    unsigned registerResults=ebpfos::native_set::bindUserReadResults(module,list);
-    unsigned userWrites=ebpfos::native_set::bindUserWriteResults(module,list);
     unsigned stockReads=ebpfos::native_set::importStockHelperReads(module,imagePath,types.image);
     stockReads+=ebpfos::native_set::importStockCurrentTaskReads(module,imagePath,types);
     unsigned inlineRefusals=0;
@@ -1026,8 +1015,6 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     auto *sourceCalls=module.getOrInsertNamedMetadata("ebpfos.native.source.calls");
     unsigned bodies=0,calls=0,nativeMemoryFree=0;
     if(assemblyDeclarations) outs()<<"{\"native_assembly_declarations\":"<<assemblyDeclarations<<"}\n";
-    if(userWrites) outs()<<"{\"native_user_write_calls\":"<<userWrites<<"}\n";
-    if(registerResults) outs()<<"{\"native_register_result_calls\":"<<registerResults<<"}\n";
     ebpfos::native_set::NativeAddressParameters addressParameters;
     ebpfos::native_set::ScalarBounds scalarBounds;
     // Capture the source call graphs before deleting any selected body.
@@ -1164,15 +1151,11 @@ struct NativeSet : PassInfoMixin<NativeSet> {
           auto *type=inputTypes.get(id);return inputTypes.supported ? type : nullptr;
         },true);
     inputDebug.finalize();
-    unsigned cpuNulls=sourceFrames ? 0 :
-        ebpfos::native_set::reuseBoundCpuInstanceNullComparisons(module,types,imagePath,
-            [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
     if(verifyModule(module,&errs()))report_fatal_error("native-set produced invalid LLVM IR");
     outs()<<"{\"native_entries\":"<<imports.size()<<",\"native_bodies\":"<<bodies
           <<",\"native_calls\":"<<calls<<",\"forwarded_user_addresses\":"<<forwardedAddresses
           <<",\"forwarded_scalar_bounds\":"<<forwardedScalars
           <<",\"erased_object_inputs\":"<<erasedInputs
-          <<",\"cpu_instance_null_comparisons\":"<<cpuNulls
           <<",\"native_addressable_memory_free\":"<<nativeMemoryFree
           <<",\"stock_helper_reads\":"<<stockReads
           <<",\"native_deferred_initializers\":"<<deferredInitializers
@@ -1257,7 +1240,6 @@ static bool incompleteDefinitionParameter(ImageTypes &types, unsigned id,
 }
 
 static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused);
-static unsigned readonlyChains(Module &module);
 
 static DIType *objectFieldSource(DIType *source,int64_t offset,uint64_t bytes) {
   while (auto *derived=dyn_cast_or_null<DIDerivedType>(source)) {
@@ -2219,7 +2201,6 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     for(Function &function:module)
       instructionReaders+=ebpfos::describeInstructionReaderParameters(function);
     unsigned requiredObjects=ebpfos::retainRequiredMemoryArguments(module);
-    unsigned chainLoads=readonlyChains(module);
     unsigned unused=0,callTypes=callParameters(module,types,unused);
     // Newly emitted required-memory preconditions can strengthen a native
     // forwarding interface. Compose them in this pass as well; linked inputs
@@ -2232,7 +2213,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
       requiredDebug.finalize();
     }
     changed |= trustedArguments!=0;
-    changed |= chainLoads!=0 || callTypes!=0 || unused!=0 || instructionReaders!=0 || requiredObjects!=0;
+    changed |= callTypes!=0 || unused!=0 || instructionReaders!=0 || requiredObjects!=0;
     globalReads+=ebpfos::native_set::importGlobalScalarReads(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
     unsigned globalArguments=ebpfos::native_set::importGlobalObjectArguments(module,types);
@@ -2251,7 +2232,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"instruction_reader_contracts",instructionReaders},
         {"container_argument_contracts",containerArguments},
         {"indexed_object_arguments",indexedObjects},
-        {"bound_object_consumers",boundConsumers},{"native_global_scalar_reads",globalReads},{"native_global_object_arguments",globalArguments},{"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},{"scalar_object_writers",scalarObjectWriters},{"record_representation_readers",representationReaders},{"forwarded_trusted_arguments",trustedArguments},
+        {"bound_object_consumers",boundConsumers},{"native_global_scalar_reads",globalReads},{"native_global_object_arguments",globalArguments},{"forward_enums",enums},{"typed_object_parameters",objectParameters},{"scalar_object_writers",scalarObjectWriters},{"record_representation_readers",representationReaders},{"forwarded_trusted_arguments",trustedArguments},
         {"native_global_identities",globalIdentities},
         {"initializer_witnesses",initializerWitnesses},
         {"same_object_pointer_differences",pointerDifferences},
@@ -2281,10 +2262,8 @@ static bool unobservedPrimitivePointer(Function &function, unsigned index,
 static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused) {
     // Older verifier images reject these new preconditions. Probe the actual
     // image's argument representation before emitting the candidate ABI.
-    unsigned recordBounds=ebpfos::checkFixedRecordBounds(module,types);
     auto &context=module.getContext();unsigned tagged=ebpfos::hasBufferSizeArguments(types.image) ?
         ebpfos::describeBufferSizeArguments(module) + ebpfos::describeForwardedBufferArguments(module) : 0;
-    tagged+=recordBounds;
     tagged+=ebpfos::describeInlinedScalarOutputs(module);
     for(Function &function:module)tagged+=ebpfos::describeInstructionReaderParameters(function);
     for(Function &function:module)tagged+=ebpfos::describeByteWriterParameters(function);
@@ -2549,292 +2528,7 @@ struct CallTypes : PassInfoMixin<CallTypes> {
 };
 
 
-static unsigned readonlyChains(Module &module) {
-  if (!Triple(module.getTargetTriple()).isBPF() ||
-      module.getDataLayout().getPointerSizeInBits(0)!=64)return 0;
-  SmallPtrSet<LoadInst *,32> selected;
-  const char *readImagePath=std::getenv("EBPFOS_TYPE_BTF");
-  std::unique_ptr<ebpfos::BTF> readImage;
-  if(readImagePath)readImage=std::make_unique<ebpfos::BTF>(readImagePath);
-  component_link::PointerSourceDescriptions pointerSources(module);
-  auto unqualified=[](DIType *type) {
-    while (auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
-      if (!derived->getAnnotations().empty())return static_cast<DIType *>(nullptr);
-      unsigned tag=derived->getTag();
-      if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
-          tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
-      type=derived->getBaseType();
-    }
-    return type;
-  };
-  for (Function &function:module) {
-    auto *scope=function.getSubprogram();
-    if (function.isDeclaration() || !scope || !scope->getType())continue;
-    auto signature=scope->getType()->getTypeArray();
-    if (signature.size()!=function.arg_size()+1)continue;
-    for (Argument &argument:function.args()) {
-      if(argument.getType()->isIntegerTy()) {
-        SmallVector<LoadInst *,8> reads;
-        if(ebpfos::integerInputReads(argument,reads))selected.insert(reads.begin(),reads.end());
-        continue;
-      }
-      if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()!=0)continue;
-      auto *source=dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1]);
-      auto *pointer=dyn_cast_or_null<DIDerivedType>(unqualified(source));
-      if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
-          !pointer->getAnnotations().empty())continue;
-      if (pointer->getSizeInBits()!=64 || !ImageTypes::pointerTags(pointer).empty() ||
-          !ebpfos::readonlySourcePointee(pointer->getBaseType()))continue;
-      bool described=false,conflict=false;
-      auto inspect=[&](DILocalVariable *variable) {
-        if(variable->getScope()!=scope || variable->getArg()!=argument.getArgNo()+1)return;
-        described=true;conflict|=variable->getType()!=source || !variable->getAnnotations().empty();
-      };
-      for (DINode *node:scope->getRetainedNodes())if(auto *v=dyn_cast<DILocalVariable>(node))inspect(v);
-      for (Instruction &i:instructions(function)) {
-        if(auto *v=dyn_cast<DbgVariableIntrinsic>(&i))inspect(v->getVariable());
-        for(DPValue &v:i.getDbgValueRange())inspect(v.getVariable());
-      }
-      if (!described || conflict)continue;
-      SmallVector<LoadInst *,8> reads;
-      // Volatile loads and barriers suppress LLVM's readonly inference.
-      // The complete address-use graph establishes this read-only contract
-      // directly, without adding an LLVM attribute or dropping an effect.
-      auto *record=dyn_cast_or_null<DICompositeType>(unqualified(pointer->getBaseType()));
-      bool adjusted=record && record->getSizeInBits() && !(record->getSizeInBits()%8) &&
-          ebpfos::readonlyViewOutsidePointee(argument,record->getSizeInBits()/8);
-      // Fixed equality compares representations, including unowned address
-      // slots, as numeric bytes. Keep a const source on the existing closed
-      // untrusted-reader ABI: native BTF pointer fields must not turn those
-      // numeric observations into capabilities. Writer inputs keep their
-      // independently checked complete writable-memory contract.
-      bool equalityView=false;
-      for(Instruction &instruction:instructions(function)) {
-        auto *load=dyn_cast<LoadInst>(&instruction);int64_t offset=0;
-        equalityView |= load && load->getMetadata("ebpfos.memory.equality") &&
-            GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,module.getDataLayout())==&argument;
-      }
-      // A NULL-preserving member view can produce scalar address bits even
-      // without a pointer-valued load. Keep that calculation and check each
-      // scalar read through the same independently verified memory ABI.
-      // A complete scalar-only graph also consumes no native record identity.
-      // Check each read through the existing ordinary reader ABI, including
-      // fixed fields, unions, bitfields and indexed source arrays. Preserve
-      // NULL tests, offsets, load widths and volatility; writes and escapes
-      // remain outside the graph and keep their original pointer contract.
-      bool scalarView=scalarMemoryReads(argument);
-      if (ebpfos::chainReads(argument,function,reads,adjusted || equalityView || scalarView))
-        selected.insert(reads.begin(),reads.end());
-    }
-    // A bounded writer can also read a pointer field whose complete use
-    // graph is read-only. Keep the required input extent established before
-    // outlining; no loaded address becomes writable or trusted. Include the
-    // slot load itself so its result crosses the ordinary reader ABI as bits.
-    for (Instruction &instruction:instructions(function)) {
-      auto *load=dyn_cast<LoadInst>(&instruction);
-      if(!load || !load->getType()->isPointerTy() || load->isAtomic() ||
-          load->getType()->getPointerAddressSpace())continue;
-      int64_t offset=0;
-      auto *argument=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
-          load->getPointerOperand(),offset,module.getDataLayout()));
-      if(!argument || (offset<0 && !function.hasLocalLinkage() && !function.getAttributes().hasParamAttr(
-          argument->getArgNo(),"ebpfos.container.contract")))continue;
-      if(function.getAttributes().hasParamAttr(argument->getArgNo(),"ebpfos.typed.object"))continue;
-      auto contract=function.getAttributes().getParamAttr(
-          argument->getArgNo(),"ebpfos.record.writer.extent");
-      auto *record=ebpfos::writableSourceRecordType(*argument,
-          ebpfos::scalarArgumentSource(*argument));
-      bool slot=record && contract.isStringAttribute() &&
-          contract.getValueAsString()==std::to_string(record->getSizeInBits()/8) &&
-          ebpfos::pointerSourceSpan(record,offset,8,8);
-      if(!slot) {
-        auto source=ebpfos::scalarArgumentSource(*argument);
-        auto view=ebpfos::sourceEnclosingWriterView(*argument,source);
-        auto contract=function.getAttributes().getParamAttr(
-            argument->getArgNo(),"ebpfos.enclosing.writer.extent");
-        slot=view && contract.isStringAttribute() &&
-            contract.getValueAsString()==std::to_string(view->extent()) &&
-            uint64_t(offset)<view->extent() && 8<=view->extent()-uint64_t(offset) &&
-            ebpfos::pointerSourceSpan(view->record,offset+view->memberOffset,8,8);
-      }
-      if(!slot && (function.hasLocalLinkage() || function.getAttributes().hasParamAttr(argument->getArgNo(),"ebpfos.container.contract"))) {
-        auto view=ebpfos::containerArgument(*argument);
-        int64_t within=0;
-        slot=view && !__builtin_add_overflow(offset,int64_t(view->offset),&within) &&
-            within>=0 && ebpfos::pointerSourceSpan(view->record,uint64_t(within),8,8);
-      }
-      if(!slot)continue;
-      SmallVector<LoadInst *,8> reads;
-      if(ebpfos::chainReads(*load,function,reads)) {
-        selected.insert(load);selected.insert(reads.begin(),reads.end());
-      }
-    }
-    // A declared unowned pointer slot can have a closed read-only consumer
-    // even when the parent also has unrelated writes or output observations.
-    // Keep the original slot load and its incoming storage obligations. Only
-    // its complete read slice uses the existing independently checked reader;
-    // no loaded representation becomes a trusted or writable pointer.
-    auto ordinarySlot=[&](LoadInst &load) {
-      if(load.isAtomic() || !load.getType()->isPointerTy() ||
-          load.getType()->getPointerAddressSpace())return false;
-      auto *pointer=dyn_cast_or_null<DIDerivedType>(unqualified(pointerSources.loadedPointer(load)));
-      return pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
-          pointer->getSizeInBits()==64 && !pointer->getDWARFAddressSpace() &&
-          pointer->getAnnotations().empty() && ImageTypes::pointerTags(pointer).empty() &&
-          (ebpfos::readonlySourcePointee(pointer->getBaseType()) ||
-           (isa_and_nonnull<DISubroutineType>(unqualified(pointer->getBaseType())) &&
-            ebpfos::numericPointerRead(load)));
-    };
-    for(Instruction &instruction:instructions(function)) {
-      auto *load=dyn_cast<LoadInst>(&instruction);
-      if(!load || !ordinarySlot(*load))continue;
-      // Keep the original pointer field load and its checked capability.
-      // Fixed scalar observations may use a different record view; other
-      // read slices still require their complete read-only consumer graph.
-      auto *sourcePointer=cast<DIDerivedType>(unqualified(pointerSources.loadedPointer(*load)));
-      auto *sourceRecord=dyn_cast_or_null<DICompositeType>(unqualified(sourcePointer->getBaseType()));
-      if(sourceRecord && sourceRecord->getTag()==dwarf::DW_TAG_structure_type &&
-          !sourceRecord->isForwardDecl() && sourceRecord->getSizeInBits() &&
-          !(sourceRecord->getSizeInBits()%8)) {
-        // A parent with a bounded-memory contract, or no native BTF record,
-        // exposes pointer slots as address bits, not pointer capabilities.
-        // Check individual scalar observations through the existing reader;
-        // keep the slot load, writers and escaping/native consumers unchanged.
-        auto *parent=dyn_cast<Argument>(getUnderlyingObject(load->getPointerOperand()));
-        auto *parentPointer=parent ? dyn_cast_or_null<DIDerivedType>(
-            unqualified(ebpfos::scalarArgumentSource(*parent))) : nullptr;
-        auto *parentRecord=parentPointer && parentPointer->getTag()==dwarf::DW_TAG_pointer_type ?
-            dyn_cast_or_null<DICompositeType>(unqualified(parentPointer->getBaseType())) : nullptr;
-        bool addressBits=readImage && parent && parentRecord &&
-            !parentRecord->isForwardDecl() && parentRecord->getAnnotations().empty() && !parentRecord->getName().empty() &&
-            parentRecord->getTag()==dwarf::DW_TAG_structure_type &&
-            parentRecord->getSizeInBits() && !(parentRecord->getSizeInBits()%8) &&
-            !function.getAttributes().hasParamAttr(parent->getArgNo(),"ebpfos.typed.object") &&
-            (readImage->find(BTF_KIND_STRUCT,parentRecord->getName()).empty() ||
-             (function.getAttributes().getParamAttr(parent->getArgNo(),ebpfos::RequiredMemoryAttribute).isStringAttribute() &&
-              function.getAttributes().getParamAttr(parent->getArgNo(),ebpfos::RequiredMemoryAttribute).getValueAsString()==
-                  std::to_string(parentRecord->getSizeInBits()/8)));
-        // A source record view may also escape to a native consumer. Keep
-        // that pointer, its stores/calls and all their checked obligations.
-        // Fixed scalar observations use the ordinary untrusted reader,
-        // independently of the pointer's other consumers. No capability follows.
-        for(Instruction &use:instructions(function)) {
-          auto *read=dyn_cast<LoadInst>(&use);
-          if(!read || read->isAtomic())continue;
-          bool pointerBits=addressBits && read->getType()->isPointerTy() &&
-              ordinarySlot(*read);
-          if(!pointerBits && (!read->getType()->isIntegerTy() ||
-              (read->getType()->getIntegerBitWidth()!=8 &&
-               read->getType()->getIntegerBitWidth()!=16 &&
-               read->getType()->getIntegerBitWidth()!=32 &&
-               read->getType()->getIntegerBitWidth()!=64)))continue;
-          int64_t offset=0;
-          if(GetPointerBaseWithConstantOffset(read->getPointerOperand(),offset,
-              module.getDataLayout())!=load)continue;
-          uint64_t bytes=sourceRecord->getSizeInBits()/8;
-          // A pointer representation read through bounded memory also
-          // returns ordinary address bits. Its source qualifiers must permit
-          // that observation; neither stores nor native consumers acquire a
-          // capability from the integer result of the checked reader.
-          uint64_t width=pointerBits ? 8 : read->getType()->getIntegerBitWidth()/8;
-          if(offset<0 || uint64_t(offset)>bytes || width>bytes-uint64_t(offset) ||
-              addressBits)
-            selected.insert(read);
-        }
-      }
-      auto *root=dyn_cast<Argument>(getUnderlyingObject(load->getPointerOperand()));
-      if(root && function.getAttributes().hasParamAttr(root->getArgNo(),"ebpfos.typed.object")) {
-        auto *pointer=cast<DIDerivedType>(unqualified(pointerSources.loadedPointer(*load)));
-        auto *record=dyn_cast_or_null<DICompositeType>(unqualified(pointer->getBaseType()));
-        // Keep ordinary in-record typed reads direct. Only a source member
-        // view outside its nominal record extent needs this read-only ABI.
-        // Pointer cells/unknown extents do not become enclosing allocations.
-        if(!record || record->getTag()!=dwarf::DW_TAG_structure_type || record->isForwardDecl() ||
-            !record->getSizeInBits() || record->getSizeInBits()%8 ||
-            !ebpfos::readonlyViewOutsidePointee(*load,function,record->getSizeInBits()/8))continue;
-      }
-      SmallVector<LoadInst *,8> reads;
-      if(!ebpfos::chainReads(*load,function,reads) ||
-          !all_of(reads,[&](LoadInst *read) {
-            return !read->getType()->isPointerTy() ?
-                !(read->getType()->isIntegerTy(64) && ebpfos::integerAddressUse(*read)) :
-                ordinarySlot(*read);
-          }))continue;
-      selected.insert(reads.begin(),reads.end());
-    }
-    // Indexed numeric global storage needs no pointee capability. Keep its
-    // original GEP and check only the scalar read through the ordinary ABI.
-    for (Instruction &instruction:instructions(function))
-      if(auto *load=dyn_cast<LoadInst>(&instruction);load &&
-          ebpfos::indexedGlobalScalarRead(*load))selected.insert(load);
-    // Integer fields can decode a read address while their other scalar uses
-    // remain outside a read graph. Keep the field load and all its numeric
-    // consumers; check only the complete decoded pointer-use graph.
-    for (Instruction &instruction:instructions(function)) {
-      auto *pointer=dyn_cast<IntToPtrInst>(&instruction);
-      if(!pointer || !ebpfos::loadedWordReadAddress(*pointer))continue;
-      SmallVector<LoadInst *,8> reads;
-      if(ebpfos::chainReads(*pointer,function,reads,true))selected.insert(reads.begin(),reads.end());
-    }
-    // An ordinary compiled global can also return address bits. Its retained
-    // source result carries no pointee capability: outline every load in the
-    // complete closed use graph just as for a loaded pointer field. Keep the
-    // call, its effects, all decoding operations and every source store.
-    for (Instruction &instruction:instructions(function)) {
-      auto *call=dyn_cast<CallInst>(&instruction);
-      if(!call || !ebpfos::loadedReadAddress(*call))continue;
-      SmallVector<LoadInst *,8> reads;
-      if(ebpfos::chainReads(*call,function,reads,true))selected.insert(reads.begin(),reads.end());
-    }
-    // A pointer or integral address cell in mapped source globals supplies bits, not
-    // authority for the object it points at. Keep that cell load unchanged;
-    // outline only the closed read graph reached through its loaded value.
-    for (Instruction &instruction:instructions(function)) {
-      auto *load=dyn_cast<LoadInst>(&instruction);
-      if (!load || load->isAtomic())continue;
-      bool pointerCell=load->getType()->isPointerTy() &&
-          !load->getType()->getPointerAddressSpace();
-      bool integerCell=load->getType()->isIntegerTy(64) && ebpfos::integerAddressUse(*load);
-      if(!pointerCell && !integerCell)continue;
-      if (!ebpfos::globalReadAddressCell(*load)) {
-        auto *global=dyn_cast<GlobalVariable>(load->getPointerOperand()->stripPointerCasts());
-        if (!global || !global->hasInitializer() || global->getValueType()!=load->getType() ||
-            global->getAddressSpace()!=0)continue;
-        SmallVector<DIGlobalVariableExpression *,2> descriptions;
-        global->getDebugInfo(descriptions);
-        if (descriptions.empty())continue;
-        bool described=true;
-        for (auto *description:descriptions) {
-          auto *source=unqualified(description->getVariable()->getType());
-          if(integerCell) {
-            // Only complete unannotated integer words describe this address
-            // representation. Keep the cell load, casts and source arithmetic;
-            // the closed use graph checks every reconstructed-address read.
-            auto *word=dyn_cast_or_null<DIBasicType>(source);
-            described &= word && word->getSizeInBits()==64 &&
-                (word->getEncoding()==dwarf::DW_ATE_signed ||
-                 word->getEncoding()==dwarf::DW_ATE_unsigned);
-            continue;
-          }
-          auto *pointer=dyn_cast_or_null<DIDerivedType>(
-              source);
-          described &= pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
-              pointer->getSizeInBits()==64 && pointer->getAnnotations().empty() &&
-              ImageTypes::pointerTags(pointer).empty();
-          if (pointer && pointer->getBaseType()) {
-            auto *pointee=unqualified(pointer->getBaseType());
-            auto *record=dyn_cast_or_null<DICompositeType>(pointee);
-            described &= pointee && (!record || record->getAnnotations().empty());
-          }
-        }
-        if (!described)continue;
-      }
-      SmallVector<LoadInst *,8> reads;
-      if (ebpfos::chainReads(*load,function,reads))selected.insert(reads.begin(),reads.end());
-    }
-  }
-  return ebpfos::outlineReadLoads(module,selected);
-}
+
 // Infer source-required native object inputs while their establishing accesses
 // are still visible. This adds checked caller obligations, never pointer facts.
 struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
@@ -2889,16 +2583,7 @@ struct BoundObjectConsumers : PassInfoMixin<BoundObjectConsumers> {
     return count ? PreservedAnalyses::none():PreservedAnalyses::all();
   }
 };
-struct ReadChains : PassInfoMixin<ReadChains> {
-  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
-    ebpfos::markRecordWriterContracts(module);
-    unsigned count=readonlyChains(module);
-    unsigned contracts=ebpfos::readonly_arguments::retainPreparedPrimitiveReadContracts(module);
-    if(verifyModule(module,&errs()))report_fatal_error("invalid read-chain lowering");
-    outs()<<json::Value(json::Object{{"read_chain_loads",count},{"prepared_primitive_reads",contracts}})<<'\n';
-    return count || contracts ? PreservedAnalyses::none() : PreservedAnalyses::all();
-  }
-};
+
 
 // Reconcile incoming requirements after native/provider binding on retained
 // units too. The same source/layout classifier checks each caller; it never
@@ -2955,7 +2640,6 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
         else if (name=="ebpfos-scalar-object-writers")passes.addPass(ScalarObjectWriters());
         else if (name=="ebpfos-btf-publication-arguments")passes.addPass(PublicationArguments());
         else if (name=="ebpfos-btf-bound-object-consumers")passes.addPass(BoundObjectConsumers());
-        else if (name=="ebpfos-btf-read-chains")passes.addPass(ReadChains());
         else return false;
         return true;
       });}};

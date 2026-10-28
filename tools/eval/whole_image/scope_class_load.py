@@ -18,7 +18,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 import run as runner
 from linked_authority import emit
 from scope_fields import FieldTables
-from source_callsite_types import SourceCallsiteTypes
 from verdict_protocol import VerdictProtocols
 from tools.kvm_guest import guest
 
@@ -67,7 +66,7 @@ def main():
         tables, protocols = FieldTables(source), VerdictProtocols(source, {})
         entries = []; stops = []; commands = []
         for mode in config.get('modes', ['before', 'after']):
-            build = Path(config['compiler_'+mode]); runner.SOURCE_CALLSITE_TYPES = SourceCallsiteTypes(build/'source-callsite-types.json')
+            build = Path(config['compiler_'+mode])
             directory = raw/mode; directory.mkdir(exist_ok=True)
             units, objects = work/(mode+'-units'), work/(mode+'-objects')
             units.mkdir(exist_ok=True); objects.mkdir(exist_ok=True)

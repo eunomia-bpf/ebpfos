@@ -1,5 +1,6 @@
 """Exact linker aliases keep one mutable object across extraction and O2."""
 
+import re
 import argparse
 
 import ctypes
@@ -121,7 +122,7 @@ define void @publish(i64 %v) {
         pairs += 1
     run('extract', [a.units.resolve(), '--input', fixed, '--out', a.out / 'units', '--select', '0'])
     unit = run('unit-ir', ['llvm-dis-18', a.out / 'units/0.bc', '-o', '-'])
-    assert '@backing = global i64 17' in unit and '@visible =' not in unit
+    assert re.search(r'@backing = (?:weak_odr )?global i64 17',unit) and '@visible =' not in unit
     run('unit-codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
                          a.out / 'units/0.bc', '-o', a.out / 'unit.o'])
     (a.out / 'summary.json').write_text(json.dumps(dict(

@@ -35,7 +35,7 @@ def git(*args):
 def rule_change(before, after):
     paths = git('diff', '--name-only', before, after).splitlines()
     return [p for p in paths if
-            (p.startswith(('tools/componentizer/', 'tools/ownership/')) and
+            (p.startswith(('tools/componentizer/', 'tools/componentizer/btf/')) and
              Path(p).suffix in {'.c', '.cpp', '.h', '.inc', '.def'}) or
             p.startswith('tools/kvm_guest/') or
             p in {'tools/eval/whole_image/run.py', 'tools/eval/whole_image/pipeline.py',

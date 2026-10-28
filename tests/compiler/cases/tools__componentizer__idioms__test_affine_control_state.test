@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__idioms__test_affine_control_state
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/idioms/test_affine_control_state.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/idioms/test_affine_control_state.py

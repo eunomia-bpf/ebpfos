@@ -56,31 +56,6 @@ def case(count,pointers,width=64,mode='forward'):
  shim='unsigned long invoke(void *f, void *p, unsigned long x) { return ((unsigned long (*)('+', '.join(ctypes)+'))f)('+', '.join(args)+'); }\n'
  return caller,provider,original,shim
 
-def packet_case(registers,width=64):
- caller,provider,original,_=case(4,{0,2},width)
- scalar='!4' if width==64 else '!5';word='i'+str(width)
- header='!12 = !{!4, !10, '+scalar+', !10, '+scalar+'}'
- source=['!4']*6
- for physical,logical in enumerate(registers):source[logical]='!10' if physical in {0,2} else scalar
- descriptor='r'+''.join(str(i)+',' for i in registers)+';'+''.join(str(i)+':i64;' for i in range(6) if i not in registers)
- extra='\n!20 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: null, size: 64)\n!21 = !DISubroutineType(types: !22)\n!22 = !{!4, !10, '+scalar+', !10, '+scalar+', !20}\n'
- def transform(text):
-  text=text.replace(header,'!12 = !{!4, '+', '.join(source)+'}')
-  for pointer in ['!6','!10']:
-   old='!17 = !{!4, '+pointer+', '+scalar+', '+pointer+', '+scalar+'}'
-   text=text.replace(old,old[:-1]+', !20}')
-  text=text.replace(' !ebpfos.source.value-abi !13',' !ebpfos.source.value-abi !13 !ebpfos.source.transport-abi !13')
-  text=text.replace(word+' %a3)',word+' %a3, ptr %tail) "ebpfos.scalar-tail"="'+descriptor+'"')
-  text=text.replace(' %sum0 =', ' %tailvalue = load volatile i64, ptr %tail\n %sum0 =')
-  text=text.replace('ret i64 %sum2', ' %result = add i64 %sum2, %tailvalue\n ret i64 %result')
-  return text+extra
- provider=transform(provider);original=transform(original)
- caller=transform(caller).replace('type: !11, flags: DIFlagPrototyped, spFlags: 0)', 'type: !21, flags: DIFlagPrototyped, spFlags: 0)')
- caller=caller.replace('i64 @provider(ptr, '+word+', ptr, '+word+')', 'i64 @provider(ptr, '+word+', ptr, '+word+', ptr) "ebpfos.scalar-tail"="'+descriptor+'"')
- ctype='unsigned long'if width==64 else'unsigned int'
- shim='unsigned long invoke(void *f, void *p, unsigned long x) { unsigned long tail[2]={x^73UL, x}; return ((unsigned long (*)(void *,'+ctype+',void *,'+ctype+',void *))f)(p,x^2UL,p,x^4UL,tail); }\n'
- return caller,provider,original,shim
-
 def main():
  p=argparse.ArgumentParser();p.add_argument('--linker',type=Path,required=True);p.add_argument('--previous-linker',type=Path);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);checks=[];pairs=0;composition_cases=0
  def run(argv):return subprocess.run(list(map(str,argv)),capture_output=True,text=True)
@@ -121,31 +96,6 @@ int main(void) { unsigned long p=0; for(unsigned long i=0;i<257;i++) {
    checked(['clang-18','-Wno-override-module','-O2','-target','x86_64-linux-gnu',d/(arm+'.bc'),d/'driver.c',d/'shim.c','-o',d/arm]);outputs.append(checked([d/arm]).stdout)
   assert outputs[0]==outputs[1],number;pairs+=257
   (d/'host.json').write_text(json.dumps(dict(pairs=257,equal=True,sha256=hashlib.sha256(outputs[0].encode()).hexdigest()))+'\n')
- for number,registers in enumerate([(0,1,2,3),(4,1,0,5)]):
-  caller,provider,original,shim=packet_case(registers);d=link('packet-'+str(number),caller,provider,True)
-  checked(['opt-18','-passes=verify',d/'joined.bc','-disable-output']);checked(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',d/'joined.bc','-o',d/'joined.o'])
-  checked(['llvm-diff-18',d/'provider.bc',d/'joined.bc','provider'])
-  text=checked(['llvm-dis-18',d/'joined.bc','-o','-']).stdout
-  assert 'inttoptr' not in text and 'ptrtoint' not in text and 'load volatile i64' in text
-  (d/'original.ll').write_text(original);(d/'driver.c').write_text(driver);(d/'shim.c').write_text(shim)
-  checked(['llvm-as-18',d/'original.ll','-o',d/'original.bc']);checked(['llvm-link-18',d/'caller.bc',d/'original.bc','-o',d/'reference.bc'])
-  outputs=[]
-  for arm in ['reference','joined']:
-   checked(['clang-18','-Wno-override-module','-O2','-target','x86_64-linux-gnu',d/(arm+'.bc'),d/'driver.c',d/'shim.c','-o',d/arm]);outputs.append(checked([d/arm]).stdout)
-  assert outputs[0]==outputs[1];pairs+=257
-  (d/'host.json').write_text(json.dumps(dict(pairs=257,equal=True,sha256=hashlib.sha256(outputs[0].encode()).hexdigest()))+'\n')
-  link('packet-observed-'+str(number),caller,provider.replace(' %sum0 =',' %observed = icmp eq i64 %a0, 0\n %sum0 ='),False)
-  link('packet-no-transport-'+str(number),caller,provider.replace(' !ebpfos.source.transport-abi !13',''),False)
-  link('packet-invalid-layout-'+str(number),caller,provider.replace('r'+str(registers[0])+',','r99,'),False)
-  link('packet-both-invalid-layout-'+str(number),caller.replace('r'+str(registers[0])+',','r99,'),provider.replace('r'+str(registers[0])+',','r99,'),False)
-  link('packet-unproved-word-'+str(number),caller,provider.replace('__ebpfos_unused_argument','unproved_word'),False)
-  scalar='define i64 @zz_scalar(ptr %tail) { %v = call i64 @provider(i64 73, i64 5, i64 97, i64 9, ptr %tail)\n ret i64 %v }\n'
-  declaration=next(x for x in provider.splitlines() if x.startswith('define i64 @provider')).replace('define ', 'declare ',1).replace(' !dbg !15',' !dbg !24').removesuffix(' {')
-  signature,metadata=declaration.split(' !dbg ',1);declaration=signature.replace('declare i64','declare !dbg '+metadata+' i64')
-  scalar=provider[:provider.index('define i64 @provider')]+scalar+declaration+'\n'+provider[provider.index('!llvm.module.flags'):]+ '\n!24 = !DISubprogram(name: "provider", scope: !3, file: !3, line: 1, type: !16, flags: DIFlagPrototyped, spFlags: 0)\n'
-  d=link('packet-later-scalar-import-'+str(number),caller,provider,True,extra={'zz_scalar':scalar})
-  checked(['opt-18','-passes=verify',d/'joined.bc','-disable-output']);checked(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',d/'joined.bc','-o',d/'joined.o'])
-  if a.previous_linker:link('packet-previous-refusal-'+str(number),caller,provider,False,a.previous_linker)
  caller,provider,original,_=case(2,{0})
  # Force both lexical unit-load orders without changing the call shape.
  link('caller-first',caller.replace('@provider','@zz_provider'),provider.replace('@provider','@zz_provider'),True,callee='zz_provider')
@@ -199,11 +149,15 @@ int main(void) { unsigned long p=0; for(unsigned long i=0;i<257;i++) {
  for name,other in negatives.items():link(name,caller,other,False)
  for name,other in {
   'byref-slot':caller.replace('i64 @provider(ptr, i64)','i64 @provider(ptr byref(i64), i64)'),
-  'native-import':caller.replace('i64 @provider(ptr, i64)','i64 @provider(ptr, i64) section ".ksyms"'),
   'result-domain':caller.replace('i64 @provider(ptr, i64)','i64 @provider(ptr, i64) "ebpfos.integer.result"="offset"'),
   'address-space':caller.replace('i64 @provider(ptr, i64)','i64 @provider(ptr addrspace(1), i64)'),
  }.items():
   # Address-space changes require matching actual call uses; these are data-only.
   link(name,other,provider,False)
+ native=link('native-import',caller.replace('i64 @provider(ptr, i64)',
+             'i64 @provider(ptr, i64) section ".ksyms"'),provider,True)
+ result=checked(['llvm-dis-18',native/'joined.bc','-o','-']).stdout
+ assert 'declare' in result and 'section ".ksyms"' in result
+ assert '@provider___ebpfos_link_import' in result
  summary=dict(controls=len(checks),positive_shapes=len(shapes),host_pairs=pairs,composition_cases=composition_cases,checks=checks,kvm=False,admissions='unmeasured')
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps({k:v for k,v in summary.items() if k!='checks'}))

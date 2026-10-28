@@ -36,7 +36,7 @@ class RestoreInputs(unittest.TestCase):
         return dict(inputs=inputs,frozen_file=str(frozen)),archive,description,cache,units,variant
 
     def test_recovers_archive_and_matches_variants_by_content_not_id(self):
-        with tempfile.TemporaryDirectory(dir='/var/tmp/ebpfos-p')as directory:
+        with tempfile.TemporaryDirectory(dir='/var/tmp')as directory:
             root=Path(directory);config,archive,manifest,cache,units,variant=self.fixture(root)
             original_cache={path.name:path.read_bytes()for path in cache.iterdir()}
             summary=restore(config,archive,manifest,root/'raw',root/'out')
@@ -48,7 +48,7 @@ class RestoreInputs(unittest.TestCase):
             self.assertEqual(aggregate(units,[0,1]),config['inputs']['baseline']['input_aggregate_sha256'])
 
     def test_same_id_different_archive_input_stays_missing_and_retry_preserves_identity(self):
-        with tempfile.TemporaryDirectory(dir='/var/tmp/ebpfos-p')as directory:
+        with tempfile.TemporaryDirectory(dir='/var/tmp')as directory:
             root=Path(directory);config,archive,manifest,cache,units,variant=self.fixture(root)
             wrong=b'other LLVM serialization'
             entries=json.loads(gzip.decompress(manifest.read_bytes()))
@@ -71,7 +71,7 @@ class RestoreInputs(unittest.TestCase):
             self.assertTrue(all(not row['archive_has_exact_content']for row in missing))
 
     def test_wrong_archived_bytes_do_not_replace_the_missing_input(self):
-        with tempfile.TemporaryDirectory(dir='/var/tmp/ebpfos-p')as directory:
+        with tempfile.TemporaryDirectory(dir='/var/tmp')as directory:
             root=Path(directory);config,archive,manifest,cache,units,variant=self.fixture(root,corrupt=True)
             with self.assertRaisesRegex(AssertionError,'archive content identity'):
                 restore(config,archive,manifest,root/'raw',root/'out')

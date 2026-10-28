@@ -17,7 +17,8 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from runtime.link.source_checks import CHECK_PASSES
+CHECK_PASSES = {'ebpfos-checked-null-uses', 'ebpfos-checked-loop-backedges',
+                'ebpfos-checked-global-words', 'ebpfos-checked-percpu-arrays'}
 from retention import RawDirectory
 
 

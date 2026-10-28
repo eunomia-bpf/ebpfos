@@ -156,7 +156,7 @@ word declared_view(const struct member *p) { return p->value; }
     full_ir = run('full-ir', ['llvm-dis-18', a.out / 'full.bc', '-o', '-'])
     bodies = dict(re.findall(r'^define[^\n]*@([^ (]+)[^\n]*\{\n(.*?)^}', full_ir, re.M | re.S))
     for name in ('view_before', 'view_after', 'view_inside'):
-        assert '@__ebpfos_read_' in bodies[name] and not re.search(r'\bload\b', bodies[name]), name
+        assert '@__ebpfos_read_' not in bodies[name] and re.search(r'\bload\b', bodies[name]), name
     for name in ('write_view', 'escape_view', 'declared_view'):
         assert '@__ebpfos_read_' not in bodies[name], name
 

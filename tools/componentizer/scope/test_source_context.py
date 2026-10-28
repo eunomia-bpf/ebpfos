@@ -8,7 +8,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--tool',type=Path,required=True);p.add_argument('--btf',type=Path,required=True)
     a=p.parse_args();tool=a.tool.resolve();btf=a.btf.resolve()
-    with tempfile.TemporaryDirectory(prefix='scope-source-context-',dir='/var/tmp/ebpfos-p')as directory:
+    with tempfile.TemporaryDirectory(prefix='scope-source-context-',dir='/var/tmp')as directory:
         w=Path(directory);source=w/'source.c';bc=w/'source.bc'
         source.write_text('''
 __attribute__((noinline)) void *selected(void *template) {

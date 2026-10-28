@@ -16,26 +16,11 @@ cover an automatically discovered, two-method scalar fixture. The Linux catalog
 continues to report zero replaceable components until owned types and final
 entry/inline coverage are complete.
 
-Discovery can also run the existing E2 LLVM memory analysis and join its
-observed type users to each component, with layouts read through libbpf:
-
-```sh
-python3 tools/rt.py components discover --ir linked-ir.bc --btf vmlinux.btf --elf vmlinux --work /var/tmp/component-discovery --out catalog
-```
-
-The library spelling is `Components.discover(ir, work=work, btf=btf, elf=elf)`;
-Kbuild arguments can be supplied alongside these. The catalog and `list` show
-`read_type_versions`, `write_type_versions`, `observed_writer_candidates` and
-`shared_or_unresolved_write_types`. The report adds `component-types.csv`.
-A writer candidate means every observed exact writer belongs to the component,
-its BTF layout version is unique, and E2 reported no ambiguous writer identity.
-Readers can belong to other components. Recorded bulk writes count alongside
-stores and atomics. These are facts about emitted IR functions; opaque writes,
-aliasing, assembly, allocation ownership and final native inline users remain
-incomplete. Candidates grant no write authority and do not populate
-`owned_types`, emit verifier tags, or establish layout-change compatibility.
-`owned_types_complete` and `replaceable` remain false. Omitting BTF/ELF preserves
-the original discovery output.
+`Components.open(path)` reads an explicit compiler-produced catalog.
+The former seed, dominance and Kconfig discovery interface is removed.
+Minimal-boundary discovery is scheduled in `docs/implementation.md`.
+Catalog type observations describe dependencies; they do not establish write
+permission, owned types or layout-change compatibility.
 
 The catalog's `imports` also retain direct calls to external LLVM declarations
 and declared operations-table methods whose bodies are absent from the image.
@@ -130,7 +115,7 @@ remain valid. The libbpf changes are in kernel commit
 
 ## Command
 
-The existing command discovers/lists components and manages versions and
+The command lists component catalogs and manages versions and
 links. All examples use the same catalog component. Mount bpffs first.
 
 ```sh

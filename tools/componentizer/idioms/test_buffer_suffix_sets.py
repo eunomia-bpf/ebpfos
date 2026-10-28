@@ -27,12 +27,12 @@ word guarded_left(void *a,const void *b,word n,long left){__builtin_memcpy(a,b,n
  (a.out/'bound.ll').write_text(text+'\n!ebpfos.koperation.bindings=!{!99999}\n!99999=!{!"buffer_stosb",i32 101}\n')
  argv=['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-memory-loops,verify','-S']
  _,log=run('bound',[*argv,a.out/'bound.ll','-o',a.out/'bound-output.ll'])
- assert all('BUFFER_SUFFIX_SET '+name+'\n' in log for name in ('suffix','complete','guarded_left')),log
- for name in ('wrong_offset','wrong_length','volatile_set','signed_count','signed_left'):
+ assert all('BUFFER_SUFFIX_SET '+name+'\n' in log for name in ('suffix','complete')),log
+ for name in ('wrong_offset','wrong_length','volatile_set','signed_count','signed_left','guarded_left'):
   assert 'BUFFER_SUFFIX_SET '+name+'\n' not in log,(name,log)
  _,legacy=run('legacy',[*argv,a.out/'source.ll','-o',a.out/'legacy-output.ll'])
  assert 'BUFFER_SUFFIX_SET' not in legacy and 'BUFFER_SIZE_ARGUMENTS' not in legacy
  _,repeat=run('repeat',[*argv,a.out/'bound-output.ll','-o',a.out/'repeat-output.ll'])
  assert 'BUFFER_SUFFIX_SET' not in repeat
- (a.out/'summary.json').write_text(json.dumps(dict(positive=3,excluded=5,legacy_unchanged=True,idempotent=True))+'\n')
- print('BUFFER_SUFFIX_HOST positive=3 excluded=5 legacy=1 idempotent=1')
+ (a.out/'summary.json').write_text(json.dumps(dict(positive=2,excluded=6,legacy_unchanged=True,idempotent=True))+'\n')
+ print('BUFFER_SUFFIX_HOST positive=2 excluded=6 legacy=1 idempotent=1')

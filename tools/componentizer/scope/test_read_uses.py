@@ -12,7 +12,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tool', type=Path, required=True)
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix='scope-read-uses-', dir='/var/tmp/ebpfos-p') as directory:
+    with tempfile.TemporaryDirectory(prefix='scope-read-uses-', dir='/var/tmp') as directory:
         source = Path(directory)/'uses.ll'
         source.write_text('''
 target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"

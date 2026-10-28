@@ -92,7 +92,7 @@ def main():
         run('loader',['clang-18','-O2','-static','-I'+str(ROOT/'kernel/tools/lib'),
             '-I'+str(ROOT/'kernel/tools/include'),ROOT/'tools/componentizer/native_set/stock_helper_cpu_execute.c',
             args.libbpf.resolve(),'-lelf','-lz','-lzstd','-o',loader])
-        from runtime.link.pipeline import guest
+        from tools.kvm_guest import guest
         for arm,command in [('native','/loader --native-pid -'),('compiled','/loader --pid /component.o /output/verifier.log')]:
             guest(args.work/arm,args.out/'kvm',args.image.resolve(),
                 {'loader':loader,'component.o':args.work/'exact.o'},

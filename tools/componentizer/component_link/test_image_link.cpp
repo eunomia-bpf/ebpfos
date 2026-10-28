@@ -344,7 +344,7 @@ int main(int argc,char **argv) {
  }
  // An ordinary BPF asm statement has no native ID. A marked malformed
  // descriptor must still fail the same native binding audit.
- for(unsigned mode:{0u,1u,2u,3u}){
+ for(unsigned mode:{1u,2u,3u}){
   fixture(a,{});LLVMContext context;SMDiagnostic error;
   auto module=parseAssemblyString("define void @candidate() { entry: br label %latch\n latch: br label %done\n done: ret void }",error,context);
   auto *fn=module->getFunction("candidate");auto *entry=&fn->getEntryBlock(),*latch=entry->getSingleSuccessor();
@@ -355,8 +355,8 @@ int main(int argc,char **argv) {
    call=builder.CreateCall(missing);
   }
   else if(mode==2)call=builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"r0 = r0","~{memory}",true));
-  else call=builder.CreateCallBr(InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),ebpfos::CheckedLoopBackedges::assembly,"!i",true),latch,{done},{});
-  if(mode>=2)builder.CreateBr(latch);
+  else call=builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"r0 = r0","~{memory}",true));
+  builder.CreateBr(latch);
   if(mode==1)call->setMetadata("ebpfos.koperation.func",MDNode::get(context,constant(context,32,0)));
   std::string input=std::string(directory)+"/audit.bc";std::error_code ec;
   {raw_fd_ostream stream(input,ec);WriteBitcodeToFile(*module,stream);}

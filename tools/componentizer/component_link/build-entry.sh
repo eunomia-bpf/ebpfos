@@ -9,7 +9,7 @@ mkdir -p "$output"
 cxx=${CXX:-clang++-18}
 llvm_config=${LLVM_CONFIG:-llvm-config-18}
 kernel=${KERNEL_SRC:-$root/kernel}
-for source in entry_abi entry_points register_entry private_arguments process_version_router; do
+for source in entry_abi entry_points private_arguments process_version_router; do
  name=$(printf '%s' "$source" | tr _ -)
  "$cxx" "$root/tools/componentizer/component_link/$source.cpp" \
   -I"$kernel/include/uapi" -I"$kernel/tools/lib" -I"$kernel/tools/include" \
@@ -17,6 +17,4 @@ for source in entry_abi entry_points register_entry private_arguments process_ve
   -std=c++17 -fexceptions -O2 -l:libbpf.so.1 -lelf -lz -lzstd -o "$output/$name"
 done
 
-ln -sf entry-points "$output/entry-points-emitted"
-ln -sf register-entry "$output/register-entry-tested"
 }

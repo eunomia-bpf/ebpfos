@@ -145,14 +145,6 @@ class Selection(unittest.TestCase):
             self.assertTrue(json.loads(gzip.decompress((raw/'prepared-resume.json.gz').read_bytes()))['body_native_prelude_changed'])
             target.unlink();runner.stages=lambda *_:[['changed-global-recipe',['pass'],'different,verify']]
             with self.assertRaisesRegex(ValueError,'lowering recipe'):restore_prepared(runner,build,raw,prior)
-    def test_historical_image_borrows_explicit_library_and_existing_sdk(self):
-        from link_entries import runtime_inputs
-        with tempfile.TemporaryDirectory()as directory:
-            root=Path(directory);image=root/'historical/image';image.mkdir(parents=True)
-            with patch('link_entries.ROOT',root),patch.dict('os.environ',{'EBPFOS_LIBBPF_ARCHIVE':str(root/'common.a')}):
-                values=runtime_inputs(image,root/'compiler',root/'framework')
-            self.assertEqual(values['sdk'],str(root/'kernel'))
-            self.assertEqual(values['libbpf'],str(root/'common.a'))
     def test_callee_closure_keeps_real_callees_but_stops_at_declared_native_calls(self):
         rows=[dict(id=4,function='root',callees='helper,trusted',native_callees='trusted'),
               dict(id=9,function='helper',callees='root,leaf'),

@@ -71,7 +71,7 @@ def main():
                          b'!source.return', b'!llvm.module.flags', b'"source.attribute"',
                          b'!ebpfos.percpu.symbol', b'!ebpfos.percpu.initializer',
                          b'!source.storage', b'{ ptr @metadata_only, i64 42 }', b'declare i64 @metadata_only',
-                         b'@metadata_payload = global i64 711', b'!source.related'):
+                         b'@metadata_payload = weak_odr global i64 711', b'!source.related'):
             assert retained in text, retained
         # The same real BPF code/data/prototypes must reach LLVM's backend.
         for shared in (False, True):

@@ -64,9 +64,9 @@ def build(relative, *, plugin=False, companions=(), defines=()):
             if included.is_file() and included.is_relative_to(ROOT):project_dependencies(included,seen)
         return seen
     local_inputs=project_dependencies(source.resolve())
-    if any(path.name=='btf_model.h' for path in local_inputs) and '../ownership/btf_model.cpp' not in companions:
+    if any(path.name=='btf_model.h' for path in local_inputs) and 'btf/btf_model.cpp' not in companions:
 
-        companions = (*companions, '../ownership/btf_model.cpp')
+        companions = (*companions, 'btf/btf_model.cpp')
     name = str(Path(relative).with_suffix('')).replace('../', 'up/').replace('/', '-')
     if companions or defines:
         name += '-' + hashlib.sha256(json.dumps([companions, defines]).encode()).hexdigest()[:10]

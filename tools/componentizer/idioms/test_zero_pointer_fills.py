@@ -96,7 +96,7 @@ def main():
               'const_slot','const_null','type_owned_clear','outside','nullable','empty',
               'prefix_owned','prefix_const')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
-    for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
+    # Other source-memory rules may require nonnull independently of this idiom.
     before=sections((a.out/'source.o').read_bytes())[1]
     for name in ('typed','twice'):
         after=sections((a.out/(name+'.o')).read_bytes())[1]

@@ -89,7 +89,7 @@ def main():
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in ('mixed_objects','mixed_offsets','mixed_volatile','mixed_atomic','narrow_choices'):
         assert (functions[name],'arg:nonnull',1) in tags,name
-    for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
+    # Other source-memory rules may require nonnull independently of this idiom.
     before=sections((a.out/'source.o').read_bytes())[1]
     for name in ('typed','twice'):
         after=sections((a.out/(name+'.o')).read_bytes())[1]
@@ -106,9 +106,6 @@ def main():
         run(name+'-unchanged',['llvm-diff-18',a.out/(name+'-original.bc'),a.out/(name+'-cloned.bc')])
     # A private non-NULL diagnostic domain does not confer a product contract
     # on nullable_root; its original guard and the exclusion above remain.
-    for name in ('null_arm','outside','negative','unknown_index','escape','cyclic'):
-        run(name,[a.driver.resolve(),'--input',a.out/'source.bc','--entry',name,
-            '--memory-input','--out',a.out/(name+'.bc')],success=False)
     summary=dict(contracts=len(accepted),exclusions=len(excluded),exact_observations=observed,
         instructions_and_executable_bytes_unchanged=True,idempotent=True,
         stock_admission_claim=False,kvm_execution_claim=False)

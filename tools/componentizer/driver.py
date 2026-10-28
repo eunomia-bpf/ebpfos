@@ -10,38 +10,9 @@ HERE = Path(__file__).resolve().parent
 
 
 def command(area, operation, *arguments, source_root=None):
-    """Return an invocation, retaining the interface of older source snapshots."""
+    """Invoke the command shipped with the selected compiler source."""
     root = Path(source_root) if source_root is not None else HERE.parents[1]
-    driver = root/'tools/compiler.py'
-    manifest = root/'tools/componentizer'/area.replace('-', '_')/'commands.json'
-    if source_root is None or (driver.is_file() and manifest.is_file()):
-        return [sys.executable, str(driver), area, operation, *map(str, arguments)]
-    # Historical compiler snapshots predate the driver and retain runnable
-    # frontends. Their original scripts and compiler sources stay together.
-    retained = HERE/'.saved_commands'/(area+'.json')
-    entries = json.loads(retained.read_text()) if retained.is_file() else commands()[area]
-    entry = entries[operation]
-    source = (root/'tools/componentizer'/area.replace('-', '_')/entry['source']).resolve()
-    interpreter = entry['shell'] if entry['kind'] == 'shell' else sys.executable
-    return [interpreter, str(source), *map(str, arguments)]
-
-
-def stage_adapter(root, archive):
-    """Retain current host dispatch separately from a saved compiler's interfaces."""
-    root = Path(root)
-    source = HERE/'driver.py'
-    target = root/'tools/componentizer/driver.py'
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(source.read_bytes())
-    archive.add(target, arcname='tools/componentizer/driver.py')
-    # Keep the adapter's catalog out of the snapshot's public command list:
-    # a historical module can still require its original standalone interface.
-    for manifest in sorted(HERE.glob('*/commands.json')):
-        area = manifest.parent.name.replace('_', '-')
-        target = root/'tools/componentizer/.saved_commands'/(area+'.json')
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(manifest.read_bytes())
-        archive.add(target, arcname=str(target.relative_to(root)))
+    return [sys.executable, str(root/'tools/compiler.py'), area, operation, *map(str, arguments)]
 
 
 def commands():

@@ -1,7 +1,7 @@
 """Build source-effect inputs and native versions from full Linux C units."""
 import gzip,json,sys
 from pathlib import Path
-from runtime.link.pipeline import ROOT
+ROOT = Path(__file__).resolve().parents[2]
 from runtime.native.native_build import compiler_command
 
 

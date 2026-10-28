@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Express compiler-proven constant loop counts with an independent scalar IV.
-#include "checked_loop_backedges.h"
-#include "../component_link/decreasing_source_loops.h"
 #include "llvm/Analysis/LoopInfo.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
@@ -23,7 +21,6 @@
 #include "halving_loop_bounds.h"
 #include "scalar_shift_counts.h"
 #include "scalar_pair_progress.h"
-#include "bounded_loop_callbacks.h"
 #include "finite_loop_calls.h"
 using namespace llvm;
 namespace {
@@ -169,27 +166,15 @@ struct ConstantLoopCounts : PassInfoMixin<ConstantLoopCounts> {
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"constant-loop-counts",LLVM_VERSION_STRING,[](PassBuilder &builder) {
     builder.registerPipelineParsingCallback([](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
-      if (name=="ebpfos-checked-loop-backedges") {
-        passes.addPass(ebpfos::CheckedLoopBackedges()); return true;
-      }
-      if (name=="ebpfos-source-loop-iterators") {
-        // Preserve the complete outer source transition before leaf counters
-        // introduce iterator calls and remove source progress metadata.
-        passes.addPass(ebpfos::FiniteMemoryLoopIterators(true,
-            [](Loop &loop,DominatorTree &dominance) {
-              return component_link::decreasingSourceLoopBits(loop,dominance).has_value();
-            }));
-        passes.addPass(ebpfos::SourceLoopIterators()); return true;
-      }
+
+
       if (name=="ebpfos-finite-loop-calls") {
         passes.addPass(ebpfos::FiniteLoopCalls()); return true;
       }
       if (name=="ebpfos-finite-loop-call-bounds") {
         passes.addPass(ebpfos::FiniteLoopCallBounds()); return true;
       }
-      if (name=="ebpfos-bounded-loop-callbacks") {
-        passes.addPass(ebpfos::BoundedLoopCallbacks()); return true;
-      }
+
       if (name=="ebpfos-source-loop-progress") {
         passes.addPass(ebpfos::SourcePureProgress()); return true;
       }

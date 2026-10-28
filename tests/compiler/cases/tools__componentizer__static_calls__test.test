@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__static_calls__test
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/static_calls/test.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/static_calls/test.py

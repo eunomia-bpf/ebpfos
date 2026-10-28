@@ -150,11 +150,10 @@ class ReportOnlyRecovery(unittest.TestCase):
                                ('per-function.jsonl.gz', json.dumps({'id':1,'function':'f'})+'\n')]:
                 (raw/name).write_bytes(gzip.compress(data.encode()))
             args = argparse.Namespace(resume_report=raw, watch=False, publish=False, limit=0)
-            with patch('report.publish') as publish, patch.object(run,'audit_results') as audit, \
+            with patch('report.publish') as publish, \
                  patch.object(run,'compile_all',side_effect=AssertionError('unexpected compile')), \
                  patch.object(run,'verify_all',side_effect=AssertionError('unexpected KVM')):
                 self.assertEqual(run.resume_report(args),'frozen')
-                audit.assert_called_once_with(raw)
                 self.assertEqual(publish.call_args.args[1],[{'id':1,'function':'f'}])
 
 

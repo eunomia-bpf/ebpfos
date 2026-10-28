@@ -12,7 +12,7 @@
 #include "../idioms/address_scalar_calls.h"
 #include "../debug_linkage.h"
 #include "../native_import_names.h"
-#include "../indirect_calls/ready.h"
+#include "../scope/callx.h"
 #include "llvm/TargetParser/Triple.h"
 
 namespace component_link {
@@ -21,7 +21,6 @@ namespace component_link {
 // making the helper an independently verified global or changing its body.
 inline bool finalizeSubprograms(llvm::Module &module) {
   using namespace llvm;
-  ebpfos::requireResolvedCalls(module);
   bool changed = Triple(module.getTargetTriple()).isBPF() &&
       ebpfos::canonicalizeLocalSuffixSets(module) != 0;
   if (Triple(module.getTargetTriple()).isBPF())
@@ -35,6 +34,8 @@ inline bool finalizeSubprograms(llvm::Module &module) {
       errs() << "address_scalar_calls " << calls << '\n';
       changed = true;
     }
+  if (Triple(module.getTargetTriple()).isBPF())
+    changed |= ebpfos::scope::preserveCallx(module) != 0;
   changed |= inlineTypedMemoryWriters(module) != 0;
   changed |= ebpfos::finalizeNativeImportNames(module);
   for (Function &function : module) {

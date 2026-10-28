@@ -4,7 +4,7 @@ from tests.toolchain import build
 
 
 def test_scalar_diagnostic(tmp_path):
-    linker = build('component_link/link.cpp', companions=('../ownership/btf_model.cpp',))
+    linker = build('component_link/link.cpp', companions=('btf/btf_model.cpp',))
     source = tmp_path/'source.c'
     source.write_text('long pointed(long *p) { return *p; }\n'
                       'long scalar(long n) { return n + 1; }\n')

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Migrate a closed, by-value object graph. Pointer equality selects a BTF
 // subobject; no pointer bits, offset integers or unchecked addresses are copied.
-#include "../../ownership/btf_model.h"
+#include "../btf/btf_model.h"
 #include "llvm/Support/raw_ostream.h"
 #include <algorithm>
 #include <cctype>

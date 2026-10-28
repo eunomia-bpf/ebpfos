@@ -3,19 +3,9 @@ import unittest
 
 from reachability import Reachability
 from scope_affected import closed_functions
-from scope_measure import complete_source_functions
 
 
 class SourceLoadPolicy(unittest.TestCase):
-    def test_native_field_boundary_is_not_a_complete_source_closure(self):
-        graph={
-            'caller':dict(function='caller',callees='provider',native_callees='',indirect=0),
-            'provider':dict(function='provider',callees='native_field',native_callees='native_field',indirect=0),
-            'leaf':dict(function='leaf',callees='',native_callees='',indirect=0)}
-        rows=[dict(function=name,admitted=True)for name in graph]
-        # The load may use a native field entry, but the headline cannot
-        # remove its source exception or the caller's dependency on it.
-        self.assertEqual(complete_source_functions(rows,graph,{'native_field'}),{'leaf'})
 
     def test_closed_graphs_match_census_reachability(self):
         rng=random.Random(19)

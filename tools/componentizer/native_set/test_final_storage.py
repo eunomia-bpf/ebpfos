@@ -29,6 +29,9 @@ def main():
     run('build-fixture',['clang++-18','-std=c++17','-I'+str(root/'kernel/tools/lib'),'-I'+str(root/'kernel/tools/include'),root/'tools/componentizer/native_set/test_retained_storage.cpp','-l:libbpf.so.1','-lelf','-lz','-o',fixture])
     for case in ['moved','readonly','bss','absent','size','section','ambiguous','stripped']:
      d=r/case;d.mkdir(exist_ok=True);qual='const 'if case=='readonly'else'';init=''if case=='bss'else'={23}';decl=qual+'struct cell retained_anchor'+init+';';source='struct cell {int value;};\n'+decl+'\nint retained_entry(int x){return x+1;}\nint main(void){return *(volatile const int *)&retained_anchor+retained_entry(1);}\n';(d/'before.c').write_text(source);run(case+'-before',['clang-18','-g','-O0','-no-pie',d/'before.c','-o',d/'before']);run(case+'-vocabulary',[fixture,d/'before',d/'types.btf',*(['--const-anchor']if case=='readonly'else[])])
+     vocabulary=bytearray((d/'types.btf').read_bytes())
+     struct.pack_into('<I',vocabulary,20,struct.unpack_from('<I',vocabulary,20)[0]+256)
+     (d/'types.btf').write_bytes(vocabulary+bytes(256))
      prefix='const unsigned char prefix[37]={1};\n'if case=='readonly'else'unsigned char prefix[37]'+(';'if case=='bss'else'={1};')+'\n';current=prefix+source;extra=[]
      if case=='size':current=current.replace('struct cell {int value;}','struct cell {long value;}')
      if case=='section':current=current.replace('retained_anchor={23}','retained_anchor __attribute__((section(".other")))={23}')

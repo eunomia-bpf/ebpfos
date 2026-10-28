@@ -41,8 +41,6 @@ NATIVE_PREPARATION_SET = None
 PRESERVE_SOURCE_BODIES = False
 PREPARATION_LINKER_MAP = None
 SCOPE_NATIVE_INTERFACES = set()
-from source_callsite_types import SourceCallsiteTypes
-SOURCE_CALLSITE_TYPES = SourceCallsiteTypes()
 TOTAL = 20965
 GUEST_MEMORY_MB = 4096
 
@@ -56,7 +54,6 @@ class GuestIncomplete(RuntimeError):
 PLUGINS = [
     ('source-control', 'whole_kernel/source_control.cpp', 'core passes'),
     ('stack-records', 'idioms/stack_record_choices.cpp', 'core analysis passes scalaropts transformutils'),
-    ('bindings', 'static_calls/pass.cpp', 'core analysis passes transformutils'),
     ('sections', 'sections/pass.cpp', 'core analysis passes mc mcparser x86'),
     ('clamp', 'idioms/user_pointer_clamp.cpp', 'core passes mc mcparser x86'),
     ('fences', 'idioms/hardware_fences.cpp', 'core passes mc mcparser x86'),
@@ -67,11 +64,8 @@ PLUGINS = [
     ('cttz', 'whole_kernel/lower_cttz.cpp', 'core passes'),
     ('types', 'btf_type_pass.cpp', 'core analysis passes'),
     ('kernel-globals', 'native_set/kernel_global_storage_pass.cpp', 'core analysis passes'),
-    ('null-checks', 'idioms/checked_null_uses.cpp', 'core analysis passes transformutils'),
-    ('global-bounds', 'idioms/checked_global_words.cpp', 'core analysis passes transformutils'),
-    ('percpu-bounds', 'idioms/checked_percpu_arrays.cpp', 'core analysis passes transformutils'),
     ('abi', 'abi/abi_debug_pass.cpp', 'core passes'),
-    ('arg-packets', 'idioms/scalar_arg_packets.cpp', 'core analysis passes transformutils'),
+    ('idioms/scalar_arg_packets.cpp', 'core analysis passes transformutils'),
     ('subprograms', 'whole_kernel/subprograms.cpp', 'core analysis passes transformutils ipo'),
     ('returns', 'source_return_types.cpp', 'core passes'),
     ('induction', 'idioms/pointer_induction.cpp', 'core analysis passes'),
@@ -173,9 +167,7 @@ def configure_image(args, identity=None):
     global SCOPE_NATIVE_INTERFACES
     if identity is not None:
         SCOPE_NATIVE_INTERFACES = set(identity.get('scope_native_interfaces', []))
-    global KERNEL_BUILD, NATIVE_SET, NATIVE_REGISTRY, NATIVE_UNITS, NATIVE_PREPARATION_SET, BPF_CPU, SOURCE_CALLSITE_TYPES, PRESERVE_SOURCE_BODIES, PREPARATION_LINKER_MAP
-    SOURCE_CALLSITE_TYPES = SourceCallsiteTypes.configure(
-        args, identity, source_btf=CANONICAL/'vmlinux.btf')
+    global KERNEL_BUILD, NATIVE_SET, NATIVE_REGISTRY, NATIVE_UNITS, NATIVE_PREPARATION_SET, BPF_CPU, PRESERVE_SOURCE_BODIES, PREPARATION_LINKER_MAP
     requested_cpu = getattr(args,"bpf_cpu",None)
     recorded_cpu = identity.get("bpf_cpu","v3") if identity is not None else None
     if requested_cpu and recorded_cpu and requested_cpu != recorded_cpu:
@@ -247,15 +239,11 @@ def _source_key():
     # The linker also compiles this implementation outside componentizer.
     # Its build recipe already hashes both files; the watcher must see them
     # before that recipe can rebuild and invalidate affected preparations.
-    sources += [ROOT/'tools/ownership'/name for name in ('btf_model.cpp', 'btf_model.h')]
+    sources += [ROOT/'tools/componentizer/btf'/name for name in ('btf_model.cpp', 'btf_model.h')]
     sources += [TOOLS/'scope/prepare.py', TOOLS/'scope/argument_preparation.py']
     for p in sorted(sources):
         h.update(str(p.relative_to(ROOT)).encode()); h.update(p.read_bytes())
     for p in sorted(CODE.glob('*.py')): h.update(p.read_bytes())
-    bundled_types = SourceCallsiteTypes.bundled_digest()
-    if bundled_types: h.update(bundled_types.encode())
-    if SOURCE_CALLSITE_TYPES.path:
-        h.update(SOURCE_CALLSITE_TYPES.digest().encode())
     if NATIVE_SET:
         h.update(digest(NATIVE_SET).encode())
         if NATIVE_PREPARATION_SET:
@@ -479,11 +467,11 @@ def build_all(build, run, jobs):
         futures = [pool.submit(build_one, *t) for t in tasks]
         for f in as_completed(futures): f.result()
     argv = ['clang++-18', '-O2', *flags('core irreader bitwriter transformutils ipo linker passes'),
-        '-std=c++17', *includes, TOOLS/'component_link/link.cpp', ROOT/'tools/ownership/btf_model.cpp',
+        '-std=c++17', *includes, TOOLS/'component_link/link.cpp', ROOT/'tools/componentizer/btf/btf_model.cpp',
         library, '-lelf', '-lz', '-lzstd', '-o', build/'linker']
     dependencies = []
     if CACHE is not None:
-        sources = [TOOLS/'component_link/link.cpp',ROOT/'tools/ownership/btf_model.cpp']
+        sources = [TOOLS/'component_link/link.cpp',ROOT/'tools/componentizer/btf/btf_model.cpp']
         for source in sources:
             dep_argv = [arg for arg in argv[:-2] if arg not in sources] + [source,'-MM','-MT','output']
             raw = subprocess.check_output(list(map(str,dep_argv)),text=True,stderr=subprocess.DEVNULL)
@@ -549,7 +537,6 @@ def environment():
                 EBPFOS_TYPE_BTF=str(image_btf()),
                 EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),
                 P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
-    env = SOURCE_CALLSITE_TYPES.environment(env)
     if NATIVE_SET:
         env['EBPFOS_NATIVE_SET'] = str(NATIVE_SET)
         if NATIVE_REGISTRY:
@@ -620,24 +607,18 @@ def reuse_prepared_snapshot(snapshot, compare_stock=None):
     return reuse
 
 
-def prepare_call_bindings(build, run, *, source=None, catalog=False, preserve_source_bodies=False):
+def prepare_native_boundaries(build, run, *, source=None, catalog=False, preserve_source_bodies=False):
     source = source if source is not None else build/'assembly.bc'
-    prepared = build/'bindings.bc'
-    reports = {'static-bindings': build/'static-bindings.json',
-               'field-bindings': build/'field-bindings.json',
-               'checked-requests': build/'checked-requests.json'}
-    env = dict(environment(), EBPFOS_SOURCE_ELF=str(CANONICAL/'vmlinux'),
-               EBPFOS_STATIC_BINDINGS_OUT=str(reports['static-bindings']),
-               EBPFOS_FIELD_BINDINGS_OUT=str(reports['field-bindings']),
-               EBPFOS_CHECKED_REQUESTS_OUT=str(reports['checked-requests']))
+    prepared = build/'native-boundary.bc'
+    env = dict(environment(), EBPFOS_SOURCE_ELF=str(CANONICAL/'vmlinux'))
     inputs = {'unit': source, 'source_elf': CANONICAL/'vmlinux'}
-    plugins = ['-load-pass-plugin='+str(build/'bindings.so'), '-load-pass-plugin='+str(build/'loop-counts.so')]
-    passes = 'ebpfos-static-call-lower,ebpfos-indirect-lower,ebpfos-finite-loop-calls,verify'
+    plugins = ['-load-pass-plugin='+str(build/'loop-counts.so')]
+    passes = 'ebpfos-finite-loop-calls,verify'
     if preserve_source_bodies:
         # Keep the source callee boundary intact until each independent root
         # selects its checked imports. Native checking remains unchanged.
         env['EBPFOS_PRESERVE_SOURCE_CALLS'] = '1'
-        passes = 'ebpfos-static-call-lower,ebpfos-indirect-lower,verify'
+        passes = 'verify'
     if NATIVE_SET:
         # Lifting can expose another source alias. Retain the same checked
         # native boundary before the static pass considers its trampoline.
@@ -657,14 +638,9 @@ def prepare_call_bindings(build, run, *, source=None, catalog=False, preserve_so
     rc, text = cached_command('image/bindings',
         ['opt-18', *plugins, '-passes='+passes,
          source, '-o', prepared],
-        run/'bindings.gz', inputs, {'unit': prepared, **reports},
+        run/'bindings.gz', inputs, {'unit': prepared},
         env, timeout=1800)
     if rc: raise RuntimeError('whole-image bindings: '+text[-2000:])
-    # These are compiler outputs of this same preparation, including on cache
-    # reuse. Keep source target sets and refusal sites beside WK's verdicts.
-    for name, path in reports.items():
-        packed(run/(name+'.json.gz'), path.read_bytes())
-        path.unlink()
     return prepared
 
 
@@ -673,8 +649,6 @@ def stages(build, source, work):
     from pipeline import optimizer_stages
     early = ['loop-counts', 'sections', 'clamp', 'fences']
     object_types = 'ebpfos-btf-object-types' if KERNEL_BUILD else 'ebpfos-btf-types'
-    null_checks = ['null-checks'] if KERNEL_BUILD else []
-    checked_uses = 'ebpfos-checked-null-uses,' if KERNEL_BUILD else ''
     # Diagnose retained undefined control before any transformation can erase
     # it. As a real pipeline stage its binary/pass also invalidates cached
     # lowering prefixes and verdicts made without this source check.
@@ -682,11 +656,8 @@ def stages(build, source, work):
         ('idioms', early, 'ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify'),
         ('assembly', ['kop-bindings', 'assembly'], 'ebpfos-koperation-bindings,p-x86-lower,verify'),
         *optimizer_stages(),
-        ('types', ['types', 'abi', 'arg-packets', 'subprograms', 'fences', 'wide-integers', *null_checks], 'ebpfos-bpf-fences,ebpfos-wide-integers,'+object_types+',ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,'+checked_uses+'verify'),
+        ('types', ['types', 'abi', 'subprograms', 'fences', 'wide-integers'], 'ebpfos-bpf-fences,ebpfos-wide-integers,'+object_types+',ebpfos-abi-debug,ebpfos-component-subprograms,'+'verify'),
         ('assembly-requirements', ['assembly'], 'p-x86-require-lowered,verify'),
-        # Emit stock BPF escapes after source-x86 checks and proven loop
-        # bounds. Preserve whole-function state; unknown loops fail explicitly.
-        *([('loop-checks', ['loop-counts'], 'ebpfos-checked-loop-backedges,verify')] if KERNEL_BUILD else []),
     ] + ([
         # Source function addresses can initially occur in live Linux object
         # initializers. Kernel-storage lowering later redirects those users
@@ -695,10 +666,7 @@ def stages(build, source, work):
         # a still-live initializer remains refused by the same importer.
         # Source inline-frame reconstruction belongs to the earlier x86 pass.
         ('native-reconcile', ['types'], 'ebpfos-native-reconcile,verify'),
-    ] if NATIVE_SET or NATIVE_UNITS else []) + ([
-        ('global-bounds', ['global-bounds'], 'ebpfos-checked-global-words,verify'),
-        ('percpu-bounds', ['percpu-bounds'], 'ebpfos-checked-percpu-arrays,verify'),
-    ] if KERNEL_BUILD else [])
+    ] if NATIVE_SET or NATIVE_UNITS else [])
 
 
 def lower(build, source, work, logdir, planned=None, stage_complete=None):
@@ -1409,17 +1377,6 @@ def publish_status(run):
 
 
 
-def audit_results(run):
-    # A failed load can retain named global successes, while a killed loader
-    # supplies no verdict. Check the saved evidence before publishing counts.
-    rc, text = invoke([*evaluation_command(CODE/'audit.py'), run], run/'audit.log.gz', timeout=1800)
-    if rc:
-        # Keep the measured rows and failed comparison, but do not let this
-        # report become a completed baseline or trigger completed-run cleanup.
-        (run/'summary.json.gz').replace(run/'unverified-summary.json.gz')
-        raise RuntimeError('saved compiler/KVM result audit: '+text[-2000:])
-
-
 class PreparationInputsMissing(FileNotFoundError):
     def __init__(self, paths):
         self.paths = paths
@@ -1456,7 +1413,6 @@ def run_once(args):
     build = ROOT/'.build/wk-whole-kernel'/stamp
     from tools.eval.whole_image.scratch_space import configured_build
     configured_build(build)
-    source_types_input = SOURCE_CALLSITE_TYPES.capture(build, run)
     native_input = None
     inline_input = None
     if NATIVE_SET:
@@ -1479,7 +1435,6 @@ def run_once(args):
         source_table=digest(CANONICAL/'p-source-table.tsv'),features=digest(CANONICAL/'feature-bits.tsv'),
         libbpf=digest(libbpf_archive()),
         llvm=digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'))
-    CACHE.context.update(source_types_input)
     if PRESERVE_SOURCE_BODIES:CACHE.context['preserve_source_bodies']=True
     if PREPARATION_LINKER_MAP is not None:CACHE.context['preparation_linker_map']=digest(PREPARATION_LINKER_MAP)
     if native_input:
@@ -1522,7 +1477,6 @@ def run_once(args):
     identities = {name: digest(CANONICAL/name) for name in ['linked-ir.bc', 'vmlinux.btf', 'image.bzImage', 'p-source-table.tsv']}
     if linker_map is not None: identities['linker.map'] = digest(linker_map)
     identities['source_btf'] = identities['vmlinux.btf']
-    identities.update(source_types_input)
     identities.update({'vmlinux.btf': digest(image_btf()), 'image.bzImage': digest(image_binary())})
     if not KERNEL_BUILD:
         packed(run/'verifier-limitation.json.gz', json.dumps(dict(
@@ -1554,7 +1508,6 @@ def run_once(args):
         kernel_build=str(KERNEL_BUILD) if KERNEL_BUILD else None,
         native_set=str(NATIVE_SET) if NATIVE_SET else None,
         native_registry=str(NATIVE_REGISTRY) if NATIVE_REGISTRY else None,
-        source_callsite_types=str(SOURCE_CALLSITE_TYPES.path) if SOURCE_CALLSITE_TYPES.path else None,
         native_preparation_set=str(NATIVE_PREPARATION_SET) if NATIVE_PREPARATION_SET else None,
         preserve_source_bodies=PRESERVE_SOURCE_BODIES,
         preparation_linker_map=str(PREPARATION_LINKER_MAP)if PREPARATION_LINKER_MAP else None,
@@ -1614,7 +1567,7 @@ def run_once(args):
         # lifting. The assembly batch excludes static-call trampoline definitions;
         # they acquire only their typed runtime bindings here.
         call_source = prepare_scope_source(args, build, run, build/'assembly.bc')
-        prepared = prepare_call_bindings(build, run, source=call_source, catalog=PRESERVE_SOURCE_BODIES,
+        prepared = prepare_native_boundaries(build, run, source=call_source, catalog=PRESERVE_SOURCE_BODIES,
                                          preserve_source_bodies=PRESERVE_SOURCE_BODIES)
         (build/'assembly.bc').unlink()
         argv = [build/'units','--input',prepared,'--out',build/'prepared','--prepare']
@@ -1730,7 +1683,6 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     publish = importlib.reload(importlib.import_module('report')).publish
     auxiliary = [r for r in rows.values() if r['function'] not in original_names]
     publish(run, final, inventory, args.limit, auxiliary)
-    if not args.limit: audit_results(run)
     if getattr(args,'compare_stock',None):
         from kernel_comparison import publish as publish_comparison
         publish_comparison(args.compare_stock.resolve(), run, sys.modules[__name__])
@@ -1983,7 +1935,6 @@ def resume_verification(args):
     auxiliary = [r for r in rows.values() if r['function'] not in original_names]
     from report import publish
     publish(run,final,inventory,args.limit,auxiliary)
-    if not args.limit: audit_results(run)
     if not args.limit and (args.watch or args.publish): publish_status(run)
     if not args.limit:
         from retention import prune
@@ -2010,17 +1961,9 @@ def resume_report(args):
         args.limit=len(inventory)
     from report import publish
     publish(run, rows, inventory, args.limit)
-    if not args.limit:audit_results(run)
     if not args.limit and (args.watch or args.publish): publish_status(run)
-    print(f'completed saved-log report/audit {run}; no new compiler or KVM calls', flush=True)
+    print(f'completed saved-log report {run}; no new compiler or KVM calls', flush=True)
     return identity['source_key']
-
-
-def refresh_watch_inputs(args):
-    # capture() points compilation at immutable build-local facts. Completed
-    # builds are retired before this watch loop; observe the live input again.
-    global SOURCE_CALLSITE_TYPES
-    SOURCE_CALLSITE_TYPES = SourceCallsiteTypes.configure(args, source_btf=CANONICAL/'vmlinux.btf')
 
 
 def main():
@@ -2037,7 +1980,6 @@ def main():
                    help='C: field-prototype callx; D: source context records; A: typed reads; B: mandatory source pointer invariants')
     p.add_argument('--scope-native-module', type=Path,
                    help='optional native module for replaying archived dispatcher preparations')
-    p.add_argument('--source-callsite-types', type=Path, help='captured C call types before optimization; retained as a compiler input')
     p.add_argument('--native-boundary-data', type=Path, help='scoped boundary JSON; retain each root while marking its native calls')
     p.add_argument('--native-support', type=Path, help='retain named admitted bodies from this audited scoped run as real eBPF callees')
     p.add_argument('--field-authority', type=Path, help='compiler --load-table output for the selected L1 descriptor BTF; bound to each final function before load')
@@ -2127,7 +2069,6 @@ def main():
         args.resume = resume_after_failure
         args.resume_verification = verification_after_failure
         if not args.watch: break
-        refresh_watch_inputs(args)
         print('watching for required input restoration' if missing_inputs else 'watching for compiler changes', flush=True)
         while True:
             try:

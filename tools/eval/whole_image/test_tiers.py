@@ -16,7 +16,7 @@ class TiersTest(unittest.TestCase):
         self.assertEqual(tier(dict(verifier_scope_options=['B', 'A', 'B'])), 'A+B')
 
     def test_partial_options_survive_projection_without_changing_complete_groups(self):
-        with tempfile.TemporaryDirectory(dir='/var/tmp/ebpfos-p') as directory:
+        with tempfile.TemporaryDirectory(dir='/var/tmp') as directory:
             root=Path(directory);source=root/'source.gz';frozen=root/'frozen.gz'
             rows=[dict(function='partial', compiled=True, admitted=True,
                        verifier_scope_options=None, verifier_tier_complete=False,

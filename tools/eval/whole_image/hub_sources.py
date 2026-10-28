@@ -12,17 +12,16 @@ import subprocess
 import tempfile
 
 
-PREFIXES = ('tools/componentizer', 'tools/ownership',
+PREFIXES = ('tools/componentizer', 'tools/componentizer/btf',
             'tools/eval', 'experiments/wk-whole-kernel', 'experiments/p-asm-files',
             'tools/kvm_guest', 'tools/kvm_guest.py')
 SOURCE_SUFFIXES = {'.c', '.cc', '.cpp', '.h', '.inc', '.def'}
-SOURCE_DATA = frozenset({'tools/eval/whole_image/source-callsite-types.json',
-                         'experiments/wk-whole-kernel/source-callsite-types.json'})
+SOURCE_DATA = frozenset()
 # These are execution/pass inputs, not inputs to compiling the host tools.
 # Compiler/shared LLVM, libbpf, argv, source/header and library bytes remain.
 HOST_BUILD_UNCONSUMED = frozenset({'image', 'btf', 'ir', 'source_btf',
     'source_table', 'features', 'native_set', 'preparation_native_set',
-    'native-inline.bc', 'source-callsite-types'})
+    'native-inline.bc'})
 
 
 @dataclass(frozen=True)

@@ -98,7 +98,7 @@ def main():
             '-I'+str(root/'kernel/tools/include'),fixture/'run_shift_bounds.c',
             args.libbpf.resolve() if args.libbpf else '-lbpf','-lelf','-lz','-lzstd','-o',out/'loader'])
         sys.path.insert(0,str(root))
-        from runtime.link.pipeline import guest
+        from tools.kvm_guest import guest
         files={'loader':out/'loader','before.o':out/'guest.o','after.o':out/'guest-bounded.o'}
         launch=''
         for label in ['before','after']:

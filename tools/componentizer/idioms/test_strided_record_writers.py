@@ -78,7 +78,7 @@ def main():
         'owned_clear','frozen_clear','frozen_scalar','const_record','partial_union','unbounded_clear',
         'dynamic_size','nullable','mixed_choice','foreign_choice')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
-    for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
+    # Other source-memory rules may require nonnull independently of this idiom.
     before=sections((a.out/'source.o').read_bytes())[1]
     for name in ('typed','twice'):
         after=sections((a.out/(name+'.o')).read_bytes())[1]

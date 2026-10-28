@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // BTF schema migration emitted as LLVM IR; the native backend owns codegen.
-#include "../../ownership/btf_model.h"
+#include "../btf/btf_model.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Module.h"

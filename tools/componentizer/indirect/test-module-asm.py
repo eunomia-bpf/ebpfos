@@ -25,16 +25,13 @@ def main():
     subprocess.run([work / 'check', work / 'fixture.bc', work / 'execute.bc'], check=True)
     subprocess.run(['clang', work / 'execute.bc', '-o', work / 'execute'], check=True)
     subprocess.run([work / 'execute'], check=True)
-    shutil.copy2(build('static_calls/pass.cpp', plugin=True), work / 'static.so')
     subprocess.run(['clang', '-target', 'x86_64-linux-gnu', '-O2', '-g', '-emit-llvm', '-c',
                     HERE / 'fixtures/module_asm.c', '-o', work / 'debug-source.bc'], check=True)
     subprocess.run(['clang-18', '-g', '-O1', '-c', HERE / 'fixtures/module_asm.c', '-o', work / 'types.o'], check=True)
     subprocess.run(['pahole', '-J', work / 'types.o'], check=True)
-    environment = dict(os.environ, EBPFOS_STATIC_CALL_BTF=str(work / 'types.o'), EBPFOS_STATIC_CALL_OUT=str(work / 'calls.json'))
-    subprocess.run(['opt', '-load-pass-plugin=' + str(work / 'static.so'),
-                    '-load-pass-plugin=' + str(work / 'module_asm.so'),
-                    '-passes=ebpfos-static-call-lower,ebpfos-module-asm-return,verify',
-                    work / 'debug-source.bc', '-o', work / 'debug-whole.bc'], check=True, env=environment)
+    subprocess.run(['opt', '-load-pass-plugin=' + str(work / 'module_asm.so'),
+                    '-passes=ebpfos-module-asm-return,verify',
+                    work / 'debug-source.bc', '-o', work / 'debug-whole.bc'], check=True)
     subprocess.run([work / 'check', '--debug-fixture', work / 'debug-whole.bc',
                     work / 'debug-execute.bc'], check=True)
     subprocess.run(['llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',

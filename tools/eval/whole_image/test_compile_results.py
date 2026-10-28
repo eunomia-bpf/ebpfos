@@ -68,10 +68,9 @@ class TerminalCompilation(unittest.TestCase):
                  patch.object(run,'NATIVE_SET',native),patch.object(run,'NATIVE_UNITS',None), \
                  patch.object(run,'KERNEL_BUILD',None):
                 stages=run.stages(self.root,None,None)
-            self.assertEqual(stages[0][0],'check-scope')
-            self.assertEqual(stages[1],
+            self.assertEqual(stages[0],
                 ('source-control',['source-control'],'ebpfos-source-control,verify'))
-            self.assertEqual(stages[2][0],'native-boundary'if native else'idioms')
+            self.assertEqual(stages[1][0],'native-boundary'if native else'idioms')
 
     def test_late_native_inline_handoff_invalidates_its_old_failure_only(self):
         self.runner.stages = lambda *_: [('early', ['early'], 'first,verify'),

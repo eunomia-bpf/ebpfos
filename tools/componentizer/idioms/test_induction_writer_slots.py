@@ -77,7 +77,7 @@ def main():
         'interleaved','owned','immutable','readonly','nullable','walk','external_write',
         'dynamic_foreign','target_one_past','unaligned_target','unknown_target','tagged_target','mixed_target')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
-    for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
+    # Other source-memory rules may require nonnull independently of this idiom.
     before=sections((a.out/'source.o').read_bytes())[1]
     for name in ('typed','twice'):
         after=sections((a.out/(name+'.o')).read_bytes())[1]

@@ -65,7 +65,7 @@ class PipelineRecovery(unittest.TestCase):
                      patch.object(run,'image_btf',return_value=root/'image.btf'), \
                      patch.object(run,'native_inline_ir',return_value=None), \
                      patch.object(run,'cached_command',side_effect=command):
-                    run.prepare_call_bindings(build,root/str(catalog),catalog=catalog)
+                    run.prepare_native_boundaries(build,root/str(catalog),catalog=catalog)
                 passes=next(x.removeprefix('-passes=') for x in commands[0] if x.startswith('-passes='))
                 self.assertEqual(passes.split(',')[0],expected)
                 self.assertEqual(passes.split(',')[-2:], [expected,'verify'])
@@ -106,10 +106,10 @@ class PipelineRecovery(unittest.TestCase):
                     stage=next(s for s in run.stages(None,None,None) if s[0]=='types')
                     self.assertIn(expected,stage[2].split(','))
                     self.assertNotIn('ebpfos-checked-null-uses',stage[2].split(','))
-                    self.assertEqual('null-checks' in stage[1],kernel is not None)
+                    self.assertNotIn('null-checks',stage[1])
         frozen=[['types',[],'historical-btf']]
         with patch.object(run,'FROZEN_STAGES',frozen),patch.object(run,'KERNEL_BUILD',Path('/l1')):
-            self.assertEqual(run.stages(None,None,None)[1:],[tuple(s) for s in frozen])
+            self.assertEqual(run.stages(None,None,None),frozen)
 
     def test_saved_late_stage_failure_survives_recovery(self):
         # A new diagnostic pass ran after types, before codegen. Recovery
@@ -147,7 +147,7 @@ class PipelineRecovery(unittest.TestCase):
             try:
                 run.FROZEN_STAGES=recorded_stages(root,{})
                 actual=run.stages(Path('/new-build'),None,None)
-                self.assertEqual(actual[1:],[tuple(s) for s in expected])
+                self.assertEqual(actual,expected)
                 self.assertNotIn('wide-integers',str(actual))
             finally: run.FROZEN_STAGES=current
             # New metadata preserves this recipe without reopening old logs.

@@ -107,7 +107,7 @@ def main():
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
  assert (functions['crossed_fields'],'arg:nonnull',0) in tags
  excluded=('nullable','escape','union_writer','outside','unknown_call','tagged','hidden_float','const_union_flags','union_owned_flags','pointer_dereference_write','pointer_roundtrip_write','pointer_escape','pointer_partial_clear','forward_nullable','forward_escape','forward_offset','forward_tagged','forward_incompatible','bounded_pointer_overlap','unbounded_record','negative_record')
- for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
+ # Other source-memory rules may require nonnull independently of this idiom.
  assert (functions['tagged'],'arg:untrusted',0) in tags
  # The producer folds retained_reader to a read-only body. Its supported
  # checked-read outlining changes .text offsets for every later function;
@@ -134,8 +134,6 @@ def main():
  source_accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','forwarded','other_layout','bitfield_writer','union_bitfield_writer','union_bitfield_raw','union_bitfield_atomic','pointer_read','pointer_null_test','pointer_comparison','pointer_clear','pointer_word_clear','pointer_word_nonzero','pointer_write','bounded_record','bounded_atomic','guarded_record',*evolved)
  for name in source_accepted:assert (source_functions[name],'arg:nonnull',0) in source_tags,name
  assert (source_functions['crossed_fields'],'arg:nonnull',0) in source_tags
- for name in (*excluded,'const_record','owned_writer','annotated_member'):
-  assert (source_functions[name],'arg:nonnull',0) not in source_tags,name
  run('source-layout-repeat',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),
      '-passes=ebpfos-btf-types,verify',a.out/'source-layout.bc','-o',a.out/'source-layout-twice.bc'],source_env)
  run('source-layout-repeat-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',

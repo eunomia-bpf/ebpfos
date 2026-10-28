@@ -27,7 +27,7 @@ WRAPPERS = {
     'value': SAVE + ['call with_result'] + RESTORE + ['retq'],
     'noreturn': SAVE + ['call never_returns'] + RESTORE + ['retq'],
     'unknown': SAVE + ['call absent'] + RESTORE + ['retq'],
-    'mutable': SAVE + ['call effect'] + RESTORE + ['retq'],
+    '__SCT__mutable': SAVE + ['call effect'] + RESTORE + ['retq'],
     'ret_pop': SAVE + ['call effect'] + RESTORE + ['retq $8'],
 }
 
@@ -56,8 +56,7 @@ def fixture():
  %r = add i64 %v, {'%out' if name == 'live' else '%x'}
  ret i64 %r
 }}''')
-    lines += ['!0 = !{!"rsp"}', '!ebpfos.static.calls = !{!1}',
-              '!1 = !{!"mutable", !"key", !2}', '!2 = !{}']
+    lines += ['!0 = !{!"rsp"}']
     return '\n'.join(lines)
 
 HARNESS = r'''

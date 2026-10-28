@@ -19,7 +19,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 import run as runner
 from scope_object_report import code_sections
-from source_callsite_types import SourceCallsiteTypes
 
 
 def save(path, value):
@@ -91,7 +90,6 @@ def main():
         native_set = config.get('native_set_'+mode)
         runner.NATIVE_SET = Path(native_set) if native_set else None
         build = Path(config['compiler_'+mode])
-        runner.SOURCE_CALLSITE_TYPES = SourceCallsiteTypes(build/'source-callsite-types.json')
         retained_inputs = config.get('extracted_inputs_'+mode)
         inputs = Path(retained_inputs) if retained_inputs else work/('inputs-'+mode)
         inputs.mkdir(exist_ok=True)

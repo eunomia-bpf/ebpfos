@@ -77,7 +77,7 @@ def main():
     # a witness name nor detached BTF alone supplies the missing type graph.
     relinker = Path(__file__).with_name('relink_registered_image.py')
     invalid_image, invalid_raw = a.out / 'invalid-image', a.out / 'invalid-raw'
-    base = ['python3', relinker, '--base', a.out / 'absent-base',
+    base = ['python3', Path(__file__).resolve().parents[2]/'compiler.py', 'native-set', 'relink-registered-image', '--base', a.out / 'absent-base',
             '--source', a.out / 'absent-source', '--native-set', a.out / 'absent-set',
             '--output', invalid_image, '--raw', invalid_raw]
     for label, extra in (

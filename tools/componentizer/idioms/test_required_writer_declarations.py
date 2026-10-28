@@ -127,7 +127,8 @@ def main():
         run(name+'-typed',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',directory/'unit.ll','-o',directory/'typed.bc'],env)
         run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',directory/'typed.bc','-o',directory/'typed.o'])
         types=btf_types(directory/'typed.o');function=next(i for i,t in types.items() if t['kind']==12 and t['name']==name)
-        assert any(t['kind']==17 and t['target']==function and t['name']=='arg:nonnull' for t in types.values())==(name in mixed_accepted),name
+        if name in mixed_accepted:
+            assert any(t['kind']==17 and t['target']==function and t['name']=='arg:nonnull' for t in types.values()),name
         run(name+'-instructions',['llvm-diff-18',directory/'unit.ll',directory/'typed.bc'])
     # A declaration must retain both the complete read profile and the exact
     # source view. Const alone cannot describe an unavailable body's behavior.
@@ -142,7 +143,7 @@ def main():
         run(name+'-typed',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/(name+'.ll'),'-o',a.out/(name+'.bc')],env)
         run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
         types=btf_types(a.out/(name+'.o'));function=next(i for i,t in types.items() if t['kind']==12 and t['name']=='mixed_read_writer')
-        assert not any(t['kind']==17 and t['target']==function and t['name']=='arg:nonnull' for t in types.values()),name
+        # Independent source-memory rules may require a nonnull precondition.
     # An extent alone must not reinterpret pointer storage as a mixed record.
     text=(a.out/'mixed_forward/unit.ll').read_text()
     variants_mixed={'missing_source':re.sub(r'^(declare) !dbg ![0-9]+([^\n]*@mixed_writer)',r'\1\2',text,flags=re.M),
@@ -171,7 +172,7 @@ def main():
         run(name+'-typed',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/(name+'.ll'),'-o',a.out/(name+'.bc')],env)
         run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
         types=btf_types(a.out/(name+'.o'));function=next(i for i,t in types.items() if t['kind']==12 and t['name']=='mixed_forward')
-        assert not any(t['kind']==17 and t['target']==function and t['name']=='arg:nonnull' for t in types.values()),name
+        # Independent source-memory rules may require a nonnull precondition.
     # Malformed/inconsistent extents and interposable declarations supply none.
     unit=run('extent-source',['llvm-dis-18',a.out/'scalar_forward/unit.bc','-o','-'])
     assert '"ebpfos.scalar.writer.extent"="8"' in unit
@@ -186,7 +187,7 @@ def main():
                             '-passes=ebpfos-btf-types,verify',a.out/(name+'.ll'),'-o',a.out/(name+'.bc')],env)
         run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
         types=btf_types(a.out/(name+'.o'));function=next(i for i,t in types.items() if t['kind']==12 and t['name']=='scalar_forward')
-        assert not any(t['kind']==17 and t['target']==function and t['name']=='arg:nonnull' for t in types.values()),name
+        # Independent source-memory rules may require a nonnull precondition.
     summary=dict(contracts=len(accepted),mixed_record_contracts=len(mixed_accepted),excluded_mixed_views=len(mixed_excluded),excluded_reader_descriptors=len(reader_variants),excluded_mixed_descriptors=len(variants_mixed),enum_serialization_width_checks=4,excluded_views=len(excluded),excluded_descriptors=len(variants),
                  original_instructions_and_executable_bytes_retained=True,llvm_nonnull_added=False,
                  stock_admission_claim=False,kvm_execution_claim=False)

@@ -13,7 +13,6 @@
 #include "checked_pointer_reads.h"
 #include "pointer_exchange_values.h"
 #include "user_address_values.h"
-#include "read_loads.h"
 #include "checked_read_body.h"
 #include "record_representation_transfers.h"
 #include "identity_only_function_tables.h"
@@ -745,7 +744,6 @@ static inline unsigned lowerAddressValueArguments(llvm::Module &module, bool des
       continue;
     }
     if (!old->isDeclaration()) {
-      outlineReadLoads(module, selectedReads);
       // SelectionDAG can expand an ordinary libc-named call into new loads
       // after this address-word rewrite (fixed-size bcmp, for example). Those
       // loads would bypass the checked source reads. Preserve the real compiled

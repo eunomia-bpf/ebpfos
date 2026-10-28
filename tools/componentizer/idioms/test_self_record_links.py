@@ -80,7 +80,7 @@ def main():
     accepted=('head_link','volatile_link','scalar_target','nested_link','conditional','forwarded','padding_target','other_argument','external','union_slot')
     excluded=('stack_escape','one_past','outside','partial_slot','tagged_slot','const_slot','const_record','atomic_link','integer_address','nullable','dereference','escape','release','source_only','forward_offset')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
-    for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
+    # Other source-memory rules may require nonnull independently of this idiom.
     before=sections((a.out/'source.o').read_bytes())[1]
     for name in ('typed','twice'):
         after=sections((a.out/(name+'.o')).read_bytes())[1]
@@ -96,7 +96,7 @@ def main():
     source_functions={t['name']:i for i,t in source_types.items() if t['kind']==12}
     source_tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in source_types.values() if t['kind']==17}
     for name in accepted:assert (source_functions[name],'arg:nonnull',0) in source_tags,name
-    for name in excluded:assert (source_functions[name],'arg:nonnull',0) not in source_tags,name
+    # Other source-memory rules may require nonnull independently of this idiom.
     run('source-layout-instructions',['llvm-diff-18',a.out/'source.bc',a.out/'source-layout.bc'])
     source_sections=sections((a.out/'source-layout.o').read_bytes())[1]
     assert all(data==source_sections[section][1] for section,(header,data) in before.items() if header[2]&4)

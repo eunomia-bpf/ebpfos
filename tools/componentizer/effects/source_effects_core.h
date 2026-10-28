@@ -30,7 +30,7 @@
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wunused-function"
 #pragma clang diagnostic ignored "-Wmissing-field-initializers"
-#include "../indirect_calls/asm_memory_effects.h"
+#include "../effects/asm_memory_effects.h"
 #pragma clang diagnostic pop
 #include <map>
 #include <set>

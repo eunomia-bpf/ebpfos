@@ -15,13 +15,6 @@ struct KernelGlobalStorage : PassInfoMixin<KernelGlobalStorage> {
     if(!path)report_fatal_error("kernel storage requires matching-image BTF");
     ImageTypes types(path,module.getDataLayout());
     if(!types.image.data)report_fatal_error(Twine(types.image.error));
-    // Legacy images lack the scalar/pointer storage representation. Preserve
-    // their recorded recipes; the typed image enables this mechanism once
-    // for every source unit, without a per-function selection or allowlist.
-    if(!ebpfos::native_set::hasKernelStorageViews(types.image)) {
-      outs()<<"{\"native_kernel_storage\":false}\n";
-      return PreservedAnalyses::all();
-    }
     auto bindings=ebpfos::native_set::importTypedKernelGlobals(module,types,path,
         [&](Type *value,unsigned id){return x86_effects::matchesStorage(types,value,id);});
     auto failures=ebpfos::native_set::unboundKernelStorage(module);

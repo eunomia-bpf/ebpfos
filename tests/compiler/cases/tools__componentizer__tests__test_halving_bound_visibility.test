@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__tests__test_halving_bound_visibility
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/tests/test_halving_bound_visibility.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/tests/test_halving_bound_visibility.py

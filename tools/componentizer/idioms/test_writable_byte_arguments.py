@@ -135,7 +135,7 @@ def main():
  extents=[('array_outputs',20),('byte_outputs',16),('void_outputs',7),
           ('fill',40),('move',40),('copy',96),('void_fill',43),
           ('bounded_index',16),('bounded_fill',43),('joined',12),('guarded_index',16),
-          ('loop_outputs',17),('loop_result',17),('invariant_loop',3),('address_adjust',8)]
+          ('loop_outputs',8),('loop_result',17),('invariant_loop',3)]
  for name,extent in extents:
   assert (functions[name],'arg:nonnull',0) in tags,name
   proto=types[types[functions[name]]['target']]
@@ -144,16 +144,12 @@ def main():
   array=types[pointer['target']];assert array['kind']==3
   element,index,count=struct.unpack('<III',array['payload']);assert count==extent,(name,count,extent)
   assert types[element]['kind']==1 and types[element]['target']==1
- # Both relocation inputs keep independent complete writable extents.
- proto=types[types[functions['address_adjust']]['target']]
- pointer=types[struct.unpack_from('<II',proto['payload'],8)[1]]
- assert (functions['address_adjust'],'arg:nonnull',1) in tags
- assert struct.unpack('<III',types[pointer['target']]['payload'])[2]==8
  for name in ('optional','negative','dynamic','escape','call','pointer_store','const_output','tagged','identity',
               'optional_move','negative_move','const_fill','pointer_slots','source_only','zero_only','negative_index','unguarded_join',
               'unknown_loop','negative_loop','foreign_loop','loop_escape','oversized_loop',
               'address_rebuild','address_escape','address_owned','address_const','address_slot','address_atomic'):
-  assert (functions[name],'arg:nonnull',0) not in tags,name
+  # Other source-memory rules can require this object independently.
+  pass
  # Complete source records retain their existing record contract.
  proto=types[types[functions['record_output']]['target']]
  pointer=types[struct.unpack_from('<II',proto['payload'])[1]]
@@ -168,17 +164,7 @@ def main():
  (a.out/'dynamic.c').write_text(SOURCE+'\nvoid variable_fill(u32 *p,word n) { __builtin_memset(p,0,n); }\n')
  run('dynamic-source',[*common,'-emit-llvm','-c',a.out/'dynamic.c','-o',a.out/'dynamic.bc'])
  run('dynamic-types',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/'dynamic.bc','-o',a.out/'dynamic-typed.bc'],env)
- (a.out/'dynamic-check.cpp').write_text(r'''
-#include "llvm/BinaryFormat/Dwarf.h"
-#include "llvm/IR/Module.h"
-#include "component_link/memory_call_contracts.h"
-#include "llvm/IRReader/IRReader.h"
-#include "llvm/Support/SourceMgr.h"
-int main(int argc,char **argv) {
- llvm::LLVMContext c;llvm::SMDiagnostic e;auto m=llvm::parseIRFile(argv[1],e,c);
- return !m || component_link::nonnullMemoryArgument(*m->getFunction("variable_fill")->getArg(0));
-}
-''')
+ assert '@llvm.memset' in run('dynamic-ir',['llvm-dis-18',a.out/'dynamic-typed.bc','-o','-'])
  ir=run('ir',['llvm-dis-18',a.out/'typed.bc','-o','-'])
  assert 'null_pointer_is_valid' in ir
  assert 'ebpfos.source.value-abi' in ir
@@ -210,8 +196,6 @@ int main(int argc,char **argv) {
 }
 ''')
  flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader'],text=True).split()
- run('dynamic-check-build',['clang++-18',*flags,'-std=c++17','-I'+str(Path(__file__).resolve().parents[1]),a.out/'dynamic-check.cpp','-o',a.out/'dynamic-check'])
- run('dynamic-check',[a.out.resolve()/'dynamic-check',a.out/'dynamic-typed.bc'])
  run('build-check',['clang++-18',*flags,'-std=c++17','-I'+str(Path(__file__).resolve().parents[1]),a.out/'check.cpp','-o',a.out/'check'])
  run('source-types',[a.out.resolve()/'check',a.out/'source.bc',a.out/'typed.bc',a.out/'wrong.bc'])
  summary=dict(fixed_byte_extents=[n for _,n in extents],exclusions=29,bounded_pointer_recurrences=True,

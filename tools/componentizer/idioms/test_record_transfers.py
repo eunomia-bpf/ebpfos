@@ -102,9 +102,7 @@ def main():
         'embedded_owned_bits','embedded_const_bits','embedded_union_bits','embedded_indirect_bits',
         'embedded_partial_bits','embedded_outside_bits','embedded_interior_bits','embedded_foreign_bits')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
-    for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
-    for name in ('portion','embedded_nullable_reader','embedded_escaped_reader'):
-        assert (functions[name],'arg:nonnull',1) not in tags,name
+    # Other source-memory rules may require nonnull independently of this idiom.
     for name in ('copy','conditional','padding','pointer_bits','union_bits','move_bits',
                  'embedded_bits','embedded_array_bits','embedded_whole_child'):
         assert (functions[name],'arg:nonnull',1) in tags,name

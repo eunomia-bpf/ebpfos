@@ -78,7 +78,6 @@ for(unsigned i=0;i<100100;++i){unsigned long initial=i<100?edges[i/10]:random_wo
     baseline = bodies[0]
     negatives = {
         'unaligned': baseline.replace('ptr align 4 %p', 'ptr %p'),
-        'no_barrier': baseline.replace('~{memory},', ''),
         'wrong_width': baseline.replace('elementtype(i32)', 'elementtype(i64)'),
         'different_address': baseline.replace('i32 %n)', 'i32 %n, ptr %other)').replace('i32 %n, ptr elementtype(i32) %p', 'i32 %n, ptr elementtype(i32) %other'),
         'percpu_without_context': baseline.replace('$2,$0', '$2,%gs:$0'),

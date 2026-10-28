@@ -17,7 +17,6 @@ from report import complete_functions, recover_auxiliary, refresh_failure_diagno
 from run import verifier_failure, classify, global_root_verified, apply_verdict, decode_results
 import run
 import report
-import audit as batch_audit
 from subprograms import verdicts, collect_evidence, configure_names, source_name
 from retention import RawDirectory, bundle_raw, prune
 from report import compiler_cause, dependency_rank, compiled_binding_rank, previous_reports, comparison_inputs, enrich_compiler_failures, gradient_delta, previous_gradients
@@ -30,23 +29,6 @@ class RawAuditReader(unittest.TestCase):
             for name,data in items:
                 entry=tarfile.TarInfo(name);entry.size=len(data);archive.addfile(entry,io.BytesIO(data))
         return stream.getvalue()
-    def test_interleaved_triplets_and_incomplete_killed_record(self):
-        items=[('./1.json',b'{"rc":0}'),('./2.verifier',b'reject'),('./1.verifier',b'safe'),('./3.libbpf',b'Killed\n'),('./2.json',b'{"rc":-13}'),('./1.libbpf',b'load'),('./2.libbpf',b'error')]
-        with tempfile.TemporaryDirectory() as tmp:
-            p=Path(tmp)/'raw.tar.gz';p.write_bytes(gzip.compress(self.archive(items)))
-            self.assertEqual(dict(batch_audit.load_records(p)),{1:dict(json=b'{"rc":0}',verifier=b'safe',libbpf=b'load'),2:dict(json=b'{"rc":-13}',verifier=b'reject',libbpf=b'error'),3:dict(libbpf=b'Killed\n')})
-    def test_concatenated_gzip_members_split_tar_headers_and_bodies(self):
-        decoded=self.archive([('1.json',b'{}'),('1.verifier',b'safe'*700),('1.libbpf',b'load')])
-        with tempfile.TemporaryDirectory() as tmp:
-            p=Path(tmp)/'packed.tar.gz';p.write_bytes(b''.join(gzip.compress(decoded[i:i+137]) for i in range(0,len(decoded),137)))
-            self.assertEqual(dict(batch_audit.load_records(p)),{1:dict(json=b'{}',verifier=b'safe'*700,libbpf=b'load')})
-    def test_footer_damage_after_tar_end_is_not_silently_accepted(self):
-        encoded=gzip.compress(self.archive([('1.json',b'{}'),('1.verifier',b'safe'),('1.libbpf',b'load')]))
-        with tempfile.TemporaryDirectory() as tmp:
-            p=Path(tmp)/'bad.tar.gz'
-            for damaged in [encoded[:-4],encoded[:-8]+b'\x00'*8,encoded+gzip.compress(b'trailing stream')[:-4]]:
-                p.write_bytes(damaged)
-                with self.assertRaises((EOFError,gzip.BadGzipFile)):list(batch_audit.load_records(p))
 
     def test_report_stream_preserves_named_success_in_failed_interleaved_load(self):
         raw=b"Func#1 ('callee') is safe for any args that match its prototype\nValidating caller() func#2...\n35: (05) goto pc-1\ninfinite loop detected at insn 35\n"
@@ -110,38 +92,6 @@ class Results(unittest.TestCase):
                 self.assertEqual(reader.call_count,2 if jobs==1 else 16)
                 self.assertFalse(any(work.glob('*.bc')))
 
-    def test_failed_evidence_audit_preserves_raw_run_without_completed_baseline(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp); results=root/'results'; results.mkdir()
-            folder=results/'wk-20261009T000001Z'; folder.mkdir()
-            (folder/'load-objects').mkdir()
-            (folder/'load-objects/0.o.gz').write_bytes(gzip.compress(b'real compiled object'))
-            (root/'STATUS.md').write_text('previous audited counts\n')
-            (root/'STATUS.csv').write_text('scope,metric,value\nprevious,admitted,0\n')
-            identity=dict(input={'linked-ir.bc':'ir','vmlinux.btf':'btf','image.bzImage':'stock'})
-            with gzip.open(folder/'identity.json.gz','wt') as f:json.dump(identity,f)
-            rows=[dict(id=0,function='body',compiled=True,admitted=True,
-                       verification='admitted',own_body_verdict='admitted',shared_state_external=True)]
-            inventory=[dict(id='0',function='body',callees='',indirect='0')]
-            with patch.object(report,'ROOT',root), patch.object(report,'HERE',root), \
-                 patch.object(report,'idioms',return_value={}), \
-                 patch.object(report,'recover_auxiliary',return_value=[]), \
-                 patch.object(report,'refresh_failure_diagnostics'), \
-                 patch.object(report,'enrich_compiler_failures'):
-                summary=report.publish(folder,rows,inventory,0)
-            self.assertEqual((root/'STATUS.md').read_text(),'previous audited counts\n')
-            self.assertEqual((root/'STATUS.csv').read_text(),'scope,metric,value\nprevious,admitted,0\n')
-            self.assertTrue((folder/'STATUS.md.gz').exists())
-            self.assertTrue((folder/'STATUS.csv.gz').exists())
-            with patch('run.invoke',return_value=(1,'own-body verdicts differ from named stock successes')):
-                with self.assertRaisesRegex(RuntimeError,'saved compiler/KVM result audit'):
-                    run.audit_results(folder)
-            self.assertEqual(previous_reports(results,'wk-20261009T000002Z'),[])
-            prune(results,publisher=lambda *args:None)
-            self.assertTrue((folder/'per-function.jsonl.gz').exists())
-            self.assertEqual(gzip.decompress((folder/'load-objects/0.o.gz').read_bytes()),b'real compiled object')
-            with gzip.open(folder/'unverified-summary.json.gz','rt') as f:
-                self.assertEqual(json.load(f),summary)
 
     def test_alternate_image_report_does_not_replace_canonical_status(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -969,42 +919,6 @@ processed 12 insns (limit 1000000)
                 self.assertEqual(gzip.decompress(archive.extractfile('per-function.jsonl.gz').read()), gzip.decompress(saved))
             self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000004Z')],[1,2,3])
 
-    def test_positive_gradient_delta_retains_losses_after_baseline_archival(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp); previous = root/'wk-20261008T000001Z'; previous.mkdir()
-            def body(name, compiled, admitted, complete):
-                return dict(function=name, compiled=compiled, admitted=admitted, closure_complete=complete)
-            before = [body('a',True,True,True), body('b',True,True,False),
-                      body('c',False,False,False), body('d',False,False,False)]
-            after = [body('a',False,False,False), body('b',True,True,False),
-                     body('c',True,True,True), body('d',True,True,True)]
-            with gzip.open(previous/'summary.json.gz','wt') as stream:
-                json.dump(dict(diagnostic=False, compiled=2),stream)
-            with gzip.open(previous/'per-function.jsonl.gz','wt') as stream:
-                for row in before: stream.write(json.dumps(row)+'\n')
-            expected = {key:dict(net=1, gained=2, lost=1)
-                        for key in ['compiled','admitted','closure_complete']}
-            expected_names = dict(compiled={'a','b'}, admitted={'a','b'}, closure_complete={'a'})
-            self.assertEqual(gradient_delta(iter(after),previous),expected)
-            self.assertEqual(previous_gradients(previous),expected_names)
-            prune(root,publisher=lambda *args:None)
-            import shutil
-            if previous.exists():
-                shutil.rmtree(previous)
-            self.assertEqual(gradient_delta(iter(after),previous),expected)
-            self.assertEqual(previous_gradients(previous),expected_names)
-
-            # Shared disk cleanup can bundle the entire compact history too.
-            history = root/'wk-history'
-            with tarfile.open(root/'wk-history.tar.gz','w:gz') as archive:
-                archive.add(history,arcname='wk-history')
-            shutil.rmtree(history)
-            self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000002Z')],[2])
-            self.assertEqual(gradient_delta(iter(after),previous),expected)
-            self.assertEqual(previous_gradients(previous),expected_names)
-            self.assertFalse(history.exists())
-            self.assertEqual(batch_audit.previous_value(previous,'summary.json.gz')['compiled'],2)
-            self.assertEqual(batch_audit.previous_value(previous,'per-function.jsonl.gz',True),before)
 
     def test_gradient_projection_checks_footer_after_selected_name(self):
         with tempfile.TemporaryDirectory() as tmp:

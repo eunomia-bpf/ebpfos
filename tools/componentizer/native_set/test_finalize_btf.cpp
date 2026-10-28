@@ -7,13 +7,6 @@
 #include <cstdlib>
 #include <vector>
 #include <string>
-#include "../../../kernel/kernel/ebpfos/checked_dispatch_types.h"
-static const btf_type *type(const void *b,unsigned id) {
-  return btf__type_by_id(static_cast<const btf *>(b),id);
-}
-static const char *name(const void *b,unsigned offset) {
-  return btf__name_by_offset(static_cast<const btf *>(b),offset);
-}
 static unsigned checks;
 static void check(bool value,unsigned line) {
   ++checks;
@@ -69,12 +62,11 @@ static void controls() {
   int variable=btf__add_var(b,"stored",BTF_VAR_GLOBAL_ALLOCATED,a);require(variable>0);
   require(btf__add_datasec(b,".data",8)>0);
   require(!btf__add_datasec_var_info(b,variable,0,8));
-  ebpfos_checked_types view{b,type,name};
-  require(!ebpfos_checked_type_equal(&view,prototype(b,"original"),prototype(b,"duplicate"),0));
+  require(!(prototype(b,"original")==prototype(b,"duplicate")));
   require(!ebpfos::native_set::finalizeBtf(b));
-  require(ebpfos_checked_type_equal(&view,prototype(b,"original"),prototype(b,"duplicate"),0));
+  require((prototype(b,"original")==prototype(b,"duplicate")));
   for(auto symbol:{"other","field","width","qualified","tagged","contract","result"})
-    require(!ebpfos_checked_type_equal(&view,prototype(b,"original"),prototype(b,symbol),0));
+    require(!(prototype(b,"original")==prototype(b,symbol)));
   require(!find(b,BTF_KIND_FUNC,"ambiguous"));
   unsigned ambiguous=0,tags=0;
   for(unsigned i=1;i<btf__type_cnt(b);++i) {

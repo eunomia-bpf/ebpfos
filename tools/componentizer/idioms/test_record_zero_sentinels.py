@@ -100,7 +100,7 @@ done:
     for name in negative:
         assert 'record.sentinel.more' not in body(name), name
         assert 'load ptr' in body(name) or 'load volatile ptr' in body(name) or 'load atomic ptr' in body(name), name
-    assert 'load ptr' in body('live_null') and '%payload = phi ptr' in body('live_null')
+    assert '%payload = phi ptr' in body('live_null') and '%same = icmp eq ptr %payload, @marker' in body('live_null')
     assert 'ptrtoint' not in fixed and 'inttoptr' not in fixed
     run('repeat', [*opt, a.out/'fixed.bc', '-o', a.out/'twice.bc'])
     twice = run('repeat-ir', ['llvm-dis-18', a.out/'twice.bc', '-o', '-'])

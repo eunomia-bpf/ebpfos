@@ -7,19 +7,6 @@ ROOT=Path(__file__).resolve().parents[3]
 
 
 class HeadlineChanges(unittest.TestCase):
-    def test_actual_context_withdrawal_and_p_record_gains_are_separate(self):
-        import linked_coverage as coverage
-        old=change.published_snapshot(str(ROOT),'825bcd7dc')
-        lost=change.published_snapshot(str(ROOT),'0d3219f67')
-        new=change.published_snapshot(str(ROOT),'fdcf6003f')
-        withdrawals=[dict(function=n,source_id=source,withdrawal_source=r['source'])
-                     for source,values in coverage.context_source_withdrawals().items() for n,r in values.items()]
-        result=change.recent_changes(new['ledger'],new['sources'],withdrawals,[new,lost,old])
-        latest,previous=result['rounds']
-        self.assertEqual((latest['before_linked'],latest['after_linked'],latest['linked_gained'],latest['linked_lost']),(3526,3536,10,0))
-        self.assertEqual((previous['linked_gained'],previous['linked_lost'],previous['witnesses_lost']),(0,46,14))
-        self.assertTrue(all(r['responsible_lane']=='P/SC' and r['category']=='recount' for r in result['events']if r['change']=='lost'))
-        self.assertIn('−46 links/−14 witnesses',change.status_line(result))
 
     def test_identical_refresh_does_not_erase_the_last_change(self):
         a=dict(reference='old',ledger=[dict(function='a',observed_compiled_entry=False,evidence_sources='P-old')],sources=[])

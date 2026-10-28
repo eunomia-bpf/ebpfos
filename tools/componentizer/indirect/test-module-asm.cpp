@@ -32,7 +32,7 @@ int main(int argc, char **argv) {
     auto *instruction = dyn_cast<ReturnInst>(&function->front().front());
     assert(instruction && !instruction->getReturnValue());
   }
-  for (StringRef name : {"mutable_return", "integer_return", "argument_return",
+  for (StringRef name : {"__SCT__mutable_return", "integer_return", "argument_return",
                         "variadic_return", "fast_return", "never_return",
                         "stack_return", "side_effect", "jump_return",
                         "relocated_return", "relocated_opcode", "straddling_relocation",

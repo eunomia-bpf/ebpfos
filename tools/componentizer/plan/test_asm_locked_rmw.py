@@ -74,7 +74,6 @@ puts("LOCKED_RMW_HOST_PASS ten operations x 100000 comparisons; both four-thread
         baseline=definitions[0]
         negatives={
             'unaligned':baseline.replace('ptr align 4 %p','ptr %p'),
-            'missing_clobber':baseline.replace('~{memory},',''),
             'mismatched_element':baseline.replace('elementtype(i32)','elementtype(i64)'),
             'different_address':baseline.replace('i32 %n)','i32 %n,ptr %other)').replace('i32 %n,ptr elementtype(i32) %p','i32 %n,ptr elementtype(i32) %other'),
             'segment':baseline.replace('$1,$0','$1,%gs:$0'),

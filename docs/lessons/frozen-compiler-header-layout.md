@@ -1113,6 +1113,16 @@ The [P binding-class continuation/controls](../../experiments/p-asm-files/bindin
 
 The [October18 C-source intake/CSVs](../../experiments/p-asm-files/source-prototypes-20261018/analysis.md) finds the live `.build/kernel-x86_64` saved commands use GCC;the retained configured Clang image has the identical `.config`. Replay its actual Clang command rather than feeding LLVM plugin flags to GCC;the shared source compiler now rejects a GCC recipe before launch. The first frozen Python reader also lacks sibling `wk-busybox-open/scoped.py`. Restoring the complete Python dependencies from the same e98bb0237 pin fixes setup before any compiler or verifier result;the failure remains compressed. Two old source units differ from current L1 plumbing and remain identified in the frontend CSV;all five linked scheduler sources match current bytes.
 
+The October 28 cleanup repeats this compiler-selection trap in the default
+kernel build: GCC does not retain the required BTF declaration tags. The
+shared image scripts now default to the available Clang toolchain. Clang
+also rejects contract attributes redeclared after guard constructors are
+defined; place them on always-inline definitions so the tags survive without
+adding a call or check. Retired native registrations with absent or ambiguous
+symbols and borrowed static-call prototypes independently stopped the full
+image link. Remove those registrations, retaining the checks for real native
+code and prototypes. These are host build diagnostics, not KVM evidence.
+
 
 The [RT user-address entry replay](../../experiments/rt-live/file-entry-20261018-02-analysis.md)
 first captures only runtime/ and experiments/rt-live/ C++ sources. The cold

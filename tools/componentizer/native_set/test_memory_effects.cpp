@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "memory_effects.h"
 #include "../idioms/native_memory_effects.h"
-#include "../static_calls/pass.cpp"
+#include "../btf_image.h"
+#include "llvm/AsmParser/Parser.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/Support/SourceMgr.h"
 #include "llvm/AsmParser/Parser.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/raw_ostream.h"
@@ -279,33 +283,4 @@ define void @caller() { call void @operation()
   assert(!ebpfos::nativeAddressableMemoryFree(*call));
   assert(!ebpfos::nativeAddressableMemoryReadOnly(*call));
   outs()<<"marker, declaration ABI and unchanged LLVM effects: 4 controls pass\n";
-  auto reads=parseAssemblyString(R"IR(target triple = "x86_64-unknown-linux-gnu"
-declare void @target()
-declare !ebpfos.native.entry !0 !ebpfos.native.addressable-memory-read-only !1 !ebpfos.native.scalar-memory !2 void @reader(ptr) section ".ksyms"
-define void @read_storage() {
-  %data = alloca i64
-  call void @reader(ptr %data)
-  %code = alloca ptr
-  store ptr @target, ptr %code
-  call void @reader(ptr %code)
-  ret void
-}
-!0 = !{!"source", !"reader", i32 1, i32 2}
-!1 = !{!"closed-source-and-intrinsic-effects"}
-!2 = !{!3}
-!3 = !{i32 0, i64 0, i32 8, i1 true, i1 false}
-)IR",diagnostic,context);
-  assert(reads);
-  reads->setDataLayout("e-m:e-p:64:64-i64:64-n8:16:32:64-S128");
-  Analysis analysis(*reads,argv[1],false);IndirectAnalysis effects(analysis);
-  unsigned inspected=0;
-  for(auto &instruction:instructions(reads->getFunction("read_storage")))
-    if(auto *read=dyn_cast<CallBase>(&instruction)) {
-      assert(ebpfos::nativeAddressableMemoryReadOnly(*read));
-      auto effect=effects.callEffects(read);
-      assert(!effect.writes && effect.reads==bool(inspected++));
-      assert(read->mayWriteToMemory());
-    }
-  assert(inspected==2);
-  outs()<<"Precise native scalar reads keep data-only effects; observed code retains reads and LLVM ordering: pass\n";
 }

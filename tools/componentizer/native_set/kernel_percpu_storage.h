@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "global_storage_views.h"
-#include "cpu_instance_calls.h"
 #include "../idioms/percpu_symbol_types.h"
 #include "../idioms/percpu_effects.h"
 #include "../idioms/percpu_instance_expression.h"
@@ -43,14 +42,6 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
     if(field && field->indices.empty() && x86_effects::cpuAreaBound(*field->global) &&
         field->global->getMetadata("ebpfos.percpu.symbol")) {
       IRBuilder<> builder(address);builder.SetCurrentDebugLocation(address->getDebugLoc());
-      if(auto *selected=originalCpuInstance(builder,*field->global,cpuIndex(),image)) {
-        // Preserve the subobject's original offset, the producer's NULL and
-        // every checked-use failure path. Matching images without this
-        // binding retain the existing stock helper below.
-        auto *replacement=builder.CreateGEP(builder.getInt8Ty(),selected,
-            builder.getInt64(field->first),"kernel.cpu.field");
-        eraseAddress(replacement);++changed;continue;
-      }
       root=x86_effects::cpuTemplate(*field->global);if(!root)continue;
       x86_effects::exposeCpuSymbol(*field->global);
       displacement=x86_effects::cpuAreaNumber(*field->global,2)+field->first;
@@ -69,8 +60,7 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
     auto *signature=FunctionType::get(builder.getPtrTy(),{builder.getPtrTy(),builder.getInt32Ty()},false);
     auto *helper=ConstantExpr::getIntToPtr(builder.getInt64(153),PointerType::getUnqual(signature));
     auto *selected=builder.CreateCall(signature,helper,{root,builder.CreateZExtOrTrunc(cpuIndex(),builder.getInt32Ty())},"kernel.cpu");
-    // Stock bpf_per_cpu_ptr is nullable. Leave that fact intact; the common
-    // checked-use rule supplies a source/error check before any dereference.
+    // Stock bpf_per_cpu_ptr remains nullable; the verifier checks every use.
     Value *replacement=builder.CreateGEP(builder.getInt8Ty(),selected,
         builder.getInt64(displacement),"kernel.cpu.field");
     eraseAddress(replacement);++changed;

@@ -7,7 +7,7 @@ mkdir -p "$output"
 cxx=${CXX:-clang++-18}
 llvm_config=${LLVM_CONFIG:-llvm-config-18}
 "$cxx" "$root/tools/componentizer/component_link/elf_link.cpp" \
-  "$root/tools/ownership/btf_model.cpp" \
+  "$root/tools/componentizer/btf/btf_model.cpp" \
   -I"$root/kernel/tools/lib" -I"$root/kernel/tools/include" \
   $("$llvm_config" --cxxflags --ldflags --system-libs --libs support) \
   -std=c++17 -O2 -Wall -Wextra -Wno-unused-parameter \

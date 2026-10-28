@@ -21,9 +21,9 @@ def artifact(specification):
         if name in specification:options[name]=tuple(specification[name])
     if source == 'plan/asm_file_batch.cpp' and options['plugin']:
         options['defines'] = ('EBPFOS_ASM_BATCH_PLUGIN',)
-    if source in ('discovery/discover.cpp', 'component_link/link.cpp', '../ownership/field_ownership.cpp',
-                  '../ownership/btf_versions.cpp'):
-        options['companions'] = ('../ownership/btf_model.cpp',)
+    if source in ('discovery/discover.cpp', 'component_link/link.cpp', 'btf/field_ownership.cpp',
+                  'btf/btf_versions.cpp'):
+        options['companions'] = ('btf/btf_model.cpp',)
     return build(source, **options)
 
 

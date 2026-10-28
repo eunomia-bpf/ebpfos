@@ -28,7 +28,7 @@ class CanonicalClassIds(unittest.TestCase):
                 saved_baseline(root,raw,['caller'],dict(caller=23))
 
     def test_native_body_removal_keeps_original_census_ids(self):
-        with tempfile.TemporaryDirectory(dir='/var/tmp/ebpfos-p') as directory:
+        with tempfile.TemporaryDirectory(dir='/var/tmp') as directory:
             source=Path(directory)
             with gzip.open(source/'functions.tsv.gz','wt') as stream:
                 stream.write('id\tfunction\n0\tnative_leaf\n1\tcaller_one\n2\tcaller_two\n')
@@ -42,7 +42,7 @@ class CanonicalClassIds(unittest.TestCase):
                 canonical_function_ids(source,['new_helper'])
 
     def test_wrong_preparation_phase_stops_before_compilation(self):
-        with tempfile.TemporaryDirectory(dir='/var/tmp/ebpfos-p') as directory:
+        with tempfile.TemporaryDirectory(dir='/var/tmp') as directory:
             root=Path(directory);prepared=root/'before-C.bc';prepared.write_bytes(b'earlier preparation')
             selection=root/'selection.json';selection.write_text('[{"function":"caller"}]')
             config=root/'config.json';config.write_text(json.dumps(dict(selection=str(selection),
@@ -54,7 +54,7 @@ class CanonicalClassIds(unittest.TestCase):
             self.assertFalse((root/'raw/compilation.json').exists())
 
     def test_ambiguous_names_do_not_pick_an_unrelated_root(self):
-        with tempfile.TemporaryDirectory(dir='/var/tmp/ebpfos-p') as directory:
+        with tempfile.TemporaryDirectory(dir='/var/tmp') as directory:
             source=Path(directory)
             with gzip.open(source/'functions.tsv.gz','wt') as stream:
                 stream.write('id\tfunction\n0\tcaller\n1\tcaller\n')

@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 def prepare_c(source, tool, out, command):
-    """Preserve field calls before any target-set lowering runs."""
+    """Preserve source indirect calls as callx."""
     source, out = Path(source), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     compiled, report = out/'C-source.bc', out/'C.json'
@@ -73,9 +73,7 @@ def mark_native_interfaces(path, interfaces):
 
 def direct_stages(planned):
     """Scope narrowing never inserts the retired fallback checks."""
-    from runtime.link.source_checks import checked_stages
-    return checked_stages([stage for stage in planned if stage[0] != 'check-scope'],
-                          'direct', 'whole_image')
+    return [stage for stage in planned if stage[0] != 'check-scope']
 
 
 def context_records(report, rows):

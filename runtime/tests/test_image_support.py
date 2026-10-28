@@ -15,7 +15,7 @@ class SupportUnits(unittest.TestCase):
    return image.configured_support_units(base,ROOT/'kernel')
  def test_new_units_are_selected_without_archive_members(self):
   units=self.units()
-  self.assertTrue({'kernel/ebpfos/'+n for n in ['checked_dispatch','function_entries','views']}<=units)
+  self.assertTrue({'kernel/ebpfos/'+n for n in ['function_entries','views']}<=units)
  def test_disabled_entry_link_is_not_selected(self):
   self.assertNotIn('kernel/ebpfos/function_entries',self.units(EBPFOS_ENTRY_LINK=''))
  def test_architecture_and_koperation_selection(self):
@@ -23,4 +23,4 @@ class SupportUnits(unittest.TestCase):
   self.assertIn('kernel/ebpfos/views',units)
   self.assertNotIn('kernel/ebpfos/function_entries',units)
   self.assertNotIn('kernel/ebpfos/koperation',units)
-  self.assertIn('kernel/ebpfos/checked_dispatch',units)
+  self.assertNotIn('kernel/ebpfos/checked_dispatch',units)

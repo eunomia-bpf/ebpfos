@@ -17,10 +17,6 @@
     "kind": "python",
     "source": "contract.py"
   },
-  "declarations": {
-    "kind": "python",
-    "source": "declarations.py"
-  },
   "hints": {
     "kind": "python",
     "source": "hints.py"

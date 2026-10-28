@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from tools.eval.whole_image import link_census, scratch_space
+from tools.eval.whole_image import scratch_space
 
 
 class ScratchTest(unittest.TestCase):
@@ -38,21 +38,3 @@ class ScratchTest(unittest.TestCase):
             scratch_space.place(path, backing)
             self.assertTrue(path.is_dir())
             self.assertFalse((path / 'output').exists())
-
-    def test_scratch_pressure_stops_real_worker_and_retains_infrastructure_receipt(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            raw = root / 'raw'
-            raw.mkdir()
-            node = root / 'node'
-            node.mkdir()
-            # Existing allocation leaves no headroom for a new worker. No
-            # large allocation is necessary to exercise the observed stop.
-            with patch.object(scratch_space, 'ROOT', node), \
-                 patch.object(scratch_space, 'CAP_BYTES', 1), \
-                 patch.object(scratch_space, 'RESERVE_BYTES', 0), \
-                 patch.object(link_census, 'save'):
-                code = link_census.execute([sys.executable, '-c', 'import time;time.sleep(30)'], raw, 'probe', {})
-            self.assertNotEqual(code, 0)
-            receipt = json.loads(gzip.decompress((raw / 'probe-scratch-stop.json.gz').read_bytes()))
-            self.assertFalse(receipt['compiler_or_verifier_failure'])

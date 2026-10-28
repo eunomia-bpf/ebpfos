@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Per-function compilation units, or complete source closures for diagnostics.
-#include "../static_calls/binding.h"
 #include "../native_set/extracted_declarations.h"
 #include "../component_link/code_dependencies.h"
 #include "../idioms/stock_helper_reads.h"
@@ -36,16 +35,10 @@ static Function *direct(Value *value) {
 static void visit(Function *function, DenseSet<const GlobalValue *> &members,
                   component_link::CodeDependencies &dependencies) {
   if (!function || !members.insert(function).second) return;
-  if (auto *record = ebpfos::binding(*function)) {
-    for (auto *target : ebpfos::bindingTargets(*record)) visit(target, members, dependencies);
-    return;
-  }
   if (function->isDeclaration()) { members.erase(function); return; }
   for (auto *target : dependencies.forFunction(*function)) visit(target, members, dependencies);
   for (Instruction &instruction : instructions(function))
     if (auto *call = dyn_cast<CallBase>(&instruction)) {
-      if (auto *record = call->getMetadata("ebpfos.binding"))
-        for (auto *target : ebpfos::bindingTargets(*record)) visit(target, members, dependencies);
       visit(direct(call->getCalledOperand()), members, dependencies);
     }
 }

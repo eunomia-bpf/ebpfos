@@ -8,7 +8,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tool',type=Path,required=True)
     args=parser.parse_args();tool=args.tool.resolve()
-    with tempfile.TemporaryDirectory(prefix='scope-body-',dir='/var/tmp/ebpfos-p') as directory:
+    with tempfile.TemporaryDirectory(prefix='scope-body-',dir='/var/tmp') as directory:
         work=Path(directory);source=work/'bodies.ll'
         source.write_text('''
 @outside = global i64 0

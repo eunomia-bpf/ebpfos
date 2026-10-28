@@ -33,14 +33,12 @@
 #include "scalar_object_readers.h"
 #include "scalar_entry_proofs.h"
 #include "../idioms/writer_argument_contracts.h"
-#include "../idioms/scalar_arg_packet_lowering.h"
 #include "../idioms/finite_symbol_results.h"
 #include "record_representation_readers.h"
-#include "composed_source_loops.h"
 #include "../linker_data_aliases.h"
 #include "../compiler_functions.h"
 #include "../native_import_names.h"
-#include "../../ownership/btf_model.h"
+#include "../btf/btf_model.h"
 #include <bpf/libbpf.h>
 #include <fstream>
 #include <map>
@@ -892,8 +890,6 @@ int main(int argc, char **argv) {
     // Import decoding exposes finite address choices that were unavailable
     // while each caller was compiled separately. Reuse its normal result ABI.
     while (ebpfos::lowerFiniteSymbolResults(*module, true)) {}
-    ModuleAnalysisManager packetAnalyses;
-    ebpfos::scalar_packets_detail::ScalarPackets(true).run(*module,packetAnalyses);
   }
   component_scopes::Analysis effects(*module);
   SmallPtrSet<Function *, 32> privatePointerResults;
@@ -947,7 +943,6 @@ int main(int argc, char **argv) {
   }
   component_link::inlineStackPointerResults(*module, privatePointerResults);
   if (CompiledUnits && Triple(module->getTargetTriple()).isBPF())
-    component_link::lowerComposedSourceLoops(*module);
   if (CompiledUnits) component_link::omitInferredScalarEntryBounds(*module);
   component_link::finalizeSubprograms(*module);
   if (verifyModule(*module, &errs())) return 1;

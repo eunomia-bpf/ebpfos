@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Compare metadata availability and real frozen-name interface retention.
-#include "../../tools/ownership/btf_model.h"
+#include "../../tools/componentizer/btf/btf_model.h"
 #include <bpf/libbpf.h>
 #include <fstream>
 #include <iostream>

@@ -10,9 +10,9 @@ module asm ".size asm_return,.-asm_return"
 module asm ".type asm_return_only,@function"
 module asm "asm_return_only: ret"
 module asm ".size asm_return_only,.-asm_return_only"
-module asm ".type mutable_return,@function"
-module asm "mutable_return: ret; int3"
-module asm ".size mutable_return,.-mutable_return"
+module asm ".type __SCT__mutable_return,@function"
+module asm "__SCT__mutable_return: ret; int3"
+module asm ".size __SCT__mutable_return,.-__SCT__mutable_return"
 module asm ".type integer_return,@function"
 module asm "integer_return: ret"
 module asm ".size integer_return,.-integer_return"
@@ -63,7 +63,7 @@ module asm ".size nonexec_return,.-nonexec_return"
 
 declare void @asm_return()
 declare void @asm_return_only()
-declare void @mutable_return()
+declare void @__SCT__mutable_return()
 declare i64 @integer_return()
 declare void @argument_return(i64)
 declare void @variadic_return(...)
@@ -85,7 +85,3 @@ define i32 @main() {
   call void @asm_return_only()
   ret i32 0
 }
-
-!ebpfos.static.calls = !{!0}
-!0 = !{!"mutable_return", !"mutable_key", !1}
-!1 = !{}

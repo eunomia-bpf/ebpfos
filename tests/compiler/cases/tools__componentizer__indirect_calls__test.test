@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__indirect_calls__test
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/indirect_calls/test.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/indirect_calls/test.py

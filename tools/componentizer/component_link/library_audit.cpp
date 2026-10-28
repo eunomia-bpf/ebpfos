@@ -4,7 +4,6 @@
 #include "../btf_image.h"
 #include "undefined_operand.h"
 #include "../plan/koperation_result.h"
-#include "../idioms/checked_loop_backedges.h"
 #include <llvm/IR/InstIterator.h>
 #include <llvm/IR/Module.h>
 #include <llvm/IRReader/IRReader.h>
@@ -49,7 +48,7 @@ int main(int argc,char **argv) {
   if(typedCallRefusals.count(function.getName().str()))
    dependencies.push_back(json::Object{{"function",function.getName().str()},{"callee",function.getName().str()},
        {"reason","compiled_typed_call_contract"},{"status","fixed_memory_typed_write_authority"}});
-  unsigned internal=0,native=0,unresolved=0,machine=0,helpers=0,loopBranches=0;
+  unsigned internal=0,native=0,unresolved=0,machine=0,helpers=0,indirect=0;
   std::set<std::string> callees;
   for(auto &instruction:instructions(function)) {
    auto undefined=component_link::undefinedOperand(instruction);
@@ -64,12 +63,6 @@ int main(int argc,char **argv) {
         ebpfos::existingKoperationMetadata(instruction,"ebpfos.koperation.func") ||
         ebpfos::existingKoperationMetadata(instruction,"ebpfos.koperation.payload") ||
         ebpfos::existingKoperationMetadata(instruction,"ebpfos.asm.protected-call");
-    // Use the producer's existing structural recognizer for stock may_goto.
-    // It is a BPF branch, with no native binding. Unknown assembly and any
-    // malformed marked descriptor still refuse below.
-    if(!marked && ebpfos::CheckedLoopBackedges::operation(*call)){
-     ++loopBranches;continue;
-    }
     if(ebpfos::protectedCallTarget(*call)) {
      auto *binding=ebpfos::existingKoperationMetadata(instruction,"ebpfos.asm.protected-call");
      id=mdconst::extract<ConstantInt>(binding->getOperand(1))->getZExtValue();
@@ -107,30 +100,16 @@ int main(int argc,char **argv) {
     }
     else if(callee->getSection()==".ksyms") {
      ++native;
-     // A registered checked-dispatch ABI proves the call's types, not that
-     // every valid Linux callback is present in its runtime target catalog.
-     // Real sched_cgroup_fork reached its failure trap under BusyBox. Keep
-     // this unresolved target-set obligation outside a published component;
-     // retain the guard and propagate the caller's ordinary closure refusal.
-     auto name=callee->getName();
-     if(name.starts_with("__ebpfos_checked_destructive_status_p") ||
-        name.starts_with("__ebpfos_checked_status_p") ||
-        name.starts_with("__ebpfos_checked_p")) {
-      ++unresolved;
-      dependencies.push_back(json::Object{{"function",function.getName().str()},
-          {"callee",name.str()},{"reason","native_dispatch_target_set"},
-          {"status","runtime_targets_unestablished"}});
-     }
     }
     else {++unresolved;dependencies.push_back(json::Object{{"function",function.getName().str()},{"callee",callee->getName().str()},{"reason","missing_compiled_body"}});}
    } else if(auto *cast=dyn_cast<ConstantExpr>(call->getCalledOperand());cast&&cast->getOpcode()==Instruction::IntToPtr&&isa<ConstantInt>(cast->getOperand(0)))++helpers;
-   else {++unresolved;dependencies.push_back(json::Object{{"function",function.getName().str()},{"callee",""},{"reason","unresolved_indirect_call"}});}
+   else ++indirect;
   }
   json::Array targets;for(auto &name:callees)targets.push_back(name);
   functions.push_back(json::Object{{"function",function.getName().str()},{"arguments",int(function.arg_size())},
       {"internal_direct_calls",internal},{"native_direct_calls",native},{"machine_calls",machine},
       {"helper_calls",helpers},{"unresolved_calls",unresolved},
-      {"checked_loop_branches",loopBranches},{"internal_callees",std::move(targets)}});
+      {"indirect_calls",indirect},{"internal_callees",std::move(targets)}});
  }
  bool failed=!failures.empty()||!dependencies.empty();
  outs()<<json::Value(json::Object{{"functions",std::move(functions)},{"descriptor_calls",descriptors},

@@ -30,7 +30,7 @@ class Caching(unittest.TestCase):
 
     def test_watcher_detects_linker_sources_outside_componentizer(self):
         tools = self.root/'tools/componentizer'; tools.mkdir(parents=True)
-        ownership = self.root/'tools/ownership'; ownership.mkdir()
+        ownership = self.root/'tools/componentizer/btf'; ownership.mkdir(parents=True)
         (tools/'pass.cpp').write_bytes(b'compiler pass')
         files = [ownership/name for name in ('btf_model.cpp', 'btf_model.h')]
         files.append(tools/'field_authority_load.c')
@@ -233,59 +233,6 @@ class Caching(unittest.TestCase):
         self.assertEqual(output.stat().st_mode & 0o777,0o755)
         self.assertEqual(run.subprocess.check_output([output]),b'cached driver\n')
 
-    def test_binding_reports_follow_preparation_and_cache_reuse(self):
-        calls = []
-        source_elf = self.root/'vmlinux'
-        source_elf.write_bytes(b'source linker registrations')
-        reports = {'static-bindings': b'{"bindings":[{"key":"source-key","complete":false}]}',
-                   'field-bindings': b'{"unresolved_calls":[{"function":"source-caller"}]}',
-                   'checked-requests': b'{"checked_status":true,"dispatch":[],"references":[{"symbol":"pollwake","prototype":17100}]}'}
-        def invoke(argv, log, env, timeout, input_bytes):
-            calls.append(argv)
-            Path(argv[-1]).write_bytes(b'unchanged prepared IR')
-            for name, variable in [('static-bindings', 'EBPFOS_STATIC_BINDINGS_OUT'),
-                                   ('field-bindings', 'EBPFOS_FIELD_BINDINGS_OUT'),
-                                   ('checked-requests', 'EBPFOS_CHECKED_REQUESTS_OUT')]:
-                if variable in env: Path(env[variable]).write_bytes(reports[name])
-            run.packed(log, b'{"rc":0}\nsource binding diagnostics')
-            return 0, 'source binding diagnostics'
-        with patch.object(run, 'CACHE', self.cache), patch.object(run, 'invoke', side_effect=invoke), \
-             patch.object(run, 'environment', return_value={}), patch.object(run, 'CANONICAL', self.root):
-            # The prior two-report recipe must miss when a fresh checked
-            # request output is required, with identical compiler/IR inputs.
-            old = self.root/'legacy'; old.mkdir()
-            (old/'assembly.bc').write_bytes(b'source IR')
-            (old/'bindings.so').write_bytes(b'same compiler')
-            (old/'loop-counts.so').write_bytes(b'finite loop compiler')
-            old_reports={name:old/(name+'.json') for name in reports if name!='checked-requests'}
-            run.cached_command('image/bindings',
-                ['opt-18', '-load-pass-plugin='+str(old/'bindings.so'),
-                 '-load-pass-plugin='+str(old/'loop-counts.so'),
-                 '-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,ebpfos-finite-loop-calls,verify',
-                 old/'assembly.bc', '-o', old/'bindings.bc'],
-                old/'bindings.gz', {'unit': old/'assembly.bc','source_elf':source_elf},
-                {'unit': old/'bindings.bc',**old_reports},
-                {'EBPFOS_SOURCE_ELF':str(source_elf),
-                 'EBPFOS_STATIC_BINDINGS_OUT':str(old_reports['static-bindings']),
-                 'EBPFOS_FIELD_BINDINGS_OUT':str(old_reports['field-bindings'])})
-            for number in range(2):
-                build = self.root/f'build-{number}'; build.mkdir()
-                (build/'assembly.bc').write_bytes(b'source IR')
-                (build/'bindings.so').write_bytes(b'same compiler')
-                (build/'loop-counts.so').write_bytes(b'finite loop compiler')
-                result = self.root/f'result-{number}'
-                prepared = run.prepare_call_bindings(build, result)
-                self.assertEqual(prepared.read_bytes(), b'unchanged prepared IR')
-                for name, expected in reports.items():
-                    self.assertEqual(gzip.decompress((result/(name+'.json.gz')).read_bytes()), expected)
-                    self.assertFalse((build/(name+'.json')).exists())
-            source_elf.write_bytes(b'changed source linker registrations')
-            run.prepare_call_bindings(build, self.root/'result-changed-registration')
-            (build/'loop-counts.so').write_bytes(b'changed finite loop compiler')
-            run.prepare_call_bindings(build, self.root/'result-changed-loop-compiler')
-        self.assertEqual(len(calls), 4)
-        self.assertEqual(self.cache.counts['image/bindings_executed'], 4)
-        self.assertEqual(self.cache.counts['image/bindings_reused'], 1)
 
     def test_loaded_callee_body_prototype_storage_and_kernel_invalidate(self):
         original=b'ELF:entry;callee body;BTF prototype;storage'

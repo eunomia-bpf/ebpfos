@@ -6,7 +6,7 @@ import subprocess
 import shutil
 from pathlib import Path
 
-from runtime.link.pipeline import ROOT
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def source_type_metadata(base,source,image,declarations,native_source,pahole,work,out,run):

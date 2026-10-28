@@ -3,6 +3,8 @@
 # Build the eBPFOS KVM kernel: x86_64 defconfig + configs/ebpfos.config +
 # configs/kvm-minimal.config (+ $EXTRA_CONFIG fragments).
 set -eu
+# The verifier contracts use Clang BTF declaration tags.
+export LLVM=${LLVM:--18}
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 KERNEL=${1:-"$ROOT/kernel"}
 JOBS=${2:-$(nproc)}

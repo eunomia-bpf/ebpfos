@@ -8,11 +8,11 @@ change.
 |---|---|---|
 | Entry links, generations and retirement | `kernel/kernel/ebpfos/function_entries.c` and `function_contract.h` | V |
 | Cgroup and object selection | `kernel/kernel/ebpfos/views.c` | V, RT |
-| Admission and existing KOperations | `kernel/kernel/ebpfos/admission.c`, `koperation.c` and per-opcode sources | P |
-| Native interfaces and indirect-call support | `kernel/kernel/ebpfos/native_set.c`, `native_inline.c`, `checked_dispatch.c` | P, CALLX |
+| Existing KOperations | `kernel/kernel/ebpfos/koperation.c` and per-opcode sources | P |
+| Native interfaces and indirect-call support | `kernel/kernel/ebpfos/native_set.c`, `native_inline.c`; callx in the upstream verifier and x86 JIT | P, CALLX |
 | Compiler driver and passes | `tools/componentizer/`; stage modules, `tests/` and `tests/compiler/` controls | P, PCPU |
-| Linker library and command | `runtime/{link,process,native,measure,tests}`, `runtime/link/host`, `tools/rt.py` | RT |
-| Evaluation command and libraries | `python3 -m tools.eval`, `tools/eval/whole_image`, `tools/eval/baselines`, remaining flat study modules | WK, ORGE |
+| Linker library and command | `runtime/{link,native,measure,tests}`, `runtime/link/component_version.c`, `tools/rt.py` | RT |
+| Evaluation command and libraries | `python3 -m tools.eval`, `tools/eval/whole_image`, `tools/eval/baselines` | WK, ORGE |
 | Guest package | `tools/kvm_guest/` | WK, ORGE |
 | Shared tests | `pytest.ini`, `tests/compiler/`, `docs/testing.md`; `make test`, `make kvm-test` | all lanes |
 | Formal semantics and proofs | `formal/`; paper in `docs/paper/formal/` | FORMAL |

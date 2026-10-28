@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__idioms__test_header_loop_exits
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/idioms/test_header_loop_exits.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/idioms/test_header_loop_exits.py

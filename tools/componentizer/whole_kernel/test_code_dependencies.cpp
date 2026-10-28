@@ -59,27 +59,7 @@ static void controls() {
   if (names(dependencies.forFunction(*module->getFunction("direct_and_value"))) !=
       std::set<std::string>{"left", "missing"})
     report_fatal_error("code value/declaration lost or metadata counted as code");
-  auto bind = [&](StringRef name, ArrayRef<StringRef> targets) {
-    SmallVector<Metadata *> values;
-    for (auto target : targets) values.push_back(ValueAsMetadata::get(module->getFunction(target)));
-    auto integer = [&](unsigned value) -> Metadata * {
-      return ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context), value));
-    };
-    module->getFunction(name)->setMetadata("ebpfos.binding", MDNode::get(context,
-      {integer(0), integer(0), MDString::get(context, name), MDNode::get(context, values)}));
-  };
-  bind("bound", {"left", "bound2", "missing"});
-  bind("bound2", {"right", "bound"});
-  if (verifyModule(*module, &errs())) report_fatal_error("invalid binding control");
-  const std::set<std::string> binding{"bound", "bound2", "left", "right", "missing"};
-  for (StringRef root : {"from_binding", "binding_value", "from_binding"})
-    if (names(dependencies.forFunction(*module->getFunction(root))) != binding)
-      report_fatal_error("binding value lost a candidate dependency or recursive binding");
-  if (ebpfos::bindingComplete(*ebpfos::binding(*module->getFunction("bound"))) ||
-      !module->getFunction("missing")->isDeclaration())
-    report_fatal_error("dependency expansion fabricated binding closure or a body");
   outs() << "initializer cycles, aliases, function values, declarations, retention/debug exclusions: pass\n";
-  outs() << "binding values, unselected targets, binding cycles, unresolved entries and declarations: pass\n";
 }
 
 int main(int argc, char **argv) {

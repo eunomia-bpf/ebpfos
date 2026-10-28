@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__indirect_calls__test_checked_provider_inventory
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/indirect_calls/test_checked_provider_inventory.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/indirect_calls/test_checked_provider_inventory.py

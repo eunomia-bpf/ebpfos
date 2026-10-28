@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__idioms__test_grouped_source_loops
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/idioms/test_grouped_source_loops.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/idioms/test_grouped_source_loops.py

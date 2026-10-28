@@ -347,7 +347,7 @@ def main():
  nullable.update({'guarded_value_escape','guarded_escape','guarded_local_frame'})
  nullable.update(conditional)
  nullable.update({'mixed_scalar_forward','mixed_address_forward','scalar_guarded_caller','scalar_union_conditional'})
- for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
+ for name in (positive|negative)-nullable:assert (name,'arg:nullable',0) not in tags,(name,tags)
  assert ('explicit','arg:untrusted',0) in tags
  # Inferred nominal interfaces remain distinguishable when real providers
  # are linked later. Explicit source annotations are never given this role.

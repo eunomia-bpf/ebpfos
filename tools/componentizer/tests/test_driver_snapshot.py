@@ -10,7 +10,6 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from tools.componentizer.driver import stage_adapter
 from tools.eval.whole_image import entry_tools
 
 
@@ -37,24 +36,3 @@ class SnapshotTests(unittest.TestCase):
                                      'whole-kernel', 'preflight', '--help'], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn('--functions', result.stdout)
-
-    def test_old_and_partially_moved_bundles_keep_original_frontend(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            old = root/'tools/componentizer/plan/table_use_replay.py'
-            old.parent.mkdir(parents=True)
-            payload = b'import sys; print(sys.argv[1]); sys.exit(9)\n'
-            old.write_bytes(payload)
-            with tarfile.open(root/'adapter.tar.gz', 'w:gz') as archive:
-                stage_adapter(root, archive)
-            adapter = root/'tools/componentizer/driver.py'
-            spec = importlib.util.spec_from_file_location('retained_driver', adapter)
-            module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
-            for intermediate in [False, True]:
-                if intermediate:
-                    (root/'tools/compiler.py').write_text('raise SystemExit(99)')
-                result = subprocess.run(module.command('plan', 'table-use-replay', 'two words', source_root=root),
-                                        capture_output=True, text=True)
-                self.assertEqual((result.returncode, result.stdout), (9, 'two words\n'))
-                self.assertEqual(old.read_bytes(), payload)
-            self.assertFalse((root/'tools/componentizer/plan/commands.json').exists())

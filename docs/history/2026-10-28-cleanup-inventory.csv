@@ -1,0 +1,1003 @@
+path,what,why_old_or_blocking,action
+__pycache__,untracked retired generator or scratch,No current tracked source; remove local stale files,delete
+a.out,untracked retired generator or scratch,No current tracked source; remove local stale files,delete
+cmd/ebpfos-elf.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+cmd/ebpfos-elf.h,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+cmd/ebpfosctl.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+components/include/ebpfos_bpf.h,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+configs/ebpfos.config,kernel entry-link build configuration,Default build omitted current entry-link dependencies,keep: enable the existing entry-link feature and its ftrace dependencies
+contracts/schema/component-contract.schema.json,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+docs/design/code-map.md,current documentation,Point to current code and record the existing build trap,keep; edit affected references
+docs/history/2026-10-28-cleanup-inventory.csv,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
+docs/lessons/frozen-compiler-header-layout.md,current wiring or retired consumer,"Remove deleted-route references; retain current compiler, entry-link and safety controls",keep; update current wiring
+docs/testing.md,host test prerequisites,The host compiler tests require Clang AST development headers; record the real prerequisite.,keep: document required build input
+experiments/rt-linking/checked-object-bindings-20261024/control.c,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/checked-object-bindings-20261024/control.h,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/checked-object-bindings-20261024/different-field.c,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/checked-object-bindings-20261024/different-value.c,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/checked-object-bindings-20261024/linux-lock-added.c,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/checked-object-bindings-20261024/linux-rcu-added.c,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/checked-object-bindings-20261024/linux-refcount-added.c,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/checked-object-bindings-20261024/noop-bad.c,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/checked-object-bindings-20261024/noop-good.c,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/checked-object-bindings-20261024/prepare.py,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/checked-object-bindings-20261024/report.py,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/checked-object-bindings-20261024/return-nine.c,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/checked-object-bindings-20261024/return-seven.c,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/checked-object-bindings-20261024/run.py,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/checked-object-bindings-20261024/source_controls.py,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/checked-object-bindings-20261024/workload.c,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/object-bindings-20261024/client.c,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/object-bindings-20261024/control.c,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/object-bindings-20261024/control.h,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/object-bindings-20261024/prepare.py,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/object-bindings-20261024/report.py,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/object-bindings-20261024/run.py,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/private-text-pages-20261024/client.c,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/private-text-pages-20261024/control.h,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/private-text-pages-20261024/kernel.c,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/private-text-pages-20261024/kernel.h,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/private-text-pages-20261024/native.c,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/private-text-pages-20261024/prepare.py,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/private-text-pages-20261024/report.py,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+experiments/rt-linking/private-text-pages-20261024/run.py,retired experiment code,Private text and checked executor/object routes are excluded; retain experiment data and analysis,delete
+kernel,pinned kernel gitlink,Pin the verified kernel cleanup after pushing its commit,keep; advance pin after kernel push
+kernel-module/ebpfos_uapi.h,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+kernel/include/linux/bpf.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+kernel/include/linux/cleanup.h,late guard-constructor attribute declaration,Clang rejects BTF contract attributes after a function definition; dropping them would lose context effects,delete: late redeclaration; place attributes on an always-inline constructor definition
+kernel/include/linux/ebpfos.h,component context definitions,Current verifier and test-run ABI still use this typed frame; keep only those definitions,keep: context ABI and KOperation effect bits
+kernel/include/linux/ebpfos_native_set.def,native registrations and obsolete adapters,"Keep actual native bodies; old user stubs, absent or ambiguous symbols and static adapters block the image",keep real declarations; delete obsolete registrations and contracts
+kernel/include/uapi/linux/ebpfos.h,"retired executor, admission seal, ioctl or checked-dispatch kernel code",BPF links replace the ioctl/executor route; callx replaces guarded dispatch,delete
+kernel/include/uapi/linux/ebpfos_root.h,"retired executor, admission seal, ioctl or checked-dispatch kernel code",BPF links replace the ioctl/executor route; callx replaces guarded dispatch,delete
+kernel/kernel/bpf/core.c,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+kernel/kernel/ebpfos/Makefile,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+kernel/kernel/ebpfos/admission.c,"retired executor, admission seal, ioctl or checked-dispatch kernel code",BPF links replace the ioctl/executor route; callx replaces guarded dispatch,delete
+kernel/kernel/ebpfos/checked_dispatch.c,"retired executor, admission seal, ioctl or checked-dispatch kernel code",BPF links replace the ioctl/executor route; callx replaces guarded dispatch,delete
+kernel/kernel/ebpfos/checked_dispatch_index.h,"retired executor, admission seal, ioctl or checked-dispatch kernel code",BPF links replace the ioctl/executor route; callx replaces guarded dispatch,delete
+kernel/kernel/ebpfos/checked_dispatch_types.h,"BTF graph comparison helper; retired indirect dispatcher, prototype stub, target-set or control","Still used by compiler metadata controls; remove with the compiler dispatcher batch; Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+kernel/kernel/ebpfos/component_graph.c,"retired executor, admission seal, ioctl or checked-dispatch kernel code",BPF links replace the ioctl/executor route; callx replaces guarded dispatch,delete
+kernel/kernel/ebpfos/component_graph.h,"retired executor, admission seal, ioctl or checked-dispatch kernel code",BPF links replace the ioctl/executor route; callx replaces guarded dispatch,delete
+kernel/kernel/ebpfos/core.c,"retired executor, admission seal, ioctl or checked-dispatch kernel code",BPF links replace the ioctl/executor route; callx replaces guarded dispatch,delete
+kernel/kernel/ebpfos/executor_root.c,"retired executor, admission seal, ioctl or checked-dispatch kernel code",BPF links replace the ioctl/executor route; callx replaces guarded dispatch,delete
+kernel/kernel/ebpfos/executor_root.h,"retired executor, admission seal, ioctl or checked-dispatch kernel code",BPF links replace the ioctl/executor route; callx replaces guarded dispatch,delete
+kernel/kernel/ebpfos/function_contract.h,current compiler or linker implementation,"Current entry links check ABI, write permissions, generations and code lifetime",keep: current implementation
+kernel/kernel/ebpfos/function_entries.c,current compiler or linker implementation,"Current entry links check ABI, write permissions, generations and code lifetime",keep: current implementation
+kernel/kernel/ebpfos/function_entry_epoch.h,native migration callback invocation,Current link epoch needs the validated native C ABI; GCC rejects a direct incompatible function-pointer cast,keep: cast the JIT code address through void pointer without adding an instruction
+kernel/kernel/ebpfos/function_lifetime.h,current optional link/ABI helpers,Still used by entry replacement and native record verification; default build exposed unused helper warnings,keep: use inline helpers so optional consumers build
+kernel/kernel/ebpfos/function_scalar_record_abi.h,current optional link/ABI helpers,Still used by entry replacement and native record verification; default build exposed unused helper warnings,keep: use inline helpers so optional consumers build
+kernel/kernel/ebpfos/invocation.h,"retired executor, admission seal, ioctl or checked-dispatch kernel code",BPF links replace the ioctl/executor route; callx replaces guarded dispatch,delete
+kernel/kernel/ebpfos/native_inline.c,user read/write native wrapper definitions,Per-site calls are retired; also fail the default kernel build with missing prototypes,delete: RETAIN_GET_USER and RETAIN_PUT_USER blocks; keep original inline-body retention
+kernel/kernel/ebpfos/native_set.c,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+kernel/kernel/ebpfos/views.c,current optional link/ABI helpers,Still used by entry replacement and native record verification; default build exposed unused helper warnings,keep: use inline helpers so optional consumers build
+kernel/kernel/sched/sched.h,late two-lock guard-constructor declaration,The same context-tag declaration class as the shared one-lock guard,delete: late redeclaration; apply the same always-inline attributed-definition rule
+runtime/README.md,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+runtime/link/api.py,current component API,"Keep libbpf versions, entry links and whole-source native exceptions; delete obsolete Session and discovery interfaces",keep current API; delete retired interfaces
+runtime/link/batch.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/batch_report.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/callback_admission.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/catalogs.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/arrival.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/arrival.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/arrival_triplet.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/arrival_triplet.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/arrival_writer.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/drain.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/drain.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/effects.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/effects.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/entry_set.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/entry_set.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/entry_set_effects.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/entry_set_effects.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/entry_set_migration.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/entry_set_migration.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/execution.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/execution.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/execution_effects.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/execution_writer.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/extension.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/extension.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/extension_layout.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/extension_layout.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/link.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/link.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/load.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/load.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/migration.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/migration.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/native_function.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/native_function.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/program.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/program.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/program_batch.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/program_batch.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/program_effects.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/program_effects.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/program_migration.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/program_migration.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/registered_arrival.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/registered_arrival.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/registered_entry.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/registered_entry.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/registered_entry_writer.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/storage.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/storage.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/storage_arrivals.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/storage_arrivals.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/tracing.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/tracing.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/tracing_set.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/compiled/tracing_set.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/component_composition.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/component_version.md,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+runtime/link/components.py,current component API,"Keep libbpf versions, entry links and whole-source native exceptions; delete obsolete Session and discovery interfaces",keep current API; delete retired interfaces
+runtime/link/ebpfos_control.c,retired executor or checked-dispatch client/control,Only exercises the deleted kernel path,delete
+runtime/link/ebpfos_runtime.c,retired executor or checked-dispatch client/control,Only exercises the deleted kernel path,delete
+runtime/link/host/command_catalog.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/complete_selection.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/entry_observer.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/function_candidate.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/function_link_service.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/function_measure.cpp,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/layout_journal.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/native_entries.bpf.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/native_epoch.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/native_epoch.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/native_epoch_module.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/native_link.cpp,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/native_policy.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/object_link.cpp,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/object_views.bpf.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/retirement_wait.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/scheduler_faults.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/scheduler_policy.cpp,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/selection_transport.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/source_registry.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/task_image.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/task_link_service.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/task_transition.c,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/host/workload.h,retired workload view channel,Only the removed handle/session controller used inherited view descriptor channels,delete
+runtime/link/include/cooperative_effects.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/include/cooperative_views.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/include/ebpfos_runtime.h,retired executor or checked-dispatch client/control,Only exercises the deleted kernel path,delete
+runtime/link/include/function_switch_timing.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/include/native_entries.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/include/object_selection.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/include/object_views.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/include/policy_selection.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/include/task_select_timing.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/include/view_channel.h,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/kernel_switch.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/kernel_trace.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/layout_transaction.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/named_cohort.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/native_epoch.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/nested_sessions.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/operations.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/pipeline.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/source.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/source_checks.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/source_completion.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/source_ir.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/source_module.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+runtime/link/source_providers.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/source_versions.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/link/transactions.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/measure/file_overhead.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/measure/measure.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/measure/measurement.py,retired runtime report extractors,Keep generic CSV reader/writer consumed by current whole-image analysis; delete reports and gates for retired runtime,keep CSV library; delete retired reports
+runtime/measure/measurement_build.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+runtime/measure/native_keyboard.py,old guest-library import,References a removed flat module and prevents test collection,delete: old import; use tools.kvm_guest.memory
+runtime/native/native_image_report.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+runtime/native/native_image_versions.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+runtime/native/native_link.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/native/native_object_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/native/native_scale.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/native/native_unit_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/file_evolution.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/file_trials.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/global_file_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/inode_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/mount_parameters_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/namespace_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/object_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/object_contexts.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/object_exec_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/object_link.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/object_scheduler_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/operations_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/pidfs_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/policy_comparison.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/proc_base_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/proc_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/proc_root_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/ramfs_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/retained_sources.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/scheduler_assembly_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/scheduler_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/scheduler_combined_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/scheduler_effects.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/scheduler_faults.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/scheduler_group_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/scheduler_hotplug_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/scheduler_import_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/scheduler_policy.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/scheduler_preempt_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/scheduler_private_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/scheduler_public_data_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/shared_inode_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/socket_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/socket_queue_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/socket_transfer_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/symlink_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/task_cohort.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/task_image.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/task_revocation.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/task_transition.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/task_units.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/timekeeping_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/tmpfile_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/process/tracefs_check.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+runtime/tests/operations_metadata_check.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+runtime/tests/test_application_comparison.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+runtime/tests/test_background_workload.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_batch_empty_selection.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_batch_report.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_callback_admission.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_candidate_retirement.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_catalog_preparation_details.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_complete_selection.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_component_names.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_components.py,retired component discovery,"Seed, dominance, Kconfig and signature groupings are replaced by minimal replacement boundaries; replacement discovery is scheduled separately",delete
+runtime/tests/test_cooperative_delegation.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+runtime/tests/test_cooperative_effects.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+runtime/tests/test_cooperative_open.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+runtime/tests/test_cooperative_recovery.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+runtime/tests/test_cooperative_retirement.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+runtime/tests/test_cooperative_views.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_descendant_observations.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_empty_history.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_explicit_source_btf.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+runtime/tests/test_failed_leader_drain.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+runtime/tests/test_failure_rollback.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_file_evolution.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_file_overhead.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_file_trials.py,retired named-runtime reports,Producers and their handle/journal protocols were removed,delete
+runtime/tests/test_generation_commit.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_guest_output.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_image_support.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+runtime/tests/test_kernel_selection.py,retired named-runtime reports,Producers and their handle/journal protocols were removed,delete
+runtime/tests/test_kernel_switch.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_kernel_trace.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_launch_isolation.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_link_units.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_named_cohort.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_native_link_mode.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_native_oracle.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_nested_sessions.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_object_admission.py,retired named-runtime reports,Producers and their handle/journal protocols were removed,delete
+runtime/tests/test_object_retirement.py,retired named-runtime reports,Producers and their handle/journal protocols were removed,delete
+runtime/tests/test_pending_background_recovery.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_policy_selection.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+runtime/tests/test_resident_versions.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_retirement_wait.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_run_output_ownership.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_source.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_source_declared_environment.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+runtime/tests/test_source_handoff.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_source_ir.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_source_providers.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+runtime/tests/test_source_retirement.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_source_versions.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_task_owner_alias.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+runtime/tests/test_task_session_ownership.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_task_thread_observations.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_task_units.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_task_workload.py,retired runtime test,Exercises removed runtime route rather than current component links,delete
+runtime/tests/test_workload_ownership.cpp,retired workload view channel,Only the removed handle/session controller used inherited view descriptor channels,delete
+runtime/tests/test_workload_ownership.py,retired workload view channel,Only the removed handle/session controller used inherited view descriptor channels,delete
+scripts/build-busybox-kernel.sh,kernel builder,Implicit GCC cannot retain the compiler BTF contracts used by this kernel,keep: default to LLVM 18; retain explicit LLVM overrides
+scripts/build-kernel-image.sh,kernel builder,Implicit GCC cannot retain the compiler BTF contracts used by this kernel,keep: default to LLVM 18; retain explicit LLVM overrides
+scripts/data-upkeep-round.py,old data-lane publication automation,No current caller; historical automatic audits and commit throttling are not current lane workflow,delete
+scripts/result-record-batches.py,old data-lane publication automation,No current caller; historical automatic audits and commit throttling are not current lane workflow,delete
+scripts/results-records.py,old data-lane publication automation,No current caller; historical automatic audits and commit throttling are not current lane workflow,delete
+tests/compiler/cases.json,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tests/compiler/cases/tools__componentizer__btf__test_btf_c_enums.test,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
+tests/compiler/cases/tools__componentizer__btf__test_btf_c_layouts.test,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
+tests/compiler/cases/tools__componentizer__btf__test_btf_cpp.test,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
+tests/compiler/cases/tools__componentizer__component_link__test_equal_packet_argument_extensions.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_equal_packet_convention.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_incoming_record_bits.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_native_packet_imports.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_native_result_registers.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_native_sixth_argument.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_packet_argument_extensions.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_packet_cleanup.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_packet_constant_imports.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_packet_field_addresses.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_packet_imports.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_packet_layout_imports.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_packet_null_imports.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_packet_opaque_imports.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_packet_prefix_transport.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_packet_read_context.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_packet_symbol_results.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_private_packet_registers.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_provider_packet_join.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_record_representation_arguments.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_register_entry.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_retained_address_packets.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_scalar_object_calls.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_shared_data.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_unused_packet_fields.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_unused_packet_inputs.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__component_link__test_value_debug.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__discovery__test_discover.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__effects__test_declarations.test,retired test registration,Its source was deleted with the old route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_address_value_arguments.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_affine_control_state.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_bounded_loop_callbacks.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_call_targets.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_callback_debug.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_code_value_arguments.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_extracted_read_graphs.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_frozen_pointer_reads.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_global_read_address_cells.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_grouped_source_loops.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_header_loop_exits.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_identity_only_function_tables.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_indexed_global_scalar_reads.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_inferred_numeric_arguments.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_integer_result_abi.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_loaded_address_offsets.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_loaded_word_reads.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_local_pointer_storage.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_local_record_observations.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_loop_integer_storage.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_multidigit_induction.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_nested_record_writers.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_numeric_address_arguments.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_periodic_read_loops.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_pointer_exchange_values.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_pointer_record_observations.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_promoted_scalar_args.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_read_address_offsets.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_read_call_abi.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_scalar_address_outputs.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_scalar_arg_packets.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_scalar_buffer_contracts.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_scalar_exchange_contracts.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_scalar_index_arguments.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_scalar_intrinsic_loops.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_scalar_record_packets.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_short_source_loops.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_source_callable_abi.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_source_loop_iterators.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_stack_numeric_arguments.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_switch_loop_exits.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_unused_pointer_abi.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_user_address_values.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__idioms__test_wide_loop_callbacks.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__indirect_calls__test.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__indirect_calls__test_callback_assembly.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__indirect_calls__test_checked_dispatch.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__indirect_calls__test_checked_index.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__indirect_calls__test_checked_index_kvm.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__indirect_calls__test_checked_null_arguments.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__indirect_calls__test_checked_provider_inventory.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__indirect_calls__test_checked_register_records.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__indirect_calls__test_checked_type_census.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__indirect_calls__test_native_catalog_descriptors.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__native_set__test_constant_packets.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__native_set__test_cpu_instances.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__native_set__test_image_preference.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__native_set__test_live_binding_selection.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__native_set__test_memory_effects.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__native_set__test_null_formals.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__native_set__test_private_body_capture.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__native_set__test_record_registration.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__native_set__test_register_results.test,retired test registration,Source removed with per-site native wrappers,delete
+tests/compiler/cases/tools__componentizer__native_set__test_static_binding_selection.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__native_set__test_user_write_results.test,retired test registration,Source removed with per-site native wrappers,delete
+tests/compiler/cases/tools__componentizer__scope__test_open_field_calls.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__static_calls__test.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__static_calls__test_registered_objects.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__tests__test_btf_object_arguments.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__tests__test_btf_readonly_chains.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__tests__test_btf_typed_read_slices.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__tests__test_byval_arguments.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__tests__test_halving_bound_visibility.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__tests__test_native_object_transport.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__tests__test_promoted_pointer_args.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__whole_kernel__test_live_loop_values.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__whole_kernel__test_prefix_locals.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__whole_kernel__test_relative_cursors.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__whole_kernel__test_resume_null_checks.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__whole_kernel__test_returning_bindings.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__whole_kernel__test_returning_calls.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__whole_kernel__test_returning_frames.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__componentizer__whole_kernel__test_returning_steps.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__ownership__test_btf_c_enums.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__ownership__test_btf_c_layouts.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/cases/tools__ownership__test_btf_cpp.test,retired test registration,Its test source was deleted with the route,delete
+tests/compiler/lit.cfg.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tests/compiler/ownership.test,retired ownership controls,Controls only removed instrumentation plugin and scan tool,delete
+tests/compiler/run_case.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tests/component-closure-entrypoints/caller-dispatch.bpf.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tests/component-closure-entrypoints/clokvm.bpf.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tests/component-closure-entrypoints/test-closure.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tests/elf-program-set/test.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tests/test_elf.py,custom ELF-loader tests,Tests only the deleted command loader,delete
+tests/test_runtime_measurement.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+tests/test_runtime_measurement_peers.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+tests/test_runtime_measurement_versions.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+tests/test_runtime_resident_measurement.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+tests/test_runtime_resident_versions.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+tests/test_runtime_task_cohort.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+tests/test_runtime_task_measurement.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+tests/toolchain.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/component-gen,untracked retired generator or scratch,No current tracked source; remove local stale files,delete
+tools/componentizer/abi/abi_debug_pass.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/btf,shared BTF types and source layouts,Real field/type/layout compatibility is a link-time safety property,keep
+tools/componentizer/btf/btf_c_enums.h,shared current implementation or record,Current compiler and native type/layout checks use this shared BTF library,keep
+tools/componentizer/btf/btf_c_layouts.h,shared current implementation or record,Current compiler and native type/layout checks use this shared BTF library,keep
+tools/componentizer/btf/btf_header.c,shared current implementation or record,Current compiler and native type/layout checks use this shared BTF library,keep
+tools/componentizer/btf/btf_model.cpp,shared current implementation or record,Current compiler and native type/layout checks use this shared BTF library,keep
+tools/componentizer/btf/btf_model.h,shared current implementation or record,Current compiler and native type/layout checks use this shared BTF library,keep
+tools/componentizer/btf/btf_report.py,shared current implementation or record,Current compiler and native type/layout checks use this shared BTF library,keep
+tools/componentizer/btf/btf_versions.cpp,shared current implementation or record,Current compiler and native type/layout checks use this shared BTF library,keep
+tools/componentizer/btf/build-btf-tools.sh,shared current implementation or record,Current compiler and native type/layout checks use this shared BTF library,keep
+tools/componentizer/btf/field_ownership.cpp,shared current implementation or record,Current compiler and native type/layout checks use this shared BTF library,keep
+tools/componentizer/btf/test_btf_c_enums.py,shared current implementation or record,Current compiler and native type/layout checks use this shared BTF library,keep
+tools/componentizer/btf/test_btf_c_layouts.py,shared current implementation or record,Current compiler and native type/layout checks use this shared BTF library,keep
+tools/componentizer/btf/test_btf_cpp.py,shared current implementation or record,Current compiler and native type/layout checks use this shared BTF library,keep
+tools/componentizer/btf/test_btf_distill.c,shared current implementation or record,Current compiler and native type/layout checks use this shared BTF library,keep
+tools/componentizer/btf_type_pass.cpp,read outlining and fixed-record guard calls,These inserted helper calls or branches on ordinary source accesses,delete: read-chain pass and guard insertion; keep BTF contracts and source analysis
+tools/componentizer/component_link/build-elf.sh,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/component_link/build-entry.sh,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/component_link/build.sh,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/component_link/code_dependencies.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/component_link/compiled_imports.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/component_link/composed_source_loops.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/component_link/decreasing_source_loops.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/component_link/elf_link.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/component_link/import_abi.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/component_link/library_audit.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/component_link/link.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/component_link/native_packet_import.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/packet_import.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/packet_layout.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/packet_result_import.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/private_packet_identity.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/register_entry.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/runtime_contract.cpp,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
+tools/componentizer/component_link/subprograms.h,unresolved indirect target-set refusal,callx leaves producer and prototype checking to the verifier,delete: target-set refusal; record callx scope at finalization
+tools/componentizer/component_link/test_callback_imports.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/component_link/test_composed_finite_state_loops.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/component_link/test_decreasing_source_loops.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/component_link/test_equal_packet_argument_extensions.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_equal_packet_convention.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_image_link.cpp,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/component_link/test_incoming_record_bits.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_library_call_abi.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/component_link/test_native_entry_addresses.cpp,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/component_link/test_native_entry_addresses.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/component_link/test_native_packet_imports.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_native_result_registers.py,retired ABI route frontend,Its only compiled control belongs to a deleted ABI or loop route,delete
+tools/componentizer/component_link/test_native_sixth_argument.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_packet_argument_extensions.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_packet_cleanup.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_packet_constant_imports.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_packet_field_addresses.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_packet_imports.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_packet_layout_imports.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_packet_null_imports.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_packet_opaque_imports.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_packet_prefix_transport.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_packet_read_context.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_packet_read_context.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_packet_symbol_results.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_private_packet_identity.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_private_packet_registers.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_provider_packet_join.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_record_representation_arguments.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_register_entry.py,retired ABI route frontend,Its only compiled control belongs to a deleted ABI or loop route,delete
+tools/componentizer/component_link/test_retained_address_packets.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_scalar_diagnostic.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/component_link/test_scalar_object_calls.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_shared_data.py,retired contract frontend,Uses the deleted handle runtime contract emitter,delete
+tools/componentizer/component_link/test_unused_packet_fields.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_unused_packet_inputs.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/component_link/test_value_debug.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/discovery/binding_domains.py,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
+tools/componentizer/discovery/build.sh,retired component discovery,"Seed, dominance, Kconfig and signature groupings are replaced by minimal replacement boundaries; replacement discovery is scheduled separately",delete
+tools/componentizer/discovery/commands.json,retired component discovery,"Seed, dominance, Kconfig and signature groupings are replaced by minimal replacement boundaries; replacement discovery is scheduled separately",delete
+tools/componentizer/discovery/component_graph.h,retired component discovery,"Seed, dominance, Kconfig and signature groupings are replaced by minimal replacement boundaries; replacement discovery is scheduled separately",delete
+tools/componentizer/discovery/discover.cpp,retired component discovery,"Seed, dominance, Kconfig and signature groupings are replaced by minimal replacement boundaries; replacement discovery is scheduled separately",delete
+tools/componentizer/discovery/field_report.py,retired component discovery,"Seed, dominance, Kconfig and signature groupings are replaced by minimal replacement boundaries; replacement discovery is scheduled separately",delete
+tools/componentizer/discovery/image.cpp,retired component discovery,"Seed, dominance, Kconfig and signature groupings are replaced by minimal replacement boundaries; replacement discovery is scheduled separately",delete
+tools/componentizer/discovery/kbuild.h,retired component discovery,"Seed, dominance, Kconfig and signature groupings are replaced by minimal replacement boundaries; replacement discovery is scheduled separately",delete
+tools/componentizer/discovery/report.py,retired component discovery,"Seed, dominance, Kconfig and signature groupings are replaced by minimal replacement boundaries; replacement discovery is scheduled separately",delete
+tools/componentizer/discovery/test_discover.py,retired component discovery,"Seed, dominance, Kconfig and signature groupings are replaced by minimal replacement boundaries; replacement discovery is scheduled separately",delete
+tools/componentizer/discovery/type_inventory.h,retired component discovery,"Seed, dominance, Kconfig and signature groupings are replaced by minimal replacement boundaries; replacement discovery is scheduled separately",delete
+tools/componentizer/driver.py,saved frontend adapter,Parallel interface retained only for frozen snapshots,delete adapter; keep current command dispatcher
+tools/componentizer/effects/asm_body_calls.h,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
+tools/componentizer/effects/asm_control_effects.h,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
+tools/componentizer/effects/asm_memory_effects.h,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
+tools/componentizer/effects/commands.json,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/effects/declarations.py,retired change-study declaration replay,Only supports the deleted flat study,delete
+tools/componentizer/effects/source_effects_core.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/effects/test_asm_effects.py,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
+tools/componentizer/effects/test_asm_memory_effects.cpp,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
+tools/componentizer/effects/test_assembly_summary_cache.cpp,retired static target-set route,"callx uses a field prototype; no target-set table, bound dispatcher, static publication command or target enumeration is needed",delete
+tools/componentizer/effects/test_declarations.py,retired change-study declaration replay,Only supports the deleted flat study,delete
+tools/componentizer/idioms/address_value_arguments.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/idioms/bounded_loop_callbacks.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/byval_arguments.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/call_targets.cpp,retired static target-set route,"callx uses a field prototype; no target-set table, bound dispatcher, static publication command or target enumeration is needed",delete
+tools/componentizer/idioms/call_targets_fixture.ll,retired static target-set route,"callx uses a field prototype; no target-set table, bound dispatcher, static publication command or target enumeration is needed",delete
+tools/componentizer/idioms/census.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/idioms/checked_compile_scope.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/checked_file_fault.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/checked_global_words.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/checked_loop_backedges.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/checked_loop_iterator_state.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/checked_null_uses.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/checked_percpu_arrays.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/checked_record_bounds.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/checked_task_fault.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/checked_typed_words.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/constant_loop_counts.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/idioms/finite_memory_loop_iterators.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/iterator_induction.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/read_address_offsets.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/read_loads.h,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/returning_call_steps.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/returning_loop_steps.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/returning_step_debug.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/scalar_arg_packet_lowering.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/scalar_arg_packets.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_address_value_arguments.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_affine_control_state.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_bounded_loop_callbacks.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_buffer_suffix_sets.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_call_targets.py,retired static target-set route,"callx uses a field prototype; no target-set table, bound dispatcher, static publication command or target enumeration is needed",delete
+tools/componentizer/idioms/test_callback_debug.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_code_value_arguments.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_extracted_read_graphs.py,retired reader or checked-loop replay controls,Per-read helper calls and inserted BPF escape branches were removed,delete
+tools/componentizer/idioms/test_finite_memory_loop_iterators.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_finite_read_calls.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_frozen_pointer_reads.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_global_read_address_cells.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_grouped_source_loops.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_header_loop_exits.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_identity_only_function_tables.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_indexed_global_scalar_reads.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_induction_writer_slots.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_inferred_numeric_arguments.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_integer_result_abi.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_iterator_lifetimes.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_literal_pointer_storage.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_loaded_address_offsets.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_loaded_word_reads.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_local_pointer_storage.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_local_record_observations.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_loop_integer_storage.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_multidigit_induction.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_native_atomic_arguments.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_nested_loop_iterators.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_nested_record_writers.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_numeric_address_arguments.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_numeric_record_addresses.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_periodic_read_calls.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_periodic_read_loops.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_pointer_exchange_values.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_pointer_record_observations.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_pointer_representation_stores.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_promoted_scalar_args.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_rcu_null_slots.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_read_address_offsets.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_read_address_offsets.py,retired reader or checked-loop replay controls,Per-read helper calls and inserted BPF escape branches were removed,delete
+tools/componentizer/idioms/test_read_call_abi.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_record_fills.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_record_transfers.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_record_writer_joins.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_record_zero_sentinels.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_required_writer_declarations.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_returning_frames.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_returning_local_bindings.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_same_object_pointer_differences.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_scalar_address_outputs.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_scalar_arg_packets.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_scalar_buffer_contracts.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_scalar_exchange_contracts.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_scalar_index_arguments.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_scalar_intrinsic_loops.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_scalar_member_calls.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_scalar_record_packets.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_self_record_links.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_sequential_loop_iterators.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_shift_loop_bounds.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_short_source_loops.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_source_callable_abi.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_source_loop_iterators.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_source_loop_order.cpp,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_source_pointer_slots.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_stack_numeric_arguments.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_step_local_packets.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_strided_record_writers.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_switch_loop_exits.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_union_pointer_slots.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_unused_pointer_abi.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_user_address_values.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/idioms/test_wide_loop_callbacks.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/idioms/test_writable_byte_arguments.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_writable_record_arguments.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_x86_locked_effects.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/test_zero_pointer_fills.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/idioms/write_contract.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/indirect/fixtures/module_asm.ll,current wiring or retired consumer,"Remove deleted-route references; retain current compiler, entry-link and safety controls",keep; update current wiring
+tools/componentizer/indirect/module_asm.cpp,obsolete static-call discovery prerequisite,Linux trampoline symbols are already excluded by the main assembler; no target/provenance list is needed,delete list gate; keep mutable-code exclusion
+tools/componentizer/indirect/test-module-asm.cpp,current wiring or retired consumer,"Remove deleted-route references; retain current compiler, entry-link and safety controls",keep; update current wiring
+tools/componentizer/indirect/test-module-asm.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/indirect/test-stack-calls.py,current wiring or retired consumer,"Remove deleted-route references; retain current compiler, entry-link and safety controls",keep; update current wiring
+tools/componentizer/indirect_calls/README.md,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/argument_escape_fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/argument_fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/argument_taken_fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/asm_body_calls.h,shared MC effect analysis or control,Used by current source-effect and native-storage analysis; move out of the retired dispatcher directory,delete
+tools/componentizer/indirect_calls/asm_control_effects.h,shared MC effect analysis or control,Used by current source-effect and native-storage analysis; move out of the retired dispatcher directory,delete
+tools/componentizer/indirect_calls/asm_memory_effects.h,shared MC effect analysis or control,Used by current source-effect and native-storage analysis; move out of the retired dispatcher directory,delete
+tools/componentizer/indirect_calls/barrier_report.py,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/capture_callsite_types.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_callsite_types.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_debug_projections.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_dispatch.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_dispatch_abi.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_dispatch_cases.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_dispatch_poc.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_exports.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_index_host.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_index_probe.inc,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_lower.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_null_formals.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_prototypes.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_provider_inventory.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_reference_census.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_register_types.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_requests.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_source_abi.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_type_census.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/checked_value_prototypes.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/clobber_fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/commands.json,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/constant_object_sites.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/copy_open_fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/cross_field_store.ll,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/emit_status_kvm.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/encoded_references.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/escape_fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/guarded_copy_fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/indexed_fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/indirect_effect_fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/integer_fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/lower.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/mapping_fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/masked_store.ll,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/native_function_catalog.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/object_copy_fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/object_copy_open_fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/object_copy_prototype_fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/opaque_fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/open_fixture.c,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/partial_store.ll,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/ready.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/reference_operands.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/source_prototype_graph.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/specialize.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test.py,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_asm_memory_effects.cpp,shared MC effect analysis or control,Used by current source-effect and native-storage analysis; move out of the retired dispatcher directory,delete
+tools/componentizer/indirect_calls/test_assembly_summary_cache.cpp,shared MC effect analysis or control,Used by current source-effect and native-storage analysis; move out of the retired dispatcher directory,delete
+tools/componentizer/indirect_calls/test_callback_assembly.py,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_callback_values.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_callsite_types.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_dispatch.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_dispatch.py,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_dispatch_native.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_image_types.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_index.c,retired executor or checked-dispatch client/control,Only exercises the deleted kernel path,delete
+tools/componentizer/indirect_calls/test_checked_index.py,retired executor or checked-dispatch client/control,Only exercises the deleted kernel path,delete
+tools/componentizer/indirect_calls/test_checked_index_kvm.py,retired executor or checked-dispatch client/control,Only exercises the deleted kernel path,delete
+tools/componentizer/indirect_calls/test_checked_lower_shapes.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_null_arguments.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_null_arguments.py,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_packet_btf.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_prototypes.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_provider_inventory.py,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_reference_imports.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_register_records.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_register_records.py,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_registration.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_registration_control.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_requests.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_source_abi.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_source_abi_targets.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_type_census.py,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_union_dispatch.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_checked_value_prototypes.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_encoded_references.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_native_catalog_descriptors.py,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_read_residences.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_registry_references.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/test_stored_callback_types.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/indirect_calls/writer_authority_report.py,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/migrate/append_layout.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/migrate/build-version-pass.sh,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/migrate/contained_graph.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/migrate/value_layout.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/migrate/version_pass.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/native_set/bound_cpu_nulls.h,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
+tools/componentizer/native_set/commands.json,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/native_set/cpu_instance_calls.h,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
+tools/componentizer/native_set/cpu_instance_names.h,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
+tools/componentizer/native_set/cpu_instance_nulls.h,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
+tools/componentizer/native_set/export_cpu_instances.cpp,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
+tools/componentizer/native_set/integer_record_result.h,approved record-result ABI,Preserves the frontend INTEGER result and logical record type without an adapter,keep
+tools/componentizer/native_set/kernel_global_storage_pass.cpp,legacy map-global fallback,Skipping real allocation binding leaves map-backed copies; remove legacy-image bypass,delete bypass; keep actual allocation binding
+tools/componentizer/native_set/kernel_percpu_storage.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/native_set/kernel_storage_assembly.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/native_set/memory_effects.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/native_set/private_body_capture.c,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
+tools/componentizer/native_set/register_declared.cpp,retired static target-set route,"callx uses a field prototype; no target-set table, bound dispatcher, static publication command or target enumeration is needed",delete
+tools/componentizer/native_set/register_results.h,user-access per-site native stub or control,Inserts a call around individual assembly sites; unsupported whole functions must stay native,delete
+tools/componentizer/native_set/scalar_packet_calls.h,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/native_set/test_constant_packets.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/native_set/test_constant_packets.py,retired ABI route frontend,Its only compiled control belongs to a deleted ABI or loop route,delete
+tools/componentizer/native_set/test_cpu_instance_calls.cpp,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
+tools/componentizer/native_set/test_cpu_instance_nulls.cpp,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
+tools/componentizer/native_set/test_cpu_instances.py,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
+tools/componentizer/native_set/test_discarded_addressability.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/native_set/test_final_storage.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/native_set/test_finalize_btf.cpp,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/native_set/test_forwarded_trusted_arguments.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/native_set/test_image_preference.py,retired static route frontend,Required compiled control served the deleted target-set route,delete
+tools/componentizer/native_set/test_live_binding_selection.py,retired static route frontend,Required compiled control served the deleted target-set route,delete
+tools/componentizer/native_set/test_memory_effects.cpp,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/native_set/test_memory_effects.py,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/native_set/test_native_set.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/native_set/test_null_formals.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/native_set/test_null_formals.py,retired ABI route frontend,Its only compiled control belongs to a deleted ABI or loop route,delete
+tools/componentizer/native_set/test_private_body_capture.py,retired native producer or prototype capture,Per-object generated native calls and standalone private-body capture have no current whole-source component consumer,delete
+tools/componentizer/native_set/test_record_registration.py,retired static route frontend,Required compiled control served the deleted target-set route,delete
+tools/componentizer/native_set/test_register_results.cpp,user-access per-site native stub or control,Inserts a call around individual assembly sites; unsupported whole functions must stay native,delete
+tools/componentizer/native_set/test_register_results.py,user-access per-site native stub or control,Inserts a call around individual assembly sites; unsupported whole functions must stay native,delete
+tools/componentizer/native_set/test_retained_storage_wrapper.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/native_set/test_scalar_memory.cpp,retired static target-set route,"callx uses a field prototype; no target-set table, bound dispatcher, static publication command or target enumeration is needed",delete
+tools/componentizer/native_set/test_scalar_packet_markers.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/native_set/test_sized_object_arguments.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/native_set/test_static_binding_selection.py,retired static target-set route,"callx uses a field prototype; no target-set table, bound dispatcher, static publication command or target enumeration is needed",delete
+tools/componentizer/native_set/test_stock_current_task_reads.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/native_set/test_user_write_results.cpp,user-access per-site native stub or control,Inserts a call around individual assembly sites; unsupported whole functions must stay native,delete
+tools/componentizer/native_set/test_user_write_results.py,user-access per-site native stub or control,Inserts a call around individual assembly sites; unsupported whole functions must stay native,delete
+tools/componentizer/native_set/typed_kernel_globals.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/native_set/user_window_api.h,user-access stub experiment adapter,Only served the deleted per-site wrapper runner,delete
+tools/componentizer/native_set/user_window_caller.c,user-access per-site native stub or control,Inserts a call around individual assembly sites; unsupported whole functions must stay native,delete
+tools/componentizer/native_set/user_window_execute.c,user-access stub experiment adapter,Only served the deleted per-site wrapper runner,delete
+tools/componentizer/native_set/user_window_module.mk,user-access stub experiment adapter,Only served the deleted per-site wrapper runner,delete
+tools/componentizer/native_set/user_window_oracle.c,user-access stub experiment adapter,Only served the deleted per-site wrapper runner,delete
+tools/componentizer/native_set/user_window_run.py,user-access per-site native stub or control,Inserts a call around individual assembly sites; unsupported whole functions must stay native,delete
+tools/componentizer/native_set/user_write_results.h,user-access per-site native stub or control,Inserts a call around individual assembly sites; unsupported whole functions must stay native,delete
+tools/componentizer/plan/asm_inline_requirements.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/plan/test_asm_checked_loop_replay.py,retired reader or checked-loop replay controls,Per-read helper calls and inserted BPF escape branches were removed,delete
+tools/componentizer/plan/test_asm_locked_rmw.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/plan/x86_ir_pass.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/scope/build_open_field_calls.sh,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/scope/commands.json,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/scope/open_field_calls.cpp,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/scope/open_field_calls.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
+tools/componentizer/scope/prepare.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/scope/replay_abi_metadata.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/scope/test_argument_observations.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,delete assumption; keep source and scope controls
+tools/componentizer/scope/test_arguments.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,delete assumption; keep source and scope controls
+tools/componentizer/scope/test_body_scope.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,delete assumption; keep source and scope controls
+tools/componentizer/scope/test_callx.cpp,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/scope/test_open_field_calls.py,retired lowering control frontend,Its compiled implementation exercised only a deleted route,delete
+tools/componentizer/scope/test_prepare.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/scope/test_read_uses.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,delete assumption; keep source and scope controls
+tools/componentizer/scope/test_records.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,delete assumption; keep source and scope controls
+tools/componentizer/scope/test_source_context.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,delete assumption; keep source and scope controls
+tools/componentizer/static_calls/README.md,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/binding.h,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/build.sh,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/commands.json,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/constant_effect_fixture.c,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/effect_fixture.c,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/field_fixture.c,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/fixture.c,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/function_references.h,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/indirect_calls.h,read-only binding-effect analysis; retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/mutable_effect_fixture.c,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/null_fixture.c,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/paired_field_fixture.c,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/pass.cpp,current compiler or linker implementation; retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/registered_objects.h,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/scoped_sources.cpp,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/subobject_fixture.c,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/test.py,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/test_erased_producers.cpp,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/test_key_span_domains.cpp,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/test_key_write_destinations.cpp,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/test_object_types.cpp,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/test_parent_effect_spans.cpp,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/test_record_indices.cpp,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/test_registered_objects.cpp,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/test_registered_objects.py,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/test_registry_references.cpp,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/static_calls/test_specialization_inputs.cpp,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
+tools/componentizer/tests/test_binding_domains.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/tests/test_btf_object_arguments.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/tests/test_btf_readonly_chains.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/tests/test_btf_readonly_records.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/tests/test_btf_typed_read_slices.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/tests/test_byval_arguments.py,retired by-value copy control,The old pass copied aggregate inputs; unsupported aggregate entry ABIs now stay native as whole functions,delete
+tools/componentizer/tests/test_driver.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/tests/test_driver_snapshot.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/tests/test_halving_bound_visibility.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
+tools/componentizer/tests/test_native_object_transport.py,retired reader transport control,Loads its removed outlining fixture,delete
+tools/componentizer/tests/test_promoted_pointer_args.py,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/tests/test_shift_threshold_bounds.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/whole_kernel/batch_units.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/whole_kernel/returning_steps.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
+tools/componentizer/whole_kernel/split.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/componentizer/whole_kernel/test_code_dependencies.cpp,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/whole_kernel/test_linker_data_aliases.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/whole_kernel/test_live_loop_values.py,retired ABI route frontend,Its only compiled control belongs to a deleted ABI or loop route,delete
+tools/componentizer/whole_kernel/test_native_inventory.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/componentizer/whole_kernel/test_prefix_locals.py,retired ABI route frontend,Its only compiled control belongs to a deleted ABI or loop route,delete
+tools/componentizer/whole_kernel/test_relative_cursors.py,retired ABI route frontend,Its only compiled control belongs to a deleted ABI or loop route,delete
+tools/componentizer/whole_kernel/test_resume_null_checks.py,retired ABI route frontend,Its only compiled control belongs to a deleted ABI or loop route,delete
+tools/componentizer/whole_kernel/test_returning_bindings.py,retired ABI route frontend,Its only compiled control belongs to a deleted ABI or loop route,delete
+tools/componentizer/whole_kernel/test_returning_calls.py,retired ABI route frontend,Its only compiled control belongs to a deleted ABI or loop route,delete
+tools/componentizer/whole_kernel/test_returning_frames.py,retired ABI route frontend,Its only compiled control belongs to a deleted ABI or loop route,delete
+tools/componentizer/whole_kernel/test_returning_steps.py,retired ABI route frontend,Its only compiled control belongs to a deleted ABI or loop route,delete
+tools/componentizer/whole_kernel/test_unit_context.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/difftest/README.md,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/STATUS.md,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/adapter.h,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/block_adapter.h,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/block_adapter_example.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/buggy_adapter.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/buggy_block_adapter.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/buggy_char_adapter.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/buggy_eventfd_adapter.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/buggy_net_adapter.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/char_adapter.h,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/char_adapter_example.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/check.sh,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/common.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/common.h,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/component_adapter_example.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/eventfd_adapter.h,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/eventfd_adapter_example.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/linux_adapter.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/linux_block_adapter.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/linux_char_adapter.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/linux_eventfd_adapter.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/linux_net_adapter.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/net_adapter.h,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/replay.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/run.sh,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/difftest/trace.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
+tools/eval/binding_domains.py,component binding analysis runner,Used by current component discovery; moved into compiler discovery,delete
+tools/eval/change_study.py,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/change_study_bindings.py,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/change_study_readback.py,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/change_study_update.py,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/commands.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/eval/evaluate_changes.py,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/native_change_study.py,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/native_private_storage.cpp,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/native_private_values.cpp,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/native_storage.cpp,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/native_storage.py,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/stable_compatibility.py,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/test_change_study.py,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/test_change_study_bindings.py,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/test_change_study_update.py,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/test_native_change_study.py,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/test_native_private_values.py,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/test_native_storage.py,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/test_source_footprints.py,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/test_stable_compatibility.py,flat historical change/storage study,Current evaluation exposes whole_image and baselines; old standalone studies have no current command consumer,delete
+tools/eval/whole_image/audit.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
+tools/eval/whole_image/caller_triage_readback.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
+tools/eval/whole_image/census_progress.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+tools/eval/whole_image/entry_tools.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/eval/whole_image/hub_checks.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/eval/whole_image/hub_sources.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/eval/whole_image/link_census.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
+tools/eval/whole_image/link_entries.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
+tools/eval/whole_image/linked_coverage.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
+tools/eval/whole_image/open_image_watch.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/eval/whole_image/pipeline.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/eval/whole_image/run.py,"inserted NULL, loop and bounds stages",No version may insert run-time guards,delete: checked stages from the whole-image pipeline
+tools/eval/whole_image/scope_audit.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
+tools/eval/whole_image/scope_authority_replay.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
+tools/eval/whole_image/scope_baseline.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
+tools/eval/whole_image/scope_call_bindings.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
+tools/eval/whole_image/scope_class_compile.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/eval/whole_image/scope_class_load.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/eval/whole_image/scope_failures.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
+tools/eval/whole_image/scope_field_calls.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
+tools/eval/whole_image/scope_field_module.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
+tools/eval/whole_image/scope_fields_check.py,"retired readback, provenance or field-stub controller",No current compiler safety property; frozen replay and generated per-site native stubs are retired,delete
+tools/eval/whole_image/scope_input_replay.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
+tools/eval/whole_image/scope_linker_replay.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
+tools/eval/whole_image/scope_loop_replay.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
+tools/eval/whole_image/scope_measure.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
+tools/eval/whole_image/scope_recompile.py,retired replay controller,"Runs frozen recipes, inserted checks or removed handle/journal runtime rather than current compiler and component library",delete
+tools/eval/whole_image/source-callsite-types.json,retired target-set provenance,Source indirect calls use callx and field prototypes; no compiler target-set consumer remains,delete
+tools/eval/whole_image/source_callsite_types.py,retired target-set provenance,Source indirect calls use callx and field prototypes; no compiler target-set consumer remains,delete
+tools/eval/whole_image/test_audit_retained_successes.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+tools/eval/whole_image/test_batch.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/eval/whole_image/test_cache.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/eval/whole_image/test_census_progress.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+tools/eval/whole_image/test_compile_results.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/eval/whole_image/test_entry_resume.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+tools/eval/whole_image/test_function_selection.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/eval/whole_image/test_headline_changes.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/eval/whole_image/test_hub_sources.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/eval/whole_image/test_link_census.py,retired replay control,Producer was deleted with the retired route,delete
+tools/eval/whole_image/test_linked_coverage.py,retired replay control,Producer was deleted with the retired route,delete
+tools/eval/whole_image/test_pending_lane_claim.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+tools/eval/whole_image/test_pipeline.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/eval/whole_image/test_recovery.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+tools/eval/whole_image/test_report_module_paths.py,retired route control or sampler,"Uses removed runtime, mandatory audit or repeated per-step census reader",delete
+tools/eval/whole_image/test_restore_unit_inputs.py,host test scratch directory,Tests required a private scratch directory left by a different lane; standard node scratch exists on a fresh worker.,keep: use /var/tmp directly
+tools/eval/whole_image/test_resume_verification.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/eval/whole_image/test_scope_affected.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/eval/whole_image/test_scope_audit.py,retired readback test,Exercises a deleted controller,delete
+tools/eval/whole_image/test_scope_class_compile.py,host test scratch directory,Tests required a private scratch directory left by a different lane; standard node scratch exists on a fresh worker.,keep: use /var/tmp directly
+tools/eval/whole_image/test_scope_measure.py,retired replay control,Producer was deleted with the retired route,delete
+tools/eval/whole_image/test_scratch_space.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
+tools/eval/whole_image/test_source_callsite_types.py,retired target-set provenance,Source indirect calls use callx and field prototypes; no compiler target-set consumer remains,delete
+tools/eval/whole_image/test_tiers.py,host test scratch directory,Tests required a private scratch directory left by a different lane; standard node scratch exists on a fresh worker.,keep: use /var/tmp directly
+tools/ownership/README.md,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/btf_c_enums.h,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
+tools/ownership/btf_c_layouts.h,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
+tools/ownership/btf_header.c,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
+tools/ownership/btf_model.cpp,current compiler or linker implementation; active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
+tools/ownership/btf_model.h,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
+tools/ownership/btf_report.py,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
+tools/ownership/btf_versions.cpp,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
+tools/ownership/build-btf-tools.sh,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
+tools/ownership/build-ir-pass.sh,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/case_bulk_ir.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/case_byte_members_ir.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/case_field_bounds_ir.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/case_first_field_ir.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/case_forward_ir.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/case_ir.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/case_object_array_ir.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/case_scan.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/case_source_types_ir.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/compare_sync.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/field_ownership.cpp,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
+tools/ownership/fixture.c,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/focused_sync.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/ir_fixture.c,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/ir_pass.cpp,current compiler or linker implementation; retired ownership survey,The inspected implementation belongs only to a retired route,delete
+tools/ownership/ir_report.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/parse_sync_trace.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/parse_trace.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/report.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/run.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/scale_report.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/scan.cc,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/sync_static.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
+tools/ownership/test_btf_c_enums.py,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
+tools/ownership/test_btf_c_layouts.py,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
+tools/ownership/test_btf_cpp.py,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
+tools/ownership/test_btf_distill.c,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
+tools/rt.py,current component API,"Keep libbpf versions, entry links and whole-source native exceptions; delete obsolete Session and discovery interfaces",keep current API; delete retired interfaces

@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__discovery__test_discover
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/discovery/test_discover.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/discovery/test_discover.py

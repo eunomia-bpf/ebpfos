@@ -15,11 +15,6 @@ int main(int argc,char **argv) {
  auto *function=module->getFunction("root");if(!function)return 4;
  ebpfos::ImageTypes types(argv[2],module->getDataLayout());
  auto *scope=function->getSubprogram();if(!scope)return 5;
- if(StringRef(argv[4])=="outlined") {
-  SmallPtrSet<LoadInst *,8> reads;
-  for(Instruction &i:instructions(function))if(auto *read=dyn_cast<LoadInst>(&i))reads.insert(read);
-  ebpfos::outlineReadLoads(*module,reads);
- }
  function->setMetadata("ebpfos.source.value-abi",MDNode::get(context,{scope->getType()}));
  if(StringRef(argv[4])=="missing-source")function->setMetadata("ebpfos.source.value-abi",nullptr);
  DIBuilder debug(*module,true);auto *address=debug.createPointerType(nullptr,64);

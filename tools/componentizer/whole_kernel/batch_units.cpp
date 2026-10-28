@@ -8,7 +8,6 @@
 #include "../component_link/code_dependencies.h"
 #include "../component_link/value_debug.h"
 #include "../component_link/register_results.h"
-#include "../static_calls/binding.h"
 #include "../idioms/percpu_sources.h"
 #include "../idioms/image_nonnull_arguments.h"
 #include "../idioms/image_nonnull_assembly.h"
@@ -23,7 +22,6 @@
 #include "../idioms/finite_recursion.h"
 #include "../idioms/source_callable_abi.h"
 #include "../idioms/native_varargs.h"
-#include "../idioms/byval_arguments.h"
 #include "../idioms/writable_scalar_arguments.h"
 #include "../idioms/integer_result_abi.h"
 #include "../idioms/writable_source_record_arguments.h"
@@ -285,7 +283,6 @@ int main(int argc, char **argv) {
     errs() << "FRAGMENT_PARAMETER_PROJECTIONS functions=" << fragments << '\n';
     errs() << "PRIVATE_PARAMETER_PROJECTIONS functions=" << projections << '\n';
     errs() << "OPAQUE_RECORD_ARGUMENTS arguments=" << ebpfos::normalizeOpaqueRecordArguments(*source) << '\n';
-    errs() << "BYVAL_SOURCE_PROTOTYPES arguments=" << ebpfos::explicitByvalArguments(*source, true) << '\n';
     errs() << "CURSOR_RESULT_CONTRACTS functions=" << ebpfos::lowerCursorResultOffsets(*source) << '\n';
     errs() << "FINITE_SYMBOL_RESULT_CONTRACTS functions=" << ebpfos::lowerFiniteSymbolResults(*source) << '\n';
     errs() << "CONSTANT_INDEX_TABLE_SPECIALIZATIONS functions="
@@ -401,10 +398,8 @@ int main(int argc, char **argv) {
     if (!selectedFunctions.empty() && !selectedFunctions.count(root.getName().str())) continue;
     materializeBody(root);
     std::set<std::string> calls, nativeCalls, ordinaryCalls; unsigned indirect = 0, assembly = 0;
-    if (auto *record=ebpfos::binding(root); record && !ebpfos::bindingComplete(*record)) ++indirect;
     for (auto *target : dependencies.forFunction(root)) {
       calls.insert(target->getName().str());
-      if (auto *record=ebpfos::binding(*target); record && !ebpfos::bindingComplete(*record)) ++indirect;
     }
     for (Instruction &i : instructions(root)) if (auto *c = dyn_cast<CallBase>(&i)) {
       if (c->isInlineAsm()) { ++assembly; continue; }
@@ -416,10 +411,7 @@ int main(int argc, char **argv) {
       // Other references to the same name stay open.
       bool nativeCall=ebpfos::native_set::checkedNativeCall(*c)!=nullptr;
       if(f && !f->isIntrinsic())(nativeCall ? nativeCalls : ordinaryCalls).insert(f->getName().str());
-      if (auto *binding = c->getMetadata("ebpfos.binding")) {
-        for (auto *target : ebpfos::bindingTargets(*binding)) calls.insert(target->getName().str());
-        if (!ebpfos::bindingComplete(*binding)) ++indirect;
-      }
+
     }
     for(auto &name:ordinaryCalls)nativeCalls.erase(name);
     manifest << index << '\t' << root.getName() << '\t';

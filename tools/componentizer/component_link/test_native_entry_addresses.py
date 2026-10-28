@@ -15,7 +15,7 @@ __attribute__((noinline)) long root(const long *p,long i){BODY}
 EXTRA
 '''
 
-cases=[('read','return *p+i;',1),('outlined','return *p+i;',1),('nested','return p[0][i];',1),('nullable-chain','return p?(p[0]?p[0][i]:-2):-1;',1),('nullable','return p?*p+i:-1;',1),('indexed','return p[i];',1),('volatile','return *(volatile const long*)p;',1),('forwarded','return reader(p)+i;',1),('store','*(long*)p=i;return i;',0),('atomic','return __atomic_load_n(p,5);',1),('escape','escape=p;return *p;',1),('unknown','return unknown(p);',1),('numeric-only','return (unsigned long)p+i;',1),('primitive','return *p;',1),('typed-record','return p->value;',0),('local-state','struct state s={p,i};return callback(&s);',1),('nonnull','return *p;',0),('trusted','return *p;',0),('size-contract','return *p;',0),('caller','return *p;',0),('missing-source','return *p;',0),('source-mismatch','return *p;',0)]
+cases=[('read','return *p+i;',1),('nested','return p[0][i];',1),('nullable-chain','return p?(p[0]?p[0][i]:-2):-1;',1),('nullable','return p?*p+i:-1;',1),('indexed','return p[i];',1),('volatile','return *(volatile const long*)p;',1),('forwarded','return reader(p)+i;',1),('store','*(long*)p=i;return i;',0),('atomic','return __atomic_load_n(p,5);',1),('escape','escape=p;return *p;',1),('unknown','return unknown(p);',1),('numeric-only','return (unsigned long)p+i;',1),('primitive','return *p;',1),('typed-record','return p->value;',0),('local-state','struct state s={p,i};return callback(&s);',1),('nonnull','return *p;',0),('trusted','return *p;',0),('size-contract','return *p;',0),('caller','return *p;',0),('missing-source','return *p;',0),('source-mismatch','return *p;',0)]
 
 rows=[]
 
@@ -47,7 +47,7 @@ def main():
      if name=='source-mismatch':text=text.replace('root(const long *p','root(const unsigned long *p')
      (d/'source.c').write_text(text)
      run(name+'-source',['clang-18','-g','-O1','-fPIC','-fno-semantic-interposition','-emit-llvm','-c',d/'source.c','-o',d/'source.bc'])
-     contract={'nonnull':'arg:untrusted,arg:nonnull','trusted':'arg:trusted','size-contract':'arg:untrusted,arg:sz=8'}.get(name,'arg:untrusted');mode='typed'if name in ['primitive','typed-record']else name if name in ['missing-source','outlined']else'erased'
+     contract={'nonnull':'arg:untrusted,arg:nonnull','trusted':'arg:trusted','size-contract':'arg:untrusted,arg:sz=8'}.get(name,'arg:untrusted');mode='typed'if name in ['primitive','typed-record']else name if name in ['missing-source']else'erased'
      result=json.loads(run(name+'-control',[args.tool.resolve(),d/'source.bc',(d/'native' if name in ['nested','nullable-chain','typed-record']else RAW/'native'),contract,mode,d/'after.bc',expected]));assert result['changed']==expected and result['repeat']==0 and not result['retained_pointer_profile'];rows.append(dict(control=name,**result))
      if expected and name not in ['atomic','escape','unknown','numeric-only']:
       for arm in ['source','after']:run(name+'-'+arm+'-host',['clang-18','-O1','-fPIC','-shared',d/(arm+'.bc'),'-o',d/(arm+'.so')])

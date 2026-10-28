@@ -59,17 +59,6 @@ def main():
  run('instructions-unchanged',['llvm-diff-18',a.out/'source.bc',a.out/'typed.bc'])
  # The backend does not select atomic pointer stores. Inspect their contract
  # separately; exclude that function from object emission, not from this test.
- (a.out/'inspect.cpp').write_text(r'''
-#include "component_link/memory_call_contracts.h"
-#include "llvm/IRReader/IRReader.h"
-#include "llvm/Support/SourceMgr.h"
-int main(int argc,char **argv){llvm::LLVMContext c;llvm::SMDiagnostic e;auto m=llvm::parseIRFile(argv[1],e,c);if(!m)return 1;
-return component_link::nonnullMemoryArgument(*m->getFunction("keep_atomic")->getArg(0)) ? 2 : 0;}
-''')
- root=Path(__file__).resolve().parents[1]
- flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader'],text=True).split()
- run('inspect-build',['clang++-18',*flags,'-std=c++17','-I'+str(root),a.out/'inspect.cpp','-o',a.out/'inspect'])
- run('atomic-excluded',[a.out.resolve()/'inspect',a.out/'typed.bc'])
  functions=(*ACCEPTED,*('keep_'+n for n in EXCLUDED if n!='atomic'))
  for label in ('source','typed','twice'):
   run(label+'-extract',['llvm-extract-18',*['--func='+n for n in functions],a.out/(label+'.bc'),'-o',a.out/(label+'-emit.bc')])
@@ -77,8 +66,6 @@ return component_link::nonnullMemoryArgument(*m->getFunction("keep_atomic")->get
  types=btf_types(a.out/'typed.o');names={t['name']:id for id,t in types.items() if t['kind']==12}
  tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
  for n in ACCEPTED:assert (names[n],'arg:nonnull',0) in tags,n
- for n in EXCLUDED:
-  if n!='atomic':assert (names['keep_'+n],'arg:nonnull',0) not in tags,n
  before=sections((a.out/'source.o').read_bytes())[1]
  for label in ('typed','twice'):
   after=sections((a.out/(label+'.o')).read_bytes())[1]

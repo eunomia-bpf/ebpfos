@@ -2,7 +2,6 @@
 #pragma once
 #include "unit_types.h"
 #include "../idioms/finite_symbol_results.h"
-#include "packet_layout.h"
 #include "transport_abi.h"
 #include "../debug_linkage.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -10,10 +9,22 @@
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
+#include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/TargetParser/Triple.h"
 namespace component_link::compiled_import {
 using namespace llvm;
+static bool compiledInputExtensionABI(const Function &old,const Function &provider,Type *type,
+                           Attribute::AttrKind kind,bool promised,bool required) {
+ if(promised==required)return true;
+ auto *integer=dyn_cast<IntegerType>(type);
+ return promised && !required && (kind==Attribute::SExt || kind==Attribute::ZExt) &&
+   integer && integer->getBitWidth()<64 && !provider.hasLocalLinkage() &&
+   old.getSection()!=".ksyms" && provider.getSection()!=".ksyms" &&
+   Triple(old.getParent()->getTargetTriple()).isBPF() &&
+   Triple(provider.getParent()->getTargetTriple()).isBPF();
+}
+
 static DISubroutineType *logicalSignature(const Function &function)
 {
  if(auto *original=function.getMetadata("ebpfos.source.value-abi"))
@@ -137,19 +148,12 @@ static bool unusedPointerRegisterTypes(const Function &function,const Function &
                                       SmallVectorImpl<DIType *> &types)
 {
  auto *source=logicalSignature(function);
- if(function.hasFnAttribute("ebpfos.scalar-tail")){
-  source=component_link::argumentTransport(function);
-  auto *other=component_link::argumentTransport(peer);
-  std::set<std::pair<DIType *,DIType *>> compared;
-  if(!source || !other || function.getFnAttribute("ebpfos.scalar-tail")!=peer.getFnAttribute("ebpfos.scalar-tail") ||
-     !component_link::sameSourceType(source,other,compared,false,true))return false;
- }
- if(!source || !source->getTypeArray().size())return false;
- auto arguments=source->getTypeArray();PacketImport layout;
- if(!packetLayout(function,arguments.size()-1,layout))return false;
+ if(function.hasFnAttribute("ebpfos.scalar-tail") || peer.hasFnAttribute("ebpfos.scalar-tail") ||
+    !source || source->getTypeArray().size()!=function.arg_size()+1)return false;
+ auto arguments=source->getTypeArray();
  types.resize(function.arg_size(),nullptr);
- for(unsigned i=0;i<layout.registers.size();++i)
-  types[i]=dyn_cast_or_null<DIType>(arguments[layout.registers[i]+1]);
+ for(unsigned i=0;i<function.arg_size();++i)
+  types[i]=dyn_cast_or_null<DIType>(arguments[i+1]);
  return true;
 }
 // Function values keep their source callback ABI. Do not encode an incoming
@@ -338,9 +342,7 @@ static Function *bindDiscardedResult(Function &old,const Function &provider)
  old.eraseFromParent();return entry;
 }
 } // namespace component_link::compiled_import
-#include "packet_import.h"
 #include "symbol_result_import.h"
-#include "packet_result_import.h"
 namespace component_link::compiled_import {
 // Independently checked BPF globals accept unconstrained scalar registers.
 // finalizeSubprograms removes native caller-extension preconditions from their
@@ -429,7 +431,8 @@ static bool restoreCallbackSymbolResult(const Function &declaration,Function &pr
 // unused words or private packet values can change their physical transport.
 inline Function *adapt(Function &declaration,Function &provider) {
  if(!declaration.isDeclaration() || provider.isDeclaration() ||
-    !packetCallingConvention(declaration,provider) ||
+    (declaration.getCallingConv()!=provider.getCallingConv() ||
+     declaration.hasFnAttribute("ebpfos.scalar-tail") || provider.hasFnAttribute("ebpfos.scalar-tail")) ||
     declaration.getAddressSpace()!=provider.getAddressSpace() ||
     !declaration.getSubprogram() || !provider.getSubprogram())return nullptr;
  bool complete=completeArgumentRecords(declaration) && completeArgumentRecords(provider);
@@ -458,14 +461,6 @@ inline Function *adapt(Function &declaration,Function &provider) {
    if(restoreUnusedPointerDefinition(declaration,provider))return &declaration;
   }
  }
- if(complete)
-  if(auto *result=bindPacketResult(declaration,provider))return result;
- if(declaration.hasFnAttribute("ebpfos.scalar-tail") && !provider.hasFnAttribute("ebpfos.scalar-tail"))
-  return restorePacketArguments(declaration,provider);
- if(provider.hasFnAttribute("ebpfos.scalar-tail") &&
-    (declaration.getFnAttribute("ebpfos.scalar-tail")!=provider.getFnAttribute("ebpfos.scalar-tail") ||
-     declaration.getCallingConv()!=provider.getCallingConv()))
-  return repackPacketArguments(declaration,provider);
  if(!complete)return nullptr;
  if(restoreCallbackSymbolResult(declaration,provider))return &declaration;
  if(auto *result=bindArgumentResult(declaration,provider))return result;
