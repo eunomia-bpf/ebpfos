@@ -1,5 +1,29 @@
 # F1: local obligations and composition
 
+The fair-controller extension is merged in
+`df883f2938915330d623d6ed5cc90ef7cee96b83`. Core/FairProgress.lean proves
+finite descent under weak fairness and a total-transition bound under bounded
+scheduling gaps. Core/EvolutionFair.lean applies these results to real joined
+controller work interleaved with arbitrary foreign operations, admissions,
+objects and other controllers that preserve this episode's request.
+
+Every outstanding request has enabled work: private abort while calls run, or
+response after a decision. Weak fairness gives eventual closure. A gap of G
+model transitions gives initial work fuel times G; N pending edits have N+2
+fuel. The same infinite stream retains fixed operation traces, atomic switch
+history, scope projections and all joined invariants. A fresh invocation after
+response is a different episode. Fairness is an explicit scheduler assumption,
+not a runtime guard or a proof of Linux scheduling/native-step completion.
+Commit is not guaranteed; completion may abort.
+
+`make formal` and full `make test LIT_JOBS=8` pass: 1,579 host tests, seven
+skips, 67 deselections, 346 supported lit cases and 201 unsupported. Raw output
+is `results/formal-fair-progress/make-test.log`. The full new proof project
+builds with Lake in real KVM under `results/formal-fair-progress/proof/`;
+fair-config.json retains the recipe. This proves model liveness under stated
+scheduling assumptions, not a native timing bound. F2 next identifies the
+actual response event and handles tracking through later identifier reuse.
+
 The joined physical-memory extension is merged in
 `2d4a8f72e66d20103508f1e51d166b17008effb5`. `Core/EvolutionMemory.lean` gives
 the mixed-trust evolving system one physical heap. Formats inject retained
