@@ -1,0 +1,112 @@
+id,function,whole_function_native,first_remaining_cause
+225,perf_callchain_user,True,codegen: only small returns supported
+625,p4_pmu_set_period,True,assembly: typed CPU/context storage binding required
+730,start_thread,True,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3"
+748,do_arch_prctl_64,True,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+757,x64_setup_rt_frame,True,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr
+758,__x64_sys_rt_sigreturn,True,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr
+785,exc_int3,True,assembly: opcode=STI; effect instruction requires its lowering: STI
+800,exc_debug_user,True,assembly: opcode=STI; effect instruction requires its lowering: STI
+804,math_error,True,assembly: opcode=STI; effect instruction requires its lowering: STI
+929,reevaluate_vector,True,assembly: typed CPU/context storage binding required
+934,fred_sysvec_x86_platform_ipi,True,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r
+940,fred_sysvec_thermal,True,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r
+965,oops_end,True,assembly: opcode=STI; effect instruction requires its lowering: STI
+1060,fred_sysvec_irq_work,True,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r
+1189,alternatives_smp_module_add,True,codegen: unsupported argument ABI
+1224,hw_breakpoint_exceptions_notify,True,assembly: typed CPU/context storage binding required
+1315,mwait_idle,True,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm
+1325,fpu__init_system_early_generic,True,assembly: opcode=HLT; effect instruction requires its lowering: HLT
+1347,kernel_fpu_begin_mask,True,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR
+1361,fpu__drop,True,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1"
+1377,copy_fpstate_to_sigframe,True,assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV
+1379,fpu__restore_sig,True,"assembly: opcode=XRSTOR64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6"
+1425,getreg,True,assembly: typed CPU/context storage binding required
+1528,cpu_init,True,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3"
+1870,acpi_processor_ffh_cstate_enter,True,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm
+1907,fred_sysvec_call_function,True,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r
+1912,fred_sysvec_call_function_single,True,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r
+2024,fred_sysvec_apic_timer_interrupt,True,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r
+2053,fred_sysvec_spurious_apic_interrupt,True,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r
+2058,fred_sysvec_error_interrupt,True,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r
+2432,do_user_addr_fault,True,assembly: opcode=STI; effect instruction requires its lowering: STI
+2434,page_fault_oops,True,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r
+2440,is_prefetch,True,codegen: only small returns supported
+2442,__bad_area_nosemaphore,True,assembly: opcode=STI; effect instruction requires its lowering: STI
+2469,fixup_exception,True,assembly: typed CPU/context storage binding required
+2511,switch_mm_irqs_off,True,assembly: typed CPU/context storage binding required
+2520,use_temporary_mm,True,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr
+2524,flush_tlb_func,True,assembly: typed CPU/context storage binding required
+2747,copy_process,True,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+2761,kernel_clone,True,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+2921,do_exit,True,assembly: opcode=CLI; effect instruction requires its lowering: CLI
+2935,make_task_dead,True,assembly: opcode=STI; effect instruction requires its lowering: STI
+3121,__x64_sys_capget,True,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+3122,cap_validate_magic,True,codegen: only small returns supported
+3123,__x64_sys_capset,True,codegen: only small returns supported
+3266,__save_altstack,True,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+3336,prctl_set_mm,True,codegen: BPF stack limit exceeded
+3657,kthread_use_mm,True,assembly: opcode=CLI; effect instruction requires its lowering: CLI
+3658,kthread_unuse_mm,True,assembly: opcode=CLI; effect instruction requires its lowering: CLI
+4116,__x64_sys_setgroups,True,codegen: only small returns supported
+4440,sched_cpu_wait_empty,True,assembly: opcode=CLI; effect instruction requires its lowering: CLI
+4556,default_idle_call,True,assembly: opcode=STI; effect instruction requires its lowering: STI
+4557,call_cpuidle,True,assembly: opcode=STI; effect instruction requires its lowering: STI
+5064,rt_mutex_unlock,True,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage
+5067,rt_mutex_trylock,True,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage
+5071,rt_mutex_lock_killable,True,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage
+5081,rt_mutex_lock_interruptible,True,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage
+5082,rt_mutex_lock,True,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage
+5149,vprintk_store,True,assembly: opcode=STI; effect instruction requires its lowering: STI
+6144,irqentry_exit,True,assembly: opcode=STI; effect instruction requires its lowering: STI
+6169,syscall_user_dispatch,True,codegen: only small returns supported
+6655,handle_futex_death,True,"assembly: opcode=LOCK_PREFIX; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 5"
+6665,__x64_sys_get_robust_list,True,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+6679,lock_pi_update_atomic,True,"assembly: opcode=LOCK_PREFIX; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 5"
+6682,fixup_pi_owner,True,"assembly: opcode=LOCK_PREFIX; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 5"
+6684,futex_unlock_pi,True,"assembly: opcode=LOCK_PREFIX; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 5"
+6694,futex_wait_multiple_setup,True,codegen: only small returns supported
+6696,futex_wait_setup,True,codegen: only small returns supported
+6902,ftrace_check_work_func,True,codegen: BPF stack limit exceeded
+7224,tracing_buffers_splice_read,True,codegen: BPF stack limit exceeded
+7926,process_fetch_insn_bottom,True,codegen: BPF stack limit exceeded
+8040,bpf_uprobe_multi_link_fill_link_info,True,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+8236,process_fetch_insn,True,codegen: BPF stack limit exceeded
+8666,check_kfunc_call,True,codegen: BPF stack limit exceeded
+9081,analyze_subprog,True,codegen: BPF stack limit exceeded
+9564,__bpf_tramp_enter,True,assembly: typed CPU/context storage binding required
+9766,bpf_core_apply,True,codegen: BPF stack limit exceeded
+10008,ebpfos_admission_seal_ioctl,True,codegen: BPF stack limit exceeded
+10013,ebpfos_admission_info_ioctl,True,codegen: BPF stack limit exceeded
+10055,ebpfos_step_exit,True,assembly: typed CPU/context storage binding required
+10061,bpf_ebpfos_component_result,True,assembly: typed CPU/context storage binding required
+10062,bpf_ebpfos_component_result_pair,True,assembly: typed CPU/context storage binding required
+10063,bpf_ebpfos_function_step_read,True,assembly: typed CPU/context storage binding required
+10064,bpf_ebpfos_function_step_save,True,assembly: typed CPU/context storage binding required
+10072,bpf_ebpfos_component_caller,True,assembly: typed CPU/context storage binding required
+10073,bpf_ebpfos_component_fault,True,assembly: typed CPU/context storage binding required
+10074,ebpfos_component_typed_exit,True,assembly: typed CPU/context storage binding required
+10076,ebpfos_component_typed_enter_inner,True,assembly: typed CPU/context storage binding required
+10087,bpf_ebpfos_function_output,True,assembly: typed CPU/context storage binding required
+10094,ebpfos_function_route_pointer_arg,True,assembly: typed CPU/context storage binding required
+10095,ebpfos_function_route_pointer_result,True,assembly: typed CPU/context storage binding required
+10096,ebpfos_function_route_identity_result,True,assembly: typed CPU/context storage binding required
+10097,ebpfos_function_route_writeback_word,True,assembly: typed CPU/context storage binding required
+10098,ebpfos_function_route_field_writeback,True,assembly: typed CPU/context storage binding required
+10382,perf_trace_run_bpf_submit,True,codegen: unsupported argument ABI
+10789,find_active_uprobe_rcu,True,codegen: only small returns supported
+11421,shmem_unuse,True,codegen: BPF stack limit exceeded
+11879,gup_fast_fallback,True,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+13034,exec_mmap,True,assembly: opcode=CLI; effect instruction requires its lowering: CLI
+13054,count,True,codegen: only small returns supported
+13055,copy_strings,True,codegen: only small returns supported
+13280,file_ioctl,True,codegen: only small returns supported
+14435,create_elf_tables,True,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+15293,percpu_ref_resurrect,True,assembly: typed CPU/context storage binding required
+17260,acpi_idle_enter_bm,True,assembly: typed CPU/context storage binding required
+17262,acpi_safe_halt,True,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm
+17694,tty_mode_ioctl,True,codegen: only small returns supported
+17814,tty_jobctrl_ioctl,True,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+17853,vt_ioctl,True,codegen: only small returns supported
+18035,tioclinux,True,codegen: only small returns supported
+18419,random_ioctl,True,codegen: only small returns supported

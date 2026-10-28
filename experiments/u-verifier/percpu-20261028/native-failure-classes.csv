@@ -1,0 +1,21 @@
+rank,cause,functions
+1,assembly: typed CPU/context storage binding required,25
+2,codegen: only small returns supported,16
+3,assembly: opcode=STI; effect instruction requires its lowering: STI,11
+4,codegen: BPF stack limit exceeded,11
+5,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,9
+6,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,7
+7,assembly: opcode=CLI; effect instruction requires its lowering: CLI,5
+8,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,5
+9,"assembly: opcode=LOCK_PREFIX; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 5",4
+10,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,3
+11,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,3
+12,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",2
+13,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,2
+14,codegen: unsupported argument ABI,2
+15,assembly: opcode=HLT; effect instruction requires its lowering: HLT,1
+16,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1
+17,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1
+18,assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV,1
+19,"assembly: opcode=XRSTOR64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",1
+20,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,1

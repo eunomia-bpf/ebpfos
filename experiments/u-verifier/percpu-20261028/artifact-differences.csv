@@ -1,0 +1,3 @@
+id,function,function_interfaces_equal,text_relocations_equal,changed_sections,reason
+809,handle_xfd_event,True,True,.BTF;.data..percpu..hot..current_task;.rel.BTF;.rel.data;.rel.data..percpu..hot..current_task;.strtab;.symtab,Unused current_task template and its BTF types omitted; executable code and function interfaces unchanged
+1856,acpi_processor_init_invariance_cppc,True,True,.BTF;.data..percpu..hot..current_task;.rel.BTF;.rel.data;.rel.data..percpu..hot..current_task;.strtab;.symtab,Unused current_task template and its BTF types omitted; executable code and function interfaces unchanged

@@ -1,0 +1,223 @@
+{
+  "raw": "results/u-percpu-20261028",
+  "source": "results/wk-20261026T031352Z",
+  "original_class": 1901,
+  "current_class_frontier": "experiments/u-verifier/whole-image-failures-20261028: 1963 originals plus 48 helpers at its dated snapshot",
+  "compiler": "Clang/LLVM 18.1.3; retained 44-artifact recipe; BPF v4",
+  "changed_artifact": "kop-bindings.so only; other 43 artifacts frozen",
+  "before_source": "/workspaces/u-inputs/percpu-20261028/before-source",
+  "after_source": "/workspaces/u-inputs/percpu-20261028/after-source",
+  "native_image": "/workspaces/u-inputs/percpu-20261028/native-image",
+  "input_identities": {
+    "image": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+    "btf": "53549ce880af17d498f15da9b5873a7d259ff2f6e236dc8f348bf1595fb5938f",
+    "ir": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+    "source_btf": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+    "source_table": "4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f",
+    "features": "20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321",
+    "libbpf": "2f025cbe0d9bc131e5c46fc628bb490fc00c1766b1ef9cb6b16b709513f8fdd2",
+    "llvm": "5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0",
+    "source_callsite_types": "ab2657eaf46fd8e273d86df91f2baa7734e5f9691ddd76f55c604f815a9235da"
+  },
+  "inputs": "/workspaces/u-inputs/priority4-20261027/percpu/inputs",
+  "input_recovery": {
+    "unique": 5604,
+    "byte_exact": 5600,
+    "changed": [
+      {
+        "id": 3316,
+        "function": "__x64_sys_uname",
+        "input_ir_hash": "9ba2a18079ccf5a9d9eb3072b42bdc65c2a6293355b610fda9d98257a912bfb9",
+        "compiled": false,
+        "actual_input_ir_hash": "7a1d9084d801ba1f8dfd582baf5bd45e7c22f20dc6a9bba460696666c7d7aa1c",
+        "original_input_exact": false,
+        "bytes": 1315420
+      },
+      {
+        "id": 3317,
+        "function": "__x64_sys_olduname",
+        "input_ir_hash": "233d1b7f388aecf9174baa98f7f930451d469f27ebb3e08fa1d796d3837e51bf",
+        "compiled": false,
+        "actual_input_ir_hash": "591d3495fbf90c1ff5dfcb917ba592d18b3d4f50a2db7ced976a9fe809f6d255",
+        "original_input_exact": false,
+        "bytes": 1316344
+      },
+      {
+        "id": 13300,
+        "function": "poll_select_finish",
+        "input_ir_hash": "8b8f70fa5d9344d513fad5faa96bb5bcf8f9a9abeab4217d91935f8b382979f0",
+        "compiled": false,
+        "actual_input_ir_hash": "50986188a238645628c7bbabcc318c7704c41f316cfc9a6abba193630eb45bcf",
+        "original_input_exact": false,
+        "bytes": 1360828
+      },
+      {
+        "id": 14435,
+        "function": "create_elf_tables",
+        "input_ir_hash": "072c33724e904d1f83ef10d93fb8f85f34021aae0f37db69becf3ea447bcd93b",
+        "compiled": false,
+        "actual_input_ir_hash": "b58411b054fb4c16b65d2cb602a43b9ea879c959ee2e2023a9b73df755499d5b",
+        "original_input_exact": false,
+        "bytes": 1765096
+      }
+    ],
+    "changed_sources_use_fresh_paired_baselines": true,
+    "changed_frozen_inputs": 0
+  },
+  "controls": {
+    "argv": [
+      "/workspaces/u-inputs/percpu-20261028/compiler-after/read-producer-controls",
+      "/workspaces/u-inputs/priority4-20261027/percpu/diagnostic-canonical/59.bc",
+      ".build/wk-link-image/image/vmlinux"
+    ],
+    "rc": 0,
+    "stdout": "case,passed\nchecked-read-no-template-initializer,1\nchecked-read-null-template,1\nmissing-source-type-refuses,1\nconstant-source-refuses,1\nthread-local-source-refuses,1\nunrelated-section-refuses,1\nforged-metadata-unrelated-symbol-refuses,1\nwrong-storage-type-refuses,1\nproducer-repeat-revalidated,1\n",
+    "stderr": "Per-CPU initializer violates field obligation: current_task\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU initializer violates field obligation: current_task\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU initializer violates field obligation: current_task\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU initializer violates field obligation: current_task\nPer-CPU original symbols: 0 matching storage layouts\n"
+  },
+  "route_audit": {
+    "compiled_roots": 1790,
+    "stock_this_cpu_ptr_roots": 38,
+    "stock_remote_percpu_roots": 0,
+    "roots_without_CPU_lowering": 0,
+    "invalid_native_calls": 0,
+    "helpers": [
+      "",
+      "154"
+    ]
+  },
+  "context_inventory": {
+    "compiled_roots": 1790,
+    "D_candidates": 1790,
+    "IR_files_written": 0,
+    "mode": "read-only D context inventory",
+    "argument_scope_physical_signature_mismatches": [
+      {
+        "id": "8407",
+        "function": "bpf_prog_load",
+        "status": "physical_signature_mismatch"
+      },
+      {
+        "id": "8629",
+        "function": "bpf_check",
+        "status": "physical_signature_mismatch"
+      },
+      {
+        "id": "13735",
+        "function": "do_mount_setattr",
+        "status": "physical_signature_mismatch"
+      }
+    ],
+    "argument_scope_complete": false,
+    "full_verifier_or_binding_replay": false,
+    "aggregation_correction": "The three physical-signature status records omit changed_arguments; treat the absent counter as zero while retaining their unknown argument-scope status. Neither compiler command was rerun."
+  },
+  "artifact_retention": {
+    "union_functions": 5604,
+    "compiled_before_and_after": 3578,
+    "compiler_losses": 0,
+    "instruction_changes": 0,
+    "ELF_changes": 2,
+    "scope": "compiled unit artifacts; no linked-load or entry-binding replay"
+  },
+  "artifact_differences": [
+    {
+      "id": 809,
+      "function": "handle_xfd_event",
+      "changed_sections": [
+        ".BTF",
+        ".data..percpu..hot..current_task",
+        ".rel.BTF",
+        ".rel.data",
+        ".rel.data..percpu..hot..current_task",
+        ".strtab",
+        ".symtab"
+      ],
+      "BTF_graph": {
+        "before_types": 1058,
+        "after_types": 788,
+        "refined_classes": 1848,
+        "partition_counts_equal": false,
+        "exact_bijection": false,
+        "status": "different"
+      },
+      "function_interfaces_equal": {
+        "__wk_btf_68616e646c655f7866645f6576656e74": true
+      },
+      "text_relocations_equal": true
+    },
+    {
+      "id": 1856,
+      "function": "acpi_processor_init_invariance_cppc",
+      "changed_sections": [
+        ".BTF",
+        ".data..percpu..hot..current_task",
+        ".rel.BTF",
+        ".rel.data",
+        ".rel.data..percpu..hot..current_task",
+        ".strtab",
+        ".symtab"
+      ],
+      "BTF_graph": {
+        "before_types": 1049,
+        "after_types": 779,
+        "refined_classes": 1830,
+        "partition_counts_equal": false,
+        "exact_bijection": false,
+        "status": "different"
+      },
+      "function_interfaces_equal": {
+        "__wk_btf_616370695f70726f636573736f725f696e69745f696e76617269616e63655f63707063": true
+      },
+      "text_relocations_equal": true
+    }
+  ],
+  "disk_restart": {
+    "old_pid": 2388256,
+    "old_group_retired": "SIGKILL while stopped, no compiler verdict inferred from interruption",
+    "reason": "Timeout clocks elapsed during disk stop; restart unfinished work only",
+    "hourly_check": "Filesystem                                              Size  Used Avail Use% Mounted on\n/dev/longhorn/pvc-f9e22130-1973-471f-bac5-90904fa36003  314G  270G   45G  86% /workspaces\n",
+    "memory": "               total        used        free      shared  buff/cache   available\nMem:              31          15           2           0          14          16\nSwap:              0           0           0\n",
+    "resumed": 1793160188.5328565,
+    "completed_pairs_kept": 1282,
+    "private_native_image": "/workspaces/u-inputs/percpu-20261028/native-image",
+    "context": {
+      "image": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+      "btf": "53549ce880af17d498f15da9b5873a7d259ff2f6e236dc8f348bf1595fb5938f",
+      "ir": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+      "source_btf": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+      "source_table": "4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f",
+      "features": "20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321",
+      "libbpf": "2f025cbe0d9bc131e5c46fc628bb490fc00c1766b1ef9cb6b16b709513f8fdd2",
+      "llvm": "5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0",
+      "source_callsite_types": "ab2657eaf46fd8e273d86df91f2baa7734e5f9691ddd76f55c604f815a9235da"
+    }
+  },
+  "cache_collection": {
+    "max_bytes": 12000000000,
+    "before_allocated_bytes": 18415415296,
+    "after_allocated_bytes": 11399217152,
+    "blob_bytes_before": 18287878144,
+    "record_bytes": 127537152,
+    "blobs_before": 19681,
+    "records": 31137,
+    "removed_blobs": 7331,
+    "released_allocated_bytes": 7016198144,
+    "symlink_count": 0,
+    "protected_blobs": 10815,
+    "protected_bytes_at_inventory": 9720791040,
+    "root_free_bytes_before": 104301244416,
+    "root_free_bytes_after": 110969720832,
+    "bounded": true,
+    "target_bytes": 11400000000,
+    "elapsed_seconds": 14.50824785232544,
+    "start": 1793161180.468471,
+    "end": 1793161195.0261104,
+    "scope": "Regenerable offline compiler intermediates only; active pins and regular retained source/unit inputs preserved. No raw verdict or compiler-result stream is deleted."
+  },
+  "production_rule_status": "PCPU owns final compiler acceptance and its assembly-only pointerSlots switch; U records the completed focused comparison and leaves PCPU edits untouched",
+  "scope_of_proof": "compiler results and source context only; no BPF source body admission/execution or frozen in-place binding replay",
+  "full_scope_complete": false,
+  "fully_proven_gain": "not measured",
+  "retained_compiled_artifacts": "/workspaces/u-inputs/percpu-20261028/compiled/{before,after}/{units,objects}/<id>.gz",
+  "downstream_consumer": "PCPU; retain raw results and compiled artifacts until its final class acceptance and frozen-list checks finish"
+}

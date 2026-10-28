@@ -1,0 +1,3 @@
+name_list,names,before_compiled,after_compiled,compiler_gains,compiler_losses,missing_inputs,scope
+old,3707,3359,3580,221,0,0,compile and unit artifact comparison; no linked-load or entry replay
+new,1997,1997,1997,0,0,0,compile and unit artifact comparison; no linked-load or entry replay
