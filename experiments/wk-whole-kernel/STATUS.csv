@@ -2327,3 +2327,17 @@ scheduler baseline copy 1 parallel-hash,paired_wall_ratio_median,1.5364827638506
 scheduler baseline copy 2 policy,paired_wall_ratio_median,1.3091348426788736,WK,,experiments/wk-component-sched-ext-20261027/summary.csv
 scheduler baseline copy 2 context-switch,paired_wall_ratio_median,1.0577677838954007,WK,,experiments/wk-component-sched-ext-20261027/summary.csv
 scheduler baseline copy 2 parallel-hash,paired_wall_ratio_median,1.2259278860672151,WK,,experiments/wk-component-sched-ext-20261027/summary.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave5_complete,384,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave5_body_admitted,108,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave5_guest_phase_seconds,314.1245344495401,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave5_warm_reused,384,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave5_warm_lookup_seconds,15.058038183487952,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave6_complete,384,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave6_body_admitted,83,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave6_guest_phase_seconds,416.3947102818638,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave6_warm_reused,384,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave6_warm_lookup_seconds,14.850111245177686,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
+actual recorded scope; incomplete remains unrecorded; no entry checks,20261028_next2_helper_no_scope_options_body_admissions,0,WK,,experiments/wk-compact-stream-next2-20261028/tiers.csv
+actual recorded scope; incomplete remains unrecorded; no entry checks,20261028_next2_helper_unrecorded_body_admissions,0,WK,,experiments/wk-compact-stream-next2-20261028/tiers.csv
+actual recorded scope; incomplete remains unrecorded; no entry checks,20261028_next2_original_no_scope_options_body_admissions,26,WK,,experiments/wk-compact-stream-next2-20261028/tiers.csv
+actual recorded scope; incomplete remains unrecorded; no entry checks,20261028_next2_original_unrecorded_body_admissions,165,WK,,experiments/wk-compact-stream-next2-20261028/tiers.csv

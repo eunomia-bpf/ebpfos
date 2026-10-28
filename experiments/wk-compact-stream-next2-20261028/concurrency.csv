@@ -1,0 +1,2 @@
+observed_utc,simultaneous_qemu_processes,available_GiB,scope
+2026-10-28T00:21:58.260123+00:00,3,12,"one live observation,not a whole-run minimum available memory or monitor"
