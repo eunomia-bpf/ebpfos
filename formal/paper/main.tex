@@ -25,7 +25,9 @@ machine joins live code admission, typed object lifetimes, dependency leases
 and staged switches over the running bindings. Directed local trust evidence
 also supports live proof promotion and survives retained return. It also proves a staged
 switch-history refinement, transfer simulations and a conditional
-verified-tier endpoint. A resource-parametric result also covers storage and
+verified-tier endpoint. A direct-memory extension joins retained-field transfer,
+private implementation fields and representation return to the same evolving
+system. A resource-parametric result also covers storage and
 messages, including version-labelled rolling-request traces; native object,
 plugin and rolling-node examples exercise the corresponding protocols.
 This draft distinguishes checked results from
@@ -479,6 +481,68 @@ field arbitrarily while retaining the old observable history
 The added-field instance and the address-relocation theorem are concrete
 checked cases. The result is not a proof of every BTF migration generator.
 
+The joined physical model \lean{Replacement.EvolutionMemory.World} stores one
+physical heap and the same binding, thread, object, reference, dependency,
+controller and tier metadata. A format embeds retained logical cells
+injectively into physical addresses; its decoder selects those cells and its
+encoder initializes other implementation fields from declared defaults.
+The format determines statically relocated commands in the modeled code.
+An epoch changes that format and the transferred heap together, after all
+operations have drained. It leaves the running metadata unchanged.
+
+\begin{theorem}[Direct physical memory and retained state]
+\lean{Replacement.EvolutionMemory.running_memory} derives each heap change
+and observed action result from the actual joined operation rules.
+\lean{Replacement.EvolutionMemory.direct_memory} proves the corresponding
+raw relocated load or store has the same retained effect and result;
+\lean{Replacement.EvolutionMemory.action_result} connects its result to the
+operation observation. Transfer preserves decoded state
+(\lean{Replacement.EvolutionMemory.migration_preserves_state}); unmapped
+fields receive their defaults
+(\lean{Replacement.EvolutionMemory.private_default}), and internal writes to
+them preserve retained values
+(\lean{Replacement.EvolutionMemory.private_write}).
+\end{theorem}
+Ordinary commands use raw physical memory. The format is a mathematical
+description of static code relocation, not an accessor, permission test or
+layout lookup executed by an ordinary call. Internal implementation-field
+writes are separate silent steps; no source operation action or output is
+erased. A concrete compiler must justify this interpretation for its offsets
+and pointer values.
+
+\begin{theorem}[Joined histories through representation changes]
+\lean{Replacement.EvolutionMemory.composition} and
+\lean{Replacement.EvolutionMemory.infinite_composition} preserve the joined
+mixed-trust invariants, fixed operation traces, atomic switch histories and
+scope projections across physical commands, epochs and internal private writes.
+\lean{Replacement.EvolutionMemory.realize_history} constructs a direct physical
+realization of every accepted logical continuation;
+\lean{Replacement.EvolutionMemory.migration_future} applies this after transfer.
+\end{theorem}
+This supplies behavioral transfer as well as initial retained-state equality.
+The model uses scalar cells and global operation quiescence. Selective type
+epochs, first-access migration, retained-field deletion, physical pointer
+rewriting and allocator/alias correspondence still require further certificates.
+Arbitrary format maps are not claimed to compile into check-free instructions
+without a concrete code/offset proof.
+
+\begin{theorem}[Representation and code return with current data]
+\lean{Replacement.EvolutionMemory.complete_return} constructs an epoch back
+to the captured format followed by the complete retained-binding episode,
+after any allowed physical history. It restores saved touched bindings and
+keeps current retained values, current objects and references, proof tiers,
+admitted providers and untouched bindings. Required entries remain runnable
+before and after every transition. With $N$ inverse edits the witness has
+$N+4$ model transitions, including the representation epoch.
+\end{theorem}
+The observational inverse is
+\lean{Replacement.EvolutionMemory.representation_return}. Extra private bytes
+need not equal an earlier snapshot. Return requires global operation quiescence,
+released affected dependency leases, retained old providers and required saved
+bindings. Logical-provider residency also needs a concrete contract for matching
+compiled artifacts in each returned format. The epoch's single transition
+bounds neither copying, population traversal nor native migration latency.
+
 \begin{theorem}[Conditional verified-tier endpoint]
 \lean{Replacement.verified_tier_end_to_end}.\quad
 Given an executing-code bridge that simulates each actual step and preserves
@@ -607,6 +671,17 @@ split, not a new executable branch. Native writers and effect pairs involving
 them retain their contracts. Kernel tier reporting records an admission route;
 it is not the semantic certificate or a claim that promotion retags a loaded
 program. No general native-body execution bridge is supplied by this result.
+
+\begin{theorem}[Exported scalar instructions after transfer]
+\lean{Replacement.EBPFOS.Memory.certified_after_transfer} constructs the
+complete instruction execution from the deployed LLVM/ELF certificate family
+after representation transfer, with unchanged code and retained decoded values.
+\end{theorem}
+These scalar leaves make no heap access, so they need no changed field
+instruction. This restricted certificate does not establish relocation or
+pointer migration for an arbitrary kernel body. The code map names direct
+field/CO-RE counterparts, stopped epoch routines and saved entry journals,
+while keeping the missing current-data conversion and artifact contracts explicit.
 
 The object extension names creation-time map retention in
 \texttt{operations.c}, original Linux file ownership and final release,
@@ -758,6 +833,24 @@ their direct-read results survive.
 the checked directed preservation obligation from the still-assumed native-peer
 effect pair. These are checked semantic proofs for the abstract host body;
 they do not close its native C, allocator, offset or memory-model interfaces.
+
+\begin{theorem}[Private-field transfer and object return]
+\lean{Replacement.Plugin.Memory.upgrade_and_transfer} physically realizes the
+promotion, factory upgrade and newborn-object history, transfers retained cells
+to a format with a private field, and writes that field directly.
+\lean{Replacement.Plugin.Memory.return_after_private_field} constructs the
+five-transition representation/code return. The original format and factory
+are restored while both live descriptors, retained read results and the old
+method's promoted tier survive.
+\end{theorem}
+The native \texttt{retained\_fields.c} illustration uses old and extended
+structs with different value offsets and concurrent direct readers. Readers
+drain before transfer; after initialization, both the private value and retained
+value change. Return copies the current retained value into the old layout.
+Code and pointer selection occur once per phase, without a layout test in a
+method. The KVM run exercises this conversion; it does not provide an extracted
+C-to-Lean proof. The formal object witness and this native conversion therefore
+keep their separate compiler, allocator and pointer interfaces.
 
 \paragraph{Distributed rolling upgrade.}
 \lean{Replacement.Rolling.rolling_composition} instantiates resource

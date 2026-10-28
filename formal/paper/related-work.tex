@@ -84,6 +84,13 @@ contracts remain explicit. A retained return keeps current proof tiers and
 data while restoring saved bindings. This accounts for the remaining proof
 dependencies; it does not replace rely--guarantee or prove an unknown native
 writer from another component's verifier result.
+Retained-field representation changes now also project through the same
+physical history. Direct relocated commands preserve decoded effects, accepted
+continuations have physical realizations, and representation/code return keeps
+current data, objects and tiers. This strengthens the joined contract within
+the explicit scalar-cell and global-quiescence fragment; it does not certify
+arbitrary pointer migration or originate state transfer, already central to
+systems such as K42.
 Local two-version checks are its proof method. The resource interpretation
 shows what part survives outside shared memory. Existing work supplies
 substantial foundations for each ingredient. The larger implemented result

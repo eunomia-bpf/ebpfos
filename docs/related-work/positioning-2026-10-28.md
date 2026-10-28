@@ -438,6 +438,17 @@ the existing LLVM/ELF exports. The plugin witness keeps its promoted old method
 through upgrade, a new-layout birth and complete return. Neither supplies a
 compiler or allocator bridge for native peers, and the distributed instance
 retains its separate storage/message contracts and delivery assumptions.
+The retained-field transfer extension now uses one physical heap in that same
+evolving history. It derives actual model heap effects before proving direct
+relocation, preserves finite/infinite joined guarantees, and constructs physical
+realizations of accepted continuations after transfer. Complete return restores
+the captured representation and saved bindings using current retained data,
+while objects and proof tiers survive. The native shared-memory illustration
+exercises current-value conversion back to old offsets after readers drain.
+These results have the stated scalar-cell/global-quiescence scope; they neither
+originate state transfer nor prove arbitrary pointer rewriting, allocator/alias
+correspondence or generated migration code. The comparison must keep the
+existing transfer and concurrent-refinement foundations visible, including K42.
 Its typed lifetime model connects method selection to a surviving object's
 layout, while ordinary reference ownership permits transfer and final draining.
 Returning the factory preserves objects created since capture. This is part of

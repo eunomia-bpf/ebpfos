@@ -50,3 +50,10 @@ names checked scalar/native-body obligations and the promoted two-layout host
 return, retaining the native compiler, allocation and transport interfaces.
 The supplied RELWORK assessment's larger-contribution section includes these
 results without changing its eleven search rounds or reading limits.
+
+The transfer section also names direct-memory epochs and private fields in the
+joined physical system, constructive continuation, and representation/code
+return with current retained values. Its scalar-cell, global-quiescence and
+compiled-artifact boundaries are explicit. The instance section names the
+physical plugin witness and exported scalar transfer theorem; the new native
+retained-field conversion is an executed illustration with its own C interfaces.
