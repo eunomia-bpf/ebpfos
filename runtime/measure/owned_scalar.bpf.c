@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Load-only verifier controls; allocated test objects are never kernel objects.
+// Verifier tests on program allocations, never existing Linux objects.
 #include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>
 #include <bpf/bpf_core_read.h>

@@ -36,7 +36,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | L5 | Owned-type layout changes: CO-RE relocation, side tables, the migration epoch | V |
 | X1 | Hybrid owned-type access: the compiler emits an owned-type BTF tag, and the verifier applies a bounded-region rule to scalar fields  **Blocked:** verifier implemented and make test/KVM pass; production compiler ownership tags are missing.| U |
 | X2 | Field-range facts as BTF tags  **Blocked:** no closed all-writer proof or production field-range tags.| U |
-| X3 | Options E and F on by default, with the options each function relies on recorded | U |
+| X3 | Options E and F on by default, with the options each function relies on recorded. **Blocked:** F is the default verifier policy and records each relying function; make test and KVM pass. Automatic E contracts and complete compiler scope records are missing. | U |
 | X4 | Remaining verifier-failure classes, largest first, one upstreamable rule each | U |
 | W1 | **Done.** Privileged trusted load path: rewriting and fixups without the safety proof, with the tier recorded; [code and KVM evidence](../experiments/wk-whole-kernel/w1/analysis.md) | WK |
 | W2 | Every compiled function linked in place as eBPF through L1, in one transaction, then restored. **Blocked:** the transaction loader works in KVM; whole-image component packaging and dependency/ABI entry preparation remain incomplete ([lane CSV](../experiments/wk-whole-kernel/w2/runs.csv)). | WK |

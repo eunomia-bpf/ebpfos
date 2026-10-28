@@ -87,13 +87,16 @@ int main()
 	if (registered < 0) return 2;
 	std::printf("IDENTITY type=%u flags=%u pid=%u parent=%u\n", type, flags, pid, parent);
 	load("original", "/bin/original.o", exact, original, true);
-	load("new_field_exact", "/bin/scalar.o", exact, {"entry", type, pid, 4}, false);
+	load("default_type_authority", "/bin/scalar.o", exact, {"entry", type, pid, 4}, true);
 	load("new_field_F", "/bin/scalar.o", expanded, {"entry", type, pid, 4}, true);
 	load("pointer_F", "/bin/pointer.o", expanded, {"entry", type, parent, 8}, true);
 	load("forged_pointer_F", "/bin/forged.o", expanded, {"entry", type, parent, 8}, false);
 	load("partial_pointer_F", "/bin/partial.o", expanded, {"entry", type, parent, 4}, false);
-	load("other_function", "/bin/scalar.o", other_function, {"entry", type, pid, 4}, false);
-	load("other_type", "/bin/scalar.o", other_type, {"entry", type, pid, 4}, false);
+	// Optional compiler projection hints cannot subtract the original entry's
+	// type certificate. Real callee-owner separation is tested by the default
+	// verifier regression in runtime/tests/test_type_authority_kvm.py.
+	load("original_type_without_function_hint", "/bin/scalar.o", other_function, {"entry", type, pid, 4}, true);
+	load("original_type_without_type_hint", "/bin/scalar.o", other_type, {"entry", type, pid, 4}, true);
 	libbpf_unregister_prog_handler(registered);
 	btf__free(types);
 	std::puts("TYPE_AUTHORITY_CONTROL_PASS executed_programs=0");

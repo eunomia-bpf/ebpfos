@@ -1,9 +1,11 @@
 # Type-level write authority
 
 The driver uses `effects/type_authority.h` and the existing field binder
-before BPF loading. It compares exact-field and type-level authority on the
-same scalar program, then checks a correctly typed pointer, forged and
-partial pointers, and unrelated function/type authorities. The original
+before BPF loading. It checks the default type-level authority using the
+original field certificate, then checks correctly typed, forged and
+partial pointers. Optional projection hints cannot remove the original
+certificate's type grant; real callee-owner separation is covered by
+`runtime/tests/test_type_authority_kvm.py`. The original
 fixture writes `task_struct.flags`; the expanded cases request other fields
 of that type. CO-RE supplies their actual kernel offsets. No program is
 attached, test-run or published.

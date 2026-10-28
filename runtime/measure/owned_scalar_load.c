@@ -41,7 +41,7 @@ int main(int argc, char **argv)
   }
   putchar('\n');
   fflush(stdout);
-  snprintf(output, sizeof(output), "/output/control-%d.verifier", i - 1);
+  snprintf(output, sizeof(output), "/output/control-%d.verifier", i - 1 - execute);
   FILE *file = fopen(output, "w");
   if (!file) return 2;
   fputs(log, file);
