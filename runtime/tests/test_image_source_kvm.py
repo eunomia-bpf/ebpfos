@@ -1,0 +1,66 @@
+"""Trusted native entry calls execute an unmodified Linux function's BPF body."""
+import csv
+import gzip
+import io
+import os
+from pathlib import Path
+
+import pytest
+
+from tools.kvm_guest import guest
+
+
+@pytest.mark.guest
+def test_image_source(request, tmp_path):
+    supplied = os.environ.get('EBPFOS_IMAGE_SOURCE_INPUTS')
+    if not supplied:
+        pytest.skip('set EBPFOS_IMAGE_SOURCE_INPUTS to prepared Linux-source image inputs')
+    inputs = Path(supplied)
+    output = request.config.getoption('--guest-results')
+    output.mkdir(parents=True, exist_ok=True)
+    module = Path(os.environ.get('EBPFOS_IMAGE_SOURCE_MODULE', inputs/'module/image_source_fixture.ko'))
+    files = {'image-link': inputs/'image-link', 'probe.ko': module}
+    callback = os.environ.get('EBPFOS_SOURCE_CALLBACK') == '1'
+    for path in (inputs/('callback' if callback else 'core')).iterdir():
+        files['image/'+path.name] = path
+    launch = '''set -e
+/bin/busybox ln -s busybox /bin/sh
+/bin/busybox insmod /probe.ko
+/bin/busybox cat @PROC@ > /output/native.csv
+set +e
+/image-link @MODULE@ /image/image.tsv -- /bin/busybox sh -c '/bin/busybox cat @PROC@ > /output/linked.csv' > /output/owner.stdout 2> /output/owner.stderr
+echo $? > /output/owner.rc
+set -e
+/bin/busybox cat @PROC@ > /output/restored.csv
+attempt=0
+while ! /bin/busybox rmmod image_source_fixture 2> /output/rmmod.stderr; do
+ attempt=$((attempt+1))
+ if [ "$attempt" -ge 100 ]; then exit 1; fi
+ /bin/busybox usleep 100000
+done
+'''.replace('@PROC@', '/proc/wk_source_probe' if callback else '/proc/wk_source_seq').replace(
+        '@MODULE@', '--module image_source_fixture' if callback else '')
+    guest(tmp_path, output, request.config.getoption('--kernel-image'), files, launch,
+          'source', memory_mib=2048, timeout_seconds=180, retire_staging=True)
+
+    def read(name):
+        return gzip.decompress((output/'source'/(name+'.gz')).read_bytes()).decode()
+
+    assert read('launch.rc').strip() == '0'
+    native = next(csv.reader(io.StringIO(read('native.csv'))))
+    restored = next(csv.reader(io.StringIO(read('restored.csv'))))
+    assert native[:3] == restored[:3]
+    assert native[1] == restored[1] == '0'
+    assert native[4] == restored[4]
+    if os.environ.get('EBPFOS_EXPECT_TRUSTED_CALLX', '1') == '0':
+        assert read('owner.rc').strip() != '0'
+        assert 'linked\t' not in read('owner.stdout')
+        return
+    assert read('owner.rc').strip() == '0', read('owner.stderr')
+    linked = next(csv.reader(io.StringIO(read('linked.csv'))))
+    assert linked[:3] == native[:3]
+    # Same outputs alone could come from native fallback. The caller imports
+    # the actual kernel symbol; its entry must have changed and been restored.
+    assert linked[4] != native[4]
+    assert 'loaded\t'+('image_source_bsearch' if callback else 'seq_putc')+'\ttrusted\t' in read('owner.stdout')
+    assert 'linked\t1\n' in read('owner.stdout') and 'restored\t1\n' in read('owner.stdout')

@@ -10,6 +10,41 @@ from pathlib import Path
 import subprocess
 
 
+def compile_trusted(entries, out, *, driver, codegen):
+    """Package final compiler-produced component IR, then prepare its entries.
+
+    Component discovery, source lowering and native import binding precede this
+    operation. All entry records sharing an IR path belong to that component;
+    member bodies and global linkage come from the component compiler.
+    """
+    out = Path(out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    components = {}
+    for entry in entries:
+        if entry['tier'] != 'trusted':
+            raise ValueError('load-only IR callers require the trusted tier')
+        components.setdefault(Path(entry['ir']).resolve(strict=True), []).append(entry)
+    prepared = []
+    for index, (ir, group) in enumerate(components.items()):
+        roots = out/f'component-{index}.entries'
+        roots.write_text(''.join(e['function']+'\n' for e in group))
+        load = out/f'component-{index}.load.bc'
+        obj = out/f'component-{index}.o'
+        commands = [
+            [str(driver), '--input', str(ir), '--entry-list', str(roots), '--trusted-entry', '--out', str(load)],
+            [str(codegen), '-mtriple=bpf', '-mcpu=v4', '-stack-size-section', '-filetype=obj', str(load), '-o', str(obj)],
+        ]
+        for step, command in zip(('driver', 'codegen'), commands):
+            (out/f'component-{index}.{step}.json').write_text(json.dumps(command)+'\n')
+            with (out/f'component-{index}.{step}.log').open('wb') as stream:
+                subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
+        for ordinal, entry in enumerate(group):
+            record = {k: v for k, v in entry.items() if k not in ('ir', 'function')}
+            record.update(object=str(obj), program=f'__wk_load_test_{ordinal}')
+            prepared.append(record)
+    return prepared
+
+
 def prepare(entries, out, *, readelf='llvm-readelf-18'):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -70,8 +105,15 @@ def main():
     parser.add_argument('entries', type=Path, help='JSON array: object, program, target, tier')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--readelf', default='llvm-readelf-18')
+    parser.add_argument('--driver', type=Path, help='shared compiler load driver, required for IR entries')
+    parser.add_argument('--codegen', default='llc-18')
     args = parser.parse_args()
-    print(prepare(json.loads(args.entries.read_text()), args.out, readelf=args.readelf))
+    entries = json.loads(args.entries.read_text())
+    if any('ir' in e for e in entries):
+        if not args.driver:
+            parser.error('IR entries require --driver')
+        entries = compile_trusted(entries, args.out, driver=args.driver.resolve(), codegen=args.codegen)
+    print(prepare(entries, args.out, readelf=args.readelf))
 
 
 if __name__ == '__main__':

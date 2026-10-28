@@ -1,5 +1,12 @@
 # A controller timeout did not own its KVM guest
 
+The WK [trusted-source integration CSV](../../experiments/wk-whole-kernel/w2/runs.csv)
+also records a teardown-observer race: reading `/proc/PID/stat` while the
+process exits can raise `ESRCH` during the read, as well as `ENOENT` while
+opening it. Both mean that the observed process is gone. The lifecycle test
+handles both exceptions; the actual timeout and parent-death behavior is
+unchanged.
+
 The coordinator's October 12 report identified 23 PPID-1 guests using
 `.build/p-l1-image-852c2c8c4`, holding about 20 GB for 28–62 minutes after
 their controllers exited, alongside 16 single-process OOM kills in an hour.

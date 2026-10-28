@@ -4,6 +4,7 @@
 #include "../btf_image.h"
 #include "../program_storage.h"
 #include "btf_function_names.h"
+#include "trusted_entry.h"
 #include "trusted_field_inputs.h"
 #include "native_storage_inputs.h"
 #include "../component_link/unreachable_exits.h"
@@ -43,6 +44,8 @@ static cl::opt<bool> NativeFileInput("native-file-input", cl::init(false));
 static cl::opt<bool> NativeEntryContracts("native-entry-contracts", cl::init(false));
 static cl::opt<bool> NativeExportNames("native-export-names", cl::init(false));
 static cl::opt<bool> PublishedContracts("published-contracts", cl::init(false));
+static cl::opt<bool> TrustedEntry("trusted-entry", cl::init(false),
+    cl::desc("Create a load-only reachability caller without verifier test inputs"));
 static cl::opt<bool> Inspect("inspect", cl::init(false));
 static cl::opt<bool> Names("source-names", cl::init(false));
 // A linked library and earlier diagnostic entries can already reference this
@@ -77,6 +80,11 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
   // observable even when a later callee rejects the complete load. This only
   // orders LLVM functions; every callee body and prototype remain unchanged.
   m->getFunctionList().splice(m->getFunctionList().begin(), m->getFunctionList(), root->getIterator());
+  if (TrustedEntry) {
+    auto *entry = wk::appendTrustedEntry(*m, *root, EntrySection, suffix);
+    if (generated) *generated = entry;
+    return 0;
+  }
   ebpfos::BTF btf(Btf.c_str());
   if(NativeEntryContracts) {
     ebpfos::ImageTypes image(Btf.c_str(),m->getDataLayout());
@@ -813,7 +821,10 @@ int main(int argc, char **argv) {
       outs() << f.getName() << '\t' << (f.getSubprogram() ? f.getSubprogram()->getName() : f.getName()) << '\n';
     return 0;
   }
-  if (!Inspect && ((Entry.empty() && EntryList.empty()) || Btf.empty())) { errs() << "entry and btf required\n"; return 1; }
+  if (!Inspect && ((Entry.empty() && EntryList.empty()) || (!TrustedEntry && Btf.empty()))) { errs() << "entry and btf required\n"; return 1; }
+  if (TrustedEntry && (NativeFileInput || NativeEntryContracts || PublishedContracts)) {
+    errs() << "trusted entry does not construct verifier test contracts\n";return 1;
+  }
   // A closure excludes other source functions using the same mutable state.
   // Those users must remain possible while optimizing a measurement program.
   // Driver storage is created later and retains its genuinely private scope.
@@ -877,10 +888,12 @@ int main(int argc, char **argv) {
       }
       Function *caller=nullptr;
       if (appendLoadEntry(m,c,selected,Btf,"_"+std::to_string(ordinal++),&caller))return 1;
-      caller->setSection(".text");caller->setLinkage(GlobalValue::InternalLinkage);
+      if (TrustedEntry) caller->setSection("component/"+selected.str());
+      else {caller->setSection(".text");caller->setLinkage(GlobalValue::InternalLinkage);}
       callers.push_back(caller);
     }
     if (names.empty()) { errs()<<"empty component entries\n";return 1; }
+    if (!TrustedEntry) {
     // One component owns the diagnostic maps once. Independent program roots
     // sharing them correctly fail exclusive ownership at the third load.
     // Inline only the generated callers, preserving every Linux body and its
@@ -906,6 +919,7 @@ int main(int argc, char **argv) {
         errs()<<"cannot inline diagnostic caller\n";return 1;
       }
     }
+    }
   } else {
     if(PublishedContracts) {
       ebpfos::BTF image(Btf.c_str());
@@ -920,8 +934,8 @@ int main(int argc, char **argv) {
   StripDeadDebugInfoPass().run(*m, analyses);
   if(unsigned exits=component_link::materializeUnreachableExits(*m))
     errs()<<"UNREACHABLE_EXITS "<<exits<<'\n';
-  wk::nameBtfFunctions(*m, NativeExportNames);
-  if (NativeExportNames) for (Function &function : *m)
+  wk::nameBtfFunctions(*m, NativeExportNames || TrustedEntry);
+  if (NativeExportNames || TrustedEntry) for (Function &function : *m)
     if (!function.isDeclaration() && !function.hasLocalLinkage()) {
       // Native exports need independently checked global BTF. Both hidden
       // ELF visibility and a private source alias's debug scope can otherwise

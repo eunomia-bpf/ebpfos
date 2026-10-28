@@ -1,0 +1,10 @@
+run,source,scope,phase,calls,failures,checksum,elapsed_ns,observed_loop_ns_per_call,raw
+core01,seq_putc,core Linux function,native,11264,0,831488,37171,3.2999822443181817,results/wk-w2-source/core01/source/native.csv.gz
+core01,seq_putc,core Linux function,linked,11264,0,831488,46111,4.093661221590909,results/wk-w2-source/core01/source/linked.csv.gz
+core01,seq_putc,core Linux function,restored,11264,0,831488,37020,3.2865767045454546,results/wk-w2-source/core01/source/restored.csv.gz
+core02,seq_putc,core Linux function,native,11264,0,831488,45381,4.028852982954546,results/wk-w2-source/core02/source/native.csv.gz
+core02,seq_putc,core Linux function,linked,11264,0,831488,53311,4.732865767045454,results/wk-w2-source/core02/source/linked.csv.gz
+core02,seq_putc,core Linux function,restored,11264,0,831488,34020,3.020241477272727,results/wk-w2-source/core02/source/restored.csv.gz
+callback02,image_source_bsearch,source-built Linux bsearch module version,native,11264,0,37888,173504,15.403409090909092,results/wk-w2-source/callback02/source/native.csv.gz
+callback02,image_source_bsearch,source-built Linux bsearch module version,linked,11264,0,37888,251125,22.294477982954547,results/wk-w2-source/callback02/source/linked.csv.gz
+callback02,image_source_bsearch,source-built Linux bsearch module version,restored,11264,0,37888,174963,15.532936789772727,results/wk-w2-source/callback02/source/restored.csv.gz

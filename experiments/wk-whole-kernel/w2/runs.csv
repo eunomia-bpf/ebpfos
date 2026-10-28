@@ -6,3 +6,14 @@ W2,whole-image,blocked,0,,,,compiled dependency closure and source ABI preparati
 W2,kvm04,fixture_pass,1,3,1,6.05,cgroup-enabled loader; global module transactions and restoration,results/wk-w2/kvm04
 W2,kvm05,fixture_pass,1,5,1,13.65,also runs a command with no arguments,results/wk-w2/kvm05
 W2,kvm06,fixture_pass,1,5,1,6.28,final loader including explicit target BTF IDs,results/wk-w2/kvm06
+W2,source-kernel-initial,host_build_failure,0,0,0,,overlay used the W1 output pin rather than its archived source base; corrected full committed overlay,results/wk-w2-source/kernel-build-base-skew.log
+W2,source-bsearch-core,link_refusal,1,0,0,10.16,trusted JIT succeeds; original core bsearch lacks patchable entry (V L2),results/wk-w2-source/baseline
+W2,source-seq-core01,source_execution_pass,1,1,0,5.09,actual core function patched; original body outputs match; native entry restored,results/wk-w2-source/core01
+W2,source-callback-baseline,expected_link_refusal,1,0,0,5.05,old native-context rule rejects trusted indirect source calls,results/wk-w2-source/callback-baseline
+W2,source-callback01,cleanup_failure,1,1,0,5.16,source executes and entry restores; module reference retirement was pending,results/wk-w2-source/callback01
+W2,source-seq-core02,source_execution_pass,1,1,0,5.15,final IR intake and core entry execute on new image,results/wk-w2-source/core02
+W2,source-callback02,source_execution_pass,1,1,0,7.7,native callback and trusted source body execute; module retires after restore,results/wk-w2-source/callback02
+W2,blocker-correction,in_progress,0,,,,"Earlier generic preparation gaps were WK work, not blockers. V L2 and P C4 are specific external dependencies.",docs/implementation.md
+W2,host-tests-first,host_test_failure,0,,,,proc stat read raced with process exit and raised ESRCH; fixed the liveness observer,results/wk-w2-source/make-test.log.gz
+W2,source-codegen-initial,host_codegen_failure,0,0,0,,native fentry metadata reached BPF asm printer (MCInst26); used existing architecture-lowering pass,results/wk-w2-source/seq-native-attributes-failure.log.gz
+W2,component-intake,in_progress,0,,,,V L2 code is available; WK is responsible for consuming it. P C4 remains unfinished.,docs/implementation.md

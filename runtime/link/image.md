@@ -16,6 +16,18 @@ compiler's complete component membership, source/ABI checks and dependency
 bindings must already be prepared; this loader does not discover components
 or turn a partial list into a whole-image claim.
 
+For final compiler-produced component IR, records can instead give `ir` and
+`function`, alongside `target`, `tier` and an optional `target_btf_id`.
+Entries sharing an IR file belong to one component. Pass `--driver PATH`
+(the shared whole-kernel load driver) and optionally
+`--codegen PATH`. Preparation uses the compiler's `--trusted-entry` mode and
+emits one object per IR file, with one program per entry. These records must
+use the trusted tier. The generated callers only make source members
+reachable for JIT preparation; the entry link calls the source subprograms
+directly. The callers never run and supply no verifier proof or valid source
+invocation contract. Architecture lowering, native storage/import binding and
+component membership must already be complete in the supplied IR.
+
 ```sh
 python3 -m runtime.link.image entries.json --out /workspaces/image
 image-link /workspaces/image/image.tsv -- /bin/busybox sh /workload

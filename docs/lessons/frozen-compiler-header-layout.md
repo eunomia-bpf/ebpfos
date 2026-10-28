@@ -1339,3 +1339,11 @@ The [V operations-map execution and CSVs](../../experiments/v-linking/operations
 The [V component epoch API and CSVs](../../experiments/v-linking/component-epoch-20261028/analysis.md) repeat the partial-SDK trap: copying tools/lib/bpf, tools/include and tools/build omitted root scripts/bpf_doc.py and include/uapi/linux/bpf.h, which libbpf uses to generate bpf_helper_defs.h. The first library build stops at that missing script; the first test preparation starts no guest because descriptor objects are absent. Restoring both dependencies and including Linux types before bpf_helpers.h builds the frozen SDK and descriptors. All seven subsequent KVM guests pass; original preparation failures and the failed descriptor source remain raw. Reusable SDK, libraries and objects are retained under /workspaces/v-inputs/component-epoch-20261028/.
 
 The entry-object client SDK also needs `scripts/bpf_doc.py` and `tools/arch` when libbpf rebuilds helper definitions and architecture wrappers. The [RT lane CSV](../../experiments/rt-linking/results.csv) retains both omitted-dependency failures and the successful frozen-SDK KVM replay.
+
+The WK [trusted-source integration CSV](../../experiments/wk-whole-kernel/w2/runs.csv)
+records a kernel snapshot assembled over the wrong base: using W1's final
+patch pin instead of its archived source-base pin omitted the matching BTF
+header and failed on `btf_type_is_scalar_region`. Overlaying every committed
+change from the actual recorded base repairs the build without changing the
+shared checkout or another lane's changes. An output's final patch pin does
+not identify the base of a reusable source tree.

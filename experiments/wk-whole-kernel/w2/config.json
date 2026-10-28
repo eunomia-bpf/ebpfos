@@ -12,8 +12,26 @@
   "libbpf": "/var/tmp/ebpfos-wk/w1/libbpf/libbpf.a",
   "test": "EBPFOS_IMAGE_LINK_INPUTS=/workspaces/wk-inputs/w2 /workspaces/wk-inputs/w1/venv/bin/python -m pytest --guest --kernel-image=/workspaces/v-inputs/l1/bzImage --guest-results=results/wk-w2/kvm06 runtime/tests/test_image_link_kvm.py",
   "whole_image_complete": false,
-  "blocker": "whole-image component packaging/entry preparation is not complete; saved entry preparation table has unresolved compiled dependencies and logical ABI mismatches",
-  "blocker_evidence": "experiments/wk-whole-kernel/entry-preparation-final-20261027/whole-image.csv",
   "host_test": "make test PYTHON=/workspaces/wk-inputs/w1/venv/bin/python",
-  "host_test_raw": "results/wk-w2/make-test.log.gz"
+  "host_test_raw": "results/wk-w2/make-test.log.gz",
+  "source_integration": {
+    "inputs": "/workspaces/wk-inputs/w2-source",
+    "kernel_base": "76d86bdc9",
+    "kernel_overlay": "kernel/ebpfos/function_native_context.h",
+    "image": "/workspaces/wk-inputs/w2-source/bzImage",
+    "scope": "actual core seq_putc; unmodified bsearch source built as a separate native module version for callback execution",
+    "compiler_entry_mode": "--trusted-entry; one program per component entry; no verifier test maps",
+    "native_boundary": "trusted callx uses original native callback ABI and source/compiler context trust; verified and pure binding restrictions unchanged",
+    "whole_image_dependencies": [
+      "P C4 native entry ABI"
+    ],
+    "remaining_WK_work": "whole-image component intake, native-import preparation and the complete transaction; these are WK integration work",
+    "kernel_patch_commit": "44aa3c117bb0ec933f04016c356a164ec50c5fa8",
+    "host_test_raw": "results/wk-w2-source/make-test-02.log.gz",
+    "component_status": "V L2 partition and entry packaging code is now available; consuming its whole-image output is WK integration work",
+    "module_makefile": "obj-m := image_source_fixture.o\nimage_source_fixture-y := image_source_probe.o image_source_bsearch.o\nCFLAGS_image_source_bsearch.o += -Dbsearch=image_source_bsearch -fno-inline -fpatchable-function-entry=5,0\n"
+  },
+  "unfinished_external_items": [
+    "P C4: sixth argument and aggregate native entry ABI"
+  ]
 }
