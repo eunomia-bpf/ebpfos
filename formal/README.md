@@ -20,7 +20,7 @@ Progress (2026-10-28):
 |---|---|
 | 1 | Definitions: components, versions, global/process/object scopes, finite link journals and saved inverses, operation boundaries, direct shared-memory commands, arbitrary component bodies and interleaved threads. |
 | 2 | Defined: exact observable trace equivalence to the fixed-configuration machine, including scope, provider and memory results; infinite-run consistency also stated. |
-| 3 | Open: static conditions and admissible dynamics. |
+| 3 | Defined: source write authority, observation-preserving shared-effect independence, coexistence certificates, fixed object bindings, operation-boundary publication, dependency snapshots and quiescent code retirement. `WellFormed` is an initial invariant, not a step premise. |
 | 4 | Open: core soundness, then layout extension. |
 | 5 | Open: recovery exactness, ordering, resolution coherence. |
 | 6 | Open: implementation map, non-kernel instance, CI. |
