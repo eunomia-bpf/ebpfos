@@ -147,6 +147,14 @@ A Mechanised Relational Logic for Fine-Grained Concurrency*, LICS
 
 ## Before using this text
 
+For the motivation about agents, specification-guided evolution of OS components
+already has a concrete systems precedent in SYSSPEC. Its structured contracts
+guide generation and regression testing; they are not a mechanized proof of
+live replacement. An agent's role in producing a candidate should be independent
+of the replacement theorem's assumptions. [Liu et al., *Sharpen the Spec, Cut
+the Code: A Case for Generative File System with SYSSPEC*, FAST
+2026](https://www.usenix.org/system/files/fast26-liu-qingyuan.pdf).
+
 Reading qualifications are in the CSV. The unloading paper was read in full;
 the other new proof comparisons are partial readings. The current Lean README
 reports core soundness, bijective layout transport and conditional recovery,

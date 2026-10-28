@@ -255,6 +255,18 @@ already automate OS evolution and driver maintenance. Their empirical validation
 does not establish the proposed live-replacement property. The formal result
 should be independent of whether a human, compiler or agent supplies a version.
 
+Also credit [Liu et al., *Sharpen the Spec, Cut the Code: A Case for Generative
+File System with SYSSPEC*, FAST 2026](https://www.usenix.org/system/files/fast26-liu-qingyuan.pdf).
+It generates and evolves concurrent SpecFS through structured specifications
+and specification patches. Section 4.1 explicitly substitutes LLM adherence for
+a theorem prover; its results include regression validation. This is strong
+prior art for agent-driven OS-component evolution, without establishing a
+mechanized live-switch theorem. The author's [publication list](https://codingyuanliu.github.io/homepage/)
+also names *Generative File Systems: Specification-Driven Synthesis and Evolution
+via LLMs* in Transactions on Storage. That journal body and publication year
+were not established: its separate catalog row is a lead, not an additional
+guarantee inferred from the FAST paper.
+
 ## Search rounds
 
 Round 1: broad discovery and seed screening; 54 rows. Representative query
@@ -280,6 +292,13 @@ screens the 2026-10-24 AaOS preprint at abstract level. A ring-0 metaphor is not
 evidence of host-kernel updating. This is another nonempty round. The
 [query log](search-rounds-2026-10-28.csv) records representative early searches
 and exact later queries; it is not a complete browser transcript.
+
+Round 4: searches for the conjunctions of static admission, direct concurrent
+memory, scoped versions and agent evolution added the FAST 2026 SYSSPEC paper
+and its unresolved journal listing, for 83 rows. This round is not empty.
+Other hits were known LUO/unloading work, secondary Cordis summaries, boot-menu
+multiversion packages, GPU computational kernels, or unrelated uses of
+“unloading.” Those do not add replacement mechanisms to this comparison.
 
 The two-empty-round stopping condition is **not yet satisfied**. Full-text
 access and reading gaps are independent of search saturation.

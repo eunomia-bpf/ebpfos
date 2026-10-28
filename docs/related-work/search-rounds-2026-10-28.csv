@@ -17,3 +17,13 @@ round,query,method,outcome,added_ids
 3,"""agent"" ""operating system"" evolution verification 2026",adversarial web search; primary-source follow-up,New AaOS abstract screened; agent-layer systems distinguished from host updates,aaos
 3,"""Formalizing Soundness of Contextual Effects"" pdf",adversarial web search; primary-source follow-up,Read primary paper excerpts and Coq scope,contextproof
 3,"""Weisenburger"" ""dynamic software updating"" ICSE 2022 consistency",adversarial web search; primary-source follow-up,Read primary workflow model and semantic-change definition,essential-safety
+4,"""kernel live update"" ""static"" ""concurrent"" verification",conjunction search; title and primary-source follow-up,Known mechanisms or unrelated results; see round 4 assessment,
+4,"""dynamic software updating"" ""unmediated"" OR ""without runtime checks""",conjunction search; title and primary-source follow-up,Known mechanisms or unrelated results; see round 4 assessment,
+4,"""dynamic software updating"" ""per-object"" ""proof""",conjunction search; title and primary-source follow-up,Known mechanisms or unrelated results; see round 4 assessment,
+4,"""kernel"" ""shared memory"" ""multiple versions"" ""verification""",conjunction search; title and primary-source follow-up,Known mechanisms or unrelated results; see round 4 assessment,
+4,"""mechanized"" ""unloading"" ""modules"" verification",conjunction search; title and primary-source follow-up,Known mechanisms or unrelated results; see round 4 assessment,
+4,"""spatiotemporal composability"" ""mechanized""",conjunction search; title and primary-source follow-up,Known mechanisms or unrelated results; see round 4 assessment,
+4,"""kernel evolution"" ""agent"" ""static verification""",conjunction search; title and primary-source follow-up,SYSSPEC primary paper and undated journal lead,sysspec;generative-fs-journal
+4,"""live update"" ""unmodified"" ""refinement""",conjunction search; title and primary-source follow-up,Known mechanisms or unrelated results; see round 4 assessment,
+4,"""Generative File Systems: Specification-Driven Synthesis and Evolution via LLMs""",conjunction search; title and primary-source follow-up,SYSSPEC primary paper and undated journal lead,sysspec;generative-fs-journal
+4,"""Sharpen the Spec, Cut the Code"" SYSSPEC FAST 2026",conjunction search; title and primary-source follow-up,SYSSPEC primary paper and undated journal lead,sysspec;generative-fs-journal
