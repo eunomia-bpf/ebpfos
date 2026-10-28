@@ -1,5 +1,20 @@
 # BTF migration compiler
 
+`ComponentVersion.build_migration(component, callback_ir, conversion_ir,
+symbol=..., work=..., out=...)` links a BTF-generated conversion into an
+ordinary BPF epoch callback and packages its entry. `migrate build-link-migration
+OUTPUT` builds the LLVM linker. It requires matching little-endian 64-bit
+pointer ABIs and the conversion's exact callable declaration, inlines the
+conversion, and runs LLVM optimization before the upstream BPF backend. The
+result has no native conversion import. The callback still supplies population
+enumeration, stable temporary storage and snapshot/publication operations;
+compilation alone does not establish their ownership or state-preservation
+contract. The scalar epoch fixture uses native snapshot/commit/restore helpers
+and a verified BPF conversion, with full population comparisons and a zero
+native-conversion counter. This does not complete arbitrary owned-type users
+or dynamic object lifetimes.
+
+
 `ComponentVersion.build_layout(component, original_ir, new_ir, image=...,
 work=..., out=...)` runs `core_fields.cpp`, then `side_fields.cpp`, then the
 native storage binder and the existing component packager. Original IR and

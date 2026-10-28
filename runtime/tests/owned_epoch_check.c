@@ -101,10 +101,22 @@ int main(int argc,char **argv)
 #ifdef V_EPOCH_BPF_CALLBACKS
  struct rt_component_version *callbacks=NULL;
  const char *callback_names[]={"v_epoch_forward","v_epoch_reverse"};
+#ifdef V_EPOCH_BPF_CONVERSION
+ struct rt_component_version *reverse_callbacks=NULL;
+ check("open_BPF_callbacks",rt_component_version_open("/forward.o",callback_names,1,callback_names,1,&callbacks),0);
+ check("open_BPF_reverse",rt_component_version_open("/reverse.o",callback_names+1,1,callback_names+1,1,&reverse_callbacks),0);
+ check("load_BPF_reverse",rt_component_version_load(reverse_callbacks,"/output/reverse-logs","owned_epoch_fixture"),0);
+#else
  check("open_BPF_callbacks",rt_component_version_open("/callbacks.o",callback_names,2,callback_names,2,&callbacks),0);
+#endif
  check("load_BPF_callbacks",rt_component_version_load(callbacks,"/output/bpf-logs","owned_epoch_fixture"),0);
  for(int i=0;i<2;++i){
-  close(programs[4+i]);programs[4+i]=rt_component_version_program(callbacks,i);
+  close(programs[4+i]);
+#ifdef V_EPOCH_BPF_CONVERSION
+  programs[4+i]=rt_component_version_program(i?reverse_callbacks:callbacks,0);
+#else
+  programs[4+i]=rt_component_version_program(callbacks,i);
+#endif
   /* Own a separate fd just as the native branch does. */
   programs[4+i]=dup(programs[4+i]);check("callback_fd",programs[4+i]>=0,1);
   struct bpf_prog_info state={};uint32_t bytes=sizeof(state);
@@ -163,14 +175,32 @@ int main(int argc,char **argv)
 #ifdef V_EPOCH_BPF_CALLBACKS
  /* The two roots share one plain scalar counter map. The value distinguishes actual
   * JIT callback execution from selecting the native conversion entry by error. */
+#ifdef V_EPOCH_BPF_CONVERSION
+ for(unsigned int direction=0;direction<2;++direction){
+#endif
+ int counter_program=programs[4];
+#ifdef V_EPOCH_BPF_CONVERSION
+ counter_program=programs[4+direction];
+#endif
  struct bpf_prog_info callback_info={};uint32_t info_bytes=sizeof(callback_info);
- check("callback_maps_info",bpf_prog_get_info_by_fd(programs[4],&callback_info,&info_bytes),0);
+ check("callback_maps_info",bpf_prog_get_info_by_fd(counter_program,&callback_info,&info_bytes),0);
  check("callback_map_count",callback_info.nr_map_ids,1);
  uint32_t map_id=0;memset(&callback_info,0,sizeof(callback_info));callback_info.nr_map_ids=1;callback_info.map_ids=(uintptr_t)&map_id;info_bytes=sizeof(callback_info);
- check("callback_map_id",bpf_prog_get_info_by_fd(programs[4],&callback_info,&info_bytes),0);
+ check("callback_map_id",bpf_prog_get_info_by_fd(counter_program,&callback_info,&info_bytes),0);
  int map=bpf_map_get_fd_by_id(map_id);check("callback_map_fd",map>=0,1);
+#ifdef V_EPOCH_BPF_CONVERSION
+ struct bpf_map_info storage={};uint32_t storage_bytes=sizeof(storage);
+ check("workspace_map_info",bpf_map_get_info_by_fd(map,&storage,&storage_bytes),0);
+ void *contents=calloc(1,storage.value_size);check("workspace_buffer",contents!=NULL,1);
+ uint32_t key=0;check("callback_counts",bpf_map_lookup_elem(map,&key,contents),0);
+ check("verified_JIT_calls",*(uint64_t *)contents,5);free(contents);close(map);
+ }
+ check("no_native_conversion",value("native_conversions"),0);
+ rt_component_version_close(reverse_callbacks);
+#else
  uint32_t key=0;uint64_t calls=0;check("callback_counts",bpf_map_lookup_elem(map,&key,&calls),0);
  check("verified_JIT_calls",calls,505);close(map);
+#endif
  rt_component_version_close(callbacks);
 #endif
  for(int i=0;i<9;++i)close(programs[i]);

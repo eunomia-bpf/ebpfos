@@ -1,4 +1,9 @@
 {
+  "build-link-migration": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-link-migration.sh"
+  },
   "build-version-pass": {
     "kind": "shell",
     "shell": "sh",

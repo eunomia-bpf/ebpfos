@@ -35,10 +35,11 @@ static struct v_epoch_old objects[COUNT];
 static unsigned char before[sizeof(objects)], next[sizeof(objects)];
 static unsigned int layout, saved_layout;
 static int hold, fail_after, ready;
-static unsigned int applies, undoes;
+static unsigned int applies, undoes, native_conversions;
 module_param(hold,int,0600);module_param(fail_after,int,0600);
 module_param(ready,int,0400);module_param(layout,uint,0400);
 module_param(applies,uint,0400);module_param(undoes,uint,0400);
+module_param(native_conversions,uint,0400);
 extern int gm_migrate_generated(const void *,size_t,void *,size_t);
 extern int gm_migrate_reverse_generated(const void *,size_t,void *,size_t);
 static SUM_BODY unsigned long old_sum(void)
@@ -73,6 +74,7 @@ static int conversion(unsigned int action,bool reverse)
  if(action!=BPF_ENTRY_EPOCH_APPLY)return -EINVAL;
  memcpy(before,objects,sizeof(objects));saved_layout=layout;++applies;
  for(i=0;i<COUNT;++i){
+  ++native_conversions;
   void *from=(void *)objects+i*sizeof(objects[0]),*to=next+i*sizeof(objects[0]);
   error=reverse?gm_migrate_reverse_generated(from,sizeof(objects[0]),to,sizeof(objects[0])):
    gm_migrate_generated(from,sizeof(objects[0]),to,sizeof(objects[0]));
@@ -91,10 +93,38 @@ BODY int v_epoch_reverse(unsigned int action) { return conversion(action,true); 
 __bpf_kfunc_start_defs();
 __bpf_kfunc int bpf_v_epoch_forward(unsigned int action) { return conversion(action,false); }
 __bpf_kfunc int bpf_v_epoch_reverse(unsigned int action) { return conversion(action,true); }
+#ifdef V_EPOCH_BPF_CONVERSION
+/* Only population snapshot/publication remains native in this diagnostic.
+ * These helpers perform no field conversion and run only during the epoch. */
+static bool population_saved;
+__bpf_kfunc int bpf_v_epoch_prepare(void *buffer,unsigned int buffer__sz)
+{
+ population_saved=false;
+ if(buffer__sz!=sizeof(objects))return -EINVAL;
+ memcpy(before,objects,sizeof(objects));saved_layout=layout;++applies;
+ memcpy(buffer,objects,sizeof(objects));population_saved=true;return 0;
+}
+__bpf_kfunc int bpf_v_epoch_commit(const void *buffer,unsigned int buffer__sz,unsigned int reverse)
+{
+ if(!population_saved||buffer__sz!=sizeof(objects)||reverse>1)return -EINVAL;
+ if(READ_ONCE(fail_after)){memcpy(objects,buffer,sizeof(objects[0]));return -ECANCELED;}
+ memcpy(objects,buffer,sizeof(objects));layout=reverse?0:1;return 0;
+}
+__bpf_kfunc int bpf_v_epoch_restore(void)
+{
+ if(population_saved){memcpy(objects,before,sizeof(objects));layout=saved_layout;++undoes;population_saved=false;}
+ return 0;
+}
+#endif
 __bpf_kfunc_end_defs();
 BTF_KFUNCS_START(v_epoch_kfunc_ids)
 BTF_ID_FLAGS(func,bpf_v_epoch_forward)
 BTF_ID_FLAGS(func,bpf_v_epoch_reverse)
+#ifdef V_EPOCH_BPF_CONVERSION
+BTF_ID_FLAGS(func,bpf_v_epoch_prepare)
+BTF_ID_FLAGS(func,bpf_v_epoch_commit)
+BTF_ID_FLAGS(func,bpf_v_epoch_restore)
+#endif
 BTF_KFUNCS_END(v_epoch_kfunc_ids)
 static const struct btf_kfunc_id_set v_epoch_kfunc_set={.owner=THIS_MODULE,.set=&v_epoch_kfunc_ids};
 #endif

@@ -196,6 +196,26 @@ class ComponentVersion:
                         bound, '--require-bound'], check=True)
         return cls.build(component, bound, work=work/'package', out=out)
 
+    @classmethod
+    def build_migration(cls, component, callback_ir, conversion_ir, *, symbol, work, out, tool=None):
+        """Inline a BTF-generated conversion into its BPF epoch callback.
+
+        The callback supplies the population protocol and bounded temporary
+        storage. This compiles the conversion body; it does not infer ownership
+        or authorize a layout change from a pair of BTF descriptions alone.
+        """
+        work = Path(work).resolve()
+        work.mkdir(parents=True, exist_ok=True)
+        if tool is None:
+            tool = work/'link-migration'
+            subprocess.run(['python3', ROOT/'tools/compiler.py', 'migrate',
+                            'build-link-migration', tool], check=True)
+        linked = work/'migration.bc'
+        subprocess.run([Path(tool).resolve(), Path(callback_ir).resolve(),
+                        Path(conversion_ir).resolve(), symbol, linked,
+                        work/'migration.json'], check=True)
+        return cls.build(component, linked, work=work/'package', out=out)
+
     def __init__(self, component, path, *, library=None, pinned=False):
         self.component = component
         self.lib = _library(library)

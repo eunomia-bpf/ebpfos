@@ -3,6 +3,13 @@
 The [October 28 budget-class logging repair/CSV](../../experiments/u-verifier/budget-log-retention-20261028/analysis.md) recovers the iov_iter_alignment body marker in both kernels with stock fixed-buffer logging; that earlier admissible body is not a budget gain. Keep a fixed verbose attempt before a quiet retry overwrites its final filename. Starting quiet mode at its maximum also must not restart with smaller buffers. Statistics-only logging resolves one saturated refusal without supplying a body marker; a second program still times out, and neither ENOSPC nor a missing triplet supplies a body verdict. The diagnostic source/loader snapshots and every incomplete guest remain retained.
 
 The recorded failure or scope limit shows why verbose verifier logs can fail a valid timing load.
+The V BTF-conversion epoch repeats this in `results/v-l5-conversion/guest02`:
+the reverse callback's named global body is reported safe, but the component
+library's 64 KiB level-two log fills and the load returns ENOSPC. Statistics
+logging keeps the actual verdict without changing bytecode or verifier budgets;
+`results/v-l5-conversion/guest03` then executes both conversion directions and
+compares every saved population byte. This fixture is not a whole-image
+per-function proof count, and the saturated attempt gets no execution credit.
 
 The [October 27 completed census audit/CSVs](../../experiments/wk-whole-kernel/audit-reader-publication-20261027/analysis.md) catches the corresponding reader error: the loader retained literal independent global-function successes across same-ELF diagnostic retries, while the independent audit inspected only the final log. Its original consistency assertion failed after all source work completed. Reading those retained stock messages repairs the audit over all 11,775 actual KVM load records; assumed-valid text still supplies no proof. The selected reader exactly matches the archived successful audit, and the 3,707-name and current 1,997-name lists retain all recorded results. Three host reader tests and the existing verdict control pass. No compiler, guest, verifier budget, body-proof count or binding changes.
 

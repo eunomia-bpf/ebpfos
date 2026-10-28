@@ -22,7 +22,9 @@ def test_owned_epoch_bpf_callbacks(request,tmp_path,mode):
     raw=raw/mode;raw.mkdir(parents=True,exist_ok=True)
     memory=subprocess.check_output(['free','-g'],text=True);(raw/'memory.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1])>=6
-    files={name:inputs/name for name in ['fixture.ko','callbacks.o','bpftool']}
+    conversion=os.environ.get('RT_BPF_EPOCH_CONVERSION')=='1'
+    names=['fixture.ko','bpftool',*(['forward.o','reverse.o']if conversion else['callbacks.o'])]
+    files={name:inputs/name for name in names}
     files['controller']=inputs/('controller-native'if mode=='native'else 'controller')
     launch='''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
@@ -42,7 +44,8 @@ echo "$module_rc" > /output/rmmod.rc
 exit "$module_rc"
 '''
     (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch,
-        mode=mode,scope='native/verified callback dispatch and retained graph; native BTF-generated conversion remains staged'),indent=2)+'\n')
+        mode=mode,conversion='verified eBPF'if conversion and mode=='verified'else 'staged native',
+        scope='closed scalar population; native snapshot/commit/restore; general user discovery unfinished'),indent=2)+'\n')
     guest(tmp_path,raw,image,files,launch,'run',memory_mib=2048,timeout_seconds=180,retire_staging=True)
     def read(name):return gzip.decompress((raw/'run'/(name+'.gz')).read_bytes()).decode()
     for name in ['insmod','controller','rmmod']:assert read(name+'.rc').strip()=='0',read(name+'.stderr')
@@ -56,6 +59,7 @@ exit "$module_rc"
     assert sum(p['type']=='tracing'for p in programs)==(2 if mode=='verified'else 0)
     assert sum(p['type']=='native'for p in programs)==(7 if mode=='verified'else 9)
     if mode=='verified':assert 'verified_JIT_calls'in names
+    if mode=='verified'and conversion:assert 'no_native_conversion'in names
     observations=list(csv.DictReader(io.StringIO(read('observations.csv'))))
     assert [row['sum']for row in observations]==['2560','3840','4352']
     for name,wide,a,b in [('initial',False,3,7),('after-cancellation',False,3,7),

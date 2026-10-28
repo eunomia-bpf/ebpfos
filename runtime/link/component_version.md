@@ -293,7 +293,13 @@ programs. The journal resolves the callable export by the source module's BTF
 never calls the tracing context entry as a native callback. The same native
 execution-context check used for entry replacement applies before publication.
 Callbacks run only inside the stopped update, including UNDO after failure;
-ordinary member calls are unchanged. Population closure, ownership and the
+ordinary member calls are unchanged.
+`ComponentVersion.build_migration` links generated conversion IR into a supplied
+BPF population callback before ordinary object packaging. Its temporary storage
+is separate from the retained objects and is used only during the epoch. The
+component loader leaves internal maps unmapped in userspace so the verifier
+can grant exclusive program ownership. Load logs keep statistics and errors;
+verbose instruction traces must not make a valid load fail for lack of space. Population closure, ownership and the
 migration's state-preservation contract remain preparation obligations.
 
 This first kernel mode is global and module-local, supports reserved entries and
@@ -353,8 +359,10 @@ These options expose the protocol and do not establish ownership, complete
 live populations, source equivalence or layout-policy admission. Source/type
 integration must still choose current-layout relocation or added-field side
 tables before an epoch when those suffice. The native scalar fixture and its
-verified callback variant do not establish Linux component admission or a
-verified conversion body.
+verified callback variant do not establish Linux component admission. The
+BPF conversion variant verifies the generated scalar conversion body; its
+population snapshot and publication helpers remain native, and its supplied
+closed population is not general owned-type user discovery.
 
 Unpadded module entry points can also use the entry link when the source
 contract closes their direct callers within that module. The linker decodes
