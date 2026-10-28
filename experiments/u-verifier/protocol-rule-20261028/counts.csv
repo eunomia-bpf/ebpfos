@@ -8,7 +8,7 @@ KVM_loads,130
 KVM_guests,6
 strict_causal_pairs,60
 causal_body_gains,50
-causal_complete_gains,50
+causal_complete_gains,48
 causal_body_losses,0
 observed_tagged_root_admissions_including_noncomparable,51
 tagged_root_refusals,14
