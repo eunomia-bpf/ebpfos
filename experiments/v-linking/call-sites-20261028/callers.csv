@@ -1,0 +1,4 @@
+caller,section,offset,instruction,target,scope
+site_tail,.text,4,JMP,site_target_a,ELF relocation; all three return values checked in KVM
+caller_one,.text,24c,CALL,site_target_a,ELF relocation; all three return values checked in KVM
+caller_two,.text,26a,CALL,site_target_a,ELF relocation; all three return values checked in KVM

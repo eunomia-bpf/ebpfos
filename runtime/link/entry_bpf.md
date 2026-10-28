@@ -20,13 +20,31 @@ bpftool. Ordinary verified versions retain the existing tracing-program ABI:
 exported global functions. Native and verified programs can share one link.
 
 Creation checks every member before publishing the link. The global backend
-supports compiler-reserved entry NOPs and refuses batches containing ftrace
-sites. Cgroup links select a complete syscall table and require no entry NOPs. Update arrays have the same complete, ordered targets as creation;
+supports compiler-reserved entry NOPs and supported direct callers of module
+`noinstr` entries, and refuses batches containing ftrace sites. Cgroup links select a complete syscall table and require no entry NOPs. Update arrays have the same complete, ordered targets as creation;
 expected fds compare actual program objects, rather than caller-chosen revision
 numbers. Failed preparation or comparison leaves the active entries unchanged.
-An active owner refuses a competing link. Detach restores the original NOPs;
+An active owner refuses a competing link. Detach restores the original entry or caller instructions;
 inactive versions retain their program and module references until the reliable
 stack scan permits retirement. No invocation wrapper or counter is installed.
+
+For a module `noinstr` entry, cold preparation decodes the resident module's
+sized function bodies with Linux's x86 instruction decoder. It binds every
+five-byte direct call and tail jump to that entry, preserving CALL versus JMP
+and the original destination for restoration. It adds no entry NOP. Exported
+targets refuse because other modules can acquire callers later; short,
+prefixed and conditional branches to the target, unsized bodies and decode
+failures also refuse. Each native replacement must itself reside in module
+`noinstr` text. Update reuses the original immutable caller inventory. A
+stopped-CPU transaction first checks all displaced task/idle stacks against
+the source module and retained versions, then publishes caller instructions
+and any reserved entries or table default together. A held frame leaves the
+old publication intact; final close retains code and retries. The source
+contract must exclude indirect callers, outside-module callers, mutable call
+bindings, NMI/MCE and the transaction's own users. These obligations are not inferred by the
+instruction decoder. Core-kernel caller discovery and automatic component
+entry completeness remain pending; this module-local backend is not general
+`noinstr` admission.
 
 Cgroup attachment uses the nearest attached ancestor in cgroup v2. An update,
 move, fork or exec queues a complete immutable table; each task publishes it
@@ -104,7 +122,8 @@ not a live module type number. These are build/load operations.
 
 A staged owned-layout transaction uses `rt_entry_epoch_link`, which sets
 `BPF_F_ENTRY_EPOCH` on a global entry link. This first form requires module
-BTF, reserved entries, and no operations maps or cgroup attachment. The link
+BTF, reserved entries or the supported module-local `noinstr` callers, and no
+operations maps or cgroup attachment. The link
 excludes other entry links over that source module while active. Its stopped
 stack scan includes the whole resident module and every retained replacement
 graph, so internal helpers and sleeping old calls also prevent migration.

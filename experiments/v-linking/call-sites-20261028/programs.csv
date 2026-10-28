@@ -1,0 +1,7 @@
+id,name,type,staged,bytes_xlated,jited
+1,version_a1,native,True,0,False
+2,version_b1,native,True,0,False
+3,version_a2,native,True,0,False
+4,version_b2,native,True,0,False
+5,bad,native,True,0,False
+6,instrumented,native,True,0,False

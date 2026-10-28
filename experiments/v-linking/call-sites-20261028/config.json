@@ -1,0 +1,110 @@
+{
+  "lane": "V",
+  "step": "direct module callers of noinstr entries and mixed-mechanism owned-state migration",
+  "kernel_commit": "0696e6f25eba6b24c49ad46a271e9c0b5b2806ba",
+  "image_source_base": "e333d50412ffd6ac70b2c526178f6d2733d74ccd",
+  "kernel_delta": [
+    "kernel/ebpfos/entry_slot_instruction.h",
+    "kernel/ebpfos/function_entries.c",
+    "kernel/ebpfos/function_entry_calls.h",
+    "kernel/ebpfos/Kconfig",
+    "kernel/module/kallsyms.c",
+    "include/linux/module_symbol.h"
+  ],
+  "kernel_version": "Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-c4tqv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #16 SMP PREEMPT Wed Oct 28 02:08:50 UTC 2026",
+  "compiler": "Ubuntu Clang/LLVM/LLD 18.1.3",
+  "pahole": "v1.31; global_var and existing ELF storage normalization",
+  "source": "/workspaces/v-inputs/call-sites-20261028/kernel-source",
+  "inputs": "/workspaces/v-inputs/call-sites-20261028",
+  "baseline_image": "/workspaces/v-inputs/mixed-entry-20261028/bzImage",
+  "baseline_and_failed_controller": "/workspaces/v-inputs/call-sites-20261028/attempt01/controller",
+  "baseline_and_failed_controller_source": "/workspaces/v-inputs/call-sites-20261028/attempt01/call_site_check.c",
+  "raw": "results/v-call-sites-20261028",
+  "build": [
+    "make",
+    "-s",
+    "-C",
+    "/workspaces/v-inputs/call-sites-20261028/kernel-source",
+    "O=/var/tmp/ebpfos-v-entry-link/build",
+    "LLVM=-18",
+    "LD=ld.lld-18 --threads=1",
+    "PAHOLE=/workspaces/repository/.build/wk-link-image/pahole/build/pahole",
+    "-j2",
+    "vmlinux",
+    "bzImage",
+    "modules"
+  ],
+  "module_flags": [
+    "-fno-lto"
+  ],
+  "migration_variant_flags": [
+    "-fno-lto",
+    "-DV_EPOCH_CALL_SITES"
+  ],
+  "migration_inputs": "/workspaces/v-inputs/call-sites-20261028/generated",
+  "loader_build": [
+    "clang-18",
+    "-O2",
+    "-static",
+    "-I",
+    "/workspaces/v-inputs/call-sites-20261028/loader-sdk/include",
+    "runtime/tests/call_site_check.c",
+    "runtime/link/entry_bpf.c",
+    "/workspaces/v-inputs/call-sites-20261028/loader-sdk/libbpf.a",
+    "-lelf",
+    "-lz",
+    "-lzstd",
+    "-o",
+    "/workspaces/v-inputs/call-sites-20261028/controller"
+  ],
+  "KVM": {
+    "cpus": 4,
+    "memory_mib": 2048,
+    "starts": 11,
+    "complete": 10,
+    "complete_checks": 1436,
+    "candidate_checks": 245,
+    "baseline_checks": 49,
+    "native_fixture_programs": 6
+  },
+  "migration": {
+    "objects": 256,
+    "object_bytes": 16,
+    "native_programs": 9,
+    "epoch_checks": 135,
+    "oracle_checks": 16,
+    "layout_choice": "retained-field representation widening; current-layout relocation cannot provide the widened representation, and no added fields require a side table; use the existing epoch"
+  },
+  "scopes": [
+    "source contracts must exclude indirect/outside-module callers, mutable call bindings, NMI/MCE and transaction users",
+    "exports, unsupported branches, unsized or undecodable function bodies refuse",
+    "native replacements reside in module noinstr text; transitive context/source contracts are not proven by the decoder",
+    "native migration callbacks remain unverified; private scalar population only",
+    "core-kernel callers, general ownership/source/shared-type checks, operations-object/cgroup layouts, pointers and first-access migration remain pending",
+    "fixture entry coverage only; no Linux-source admission, component census, new F1 execution or whole-image verifier/binding replay"
+  ],
+  "frozen_plan_inputs": "/workspaces/v-inputs/call-sites-20261028/frozen-plans",
+  "frozen": "41 host controls;12 unchanged saved source-plan rows;3,707 old/1,997 latest completed and historical/canonical controls; native BTF zero lost/changed present interfaces",
+  "failures": "one candidate guest stops after103 checks at omitted bpffs mount; corrected controller rerun passes245; one host compile stops at private kernel_symbol type; original inputs/logs retained",
+  "code_archives": [
+    "kernel-sources-final.tar.gz",
+    "reusable-inputs-final.tar.gz"
+  ],
+  "host_source_controls": {
+    "environment": {
+      "RT_LINK_UNITS_READER": "/var/tmp/orgt-test-tools/link_units",
+      "RT_NATIVE_VERSION_EXTRACTOR": "/var/tmp/orgt-test-tools/native_version",
+      "TMPDIR": "/var/tmp"
+    },
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "runtime.tests.test_link_units",
+      "runtime.tests.test_link_unit_census",
+      "runtime.tests.test_relink_standalone"
+    ],
+    "checks": 41,
+    "scope": "source and unit controls; no runtime admission"
+  }
+}

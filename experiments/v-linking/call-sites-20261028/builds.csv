@@ -1,0 +1,6 @@
+attempt,status,detail
+build01,complete_unexecuted,"initial draft compile complete, image not executed"
+build02,compile_failure,final review compile fails: private kernel_symbol structure incomplete outside module code
+build03,interrupted_by_lane,interrupted own rebuild to move the helper declaration from widely included module.h to existing module_symbol.h; no guest run
+build04,interrupted_by_lane,interrupted our linker to invalidate 51 objects from the temporary module.h declaration; no guest ran this draft
+build05,complete_final,final rebuild after isolated header/query fix and draft-cache invalidation

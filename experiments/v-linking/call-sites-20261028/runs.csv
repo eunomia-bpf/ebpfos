@@ -1,0 +1,11 @@
+run,checks,passed,complete,scope,raw_KVM_command
+kvm01/baseline,49,49,1,"original kernel; reserved entry accepted, noinstr entry refused",results/v-call-sites-20261028/kvm01/baseline/sites-command.json.gz
+kvm02/sites,245,245,1,direct caller and reserved entry transaction,results/v-call-sites-20261028/kvm02/sites/sites-command.json.gz
+epoch-sites/oracle,16,16,1,separate native oracle for caller-site epoch fixture,results/v-call-sites-20261028/epoch-sites/oracle/epoch-command.json.gz
+epoch-sites/epoch,135,135,1,generated scalar migration with caller-site add entry,results/v-call-sites-20261028/epoch-sites/epoch/epoch-command.json.gz
+epoch-regression/oracle,16,16,1,separate original reserved-entry native oracle,results/v-call-sites-20261028/epoch-regression/oracle/epoch-command.json.gz
+epoch-regression/epoch,135,135,1,original reserved-entry migration,results/v-call-sites-20261028/epoch-regression/epoch/epoch-command.json.gz
+global-regression,196,196,1,existing global entries,results/v-call-sites-20261028/global-regression/entry-command.json.gz
+cgroup-regression,284,284,1,existing syscall cgroup selection,results/v-call-sites-20261028/cgroup-regression/cgroup-command.json.gz
+mixed-regression,172,172,1,existing global entry and operations map publication,results/v-call-sites-20261028/mixed-regression/mixed-command.json.gz
+operations-regression,188,188,1,existing operations maps,results/v-call-sites-20261028/operations-regression/operations-command.json.gz

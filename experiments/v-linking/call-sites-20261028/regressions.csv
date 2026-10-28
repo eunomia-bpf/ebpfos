@@ -1,0 +1,13 @@
+control,checks,passed,scope
+kvm01/baseline,49,49,"original kernel; reserved entry accepted, noinstr entry refused"
+kvm02/sites,245,245,direct caller and reserved entry transaction
+epoch-sites/oracle,16,16,separate native oracle for caller-site epoch fixture
+epoch-sites/epoch,135,135,generated scalar migration with caller-site add entry
+epoch-regression/oracle,16,16,separate original reserved-entry native oracle
+epoch-regression/epoch,135,135,original reserved-entry migration
+global-regression,196,196,existing global entries
+cgroup-regression,284,284,existing syscall cgroup selection
+mixed-regression,172,172,existing global entry and operations map publication
+operations-regression,188,188,existing operations maps
+host_source_controls,41,41,source plans and native unit controls
+frozen_source_rows,12,12,unchanged saved plans; no verifier or binding replay

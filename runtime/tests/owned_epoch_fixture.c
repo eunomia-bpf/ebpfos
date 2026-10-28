@@ -9,6 +9,17 @@
 #include <linux/uaccess.h>
 #define BODY __attribute__((__noinline__,optnone)) __visible
 #define ENTRY BODY __attribute__((patchable_function_entry(5,0))) notrace
+/* The caller-site variant exercises the same generated epoch with an
+ * unpadded noinstr add entry. The sum entry keeps its ordinary reservation. */
+#ifdef V_EPOCH_CALL_SITES
+#define ADD_ENTRY noinstr BODY
+#define ADD_BODY noinstr BODY
+#define SUM_BODY noinstr
+#else
+#define ADD_ENTRY ENTRY
+#define ADD_BODY BODY
+#define SUM_BODY
+#endif
 #define COUNT 256
 #include "owned_epoch_types.h"
 static struct v_epoch_old objects[COUNT];
@@ -21,30 +32,30 @@ module_param(ready,int,0400);module_param(layout,uint,0400);
 module_param(applies,uint,0400);module_param(undoes,uint,0400);
 extern int gm_migrate_generated(const void *,size_t,void *,size_t);
 extern int gm_migrate_reverse_generated(const void *,size_t,void *,size_t);
-static unsigned long old_sum(void)
+static SUM_BODY unsigned long old_sum(void)
 {
  unsigned long sum=0;unsigned int i;
  for(i=0;i<COUNT;++i)sum+=(unsigned long)objects[i].a+objects[i].b;
  return sum;
 }
-static unsigned long new_sum(void)
+static SUM_BODY unsigned long new_sum(void)
 {
  struct v_epoch_new *values=(void *)objects;unsigned long sum=0;unsigned int i;
  for(i=0;i<COUNT;++i)sum+=values[i].a+values[i].b;
  return sum;
 }
 ENTRY unsigned long v_epoch_sum(unsigned long unused) { return old_sum(); }
-ENTRY unsigned long v_epoch_add(unsigned long value)
+ADD_ENTRY unsigned long v_epoch_add(unsigned long value)
 { unsigned int i;for(i=0;i<COUNT;++i)objects[i].a+=value;return old_sum(); }
 BODY unsigned long v_epoch_sum_v1(unsigned long unused)
 {
  if(READ_ONCE(hold)){WRITE_ONCE(ready,1);while(READ_ONCE(hold))msleep(10);WRITE_ONCE(ready,0);}
  return old_sum();
 }
-BODY unsigned long v_epoch_add_v1(unsigned long value)
+ADD_BODY unsigned long v_epoch_add_v1(unsigned long value)
 { unsigned int i;for(i=0;i<COUNT;++i)objects[i].a+=value;return old_sum(); }
 BODY unsigned long v_epoch_sum_v2(unsigned long unused) { return new_sum(); }
-BODY unsigned long v_epoch_add_v2(unsigned long value)
+ADD_BODY unsigned long v_epoch_add_v2(unsigned long value)
 { struct v_epoch_new *values=(void *)objects;unsigned int i;for(i=0;i<COUNT;++i)values[i].a+=value;return new_sum(); }
 static int conversion(unsigned int action,bool reverse)
 {
@@ -69,11 +80,20 @@ BODY int v_epoch_bad(void) { return 0; }
 BODY int v_epoch_signed(int action) { return 0; }
 ENTRY unsigned long v_epoch_unused(unsigned long value) { return value; }
 BODY unsigned long v_epoch_unused_version(unsigned long value) { return value+99; }
+#ifdef V_EPOCH_CALL_SITES
+static const void *const entries[]={v_epoch_sum,v_epoch_unused};
+#ifdef CONFIG_X86_KERNEL_IBT
+static const u8 offsets[]={4,4};
+#else
+static const u8 offsets[]={0,0};
+#endif
+#else
 static const void *const entries[]={v_epoch_sum,v_epoch_add,v_epoch_unused};
 #ifdef CONFIG_X86_KERNEL_IBT
 static const u8 offsets[]={4,4,4};
 #else
 static const u8 offsets[]={0,0,0};
+#endif
 #endif
 const void *const *const ebpfos_native_entry_functions=entries;
 const u8 *const ebpfos_native_entry_offsets=offsets;

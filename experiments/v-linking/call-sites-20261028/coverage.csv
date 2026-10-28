@@ -1,0 +1,5 @@
+class,fixture_total,before_switchable,after_switchable,gain,scope
+reserved_entry,1,1,1,0,one fixture entry; existing reserved NOP
+noinstr_entry,1,0,1,1,one fixture entry; all three direct local callers
+declared_fixture_entries,2,1,2,1,two-target test group; not automatic Linux component discovery
+physical_patch_sites,4,1,4,3,two direct CALLs and one tail JMP plus the existing reserved entry

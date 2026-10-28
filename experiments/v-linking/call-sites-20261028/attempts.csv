@@ -1,0 +1,4 @@
+attempt,status,checks,passed,detail
+kvm01/baseline,pass,49,49,original image
+kvm01/sites,fail,104,103,fixture omitted bpffs mount; pin returned ENOENT; original inputs retained under attempt01
+kvm02/sites,pass,245,245,mount added in test controller; kernel unchanged
