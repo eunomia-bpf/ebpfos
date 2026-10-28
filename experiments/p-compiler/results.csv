@@ -19,3 +19,6 @@ C4,p-c4,LLVM-native-target-build,passed,,,,Upstream LLVM 18.1.3 BPF target with 
 C4,p-c4,compiler-baseline,compiler_refused,,,,C3 compiler rejects six-argument fixture; modified LLVM target emits its object; compiler-only diagnostic
 C4,p-c4,test-suite-summary,passed,1906,0,,1560 host and 346 lit passed; 5 host skips and 201 unsupported; suite times 585.70 and 526.84 seconds; no KVM claim
 C4,p-c4/production,guest-fixture-build,setup_failed,0,1,,Module.symvers absent after bzImage-only build; fixture modpost stopped before boot; kernel modules target now running
+C4,p-c4/production-v4,guest-fixture-build,setup_failed,0,1,,Fixture used non-exported btf_name_by_offset; replaced fixture lookup with its single global six-argument member; no product export added
+C4,p-c4/production-v5,sixth-argument-KVM,passed,2048,0,8.68,Compiled direct; native kfunc; field-typed callx; native C entry into independently verified member; three unsafe controls rejected; C4 remains open for aggregates and stack arguments
+C4,p-c4/production-v5,global-member-tier,passed,1,0,,Fixture compiled_sum6 verified once as a global; zero members fall back to static caller-context verification; not a whole-image count
