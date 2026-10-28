@@ -59,6 +59,13 @@ stage leaves the entire inseparable group native. IR intermediates stay in
 in the requested output directory. This is preparation;
 only running the loader publishes the resulting entries in one transaction.
 
+Recipes can give `target_resolver` and `image_btf` to resolve the compiled
+entries against the execution image before writing the plan. Build the
+resolver with `tools/compiler.py whole-kernel build-native-targets PATH`.
+It uses V's native definition names and retains the actual BTF function IDs.
+An absent or ambiguous declaration leaves preparation incomplete, with the
+unresolved source and native names in `targets.json`; it publishes nothing.
+
 `tools/compiler.py whole-kernel build-source-image SOURCE CONFIG BUILD INPUTS`
 builds a native Linux image and saves its full-LTO `linked-ir.bc`, `vmlinux`,
 `vmlinux.btf`, `bzImage` and kernel config together. It uses LLVM 18 and the
@@ -68,6 +75,14 @@ source build's ordinary configuration; `LLVM`, `LD`, `OBJCOPY`, `PAHOLE` and
 output, before any verifier preparation. Use this matching IR and image for
 component discovery and the source recipe. Scratch build files belong on
 the node disk, and the saved inputs stay under `/workspaces`.
+The command regenerates `vmlinux.unstripped` so a newly selected BTF encoder
+runs before the final BTF IDs are resolved. The existing pahole linkage-name
+patch is needed for optimized functions whose source and native names differ.
+`tools/compiler.py whole-kernel build-native-linkage PATH.so` builds the
+LLVM metadata pass for `NATIVE_LTO_PLUGIN=PATH.so`. It records each final LTO
+symbol as its DWARF linkage name while retaining the original source name,
+locations, prototype and instructions. This lets the encoder describe the
+actual native entry without changing component source identities.
 
 ```sh
 python3 -m runtime.link.image entries.json --out /workspaces/image

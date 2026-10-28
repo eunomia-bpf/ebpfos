@@ -269,7 +269,10 @@ int main(int argc, char **argv)
  if (!targets || !programs || count > UINT32_MAX) {rc = -ENOMEM;goto done;}
  for (size_t i = 0; i < count; ++i) {
   int id = entries[i].target_id ?: btf__find_by_name_kind(types, entries[i].target, BTF_KIND_FUNC);
-  if (id < 0) {rc = id;goto done;}
+  if (id < 0) {
+   fprintf(stderr, "native target %s: %s (%d)\n", entries[i].target, strerror(-id), id);
+   rc = id;goto done;
+  }
   const struct btf_type *type = btf__type_by_id(types, id);
   if (!type || !btf_is_func(type) || strcmp(entries[i].target, btf__name_by_offset(types, type->name_off))) {
    rc = -EINVAL;goto done;

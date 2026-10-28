@@ -1,4 +1,14 @@
 {
+  "build-native-linkage": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-native-linkage.sh"
+  },
+  "build-native-targets": {
+    "kind": "shell",
+    "shell": "sh",
+    "source": "build-native-targets.sh"
+  },
   "build-source-image": {
     "kind": "shell",
     "shell": "sh",

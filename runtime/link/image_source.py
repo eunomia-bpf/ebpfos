@@ -17,7 +17,8 @@ from .image import compile_trusted, prepare
 
 
 def compile_components(catalog, source, out, *, extractor, lowering, storage,
-                       driver, packager, codegen='llc-18', environment=None):
+                       driver, packager, codegen='llc-18', environment=None,
+                       target_resolver=None, image_btf=None):
     """Use V's component membership and packager, P's lowering and native data binding.
 
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
@@ -27,11 +28,12 @@ def compile_components(catalog, source, out, *, extractor, lowering, storage,
     with tempfile.TemporaryDirectory(prefix='wk-source-', dir='/var/tmp') as work:
         return _compile_components(catalog, source, out, Path(work), extractor=extractor,
             lowering=lowering, storage=storage, driver=driver, packager=packager,
-            codegen=codegen, environment=environment)
+            codegen=codegen, environment=environment, target_resolver=target_resolver,
+            image_btf=image_btf)
 
 
 def _compile_components(catalog, source, out, work, *, extractor, lowering, storage,
-                        driver, packager, codegen, environment):
+                        driver, packager, codegen, environment, target_resolver, image_btf):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     (out/'image.tsv').unlink(missing_ok=True)
@@ -92,8 +94,18 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
                 if path.suffix != '.bc':
                     shutil.copyfile(path, directory/path.name)
             shutil.rmtree(scratch)
-    (out/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
+    (out/'programs.json').write_text(json.dumps(entries, indent=2)+'\n')
     (out/'native.json').write_text(json.dumps(native, indent=2)+'\n')
+    if target_resolver:
+        if not image_btf:
+            raise ValueError('native target resolution requires the execution image BTF')
+        command = [str(target_resolver), str(image_btf), str(out/'programs.json'),
+                   str(out/'catalog.json'), str(out/'targets.json')]
+        (out/'targets-command.json').write_text(json.dumps(command)+'\n')
+        with (out/'targets.log').open('wb') as log:
+            subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
+        entries = json.loads((out/'targets.json').read_text())['entries']
+    (out/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
     if entries:
         prepare(entries, out)
     return entries, native

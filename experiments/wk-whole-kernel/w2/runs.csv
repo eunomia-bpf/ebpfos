@@ -28,3 +28,7 @@ W2,referenced-values-tests,host_test_pass,0,,,,make test passes; focused source 
 W2,full-source-clone-route,build_restarted,0,,,,whole-image clone per component repeated unrelated work; replaced by referenced-value cloning,results/wk-w2-current-build
 W2,native-data-visibility,compiler_bug_fixed,0,,,,cut native storage declarations retained hidden visibility after becoming nonlocal; set default import visibility,results/wk-w2-current-build/referenced-source-tests-04.log.gz
 W2,seq-hex-ctlz,native_exception,0,0,0,,unmodified source reaches unsupported LLVM ctlz_zero_undef; entire component remains native,results/wk-w2-current-build/ctlz-codegen.log.gz
+W2,whole-link-01,native_target_lookup_failure,2,0,0,,real ELF entries have missing native BTF names; no entry was published,results/wk-w2-current-build/whole-link-01
+W2,linkage-source-kvm,source_execution_pass,1,1,0,5.97,native linkage metadata and explicit target BTF ID execute core Linux source and restore,results/wk-w2-current-build/linkage-source-kvm
+W2,targets-host-tests,host_test_pass,0,,,,make test and focused native linkage/target preparation tests pass,results/wk-w2-current-build/make-test-targets.log.gz
+W2,native-btf-name-preparation,in_progress,0,,,,native BTF lookup fails before publication; final-symbol linkage metadata restores wrapper declarations; encoder-skipped groups remain own integration work,results/wk-w2-current-build/targets-linkage.log
