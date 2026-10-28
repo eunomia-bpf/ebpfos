@@ -1,0 +1,8 @@
+{
+  "item": "X3",
+  "status": "in progress",
+  "rule": "Default E declaration on source protocol loops; F remains the default verifier write-authority policy. Enabled defaults and per-function used options are distinct.",
+  "raw": "results/u-x3-defaults",
+  "inputs": "/workspaces/u-inputs/x3-defaults",
+  "test": "make-test-exit.json passed; kvm-mapped-exit.json passed; named F and final result integration pending"
+}

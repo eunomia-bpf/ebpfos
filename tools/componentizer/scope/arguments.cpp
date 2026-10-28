@@ -124,7 +124,16 @@ static json::Object scopeRecord(Function &function, ebpfos::scope::BodyScope &bo
       {"scope_record_status",metadata?"recorded":"absent"},
       {"scope_body_without_narrowing",scalarBodyWithoutNarrowing(function)},
       {"scope_argument_contracts",argumentContracts(function)},
-      {"verifier_scope_options",nullptr}};
+      {"verifier_scope_options",nullptr},{"verifier_scope_enabled",nullptr}};
+  if(auto *enabled=function.getMetadata("ebpfos.verifier.enabled")) {
+    json::Array values;bool valid=true;
+    for(auto &operand:enabled->operands()) {
+      auto *value=dyn_cast_or_null<MDString>(operand.get());
+      if(!value || (value->getString()!="E" && value->getString()!="F")){valid=false;break;}
+      values.push_back(value->getString());
+    }
+    if(valid)report["verifier_scope_enabled"]=std::move(values);
+  }
   auto &body=bodies.facts.at(&function);
   report["scope_closed_scalar_candidate"]=body.complete();
   report["scope_closed_scalar_stop"]=body.stop;

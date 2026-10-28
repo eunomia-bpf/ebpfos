@@ -52,6 +52,7 @@ inline ProtocolLoops protocolLoops(llvm::Function &function) {
   DominatorTree tree(function); LoopInfo forest(tree);
   ReversePostOrderTraversal<Function *> order(&function);
   result.irreducible = containsIrreducibleCFG<BasicBlock *>(order, forest);
+  if(forest.empty())return result;
   TargetLibraryInfoImpl implementation(Triple(function.getParent()->getTargetTriple()));
   TargetLibraryInfo library(implementation); AssumptionCache assumptions(function);
   ScalarEvolution evolution(function, library, assumptions, tree, forest);

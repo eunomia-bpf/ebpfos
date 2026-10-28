@@ -31,6 +31,7 @@
 #include "assembly_declarations.h"
 #include "owned_types.h"
 #include "field_ranges.h"
+#include "default_scope.h"
 #include "../native_set/extracted_declarations.h"
 #include "../native_set/call_witness.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -243,6 +244,8 @@ int main(int argc, char **argv) {
     errs()<<"OWNED_TYPES types="<<ebpfos::owned_types::analyze(*source)<<'\n';
   if (Prepare)
     errs()<<"FIELD_RANGES fields="<<ebpfos::field_ranges::analyze(*source)<<'\n';
+  if (Prepare)
+    errs()<<"DEFAULT_SCOPE protocol_functions="<<ebpfos::prepareDefaultScopes(*source)<<'\n';
   // RAUW of a function alias must also update references in unread bodies.
   // Preserve the existing eager canonicalization for such modules. Prepared
   // image inputs have already had these aliases canonicalized.
