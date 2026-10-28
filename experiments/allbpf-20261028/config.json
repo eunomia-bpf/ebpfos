@@ -4,5 +4,11 @@
   "raw": "results/allbpf-20261028",
   "inputs": "/workspaces/allbpf-inputs",
   "kernel_base": "27c118c018052a1d17a1aef7a20dbd503ae95599",
-  "scope": "Privileged trusted BPF compilation and existing entry-link transaction; trusted is not a safety proof"
+  "scope": "Privileged trusted BPF compilation and existing entry-link transaction; trusted is not a safety proof",
+  "compiler": "Ubuntu Clang/LLVM/LLD 18.1.3",
+  "frozen": "/workspaces/ebpfos-orgc-inputs/frozen-names.json",
+  "source": "results/wk-20261027T160117Z",
+  "codegen": "/workspaces/allbpf-inputs/bpf-codegen",
+  "metadata": "LLVM EmitStackSizeSection; opt-in; no generated instruction change",
+  "frozen_unique_functions": 3611
 }

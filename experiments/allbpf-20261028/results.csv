@@ -4,3 +4,12 @@ intake,saved_compiled_originals,16837,functions,latest saved census; not a trust
 intake,saved_compiled_helpers,517,functions,helpers separate from original image
 interface,trusted_export_blocker,1,source check,function_contract.h requires func_info_aux[index].verified; unchanged V path
 interface,ftrace_batch_blocker,1,source check,BPF_LINK_CREATE refuses set->has_ftrace with EOPNOTSUPP; unchanged V path
+compiler,frozen_20261019_3707_compiled,3388,functions,paired optional LLVM frame metadata; saved earlier-stage stops excluded
+compiler,frozen_20261019_3707_losses,0,functions,both codegen arms ran on identical final IR
+compiler,frozen_20261019_3707_changed_instructions,0,functions,executable ELF sections compared by name
+compiler,frozen_current_1997_compiled,1997,functions,paired optional LLVM frame metadata; saved earlier-stage stops excluded
+compiler,frozen_current_1997_losses,0,functions,both codegen arms ran on identical final IR
+compiler,frozen_current_1997_changed_instructions,0,functions,executable ELF sections compared by name
+compiler,historical_1465_compiled,1465,functions,paired optional LLVM frame metadata; saved earlier-stage stops excluded
+compiler,historical_1465_losses,0,functions,both codegen arms ran on identical final IR
+compiler,historical_1465_changed_instructions,0,functions,executable ELF sections compared by name

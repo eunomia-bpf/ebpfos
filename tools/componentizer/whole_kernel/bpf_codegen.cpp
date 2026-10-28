@@ -16,9 +16,11 @@
 #include "llvm/IR/DiagnosticPrinter.h"
 int main(int argc,char **argv) {
  StringRef input,outputPath,cpu="v4";
+ bool stackSizes=false;
  for(int i=1;i<argc;++i) {
   StringRef argument=argv[i];
   if(argument=="-mtriple=bpf" || argument=="-filetype=obj")continue;
+  if(argument=="-stack-size-section"){stackSizes=true;continue;}
   if(argument.consume_front("-mcpu=")){cpu=argument;continue;}
   if(argument=="-o" && i+1<argc){outputPath=argv[++i];continue;}
   if(!argument.starts_with("-") && input.empty()){input=argument;continue;}
@@ -39,6 +41,7 @@ int main(int argc,char **argv) {
  std::string message;auto *target=TargetRegistry::lookupTarget("bpf",message);
  if(!target){errs()<<message<<'\n';return 4;}
  TargetOptions options;
+ options.EmitStackSizeSection=stackSizes;
  std::unique_ptr<TargetMachine> targetMachine(target->createTargetMachine("bpf",cpu,"",options,std::nullopt,std::nullopt,CodeGenOptLevel::Default));
  auto *machine=static_cast<LLVMTargetMachine *>(targetMachine.get());
  if(!Triple(module->getTargetTriple()).isBPF() || module->getDataLayout()!=machine->createDataLayout()) {
