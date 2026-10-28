@@ -290,6 +290,19 @@ transfer certificates in Transfer.lean retain their separately stated scope.
 Cells contain scalar values; physical pointer rewriting, alias correspondence
 and allocation/reuse need concrete compiler and migration certificates.
 
+`Core/EvolutionMemoryRecovery.lean`, `complete_return`, adds a representation
+epoch to the complete retained-binding episode. After a global operation
+boundary it returns to the captured format and restores saved touched bindings,
+keeping current retained values, objects, references, proof tiers and the
+admitted family. Required entries stay runnable throughout. The count is the
+inverse-edit count plus four model transitions, including the one epoch; it
+does not bound the work inside a real migration or the population size.
+`representation_return` states observational inverse correctness, and
+`private_default` proves initialization of unmapped fields. Extra private bytes
+are not restored to an earlier snapshot. Logical-provider residency still
+needs an implementation contract for matching compiled artifacts in each
+returned format; the theorem does not construct arbitrary native code.
+
 ## Checked eBPFOS fragment
 
 `Instances/EBPFOS/Scalar.lean` proves instruction-level trace refinement, heap
