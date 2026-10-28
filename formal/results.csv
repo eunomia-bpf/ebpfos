@@ -14,3 +14,4 @@ F3,make_test,passed,results/formal-f3-checked/make-test.log,Full repository host
 F4,host_paper_build,passed,/var/tmp/ebpfos-formal/paper-f4-current.log,Current LaTeX paper builds in a fresh Tectonic output directory
 F4,guest_proofs_and_paper,passed,results/formal-f4/paper/status.txt.gz,Lean project and current LaTeX paper compile in real KVM using the retained toolchains and TeX inputs
 F4,make_test,passed,results/formal-f3-checked/make-test.log,Full repository tests completed during paper integration; paper build and make formal also pass
+F4,merged_paper,passed,7de1e9f638,Paper and related work merged on main; make formal and full repository tests pass; actual Lean and LaTeX builds pass in KVM; F3 proof bridge remains open

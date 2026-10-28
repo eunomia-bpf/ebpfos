@@ -46,7 +46,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | F1 | **Done:** local two-version obligations, live admission and same-table staged composition in Lean; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** retained rollback availability and runnable return, state-transfer histories and explicit mixed trust in Lean; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | **Blocked:** the eBPFOS executing-code bridge and general local certificates remain open; checked plugin and rolling-upgrade models plus native illustrations in formal/Instances/. Evidence: formal/results.csv. Continue F4. | FORMAL |
-| F4 | The paper in formal/paper/, with the related work | FORMAL |
+| F4 | **Done:** LaTeX paper and bibliography in formal/paper/, with checked theorem names, three instance boundaries and completed related-work positioning; [completed item](../experiments/formal-f4/analysis.md). F3 implementation gaps remain explicit. | FORMAL |
 
 Later, and not scheduled now:
 - bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;
