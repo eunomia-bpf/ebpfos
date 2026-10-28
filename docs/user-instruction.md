@@ -922,3 +922,12 @@ Recorded 2026-10-28. The question is about the formal contribution itself. The R
 > 可以, 先补进设计文档, 让 FORMAL 按这个写. 这个问题是不是重要? 还能不能更大? 也就是更加实用?
 
 Recorded 2026-10-28. Mixed-version safety was added to docs/design/consistency.md, changes.md and implementation.md (priority 1c). Lane FORMAL was told to write the paper on this line.
+
+> 把理论的对象从"系统"换成"一次改动" 我觉不对? 是不是还是围绕改动和扩展? 也丢掉了有趣的保证吴运行时检查等等
+
+Recorded 2026-10-28. The coordinator's proposal to make a single change the object of the theory was not adopted (it had not been written into the design). A correction was added to docs/design/consistency.md:
+- the object is the running system;
+- the headline is static, separation-level guarantees with no run-time checks;
+- the second instance is an in-process shared-memory system.
+
+FORMAL was told.

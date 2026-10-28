@@ -53,3 +53,4 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
   - automatic checkability.
 
   Instances are eBPFOS and a distributed rolling upgrade. Spatiotemporal consistency and the stronger guarantees become consequences of the composition theorem for eBPFOS. Lane FORMAL writes the paper on this line ([consistency.md](consistency.md)).
+- **2026-10-28** (operator: "把理论的对象从"系统"换成"一次改动" 我觉不对? ... 也丢掉了有趣的保证吴运行时检查等等"): the formal work keeps the whole running system as its object. Its headline is that static checks alone give guarantees that normally need separate systems or a mediating runtime: per-scope refinement, cross-scope non-interference, switch linearizability and rollback availability, with no run-time checks. The two-version obligations are the proof method. The second instance is an in-process shared-memory system instead of a distributed rolling upgrade ([consistency.md](consistency.md)).

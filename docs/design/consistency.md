@@ -184,3 +184,33 @@ The paper (lane FORMAL) follows this main line:
    - proof size;
    - checking cost.
 9. Related work.
+
+## Correction: the object of the theory is the running system (supplement, 2026-10-28)
+
+Operator: "把理论的对象从"系统"换成"一次改动" 我觉不对? 是不是还是围绕改动和扩展? 也丢掉了有趣的保证吴运行时检查等等" ("吴" here means "无").
+
+This corrects the framing of the section above. Its content stays.
+
+- **Object.** The theory is about the whole running system: a concurrent, shared-memory system in which several versions of code run at once in different scopes. It is not about a single change, an upgrade procedure or an extension.
+- **Headline.** Static checks alone give the guarantees that normally require separate systems or a mediating runtime:
+  - **Per-scope refinement.** Each scope behaves as if it had its own system running its own versions.
+  - **Cross-scope non-interference.** Scopes cannot affect one another except through declared shared data.
+  - **Switch linearizability.** Every switch is atomic per scope.
+  - **Rollback availability.** A previous configuration can always be restored.
+
+  Nothing is checked or mediated at run time, and code reads and writes memory directly.
+- **Why it is hard.** Separation usually comes from address spaces, virtual machines or a mediating runtime (the context in Cordis). Here none of these is available:
+  - memory is shared;
+  - threads truly interleave;
+  - code writes objects directly.
+
+  Every guarantee must therefore be proved before the code runs.
+- **Local two-version obligations.** They are the proof method that makes the composition theorem checkable. They are not the subject of the paper.
+- **Second instance.** It must keep shared memory and the absence of mediation. The instance is an in-process system, such as a multi-threaded server or database whose modules run in different versions per connection or tenant. It replaces the distributed rolling upgrade, whose state is mediated by messages and storage.
+- **Motivation and evaluation.**
+  - Motivation leads with the guarantees and their cost, which is zero run-time overhead. It does not lead with upgrade practice.
+  - Evaluation covers:
+    - the guarantees on real eBPFOS components with versions bound per cgroup and per object;
+    - the static checks on real kernel code and real versions of it;
+    - proof size;
+    - checking cost.
