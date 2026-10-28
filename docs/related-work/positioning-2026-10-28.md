@@ -1,0 +1,182 @@
+# Related-work positioning, 2026-10-28
+
+RELWORK systematic search for the systems and formal papers. This is a literature
+assessment of the **requested combination**, not evidence that eBPFOS implements
+or proves it. The frozen design and its dated amendments remain authoritative.
+The older reviews in this directory contain useful leads, but some stock-verifier
+restrictions and progress numbers in them are historical.
+
+The [work-level CSV](literature-2026-10-28.csv) records titles, authors, venues,
+years, primary links, guarantees, mechanisms, limits, reading coverage, and a
+comparison along every requested axis. The [formal section draft](../paper/formal/related-work.md)
+is a handoff to FORMAL, not a submitted paper.
+
+## Method and reading labels
+
+Search date: 2026-10-28; English-language web discovery, author publication pages,
+conference proceedings, arXiv, kernel documentation and reference following.
+The six requested areas and every named seed were included. Search results and
+secondary pages locate sources; substantive comparisons use primary papers,
+author-uploaded manuscripts or project documentation. Duplicate versions are
+identified: POLUS's journal extension and KShot's journal extension have separate
+rows; a workshop Rubah manuscript is not substituted for its OOPSLA paper.
+
+This is a systematic, documented search, **not an exhaustive database census or
+a completed full-text review of every result**. A retrieved PDF is not a read
+paper. `partial; NOT read in full` means the identified primary sections were
+read; `abstract/record only` is screening evidence and cannot support a detailed
+absence claim. Full-paper reading and checking a published proof artifact are
+different activities. Missing or inaccessible bodies remain explicit, even when
+an abstract or indexed primary excerpt is available. No paper's reported
+experiment was rerun, and this lane ran no kernel experiment.
+
+Inclusion: a work contributes a mechanism, correctness condition, proof method or
+close system relevant to live replacement, scoped versions, static admission,
+state transfer or agent-driven evolution. Exclusion: unrelated meanings of
+“kernel,” duplicate search listings, tutorials used in place of papers, and
+unsubstantiated social-media claims. Rows use `not established` where the reading
+does not establish a property; that is not a proof that the work lacks it.
+
+The comparison asks about six requirements together: automatic components from
+unchanged source; global/process/cgroup/object binding; concurrent direct access
+to shared state; no added runtime mediation; link-time checks of the change
+against its original contract; and a mechanized replacement-consistency result.
+“Automatic” means different things in different papers: extracting a native
+patch, generating a converter, and proving an unmodified function are distinct.
+“No runtime mediation” excludes added access guards, version adapters and
+per-call safety accounting; update-time coordination and source-native object
+dispatch must be described separately.
+
+## Closest prior work and novelty risks
+
+| Prior work, with primary citation | What must be credited | Remaining comparison for eBPFOS |
+|---|---|---|
+| Neamtiu et al., [*Contextual Effects for Version-Consistent Dynamic Software Updating and Safe Concurrent Programming*, POPL 2008](https://www.cs.ucr.edu/~neamtiu/pubs/popl08neamtiu.pdf) | Transactions appearing to execute at one code version; contextual effect analysis. | Persistent scoped component configurations and concurrent direct-memory execution, rather than inventing operation-level version consistency. |
+| Neamtiu and Hicks, [*Safe and Timely Dynamic Updates for Multi-threaded Programs*, PLDI 2009](https://www.cs.ucr.edu/~neamtiu/pubs/pldi09neamtiu.pdf) | Concurrent DSU, effect-based safe points and relaxed synchronization. | A static admission and retirement theorem with the requested scope/object rules. Do not describe DSU as universally single-threaded. |
+| Hayden et al., [*Specifying and Verifying the Correctness of Dynamic Software Updates*, VSTTE 2012](https://www.cs.umd.edu/~mwh/papers/hayden12dsucorrect.html) | Verify an update by merging old/new code and state transfer under client specifications. | Concurrent scoped executions and generic sufficient admission conditions. Checking a change against the original is not independently new. |
+| Chen et al., [*POLUS: A POwerful Live Updating System*, ICSE 2007](https://ipads.se.sjtu.edu.cn/_media/publications/chen-polus.pdf) | Old/new code and data coexist; bidirectional synchronization. | Eliminate added state-access mediation through justified static conditions. |
+| Makris and Ryu, [*Dynamic and Adaptive Updates of Non-Quiescent Subsystems in Commodity Operating System Kernels*, EuroSys 2007](https://doi.org/10.1145/1272996.1273031) | Context-selected function editions, subsystem adaptation and updating the updater. | Automatic verified compilation and concurrency proof; the evaluated prototype's lack of SMP support matters. PDF host failed DNS; reading used indexed primary passages and the author record. |
+| Baumann et al., [*Providing Dynamic Update in an Operating System*, USENIX ATC 2005](https://static.usenix.org/events/usenix05/tech/general/full_papers/baumann/baumann_html/index.html) | Object implementation selection, quiescence and state transfer in K42. | Deriving boundaries and obligations from legacy source rather than designing the OS around updateable objects. |
+| Rommel et al., [*From Global to Local Quiescence: Wait-Free Code Patching of Multi-Threaded Processes*, OSDI 2020](https://www.usenix.org/system/files/osdi20-rommel.pdf) | Thread-specific code generations share writable physical pages; atomics remain usable. | Static compatibility proofs, object-bound implementations and supported state/layout evolution. WfPatch is a userspace updater implemented with a kernel service. |
+| Kuo et al., [*MultiK: A Framework for Orchestrating Multiple Specialized Kernels*, arXiv preprint, 2019](https://arxiv.org/abs/1903.06889) | Per-application kernel text with explicitly shared kernel data. | General verified implementation evolution rather than pruning one implementation. A per-process shared-data kernel is not itself new. |
+| Zhang et al., [*Fast and Scalable VMM Live Upgrade in Large Cloud Infrastructure*, ASPLOS 2019](https://www.cs.fsu.edu/~zwang/files/asplos19.pdf) | Orthus cohosts KVM versions and grafts VMs with device handover. | Generic component extraction/admission and a replacement proof. Orthus is not the unrelated multimodal model of that name. |
+| [*Efficient Scheduler Live Update for Linux Kernel with Modularization*, ASPLOS 2023](https://doi.org/10.1145/3582016.3582054), and [Plugsched source](https://github.com/aliyun/plugsched) | Source-based scheduler extraction, state rebuild and native live replacement. | Statically verified compiled bodies and justified compatibility. Paper body not read; claims here are bounded by the primary abstract and README. |
+| Shi, Zhang and Cui, [*A Programming Paradigm for Spatiotemporal Composability*, arXiv:2608.25512v1, 2026](https://arxiv.org/pdf/2608.25512v1) | Recovery, ordering, resolution coherence and isolation realms. | Preemptible threads with unmediated memory, operation boundaries and code lifetime, plus checked sufficient conditions. Adding scope names alone is insufficient. |
+
+The extension comparison must include [Necula and Lee, *Safe Kernel Extensions
+Without Run-Time Checking*, OSDI 1996](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking).
+Static admission without execution-time safety checks is established. Conversely,
+[Dwivedi et al., *Fast, Flexible, and Practical Kernel Extensions*, SOSP 2024](https://rs3lab.github.io/assets/papers/2024/dwivedi:kflex.pdf)
+uses verifier-assisted runtime enforcement. Neither comparison licenses a claim
+that all earlier kernel safety depends on runtime checks.
+
+Two current static-checking baselines are [Sun and Su, *Prove It to the Kernel:
+Precise Extension Analysis via Proof-Guided Abstraction Refinement*, SOSP 2025](https://haosun.info/assets/pdf/BCF.pdf)
+and [Wu et al., *VEP: A Two-stage Verification Toolchain for Full eBPF Programmability*,
+NSDI 2025](https://www.usenix.org/system/files/nsdi25-wu-xiwei.pdf).
+BCF refines analysis facts; VEP can check specified functional properties.
+Neither fact alone establishes a live old/new-state relation. eBPFOS must report
+its actual verifier rules and raised budgets, rather than reuse the older
+reviews' “unchanged stock verifier” distinction.
+
+## Corrections needed when positioning the formal result
+
+The final paragraph of `design/consistency.md` is a list of leads, not a reliable
+characterization of the whole literature. Its “one active version” shorthand
+does not cover POLUS, STUMP, livepatch's transition or WfPatch. The frozen design
+is not edited by this review.
+
+Cordis v1 §4.4 already explains fixed realms by pairing keys with realm names;
+it also discusses asynchronous execution. Say that its base rules apply atomic
+context maps, rather than that it has no interleaving or no spatial scopes.
+Its Definition 44 includes operation outcomes, and its recovery theorem compares
+reified tables up to the declared equivalence. These are substantial premises
+to preserve, not missing features to claim. [Shi et al., *A Programming Paradigm
+for Spatiotemporal Composability*, arXiv preprint, 2026, §§3.4, 4.3–4.4, 6.1](https://arxiv.org/pdf/2608.25512v1).
+
+For FORMAL, the useful target is a theorem about fine-grained shared-memory
+executions with independently bound configurations and safe code retirement.
+It must not follow merely because the reference behavior was assumed as a step
+premise. The [current Lean README](../../formal/README.md) has definitions and
+states soundness, recovery, ordering and coherence as open at the inspected
+snapshot. A successful build of definitions is not those theorems.
+
+The following are our proof obligations, not claims about defects in the cited
+papers:
+
+1. Specify observations: returns, memory reads, binding identities, completed
+   effects, and treatment of silent update steps. Trace inclusion and trace
+   equivalence are different. Keep operation configurations fixed without
+   silently serializing ordinary operations.
+2. Explain scope precedence. A transferred object retains its implementation;
+   a task's new view does not change the object's layout. Multi-object calls,
+   callbacks and default interrupt contexts need a consistent resolution rule.
+3. Require independence of observations and enabledness, not just equal final
+   bytes. Two increments can commute as state transformations while returning
+   different old values. Locks, aliases and intermediate invariants matter.
+4. Make state transfer a simulation/refinement obligation preserving abstract
+   state and allowed future steps. Matching field offsets or retaining field
+   values does not establish that relation.
+5. Separate binding rollback from undoing already visible data/I/O. Preserve
+   accepted work during draining and abort. Reverting code after commit is a
+   new state-preserving update, not restoration of an old snapshot.
+6. Include every retained code reference: suspended frames, callback producers,
+   object operations and escaped pointers. Safety does not imply eventual
+   quiescence. State fairness/progress assumptions separately.
+7. State the memory model. The current Lean development models sequentially
+   consistent interleavings, which does not itself establish Linux weak-memory,
+   LLVM transformation, eBPF verifier or JIT correctness.
+
+These obligations distinguish the intended consistency condition from
+[Herlihy and Wing, *Linearizability: A Correctness Condition for Concurrent
+Objects*, TOPLAS 1990](https://www.cs.cmu.edu/~wing/publications/HerlihyWing90.pdf):
+one configuration per operation does not make its memory effects atomic.
+They also build on established interference reasoning in
+[Jones, *Tentative Steps Toward a Development Method for Interfering Programs*,
+TOPLAS 1983](https://ilyasergey.net/CS6213/_static/05-owicki/rg.pdf).
+
+## Claims that are safe to use
+
+**Literature finding:** “In the reviewed primary sources, we did not identify a
+single work establishing the entire combination of automatic unchanged-source
+components, persistent scoped versions over shared concurrent memory, no added
+runtime mediation, static change-compatibility checks, and mechanized
+replacement consistency.” This is a bounded finding with the CSV's reading
+limits, not a universal first claim or evidence of feasibility.
+
+**Systems aim:** “We investigate whether one compilation and linking discipline
+can combine these properties for legacy Linux.” Extraction, per-process kernels,
+state migration, static extension safety and hot update each have strong prior
+art, identified above. Say which parts actually work and count remaining native
+exceptions; literature positioning cannot upgrade staged results.
+
+**Formal aim:** “We study scoped live replacement with explicit operation
+boundaries, direct shared-memory steps and code lifetime, and seek sufficient
+static conditions for configuration-consistent traces.” Claim a mechanized
+soundness result only after the exact theorem and its assumptions are checked.
+Do not call it the first mechanized DSU proof without the further proof-literature
+round. Credit POPL 2008 for version-consistent transactions and VSTTE 2012 for
+old/new update validation.
+
+**Agent work:** Agent-authored evolution is motivation, not a soundness argument.
+[Zhang et al., *OSFoundry: Building and Evolving Operating Systems with
+Specification-Guided Agents*, arXiv preprint, 2026](https://arxiv.org/abs/2609.25018)
+and [Kharlamova et al., *LLM-Driven Kernel Evolution: Automating Driver Updates
+in Linux*, arXiv preprint, 2025](https://arxiv.org/abs/2511.18924)
+already automate OS evolution and driver maintenance. Their empirical validation
+does not establish the proposed live-replacement property. The formal result
+should be independent of whether a human, compiler or agent supplies a version.
+
+## Search rounds
+
+Round 1: broad discovery and seed screening; 54 rows. Representative query
+families were “dynamic software updating Ginseng Kitsune Rubah Proteus UpStare
+POLUS Mvedsua,” “version consistency POPL 2008,” “Hayden Specifying and Verifying
+2012,” each named kernel updater, “MultiK multiple kernel per application,”
+“mechanized dynamic software updating Coq,” “Cordis spatiotemporal,” and
+“2025 2026 agent driven operating system kernel evolution self modifying.”
+Separate-name searches resolved Orthus and the two Rubah publications.
+
+Further citation-following and adversarial searches are pending. The two-empty-
+round stopping condition is **not yet satisfied**. Full-text access and reading
+gaps are independent of search saturation and will remain visible.
