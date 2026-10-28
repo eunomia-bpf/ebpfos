@@ -473,6 +473,19 @@ strictly after its invocation, so an earlier response cannot satisfy it.
 This removes a proof-interface restriction, not native termination or network
 assumptions. It adds no runtime flag, discriminator or priority claim, and uses
 the supplied RELWORK readings without a further literature search.
+The conditional implementation endpoint additionally covers finite private
+steps that leave the abstract request unchanged. `HiddenProgress` proves
+weighted descent; `EvolutionTrust.PrivateProgress` states the implementation's
+bounded private work, stability and productive decrease. `fair_endpoint` and
+`bounded_endpoint` transport response under implementation scheduling without
+assuming abstract productive scheduling. Mixed-trust safety and accumulated
+checked evidence survive on the same stream. The plugin controller model
+discharges this interface and promotes a method during a pending request;
+its safety predicate is a model invariant, not extracted native C memory safety.
+The scalar/native eBPFOS specialization still requires native execution and
+progress certificates. This is a stronger conditional interface, not a claim
+to originate weighted descent or refinement, and it proves no network delivery
+or Linux timing bound. All supplied RELWORK reading limits remain unchanged.
 Its typed lifetime model connects method selection to a surviving object's
 layout, while ordinary reference ownership permits transfer and final draining.
 Returning the factory preserves objects created since capture. This is part of

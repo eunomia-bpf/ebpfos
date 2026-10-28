@@ -19,7 +19,9 @@ safe return to retained configurations. The Lean development proves scoped trace
 non-interference, local two-version composition with live admission, conditional rollback
 availability and bounded controller progress, including complete request/response
 episodes in the evolving machine. Fair productive scheduling implies an actual
-response; bounded scheduling gaps give a total-interleaving bound. An object extension proves
+response; bounded scheduling gaps give a total-interleaving bound. A conditional
+execution endpoint also covers bounded private implementation work between
+abstract advances. An object extension proves
 creation, retained method/layout compatibility, ownership transfer and draining;
 factory return preserves objects born after the checkpoint. A single evolving
 machine joins live code admission, typed object lifetimes, dependency leases
@@ -462,6 +464,37 @@ premise; an earlier episode's completion supplies no fairness for the next.
 The raw work predicate is strict decrease of the existing request measure
 before the first matching response, not an added executable discriminator.
 
+\begin{theorem}[Finite private implementation work]
+\lean{Replacement.HiddenProgress.fair_completion} and
+\lean{Replacement.HiddenProgress.bounded_completion} permit productive steps
+that consume private work while abstract request fuel stays unchanged. With
+abstract fuel $F$, private bound $B$ and remaining private work $R$, the ghost
+rank is $F(B+1)+R$ while pending and zero after completion. An abstract advance
+may reset private work within $B$; between advances it cannot increase.
+Productive steps strictly decrease the resulting rank.
+\end{theorem}
+The private measure and its bound are semantic proof data. No counter or guard
+is inserted into the executing code. The implementation must supply these facts;
+the theorem does not establish finite work for an arbitrary native loop.
+
+\begin{theorem}[Conditional implementation response]
+\lean{Replacement.EvolutionTrust.implementation_history} transports an infinite
+execution through its explicit bridge while preserving the bridge's safety
+predicate. \lean{Replacement.EvolutionTrust.fair_endpoint} combines that bridge
+with \lean{Replacement.EvolutionTrust.PrivateProgress}: a bounded private-work
+measure, stability between abstract advances and strict lexicographic decrease
+on productive implementation steps. Under fair scheduling of those steps it
+proves an actual response, joined infinite mixed-trust safety and persistence
+of checked obligations. \lean{Replacement.EvolutionTrust.bounded_endpoint}
+places the response strictly before initial hidden-work rank times the
+implementation scheduling gap.
+\end{theorem}
+The scheduling premise concerns productive implementation steps.
+Private implementation steps may project to abstract stutters. Actual simulation,
+the meaning and preservation of the bridge's safety predicate, finite private
+work and productive implementation scheduling remain separate obligations.
+Neither a verified leaf nor an ordinary forward safety bridge discharges them.
+
 These assumptions concern productive turns at model granularity, not elapsed
 time or a guarantee made by Linux. Fair CPU scheduling alone cannot make a
 blocked native controller step finish. A concrete liveness bridge must preserve
@@ -761,6 +794,18 @@ them retain their contracts. Kernel tier reporting records an admission route;
 it is not the semantic certificate or a claim that promotion retags a loaded
 program. No general native-body execution bridge is supplied by this result.
 
+\begin{theorem}[Mixed-trust response and retained proofs]
+\lean{Replacement.EvolutionTrust.fair_composition} joins response with the
+infinite safety guarantees during admissions and promotions.
+\lean{Replacement.EvolutionTrust.checked_later} preserves any checked
+obligation from any chosen trace position, including one checked by a later
+promotion. \lean{Replacement.EvolutionTrust.bounded_response} retains the
+explicit total-transition bound.
+\lean{Replacement.EvolutionTrust.promotion_not_productive} and
+\lean{Replacement.EvolutionTrust.admission_not_productive} show that changing
+proof evidence or loading unrelated code cannot count as request progress.
+\end{theorem}
+
 \begin{theorem}[Certified bodies and a fair controller]
 \lean{Replacement.EBPFOS.Progress.certified_fair_response} derives the scalar
 body contracts from the deployed LLVM/ELF certificates and retains the joined
@@ -772,6 +817,17 @@ productive-step classification.
 \end{theorem}
 Native cold-step progress and scheduling are premises. Neither verifier load
 nor the scalar instruction proof supplies a Linux scheduling-gap bound.
+
+\begin{theorem}[Scalar/native implementation response]
+\lean{Replacement.EBPFOS.MixedTrust.certified_implementation_response}
+initializes the conditional implementation endpoint from the exported scalar
+body proofs and remaining native contracts. With an actual execution bridge,
+private-work certificate and productive implementation scheduling, it obtains
+an observed response.
+\end{theorem}
+The scalar compiler evidence discharges body obligations only. Native cold-step
+simulation, safety and progress certificates are still explicit; no numeric
+kernel-loop or blocking-wait bound is supplied by this specialization.
 
 \begin{theorem}[Exported scalar instructions after transfer]
 \lean{Replacement.EBPFOS.Memory.certified_after_transfer} constructs the
@@ -976,6 +1032,22 @@ strictly after the second invocation while preserving the old object's field.
 \end{theorem}
 The earlier response cannot satisfy this strict ordering. The suffix is a
 chosen mathematical schedule; no pthread scheduling bound is inferred.
+
+\begin{theorem}[A private-step implementation witness]
+\lean{Replacement.Plugin.Implementation.bridge} and
+\lean{Replacement.Plugin.Implementation.progress} discharge the simulation and
+finite-private-work interface for a lower controller model.
+\lean{Replacement.Plugin.Implementation.run} constructs a pending request,
+proof promotion, private work, abort, private work and response.
+\lean{Replacement.Plugin.Implementation.bounded_turns} supplies its chosen
+schedule; \lean{Replacement.Plugin.Implementation.response_after_hidden_work}
+derives response before the weighted-fuel bound while retaining the promotion
+and old field value.
+\end{theorem}
+This bridge's safety predicate is source well-formedness and its private bound.
+It is a semantic implementation witness, not an extracted C memory-safety or
+pthread scheduling proof. The private phase belongs to the controller model;
+ordinary operation code acquires no added counter or check.
 
 The native \texttt{control\_progress.c} illustration has an original blocking
 operation with direct reads and ordinary barrier waits as its workload. Private

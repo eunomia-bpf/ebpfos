@@ -75,3 +75,13 @@ suffix scheduling and native progress assumptions remain explicit. The
 related-work section and supplied positioning record the proof-interface gain
 without changing the eleven rounds' reading limits or claiming a new fairness
 foundation.
+
+The latest progress extension names mixed-trust fair/bounded response,
+checked-proof persistence from any trace position, finite hidden work and the
+conditional executing-code endpoint. Implementation scheduling covers private
+steps that project to abstract stutters. The instance section names the model
+private-step certificate, promotion while pending and scalar/native body
+specialization. The model safety predicate and outstanding native simulation,
+safety, finite-work and scheduler certificates are explicit. The larger
+contribution section preserves the supplied related-work foundations and
+reading limits; no additional search was performed.
