@@ -53,3 +53,23 @@ Build the actual C++ consumer once in a clean environment, using its real includ
 Exercise the intended tool invocation and then compile its actual consumer, including generated headers, before calling an image prepared. Preserve package, wrapper, header and backend failures as their own preparation stages instead of treating any as a verifier verdict. [Historical prerequisite and consumer](https://github.com/eunomia-bpf/ebpfos/blob/cc08ab005963cfcec43128773bf779e22f97c959/scripts/build-native-bpf.sh).
 
 Check the exact executable selected by each Make, shell and fixture consumer, including whether its external mount exists in the actual Workspace. Invoke that executable on the intended BTF file before interpreting absence or wrapper failures as compiler/verifier failures. The proposed missing-mount/explicit-override controls were not executed by this audit. [Recorded consumers and wrapper](https://github.com/eunomia-bpf/ebpfos/commit/fb1aad28836e6247836a9373ceec611408bda71d).
+
+## FORMAL guest selected a directory instead of the build target, 2026-10-28
+
+The first FORMAL recipes unpacked a self-contained `formal/` directory into
+`/proof`, then ran `make formal` in `/proof`. With no Makefile there, Make
+considered the directory named `formal` up to date and returned success without
+running Lake. `results/formal-f3/instances/formal-build.log.gz` contains that
+message. The F2 archive had the same prefix, so its zero status also did not establish
+guest proof checking. F1 used an archive with files at its root: its `/proof`
+working directory was correct, and its retained log shows actual Lake builds.
+Host Lake builds and repository tests were separate real invocations.
+
+The recipes now enter `/proof/formal`, where `Makefile` defines the phony
+`formal` target and invokes `lake build --wfail`. The retained F2 source archive is rerun with that correction, preserving the
+earlier raw output. F1 keeps its original correct recipe; applying the prefixed
+recipe to that root archive failed with a missing directory, also retained.
+The distributed example also needed the guest loopback device brought up
+before TCP connections; the first guest log records `Network is unreachable`.
+This is guest preparation, not a protocol or proof failure. The fixes use the
+existing Make target and network setup; no product-path checks were added.

@@ -4,7 +4,9 @@ A self-contained Lean 4 development about running systems with concurrent,
 scoped code versions and direct shared-memory access. The general definitions
 and theorems are in `Core/`, with no dependency on any instance. The
 application source map is in `Instances/EBPFOS/`; the second, in-process
-shared-memory instance is in `Instances/PluginHost/`.
+shared-memory instance is in `Instances/PluginHost/`. The storage-and-message
+instance is in `Instances/RollingUpgrade/`; executable native illustrations
+are in `Instances/Examples/`.
 
 This directory can be copied into its own repository unchanged. It requires
 only the pinned Lean toolchain; it has no dependency on parent files, kernel
@@ -117,6 +119,10 @@ a proof method for the whole running system, not a claim that compatibility
 is transitive between adjacent concrete versions. They preserve an inherited
 accepted-state envelope. All theorem assumptions remain explicit.
 
+## Instances
+
+`PluginHost.tenant_guarantees` proves scoped private-memory refinement and shared representation preservation from local certificates, with either version in either tenant. `Rolling.rolling_composition` instantiates resource composition over storage and replies; `Rolling.rolling_history` also keeps node request versions fixed across rolling changes. Their native C illustrations exercise overlapping operations, upgrade and retained return. They have no mechanized C/compiler bridge. The eBPFOS source map covers the corresponding code but its complete executing-code bridge is open.
+
 ## Remaining instance and liveness obligations
 
 - Discharge the eBPFOS executing-code bridge, complete source/inline/indirect
@@ -140,15 +146,10 @@ The library has no dependency on that paper or on the host repository.
 
 ## Validation
 
-F1 passed the full repository tests and built the accepted Lean sources inside a real KVM guest. F2 adds retained rollback capabilities, runnable return, private-field history simulation and explicit mixed-trust results. Each result is conditional on the boundaries and contracts in its statement; a proof build in KVM is not execution of a replaced kernel function.
-
-
-A clean local `lake build --wfail` passed on 2026-10-28 with Lean 4.19.0:
-nine development modules plus the root import, 1,188 Lean source lines and
-60 theorem declarations. The clean build took 45.458 seconds and peaked at
-439,968 KiB child RSS on this loaded workspace; this is a proof-build cost,
-not a kernel benchmark. A `#print axioms` readback of the main soundness,
-layout, recovery, lifecycle and example results used only Lean's standard
-foundations (`propext`, `Quot.sound`, and where needed `Classical.choice`).
-There are no project axioms, `sorry`, `admit` or `native_decide` declarations.
-The CI workflow is configured; a remote CI result has not been observed.
+`make formal` runs `lake build --wfail` for the pinned toolchain. Repository
+tests and actual guest runs are separate validations. The original F2 guest recipe used the wrong Make working directory and did
+not invoke Lake; that original claim is invalidated; the corrected recipe successfully builds
+the retained source archive in KVM. F1 used a root archive and did run Lake correctly.
+The corrected F3 guest run builds the Lean project and executes the native
+plugin and TCP rolling examples, including upgrade and return. Those executions
+do not supply a compiler or Linux execution proof.

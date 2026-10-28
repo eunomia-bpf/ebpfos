@@ -5,4 +5,9 @@ F1,accepted_source_guest,passed,results/formal-f1-accepted/proof/formal-build.lo
 F1,merged_theory,passed,49c5a9f7ac,"Local-pair, live-admission, resource-parametric and same-table staged composition merged on main; make formal and the full make test passed; accepted-source KVM Lean build passed"
 F1,make_test_default,passed,results/formal-f1-accepted/make-test.log,Full unmodified make test passed after installing the declared test dependencies
 F2,make_test,passed,results/formal-f2-accepted/make-test.log,Full make test passed with the default interpreter and LIT_JOBS=8
-F2,accepted_source_guest,passed,results/formal-f2-accepted/proof/formal-build.log.gz,Retained-code and dependency-aware return plus transfer and mixed-trust proofs built in real KVM
+F2,accepted_source_guest,invalidated,results/formal-f2-accepted/proof/formal-build.log.gz,Wrong guest working directory: Make did not run Lake; corrected recipe rerun required
+F3,executing_code_bridge,blocked,formal/Instances/EBPFOS/README.md,Core.ExecutionBridge requires a checked concrete step simulation and memory/lifetime proof; component_version_load only invokes verifier loading and effects::compare supplies no general Lean representation or commutation witness. Native illustrations and abstract instances continue; move to F4.
+F3,initial_guest,failed,results/formal-f3/instances/rolling.log.gz,Guest loopback was down; Make ran above the prefixed project and did not invoke Lake. Corrected recipe enters /proof/formal and brings loopback up.
+F2,corrected_guest,passed,results/formal-f2-checked/proof/formal-build.log.gz,Retained accepted F2 sources built by Lake in real KVM after entering the prefixed project directory
+F3,corrected_guest,passed,results/formal-f3-checked/instances/status.txt.gz,Actual Lake proof build plus concurrent native plugin and TCP rolling-upgrade/rollback executions passed in real KVM; executing-code bridge remains open
+F3,make_test,passed,results/formal-f3-checked/make-test.log,Full repository host and supported lit tests passed; eBPFOS proof bridge remains blocked

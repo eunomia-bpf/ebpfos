@@ -7,11 +7,12 @@ outside the host selection. All 346 supported lit cases pass; 201 remain
 unsupported. Raw output is `results/formal-f2-accepted/make-test.log`.
 
 The accepted Lean sources also build inside a real KVM guest with Lean 4.19.0.
-Raw proof and compiler output is under `results/formal-f2-accepted/proof/`;
+Raw proof and compiler output is under `results/formal-f2-checked/proof/`;
 `formal-build.log.gz` records the build and `launch.rc.gz` its zero status.
 The reusable runtime and exact source archive are under `/workspaces/formal-inputs`;
-`config.json` records the guest recipe. An earlier guest build remains under
-`results/formal-f2/`. This executes Lean proof checking, not a kernel replacement.
+`config.json` records the guest recipe. Earlier invalidated recipe output remains under `results/formal-f2/` and
+`results/formal-f2-accepted/`. The corrected run executes Lean proof checking,
+not a kernel replacement.
 
 `Capabilities.lean` makes retained rollback code an invariant of checkpoint
 ownership. A checkpoint protects only programs saved at affected keys. After
@@ -29,3 +30,10 @@ explicit environment contract for whole-system safety. A checked counterexample
 shows why verification of one component cannot constrain an arbitrary native
 writer. General Linux execution, compiler and weak-memory bridges remain F3
 instance obligations, not hidden premises discharged by these proofs.
+
+Correction: the original F2 guest recipe ran Make above the prefixed project
+and did not invoke Lake. Its zero status is invalidated as proof-build evidence.
+The retained source archive was rerun successfully in `results/formal-f2-checked/`
+with `/proof/formal` as the working directory. The wrong-directory output is
+preserved. F1 used a root archive and its original actual Lake build is valid.
+See `docs/lessons/guest-image-without-build-tools.md`.

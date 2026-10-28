@@ -45,7 +45,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | W5 | Evaluation: a per-cgroup canary with rollback, a comparison with livepatch and sched_ext, and whole-kernel performance. **Blocked:** the cgroup canary works in KVM; matched whole-kernel/livepatch/sched_ext evaluation needs the complete W2 image ([lane CSV](../experiments/wk-whole-kernel/w5/runs.csv)). | WK |
 | F1 | **Done:** local two-version obligations, live admission and same-table staged composition in Lean; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** retained rollback availability and runnable return, state-transfer histories and explicit mixed trust in Lean; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
-| F3 | Three instances: eBPFOS (each rule mapped to its code), an in-process shared-memory system, and a distributed rolling upgrade | FORMAL |
+| F3 | **Blocked:** the eBPFOS executing-code bridge and general local certificates remain open; checked plugin and rolling-upgrade models plus native illustrations in formal/Instances/. Evidence: formal/results.csv. Continue F4. | FORMAL |
 | F4 | The paper in formal/paper/, with the related work | FORMAL |
 
 Later, and not scheduled now:
