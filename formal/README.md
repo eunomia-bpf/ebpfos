@@ -504,3 +504,21 @@ invariant and finite private bound, not an extracted C memory proof.
 from scalar/native body evidence, leaving native implementation/progress and
 scheduling certificates explicit. Distributed storage/delivery progress is not
 inferred from this shared-memory witness.
+
+## Queued messages and retained format contracts
+
+`Core/Channels.lean` defines version-selected original encoders/decoders,
+queued wire data, producer shutdown, local version admission and drained
+format retirement. Logical values and producer identities are ghost history;
+implementations need carry only the wire data. A stopped producer's format
+contract remains until all of its queued messages drain. Admitting a reader
+checks all retained producer formats, including those no longer active;
+new writers also preserve every retained reader's interpretation.
+
+`preservation`, `queued_value`, `reference_step`, `live_step`, `composition`,
+`trace_equivalence` and `infinite_composition` are proved. From a well-formed
+initial state, finite actual decoder histories equal logical-value reference
+histories in both directions; arbitrary infinite actual histories refine that
+same reference. Receiving performs only the selected decoder, with no added
+compatibility or version check. These are resource-level statements, not a
+network delivery, crash durability or arbitrary serializer/compiler proof.

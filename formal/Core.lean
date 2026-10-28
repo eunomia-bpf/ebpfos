@@ -16,6 +16,7 @@ import Core.TwoVersion
 import Core.Staged
 import Core.CertifiedStaged
 import Core.Resources
+import Core.Channels
 import Core.Admission
 import Core.Capabilities
 import Core.Trust
