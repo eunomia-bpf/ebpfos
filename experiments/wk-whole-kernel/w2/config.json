@@ -114,5 +114,14 @@
     "scope": "full source recompiles and KVM loads past previously missing instruction helper; next failure is native cold-text section layout before publication",
     "raw": "results/wk-w2-current-build",
     "host_tests": "results/wk-w2-current-build/make-test-inline.log.gz"
+  },
+  "source_sections": {
+    "packager": "/workspaces/wk-inputs/w2-text/native-component",
+    "recipe": "/workspaces/wk-inputs/w2-parallel/recipe.json",
+    "rule": "ordinary compiled member bodies explicitly use BPF .text; native section prefixes do not split call relocations",
+    "jobs": 4,
+    "scope": "parallel source preparation succeeds and KVM loads past cold-text relocation; next failure is immutable array map ownership before publication",
+    "raw": "results/wk-w2-current-build",
+    "host_tests": "results/wk-w2-current-build/make-test-parallel.log.gz"
   }
 }

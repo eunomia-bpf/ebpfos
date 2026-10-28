@@ -23,7 +23,7 @@ def test_source_components_transaction(tmp_path):
         lowering=['opt-18', '-load-pass-plugin='+str(lower), '-passes=p-x86-lower,verify', '{input}', '-o', '{output}'],
         storage=['opt-18', '-passes=verify', '{input}', '-o', '{output}'],
         driver=build('whole_kernel/batch_driver.cpp'),
-        packager=build('component_link/native_component.cpp'))
+        packager=build('component_link/native_component.cpp'), jobs=2)
     assert [e['target'] for e in entries] == ['native', 'entry']
     assert len({e['object'] for e in entries}) == 2
     assert [e['members'] for e in native] == [['missing'], ['holder']]
@@ -37,3 +37,28 @@ def test_source_components_transaction(tmp_path):
     assert any(line.split()==['U', 'native'] for line in symbols.splitlines())
     undefined = subprocess.check_output(['llvm-nm-18', '--undefined-only', entries[1]['object']], text=True)
     assert [line.split()[-1] for line in undefined.splitlines()] == ['native']
+
+
+def test_source_section_prefix_stays_in_bpf_text(tmp_path):
+    source = tmp_path/'source.ll'
+    source.write_text('''
+target triple = "bpf"
+define i64 @entry(i64 %x) noinline !section_prefix !0 {
+  ret i64 %x
+}
+define i32 @load(ptr %ctx) section "component/entry" {
+  %value = call i64 @entry(i64 7)
+  %result = trunc i64 %value to i32
+  ret i32 %result
+}
+!0 = !{!"function_section_prefix", !"unlikely"}
+''')
+    component = tmp_path/'component.json'
+    component.write_text(json.dumps(dict(members=['entry'], entry_points=['entry'])))
+    output, obj = tmp_path/'output.bc', tmp_path/'output.o'
+    subprocess.run([build('component_link/native_component.cpp'), '--ir', component,
+                    source, output], check=True)
+    subprocess.run(['llc-18', '-mtriple=bpf', '-filetype=obj', output, '-o', obj], check=True)
+    symbols = subprocess.check_output(['llvm-objdump-18', '--syms', obj], text=True)
+    entry = next(line.split() for line in symbols.splitlines() if line.split()[-1:] == ['entry'])
+    assert entry[-3] == '.text'

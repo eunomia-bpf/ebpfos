@@ -5,6 +5,7 @@ component stays native as a whole, including its inseparable inline holders.
 The result lists both executable entries and the explicit native exceptions.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
@@ -18,22 +19,23 @@ from .image import compile_trusted, prepare
 
 def compile_components(catalog, source, out, *, extractor, lowering, storage,
                        driver, packager, codegen='llc-18', environment=None,
-                       target_resolver=None, image_btf=None):
+                       target_resolver=None, image_btf=None, jobs=1):
     """Use V's component membership and packager, P's lowering and native data binding.
 
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
     {output} path placeholders. Every command and raw compiler refusal is kept.
     No failed group contributes entries to the publication transaction.
+    ``jobs`` bounds independent compiler processes; results keep catalog order.
     """
     with tempfile.TemporaryDirectory(prefix='wk-source-', dir='/var/tmp') as work:
         return _compile_components(catalog, source, out, Path(work), extractor=extractor,
             lowering=lowering, storage=storage, driver=driver, packager=packager,
             codegen=codegen, environment=environment, target_resolver=target_resolver,
-            image_btf=image_btf)
+            image_btf=image_btf, jobs=jobs)
 
 
 def _compile_components(catalog, source, out, work, *, extractor, lowering, storage,
-                        driver, packager, codegen, environment, target_resolver, image_btf):
+                        driver, packager, codegen, environment, target_resolver, image_btf, jobs):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     (out/'image.tsv').unlink(missing_ok=True)
@@ -47,21 +49,19 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
                        stdout=log, stderr=subprocess.STDOUT, check=True)
     shutil.copyfile(work/'source-status.json', out/'source-status.json')
     extracted_status = {s['index']: s['returncode'] for s in json.loads((out/'source-status.json').read_text())}
-    entries, native = [], []
-    for ordinal, component in enumerate(catalog.list()):
+    def compile_component(item):
+        ordinal, component = item
         members = component['members']
         if not component['replaceable']:
-            native.append(dict(component=component['id'], members=members,
+            return [], dict(component=component['id'], members=members,
                                reason='component is not replaceable in the discovered image',
-                               discovery=component))
-            continue
+                               discovery=component)
         directory = out/f'component-{ordinal}'
         directory.mkdir(exist_ok=True)
         if extracted_status[ordinal]:
-            native.append(dict(component=component['id'], members=members,
+            return [], dict(component=component['id'], members=members,
                                reason='source extraction refused component',
-                               returncode=extracted_status[ordinal], logs=str(out/'extract.log')))
-            continue
+                               returncode=extracted_status[ordinal], logs=str(out/'extract.log'))
         description = directory/'component.json'
         description.write_text(json.dumps(component)+'\n')
         scratch = work/f'component-{ordinal}'
@@ -70,6 +70,7 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
             ('lower', [str(arg).replace('{input}', str(extracted)).replace('{output}', str(lowered)) for arg in lowering]),
             ('storage', [str(arg).replace('{input}', str(lowered)).replace('{output}', str(bound)) for arg in storage]),
         ]
+        compiled, refusal = [], None
         try:
             for step, command in commands:
                 (directory/(step+'.json')).write_text(json.dumps(command)+'\n')
@@ -81,19 +82,28 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
             compiled = compile_trusted(roots, scratch, driver=driver, packager=packager,
                                        codegen=codegen, environment=environment)
         except subprocess.CalledProcessError as error:
-            native.append(dict(component=component['id'], members=members,
+            refusal = dict(component=component['id'], members=members,
                                reason='compiler refused component', command=list(map(str, error.cmd)),
-                               returncode=error.returncode, logs=str(directory)))
+                               returncode=error.returncode, logs=str(directory))
         else:
             for entry in compiled:
                 entry['object'] = str(directory/Path(entry['object']).name)
-            entries.extend(compiled)
         finally:
             # Keep reusable objects and raw diagnostics; bitcode is scratch.
             for path in scratch.iterdir():
                 if path.suffix != '.bc':
                     shutil.copyfile(path, directory/path.name)
             shutil.rmtree(scratch)
+        return compiled, refusal
+
+    entries, native = [], []
+    # Each compiler owns its directory; merge results in catalog order so
+    # scheduling cannot change program order or native exception records.
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        for compiled, refusal in pool.map(compile_component, enumerate(catalog.list())):
+            entries.extend(compiled)
+            if refusal is not None:
+                native.append(refusal)
     (out/'programs.json').write_text(json.dumps(entries, indent=2)+'\n')
     (out/'native.json').write_text(json.dumps(native, indent=2)+'\n')
     if target_resolver:
@@ -114,7 +124,7 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True,
-                        help='source_ir, catalog, extractor, lowering/storage command arrays, driver, packager, optional codegen/environment')
+                        help='source_ir, catalog, extractor, lowering/storage command arrays, driver, packager, optional codegen/environment/jobs')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     config = json.loads(args.config.read_text())

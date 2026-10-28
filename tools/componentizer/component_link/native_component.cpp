@@ -100,7 +100,7 @@ static int packageIR(const char *catalog, const char *input, const char *output)
     } else if (native) {
       errs()<<"package native internal members from their source receipt\n";return 2;
     } else if (!members.count(function.getName().str()) && function.use_empty()) remove.push_back(&function);
-    else function.setSection("");
+    else function.setSection(".text");
   }
   for (auto *function : remove) function->eraseFromParent();
   if (roots.size()!=entries.size()) {errs()<<"one existing ABI entry program required per entry point\n";return 2;}
@@ -108,7 +108,7 @@ static int packageIR(const char *catalog, const char *input, const char *output)
     if (nativeEntries.count(name)) continue;
     auto *function = module->getFunction(name);
     if (!function || function->isDeclaration()) {errs()<<"missing member body: "<<name<<"\n";return 2;}
-    if (!entries.count(name) || roots[name] != function) function->setSection("");
+    if (!entries.count(name) || roots[name] != function) function->setSection(".text");
     function->setLinkage(GlobalValue::ExternalLinkage);
     function->removeFnAttr(Attribute::AlwaysInline);function->addFnAttr(Attribute::NoInline);
     if (auto *s = function->getSubprogram();s && s->isLocalToUnit()) {
