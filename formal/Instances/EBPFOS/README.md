@@ -49,6 +49,17 @@ and dependency contracts remain explicit as required by mixed trust. The
 scalar body has no memory accesses; this does not extend its certificate to
 arbitrary changed bodies or imply general source/LLVM/JIT correctness.
 
+`MixedTrust.lean` places certified scalar bodies beside an arbitrary native
+body relation. The fixed `compiled` classification selects the mathematical
+body definition, independently of its proof tier; it is not an executable
+version test. `checked_contracts` proves own and directed peer preservation
+for verified leaves and effect compatibility for two verified leaves.
+`checked_leaf_run` supplies the selected body's actual exported instruction
+execution. `evidence` and `initial_world` require only still-unchecked local
+contracts from native surroundings, plus the stated native scope, structure
+and lifetime facts. This connects the mixed-body instance to the joined theory;
+it supplies no compiler or execution bridge for arbitrary native peers.
+
 ## Object lifetime and factory return
 
 The general extension is `Core/Objects.lean`; `Core/ObjectSystem.lean` shares
@@ -135,6 +146,8 @@ it retains the same native extraction/JIT and cold protocol assumptions.
 | `ControllerStep.prepare/commit/abort`, `switch_linearizability` | `entry_prepare` constructs privately; `entry_lock`, `entry_switch` and table publication serialize installation. | A refinement from concrete failure/poison paths and asynchronous retirement to the staged controller is open. The bound assumes scheduled controller work after boundaries; it promises no wall-clock bound for arbitrary kernel waits. |
 | `transfer_trace`, `private_field_history` | [version_pass.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/migrate/version_pass.cpp), [typed_migration.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/migrate/typed_migration.cpp), and `entry_epoch_apply/update/undo` in [function_entry_epoch.h](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_entry_epoch.h). | The generated converter's behavior and complete object population have no supplied Lean simulation. The general field-addition theorem is a model instance, not a certificate for every generator output. |
 | `MixedEvidence`, `ExecutionBridge`, `verified_tier_end_to_end` | [verifier.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/bpf/verifier.c) checks bytecode; [component_link/link.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/component_link/link.cpp) resolves ABIs and removes stale native-body optimization attributes; the normal LLVM compiler and upstream JIT execute it. | The scalar instruction/source bridge is checked; a bridge for arbitrary kernel bodies remains open. Finite differential effects and a successful verifier load do not establish universal functional refinement. Native surrounding code must preserve the same memory/lifetime and shared-state contracts. |
+| `LocalTrust.Checked`, `Evidence`, `extend_evidence`, `promotion`, `EvolutionTrust.Step.admit/promote`, `history_checked`, `composition/infinite_composition`, `verified_end_to_end` | `bpf_prog_load` and `bpf_prog_get_info_by_fd` in [syscall.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/bpf/syscall.c) record verified/trusted/native loading; `--lean-scalar` in [effects/contract.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/effects/contract.cpp) and [scalar_certificate.h](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/effects/scalar_certificate.h) supply checked source/instruction proofs for the selected leaves. | A kernel tier records the admission route, not a semantic own/peer proof. `MixedTrust.checked_contracts` derives the restricted leaf obligations; native writer contracts and effect pairs with native peers stay explicit. Promotion is a ghost proof change, not a claim that the kernel retags a loaded program. No general changed-body local-certificate checker or whole-kernel execution bridge is asserted. |
+| `EvolutionTrust.complete_return/complete_abort`, `AvailableStep.tiers/members` | `entry_prepare`, retained program references, `bpf_entry_link_update`, `entry_switch` and `entry_tables_apply/undo` in [function_entries.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/main/kernel/ebpfos/function_entries.c), called by [component_version.c](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/link/component_version.c), prepare and restore code selections. | The mathematical episode keeps current proof evidence and admitted code; its inverse restores bindings, not a former proof tier. Native cold-transition, lease, compiler and lifetime correspondence still needs the contracts above. Its bound counts model transitions only. |
 
 ## Static premises and their checks
 

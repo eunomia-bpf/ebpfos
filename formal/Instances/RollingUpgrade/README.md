@@ -48,3 +48,13 @@ node drains. The native coordinator uses `stop` and `node` in Examples/rolling.c
 after clients finish; `storage` outlives worker replacement. TCP transfer,
 retries and eventual delivery are not bounded by the controller theorem.
 The exact version-labelled protocol results above keep their existing scope.
+
+The native workers and storage process are unverified surroundings. Their
+resource contracts are supplied by `protocol_preserves` in Model.lean and the
+versioned request rules in Consistency.lean; the C implementations remain
+subject to the stated native execution and transport assumptions. The new
+directed `LocalTrust` obligations concern shared-memory command bodies. They
+are not silently substituted for these storage/message contracts, and a
+verified scalar leaf or proof-tier promotion proves no TCP delivery or native
+storage property. The resource composition result and this third instance
+therefore retain their own explicit contract and liveness scope.

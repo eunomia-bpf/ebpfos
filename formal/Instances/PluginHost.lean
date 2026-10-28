@@ -7,3 +7,4 @@ import Instances.PluginHost.Objects
 import Instances.PluginHost.Evolution
 
 import Instances.PluginHost.Episodes
+import Instances.PluginHost.MixedTrust

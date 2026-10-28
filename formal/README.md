@@ -329,3 +329,12 @@ survive. The deployed scalar instance also specializes complete return while
 deriving its body contracts from the LLVM/ELF certificate family. The distributed
 instance retains its separate storage/message model and unbounded delivery;
 controller-work counts are not network liveness claims.
+
+`Instances/EBPFOS/MixedTrust.lean` derives the checked local obligations for
+actual exported scalar leaves beside an arbitrary native body relation,
+requiring only still-unchecked local contracts and the native platform facts.
+`Instances/PluginHost/MixedTrust.lean` proves a promotion followed by actual
+factory upgrade, new-layout birth and complete return; both object observations
+and current proof tiers survive. These are semantic mixed-trust instances,
+not a new compiler bridge for the native peers. The distributed instance keeps
+its separate proved storage/message contracts and explicit native assumptions.

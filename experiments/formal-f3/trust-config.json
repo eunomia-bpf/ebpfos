@@ -1,0 +1,30 @@
+{
+  "files": {
+    "runtime.tar.gz": "/workspaces/formal-inputs/lean-kvm-runtime.tar.gz",
+    "make": "/usr/bin/make",
+    "source.tar.gz": "/workspaces/formal-inputs/formal-mixed-trust-instances.tar.gz",
+    "object-host": "/workspaces/formal-inputs/examples/object-host",
+    "rolling": "/workspaces/formal-inputs/examples/rolling"
+  },
+  "launch": [
+    "/bin/busybox ip link set lo up || exit 1",
+    "/bin/busybox tar -xzf /runtime.tar.gz -C / || exit 1",
+    "/bin/busybox mkdir -p /proof",
+    "/bin/busybox tar -xzf /source.tar.gz -C /proof || exit 1",
+    "/bin/busybox ln -s /bin/busybox /bin/sh",
+    "/bin/busybox ln -s /bin/busybox /bin/uname",
+    "export PATH=/lean/bin:/bin",
+    "cd /proof/formal || exit 1",
+    "/make formal LAKE=/lean/bin/lake ELAN_HOME=/tmp/elan > /output/formal-build.log 2>&1",
+    "formal_status=$?",
+    "/object-host > /output/object-host.log 2>&1",
+    "host_status=$?",
+    "/rolling > /output/rolling.log 2>&1",
+    "rolling_status=$?",
+    "/bin/busybox echo \"formal=$formal_status object_host=$host_status rolling=$rolling_status\" > /output/status.txt",
+    "if [ \"$formal_status\" -eq 0 ] && [ \"$host_status\" -eq 0 ] && [ \"$rolling_status\" -eq 0 ]; then status=0; else status=1; fi",
+    "/bin/busybox echo \"$status\" > /output/launch.rc",
+    "exit \"$status\""
+  ],
+  "image": "/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage"
+}

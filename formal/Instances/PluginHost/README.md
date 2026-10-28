@@ -79,3 +79,14 @@ episode. Required entries remain runnable on every return step, the request
 closes, and both object layouts and direct-read results survive. This example
 starts with both code generations loaded; the live-admission prefix above is
 the separate growing-family instance. Neither claims to extract C allocation.
+
+`MixedTrust.lean`, `promoted_two_layout_return`, first promotes the old object's
+method in the proof metadata, then executes that forward factory/birth episode
+and the complete return. Both layouts and direct-read values survive; the old
+method remains verified and the new method remains native in the model.
+`native_peer_effects_explicit` shows that verifying the old writer discharges
+its directed preservation obligation but does not erase an effect obligation
+involving the native peer. The model's read-only body supplies these semantic
+proofs. This does not certify the C host: its compilation, allocation, offsets,
+ownership and memory-model interfaces keep their explicit contracts. Promotion
+adds no operation or metadata check to the native method path.
