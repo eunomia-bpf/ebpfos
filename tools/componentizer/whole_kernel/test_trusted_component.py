@@ -89,3 +89,20 @@ def test_hidden_native_storage_declaration(tmp_path):
     text = subprocess.check_output(['llvm-dis-18', output, '-o', '-'], text=True)
     declaration = next(line for line in text.splitlines() if line.startswith('@state ='))
     assert 'external' in declaration.split() and 'hidden' not in declaration
+
+
+def test_optimized_entry_interface_stays_native(tmp_path):
+    source = tmp_path/'source.c'
+    source.write_text('''
+    static __attribute__((noinline)) long specialized(long unused, long x) { return x*3; }
+    long caller(long x) { return specialized(7,x); }
+    ''')
+    ir = tmp_path/'source.bc'
+    subprocess.run(['clang-18', '-g', '-O2', '-emit-llvm', '-c', source, '-o', ir], check=True)
+    component = tmp_path/'component.json'
+    component.write_text(json.dumps(dict(members=['specialized'], entry_points=['specialized'])))
+    result = subprocess.run([build('whole_kernel/trusted_component.cpp'), ir, component,
+                             tmp_path/'after.bc'], capture_output=True, text=True)
+    assert result.returncode == 1
+    assert 'native entry needs physical ABI lowering' in result.stderr
+    assert not (tmp_path/'after.bc').exists()

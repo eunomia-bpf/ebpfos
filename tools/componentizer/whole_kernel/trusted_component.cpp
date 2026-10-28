@@ -68,6 +68,23 @@ static int extractComponent(Module *source, const json::Object *component, Strin
     }
   }
   for (auto &name : entries) if (!members.count(name)) return 2;
+  for (auto &name:entries) {
+    auto *function=source->getFunction(name);auto *scope=function->getSubprogram();
+    auto *signature=scope?scope->getType():nullptr;
+    bool compatible=signature && !function->isVarArg() &&
+        signature->getTypeArray().size()==function->arg_size()+1;
+    if (compatible) {
+      auto types=signature->getTypeArray();
+      compatible=ebpfos::native_set::NativeEntryConvention::sourceRegister(
+          function->getReturnType(),dyn_cast_or_null<DIType>(types[0]));
+      for (auto &argument:function->args())
+        compatible &= ebpfos::native_set::NativeEntryConvention::sourceRegister(
+            argument.getType(),dyn_cast_or_null<DIType>(types[argument.getArgNo()+1]));
+    }
+    if (!compatible) {
+      errs()<<"native entry needs physical ABI lowering: "<<name<<'\n';return 1;
+    }
+  }
   auto module=std::make_unique<Module>(source->getModuleIdentifier(),context);
   module->setSourceFileName(source->getSourceFileName());
   module->setTargetTriple(source->getTargetTriple());module->setDataLayout(source->getDataLayout());

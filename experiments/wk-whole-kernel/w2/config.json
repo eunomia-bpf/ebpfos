@@ -68,17 +68,19 @@
     "host_test_raw": "results/wk-w2-current-build/make-test-02.log.gz"
   },
   "native_target_preparation": {
-    "inputs": "/workspaces/wk-inputs/w2-linkage",
-    "source_ir": "/workspaces/wk-inputs/w2-linkage/linked-ir.bc",
-    "image_btf": "/workspaces/wk-inputs/w2-linkage/vmlinux.btf",
+    "inputs": "/workspaces/wk-inputs/w2-exact",
+    "source_ir": "/workspaces/wk-inputs/w2-exact/linked-ir.bc",
+    "image_btf": "/workspaces/wk-inputs/w2-exact/vmlinux.btf",
     "encoder": "/var/tmp/ebpfos-wk/pahole/pahole",
     "encoder_patches": [
       "canonical native-encoder/applied.patch",
       "tools/componentizer/native_set/pahole-linkage-name.patch"
     ],
     "llvm_pass": "tools/componentizer/whole_kernel/native_linkage_names.cpp",
-    "scope": "source fixture executes with explicit BTF IDs; full transaction still fails on encoder-skipped native declarations",
+    "scope": "exact native ELF names remain distinct; source KVM executes and restores; whole-source build and complete transaction pending",
     "raw": "results/wk-w2-current-build",
-    "host_tests": "results/wk-w2-current-build/make-test-targets.log.gz"
+    "host_tests": "results/wk-w2-current-build/make-test-exact.log.gz",
+    "entry_abi": "entries whose actual LLVM register interface differs from C debug types remain native as whole components",
+    "encoder_test": "real two-translation-unit LTO executable with distinct native symbols sharing one source spelling"
   }
 }

@@ -32,3 +32,6 @@ W2,whole-link-01,native_target_lookup_failure,2,0,0,,real ELF entries have missi
 W2,linkage-source-kvm,source_execution_pass,1,1,0,5.97,native linkage metadata and explicit target BTF ID execute core Linux source and restore,results/wk-w2-current-build/linkage-source-kvm
 W2,targets-host-tests,host_test_pass,0,,,,make test and focused native linkage/target preparation tests pass,results/wk-w2-current-build/make-test-targets.log.gz
 W2,native-btf-name-preparation,in_progress,0,,,,native BTF lookup fails before publication; final-symbol linkage metadata restores wrapper declarations; encoder-skipped groups remain own integration work,results/wk-w2-current-build/targets-linkage.log
+W2,exact-symbol-source-kvm,source_execution_pass,1,1,0,7.26,exact native ELF names remain distinct in BTF; source program executes and restores,results/wk-w2-current-build/exact-source-kvm
+W2,optimized-native-entry,native_exception,0,0,0,,source entry has fewer LLVM arguments and a different return than C debug type; whole component stays native,results/wk-w2-current-build/native-entry-abi-tests.log
+W2,exact-symbol-host-tests,host_test_pass,0,,,,make test and focused exact-symbol encoder and entry-interface tests pass,results/wk-w2-current-build/make-test-exact.log.gz

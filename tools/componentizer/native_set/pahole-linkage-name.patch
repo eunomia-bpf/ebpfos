@@ -31,6 +31,30 @@
 +		if (!strcmp(name, found->syms[i].name))
 +			return found;
 +	return NULL;
+@@ -2260 +2278 @@
+-	const char *sym_name, *suffix;
++	const char *sym_name;
+@@ -2277,3 +2295,2 @@
+-	/* First, collect an elf_function for each GElf_Sym
+-	 * Where func->name is without a suffix
+-	 */
++	/* Keep each native linkage symbol distinct. A shared source-name prefix
++	 * does not identify one entry or one register ABI. */
+@@ -2292 +2309,0 @@
+-		suffix = strchr(sym_name, '.');
+@@ -2297,4 +2314 @@
+-		if (suffix)
+-			func->name = strndup(sym_name, suffix - sym_name);
+-		else
+-			func->name = strdup(sym_name);
++		func->name = strdup(sym_name);
+@@ -2318,3 +2332,3 @@
+-	/* At this point functions->entries is an unordered array of elf_function
+-	 * each having a name (without a suffix) and a single elf_function_sym (maybe with suffix)
+-	 * Now let's sort this table by name.
++	/* At this point each entry describes one exact linkage symbol.
++	 * Only duplicate occurrences of that same symbol are combined below;
++	 * suffixed functions retain their own prototype and address checks.
 @@ -2799 +2817,3 @@
 -			name = function__name(fn);
 +			name = function__linkage_name(fn);
