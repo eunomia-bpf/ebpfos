@@ -54,3 +54,18 @@ interfaces. The logical field addresses encode object identity and selected
 layout; this is not a mechanized C memory-layout or allocator proof. The
 distributed instance remains separate and retains its earlier message/storage
 contract and explicit crash/partition limits.
+
+## Joined evolution
+
+The module Evolution.lean uses the joined admission/object/controller model.
+Its initial state has an old live object and admits only generation one.
+It constructs an old object call, admits generation-two factory and object
+code while that call is active, and proves the old method still reads its
+original field. The new code was absent from the initial admitted family.
+The local read-only body obligations are discharged in the instance.
+Continuing histories, including later factory switches, births and draining,
+retain the common-table fixed-operation and atomic-switch projections.
+
+This is a checked prefix and a theorem over arbitrary admitted continuations,
+not a C trace extraction. The native illustrations above continue to exercise
+factory return and overlapping layouts under their explicit platform contracts.

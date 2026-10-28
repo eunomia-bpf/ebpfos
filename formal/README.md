@@ -228,6 +228,14 @@ The corrected F3 guest run builds the Lean project and executes the native
 plugin and TCP rolling examples, including upgrade and return. Those executions
 do not supply a compiler or Linux execution proof.
 
+The joined model has a plugin-host admission prefix in
+`Instances/PluginHost/Evolution.lean`: old code runs while future factory and
+object code is admitted, followed by the old object's direct read. New code is
+absent from the initial admitted family. `continuing_guarantees` covers later
+admitted histories. `Instances/EBPFOS/Evolution.lean` discharges deployed scalar
+admission obligations from actual LLVM/ELF certificates and applies the combined
+running-system theorem under the same explicit native cold-transition contract.
+
 The object extension also has an explicit plugin-host allocation/return witness
 and scoped direct-read contracts in `Instances/PluginHost/Objects.lean`. Its
 native example co-runs different live layouts. The kernel object experiment

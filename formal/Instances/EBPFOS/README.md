@@ -82,6 +82,24 @@ native platform and cold lifetime contracts are stated separately.
 
 ## Rules and mechanisms
 
+The joined model in Core/Evolution.lean and Core/EvolutionRetention.lean uses
+one running binding store for admission, object lifetimes and switch requests.
+Evolution.lean in this directory instantiates admission from the deployed scalar
+family: own/peer obligations and complete instruction runs come from the
+LLVM/ELF certificates, with the new representation invariant checked on current
+data. Its running-system result retains the explicit native cold-transition
+and ownership contracts. It does not extend that scalar certificate to arbitrary
+operations-table code.
+
+| Joined rule | Implementing code named above | Concrete obligation |
+|---|---|---|
+| Evolution.Step.admit | rt_component_version_load; effects/scalar.py and scalar_certificate.h; ordinary verifier admission | The deployed scalar body certificates are checked. Other bodies need their own current-state and own/peer certificates. |
+| Evolution.Step.operate, ObjectPatch | operations.c creation-time selection and final release; original Linux ownership transfers | The admitted object transition must describe every concrete escaped reference and initialized representation. Object-only changes cannot publish a process/global factory. |
+| Evolution.Step.switching, publication_available | entry_prepare, entry_lock, entry_switch and bpf_entry_link_update; rt_component_version_update | Preparation and publication use the actual running selection; concrete failure/poison and boundary/lease behavior remain the stated native contract. |
+| Evolution.atomic, factory_change_is_commit | Existing entry/table store and private preparation journal | This is a derived proof view of the common store, not another runtime table or a binding-identity test. |
+| ResidencyStep.keep/load/retire, captured_retention | Program/map references, retained controller handles, object-owned operation maps and entry_retire_work | A held saved generation cannot be retired. Stack quiescence alone cannot justify reclaiming a checkpoint's code. |
+| return_after_evolution, abort_available | rt_component_version_update with retained old version; private preparation cleanup and the existing inverse journal | Return requires affected boundaries and released dependency leases; only touched keys restore saved values. Current objects and data survive. |
+
 | Lean rule or definition | eBPFOS source and mechanism | What remains to connect |
 |---|---|---|
 | `Component`, `Version`, `Provider`, entry footprint | [components.py](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/link/components.py), `Components.open/get`, reads component records; [component_link/link.cpp](https://github.com/eunomia-bpf/ebpfos/blob/main/tools/componentizer/component_link/link.cpp), `ComponentPlan`, resolves imports and type versions; [component_version.c](https://github.com/eunomia-bpf/ebpfos/blob/main/runtime/link/component_version.c) opens and loads members. | Complete source/inline/indirect-call closure is an obligation, not a consequence of grouping. Catalog fields are not a mechanized completeness certificate; `Components` only reads them. |

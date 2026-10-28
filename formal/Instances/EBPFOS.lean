@@ -9,5 +9,7 @@ import Instances.EBPFOS.Generated.SidOld
 import Instances.EBPFOS.Generated.PgidNew
 import Instances.EBPFOS.Generated.SidNew
 
+import Instances.EBPFOS.Evolution
+
 /-! The eBPFOS source map is in Instances/EBPFOS/README.md. This import
 exposes the general results but asserts no unchecked kernel refinement. -/
