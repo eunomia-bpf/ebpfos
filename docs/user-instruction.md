@@ -866,3 +866,7 @@ Recorded 2026-10-28. Yes: the verification unit stays the function (global subpr
 > 你确定现在实现是这样的吗? 是不是分析一下? … 干嘛整天写报告?
 
 Recorded 2026-10-28. Temporary lane VUNIT analyses how verification actually works: per-function roots, global versus static members, re-verification across programs, cost. Per-step reports stop: results go to lane CSVs, an analysis is written only per milestone, and turn messages are two lines (AGENTS.md).
+
+> 去做, 先读 Cordis 再写一致性文档? 我们应该已经做了形式化吧? 另外 os 有么有更大的更强的挑战? 能给人更厉害的感觉? 另外我们是不是即使 verifier 没有 work, 也可以先确保能用 ebpf 编译出整个 OS 并且跑起来, 都是 ebpf 的支持 dyn link 的代码? verifier 过不了的就先关掉 verifier, 原本的内核代码是可以信任的?
+
+Recorded 2026-10-28. Cordis was read (Sections 1, 4.1, 4.3), and docs/design/consistency.md was written. The repository had no formal model. The other two questions were answered in chat; decisions on them follow the operator's reply.
