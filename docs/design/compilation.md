@@ -37,8 +37,12 @@ The October 28 INTEGER record-result rule supports x86-64 C records up to
 It preserves logical BTF record types and the frontend's existing integer
 results in R0 and, when occupied, R3. Each result word has unknown scalar bits,
 with no pointer capability or inferred field/boolean range. Padding alone does
-not create a return register. Pointer-bearing records and SSE/MEMORY returns
-remain outside this rule.
+not create a return register. Pointer-bearing records and SSE values remain outside the scalar-record rule.
+Integer MEMORY results use a caller-owned hidden result buffer; ordinary global
+verification requires the complete scalar output before returning its address.
 The sixth native argument uses BPF register 12, mapped directly to x86 R9.
-Stack arguments, aggregate arguments and hidden result buffers remain C4 work;
-this subset is not complete ABI support or a Linux-source admission claim.
+Native stack arguments, integer by-value records and hidden result buffers now
+use ordinary global contracts and the original native stack layout. The verifier
+keeps local, incoming, outgoing and result areas distinct. Native kfunc/callx
+boundaries with stack-passed values and pointer-bearing value contracts remain
+C4 work; these focused executions are not a Linux-source admission claim.

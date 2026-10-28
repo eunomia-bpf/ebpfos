@@ -70,6 +70,7 @@
 #include "native_set/global_identities.h"
 #include "native_set/global_storage_views.h"
 #include "native_set/integer_record_result.h"
+#include "native_set/native_value_abi.h"
 #include "llvm/Analysis/ConstantFolding.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/ADT/DenseMap.h"
@@ -191,6 +192,9 @@ struct NativeGlobalReads : PassInfoMixin<NativeGlobalReads> {
 static bool matches(ImageTypes &types, Function &function, const btf_type *proto,
                     bool nativeResult=false) {
   nativeResult |= function.isDeclaration() && function.getMetadata("ebpfos.native.entry");
+  if (nativeResult && ebpfos::native_set::nativeValueABI(function,types.image.data,proto,
+      [&](Type *type,unsigned id){return matches(types,type,id);},
+      [&](Type *type,unsigned id){return matchesStorage(types,type,id);}))return true;
   if (!proto || function.isVarArg() || btf_vlen(proto)!=function.arg_size() ||
       (!matches(types,function.getReturnType(),proto->type) &&
        !(nativeResult && ebpfos::native_set::integerRecordResult(types.image.data,

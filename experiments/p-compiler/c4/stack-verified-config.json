@@ -1,0 +1,25 @@
+{
+  "tools/componentizer/tests/native_abi": [
+    "--work",
+    "/var/tmp/ebpfos-p/c4/stack-verified-v7",
+    "--out",
+    "/workspaces/repository/results/p-c4/stack-verified-v7",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/verified-stack-v6-image/bzImage",
+    "--kernel-build",
+    "/var/tmp/ebpfos-p/c4/kernel-build",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c4/production-codegen"
+  ],
+  "configuration": {
+    "tier": "ordinary verifier; privileged scalar uninitialized input policy is retained",
+    "status": "C4 open: native kfunc/callx stack values and pointer-bearing value contracts remain",
+    "llvm": "LLVM 18.1.3 upstream BPF target; native-abi.patch and stack-args.patch; production compiler driver auto source build",
+    "kernel_source": "/workspaces/ebpfos-p-inputs/c4/kernel-source",
+    "kernel_patch": "/workspaces/ebpfos-p-inputs/c4/verified-stack-kernel.patch",
+    "image": "/workspaces/ebpfos-p-inputs/c4/verified-stack-v5-image",
+    "image_scope": "Preserved source archive plus P patches; excludes concurrent U/V changes",
+    "full_suite": "results/p-c4/make-test-verified-stack-v1.log",
+    "kernel_commit": "42c08e49102569d423edc6b06d0a0a88d100c879; merged source, image built from the recorded preserved archive and P patches"
+  }
+}

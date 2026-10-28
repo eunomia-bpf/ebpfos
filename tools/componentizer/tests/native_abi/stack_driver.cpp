@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 #include "stack_types.h"
+#include "stack_controls.h"
 #ifndef BPF_F_TRUSTED_KERNEL
 #define BPF_F_TRUSTED_KERNEL (1U<<11)
 #endif
@@ -74,5 +75,5 @@ int main(int argc,char **argv)
   std::printf("%s,%s,%d,%d,%u,%u,%u\n",names[n],trusted?"trusted_kernel":"verified",rc,passed,comparisons,calls,failures);
   std::fflush(stdout);bpf_object__close(object);
  }
- close(native);return errors?12:0;
+ close(native);if(!trusted)errors+=stack_controls(argv[2]);return errors?12:0;
 }

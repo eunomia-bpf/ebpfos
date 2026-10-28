@@ -410,6 +410,22 @@ def build_all(build, run, jobs):
     includes = ['-I', ROOT/'kernel/tools/lib', '-I', ROOT/'kernel/tools/include']
     def build_one(name, source, libs, plugin=False, static=False):
         argv = ['clang++-18', '-O2', *(flags(libs) if libs else []), '-std=c++17', *includes]
+        if name == 'bpf-codegen':
+            # Keep the upstream LLVM target and its native ABI in the ordinary
+            # compiler build. The installed SDK supplies the remaining LLVM.
+            backend = TOOLS/'whole_kernel/llvm_bpf'
+            command = [sys.executable, ROOT/'tools/compiler.py', 'whole-kernel',
+                'build-native-backend', build/name, 'auto', build/'llvm-bpf', str(min(jobs,4))]
+            dep_argv = [*argv, '-MM', '-MT', 'output', source]
+            raw = subprocess.check_output(list(map(str,dep_argv)), text=True,stderr=subprocess.DEVNULL)
+            dependencies = list(map(Path,shlex.split(raw.replace('\\\n',' ').split(':',1)[1])))
+            dependencies += list(backend.glob('*')) + [ROOT/'tools/compiler.py',
+                TOOLS/'whole_kernel/build-native-backend.sh']
+            dependencies = [path for path in dependencies if path.is_file()]
+            rc, text = cached_command('build/'+name, command, run/'build'/f'{name}.gz',
+                {str(path):path for path in dependencies}, {'binary':build/name}, timeout=1200)
+            if rc: raise RuntimeError(f'build {name}: {text[-2000:]}')
+            return
         extra = []
         if name == 'loader':
             for unit in ('field_authority', 'field_authority_load'):

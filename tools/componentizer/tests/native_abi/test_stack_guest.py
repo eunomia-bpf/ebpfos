@@ -33,6 +33,11 @@ def test_stack(guest_arguments):
     run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering),
                   '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'source.bc', '-o', work / 'bpf.bc'])
     run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'])
+    entries = work / 'entries'
+    entries.write_text('compiled7\ncompiled10\ncompiled_byval\ncompiled_rollback\ncompiled_sret\n')
+    entry_abi = build('component_link/entry_abi.cpp')
+    run('entry-abi', [entry_abi, work / 'source.bc', work / 'program.o',
+                      entries, work / 'entry-abi.json'])
     run('driver', ['clang++-18', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'),
                    here / 'stack_driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
     module = work / 'module'
@@ -54,3 +59,9 @@ def test_stack(guest_arguments):
     rows = list(csv.DictReader(io.StringIO(gzip.decompress((data / 'results.csv.gz').read_bytes()).decode())))
     assert len(rows) == 5 and all(row['passed'] == '1' for row in rows)
     assert all(row['tier'] == ('trusted_kernel' if args.trusted else 'verified') for row in rows)
+
+    if not args.trusted:
+        controls = list(csv.DictReader(io.StringIO(gzip.decompress((data / 'controls.csv.gz').read_bytes()).decode())))
+        assert len(controls) == 13 and all(row['passed'] == '1' for row in controls)
+    for path in data.glob('*.verifier.gz'):
+        assert b'verifier bug' not in gzip.decompress(path.read_bytes())

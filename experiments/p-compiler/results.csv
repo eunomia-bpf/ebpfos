@@ -40,3 +40,13 @@ C4,p-c4/stack-trusted-v7,stack-ABI-KVM,trusted_kernel,5120,0,35.15,Shared privat
 C4,p-c4/make-test-stack-v1,test-suite-summary,passed,1918,0,,1572 host and 346 lit tests passed; 6 skips and 201 unsupported; suite times 640.18 and 196.03 seconds; C4 remains open
 C4,p-c4/kernel-verified-stack-v1,verifier-build,failed,,1,,Upstream register state has no off field; changed new region initialization to the existing known-offset operation
 C4,p-c4/stack-verified-v1,ordinary-verifier-KVM,rejected,0,5,,No programs executed; scalar-stack and by-value forms exposed argument-count width and stack-liveness gaps; hidden result buffer return typing is pending
+C4,p-c4/stack-verified-v2,ordinary-verifier-KVM,history_warning,4096,1,,Four forms executed; synthetic argument-word loads merged incompatible verifier history entries; hidden result buffers remained refused; no complete verification claim
+C4,p-c4/stack-verified-v3,ordinary-verifier-KVM,passed,5120,0,8.93,Five forms passed after removing synthetic reads; full scalar output required before hidden-buffer return; C4 remains open
+C4,p-c4/stack-verified-v4,ordinary-verifier-KVM,passed,5120,0,8.93,Five forms passed and nine raw contract controls matched expected admission; missing inputs and incomplete/wrong/pointer results refused; C4 remains open
+C4,p-c4/stack-verified-v5,ordinary-verifier-KVM,passed,5120,0,8.84,Production auto-built upstream target; five forms and ten contract controls passed; privileged uninitialized scalar input alias admitted without execution; C4 remains open
+C4,p-c4/stack-verified-v6,ordinary-verifier-KVM,passed,5120,0,10.93,Production target; five forms and twelve controls passed; sixth-register pointer input and its invalid extent checked; C4 remains open
+C4,p-c4/stack-verified-v6,global-member-tier,passed,5,0,,Five independently global members; zero static caller-context fallback members in this fixture; no whole-image count
+C4,p-c4/production-native-backend,upstream-target-build,passed,,0,,Compiler driver auto fetch of 58 pinned LLVM 18.1.3 BPF source files; both ABI patches; initial and repeated static target builds passed
+C4,p-c4/make-test-verified-stack-v1,test-suite-summary,passed,1923,0,,1577 host and 346 lit tests passed; 6 skips and 201 unsupported; suite times 596.26 and 133.83 seconds; C4 remains open
+C4,p-c4/stack-verified-v7,ordinary-verifier-KVM,passed,5120,0,9.35,Production target; five forms and thirteen raw contract controls passed; oversized result-size rounding refused before allocation; existing privileged scalar input policy retained
+C4,p-c4/stack-verified-v7,global-member-tier,passed,5,0,,Five independently verified global members and zero static caller-context fallback members in this fixture; Linux-image census remains WK work

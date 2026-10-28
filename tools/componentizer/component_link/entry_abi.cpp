@@ -3,6 +3,8 @@
 // An erased scalar formal can receive a pointer-sized word without a cast,
 // memory capability or executable adapter. Packet arguments remain distinct.
 #include "../btf_object_layout.h"
+#include "../native_set/native_value_abi.h"
+#include "../idioms/percpu_symbol_types.h"
 #include "opaque_address.h"
 #include "native_pointer_transport.h"
 #include "../idioms/native_used_fields.h"
@@ -58,6 +60,20 @@ int main(int argc,char **argv) {
     reason="missing_source_prototype";
    else if(component_link::nativeScalarRecordRegisters(source,types,plan.native)) {
     row["scalar_record_registers"]=int(source.arg_size());
+   }
+   else if([&] {
+    bool hidden=source.arg_size() && source.getArg(0)->hasStructRetAttr();
+    if(source.arg_size()!=count+unsigned(hidden))return false;
+    if(!ebpfos::native_set::nativeValueABI(source,types.image.data,prototype,
+        [&](Type *type,unsigned id){return x86_effects::matches(types,type,id);},
+        [&](Type *type,unsigned id){return x86_effects::matchesStorage(types,type,id);}))return false;
+    auto descriptions=logical->getTypeArray();
+    for(unsigned i=0;i<=count;++i)
+     if(!ebpfos::objectParameterLayout(types,i?btf_params(prototype)[i-1].type:prototype->type,
+         dyn_cast_or_null<DIType>(descriptions[i])))return false;
+    return true;
+   }()) {
+    row["native_value_abi"]=true;
    }
    else if(source.isVarArg() || source.arg_size()>5 ||
        (count>source.arg_size() && !ebpfos::component_link::entryNativeRegisterInputs(types.image.data,prototype)))
