@@ -342,7 +342,7 @@ struct Bind : PassInfoMixin<Bind> {
       x86_effects::lowerFrameAddresses(module);
       return PreservedAnalyses::none();
     }
-    x86_effects::bindCpuSymbols(module,path);
+    x86_effects::bindCpuSymbols(module,path,/*pointerSlots=*/true);
     selectCpuObjects(module);
     x86_effects::lowerGsLocalArithmetic(module);
     x86_effects::lowerLocalBits(module);

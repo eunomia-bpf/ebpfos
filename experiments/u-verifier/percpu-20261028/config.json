@@ -214,10 +214,57 @@
     "end": 1793161195.0261104,
     "scope": "Regenerable offline compiler intermediates only; active pins and regular retained source/unit inputs preserved. No raw verdict or compiler-result stream is deleted."
   },
-  "production_rule_status": "PCPU owns final compiler acceptance and its assembly-only pointerSlots switch; U records the completed focused comparison and leaves PCPU edits untouched",
+  "production_rule_status": "Accepted in the production compiler: assembly explicitly compares pointer slots; ordinary storage/authority consumers keep the complete-object comparison",
   "scope_of_proof": "compiler results and source context only; no BPF source body admission/execution or frozen in-place binding replay",
   "full_scope_complete": false,
   "fully_proven_gain": "not measured",
   "retained_compiled_artifacts": "/workspaces/u-inputs/percpu-20261028/compiled/{before,after}/{units,objects}/<id>.gz",
-  "downstream_consumer": "PCPU; retain raw results and compiled artifacts until its final class acceptance and frozen-list checks finish"
+  "downstream_consumer": "Whole-image lanes may reuse the retained inputs/artifacts; the separate PCPU worker and its current-source artifacts are not this acceptance dataset",
+  "production_replay": {
+    "raw": "results/u-percpu-20261028/production",
+    "source": "/workspaces/u-inputs/percpu-20261028/production-source",
+    "compiler": "/workspaces/u-inputs/percpu-20261028/compiler-production",
+    "plugin_sha256": "e55e97c6362f819ee0db84ddd0828d3c4822fbff28375ff6c0f908daf687b6ca",
+    "source_files": {
+      "tools/componentizer/idioms/percpu_symbol_types.h": "a22b486773741ecfeb7cfabbc429a1d95b2a8ef72cd3d04289d494500e3b4888",
+      "tools/componentizer/idioms/koperation_bindings.cpp": "94185700415a3ab84d87d0801529ccf82c883bdd37f9d0cc33874bdfbf6f0254"
+    },
+    "summary": {
+      "functions": 5604,
+      "compiled": 5368,
+      "compiler_losses": 0,
+      "compiler_gains_over_measured_candidate": 0,
+      "changed_stage_equal": 5570,
+      "full_pipeline_replays": 34,
+      "full_ELF_comparisons": 28,
+      "frozen": {
+        "old": {
+          "names": 3707,
+          "compiled": 3580,
+          "losses": 0
+        },
+        "new": {
+          "names": 1997,
+          "compiled": 1997,
+          "losses": 0
+        }
+      },
+      "assembly_controls": 27,
+      "producer_and_storage_controls": 10,
+      "new_KVM_runs": 0
+    },
+    "method": "Compare both changed assembly-stage outputs and reuse the measured suffix only when bytes match; otherwise run all remaining stages. Initial full pipeline replays are retained separately in the same table.",
+    "symbol_controls_log": "results/u-percpu-20261028/production/symbols-controls.log",
+    "producer_controls": {
+      "argv": [
+        "/workspaces/u-inputs/percpu-20261028/compiler-production/read-producer-controls",
+        "/workspaces/u-inputs/priority4-20261027/percpu/diagnostic-canonical/59.bc",
+        "/workspaces/u-inputs/percpu-20261028/native-image/vmlinux"
+      ],
+      "rc": 0,
+      "stdout": "case,passed\nchecked-read-no-template-initializer,1\nchecked-read-null-template,1\nmissing-source-type-refuses,1\nconstant-source-refuses,1\nthread-local-source-refuses,1\nunrelated-section-refuses,1\nforged-metadata-unrelated-symbol-refuses,1\nwrong-storage-type-refuses,1\nproducer-repeat-revalidated,1\nstorage-import-keeps-full-target-comparison,1\n",
+      "stderr": "Per-CPU initializer violates field obligation: current_task\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU initializer violates field obligation: current_task\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU initializer violates field obligation: current_task\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU initializer violates field obligation: current_task\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU original symbols: 0 matching storage layouts\n"
+    },
+    "broader_intake_note": "PCPU scanned 2458 pointer-valued per-CPU users, then 2484 including bound symbols and aliases at a different source checkpoint. Its partial larger-class results are not substituted for this completed 1901-root comparison."
+  }
 }

@@ -67,6 +67,28 @@ def main():
  for name in ('read8','read16','read32','read64'):
   assert '%gs:' in text.split('@'+name+'(',1)[1].split('\n}',1)[0],name
  checks.append(dict(case='native-layout-mismatch-refused',passed=True))
+ # The GS slot stores one pointer. Its unused target can be incomplete;
+ # matching the complete target at this point would reject valid producers.
+ # Wrong nominal targets and stores still need their original obligations.
+ for label,target,lowered in [('forward','struct task_struct',True),
+                              ('different-target','struct other_task',False),
+                              ('untyped-target','void',False)]:
+  unit=f'''typedef unsigned long word; {target} *current_task
+    __attribute__((section(".data..percpu")));
+    word task_address(void) {{ word p;
+      asm("movq %%gs:%a1,%0":"=r"(p):"i"(&current_task)); return p; }}
+    void task_store(void) {{
+      asm volatile("movq $0,%%gs:%0":"=m"(current_task)); }}
+  '''
+  (a.out/(label+'.c')).write_text(unit)
+  run(label+'-source',['clang-18','-O2','-g','-emit-llvm','-c',a.out/(label+'.c'),'-o',a.out/(label+'.bc')])
+  run(label+'-lower',args+['-passes=ebpfos-koperation-bindings,p-x86-lower,verify',a.out/(label+'.bc'),'-o',a.out/(label+'-lowered.bc')],env)
+  run(label+'-dis',['llvm-dis-18',a.out/(label+'-lowered.bc'),'-o',a.out/(label+'-lowered.ll')])
+  text=(a.out/(label+'-lowered.ll')).read_text()
+  body=text.split('@task_address(',1)[1].split('\n}',1)[0]
+  assert ('.byte' in body and '%gs:' not in body)==lowered,label
+  assert '%gs:' in text.split('@task_store(',1)[1].split('\n}',1)[0],label
+  checks.append(dict(case='pointer-slot-'+label,passed=True))
  # The native section view must also own ordinary template addresses. Keeping
  # a source initializer here would silently allocate private BPF map storage.
  area_native=native.replace('section(".data..percpu")','section(".data")')

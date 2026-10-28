@@ -13,7 +13,7 @@ int main(int argc,char **argv) {
  unsigned checks=0;
  auto inspect=[&](const char *name,auto mutate,bool producer){
   auto m=CloneModule(*source);auto *g=m->getNamedGlobal("current_task");assert(g);
-  mutate(*m,*g);x86_effects::bindCpuSymbols(*m,argv[2]);
+  mutate(*m,*g);x86_effects::bindCpuSymbols(*m,argv[2],/*pointerSlots=*/true);
   g=m->getNamedGlobal("current_task");
   if(!g)g=m->getNamedGlobal("unregistered_current_task");assert(g);
   assert(bool(g->getMetadata("ebpfos.percpu.pointer-producer"))==producer);
@@ -40,7 +40,15 @@ int main(int argc,char **argv) {
   g.replaceAllUsesWith(replacement);replacement->takeName(&g);g.eraseFromParent();
  },false);
  inspect("producer-repeat-revalidated",[&](Module&m,GlobalVariable&g){
-  g.setInitializer(nullptr);x86_effects::bindCpuSymbols(m,argv[2]);g.setSection(".ksyms");
+  g.setInitializer(nullptr);x86_effects::bindCpuSymbols(m,argv[2],/*pointerSlots=*/true);g.setSection(".ksyms");
  },true);
- assert(checks==9);return 0;
+ // Storage and field-authority consumers retain the original full-object
+ // comparison. The assembly selection mode cannot weaken those callers.
+ auto storage=CloneModule(*source);auto *global=storage->getNamedGlobal("current_task");assert(global);
+ global->setInitializer(nullptr);x86_effects::bindCpuSymbols(*storage,argv[2]);
+ assert(!global->getMetadata("ebpfos.percpu.pointer-producer"));
+ assert(!global->getMetadata("ebpfos.percpu.symbol"));
+ assert(!global->getMetadata("ebpfos.percpu.area"));
+ ++checks;outs()<<"storage-import-keeps-full-target-comparison,1\n";
+ assert(checks==10);return 0;
 }

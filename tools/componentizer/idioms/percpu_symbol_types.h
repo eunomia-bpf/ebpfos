@@ -43,7 +43,7 @@ inline void bindCpuPointerProducer(Module &module,GlobalVariable &global,
 
 // Bind source template objects to actual BTF VARs in Linux's per-CPU section.
 // This metadata supplies symbol/type identity, never field or lifetime rights.
-inline void bindCpuSymbols(Module &module, const char *path) {
+inline void bindCpuSymbols(Module &module, const char *path,bool pointerSlots=false) {
   ImageTypes types(path,module.getDataLayout());
   auto area=ebpfos::cpuAreaView(types.image);
   DenseSet<unsigned> variables;
@@ -78,9 +78,14 @@ inline void bindCpuSymbols(Module &module, const char *path) {
     SmallVector<DIGlobalVariableExpression *,2> descriptions;
     global.getDebugInfo(descriptions);
     bool valid=!descriptions.empty();
+    // An assembly address names the pointer slot, not its target object.
+    // Compare the slot's complete storage and nominal pointee here, as for
+    // pointer members. A consumer still checks target layout before access;
+    // this neither binds an initializer nor grants field-write authority.
     for (auto *description:descriptions)
       valid &= description->getExpression()->getNumElements()==0 &&
-          ebpfos::objectParameterLayout(types,type,description->getVariable()->getType());
+          ebpfos::objectParameterLayout(types,type,description->getVariable()->getType(),
+              false,!pointerSlots || !global.getValueType()->isPointerTy());
     if (!valid)continue;
     bindCpuPointerProducer(module,global,types,type);
     if (area) {
