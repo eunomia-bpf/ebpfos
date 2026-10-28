@@ -968,3 +968,19 @@ Recorded 2026-10-28. The decision is in docs/design/changes.md. RT rebuilds mini
 > 间接调用目标集合解析不了 这个干嘛还在纠结? 现在的方案是啥?
 
 Recorded 2026-10-28. CALLX was told to delete the target-set resolution step, a leftover of the static-calls route, and to emit callx for every indirect call. The verifier types the call by the BTF prototype at load time, the JIT emits a native indirect call, and nothing is checked at run time. It lands this and reruns the whole image.
+
+> 能不能直接干活? 不要浪费在报数和校验上面? 先确保 design doc 和流程清楚, 大家都在做正确的事情, 不该有的东西清理掉? 你直接确保做掉, 不要整天报, 没做完之前不要报数
+
+> 所有 lane 停下来, 整理清楚, 之后开新的. 不需要回答我
+
+> 重点是吧旧的阻塞的也删掉, 让 assistant 去盘点和清理
+
+> 设计文档不能重写, 只是改局部确保符合, 但也不要一直往后面添加东西
+
+Recorded 2026-10-28. The coordinator did the following:
+- stopped every lane;
+- saved all uncommitted work to /workspaces/.agent-state/ebpfos-lanes/wip-20261028/ and reset the checkout to origin/main;
+- replaced the frozen-list replay rule in AGENTS.md with `make test`, with the census only at milestones and numbers only when a task is finished;
+- made design edits local in AGENTS.md: no rewrites and no appended sections.
+
+Two temporary assistant lanes inventory and delete old and blocking material: CLEANC for code and CLEAND for documentation. New lanes start after they finish.

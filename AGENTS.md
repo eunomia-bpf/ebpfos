@@ -59,7 +59,7 @@ problem. Merge records of the same problem while preserving their content.
 
 The architecture is `docs/design.md`. Its end state is fixed: all kernel code is compiled, statically verified eBPF, except single-instruction KOperations (operator, 2026-10-25). The documents in `docs/design/` record the current staged plan (index: `docs/design/README.md`). Dyn link of the running kernel comes first. Until a function's verified eBPF version exists, the function may run a native version built from source, which is counted as a staged exception. Native Linux also runs separately as the differential oracle.
 
-The design is the frozen baseline. Change it only through a dated entry in `docs/design/changes.md`, recording the operator's words. Never rewrite the original text of `docs/design.md`. Implement only what it states. Each file under `docs/design/` and `formal/design.md` states its current position as one text. When a change is approved, edit that text to the new position and add the dated entry. Superseded text stays in git history.
+The design is the frozen baseline. Change it only through a dated entry in `docs/design/changes.md`, recording the operator's words. Never rewrite the original text of `docs/design.md`. Implement only what it states. Each file under `docs/design/` and `formal/design.md` states its current position. When a change is approved, edit only the affected sentences in place and add the dated entry. Never rewrite a design file, and never append a new section for a change (operator, 2026-10-28). Superseded text stays in git history.
 
 ## Work rules
 
@@ -69,7 +69,7 @@ The design is the frozen baseline. Change it only through a dated entry in `docs
   2. Fix each class with one generic compiler rule, or with one generic, upstreamable verifier rule.
   3. Accept a fix only by its whole-image gain.
 - The headline in `docs/design.md` is fixed. Do not redefine it.
-- Before committing a compiler or framework change, run it on the frozen in-place name lists: the 3,707 names of 2026-10-19 and the latest census. Report any losses. Do not commit a change that loses names without a stated reason.
+- Before committing, run `make test`. Lanes do not replay frozen lists, and they do not run readbacks or audits of their own. The whole-image census runs when a milestone finishes (operator, 2026-10-28).
 - An experiment directory holds a config, the results CSV and `analysis.md`. Code goes into the shared tools (`tools/`, `runtime/`).
 - Regenerable caches and scratch go in `/var/tmp` on the node disk, at most 40 GB per lane. The disk guard may remove them after 12 hours idle. Inputs you will reuse (loaders, frozen inputs, prepared images) stay under `/workspaces`.
 - Start a memory-heavy job (kernel link, full compile, census, KVM guest) only when at least 6 GB is available (`free -g`). Otherwise do other work and retry. Run at most one kernel link per lane at a time.
@@ -82,7 +82,7 @@ Execution claims require a real KVM run (host builds and mocks are
 diagnostics) with raw output under `results/<run>/` (untracked). Each run appends its key
 data (counts, verdicts, timings) to the lane's CSV, at most 1 MB per file.
 One analysis.md is written only when a milestone finishes; there are no
-per-step reports (operator, 2026-10-28). Raw output is
+per-step reports, and numbers are reported only when a task is finished (operator, 2026-10-28). Raw output is
 deleted only after its analysis and extract are pushed. Add no check,
 gate, signature, identity binding or provenance list that does not protect a
 real safety property or catch a real observed bug; delete such checks when
