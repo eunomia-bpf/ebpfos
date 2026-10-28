@@ -80,3 +80,11 @@ nested tables, direct table assignments outside the supported creation hooks,
 protocol accept/socketpair and scheduler-class binding remain unfinished.
 Zero Linux components become newly replaceable and no Linux-source BPF
 admission is added.
+
+The implementation is published as `f5cff2a56b`; the concurrent operator
+clarification `d911a9d93c` is merged in `7dadd97854` with the shared checkout's
+foreign edits preserved. `publication.csv` records both published RT commits.
+The clarified packaging rule is one program per entry point, with internal
+members as global subprograms and static fallback counted separately. Aligning
+the existing component-object loader and packager with that rule is the next
+RT task; this metadata repair does not claim to implement it.
