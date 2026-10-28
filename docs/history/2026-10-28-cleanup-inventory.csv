@@ -1,5 +1,5 @@
 path,what,why_old_or_blocking,action
-__pycache__,untracked retired generator or scratch,No current tracked source; remove local stale files,delete
+__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
 a.out,untracked retired generator or scratch,No current tracked source; remove local stale files,delete
 cmd/ebpfos-elf.c,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
 cmd/ebpfos-elf.h,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
@@ -4810,7 +4810,7 @@ experiments/rt-live/workloads/trace-pipe-read.sh,retired live-run program,"Uses 
 kernel,pinned kernel gitlink,Pin the verified kernel cleanup after pushing its commit,keep; advance pin after kernel push
 kernel-module/ebpfos_uapi.h,"legacy command, loader, contract or fixture",Current loading and entry replacement use libbpf and BPF links; this route has no product consumer,delete
 kernel/include/linux/bpf.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
-kernel/include/linux/cleanup.h,late guard-constructor attribute declaration,Clang rejects BTF contract attributes after a function definition; dropping them would lose context effects,delete: late redeclaration; place attributes on an always-inline constructor definition
+kernel/include/linux/cleanup.h,late guard-constructor attribute declaration,Clang rejects BTF contract attributes after a function definition; dropping them would lose context effects,keep: current file; delete: late redeclaration; place attributes on an always-inline constructor definition
 kernel/include/linux/ebpfos.h,component context definitions,Current verifier and test-run ABI still use this typed frame; keep only those definitions,keep: context ABI and KOperation effect bits
 kernel/include/linux/ebpfos_native_set.def,native registrations and obsolete adapters,"Keep actual native bodies; old user stubs, absent or ambiguous symbols and static adapters block the image",keep real declarations; delete obsolete registrations and contracts
 kernel/include/uapi/linux/ebpfos.h,"retired executor, admission seal, ioctl or checked-dispatch kernel code",BPF links replace the ioctl/executor route; callx replaces guarded dispatch,delete
@@ -4835,7 +4835,7 @@ kernel/kernel/ebpfos/invocation.h,"retired executor, admission seal, ioctl or ch
 kernel/kernel/ebpfos/native_inline.c,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
 kernel/kernel/ebpfos/native_set.c,current support or retained evidence,Current original native interfaces and actual type contracts.,keep: Current original native interfaces and actual type contracts.
 kernel/kernel/ebpfos/views.c,current support or retained evidence,"Current task, cgroup and object selection.","keep: Current task, cgroup and object selection."
-kernel/kernel/sched/sched.h,late two-lock guard-constructor declaration,The same context-tag declaration class as the shared one-lock guard,delete: late redeclaration; apply the same always-inline attributed-definition rule
+kernel/kernel/sched/sched.h,late two-lock guard-constructor declaration,The same context-tag declaration class as the shared one-lock guard,keep: current file; delete: late redeclaration; apply the same always-inline attributed-definition rule
 kernel/tools/bpf/resolve_btfids/native_set.h,native declarations and controls,Delete static-call target schemas and binding-list metadata; callx uses field prototypes.,keep: remove retired parts
 runtime/README.md,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 runtime/link/api.py,current component API,"Keep libbpf versions, entry links and whole-source native exceptions; delete obsolete Session and discovery interfaces",keep current API; delete retired interfaces
@@ -4963,7 +4963,7 @@ runtime/measure/file_overhead.py,retired runtime route,"Executor/handle selectio
 runtime/measure/measure.py,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
 runtime/measure/measurement.py,retired runtime report extractors,Keep generic CSV reader/writer consumed by current whole-image analysis; delete reports and gates for retired runtime,keep CSV library; delete retired reports
 runtime/measure/measurement_build.py,retired runtime build or report,Only supports the deleted experiment runtime.,delete
-runtime/measure/native_keyboard.py,old guest-library import,References a removed flat module and prevents test collection,delete: old import; use tools.kvm_guest.memory
+runtime/measure/native_keyboard.py,old guest-library import,References a removed flat module and prevents test collection,keep: current file; delete: old import; use tools.kvm_guest.memory
 runtime/native/native_abi.py,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 runtime/native/native_image_report.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 runtime/native/native_image_versions.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
@@ -5424,7 +5424,7 @@ tools/componentizer/component_link/projected_record_arguments.h,current compiler
 tools/componentizer/component_link/register_entry.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
 tools/componentizer/component_link/register_results.h,current compiler or type control,"Delete obsolete scalar-packet, variadic-frame and target-list descriptors and gates.",keep: original source ABI checks
 tools/componentizer/component_link/runtime_contract.cpp,retired runtime route,"Executor/handle selection, journal ioctl or removed named-interface control; current libbpf component library replaces it",delete
-tools/componentizer/component_link/subprograms.h,unresolved indirect target-set refusal,callx leaves producer and prototype checking to the verifier,delete: target-set refusal; record callx scope at finalization
+tools/componentizer/component_link/subprograms.h,unresolved indirect target-set refusal,callx leaves producer and prototype checking to the verifier,keep: current file; delete: target-set refusal; record callx scope at finalization
 tools/componentizer/component_link/symbol_result_import.h,current compiler or type control,"Delete obsolete scalar-packet, variadic-frame and target-list descriptors and gates.",keep: original source ABI checks
 tools/componentizer/component_link/test_callback_imports.py,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/component_link/test_compiled_argument_extensions.py,current compiler or type control,"Delete obsolete scalar-packet, variadic-frame and target-list descriptors and gates.",keep: original source ABI checks
@@ -5484,7 +5484,7 @@ tools/componentizer/discovery/kbuild.h,retired component discovery,"Seed, domina
 tools/componentizer/discovery/report.py,retired component discovery,"Seed, dominance, Kconfig and signature groupings are replaced by minimal replacement boundaries; replacement discovery is scheduled separately",delete
 tools/componentizer/discovery/test_discover.py,retired component discovery,"Seed, dominance, Kconfig and signature groupings are replaced by minimal replacement boundaries; replacement discovery is scheduled separately",delete
 tools/componentizer/discovery/type_inventory.h,retired component discovery,"Seed, dominance, Kconfig and signature groupings are replaced by minimal replacement boundaries; replacement discovery is scheduled separately",delete
-tools/componentizer/driver.py,saved frontend adapter,Parallel interface retained only for frozen snapshots,delete adapter; keep current command dispatcher
+tools/componentizer/driver.py,saved frontend adapter,Parallel interface retained only for frozen snapshots,keep: current file; delete adapter; keep current command dispatcher
 tools/componentizer/effects/asm_body_calls.h,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
 tools/componentizer/effects/asm_control_effects.h,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
 tools/componentizer/effects/asm_memory_effects.h,shared current implementation or record,"Current source effects, caller domains or cleanup inventory",keep
@@ -5616,7 +5616,7 @@ tools/componentizer/idioms/test_zero_pointer_fills.py,current test wiring or con
 tools/componentizer/idioms/va_list_copies.h,current compiler wiring,Keep native va_list byte copies and fences; delete guarded ABI and dispatcher stages.,keep: current source operations
 tools/componentizer/idioms/write_contract.cpp,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/indirect/fixtures/module_asm.ll,current wiring or retired consumer,"Remove deleted-route references; retain current compiler, entry-link and safety controls",keep; update current wiring
-tools/componentizer/indirect/module_asm.cpp,obsolete static-call discovery prerequisite,Linux trampoline symbols are already excluded by the main assembler; no target/provenance list is needed,delete list gate; keep mutable-code exclusion
+tools/componentizer/indirect/module_asm.cpp,obsolete static-call discovery prerequisite,Linux trampoline symbols are already excluded by the main assembler; no target/provenance list is needed,keep: current file; delete list gate; keep mutable-code exclusion
 tools/componentizer/indirect/test-module-asm.cpp,current wiring or retired consumer,"Remove deleted-route references; retain current compiler, entry-link and safety controls",keep; update current wiring
 tools/componentizer/indirect/test-module-asm.py,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/indirect/test-stack-calls.py,current wiring or retired consumer,"Remove deleted-route references; retain current compiler, entry-link and safety controls",keep; update current wiring
@@ -5760,7 +5760,7 @@ tools/componentizer/native_set/inline_variadic_entries.cpp,retired ABI wrapper o
 tools/componentizer/native_set/integer_record_result.h,current support or retained evidence,"Approved source INTEGER-record result ABI, with no runtime check.","keep: Approved source INTEGER-record result ABI, with no runtime check."
 tools/componentizer/native_set/inventory_callback_formals.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
 tools/componentizer/native_set/inventory_variadic_entries.cpp,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
-tools/componentizer/native_set/kernel_global_storage_pass.cpp,legacy map-global fallback,Skipping real allocation binding leaves map-backed copies; remove legacy-image bypass,delete bypass; keep actual allocation binding
+tools/componentizer/native_set/kernel_global_storage_pass.cpp,legacy map-global fallback,Skipping real allocation binding leaves map-backed copies; remove legacy-image bypass,keep: current file; delete bypass; keep actual allocation binding
 tools/componentizer/native_set/kernel_percpu_storage.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/native_set/kernel_storage_assembly.h,current build or compiler wiring,Current consumers remain; remove references to deleted routes,keep; remove obsolete wiring
 tools/componentizer/native_set/literal_variadic_name.h,retired ABI wrapper or control,"Original ABI and callx replace per-site wrappers, packets and inserted format checks.",delete
@@ -5866,15 +5866,15 @@ tools/componentizer/scope/open_field_calls.cpp,"retired indirect dispatcher, pro
 tools/componentizer/scope/open_field_calls.h,"retired indirect dispatcher, prototype stub, target-set or control","Field calls compile as callx; no target enumeration, generated native stub or runtime guard is used",delete
 tools/componentizer/scope/prepare.py,current callx preparation or loader,"Delete generated field modules, interface lists and their load gates; callx needs neither.",keep: direct callx route
 tools/componentizer/scope/replay_abi_metadata.cpp,"retired ABI packet, by-value copy or returning-step route","Current design keeps the original C ABI; unsupported sixth/aggregate interfaces and loops stay native as whole functions; synthesized guards, copies and dispatch are removed",delete
-tools/componentizer/scope/test_argument_observations.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,delete assumption; keep source and scope controls
+tools/componentizer/scope/test_argument_observations.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,keep: current file; delete assumption; keep source and scope controls
 tools/componentizer/scope/test_arguments.py,current source scope controls,Wide interfaces remain native instead of using the retired packet ABI.,keep: original ABI controls
-tools/componentizer/scope/test_body_scope.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,delete assumption; keep source and scope controls
+tools/componentizer/scope/test_body_scope.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,keep: current file; delete assumption; keep source and scope controls
 tools/componentizer/scope/test_callx.cpp,current test wiring or control,"Retain actual instruction, ABI and permission checks; remove retired route assumptions",keep; update current controls
 tools/componentizer/scope/test_open_field_calls.py,retired lowering control frontend,Its compiled implementation exercised only a deleted route,delete
 tools/componentizer/scope/test_prepare.py,"retired inserted guards, per-read helper or loop wrapper",Source operations stay direct; unsupported whole functions stay native; the verifier checks source loops,delete
-tools/componentizer/scope/test_read_uses.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,delete assumption; keep source and scope controls
-tools/componentizer/scope/test_records.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,delete assumption; keep source and scope controls
-tools/componentizer/scope/test_source_context.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,delete assumption; keep source and scope controls
+tools/componentizer/scope/test_read_uses.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,keep: current file; delete assumption; keep source and scope controls
+tools/componentizer/scope/test_records.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,keep: current file; delete assumption; keep source and scope controls
+tools/componentizer/scope/test_source_context.py,old lane scratch-directory assumption,A fresh worker has no previous lane directory; tests need only standard node scratch,keep: current file; delete assumption; keep source and scope controls
 tools/componentizer/static_calls/README.md,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
 tools/componentizer/static_calls/binding.h,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
 tools/componentizer/static_calls/build.sh,retired static target-set route,"Retired target-set discovery, binding generation and dispatch; callx uses field prototypes",delete
@@ -6047,14 +6047,14 @@ tools/eval/whole_image/test_source_callsite_types.py,retired target-set provenan
 tools/eval/whole_image/test_terminal_retention.py,publication and raw-retention workflow,Delete the old time gate; keep pending-push recovery and protection of foreign edits.,keep: publish ready work
 tools/eval/whole_image/test_tiers.py,host test scratch directory,Tests required a private scratch directory left by a different lane; standard node scratch exists on a fresh worker.,keep: use /var/tmp directly
 tools/ownership/README.md,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
-tools/ownership/btf_c_enums.h,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
-tools/ownership/btf_c_layouts.h,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
-tools/ownership/btf_header.c,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
-tools/ownership/btf_model.cpp,current compiler or linker implementation; active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
-tools/ownership/btf_model.h,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
-tools/ownership/btf_report.py,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
-tools/ownership/btf_versions.cpp,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
-tools/ownership/build-btf-tools.sh,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
+tools/ownership/btf_c_enums.h,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not; delete old location; keep shared BTF code in tools/componentizer/btf,delete
+tools/ownership/btf_c_layouts.h,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not; delete old location; keep shared BTF code in tools/componentizer/btf,delete
+tools/ownership/btf_header.c,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not; delete old location; keep shared BTF code in tools/componentizer/btf,delete
+tools/ownership/btf_model.cpp,current compiler or linker implementation; active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not; delete old location; keep shared BTF code in tools/componentizer/btf,delete
+tools/ownership/btf_model.h,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not; delete old location; keep shared BTF code in tools/componentizer/btf,delete
+tools/ownership/btf_report.py,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not; delete old location; keep shared BTF code in tools/componentizer/btf,delete
+tools/ownership/btf_versions.cpp,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not; delete old location; keep shared BTF code in tools/componentizer/btf,delete
+tools/ownership/build-btf-tools.sh,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not; delete old location; keep shared BTF code in tools/componentizer/btf,delete
 tools/ownership/build-ir-pass.sh,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
 tools/ownership/case_bulk_ir.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
 tools/ownership/case_byte_members_ir.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
@@ -6066,7 +6066,7 @@ tools/ownership/case_object_array_ir.py,retired ownership survey,Traced class wh
 tools/ownership/case_scan.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
 tools/ownership/case_source_types_ir.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
 tools/ownership/compare_sync.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
-tools/ownership/field_ownership.cpp,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
+tools/ownership/field_ownership.cpp,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not; delete old location; keep shared BTF code in tools/componentizer/btf,delete
 tools/ownership/fixture.c,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
 tools/ownership/focused_sync.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
 tools/ownership/ir_fixture.c,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
@@ -6079,10 +6079,10 @@ tools/ownership/run.py,retired ownership survey,Traced class whitelist and sourc
 tools/ownership/scale_report.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
 tools/ownership/scan.cc,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
 tools/ownership/sync_static.py,retired ownership survey,Traced class whitelist and source-specific instrumentation have no current compiler consumer,delete
-tools/ownership/test_btf_c_enums.py,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
-tools/ownership/test_btf_c_layouts.py,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
-tools/ownership/test_btf_cpp.py,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
-tools/ownership/test_btf_distill.c,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not,delete old location; keep shared BTF code in tools/componentizer/btf
+tools/ownership/test_btf_c_enums.py,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not; delete old location; keep shared BTF code in tools/componentizer/btf,delete
+tools/ownership/test_btf_c_layouts.py,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not; delete old location; keep shared BTF code in tools/componentizer/btf,delete
+tools/ownership/test_btf_cpp.py,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not; delete old location; keep shared BTF code in tools/componentizer/btf,delete
+tools/ownership/test_btf_distill.c,active BTF library,Current ABI and layout checks use the library; the legacy ownership survey does not; delete old location; keep shared BTF code in tools/componentizer/btf,delete
 tools/rt.py,current component API,"Keep libbpf versions, entry links and whole-source native exceptions; delete obsolete Session and discovery interfaces",keep current API; delete retired interfaces
 experiments/proto/archive/dispatch/boot-selected-dispatch/README.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/boot-selected-dispatch/admission.csv,experiment record,Historical evidence.,keep: evidence
@@ -22846,3 +22846,780 @@ tools/componentizer/native_set/relink_registered_image.py,current image or callx
 tools/componentizer/component_link/code_address_arguments.h,current image or callx support,Remove dead checked-dispatch build option and retired route labels.,keep: current consumer; delete retired route
 tools/eval/whole_image/hint_triage.py,current image or callx support,Remove dead checked-dispatch build option and retired route labels.,keep: current consumer; delete retired route
 tools/eval/whole_image/test_hint_triage.py,current image or callx support,Remove dead checked-dispatch build option and retired route labels.,keep: current consumer; delete retired route
+.pytest_cache,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+.build/wk-whole-kernel/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+.build/wk-whole-kernel/wk-open-image-20261019T194106Z/sources/6d05236c6479e21f4c52bbb7d2548ac6862e1adb/tools/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+.build/wk-whole-kernel/wk-open-image-20261019T194106Z/sources/6d05236c6479e21f4c52bbb7d2548ac6862e1adb/experiments/wk-whole-kernel/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+.build/wk-whole-kernel/wk-open-image-20261019T194106Z/sources/6d05236c6479e21f4c52bbb7d2548ac6862e1adb/experiments/p-asm-files/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+.build/wk-whole-kernel/owned-terminal-parser/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+.build/wk-link-image/source/tools/lib/python/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+cmd/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/eval/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/eval/whole_image/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/eval/baselines/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/ownership/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/kvm_guest/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/function_route/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/indirect/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/component_link/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/package/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/whole_kernel/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/btf/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/effects/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/context/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/discovery/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/arch/ebpf/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/idioms/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/sections/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/native_set/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/indirect_calls/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/imports/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/static_calls/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/plan/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/plan/entry_root/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/scope/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/tests/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/tests/type_authority/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/tests/protocol_loops/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tools/componentizer/migrate/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-planner/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-planner/loop-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-planner/kop-opcodes/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-planner/kop-pointer-tags/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-linking/source-compatibility-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-linking/file-operations-memory-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-linking/checked-object-bindings-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-linking/private-text-pages-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-linking/object-bindings-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-linking/source-protocols-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/v-linking/native-transactions-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/v-linking/native-generations-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/dispatch/btf-dispatch-catalog-size/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/dispatch/closed-dispatch/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/stack-frames/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-state-update-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-fixed-loop-lowering/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-shared-scalar-decisions/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-scalar-global-views/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-selector-body-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-initializer-loop-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/xsaveopt-save-history/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/code-quality/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-wide-product-carries/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-pointer-order-lowering/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-priority-callback-groups/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/native-direct-history/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-task-body-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-budget-cold-remainder/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-division-normalization/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-eligibility-body-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/jit-load-placement/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/native-call-history/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/hot-twenty-admission/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-linked-state-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/native-history-recovery/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/call-chain-stack/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-lock-body-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-placement-linked-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-wide-digit-division/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-cpu-query-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-record-word-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-percpu-check-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/call-live-values/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-cpu-sum-loop-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-priority-loop-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/callee-visibility/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-linked-body-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-machine-path/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-binary-result-lowering/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/jit-call-frames/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-global-state-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/performance/sched-cputime-body-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/process-versions/pipe-poll-merge-wait/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/process-versions/pipe-merge-poll-readiness/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/process-versions/pipe-fresh-writer-merge/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-sixteen/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-shared-body-reuse/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/xas-load-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/branch-loop-call-sites/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/native-loop-placement/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/strnchr-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/trace-pid-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/fair-dequeue-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/frequency-resolution-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/keyboard-selective-loop-cut/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/deadline-next-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/proc-subdir-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/acpi-argument-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/constant-table-source-peeling/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/strncasecmp-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/bitmap-last-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-branch-likelihood/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-volatile-grouping/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-eight-step-sharing-cycles/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/serio-match-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/mprotect-policy-loop-selection/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/bitmap-and-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/bpf-ksym-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/ftrace-hash-equal-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/branch-loop-bounds/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-pairing/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-volatile-cycles/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-volatile-inline-remainders/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/gcd-compiled-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/property-entry-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/glob-match-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/parameter-name-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/filesystem-lookup-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-counter-width/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/ftrace-lookup-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/rt-pushable-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/inode-version-retry-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/hash-contains-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/printk-sequence-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/utf16-character-source-bounds/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-wide-grouping/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-thirtytwo/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-group-width-reuse/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-volatile-group-outlining/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/radix-lookup-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/cpufreq-unsorted-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-volatile-outlining/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/dumpable-scalar-retry-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/sha256-inner-source-bounds/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/strrchr-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/pointer-loop-jit/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/global-loop-bounds/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/zone-compiled-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/mount-seq-next-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/event-file-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-quartets/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/acpi-map-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-eight-step-sharing/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/constant-table-outlined-comparisons/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/memchr-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-volatile-remainder-cycles/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/xas-find-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/kernfs-name-hash-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/bitmap-zero-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-thirtytwo-wide/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-shared-group-width/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/hrtimer-retry-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/xarray-compiled-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-octets/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/core-verifier-loop-cuts/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/repeated-loop-calls/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-shapes/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/data-tail-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/loop-counter-direction/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/timekeeping-hres-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/perf-period-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/acpi-lock-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/rb-erase-cached-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/core-mask-unfold/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/loops/acpi-name-length-verified-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/typed-memory/sched-percpu-array-checks/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/typed-memory/sched-loaded-word-checks/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/typed-memory/sched-global-word-checks/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/typed-memory/sched-explicit-checks/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/typed-memory/sched-percpu-operand-checks/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/typed-memory/sched-composed-checks/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/typed-memory/sched-typed-entry-checks/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/typed-memory/sched-record-array-checks/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/typed-memory/sched-atomic-word-checks/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/typed-memory/sched-pointee-word-checks/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/typed-memory/sched-structure-word-checks/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/typed-memory/sched-cpu-offset-checks/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/typed-memory/sched-memory-use-null-checks/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/typed-memory/entry-object-fields/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/typed-memory/typed-memory-gap/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/runtime/entry-helper-text-sharing/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/runtime/two-helper-publication/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/xsavec-initial-bytes/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/repe-cmps-fault-flags/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/narrow-signed-faults/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/xsaveopt-header-edits/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/percpu-gs-origin/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/native-sibling-calls/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/xsaveopt-address-copies/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/rep-movs-fault-side/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/cache-hint-fault-contract/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/syscall-task-registers/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/wrmsr-width-vendor/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/hard-interrupt-faults/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/movbe-fault-conversion/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/paired-counter-width/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/paired-byte-bound/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/paired-byte-counter/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/interrupt-component/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/cold-error-outlining/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/xsaveopt-page-replacement/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/private-stack-subprogram-nmi/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/native-scratch-placement/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/nofault-tlb-transitions/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/word-byte-swap-carry/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/fault-conditional-store/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/xsaveopt-restore-format/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/paired-odd-placement/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/radix-retry-ranking/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/xadd-register-write-order/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/xadd-memory-ticket-races/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/interval-tree-search-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/hrtimer-active-jit/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/bootstrap-before-scheduler/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/fs-selector-fault-recovery/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/syscall-user-stores/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/nmi-context-contract/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/private-stack-nmi/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/nofault-copy-prefix/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/xsaveopt-partial-restore/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/xchg-memory-implicit-lock/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/fs-selector-base-restore/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/bootstrap-btf-kfunc/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/pte-access-dirty-rearm/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/paired-byte-up-counter/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/call-bound-mask-placement/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/strcspn-nested-steps/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/interrupt-rcu-pointers/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/negation-complement-carry/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/memcmp-length-proof/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/koperation-instructions/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/page-table-typed-update/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/core-verifier-size/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/nofault-store-permissions/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/xsaveopt-virtual-aliases/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/chacha-round-verification/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/task-switch-handover/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/sched-native-context-subset/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/untrusted-btf-faults/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/uprobe-attempt-outlining/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/paired-byte-equality/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/archive/native-abi/rep-stos-fault-progress/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/native-typed-argument-origins/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/sched-tail-fault-checks/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/proto/atomic-or-retry-collapse/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-cpu-offset-rule/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/pp-process-versions/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-module-cut/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/sc-static-calls/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/v-verifier/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/boundary-nullability-20261014/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/exact-field-writes-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/guarded-object-inputs-20261014/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/busybox-loop-group-20261014/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/field-store-clamps-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/index-field-writers-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/nested-source-loops-20261014/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/current-ownership-20261014/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/bulk-write-authority-20261017/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/trusted-storage-20261014/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/nested-memory-calls-20261017/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/sequential-loop-group-20261014/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/member-storage-20261014/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/finite-readers-20261014/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/native-trust-contracts-20261014/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/cpu-root-merges-20261017/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/checked-nullability-inputs-20261014/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/array-field-annotations-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/source-static-uses-20261018/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/pointer-publication-20261015/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/cpu-storage-calls-20261015/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/cpu-call-attributes-20261015/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/pointer-stop-origins-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/u-imports/field-stop-origins-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-observed-payback-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-live-agent-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-size-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-stream-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-fresh-native-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-linked-cohort-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/framework-task-crypto/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-linked-bodies-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-cost-attribution-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-untimed-scale-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-paired-steps-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-tables-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/evaluation-current-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-long-reuse-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-episode-ledger-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/crypto-cost-aware/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/overhead/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/overhead/source-callees/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/overhead/opaque-source-records/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/overhead/scale-locks-refresh/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-fault-concurrent-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-calls-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-tnum-outer-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-agent8-fresh-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-budget-screen-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-pcpu-block-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/sha-owned-specialization-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-rr-refresh-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/hook-free-hash-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/loaded-scalar-specialization/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-live-source-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-conditional-reuse-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/mprotect-path-cost-20261019/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/sqlite-agent-loop/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-replacement-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-live-agent-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/sha-live-series-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/framework-task-evolution/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-normalized-time-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/matched-cpu-excess-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-inode-flags-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-paired-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-anon-merge-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/evaluation-summary-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-amortization-frontier-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/rq2-current-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-fault-scale-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/sha-round-unroll-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-resident-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-inline-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-sha-cost-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/task-select-timing/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-interleaved-wall-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/named-file-costs/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-vm-tsc-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-dense-callers-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-counter-state-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-small-reuse-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/sha-owned-inline-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/native-tty-global-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/stable-tty-process-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-attach-check-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution-memory-20261018/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-compiler-refresh-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/pipe-exec-global/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/accounting-service-agent-20261019/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-screen-costs-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-baud-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-agent32-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-control-scale-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/livepatch-tty-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-eight-budget-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-paired-scale-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-input-cost-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-clock-scale-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-mid-reuse-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-signal-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-anon-scale-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-cpu-scale-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-matched-cpu-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-native-future-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-paired-memory-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-dense-native-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-large-eight-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-mixed-concurrent-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/compiler-checkpoint-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-heldout-scaling-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-scale-contrasts-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-resident-refresh-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-agent-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/framework-evolution/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-request-scale-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-tnum-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-linked-frontier-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/open-flags-agent/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-matched-delta-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-anon-concurrent-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-memory-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-tnum-paired-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/task-applications/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-uniform-deployment-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-eight-reuse-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/minisign-transfer-20261019/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/sha-compiler-refresh-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/admission-losses-20261019/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-agent8-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-amortization-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-eight-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-compiler-refresh-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/usefulness-main/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-concurrent-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/mmap-offset-specialization/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-batch-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-request-frontier-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-concurrent-tails-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-trial-accounting-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-writes-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/safety/rq4/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-readonly-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-cpu-scale-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-untimed-pure-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/accounting-bulk-agent-20261019/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/dup3-direct-costs/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-threshold-reuse-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-large-call-scale-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-sched-graph-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-scale-cohort-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-name-scale-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-parallel-blocks-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-switch-matrix/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-placement/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-component-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-entry-identical/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent-cold-horizon/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-switch-continuity/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent-shared-mm/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent-profile-size/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/order-control/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent-holdout/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent-payback/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent-reuse-order/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/matched/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent-shortcircuit/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/pressure/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent-transport/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent-reuse/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/switch-continuity/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent-component/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/call-spans/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent-regime/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent-live/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/call-cost-control/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent-preflight/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/native-entry-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent-demand/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/acceptance/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/task-agent-episode/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-evolution/horizon/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-cost-forecast-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-agent16-reverse-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-mixed-reuse-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-four-steps-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-full-native-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-request-windows-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/application-matched-scaling-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-vm-stat-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-rollout-budget-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/native-baselines-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-void-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-fresh-reuse-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/sha-four-case-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-small-live-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-agent8-reverse-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-sequential-scale-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/framework-task-file/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/framework-task-resident-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-window-refresh-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-atime-20261019/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/global-resident-versions/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-heldout-native-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/sqlite-process-agent-20261019/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/accounting-python-agent-20261019/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-latest-agent-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-size-curve-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/entry-switch-kfunc/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-sixteen-reuse-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-zero-sensitivity-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-word-pairs-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-short-batch-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-large-matched-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-delta-heldout-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/coverage-closure-20261019/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-small-populations-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/stable-tty-intake-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-native-controls-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-stateful-concurrent-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-leaf-refresh-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-sparse-writes-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/kernel-call-costs/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-reuse-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/compiler-refresh-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/rq2-intake-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-sparse-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/crypto-agent-loop/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-delta-concurrent-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-cpu-scale-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/task-file-success-costs/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-mmap-agent-20261019/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-dense-callers-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-name-to-int-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-fresh-delta-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/hook-free-sha-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-tnum-clock-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-agent16-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/framework-measurement/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-pointer-loop-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-fault-space-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-counterfree-native-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-map-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-all32-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-low-populations-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-name-concurrent-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/sha-trial-accounting-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-source-balanced-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/entry-switch-trace/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-live-density-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-source-heldout-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/caller-density-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-constants-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/named-measure/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-required-object-refresh-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/usefulness/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-pure-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-chacha-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/sqlite-cli-agent-20261019/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-source-deployment-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-nofault-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-overhead-frontier-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/application-evolution/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/sha-no-unroll-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/agent-applications-20261019/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-concurrent-batches-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-source-resident-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-mixed-scale-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-scale-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-payback-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/sha-policy-search-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-large-agent-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-balanced-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-tsc-cohort-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-scale-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-fresh-native-reverse-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-source-pack-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/sqlite-scan-heavy-agent-20261019/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/sha-prefix-budget-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-joint-populations-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-heldout-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-live-heldout-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/priority-link-cost-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-single-call-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/dup3-switch-disruption/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/hook-free-scalars-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-inode-scale-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-paired-bursts-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-volatile-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-concurrent-frontier-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/sha-backend-search-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-child-wait-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/group-search-agent-20261019/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/group-search-agent-20261019/id-transfer/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-scale-overview-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/accounting-agent-loop/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-cpu-contrasts-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/openssl-sha-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/native-zero-process-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/git-crc-concurrent-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-pid-dentry-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/witnessed-vm-scale-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/eval/dup3-entry-costs/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/shared-write-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/process-benefit-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/split-locked-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/cloned-mapping-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/live-delegation/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/lazy-locked-fork-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/session-transition-task-versions-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/orphan-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/pipe-packet-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/fixed-permission-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/peer-fork-task-versions-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/pipe-pressure-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/shared-cow-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/memory-helper/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/pipe-endpoint-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/forked-file-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/parser-size-batches-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/shared-mm-offer-retirement-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/pipe-refusal-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/failed-shared-mm-exec-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/unicode-batches-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/last-thread-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/shared-mm-changing-groups-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/type-name-batches-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/detached-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/nonroot-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/protection-failure-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/rebound-file-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/retained-packet-batches-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/pipe-exec-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/exec-file-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/lock-state-batches-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/pipe-fault-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/pipe-limit-batches-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/locked-mapping-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/vma-batches-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/array-query-batches-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/retained-address-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/pipe-transfer-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/descriptor-free-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/time-batches-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/fixed-address-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/shared-batch-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/admission-batches-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/live-leader-exec-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/surviving-exec-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/pending-signal-exec-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/forked-sealed-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/placement/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/sealed-mapping-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/borrowed-mm-exec-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/shared-mm-task-versions-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/vt-message-batches-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/punched-file-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/threaded-sealed-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/close-range-exec-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/memory-source/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/filter-batches-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/stopped-owner-task-versions-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/exec-locked-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/priority-abi-batches-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/sealed-file-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/fork-pending-signal-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/memory-imports/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/evolving-credentials/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/forked-locked-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/moved-locked-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/mapping-interval-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/sighand-exec-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/orphan-owner-task-versions-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/cooperative-delivery/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/resized-file-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/cow-policy/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/insn-map-batches-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/swapped-thread-filesystem-ids-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/function-batches-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/exec-sealed-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/shared-files-exec-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/iterator-batches-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/parameter-batches-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/shared-sighand-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/vt-query-batches-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/process-group-move-versions-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/nested-signal-exec-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/credential-intake-batches-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/shared-groups/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/thread-filesystem-ids-versions-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/grown-locked-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/sqlite-named/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/pipe-flags-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/active-sibling-exec-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/pipe-vector-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/permission-file-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/pipe-async-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/pipe-buffer-batches-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/shared-mm/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/learned-process-policies-20261024/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/transferred-file-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/page-reader-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/blocked-owner-task-versions-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/shared-hole-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/event-type-batches-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/killed-blocked-owner-versions-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/concurrent-mm-exec-views-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/shared-mm-distinct-versions-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/process-cli-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/remapped-file-views-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/string-batches-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-live/map-batches-20261020/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/sch-file-link/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/local-atomic-authority/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/entry-arrivals/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/local-atomic-followup/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/scratch-storage/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/scheduler-bulk-bindings/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/published-retirement/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/ready-entry-round6/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/entry-abi-refresh/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/ready-entry-round7/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/scheduler-loss-refresh/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/entry-inline-source/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/sched-switch-progress/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/entry-reserved-source/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/ready-entry-round5/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/open-entry-wave/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/typed-boundary-entries/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/sched-call-cost/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/published-contract-replay/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/ready-entry-round3/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/ready-entry-round2/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/caller-input-replay/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-whole-kernel/ready-entry-round4/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-component-runtime/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-component-runtime/module-8250/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-component-runtime/sha-init/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-component-runtime/native-entry/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/rt-component-runtime/rseq-entry/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-inline-asm/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/wk-busybox-open/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/m2-busybox-set/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/read-address-offsets-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/scalar-entry-proof-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/required-scalar-readers-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/loop-state-refresh-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/multidigit-source-linkage-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/native-field-bulk-20261016/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/decreasing-chunks-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/scalar-data-results-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/pointer-cohort-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/ordinary-producer-paths-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/iterator-induction-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/bit-clear-loop-trials-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/source-memory-profiles-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/cursor-reloads-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/composed-finite-loops-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/recovered-record-writers-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/finite-recursion-reach-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/qualified-reader-objects-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/iterator-storage-trials-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/multidigit-induction-trials-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/required-object-contracts-20261023/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/pointer-state-loops-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/forwarded-cursor-reads-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/unobserved-inputs-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/saved-read-cursors-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/loop-local-effects-20261021/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/native-callback-20261016/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+experiments/p-asm-files/admission-trials-20261022/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+docs/history/retired-experiments/modules/char/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+docs/history/retired-experiments/modules/restricted/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+docs/history/retired-experiments/modules/batch/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+docs/history/retired-experiments/modules/null_blk/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+docs/history/retired-experiments/modules/net/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+docs/history/retired-experiments/kfifo-descriptor-binding/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+docs/history/retired-experiments/f-per-function/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+docs/history/retired-experiments/a-asm/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+docs/history/retired-experiments/kfifo-lifecycle/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+docs/history/retired-experiments/lk-component-linker/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+docs/history/retired-experiments/s-composed-perf/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+docs/history/retired-experiments/e1-carrier/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+docs/history/retired-experiments/i-indirect/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+docs/history/wk-runs/wk-results-retirement-20261018T1305Z/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+scripts/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+kernel/tools/lib/python/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+kernel/tools/testing/kunit/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+kernel/tools/testing/kunit/qemu_configs/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+runtime/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+runtime/measure/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+runtime/structops-eval/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+runtime/link/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+runtime/tests/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+runtime/native/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+runtime/process/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tests/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tests/arena-pointer-storage/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tests/may-goto-loop-bound/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tests/percpu-section-base/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tests/component-call-execution/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tests/record-copy-regression/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tests/typed-pointer-stores/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tests/constant-scalar-switches/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tests/typed-kernel-memory/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tests/compiler/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tests/scalar-switches/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tests/subtraction-loops/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tests/native-source/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
+tests/component-closure-entrypoints/__pycache__,generated cache or scratch file,Regenerable scratch belongs outside the source checkout.,delete
