@@ -46,7 +46,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | F1 | **Done:** actual runs lift exactly to unique trace-derived response observations, including identifier reuse; silent productive work is classified without an annotation premise; full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** raw-trace fair/bounded responses and joined guarantees start at any pending state or actual invocation, distinguishing reused identifiers by trace positions; full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | **Done:** scalar raw-trace progress and two responding shared-memory episodes with a reused identifier are proved; code maps retain native/network premises; full tests, KVM proofs and native examples pass; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
-| F4 | **Done:** paper and supplied RELWORK positioning name fair/bounded observed responses, identifier reuse and starvation with explicit native-progress and network limits; full tests and KVM builds pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
+| F4 | **In progress:** paper and supplied related-work positioning name exact trace-observation lifting, raw invocation response guarantees and two reused-id episodes; host formal/paper and full tests pass; final joint KVM build is running. | FORMAL |
 
 Later, and not scheduled now:
 - bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;

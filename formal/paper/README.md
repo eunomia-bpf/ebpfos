@@ -65,3 +65,13 @@ from native termination or fair CPU scheduling. The plugin has an interleaved
 read/abort/reuse witness; the new native blocking-operation example is an
 execution illustration, not a scheduling proof. The related-work larger
 contribution keeps these assumptions and the supplied reading limits explicit.
+
+The progress section also names exact lifting/erasure and uniqueness of the
+trace-derived response annotation, raw-trace joined progress, and fair/bounded
+response after each actual invocation. The instance section names the scalar
+raw-trace theorem and two completed shared-memory episodes sharing one
+identifier. Strict trace ordering separates the second response from the first;
+suffix scheduling and native progress assumptions remain explicit. The
+related-work section and supplied positioning record the proof-interface gain
+without changing the eleven rounds' reading limits or claiming a new fairness
+foundation.

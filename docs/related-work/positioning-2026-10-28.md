@@ -460,6 +460,19 @@ proves no Linux/POSIX scheduling bound. Productive-step refinement and source
 termination remain separate from the forward safety bridge. Fairness and finite
 descent are foundations used here, not priority claims or inferred distributed
 delivery guarantees; no new literature search was performed.
+The response observation is now derived from ordinary machine/event streams.
+`Response.actual_partition`, `observe_equivalence` and `observation_unique`
+prove classification, exact lifting/erasure and uniqueness rather than assume
+a hand-annotated execution. `trace_fair_running_system` retains the joined
+infinite guarantees; `invocation_fair_response` and
+`invocation_bounded_response` restart observation after each actual invocation.
+Reused identifiers are distinguished by trace positions, and each suffix
+retains its own productive scheduling premise. The shared-memory
+`Plugin.Progress.reused_invocation_responds` completes the second episode
+strictly after its invocation, so an earlier response cannot satisfy it.
+This removes a proof-interface restriction, not native termination or network
+assumptions. It adds no runtime flag, discriminator or priority claim, and uses
+the supplied RELWORK readings without a further literature search.
 Its typed lifetime model connects method selection to a surviving object's
 layout, while ordinary reference ownership permits transfer and final draining.
 Returning the factory preserves objects created since capture. This is part of

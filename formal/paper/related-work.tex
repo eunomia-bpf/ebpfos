@@ -98,6 +98,11 @@ episode's completion through later identifier reuse. The checked starvation
 counterexample and explicit progress-refinement boundary prevent treating
 static safety or fair CPU scheduling as native termination. Fairness and finite
 descent are proof ingredients, not claimed inventions or Linux timing results.
+The observation is derived from the original event stream: checked lifting,
+erasure and uniqueness avoid an annotation premise. Invocation-suffix results
+separate later episodes of a reused identifier and require their own scheduling
+premises. The shared-memory witness completes both episodes; these results do
+not supply a native liveness bridge or a network delivery guarantee.
 Local two-version checks are its proof method. The resource interpretation
 shows what part survives outside shared memory. Existing work supplies
 substantial foundations for each ingredient. The larger implemented result

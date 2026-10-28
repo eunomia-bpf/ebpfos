@@ -423,6 +423,45 @@ observed response. The admissible starving run
 \lean{Replacement.Evolution.Response.unfair_stutter} proves why static safety
 alone does not imply eventual response.
 
+\begin{theorem}[Exact observation lifting]
+For an outstanding episode,
+\lean{Replacement.Evolution.Response.actual_partition} classifies every actual
+retained step as productive work or request-preserving interference without a
+matching response. \lean{Replacement.Evolution.Response.productive_iff}
+identifies productive work with strict decrease of the request measure.
+\lean{Replacement.Evolution.Response.observe_run} derives a watch from the
+ordinary trace; \lean{Replacement.Evolution.Response.observe_equivalence}
+proves exact lifting and erasure, and
+\lean{Replacement.Evolution.Response.observation_unique} proves every valid
+watch records that same history.
+\end{theorem}
+The latch is exactly an earlier response event
+(\lean{Replacement.Evolution.Response.seen_iff}). These statements require no
+scheduler assumption. With no held checkpoint, every running-system step lifts
+(\lean{Replacement.Evolution.Response.unheld_step}); the observation neither
+restricts the actual run nor inserts storage or checking into execution.
+
+\begin{theorem}[Progress on raw invocation traces]
+On an ordinary machine/event stream,
+\lean{Replacement.Evolution.Response.trace_fair_response} and
+\lean{Replacement.Evolution.Response.trace_bounded_response} derive the
+response under the explicit scheduling premises, without a supplied watch or
+work classification. \lean{Replacement.Evolution.Response.trace_fair_running_system}
+retains the joined infinite safety guarantees on that same stream.
+\lean{Replacement.Evolution.Response.suffix_fair_response} and
+\lean{Replacement.Evolution.Response.suffix_bounded_response} restart the
+observation at any pending state.
+\lean{Replacement.Evolution.Response.invocation_fair_response} and
+\lean{Replacement.Evolution.Response.invocation_bounded_response} derive that
+state from an actual invocation and place its response strictly afterwards.
+\end{theorem}
+An invocation at position $t$ with post-invocation fuel $F$ has response position
+strictly below $t+1+FG$ under gap $G$. Trace positions distinguish repeated uses
+of one identifier. Each chosen suffix needs its own productive scheduling
+premise; an earlier episode's completion supplies no fairness for the next.
+The raw work predicate is strict decrease of the existing request measure
+before the first matching response, not an added executable discriminator.
+
 These assumptions concern productive turns at model granularity, not elapsed
 time or a guarantee made by Linux. Fair CPU scheduling alone cannot make a
 blocked native controller step finish. A concrete liveness bridge must preserve
@@ -727,6 +766,9 @@ program. No general native-body execution bridge is supplied by this result.
 body contracts from the deployed LLVM/ELF certificates and retains the joined
 invariants and fixed-operation histories alongside an observed response under
 explicit fair scheduling.
+\lean{Replacement.EBPFOS.Progress.certified_trace_response} proves these results
+directly on ordinary machine/event streams, deriving the observation and
+productive-step classification.
 \end{theorem}
 Native cold-step progress and scheduling are premises. Neither verifier load
 nor the scalar instruction proof supplies a Linux scheduling-gap bound.
@@ -920,6 +962,21 @@ in one infinite observed stream. The chosen schedule has gap two
 response bound while the old call remains active and its field value survives.
 The abort response itself is \lean{Replacement.Plugin.Progress.respond_work}.
 \end{theorem}
+\begin{theorem}[Two responding episodes with one identifier]
+\lean{Replacement.Plugin.Progress.raw_run} constructs the actual machine
+stream without observation flags;
+\lean{Replacement.Plugin.Progress.canonical_observation} identifies its unique
+derived watch. \lean{Replacement.Plugin.Progress.raw_response_with_reuse}
+applies the raw-trace bounded theorem.
+\lean{Replacement.Plugin.Progress.twice_run} extends the stream so the reused
+identifier also responds. \lean{Replacement.Plugin.Progress.second_bounded_turns}
+supplies its suffix schedule, and
+\lean{Replacement.Plugin.Progress.reused_invocation_responds} obtains a response
+strictly after the second invocation while preserving the old object's field.
+\end{theorem}
+The earlier response cannot satisfy this strict ordering. The suffix is a
+chosen mathematical schedule; no pthread scheduling bound is inferred.
+
 The native \texttt{control\_progress.c} illustration has an original blocking
 operation with direct reads and ordinary barrier waits as its workload. Private
 preparation and abort respond twice, reusing an identifier, before the host
