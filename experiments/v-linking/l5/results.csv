@@ -1,0 +1,4 @@
+item,step,status,result,evidence
+L5,owned-type users,blocked,catalog ownership and complete type-user closure unavailable; L2 whole-image dependency/ABI preparation remains incomplete,tools/componentizer/component_link/minimal_components.h;experiments/wk-whole-kernel/w2/config.json
+L5,added-field side storage,blocked,generic allocation/free handling and field-access lowering are missing; additions cannot automatically select side storage before an epoch,tools/componentizer/migrate/README.md;runtime/link/component_version.md
+L5,migration scope,existing_staged_support,entry-link epoch is global/module-local; operations/cgroup layouts and general live populations remain unsupported; no new execution claim,kernel/kernel/ebpfos/function_entry_epoch.h;runtime/link/component_version.md

@@ -1,0 +1,24 @@
+{
+  "item": "L5",
+  "status": "blocked",
+  "layout_order": [
+    "CO-RE relocation",
+    "added-field side tables",
+    "owned-type migration epoch",
+    "refuse"
+  ],
+  "implemented": "existing field relocation and module-local stopped scalar migration through entry links",
+  "blockers": [
+    "minimal component catalog has no complete owned-type or type-user set; whole-image dependency/ABI preparation remains L2/WK work",
+    "added-field side storage lacks generic allocation/free handling and compiler access lowering",
+    "dynamic populations and first-access migration are not implemented; no execution claim is added"
+  ],
+  "evidence": [
+    "tools/componentizer/component_link/minimal_components.h",
+    "tools/componentizer/migrate/README.md",
+    "runtime/link/component_version.md",
+    "kernel/kernel/ebpfos/function_entry_epoch.h",
+    "experiments/wk-whole-kernel/w2/config.json"
+  ],
+  "tests": "preceding L4 make test passes; this step changes only status/config/CSV; no new KVM run"
+}
