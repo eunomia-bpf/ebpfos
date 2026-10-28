@@ -1,0 +1,8 @@
+observed_tier,functions,complete
+unrecorded,5235,False
+A,572,False
+A+B,533,False
+uncompiled,357,False
+C,85,False
+A+B+C,33,False
+A+C,14,False

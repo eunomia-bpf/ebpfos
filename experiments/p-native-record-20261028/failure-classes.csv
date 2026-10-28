@@ -1,0 +1,9 @@
+mode,rank,stage,functions
+before,1,kernel-globals,210
+before,2,native-boundary,120
+before,3,codegen,60
+before,4,types,2
+after,1,kernel-globals,213
+after,2,native-boundary,82
+after,3,codegen,60
+after,4,types,2

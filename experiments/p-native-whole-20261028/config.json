@@ -36,7 +36,7 @@
   "caller_source_preparation": "retained C/A/B source; includes archived legacy C interfaces; not fresh early-C preparation",
   "caller_baseline": "saved compiled units reused without recompilation",
   "caller_compilation_raw": "results/p-native-whole-20261028/current-image-compile",
-  "caller_baseline_preparation": "results/p-native-whole-20261028/load-before (in progress; no new verifier verdict)",
+  "caller_baseline_preparation": "results/p-native-whole-20261028/load-before (controller stopped; last progress 1300/3587; no completion or verifier verdict; cause unknown)",
   "new_Linux_source_admissions": "not measured",
   "priority4_started": false,
   "priority6_completed": false

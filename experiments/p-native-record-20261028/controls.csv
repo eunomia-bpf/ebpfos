@@ -1,0 +1,5 @@
+control,checks,passed,scope
+integer C record layout controls,72,72,host; pointers floating classes unaligned fields tags and wrong widths rejected
+LLVM lit regression,1,1,registered compiler test; runs all 72 layout controls
+record argument refusal,1,1,final compiler; original argument ABI refusal retained
+native-only matcher retained objects,6,6,all six objects changed by broad matcher restored byte for byte

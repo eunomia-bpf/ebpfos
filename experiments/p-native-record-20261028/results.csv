@@ -1,0 +1,5 @@
+metric,before,after,gains,losses,scope
+compiled functions,6437,6472,35,0,all 6829 affected native callers and compiled frozen-list roots; P137 diagnostic native routing
+compiled affected native callers,3220,3255,35,0,all 3587 affected previously compiled callers
+record result compiler class,0,35,35,0,all 50 result-class failures; later refusals retained
+record result KVM fixtures,0,2,2,0,five paired expectations; seven record shapes; 8192 comparisons; no Linux admission claim

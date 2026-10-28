@@ -1,5 +1,28 @@
 # Native call ABIs exceeded BPF registers and return forms
 
+The following [C record-result class/CSVs](../../experiments/p-native-record-20261028/analysis.md)
+finds 50 callers whose native result is already an integer register but whose
+logical BTF result is a C record. All 2,051 observed physical signatures in
+the 2,175-entry native set stay unchanged across the retained A/B preparation;
+124 entries lack a source body in that inventory. Reordering those passes does
+not repair the ABI. Recognizing the native INTEGER result class recovers 35
+compilations; three callers reach storage failures and twelve reach a record
+argument at the next native boundary. Keep the original BTF record and mark
+its returned register unknown. A boolean field does not establish a checked
+range, and a record cannot turn arbitrary result bits into a pointer. Five
+paired KVM load expectations cover seven record shapes, with 8,192 matching
+comparisons and the scalar-address, boolean-bound and pointer-record negatives
+retaining their refusals. This supports the one-register result family only;
+record arguments, larger results and the sixth argument remain separate.
+The initial C result matcher also matched ordinary compiled BPF functions:
+the full object comparison found one changed instruction stream and five
+other changed objects. Restricting the rule to native imports and marked
+native declarations restores all six baseline objects in the focused control,
+while retaining the 35 class gains. Keep native C ABI recognition separate
+from the scalar descriptions used for compiled BPF calls.
+Raw `results/p-native-order-20261028/` retains the unsuccessful first fixture,
+its corrected null-target source and the final paired controls.
+
 The October28 [whole-function native C ABI replay/CSVs](../../experiments/p-native-whole-20261028/analysis.md)
 finds 415 of 1,989 proposed native targets using LLVM fastcc. Retaining their
 original addresses before native optimization preserves the original C entry

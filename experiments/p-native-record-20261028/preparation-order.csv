@@ -1,0 +1,2 @@
+native_symbols,physical_signatures_observed,unobserved_signatures,signatures_changed,native_interface_failures,conclusion
+2175,2051,124,0,120,A/B ordering does not explain these physical signatures

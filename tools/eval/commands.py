@@ -76,6 +76,8 @@ CENSUS = {
     'scope-field-module': ('scope_field_module', False),
     'scope-fields-check': ('scope_fields_check', False),
     'scope-fixture': ('scope_fixture', False),
+    'scope-integer-record': ('scope_integer_record', False),
+    'scope-integer-record-report': ('scope_integer_record_report', False),
     'scope-follow': ('scope_follow', False),
     'scope-header-rebuild': ('scope_header_rebuild', False),
     'scope-input-replay': ('scope_input_replay', False),

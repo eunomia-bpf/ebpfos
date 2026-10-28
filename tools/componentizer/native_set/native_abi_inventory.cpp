@@ -3,6 +3,7 @@
 // registration decision: debug information alone does not prove an ABI.
 #include "declarations.h"
 #include "native_entry_convention.h"
+#include "integer_record_result.h"
 #include "../btf_image.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/JSON.h"
@@ -41,6 +42,12 @@ int main(int argc, char **argv) {
         auto *prototype = image->type(image->type(ids.front())->type);
         if (prototype && btf_is_func_proto(prototype)) {
           row["BTF_arguments"] = int64_t(btf_vlen(prototype));
+          row["integer_record_result_bits"] = int64_t(
+              ebpfos::native_set::integerRecordResultBits(image->data, prototype->type));
+          if (function)
+            row["integer_record_result_matches_physical"] =
+                ebpfos::native_set::integerRecordResult(image->data,
+                    function->getReturnType(), prototype->type);
           if (function)
             row["BTF_arity_matches_physical"] = btf_vlen(prototype) == function->arg_size();
         }

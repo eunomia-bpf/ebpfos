@@ -1,0 +1,5 @@
+native_symbol,physical_type,calling_convention,BTF_arguments,record_result_bits,result_matches_physical,affected_callers,compiled_after
+fdget,i64 (i32),0,1,64,True,35,32
+fdget_pos,i64 (i32),0,1,64,True,0,0
+fdget_raw,i64 (i32),0,1,64,True,3,3
+irqentry_enter,i8 (ptr),0,1,8,True,12,0

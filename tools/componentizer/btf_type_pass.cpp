@@ -83,6 +83,7 @@
 #include "native_set/global_object_uses.h"
 #include "native_set/global_identities.h"
 #include "native_set/global_storage_views.h"
+#include "native_set/integer_record_result.h"
 #include "llvm/Analysis/ConstantFolding.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/ADT/DenseMap.h"
@@ -202,9 +203,13 @@ struct NativeGlobalReads : PassInfoMixin<NativeGlobalReads> {
   }
 };
 
-static bool matches(ImageTypes &types, Function &function, const btf_type *proto) {
+static bool matches(ImageTypes &types, Function &function, const btf_type *proto,
+                    bool nativeResult=false) {
+  nativeResult |= function.isDeclaration() && function.getMetadata("ebpfos.native.entry");
   if (!proto || function.isVarArg() || btf_vlen(proto)!=function.arg_size() ||
-      !matches(types,function.getReturnType(),proto->type))return false;
+      (!matches(types,function.getReturnType(),proto->type) &&
+       !(nativeResult && ebpfos::native_set::integerRecordResult(types.image.data,
+           function.getReturnType(),proto->type))))return false;
   for (Argument &arg:function.args())
     if (!matches(types,arg.getType(),btf_params(proto)[arg.getArgNo()].type))return false;
   return true;
@@ -405,7 +410,7 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
         (debugResult->getEncoding()!=dwarf::DW_ATE_signed && debugResult->getEncoding()!=dwarf::DW_ATE_unsigned &&
          debugResult->getEncoding()!=dwarf::DW_ATE_signed_char && debugResult->getEncoding()!=dwarf::DW_ATE_unsigned_char &&
          debugResult->getEncoding()!=dwarf::DW_ATE_boolean)))fail("unsupported source scalar result");
-    if(!proto || !btf_is_func_proto(proto) || !matches(types,*reference,proto))
+    if(!proto || !btf_is_func_proto(proto) || !matches(types,*reference,proto,true))
       fail("retained body ABI differs from matching-image FUNC_PROTO");
     if(!isVoid && (!nativeResult || !btf_is_int(nativeResult) ||
         ((btf_int_encoding(nativeResult)&BTF_INT_SIGNED)!=0)!=(debugResult->getEncoding()==dwarf::DW_ATE_signed ||
@@ -746,22 +751,22 @@ struct NativeSet : PassInfoMixin<NativeSet> {
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
     if(nativeDataDescriptions)outs()<<"{\"native_data_descriptions\":"<<nativeDataDescriptions<<"}\n";
     unsigned nativeCallbacks=ebpfos::native_set::bindCallbackFormalCalls(module,list,types,
-        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto);});
+        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto,true);});
     if(nativeCallbacks)outs()<<"{\"native_callback_formals\":"<<nativeCallbacks<<"}\n";
     unsigned nativeObjectFormals=ebpfos::native_set::bindObjectFormalCalls(module,list,types,
         [](ImageTypes &types,Type *value,unsigned id){return matches(types,value,id);});
     if(nativeObjectFormals)outs()<<"{\"native_object_formals\":"<<nativeObjectFormals<<"}\n";
     unsigned nativeLists=ebpfos::native_set::bindFormattedListCalls(module,list,types,
-        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto);});
+        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto,true);});
     if(nativeLists)outs()<<"{\"native_formatted_lists\":"<<nativeLists<<"}\n";
     unsigned nativeStrings=ebpfos::native_set::bindStringContractCalls(module,list,types,
-        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto);});
+        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto,true);});
     if(nativeStrings)outs()<<"{\"native_string_contracts\":"<<nativeStrings<<"}\n";
     unsigned nativeConstantFormals=ebpfos::native_set::bindConstantFormalCalls(module,list,types,
         [](ImageTypes &types,Type *value,unsigned id){return matches(types,value,id);});
     if(nativeConstantFormals)outs()<<"{\"native_constant_formals\":"<<nativeConstantFormals<<"}\n";
     unsigned nativeNullFormals=ebpfos::native_set::bindNullFormalCalls(module,list,types,
-        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto);});
+        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto,true);});
     if(nativeNullFormals)outs()<<"{\"native_null_formals\":"<<nativeNullFormals<<"}\n";
     unsigned nativeScalarResults=ebpfos::native_set::bindScalarResultCalls(module,list,types,
         [](ImageTypes &types,Type *value,unsigned id){return matches(types,value,id);},
@@ -770,7 +775,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     unsigned nativeResultPredicates=ebpfos::native_set::bindResultPredicateCalls(module,list);
     if(nativeResultPredicates)outs()<<"{\"native_result_predicates\":"<<nativeResultPredicates<<"}\n";
     unsigned nativeScalarPackets=ebpfos::native_set::bindScalarPacketCalls(module,list,types,
-        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto);});
+        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto,true);});
     if(nativeScalarPackets)outs()<<"{\"native_scalar_packets\":"<<nativeScalarPackets<<"}\n";
     unsigned variadicWords=ebpfos::native_set::bindVariadicWordCalls(module,list);
     if(variadicWords)outs()<<"{\"native_variadic_word_calls\":"<<variadicWords<<"}\n";
@@ -835,7 +840,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
           !source->hasFnAttribute("ebpfos.scalar-tail") &&
           source->arg_size()<=5 && registerValue(source->getReturnType(),true) &&
           llvm::all_of(source->args(),[&](Argument &arg){return registerValue(arg.getType());}) &&
-          matches(types,*source,proto) &&
+          matches(types,*source,proto,true) &&
           !source->getAddressSpace() && supportedConvention(source->getCallingConv()) &&
           nativeAttributes(source->getAttributes());
       if(compatible || source->getMetadata("ebpfos.native.entry")){++at;continue;}
@@ -878,7 +883,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       ebpfos::native_set::sourceABIViews(module,list,
           ebpfos::native_set::read(registry,false),types.image,
           [&](Function &function,const btf_type *prototype) {
-            return matches(types,function,prototype);
+            return matches(types,function,prototype,true);
           });
     // Validate each selected source before deleting any bodies. A previous
     // metadata record does not substitute for the actual image prototype.
@@ -907,7 +912,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       }
       if(source->hasFnAttribute("ebpfos.scalar-tail"))
         fail(mapping.first,"unresolved compiler packet ABI at native boundary");
-      if(!proto || !btf_is_func_proto(proto) || !matches(types,*source,proto) ||
+      if(!proto || !btf_is_func_proto(proto) || !matches(types,*source,proto,true) ||
           source->getAddressSpace()!=0 || !supportedConvention(source->getCallingConv()) ||
           !nativeAttributes(source->getAttributes()))
         fail(mapping.first,"source ABI differs from matching-image FUNC_PROTO");

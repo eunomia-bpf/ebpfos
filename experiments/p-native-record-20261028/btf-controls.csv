@@ -1,0 +1,4 @@
+function,source_id,instructions_equal,changed_sections,type_graph,changed_type_IDs,BTF_extensions_equal
+dequeue_task_fair,4461,True,.BTF,equal_type_graph,23,True
+init_srcu_struct_fast,5776,True,.BTF,equal_type_graph,5,True
+init_srcu_struct,5777,True,.BTF,equal_type_graph,5,True

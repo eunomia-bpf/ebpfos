@@ -1,0 +1,2 @@
+# RUN: %python -c "from tests.toolchain import build; import subprocess; subprocess.run([str(build('native_set/test_integer_record_result.cpp'))], check=True)" | %FileCheck %s
+# CHECK: integer_record_result_controls,72

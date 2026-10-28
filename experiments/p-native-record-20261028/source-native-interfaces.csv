@@ -1,0 +1,121 @@
+function,native_symbol,prepared_source_type,retained_native_type,physical_signature_equal,native_calling_convention
+exc_divide_error,irqentry_enter,i8 (ptr),i8 (ptr),True,0
+exc_overflow,irqentry_enter,i8 (ptr),i8 (ptr),True,0
+exc_invalid_op,irqentry_enter,i8 (ptr),i8 (ptr),True,0
+exc_coproc_segment_overrun,irqentry_enter,i8 (ptr),i8 (ptr),True,0
+exc_invalid_tss,irqentry_enter,i8 (ptr),i8 (ptr),True,0
+exc_segment_not_present,irqentry_enter,i8 (ptr),i8 (ptr),True,0
+exc_stack_segment,irqentry_enter,i8 (ptr),i8 (ptr),True,0
+exc_bounds,cond_local_irq_disable,void (i64),void (ptr),False,0
+exc_general_protection,cond_local_irq_disable,void (i64),void (ptr),False,0
+exc_coprocessor_error,irqentry_enter,i8 (ptr),i8 (ptr),True,0
+exc_simd_coprocessor_error,irqentry_enter,i8 (ptr),i8 (ptr),True,0
+exc_spurious_interrupt_bug,irqentry_enter,i8 (ptr),i8 (ptr),True,0
+exc_device_not_available,irqentry_enter,i8 (ptr),i8 (ptr),True,0
+fpu__init_system_xstate,xfpregs_get,"i32 (ptr, ptr, ptr, i64)","i32 (ptr, ptr, ptr, i64)",True,0
+update_regset_xstate_info,xfpregs_get,"i32 (ptr, ptr, ptr, i64)","i32 (ptr, ptr, ptr, i64)",True,0
+task_user_regset_view,xfpregs_get,"i32 (ptr, ptr, ptr, i64)","i32 (ptr, ptr, ptr, i64)",True,0
+exc_control_protection,irqentry_enter,i8 (ptr),i8 (ptr),True,0
+kernelmode_fixup_or_oops,is_prefetch,"i32 (ptr, i64)","i32 (ptr, i64, i64)",False,0
+proc_doulongvec_minmax_conv,proc_first_pos_non_zero_ignore,"i1 (i64, ptr)","i1 (ptr, ptr)",False,0
+proc_dostring,proc_first_pos_non_zero_ignore,"i1 (i64, ptr)","i1 (ptr, ptr)",False,0
+pidfd_get_pid,fdget,i64 (i32),i64 (i32),True,0
+__x64_sys_pidfd_getfd,fdget,i64 (i32),i64 (i32),True,0
+__mutex_lock_killable_slowpath,__mutex_lock,"i32 (ptr, i32)","i32 (ptr, i32, i32, ptr, i64)",False,0
+__mutex_lock_slowpath,__mutex_lock,"i32 (ptr, i32)","i32 (ptr, i32, i32, ptr, i64)",False,0
+__mutex_lock_interruptible_slowpath,__mutex_lock,"i32 (ptr, i32)","i32 (ptr, i32, i32, ptr, i64)",False,0
+__bpf_prog_get,fdget,i64 (i32),i64 (i32),True,0
+__sys_bpf,bpf_prog_load,"i32 (ptr, ptr, i8, i32)","i32 (ptr, ptr, i8, i32)",True,0
+map_lookup_elem,fdget,i64 (i32),i64 (i32),True,0
+map_update_elem,fdget,i64 (i32),i64 (i32),True,0
+map_freeze,fdget,i64 (i32),i64 (i32),True,0
+bpf_map_get,fdget,i64 (i32),i64 (i32),True,0
+bpf_link_get_from_fd,fdget,i64 (i32),i64 (i32),True,0
+__bpf_map_area_alloc,__vmalloc_node_range_noprof,"ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr)","ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr)",True,0
+bpf_map_new_fd,__anon_inode_getfd,"i32 (ptr, ptr, ptr, i32, i1)","i32 (ptr, ptr, ptr, i32, ptr, i1)",False,0
+bpf_map_get_with_uref,fdget,i64 (i32),i64 (i32),True,0
+bpf_prog_new_fd,__anon_inode_getfd,"i32 (ptr, ptr, ptr, i32, i1)","i32 (ptr, ptr, ptr, i32, ptr, i1)",False,0
+bpf_link_new_fd,__anon_inode_getfd,"i32 (ptr, ptr, ptr, i32, i1)","i32 (ptr, ptr, ptr, i32, ptr, i1)",False,0
+bpf_obj_get_user,__anon_inode_getfd,"i32 (ptr, ptr, ptr, i32, i1)","i32 (ptr, ptr, ptr, i32, ptr, i1)",False,0
+bpf_token_create,fdget,i64 (i32),i64 (i32),True,0
+bpf_token_get_from_fd,fdget,i64 (i32),i64 (i32),True,0
+fd_array_map_delete_elem,__fd_array_map_delete_elem,"i64 (ptr, i32, i1)","i64 (ptr, ptr, i1)",False,0
+bpf_fd_array_map_clear,__fd_array_map_delete_elem,"i64 (ptr, i32, i1)","i64 (ptr, ptr, i1)",False,0
+perf_event_fd_array_release,__fd_array_map_delete_elem,"i64 (ptr, i32, i1)","i64 (ptr, ptr, i1)",False,0
+bpf_map_meta_alloc,fdget,i64 (i32),i64 (i32),True,0
+bpf_map_fd_get_ptr,fdget,i64 (i32),i64 (i32),True,0
+btf_new_fd,__anon_inode_getfd,"i32 (ptr, ptr, ptr, i32, i1)","i32 (ptr, ptr, ptr, i32, ptr, i1)",False,0
+btf_get_by_fd,fdget,i64 (i32),i64 (i32),True,0
+btf_get_fd_by_id,__anon_inode_getfd,"i32 (ptr, ptr, ptr, i32, i1)","i32 (ptr, ptr, ptr, i32, ptr, i1)",False,0
+bpf_btf_find_by_name_kind,__anon_inode_getfd,"i32 (ptr, ptr, ptr, i32, i1)","i32 (ptr, ptr, ptr, i32, ptr, i1)",False,0
+ct_idle_enter,ct_kernel_exit,void (),"void (i1, i32)",False,0
+shmem_kernel_file_setup,__shmem_file_setup,"ptr (ptr, ptr, i64, i64, i32)","ptr (ptr, ptr, i64, i64, i32)",True,0
+shmem_file_setup_with_mnt,__shmem_file_setup,"ptr (ptr, ptr, i64, i64, i32)","ptr (ptr, ptr, i64, i64, i32)",True,0
+shmem_file_setup,__shmem_file_setup,"ptr (ptr, ptr, i64, i64, i32)","ptr (ptr, ptr, i64, i64, i32)",True,0
+shmem_zero_setup,__shmem_file_setup,"ptr (ptr, ptr, i64, i64, i32)","ptr (ptr, ptr, i64, i64, i32)",True,0
+shmem_zero_setup_desc,__shmem_file_setup,"ptr (ptr, ptr, i64, i64, i32)","ptr (ptr, ptr, i64, i64, i32)",True,0
+vmf_insert_pfn_prot,pfn_modify_allowed,"i1 (i64, i64)","i1 (i64, i64)",True,0
+__vm_insert_mixed,pfn_modify_allowed,"i1 (i64, i64)","i1 (i64, i64)",True,0
+do_remap_pfn_range,pfn_modify_allowed,"i1 (i64, i64)","i1 (i64, i64)",True,0
+prot_none_pte_entry,pfn_modify_allowed,"i1 (i64, i64)","i1 (i64, i64)",True,0
+prot_none_hugetlb_entry,pfn_modify_allowed,"i1 (i64, i64)","i1 (i64, i64)",True,0
+try_to_unmap_one,set_tlb_ubc_flush_pending,"void (ptr, i64)","void (ptr, i64, i64, i64)",False,0
+try_to_migrate_one,set_tlb_ubc_flush_pending,"void (ptr, i64)","void (ptr, i64, i64, i64)",False,0
+__vmalloc_node_noprof,__vmalloc_node_range_noprof,"ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr)","ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr)",True,0
+vmalloc_user_noprof,__vmalloc_node_range_noprof,"ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr)","ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr)",True,0
+vmalloc_huge_node_noprof,__vmalloc_node_range_noprof,"ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr)","ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr)",True,0
+vmalloc_32_user_noprof,__vmalloc_node_range_noprof,"ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr)","ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr)",True,0
+__kvmalloc_node_noprof,__vmalloc_node_range_noprof,"ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr)","ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr)",True,0
+kmalloc_nolock_noprof,___slab_alloc,"ptr (ptr, i32, i32)","ptr (ptr, i32, i32, i64, i32)",False,0
+__kmem_cache_alloc_bulk,___slab_alloc,"ptr (ptr, i32, i32)","ptr (ptr, i32, i32, i64, i32)",False,0
+__kmem_cache_shutdown,flush_all_cpus_locked,void (),void (ptr),False,0
+vmemmap_alloc_block,warn_alloc,"void (i32, ptr, ptr, ptr)","void (i32, ptr, ptr, ...)",False,0
+memfd_alloc_file,__shmem_file_setup,"ptr (ptr, ptr, i64, i64, i32)","ptr (ptr, ptr, i64, i64, i32)",True,0
+execmem_alloc,__vmalloc_node_range_noprof,"ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr)","ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr)",True,0
+ksys_ftruncate,fdget,i64 (i32),i64 (i32),True,0
+ksys_fallocate,fdget,i64 (i32),i64 (i32),True,0
+__x64_sys_fchmod,fdget,i64 (i32),i64 (i32),True,0
+ksys_fchown,fdget,i64 (i32),i64 (i32),True,0
+ksys_pread64,fdget,i64 (i32),i64 (i32),True,0
+ksys_pwrite64,fdget,i64 (i32),i64 (i32),True,0
+__x64_sys_copy_file_range,fdget,i64 (i32),i64 (i32),True,0
+vfs_fstat,fdget_raw,i64 (i32),i64 (i32),True,0
+do_statx_fd,fdget_raw,i64 (i32),i64 (i32),True,0
+__x64_sys_execve,do_execveat_common,"i32 (i32, ptr, ptr, ptr, i32)","i32 (i32, ptr, ptr, ptr, i32)",True,0
+__x64_sys_execveat,do_execveat_common,"i32 (i32, ptr, ptr, ptr, i32)","i32 (i32, ptr, ptr, ptr, i32)",True,0
+ioctl_file_clone,fdget,i64 (i32),i64 (i32),True,0
+mode_strip_sgid,in_group_p,i32 (i32),i32 (i32),True,0
+in_group_or_capable,in_group_p,i32 (i32),i32 (i32),True,0
+setattr_should_drop_sgid,in_group_p,i32 (i32),i32 (i32),True,0
+setattr_copy,in_group_p,i32 (i32),i32 (i32),True,0
+path_setxattrat,fdget,i64 (i32),i64 (i32),True,0
+path_getxattrat,fdget,i64 (i32),i64 (i32),True,0
+path_listxattrat,fdget,i64 (i32),i64 (i32),True,0
+path_removexattrat,fdget,i64 (i32),i64 (i32),True,0
+__x64_sys_vmsplice,fdget,i64 (i32),i64 (i32),True,0
+__x64_sys_splice,fdget,i64 (i32),i64 (i32),True,0
+__x64_sys_tee,fdget,i64 (i32),i64 (i32),True,0
+__x64_sys_syncfs,fdget,i64 (i32),i64 (i32),True,0
+do_fsync,fdget,i64 (i32),i64 (i32),True,0
+ksys_sync_file_range,fdget,i64 (i32),i64 (i32),True,0
+do_utimes,fdget,i64 (i32),i64 (i32),True,0
+fd_statfs,fdget_raw,i64 (i32),i64 (i32),True,0
+fscontext_create_fd,__anon_inode_getfd,"i32 (ptr, ptr, ptr, i32, i1)","i32 (ptr, ptr, ptr, i32, ptr, i1)",False,0
+kernel_read_file_from_fd,fdget,i64 (i32),i64 (i32),True,0
+vfsgid_in_group_p,in_group_p,i32 (i32),i32 (i32),True,0
+__x64_sys_file_setattr,fdget,i64 (i32),i64 (i32),True,0
+anon_inode_getfd,__anon_inode_getfd,"i32 (ptr, ptr, ptr, i32, i1)","i32 (ptr, ptr, ptr, i32, ptr, i1)",False,0
+anon_inode_create_getfd,__anon_inode_getfd,"i32 (ptr, ptr, ptr, i32, i1)","i32 (ptr, ptr, ptr, i32, ptr, i1)",False,0
+has_pid_permissions,in_group_p,i32 (i32),i32 (i32),True,0
+acpi_idle_enter,acpi_idle_enter_bm,"i32 (ptr, i16, ptr, i32)","i32 (ptr, ptr, ptr, i32)",False,0
+acpi_idle_enter_s2idle,acpi_idle_enter_bm,"i32 (ptr, i16, ptr, i32)","i32 (ptr, ptr, ptr, i32)",False,0
+pointer,restricted_pointer,"ptr (ptr, ptr, ptr, i64)","ptr (ptr, ptr, ptr, i64)",True,0
+__ebpfos_callback_44,proc_first_pos_non_zero_ignore,"i1 (i64, ptr)","i1 (ptr, ptr)",False,0
+__ebpfos_callback_51,proc_first_pos_non_zero_ignore,"i1 (i64, ptr)","i1 (ptr, ptr)",False,0
+__ebpfos_callback_52,proc_first_pos_non_zero_ignore,"i1 (i64, ptr)","i1 (ptr, ptr)",False,0
+__ebpfos_callback_76,proc_first_pos_non_zero_ignore,"i1 (i64, ptr)","i1 (ptr, ptr)",False,0
+__ebpfos_callback_77,proc_first_pos_non_zero_ignore,"i1 (i64, ptr)","i1 (ptr, ptr)",False,0
+__ebpfos_callback_78,proc_first_pos_non_zero_ignore,"i1 (i64, ptr)","i1 (ptr, ptr)",False,0
+__ebpfos_callback_79,proc_first_pos_non_zero_ignore,"i1 (i64, ptr)","i1 (ptr, ptr)",False,0
+__ebpfos_callback_169,proc_first_pos_non_zero_ignore,"i1 (i64, ptr)","i1 (ptr, ptr)",False,0
+__ebpfos_null_args_do_proc_dointvec_5,proc_first_pos_non_zero_ignore,"i1 (i64, ptr)","i1 (ptr, ptr)",False,0

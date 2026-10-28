@@ -1,5 +1,14 @@
 # Canonical inputs disappeared from /tmp
 
+The [October28 native C record-result replay/CSVs](../../experiments/p-native-record-20261028/analysis.md)
+also encounters a retired, previously published raw selection table when
+starting its second full comparison. That setup failure supplies no compiler
+verdict. The exact selection had already been copied into the experiment's
+config files; use that copy, the byte-identical retained BTF image, and the
+first comparison's copied baseline artifacts. Compiler binaries and native
+inline inputs are retained separately under `/workspaces/ebpfos-p-inputs/`.
+Retiring published raw output must not retire a later experiment's inputs.
+
 The [October25 binding regression control](../../experiments/p-asm-files/binding-regression-20261025/analysis.md) finds that retained compiler objects and units can themselves be symlinks into another run. Default tar creation preserved those links rather than their bytes. Before deleting step scratch, archive resolved regular files and compare every archive member with its input: this replay retains 200 objects, 200 units and four metadata files, with zero symlink members. Its 177/200 KVM result is unchanged by the archive correction.
 
 The [October19 adjusted-view replay](../../experiments/v-verifier/TYPE-CLOSURE-REFRESH-20261019.md)

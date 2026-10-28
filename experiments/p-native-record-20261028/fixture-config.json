@@ -1,0 +1,10 @@
+{
+  "kernel_build": "/var/tmp/ebpfos-p/callx-20261027/kernel-build",
+  "pahole": "/workspaces/repository/.build/wk-link-image/pahole/build/pahole",
+  "types_before": "/var/tmp/ebpfos-p/unblock-callers-20261027/compiler/types.so",
+  "types_after": "/var/tmp/ebpfos-p/native-record-20261028/types.so",
+  "assembly": "/workspaces/ebpfos-p-inputs/callx-20261027/compiler-after/assembly.so",
+  "bpf_codegen": "/workspaces/ebpfos-p-inputs/callx-20261027/compiler-after/bpf-codegen",
+  "image_before": "/workspaces/ebpfos-p-inputs/native-whole-20261028/image/bzImage",
+  "image_after": "/workspaces/ebpfos-p-inputs/native-record-20261028/image/bzImage"
+}

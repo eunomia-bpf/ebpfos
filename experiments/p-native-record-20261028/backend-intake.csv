@@ -1,0 +1,6 @@
+rank,failure,functions,scope
+1,BPF stack limit exceeded,41,all latest source census backend failures; prepared unlowered inputs only
+2,too many arguments or unsupported stack arguments,33,all latest source census backend failures; prepared unlowered inputs only
+3,only small returns supported,19,all latest source census backend failures; prepared unlowered inputs only
+4,aggregate returns are not supported,17,all latest source census backend failures; prepared unlowered inputs only
+5,Cannot select,4,all latest source census backend failures; prepared unlowered inputs only

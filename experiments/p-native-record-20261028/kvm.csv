@@ -1,0 +1,11 @@
+mode,program,load_rc,expected_admission,passed,comparisons,mismatches
+before,probe,-13,0,1,0,0
+before,indirect,-22,0,1,0,0
+before,scalar_address,-13,0,1,0,0
+before,bool_index,-13,0,1,0,0
+before,pointer_record,-22,0,1,0,0
+after,probe,0,1,1,4096,0
+after,indirect,0,1,1,4096,0
+after,scalar_address,-13,0,1,0,0
+after,bool_index,-13,0,1,0,0
+after,pointer_record,-22,0,1,0,0

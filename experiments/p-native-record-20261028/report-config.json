@@ -1,0 +1,10 @@
+{
+  "frozen": "/workspaces/repository/results/wk-20261027T160117Z/reused-inputs/frozen-names.json",
+  "scope_reader": "/workspaces/ebpfos-p-inputs/callx-20261027/scope-reader",
+  "fixture": "fixture-v6",
+  "selection": "/workspaces/repository/experiments/p-native-record-20261028/selection.json",
+  "compilation": "all-v2",
+  "family": "family-v2",
+  "scope_directory": "scope-records-v2",
+  "jobs": 6
+}

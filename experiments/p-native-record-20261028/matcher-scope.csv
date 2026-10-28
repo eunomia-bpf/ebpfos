@@ -1,0 +1,3 @@
+phase,functions,before_compiled,after_compiled,gains,losses,retained_instruction_changes,retained_ELF_changes,accepted
+broad matcher,6829,6437,6472,35,0,1,6,False
+native-only matcher,6829,6437,6472,35,0,0,3,True

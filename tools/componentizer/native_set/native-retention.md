@@ -45,3 +45,23 @@ compile native callable bodies.
 The BPF compiler's strict native import and the kernel's argument and return
 checks still apply. Record assembly failures as whole-function native
 exceptions, and measure caller compilation and verifier admission separately.
+
+Small C record results already occupy RAX when their fields have the x86
+INTEGER class. The native import recognizes naturally aligned integer-only
+records of one, two, four or eight bytes, including nested records and arrays.
+It retains the logical BTF record and the frontend's existing integer result;
+it creates no wrapper or argument conversion. Pointer fields, floating fields,
+unaligned layouts, bitfields and additional type/field contracts remain outside
+this compiler class. Record arguments and larger results need their own ABI
+support.
+Compiled BPF functions keep their existing scalar result descriptions; the
+record recognition applies at native interfaces.
+
+The verifier recognizes single-register INTEGER record results of kfuncs and
+field-typed indirect calls on x86-64. R0 remains an unknown scalar: the record
+does not grant pointer authority, boolean ranges or valid padding bits. The
+existing LLVM integer result and x86 JIT call already implement this register
+transfer. Compile coverage and verifier admission are separate measurements.
+`python3 -m tools.eval scope-integer-record` runs the paired KVM fixture from a
+config; `scope-integer-record-report` extracts compiler, frozen-list and tier
+CSVs from the retained run.
