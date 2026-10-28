@@ -26,6 +26,6 @@ links the target and LLVM libraries statically, avoiding duplicate registration
 of the stock BPF target's options.
 
 Pass `auto` as the source directory to fetch only the pinned BPF target files,
-apply both patches and build against the installed SDK. The source cache and
+apply the compiler patches and build against the installed SDK. The source cache and
 build output remain in the chosen build directory; an explicit source directory
 continues to support an offline build.

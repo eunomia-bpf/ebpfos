@@ -95,6 +95,23 @@
     "raw": "results/wk-w2-current-build",
     "host_tests": "results/wk-w2-current-build/make-test-enum-02.log.gz",
     "entry_loader": "/workspaces/wk-inputs/w2-enum/image-link",
-    "native_tables": "in-place entry replacement retains native table addresses; unused table-version marker maps are not created"
+    "native_tables": "in-place entry replacement retains native table addresses; unused table-version marker maps are not created",
+    "automatic_build": "CMake auto source preparation also applies enum-forward.patch; built and regression tested"
+  },
+  "native_pointer_matching": {
+    "source": "kernel/tools/lib/bpf/libbpf.c",
+    "loader": "/workspaces/wk-inputs/w2-ksym/image-link",
+    "rule": "use existing exact type matcher when coarse kinds reject native variable or function imports; forward declarations match only named pointer targets of the right struct or union kind",
+    "scope": "KVM advances past both native pointer failure sites; full publication pending",
+    "raw": "results/wk-w2-current-build/whole-link-06",
+    "kernel_tools_commit": "716ecfa6da782f860955b2b92e88889ddd49c2b6",
+    "host_tests": "results/wk-w2-current-build/make-test-ksym.log.gz"
+  },
+  "compiler_operations": {
+    "packager": "/workspaces/wk-inputs/w2-inline/native-component",
+    "recipe": "/workspaces/wk-inputs/w2-inline/recipe.json",
+    "rule": "run upstream AlwaysInliner before component cuts; compiler-generated operations remain in the source body",
+    "scope": "source regression passes without unresolved compiler helpers; full source rebuild and KVM transaction pending",
+    "raw": "results/wk-w2-current-build"
   }
 }
