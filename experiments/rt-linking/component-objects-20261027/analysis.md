@@ -73,8 +73,9 @@ isolated-source replays with 57 API/76 CLI checks. Each final run checks nine
 exact snapshots of 256 scalar objects, eight migration applications and two
 cancellation undos, then removes the module. Wrong component selection leaves
 the link unchanged; reversal must use the retained callback program objects.
-An unrelated shared-controller cleanup edit is preserved in the working tree
-and excluded from the published snapshot, which is replayed before commit.
+The unrelated controller cleanup edit lands separately in V commit
+`378f625933`; RT keeps it outside its own patch and replays the exact isolated
+controller snapshot before commit.
 Both frozen descriptor lists keep all 3,707/1,997 names with zero losses.
 These are native fixture controls with zero static fallback; they add no
 verified Linux bodies, source/owned-type authority or newly replaceable Linux
