@@ -99,7 +99,3 @@ def main():
         assert next(x for x in before.splitlines() if x.startswith('define ') and '@wide(' in x) == next(
             x for x in after.splitlines() if x.startswith('define ') and '@wide(' in x)
         print('13 owning-unit/definition/private-and-public-name controls PASS')
-
-
-if __name__ == '__main__':
-    main()

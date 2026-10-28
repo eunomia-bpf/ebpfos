@@ -99,7 +99,3 @@ get_ref(p->slots[n^(x&7)]);put_ref(p->slots[0]);return 1;}'''
     with (out/'controls.csv').open('w') as stream:
         writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n');writer.writeheader();writer.writerows(rows)
     print(json.dumps(dict(controls=len(rows), kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

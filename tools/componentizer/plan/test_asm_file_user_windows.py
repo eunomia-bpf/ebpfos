@@ -214,7 +214,3 @@ def main():
     (out / "controls.json").write_text(json.dumps(controls, indent=2) + "\n")
     print(f"FILE_USER_WINDOWS_HOST_PASS positives={sum(row['accepted'] for row in controls)} "
           f"refusals={sum(not row['accepted'] for row in controls)} executed=0")
-
-
-if __name__ == "__main__":
-    main()

@@ -73,4 +73,3 @@ def main():
   assert any(r['property']=='unsigned_max=100'for r in hints)!=partial,(name,hints)
   summary.append(dict(case=name,maximum=100,partial_writer_blocks=partial,read_promotions=0))
  (b/'summary.json').write_text(json.dumps(summary,indent=2));print('WRITER_BOUND_CONTROLS',len(summary))
-if __name__=='__main__':main()

@@ -110,7 +110,3 @@ def main():
         assert all_records['closure_alias_caller']['idioms'] == []
         assert all_records['closure_indirect_caller']['idioms'] == ['indirect_call']
     print(f'{len(expected)} idiom fixtures, alias/indirect/leaf graph checks and unchanged normalized IR: pass')
-
-
-if __name__ == '__main__':
-    main()

@@ -64,4 +64,3 @@ def main():
  pointer=SOURCE.replace('word member[1]','word *member[1]').replace('input.member[0]^out->value','(word)input.member[0]^out->value').replace('(word_array){{v^(v>>29)}}','(word_array){{(word*)(v^(v>>29))}}').replace('(word_array){{v}}','(word_array){{(word*)v}}').replace('return array_original((word_array){{(word*)v}},out).member[0];','return (word)array_original((word_array){{(word*)v}},out).member[0];')
  (w/'pointer.c').write_text(pointer);run('pointer-source',['clang-18','-O1','-g','-emit-llvm','-c',w/'pointer.c','-o',w/'pointer.bc']);check('pointer-array',run('pointer-ir',['llvm-dis-18',w/'pointer.bc','-o','-']),expected=1)
  (w/'controls.json').write_text(json.dumps(controls,indent=2));print(json.dumps(dict(controls=len(controls),host_pairs=8192)))
-if __name__=='__main__':main()

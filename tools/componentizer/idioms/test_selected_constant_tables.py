@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Selected frozen allocations retain complete modular addresses and exclusions."""
 import argparse
@@ -178,10 +179,6 @@ join:
         cases += 1
     run('native', ['opt-18', '-mtriple=x86_64-pc-linux-gnu', a.out / 'source.bc', '-o', a.out / 'native.bc'])
     run('native-after', [*opt, a.out / 'native.bc', '-o', a.out / 'native-after.bc'])
-    assert (a.out / 'native.bc').read_bytes() == (a.out / 'native-after.bc').read_bytes()
+    assert assert_same_ir(a.out / 'native.bc', a.out / 'native-after.bc') is None
     (a.out / 'summary.json').write_text(json.dumps(dict(host_pairs=cases, excluded=2*len(exclusions)+2, idempotent=True, native_unchanged=True), indent=2) + '\n')
     print(json.dumps(dict(host_pairs=cases, excluded=2*len(exclusions)+2)))
-
-
-if __name__ == '__main__':
-    main()

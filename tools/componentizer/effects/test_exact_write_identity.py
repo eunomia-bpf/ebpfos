@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from test_write_type_identity import SOURCE
+from tools.componentizer.effects.test_write_type_identity import SOURCE
 
 
 def main():
@@ -82,7 +82,3 @@ struct right global; void global_write(void){global.value=5;}
         w = csv.DictWriter(stream, list(results[0]), lineterminator='\n')
         w.writeheader(); w.writerows(results)
     print(json.dumps(dict(controls=len(results), passed=True, verifier_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

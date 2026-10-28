@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__idioms__test_source_argument_storage
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/idioms/test_source_argument_storage.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/idioms/test_source_argument_storage.py

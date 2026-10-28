@@ -91,7 +91,3 @@ define i64 @caller(i8 zeroext %x) {
         source_argument_widths_retained=True, caller_and_external_extensions_retained=True,
         static_helpers_retained=True, byte_mask_emitted=True, native_extensions_unchanged=True,
         idempotent=True, stock_admission_claim=False), indent=2) + '\n')
-
-
-if __name__ == '__main__':
-    main()

@@ -3,7 +3,7 @@
 """Whole-image compressed external declarations retain their native cells."""
 import argparse,gzip,json,re,subprocess
 from pathlib import Path
-from test_encoded_values import SOURCE
+from tools.componentizer.native_set.test_encoded_values import SOURCE
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
@@ -61,4 +61,3 @@ def main():
     assert {x['function']for x in rows}=={'set_'+n for n in names}|{'main'},rows
     assert all(x['offset']=='0'and x['size']=='1'for x in rows)
  (out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary))
-if __name__=='__main__':main()

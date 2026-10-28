@@ -1,0 +1,8 @@
+case,result,returncode,ready,survivors,raw
+test_busybox,pass,0,,,results/orgt-unified-kvm-20261027/test_busybox
+test_kernel_bpf,pass,0,,,results/orgt-unified-kvm-20261027/test_kernel_bpf
+test_may_goto-probe_may_goto.c-MAY_GOTO_BOUND_PROBE_PASS,pass,0,,,results/orgt-unified-kvm-20261027/test_may_goto-probe_may_goto.c-MAY_GOTO_BOUND_PROBE_PASS
+test_may_goto-probe_may_goto_loop.c-MAY_GOTO_LOOP_PROBE_DONE,pass,0,,,results/orgt-unified-kvm-20261027/test_may_goto-probe_may_goto_loop.c-MAY_GOTO_LOOP_PROBE_DONE
+controller-death,pass,-9,True,0,results/orgt-unified-kvm-20261027/controller-death
+poweroff,pass,0,True,,results/orgt-unified-kvm-20261027/poweroff
+timeout,pass,124,True,,results/orgt-unified-kvm-20261027/timeout

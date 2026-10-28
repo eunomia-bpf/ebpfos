@@ -40,6 +40,3 @@ unsigned long excluded(unsigned long lock) { return lock+3; }
                                 'exclusive','shared','excluded'])
     print(json.dumps(dict(retained_source_requirements=len(tags),
                           unchanged_function_graphs=3,verifier_capabilities_added=0)))
-
-
-if __name__=='__main__':main()

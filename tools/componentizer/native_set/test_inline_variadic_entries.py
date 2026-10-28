@@ -1,3 +1,4 @@
+from tests.compiler.run_case import helper_command
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 """One native variadic-entry family, including guards and shared effects."""
@@ -16,7 +17,7 @@ def main():
     commands = []
 
     def run(label, argv):
-        argv = list(map(str, argv)); r = subprocess.run(argv, capture_output=True)
+        argv = list(map(str, argv)); r = subprocess.run(helper_command(argv), capture_output=True)
         (w / (label + '.log')).write_bytes(r.stdout + r.stderr)
         commands.append(dict(label=label, argv=argv, rc=r.returncode))
         (w / 'commands.json').write_text(json.dumps(commands, indent=2))
@@ -156,7 +157,3 @@ int main(void) {
     summary = dict(entries=8, host_result_store_pairs=8192, guard_controls=16, refusal_controls=5,
                    static_guard_controls=24, differences=0, unchanged_functions=6, repeat_changes=0, KVM=False)
     (w / 'summary.json').write_text(json.dumps(summary, indent=2)); print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

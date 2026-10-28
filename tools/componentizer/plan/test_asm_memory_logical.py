@@ -60,5 +60,3 @@ ret void
 }}
 '''+binding
             self.assertIn(' asm sideeffect ',self.lower(source))
-
-if __name__=='__main__':unittest.main()

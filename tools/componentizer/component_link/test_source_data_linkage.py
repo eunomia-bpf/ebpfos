@@ -52,4 +52,3 @@ def main():
  for label,table in [('strong',strong),('mixed',{**units,'second':strong['second']})]:
   r=link('refuse-'+label,table,False);assert r.returncode and 'duplicate state needs binding:'in r.stderr,(label,r.stderr);receipts.append(dict(control=label,verdict='refused'))
  (w/'summary.json').write_text(json.dumps(receipts,indent=2));print(json.dumps(receipts))
-if __name__=='__main__':main()

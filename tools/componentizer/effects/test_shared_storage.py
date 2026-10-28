@@ -46,4 +46,3 @@ def main():
  with (r/'controls.csv').open('w') as f:
   writer=csv.writer(f,lineterminator='\n');writer.writerow(['case','complete','allowed','reason']);writer.writerows(rows)
  print('Shared controls passed:',len(rows))
-if __name__=='__main__':main()

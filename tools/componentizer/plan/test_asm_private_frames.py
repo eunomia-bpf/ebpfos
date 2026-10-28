@@ -339,7 +339,3 @@ class PrivateFrames(unittest.TestCase):
         _,report=self.lift(body,'void (i64, ptr)',expected=False,
             prologue='pushq %rbp\nmovq %rsp,%rbp\nsubq $32,%rsp\n')
         self.assertIn('aligned vector store requires a typed alignment fact',report['failure'])
-
-
-if __name__ == '__main__':
-    unittest.main()

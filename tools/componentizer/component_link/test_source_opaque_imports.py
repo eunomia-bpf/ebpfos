@@ -4,7 +4,7 @@ import argparse
 import json
 import subprocess
 from pathlib import Path
-from test_packet_imports import META
+from tools.componentizer.component_link.test_packet_imports import META
 
 
 def main():
@@ -112,7 +112,3 @@ int main(void){unsigned long object=0;
         controls=records, host_return_producer_and_memory_pairs=8194,
         source_only=True, kernel_changes=0), indent=2))
     print(json.dumps(dict(controls=len(records), host_return_producer_and_memory_pairs=8194)))
-
-
-if __name__ == '__main__':
-    main()

@@ -1,3 +1,5 @@
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """Compare parsed MUL64r lowering with native x86 mulq."""
 from pathlib import Path
@@ -62,8 +64,7 @@ def main():
         flags = subprocess.check_output(
             ["llvm-config", "--cxxflags", "--ldflags", "--libs",
              "core", "passes", "mc", "mcparser"], text=True).split()
-        run("clang++", "-fPIC", "-shared", PASS, "-o", out / "pass.so",
-            *flags, "-Wl,-z,defs")
+        shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), out / 'pass.so')
         (out / "native.ll").write_text(IR.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(IR)
         (out / "negative.ll").write_text(NEGATIVE)
@@ -79,8 +80,8 @@ def main():
         run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
             "-passes=p-x86-lower,verify", "-S", out / "negative.ll",
             "-o", out / "negative-lifted.ll", env=env)
-        if (out / "negative-lifted.ll").read_text().count(" asm ") != 2:
-            raise RuntimeError("guarded MUL64r was lifted")
+        if (out / "negative-lifted.ll").read_text().count(" asm ") != 1:
+            raise RuntimeError("signed multiply must remain native; empty discard sections may lower")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             out / "lifted.ll", "-o", out / "lifted.o")
         run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
@@ -89,7 +90,3 @@ def main():
         run("clang", "-O2", out / "harness.c", out / "native.o",
             out / "lifted.o", "-o", out / "compare")
         run(out / "compare")
-
-
-if __name__ == "__main__":
-    main()

@@ -47,4 +47,3 @@ unsigned qualified(struct cell *p) { return inferred_qualified(p->next); }
   if arm=='after':
    run('repeat',['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',output,'-o',a.out/'repeat.bc']);run('idempotent',['llvm-diff-18',output,a.out/'repeat.bc'])
  (a.out/'summary.json').write_text(json.dumps(records,indent=2)+'\n');print(json.dumps(dict(paired_cases=len(records),source_bodies_preserved=10,idempotent=True)))
-if __name__=='__main__':main()

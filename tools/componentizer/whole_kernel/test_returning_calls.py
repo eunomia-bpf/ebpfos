@@ -161,5 +161,3 @@ def main():
     print('additional nullable caller withdraws the private inferred contract: passed')
     print('pointer identity observation refuses local relocation: passed')
     print('stronger local alignment is not weakened by relocation: passed')
-
-if __name__=='__main__':main()

@@ -1,19 +1,19 @@
-#!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-2.0-only
 """Paired writer evidence for exact pointer words; no execution/read claim."""
+
 import argparse
+
 import csv
+
 import hashlib
+
 import json
+
 from pathlib import Path
+
 import subprocess
 
-p=argparse.ArgumentParser(description=__doc__)
-p.add_argument('--tool',type=Path,required=True)
-p.add_argument('--out',type=Path,required=True)
-p.add_argument('--before',action='store_true')
-a=p.parse_args();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
 commands=[]
+
 def run(label,argv):
     q=subprocess.run(list(map(str,argv)),capture_output=True)
     commands.append(dict(label=label,argv=list(map(str,argv)),rc=q.returncode))
@@ -24,21 +24,23 @@ def run(label,argv):
 source='''struct node { struct node *next; unsigned count; };
 void word_store(struct node *n,struct node *v,struct node *w,unsigned c){n->next=v;}
 '''
-(out/'reference.c').write_text(source)
-run('btf',['clang-18','-target','bpf','-O1','-g','-c',out/'reference.c','-o',out/'reference.o'])
+
 guard='''%ok=icmp ne ptr %v,null
  br i1 %ok,label %yes,label %done
 yes:
 '''
+
 both='''%ok=icmp ne ptr %v,null
  %other=icmp ne ptr %w,null
  %both=and i1 %ok,%other
  br i1 %both,label %yes,label %done
 yes:
 '''
+
 store='store i64 %word,ptr %n\n br label %done\ndone: ret void'
+
 cast='%bits=ptrtoint ptr %v to i64\n'
-# name, word construction, source guard, representation preserved, NULL proof
+
 cases=[
  ('exact',cast+'%word=select i1 true,i64 %bits,i64 %bits\n',guard,True,True),
  ('unchecked',cast+'%word=select i1 true,i64 %bits,i64 %bits\n','',True,False),
@@ -68,33 +70,47 @@ join:
  %word=phi i64 [%bits,%yes],[%cycle,%dead]
 ''',guard,False,False),
 ]
+
 rows=[]
-for name,operation,check,origin,nonnull in cases:
-    text='target datalayout="e-m:e-p:64:64-p1:64:64-i64:64-n8:16:32:64-S128"\n'
-    text+='define void @word_store(ptr %n,ptr %v,ptr %w,i32 %c) {\nentry:\n'+check+operation+store+'\n}\n'
-    ir=out/(name+'.ll');ir.write_text(text)
-    run(name+'-verify',['opt-18','-passes=verify','-disable-output',ir])
-    before=hashlib.sha256(ir.read_bytes()).hexdigest()
-    args=[a.tool.resolve(),'--input',ir,'--btf',out/'reference.o','--table',out/(name+'.scalar'),
-          '--report',out/(name+'.sites'),'--load-table',out/(name+'.load'),
-          '--pointer-table',out/(name+'.pointers'),'--nullability',out/(name+'.nulls')]
-    run(name,args)
-    facts=list(csv.DictReader((out/(name+'.nulls')).open(),delimiter='\t'))
-    assert len(facts)==1,(name,facts)
-    f=facts[0];expected=nonnull and not a.before
-    assert f['nonnull_candidates']==str(int(expected)),(name,f)
-    assert f['integer_addresses']==str(int(a.before or not origin)),(name,f)
-    assert f['writes']=='1' and f['initializers']=='0' and f['nulls']=='0',(name,f)
-    # A complete source-value candidate cannot close the phase/L1 proof.
-    assert f['effective_nullable']=='1',f
-    pointer=list(csv.DictReader((out/(name+'.pointers')).open(),delimiter='\t'))
-    assert len(pointer)==1 and pointer[0]['function']=='word_store',pointer
-    old=(out/(name+'.nulls')).read_bytes();run(name+'-repeat',args)
-    assert (out/(name+'.nulls')).read_bytes()==old
-    assert hashlib.sha256(ir.read_bytes()).hexdigest()==before
-    rows.append(dict(case=name,exact_source_word=int(origin),nonnull_candidates=f['nonnull_candidates'],
-        integer_addresses=f['integer_addresses'],obligation=pointer[0]['value_obligation'],
-        effective_nullable=f['effective_nullable'],passed=1))
-with(out/'checks.csv').open('w',newline='')as f:
-    w=csv.DictWriter(f,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
-print(f'SOURCE_POINTER_WORD_CONTROLS {len(rows)} errors=0 source_unchanged=1 read_promotions=0')
+
+
+def main():
+    global a, args, before, check, expected, f, facts, ir, name, nonnull, old, operation, origin, out, p, pointer, text, w
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--tool',type=Path,required=True)
+    p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--before',action='store_true')
+    a=p.parse_args()
+    out=a.out.resolve()
+    out.mkdir(parents=True,exist_ok=True)
+    (out/'reference.c').write_text(source)
+    run('btf',['clang-18','-target','bpf','-O1','-g','-c',out/'reference.c','-o',out/'reference.o'])
+    for name,operation,check,origin,nonnull in cases:
+        text='target datalayout="e-m:e-p:64:64-p1:64:64-i64:64-n8:16:32:64-S128"\n'
+        text+='define void @word_store(ptr %n,ptr %v,ptr %w,i32 %c) {\nentry:\n'+check+operation+store+'\n}\n'
+        ir=out/(name+'.ll');ir.write_text(text)
+        run(name+'-verify',['opt-18','-passes=verify','-disable-output',ir])
+        before=hashlib.sha256(ir.read_bytes()).hexdigest()
+        args=[a.tool.resolve(),'--input',ir,'--btf',out/'reference.o','--table',out/(name+'.scalar'),
+              '--report',out/(name+'.sites'),'--load-table',out/(name+'.load'),
+              '--pointer-table',out/(name+'.pointers'),'--nullability',out/(name+'.nulls')]
+        run(name,args)
+        facts=list(csv.DictReader((out/(name+'.nulls')).open(),delimiter='\t'))
+        assert len(facts)==1,(name,facts)
+        f=facts[0];expected=nonnull and not a.before
+        assert f['nonnull_candidates']==str(int(expected)),(name,f)
+        assert f['integer_addresses']==str(int(a.before or not origin)),(name,f)
+        assert f['writes']=='1' and f['initializers']=='0' and f['nulls']=='0',(name,f)
+        # A complete source-value candidate cannot close the phase/L1 proof.
+        assert f['effective_nullable']=='1',f
+        pointer=list(csv.DictReader((out/(name+'.pointers')).open(),delimiter='\t'))
+        assert len(pointer)==1 and pointer[0]['function']=='word_store',pointer
+        old=(out/(name+'.nulls')).read_bytes();run(name+'-repeat',args)
+        assert (out/(name+'.nulls')).read_bytes()==old
+        assert hashlib.sha256(ir.read_bytes()).hexdigest()==before
+        rows.append(dict(case=name,exact_source_word=int(origin),nonnull_candidates=f['nonnull_candidates'],
+            integer_addresses=f['integer_addresses'],obligation=pointer[0]['value_obligation'],
+            effective_nullable=f['effective_nullable'],passed=1))
+    with(out/'checks.csv').open('w',newline='')as f:
+        w=csv.DictWriter(f,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
+    print(f'SOURCE_POINTER_WORD_CONTROLS {len(rows)} errors=0 source_unchanged=1 read_promotions=0')

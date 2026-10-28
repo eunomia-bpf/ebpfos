@@ -33,4 +33,3 @@ def main():
   assert stripped[0]==stripped[1]
  (o/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
  print('source_scopes=2 before_failures=2 after_verified=2 source_calls_retained=2 semantic_instruction_pairs=2 errors=0')
-if __name__=='__main__':main()

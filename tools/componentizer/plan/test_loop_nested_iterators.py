@@ -131,7 +131,3 @@ def main():
                 "-o", work / "compare")
             run(work / "compare")
         print("LOOP_NESTED_PASS fixtures=7 comparisons=7000")
-
-
-if __name__ == "__main__":
-    main()

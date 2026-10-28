@@ -51,6 +51,13 @@ public:
   }
   return true;
  }
+ // Public strong version bodies must win this link. Unlike the weak source,
+ // their default visibility need not produce LLD's final-definition flag in
+ // a relocatable link; requiring it rejects the selected body unnecessarily.
+ bool selectedDefinition(llvm::StringRef name)const {
+  auto row=symbols.find(name.str());
+  return row!=symbols.end()&&row->second.find('p')!=std::string::npos;
+ }
  bool prevailing(llvm::StringRef name)const {
   auto row=symbols.find(name.str());
   return row!=symbols.end()&&row->second.find('p')!=std::string::npos&&

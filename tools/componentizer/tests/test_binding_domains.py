@@ -1,15 +1,14 @@
-#!/usr/bin/env python3
 """Binding cuts must distinguish asynchronous object dispatch from direct bypass."""
+
 import importlib.util
+
 import json
+
 from pathlib import Path
+
 import subprocess
+
 import sys
-
-spec = importlib.util.spec_from_file_location('domains', Path(__file__).parents[2]/'eval/binding_domains.py')
-domains = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(domains)
-
 
 def check():
     names = ['sys', 'irq', 'method', 'helper', 'mixed', 'orphan', 'pretable', 'entry']
@@ -71,5 +70,9 @@ def check():
     print('binding domain controls passed; no KVM')
 
 
-if __name__ == '__main__':
+def main():
+    global domains, spec
+    spec = importlib.util.spec_from_file_location('domains', Path(__file__).parents[2]/'eval/binding_domains.py')
+    domains = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(domains)
     check()

@@ -92,7 +92,3 @@ word data_root(word n) { return data_alias[n & 1]; }
         # establish a closed target set for the mutable callback load.
         assert root['indirect'] == '1'
         print('prepared contracts', 'PASS')
-
-
-if __name__ == '__main__':
-    main()

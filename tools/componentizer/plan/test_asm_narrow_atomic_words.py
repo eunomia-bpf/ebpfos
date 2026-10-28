@@ -94,5 +94,3 @@ ret void
         for type,initial,offset,qualifiers,alignment in cases:
             with self.subTest(type=type,initial=initial,offset=offset,qualifiers=qualifiers,alignment=alignment):
                 self.assertIn('"lock orb',self.lower(self.global_source(type,initial,offset,qualifiers,alignment)))
-
-if __name__=='__main__':unittest.main()

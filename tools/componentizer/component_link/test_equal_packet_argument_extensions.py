@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 """Equal private packets retain bodies, writes and narrow input normalization."""
@@ -72,8 +73,5 @@ def main():
  for name,(caller,provider)in controls.items():link(name,caller,provider,False)
  c,b=sources(8,'zeroext');c=c.replace('i8 zeroext','i8');d=link('ordinary-unchanged',c,b,True,a.previous)
  run([a.tool,'--source-closure',d/'caller.bc',d/'current.bc',d/'provider.bc'])
- assert(d/'joined.bc').read_bytes()==(d/'current.bc').read_bytes()
+ assertassert_same_ir(d/'joined.bc', d/'current.bc') is None
  (a.out/'summary.json').write_text(json.dumps(dict(controls=len(checks),host_pairs=pairs,checks=checks),indent=2));print('packet argument extensions:',len(checks),'controls;',pairs,'host pairs PASS')
-
-
-if __name__=='__main__':main()

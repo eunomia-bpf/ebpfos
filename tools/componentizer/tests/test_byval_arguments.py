@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """LLVM byval copies survive aliasing, padding and separate-unit type checking."""
 import argparse
@@ -83,7 +84,7 @@ def main():
         run(name + '-native-before', ['opt-18', '-passes=verify', native, '-o', a.out / (name + '-native-before.bc')])
         run(name + '-native-after', ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
                                     '-passes=ebpfos-abi-debug,verify', native, '-o', a.out / (name + '-native-after.bc')])
-        assert (a.out / (name + '-native-before.bc')).read_bytes() == (a.out / (name + '-native-after.bc')).read_bytes()
+        assert assert_same_ir(a.out / (name + '-native-before.bc'), a.out / (name + '-native-after.bc')) is None
 
     # Physical pointer parameters match; differing original by-value member
     # types must still reject a separately compiled replacement.
@@ -118,7 +119,3 @@ def main():
                    unresolved_uses_and_size_mismatches_unchanged=True, stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

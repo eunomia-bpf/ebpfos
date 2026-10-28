@@ -79,7 +79,3 @@ void direct(struct node *p) { p->pointer=&target; }
         summary.append(dict(case=name, recognized=recognized, destinations=len(writers), passed=True))
     (args.out/'summary.json').write_text(json.dumps(summary, indent=2))
     print('BOUNDED_POINTER_WRITERS', len(summary))
-
-
-if __name__ == '__main__':
-    main()

@@ -185,7 +185,3 @@ def main():
             if "bpf_iter_num" in (work / "negative.ll").read_text():
                 raise RuntimeError("unsupported loop changed")
         print("LOOP_ITERATORS_NEGATIVE_PASS oversized_bound")
-
-
-if __name__ == "__main__":
-    main()

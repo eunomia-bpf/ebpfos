@@ -1,3 +1,7 @@
+from tests.compiler.ir import nonempty_assembly
+from tests.compiler.run_case import case_directory
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """Compare native x86 CMPXCHG with MC-lifted LLVM IR on matched memory."""
 from pathlib import Path
@@ -9,36 +13,36 @@ ROOT = Path(__file__).resolve().parents[3]
 SOURCE = ROOT / "tools/componentizer/plan/x86_ir_pass.cpp"
 IR = r'''
 target triple = "x86_64-pc-linux-gnu"
-define i64 @lift_cmpxchg64_flag(ptr %p, i64 %desired, i64 %expected, ptr %flag) {
+define i64 @lift_cmpxchg64_flag(ptr align 8 %p, i64 %desired, i64 %expected, ptr %flag) {
   %v = call { i8, i64 } asm sideeffect "cmpxchgq $3, $1", "={@ccz},=*m,={ax},r,*m,2,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 %desired, ptr elementtype(i64) %p, i64 %expected)
   %ok = extractvalue { i8, i64 } %v, 0
   store i8 %ok, ptr %flag
   %old = extractvalue { i8, i64 } %v, 1
   ret i64 %old
 }
-define i64 @lift_cmpxchg64_old(ptr %p, i64 %desired, i64 %expected) {
+define i64 @lift_cmpxchg64_old(ptr align 8 %p, i64 %desired, i64 %expected) {
   %v = call i64 asm sideeffect "cmpxchgq $2, $1", "={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 %desired, i64 %expected, ptr elementtype(i64) %p)
   ret i64 %v
 }
-define i64 @lift_cmpxchg64_old_locked(ptr %p, i64 %desired, i64 %expected) {
+define i64 @lift_cmpxchg64_old_locked(ptr align 8 %p, i64 %desired, i64 %expected) {
   %v = call i64 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1", "={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 %desired, i64 %expected, ptr elementtype(i64) %p)
   ret i64 %v
 }
-define i64 @lift_cmpxchg64_flag_locked(ptr %p, i64 %desired, i64 %expected, ptr %flag) {
+define i64 @lift_cmpxchg64_flag_locked(ptr align 8 %p, i64 %desired, i64 %expected, ptr %flag) {
   %v = call { i8, i64 } asm sideeffect "lock cmpxchgq $3, $1", "={@ccz},=*m,={ax},r,*m,2,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 %desired, ptr elementtype(i64) %p, i64 %expected)
   %ok = extractvalue { i8, i64 } %v, 0
   store i8 %ok, ptr %flag
   %old = extractvalue { i8, i64 } %v, 1
   ret i64 %old
 }
-define i32 @lift_cmpxchg32_flag(ptr %p, i32 %desired, i32 %expected, ptr %flag) {
+define i32 @lift_cmpxchg32_flag(ptr align 4 %p, i32 %desired, i32 %expected, ptr %flag) {
   %v = call { i8, i32 } asm sideeffect "cmpxchgl $3, $1", "={@ccz},=*m,={ax},r,*m,2,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %p, i32 %desired, ptr elementtype(i32) %p, i32 %expected)
   %ok = extractvalue { i8, i32 } %v, 0
   store i8 %ok, ptr %flag
   %old = extractvalue { i8, i32 } %v, 1
   ret i32 %old
 }
-define i32 @lift_cmpxchg32_old(ptr %p, i32 %desired, i32 %expected) {
+define i32 @lift_cmpxchg32_old(ptr align 4 %p, i32 %desired, i32 %expected) {
   %v = call i32 asm sideeffect "cmpxchgl $2, $1", "={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %p, i32 %desired, i32 %expected, ptr elementtype(i32) %p)
   ret i32 %v
 }
@@ -142,19 +146,16 @@ def run(*argv, **kwargs):
 
 
 def main():
-    with tempfile.TemporaryDirectory(prefix="asm-cmpxchg-") as directory:
+    with case_directory() as directory:
         out = Path(directory)
         flags = subprocess.check_output(
             ["llvm-config", "--cxxflags", "--ldflags", "--libs",
              "core", "passes", "mc", "mcparser"], text=True).split()
-        run("clang++", "-fPIC", "-shared", SOURCE, "-o", out / "pass.so",
-            *flags, "-Wl,-z,defs")
+        shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), out / 'pass.so')
         (out / "native.ll").write_text(IR.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(IR)
         (out / "table.tsv").write_text("")
-        run("clang++", "-fPIC", "-shared",
-            ROOT / "tools/componentizer/sections/pass.cpp", "-o",
-            out / "sections.so", *flags, "-Wl,-z,defs")
+        shutil.copy2(build('sections/pass.cpp', plugin=True), out / 'sections.so')
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             out / "native.ll", "-o", out / "native.o")
         run("opt", "-load-pass-plugin=" + str(out / "sections.so"),
@@ -163,14 +164,14 @@ def main():
         run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
             "-passes=p-x86-lower,verify", "-S", out / "sections.ll", "-o",
             out / "lifted.ll", env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
-        if ' asm ' in (out / "lifted.ll").read_text():
+        if nonempty_assembly((out / "lifted.ll").read_text()):
             raise RuntimeError("CMPXCHG64rm remained inline assembly")
         (out / "negative.ll").write_text(NEGATIVE_IR)
         run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
             "-passes=p-x86-lower,verify", "-S", out / "negative.ll", "-o",
             out / "negative-lifted.ll",
             env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
-        if (out / "negative-lifted.ll").read_text().count(' asm ') != 4:
+        if len(nonempty_assembly((out / "negative-lifted.ll").read_text())) != 4:
             raise RuntimeError("a guarded CMPXCHG form was lifted")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             out / "lifted.ll", "-o", out / "lifted.o")
@@ -180,7 +181,3 @@ def main():
         run("clang", "-O2", out / "harness.c", out / "native.o",
             out / "lifted.o", "-o", out / "compare")
         run(out / "compare")
-
-
-if __name__ == "__main__":
-    main()

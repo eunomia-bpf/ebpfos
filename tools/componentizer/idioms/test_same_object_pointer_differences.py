@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Same-object distances retain scalar offsets and closed output extents."""
 import argparse,json,os,struct,subprocess,sys
@@ -39,7 +40,7 @@ def main():
  for name in ('different','foreign_join','truncated','cyclic','escaped'):assert 'ptrtoint' in bodies[name],name
  assert 'phi i64' in bodies['joined'] and 'store i32' in bodies['joined']
  assert 'sext i32' in bodies['signed_index']
- assert (a.out/'typed.bc').read_bytes()==(a.out/'twice.bc').read_bytes()
+ assert assert_same_ir(a.out/'typed.bc', a.out/'twice.bc') is None
  run('object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'typed.bc','-o',a.out/'typed.o'])
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12};tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
  extents={'direct':24,'dynamic':32,'between':32,'selected':40,'joined':40}
@@ -69,4 +70,3 @@ define i{width} @excluded({pointer} %p,i64 %index) {{
   assert result.count('ptrtoint')==2,label
  summary=dict(scalar_distance_forms=len(lowered),unlowered_forms=5,writer_extents=extents,unsafe_writer_exclusions=6,pointer_model_exclusions=4,idempotent=True,llvm_nonnull_added=False,stock_admission_claim=False,kvm_execution_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-if __name__=='__main__':main()

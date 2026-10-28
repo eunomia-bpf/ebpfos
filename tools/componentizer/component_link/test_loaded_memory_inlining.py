@@ -111,4 +111,3 @@ void (*exported_address)(struct cell *)=writer;
    for n in ['loaded','guarded','plain_holder','integer_description']:assert '!ebpfos.source.write.function'in body(result,n)
    run('repeat',['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',output,'-o',a.out/'repeat.bc']);run('repeat-equal',['llvm-diff-18',output,a.out/'repeat.bc'])
  (a.out/'summary.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(dict(paired_cases=len(rows),new_inline_shapes=len(positive),preserved_call_shapes=len(negative),NULL_tests_retained=True,no_pointer_contract_added=True)))
-if __name__=='__main__':main()

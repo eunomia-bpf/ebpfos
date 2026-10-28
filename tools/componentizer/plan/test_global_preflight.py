@@ -82,7 +82,3 @@ class ReportTest(unittest.TestCase):
                                      'recorded_operation' if recorded else 'not_recorded')
                     self.assertEqual(row['status'],
                                      'recorded_requirement' if recorded else 'not_recorded')
-
-
-if __name__ == '__main__':
-    unittest.main()

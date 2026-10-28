@@ -1025,7 +1025,3 @@ define i64 @entry(i64 %a, i64 %b) {
             failures = {row['function']: row['failure'] for row in register['functions']}
             self.assertEqual(failures['tail_forward'], 'tail transfer requires a linked scalar C register ABI')
             self.assertEqual(failures['tail_leaf'], 'no observed caller ABI')
-
-
-if __name__ == '__main__':
-    unittest.main()

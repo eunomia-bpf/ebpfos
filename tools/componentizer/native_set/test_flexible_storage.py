@@ -56,4 +56,3 @@ def main():
  # An overlapping ELF alias must invalidate allocation identity, independently of BTF.
  alias=a.out/'alias.c';alias.write_text(source+'extern struct record_two alias_two __attribute__((alias("two")));\n');run('alias-cc',['clang-18','-O0','-g','-no-pie',alias,'-o',a.out/'alias']);run('alias-btf',[generator,a.out/'alias','positive',a.out/'alias.old',a.out/'alias.fresh']);run('alias-image',['llvm-objcopy-18','--add-section=.BTF='+str(a.out/'alias.old'),a.out/'alias',a.out/'alias.elf']);names=run('alias-project',[a.projector,a.out/'alias.elf',a.out/'alias.fresh',a.out/'alias.btf']);assert b'two\t' not in names;rows.append(dict(case='alias',accepted=5,executed_original=False))
  (a.out/'summary.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
-if __name__=='__main__':main()

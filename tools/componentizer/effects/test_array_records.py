@@ -123,7 +123,3 @@ def main():
         table = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
         table.writeheader();table.writerows(rows)
     print(json.dumps(dict(controls=len(rows), kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

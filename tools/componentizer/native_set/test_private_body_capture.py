@@ -65,7 +65,3 @@ long caller(long n) { return first(0, n) + second(0, n); }
                         capture, '-o', w / 'single.ll'], check=True)
         assert '@ebpfos_body_first' in (w / 'single.ll').read_text()
         print('four O2/Os/LTO bulk ABI controls, shared static, source BTF and legacy single mode PASS')
-
-
-if __name__ == '__main__':
-    main()

@@ -68,7 +68,3 @@ void crossed_array_tail(struct packet *p,word x){__builtin_memcpy(p->values+4,&x
     result=dict(functions=10,new_destination_spans=5,negative_functions=5,
                 scalar_pointer_nullability_unchanged=True,source_unchanged=True,idempotent=True)
     (out/'summary.json').write_text(json.dumps(result,indent=2));print(json.dumps(result))
-
-
-if __name__=='__main__':
-    main()

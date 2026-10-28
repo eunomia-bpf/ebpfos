@@ -85,6 +85,3 @@ printf("packet-field-family,%u,0-different\\n",n);return 0;}
     (o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(dict(
         controls=controls, host_pairs=4257, different=0)).encode()))
     print('packet field addresses:14 controls;4257 native/restored host ABI pairs match')
-
-
-if __name__ == '__main__': main()

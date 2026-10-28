@@ -187,6 +187,3 @@ define i64 @guard_after_read(i64 %index) {
             cases+=2
     summary=dict(host_paired_cases=cases,differences=0,mutable_updates=100,field_widths=[8,16,32,64],nonpower_wrap_other_field_cases=100,guarded_and_bounded_cases=1600,exclusions=10)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-
-
-if __name__=='__main__':main()

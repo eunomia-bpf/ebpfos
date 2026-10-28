@@ -77,7 +77,3 @@ def main():
         if label=='distinct-first':assert len({row[2]for row in after})==2
         summary.append(dict(case=label,function=entry,before_native_inputs=len(before),after_native_inputs=len(after),original_body_equal=True,caller_changed=changed,executed_original=False))
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-
-
-if __name__=='__main__':
-    main()

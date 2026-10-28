@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Check late read-call expansion and the actual void-result BTF ABI."""
 import argparse
@@ -79,12 +80,8 @@ def main():
     run('native-after', ['opt-18', '-load-pass-plugin=' + str(a.abi.resolve()),
                          '-passes=ebpfos-abi-debug,verify', a.out / 'native.bc',
                          '-o', a.out / 'native-after.bc'])
-    assert (a.out / 'native-before.bc').read_bytes() == (a.out / 'native-after.bc').read_bytes()
+    assert assert_same_ir(a.out / 'native-before.bc', a.out / 'native-after.bc') is None
     (a.out / 'summary.json').write_text(json.dumps(dict(
         late_builtin_disabled=True, actual_void_result=True, binary_btf_void=True,
         abi_idempotent=True, native_unchanged=True, kvm=False), indent=2) + '\n')
     print('read call retained; binary BTF result void; ABI idempotent')
-
-
-if __name__ == '__main__':
-    main()

@@ -143,4 +143,3 @@ def main():
   assert all(r['status']=='unresolved' for r in rows if r['function']=='rotate'),rows
  summary=dict(late_writer_region_rechecked=True,late_unknown_call_retains_contract=True,extracted_declaration_contract=True,extracted_reader_profile=True,images=states,closed_readers=['read_parent','read_through_call','mixed:arg0','read_return_member'],retained_obligations=['mixed:arg1','read_unknown','escape_parent','read_return_unknown'],negative_views=['bad_offset','dynamic_offset','standalone'],repeat_verified=True,kvm_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-if __name__=='__main__':main()

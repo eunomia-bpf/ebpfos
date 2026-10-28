@@ -40,4 +40,3 @@ long explicit_read(struct scalar *p __attribute__((btf_decl_tag("arg:untrusted")
  else:
   assert expected<=tags[0]and tags[0]==tags[1]and counts[1]==0,(counts,tags)
  result=dict(counterexample=a.counterexample,first_changes=counts[0],repeat_changes=counts[1],checks=7,passed=True);(a.out/'result.json').write_text(json.dumps(result)+'\n');print(json.dumps(result))
-if __name__=='__main__':main()

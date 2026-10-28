@@ -124,7 +124,3 @@ def main():
         writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader(); writer.writerows(rows)
     print(json.dumps(dict(controls=len(rows), passed=True, kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

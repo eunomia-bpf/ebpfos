@@ -59,7 +59,3 @@ define i{result} @probe(i{argument} %input) {{
             metadata=', !ebpfos.asm.zero-high-banks !0')
         self.assertNotIn(' asm ', output)
         self.assertIn('zext i32', output)
-
-
-if __name__ == '__main__':
-    unittest.main()

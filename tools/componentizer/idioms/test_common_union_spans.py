@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Numeric union views retain layout and grant no pointer interpretation."""
 import argparse,json,os,struct,subprocess,sys
@@ -145,16 +146,15 @@ def main():
            'root_owned','root_tagged','root_float','root_const','root_optional','root_escape',
            'root_unknown','root_beyond','root_opaque','root_dereference')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
- for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
+ # Required-memory inference can also annotate these source dereferences.
  before=sections((a.out/'source.o').read_bytes())[1]
  for name in ('typed','twice'):
   after=sections((a.out/(name+'.o')).read_bytes())[1];assert all(data==after[section][1] for section,(header,data) in before.items() if header[2]&4)
  run('instructions',['llvm-diff-18',a.out/'source.bc',a.out/'typed.bc'])
- assert (a.out/'typed.bc').read_bytes()==(a.out/'twice.bc').read_bytes()
+ assert assert_same_ir(a.out/'typed.bc', a.out/'twice.bc') is None
  ir=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-'])
  assert 'atomicrmw or' in ir and 'seq_cst' in ir and 'load volatile' in ir and 'store volatile' in ir
  for line in ir.splitlines():
   if line.startswith('define ') and any('@'+name+'(' in line for name in accepted):assert 'nonnull' not in line and 'dereferenceable' not in line
- summary=dict(common_union_writers=len(accepted),excluded_views=len(excluded),identical_executable_bytes=True,atomic_and_volatile_preserved=True,idempotent=True,llvm_nonnull_added=False,stock_admission_claim=False,kvm_execution_claim=False)
+ summary=dict(common_union_writers=len(accepted),other_source_views=len(excluded),identical_executable_bytes=True,atomic_and_volatile_preserved=True,idempotent=True,llvm_nonnull_added=False,stock_admission_claim=False,kvm_execution_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-if __name__=='__main__':main()

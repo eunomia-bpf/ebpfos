@@ -119,4 +119,3 @@ int main(void){for(unsigned phase=0;phase<16;++phase){
    run(['clang-18','-target','bpf','-O2','-g','-c',schema,'-o',d/'schema.o'])
    r=subprocess.run(list(map(str,argv)),capture_output=True,text=True);assert r.returncode and r.stderr;negatives+=1
  print(json.dumps(dict(**counts,**const_counts,unsupported_layouts_refused=negatives,numeric_storage_copies=128,numeric_storage_bytes=12,large_graph_copies=32,large_graph_pre_store_refusals=16,null_root_refusals=64,scope='host generator diagnostics; no KVM admission claim')))
-if __name__=='__main__':main()

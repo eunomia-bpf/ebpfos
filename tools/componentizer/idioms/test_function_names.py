@@ -56,7 +56,3 @@ def main():
                 assert rows == [{'symbol': 'caller', 'btf_name': 'caller'},
                                 {'symbol': 'source.3570', 'btf_name': 'source'}], (name, rows)
             print(name, 'PASS', flush=True)
-
-
-if __name__ == '__main__':
-    main()

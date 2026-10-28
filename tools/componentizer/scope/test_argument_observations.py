@@ -67,6 +67,3 @@ unsigned long scalar(unsigned long value) { return value+1; }
         assert packed.read_bytes() and hashlib.sha256(packed.read_bytes()).hexdigest()==before
         assert ir.read_bytes()==source_bytes and set(work.iterdir())==files
     print('14 real LLVM controls: owned read/required profiles observed; explicit, missing-marker, nullable, mixed, conditional, unused and erased signatures excluded; no input changes or scope-metadata invention')
-
-
-if __name__=='__main__':main()

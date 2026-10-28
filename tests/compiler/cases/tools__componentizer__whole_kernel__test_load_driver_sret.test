@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__whole_kernel__test_load_driver_sret
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/whole_kernel/test_load_driver_sret.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/whole_kernel/test_load_driver_sret.py

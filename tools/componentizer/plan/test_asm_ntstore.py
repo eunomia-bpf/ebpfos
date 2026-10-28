@@ -48,5 +48,3 @@ define void @store(ptr %address,i64 %value) {{
                 output=self.lower(instruction,bindings)
                 self.assertIn(' asm ',output)
                 self.assertNotIn('!ebpfos.koperation.func',output)
-
-if __name__=='__main__': unittest.main()

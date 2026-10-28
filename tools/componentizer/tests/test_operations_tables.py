@@ -240,7 +240,3 @@ void inherit(long *inode, struct object *parent) {
 '''
         self.assertTrue(all(not row['eligible'] for row in self.analyze(code, debug=True).values()))
         self.assertTrue(all(not row['eligible'] for row in self.analyze(code).values()))
-
-
-if __name__ == '__main__':
-    unittest.main()

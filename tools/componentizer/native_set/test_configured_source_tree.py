@@ -112,7 +112,3 @@ class ConfiguredSourceTreeTests(unittest.TestCase):
             (build / 'unit.cmd').write_text('savedcmd := ' + shlex.join(argv) + '\n')
             with self.assertRaisesRegex(ValueError, 'saved source root'):
                 configured_command(build, Path('unit.cmd'), source_root=build / 'new')
-
-
-if __name__ == '__main__':
-    unittest.main()

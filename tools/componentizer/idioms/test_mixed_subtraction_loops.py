@@ -89,4 +89,3 @@ ret i64 {ct}
    records+=1
  summary=dict(lowered=len(valid),refused=len(refused),zero_forms=2,host_records=records,source_effects_retained=True,zero_path_preserved=True,kvm_execution_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary))
-if __name__=='__main__':main()

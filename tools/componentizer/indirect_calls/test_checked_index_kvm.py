@@ -119,7 +119,3 @@ def main():
         if label == 'no-boot':
             assert b'destructive kfunc calls require CAP_SYS_BOOT' in gzip.decompress((out/label/'verifier.log.gz').read_bytes())
         print(label+' KVM complete', flush=True)
-
-
-if __name__ == '__main__':
-    main()

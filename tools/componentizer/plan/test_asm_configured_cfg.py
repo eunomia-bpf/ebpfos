@@ -188,7 +188,7 @@ retq
                         source.replace('1: jmp 3f', '1: nop')):
             report, _=self.run_batch(control, 'declare i64 @leaf(i64)\n', ['leaf'])
             self.assertEqual(report['lifted'], 0, report)
-            self.assertIn('exception recovery required', report['functions'][0]['failure'])
+            self.assertIn('typed invalid-opcode exception context', report['functions'][0]['failure'])
 
     def test_configured_caller_register_facts_follow_selected_instructions(self):
         leaf='''.text
@@ -347,7 +347,7 @@ retq
         self.assertEqual(report['lifted'], 1, report)
         report, _=self.run_batch(source, 'declare i64 @leaf(i64)\n', ['leaf'], 1)
         self.assertEqual(report['lifted'], 0, report)
-        self.assertIn('TRAP', report['functions'][0]['failure'])
+        self.assertIn('typed invalid-opcode exception context', report['functions'][0]['failure'])
 
     def test_reachable_recovery_enters_the_original_shared_symbol_offset(self):
         source='''.section .fixup,"ax"
@@ -377,7 +377,7 @@ retq
         self.assertIn('-14', lowered)
         report, _=self.run_batch(source.replace('.long handler-.', '.long shared-.'), ir, ['leaf'])
         self.assertEqual(report['lifted'], 0, report)
-        self.assertIn('TRAP', report['functions'][0]['failure'])
+        self.assertIn('typed invalid-opcode exception context', report['functions'][0]['failure'])
 
     def test_recovery_reachability_includes_a_back_branch_into_the_body(self):
         source='''.section .fixup,"ax"
@@ -404,7 +404,7 @@ retq
         ir='declare i64 @leaf(ptr)\n!ebpfos.koperation.bindings=!{!0}\n!0=!{!"fault_mov64",i32 101}\n'
         report, _=self.run_batch(source, ir, ['leaf'])
         self.assertEqual(report['lifted'], 0, report)
-        self.assertIn('TRAP', report['functions'][0]['failure'])
+        self.assertIn('typed invalid-opcode exception context', report['functions'][0]['failure'])
 
     def test_two_fault_sites_enter_different_offsets_of_one_shared_symbol(self):
         source='''.section .fixup,"ax"
@@ -488,7 +488,3 @@ ret i64 %r
                         'xorq %rdi,%rdi\n'+template):
             report, _=self.run_batch(source, call_ir(control), ['leaf1','leaf2'], 1)
             self.assertEqual(report['lifted'], 0, report)
-
-
-if __name__ == '__main__':
-    unittest.main()

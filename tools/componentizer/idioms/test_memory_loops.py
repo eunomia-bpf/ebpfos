@@ -164,7 +164,3 @@ int main(void) {
         assert outputs == ['HOST_MEMORY cases=33922 PASS\n'] * 3, outputs
         print('host_byte_semantics PASS', flush=True)
         print('late_O2_memory_loops BPF_CODEGEN_PASS', flush=True)
-
-
-if __name__ == '__main__':
-    main()

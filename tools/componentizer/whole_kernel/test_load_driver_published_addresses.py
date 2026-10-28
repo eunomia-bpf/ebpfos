@@ -32,5 +32,3 @@ __attribute__((noinline)) unsigned long unrelated(void *p __attribute__((btf_dec
     if label=='after':assert 'load volatile i64'in body and 'inttoptr i64'in body
   if name!='address':assert bodies['before']==bodies['after'],name
  print('3 parameter roles,6 independent body diffs;existing address bits change only the caller,ordinary/unrelated tags stay unchanged')
-
-if __name__=='__main__':main()

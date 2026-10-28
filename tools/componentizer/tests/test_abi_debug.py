@@ -1,5 +1,7 @@
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
-"""Check real LLVM BTF emission for a compiler-generated result parameter."""
+"""Check LLVM BTF linkage repair while retaining source debug locations."""
 import argparse
 from pathlib import Path
 import struct
@@ -7,7 +9,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
-from test_elf_types import sections, FIXED, VARIABLE
+from tools.componentizer.tests.test_elf_types import sections, FIXED, VARIABLE
 
 
 def run(*args):
@@ -55,7 +57,6 @@ def function_linkages(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plugin", type=Path, required=True)
-    parser.add_argument("--abi-plugin", type=Path, required=True)
     parser.add_argument("--subprogram-plugin", type=Path)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="abi-debug-") as directory:
@@ -76,18 +77,16 @@ __attribute__((noinline)) long original_global(long x) {
         scratch.value += i;
     return inherited_local(scratch.value) + state.value;
 }
-static __attribute__((noinline)) struct pair pair_result(long x) {
-    return (struct pair){x + 1, x * 2};
+static __attribute__((noinline)) long pair_result(long x) {
+    return (x + 1) ^ (x * 2);
 }
 __attribute__((section("syscall"))) long entry(long x) {
-    struct pair result = pair_result(x);
-    return result.value + result.status + original_global(x);
+    return pair_result(x) + original_global(x);
 }
 ''')
         run("clang", "-O1", "-g", "-emit-llvm", "-c", source, "-o", out / "source.bc")
-        run("opt", "-load-pass-plugin=" + str(args.abi_plugin.resolve()),
-            "-internalize-public-api-list=entry",
-            "-passes=internalize,ebpfos-pack-defined-return,verify", out / "source.bc", "-o", out / "control.bc")
+        run("opt", "-internalize-public-api-list=entry",
+            "-passes=internalize,verify", out / "source.bc", "-o", out / "control.bc")
         run("opt", "-load-pass-plugin=" + str(args.plugin.resolve()),
             "-passes=ebpfos-abi-debug,verify", out / "control.bc", "-o", out / "named.bc")
         run("opt", "-load-pass-plugin=" + str(args.plugin.resolve()),
@@ -99,15 +98,13 @@ __attribute__((section("syscall"))) long entry(long x) {
         assert "ignoring invalid debug info" not in described.stderr
         assert "DICompileUnit not listed" not in described.stderr
         flags = run('llvm-config', '--cxxflags', '--ldflags', '--libs', 'core', 'irreader').stdout.split()
-        run('clang++', ROOT / 'tools/componentizer/tests/test_abi_debug_ir.cpp',
-            '-o', out / 'inspect-ir', *flags, '-Wl,-z,defs')
+        shutil.copy2(build('tests/test_abi_debug_ir.cpp'), out / 'inspect-ir')
         run(out / 'inspect-ir', out / 'named.bc')
         run(out / 'inspect-ir', out / 'control.bc', '--record-linkage')
         for name in ("control", "named", "twice"):
             run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj", out / (name + ".bc"),
                 "-o", out / (name + ".o"))
-        # Return packing now names and tracks its result parameter at origin.
-        # The late ABI pass still repairs private/global callable visibility.
+        # Linkage repair keeps all existing source parameters and locations.
         assert not missing_parameters(out / "control.o")
         assert not missing_parameters(out / "named.o")
         assert function_linkages(out / "control.o")["original_global"] == 1
@@ -136,7 +133,3 @@ __attribute__((section("syscall"))) long entry(long x) {
             for name, (header, data) in control.items():
                 if header[2] & 4: assert data == finalized[name][1]
         print("producer result argument named; private/global BTF matches callable visibility; idempotent; executable bytes unchanged")
-
-
-if __name__ == "__main__":
-    main()

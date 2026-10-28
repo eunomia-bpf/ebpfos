@@ -63,4 +63,3 @@ unsigned scope_contract(struct cell *p T) { return contextual(p); }
   if arm=='after':
    run('repeat',['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',out,'-o',a.out/'repeat.bc']);run('repeat-equal',['llvm-diff-18',out,a.out/'repeat.bc'])
  (a.out/'summary.json').write_text(json.dumps(rows,indent=2));print('paired cases',len(rows),flush=True)
-if __name__=='__main__':main()

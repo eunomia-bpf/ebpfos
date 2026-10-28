@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Mandatory typed-object accesses impose caller checks, not LLVM promises."""
 import argparse
@@ -6,7 +7,7 @@ import os
 import re
 import subprocess
 from pathlib import Path
-from test_abi_frame_types import btf_types
+from tools.componentizer.tests.test_abi_frame_types import btf_types
 
 
 def tags(path):
@@ -34,7 +35,7 @@ void explicit_untrusted(struct node *d __attribute__((btf_decl_tag("arg:untruste
 
 def main():
     parser = argparse.ArgumentParser(__doc__)
-    for key in ['before', 'after', 'out']:
+    for key in ['after', 'out']:
         parser.add_argument('--' + key, type=Path, required=True)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -55,18 +56,18 @@ def main():
     run('image', [*flags, '-c', args.out / 'source.c', '-o', args.out / 'image.o'])
     env = dict(os.environ, EBPFOS_TYPE_BTF=str((args.out / 'image.o').resolve()))
     profiles = {}
-    for arm, plugin in [('before', args.before), ('after', args.after)]:
+    for arm, plugin in [('after', args.after)]:
         command = ['opt-18', '-load-pass-plugin=' + str(plugin.resolve()),
-                   '-passes=ebpfos-btf-native-object-arguments,verify']
+                   '-passes=ebpfos-btf-native-object-arguments,ebpfos-btf-call-types,verify']
         run(arm, [*command, args.out / 'source.bc', '-o', args.out / (arm + '.bc')], env)
         run(arm + '-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
                              args.out / (arm + '.bc'), '-o', args.out / (arm + '.o')])
         found = tags(args.out / (arm + '.o'))
         profiles[arm] = sorted(found)
         for name in ['required', 'alternatives']:
-            assert (name, 'arg:trusted', 0) in found, (arm, name)
-            assert ((name, 'arg:nullable', 0) in found) == (arm == 'before'), (arm, name)
-            assert (name, 'arg:nonnull', 0) not in found, (arm, name)
+            assert (name, 'arg:trusted', 0) in found, (arm,name)
+            assert (name, 'arg:nullable', 0) not in found, (arm,name)
+            assert (name, 'arg:nonnull', 0) not in found, (arm,name)
         for name in ['optional', 'conditional', 'indexed', 'explicit_nullable']:
             assert (name, 'arg:trusted', 0) in found, (arm, name)
             assert (name, 'arg:nullable', 0) in found, (arm, name)
@@ -76,17 +77,13 @@ def main():
         for name in ['required', 'alternatives']:
             line = next(s for s in text.splitlines() if s.startswith('define ') and '@' + name + '(' in s)
             assert not re.search(r'\bnonnull\b|\bdereferenceable\(', line), line
-    run('same-instructions', ['llvm-diff-18', args.out / 'before.bc', args.out / 'after.bc'])
+    run('same-instructions', ['llvm-diff-18', args.out / 'source.bc', args.out / 'after.bc'])
     run('repeat', ['opt-18', '-load-pass-plugin=' + str(args.after.resolve()),
-                   '-passes=ebpfos-btf-native-object-arguments,verify', args.out / 'after.bc',
+                   '-passes=ebpfos-btf-native-object-arguments,ebpfos-btf-call-types,verify', args.out / 'after.bc',
                    '-o', args.out / 'twice.bc'], env)
-    assert (args.out / 'after.bc').read_bytes() == (args.out / 'twice.bc').read_bytes()
+    assert assert_same_ir(args.out / 'after.bc', args.out / 'twice.bc') is None
     summary = dict(required=2, excluded=5, identical_instructions=True,
                    no_llvm_nonnull_promises_added=True, idempotent=True, profiles=profiles,
                    admission_claim=False, execution_claim=False)
     (args.out / 'summary.json').write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

@@ -1,3 +1,5 @@
+from tests.compiler.ir import assert_same_ir
+from tests.compiler.run_case import helper_command
 #!/usr/bin/env python3
 """Compiler controls; execution is separately recorded by the KVM runner."""
 import argparse
@@ -20,7 +22,7 @@ def main():
     out = args.out.resolve()
     here = Path(__file__).resolve().parent
     def run(argv, **kwargs):
-        subprocess.run(list(map(str, argv)), check=True, **kwargs)
+        subprocess.run(helper_command(list(map(str, argv))), check=True, **kwargs)
     run(['python3', here/'test_callback_assembly.py', '--plugin', args.plugin,
          '--out', out/'callback-assembly'])
     def discover(stem):
@@ -33,7 +35,7 @@ def main():
         run(['opt', '-passes=verify', out/(stem+'.bc'), '-o', out/'before.bc'])
         run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
              '-passes=ebpfos-indirect-discovery,verify', out/(stem+'.bc'), '-o', out/'after.bc'], env=env)
-        assert (out/'before.bc').read_bytes() == (out/'after.bc').read_bytes()
+        assert assert_same_ir(out/'before.bc', out/'after.bc') is None
         return json.loads((out/(stem+'.json')).read_text())
     guarded = discover('guarded_copy_fixture')
     guarded_fields = {r['name']: r for r in guarded['fields']}
@@ -597,7 +599,7 @@ def main():
         for stem in ('fixture','indexed_fixture'):
             run([*final,'-mtriple=bpf',out/(stem+'-lowered.bc')])
         run([*final,out/'open_fixture-lowered.bc'])
-        rejected=subprocess.run([*final,'-mtriple=bpf',out/'open_fixture-lowered.bc'],
+        rejected=subprocess.run(helper_command([*final,'-mtriple=bpf',out/'open_fixture-lowered.bc']),
                                 stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
         assert rejected.returncode and 'unresolved indirect call target set before BPF code generation' in rejected.stderr
         assert 'unattributed_memory_writes' in rejected.stderr
@@ -748,7 +750,3 @@ def main():
         assert observed_graph[observed_sites['null_condition']['specialization']]['callees']==['target']
         assert observed_graph[observed_sites['dynamic_condition']['specialization']]['indirect_sites']==1
     print('Direct dispatch/singleton; both target closures; singleton preserves address observation; open writes refused: pass')
-
-
-if __name__ == '__main__':
-    main()

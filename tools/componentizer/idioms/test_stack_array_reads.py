@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Private indexed loads retain their selected bytes, without pointer OR."""
 import argparse
@@ -37,7 +38,7 @@ def main():
     assert 'finite_stack_reads array_selected reads=1' in (a.out / 'after.log').read_text()
     assert 'array.read.value' not in before and 'array.read.value' in after
     run('repeat', [*opt, a.out / 'after.bc', '-o', a.out / 'twice.bc'])
-    assert (a.out / 'after.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
+    assert assert_same_ir(a.out / 'after.bc', a.out / 'twice.bc') is None
     libraries = []
     for name in ('before', 'after'):
         text = run(name + '-host-ir', ['llvm-dis-18', a.out / (name + '.bc'), '-o', '-'])
@@ -92,11 +93,7 @@ def main():
     run('native', [*opt, a.out / 'native.bc', '-o', a.out / 'native-fixed.bc'])
     run('native-baseline', ['opt-18', '-passes=verify', a.out / 'native.bc',
                            '-o', a.out / 'native-baseline.bc'])
-    assert (a.out / 'native-fixed.bc').read_bytes() == (a.out / 'native-baseline.bc').read_bytes()
+    assert assert_same_ir(a.out / 'native-fixed.bc', a.out / 'native-baseline.bc') is None
     summary = dict(host_pairs=6144, differences=0, selected_load_only=True,
                    exclusions=8, idempotent=True, native_unchanged=True)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n'); print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

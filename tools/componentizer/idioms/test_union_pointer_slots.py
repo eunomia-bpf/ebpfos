@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Union pointer representations require a complete pointer view and unowned alternatives."""
 import argparse,json,os,struct,subprocess,sys
@@ -101,7 +102,7 @@ def main():
     for line in ir.splitlines():
         if line.startswith('define ') and any('@'+name+'(' in line for name in accepted):
             assert 'nonnull' not in line and 'dereferenceable' not in line,line
-    assert (a.out/'typed.bc').read_bytes()==(a.out/'twice.bc').read_bytes()
+    assert assert_same_ir(a.out/'typed.bc', a.out/'twice.bc') is None
     # Atomic pointer copies keep their original operations and do not gain
     # ordinary byte-memory writer requirements. LLVM-only: codegen is separate.
     (a.out/'atomic.c').write_text(SOURCE+r'''
@@ -125,4 +126,3 @@ void atomic_dest(const struct source *s,struct owned *d) { __atomic_store_n(&d->
                  volatile_operations_retained=True,idempotent=True,llvm_nonnull_added=False,
                  stock_admission_claim=False,kvm_execution_claim=False)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-if __name__=='__main__':main()

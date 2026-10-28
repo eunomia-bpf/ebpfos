@@ -43,7 +43,3 @@ def main():
             assert not site['resolved'] and site['targets'] == [], (name, site)
             assert reason in site['unknown_reasons'], (name, site)
     print(f'{len(known)} complete target sets, {len(unknown)} unresolved controls, unchanged IR: pass')
-
-
-if __name__ == '__main__':
-    main()

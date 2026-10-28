@@ -278,7 +278,3 @@ __attribute__((noinline)) struct pair tail_caller(u64 x) { return tail_target(x)
                    native_return_abi_unchanged=True)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

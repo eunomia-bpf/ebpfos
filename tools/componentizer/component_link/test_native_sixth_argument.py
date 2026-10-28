@@ -52,4 +52,3 @@ def main():
   run(name+'-same',['llvm-diff-18',d/'after.bc',d/'plugin.bc'])
  (o/'summary.json').write_text(json.dumps(dict(cases=rows,source_arguments_preserved=True,execution_claim=False),indent=2)+'\n')
  print(json.dumps(dict(cases=len(rows),successful_six_argument_cases=3,refusal_cases=5,pass_matches_CLI=8)))
-if __name__=='__main__':main()

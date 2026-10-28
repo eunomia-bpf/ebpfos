@@ -125,4 +125,3 @@ def main():
  run('repeat',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-code-address-arguments,verify',o/'after.bc','-o',o/'twice.bc'])
  run('idempotent',['llvm-diff-18',o/'after.bc',o/'twice.bc'])
  (o/'checks.json').write_text(json.dumps(checks,indent=2));print(json.dumps(dict(controls=len(checks)+1,host_pairs=8192,kvm_claim=False)))
-if __name__=='__main__':main()

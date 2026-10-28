@@ -2,8 +2,8 @@
 """Native pointer publication adds checked input requirements, never value facts."""
 import argparse, json, os, struct, subprocess
 from pathlib import Path
-from test_abi_frame_types import btf_types
-from test_elf_types import sections
+from tools.componentizer.tests.test_abi_frame_types import btf_types
+from tools.componentizer.tests.test_elf_types import sections
 
 SOURCE=r'''
 typedef unsigned long word;
@@ -74,5 +74,3 @@ def main():
                 source_bodies_and_executable_sections_unchanged=True,idempotent=True,
                 caller_values_not_promoted=True,paired_before=bool(a.before))
     (a.out/'checks.json').write_text(json.dumps(result));print(json.dumps(result))
-
-if __name__=='__main__':main()

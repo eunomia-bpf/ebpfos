@@ -114,7 +114,3 @@ struct item *next=p->next; return next ? consume(next) : 0; }}''', False),
                          original_instructions_equal=True))
     (out / 'controls.json').write_text(json.dumps(rows, indent=2) + '\n')
     print(json.dumps(dict(controls=len(rows), passed=len(rows))))
-
-
-if __name__ == '__main__':
-    main()

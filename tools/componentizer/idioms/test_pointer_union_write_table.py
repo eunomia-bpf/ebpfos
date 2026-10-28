@@ -87,7 +87,3 @@ void crossing_store(struct holder *p,struct node *v){*(struct node **)((char *)p
         writer.writeheader()
         writer.writerows(checks)
     print('POINTER_UNION_CONTROLS 11 errors=0 read_promotions=0 source_unchanged=1')
-
-
-if __name__ == '__main__':
-    main()

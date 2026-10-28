@@ -93,4 +93,3 @@ define i32 @bit_bounded_field(i32 %n) {
    assert [getattr(lib,n)(value)for lib in libs]==[expected,expected],(n,value)
    pairs+=1
  (a.out/'checks.json').write_text(json.dumps(checks));(a.out/'summary.json').write_text(json.dumps(dict(shape_controls=len(checks),host_pairs=pairs,idempotent=True,no_extra_runtime_checks=True)));print(json.dumps(dict(shape_controls=len(checks),host_pairs=pairs)))
-if __name__=='__main__':main()

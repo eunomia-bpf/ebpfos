@@ -126,7 +126,3 @@ unknown_message:
                 output = (ctypes.c_uint32*12)()
                 getattr(libraries[1], name)(*input_arrays, output, 17)
                 self.assertEqual(list(output)[4:8], [0]*4 if name=='rounds_dest0' else list(range(4, 8)))
-
-
-if __name__ == '__main__':
-    unittest.main()

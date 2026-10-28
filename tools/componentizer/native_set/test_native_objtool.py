@@ -39,7 +39,3 @@ class NativeObjtool(unittest.TestCase):
             (root/'.vmlinux.o.cmd').write_text('savedcmd_vmlinux.o := ld.lld-18 -r -o vmlinux.o input.a ; ./tools/objtool/objtool --orc --hacks="jump_label,noinstr" --link vmlinux.o\n')
             self.assertEqual(relink.configured_objtool_command(root, 'new.o'),
                 [str(root/'tools/objtool/objtool'), '--orc', '--hacks=jump_label,noinstr', '--link', 'new.o'])
-
-
-if __name__ == '__main__':
-    unittest.main()

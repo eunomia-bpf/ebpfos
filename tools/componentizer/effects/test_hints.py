@@ -143,7 +143,3 @@ def main():
         writer.writeheader()
         writer.writerows(results)
     print(json.dumps(dict(controls=len(results), kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

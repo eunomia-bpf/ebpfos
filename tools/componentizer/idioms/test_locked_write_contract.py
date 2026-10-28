@@ -32,4 +32,3 @@ def main():
    else:assert 'locked instruction has no exact scalar argument field' in r.stderr or 'closure has an unlifted instruction' in r.stderr,(name,r.stderr)
    print(name,'accepted' if accepted else 'refused')
  print('locked_write_contract_checks=4 failures=0')
-if __name__=='__main__':main()

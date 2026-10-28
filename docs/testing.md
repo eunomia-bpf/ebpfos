@@ -15,6 +15,17 @@ Set `PYTHON=/path/to/venv/bin/python` to use a virtual environment. Python tests
 are discovered by `pytest.ini`. LLVM pass tests use lit and FileCheck under
 `tests/compiler/`. To select a host case, use `python -m pytest PATH -k NAME`.
 
+Compiler helper cases are registered in `tests/compiler/cases.json` and run only
+by lit. Each lit case runs the helper's IR, ELF or native assertions and checks
+its completion with FileCheck. Shared fixtures build current compiler tools
+with LLVM 18, the kernel's libbpf headers and PIC libbpf. `LIT_JOBS` defaults to
+two to bound memory use. Historical comparisons require the original compiler
+and input; lit reports those cases as unsupported until supplied. Set
+`COMPILER_TEST_CONFIG=/path/to/compiler-inputs.json` to a JSON mapping from
+helper path to its complete argument list. Temporary `--out`/`--work` options
+are supplied if omitted. The current compiler is never used as a substitute
+for an archived baseline.
+
 `make kvm-test` needs `/dev/kvm`, QEMU, cpio and a static BusyBox. It reads an
 existing kernel image and writes serial output and results under
 `results/$(RUN_ID)/`. The default cases cover BusyBox, guest lifecycle, BPF load/run and
@@ -35,6 +46,8 @@ JSON mapping from test directory to its argument list using
 The selected case receives `--out` under the shared result directory. Other
 prepared cases retain their existing named options (`--build`, `--canonical`,
 `--btf`, `--types-plugin`, and so on); supply those inputs in the same JSON.
+Protocol-loop and type-authority controls under `tools/componentizer/tests/`
+use the same configuration, with keys matching their test directories.
 An omitted prepared case is reported as skipped. These cases neither replace
 nor rebuild the kernel image automatically.
 

@@ -55,4 +55,3 @@ int main(int argc,char **argv){struct bpf_object *o=bpf_object__open_file(argv[1
   assert (x['offset'],x['size'])==(('8','4')if x['function']=='remote_scalar'else('0','8')),x
  assert hashlib.sha256((a.out/'source.bc').read_bytes()).hexdigest()==digest
  print(json.dumps(dict(cases=len(cases),accepted=len(expected),refused=len(cases)-len(expected),unchanged_source=True,pointer_promotion=False)))
-if __name__=='__main__':main()

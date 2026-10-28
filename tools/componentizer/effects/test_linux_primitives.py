@@ -93,4 +93,3 @@ def main():
  with (r/'controls.csv').open('w') as f:
   writer=csv.DictWriter(f,fieldnames=rows[0].keys(),lineterminator='\n');writer.writeheader();writer.writerows(rows)
  print('Source protocol controls passed:',len(rows),flush=True)
-if __name__=='__main__':main()

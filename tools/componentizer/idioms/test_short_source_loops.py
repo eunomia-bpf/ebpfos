@@ -1,12 +1,13 @@
-#!/usr/bin/env python3
 """Finite source bounds below the old cutoff still need explicit progress."""
+
 from pathlib import Path
+
 import json
+
 import subprocess
+
 import sys
 
-before, after, out = map(Path, sys.argv[1:])
-out.mkdir(parents=True, exist_ok=True)
 source = '''
 typedef unsigned long word;
 #define N __attribute__((noinline))
@@ -27,8 +28,9 @@ N word unknown(const volatile unsigned char *p) {
 }
 N word one(const volatile unsigned char *p) {return *p;}
 '''
-(out/'source.c').write_text(source)
+
 commands = []
+
 def run(label, command):
     command = list(map(str, command))
     result = subprocess.run(command, capture_output=True, text=True)
@@ -37,20 +39,28 @@ def run(label, command):
     (out/'commands.json').write_text(json.dumps(commands, indent=2))
     result.check_returncode()
     return result.stdout
-run('source', ['clang-18', '-target', 'bpf', '-O1', '-g', '-fno-unroll-loops',
-               '-emit-llvm', '-c', out/'source.c', '-o', out/'source.bc'])
+
 rows = []
-for arm, plugin in [('before', before), ('after', after)]:
-    run(arm, ['opt-18', '-load-pass-plugin='+str(plugin),
-              '-passes=ebpfos-source-loop-iterators,verify', out/'source.bc', '-o', out/(arm+'.bc')])
-    ir = run(arm+'-ir', ['llvm-dis-18', out/(arm+'.bc'), '-o', '-'])
-    for name in ['four', 'eight', 'boundary', 'large', 'unknown', 'one']:
-        body = ir.split('@'+name+'(', 1)[1].split('\n}', 1)[0]
-        represented = 'call ptr @bpf_iter_num_next' in body
-        expected = name == 'large' or (arm == 'after' and name in ['four', 'eight', 'boundary'])
-        assert represented == expected, (arm, name, represented, body)
-        # Original volatile memory effects stay present in the same body.
-        assert body.count('load volatile i8') == 1, (arm, name, body)
-        rows.append(dict(arm=arm, function=name, represented=represented, pass_=True))
-(out/'summary.json').write_text(json.dumps(rows, indent=2))
-print(len(rows), 'short-source-loop controls passed')
+
+
+def main():
+    global after, arm, before, body, expected, ir, name, out, plugin, represented
+    before, after, out = map(Path, sys.argv[1:])
+    out.mkdir(parents=True, exist_ok=True)
+    (out/'source.c').write_text(source)
+    run('source', ['clang-18', '-target', 'bpf', '-O1', '-g', '-fno-unroll-loops',
+                   '-emit-llvm', '-c', out/'source.c', '-o', out/'source.bc'])
+    for arm, plugin in [('before', before), ('after', after)]:
+        run(arm, ['opt-18', '-load-pass-plugin='+str(plugin),
+                  '-passes=ebpfos-source-loop-iterators,verify', out/'source.bc', '-o', out/(arm+'.bc')])
+        ir = run(arm+'-ir', ['llvm-dis-18', out/(arm+'.bc'), '-o', '-'])
+        for name in ['four', 'eight', 'boundary', 'large', 'unknown', 'one']:
+            body = ir.split('@'+name+'(', 1)[1].split('\n}', 1)[0]
+            represented = 'call ptr @bpf_iter_num_next' in body
+            expected = name == 'large' or (arm == 'after' and name in ['four', 'eight', 'boundary'])
+            assert represented == expected, (arm, name, represented, body)
+            # Original volatile memory effects stay present in the same body.
+            assert body.count('load volatile i8') == 1, (arm, name, body)
+            rows.append(dict(arm=arm, function=name, represented=represented, pass_=True))
+    (out/'summary.json').write_text(json.dumps(rows, indent=2))
+    print(len(rows), 'short-source-loop controls passed')

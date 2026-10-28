@@ -64,7 +64,3 @@ def main():
         assert data['dependency_failures'] == expected, data
         assert not data['source_modified'] and not data['binding_failures']
         print(f'{name},{process.returncode},target-set-obligation', flush=True)
-
-
-if __name__ == '__main__':
-    main()

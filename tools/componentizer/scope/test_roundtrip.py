@@ -49,7 +49,3 @@ def main():
         writer = csv.writer(f, lineterminator='\n'); writer.writerow(['case', 'passed'])
         writer.writerows((name, int(condition)) for name, condition in conditions.items())
     print(json.dumps(dict(controls=len(conditions), passed=True, verifier_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

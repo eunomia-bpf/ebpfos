@@ -93,7 +93,3 @@ int main(void){unsigned long sum=0;for(unsigned x=0;x<10000;++x)sum+=root(x);pri
         writer = csv.DictWriter(stream, ['check', 'result'], lineterminator='\n')
         writer.writeheader();writer.writerows(checks)
     print(json.dumps(checks))
-
-
-if __name__ == '__main__':
-    main()

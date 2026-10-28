@@ -123,6 +123,3 @@ define i16 @partial(i64 %i) {
     summary = dict(host_paired_cases=cases, differences=0, field_widths=widths,
                    record_strides=[16, 24], exclusions=4, wrapped_cross_field_case=True)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n'); print(json.dumps(summary))
-
-
-if __name__ == '__main__': main()

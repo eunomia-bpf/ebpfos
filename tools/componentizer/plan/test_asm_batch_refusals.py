@@ -48,12 +48,13 @@ class BatchRefusals(unittest.TestCase):
                 self.assertEqual(row['refused_instruction'],
                                  {'opcode': opcode, 'prefixes': prefixes})
 
-    def test_decoder_exception_refusal(self):
+    def test_exception_instruction_needs_a_bound_descriptor(self):
         row = self.report('1: rdmsr\n2: retq', 'declare i64 @body(i32)',
             '.section __ex_table,"a",@progbits\n.balign 4\n'
             '.long 1b-.\n.long 2b-.\n.long 9\n')
         self.assertFalse(row['lifted'])
-        self.assertIn('type/data 9', row['decode_failure'])
+        self.assertEqual(row['decode_failure'], '')
+        self.assertIn('requires its image descriptor', row['failure'])
         self.assertEqual(row['refused_instruction'],
                          {'opcode': 'RDMSR', 'prefixes': 0})
 
@@ -71,7 +72,3 @@ class BatchRefusals(unittest.TestCase):
                 self.assertEqual(row['lifted'], lifted)
                 self.assertIn(reason, row['failure'])
                 self.assertNotIn('refused_instruction', row)
-
-
-if __name__ == '__main__':
-    unittest.main()

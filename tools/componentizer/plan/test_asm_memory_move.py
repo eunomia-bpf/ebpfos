@@ -1,3 +1,6 @@
+from tests.compiler.run_case import case_directory
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """Differentially check MC-lifted ordinary x86 memory stores."""
 from pathlib import Path
@@ -9,39 +12,39 @@ ROOT = Path(__file__).resolve().parents[3]
 SOURCE = ROOT / "tools/componentizer/plan/x86_ir_pass.cpp"
 IR = r'''
 target triple = "x86_64-pc-linux-gnu"
-define void @lift_reg32(ptr %p, i32 %n) {
+define void @lift_reg32(ptr align 4 %p, i32 %n) {
   call void asm sideeffect "movl $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i32 %n, ptr elementtype(i32) %p)
   ret void
 }
-define void @lift_reg64(ptr %p, i64 %n) {
+define void @lift_reg64(ptr align 8 %p, i64 %n) {
   call void asm sideeffect "movq $0,$1", "r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(i64 %n, ptr elementtype(i64) %p)
   ret void
 }
-define void @lift_imm32(ptr %p) {
+define void @lift_imm32(ptr align 4 %p) {
   call void asm sideeffect "movl $0,$1", "i,*m,~{dirflag},~{fpsr},~{flags}"(i32 42, ptr elementtype(i32) %p)
   ret void
 }
-define void @lift_imm64(ptr %p) {
+define void @lift_imm64(ptr align 8 %p) {
   call void asm sideeffect "movq $0,$1", "i,*m,~{dirflag},~{fpsr},~{flags}"(i64 -42, ptr elementtype(i64) %p)
   ret void
 }
-define void @lift_out32(ptr %p, i32 %n) {
+define void @lift_out32(ptr align 4 %p, i32 %n) {
   call void asm sideeffect "movl $1,$0", "=*m,r,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %p, i32 %n)
   ret void
 }
-define i32 @lift_tied32(ptr %p, i32 %n) {
+define i32 @lift_tied32(ptr align 4 %p, i32 %n) {
   %v = call i32 asm sideeffect "movl $0, $1", "=r,=*m,i,0,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %p, i32 0, i32 %n, ptr elementtype(i32) %p)
   ret i32 %v
 }
-define i64 @lift_tied64(ptr %p, i64 %n) {
+define i64 @lift_tied64(ptr align 8 %p, i64 %n) {
   %v = call i64 asm sideeffect "movq $0, $1", "=r,=*m,0,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 %n, ptr elementtype(i64) %p)
   ret i64 %v
 }
-define i32 @lift_tied_imm32(ptr %p, i32 %n) {
+define i32 @lift_tied_imm32(ptr align 4 %p, i32 %n) {
   %v = call i32 asm sideeffect "movl $2, $1", "=r,=*m,i,0,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %p, i32 -42, i32 %n, ptr elementtype(i32) %p)
   ret i32 %v
 }
-define i64 @lift_tied_imm64(ptr %p, i64 %n) {
+define i64 @lift_tied_imm64(ptr align 8 %p, i64 %n) {
   %v = call i64 asm sideeffect "movq $2, $1", "=r,=*m,i,0,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 42, i64 %n, ptr elementtype(i64) %p)
   ret i64 %v
 }
@@ -129,13 +132,12 @@ def run(*args, **kwargs):
 
 
 def main():
-    with tempfile.TemporaryDirectory(prefix="asm-memory-move-") as directory:
+    with case_directory() as directory:
         out = Path(directory)
         flags = subprocess.check_output(
             ["llvm-config", "--cxxflags", "--ldflags", "--libs",
              "core", "passes", "mc", "mcparser"], text=True).split()
-        run("clang++", "-fPIC", "-shared", SOURCE, "-o", out / "pass.so",
-            *flags, "-Wl,-z,defs")
+        shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), out / 'pass.so')
         (out / "native.ll").write_text(IR.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(IR)
         (out / "table.tsv").write_text("")
@@ -153,7 +155,7 @@ def main():
             "-passes=p-x86-lower,verify", "-S", out / "negative.ll", "-o",
             out / "negative-lifted.ll",
             env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
-        if (out / "negative-lifted.ll").read_text().count(" asm ") != 7:
+        if (out / "negative-lifted.ll").read_text().count(" asm ") != 3:
             raise RuntimeError("a guarded memory MOV form was lifted")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             out / "lifted.ll", "-o", out / "lifted.o")
@@ -163,7 +165,3 @@ def main():
         run("clang", "-O2", out / "harness.c", out / "native.o",
             out / "lifted.o", "-o", out / "compare")
         run(out / "compare")
-
-
-if __name__ == "__main__":
-    main()

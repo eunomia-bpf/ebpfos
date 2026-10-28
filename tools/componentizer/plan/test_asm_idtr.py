@@ -62,7 +62,3 @@ define void @probe(ptr %p) {{
         rows.append(dict(control=name, lowered=actual, expected=expected, writes_memory=storing))
     (out / 'rows.json').write_text(json.dumps(rows, indent=2) + '\n')
     print('PASS',len(rows),'descriptor MC/span/event controls; placeholder descriptors never loaded')
-
-
-if __name__ == '__main__':
-    main()

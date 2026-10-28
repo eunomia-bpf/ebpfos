@@ -52,4 +52,3 @@ def main():
    repeat=f/(arm+'-repeat.btf');run(mode+'-'+arm+'-repeat',[encoder,image,target,repeat]);assert repeat.read_bytes()==target.read_bytes()
    rows.append(dict(case=mode,arm=arm,typed_bindings=len(bound),bodies_equal=10,executed=False))
  (a.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
-if __name__=='__main__':main()

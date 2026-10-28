@@ -77,4 +77,3 @@ void (*exported_address)(struct cell *)=writer;
    for witness in ['range witness','global witness','bit witness']:assert witness in result
    run('idempotent',['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',output,'-o',a.out/'repeat.bc']);run('repeat-body',['llvm-diff-18',output,a.out/'repeat.bc'])
  (a.out/'summary.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(dict(paired_cases=len(rows),inlined_cases=len(positive),preserved_calls=len(negative),source_exports_preserved=True,write_declarations_retained=True,idempotent=True)))
-if __name__=='__main__':main()

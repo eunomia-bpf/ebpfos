@@ -135,7 +135,3 @@ def main():
     run(['llc-18', '-filetype=obj', current, '-o', out / 'source.o'])
     run(['clang-18', '-O2', '-no-pie', out / 'control.c', out / 'source.o', '-o', out / 'control'])
     print(run([out / 'control']).strip())
-
-
-if __name__ == '__main__':
-    main()

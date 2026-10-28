@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tests"))
 from test_abi_frame_types import btf_types
 from test_elf_types import sections
-from test_writable_record_arguments import SOURCE as RECORD_SOURCE
+from tools.componentizer.idioms.test_writable_record_arguments import SOURCE as RECORD_SOURCE
 SOURCE=RECORD_SOURCE+r'''
 struct slots { void *array[2]; void (*callback)(void); const char *name; };
 struct nested { unsigned count; struct slots slots; };
@@ -94,4 +94,3 @@ int main(int argc,char **argv) {
  run('check',[a.out.resolve()/'check',a.out/'source.bc',a.out/'unrelated-typed.bc',a.out/'wrong.bc',a.out/'atomic-typed.bc'])
  summary=dict(source_slot_contracts=len(WRITERS),exclusions=len(EXCLUDED),atomic_pointer_store_excluded_in_llvm=True,source_types_and_executable_bytes_retained=True,incompatible_pointee_rejected=True,idempotent=True,one_body_extraction_tested=True,llvm_nonnull_added=False,stock_admission_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-if __name__=='__main__':main()

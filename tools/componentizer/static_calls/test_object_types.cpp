@@ -1497,7 +1497,7 @@ int main(int argc,char **argv) {
   auto *variant=CloneFunction(defined,arguments);
   variant->setName("reduced_definition_without_native_func");
   variant->addFnAttr("ebpfos.specialization.source",defined->getName());
-  component_link::normalizePrivateParameters(*variant);
+  ::component_link::normalizePrivateParameters(*variant);
   if(variant->arg_size() || recovered.prototype(variant)!=recovered.prototype(defined))return 1;
   // Native imports retain a checked interface after their source body is
   // removed. Recover its complete contract in the source BTF ID space.

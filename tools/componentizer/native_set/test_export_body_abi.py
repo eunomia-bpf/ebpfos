@@ -456,7 +456,3 @@ unsigned long pointer_original(void *p) { return pointer_helper((struct pointer_
         print(json.dumps({'controls': len(checks), 'host_cases': 4096, 'complete_host_cases': 4096,
                           'aggregate_host_cases': 4096,
                           'status': 'PASS', 'checks': checks}, indent=2))
-
-
-if __name__ == '__main__':
-    main()

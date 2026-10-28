@@ -112,7 +112,3 @@ int main(void) {
                 run('clang', work / 'oracle.c', work / 'linked.bc', '-o', work / 'alias-oracle')
                 run(work / 'alias-oracle')
     print('LK_UNIT_POINTEES_HOST_PASS changed same-size fields, recursive pointees and array dimensions refused; matching layouts/typedef aliases pass 24 host comparisons; input order stable; cached inputs unchanged; KVM unmeasured')
-
-
-if __name__ == '__main__':
-    main()

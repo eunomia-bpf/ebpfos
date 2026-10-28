@@ -80,7 +80,3 @@ def main():
                             src, '-o', work/(str(shared)+'.o')], check=True)
         assert (work/'False.o').read_bytes() == (work/'True.o').read_bytes()
         print('PASS: observed unused-kind miss, stable unit bytes, retained changed metadata, identical full IR and BPF ELF')
-
-
-if __name__ == '__main__':
-    main()

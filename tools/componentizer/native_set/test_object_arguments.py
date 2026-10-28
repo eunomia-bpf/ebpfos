@@ -140,7 +140,3 @@ int main(void) { return 0; }
             else:
                 assert normalized(original) == normalized(transformed), label
             print(label + ' PASS', flush=True)
-
-
-if __name__ == '__main__':
-    main()

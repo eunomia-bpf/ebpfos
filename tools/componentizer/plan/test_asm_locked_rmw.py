@@ -86,6 +86,3 @@ puts("LOCKED_RMW_HOST_PASS ten operations x 100000 comparisons; both four-thread
                        '-S',out/'negative.ll','-o',out/'negative-out.ll',capture_output=True,text=True)
             assert 'unmapped=1' in result.stderr and 'lock addl' in (out/'negative-out.ll').read_text(),(name,result.stderr)
             print('LOCKED_RMW_UNSUPPORTED',name)
-
-
-if __name__=='__main__':main()

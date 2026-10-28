@@ -2,7 +2,7 @@
 """Keep generated global bodies distinct through checked provider imports."""
 import argparse,gzip,json,subprocess
 from pathlib import Path
-from test_packet_imports import META
+from tools.componentizer.component_link.test_packet_imports import META
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
@@ -84,5 +84,3 @@ int main(void){for(unsigned long i=0;i<4097;++i){unsigned long original=i*184467
   (d/'oracle.c').write_text(oracle);run(label+'-native-build',['clang-18','-Wno-override-module',d/'joined.bc',d/'oracle.c','-o',d/'native']);run(label+'-native-pairs',[d/'native'],label!='old')
   run(label+'-bpf',['llc-18','-mtriple=bpf','-mcpu=v4','-filetype=obj',d/'joined.bc','-o',d/'program.o'])
  (a.out/'summary.json').write_text(json.dumps(dict(controls=rows,host_return_and_memory_pairs=12291,previous_alias_mismatch_observed=True),indent=2));print(json.dumps(dict(controls=len(rows),host_pairs=12291)))
-
-if __name__=='__main__':main()

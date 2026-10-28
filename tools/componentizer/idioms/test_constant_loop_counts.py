@@ -42,5 +42,3 @@ class ConstantLoops(unittest.TestCase):
                 self.assertEqual(*[lib.early_exit(inputs) for lib in libraries])
                 self.assertEqual(*[lib.variable_loop(inputs,case%129) for lib in libraries])
                 self.assertEqual(*[lib.nested_fixed(inputs,case%17) for lib in libraries])
-
-if __name__=='__main__':unittest.main()

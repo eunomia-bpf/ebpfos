@@ -55,7 +55,3 @@ def main():
                          reason=report['entries'][0].get('reason', '')))
     (args.out/'controls.json').write_text(json.dumps(rows))
     print(json.dumps(dict(passed=True, controls=len(rows))))
-
-
-if __name__ == '__main__':
-    main()

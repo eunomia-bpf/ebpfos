@@ -26,7 +26,7 @@ class ConstantPointerOffsets(unittest.TestCase):
             subprocess.run(['opt-18','-passes=default<O2>,verify','-S',work/'lowered.ll','-o',work/'optimized.ll'],check=True,capture_output=True)
             constant=(work/'optimized.ll').read_text().split('@constant_loads()',1)[1].split('\n}',1)[0]
             self.assertIn('ret i32 23',constant)
-            self.assertNotIn('load ',constant)
+            self.assertNotRegex(constant, '(?m)^\\s*(?:%[^\\n=]+\\s*=\\s*)?load\\b')
             libraries=[]
             for name,source in [('original',HERE/'constant-pointer-offsets-fixture.ll'),('lowered',work/'lowered.ll')]:
                 subprocess.run(['clang-18','-shared','-fPIC','-O2',source,'-o',work/(name+'.so')],check=True,capture_output=True)
@@ -42,5 +42,3 @@ class ConstantPointerOffsets(unittest.TestCase):
                     expected=(address+(15 if condition else -17))&mask
                     for library in libraries:self.assertEqual(library.offset_phi(address,condition),expected)
                 for library in libraries:self.assertEqual(library.unknown_or(address),address|7)
-
-if __name__=='__main__':unittest.main()

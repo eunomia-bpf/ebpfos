@@ -133,7 +133,3 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     print(json.dumps(dict(controls=len(rows), source_inputs_unchanged=True, KVM_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

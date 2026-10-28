@@ -102,7 +102,3 @@ def main():
         writer.writeheader()
         writer.writerows(checks)
     print('Native-packet controls:', len(checks))
-
-
-if __name__ == '__main__':
-    main()

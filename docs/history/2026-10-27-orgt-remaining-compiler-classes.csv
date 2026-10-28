@@ -1,0 +1,8 @@
+area,failed,original_failed,original_timeout
+idioms,27,27,0
+native_set,8,8,0
+whole_kernel,3,3,0
+component_link,1,1,0
+plan,1,1,0
+ownership,1,1,0
+static_calls,1,0,1

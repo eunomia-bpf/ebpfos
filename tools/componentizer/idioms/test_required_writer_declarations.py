@@ -191,4 +191,3 @@ def main():
                  original_instructions_and_executable_bytes_retained=True,llvm_nonnull_added=False,
                  stock_admission_claim=False,kvm_execution_claim=False)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-if __name__=='__main__':main()

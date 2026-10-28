@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__idioms__test_shared_scalar_calls
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/idioms/test_shared_scalar_calls.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/idioms/test_shared_scalar_calls.py

@@ -159,7 +159,3 @@ def main():
         'stock_admission_attempted': False, 'kvm_execution_attempted': False}
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary, indent=2))
-
-
-if __name__ == '__main__':
-    main()

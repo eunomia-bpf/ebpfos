@@ -42,5 +42,3 @@ define {{i64,i8}} @read(i64 %previous) {{
             for kwargs in ({'bindings':False},{'sideeffect':False},{'prefix':'lock;'}, {'store':True}):
                 with self.subTest(segment=segment,**kwargs):
                     self.assertIn(' asm ',self.lower(segment,**kwargs))
-
-if __name__=='__main__':unittest.main()

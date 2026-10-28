@@ -45,7 +45,3 @@ class PointerInduction(unittest.TestCase):
                         buffer = (ctypes.c_ubyte*128)(*([0xa5]*128))
                         getattr(library, function)(ctypes.addressof(buffer)+8, length, value)
                         self.assertEqual(bytes(buffer), expected)
-
-
-if __name__ == '__main__':
-    unittest.main()

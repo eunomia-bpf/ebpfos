@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Stored callback bits retain logical types, effects and extracted call ABIs."""
 import argparse
@@ -68,7 +69,7 @@ def main():
            '-passes=ebpfos-scalar-arg-packets,verify']
     run('lower', [*opt, a.out / 'source.bc', '-o', a.out / 'fixed.bc'])
     run('repeat', [*opt, a.out / 'fixed.bc', '-o', a.out / 'twice.bc'])
-    assert (a.out / 'fixed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
+    assert assert_same_ir(a.out / 'fixed.bc', a.out / 'twice.bc') is None
     text = run('fixed-ir', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
     for name in ('save', 'field', 'selected', 'relay', 'chain', 'forward_selected'):
         assert 'scalar_tail' in definition(text, name), definition(text, name)
@@ -80,7 +81,7 @@ def main():
     assert 'call ptr @produce' in text and 'store ptr' in text and 'icmp eq ptr' in text
     run('native', ['clang-18', '-O2', '-g', '-emit-llvm', '-c', a.out / 'source.c', '-o', a.out / 'native.bc'])
     run('native-pass', [*opt, a.out / 'native.bc', '-o', a.out / 'native-fixed.bc'])
-    assert (a.out / 'native.bc').read_bytes() == (a.out / 'native-fixed.bc').read_bytes()
+    assert assert_same_ir(a.out / 'native.bc', a.out / 'native-fixed.bc') is None
     run('prepare', [a.units.resolve(), '--prepare', '--input', a.out / 'source.bc', '--out', a.out / 'prepared'])
     run('extract', [a.units.resolve(), '--input', a.out / 'prepared/linked.bc', '--out', a.out / 'units'])
     rows = list(csv.DictReader((a.out / 'units/functions-0.tsv').open(), delimiter='\t'))
@@ -171,7 +172,3 @@ declare !dbg !0 void @data_store(ptr "ebpfos.address.value"="code")
                    stale_data_pointer_descriptor_excluded=True, producer_effect_retained=True)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

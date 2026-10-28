@@ -32,4 +32,3 @@ def main():
    run(entry+'-'+arm+'-source',['llvm-diff-18',a.out/'source.bc',output,entry])
    rows.append(dict(function=entry,mode=arm,native_inputs=actual,expected_native_inputs=expected,source_body_equal=True,executed=False))
  (a.out/'checks.json.gz').write_bytes(gzip.compress(json.dumps(rows).encode()));print('Ten argument-producer controls pass; all original bodies unchanged; no execution claim.')
-if __name__=='__main__':main()

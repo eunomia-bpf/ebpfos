@@ -55,4 +55,3 @@ def main():
  assert hashlib.sha256((a.out/'source.bc').read_bytes()).hexdigest()==original
  result=dict(source_functions=12,new_representation_cases=5,unchanged_cases=7,old_declarations_retained=True,pointer_facts_unchanged=True,source_unchanged=True,idempotent=True)
  (a.out/'checks.json').write_text(json.dumps(result));print(json.dumps(result))
-if __name__=='__main__':main()

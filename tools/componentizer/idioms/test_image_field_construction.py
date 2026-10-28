@@ -95,7 +95,3 @@ void *integer_value(void) {
                    optional_postconditions_unchanged=True, read_promotions=0)
     (args.out / 'summary.json').write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

@@ -87,4 +87,3 @@ void record_ref(struct record*p){} void bits_ref(struct bits*p){}'''
  (a.out/'commands.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()))
  result=dict(cases=len(cases)+2,host_state_pairs=pairs,differences=0,target_field_accesses=accesses,repeat_unchanged=True)
  (a.out/'counts.json').write_text(json.dumps(result));print(json.dumps(result))
-if __name__=='__main__':main()

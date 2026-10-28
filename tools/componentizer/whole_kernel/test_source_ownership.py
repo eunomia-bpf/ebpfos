@@ -22,4 +22,3 @@ def main():
   refusal=subprocess.run([str(tool),str(broken)],capture_output=True)
   assert refusal.returncode!=0 and not refusal.stdout
  print('PASS: lazy ownership, external declarations, unknown ownership, unchanged input, malformed refusal')
-if __name__=='__main__':main()

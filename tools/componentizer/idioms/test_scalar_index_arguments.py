@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Source-width index ABI diagnostics. Whole-image admission belongs to WK."""
 import argparse
@@ -123,14 +124,10 @@ def main():
     native = a.out / 'native.bc'
     run('native-source', ['clang-18', '-O1', '-g', '-emit-llvm', '-c', source, '-o', native])
     run('native-pass', [*opt, native, '-o', a.out / 'native-fixed.bc'])
-    assert native.read_bytes() == (a.out / 'native-fixed.bc').read_bytes()
+    assert assert_same_ir(native, a.out / 'native-fixed.bc') is None
     summary = dict(host_pairs=checked, differences=0, source_widths=[8, 16, 32],
                    extracted_callers=3, unchanged_controls=3, idempotent=True,
                    native_unchanged=True, big_endian_fields=True,
                    execution='host diagnostic; not KVM evidence')
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

@@ -49,7 +49,3 @@ def main():
                 function.argtypes, function.restype = [ctypes.c_void_p], ctypes.c_int
                 assert function(None) == expected
     print('CALLER_CONTEXT_HOST_PASS shared compiled helper global/static, BPF codegen and four host result comparisons; KVM unmeasured')
-
-
-if __name__ == '__main__':
-    main()

@@ -54,4 +54,3 @@ ret i64 %q }
     changed=len(re.findall(r'mul i64',ir))
     (a.out/'summary.json').write_text(json.dumps(dict(cases=cases,differences=0,divisors=len(divisors),lowered=changed,unchanged_controls=5,bpf_divides_for_ten=0))+'\n')
     print('exact quotients',cases,'divisors',len(divisors),'lowered',changed,'controls5; no BPF DIV for /10')
-if __name__=='__main__':main()

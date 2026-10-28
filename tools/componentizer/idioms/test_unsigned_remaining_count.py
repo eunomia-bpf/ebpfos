@@ -198,5 +198,3 @@ def main():
     with (args.out/'controls.csv').open('w') as out:
         writer=csv.DictWriter(out,fieldnames=('case','expected','proved'));writer.writeheader();writer.writerows(rows)
     print('UNSIGNED_REMAINING_HOST cases='+str(len(rows))+' real=1 all_expected=1')
-
-if __name__=='__main__':main()

@@ -1,12 +1,14 @@
-#!/usr/bin/env python3
 """Closed record writers preserve code and explicit pointer contracts."""
+
 import argparse,json,re,subprocess
+
 from pathlib import Path
-p=argparse.ArgumentParser(description=__doc__)
-for name in ['before','after','out']:p.add_argument('--'+name,type=Path,required=True)
-a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
+
+commands=[]
+
 def run(label,args):
  q=subprocess.run(list(map(str,args)),capture_output=True,text=True);(a.out/(label+'.log')).write_text(q.stdout+q.stderr);commands.append(dict(label=label,argv=list(map(str,args)),rc=q.returncode));(a.out/'commands.json').write_text(json.dumps(commands,indent=2));assert not q.returncode,(label,q.stderr);return q.stdout+q.stderr
+
 source='''typedef unsigned long word; struct node {struct node *next;word value;};
 extern void effect(void);
 #define N __attribute__((noinline))
@@ -183,70 +185,92 @@ N word typed_numeric_caller(struct node *p,word x) {return loaded_clear(p,x);}
 N word typed_caller(struct node *p,word x) {return required(p,x);}
 N word typed_clear_caller(struct node *p,word x) {return zero_pointer(p,x);}
 '''
-(a.out/'source.c').write_text(source)
-run('compile',['clang-18','-O1','-g','-target','bpf','-fno-delete-null-pointer-checks','-fno-discard-value-names','-emit-llvm','-S',a.out/'source.c','-o',a.out/'source.ll'])
-text=(a.out/'source.ll').read_text();names=['required','read','volatile_read','after_call','branches','optional','conditional','loop','publish','child','explicit','unknown_tag','already_required','already_required_numeric','explicit_required','zero_extent','scalar','pointer_write','zero_pointer','integer_clear','partial_clear','sentinel','atomic_clear','conditional_clear','optional_clear','loaded_clear','const_clear','tagged_clear','qualified','fill_record','optional_fill','conditional_fill','dynamic_fill','empty_fill','alias_writer','alias_clear','alias_optional','alias_qualified','alias_live_pointer','union_writer','union_pointer','union_partial','numeric_read_write','integer_read_clear','volatile_read_clear','unused_pointer_read','atomic_read_clear','dereference_clear','pointee_write','pointee_atomic','escaping_read_clear','rebuild_read_clear','optional_read_clear','owned_numeric_read','const_numeric_read','rcu_numeric_read','copy_loaded_pointer','copied_choice','copied_constant_choice','copied_escape','copied_pointee_write','copied_atomic_origin','copied_atomic_store','copied_partial','copied_owned_slot','typed_numeric_caller','typed_caller','typed_clear_caller'];selected={'required','after_call','branches','zero_pointer','integer_clear','fill_record','alias_writer','alias_clear','loaded_clear','numeric_read_write','integer_read_clear','volatile_read_clear','unused_pointer_read'}
+
+names=['required','read','volatile_read','after_call','branches','optional','conditional','loop','publish','child','explicit','unknown_tag','already_required','already_required_numeric','explicit_required','zero_extent','scalar','pointer_write','zero_pointer','integer_clear','partial_clear','sentinel','atomic_clear','conditional_clear','optional_clear','loaded_clear','const_clear','tagged_clear','qualified','fill_record','optional_fill','conditional_fill','dynamic_fill','empty_fill','alias_writer','alias_clear','alias_optional','alias_qualified','alias_live_pointer','union_writer','union_pointer','union_partial','numeric_read_write','integer_read_clear','volatile_read_clear','unused_pointer_read','atomic_read_clear','dereference_clear','pointee_write','pointee_atomic','escaping_read_clear','rebuild_read_clear','optional_read_clear','owned_numeric_read','const_numeric_read','rcu_numeric_read','copy_loaded_pointer','copied_choice','copied_constant_choice','copied_escape','copied_pointee_write','copied_atomic_origin','copied_atomic_store','copied_partial','copied_owned_slot','typed_numeric_caller','typed_caller','typed_clear_caller']
+
+selected={'required','after_call','branches','zero_pointer','integer_clear','fill_record','alias_writer','alias_clear','loaded_clear','numeric_read_write','integer_read_clear','volatile_read_clear','unused_pointer_read'}
+
 self_selected={'self_link','self_scalar_target','self_pointer_target','self_volatile','self_address_bits','self_nested'}
-names+=sorted(self_selected|{'self_indexed','self_external','self_one_past','self_partial','self_owned','self_const','self_atomic','self_dereference','self_escape','self_optional','self_conditional'})
+
 literal_selected={'sentinel','literal_choice','literal_read_choice','literal_phi','literal_integer','literal_nested','literal_volatile'}
-names+=sorted(literal_selected-{'sentinel'}|{'literal_qualified','literal_owned','literal_rcu','literal_partial','literal_atomic','literal_optional','literal_conditional','literal_loaded','literal_deref'})
+
 untrusted_selected={'untrusted_copy','untrusted_volatile','untrusted_derived','untrusted_compare'}
+
 untrusted_controls=untrusted_selected|{'untrusted_deref','untrusted_escape','untrusted_partial','untrusted_atomic','untrusted_owned_slot','untrusted_const_slot','untrusted_owned_arg'}
-names+=sorted(untrusted_controls)
+
 padding_selected={'clear_padded_rcu','padding_rcu_nonzero_gap','padding_const_nonzero_gap','padding_owned_type_nonzero_gap'}
+
 padding_preserved={'padding_rcu','padding_const','padding_owned_type'}
+
 padding_controls=padding_selected|padding_preserved|{'clear_padded_owned_type','clear_padded_const','padding_cross','padding_rcu_partial','padding_rcu_nonzero','padding_deref','padding_negative','padding_packed'}
-names+=sorted(padding_controls)
+
 empty_selected={'empty_ctor','empty_rcu_ctor','empty_gap','empty_nested','empty_union_writer'}
+
 empty_preserved={'empty_zero','empty_numeric','empty_late'}
+
 empty_controls=empty_selected|empty_preserved|{'empty_const','empty_owned_member','empty_zero_array','empty_owned_slot','empty_nonzero_full','empty_live'}
-names+=sorted(empty_controls)
-# These are retained compiler profiles, not input pointer facts. The explicit
-# case has the same tags but no inferred-role marker; it must stay untouched.
-scopes={n:re.search(r'^define[^\n]*@'+n+r'\([^\n]*!dbg !(\d+)',text,re.M)[1]for n in names}
-for n in names:
- if n not in ['explicit','explicit_required','scalar','typed_caller','typed_clear_caller','typed_numeric_caller']:
-  text,c=re.subn(r'(^define[^\n]*@'+n+r'\(ptr)',r'\1 "ebpfos.typed.object"',text,flags=re.M);assert c==1,n
-for n,scope in scopes.items():
- if n=='scalar':continue
- tag='!900006'if n in ['typed_caller','typed_clear_caller','typed_numeric_caller']else'!900004'if n=='unknown_tag'else'!900005'if n in ['already_required','already_required_numeric','explicit_required']else'!900000'
- text,c=re.subn(r'(^!\d+ = !DILocalVariable\([^\n]*arg: 1, scope: !'+scope+r',[^\n]*)(\))$',r'\1, annotations: '+tag+r'\2',text,flags=re.M);assert c==1,n
-text+='\n!900000 = !{!900001,!900002}\n!900001 = !{!"btf_decl_tag",!"arg:trusted"}\n!900002 = !{!"btf_decl_tag",!"arg:nullable"}\n!900003 = !{!"btf_decl_tag",!"arg:readonly"}\n!900004 = !{!900001,!900002,!900003}\n!900005 = !{!900001}\n!900006 = !{!900001,!900007}\n!900007 = !{!"btf_decl_tag",!"arg:nonnull"}\n'
-# Untrusted addresses supply bits only. An additional ownership annotation,
-# use as a pointee, unknown escape or protected output slot stays excluded.
-for n in sorted(untrusted_controls):
- tag='!900010'if n=='untrusted_owned_arg'else'!900008'
- text,c=re.subn(r'(^!\d+ = !DILocalVariable\([^\n]*arg: 2, scope: !'+scopes[n]+r',[^\n]*)(\))$',r'\1, annotations: '+tag+r'\2',text,flags=re.M);assert c==1,n
-text+='\n!900008 = !{!900009}\n!900009 = !{!"btf_decl_tag",!"arg:untrusted"}\n!900010 = !{!900009,!900011}\n!900011 = !{!"btf_decl_tag",!"owned"}\n'
-(a.out/'input.ll').write_text(text);run('assemble',['llvm-as-18',a.out/'input.ll','-o',a.out/'input.bc']);(a.out/'members').write_text('\n'.join(names)+'\n')
-for n in names:run('extract-'+n,['llvm-extract-18','--func='+n,a.out/'input.bc','-o',a.out/(n+'.bc')])
-(a.out/'units.tsv').write_text('function\tunit\n'+''.join(n+'\t'+str((a.out/(n+'.bc')).resolve())+'\n'for n in names))
-texts={};reports={}
-for arm,linker in [('before',a.before),('after',a.after)]:
- cmd=[linker.resolve(),'--compiled-units','--units',a.out/'units.tsv','--members',a.out/'members','--out',a.out/(arm+'.bc'),'--graph',a.out/(arm+'.tsv')]
- for n in names:cmd+=['--entry',n]
- log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M))
- expected=selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved|empty_selected|empty_preserved|{'already_required','already_required_numeric'}
- expected|={'dereference_clear','self_dereference','literal_deref'}
- if arm=='after':expected|={'copy_loaded_pointer','empty_live','literal_loaded','self_external','copied_choice'}
- assert reports[arm]==expected,(arm,reports[arm]^expected)
- texts[arm]=run(arm+'-ir',['llvm-dis-18',a.out/(arm+'.bc'),'-o','-'])
- # LLVM compares actual instruction operands, blocks, flags and attributes;
- # changed debug preconditions do not stand for an executable transformation.
-for n in names:
- if n in ['typed_caller','typed_clear_caller','typed_numeric_caller']:continue
- run('same-'+n,['llvm-diff-18',a.out/'before.bc',a.out/'after.bc',n])
+
+texts={}
+
+reports={}
+
 def body(ir,name):return re.search(r'^define[^\n]*@'+name+r'\([^\n]*\{\n(.*?)^}',ir,re.M|re.S)[1]
-assert '@required('not in body(texts['before'],'typed_caller')
-assert '@required('not in body(texts['after'],'typed_caller') and 'store i64'in body(texts['after'],'typed_caller')
-assert '@zero_pointer('not in body(texts['after'],'typed_clear_caller') and 'store ptr null'in body(texts['after'],'typed_clear_caller')
-assert '@loaded_clear('not in body(texts['after'],'typed_numeric_caller') and 'store ptr null'in body(texts['after'],'typed_numeric_caller')
-# Replay the actual compiled linker: no second strengthening or source rewrite.
-for n in names:run('again-extract-'+n,['llvm-extract-18','--func='+n,a.out/'after.bc','-o',a.out/('again-'+n+'.bc')])
-(a.out/'again-units.tsv').write_text('function\tunit\n'+''.join(n+'\t'+str((a.out/('again-'+n+'.bc')).resolve())+'\n'for n in names))
-cmd=[a.after.resolve(),'--compiled-units','--units',a.out/'again-units.tsv','--members',a.out/'members','--out',a.out/'again.bc','--graph',a.out/'again.tsv']
-for n in names:cmd+=['--entry',n]
-assert 'scalar_object_writer 'not in run('again',cmd)
-run('idempotent',['llvm-diff-18',a.out/'after.bc',a.out/'again.bc'])
-summary=dict(controls=len(names),new_address_copy_profiles=5,existing_profiles=len(reports['before']),after_profiles=len(reports['after']),excluded_profiles=len(names)-len(reports['after']),source_bodies_unchanged=len(names)-3,typed_caller_store_exposed=3,idempotent=1,llvm_pointer_facts_added=0)
-(a.out/'summary.json').write_text(json.dumps(summary,indent=2));print(summary)
+
+
+def main():
+    global a, arm, c, cmd, expected, linker, log, n, name, names, p, reports, scope, scopes, summary, tag, text, texts
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ['before','after','out']:p.add_argument('--'+name,type=Path,required=True)
+    a=p.parse_args()
+    a.out.mkdir(parents=True,exist_ok=True)
+    (a.out/'source.c').write_text(source)
+    run('compile',['clang-18','-O1','-g','-target','bpf','-fno-delete-null-pointer-checks','-fno-discard-value-names','-emit-llvm','-S',a.out/'source.c','-o',a.out/'source.ll'])
+    text=(a.out/'source.ll').read_text()
+    names+=sorted(self_selected|{'self_indexed','self_external','self_one_past','self_partial','self_owned','self_const','self_atomic','self_dereference','self_escape','self_optional','self_conditional'})
+    names+=sorted(literal_selected-{'sentinel'}|{'literal_qualified','literal_owned','literal_rcu','literal_partial','literal_atomic','literal_optional','literal_conditional','literal_loaded','literal_deref'})
+    names+=sorted(untrusted_controls)
+    names+=sorted(padding_controls)
+    names+=sorted(empty_controls)
+    scopes={n:re.search(r'^define[^\n]*@'+n+r'\([^\n]*!dbg !(\d+)',text,re.M)[1]for n in names}
+    for n in names:
+     if n not in ['explicit','explicit_required','scalar','typed_caller','typed_clear_caller','typed_numeric_caller']:
+      text,c=re.subn(r'(^define[^\n]*@'+n+r'\(ptr)',r'\1 "ebpfos.typed.object"',text,flags=re.M);assert c==1,n
+    for n,scope in scopes.items():
+     if n=='scalar':continue
+     tag='!900006'if n in ['typed_caller','typed_clear_caller','typed_numeric_caller']else'!900004'if n=='unknown_tag'else'!900005'if n in ['already_required','already_required_numeric','explicit_required']else'!900000'
+     text,c=re.subn(r'(^!\d+ = !DILocalVariable\([^\n]*arg: 1, scope: !'+scope+r',[^\n]*)(\))$',r'\1, annotations: '+tag+r'\2',text,flags=re.M);assert c==1,n
+    text+='\n!900000 = !{!900001,!900002}\n!900001 = !{!"btf_decl_tag",!"arg:trusted"}\n!900002 = !{!"btf_decl_tag",!"arg:nullable"}\n!900003 = !{!"btf_decl_tag",!"arg:readonly"}\n!900004 = !{!900001,!900002,!900003}\n!900005 = !{!900001}\n!900006 = !{!900001,!900007}\n!900007 = !{!"btf_decl_tag",!"arg:nonnull"}\n'
+    for n in sorted(untrusted_controls):
+     tag='!900010'if n=='untrusted_owned_arg'else'!900008'
+     text,c=re.subn(r'(^!\d+ = !DILocalVariable\([^\n]*arg: 2, scope: !'+scopes[n]+r',[^\n]*)(\))$',r'\1, annotations: '+tag+r'\2',text,flags=re.M);assert c==1,n
+    text+='\n!900008 = !{!900009}\n!900009 = !{!"btf_decl_tag",!"arg:untrusted"}\n!900010 = !{!900009,!900011}\n!900011 = !{!"btf_decl_tag",!"owned"}\n'
+    (a.out/'input.ll').write_text(text)
+    run('assemble',['llvm-as-18',a.out/'input.ll','-o',a.out/'input.bc'])
+    (a.out/'members').write_text('\n'.join(names)+'\n')
+    for n in names:run('extract-'+n,['llvm-extract-18','--func='+n,a.out/'input.bc','-o',a.out/(n+'.bc')])
+    (a.out/'units.tsv').write_text('function\tunit\n'+''.join(n+'\t'+str((a.out/(n+'.bc')).resolve())+'\n'for n in names))
+    for arm,linker in [('before',a.before),('after',a.after)]:
+     cmd=[linker.resolve(),'--compiled-units','--units',a.out/'units.tsv','--members',a.out/'members','--out',a.out/(arm+'.bc'),'--graph',a.out/(arm+'.tsv')]
+     for n in names:cmd+=['--entry',n]
+     log=run(arm,cmd);reports[arm]=set(re.findall(r'^scalar_object_writer (\S+) argument=0 extent=\d+ required=[01]$',log,re.M))
+     expected=selected|self_selected|literal_selected|untrusted_selected|padding_selected|padding_preserved|empty_selected|empty_preserved|{'already_required','already_required_numeric'}
+     expected|={'dereference_clear','self_dereference','literal_deref'}
+     if arm=='after':expected|={'copy_loaded_pointer','empty_live','literal_loaded','self_external','copied_choice'}
+     assert reports[arm]==expected,(arm,reports[arm]^expected)
+     texts[arm]=run(arm+'-ir',['llvm-dis-18',a.out/(arm+'.bc'),'-o','-'])
+    for n in names:
+     if n in ['typed_caller','typed_clear_caller','typed_numeric_caller']:continue
+     run('same-'+n,['llvm-diff-18',a.out/'before.bc',a.out/'after.bc',n])
+    assert '@required('not in body(texts['before'],'typed_caller')
+    assert '@required('not in body(texts['after'],'typed_caller') and 'store i64'in body(texts['after'],'typed_caller')
+    assert '@zero_pointer('not in body(texts['after'],'typed_clear_caller') and 'store ptr null'in body(texts['after'],'typed_clear_caller')
+    assert '@loaded_clear('not in body(texts['after'],'typed_numeric_caller') and 'store ptr null'in body(texts['after'],'typed_numeric_caller')
+    for n in names:run('again-extract-'+n,['llvm-extract-18','--func='+n,a.out/'after.bc','-o',a.out/('again-'+n+'.bc')])
+    (a.out/'again-units.tsv').write_text('function\tunit\n'+''.join(n+'\t'+str((a.out/('again-'+n+'.bc')).resolve())+'\n'for n in names))
+    cmd=[a.after.resolve(),'--compiled-units','--units',a.out/'again-units.tsv','--members',a.out/'members','--out',a.out/'again.bc','--graph',a.out/'again.tsv']
+    for n in names:cmd+=['--entry',n]
+    assert 'scalar_object_writer 'not in run('again',cmd)
+    run('idempotent',['llvm-diff-18',a.out/'after.bc',a.out/'again.bc'])
+    summary=dict(controls=len(names),new_address_copy_profiles=5,existing_profiles=len(reports['before']),after_profiles=len(reports['after']),excluded_profiles=len(names)-len(reports['after']),source_bodies_unchanged=len(names)-3,typed_caller_store_exposed=3,idempotent=1,llvm_pointer_facts_added=0)
+    (a.out/'summary.json').write_text(json.dumps(summary,indent=2))
+    print(summary)

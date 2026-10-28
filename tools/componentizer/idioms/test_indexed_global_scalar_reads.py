@@ -77,5 +77,3 @@ def main():
   else:assert 'call i64 @__ebpfos_read_64' not in body(ir,'record')
  summary=dict(selected_reads=expected,excluded=list(excluded)+['missing source','overlapping source','wide index'],source_indices_guards_stores_preserved=True,widths_and_volatility_preserved=True,idempotent=True,admission_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-
-if __name__=='__main__':main()

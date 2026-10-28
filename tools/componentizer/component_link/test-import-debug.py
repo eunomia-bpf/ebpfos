@@ -81,7 +81,3 @@ def main():
             lib.bpf_object__close(opened)
         assert (work / 'source.bc').read_bytes() == before
     print('LK_IMPORT_DEBUG_HOST_PASS module and cached-unit unresolved symbols stay ordinary; linked compiled providers preserve defined FUNC BTF and scalar prototype; objects open; KVM unmeasured')
-
-
-if __name__ == '__main__':
-    main()

@@ -71,5 +71,3 @@ int main(void){for(word i=0;i<257;i++)for(int d=-16;d<=16;d++)for(unsigned alias
     for arm in ['before','after']:
         run(arm+'-verify',['opt-18','-passes=verify',out/(arm+'.bc'),'-disable-output'])
     (out/'summary.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
-
-if __name__=='__main__':main()

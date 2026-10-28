@@ -146,7 +146,3 @@ void selected_global(void *frame,unsigned long n) {
     results.append(dict(case='conflicting-declaration', before=0, after=0))
     (out / 'summary.json').write_text(json.dumps(results, indent=2))
     print('SOURCE_ACCESS_STORAGE_CONTROLS', len(results), 'source/writer facts unchanged; repeat identical')
-
-
-if __name__ == '__main__':
-    main()

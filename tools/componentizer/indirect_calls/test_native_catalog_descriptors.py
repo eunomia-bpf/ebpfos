@@ -168,6 +168,3 @@ entry:
         assert result.returncode==2 and 'status upgrade requires' in result.stderr
         print(json.dumps(dict(controls=cases,native_candidate=1,source_exports=0,
                               effect_modes=effects,kvm=False,admitted=0)))
-
-
-if __name__=='__main__':main()

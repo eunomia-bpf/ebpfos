@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Local address copies need complete unowned source slots, never pointee trust."""
 import argparse,json,re,subprocess
@@ -84,7 +85,7 @@ def main():
   run('strip',['opt-18','-passes=strip,verify',a.out/'source.bc','-o',a.out/'stripped.bc'])
   for label,plugin in [('baseline',a.baseline_plugin),('repaired',a.plugin)]:
    run('stripped-'+label,['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-btf-read-chains,verify',a.out/'stripped.bc','-o',a.out/('stripped-'+label+'.bc')])
-  assert (a.out/'stripped-baseline.bc').read_bytes()==(a.out/'stripped-repaired.bc').read_bytes()
+  assert assert_same_ir(a.out/'stripped-baseline.bc', a.out/'stripped-repaired.bc') is None
   result=dict(counts=counts,missing_source_layout_excluded=True,stock_admission_claim=False)
   (a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result));return
  flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','analysis'],text=True).split()
@@ -107,4 +108,3 @@ def main():
  assert all(int(closed)==0 for n,total,closed in (line.split() for line in checked.splitlines()))
  result=dict(positive_slots=list(positive),excluded_graphs=list(excluded),missing_source_layout_excluded=True,stock_admission_claim=False)
  (a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
-if __name__=='__main__':main()

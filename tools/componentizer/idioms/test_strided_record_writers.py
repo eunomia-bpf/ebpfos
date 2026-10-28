@@ -87,4 +87,3 @@ def main():
     summary=dict(contracts=len(accepted),exclusions=len(excluded),original_ir_and_executable_bytes_unchanged=True,
         atomic_ordering_and_volatile_operations_retained=True,idempotent=True,kvm_execution_claim=False)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-if __name__=='__main__':main()

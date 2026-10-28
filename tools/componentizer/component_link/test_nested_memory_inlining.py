@@ -66,4 +66,3 @@ unsigned long (*exported_address)(struct cell *)=relay2;
    run('repeat',['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',out,'-o',b/'repeat.bc']);run('repeat-equal',['llvm-diff-18',out,b/'repeat.bc'])
   assert '@exported_address = 'in s and 'ptr @relay2'in s
  (b/'summary.json').write_text(json.dumps(rows,indent=2));print('nested memory controls',len(rows),'source exports preserved; final pass stable')
-if __name__=='__main__':main()

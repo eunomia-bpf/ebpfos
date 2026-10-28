@@ -42,7 +42,3 @@ def main():
     print(json.dumps(dict(controls=3, source_compatible_pairs=len(status),
                           status_witnesses=len(status), legacy_witnesses=0,
                           kvm=False, admitted=0)))
-
-
-if __name__ == '__main__':
-    main()

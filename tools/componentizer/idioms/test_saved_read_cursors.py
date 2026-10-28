@@ -48,4 +48,3 @@ def main():
  assert rows['after']['source_contract'][1]==0,rows['after']['source_contract']
  assert rows['after']['physical:source_contract']==[0],rows['after']['physical:source_contract']
  result=dict(positive=len(positive)+1,excluded=len(excluded)+1,rows=rows,scope='host source-use, slot-layout and inferred-extent ABI controls; no KVM claim');(a.out/'summary.json').write_text(json.dumps(result,indent=2));print(json.dumps(result))
-if __name__=='__main__':main()

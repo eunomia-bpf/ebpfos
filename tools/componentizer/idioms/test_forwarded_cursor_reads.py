@@ -49,4 +49,3 @@ def main():
  for n in ['forward_scalar','forward_pointer']:assert rows['after']['contract:'+n]==[1],(n,rows)
  for n in ['forward_word','forward_write','forward_stale','forward_narrow','forward_unknown','forward_explicit']:assert rows['after']['contract:'+n]==[0],(n,rows)
  result=dict(positive=len(positive)+4,excluded=len(negative)+11,rows=rows,scope='host closed-use and entry-profile controls; no execution claim');(a.out/'summary.json').write_text(json.dumps(result,indent=2));print(json.dumps(result))
-if __name__=='__main__':main()

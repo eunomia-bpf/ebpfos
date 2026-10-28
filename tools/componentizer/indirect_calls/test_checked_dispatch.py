@@ -245,7 +245,3 @@ ebpfos_native_proto_capture_original_assembly __attribute__((used)) = { &origina
         summary['absent_registration'] = {'advanced_calls': 0, 'advanced_addresses': 0}
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary, indent=2))
-
-
-if __name__ == '__main__':
-    main()

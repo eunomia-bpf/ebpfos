@@ -60,3 +60,12 @@ No kernel or verifier annotation changes. The final separate native/compiled
 KVM pair validates real/effective/saved UID/GID1000 and empty capability/group sets.
 The host-header build failure was neither a verifier refusal nor a credential
 permission failure; actual permission checks are exercised separately.
+
+## Pytest and lit fixture recurrence, 2026-10-27
+
+ORGT's shared fixture first selected stale kernel-tools BPF UAPI declarations:
+libbpf then failed on `BPF_MAP_TYPE_OPERATIONS`. Adding the raw kernel UAPI
+header exposed kernel annotations instead. The fixture now exports the selected
+`kernel/include/uapi/linux/bpf.h` with the kernel's own `headers_install.sh`
+before compiling libbpf. Both failed setup logs remain in `/var/tmp/orgt/`.
+These are host build failures, with no verifier or execution result.

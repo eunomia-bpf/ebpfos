@@ -41,7 +41,3 @@ def main():
         assert message(result.stdout) == failure, result.stdout
         print(result.stdout, end='')
     print('component diagnostic controls passed')
-
-
-if __name__ == '__main__':
-    main()

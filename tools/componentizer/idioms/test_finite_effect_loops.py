@@ -1,3 +1,5 @@
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """Host diagnostics: exact effects/order, conditional entry and unknown bounds."""
 import ctypes
@@ -15,8 +17,7 @@ class FiniteEffects(unittest.TestCase):
             work = Path(directory)
             flags = subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
                 '--libs', 'core', 'passes', 'analysis', 'transformutils', '--system-libs'], text=True).split()
-            subprocess.run(['clang++-18', '-shared', '-fPIC', HERE/'constant_loop_counts.cpp',
-                *flags, '-std=c++17', '-O2', '-o', work/'pass.so'], check=True)
+            shutil.copy2(build('idioms/constant_loop_counts.cpp', plugin=True), work / 'pass.so')
             subprocess.run(['clang-18', '-O2', '-emit-llvm', '-c',
                 HERE/'finite-effect-loops-fixture.c', '-o', work/'original.bc'], check=True)
             transformed = subprocess.run(['opt-18', '-load-pass-plugin='+str(work/'pass.so'),
@@ -97,6 +98,3 @@ exit:
                         values.append(getattr(library, function)(*args))
                     if function == 'atomic': self.assertEqual(*values)
                     self.assertEqual(*map(bytes, buffers))
-
-
-if __name__ == '__main__': unittest.main()

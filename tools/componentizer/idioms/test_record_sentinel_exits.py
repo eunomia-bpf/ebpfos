@@ -158,7 +158,3 @@ entry:
     result = dict(host_pairs=24576, negative_groups=len(controls)+len(chain_controls), modular_chained_fields=True, duplicate_cursor_exit=True, early_entry_exit=True, atomic_effects_preserved=True, idempotent=True, execution_claim=False)
     (a.out/'summary.json').write_text(json.dumps(result, indent=2))
     print(json.dumps(result))
-
-
-if __name__ == '__main__':
-    main()

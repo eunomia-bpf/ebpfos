@@ -157,7 +157,3 @@ def check(work, plugin):
     run('clang','-O2','-c',work/'lifted.bc','-o',work/'lifted.o')
     run('cc','-O2',work/'harness.c',work/'baseline.o',work/'lifted.o','-o',work/'compare')
     run(work/'compare')
-
-
-if __name__ == '__main__':
-    main()

@@ -102,7 +102,3 @@ def main():
     print(json.dumps(dict(status='PASS', source_cases=len(cases),
                           missing_source_controls=4*sum(c[-1] for c in cases),
                           no_pointer_authority=True)))
-
-
-if __name__ == '__main__':
-    main()

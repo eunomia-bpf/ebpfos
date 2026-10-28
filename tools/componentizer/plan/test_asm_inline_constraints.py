@@ -729,7 +729,7 @@ ret i64 %old
             self.assertNotIn('!ebpfos.koperation.func !',retained)
             self.assertNotIn('atomicrmw',retained)
 
-    def test_gs_load_preserves_requested_memory_clobbers(self):
+    def test_gs_loads_require_a_typed_machine_context(self):
         for bits,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):
             source=f'''@word = global i{bits} 0, section ".data..percpu", align 8, !ebpfos.percpu.gs-only !0
 @__per_cpu_offset = constant [2 x i64] zeroinitializer
@@ -739,11 +739,12 @@ define i{bits} @read() {{
 ret i{bits} %value
 }}'''
             lifted,_=self.lower(source,passes="p-x86-lower,verify")
-            self.assertNotIn('mov'+suffix+' %gs:',lifted)
-            self.assertIn('load volatile i'+str(bits),lifted)
-            self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
+            self.assertIn('mov'+suffix+' %gs:',lifted)
+            self.assertIn('segmented memory needs a typed machine context',lifted)
+            self.assertNotIn('load volatile',lifted)
+            self.assertNotIn('asm sideeffect "", "~{memory}"',lifted)
             precise,_=self.lower(source.replace('~{memory},',''),passes="p-x86-lower,verify")
-            self.assertNotIn('mov'+suffix+' %gs:',precise)
+            self.assertIn('mov'+suffix+' %gs:',precise)
             self.assertNotIn('asm sideeffect "", "~{memory}"',precise)
             for control in (source.replace('asm sideeffect','asm sideeffect unwind'),
                             source.replace('ret i'+str(bits)+' %value', 'ret i'+str(bits)+' %value').replace('(ptr elementtype(i'+str(bits)+') @word)','(ptr elementtype(i'+str(bits)+') @word) ["deopt"(i32 1)]')):
@@ -1296,8 +1297,11 @@ ret void
  call void asm sideeffect "lock orb $1,$0", "=*m,iq,*m,~{memory},~{flags}"(ptr elementtype(i8) @word,i8 %mask,ptr elementtype(i8) @word)
  ret void
  }'''
-        for replacement in ('@word = global [4 x i8] zeroinitializer, align 4',
-                            '@word = external global i32, align 4',
+        array,_=self.lower(baseline.replace(baseline.splitlines()[0],
+            '@word = global [4 x i8] zeroinitializer, align 4'))
+        self.assertNotIn('lock orb',array)
+        self.assertIn('atomicrmw volatile or',array)
+        for replacement in ('@word = external global i32, align 4',
                             '@word = global i32 undef, align 4',
                             '@word = global i32 0, align 1',
                             '@word = global ptr null, align 8',
@@ -1626,7 +1630,7 @@ ret void
                 self.assertIn('lock;',retained)
                 self.assertNotIn('atomicrmw',retained)
 
-    def test_indexed_gs_loads_keep_the_original_bounded_address(self):
+    def test_indexed_gs_loads_require_a_typed_machine_context(self):
         for bits,suffix in ((32,'l'),(64,'q')):
             source=f'''@table = global [2 x i{bits}] zeroinitializer, section ".data..percpu", align 8, !ebpfos.percpu.gs-only !0
 @__per_cpu_offset = global [4 x i64] zeroinitializer
@@ -1638,17 +1642,18 @@ define i{bits} @read(i64 %input) {{
 ret i{bits} %value
 }}'''
             lifted,_=self.lower(source)
-            self.assertNotIn(' asm ',lifted)
-            self.assertIn('@__ebpfos_percpu_table',lifted)
-            self.assertIn(f'load volatile i{bits}',lifted)
+            self.assertIn(' asm ',lifted)
+            self.assertIn('segmented memory needs a typed machine context',lifted)
+            self.assertNotIn('@__ebpfos_percpu_table',lifted)
+            self.assertNotIn('load volatile',lifted)
             signed=source.replace('%index=and i64 %input,1',
                     '%index=ashr i64 %input,63').replace(
                     f'%memory=getelementptr [2 x i{bits}],ptr @table,i64 0,i64 %index',
                     f'%middle=getelementptr [2 x i{bits}],ptr @table,i64 0,i64 1\n'
                     f'%memory=getelementptr i{bits},ptr %middle,i64 %index')
             signed_lifted,_=self.lower(signed)
-            self.assertNotIn(' asm ',signed_lifted)
-            self.assertIn('@__ebpfos_percpu_table',signed_lifted)
+            self.assertIn(' asm ',signed_lifted)
+            self.assertNotIn('@__ebpfos_percpu_table',signed_lifted)
             # No source bound or storage-identity fact may be manufactured.
             for control in (source.replace('and i64 %input,1','add i64 %input,0'),
                             source.replace('and i64 %input,1','and i64 %input,3'),
@@ -1658,7 +1663,7 @@ ret i{bits} %value
                 self.assertIn(' asm ',retained)
                 self.assertNotIn('@__ebpfos_percpu_table',retained)
 
-    def test_gs_stores_select_signed_immediates_or_full_width_registers(self):
+    def test_gs_stores_require_a_typed_machine_context(self):
         prefix='''@__per_cpu_offset = constant [4 x i64] zeroinitializer
 @word = global i64 0, section ".data..percpu", align 8, !ebpfos.percpu.gs-only !0
 !0 = !{}
@@ -1672,10 +1677,10 @@ call void asm sideeffect "movq $1,%gs:$0", "=*m,{constraint},~{{memory}},~{{flag
 ret void
 }}'''
                 lifted,_=self.lower(prefix+body)
-                self.assertNotIn('movq $1',lifted)
-                self.assertIn('store volatile i64 '+value+',',lifted)
-                self.assertIn('@__ebpfos_percpu_word',lifted)
-                self.assertIn('inttoptr (i64 8 to ptr)',lifted)
+                self.assertIn('movq $1',lifted)
+                self.assertIn('segmented memory needs a typed machine context',lifted)
+                self.assertNotIn('store volatile',lifted)
+                self.assertNotIn('@__ebpfos_percpu_word',lifted)
         for constraint,value in (('e','%x'),('e','2147483648'),('e','4294967295')):
             body=f'''define void @control(i64 %x) {{
 call void asm sideeffect "movq $1,%gs:$0", "=*m,{constraint},~{{flags}}"(ptr elementtype(i64) @word,i64 {value})
@@ -1703,7 +1708,7 @@ ret i8 %v
                     self.assertNotIn('asm sideeffect "'+operation,lifted)
                     self.assertIn(f'load volatile i{bits}',lifted)
                     self.assertIn('ptr %p, align 1',lifted)
-                    self.assertNotIn('store ',lifted)
+                    self.assertNotRegex(lifted, '(?m)^\\s*(?:%[^\\n=]+\\s*=\\s*)?store\\b')
                     for prefix in ('lock; ','%gs:'):
                         control=body.replace(operation+suffix+' ', 'lock; '+operation+suffix+' ') if prefix=='lock; ' else body.replace(',$1"',',%gs:$1"')
                         retained,_=self.lower(control)
@@ -1723,7 +1728,7 @@ ret void
             for control in (body.replace(instruction+' $2,$0','ud2'),):
                 retained,_=self.lower(control)
                 self.assertIn('=*rm',retained)
-                self.assertNotIn('store ',retained)
+                self.assertNotRegex(retained, '(?m)^\\s*(?:%[^\\n=]+\\s*=\\s*)?store\\b')
         # Constraint operand order differs from the original aggregate's
         # direct-result order; preserve both and store the indirect result.
         body='''define {i64,i8} @mixed(ptr %out,i64 %x) {
@@ -1749,10 +1754,10 @@ ret void
         retained,_=self.lower(body.replace(',0"(ptr elementtype(i64) %out,i64 %x)',
                                              '"(ptr elementtype(i64) %out)'))
         self.assertIn('=*rm',retained)
-        self.assertNotIn('store ',retained)
+        self.assertNotRegex(retained, '(?m)^\\s*(?:%[^\\n=]+\\s*=\\s*)?store\\b')
         retained,_=self.lower(body.replace('i64','i128'))
         self.assertIn('=*rm',retained)
-        self.assertNotIn('store ',retained)
+        self.assertNotRegex(retained, '(?m)^\\s*(?:%[^\\n=]+\\s*=\\s*)?store\\b')
 
     def test_cache_addresses_bind_descriptors_and_preserve_registers_and_flags(self):
         bindings='''!ebpfos.koperation.bindings = !{!0,!1,!2,!3,!4}
@@ -1771,8 +1776,8 @@ ret {{ptr,i64,i8}} %v
             self.assertNotIn(opcode+' 8',lifted)
             self.assertIn('getelementptr i8, ptr %p, i64 8',lifted)
             self.assertIn('i8 1',lifted)
-            self.assertNotIn('load ',lifted)
-            self.assertNotIn('store ',lifted)
+            self.assertNotRegex(lifted, '(?m)^\\s*(?:%[^\\n=]+\\s*=\\s*)?load\\b')
+            self.assertNotRegex(lifted, '(?m)^\\s*(?:%[^\\n=]+\\s*=\\s*)?store\\b')
             self.assertEqual(lifted.count('!ebpfos.koperation.func !'),1)
             for control in (body,body.replace('asm sideeffect','asm'),
                             body.replace(opcode+' 8',opcode+' %gs:8'),
@@ -2657,5 +2662,3 @@ ret i64 %v
                     self.assertNotIn('lock cmpxchgq',lifted)
                     self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
                 else:self.assertIn('asm sideeffect',lifted)
-
-if __name__=='__main__':unittest.main()

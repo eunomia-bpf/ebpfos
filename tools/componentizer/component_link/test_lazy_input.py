@@ -67,7 +67,3 @@ ret i64 %x }
             assert outputs[0] == outputs[1] == outputs[2], label
             assert bool(outputs[0][0]) == (label == 'invalid-alias'), label
             print(label, 'PASS')
-
-
-if __name__ == '__main__':
-    main()

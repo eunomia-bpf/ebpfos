@@ -119,4 +119,3 @@ define i64 @assembly(i64 %x) { %y = call i64 asm "", "=r,0"(i64 %x)
         assert [r['scope_body_without_narrowing']for r in records]==[True,False,False,False,False,True,False,False],records
         assert all(r['scope_record_status']=='absent'and r['verifier_scope_options']is None for r in records),records
     print('source NULL and conditional paths retained; scalar excluded; all candidate instructions unchanged; LLVM validation passed')
-if __name__=='__main__':main()

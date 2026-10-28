@@ -60,4 +60,3 @@ def main():
         run(case+'-plugin',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-native-kernel-globals,verify',d/'input.ll','-o',d/'compiler.bc'],0 if positive else -6,env)
         if positive:run(case+'-plugin-identical',['llvm-diff-18',d/'after.bc',d/'compiler.bc'])
     (a.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
-if __name__=='__main__':main()

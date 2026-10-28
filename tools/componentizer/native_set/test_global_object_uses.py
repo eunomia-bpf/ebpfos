@@ -106,4 +106,3 @@ extern void ordinary(void *);extern void *escaped;
     assert (bool(rows)==span),(label,rows)
     if span:assert len(rows)==1 and rows[0][0]=='writer' and rows[0][2:]==['64','8'],(label,rows)
     print(label+' PASS',flush=True)
-if __name__=='__main__':main()

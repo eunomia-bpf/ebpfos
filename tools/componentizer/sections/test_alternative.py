@@ -225,7 +225,3 @@ def main():
         run_aux_case(folder, plugin, 1)
         run_aux_case(folder, plugin, None)
     print("alt_instr single, nested, exception-spanning, and auxiliary selection native execution: match")
-
-
-if __name__ == "__main__":
-    main()

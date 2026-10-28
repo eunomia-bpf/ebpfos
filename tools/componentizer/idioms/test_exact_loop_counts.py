@@ -86,7 +86,3 @@ class ExactLoops(unittest.TestCase):
                 self.assertEqual(*map(bytes, buffers))
                 self.assertEqual(bytes(buffers[0])[8:8+count], bytes(data[:count]))
                 self.assertEqual(bytes(buffers[0])[:8]+bytes(buffers[0])[8+count:], bytes([0xa5]*(160-count)))
-
-
-if __name__ == '__main__':
-    unittest.main()

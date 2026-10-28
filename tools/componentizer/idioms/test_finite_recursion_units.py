@@ -47,4 +47,3 @@ __attribute__((noinline,visibility("hidden"))) uint64_t with_import(uint64_t x){
  with(a.out/'summary.csv').open('w',newline='')as f:
   writer=csv.DictWriter(f,fieldnames=['mode','root','helper_bodies','pairs','verdict']);writer.writeheader();writer.writerows(rows)
  print(json.dumps(dict(controls=len(rows),host_pairs=sum(x['pairs']for x in rows),source_signatures_preserved=True,helper_bodies_retained=True,kvm=False)))
-if __name__=='__main__':main()

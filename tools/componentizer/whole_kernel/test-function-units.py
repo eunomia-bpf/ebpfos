@@ -72,7 +72,3 @@ def main():
         run('clang', work / 'driver.c', closure['unit'], '-o', work / 'closure-oracle')
         run(work / 'closure-oracle')
     print('FUNCTION_UNITS_HOST_PASS alias canonicalization, one body/unit, full closure, three compiled calls, BPF codegen; 201 inputs per form; KVM unmeasured')
-
-
-if __name__ == '__main__':
-    main()

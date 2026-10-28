@@ -42,6 +42,3 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader(); writer.writerows(rows)
     print('storage variable cases=22 arms=44; conflicting contracts and allocations stay refused')
-
-if __name__ == '__main__':
-    main()

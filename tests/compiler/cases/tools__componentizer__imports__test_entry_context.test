@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__imports__test_entry_context
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/imports/test_entry_context.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/imports/test_entry_context.py

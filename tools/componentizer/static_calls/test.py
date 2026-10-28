@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Structured compiler controls; does not claim KVM execution."""
 import argparse
@@ -123,7 +124,7 @@ long empty_caller(long value) { return __SCT__empty(value); }
     run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
          '-passes=ebpfos-static-call-discovery,verify', out/'fixture.bc',
          '-o', out/'after.bc'], env=env)
-    assert (out/'before.bc').read_bytes() == (out/'after.bc').read_bytes()
+    assert assert_same_ir(out/'before.bc', out/'after.bc') is None
     records = {r['key']: r for r in json.loads((out/'discovery.json').read_text())['bindings']}
     known, unknown = records['__SCK__sample'], records['__SCK__open']
     assert {r['function'] for r in known['known_targets']} == {'target_add', 'target_xor'}
@@ -608,6 +609,3 @@ define void @copy_records() {
     assert {r['function'] for r in row['known_targets']}=={'first_target','second_target','stored_target'}
     assert 'unattributed_memory_writes' in row['unknown']
     print('Nested record/union initializer leaves and nested source stores retained: pass')
-
-if __name__ == '__main__':
-    main()

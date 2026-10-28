@@ -1,18 +1,28 @@
-#!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-2.0-only
 """One SysV forwarding family, including GP overflow and pointer side effects."""
+
 import argparse,json,os,subprocess
+
 from pathlib import Path
-p=argparse.ArgumentParser(__doc__)
-p.add_argument('--plugin',type=Path,required=True);p.add_argument('--forward-plugin',type=Path,required=True)
-p.add_argument('--out',type=Path,required=True);a=p.parse_args();w=a.out;w.mkdir(parents=True,exist_ok=True)
+
 commands=[]
+
 def run(name,argv,**kw):
     argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,**kw)
     (w/(name+'.log')).write_bytes(r.stdout+r.stderr)
     commands.append(dict(name=name,argv=argv,rc=r.returncode));(w/'commands.json').write_text(json.dumps(commands,indent=2))
     r.check_returncode();return r.stdout
-(w/'family.c').write_text(r'''
+
+
+def main():
+    global a, after, before, controls, empty, env, first, forward, input, k, name, original, p, packet, report, result, second, unchanged, v, w, x
+    p=argparse.ArgumentParser(__doc__)
+    p.add_argument('--plugin',type=Path,required=True)
+    p.add_argument('--forward-plugin',type=Path,required=True)
+    p.add_argument('--out',type=Path,required=True)
+    a=p.parse_args()
+    w=a.out
+    w.mkdir(parents=True,exist_ok=True)
+    (w/'family.c').write_text(r'''
 #include <stdarg.h>
 typedef unsigned long word;
 __attribute__((noinline)) word consume(unsigned n,va_list args){
@@ -50,7 +60,7 @@ void family(unsigned kind,word seed,word out[3]){
  }out[1]=sink;out[2]=seed;
 }
 ''')
-(w/'driver.c').write_text(r'''
+    (w/'driver.c').write_text(r'''
 #include <stdio.h>
 typedef unsigned long word;
 void family(unsigned,word,word *);
@@ -68,43 +78,38 @@ int main(void){word state=0x123456789abcdefUL,digest=0;unsigned pairs=0;
   digest=(digest^out[0]^out[1])*31; ++pairs;
  }printf("pairs=%u mismatches=0 digest=%lu\n",pairs,digest);return 0;}
 ''')
-(w/'native.def').write_text('NATIVE_FUNCTION(consume, consume, 0)\n')
-run('source',['clang-18','-O1','-g','-fno-semantic-interposition','-emit-llvm','-c',w/'family.c','-o',w/'source.bc'])
-run('lower',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-native-varargs,verify',w/'source.bc','-o',w/'packet.bc'],env={k:v for k,v in os.environ.items() if k!='EBPFOS_NATIVE_SET'})
-env={**os.environ,'EBPFOS_NATIVE_SET':str((w/'native.def').resolve())}
-forward=run('forward',['opt-18','-load-pass-plugin='+str(a.forward_plugin.resolve()),'-passes=ebpfos-native-forward-varargs,verify',w/'packet.bc','-o',w/'forwarded.bc'],env=env)
-packet=run('lowered-ir',['llvm-dis-18',w/'packet.bc','-o','-']).decode()
-assert 'sysv-x86_64-gp6-overflow8;0:i32;5:i64' in packet
-report=json.loads(forward);assert report['forwarded_calls']==9,report
-run('idempotence',['opt-18','-load-pass-plugin='+str(a.forward_plugin.resolve()),'-passes=ebpfos-native-forward-varargs,verify',w/'forwarded.bc','-o',w/'twice.bc'],env=env)
-assert json.loads((w/'idempotence.log').read_text())['forwarded_calls']==0
-first=run('first-ir',['llvm-dis-18',w/'forwarded.bc','-o','-']).decode().splitlines()[1:]
-second=run('twice-ir',['llvm-dis-18',w/'twice.bc','-o','-']).decode().splitlines()[1:]
-assert first==second
-(w/'empty.def').write_text('')
-empty=run('unregistered',['opt-18','-load-pass-plugin='+str(a.forward_plugin.resolve()),'-passes=ebpfos-native-forward-varargs,verify',w/'packet.bc','-o',w/'unregistered.bc'],env={**env,'EBPFOS_NATIVE_SET':str((w/'empty.def').resolve())})
-# Source inlining grants no native binding. Unknown ordinary consumers remain
-# present and must still pass the normal importer/linker, independently.
-assert json.loads(empty)['forwarded_calls']==9
-before=run('packet-ir',['llvm-dis-18',w/'packet.bc','-o','-']).decode()
-after=run('unregistered-ir',['llvm-dis-18',w/'unregistered.bc','-o','-']).decode()
-assert 'call i64 @consume' in after and 'call i64 @adjust' in after
-assert '.ksyms' not in after and 'ebpfos.native.entry' not in after
-# Ordinary functions without a prepared ABI witness remain byte-for-byte IR.
-run('unprepared',['opt-18','-load-pass-plugin='+str(a.forward_plugin.resolve()),'-passes=ebpfos-native-forward-varargs,verify',w/'source.bc','-o',w/'unprepared.bc'],env=env)
-original=run('source-ir',['llvm-dis-18',w/'source.bc','-o','-']).decode().splitlines()[1:]
-unchanged=run('unprepared-ir',['llvm-dis-18',w/'unprepared.bc','-o','-']).decode().splitlines()[1:]
-assert original==unchanged
-for name,input in [('original',w/'source.bc'),('forwarded',w/'forwarded.bc')]:
-    run(name+'-object',['llc-18','-filetype=obj',input,'-o',w/(name+'.o')])
-    run(name+'-link',['clang-18','-O2','-static',w/'driver.c',w/(name+'.o'),'-o',w/name])
-    run(name+'-host-diagnostic',[w/name])
-assert (w/'original-host-diagnostic.log').read_bytes()==(w/'forwarded-host-diagnostic.log').read_bytes()
-print('9 forwarding sites; 32768 host diagnostic pairs; missing bindings preserved; unprepared unchanged; idempotent')
-# Optimized Linux wrappers can be fastcc. Match the actual call convention;
-# inlining preserves it without guessing a native C call ABI. Recursive or
-# interposable bodies retain their original unresolved call boundaries.
-(w/'boundaries.ll').write_text(r'''
+    (w/'native.def').write_text('NATIVE_FUNCTION(consume, consume, 0)\n')
+    run('source',['clang-18','-O1','-g','-fno-semantic-interposition','-emit-llvm','-c',w/'family.c','-o',w/'source.bc'])
+    run('lower',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-native-varargs,verify',w/'source.bc','-o',w/'packet.bc'],env={k:v for k,v in os.environ.items() if k!='EBPFOS_NATIVE_SET'})
+    env={**os.environ,'EBPFOS_NATIVE_SET':str((w/'native.def').resolve())}
+    forward=run('forward',['opt-18','-load-pass-plugin='+str(a.forward_plugin.resolve()),'-passes=ebpfos-native-forward-varargs,verify',w/'packet.bc','-o',w/'forwarded.bc'],env=env)
+    packet=run('lowered-ir',['llvm-dis-18',w/'packet.bc','-o','-']).decode()
+    assert 'sysv-x86_64-gp6-overflow8;0:i32;5:i64' in packet
+    report=json.loads(forward)
+    assert report['forwarded_calls']==9,report
+    run('idempotence',['opt-18','-load-pass-plugin='+str(a.forward_plugin.resolve()),'-passes=ebpfos-native-forward-varargs,verify',w/'forwarded.bc','-o',w/'twice.bc'],env=env)
+    assert json.loads((w/'idempotence.log').read_text())['forwarded_calls']==0
+    first=run('first-ir',['llvm-dis-18',w/'forwarded.bc','-o','-']).decode().splitlines()[1:]
+    second=run('twice-ir',['llvm-dis-18',w/'twice.bc','-o','-']).decode().splitlines()[1:]
+    assert first==second
+    (w/'empty.def').write_text('')
+    empty=run('unregistered',['opt-18','-load-pass-plugin='+str(a.forward_plugin.resolve()),'-passes=ebpfos-native-forward-varargs,verify',w/'packet.bc','-o',w/'unregistered.bc'],env={**env,'EBPFOS_NATIVE_SET':str((w/'empty.def').resolve())})
+    assert json.loads(empty)['forwarded_calls']==9
+    before=run('packet-ir',['llvm-dis-18',w/'packet.bc','-o','-']).decode()
+    after=run('unregistered-ir',['llvm-dis-18',w/'unregistered.bc','-o','-']).decode()
+    assert 'call i64 @consume' in after and 'call i64 @adjust' in after
+    assert '.ksyms' not in after and 'ebpfos.native.entry' not in after
+    run('unprepared',['opt-18','-load-pass-plugin='+str(a.forward_plugin.resolve()),'-passes=ebpfos-native-forward-varargs,verify',w/'source.bc','-o',w/'unprepared.bc'],env=env)
+    original=run('source-ir',['llvm-dis-18',w/'source.bc','-o','-']).decode().splitlines()[1:]
+    unchanged=run('unprepared-ir',['llvm-dis-18',w/'unprepared.bc','-o','-']).decode().splitlines()[1:]
+    assert original==unchanged
+    for name,input in [('original',w/'source.bc'),('forwarded',w/'forwarded.bc')]:
+        run(name+'-object',['llc-18','-filetype=obj',input,'-o',w/(name+'.o')])
+        run(name+'-link',['clang-18','-O2','-static',w/'driver.c',w/(name+'.o'),'-o',w/name])
+        run(name+'-host-diagnostic',[w/name])
+    assert (w/'original-host-diagnostic.log').read_bytes()==(w/'forwarded-host-diagnostic.log').read_bytes()
+    print('9 forwarding sites; 32768 host diagnostic pairs; missing bindings preserved; unprepared unchanged; idempotent')
+    (w/'boundaries.ll').write_text(r'''
 target triple = "x86_64-pc-linux-gnu"
 declare i64 @consume(i32,ptr)
 define internal fastcc i64 @fast(ptr %p) #0 {
@@ -145,10 +150,10 @@ define i64 @root(ptr %p) {
 }
 attributes #0={"ebpfos.varargs"="sysv-x86_64-gp6-overflow8"}
 ''')
-controls=json.loads(run('boundaries',['opt-18','-load-pass-plugin='+str(a.forward_plugin.resolve()),'-passes=ebpfos-native-forward-varargs,verify',w/'boundaries.ll','-S','-o',w/'boundaries-after.ll'],env=env))
-assert controls['forwarded_calls']==1,controls
-assert sum(x.get('reason')=='recursive prepared variadic body' for x in controls['wrappers'])==4
-result=(w/'boundaries-after.ll').read_text()
-assert 'call fastcc i64 @fast' not in result
-assert 'call i64 @self' in result and 'call i64 @left' in result and 'call i64 @interposed' in result
-print('fastcc forwarded; self/mutual recursion and interposition preserved')
+    controls=json.loads(run('boundaries',['opt-18','-load-pass-plugin='+str(a.forward_plugin.resolve()),'-passes=ebpfos-native-forward-varargs,verify',w/'boundaries.ll','-S','-o',w/'boundaries-after.ll'],env=env))
+    assert controls['forwarded_calls']==1,controls
+    assert sum(x.get('reason')=='recursive prepared variadic body' for x in controls['wrappers'])==4
+    result=(w/'boundaries-after.ll').read_text()
+    assert 'call fastcc i64 @fast' not in result
+    assert 'call i64 @self' in result and 'call i64 @left' in result and 'call i64 @interposed' in result
+    print('fastcc forwarded; self/mutual recursion and interposition preserved')

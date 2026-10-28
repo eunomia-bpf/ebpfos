@@ -219,4 +219,3 @@ int main(int argc,char **argv) {
      bounded_returned_views_keep_existing_result_abi=True,unknown_negative_foreign_and_escaping_loops_excluded=True,
      source_types_and_instructions_retained=True,executable_bytes_unchanged=True,incompatible_source_type_rejected=True,literal_null_rejected=True,idempotent=True,llvm_nonnull_added=False,stock_admission_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-if __name__=='__main__':main()

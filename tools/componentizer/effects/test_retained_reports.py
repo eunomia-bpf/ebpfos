@@ -57,6 +57,3 @@ def main():
         with (out/'controls.csv').open('w')as stream:
             writer=csv.DictWriter(stream,fieldnames=rows[0],lineterminator='\n');writer.writeheader();writer.writerows(rows)
     print(json.dumps(dict(source_fixtures=len(rows),identical=sum(r['identical']for r in rows),kvm_runs=0)))
-
-
-if __name__=='__main__':main()

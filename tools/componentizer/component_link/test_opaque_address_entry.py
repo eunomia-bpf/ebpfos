@@ -82,4 +82,3 @@ def main():
   rows.append(dict(case=case,restored=accepted,status=root['status'],opaque_address_formals=root.get('opaque_identity_formals',''),refusal_keeps_module=unchanged,IR_verified=True,executed=False))
  with(a.out/'checks.csv').open('w',newline='')as f:c=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');c.writeheader();c.writerows(rows)
  print('Opaque address controls',len(rows),flush=True)
-if __name__=='__main__':main()

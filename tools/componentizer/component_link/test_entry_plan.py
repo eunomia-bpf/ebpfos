@@ -3,9 +3,13 @@
 import json,subprocess,sys,tempfile
 from pathlib import Path
 def main():
- tool,image=map(Path,sys.argv[1:]);checks=[]
+ tool=Path(sys.argv[1]);checks=[]
  with tempfile.TemporaryDirectory(prefix='entry-plan-') as directory:
   work=Path(directory)
+  image=work/'image.o'
+  (work/'image.c').write_text('struct uart_ops {void *a,*b,*c,*d;};\nstruct driver_ops {void *setup_irq,*release_irq,*setup_timer;};\nstruct driver_ops univ8250_driver_ops;\nstruct uart_ops wrong_layout;\nenum irqresult {IRQ_NONE,IRQ_HANDLED};\nvoid *serial8250_type(void *p){return p;}\nenum irqresult serial8250_interrupt(int n,void *p){return IRQ_HANDLED;}\nint serial8250_verify_port(void *p,void *q){return 0;}\nvoid serial8250_rpm_get(void *p){}\nint main(void){return 0;}\n')
+  subprocess.run(['clang-18','-g','-O0','-fno-eliminate-unused-debug-types','-fno-pie','-no-pie',work/'image.c','-o',image],check=True)
+  subprocess.run(['/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole','-J','--btf_features=var,global_var',image],check=True)
   (work/'members').write_text('serial8250_type\nserial8250_interrupt\nserial8250_verify_port\nserial8250_rpm_get\ninstall\n')
   (work/'fixture.ll').write_text('''target datalayout = "e-m:e-p:64:64-i64:64-n8:16:32:64-S128"
 %struct.uart_ops = type { ptr }
@@ -32,7 +36,7 @@ define void @install(ptr %destination, ptr %dynamic_source, ptr %callback) {
   records=[json.loads(line) for line in subprocess.check_output([str(tool.resolve()),str(work/'fixture.ll'),str(image.resolve()),str(work/'members')],text=True).splitlines()]
   def check(name,value):
    checks.append((name,int(bool(value))))
-   if not value:raise AssertionError(name)
+   if not value:raise AssertionError((name,records))
   table=[r for r in records if r['kind']=='entry' and r['holder']=='table']
   check('nested callback offsets',[(r['slot'],r['byte_offset']) for r in table]==[('index:0',0),('index:1.0',8),('index:1.1',16)])
   check('pointer result refused',all(not r['replacement_result_supported'] for r in table if r['function']=='serial8250_type'))
@@ -46,4 +50,3 @@ define void @install(ptr %destination, ptr %dynamic_source, ptr %callback) {
    check(kind+' retained',any(r['kind']==kind for r in records))
  print('check,pass')
  for name,value in checks:print(name+','+str(value))
-if __name__=='__main__':main()

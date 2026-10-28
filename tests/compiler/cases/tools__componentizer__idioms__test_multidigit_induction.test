@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__idioms__test_multidigit_induction
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/idioms/test_multidigit_induction.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/idioms/test_multidigit_induction.py

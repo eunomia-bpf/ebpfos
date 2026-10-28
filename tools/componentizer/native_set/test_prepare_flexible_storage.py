@@ -59,4 +59,3 @@ def main():
    if case=='fixed-tail':assert set(after)=={'one','narrow'}
    else:assert not after,(case,after)
  (a.out/'summary.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
-if __name__=='__main__':main()

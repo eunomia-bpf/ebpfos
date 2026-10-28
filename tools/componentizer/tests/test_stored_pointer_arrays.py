@@ -31,7 +31,7 @@ int main(void){return observe();}
 '''
 def main():
  p=argparse.ArgumentParser(description=__doc__)
- for name in ['before','after','before_check','check','pahole','out']:p.add_argument('--'+name.replace('_','-'),type=Path,required=True)
+ for name in ['after','check','pahole','out']:p.add_argument('--'+name.replace('_','-'),type=Path,required=True)
  a=p.parse_args();a.out.mkdir(exist_ok=True,parents=True);commands=[];rows=[]
  def run(label,cmd):
   cmd=list(map(str,cmd));q=subprocess.run(cmd,capture_output=True);commands.append(dict(label=label,argv=cmd,rc=q.returncode));(a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');(a.out/(label+'.log.gz')).write_bytes(gzip.compress(q.stdout+q.stderr));q.check_returncode();return q
@@ -49,7 +49,7 @@ def main():
   run(case+'-native',['clang-18','-O0','-g','-no-pie',d/'native.c','-o',d/'native'])
   run(case+'-btf',[a.pahole,'-J','--btf_features=var,global_var',d/'native'])
   run(case+'-source',['clang-18','-O1','-g','-target','bpf','-emit-llvm','-c',d/'source.c','-o',d/'source.bc'])
-  for arm,tool,check in [('before',a.before,a.before_check),('after',a.after,a.check)]:
+  for arm,tool,check in [('after',a.after,a.check)]:
    output=d/(arm+'.bc');q=run(case+'-'+arm+'-bind',[tool,d/'source.bc',d/'native',output]);bindings=json.loads(q.stdout);bound={x['symbol']for x in bindings if x['status']=='typed kernel symbol'}
    expected={'flat','matrix','boxed','nested','qualified','stable','aliases','mixed'}if arm=='after'else set()
    if case=='target-name':expected=set()
@@ -69,4 +69,3 @@ def main():
    rows.extend(dict(case=case,arm=arm,**x)for x in uses)
    rows.append(dict(case=case,arm=arm,function='storage',typed_bindings=len(bound),bodies_equal=len(names)))
  (a.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
-if __name__=='__main__':main()

@@ -72,4 +72,3 @@ def main():
  output,_=run('execute',[a.out/'control']);assert 'COMPLETE_CALLS,768,NULL_SOURCE_RETURNS,1,errors,0' in output,output
  (a.out/'summary.json').write_text(json.dumps(dict(complete_calls=768,null_source_returns=1,power_of_two_intervals=4,nonpower_refused=True,variable_start_refused=True)))
  print(output,end='')
-if __name__=='__main__':main()

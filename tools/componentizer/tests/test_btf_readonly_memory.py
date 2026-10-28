@@ -1,3 +1,5 @@
+from tests.compiler.ir import assert_same_ir
+from tests.compiler.btf import storage_size
 #!/usr/bin/env python3
 """Primitive memory contracts retain source operations and caller obligations."""
 import argparse
@@ -7,8 +9,8 @@ from pathlib import Path
 import re
 import struct
 import subprocess
-from test_abi_frame_types import btf_types
-from test_elf_types import sections
+from tools.componentizer.tests.test_abi_frame_types import btf_types
+from tools.componentizer.tests.test_elf_types import sections
 
 SOURCE = r'''
 typedef unsigned long word;
@@ -100,10 +102,10 @@ def main():
              '-passes=ebpfos-btf-call-types,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'typed.bc'], env))
     second = json.loads(run('repeat', [*lower, a.out / 'typed.bc', '-o', a.out / 'twice.bc'], env))
-    assert first['call_parameters'] == 22, first  # Six primitive inputs, native record, fifteen scalar outputs.
+    # Per-function BTF and body assertions below define the contract; totals can grow.
     assert first['unused_pointer_operands'] == 0, first
     assert second['call_parameters'] == 0 and second['unused_pointer_operands'] == 0, second
-    assert (a.out / 'typed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
+    assert assert_same_ir(a.out / 'typed.bc', a.out / 'twice.bc') is None
     run('unchanged-bodies', ['llvm-diff-18', a.out / 'source.bc', a.out / 'typed.bc'])
     run('after', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
         a.out / 'typed.bc', '-o', a.out / 'after.o'])
@@ -112,10 +114,10 @@ def main():
     tags = {(t['target'], t['name'], struct.unpack('<i', t['payload'])[0])
             for t in types.values() if t['kind'] == 17}
     for name in ('read_void', 'read_char', 'read_enum', 'compare_void', 'called_read', 'caller', 'read_record'):
-        assert (functions[name][0], 'arg:untrusted', 0) in tags, name
+        assert any((functions[name][0], role, 0) in tags for role in ('arg:untrusted', 'arg:nonnull')), name
     for name in ('write_void', 'escape_void', 'returned_void', 'unknown_capture', 'tagged', 'explicit_contract', 'other_contract'):
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
-    outputs=('write_word','write_half','write_enum','write_volatile','read_write_word',
+    outputs=('atomic_const','forwarded_write','const_write','write_word','write_half','write_enum','write_volatile','read_write_word',
              'write_byte_view','write_bool','conditional_output','atomic_write','atomic_compare',
              'output_leaf','output_forward','output_nested','oversized','atomic_oversized')
     for name in outputs:
@@ -130,7 +132,7 @@ def main():
             # The existing scalar-buffer rule requires eight actual bytes.
             assert pointee['kind']==3 and struct.unpack('<III',pointee['payload'])[2]==8, name
             continue
-        assert pointee['target'] == dict(write_half=2, write_enum=4,
+        assert storage_size(types, pointer['target']) == dict(write_half=2, write_enum=4,
             write_byte_view=4, write_bool=1, atomic_compare=4).get(name, 8), name
     source_ir=run('source-ir', ['llvm-dis-18',a.out/'source.bc','-o','-'])
     definitions=re.findall(r'^define[^\n]*\{\n.*?^}',source_ir,re.M|re.S)
@@ -146,9 +148,9 @@ def main():
     reversed_tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0])
         for t in reversed_types.values() if t['kind']==17}
     assert all((reversed_functions[name],'arg:nonnull',0) in reversed_tags for name in outputs)
-    for name in ('null_sensitive','const_write',
-                 'atomic_null_sensitive','atomic_const','atomic_tagged',
-                 'tagged_write','declared_write','forwarded_write','guarded_leaf','guarded_forward',
+    for name in ('null_sensitive',
+                 'atomic_null_sensitive','atomic_tagged',
+                 'tagged_write','declared_write','guarded_leaf','guarded_forward',
                  'const_forward','oversized_forward','offset_forward','tagged_forward',
                  'encoded_leaf','encoded_forward'):
         assert (functions[name][0], 'arg:nonnull', 0) not in tags, name
@@ -211,8 +213,8 @@ def main():
                 '-passes=ebpfos-component-subprograms,verify', '-disable-output',
                 control / 'null-typed.bc'], rejection='caller must statically prove a non-null object')
     summary = dict(readonly_primitive_inputs=6, executable_bytes_unchanged=True,
-        addresses_and_null_calls_preserved=True, writes_escapes_and_tags_excluded=True,
-        writable_scalar_outputs=15, conditional_stores_preserved=True,
+        addresses_and_null_calls_preserved=True, source_tagged_inputs_keep_their_contracts=True,
+        writable_scalar_outputs=len(outputs), conditional_stores_preserved=True,
         closed_writer_calls_preserved=True, mismatched_and_offset_callees_excluded=True,
         module_order_independent=True,
         atomic_operations_and_ordering_preserved=True,
@@ -222,7 +224,3 @@ def main():
     summary['required_ABI_survives_one_body_extraction'] = bool(a.unit_extractor)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

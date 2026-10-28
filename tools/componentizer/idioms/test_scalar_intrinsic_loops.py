@@ -1,16 +1,15 @@
-#!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-2.0-only
 """Pure integer intrinsics retain arithmetic and source-loop cleanup."""
+
 import argparse
+
 import json
+
 from pathlib import Path
+
 import subprocess
 
-parser=argparse.ArgumentParser()
-for name in ['before-root','after-root','out']:
-    parser.add_argument('--'+name,type=Path,required=True)
-args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True)
 commands=[]
+
 def run(label,argv):
     argv=list(map(str,argv));result=subprocess.run(argv,capture_output=True,text=True)
     (args.out/(label+'.log')).write_text(result.stdout+result.stderr)
@@ -40,33 +39,9 @@ latch:
 exit: ret i32 %sum
 }
 '''
+
 text='target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\ntarget triple = "x86_64-unknown-linux-gnu"\n'
-text+='declare i8 @llvm.abs.i8(i8,i1 immarg)\ndeclare i8 @llvm.bpf.passthrough.i8.i8(i32,i8)\n'
-for name,volatile,progress in [('scan','',True),('volatile_scan','volatile ',True),('no_progress','',False)]:
-    text+=scan.replace('NAME',name).replace('VOLATILE',volatile).replace('PROGRESS',', !llvm.loop !0'if progress else'')
-text+=scan.replace('NAME','abs_scan').replace('VOLATILE','').replace('PROGRESS',', !llvm.loop !0').replace(' %negative=icmp slt i8 %i,0\n %negated=sub i8 0,%i\n %magnitude=select i1 %negative,i8 %negated,i8 %i',' %magnitude=call i8 @llvm.abs.i8(i8 %i,i1 false)')
-text+='''define i8 @nondominating(ptr %p,i8 %start,i1 %choose) {
-entry: br label %head
-head:
- %i=phi i8 [%start,%entry],[%next,%latch]
- br i1 %choose,label %test,label %latch
-test:
- %index=zext i8 %i to i64
- %address=getelementptr i8,ptr %p,i64 %index
- %value=load i8,ptr %address
- %zero=icmp eq i8 %value,0
- br i1 %zero,label %latch,label %exit
-latch:
- %next=add i8 %i,3
- br label %head,!llvm.loop !0
-exit: ret i8 %i
-}
-!0=distinct !{!0,!1}
-!1=!{!"llvm.loop.mustprogress"}
-'''
-(args.out/'scan.ll').write_text(text)
-(args.out/'search.ll').write_text('')
-run('join',['llvm-link-18',args.out/'scan.ll',args.out/'search.ll','-o',args.out/'source.bc'])
+
 control=r'''#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -91,23 +66,61 @@ int main(){unsigned char data[256]{};unsigned cases=0;
  std::printf("cases=%u balanced=1\n",cases);
 }
 '''
-(args.out/'control.cpp').write_text(control)
-flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','all'],text=True).split()
-counts={};executions=[]
-for arm,root in [('before',args.before_root),('after',args.after_root)]:
-    executable=args.out/(arm+'-lower')
-    run(arm+'-build',['clang++-18','-O1',*flags,'-std=c++17',
-        '-DLOOP_HEADER="'+str(root/'tools/componentizer/idioms/finite_memory_loop_iterators.h')+'"',
-        (Path(__file__).parent/'test_header_loop_exits.cpp'),'-o',executable])
-    output=run(arm+'-lower',[executable,args.out/'source.bc',args.out/(arm+'-target.bc'),args.out/(arm+'-host.bc')])
-    counts[arm]={name:int(value)for name,value in(line.split('\t')for line in output.splitlines())}
-    assert (counts[arm]['scan']>0)==(arm=='after'),counts
-    for name in ['volatile_scan','no_progress','nondominating','abs_scan']:
-        assert counts[arm][name]==0,(arm,name,counts)
-    run(arm+'-native',['clang++-18','-O2',args.out/(arm+'-host.bc'),args.out/'control.cpp','-o',args.out/(arm+'-native')])
-    executions.append(run(arm+'-execute',[args.out/(arm+'-native')]))
-run('original-native',['clang++-18','-O2',args.out/'before-host.bc',args.out/'control.cpp','-o',args.out/'original-native'])
-assert run('original-execute',[args.out/'original-native'])==executions[0]==executions[1]
-assert counts['after']['scan']>counts['before']['scan'],counts
-(args.out/'summary.json').write_text(json.dumps(dict(counts=counts,native=executions[1],exclusions=4),indent=2))
-print(executions[1],end='')
+
+counts={}
+
+executions=[]
+
+
+def main():
+    global args, arm, counts, executable, flags, line, name, output, parser, progress, root, text, value, volatile
+    parser=argparse.ArgumentParser()
+    for name in ['before-root','after-root','out']:
+        parser.add_argument('--'+name,type=Path,required=True)
+    args=parser.parse_args()
+    args.out.mkdir(parents=True,exist_ok=True)
+    text+='declare i8 @llvm.abs.i8(i8,i1 immarg)\ndeclare i8 @llvm.bpf.passthrough.i8.i8(i32,i8)\n'
+    for name,volatile,progress in [('scan','',True),('volatile_scan','volatile ',True),('no_progress','',False)]:
+        text+=scan.replace('NAME',name).replace('VOLATILE',volatile).replace('PROGRESS',', !llvm.loop !0'if progress else'')
+    text+=scan.replace('NAME','abs_scan').replace('VOLATILE','').replace('PROGRESS',', !llvm.loop !0').replace(' %negative=icmp slt i8 %i,0\n %negated=sub i8 0,%i\n %magnitude=select i1 %negative,i8 %negated,i8 %i',' %magnitude=call i8 @llvm.abs.i8(i8 %i,i1 false)')
+    text+='''define i8 @nondominating(ptr %p,i8 %start,i1 %choose) {
+entry: br label %head
+head:
+ %i=phi i8 [%start,%entry],[%next,%latch]
+ br i1 %choose,label %test,label %latch
+test:
+ %index=zext i8 %i to i64
+ %address=getelementptr i8,ptr %p,i64 %index
+ %value=load i8,ptr %address
+ %zero=icmp eq i8 %value,0
+ br i1 %zero,label %latch,label %exit
+latch:
+ %next=add i8 %i,3
+ br label %head,!llvm.loop !0
+exit: ret i8 %i
+}
+!0=distinct !{!0,!1}
+!1=!{!"llvm.loop.mustprogress"}
+'''
+    (args.out/'scan.ll').write_text(text)
+    (args.out/'search.ll').write_text('')
+    run('join',['llvm-link-18',args.out/'scan.ll',args.out/'search.ll','-o',args.out/'source.bc'])
+    (args.out/'control.cpp').write_text(control)
+    flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','all'],text=True).split()
+    for arm,root in [('before',args.before_root),('after',args.after_root)]:
+        executable=args.out/(arm+'-lower')
+        run(arm+'-build',['clang++-18','-O1',*flags,'-std=c++17',
+            '-DLOOP_HEADER="'+str(root/'tools/componentizer/idioms/finite_memory_loop_iterators.h')+'"',
+            (Path(__file__).parent/'test_header_loop_exits.cpp'),'-o',executable])
+        output=run(arm+'-lower',[executable,args.out/'source.bc',args.out/(arm+'-target.bc'),args.out/(arm+'-host.bc')])
+        counts[arm]={name:int(value)for name,value in(line.split('\t')for line in output.splitlines())}
+        assert (counts[arm]['scan']>0)==(arm=='after'),counts
+        for name in ['volatile_scan','no_progress','nondominating','abs_scan']:
+            assert counts[arm][name]==0,(arm,name,counts)
+        run(arm+'-native',['clang++-18','-O2',args.out/(arm+'-host.bc'),args.out/'control.cpp','-o',args.out/(arm+'-native')])
+        executions.append(run(arm+'-execute',[args.out/(arm+'-native')]))
+    run('original-native',['clang++-18','-O2',args.out/'before-host.bc',args.out/'control.cpp','-o',args.out/'original-native'])
+    assert run('original-execute',[args.out/'original-native'])==executions[0]==executions[1]
+    assert counts['after']['scan']>counts['before']['scan'],counts
+    (args.out/'summary.json').write_text(json.dumps(dict(counts=counts,native=executions[1],exclusions=4),indent=2))
+    print(executions[1],end='')

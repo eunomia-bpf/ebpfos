@@ -78,7 +78,3 @@ def main():
     (args.out / 'results.json').write_text(json.dumps(records, indent=2) + '\n')
     print('both ABI replacements preserve five scope-record states' +
           ('; remaining bitcode is identical' if args.baseline else ''))
-
-
-if __name__ == '__main__':
-    main()

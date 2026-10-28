@@ -40,6 +40,3 @@ class CanonicalClassIds(unittest.TestCase):
                 stream.write('id\tfunction\n0\tcaller\n1\tcaller\n')
             with self.assertRaisesRegex(ValueError,'ambiguous function names'):
                 canonical_function_ids(source,['caller'])
-
-
-if __name__=='__main__':unittest.main()

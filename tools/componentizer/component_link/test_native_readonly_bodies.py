@@ -84,4 +84,3 @@ def main():
  run('mismatch',[a.tool.resolve(),o/'before.bc',o/'mismatch.bc',o/'image.o',o/'mismatch-after.bc'])
  run('mismatch-unchanged',['llvm-diff-18',o/'before.bc',o/'mismatch-after.bc']);checks.append(dict(case='physical-register-match-logical-type-mismatch',passed=True))
  (o/'checks.json').write_text(json.dumps(checks,indent=2));print(json.dumps(dict(controls=len(checks),kvm_claim=False)))
-if __name__=='__main__':main()

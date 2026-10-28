@@ -5,8 +5,8 @@ import argparse
 import json
 import subprocess
 from pathlib import Path
-from test_packet_layout_imports import sources
-from test_packet_imports import META
+from tools.componentizer.component_link.test_packet_layout_imports import sources
+from tools.componentizer.component_link.test_packet_imports import META
 
 
 def main():
@@ -184,7 +184,3 @@ if(root(i%2?&x:0,i%3?&x:0,i)!=17||callback(&x,0,i)!=17||x!=i)return 1;}return 0;
     result = dict(controls=len(controls), host_pairs=host_pairs, failures=0, kvm=False, cases=controls)
     (a.out / 'summary.json').write_text(json.dumps(result, indent=2))
     print(json.dumps({k: v for k, v in result.items() if k != 'cases'}))
-
-
-if __name__ == '__main__':
-    main()

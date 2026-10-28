@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__native_set__test_merge_provider_exports
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/native_set/test_merge_provider_exports.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/native_set/test_merge_provider_exports.py

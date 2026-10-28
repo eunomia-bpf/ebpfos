@@ -57,4 +57,3 @@ def main():
  entry=o/'private.members';run('idempotent',[a.tool.resolve(),after,entry,o/'twice.bc',o/'twice.json']);assert json.loads((o/'twice.json').read_bytes())==[]
  controls.append(dict(control='idempotent',compacted=False));summary=dict(controls=controls,host_state_pairs=4097,return_and_state_match=True,kvm=False)
  (o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode()));print(json.dumps(summary))
-if __name__=='__main__':main()

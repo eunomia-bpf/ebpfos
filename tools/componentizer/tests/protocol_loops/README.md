@@ -20,9 +20,15 @@ patch to the candidate, and retain them as `baseline.bzImage` and
 `candidate.bzImage`. Then run:
 
 ```sh
-python3 tools/componentizer/tests/protocol_loops/run.py \
-  --work /var/tmp/protocol-loop-controls \
-  --out results/protocol-loop-controls --images results/paired-loop-images
+make kvm-test KERNEL_IMAGE=/workspaces/prepared/bzImage GUEST_CONFIG=/workspaces/prepared/protocol_loops.json
+```
+
+The shared guest configuration supplies this case's prepared inputs:
+
+```json
+{
+  "tools/componentizer/tests/protocol_loops": ["--work", "/var/tmp/protocol-loop-controls", "--images", "/workspaces/prepared/protocol-images"]
+}
 ```
 
 The command uses `tools/kvm_guest/__init__.py` with real KVM. It retains commands,

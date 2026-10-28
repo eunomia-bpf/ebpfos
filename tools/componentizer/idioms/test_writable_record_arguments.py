@@ -217,4 +217,3 @@ def main():
   if line.startswith('define ') and '@writer(' in line:assert 'nonnull' not in line,line
  summary=dict(writer_contracts=len(accepted),source_layout_contracts=len(source_accepted),exclusions=len(excluded),writer_instructions_unchanged=True,read_only_retained_reader_uses_supported_outlining=True,source_null_pointer_semantics_unchanged=True,idempotent=True,definition_order_independent=True,one_body_extraction_tested=bool(a.units),stock_admission_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-if __name__=='__main__':main()

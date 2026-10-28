@@ -40,6 +40,3 @@ def main():
         refused=subprocess.run([*common,'--compiled-units'],capture_output=True,text=True)
         assert refused.returncode and 'duplicate state needs binding: shared_state' in refused.stderr
         print('2049 host pairs match; private helper ABI/address identities retained; shared mutable state refused; default mode unchanged PASS')
-
-
-if __name__=='__main__':main()

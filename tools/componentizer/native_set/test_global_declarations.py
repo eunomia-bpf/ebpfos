@@ -79,7 +79,3 @@ def main():
         text = run(['llvm-dis-18', work/'ambiguous-after.bc', '-o', '-'])
         assert '!dbg' not in next(line for line in text.splitlines() if line.startswith('@state =')), text[:1000]
         print('conflicting_source_records PASS')
-
-
-if __name__ == '__main__':
-    main()

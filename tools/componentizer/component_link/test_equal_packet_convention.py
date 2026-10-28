@@ -72,4 +72,3 @@ def main():
   join('export-'+label,caller,text,accept,a.tool)
  result=dict(checks=checks,host_return_state_pairs=pairs,kvm=False)
  (a.out/'summary.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()));print(json.dumps(dict(checks=len(checks),host_return_state_pairs=pairs)))
-if __name__=='__main__':main()

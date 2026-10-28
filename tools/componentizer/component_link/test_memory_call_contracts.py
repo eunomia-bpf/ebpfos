@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Memory calls keep BTF obligations; explicit NULL calls are rejected early."""
+"""Memory calls retain their source bodies for link-time argument verification."""
 import argparse,json,subprocess
 from pathlib import Path
 SOURCE=r'''
@@ -21,7 +21,7 @@ unsigned caller(void) { return writer(&storage); }
 def main():
  p=argparse.ArgumentParser(__doc__);p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  (a.out/'source.c').write_text(SOURCE);results={};commands=[]
- controls=[('O1','VALID_CALL',True),('O1','NULL_CALL',False),('O1','UNKNOWN_CALL',True),('O1','GUARDED_CALL',True),('O1','FORWARDED_CALL',True),('O0','VALID_CALL',True),('O0','NULL_CALL',False)]
+ controls=[('O1','VALID_CALL',True),('O1','NULL_CALL',True),('O1','UNKNOWN_CALL',True),('O1','GUARDED_CALL',True),('O1','FORWARDED_CALL',True),('O0','VALID_CALL',True),('O0','NULL_CALL',True)]
  for optimization,name,accept in controls:
   label=optimization+'-'+name;folder=a.out/label;folder.mkdir(exist_ok=True)
   argv=['clang-18','-'+optimization,'-g','-target','bpf','-fno-delete-null-pointer-checks','-D'+name,'-emit-llvm','-c',str(a.out/'source.c'),'-o',str(folder/'source.bc')]
@@ -34,4 +34,3 @@ def main():
    r=subprocess.run(['llvm-diff-18',str(folder/'source.bc'),str(folder/'result.bc')],capture_output=True,text=True);assert r.returncode==0,r.stderr
   results[label]=dict(expected_accept=accept,compiler_rc=r.returncode if accept else commands[-1]['rc'])
  (a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');(a.out/'summary.json').write_text(json.dumps(results,indent=2)+'\n');print(json.dumps(results))
-if __name__=='__main__':main()

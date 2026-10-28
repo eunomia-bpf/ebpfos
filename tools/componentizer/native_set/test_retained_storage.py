@@ -4,7 +4,7 @@ import argparse,csv,gzip,importlib.util,json,struct,subprocess,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tests"))
 from test_abi_frame_types import btf_types
-from test_fresh_storage import SOURCE
+from tools.componentizer.native_set.test_fresh_storage import SOURCE
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
@@ -80,4 +80,3 @@ def main():
     table=d/(arm+'-writes.tsv');run(arm+'-writers',[a.fields,'--input',d/(arm+'.bc'),'--btf',d/(arm+'-image'),'--table',d/(arm+'-facts.tsv'),'--report',d/(arm+'-sites.tsv'),'--load-table',table]);declarations=list(csv.DictReader(table.open(),delimiter='\t'));expected={'record_cell'}if arm=='before'else {'signed_cell','byte_cell','array_cell','record_cell','bool_cell'};assert {x['function']for x in declarations}==expected
    fail=d/'failed-completer';fail.write_text('#!/usr/bin/python3\nfrom pathlib import Path\nimport sys\nPath(sys.argv[3]).write_bytes(b"partial")\nraise SystemExit(23)\n');fail.chmod(0o755);wrapper=d/'failure.py';target=d/'failure.btf';wrapper.write_text(relink.storage_encoder_wrapper(a.views.resolve(),btf_source=(d/'old.btf').resolve(),storage_completer=fail.resolve()));run('partial-completion',['python3','-P',wrapper,'--btf_encode_detached='+str(target),d/'machine'],23);assert target.read_bytes()==(d/'before.btf').read_bytes()
  (a.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
-if __name__=='__main__':main()

@@ -113,7 +113,3 @@ def main():
     (out / 'summary.json').write_text(json.dumps(dict(checks=checks, host_pairs=4096,
                                                     mismatches=0, kvm=False), indent=2) + '\n')
     print(str(len(checks)) + ' ABI controls; 4096 host return/state pairs; two BPF objects emitted; no KVM')
-
-
-if __name__ == '__main__':
-    main()

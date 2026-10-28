@@ -41,6 +41,3 @@ def main():
             assert 'section ".ksyms"' not in ordinary and '!ebpfos.native.entry' not in ordinary
             assert 'call void @native' in text and 'call i32 @ordinary' in text
             print(tool.name + ': native import preserved; cut ordinary callee unresolved PASS')
-
-if __name__ == '__main__':
-    main()

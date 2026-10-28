@@ -166,7 +166,3 @@ def main():
     if args.data:
         args.data.write_text(json.dumps(rows, indent=2)+'\n')
     print(f'{len(rows)} atomic retry controls PASS')
-
-
-if __name__ == '__main__':
-    main()

@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Register descriptions for C integer wrappers; WK owns admission counts."""
 import argparse
@@ -175,7 +176,7 @@ char __v_license[] __attribute__((section("license"), used)) = "GPL";
     run('fragment-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
         a.out / 'fragment-packed.bc', '-o', a.out / 'fragment.o'])
     run('fragment-repeat', [*lower, a.out / 'fragment-fixed.bc', '-o', a.out / 'fragment-twice.bc'])
-    assert (a.out / 'fragment-fixed.bc').read_bytes() == (a.out / 'fragment-twice.bc').read_bytes()
+    assert assert_same_ir(a.out / 'fragment-fixed.bc', a.out / 'fragment-twice.bc') is None
     # The observed failures include fragments that overlap, cut through a
     # field, leave a field unbound, or assert a different source field type.
     for name, text in [
@@ -223,6 +224,3 @@ char __v_license[] __attribute__((section("license"), used)) = "GPL";
         'typed_linker_refuses_erased_record_mismatch': True, 'stock_admission_claim': False}
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-if __name__ == '__main__':
-    main()

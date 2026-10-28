@@ -136,7 +136,3 @@ unsigned o(struct overlays *p){return p->a;}
     with (a.out/'checks.csv').open('w') as f:
         w = csv.DictWriter(f, rows[0], lineterminator='\n'); w.writeheader(); w.writerows(rows)
     print(json.dumps(dict(cases=len(rows),state_comparisons=outputs[0].strip(),kvm=False)))
-
-
-if __name__ == '__main__':
-    main()

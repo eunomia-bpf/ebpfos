@@ -49,7 +49,3 @@ define {width} @probe({width} %v) {{
         rows.append(dict(control=name, lowered=actual, expected=expected, argv=argv))
     (out / 'rows.json').write_text(json.dumps(rows, indent=2) + '\n')
     print('PASS nine control-write MC/ABI checks; placeholder descriptors never loaded')
-
-
-if __name__ == '__main__':
-    main()

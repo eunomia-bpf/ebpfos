@@ -72,4 +72,3 @@ target triple = "bpf"
     pairs+=1
  summary=dict(projected_fields=len(accepted),exclusions=len(cases)-len(accepted),host_pairs=pairs,NULL_preserved=True,idempotent=True,native_unchanged=True)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary))
-if __name__=='__main__':main()

@@ -64,7 +64,3 @@ def main():
         writer = csv.DictWriter(stream, list(rows[0]), lineterminator='\n')
         writer.writeheader(); writer.writerows(rows)
     print(json.dumps(dict(controls=len(rows), passed=True, verifier_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

@@ -26,4 +26,3 @@ def main():
    ir=run(name+'-'+arm+'-ir',['llvm-dis-18',path,'-o','-']);body=re.search(r'^define[^\n]*@sample\([^\n]*\{\n(.*?)^}',ir,re.M|re.S)[1];bodies.append(re.sub(r'!\d+','!id',body))
   assert bodies[0]==bodies[1],name
  print('OPTIONAL_OBJECT_INPUT_CONTROLS 3; source bodies unchanged')
-if __name__=='__main__':main()

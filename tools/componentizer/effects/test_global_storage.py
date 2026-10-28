@@ -162,7 +162,3 @@ def main():
         table.writeheader();table.writerows(rows)
     print(json.dumps(dict(controls=len(rows), formerly_accepted_changes_refused=sum(
         r['before_allowed'] and not r['allowed'] for r in rows), kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

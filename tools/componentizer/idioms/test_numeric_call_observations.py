@@ -81,5 +81,3 @@ def main():
  assert '"ebpfos.read.graph"="read"' not in next(l for l in changed.splitlines() if l.startswith('define ') and '@length_read(' in l)
  summary=dict(positive_profiles=list(positive),excluded_profiles=list(excluded),extracted_numeric_declaration_retained=True,scalar_call_results_rechecked=True,changed_bodies_rechecked=True,instructions_preserved=True,stock_admission_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-
-if __name__=='__main__':main()

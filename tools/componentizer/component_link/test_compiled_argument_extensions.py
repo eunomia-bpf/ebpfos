@@ -113,4 +113,3 @@ int main(void) { for(unsigned long i=0;i<1025;++i) { unsigned long raw=i*1844674
   full_provider=provider.replace('i8 %value','i64 %value').replace('%wide = zext i64 %value to i64','%wide = add i64 %value, 0').replace('name: "value", size: 8','name: "value", size: 64')
   link('full-width-word',full_caller,full_provider,False)
   output=dict(controls=len(checks),host_pairs=pairs,checks=checks,kvm=False,failures=0);(a.out/'summary.json').write_text(json.dumps(output,indent=2)+'\n');print(json.dumps({k:v for k,v in output.items() if k!='checks'}))
-if __name__=='__main__':main()

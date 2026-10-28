@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
-from test_packet_imports import sources
+from tools.componentizer.component_link.test_packet_imports import sources
 
 
 def main():
@@ -106,7 +106,3 @@ def main():
                       kvm=False, failures=0)
         (args.out / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
         print(json.dumps({k: v for k, v in result.items() if k != 'checks'}))
-
-
-if __name__ == '__main__':
-    main()

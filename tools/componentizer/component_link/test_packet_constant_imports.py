@@ -3,8 +3,8 @@
 """Keep original constant pointer operands across private packet joins."""
 import argparse,ctypes,json,subprocess,tempfile
 from pathlib import Path
-from test_packet_imports import sources
-from test_packet_layout_imports import sources as layouts
+from tools.componentizer.component_link.test_packet_imports import sources
+from tools.componentizer.component_link.test_packet_layout_imports import sources as layouts
 
 
 def main():
@@ -67,6 +67,3 @@ word root(word *unused,word x){word old=data;data=old+1;return (old+x)^data;}
   link('repack-reverse',c.replace('@provider','@zz_provider'),b.replace('@provider','@zz_provider'),True)
   result=dict(controls=len(checks),host_pairs=pairs,checks=checks,kvm=False,failures=0)
   (a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='checks'}))
-
-
-if __name__=='__main__':main()

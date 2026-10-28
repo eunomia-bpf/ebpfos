@@ -75,7 +75,3 @@ def main():
                             read_promotions=0))
     (out / 'summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode()))
     print('STORED_VALUE_FIELD_CONTROLS', len(summary))
-
-
-if __name__ == '__main__':
-    main()

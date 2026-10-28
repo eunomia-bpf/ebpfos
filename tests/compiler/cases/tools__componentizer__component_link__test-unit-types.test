@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__component_link__test-unit-types
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/component_link/test-unit-types.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/component_link/test-unit-types.py

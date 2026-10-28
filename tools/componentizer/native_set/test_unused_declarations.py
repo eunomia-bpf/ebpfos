@@ -32,7 +32,3 @@ def main():
             if not expected:
                 assert b'source ABI differs from matching-image FUNC_PROTO' in result.stderr
             print(f'{name},expected_accept={int(expected)},pass=1')
-
-
-if __name__ == '__main__':
-    main()

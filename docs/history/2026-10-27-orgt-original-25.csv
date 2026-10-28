@@ -1,0 +1,26 @@
+test,historical_result,action,current_result,reason
+test_abi_debug.py,fail,repair,pass,"Remove the retired return-packing subcase; retain live scalar debug ABI, linkage, native values and repeat controls."
+test_abi_frame_lifetimes.py,fail,delete,deleted,Delete the removed private ABI frame packing passes and their old stack-limit experiment.
+test_argument_field_publication.py,fail,repair,pass,"Exercise the publication pass directly; preserve explicit source annotations, source operations and repeated output; remove historical buggy-plugin comparisons."
+test_btf_definition_parameters.py,fail,repair,pass,Separate generic bounded-memory caller obligations from native pointer identity; retain invalid-scope and source annotation controls.
+test_btf_koperation_readers.py,fail,repair,pass,Check actual BTF storage byte extent instead of requiring one primitive type spelling; preserve reader/role controls.
+test_btf_object_arguments.py,fail,repair,pass,Remove the retired private typed-object marker assertion and obsolete null-plugin experiment; retain 43 live source and BTF controls.
+test_btf_readonly_chains.py,fail,repair,pass,Check source loads and each lowered reader rather than an obsolete aggregate counter and old atomic-load exclusion.
+test_btf_readonly_memory.py,fail,repair,pass,"Preserve real source operations and exact storage extents; const casts and forwarding receive current bounded-memory obligations, with no trusted native identity."
+test_btf_readonly_records.py,fail,repair,pass,"Check each record input, current memory roles and layouts instead of obsolete total tag counts."
+test_btf_renamed_functions.py,fail,repair,pass,"Use the call-contract pass to isolate name-independent memory ABI; keep executable-byte, repeat, native-identity and explicit annotation controls."
+test_btf_source_records.py,fail,repair,pass,Check zero new annotations on repeat and identical canonical IR instead of equal first/repeat modification counters.
+test_btf_storage_tails.py,fail,repair,pass,Run current storage matching and all invalid layouts; delete the historical buggy-emitter arm and use the actual typed-global binder.
+test_btf_typed_read_slices.py,fail,repair,pass,Run the current reader pass and all 18 load/store/branch controls without requiring an archived buggy plugin.
+test_btf_types.py,fail,repair,pass,"Compare retained logical source types with native BTF and physical emitted ABI separately when memory ABI erases a pointee; preserve recursive field, qualifier, executable and repeated BTF checks."
+test_btf_unobserved_arguments.py,fail,repair,pass,Check each live parameter role and repeated IR; comparison-only values and generic memory contracts are supported.
+test_fragment_unused_parameters.py,fail,repair,pass,"Use stock LLVM as the named control, check current physical parameter kinds and unchanged callee code; retain native result/state pairs and all malformed fragment controls. The ABI pass refines an unused driver operand to zero."
+test_halving_bound_visibility.py,fail,repair,pass,"Compare explicit-count and automatic-count current pipelines; check visible geometric facts and unchanged unrelated lowering, without requiring an archived lost-bound bug."
+test_implicit_integer_results.py,fail,repair,pass,"Remove both callee and caller result bindings, including dbg.assign, in the negative fixture; retain seven refusal controls, source instruction equality and per-role assertions without a frozen global annotation count."
+test_native_object_transport.py,fail,repair,pass,Check that argument transport preserves explicit memory contracts without manufacturing nominal trusted identity; retain missing/mismatched transport and layout controls.
+test_pointer_result_abi.py,fail,repair,pass,"Compare complete canonical LLVM IR including metadata across equivalent bitcode encodings; preserve pointer/address-space instructions, linking and idempotence checks."
+test_required_object_inputs.py,fail,repair,pass,"Check current mandatory trusted input requirements and optional/explicit obligations, identical instructions and repeated output; remove the archived nullable-inference arm."
+test_scalar_register_records.py,fail,repair,pass,"Use an explicit stock LLVM control with its actual aggregate BTF kinds; preserve current scalar kinds, native values/state, exclusions and incompatible logical record linking."
+test_source_return_types.py,fail,repair,pass,Check current inlined caller debug frames and unchanged code directly; remove the obsolete requirement for an archived compiler crash.
+test_stored_pointer_arrays.py,fail,repair,pass,Run current storage and use-walk checks for all six cases and source operations; remove the obsolete archived binder/checker arm.
+test_variadic_abi.py,fail,delete,deleted,Delete tests of the removed ebpfos-specialize-variadic and return/argument packing passes; current variadic native boundary tests remain.

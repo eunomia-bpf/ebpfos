@@ -63,5 +63,3 @@ unsigned long reference(struct record *p){return p->head;}
         assert (out/('before.'+suffix)).read_bytes()==(out/('after.'+suffix)).read_bytes(),suffix
     assert hashlib.sha256((out/'joined.bc').read_bytes()).hexdigest()==digest
     (out/'summary.json').write_text(json.dumps(summary,indent=2));print('JOINED_SOURCE_ACCESS_CONTROLS',len(cases),'unchanged source and eight fact tables')
-
-if __name__=='__main__':main()

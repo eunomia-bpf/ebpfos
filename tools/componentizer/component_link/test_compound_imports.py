@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
-from test_callback_imports import case, packet_case
+from tools.componentizer.component_link.test_callback_imports import case, packet_case
 
 
 def main():
@@ -130,7 +130,3 @@ printf("%lu:%lu:%lu\\n",i,root(i&1?&p:0,x),p); }return 0; }
                    composition_cases=composition_cases, checks=checks, kvm=False)
     (a.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps({k:v for k,v in summary.items() if k!='checks'}))
-
-
-if __name__ == '__main__':
-    main()

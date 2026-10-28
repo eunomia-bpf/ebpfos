@@ -99,4 +99,3 @@ entry:
     run('native-unchanged',['llvm-diff-18',a.out/'native-before.bc',a.out/'native-after.bc'])
     summary=dict(native_unchanged=True,controls=len(shapes),positive=6,excluded=11,host_pairs=count,idempotent=True,metadata_preserved=True,source_stores_preserved=True)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2));print(summary)
-if __name__=='__main__':main()

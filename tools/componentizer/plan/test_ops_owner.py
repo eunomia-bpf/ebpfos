@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Source allocation/publication diagnostics; generated constructors execute on host."""
 import argparse
@@ -62,7 +63,7 @@ def main():
     for name in ['explicit.bc','explicit.json']:pack(name,(work/name).read_bytes())
     run('parity',['llvm-diff-18',work/'explicit.bc',work/'valid-projection.bc'])
     rows.append(dict(case='discovered and explicit projection IR matches',rc=0,accepted=1,diagnostic='llvm-diff'))
-    assert (work/'explicit.bc').read_bytes()==(work/'valid-projection.bc').read_bytes()
+    assert assert_same_ir(work/'explicit.bc', work/'valid-projection.bc') is None
     rows.append(dict(case='allocation-source metadata does not alter projection bitcode',rc=0,accepted=1,diagnostic='separate LLVMContext; exact bytes match'))
     for name in ['explicit','valid-projection']:
         run(name+'-bcanalyzer',['llvm-bcanalyzer-18','-dump',work/(name+'.bc')])
@@ -76,6 +77,3 @@ def main():
         pack(name,(work/name).read_bytes())
     with (out/'controls.csv').open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
-
-
-if __name__=='__main__':main()

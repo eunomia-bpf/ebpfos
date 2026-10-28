@@ -91,4 +91,3 @@ def main():
   definition=re.search(r'^define .*?@'+name+r'\.bounded\.step\((.*?)\)',packed,re.M).group(1)
   assert len(definition.split(','))<=5
  print('wide_positive_interfaces=3 protected_size_relation=1 refused_interfaces=2 errors=0')
-if __name__=='__main__':main()

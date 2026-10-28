@@ -4,8 +4,8 @@ import argparse
 from pathlib import Path
 import subprocess
 import tempfile
-from test_abi_frame_types import btf_types
-from test_elf_types import sections
+from tools.componentizer.tests.test_abi_frame_types import btf_types
+from tools.componentizer.tests.test_elf_types import sections
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -103,7 +103,3 @@ long *data_observe(void) { return pointers.data; }
             targets.append(types[pointer['target']]['kind'])
         assert sorted(targets) == [1, 13], targets
         print('6 exact global fields; nested offsets; BTF storage sizes; code/data pointer types retained; unchanged instructions/relocations; idempotent; 5 excluded bindings')
-
-
-if __name__ == '__main__':
-    main()

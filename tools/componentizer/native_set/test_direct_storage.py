@@ -55,4 +55,3 @@ int main(void){return observe(1);}
   repeat=d/'repeat.btf';result=run(mode+'-repeat',[a.encoder.resolve(),d/'updated-image',d/'old.btf',repeat]);assert not result.stdout and repeat.read_bytes()==(d/'new.btf').read_bytes(),mode
   rows.append(dict(case=mode,added=len(added),refused=len(refused),source_functions_unchanged=2,executed=False))
  (a.out/'summary.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
-if __name__=='__main__':main()

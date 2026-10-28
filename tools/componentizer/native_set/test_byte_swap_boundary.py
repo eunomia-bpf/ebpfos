@@ -64,7 +64,3 @@ def main():
     check('operand_bundle', bundled, False)
     (work/'controls.json').write_text(json.dumps(controls))
     print(json.dumps(dict(controls=len(controls), passed=True)))
-
-
-if __name__ == '__main__':
-    main()

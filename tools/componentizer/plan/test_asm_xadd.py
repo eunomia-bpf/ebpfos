@@ -1,3 +1,7 @@
+from tests.compiler.ir import nonempty_assembly
+from tests.compiler.run_case import case_directory
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """Check parsed XADD old-value and memory results against native x86."""
 from pathlib import Path
@@ -9,19 +13,19 @@ ROOT = Path(__file__).resolve().parents[3]
 SOURCE = ROOT / "tools/componentizer/plan/x86_ir_pass.cpp"
 IR = r'''
 target triple = "x86_64-pc-linux-gnu"
-define i64 @lift_xadd64(ptr %p, i64 %n) {
+define i64 @lift_xadd64(ptr align 8 %p, i64 %n) {
   %old = call i64 asm sideeffect " xaddq $0, $1", "=r,=*m,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 %n, ptr elementtype(i64) %p)
   ret i64 %old
 }
-define i64 @lift_lock_xadd64(ptr %p, i64 %n) {
+define i64 @lift_lock_xadd64(ptr align 8 %p, i64 %n) {
   %old = call i64 asm sideeffect "lock xaddq $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 %n, ptr elementtype(i64) %p)
   ret i64 %old
 }
-define i32 @lift_xadd32(ptr %p, i32 %n) {
+define i32 @lift_xadd32(ptr align 4 %p, i32 %n) {
   %old = call i32 asm sideeffect "xaddl $0, $1", "=r,=*m,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %p, i32 %n, ptr elementtype(i32) %p)
   ret i32 %old
 }
-define i32 @lift_lock_xadd32(ptr %p, i32 %n) {
+define i32 @lift_lock_xadd32(ptr align 4 %p, i32 %n) {
   %old = call i32 asm sideeffect "lock xaddl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %p, i32 %n, ptr elementtype(i32) %p)
   ret i32 %old
 }
@@ -75,13 +79,12 @@ def run(*args, **kwargs):
 
 
 def main():
-    with tempfile.TemporaryDirectory(prefix="asm-xadd-") as directory:
+    with case_directory() as directory:
         out = Path(directory)
         flags = subprocess.check_output(
             ["llvm-config", "--cxxflags", "--ldflags", "--libs",
              "core", "passes", "mc", "mcparser"], text=True).split()
-        run("clang++", "-fPIC", "-shared", SOURCE, "-o", out / "pass.so",
-            *flags, "-Wl,-z,defs")
+        shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), out / 'pass.so')
         (out / "native.ll").write_text(IR.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(IR)
         (out / "table.tsv").write_text("")
@@ -93,14 +96,14 @@ def main():
         # Without the unlocked descriptor, preserve those source effects as
         # explicit unbound assembly. A LOCK atomic is not an unlocked XADD.
         text = (out / "lifted.ll").read_text()
-        if text.count(" asm ") != 2 or text.count("atomicrmw add") != 2:
+        if len(nonempty_assembly(text)) != 2 or text.count("atomicrmw volatile add") != 2:
             raise RuntimeError("LOCK distinction or unbound local XADD was lost")
         (out / "negative.ll").write_text(NEGATIVE_IR)
         run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
             "-passes=p-x86-lower,verify", "-S", out / "negative.ll", "-o",
             out / "negative-lifted.ll",
             env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
-        if (out / "negative-lifted.ll").read_text().count(" asm ") != 3:
+        if len(nonempty_assembly((out / "negative-lifted.ll").read_text())) != 3:
             raise RuntimeError("a guarded XADD form was lifted")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             out / "lifted.ll", "-o", out / "lifted.o")
@@ -112,7 +115,3 @@ def main():
         run("clang", "-O2", out / "harness.c", out / "native.o",
             out / "lifted.o", "-o", out / "compare")
         run(out / "compare")
-
-
-if __name__ == "__main__":
-    main()

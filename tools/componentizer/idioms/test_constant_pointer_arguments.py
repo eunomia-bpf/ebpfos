@@ -368,7 +368,3 @@ define i64 @tail_caller(ptr %a, ptr %b, ptr %c, ptr %d, ptr %e, i64 %seed, i1 %a
                    stock_admission_claim=False)
     (args.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

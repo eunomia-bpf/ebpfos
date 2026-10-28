@@ -373,7 +373,3 @@ def main():
         manifest.write_text(json.dumps(dict(components=[component])))
         assert generate(new, manifest=manifest).returncode != 0
     print('LLVM migration: retained-field forward/reverse, current-state projection, range checks, declared renames/integer defaults, refused changes and version binding: OK')
-
-
-if __name__ == '__main__':
-    main()

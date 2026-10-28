@@ -2,7 +2,7 @@
 """Private compiled packets retain narrow inputs across independent BPF ABIs."""
 import argparse,ctypes,hashlib,json,subprocess,tempfile
 from pathlib import Path
-from test_compiled_argument_extensions import source
+from tools.componentizer.component_link.test_compiled_argument_extensions import source
 
 def packet_source(width,extension,mode):
  caller,provider=source(width,extension);ty='i'+str(width)
@@ -65,4 +65,3 @@ int main(void){for(unsigned long i=0;i<1025;++i){unsigned long raw=i*18446744073
    # Provider-before-caller and caller-before-provider use the same proof.
    link(mode+'-reverse-order',c.replace('@provider','@zz_provider'),b.replace('@provider','@zz_provider'),True)
   result=dict(controls=len(checks),host_pairs=pairs,checks=checks,kvm=False,failures=0);(a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items()if k!='checks'}))
-if __name__=='__main__':main()

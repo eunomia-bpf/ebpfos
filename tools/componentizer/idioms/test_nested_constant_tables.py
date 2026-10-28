@@ -150,7 +150,3 @@ define i64 @integer(i64 %row, i64 %col) {{
         nested_integer_loads=1, chained_lookup_indices_retained=True, modular_and_cross_row_addresses=True,
         implicit_trailing_zero=True, narrow_signed_indices=True, exclusions=len(excluded),
         native_unchanged=True, idempotent=True, stock_admission_claim=False), indent=2) + '\n')
-
-
-if __name__ == '__main__':
-    main()

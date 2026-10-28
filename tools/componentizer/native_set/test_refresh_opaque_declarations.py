@@ -1,3 +1,4 @@
+from tests.compiler.run_case import helper_command
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 """Native build control: shared opaque C declarations grant no layout facts."""
@@ -10,8 +11,8 @@ def main():
  a=p.parse_args();resource.setrlimit(resource.RLIMIT_CORE,(0,0));a.out.mkdir(parents=True,exist_ok=False)
  commands=[];checks=[]
  def run(label,args,accepted=True):
-  q=subprocess.run(list(map(str,args)),capture_output=True,text=True)
-  commands.append(dict(label=label,argv=list(map(str,args)),rc=q.returncode,stdout=q.stdout,stderr=q.stderr))
+  q=subprocess.run(helper_command(list(map(str,args))),capture_output=True,text=True)
+  commands.append(dict(label=label,argv=helper_command(list(map(str,args))),rc=q.returncode,stdout=q.stdout,stderr=q.stderr))
   (a.out/'commands.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()))
   assert (q.returncode==0)==accepted,(label,q.stdout,q.stderr)
   return q
@@ -48,4 +49,3 @@ def main():
  run('existing-refusals',['python3',Path(__file__).with_name('test_refresh_internal_unit.py'),
       '--tool',a.tool,'--mutator',a.mutator,'--native',base,'--unit',unit,'--roots',roots,'--out',a.out/'existing'])
  (a.out/'checks.json').write_text(json.dumps(checks,indent=2));print(json.dumps(dict(controls=len(checks)+14,checks=checks,kvm=False)))
-if __name__=='__main__':main()

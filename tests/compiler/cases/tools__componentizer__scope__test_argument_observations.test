@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__scope__test_argument_observations
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/scope/test_argument_observations.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/scope/test_argument_observations.py

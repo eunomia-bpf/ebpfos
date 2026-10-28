@@ -84,5 +84,3 @@ if(root(&p,x)!=(x^0xa55a)||p!=old||guard[0]!=0x1234||guard[1]!=0x5678)return 1;}
   run(arm+'-family',[o/(arm+'-family')])
  (o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(dict(controls=controls,host_pairs=4096,different=0)).encode()))
  print('unused pointer chain:20 paired audit controls;4096 native/scalar host ABI pairs match')
-
-if __name__=='__main__':main()

@@ -123,7 +123,3 @@ def main():
         run("clang", "-O2", out / "harness.c", out / "native.o",
             out / "lifted.o", "-o", out / "compare")
         run(out / "compare")
-
-
-if __name__ == "__main__":
-    main()

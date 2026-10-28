@@ -137,6 +137,3 @@ int main(void){word slots[64][2];for(word i=0;i<8192;i++){
                    refused_bodies_unchanged=True, CLI_and_plugin_bodies_equal=True, KVM=False)
     (out / 'summary.json').write_text(json.dumps(summary, indent=2))
     print(f'{len(checks)} packet-prefix ABI controls; 16384 native host result/state pairs pass; no KVM claim')
-
-
-if __name__ == '__main__': main()

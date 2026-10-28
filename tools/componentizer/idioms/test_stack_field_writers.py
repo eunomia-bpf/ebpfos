@@ -84,7 +84,3 @@ def main():
     print('STACK_FIELD_WRITER_CONTROLS', len(summary), 'retained_writers', sum(r['retained_stack_writers'] for r in summary),
           'withdrawn_candidates', sum(r['before_candidate'] and not r['after_candidate'] for r in summary),
           'unchanged_tables', 5 * len(summary))
-
-
-if __name__ == '__main__':
-    main()

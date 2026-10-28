@@ -81,7 +81,3 @@ void header_only(unsigned x) {}
         assert rows['original']['status'] == 'failed'
         assert rows['original']['reason'] == 'missing unique original FUNC prototype'
         print('ambiguous original FUNC refused without header fallback')
-
-
-if __name__ == '__main__':
-    main()

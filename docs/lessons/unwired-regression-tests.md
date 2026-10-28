@@ -27,3 +27,13 @@ Restoring an old scratch path would hide the dependency and can run a different 
 ## Notice it early
 
 When adding a lowering test, inspect its runner entry and plugin build. Verify invocation from another working directory and that a deliberate failure reaches the aggregate verdict. Report exclusions and distinguish running one test from rerunning the entire aggregate.
+
+## Imported lit helper recurrence, 2026-10-27
+
+ORGT's first wrapper left five old `__main__` guards inside newly imported
+entry functions. The adapter printed completion without entering those
+blocks. Removing the guards and supplying the real pass arguments runs the
+existing assertions; it exposes a stale short-loop exclusion instead of
+silently passing it. AST runner inspection and executed controls caught this
+framework bug. Initial completion markers alone receive no coverage credit.
+The corrected runs are recorded in the ORGT compiler history and CSVs.

@@ -112,7 +112,3 @@ int main(void) {return 0;}
         row = json.loads(subprocess.check_output(command, text=True))['entries'][0]
         assert row['status'] == 'failed' and row['reason'] == 'missing unique live executable symbol', row
         print('PASS text data cannot impersonate an original function')
-
-
-if __name__ == '__main__':
-    main()

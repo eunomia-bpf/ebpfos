@@ -207,7 +207,3 @@ def main():
         if output.count('call i64 @llvm.read_register') != 2 or output.count('call void @llvm.write_register') != 2:
             raise RuntimeError('open SP pair was changed')
         print('STOS_PASS exclusions=9 SP_exclusions=2 LLVM_verified=1 BPF_codegen=7')
-
-
-if __name__ == '__main__':
-    main()

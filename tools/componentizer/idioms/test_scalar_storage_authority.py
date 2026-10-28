@@ -1,17 +1,17 @@
 """Exact source write spans, with pointer overlays and padding refused."""
+
 from pathlib import Path
+
 import argparse
+
 import csv
+
 import hashlib
+
 import re
+
 import subprocess
 
-parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--tool', type=Path, required=True)
-parser.add_argument('--out', type=Path, required=True)
-args = parser.parse_args()
-out = args.out.resolve()
-out.mkdir(parents=True, exist_ok=True)
 source = r'''
 struct flags {unsigned char live:1, mode:2;};
 union words {unsigned long all; struct {unsigned int lo,hi;} parts;};
@@ -37,15 +37,12 @@ void locked_register(struct object *p,unsigned long x){asm volatile("lock btsq %
 void locked_outside(struct object *p,unsigned long x){asm volatile("lock btsq %1,%0":"+m"(p->count):"r"(65UL):"cc","memory");}
 void locked_dynamic(struct object *p,unsigned long x){asm volatile("lock btsq %1,%0":"+m"(p->count):"r"(x):"cc","memory");}
 '''
-(out / 'source.c').write_text(source)
-(out / 'reference.c').write_text(re.sub(r'(void \w+\([^)]*\))\{[^}]*\}', r'\1{}', source))
+
 def run(label, argv):
     result = subprocess.run(list(map(str, argv)), capture_output=True)
     (out / (label + '.log')).write_bytes(result.stdout + result.stderr)
     result.check_returncode()
-run('reference', ['clang-18', '-target', 'bpf', '-O1', '-g', '-c', out / 'reference.c', '-o', out / 'reference.o'])
-run('source', ['clang-18', '-O1', '-g', '-emit-llvm', '-c', out / 'source.c', '-o', out / 'source.bc'])
-original = hashlib.sha256((out / 'source.bc').read_bytes()).hexdigest()
+
 expected = {
     'union_low': {(0, 4)}, 'union_high': {(4, 4)}, 'union_all': {(0, 8)},
     'mixed_write': set(), 'bitfield_clear': {(8, 1)}, 'bitfield_insert': {(8, 1)},
@@ -61,20 +58,35 @@ expected = {
     'locked_set': {(16, 8)}, 'locked_clear': {(0, 4)}, 'locked_toggle': {(16, 8)},
     'locked_register': {(16, 8)}, 'locked_outside': set(), 'locked_dynamic': set(),
 }
-for arm in ['first', 'repeat']:
-    run(arm, [args.tool.resolve(), '--input', out / 'source.bc', '--btf', out / 'reference.o',
-              '--table', out / (arm + '.scalar'), '--load-table', out / (arm + '.fields'),
-              '--report', out / (arm + '.sites')])
-    rows = list(csv.DictReader((out / (arm + '.fields')).open(), delimiter='\t'))
-    for name, spans in expected.items():
-        actual = {(int(row['offset']), int(row['size'])) for row in rows if row['function'] == name}
-        # Machine widths may differ; the original operations and exactly their
-        # source-authorized bytes remain. Pointer slots retain indivisibility.
-        covered=lambda fields:{byte for offset,size in fields for byte in range(offset,offset+size)}
-        assert spans<=actual and covered(actual)==covered(spans),(name,actual,spans)
-        if name=='zero_fields':
-            assert {(offset,size)for offset,size in actual if offset<32 and offset+size>24}=={(24,8)}
-    assert {row['function'] for row in rows} <= set(expected)
-assert (out / 'first.fields').read_bytes() == (out / 'repeat.fields').read_bytes()
-assert hashlib.sha256((out / 'source.bc').read_bytes()).hexdigest() == original
-print(f'SCALAR_STORAGE_AUTHORITY cases={len(expected)} instructions_preserved=1 tables_repeated=1')
+
+
+def main():
+    global actual, args, arm, byte, covered, name, offset, original, out, parser, row, rows, size, spans
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--tool', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    args = parser.parse_args()
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'source.c').write_text(source)
+    (out / 'reference.c').write_text(re.sub(r'(void \w+\([^)]*\))\{[^}]*\}', r'\1{}', source))
+    run('reference', ['clang-18', '-target', 'bpf', '-O1', '-g', '-c', out / 'reference.c', '-o', out / 'reference.o'])
+    run('source', ['clang-18', '-O1', '-g', '-emit-llvm', '-c', out / 'source.c', '-o', out / 'source.bc'])
+    original = hashlib.sha256((out / 'source.bc').read_bytes()).hexdigest()
+    for arm in ['first', 'repeat']:
+        run(arm, [args.tool.resolve(), '--input', out / 'source.bc', '--btf', out / 'reference.o',
+                  '--table', out / (arm + '.scalar'), '--load-table', out / (arm + '.fields'),
+                  '--report', out / (arm + '.sites')])
+        rows = list(csv.DictReader((out / (arm + '.fields')).open(), delimiter='\t'))
+        for name, spans in expected.items():
+            actual = {(int(row['offset']), int(row['size'])) for row in rows if row['function'] == name}
+            # Machine widths may differ; the original operations and exactly their
+            # source-authorized bytes remain. Pointer slots retain indivisibility.
+            covered=lambda fields:{byte for offset,size in fields for byte in range(offset,offset+size)}
+            assert spans<=actual and covered(actual)==covered(spans),(name,actual,spans)
+            if name=='zero_fields':
+                assert {(offset,size)for offset,size in actual if offset<32 and offset+size>24}=={(24,8)}
+        assert {row['function'] for row in rows} <= set(expected)
+    assert (out / 'first.fields').read_bytes() == (out / 'repeat.fields').read_bytes()
+    assert hashlib.sha256((out / 'source.bc').read_bytes()).hexdigest() == original
+    print(f'SCALAR_STORAGE_AUTHORITY cases={len(expected)} instructions_preserved=1 tables_repeated=1')

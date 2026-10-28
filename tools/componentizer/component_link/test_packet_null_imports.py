@@ -3,7 +3,7 @@
 """Folded NULL packet words retain NULL at independent compiled BPF joins."""
 import argparse,ctypes,json,subprocess,tempfile
 from pathlib import Path
-from test_packet_imports import sources
+from tools.componentizer.component_link.test_packet_imports import sources
 
 
 def main():
@@ -72,6 +72,3 @@ word live_root(word *p,word x){return provider(p,x);}
     assert (expected(ctypes.byref(x),seed),x.value)==(actual(ctypes.byref(y),seed),y.value);pairs+=1
   result=dict(controls=len(checks),host_pairs=pairs,checks=checks,kvm=False,failures=0)
   (a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='checks'}))
-
-
-if __name__=='__main__':main()

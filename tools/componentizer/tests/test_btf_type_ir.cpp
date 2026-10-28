@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "../btf_image.h"
+#include "../btf_image_types.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
@@ -60,17 +61,21 @@ static bool sameType(ebpfos::BTF &a,unsigned x,ebpfos::BTF &b,unsigned y,
 static uint64_t number(MDNode *node,unsigned index) {
   return mdconst::extract<ConstantInt>(node->getOperand(index))->getZExtValue();
 }
+static int fixtureFailure(unsigned line) {
+  llvm::errs() << "BTF fixture assertion at line " << line << '\n';
+  return 1;
+}
 int main(int argc,char **argv) {
   if (argc==4 && StringRef(argv[1])=="--add-component-root") {
     LLVMContext context; SMDiagnostic error;
     auto module=parseIRFile(argv[2],error,context);
     if (!module) return 2;
     auto *source=module->getFunction("forward_parameter");
-    if (!source || source->isVarArg()) return 1;
+    if (!source || source->isVarArg()) return fixtureFailure(__LINE__);
     source->setMetadata("ebpfos.component.entry",MDTuple::get(context,{
         MDString::get(context,"1"),MDString::get(context,"fixture"),
         MDString::get(context,"forward_parameter")}));
-    if (verifyModule(*module,&errs())) return 1;
+    if (verifyModule(*module,&errs())) return fixtureFailure(__LINE__);
     std::error_code ec; raw_fd_ostream output(argv[3],ec,sys::fs::OF_None);
     if (ec) return 2; WriteBitcodeToFile(*module,output); return 0;
   }
@@ -84,7 +89,7 @@ int main(int argc,char **argv) {
       bool imports=StringRef(argv[1])=="--check-import-variables";
       if (function.isDeclaration()!=imports || !scope || !scope->getType())continue;
       if (imports && (scope->getName()!=function.getName() || scope->getLine()!=17 ||
-          scope->getFile()->getFilename()!="erased-import-fixture"))return 1;
+          scope->getFile()->getFilename()!="erased-import-fixture"))return fixtureFailure(__LINE__);
       auto signature=scope->getType()->getTypeArray();
       auto check=[&](DILocalVariable *variable) {
         if (!variable || !variable->getArg())return true;
@@ -98,10 +103,10 @@ int main(int argc,char **argv) {
         return matches;
       };
       for (auto *node:scope->getRetainedNodes())
-        if (!check(dyn_cast<DILocalVariable>(node)))return 1;
+        if (!check(dyn_cast<DILocalVariable>(node)))return fixtureFailure(__LINE__);
       for (auto &instruction:instructions(function))
         if (auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))
-          if (!check(value->getVariable()))return 1;
+          if (!check(value->getVariable()))return fixtureFailure(__LINE__);
     }
     return checked ? 0 : 1;
   }
@@ -109,13 +114,13 @@ int main(int argc,char **argv) {
     LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
     if (!module)return 2;
     auto *function=module->getFunction("source_only_record");
-    if (!function || function->arg_size()!=1)return 1;
+    if (!function || function->arg_size()!=1)return fixtureFailure(__LINE__);
     bool expected=StringRef(argv[3])=="matched";
     unsigned fields=0;
     for (auto &instruction:instructions(function))
       fields+=instruction.getMetadata("ebpfos.btf.access")!=nullptr;
     if (function->getAttributes().hasParamAttr(0,"ebpfos.btf.pointee")!=expected ||
-        fields!=(expected ? 2u : 0u))return 1;
+        fields!=(expected ? 2u : 0u))return fixtureFailure(__LINE__);
     return 0;
   }
   if (argc==3 && StringRef(argv[1])=="--check-tags") {
@@ -123,13 +128,13 @@ int main(int argc,char **argv) {
     if (!module)return 2;
     for (const char *name:{"source_only_tagged","source_only_unknown_tag"}) {
       auto *function=module->getFunction(name);
-      if (!function || function->arg_size()!=1)return 1;
+      if (!function || function->arg_size()!=1)return fixtureFailure(__LINE__);
       bool known=StringRef(name)=="source_only_tagged";
-      if (function->getAttributes().hasParamAttr(0,"ebpfos.btf.pointee")!=known)return 1;
+      if (function->getAttributes().hasParamAttr(0,"ebpfos.btf.pointee")!=known)return fixtureFailure(__LINE__);
       unsigned fields=0;
       for (auto &instruction:instructions(function))
         fields+=instruction.getMetadata("ebpfos.btf.access")!=nullptr;
-      if ((fields!=0)!=known)return 1;
+      if ((fields!=0)!=known)return fixtureFailure(__LINE__);
     }
     return 0;
   }
@@ -165,7 +170,7 @@ int main(int argc,char **argv) {
         scope->replaceRetainedNodes(MDTuple::get(context,parameters));
       }
     }
-    debug.finalize();if (verifyModule(*module,&errs()))return 1;
+    debug.finalize();if (verifyModule(*module,&errs()))return fixtureFailure(__LINE__);
     std::error_code errorCode;raw_fd_ostream out(argv[3],errorCode,sys::fs::OF_None);
     if (errorCode)return 2;WriteBitcodeToFile(*module,out);return 0;
   }
@@ -175,48 +180,57 @@ int main(int argc,char **argv) {
   if (!image.data || !module)return 2;
   if (argc>=4) {
     ebpfos::BTF emitted(argv[3]);if (!emitted.data)return 2;
+    ebpfos::ImageTypes nativeTypes(argv[1],module->getDataLayout()), emittedTypes(argv[3],module->getDataLayout());
     for (auto &function:*module) {
       if (function.isIntrinsic() || (argc==4 && function.isDeclaration()))continue;
       if (argc==5 && StringRef(argv[4])=="imports-only" && !function.isDeclaration())continue;
       if (argc==5 && StringRef(argv[4])=="definitions-only" && function.isDeclaration())continue;
       if (function.getName().starts_with("refused_")) {
-        if (function.getSubprogram())return 1;
+        if (function.getSubprogram())return fixtureFailure(__LINE__);
         continue;
       }
       auto source=image.find(BTF_KIND_FUNC,function.getName());
       auto target=emitted.find(BTF_KIND_FUNC,function.getName());
       std::set<std::pair<unsigned,unsigned>> seen;
-      if (source.size()!=1 || target.size()!=1 ||
-          !sameType(image,image.type(source[0])->type,emitted,emitted.type(target[0])->type,seen))return 1;
+      if (source.size()!=1 || target.size()!=1)return fixtureFailure(__LINE__);
+      auto *logical=function.getMetadata("ebpfos.source.value-abi");
+      if (logical) {
+        auto *signature=logical->getNumOperands()==1 ? dyn_cast<DISubroutineType>(logical->getOperand(0)) : nullptr;
+        if (!signature || !nativeTypes.describes(image.type(source[0])->type,signature) ||
+            !function.getSubprogram() || !emittedTypes.describes(emitted.type(target[0])->type,function.getSubprogram()->getType()))
+          return fixtureFailure(__LINE__);
+      } else if (!sameType(image,image.type(source[0])->type,emitted,emitted.type(target[0])->type,seen)) {
+        errs()<<"prototype mismatch: "<<function.getName()<<"\n";return fixtureFailure(__LINE__);
+      }
     }
   }
   if (argc==5)return 0;
   auto name=[&](unsigned id){return image.name(image.strip(id));};
   for (const char *symbol:{"refused_parameter","refused_member","refused_graph_seed","refused_graph_cached"})
-    if (!module->getFunction(symbol) || module->getFunction(symbol)->getSubprogram())return 1;
+    if (!module->getFunction(symbol) || module->getFunction(symbol)->getSubprogram())return fixtureFailure(__LINE__);
   for (const char *symbol:{"follow","read_value","container","bad_container","bits","narrow","restore","same","mixed","union_read","flag_read"}) {
     auto *function=module->getFunction(symbol);
-    if (!function || !function->getSubprogram())return 1;
+    if (!function || !function->getSubprogram())return fixtureFailure(__LINE__);
     unsigned fields=0,containers=0,integerPointers=0;
     for (Instruction &instruction:instructions(function)) {
       if (auto *access=instruction.getMetadata("ebpfos.btf.access")) {
         ++fields;auto *field=image.type(image.strip(number(access,2)));
-        if (StringRef(symbol)=="follow" && (!btf_is_ptr(field) || name(field->type)!="child"))return 1;
+        if (StringRef(symbol)=="follow" && (!btf_is_ptr(field) || name(field->type)!="child"))return fixtureFailure(__LINE__);
       }
       if (instruction.getMetadata("ebpfos.btf.container")) {
         ++containers;auto *fact=instruction.getMetadata("ebpfos.btf.pointee");
-        if (!fact || name(number(fact,0))!="parent" || number(fact,1))return 1;
+        if (!fact || name(number(fact,0))!="parent" || number(fact,1))return fixtureFailure(__LINE__);
       }
       if (instruction.getType()->isIntegerTy() && instruction.getMetadata("ebpfos.btf.pointee"))++integerPointers;
       if ((StringRef(symbol)=="narrow" || StringRef(symbol)=="restore") && isa<IntToPtrInst>(instruction) &&
-          instruction.getMetadata("ebpfos.btf.pointee"))return 1;
-      if (StringRef(symbol)=="mixed" && isa<SelectInst>(instruction) && instruction.getMetadata("ebpfos.btf.pointee"))return 1;
+          instruction.getMetadata("ebpfos.btf.pointee"))return fixtureFailure(__LINE__);
+      if (StringRef(symbol)=="mixed" && isa<SelectInst>(instruction) && instruction.getMetadata("ebpfos.btf.pointee"))return fixtureFailure(__LINE__);
     }
-    if (StringRef(symbol)=="follow" && !fields)return 1;
-    if (StringRef(symbol)=="bits" && !integerPointers)return 1;
-    if (StringRef(symbol)=="container" && containers!=1)return 1;
-    if (StringRef(symbol)=="bad_container" && containers)return 1;
-    if (StringRef(symbol)=="union_read" && fields)return 1;
+    if (StringRef(symbol)=="follow" && !fields)return fixtureFailure(__LINE__);
+    if (StringRef(symbol)=="bits" && !integerPointers)return fixtureFailure(__LINE__);
+    if (StringRef(symbol)=="container" && containers!=1)return fixtureFailure(__LINE__);
+    if (StringRef(symbol)=="bad_container" && containers)return fixtureFailure(__LINE__);
+    if (StringRef(symbol)=="union_read" && fields)return fixtureFailure(__LINE__);
   }
   return 0;
 }

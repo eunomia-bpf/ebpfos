@@ -32,4 +32,3 @@ def main():
    results.append(dict(case=name,result='accepted' if admitted else 'refused'))
    old=invoke([a.previous_imports,bc,d/(name+'-previous.bc'),a.provider]);assert (old.returncode==0)==(name=='matching_boolean'),(name,old.stdout,old.stderr)
   print(json.dumps(dict(cases=results,old_valid_discard_refusals=2,new_valid_discard_bindings=2,invalid_refusals=6,matching_result_control=1)))
-if __name__=='__main__':main()

@@ -49,4 +49,3 @@ struct old_record named={.state={.writable={.text=(const unsigned char *)"x"}}};
 ''')
   run(['clang-18','-O2','-Wall','-Wextra','-Werror',d/'test.c','-o',d/'test']);counts=json.loads(run([d/'test']));assert counts==dict(successful_copies=128,pre_store_refusals=512)
  print(json.dumps(dict(**counts,empty_union_views=3,empty_flexible_tails=1,default_policy_refuses=True,scope='host diagnostics; no KVM claim')))
-if __name__=='__main__':main()

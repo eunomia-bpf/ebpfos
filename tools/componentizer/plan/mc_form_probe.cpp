@@ -180,10 +180,6 @@ static void probe(const std::vector<std::string> &fields) {
     std::cout << id << "\tyes\t" << memoryOpcode << '\n';
     return;
   }
-  if (asm_lifter::liftUserRead(call, assembly)) {
-    std::cout << id << "\tyes\tCALL64pcrel32\n";
-    return;
-  }
   if (asm_lifter::liftDeadLea(call, assembly, &memoryOpcode)) {
     std::cout << id << "\tyes\t" << memoryOpcode << '\n';
     return;

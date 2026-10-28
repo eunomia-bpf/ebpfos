@@ -108,7 +108,3 @@ def main():
     with (out / 'results.csv').open('w') as f:
         w = csv.DictWriter(f, list(result[0]), lineterminator='\n'); w.writeheader(); w.writerows(result)
     print(json.dumps(dict(controls=len(result), passed=True, verifier_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

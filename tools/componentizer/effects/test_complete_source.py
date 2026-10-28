@@ -206,7 +206,3 @@ unsigned long entry(struct state *s, unsigned long x) {
     print(json.dumps(dict(host_controls=sum(row['kind']=='host_control' for row in rows),
                           linux_source_diagnostics=sum(row['kind']=='linux_source_diagnostic' for row in rows),
                           kvm_boots=0, output=str(out))))
-
-
-if __name__ == '__main__':
-    main()

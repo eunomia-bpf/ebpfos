@@ -72,4 +72,3 @@ def main():
  run('ordinary',args[:-2]);assert all((a.out/n).read_bytes()==v for n,v in originals.items())
  (a.out/'summary.json').write_text(json.dumps(dict(cases=len(bodies),resolved_source_values=len(positive),nonzero_candidates=1,read_promotions=0,input_unchanged=True),indent=2))
  print((a.out/'summary.json').read_text())
-if __name__=='__main__':main()

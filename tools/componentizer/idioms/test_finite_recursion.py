@@ -101,7 +101,3 @@ def main():
                    output_sha256=hashlib.sha256(outputs[0].encode()).hexdigest(), kvm=False)
     (a.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

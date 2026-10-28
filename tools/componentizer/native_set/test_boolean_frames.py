@@ -4,7 +4,7 @@ import argparse
 import os
 from pathlib import Path
 import re
-from test_native_set import run
+from tools.componentizer.native_set.test_native_set import run
 
 
 def main():
@@ -64,7 +64,3 @@ _Bool caller(void) { return native_boolean_frame(); }
         unchanged = run('llvm-dis-18', work / (name + '.bc'), '-o', '-').stdout
         assert ' asm sideeffect ' in unchanged and not re.search(r'call (?:zeroext )?i1 @native_boolean_frame\(\)', unchanged)
         print(name + ' refusal PASS')
-
-
-if __name__ == '__main__':
-    main()

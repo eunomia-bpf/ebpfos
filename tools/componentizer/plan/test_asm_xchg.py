@@ -1,3 +1,7 @@
+from tests.compiler.ir import nonempty_assembly
+from tests.compiler.run_case import case_directory
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """Compare MC-lifted XCHG memory exchanges with native x86 instructions."""
 from pathlib import Path
@@ -81,13 +85,12 @@ def run(*args, **kwargs):
 
 
 def main():
-    with tempfile.TemporaryDirectory(prefix="asm-xchg-") as directory:
+    with case_directory() as directory:
         out = Path(directory)
         flags = subprocess.check_output(
             ["llvm-config-18", "--cxxflags", "--ldflags", "--libs",
              "core", "passes", "mc", "mcparser"], text=True).split()
-        run("clang++-18", "-fPIC", "-shared", SOURCE, "-o", out / "pass.so",
-            *flags, "-Wl,-z,defs")
+        shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), out / 'pass.so')
         (out / "native.ll").write_text(IR.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(IR)
         (out / "table.tsv").write_text("")
@@ -98,13 +101,13 @@ def main():
             "-passes=p-x86-lower,verify", "-S", out / "input.ll", "-o",
             out / "lifted.ll", env=env)
         lifted = (out / "lifted.ll").read_text()
-        if " asm " in lifted or lifted.count("atomicrmw xchg") != 4:
+        if nonempty_assembly(lifted) or lifted.count("atomicrmw volatile xchg") != 4:
             raise RuntimeError("XCHG did not become four atomic exchanges")
         (out / "negative.ll").write_text(NEGATIVE_IR)
         run("opt-18", "-load-pass-plugin=" + str(out / "pass.so"),
             "-passes=p-x86-lower,verify", "-S", out / "negative.ll", "-o",
             out / "negative-lifted.ll", env=env)
-        if (out / "negative-lifted.ll").read_text().count(" asm ") != 4:
+        if len(nonempty_assembly((out / "negative-lifted.ll").read_text())) != 3:
             raise RuntimeError("a guarded XCHG form was lifted")
         run("llc-18", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             out / "lifted.ll", "-o", out / "lifted.o")
@@ -114,7 +117,3 @@ def main():
         run("clang-18", "-O2", out / "harness.c", out / "native.o",
             out / "lifted.o", "-o", out / "compare")
         run(out / "compare")
-
-
-if __name__ == "__main__":
-    main()

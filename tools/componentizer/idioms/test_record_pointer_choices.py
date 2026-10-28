@@ -149,7 +149,3 @@ ret i64 %result
                    all_allocation_positions_retained=True, new_runtime_checks=0)
     (out / 'summary.json').write_text(json.dumps(summary, indent=2))
     print('RECORD_POINTER_CHOICES', json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

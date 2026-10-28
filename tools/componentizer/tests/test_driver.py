@@ -62,7 +62,3 @@ class DriverTest(unittest.TestCase):
         result = self.run_driver('whole-kernel', 'bpf-codegen', '--executable', sys.executable,
                                  '--', '-c', 'import sys; print(sys.argv[1]); sys.exit(7)', 'two words', cwd='/var/tmp')
         self.assertEqual((result.returncode, result.stdout), (7, 'two words\n'))
-
-
-if __name__ == '__main__':
-    unittest.main()

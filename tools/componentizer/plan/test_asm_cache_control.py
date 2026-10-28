@@ -50,7 +50,3 @@ define i8 @probe() {{
         for opcode in ('wbinvd','wbnoinvd'):
             output=self.lower(opcode,qualifiers='')
             self.assertIn(' asm ',output)
-
-
-if __name__=='__main__':
-    unittest.main()

@@ -66,5 +66,3 @@ int main(void){unsigned long objects[64][2];
  summary=dict(controls=checks,host_pairs=8192,matching_return_and_state=True)
  (o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode()))
  print(f'pointer transport: {len(checks)} CLI controls and8192 independent native state pairs pass')
-
-if __name__=='__main__':main()

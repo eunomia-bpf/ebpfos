@@ -10,7 +10,7 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
-from image import cached_image, install_cache, publish_image, summarize
+from tools.componentizer.effects.image import cached_image, install_cache, publish_image, summarize
 
 SOURCE = r'''
 struct cell { unsigned long n; struct cell *next; } object;
@@ -210,7 +210,3 @@ def main():
         writer.writeheader()
         writer.writerows(results)
     print('shared image controls', len(results))
-
-
-if __name__ == '__main__':
-    main()

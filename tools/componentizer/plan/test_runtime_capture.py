@@ -81,5 +81,3 @@ def main():
         rows.append(dict(control=name,lowered=actual,expected=expected))
     (args.out/'rows.json').write_text(json.dumps(rows,indent=2)+'\n')
     print('PASS',len(rows),'boot capture and MC refusal controls')
-
-if __name__=='__main__':main()

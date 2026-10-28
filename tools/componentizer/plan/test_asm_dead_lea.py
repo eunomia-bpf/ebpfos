@@ -1,3 +1,5 @@
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """Check dead RIP-relative LEA lifting and preserve live LEA results."""
 from pathlib import Path
@@ -67,9 +69,7 @@ def main():
         flags = subprocess.check_output(
             ["llvm-config", "--cxxflags", "--ldflags", "--libs",
              "core", "passes", "mc", "mcparser"], text=True).split()
-        run("clang++", "-fPIC", "-shared",
-            ROOT / "tools/componentizer/plan/x86_ir_pass.cpp", "-o",
-            out / "p.so", *flags, "-Wl,-z,defs")
+        shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), out / 'p.so')
         env = {**os.environ, "P_X86_TABLE": str(out / "table.tsv")}
         run("opt-18", "-load-pass-plugin=" + str(out / "p.so"),
             "-passes=p-x86-lower,verify", "-S", out / "input.ll", "-o",
@@ -95,7 +95,3 @@ def main():
         run("clang", "-O2", out / "harness.c", out / "native.o",
             out / "lifted.o", "-o", out / "compare")
         run(out / "compare")
-
-
-if __name__ == "__main__":
-    main()

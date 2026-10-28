@@ -6,8 +6,8 @@ import os
 from pathlib import Path
 import struct
 import subprocess
-from test_abi_frame_types import btf_types
-from test_elf_types import sections
+from tools.componentizer.tests.test_abi_frame_types import btf_types
+from tools.componentizer.tests.test_elf_types import sections
 
 SOURCE = r'''
 enum status;
@@ -117,7 +117,3 @@ def main():
         executable_bytes_unchanged=True, idempotent=True, stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

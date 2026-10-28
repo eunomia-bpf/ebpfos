@@ -71,5 +71,3 @@ def main():
    for name in (*positive,*excluded):assert body(ir,name)==body(twice,name),name
  summary=dict(decoded_read_paths=list(positive),excluded=list(excluded),source_word_loads_and_scalar_calls_preserved=True,idempotent=True,admission_claim=False,execution_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-
-if __name__=='__main__':main()

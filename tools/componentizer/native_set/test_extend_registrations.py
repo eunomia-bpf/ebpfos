@@ -23,4 +23,3 @@ def main():
    if name=='complete':assert 'NATIVE_ARG(new_a, 0, "arg:trusted")' in result
   rows.append(dict(control=name,rc=r.returncode,passed=True))
  (a.out/'summary.json').write_text(json.dumps(rows,indent=2));print(json.dumps(dict(controls=len(rows),passed=True)))
-if __name__=='__main__':main()

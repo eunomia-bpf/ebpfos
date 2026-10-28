@@ -57,4 +57,3 @@ def main():
                    plugin,lowered,build/'private-globals-again.bc',build/'globals-original',build/'globals-candidate']:
         shutil.copy2(source,run/source.name)
     print(json.dumps(summary))
-if __name__=='__main__':main()

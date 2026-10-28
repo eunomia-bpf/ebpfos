@@ -163,7 +163,3 @@ define ptr addrspace(1) @keep_pointer_space_read(i64 %i) {
                    native_unchanged=True)
     (args.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

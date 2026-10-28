@@ -27,4 +27,3 @@ def main():
    if name=='address':assert '__wk_address_1' in texts['after'] and 'inttoptr i64' in texts['after']
   else:assert body(texts['before'],'__wk_load_test')==body(texts['after'],'__wk_load_test'),name
  print('two generic sized callers use variable counts 0..1; address input is a value; global instructions and legacy/ordinary entries unchanged')
-if __name__=='__main__':main()

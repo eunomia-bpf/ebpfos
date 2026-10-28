@@ -102,7 +102,3 @@ def main():
             for value in [-101, -1, 0, 1, 101]:
                 assert entry(value) == 6 * value + offset
     print('LK_UNIT_TYPES_HOST_PASS equivalent Clang byval and per-function units merged; 20 host result cases; incompatible fields/packing/size refused; KVM unmeasured')
-
-
-if __name__ == '__main__':
-    main()

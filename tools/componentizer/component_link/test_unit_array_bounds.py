@@ -74,6 +74,3 @@ puts("host_vectors,4096\\ndifferences,0");return 0; }
         checks+=1
     result=dict(controls=checks,host_result_checks=8192,paired_inputs=4096,differences=0,KVM=False)
     (work/'summary.json').write_text(json.dumps(result,indent=2));print(json.dumps(result))
-
-
-if __name__=='__main__':main()

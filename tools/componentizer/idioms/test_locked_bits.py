@@ -54,4 +54,3 @@ def main():
  sites=list(csv.DictReader((a.out/'sites.tsv').open(),delimiter='\t'));assert len(sites)==26 and all(r['atomic']=='1' and r['size'] in ('1','2') for r in sites),sites;checks.append(dict(case='exact-write-spans',passed=1))
  run('repeat',args+[a.out/'lower.bc','-o',a.out/'repeat.bc'],env);run('repeat-compare',['llvm-diff-18',a.out/'lower.bc',a.out/'repeat.bc']);checks.append(dict(case='idempotent',passed=1))
  (a.out/'checks.json').write_text(json.dumps(checks,indent=2));print(json.dumps(dict(checks=len(checks),passed=len(checks))))
-if __name__=='__main__':main()

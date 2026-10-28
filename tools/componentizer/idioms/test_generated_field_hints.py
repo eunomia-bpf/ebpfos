@@ -59,4 +59,3 @@ def main():
    assert Path(str(prefix)+'.facts.hints.tsv').read_bytes()==(b/(name+'-after.hints')).read_bytes()
   summary.append(dict(case=name,inferred=len(inferred),linux_source=2,proposals=0,read_promotions=0,unchanged_tables=5))
  (b/'summary.json').write_text(json.dumps(summary,indent=2));print('GENERATED_HINT_CONTROLS',len(summary),'unchanged tables',5*len(summary))
-if __name__=='__main__':main()

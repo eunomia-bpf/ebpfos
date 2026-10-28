@@ -118,7 +118,3 @@ exit:
     with (args.output/"controls.csv").open("w",newline="") as stream:
         writer=csv.writer(stream);writer.writerow(["case","expected","exit_status","matched"]);writer.writerows(rows)
     print(f"{len(rows)} source controls matched; host diagnostics only")
-
-
-if __name__=="__main__":
-    main()

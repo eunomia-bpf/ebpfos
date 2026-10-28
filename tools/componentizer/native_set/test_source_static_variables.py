@@ -133,6 +133,3 @@ def main():
                          source_functions_preserved=1,strict_rc=result.returncode,executed=False))
     (args.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n')
     print(json.dumps(rows))
-
-
-if __name__=='__main__':main()

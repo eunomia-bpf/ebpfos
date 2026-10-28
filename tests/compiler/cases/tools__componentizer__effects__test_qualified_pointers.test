@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__effects__test_qualified_pointers
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/effects/test_qualified_pointers.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/effects/test_qualified_pointers.py

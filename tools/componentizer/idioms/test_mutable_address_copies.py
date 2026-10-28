@@ -176,4 +176,3 @@ def main():
    for index in range(len(rows[name])):assert (functions[name],'arg:nonnull',index) not in tags,(name,index)
   assert btf_types(a.out/'twice.o')==types
  summary=dict(contracts=len(positive)+len(mixed),optional_graphs=len(optional),excluded=len(negative),stock_admission_claim=False,kvm_execution_claim=False);(a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(summary)
-if __name__=='__main__':main()

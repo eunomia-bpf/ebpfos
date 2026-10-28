@@ -65,4 +65,3 @@ def main():
  with (a.out/'controls.csv').open('w')as f:
   w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
  print(json.dumps(dict(controls=len(rows),positive=len(positive),negative=len(negative),host_pairs=sum(x['host_pairs'] for x in rows))))
-if __name__=='__main__':main()

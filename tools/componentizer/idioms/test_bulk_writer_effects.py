@@ -69,4 +69,3 @@ def main():
  open_=rows(Path(str(pre)+'.facts.hints.tsv.writers.tsv.unknown.tsv'));assert any(r['reason']=='lifetime_transition'for r in open_),open_
  summary.append(dict(case='lifetime',unknown_writers=1,read_promotions=0))
  (b/'summary.json').write_text(json.dumps(summary,indent=2));print('BULK_WRITER_EFFECT_CONTROLS',len(summary))
-if __name__=='__main__':main()

@@ -97,5 +97,3 @@ def main():
             assert 'nocapture' not in line,line
     assert 'define dso_local i64 @pointer(' in ir or 'define i64 @pointer(' in ir
     print('escaping-local refusal and typed pointer storage: passed')
-
-if __name__=='__main__':main()

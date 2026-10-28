@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__idioms__test_x86_locked_effects
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/idioms/test_x86_locked_effects.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/idioms/test_x86_locked_effects.py

@@ -52,5 +52,3 @@ ret {{i64,i64,i64,i8}} %value
             result=subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),'-passes=p-x86-lower,verify','-S',work/'input.ll','-o',work/'output.ll'],capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stderr)
             self.assertIn('"rdmsr"',(work/'output.ll').read_text())
-
-if __name__=='__main__':unittest.main()

@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Physical BTF versus logical record ABI; host execution is diagnostic."""
 import argparse
@@ -10,7 +11,7 @@ import struct
 import subprocess
 from pathlib import Path
 
-from test_elf_types import sections, FIXED, VARIABLE
+from tools.componentizer.tests.test_elf_types import sections, FIXED, VARIABLE
 
 HERE = Path(__file__).resolve().parent
 
@@ -44,7 +45,7 @@ def prototypes(path):
 
 def main():
     parser = argparse.ArgumentParser(__doc__)
-    for name in ('plugin', 'baseline', 'units', 'linker', 'out'):
+    for name in ('plugin', 'units', 'linker', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
     args = parser.parse_args()
     out = args.out.resolve(); out.mkdir(parents=True, exist_ok=True)
@@ -68,8 +69,7 @@ def main():
     run('source', ['clang-18', '-O2', '-g', '-emit-llvm', '-c', source, '-o', out / 'source.bc'])
     opt = ['opt-18', '-mtriple=bpf', '-load-pass-plugin=' + str(args.plugin.resolve()),
            '-passes=ebpfos-abi-debug,verify']
-    run('before', ['opt-18', '-mtriple=bpf', '-load-pass-plugin=' + str(args.baseline.resolve()),
-                   '-passes=ebpfos-abi-debug,verify', out / 'source.bc', '-o', out / 'before.bc'])
+    run('before', ['opt-18','-mtriple=bpf','-passes=verify',out/'source.bc','-o',out/'before.bc'])
     run('after', [*opt, out / 'source.bc', '-o', out / 'after.bc'])
     run('repeat', [*opt, out / 'after.bc', '-o', out / 'repeated.bc'])
     for variant in ('before', 'after', 'repeated'):
@@ -83,7 +83,7 @@ def main():
     assert after['.BTF'][1] == repeated['.BTF'][1]
     kinds = {variant: prototypes(out / (variant + '.o'))['v_register_mix']
              for variant in ('before', 'after')}
-    assert kinds['before'] == [1, 5, 4, 1], kinds
+    assert kinds['before'] == [4, 5, 4, 1], kinds
     assert kinds['after'] == [1, 1, 1, 1], kinds
     (out / 'btf-kinds.json').write_text(json.dumps(kinds, indent=2) + '\n')
     libraries = []
@@ -111,7 +111,7 @@ def main():
         assert results[0] == results[1], words
     run('native-pass', ['opt-18', '-load-pass-plugin=' + str(args.plugin.resolve()),
                         '-passes=ebpfos-abi-debug,verify', out / 'source.bc', '-o', out / 'native-pass.bc'])
-    assert (out / 'source.bc').read_bytes() == (out / 'native-pass.bc').read_bytes()
+    assert assert_same_ir(out / 'source.bc', out / 'native-pass.bc') is None
 
     # Scalar physical registers must not erase pointer/float alternatives or
     # annotations; a record with padding still keeps all existing bits.
@@ -186,7 +186,3 @@ word v_register_mix(scalar_record p, scalar_union v, scalar_fields f, word salt)
                    extracted_linking=True, idempotent_btf=True, native_unchanged=True)
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

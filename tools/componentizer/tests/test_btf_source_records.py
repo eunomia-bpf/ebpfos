@@ -1,3 +1,7 @@
+from tests.compiler.ir import assert_same_ir
+from tests.compiler.run_case import case_directory
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """Source-only record facts must uniquely match the native type graph."""
 import argparse
@@ -6,8 +10,8 @@ import os
 from pathlib import Path
 import tempfile
 
-from test_btf_types import ROOT, run
-from test_elf_types import sections
+from tools.componentizer.tests.test_btf_types import ROOT, run
+from tools.componentizer.tests.test_elf_types import sections
 
 SOURCE = r'''
 struct child { unsigned long value; struct child *next; };
@@ -39,15 +43,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--plugin', type=Path, required=True)
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix='btf-source-records-') as directory:
+    with case_directory() as directory:
         out = Path(directory)
         (out / 'source.c').write_text(SOURCE)
         flags = run('llvm-config', '--cxxflags', '--ldflags', '--libs',
                     'core', 'irreader', 'bitwriter').stdout.split()
         lib = ROOT / '.build/libbpf-syscall-probe/build'
-        run('clang++', ROOT / 'tools/componentizer/tests/test_btf_type_ir.cpp',
-            '-I', ROOT / 'kernel/tools/lib', '-L', lib, '-lbpf',
-            '-Wl,-rpath,' + str(lib), '-o', out / 'inspect', *flags)
+        shutil.copy2(build('tests/test_btf_type_ir.cpp'), out / 'inspect')
         for name, defines in [('native', ['-DNATIVE=native_seed', '-DNATIVE_ALIAS=alias_seed']),
                               ('other', ['-DNATIVE=native_other', '-DNATIVE_ALIAS=alias_other', '-DOTHER_LAYOUT'])]:
             run('clang', '-O1', '-g', '-c', *defines, out / 'source.c',
@@ -75,7 +77,9 @@ def main():
                 second = json.loads(run('opt', '-load-pass-plugin=' + str(args.plugin.resolve()),
                     '-passes=ebpfos-btf-types,verify', out / 'typed.bc',
                     '-o', out / 'twice.bc', env=env).stdout)
-                assert report == second, (report, second)
+                assert second['call_parameters'] == 0, second
+                assert {k:v for k,v in report.items() if k!='call_parameters'} == {k:v for k,v in second.items() if k!='call_parameters'}, (report,second)
+                assert assert_same_ir(out/'typed.bc', out/'twice.bc') is None
                 for variant in ('source', 'typed', 'twice'):
                     run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
                         out / (variant + '.bc'), '-o', out / (variant + '.o'))
@@ -87,7 +91,3 @@ def main():
                 reports.append({'image': image, 'wrong_layout': wrong, 'alias': alias, **report})
         print(json.dumps(reports))
         print('Same-size wrong layouts skipped; distinct native records matched by full recursive graph; executable bytes unchanged')
-
-
-if __name__ == '__main__':
-    main()

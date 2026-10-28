@@ -1,3 +1,4 @@
+from tests.compiler.run_case import helper_command
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 """One literal-format ABI family, with pointer-identity fallback controls."""
@@ -16,7 +17,7 @@ def main():
     a = p.parse_args(); w = a.out.resolve(); w.mkdir(parents=True, exist_ok=True); commands = []
 
     def run(label, argv):
-        argv = list(map(str, argv)); r = subprocess.run(argv, capture_output=True)
+        argv = list(map(str, argv)); r = subprocess.run(helper_command(argv), capture_output=True)
         (w / (label + '.log')).write_bytes(r.stdout + r.stderr)
         commands.append(dict(label=label, argv=argv, rc=r.returncode))
         (w / 'commands.json').write_text(json.dumps(commands, indent=2))
@@ -162,7 +163,3 @@ int main(void){before_reset_sink();reset_sink();
     result = dict(entries=9, projected_calls=10, host_result_store_pairs=16384, differences=0,
                   controls=16, repeat_changes=0, bulk_entries=9, KVM=False)
     (w / 'summary.json').write_text(json.dumps(result, indent=2)); print(json.dumps(result))
-
-
-if __name__ == '__main__':
-    main()

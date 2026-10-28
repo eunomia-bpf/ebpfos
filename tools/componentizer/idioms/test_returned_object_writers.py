@@ -114,7 +114,3 @@ def main():
             summary.append(dict(case='no-debug', writers=0, storage_fields=0, passed=True))
     (args.out / 'summary.json').write_text(json.dumps(summary, indent=2))
     print('RETURNED_OBJECT_WRITERS', len(summary))
-
-
-if __name__ == '__main__':
-    main()

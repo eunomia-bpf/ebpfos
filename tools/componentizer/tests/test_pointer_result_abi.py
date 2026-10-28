@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Pointer-result register descriptions retain code and logical source types."""
 import argparse
@@ -72,7 +73,7 @@ unsigned long caller(unsigned long n) { return (unsigned long)result(n); }
                           '-o', a.out / 'native.bc'])
     run('native-before', ['opt-18', '-passes=verify', a.out / 'native.bc', '-o', a.out / 'native-before.bc'])
     run('native-after', [*opt, a.out / 'native.bc', '-o', a.out / 'native-after.bc'])
-    assert (a.out / 'native-before.bc').read_bytes() == (a.out / 'native-after.bc').read_bytes()
+    assert assert_same_ir(a.out / 'native-before.bc', a.out / 'native-after.bc') is None
     excluded = a.out / 'nonintegral.ll'
     excluded.write_text('''target triple = "bpf"
 target datalayout = "e-p:64:64-p1:64:64-ni:1"
@@ -92,7 +93,7 @@ define ptr addrspace(1) @other_space(i64 %n) !dbg !3 { ret ptr addrspace(1) null
 ''')
     run('nonintegral-before', ['opt-18', '-passes=verify', excluded, '-o', a.out / 'nonintegral-before.bc'])
     run('nonintegral-after', [*opt, excluded, '-o', a.out / 'nonintegral-after.bc'])
-    assert (a.out / 'nonintegral-before.bc').read_bytes() == (a.out / 'nonintegral-after.bc').read_bytes()
+    assert assert_same_ir(a.out / 'nonintegral-before.bc', a.out / 'nonintegral-after.bc') is None
     summary = dict(executable_instructions_unchanged=True, pointer_values_retained=True,
                    idempotent=True, extracted_return_source_types_retained=True,
                    linker_refuses_different_return_records=True, native_unchanged=True,
@@ -100,7 +101,3 @@ define ptr addrspace(1) @other_space(i64 %n) !dbg !3 { ret ptr addrspace(1) null
                    stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

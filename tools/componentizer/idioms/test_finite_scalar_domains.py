@@ -150,7 +150,3 @@ int main(void) {
     (out/'summary.json').write_text(json.dumps({'controls':9,'cases':1028,
         'differences':0,'idempotent':True,'oracle':outputs[0].strip()},indent=2)+'\n')
     print('9 controls, 1028 host cases, idempotence PASS')
-
-
-if __name__=='__main__':
-    main()

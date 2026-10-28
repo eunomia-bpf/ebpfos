@@ -71,6 +71,3 @@ int main(void) { for(long i=-2048;i<2048;++i)if(root(i)!=8*i+4)return 1;return 0
 ''')
  run(['clang-18',new,a.out/'oracle.c','-o',a.out/'host']);run([a.out/'host'])
  print('bound native imports: selection, byte identity, 3 collision refusals, explicit replacement and source mismatch controls;4096 host pairs PASS')
-
-
-if __name__=='__main__':main()

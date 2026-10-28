@@ -57,5 +57,3 @@ def main():
             checks.append(dict(case=name,arm=arm,storage_complete=admitted,typed_binding=admitted and bound,executed=False))
     (a.out/'checks.json.gz').write_bytes(gzip.compress(json.dumps(checks).encode()))
     print('OPAQUE_STORAGE_CONTROLS',len(cases),'arms',len(checks),'read facts 0')
-
-if __name__=='__main__':main()

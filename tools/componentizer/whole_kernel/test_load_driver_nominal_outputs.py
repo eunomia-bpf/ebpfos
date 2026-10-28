@@ -67,6 +67,3 @@ def main():
                         caller_changed=False))
     (a.out/'summary.json').write_text(json.dumps(results,indent=2)+'\n')
     print(json.dumps(results))
-
-if __name__=='__main__':
-    main()

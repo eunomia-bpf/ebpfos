@@ -28,6 +28,19 @@ int main(int argc,char **argv) {
         if(declare->getAddress()==function->getArg(0))
           declare->replaceVariableLocationOp(function->getArg(0),
               UndefValue::get(function->getArg(0)->getType()));
+    // Current recovery also accepts a complete result binding at each caller.
+    // Remove that independent witness in this negative fixture as well.
+    for (User *user:function->users())
+      if (auto *call=dyn_cast<CallBase>(user))
+        for (Instruction &instruction:instructions(call->getFunction()))
+          if (auto *declare=dyn_cast<DbgDeclareInst>(&instruction)) {
+            if (declare->getAddress()==call->getArgOperand(0))
+              declare->replaceVariableLocationOp(declare->getAddress(),
+                  UndefValue::get(declare->getAddress()->getType()));
+          } else if (auto *assign=dyn_cast<DbgAssignIntrinsic>(&instruction)) {
+            if (assign->getAddress()==call->getArgOperand(0))
+              assign->setAddress(UndefValue::get(assign->getAddress()->getType()));
+          }
   } else if(mode=="local-input-binding") {
     for(Instruction &instruction:instructions(function))
       if(auto *value=dyn_cast<DbgValueInst>(&instruction)) {

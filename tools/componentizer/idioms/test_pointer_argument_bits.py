@@ -92,7 +92,3 @@ class PointerArgumentBits(unittest.TestCase):
                 self.assertEqual(*map(bytes, buffers))
                 self.assertEqual(bytes(buffers[0])[:16]+bytes(buffers[0])[272:], bytes([0xa5]*32))
                 self.assertEqual(*[library.unknown_entry(ctypes.byref(buffers[0], seed&15)) for library in chains])
-
-
-if __name__ == '__main__':
-    unittest.main()

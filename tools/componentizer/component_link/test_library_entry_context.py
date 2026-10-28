@@ -30,5 +30,3 @@ def main():
     assert run('unrelated-id',['--entry-load-refusal',str(unrelated.resolve())],0)==baseline
     assert hashlib.sha256(a.library.read_bytes()).hexdigest()==original
     print(json.dumps(dict(controls=3,refused_call_sites=len(refused['dependency_failures']),source_unchanged=True)),flush=True)
-
-if __name__=='__main__':main()

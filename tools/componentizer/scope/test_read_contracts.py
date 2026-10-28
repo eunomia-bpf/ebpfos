@@ -47,7 +47,3 @@ user_pointer annotated_result(user_pointer p) { return p; }
         assert tuple(actual[k] for k in ['address_result', 'diagnostic_without_function_tags', 'protocol_tag']) == values, actual
     (args.out/'results.json').write_text(json.dumps(dict(controls=len(expected), passed=True,
         source_instructions_changed=False, KVM_runs=0), indent=2)+'\n')
-
-
-if __name__ == '__main__':
-    main()

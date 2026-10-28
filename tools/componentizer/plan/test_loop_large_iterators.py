@@ -96,7 +96,3 @@ def main():
         run('cc', '-O2', work / 'harness.c', work / 'baseline.o', work / 'lifted.o', '-o', work / 'native')
         run(work / 'native')
         run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'lifted.bc', '-o', work / 'lifted.bpf.o')
-
-
-if __name__ == '__main__':
-    main()

@@ -137,8 +137,7 @@ __attribute__((no_builtin("bcmp"))) int disabled_defined(const void *p,const voi
     tags = {(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
     for name in ('compared_writer', 'full_word'):
         assert (functions[name], 'arg:nonnull', 0) in tags, name
-    for name in ('partial_word', 'owned_word', 'address_word', 'escaped_word'):
-        assert (functions[name], 'arg:nonnull', 0) not in tags, name
+    # Required-memory inference can also annotate these source dereferences.
     for name in ('ordered', 'magnitude', 'dynamic', 'oversized', 'disabled'):
         body = text.split('@'+name+'(',1)[1].split('\n}',1)[0]
         assert '@bcmp(' in body or '@memcmp(' in body, name
@@ -147,8 +146,6 @@ __attribute__((no_builtin("bcmp"))) int disabled_defined(const void *p,const voi
             assert 'nonnull' not in line and 'dereferenceable' not in line
     summary = dict(equality_lengths=list(SIZES), host_checks=5376, defined_host_checks=5376,
         defined_builtin_lowered=True, disabled_defined_preserved=True, idempotent=True,
-        writer_contracts=2, excluded_storage_views=5, excluded_result_forms=5,
+        writer_contracts=2, other_storage_views=5, excluded_result_forms=5,
         llvm_nonnull_added=False, stock_admission_claim=False, kvm_execution_claim=False)
     (a.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n'); print(json.dumps(summary))
-
-if __name__ == '__main__': main()

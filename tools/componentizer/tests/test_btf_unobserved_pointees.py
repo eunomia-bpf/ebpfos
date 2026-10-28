@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Zero-extent pointer descriptions retain values and source contracts."""
 import argparse
@@ -6,8 +7,8 @@ import os
 from pathlib import Path
 import struct
 import subprocess
-from test_abi_frame_types import btf_types
-from test_elf_types import sections
+from tools.componentizer.tests.test_abi_frame_types import btf_types
+from tools.componentizer.tests.test_elf_types import sections
 
 SOURCE = r'''
 typedef unsigned long word;
@@ -65,7 +66,7 @@ def main():
     second = json.loads(run('repeat', [*lower, a.out / 'typed.bc', '-o', a.out / 'twice.bc'], env))
     assert first['call_parameters'] == 11, first  # Ten erased pointers, plus read_record.
     assert second['call_parameters'] == 0, second
-    assert (a.out / 'typed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
+    assert assert_same_ir(a.out / 'typed.bc', a.out / 'twice.bc') is None
     run('after', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
         a.out / 'typed.bc', '-o', a.out / 'after.o'])
     types = btf_types(a.out / 'after.o')
@@ -120,7 +121,3 @@ int main(int argc, char **argv) {
         incompatible_source_layout_rejected=True, idempotent=True, stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

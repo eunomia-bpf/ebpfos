@@ -2,7 +2,7 @@
 """Checked C imports retain caller extensions and BPF callee normalization."""
 import argparse,gzip,json,re,subprocess
 from pathlib import Path
-from test_packet_imports import META
+from tools.componentizer.component_link.test_packet_imports import META
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
@@ -76,4 +76,3 @@ int main(void){for(unsigned long i=0;i<1025;++i){unsigned long raw=i*18446744073
  for name,c,b in negatives:check(name,c,b,False,unbound=name=='local-provider')
  c,b=source(63);c=c.replace('i63','i64').replace('%x = trunc i64 %raw to i64','%x = add i64 %raw, 0');b=b.replace('i63','i64').replace('%wide = zext i64 %x to i64','%wide = add i64 %x, 0');check('full-width',c.replace('size: 63','size: 64'),b.replace('size: 63','size: 64'),False)
  (a.out/'summary.json').write_text(json.dumps(dict(controls=rows,host_return_and_memory_pairs=pairs,new_timing_samples=0),indent=2));print(json.dumps(dict(controls=len(rows),host_pairs=pairs)))
-if __name__=='__main__':main()

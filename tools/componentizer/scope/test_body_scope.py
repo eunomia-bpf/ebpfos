@@ -109,6 +109,3 @@ define i64 @bad_cycle_b(i64 %x) { %v = call i64 @bad_cycle_a(i64 %x)
         assert hashlib.sha256(packed.read_bytes()).hexdigest()==before
         assert not list(work.glob('*.bc'))
     print('26 LLVM body controls: private stack, closed/aliased calls, cycles, unsupported callee propagation, context/native/indirect calls and shared memory; input bytes unchanged')
-
-
-if __name__=='__main__':main()

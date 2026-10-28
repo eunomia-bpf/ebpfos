@@ -95,7 +95,3 @@ for(unsigned i=0;i<100100;++i){unsigned long initial=i<100?edges[i/10]:random_wo
         stock_admission_claim=False)
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

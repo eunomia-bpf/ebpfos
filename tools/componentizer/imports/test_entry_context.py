@@ -148,7 +148,3 @@ exit:
             print(name, 'PASS', flush=True)
     if args.report:
         args.report.write_text(json.dumps(results, indent=2) + '\n')
-
-
-if __name__ == '__main__':
-    main()

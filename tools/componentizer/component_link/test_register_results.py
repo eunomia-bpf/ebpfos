@@ -108,7 +108,3 @@ printf("%llu %llu\\n",(unsigned long long)value,(unsigned long long)counter);}re
         assert subprocess.check_output([build/'output'])==before
         assert len(before.splitlines())==1024
         print('native_semantics_1024 PASS',flush=True)
-
-
-if __name__=='__main__':
-    main()

@@ -126,7 +126,3 @@ void imported_effect(unsigned which) {
                'original_functions_newly_admitted': 0, 'executed': False}
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

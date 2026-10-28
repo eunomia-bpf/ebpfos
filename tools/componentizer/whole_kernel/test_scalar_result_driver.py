@@ -1,27 +1,34 @@
-#!/usr/bin/env python3
 """Check complete integer-result observations against the existing ABI fixture."""
+
 import argparse
+
 import ctypes
+
 import json
+
 from pathlib import Path
+
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[3]
-parser = argparse.ArgumentParser(__doc__)
-parser.add_argument('--driver', type=Path, required=True)
-parser.add_argument('--out', type=Path, required=True)
-args = parser.parse_args()
-args.out.mkdir(parents=True, exist_ok=True)
-
 
 def run(label, command, expected=0):
     with (args.out / (label + '.log')).open('w') as log:
         rc = subprocess.run(list(map(str, command)), stdout=log, stderr=subprocess.STDOUT).returncode
     assert rc == expected, (label, rc, expected)
 
+pairs = 0
 
-source = args.out / 'fixture.c'
-source.write_text((ROOT / 'tools/componentizer/idioms/fixtures/integer_result.c').read_text() + '''
+
+def main():
+    global args, bit, call, domain, entry, expected, flags, frame, global_call, global_name, label, library, mask, mixed, mixed_call, name, observed_flags, observed_frame, options, pairs, parser, request, source, value, word, words, wrapped_call, x
+    parser = argparse.ArgumentParser(__doc__)
+    parser.add_argument('--driver', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    source = args.out / 'fixture.c'
+    source.write_text((ROOT / 'tools/componentizer/idioms/fixtures/integer_result.c').read_text() + '''
 struct pointers { void *p; unsigned long long value; };
 struct floats { double x, y; };
 struct oversized { unsigned long long word[6]; };
@@ -51,110 +58,108 @@ __attribute__((noinline)) struct oversized oversized_result(unsigned long long x
   return (struct oversized){{x,x,x,x,x,x}};
 }
 ''')
-run('source', ['clang-18', '-O2', '-g', '-emit-llvm', '-c', source, '-o', args.out / 'source.bc'])
-for name in ('pointer_result', 'float_result', 'oversized_result'):
-    run(name, [args.driver, '--native', '--input', args.out / 'source.bc',
-               '--entry', name, '--out', args.out / (name + '.bc')], expected=2)
-
-pairs = 0
-for name in ('integer_compact', 'integer_seed', 'sret_result', 'integer_observe', 'integer_compact_masked'):
-    entry = 'integer_compact' if name == 'integer_compact_masked' else name
-    domain = ['--scalar-argument-mask=1=15', '--scalar-argument-mask=2=7'] if name.endswith('_masked') else []
-    run(name, [args.driver, '--native', '--input', args.out / 'source.bc',
-               '--entry', entry, *domain, '--out', args.out / (name + '.bc')])
-    library = (args.out / (name + '.so')).resolve()
-    run(name + '-build', ['clang-18', '-O2', '-fPIC', '-shared',
-                         args.out / (name + '.bc'), '-o', library])
-    call = ctypes.CDLL(str(library)).__v_scalar_driver
-    call.argtypes = [ctypes.POINTER(ctypes.c_uint64)]
-    call.restype = ctypes.c_int
-    mask = (1 << 64) - 1
-    for value in (0, 1, (1 << 63), mask, 0x0123456789ABCDEF, 0xFEDCBA9876543210):
-        for frame in (0, 1, 127, 128, 255):
-            for flags in (0, 1, 7, 8, 31, 128, 255):
-                words = [value, frame, flags, 0xDEADBEEF, mask, 0]
-                expected = words.copy()
-                if entry == 'integer_compact':
-                    observed_frame = frame & 15 if domain else frame
-                    observed_flags = flags & 7 if domain else flags
-                    expected[0:2] = [value, observed_frame | (observed_flags << 8)]
-                    expected[5] = 16
-                elif name == 'integer_seed':
-                    expected[0:2] = [value, ((value << 13) | (value >> 51)) & mask]
-                    expected[5] = 16
-                elif name == 'sret_result':
-                    expected[0:3] = [value, frame, value ^ frame]
-                    expected[5] = 24
-                request = (ctypes.c_uint64 * 6)(*words)
-                assert call(request) == 0
-                assert list(request) == expected, (name, words, list(request), expected)
-                pairs += 1
-for label, domain in [('unknown_argument', ['--scalar-argument-mask=999=15']),
-                      ('duplicate_argument', ['--scalar-argument-mask=0=15', '--scalar-argument-mask=0=7'])]:
-    run(label, [args.driver, '--native', '--input', args.out / 'source.bc',
-                '--entry', 'integer_seed', *domain, '--out', args.out / (label + '.bc')], expected=1)
-run('unused_pointer', [args.driver, '--native', '--input', args.out / 'source.bc',
-                       '--entry', 'pointer_scalar', '--out', args.out / 'unused-pointer.bc'])
-run('pointer_argument', [args.driver, '--native', '--input', args.out / 'source.bc',
-                        '--entry', 'pointer_scalar', '--scalar-argument-mask=0=15',
-                        '--out', args.out / 'pointer-argument.bc'], expected=1)
-run('global_word', [args.driver, '--native', '--input', args.out / 'source.bc',
-                   '--entry', 'global_bit', '--scalar-global-word=diagnostic_word=1',
-                   '--scalar-argument-mask=0=63', '--out', args.out / 'global-word.bc'])
-run('global_word_build', ['clang-18', '-O2', '-fPIC', '-shared',
-                         args.out / 'global-word.bc', '-o', args.out / 'global-word.so'])
-global_call = ctypes.CDLL(str((args.out / 'global-word.so').resolve())).__v_scalar_driver
-global_call.argtypes = [ctypes.POINTER(ctypes.c_uint64)]
-global_call.restype = ctypes.c_int
-for word in (0, 1, 0xffffffffffffffff, 0x0123456789abcdef):
-    for bit in range(128):
-        request = (ctypes.c_uint64 * 6)(bit, word, 0, 0, 0, 0)
-        assert global_call(request) == 0
-        assert request[5] == ((word >> (bit & 63)) & 1)
+    run('source', ['clang-18', '-O2', '-g', '-emit-llvm', '-c', source, '-o', args.out / 'source.bc'])
+    for name in ('pointer_result', 'float_result', 'oversized_result'):
+        run(name, [args.driver, '--native', '--input', args.out / 'source.bc',
+                   '--entry', name, '--out', args.out / (name + '.bc')], expected=2)
+    for name in ('integer_compact', 'integer_seed', 'sret_result', 'integer_observe', 'integer_compact_masked'):
+        entry = 'integer_compact' if name == 'integer_compact_masked' else name
+        domain = ['--scalar-argument-mask=1=15', '--scalar-argument-mask=2=7'] if name.endswith('_masked') else []
+        run(name, [args.driver, '--native', '--input', args.out / 'source.bc',
+                   '--entry', entry, *domain, '--out', args.out / (name + '.bc')])
+        library = (args.out / (name + '.so')).resolve()
+        run(name + '-build', ['clang-18', '-O2', '-fPIC', '-shared',
+                             args.out / (name + '.bc'), '-o', library])
+        call = ctypes.CDLL(str(library)).__v_scalar_driver
+        call.argtypes = [ctypes.POINTER(ctypes.c_uint64)]
+        call.restype = ctypes.c_int
+        mask = (1 << 64) - 1
+        for value in (0, 1, (1 << 63), mask, 0x0123456789ABCDEF, 0xFEDCBA9876543210):
+            for frame in (0, 1, 127, 128, 255):
+                for flags in (0, 1, 7, 8, 31, 128, 255):
+                    words = [value, frame, flags, 0xDEADBEEF, mask, 0]
+                    expected = words.copy()
+                    if entry == 'integer_compact':
+                        observed_frame = frame & 15 if domain else frame
+                        observed_flags = flags & 7 if domain else flags
+                        expected[0:2] = [value, observed_frame | (observed_flags << 8)]
+                        expected[5] = 16
+                    elif name == 'integer_seed':
+                        expected[0:2] = [value, ((value << 13) | (value >> 51)) & mask]
+                        expected[5] = 16
+                    elif name == 'sret_result':
+                        expected[0:3] = [value, frame, value ^ frame]
+                        expected[5] = 24
+                    request = (ctypes.c_uint64 * 6)(*words)
+                    assert call(request) == 0
+                    assert list(request) == expected, (name, words, list(request), expected)
+                    pairs += 1
+    for label, domain in [('unknown_argument', ['--scalar-argument-mask=999=15']),
+                          ('duplicate_argument', ['--scalar-argument-mask=0=15', '--scalar-argument-mask=0=7'])]:
+        run(label, [args.driver, '--native', '--input', args.out / 'source.bc',
+                    '--entry', 'integer_seed', *domain, '--out', args.out / (label + '.bc')], expected=1)
+    run('unused_pointer', [args.driver, '--native', '--input', args.out / 'source.bc',
+                           '--entry', 'pointer_scalar', '--out', args.out / 'unused-pointer.bc'])
+    run('pointer_argument', [args.driver, '--native', '--input', args.out / 'source.bc',
+                            '--entry', 'pointer_scalar', '--scalar-argument-mask=0=15',
+                            '--out', args.out / 'pointer-argument.bc'], expected=1)
+    run('global_word', [args.driver, '--native', '--input', args.out / 'source.bc',
+                       '--entry', 'global_bit', '--scalar-global-word=diagnostic_word=1',
+                       '--scalar-argument-mask=0=63', '--out', args.out / 'global-word.bc'])
+    run('global_word_build', ['clang-18', '-O2', '-fPIC', '-shared',
+                             args.out / 'global-word.bc', '-o', args.out / 'global-word.so'])
+    global_call = ctypes.CDLL(str((args.out / 'global-word.so').resolve())).__v_scalar_driver
+    global_call.argtypes = [ctypes.POINTER(ctypes.c_uint64)]
+    global_call.restype = ctypes.c_int
+    for word in (0, 1, 0xffffffffffffffff, 0x0123456789abcdef):
+        for bit in range(128):
+            request = (ctypes.c_uint64 * 6)(bit, word, 0, 0, 0, 0)
+            assert global_call(request) == 0
+            assert request[5] == ((word >> (bit & 63)) & 1)
+            pairs += 1
+    for label, options in [('unknown_global', ['missing=1']),
+                           ('bad_global_word', ['diagnostic_word=5']),
+                           ('duplicate_global', ['diagnostic_word=1', 'diagnostic_word=2'])]:
+        run(label, [args.driver, '--native', '--input', args.out / 'source.bc',
+                    '--entry', 'global_bit', *['--scalar-global-word=' + x for x in options],
+                    '--out', args.out / (label + '.bc')], expected=1)
+    for name,global_name in [('multiple_read','multiple_scalars'),('padded_read','padded_scalar')]:
+        run(name, [args.driver, '--native', '--input', args.out/'source.bc',
+                   '--entry', name, '--scalar-global-word='+global_name+'=1',
+                   '--out', args.out/(name+'.bc')], expected=1)
+    run('wrapped_scalar', [args.driver, '--native', '--input', args.out/'source.bc',
+                          '--entry', 'wrapped_read', '--scalar-global-word=wrapped_scalar=1',
+                          '--out', args.out/'wrapped.bc'])
+    run('wrapped_build', ['clang-18','-O2','-shared','-fPIC',args.out/'wrapped.bc','-o',args.out/'wrapped.so'])
+    wrapped_call=ctypes.CDLL(str((args.out/'wrapped.so').resolve())).__v_scalar_driver
+    wrapped_call.argtypes=[ctypes.POINTER(ctypes.c_uint64)]
+    wrapped_call.restype=ctypes.c_int
+    for word in (0,1,0xffffffff,0xffffffffffffffff,0x0123456789abcdef):
+        request=(ctypes.c_uint64*6)(0,word,0,0,0,0)
+        assert wrapped_call(request)==0 and list(request)==[0,word,0,0,0,word&0xffffffff]
         pairs += 1
-for label, options in [('unknown_global', ['missing=1']),
-                       ('bad_global_word', ['diagnostic_word=5']),
-                       ('duplicate_global', ['diagnostic_word=1', 'diagnostic_word=2'])]:
-    run(label, [args.driver, '--native', '--input', args.out / 'source.bc',
-                '--entry', 'global_bit', *['--scalar-global-word=' + x for x in options],
-                '--out', args.out / (label + '.bc')], expected=1)
-for name,global_name in [('multiple_read','multiple_scalars'),('padded_read','padded_scalar')]:
-    run(name, [args.driver, '--native', '--input', args.out/'source.bc',
-               '--entry', name, '--scalar-global-word='+global_name+'=1',
-               '--out', args.out/(name+'.bc')], expected=1)
-run('wrapped_scalar', [args.driver, '--native', '--input', args.out/'source.bc',
-                      '--entry', 'wrapped_read', '--scalar-global-word=wrapped_scalar=1',
-                      '--out', args.out/'wrapped.bc'])
-run('wrapped_build', ['clang-18','-O2','-shared','-fPIC',args.out/'wrapped.bc','-o',args.out/'wrapped.so'])
-wrapped_call=ctypes.CDLL(str((args.out/'wrapped.so').resolve())).__v_scalar_driver
-wrapped_call.argtypes=[ctypes.POINTER(ctypes.c_uint64)];wrapped_call.restype=ctypes.c_int
-for word in (0,1,0xffffffff,0xffffffffffffffff,0x0123456789abcdef):
-    request=(ctypes.c_uint64*6)(0,word,0,0,0,0)
-    assert wrapped_call(request)==0 and list(request)==[0,word,0,0,0,word&0xffffffff]
-    pairs += 1
-# A leaf and the definition it reads can originate in different compile units.
-# Keep both source scopes registered when the generic driver clones the leaf.
-mixed = args.out / 'other-unit.c'
-mixed.write_text('extern volatile unsigned long long diagnostic_word;\n'
-                 'unsigned long long mixed_cu_leaf(void){return diagnostic_word;}\n')
-run('mixed_source', ['clang-18','-O2','-g','-emit-llvm','-c',mixed,'-o',args.out/'other-unit.bc'])
-run('mixed_link', ['llvm-link-18',args.out/'source.bc',args.out/'other-unit.bc','-o',args.out/'mixed.bc'])
-run('mixed_driver', [args.driver,'--native','--input',args.out/'mixed.bc','--entry','mixed_cu_leaf',
-                     '--scalar-global-word=diagnostic_word=1','--out',args.out/'mixed-driver.bc'])
-run('mixed_build', ['clang-18','-O2','-shared','-fPIC',args.out/'mixed-driver.bc','-o',args.out/'mixed.so'])
-mixed_call=ctypes.CDLL(str((args.out/'mixed.so').resolve())).__v_scalar_driver
-mixed_call.argtypes=[ctypes.POINTER(ctypes.c_uint64)];mixed_call.restype=ctypes.c_int
-for word in (0,1,0xffffffff,0xffffffffffffffff,0x0123456789abcdef):
-    request=(ctypes.c_uint64*6)(0,word,0,0,0,0)
-    assert mixed_call(request)==0 and list(request)==[0,word,0,0,0,word]
-    pairs += 1
-(args.out / 'summary.json').write_text(json.dumps({
-    'host_diagnostic_pairs': pairs, 'differences': 0,
-    'rejected_result_kinds': ['pointer', 'floating', 'over_five_output_words'],
-    'controls': ['union_and_bitfield_payload_with_padding', 'two_integer_words', 'existing_sret_result', 'existing_scalar_result', 'masked_scalar_domain'],
-    'rejected_mask_options': ['unknown_argument', 'duplicate_argument', 'pointer_argument'],
-    'scalar_global_pairs': 517,
-    'rejected_aggregate_globals': ['multiple_fields', 'padded_singleton'],
-    'rejected_global_options': ['unknown_global', 'bad_global_word', 'duplicate_global'],
-}, indent=2) + '\n')
-print(f'{pairs} host diagnostic pairs; zero differences; three unsupported result kinds refused')
+    mixed = args.out / 'other-unit.c'
+    mixed.write_text('extern volatile unsigned long long diagnostic_word;\n'
+                     'unsigned long long mixed_cu_leaf(void){return diagnostic_word;}\n')
+    run('mixed_source', ['clang-18','-O2','-g','-emit-llvm','-c',mixed,'-o',args.out/'other-unit.bc'])
+    run('mixed_link', ['llvm-link-18',args.out/'source.bc',args.out/'other-unit.bc','-o',args.out/'mixed.bc'])
+    run('mixed_driver', [args.driver,'--native','--input',args.out/'mixed.bc','--entry','mixed_cu_leaf',
+                         '--scalar-global-word=diagnostic_word=1','--out',args.out/'mixed-driver.bc'])
+    run('mixed_build', ['clang-18','-O2','-shared','-fPIC',args.out/'mixed-driver.bc','-o',args.out/'mixed.so'])
+    mixed_call=ctypes.CDLL(str((args.out/'mixed.so').resolve())).__v_scalar_driver
+    mixed_call.argtypes=[ctypes.POINTER(ctypes.c_uint64)]
+    mixed_call.restype=ctypes.c_int
+    for word in (0,1,0xffffffff,0xffffffffffffffff,0x0123456789abcdef):
+        request=(ctypes.c_uint64*6)(0,word,0,0,0,0)
+        assert mixed_call(request)==0 and list(request)==[0,word,0,0,0,word]
+        pairs += 1
+    (args.out / 'summary.json').write_text(json.dumps({
+        'host_diagnostic_pairs': pairs, 'differences': 0,
+        'rejected_result_kinds': ['pointer', 'floating', 'over_five_output_words'],
+        'controls': ['union_and_bitfield_payload_with_padding', 'two_integer_words', 'existing_sret_result', 'existing_scalar_result', 'masked_scalar_domain'],
+        'rejected_mask_options': ['unknown_argument', 'duplicate_argument', 'pointer_argument'],
+        'scalar_global_pairs': 517,
+        'rejected_aggregate_globals': ['multiple_fields', 'padded_singleton'],
+        'rejected_global_options': ['unknown_global', 'bad_global_word', 'duplicate_global'],
+    }, indent=2) + '\n')
+    print(f'{pairs} host diagnostic pairs; zero differences; three unsupported result kinds refused')

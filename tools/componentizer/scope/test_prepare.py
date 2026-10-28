@@ -202,6 +202,3 @@ class SourcePreparation(unittest.TestCase):
             validate_options(SimpleNamespace(verifier_scope=['C'], compiler_snapshot=Path('old')))
         with self.assertRaises(FileNotFoundError):
             validate_options(SimpleNamespace(verifier_scope=['C'], scope_native_module=Path('/missing/module.ko')))
-
-if __name__ == '__main__':
-    unittest.main()

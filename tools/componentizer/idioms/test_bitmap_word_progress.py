@@ -129,7 +129,3 @@ def main():
         rows.append(dict(case=name, bounds=expected, source_effects=1, replay_stable=True))
     (args.out / 'summary.json').write_text(json.dumps(rows, indent=2))
     print('BITMAP_WORD_CONTROLS', len(rows))
-
-
-if __name__ == '__main__':
-    main()

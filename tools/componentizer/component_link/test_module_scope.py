@@ -73,4 +73,3 @@ int (*outside_ops[1])(int)={entry};
     summary=dict(required=4,retained=4,owned_table_retained=True,outside_body_definitions=0,
         host_return_pairs=768,differences=0,missing_body_refused=True)
     (a.out/'summary.json').write_text(json.dumps(summary)+'\n');print(json.dumps(summary))
-if __name__=='__main__':main()

@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Constructor selection and typed-publication diagnostics, with host behavior."""
 import argparse
@@ -57,7 +58,7 @@ def main():
         if accepted:
             pack(dest.name,dest.read_bytes());pack(facts.name,facts.read_bytes())
         rows.append(dict(case=label+'-projection',rc=r.returncode,accepted=int(accepted),diagnostic=r.stderr.decode().strip()))
-    assert (work/'valid-inferred.bc').read_bytes()==(work/'valid-explicit.bc').read_bytes()
+    assert assert_same_ir(work/'valid-inferred.bc', work/'valid-explicit.bc') is None
     facts=json.loads((work/'valid-inferred.json').read_text())
     assert facts['inferred_constructor'] and facts['inferred_table']
     assert facts['publication']==[dict(argument=0,record='constructor_desc',member='operations',byte_offset=8)]
@@ -68,6 +69,3 @@ def main():
     for name in ['lens.bc','host']:pack(name,(work/name).read_bytes())
     with (out/'controls.csv').open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
-
-
-if __name__=='__main__':main()

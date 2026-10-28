@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 """Typed source closures specialize real callbacks without privatizing state."""
@@ -29,7 +30,7 @@ def main():
  def join(tool,target,*flags,accept=True,provider=None):
   return run([tool,*flags,units['root'],a.out/target,units['adaptor'],provider or units['callback']],accept)
  join(a.previous,'old.bc','--link');join(a.tool,'default.bc','--link')
- assert(a.out/'old.bc').read_bytes()==(a.out/'default.bc').read_bytes()
+ assertassert_same_ir(a.out/'old.bc', a.out/'default.bc') is None
  join(a.tool,'source-closure.bc','--source-closure')
  text=run(['llvm-dis-18',a.out/'source-closure.bc','-o','-']).stdout
  assert any(x.startswith('define internal ')and'@adaptor('in x for x in text.splitlines())
@@ -51,4 +52,3 @@ int main(void){for(unsigned long i=0;i<1025;i++)if(root(i)!=3*i+i+1||state!=i+1)
  run(['llvm-as-18',a.out/'wrong.ll','-o',a.out/'wrong.bc']);bad=join(a.tool,'refused.bc','--source-closure',accept=False,provider=a.out/'wrong.bc');assert'incompatible logical source prototype'in bad.stderr
  (a.out/'summary.json').write_text(json.dumps(dict(default_byte_identical=True,source_callback_closed=True,shared_state_external=True,host_return_and_state_pairs=1025,source_mismatch_refused=True)))
  print('source closure: default bytes unchanged;callback closed;1025 host return/state pairs;source mismatch refuses PASS')
-if __name__=='__main__':main()

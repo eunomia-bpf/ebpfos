@@ -49,7 +49,3 @@ def main():
         writer.writeheader()
         writer.writerows(receipts)
     print(json.dumps(receipts))
-
-
-if __name__ == '__main__':
-    main()

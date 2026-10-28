@@ -88,5 +88,3 @@ def main():
     assert sections((out/'typed.o').read_bytes())[1]['.BTF'][1]==sections((out/'twice.o').read_bytes())[1]['.BTF'][1]
     run('instructions',['llvm-diff-18',out/'lifted.bc',out/'typed.bc'])
     print('native atomic writer contracts: 7 positive including enclosing views, 10 excluded; instructions unchanged; repeat pass stable')
-
-if __name__=='__main__':main()

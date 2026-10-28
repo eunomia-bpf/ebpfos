@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Literal pointer markers require complete mutable slots, not pointer authority."""
 import argparse,json,os,struct,subprocess,sys
@@ -84,7 +85,7 @@ def main():
     for line in typed.splitlines():
         if line.startswith('define ') and any('@'+name+'(' in line for name in accepted):
             assert 'nonnull' not in line and 'dereferenceable' not in line,line
-    assert (a.out/'typed.bc').read_bytes()==(a.out/'twice.bc').read_bytes()
+    assert assert_same_ir(a.out/'typed.bc', a.out/'twice.bc') is None
     # Exercise both matching-image BTF and the source-layout fallback. The
     # latter used the unrelated image above; neither may erase storage tags.
     matching_env=dict(os.environ,EBPFOS_TYPE_BTF=str((a.out/'source.o').resolve()))
@@ -111,4 +112,3 @@ def main():
                  layouts=['source','matching_image'],stores_unchanged=True,volatile_operations_retained=True,idempotent=True,llvm_nonnull_added=False,
                  stock_admission_claim=False,kvm_execution_claim=False)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-if __name__=='__main__':main()

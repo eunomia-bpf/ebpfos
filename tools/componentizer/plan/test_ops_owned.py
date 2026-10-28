@@ -57,6 +57,3 @@ def main():
     controls.append(dict(case='10 reference/table transitions',rc=0,accepted=1,diagnostic='host reference accounting only'))
     with (out/'controls.csv').open('w',newline='')as f:
         writer=csv.DictWriter(f,fieldnames=list(controls[0]),lineterminator='\n');writer.writeheader();writer.writerows(controls)
-
-
-if __name__=='__main__':main()

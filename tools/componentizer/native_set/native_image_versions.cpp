@@ -25,7 +25,7 @@ int main(int argc,char **argv) {
   while(manifest>>source>>first>>second) {
    auto *function=module->getFunction(source);if(!function)return 2;
    if(!function->isWeakForLinker())continue;
-   bool selected=resolution.prevailing(source)&&resolution.prevailing(first)&&resolution.prevailing(second);
+   bool selected=resolution.prevailing(source)&&resolution.selectedDefinition(first)&&resolution.selectedDefinition(second);
    rows.push_back(json::Object{{"function",source},{"prevailing",selected}});valid&=selected;
   }
   if(!manifest.eof())return 2;

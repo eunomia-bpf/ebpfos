@@ -117,7 +117,3 @@ def main():
               'unbound_returning_implementation_definition')
     (out/'controls.json').write_text(json.dumps(rows, indent=2)+'\n')
     print(str(len(rows))+' suspended binding controls passed')
-
-
-if __name__ == '__main__':
-    main()

@@ -87,7 +87,3 @@ int caller(struct child *p) { return get(p); }
         assert table['assignment_basis'] == 'typed_store', table['assignment_basis']
         assert table['registration_sites'][0]['typed_target']['field'] == 'ops'
     print('C++ discovery: E2/P IR facts, typed registration, member/version sets and unsigned offset bounds: OK')
-
-
-if __name__ == '__main__':
-    main()

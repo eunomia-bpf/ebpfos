@@ -264,7 +264,3 @@ def main():
             folder / "lifted.o", folder / "alt-native.o", folder / "alt-lifted.o",
             "-o", folder / "compare")
         run(folder / "compare")
-
-
-if __name__ == "__main__":
-    main()

@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__component_link__test_unit_array_bounds
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/component_link/test_unit_array_bounds.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/component_link/test_unit_array_bounds.py

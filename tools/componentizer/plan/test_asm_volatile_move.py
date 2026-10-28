@@ -1,3 +1,5 @@
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """Differential for volatile register MOVs, including selected alternatives."""
 from pathlib import Path
@@ -67,9 +69,7 @@ def main():
             ["llvm-config", "--cxxflags", "--ldflags", "--libs",
              "core", "passes", "mc", "mcparser"], text=True).split()
         plugin = out / "pass.so"
-        run("clang++", "-fPIC", "-shared",
-            ROOT / "tools/componentizer/plan/x86_ir_pass.cpp",
-            "-o", plugin, *flags, "-Wl,-z,defs")
+        shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), plugin)
         (out / "table.tsv").write_text("")
         env = {**os.environ, "P_X86_TABLE": str(out / "table.tsv")}
         for name, text in (("input", BODY), ("rejected", REJECTED)):
@@ -89,7 +89,3 @@ def main():
         run("clang", "-O2", out / "harness.c", out / "native.o",
             out / "input-lowered.o", "-o", out / "compare")
         run(out / "compare")
-
-
-if __name__ == "__main__":
-    main()

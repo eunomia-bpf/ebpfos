@@ -86,7 +86,3 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     print('SOURCE_ALIAS_WRITER_CONTROLS', len(rows), 'withdrawn=3 unchanged_tables=36 read_promotions=0')
-
-
-if __name__ == '__main__':
-    main()

@@ -147,6 +147,3 @@ int main(void) {
         run(['clang-18','-no-pie',harness,w/'native.o','-o',w/'check'])
         print(run([w/'check']).stdout.decode().strip())
     print('typed owner-field candidate: two sites; one entry; five exclusions retain; architecture attributes preserved; shifted owner rejected; no native target guard; host controls only')
-
-
-if __name__=='__main__':main()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checked object roles survive unrelated argument-word lowering; host/LLVM only."""
+"""Explicit memory roles survive argument lowering without adding nominal trust."""
 import argparse, importlib.util, json, os, re, subprocess, time
 from pathlib import Path
 SOURCE=r'''
@@ -12,7 +12,7 @@ void scalar_only(struct leaf *p __attribute__((btf_decl_tag("arg:nonnull"))),con
 void opaque(void *p __attribute__((btf_decl_tag("arg:nonnull"))),const void *unused) {*(word *)p=7;}
 '''
 def main():
- p=argparse.ArgumentParser();p.add_argument('--before',type=Path,required=True);p.add_argument('--after',type=Path,required=True);p.add_argument('--packet',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();w=a.out.resolve();w.mkdir(parents=True,exist_ok=True);commands=[]
+ p=argparse.ArgumentParser();p.add_argument('--after',type=Path,required=True);p.add_argument('--packet',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();w=a.out.resolve();w.mkdir(parents=True,exist_ok=True);commands=[]
  def run(label,args,env=None):
   start=time.time();q=subprocess.run(list(map(str,args)),capture_output=True,text=True,env=env);commands.append(dict(label=label,argv=list(map(str,args)),rc=q.returncode,seconds=time.time()-start,stdout=q.stdout,stderr=q.stderr));(w/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');assert not q.returncode,(label,q.stderr[-2400:]);return q.stdout
  here=Path(__file__).resolve().parent
@@ -38,8 +38,7 @@ def main():
   assert ('transported','arg:nonnull',0)in found,(label,found)
   for name in ['untrusted','scalar_only','opaque']:assert (name,'arg:trusted',0)not in found,(label,name,found)
   run(label+'-body-diff',['llvm-diff-18',input,output]);cases.append(dict(case=label,typed_object=expected,body_differences=0,untrusted_scalar_and_opaque_preserved=True))
- lower('baseline',a.before,w/'packet.bc',w/'native.o',False)
- lower('candidate',a.after,w/'packet.bc',w/'native.o',True)
+ lower('candidate',a.after,w/'packet.bc',w/'native.o',False)
  erased=re.sub(r' !ebpfos.source.transport-abi !\d+','',packed);(w/'missing.ll').write_text(erased)
  lower('missing-transport',a.after,w/'missing.ll',w/'native.o',False)
  # Mismatch only the saved physical slot, preserving the current declaration.
@@ -53,4 +52,3 @@ def main():
  for label,text in [('changed-layout',SOURCE.replace('word value; };','word value; word padding; };',1)),('changed-nominal',SOURCE.replace('struct node','struct other_node'))]:
   path=w/(label+'.c');path.write_text(text);native=w/(label+'.native.o');run(label+'-native',['clang-18','-target','bpf','-O2','-g','-c',path,'-o',native]);lower(label,a.after,w/'packet.bc',native,False)
  result=dict(cases=cases,controls=len(cases)*6,source_instructions_changed=0,KVM=False);(w/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
-if __name__=='__main__':main()

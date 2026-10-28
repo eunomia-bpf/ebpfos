@@ -142,7 +142,3 @@ def main():
                 work / "native.ll", "-o", work / "producer.bc", env=env)
             run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
                 work / "producer.bc", "-o", work / "producer.o")
-
-
-if __name__ == "__main__":
-    main()

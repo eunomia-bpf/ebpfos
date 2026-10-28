@@ -67,4 +67,3 @@ def main():
  collision=before+'\ndefine i64 @__u_literal___mix___ebpfos_compiler(i64 %x,i64 %y){ret i64 %x}\n';(a.out/'collision.ll').write_text(collision)
  run('collision',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes='+a.passes,a.out/'collision.ll','-disable-output'],fail=True)
  print(json.dumps(dict(controls=11,executable_sections_equal=True,source_bodies_equal=True,idempotent=True,collision_refused=True)))
-if __name__=='__main__':main()

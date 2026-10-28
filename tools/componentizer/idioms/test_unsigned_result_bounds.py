@@ -61,4 +61,3 @@ def main():
  with (a.out/'controls.csv').open('w',newline='') as f:
   writer=csv.writer(f,lineterminator='\n');writer.writerow(['scope','case','expected','selected']);writer.writerows(rows)
  print('UNSIGNED_RESULT_HOST cases='+str(len(rows))+' all_expected=1')
-if __name__=='__main__':main()

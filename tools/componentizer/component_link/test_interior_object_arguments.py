@@ -63,4 +63,3 @@ def main():
    run(name+'-'+arm+'-bodies',['llvm-diff-18',d/'source.bc',d/(arm+'.bc')]);rows.append(dict(case=name,arm=arm,expected_trusted=expected,actual_trusted=trusted,bodies_equal=True))
   run(name+'-repeat',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-component-subprograms,verify',d/'after.bc','-o',d/'repeat.bc'],env);run(name+'-repeat-bodies',['llvm-diff-18',d/'after.bc',d/'repeat.bc'])
  (a.out/'controls.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(dict(cases=len(cases),paired_checks=len(rows),passed=len(rows))))
-if __name__=='__main__':main()

@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Address observations in scalar outputs retain checked input reads."""
 import argparse,json,os,re,subprocess
@@ -57,7 +58,7 @@ def main():
             header=body.splitlines()[0]
             assert not re.search(r'\b(?:nonnull|dereferenceable)\b',header),header
     run('repeat',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-read-chains,verify',a.out/'repaired.bc','-o',a.out/'twice.bc'])
-    assert (a.out/'repaired.bc').read_bytes()==(a.out/'twice.bc').read_bytes()
+    assert assert_same_ir(a.out/'repaired.bc', a.out/'twice.bc') is None
     # Read replacement must preserve the original output stores, including
     # volatility and the excluded atomic operation.
     original=run('source-ir',['llvm-dis-18',a.out/'source.bc','-o','-'])
@@ -88,5 +89,3 @@ def main():
         checked_reads_after_btf_recovery=True,llvm_nonnull_added=False,
         stock_admission_claim=False,kvm_execution_claim=False)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-
-if __name__=='__main__':main()

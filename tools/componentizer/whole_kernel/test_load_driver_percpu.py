@@ -51,7 +51,3 @@ unsigned read_cpu_word(void) {
         normalize = lambda text: re.sub(r'^; ModuleID =.*\n', '', text, flags=re.M)
         assert normalize(printed['fixed'].replace(', section ".data..percpu..hot"', '')) == normalize(printed['baseline'])
     print('CPU section retained; ordinary placement removed; source and test entry unchanged')
-
-
-if __name__ == '__main__':
-    main()

@@ -1,3 +1,5 @@
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """Compare native x86 inline asm with the same module after MC opcode lifting.
 
@@ -305,8 +307,7 @@ def main():
         flags = subprocess.check_output(
             ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "passes", "mc", "mcparser"],
             text=True).split()
-        run("clang++", "-fPIC", "-shared", SOURCE, "-o", plugin,
-            *flags, "-Wl,-z,defs")
+        shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), plugin)
         (out / "native.ll").write_text(BODY.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(BODY)
         (out / "table.tsv").write_text("")
@@ -322,13 +323,12 @@ def main():
                                remaining[0])
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             out / "lifted.ll", "-o", out / "lifted.o")
+        counts = build('whole_kernel/lower_cttz.cpp', plugin=True)
+        run('opt-18', '-load-pass-plugin='+str(counts), '-passes=ebpfos-lower-cttz,verify',
+            out/'lifted.ll', '-o', out/'bpf.bc')
         run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-            out / "lifted.ll", "-o", out / "lifted-bpf.o")
+            out / "bpf.bc", "-o", out / "lifted-bpf.o")
         (out / "harness.c").write_text(HARNESS)
         run("clang", "-O2", out / "harness.c", out / "native.o",
             out / "lifted.o", "-o", out / "compare")
         run(out / "compare")
-
-
-if __name__ == "__main__":
-    main()

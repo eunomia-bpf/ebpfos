@@ -105,7 +105,3 @@ __attribute__((btf_decl_tag("bpf_kfunc"))) void original_kfunc(void) {}
         assert 'executable symbol' in result['entries'][1]['reason']
         assert len(result['entries'][0]['reasons']) == len(result['entries'][1]['reasons']) == 1
         print('ambiguous BTF and missing original code refused PASS')
-
-
-if __name__ == '__main__':
-    main()

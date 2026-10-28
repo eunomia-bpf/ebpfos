@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Small numeric-only pointer signatures retain their extracted word ABI."""
 import argparse
@@ -122,7 +123,7 @@ def main():
         assert 'icmp eq ptr %scalar_tail, null' in lowered or kind == 'declare ', lowered
         assert '__ebpfos_read_' not in lowered, lowered
         run(name + '-repeat', [*opt, output, '-o', a.out / (name + '-twice.bc')])
-        assert output.read_bytes() == (a.out / (name + '-twice.bc')).read_bytes()
+        assert assert_same_ir(output, a.out / (name + '-twice.bc')) is None
     # Definitions recheck stale preparation rather than trusting the descriptor.
     body = re.search(r'^define[^\n]*@equal\(.*?^}', text, re.M | re.S).group()
     changed_body = body.replace('  ret i64 ', '  store volatile i8 1, ptr %0\n  ret i64 ')
@@ -201,7 +202,3 @@ def main():
                    stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

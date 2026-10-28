@@ -55,5 +55,3 @@ def main():
             assert ('"ebpfos.asm.c-direction-abi"' in ir)==(name in ('c','set','clear-after-set')),(name,ir)
             assert re.search(r'^declare\b[^\n]*\bfastcc i64 @leaf\(\)',ir,re.M)
     print('PASS 8 extracted source ABI/DF controls; no KVM execution')
-
-if __name__=='__main__':main()

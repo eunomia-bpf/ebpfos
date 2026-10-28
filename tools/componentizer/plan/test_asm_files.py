@@ -412,6 +412,3 @@ safe_msr:
             library.evex_rotate_extend(raw,wide)
             rotate=lambda x:((x>>31)|(x<<1))&0xffffffff
             self.assertEqual(list(wide),list(data[:4])+[0]*4+[rotate(x) for x in data[:4]]+[0]*4+list(data))
-
-
-if __name__=='__main__':unittest.main()

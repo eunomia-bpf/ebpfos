@@ -59,5 +59,3 @@ ret void
 !0=!{!"wrmsr",i32 101}
 '''
         self.assertIn('"wrmsr"',self.lower(source))
-
-if __name__=='__main__':unittest.main()

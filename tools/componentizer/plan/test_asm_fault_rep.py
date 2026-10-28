@@ -100,7 +100,3 @@ ret {{i64,ptr,ptr,i8}} %result
                     else:
                         self.assertIn('__ex_table',output)
                         self.assertNotIn('!ebpfos.koperation.func !',output)
-
-
-if __name__=='__main__':
-    unittest.main()

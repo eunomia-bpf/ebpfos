@@ -91,7 +91,3 @@ def main():
             assert result.returncode and reason in result.stderr, result.stderr
             (args.out / (name + '-refusal.log')).write_text(result.stderr)
     print('LK_UNIT_CONSTANTS_HOST_PASS equivalent Clang/per-function aggregate constants coalesced; 20 host results; layout/value/GEP/symbol/writable conflicts refused; KVM unmeasured')
-
-
-if __name__ == '__main__':
-    main()

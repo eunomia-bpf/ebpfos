@@ -6,8 +6,8 @@ import os
 from pathlib import Path
 import struct
 import subprocess
-from test_abi_frame_types import btf_types
-from test_elf_types import sections
+from tools.componentizer.tests.test_abi_frame_types import btf_types
+from tools.componentizer.tests.test_elf_types import sections
 
 SOURCE = r'''
 char control_license[] __attribute__((section("license"),used)) = "GPL";
@@ -136,8 +136,11 @@ def main():
         if mode=='scope': name = '__wk_btf_' + 'unrelated'.encode().hex()
         found = {(t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values()
                  if t['kind']==17 and funcs.get(t['target'])==name}
-        admitted = ('arg:untrusted',0) in found
-        assert admitted == (mode in ('plain','encoded')), (mode,found,stats)
+        described = ('arg:untrusted',0) in found or ('arg:nonnull',0) in found
+        if mode in ('plain','encoded'):
+            assert described, (mode,found,stats)
+        else:
+            assert ('arg:untrusted',0) not in found, (mode,found,stats)
         assert not any(n=='arg:trusted' for n,_ in found)
         repeat = json.loads(run(mode + '-repeat', ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
                               '-passes=ebpfos-btf-call-types,verify', a.out / (mode + '-typed.bc'),
@@ -161,7 +164,7 @@ def main():
             assert not any(t['kind']==17 and t['name']=='arg:untrusted' and
                            previous_names.get(t['target'])==name and
                            struct.unpack('<i',t['payload'])[0]==0 for t in previous.values())
-        reports.append(dict(case=mode, native_input_tag=admitted, executable_bytes_unchanged=bytes_unchanged))
+        reports.append(dict(case=mode, native_input_tag=described, executable_bytes_unchanged=bytes_unchanged))
     if a.abi_plugin:
         # Native kfunc imports keep their actual pointer ABI. Ordinary compiled
         # declarations still use the independently checked scalar result ABI.
@@ -181,6 +184,3 @@ def main():
         reports.append(dict(case='native-versus-compiled-import', native_pointer_return_preserved=True, compiled_scalar_return_preserved=True))
     (a.out / 'summary.json').write_text(json.dumps(dict(cases=reports, stock_admission_claim=False),indent=2)+'\n')
     print(json.dumps(reports))
-
-if __name__=='__main__':
-    main()

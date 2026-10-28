@@ -6,7 +6,7 @@ import json
 import subprocess
 import tempfile
 from pathlib import Path
-from test_compiled_argument_extensions import source
+from tools.componentizer.component_link.test_compiled_argument_extensions import source
 
 
 def main():
@@ -77,7 +77,3 @@ def main():
     result = dict(controls=len(checks), kvm=False, failures=0, checks=checks)
     (a.out / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps({k: v for k, v in result.items() if k != 'checks'}))
-
-
-if __name__ == '__main__':
-    main()

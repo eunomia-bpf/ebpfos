@@ -45,6 +45,3 @@ def main():
                 else:assert '@view = external global i64' in ir and 'load i64, ptr @view' in ir
             print(name,'PASS',flush=True)
     print('COMPONENT_DATA_ALIAS_HOST_PASS controls=7')
-
-
-if __name__=='__main__': main()

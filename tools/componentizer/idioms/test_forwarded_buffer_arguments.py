@@ -55,4 +55,3 @@ NOINLINE word const_to_writer(const void *dst,const void USER *src,word n) {retu
  assert 'FORWARDED_BUFFER_ARGUMENTS ' not in (a.out/'legacy.log').read_text()
  result=dict(positives=len(positive),refusals=len(negative),unchanged_instructions=True,idempotent=True,legacy_gate=True)
  (a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
-if __name__=='__main__':main()

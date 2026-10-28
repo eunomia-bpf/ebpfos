@@ -1,12 +1,16 @@
-#!/usr/bin/env python3
 """Allocation tails and excluded access domains; host checks are diagnostics."""
-import argparse
-import ctypes
-import json
-import re
-import subprocess
-from pathlib import Path
 
+import argparse
+
+import ctypes
+
+import json
+
+import re
+
+import subprocess
+
+from pathlib import Path
 
 def run(plugin, out):
     out.mkdir(parents=True, exist_ok=True)
@@ -127,7 +131,8 @@ target triple = "bpf"
     print(json.dumps(summary))
 
 
-if __name__ == '__main__':
+def main():
+    global args, parser
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--plugin', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)

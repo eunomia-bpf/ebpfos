@@ -1,3 +1,5 @@
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """MC wrapper proof, exclusions, native random differentials and BPF codegen."""
 import argparse
@@ -100,16 +102,11 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
     (work / 'table.tsv').write_text('')
     env = {**os.environ, 'P_X86_TABLE': str(work / 'table.tsv')}
-    flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags', '--libs',
-        'core', 'passes', 'mc', 'mcparser', 'mcdisassembler', 'object', 'irreader',
-        'bitwriter', '--system-libs'], text=True).split()
     def run(*args):
         subprocess.run(list(map(str, args)), check=True, cwd=ROOT, env=env)
-    for name, source in [('module_asm', HERE / 'module_asm.cpp'),
-                         ('lifter', ROOT / 'tools/componentizer/plan/x86_ir_pass.cpp')]:
-        run('clang++', '-O2', '-shared', '-fPIC', source, '-o', work / (name + '.so'),
-            *flags, '-Wl,-z,defs')
-    run('clang++', '-O2', HERE / 'test-stack-calls.cpp', '-o', work / 'check', *flags)
+    shutil.copy2(build('indirect/module_asm.cpp', plugin=True), work / 'module_asm.so')
+    shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), work / 'lifter.so')
+    shutil.copy2(build('indirect/test-stack-calls.cpp'), work / 'check')
     (work / 'fixture.ll').write_text(fixture())
     run('opt', '-load-pass-plugin=' + str(work / 'module_asm.so'),
         '-passes=ebpfos-module-asm-return,verify', work / 'fixture.ll', '-o', work / 'annotated.bc')
@@ -136,7 +133,3 @@ def main():
     run(work / 'check', 'annotated', work / 'external-annotated.bc', work / 'external-copy.bc')
     run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'lifted-native.bc', '-o', work / 'lifted-bpf.o')
     print('STACK_CALL_PASS 2 closed/1 live lifted; 13 unsupported wrappers retained; BPF CALL emitted')
-
-
-if __name__ == '__main__':
-    main()

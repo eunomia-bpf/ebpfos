@@ -1,3 +1,5 @@
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """Native registration markers do not erase checked pointer call types."""
 import argparse
@@ -14,7 +16,7 @@ def run(*args, **kwargs):
     result = subprocess.run(list(map(str, args)), text=True, capture_output=True, **kwargs)
     if result.returncode: raise RuntimeError(result.stdout + result.stderr)
     return result
-from test_abi_frame_types import btf_types
+from tools.componentizer.tests.test_abi_frame_types import btf_types
 
 SOURCE = r'''
 struct detail {
@@ -61,9 +63,7 @@ def main():
                     'core', 'irreader', 'bitwriter').stdout.split()
         library = ROOT / '.build/libbpf-syscall-probe/build'
         inspector = work / 'inspect'
-        run('clang++', ROOT / 'tools/componentizer/tests/test_btf_type_ir.cpp',
-            '-I', ROOT / 'kernel/tools/lib', '-L', library, '-lbpf',
-            '-Wl,-rpath,' + str(library), '-o', inspector, *flags)
+        shutil.copy2(build('tests/test_btf_type_ir.cpp'), inspector)
         cases = [
             ('registration', 'bpf_kfunc', 'native_parameter', False, 0),
             ('parameter_marker', 'native_function', 'bpf_kfunc', False, 0),
@@ -127,7 +127,3 @@ long forward_parameter(const struct detail *p) { return p->value; }
             assert tags(work / 'twice.o', 'forward_parameter') == expected, name
             assert tags(native, 'forward_parameter') == before, name
             print(name, 'PASS', 'call_parameters=' + str(count), flush=True)
-
-
-if __name__ == '__main__':
-    main()

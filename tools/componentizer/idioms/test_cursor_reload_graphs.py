@@ -42,4 +42,3 @@ def main():
  assert rows['before']['local_slot'][2]==0 and rows['after']['local_slot'][2]==1,rows
  for name in ['local_offset','local_double_deref','local_wrong_size']:assert rows['after'][name][2]==0,(name,rows)
  result=dict(positive=4,excluded=11,rows=rows,scope='host source-layout and closed-use controls; execution measured separately in KVM');(a.out/'summary.json').write_text(json.dumps(result,indent=2));print(json.dumps(result))
-if __name__=='__main__':main()

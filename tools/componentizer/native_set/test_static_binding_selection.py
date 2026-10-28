@@ -134,4 +134,3 @@ asm(".globl __SCT__ret0\\n.type __SCT__ret0,@function\\n.set __SCT__ret0,return_
    if accepted:assert x['source_prototype_record'] and 'NATIVE_PROTOTYPE('+name+')' not in (w/'out.def').read_text(),x
    else:assert x['reason']==reason,x
    print('source record PASS '+name+' '+str(accepted))
-if __name__=='__main__':main()

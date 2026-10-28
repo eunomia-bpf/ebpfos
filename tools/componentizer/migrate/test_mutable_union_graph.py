@@ -59,4 +59,3 @@ int main(void){unsigned copies=0,refusals=0;
 ''')
    run(['clang-18','-O2','-Wall','-Wextra','-Werror',*(['-DPREVIOUS'] if label=='previous' else []),w/'test.c','-o',w/'test']);r=json.loads(run([w/'test']));assert r==({'copies':0,'refusals':64} if label=='previous' else {'copies':128,'refusals':320});counts.append(dict(tool=label,**r))
  print(json.dumps(dict(copies=128,pre_store_refusals=320,previous_valid_inputs_refused=64,mutable_cover_bytes=16,genuine_const_and_partial_covers_preserved=True,results=counts,scope='host generator diagnostics; RT KVM separate')))
-if __name__=='__main__':main()

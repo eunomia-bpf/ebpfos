@@ -84,7 +84,3 @@ def main():
                             unchanged_authority_tables=4, read_promotions=0))
     (out / 'summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode()))
     print('OPAQUE_WRITER_CONTROLS', len(summary))
-
-
-if __name__ == '__main__':
-    main()

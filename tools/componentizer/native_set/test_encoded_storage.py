@@ -84,4 +84,3 @@ def main():
     assert all(x['status']=='uncomposed variable contract'for x in bindings if x.get('symbol')in expected)
    rows.append(dict(case=case,arm=arm,described_encoded_cells=len(compressed),unproved_encoded_bindings=0,source_bodies_preserved=12,strict_rc=6,finalization_checked=finalized,executed=False))
  (a.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
-if __name__=='__main__':main()

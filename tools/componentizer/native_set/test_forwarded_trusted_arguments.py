@@ -382,4 +382,3 @@ def main():
  pointer=emitted[argument];record=emitted[pointer['target']]
  assert record['kind']==4 and record['name']=='item' and record['target']==16,record
  print(json.dumps(dict(controls=len(positive|negative)+1,trusted=len(positive)+1,forwarder_bodies_unchanged=True,opaque_record_completed=True)))
-if __name__=='__main__':main()

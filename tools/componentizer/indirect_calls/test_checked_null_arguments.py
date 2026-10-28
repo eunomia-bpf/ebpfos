@@ -80,5 +80,3 @@ def main():
     assert metrics['deepest_direct_r10_offset']<=32,metrics
     print(json.dumps(dict(controls=controls['controls'],host_differential=diagnostic,
                          bpf=metrics,guard='test stand-in',kvm=False,admission_measured=False)))
-
-if __name__=='__main__':main()

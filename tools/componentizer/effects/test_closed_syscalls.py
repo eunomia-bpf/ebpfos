@@ -48,5 +48,3 @@ def main():
  with (out/'results.csv').open('w') as stream:
   table=csv.DictWriter(stream,list(rows[0]),lineterminator='\n');table.writeheader();table.writerows(rows)
  print(json.dumps(dict(controls=len(rows),original_effects_complete=False)))
-
-if __name__=='__main__':main()

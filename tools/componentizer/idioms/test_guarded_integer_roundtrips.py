@@ -46,7 +46,3 @@ class GuardedIntegerRoundtrips(unittest.TestCase):
             for value in (0, 1, 31, 32, (1<<32)-1, 1<<32, (1<<32)+1, (1<<64)-1):
                 for name in ('guarded', 'unknown', 'different_addends', 'frozen', 'restored_narrow'):
                     self.assertEqual(getattr(libraries[0], name)(value), getattr(libraries[1], name)(value))
-
-
-if __name__ == '__main__':
-    unittest.main()

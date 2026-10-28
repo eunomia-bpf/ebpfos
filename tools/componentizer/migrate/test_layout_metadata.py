@@ -33,5 +33,3 @@ def main():
    run(['clang-18','-O2',w/(label+'.bc'),w/(label+'-main.c'),'-o',w/(label+'-check')]);run([w/(label+'-check')])
    checks.append(dict(layout=label,native_host_value_check=True))
  print(json.dumps(dict(checks=checks,scope='host contract/code-generation diagnostics; no KVM verdict')))
-
-if __name__=='__main__':main()

@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Unused pointer formals use the existing zero-word ABI at every arity."""
 import argparse
@@ -53,7 +54,7 @@ def main():
            '-passes=ebpfos-scalar-arg-packets,verify']
     run('lower', [*opt, a.out / 'source.bc', '-o', a.out / 'fixed.bc'])
     run('repeat', [*opt, a.out / 'fixed.bc', '-o', a.out / 'twice.bc'])
-    assert (a.out / 'fixed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
+    assert assert_same_ir(a.out / 'fixed.bc', a.out / 'twice.bc') is None
     text = run('disassemble', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
     definitions = {line.split('@')[1].split('(')[0]: line for line in text.splitlines()
                    if line.startswith('define ')}
@@ -82,7 +83,7 @@ def main():
     run('native', ['clang-18', '-O2', '-g', '-emit-llvm', '-c',
                    a.out / 'source.c', '-o', a.out / 'native.bc'])
     run('native-pass', [*opt, a.out / 'native.bc', '-o', a.out / 'native-fixed.bc'])
-    assert (a.out / 'native.bc').read_bytes() == (a.out / 'native-fixed.bc').read_bytes()
+    assert assert_same_ir(a.out / 'native.bc', a.out / 'native-fixed.bc') is None
     # Preparation must retain the same unused requirement when extraction
     # replaces the actual leaf by a declaration in the caller's unit.
     run('prepare', [a.units.resolve(), '--prepare', '--input', a.out / 'source.bc',
@@ -117,7 +118,3 @@ def main():
                    unknown_annotations_excluded=True)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

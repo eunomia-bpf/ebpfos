@@ -93,7 +93,3 @@ def main():
     cases.append(dict(case='stripped', rc=7, published_partial=False))
     (a.out / 'summary.json.gz').write_bytes(gzip.compress(json.dumps(cases).encode(), mtime=0))
     print(json.dumps(cases))
-
-
-if __name__ == '__main__':
-    main()

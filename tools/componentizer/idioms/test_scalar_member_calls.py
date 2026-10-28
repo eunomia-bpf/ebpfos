@@ -125,4 +125,3 @@ int main(int argc,char **argv) {
  run('check',[a.out.resolve()/'check',a.out/'source.bc',a.out/'source-typed.bc',a.out/'wrong.bc',a.out/'probes.bc'])
  summary=dict(member_writer_contracts=len(WRITERS),exclusions=len(EXCLUDED),source_extent_and_executable_bytes_retained=True,incompatible_source_layout_rejected=True,constant_member_nonnull_checks=6,idempotent=True,one_body_extraction_tested=True,llvm_nonnull_added=False,stock_admission_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-if __name__=='__main__':main()

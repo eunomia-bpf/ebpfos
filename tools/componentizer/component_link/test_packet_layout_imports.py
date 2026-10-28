@@ -185,4 +185,3 @@ if(result!=old+(seed+1)+(seed+2)+(seed+3)||value!=old+1)return 1;}return 0;}
   # retained three-argument source signature. Its order must not be guessed.
   link('unproved-promoted-slot',caller.replace('r1;0:i64;2:i64;','r1,3;0:i64;2:i64;'),provider,False)
   output=dict(controls=len(checks),host_pairs=pairs,checks=checks,kvm=False,failures=0);(a.out/'summary.json').write_text(json.dumps(output,indent=2)+'\n');print(json.dumps({k:v for k,v in output.items() if k!='checks'}))
-if __name__=='__main__':main()

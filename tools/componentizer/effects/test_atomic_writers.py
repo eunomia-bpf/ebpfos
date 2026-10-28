@@ -130,7 +130,3 @@ def main():
         writer.writeheader()
         writer.writerows(checks)
     print(json.dumps(dict(cases=len(cases), controls=len(checks), kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

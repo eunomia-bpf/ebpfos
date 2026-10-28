@@ -248,7 +248,3 @@ miss:
         native_unchanged=True, idempotent=True, stock_admission_claim=False)
     (a.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

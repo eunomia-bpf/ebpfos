@@ -13,9 +13,15 @@ without the component interface cannot consume this load metadata. This
 test changes no kernel or verifier rule. For example:
 
 ```sh
-python3 tools/componentizer/tests/type_authority/run.py \
-  --work /var/tmp/type-authority-loads --out results/type-authority-loads \
-  --image .build/wk-link-image/image/arch/x86/boot/bzImage
+make kvm-test KERNEL_IMAGE=/workspaces/prepared/bzImage GUEST_CONFIG=/workspaces/prepared/type_authority.json
+```
+
+The shared guest configuration supplies this case's prepared inputs:
+
+```json
+{
+  "tools/componentizer/tests/type_authority": ["--work", "/var/tmp/type-authority-loads", "--image", "/workspaces/prepared/bzImage"]
+}
 ```
 
 The separate source controls in `effects/test_type_authority_source.py`

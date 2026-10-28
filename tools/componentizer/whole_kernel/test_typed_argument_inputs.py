@@ -26,4 +26,3 @@ def main():
  for name,ir in variants.items():
   source=a.out/(name+'.ll');source.write_text(ir);check(name,source,'ptrace_may_access',False)
  print(json.dumps(dict(controls=7,original_bodies_unchanged=True,kvm_claim=False)))
-if __name__=='__main__':main()

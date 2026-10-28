@@ -41,7 +41,3 @@ class ScaledNonzeroGuards(unittest.TestCase):
                     buffer = (ctypes.c_ubyte*32)(*([0xa5]*32))
                     self.assertEqual(library.guarded(buffer, input_value), count)
                     self.assertEqual(bytes(buffer), expected)
-
-
-if __name__ == '__main__':
-    unittest.main()

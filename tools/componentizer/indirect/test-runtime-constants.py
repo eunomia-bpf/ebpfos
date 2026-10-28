@@ -131,7 +131,3 @@ def main():
             expected = 2 if name in ('wrong_patch_offset', 'extra_instruction') else 4
             assert (out/(name+'-out.ll')).read_text().count(' asm ') == expected, name
         print('seven unsupported patch forms remain explicit assembly')
-
-
-if __name__ == '__main__':
-    main()

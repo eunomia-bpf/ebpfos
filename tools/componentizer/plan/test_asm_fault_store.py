@@ -186,6 +186,3 @@ bad: ret i8 %carry
                             self.assertIn('icmp ne i32',output)
                             self.assertIn('switch i32',output)
                         else:self.assertIn('__ex_table',output)
-
-
-if __name__=='__main__':unittest.main()

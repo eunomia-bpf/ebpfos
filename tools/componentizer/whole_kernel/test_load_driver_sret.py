@@ -50,6 +50,3 @@ __attribute__((noinline)) void ordinary_output(struct output *p, long n) {
                 assert re.search(r'@__wk_arg_0 = .*\[36 x i8\]',printed['fixed'])
                 if args.baseline:assert printed['baseline']==printed['fixed']
     print('SRet and ordinary pointer entries own 36 bytes; optional baseline preserves source bodies/ABI')
-
-
-if __name__=='__main__':main()

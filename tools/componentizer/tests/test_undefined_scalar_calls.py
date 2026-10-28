@@ -44,5 +44,3 @@ def main():
     assert 'i8 undef, i16 poison, i32 undef, i64 poison, i64 %n, i128 poison' in host
     assert 'call void %fn(i64 poison, i64 37)' in host
     print('undefined BPF scalar calls initialized; defined/pointer/wide/intrinsic/host operands preserved; repeat pass stable')
-
-if __name__=='__main__':main()

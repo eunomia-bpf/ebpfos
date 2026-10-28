@@ -80,4 +80,3 @@ def main():
  for name in positive|negative:assert body(before,name)==body(after,name),name
  summary=dict(controls=len(positive|negative),trusted=len(positive),buffer_roles_preserved=True,bodies_unchanged=True)
  (out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary))
-if __name__=='__main__':main()

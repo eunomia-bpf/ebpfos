@@ -133,7 +133,3 @@ define void @plain() { ret void }
             out / 'after' / (name + '.text')).read_bytes(), name
     (out / 'rows.json').write_text(json.dumps(rows, indent=2) + '\n')
     print('PASS trap extraction, plain/dead exclusions and identical BPF instruction bytes; host only')
-
-
-if __name__ == '__main__':
-    main()

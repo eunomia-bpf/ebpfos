@@ -83,7 +83,3 @@ def main():
             else:
                 assert 'call void @llvm.write_register' in changed, label
             print(label+' PASS')
-
-
-if __name__ == '__main__':
-    main()

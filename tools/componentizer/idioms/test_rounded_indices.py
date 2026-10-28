@@ -131,7 +131,3 @@ int main(void) {
         assert len(outputs[0].splitlines())==10276
         print('host semantics: 256 byte inputs/10020 32-bit inputs per arm PASS')
         print('21 rounded-index controls PASS')
-
-
-if __name__=='__main__':
-    main()

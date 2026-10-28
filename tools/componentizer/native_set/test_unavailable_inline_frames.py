@@ -79,6 +79,3 @@ int main(void){unsigned count=0;for(unsigned x=0;x<10000;++x)count+=caller(x);co
     with(out/'controls.csv').open('w')as f:
         writer=csv.DictWriter(f,['check','result'],lineterminator='\n');writer.writeheader();writer.writerows(checks)
     print(json.dumps(checks))
-
-
-if __name__=='__main__':main()

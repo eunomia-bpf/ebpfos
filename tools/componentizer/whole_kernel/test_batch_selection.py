@@ -106,5 +106,3 @@ define i64 @root(i64 %x) {
                     rows=list(csv.DictReader(stream,delimiter='\t'))
                 self.assertEqual([(int(r['id']),r['function']) for r in rows],[(names.index('last'),'last')])
                 self.assertFalse(list(out.glob('*.bc')))
-
-if __name__=='__main__':unittest.main()

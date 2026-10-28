@@ -33,4 +33,3 @@ extern "C" bool resolve_alias(void *table){auto found=static_cast<ebpfos::native
    results.append(dict(producer='retained before header',consumer=name,alias_resolved=value,expected=expected,kernel_execution=False))
  finally:old.free_table(table)
  (a.out/'checks.json').write_text(json.dumps(results,indent=2));print(json.dumps(results))
-if __name__=='__main__':main()

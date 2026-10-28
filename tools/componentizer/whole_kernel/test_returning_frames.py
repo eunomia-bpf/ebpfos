@@ -142,6 +142,3 @@ exit:
     rows.append(dict(case='reused-source',refused=True,passed=True))
     (out/'controls.json').write_text(json.dumps(rows,indent=2)+'\n')
     print(str(len(rows))+' source-frame controls passed')
-
-
-if __name__=='__main__':main()

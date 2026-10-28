@@ -77,4 +77,3 @@ def main():
    assert b'getelementptr i8' in ir and b'br i1' not in ir, (name,ir)
   rows.append(dict(case=name,source_sites=sites,operations=count,expected=expected,llvm_verified=True))
  (a.out/'summary.json').write_text(json.dumps(rows,indent=2));print('ARITH_HOST cases='+str(len(rows)))
-if __name__=='__main__':main()

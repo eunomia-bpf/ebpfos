@@ -141,7 +141,3 @@ define {<2 x i32>, <2 x i1>} @keep_vector(<2 x i32> %a, <2 x i32> %b) {
                    undefined_operand_frozen=True, bpf_libcalls=0)
     (args.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

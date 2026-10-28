@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from test_type_authority_subobjects import records
+from tools.componentizer.effects.test_type_authority_subobjects import records
 
 SOURCE = '''struct state {unsigned value,other;};
 struct holder {unsigned prefix;struct state item;unsigned suffix;};
@@ -68,7 +68,3 @@ def main():
     with (out / 'results.csv').open('w') as f:
         w = csv.DictWriter(f, list(rows[0]), lineterminator='\n'); w.writeheader(); w.writerows(rows)
     print(json.dumps(dict(source_cases=len(rows), passed=True, kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

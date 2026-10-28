@@ -74,7 +74,3 @@ def main():
                    original_body_unchanged=True, kvm_claim=False)
     (out / 'summary.json').write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

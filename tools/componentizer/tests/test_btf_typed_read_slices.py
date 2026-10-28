@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Typed parent loads retain capability; closed scalar readers acquire none."""
 import argparse,json,os,re,subprocess
@@ -31,7 +32,7 @@ struct qualified { struct node __attribute__((btf_type_tag("user"))) *child;word
 word user_child(struct qualified *p TRUST,word n) {p->value=n;return p->child->value;}
 '''
 def main():
- p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);p.add_argument('--baseline-plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
+ p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
  def run(label,args):
   args=list(map(str,args));p=subprocess.run(args,capture_output=True,text=True);(a.out/(label+'.log')).write_text(p.stdout+p.stderr);commands.append(dict(label=label,argv=args,rc=p.returncode));(a.out/'commands.json').write_text(json.dumps(commands));p.check_returncode();return p.stdout
  (a.out/'source.c').write_text(SOURCE);run('source',['clang-18','-target','bpf','-O1','-g','-fno-delete-null-pointer-checks','-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc'])
@@ -39,7 +40,7 @@ def main():
  positive={'offset_child','mixed_child','mixed_volatile','mixed_write','address_bits'};negative={'atomic_outside'}| {'read_child','source_guard','volatile_child','untrusted_child','write_child','escape_child','return_child','call_child','atomic_child','owner_tag','offset_contract','user_child'}
  def bodies(s):return dict(re.findall(r'^define[^\n]*@([^ (]+)[^\n]*\{\n(.*?)^}',s,re.M|re.S))
  original=bodies(source)
- for arm,plugin in [('baseline',a.baseline_plugin),('candidate',a.plugin)]:
+ for arm,plugin in [('candidate',a.plugin)]:
   output=a.out/(arm+'.bc');run(arm,['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-btf-read-chains,verify',a.out/'marked.ll','-o',output]);text=run(arm+'-ir',['llvm-dis-18',output,'-o','-']);changed=bodies(text)
   for name in positive|negative:
    if arm=='candidate' or name!='offset_child':
@@ -52,8 +53,7 @@ def main():
    assert 'call i64 @consume' in changed['mixed_child'] and 'store i64' in changed['mixed_write']
    assert 'load volatile i64' in changed['__ebpfos_read_64_a8_volatile']
    assert 'arg:trusted'in text and 'arg:offset:8'in text
-   run('repeat',['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-btf-read-chains,verify',output,'-o',a.out/'repeat.bc']);assert output.read_bytes()==(a.out/'repeat.bc').read_bytes()
+   run('repeat',['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-btf-read-chains,verify',output,'-o',a.out/'repeat.bc']);assert assert_same_ir(output, a.out/'repeat.bc') is None
   emitted=a.out/(arm+'-emitted.bc');run(arm+'-emit',['opt-18','-passes=internalize,globaldce','-internalize-public-api-list=offset_child',output,'-o',emitted])
   run(arm+'-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',emitted,'-o',a.out/(arm+'.o')])
  print(json.dumps(dict(controls=18,positive=5,negative=13,typed_field_loads_stores_and_source_branches_preserved=True,idempotent=True)))
-if __name__=='__main__':main()

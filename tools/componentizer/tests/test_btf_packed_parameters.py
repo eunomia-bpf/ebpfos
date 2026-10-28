@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
-from test_abi_frame_types import btf_types
+from tools.componentizer.tests.test_abi_frame_types import btf_types
 
 DECLARATIONS = '''typedef unsigned long word;
 struct first { struct first *next; word value; };
@@ -85,6 +85,3 @@ def main():
         verdicts.append(dict(arm=arm,write_type_id=wanted,physical_destination=arm=='after',executed=False))
     (args.out/'checks.json').write_text(json.dumps(verdicts,indent=2)+'\n')
     print(json.dumps(verdicts))
-
-
-if __name__=='__main__':main()

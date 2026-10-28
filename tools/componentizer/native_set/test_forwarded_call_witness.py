@@ -102,7 +102,3 @@ long explicit_read(const struct scalar *p __attribute__((btf_decl_tag("arg:untru
     result = dict(cases=outcomes, checks=len(cases)*4, baseline=args.baseline, KVM=False)
     (args.out/'summary.json').write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result))
-
-
-if __name__ == '__main__':
-    main()

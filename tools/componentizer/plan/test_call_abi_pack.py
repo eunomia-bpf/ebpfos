@@ -68,7 +68,3 @@ def main():
                                 capture_output=True, text=True, check=True)
         assert "functions=0 calls=0" in result.stderr, result.stderr
     print("call ABI frame fixture: values preserved; BPF ELF emitted")
-
-
-if __name__ == "__main__":
-    main()

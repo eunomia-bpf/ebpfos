@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__tests__test_btf_unobserved_pointees
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/tests/test_btf_unobserved_pointees.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/tests/test_btf_unobserved_pointees.py

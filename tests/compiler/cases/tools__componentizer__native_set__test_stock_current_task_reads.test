@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__native_set__test_stock_current_task_reads
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/native_set/test_stock_current_task_reads.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/native_set/test_stock_current_task_reads.py

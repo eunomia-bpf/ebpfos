@@ -1,3 +1,6 @@
+from tests.compiler.run_case import case_directory
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """Recover matching BTF descriptions without inventing pointer authority."""
 import argparse
@@ -7,8 +10,8 @@ from pathlib import Path
 import struct
 import subprocess
 import tempfile
-from test_elf_types import sections
-from test_abi_frame_types import btf_types
+from tools.componentizer.tests.test_elf_types import sections
+from tools.componentizer.tests.test_abi_frame_types import btf_types
 
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = r'''
@@ -60,7 +63,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--plugin', type=Path, required=True)
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix='btf-types-') as directory:
+    with case_directory() as directory:
         out = Path(directory)
         (out / 'source.c').write_text(SOURCE)
         run('clang', '-O1', '-g', '-emit-llvm', '-c', out / 'source.c', '-o', out / 'source.bc')
@@ -78,8 +81,7 @@ def main():
         assert second['prototypes'] == 0 and second['container_relations'] == 1, second
         flags = run('llvm-config', '--cxxflags', '--ldflags', '--libs', 'core', 'irreader', 'bitwriter').stdout.split()
         lib = ROOT / '.build/libbpf-syscall-probe/build'
-        run('clang++', ROOT / 'tools/componentizer/tests/test_btf_type_ir.cpp', '-I', ROOT / 'kernel/tools/lib',
-            '-L', lib, '-lbpf', '-Wl,-rpath,' + str(lib), '-o', out / 'inspect', *flags)
+        shutil.copy2(build('tests/test_btf_type_ir.cpp'), out / 'inspect')
         run(out / 'inspect', out / 'source.o', out / 'typed.bc')
         for name in ('stripped', 'typed', 'twice'):
             run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / (name + '.bc'), '-o', out / (name + '.o'))
@@ -108,7 +110,3 @@ def main():
         run('opt', '-passes=verify', out / 'wide-typed.bc', '-disable-output')
         print(json.dumps(report))
         print('BTF prototypes, recursive pointer members, qualifiers, tags and bitfields recovered; wide source prototypes retained; full-width integer descriptions retained; truncations, mixed joins and ambiguous unions skipped; executable bytes unchanged')
-
-
-if __name__ == '__main__':
-    main()

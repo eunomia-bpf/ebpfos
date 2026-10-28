@@ -56,4 +56,3 @@ def main():
     rows.append(dict(case=label,bound=None,unchanged=True))
   rows.append(dict(case=name,bound=bound,unchanged=True))
  (a.out/'summary.json').write_text(json.dumps(rows,indent=2));print('IMAGE_INTEGER_CONTRACT_CONTROLS',len(rows))
-if __name__=='__main__':main()

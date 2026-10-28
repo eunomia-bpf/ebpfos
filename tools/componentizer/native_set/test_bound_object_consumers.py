@@ -115,6 +115,3 @@ __attribute__((btf_decl_tag("bpf_kfunc"),btf_decl_tag("context_acquire:p"))) voi
         assert hashlib.sha256(source.read_bytes()).hexdigest()==before
         results.append(dict(case=label,changed_calls=count,expected=expected,source_unchanged=True))
     (out/'summary.json').write_text(json.dumps(results,indent=2));print('BOUND_OBJECT_CONSUMERS cases='+str(len(results))+' idempotent=1')
-
-
-if __name__=='__main__':main()

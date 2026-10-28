@@ -68,7 +68,3 @@ def main():
             assert any(row['importer'] == 'a' and row['symbol'] == 'foo' for row in refused), (kind, refused)
         (args.out / 'plan.json').write_text(json.dumps(actual, indent=2) + '\n')
     print('COMPONENT_PLAN_HOST_PASS compiled exports, missing/ambiguous refusal, SCCs and type versions; KVM unmeasured')
-
-
-if __name__ == '__main__':
-    main()

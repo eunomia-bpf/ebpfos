@@ -98,7 +98,3 @@ int main(void) {
     result = dict(status='PASS', host_pairs=720896, controls=len(controls), checks=controls)
     (w/'checks.json').write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result, indent=2))
-
-
-if __name__ == '__main__':
-    main()

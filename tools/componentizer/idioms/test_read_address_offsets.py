@@ -86,5 +86,3 @@ def main():
             assert int(command([out/'transform',out/'layout.ll',out/'layout-after.ll','after']))==0
         result=dict(positive_cases=12,excluded_cases=10,excluded_layouts=2,native_differential_cases=count,idempotent=True)
         (out/'summary.json').write_text(json.dumps(result,indent=2));print(json.dumps(result))
-
-if __name__=='__main__':main()

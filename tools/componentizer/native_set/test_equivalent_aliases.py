@@ -67,7 +67,3 @@ def main():
         check('different logical argument type', meta=metadata.replace('line: 1, type: !2, scopeLine: 1, spFlags: DISPFlagDefinition, unit: !0)\n!10',
                'line: 1, type: !14, scopeLine: 1, spFlags: DISPFlagDefinition, unit: !0)\n!14 = !DISubroutineType(types: !15)\n!15 = !{!4, !16}\n!16 = !DIBasicType(name: "unsigned long", size: 64, encoding: DW_ATE_unsigned)\n!10'))
         print('11 generic controls PASS: body/global/callee/store/source/logical-type/attribute/address/provider differences refuse; metadata node identity does not substitute for the mandatory image ABI check')
-
-
-if __name__ == '__main__':
-    main()

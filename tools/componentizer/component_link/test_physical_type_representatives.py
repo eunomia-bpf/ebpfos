@@ -120,7 +120,3 @@ ret i64 %v }
         writer.writeheader();writer.writerows(rows)
     print(json.dumps(dict(controls=len(rows),bounded_host_pairs=sum(x['host_pairs']for x in rows),
                           scope='host LLVM physical storage diagnostics; nominal source/BTF checks unchanged')))
-
-
-if __name__ == '__main__':
-    main()

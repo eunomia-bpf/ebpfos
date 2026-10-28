@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import re
 
-from test_native_set import btf_types, run
+from tools.componentizer.native_set.test_native_set import btf_types, run
 
 
 def controls(work, plugin, env):
@@ -113,7 +113,3 @@ def main():
         '-o', args.work / 'native.o')
     controls(args.work, '-load-pass-plugin=' + str(args.plugin.resolve()),
              {**os.environ, 'EBPFOS_TYPE_BTF': str((args.work / 'native.o').resolve())})
-
-
-if __name__ == '__main__':
-    main()

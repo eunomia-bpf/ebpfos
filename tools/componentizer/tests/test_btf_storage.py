@@ -1,3 +1,5 @@
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """Check compiled aggregate roots and constant-expression pointer field accesses."""
 import argparse,json,os,tempfile
@@ -8,7 +10,7 @@ def run(*args, **kwargs):
  result=subprocess.run(list(map(str,args)),capture_output=True,text=True,**kwargs)
  if result.returncode: raise RuntimeError(result.stdout+result.stderr)
  return result
-from test_elf_types import sections
+from tools.componentizer.tests.test_elf_types import sections
 SOURCE=r'''
 #ifdef FORWARD_CHILD
 struct child;
@@ -57,7 +59,7 @@ def main():
   w=Path(tmp);(w/'fixture.c').write_text(SOURCE)
   run('clang','-O1','-g','-target','bpf','-DSOURCE_BTF','-c',w/'fixture.c','-o',w/'image.o');source_bytes=(w/'image.o').read_bytes()
   flags=run('llvm-config','--cxxflags','--ldflags','--system-libs','--libs','core','passes','irreader','bitwriter').stdout.split();lib=ROOT/'.build/libbpf-syscall-probe/build'
-  run('clang++','-O1',ROOT/'tools/componentizer/tests/test_btf_storage.cpp','-I',ROOT/'kernel/tools/lib','-L',lib,'-lbpf','-Wl,-rpath,'+str(lib),'-o',w/'inspect',*flags)
+  shutil.copy2(build('tests/test_btf_storage.cpp'), w / 'inspect')
   run(w/'inspect','--duplicate',w/'image.o',w/'ambiguous.btf')
   (w/'union-fixture.c').write_text(UNION_SOURCE)
   run('clang','-O1','-g','-target','bpf','-c',w/'union-fixture.c','-o',w/'union-image.o')
@@ -90,4 +92,3 @@ def main():
    if case in ('missing','extern','expression','wrong_source','wrong_ir'):
     assert not fallback['linked_record'],(case,fallback)
    print(case,'PASS',report,flush=True)
-if __name__=='__main__':main()

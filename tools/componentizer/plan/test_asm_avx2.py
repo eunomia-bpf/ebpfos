@@ -4,7 +4,7 @@ import ctypes
 import random
 import subprocess
 import unittest
-from test_asm_private_frames import PrivateFrames
+from tools.componentizer.plan.test_asm_private_frames import PrivateFrames
 
 
 class AVX2(unittest.TestCase):
@@ -102,6 +102,3 @@ class AVX2(unittest.TestCase):
                         shift=count&(width-1);word=value&((1<<width)-1)
                         expected=((word>>shift)|(word<<((width-shift)&(width-1))))&((1<<width)-1)
                         self.assertEqual(output.value,expected)
-
-
-if __name__=='__main__':unittest.main()

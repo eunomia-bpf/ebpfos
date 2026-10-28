@@ -133,7 +133,3 @@ int untouched(unsigned int value) { return value * 13 + 17; }
                 assert once.read_bytes() == twice.read_bytes(), "retention was not idempotent"
                 count += 4
         print(f"{count} host controls pass: constant-call ABI, numeric input domain, absent selection, named private roots, native/named union, discarded-result recovery, untouched body, idempotence; O2/Os and LTO")
-
-
-if __name__ == "__main__":
-    main()

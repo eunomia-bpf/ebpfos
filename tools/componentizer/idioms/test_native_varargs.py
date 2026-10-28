@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Native argument layout controls. Whole-image admission belongs to WK."""
 import argparse
@@ -81,7 +82,7 @@ def main():
         source.write_text((prefix.replace('linux-gnu', 'windows-msvc') if name == 'foreign-abi' else prefix) + body)
         run(name + '-before', ['opt-18', '-passes=verify', source, '-o', a.out / (name + '-before.bc')])
         run(name + '-after', [*opt, source, '-o', a.out / (name + '-after.bc')])
-        assert (a.out / (name + '-before.bc')).read_bytes() == (a.out / (name + '-after.bc')).read_bytes()
+        assert assert_same_ir(a.out / (name + '-before.bc'), a.out / (name + '-after.bc')) is None
 
     fp_body = a.out / 'floating-consumer.c'
     fp_body.write_text('#include <stdarg.h>\nint consume(int first, ...) { va_list ap; va_start(ap,first); double value=va_arg(ap,double); va_end(ap); return (int)value; }\n')
@@ -91,7 +92,7 @@ def main():
         a.out / 'floating-consumer-source.bc', '-o', a.out / 'floating-consumer-before.bc'])
     run('floating-consumer-lower', [*opt, a.out / 'floating-consumer-before.bc',
         '-o', a.out / 'floating-consumer-after.bc'])
-    assert (a.out / 'floating-consumer-before.bc').read_bytes() == (a.out / 'floating-consumer-after.bc').read_bytes()
+    assert assert_same_ir(a.out / 'floating-consumer-before.bc', a.out / 'floating-consumer-after.bc') is None
 
     # A nonvariadic va_list consumer must lower va_copy without any variadic
     # definitions or declarations in its unit.
@@ -139,7 +140,7 @@ define void @root(ptr %source) {
 ''')
     run('copy-negative-before', ['opt-18', '-passes=verify', negative, '-o', a.out / 'copy-negative-before.bc'])
     run('copy-negative-after', [*late, negative, '-o', a.out / 'copy-negative-after.bc'])
-    assert (a.out / 'copy-negative-before.bc').read_bytes() == (a.out / 'copy-negative-after.bc').read_bytes()
+    assert assert_same_ir(a.out / 'copy-negative-before.bc', a.out / 'copy-negative-after.bc') is None
 
     # Separate units with identical opaque pointer signatures must still agree
     # on whether the last argument represents the compiler's SysV list.
@@ -287,7 +288,3 @@ define void @root(ptr %source) {
         'stock_admission_claim': False}
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

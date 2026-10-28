@@ -138,7 +138,3 @@ def main():
                    physical_debug_parameters_remapped=True, stock_admission_claim=False)
     (args.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

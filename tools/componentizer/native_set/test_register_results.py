@@ -66,7 +66,3 @@ attributes #0 = {{{attributes} }}
                 capture_output=True, text=True, env=env, check=True)
             assert ('call i32 @ebpfos_native_get_user_4' in result.stdout) == admitted, label
             print(label, 'bound' if admitted else 'refused')
-
-
-if __name__ == '__main__':
-    main()

@@ -41,4 +41,3 @@ def main():
    assert (a.work/(label+'-cli.o')).read_bytes()==(a.work/(label+'-pass.o')).read_bytes(),(label,'CLI/pass object mismatch')
   checks.append(dict(case=label,restored=restored,pass_=True))
  (a.out/'summary.json').write_text(json.dumps(checks));print(json.dumps(checks))
-if __name__=='__main__':main()

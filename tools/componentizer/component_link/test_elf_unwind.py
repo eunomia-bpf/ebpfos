@@ -44,4 +44,3 @@ eh:
   bad=run(['opt-18','-load-pass-plugin='+str(a.prepare),'-passes=ebpfos-component-elf,verify',w/'exception.ll','-o',w/'exception.bc'],False)
   assert bad.returncode and b'BPF component cannot preserve exception unwinding' in bad.stderr
   print(json.dumps(dict(executable_sections_unchanged=2,legacy_link_refusal_reproduced=True,ordinary_link_passes=True,actual_exception_path_refused=True,scope='host LLVM/BTF/ELF checks; no KVM claim')))
-if __name__=='__main__':main()

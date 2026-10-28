@@ -1,4 +1,5 @@
 SHELL := /bin/sh
+.DEFAULT_GOAL := all
 
 ROOT := $(CURDIR)
 KERNEL := $(ROOT)/kernel
@@ -12,6 +13,7 @@ RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 PYTHON ?= python3
 LIT ?= $(PYTHON) -c 'from lit.main import main; main()'
+LIT_JOBS ?= 2
 
 .PHONY: test host-test compiler-test kvm-test
 
@@ -21,10 +23,10 @@ host-test:
 	@$(PYTHON) -m pytest
 
 compiler-test:
-	@$(LIT) -v tests/compiler
+	@$(LIT) -j$(LIT_JOBS) -v tests/compiler
 
 kvm-test:
-	@$(PYTHON) -m pytest --guest --kernel-image="$(KERNEL_IMAGE)" --guest-results="$(RESULTS)/$(RUN_ID)" $(if $(GUEST_CONFIG),--guest-config="$(GUEST_CONFIG)",) runtime/tests tests
+	@$(PYTHON) -m pytest --guest --kernel-image="$(KERNEL_IMAGE)" --guest-results="$(RESULTS)/$(RUN_ID)" $(if $(GUEST_CONFIG),--guest-config="$(GUEST_CONFIG)",) runtime/tests tests tools/componentizer/tests
 
 .PHONY: all build check-submodule kernel-image bpftool libbpf busybox-kernel
 

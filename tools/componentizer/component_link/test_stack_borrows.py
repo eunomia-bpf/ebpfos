@@ -71,7 +71,3 @@ define i64 @entry() {
                 assert '!ebpfos.source.write.function' in entry and '!"construct"' in ir,ir
             if name=='caller_frame':assert '!"bits-declaration"' in ir,ir
             print(name,'PASS',flush=True)
-
-
-if __name__=='__main__':
-    main()

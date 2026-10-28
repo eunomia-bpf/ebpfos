@@ -1,9 +1,9 @@
-#!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-2.0-only
 """Whole-source address-use and image/source type controls; host diagnostics."""
+
 import argparse,gzip,json,subprocess
+
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--tool',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(exist_ok=False,parents=True)
+
 source=r'''
 #define USER __attribute__((btf_type_tag("user")))
 #define N __attribute__((noinline,used))
@@ -28,14 +28,32 @@ N __attribute__((weak)) long weak_body(void USER *p) { return leaf(p); }
 N long mixed(void USER *p) { return leaf(p)+*(volatile char *)p; }
 N long merge(void USER *p,int n) { return leaf(n ? p : escaped); }
 '''
-src=a.out/'source.c';src.write_text(source);commands=[]
+
+commands=[]
+
 def run(name,args):
  args=list(map(str,args));q=subprocess.run(args,capture_output=True,text=True);commands.append(dict(name=name,argv=args,rc=q.returncode,stdout=q.stdout,stderr=q.stderr));(a.out/'commands.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()));assert q.returncode==0,(name,q.stderr)
-run('native',['clang-18','-target','x86_64-linux-gnu','-g','-O1','-fno-inline','-emit-llvm','-c',src,'-o',a.out/'source.bc'])
-run('image',['clang-18','-target','bpf','-g','-O1','-fno-inline','-c',src,'-o',a.out/'image.o'])
-names=['leaf','direct','transitive','checked','null_checked','unused','read','write','escape','integer_escape','pointer_escape','missing_user','wrong_tag','nonnull','unknown','weak_body','mixed','merge'];(a.out/'set.def').write_text(''.join('NATIVE_FUNCTION('+n+', '+n+', 0)\n'for n in names))
-run('infer',[a.tool,a.out/'source.bc',a.out/'image.o',a.out/'set.def',a.out/'inferred',a.out/'report.json'])
-d=json.loads((a.out/'report.json').read_text());actual={x['function']for x in d['parameters']if x['inferred']};assert actual=={'direct','transitive','checked','null_checked'},actual
-run('repeat',[a.tool,a.out/'source.bc',a.out/'inferred.btf',a.out/'set.def',a.out/'again',a.out/'again.json']);assert json.loads((a.out/'again.json').read_text())['inferred']==0
-assert (a.out/'again.btf').read_bytes()==(a.out/'inferred.btf').read_bytes()
-print(json.dumps(dict(controls=len(names),accepted=sorted(actual),repeat_inferred=0,native_execution=False)))
+
+names=['leaf','direct','transitive','checked','null_checked','unused','read','write','escape','integer_escape','pointer_escape','missing_user','wrong_tag','nonnull','unknown','weak_body','mixed','merge']
+
+
+def main():
+    global a, actual, d, n, p, src, x
+    p=argparse.ArgumentParser()
+    p.add_argument('--tool',type=Path,required=True)
+    p.add_argument('--out',type=Path,required=True)
+    a=p.parse_args()
+    a.out.mkdir(exist_ok=False,parents=True)
+    src=a.out/'source.c'
+    src.write_text(source)
+    run('native',['clang-18','-target','x86_64-linux-gnu','-g','-O1','-fno-inline','-emit-llvm','-c',src,'-o',a.out/'source.bc'])
+    run('image',['clang-18','-target','bpf','-g','-O1','-fno-inline','-c',src,'-o',a.out/'image.o'])
+    (a.out/'set.def').write_text(''.join('NATIVE_FUNCTION('+n+', '+n+', 0)\n'for n in names))
+    run('infer',[a.tool,a.out/'source.bc',a.out/'image.o',a.out/'set.def',a.out/'inferred',a.out/'report.json'])
+    d=json.loads((a.out/'report.json').read_text())
+    actual={x['function']for x in d['parameters']if x['inferred']}
+    assert actual=={'direct','transitive','checked','null_checked'},actual
+    run('repeat',[a.tool,a.out/'source.bc',a.out/'inferred.btf',a.out/'set.def',a.out/'again',a.out/'again.json'])
+    assert json.loads((a.out/'again.json').read_text())['inferred']==0
+    assert (a.out/'again.btf').read_bytes()==(a.out/'inferred.btf').read_bytes()
+    print(json.dumps(dict(controls=len(names),accepted=sorted(actual),repeat_inferred=0,native_execution=False)))

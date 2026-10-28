@@ -329,7 +329,3 @@ int root(struct object *o,int index){BODY}
         pairs=host_pairs, differences=0, writes=0, execution='host native ABI only')).encode()))
     print(f'used fields: {len(checks)} CLI controls pass; input bitcode unchanged')
     print(f'host native ABI: {host_pairs} result/state pairs match; not BPF execution')
-
-
-if __name__ == '__main__':
-    main()

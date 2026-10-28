@@ -63,5 +63,3 @@ def main():
    records.append(dict(case=name,arm=arm,recovered_word=len(recovered),expected=int(expected and arm=='fixed'),pointer_scalar_facts=0,rc=q.returncode,argv=argv))
  (a.out/'controls.json.gz').write_bytes(gzip.compress(json.dumps(records).encode()))
  print('LOWERED_BIT_AUTHORITY',len(records),'checks pass;no pointer scalar facts or unsupported footprints')
-
-if __name__=='__main__':main()

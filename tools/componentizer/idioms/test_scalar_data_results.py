@@ -64,5 +64,3 @@ def main():
     summary=dict(positive=len(positive)+3,excluded=len(excluded)+5,rows=rows,
                  stale_descriptor_removed=True,idempotent=True,scope='host source-result and declaration-use controls; no execution claim')
     (args.out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary))
-
-if __name__=='__main__':main()

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Provider reporting uses real C++ inventories and saved metadata only."""
 import argparse
+import os
 import base64
 import csv
 from pathlib import Path
@@ -10,6 +11,7 @@ import unittest
 
 
 HERE = Path(__file__).resolve().parent
+PLUGIN = Path(os.environ['ASM_INLINE_PLUGIN'])
 KEY = ['kind', 'asm_or_intrinsic_b64', 'constraints_b64', 'signature_b64',
        'side_effect', 'call_kind']
 
@@ -99,11 +101,3 @@ define void @second() {
                         classes = list(csv.DictReader(stream, delimiter='\t'))
                     self.assertEqual(sum(int(row['sites']) for row in classes), 6)
                     self.assertEqual(sum(int(row['distinct_forms']) for row in classes), 4)
-
-
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--plugin', required=True, type=Path)
-    args, remaining = parser.parse_known_args()
-    PLUGIN = args.plugin.resolve()
-    unittest.main(argv=[str(Path(__file__)), *remaining])

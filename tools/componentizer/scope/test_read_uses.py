@@ -105,7 +105,3 @@ define i64 @B_only(ptr "ebpfos.scope.inferred.object" %p) !ebpfos.verifier.scope
             assert rows[name]['A_parameters'] == 0
         assert hashlib.sha256(source.read_bytes()).hexdigest() == before
     print('16 definitions checked; nested writes, atomics, escapes and unknown calls excluded; input unchanged')
-
-
-if __name__ == '__main__':
-    main()

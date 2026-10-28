@@ -165,7 +165,3 @@ int main(void){for(unsigned i=0;i<4096;i++){
     summary = dict(controls=13, bulk_controls=4, host_pairs=12288,
                    original_body_unchanged=True, kvm_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2)); print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

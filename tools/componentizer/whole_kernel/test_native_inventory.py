@@ -107,7 +107,3 @@ def main():
         for name in ('wrong_flavor', 'flavored_unmarked', 'flavored_mixed', 'wrong_section', 'marked_definition'):
             assert rows[name]['native_callees'] == '', name
         print('native_inventory_controls=19 PASS; host extraction only, no KVM')
-
-
-if __name__ == '__main__':
-    main()

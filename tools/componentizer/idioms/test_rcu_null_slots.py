@@ -87,4 +87,3 @@ return component_link::nonnullMemoryArgument(*m->getFunction("keep_atomic")->get
  summary=dict(contracts=len(ACCEPTED),exclusions=len(EXCLUDED),original_instructions_and_executable_bytes_unchanged=True,
  rcu_dereference_authority_added=False,reference_obligations_consumed=False,idempotent=True,stock_admission_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-if __name__=='__main__':main()

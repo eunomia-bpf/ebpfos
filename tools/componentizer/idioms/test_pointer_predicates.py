@@ -175,6 +175,3 @@ def main():
                 bpf_pointer_predicates_without_or=True,idempotent=True,native_unchanged=True,
                 stock_admission_claim=False)
     (a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
-
-
-if __name__=='__main__':main()

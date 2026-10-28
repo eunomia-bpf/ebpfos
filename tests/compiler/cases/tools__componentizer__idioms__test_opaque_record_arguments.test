@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__idioms__test_opaque_record_arguments
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/idioms/test_opaque_record_arguments.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/idioms/test_opaque_record_arguments.py

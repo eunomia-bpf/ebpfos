@@ -67,4 +67,3 @@ word byte_count(void *a,const void *b,word n){while(n>=8){*(word *)a=*(const wor
  assert 'arg:sz:' not in legacy and 'arg:address' not in legacy
  result={'positive_functions':4,'excluded_functions':12,'independent_user_address_functions':2,'excluded_address_functions':5,'instructions_identical':True,'idempotent':True,'existing_user_storage_lowering_preserved':True,'retained_nonnull_promise_refused':True,'user_address_nondereferenceable_contract':True}
  (a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
-if __name__=='__main__':main()

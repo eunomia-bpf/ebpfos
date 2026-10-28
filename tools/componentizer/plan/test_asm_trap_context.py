@@ -167,7 +167,3 @@ ud2
                         self.assertIn('unreachable',output)
                         self.assertIn('.pushsection .ebpfos.exceptions',output)
                         self.assertNotIn('ret void',output)
-
-
-if __name__ == '__main__':
-    unittest.main()

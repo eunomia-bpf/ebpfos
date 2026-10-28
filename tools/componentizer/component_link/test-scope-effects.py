@@ -74,7 +74,3 @@ def main():
     assert {r['close_function'] for r in pairs} == {'close'}
     assert len({r['open_site'] for r in pairs}) == len({r['close_site'] for r in pairs}) == 2
     print('LK_SCOPE_EFFECTS_HOST_PASS alternative open/close sites retained; unequal depths, CFG loops and recursion unresolved; pair combinations are placement candidates; KVM unmeasured')
-
-
-if __name__ == '__main__':
-    main()

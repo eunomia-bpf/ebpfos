@@ -31,4 +31,3 @@ def main():
             result=subprocess.run(list(map(str,[a.driver.resolve(),'--input',bc,'--entry-list',entries,'--btf',a.btf.resolve(),'--out',bad])),env=env,capture_output=True)
             assert result.returncode and not bad.exists(),label
     print('component driver: one ELF root retained, one license, unchanged bodies/direct edge, single-entry compatibility, three full-set refusals')
-if __name__=='__main__':main()

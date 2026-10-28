@@ -90,7 +90,3 @@ def main():
         assert not invalid_image.exists() and not invalid_raw.exists()
     (a.out / 'summary.json').write_text(json.dumps(results, indent=2) + '\n')
     print(json.dumps(results))
-
-
-if __name__ == '__main__':
-    main()

@@ -72,4 +72,3 @@ def main():
  direct_rows={tuple(r[k]for k in ['function','btf_id','offset','size'])for r in csv.DictReader((a.out/'direct.fields').open(),delimiter='\t')}
  assert direct_rows==tables['after'],(direct_rows,tables['after'])
  assert digest==hashlib.sha256((a.out/'source.bc').read_bytes()).hexdigest();result=dict(source_functions=8,new_array_writers=4,negative_writers=4,direct_array_equivalence=4,old_retained=True,pointer_facts_unchanged=True,source_unchanged=True,idempotent=True);(a.out/'checks.json').write_text(json.dumps(result));print(json.dumps(result))
-if __name__=='__main__':main()

@@ -90,6 +90,3 @@ def main():
             if accepted:subprocess.run(['llvm-diff-18',root/'input.bc',root/'output.bc'],check=True)
             else:assert 'global write is not an exact scalar BTF field' in result.stderr,(name,result.stderr)
             print(name,'PASS',flush=True)
-
-
-if __name__=='__main__':main()

@@ -229,7 +229,3 @@ int entry(void) { __builtin_memcpy(target+8,origin+16,32); return 1; }
         table.writeheader()
         table.writerows(rows)
     print(json.dumps(dict(controls=len(rows), kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

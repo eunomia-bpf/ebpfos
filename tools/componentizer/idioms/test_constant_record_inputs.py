@@ -75,4 +75,3 @@ def main():
 
  (a.out/'summary.json').write_text(json.dumps(dict(bound_tables=2,inlined_calls=3,dynamic_leaf_calls_retained=6,excluded_calls=10,idempotent=True,kvm_claim=False),indent=2)+'\n')
  print((a.out/'summary.json').read_text())
-if __name__=='__main__':main()

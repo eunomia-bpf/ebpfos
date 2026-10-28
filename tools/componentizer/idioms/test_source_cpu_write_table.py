@@ -68,4 +68,3 @@ int main(void){return 0;}
  assert digest==hashlib.sha256((a.out/'source.bc').read_bytes()).hexdigest()
  result=dict(source_functions=10,new_writers=6,negative_writers=4,bound_declaration_writers=2,mutable_offsets_refused=True,reordered_layout_refused=True,source_unchanged=True,scalar_pointer_nullability_unchanged=True,idempotent=True)
  (a.out/'checks.json').write_text(json.dumps(result));print(json.dumps(result))
-if __name__=='__main__':main()

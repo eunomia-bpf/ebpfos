@@ -148,7 +148,3 @@ def main():
         'controls': failures, 'stock_admission_attempted': False, 'kvm_execution_attempted': False}
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print('PASS: 10000 host comparisons;', len(failures), 'reservation controls')
-
-
-if __name__ == '__main__':
-    main()

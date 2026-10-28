@@ -135,4 +135,3 @@ word observe(void){return CAP->value;}
  print(json.dumps(dict(source_functions=8,representations=5,negative_layouts=3,
      capture_cases=4,initializer_cases=5,strict_cases=13,plugin_cases=3 if a.plugin else 0,
      source_operations_unchanged=True,repeat_identical=True,trust_tags_added=0)))
-if __name__=='__main__':main()

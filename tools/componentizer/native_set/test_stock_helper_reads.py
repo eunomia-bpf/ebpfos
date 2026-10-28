@@ -70,7 +70,3 @@ def main():
             {**env, 'EBPFOS_TYPE_BTF': str(plain / 'vmlinux')})
         assert '!ebpfos.stock.scalar.read' not in run(['llvm-dis-18', output, '-o', '-'])
         print('missing_provider PASS')
-
-
-if __name__ == '__main__':
-    main()

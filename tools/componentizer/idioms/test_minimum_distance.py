@@ -88,7 +88,3 @@ int main(void) {
     (out/'summary.json').write_text(json.dumps({'controls':7,'repeat_changes':0,
         'pairs':10144,'forms':3,'differences':0,'oracle':outputs[0].strip()},indent=2)+'\n')
     print('7 controls, 10144 pairs in three forms, idempotence PASS')
-
-
-if __name__=='__main__':
-    main()

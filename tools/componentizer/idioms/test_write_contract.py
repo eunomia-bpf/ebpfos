@@ -1,3 +1,4 @@
+from tests.toolchain import WORK, libbpf as fixture_libbpf
 #!/usr/bin/env python3
 """Exercise exact scalar writes and refusal of unsupported closure contracts."""
 import argparse
@@ -346,9 +347,9 @@ def main():
         # Unused parameters do not override an accessed layout.
         # A write in another function cannot silently choose a conflicting tag.
         root=Path(__file__).resolve().parents[3]
-        subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror','-I',root/'kernel/tools/lib',
+        subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror','-I',root/'kernel/tools/lib','-I',WORK/'uapi',
             root/'tools/componentizer/idioms/test_write_fixture_types.c',
-            args.libbpf or root/'.build/libbpf-syscall-probe/build/libbpf.a','-lelf','-lz','-lzstd',
+            args.libbpf or fixture_libbpf(),'-lelf','-lz','-lzstd',
             '-o',build/'fixture-types'],check=True)
         subprocess.run([build/'fixture-types',build/'duplicate.btf'],check=True)
         for name,error in (('parent',None),('mixed','conflicting source member BTF layouts: record')):
@@ -466,7 +467,3 @@ def main():
                 assert 'bpf_rdonly_cast' not in after and 'llvm.' not in after
                 assert 'load volatile i64' in after
             print(name,'PASS',flush=True)
-
-
-if __name__ == '__main__':
-    main()

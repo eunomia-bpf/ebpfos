@@ -36,4 +36,3 @@ long inferred_loaded(struct item *p) { return inferred_source(p->next); }
   if arm=='after':
    definition=next(l for l in text.splitlines()if l.startswith('define ')and '@explicit_source('in l);assert '"ebpfos.typed.object"'not in definition
  (a.out/'summary.json').write_text(json.dumps(records,indent=2));print('mixed explicit/inferred contract controls',len(records))
-if __name__=='__main__':main()

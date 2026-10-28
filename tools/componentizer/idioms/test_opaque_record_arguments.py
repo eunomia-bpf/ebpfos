@@ -84,4 +84,3 @@ def main():
  (a.out/'summary.json').write_text(json.dumps(dict(positive=3,negative=9,fragment_exclusions=3,missing_debug_exclusions=3,
    logical_abi_retained=True,instructions_unchanged=True,idempotent=True,stock_admission_claim=False),indent=2)+'\n')
  print((a.out/'summary.json').read_text())
-if __name__=='__main__':main()

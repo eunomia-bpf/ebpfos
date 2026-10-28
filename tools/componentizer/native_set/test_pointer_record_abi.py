@@ -88,4 +88,3 @@ def main():
  run('overlap-diff',['llvm-diff-18',w/'overlap.ll',w/'overlap-out.bc','pair_call'])
  checks.append(dict(control='overlapping source fields',exports=0,original_bodies_equal=True))
  (w/'summary.json').write_text(json.dumps(dict(controls=checks,host_pairs=32768,differences=0,kvm=False,admission_credit=0),indent=2));print(json.dumps(dict(controls=len(checks),host_pairs=32768,differences=0)))
-if __name__=='__main__':main()

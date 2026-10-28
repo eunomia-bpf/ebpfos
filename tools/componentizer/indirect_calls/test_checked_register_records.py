@@ -112,4 +112,3 @@ def main():
  run('host-link',['clang++-18','-g0','-O1','-rdynamic','-I'+str(root),'-I'+str(root/'kernel/tools/lib'),w/'driver.cpp',w/'checked.o','-o',w/'host','-l:libbpf.so.1','-lelf','-lz','-ldl'])
  run('host-BTF',['pahole','-J',w/'host']);host=json.loads(run('host-differential',[w/'host',w/'entries.csv']))
  result=dict(controls=controls,host=host,BPF_codegen=bpf,original_body_diffs=0,KVM=False);(w/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
-if __name__=='__main__':main()

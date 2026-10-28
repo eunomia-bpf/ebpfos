@@ -106,7 +106,3 @@ int main(void){return top_level+scalar(1)+record(2)+array(3)+pointer(4)+tiny(5)+
                   top_level_unchanged=True, allocated_bytes_unchanged=True)
     (work/'summary.json').write_text(json.dumps(result, indent=2))
     print(json.dumps(result))
-
-
-if __name__ == '__main__':
-    main()

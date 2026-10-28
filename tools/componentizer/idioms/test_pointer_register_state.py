@@ -62,7 +62,3 @@ class PointerRegisterState(unittest.TestCase):
                             for library in libraries:
                                 self.assertEqual(library.choose(a, b, condition, offset),
                                                  ((a if condition else b)-offset)&mask)
-
-
-if __name__ == '__main__':
-    unittest.main()

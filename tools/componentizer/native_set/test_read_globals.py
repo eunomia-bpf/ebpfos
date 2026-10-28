@@ -140,7 +140,3 @@ struct flags { unsigned bit:1; }; struct flags flags;
             else:
                 assert normalized(original) == normalized(transformed), label
             print(label + ' PASS')
-
-
-if __name__ == '__main__':
-    main()

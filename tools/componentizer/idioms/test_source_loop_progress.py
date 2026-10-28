@@ -43,5 +43,3 @@ exit:
         assert 'subtraction.quotient' in fn
         assert ('subtraction.zero' in fn)==(name!='pure_source'),name
     print('source-pure promise captured; three zero-divisor paths retained, including erased source effect')
-
-if __name__=='__main__':main()

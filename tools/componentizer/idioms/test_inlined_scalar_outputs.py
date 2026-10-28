@@ -57,4 +57,3 @@ def main():
   proto=types[types[f]['target']];parameter=struct.unpack_from('<II',proto['payload'])[1];assert types[parameter]['kind']==2,(name,proto)
  rows=[dict(function=n,expected='recovered' if n in accepted else 'retained',actual='recovered' if n in found else 'retained') for n in [*cases,'local_cast','integer_observation','shifted','raw_guard','conflicting']]
  (a.out/'summary.json').write_text(json.dumps(dict(accepted=len(accepted),excluded=len(rows)-len(accepted),instructions_identical=True,executable_sections_identical=True,idempotent=True,llvm_nonnull_added=False,rows=rows),indent=2)+'\n');print('INLINED_SCALAR_OUTPUT_PASS',len(accepted),'accepted',len(rows)-len(accepted),'excluded')
-if __name__=='__main__':main()

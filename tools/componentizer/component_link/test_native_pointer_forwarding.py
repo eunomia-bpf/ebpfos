@@ -115,7 +115,3 @@ int root(struct hidden *h){''' + body + '}\n'
         assert (out / (name + '.bc')).read_bytes() == original
     (out / 'summary.json.gz').write_bytes(gzip.compress(json.dumps(checks).encode()))
     print(f'opaque forwarding: {len(checks)} CLI controls pass; input bitcode unchanged')
-
-
-if __name__ == '__main__':
-    main()

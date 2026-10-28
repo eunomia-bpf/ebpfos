@@ -2,7 +2,7 @@
 """Matching native prototypes must preserve proven enclosing memory windows."""
 import argparse,json,os,struct,subprocess
 from pathlib import Path
-from test_enclosing_record_writers import SOURCE
+from tools.componentizer.idioms.test_enclosing_record_writers import SOURCE
 from test_abi_frame_types import btf_types
 
 
@@ -59,7 +59,3 @@ def main():
                  baseline_narrowed=changed,source_extents=positive,kvm_execution_claim=False)
     (args.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary))
-
-
-if __name__=='__main__':
-    main()

@@ -109,7 +109,3 @@ const struct operations operations = { original, 7 };
         else:
             assert 'source ABI differs' in result.stderr,(name,result.stderr)
         print('packet_callback_'+name+' PASS',flush=True)
-
-
-if __name__ == '__main__':
-    main()

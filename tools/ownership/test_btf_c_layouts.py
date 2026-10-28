@@ -47,4 +47,3 @@ def main():
   assert results['current_c']==results['current_c++']==results['previous_c']==[0,24,0,4,4,4],results
   assert results['previous_c++'][0]==1 and results['previous_c++'][2]==4,results
  print(json.dumps(dict(layouts=results,observed_c_cpp_drift_reproduced=True,source_flexible_bound_roundtrip=True,previous_zero_bound_refused=True,explicit_zero_bound_retained=True,source_bitfield_allocation_units_retained=True,bitfield_only_previous_refused=True,removed_bitfield_barriers_refused=True,scope='host header and import diagnostics; no KVM claim')))
-if __name__=='__main__':main()

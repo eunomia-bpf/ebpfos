@@ -60,4 +60,3 @@ def main():
    repeat=folder/(arm+'-repeat.btf');run(case+'-'+arm+'-repeat',[encoder.resolve(),folder/(arm+'-image'),folder/'types.btf',repeat]);assert repeat.read_bytes()==target.read_bytes()
    rows.append(dict(case=case,arm=arm,bindings=len(bound),unanchored_refused=3,bodies_equal=8,executed=False))
  (a.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
-if __name__=='__main__':main()

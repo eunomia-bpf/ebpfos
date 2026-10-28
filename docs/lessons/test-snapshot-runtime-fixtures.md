@@ -83,3 +83,14 @@ first fails with missing `bpf/btf.h`: its frozen repository-relative include
 root omitted libbpf's headers. Copying those headers into the same snapshot
 repairs the host build. The first `final/commands.json` failure and successful
 `final-3/` commands remain in the raw archive; no canonical input is copied.
+
+## Reindentation changed fixture bytes, 2026-10-27
+
+ORGT initially indented whole source ranges when wrapping old script bodies
+for lit. That also inserted spaces inside multiline strings. A data-description
+negative fixture then failed to replace its intended metadata line and tested
+the unchanged positive input. The original helper passed with the same tools;
+the wrapped helper failed. Restoring literal token contents independently of
+Python indentation repairs the fixture. Runner guards and Python statements
+can move, but fixture strings must keep their actual bytes. The original and
+corrected host diagnostics remain separate in the ORGT compiler record.

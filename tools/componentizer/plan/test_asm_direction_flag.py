@@ -142,7 +142,3 @@ def main():
                'kvm_execution_attempted': False, 'new_linux_admitted_functions': 0}
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print('PASS:', len(cases), 'source direction-flag controls')
-
-
-if __name__ == '__main__':
-    main()

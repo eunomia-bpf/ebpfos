@@ -116,7 +116,3 @@ int main(void) {
             subprocess.run(['clang-18', '-O2', driver, module, '-o', executable], check=True)
             assert subprocess.check_output([executable], text=True) == 'HOST_COUPLED cases=65536 wide_cases=257 PASS\n'
         print('exhaustive_8bit_semantics PASS', flush=True)
-
-
-if __name__ == '__main__':
-    main()

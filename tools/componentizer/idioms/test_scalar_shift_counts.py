@@ -117,7 +117,3 @@ class ScalarShiftCounts(unittest.TestCase):
                     self.assertEqual(ctypes.c_uint64.in_dll(lib, 'observed').value, other)
             print(json.dumps({'cases':len(inputs), 'functions':7,
                               'comparisons':len(inputs)*7*3}))
-
-
-if __name__ == '__main__':
-    unittest.main()

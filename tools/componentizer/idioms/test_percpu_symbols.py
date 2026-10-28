@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Original-symbol identity, GS widths, bounds, and producer retention."""
 import argparse,csv,json,os,subprocess
@@ -57,7 +58,7 @@ def main():
  checks.append(dict(case='shared-delta-not-reselected',passed=True))
  assert '.ksyms' in text and '__ebpfos_percpu_' not in text
  run('repeat',args+['-passes=ebpfos-koperation-bindings,p-x86-lower,verify',a.out/'lowered.bc','-o',a.out/'repeat.bc'],env)
- assert (a.out/'lowered.bc').read_bytes()==(a.out/'repeat.bc').read_bytes();checks.append(dict(case='repeat-identical',passed=True))
+ assert assert_same_ir(a.out/'lowered.bc', a.out/'repeat.bc') is None;checks.append(dict(case='repeat-identical',passed=True))
  # The same source spelling cannot authorize a different native layout.
  (a.out/'mismatch.c').write_text(native.replace('unsigned int count; word full','word count; unsigned int full'))
  run('mismatch-native',['clang-18','-target','bpf','-O2','-g','-c',a.out/'mismatch.c','-o',a.out/'mismatch.o'])
@@ -107,7 +108,7 @@ int main(int argc,char **argv) { struct bpf_object *o=bpf_object__open_file(argv
  assert 'getelementptr (i8, ptr @__percpu_area, i64 16)' in area_text
  checks.append(dict(case='source-initializers-retired-exact-field-offset',passed=True))
  run('area-repeat',args+['-passes='+area_passes,a.out/'area.bc','-o',a.out/'area-repeat.bc'],area_env)
- assert (a.out/'area.bc').read_bytes()==(a.out/'area-repeat.bc').read_bytes()
+ assert assert_same_ir(a.out/'area.bc', a.out/'area-repeat.bc') is None
  checks.append(dict(case='native-section-address-repeat-identical',passed=True))
  if a.field_tool:
   fields=common+'struct sample missing __attribute__((section(".data..percpu")));\n'
@@ -124,4 +125,3 @@ int main(int argc,char **argv) { struct bpf_object *o=bpf_object__open_file(argv
   assert not list(csv.DictReader((a.out/'mismatch-authority.tsv').open(),delimiter='\t'))
   checks.append(dict(case='field-authority-layout-mismatch-refused',passed=True))
  (a.out/'checks.json').write_text(json.dumps(checks,indent=2));print(json.dumps(dict(checks=len(checks),passed=len(checks))))
-if __name__=='__main__':main()

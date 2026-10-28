@@ -124,7 +124,7 @@ def main():
     narrow32 = source('narrow32', small.replace('x&7', 'x&3'))
     check('bounded-32-bit-write', narrow32, True, original=bounded32)
     (out / 'extensions.json').write_text(json.dumps(extension))
-    (out / 'export-extensions.json').write_text(json.dumps({'entry': extension}))
+    (out / 'export-extensions.json').write_text(json.dumps({'entry': dict(format=1, write_ranges=[dict(path='/instructions/3/effect/0', bits=64, minimum='0', maximum='15')])}))
     for name, candidate, declaration, expected in [
         ('contract-cli-narrow', 'narrow', False, True),
         ('contract-cli-wide-refused', 'wide', False, False),
@@ -158,6 +158,7 @@ def main():
         assert result['allowed'] == expected
         if expected:
             assert result['reason'] == ('source_effects_extended' if declaration else 'source_effects_within_contract')
+            assert result['functions'][0].get('extension_used', False) == declaration
         else:
             assert result['functions'][0]['allowed'] is False and result['functions'][1]['allowed'] is True
         rows.append(dict(case=name, expected=int(expected), tool=int(result['allowed']), host='',
@@ -304,7 +305,7 @@ int entry(struct state *p,struct state *q,unsigned long x) {
     for name, expected in [('guard-complete-update', True), ('guard-partial-update', False)]:
         destination = out / (name + '-runtime')
         run(name + '-runtime', [sys.executable, ROOT / 'tools/rt.py', 'compatibility', '--old', out / 'guard-old.bc',
-            '--new', out / (name + '.bc'), '--reader', args.reader.resolve(), '--shared-state', '--function', 'entry',
+            '--new', out / (name + '.bc'), '--reader', args.reader.resolve(), '--shared-state', '--complete-effects', '--function', 'entry',
             '--out', destination], expected_rc=0 if expected else 1)
         receipt = json.loads((destination / 'comparison.json').read_text())
         assert receipt['allowed'] == expected
@@ -315,7 +316,3 @@ int entry(struct state *p,struct state *q,unsigned long x) {
         writer.writeheader()
         writer.writerows(rows)
     print(json.dumps(dict(controls=len(rows), host_checks=sum(r['host'] != '' for r in rows), kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

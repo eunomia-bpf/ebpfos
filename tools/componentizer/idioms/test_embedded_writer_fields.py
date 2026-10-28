@@ -75,4 +75,3 @@ void caller_multi(struct outer *a,struct first *b){writer_multi(&a->member);writ
  assert hashlib.sha256((a.out/'source.bc').read_bytes()).hexdigest()==digest
  (a.out/'summary.json').write_text(json.dumps(dict(controls=controls,source_unchanged=True,ordinary_writer_table_unchanged=True)))
  print(json.dumps(dict(controls=len(controls),source_unchanged=True,ordinary_writer_table_unchanged=True)))
-if __name__=='__main__':main()

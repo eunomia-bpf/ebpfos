@@ -283,4 +283,3 @@ int main(void){for(long i=0;i<4096;++i)printf("%ld\\n",root(0,i%31-15,i%37-18,i%
    else:assert '"ebpfos.scalar-tail"='not in actual
    checks.append(dict(control=label+'-automatic',status='refused_without_mutation'if refused else'registers_restored'))
  result=dict(controls=checks,host_state_pairs=9*129*33+2*4096,return_and_state_match=True,eliminated_control_packet_allocas_after=0,eliminated_control_packet_casts_after=0,eliminated_control_extra_calls_after=0,retained_control_packet_allocas_after=retained_report['packet_allocas_remaining'],kvm=False);(o/'summary.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()));print(json.dumps(result))
-if __name__=='__main__':main()

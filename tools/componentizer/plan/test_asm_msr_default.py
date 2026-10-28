@@ -51,5 +51,3 @@ ret {{i64,i64,i64,i8,i8}} %result
         source=source.replace('i64 %error,i64 %low,i64 %high,i32 %index)',
             'i64 %error,i32 %index)')
         self.assertIn('__ex_table',self.lower(source))
-
-if __name__=='__main__':unittest.main()

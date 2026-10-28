@@ -126,4 +126,3 @@ int main(void){unsigned long context[]={(unsigned long)-3,7,11};return ebpfos_li
   run('reordered-packet','struct pair {long first;unsigned long second;};\n'+schema.replace('long packed_sum(long a,int b,word c){return a+b+c;}','long packed_sum(int b,struct pair *p){return p->first+b+p->second;}'),'packed_sum','prepared_for_entry_verification',packet=('sum_signature','r1,;0:i64s;2:i64;'))
  print('check,pass')
  for name,value in checks:print(name+','+str(value))
-if __name__=='__main__':main()

@@ -57,4 +57,3 @@ def main():
    report=a.out/(name+'-'+arm+'.json');argv=list(map(str,[tool,unit,a.image,members,report]));q=subprocess.run(argv,capture_output=True);(a.out/(name+'-'+arm+'-command.json')).write_text(json.dumps(dict(argv=argv,rc=q.returncode,stdout=q.stdout.decode(),stderr=q.stderr.decode())));expected=0 if arm=='after'and v in[0,7,8]else 6;assert q.returncode==expected,(name,arm,q.returncode,q.stderr.decode());row=json.loads(report.read_text())['functions'][0];result.append(dict(control=name,arm=arm,rc=q.returncode,status=row['status'],expected=expected,passed=True,scope='host-only;never loaded or executed'))
  with(a.out/'controls.csv').open('w')as f:c=csv.DictWriter(f,fieldnames=list(result[0]),lineterminator='\n');c.writeheader();c.writerows(result)
  print(len(result),'paired results pass')
-if __name__=='__main__':main()

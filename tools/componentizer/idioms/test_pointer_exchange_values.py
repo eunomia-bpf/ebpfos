@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Full-slot pointer exchange keeps bits, ordering and source restrictions."""
 import argparse,json,os,subprocess
@@ -44,13 +45,12 @@ def main():
  for n in accepted:assert 'atomicrmw' in body(n) and ', i64 ' in body(n) and 'ebpfos.pointer.representation.exchange' in body(n),n
  for n in excluded:assert 'ebpfos.pointer.representation.exchange' not in body(n),n
  assert 'seq_cst' in body('incoming') and 'acq_rel' in body('tagged') and 'monotonic' in body('literal') and 'atomicrmw volatile xchg' in body('volatile_exchange')
- assert (a.out/'typed.bc').read_bytes()==(a.out/'twice.bc').read_bytes()
+ assert assert_same_ir(a.out/'typed.bc', a.out/'twice.bc') is None
  run('packet',['opt-18','-load-pass-plugin='+str(a.packet_plugin.resolve()),'-passes=ebpfos-scalar-arg-packets,verify',a.out/'typed.bc','-o',a.out/'packet.bc'])
  packed=run('packet-ir',['llvm-dis-18',a.out/'packet.bc','-o','-'])
  assert '__ebpfos_scalar_tail_1' in packed and 'ebpfos.source.value-abi' in packed
  assert 'scalar.args' in packed and 'call void @tagged(ptr' in packed
  run('packet-twice',['opt-18','-load-pass-plugin='+str(a.packet_plugin.resolve()),'-passes=ebpfos-scalar-arg-packets,verify',a.out/'packet.bc','-o',a.out/'packet-twice.bc'])
- assert (a.out/'packet.bc').read_bytes()==(a.out/'packet-twice.bc').read_bytes()
+ assert assert_same_ir(a.out/'packet.bc', a.out/'packet-twice.bc') is None
  summary=dict(lowered=len(accepted),excluded=len(excluded),ordering_and_volatile_retained=True,idempotent=True,logical_source_abi_retained=True,stock_admission_claim=False,kvm_execution_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(summary)
-if __name__=='__main__':main()

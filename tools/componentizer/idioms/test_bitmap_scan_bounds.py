@@ -62,4 +62,3 @@ exit:
   assert (b'bitmap.iteration' in ir)==bool(wanted)
   rows.append(dict(case=name,bounds=wanted,source_effects=1,llvm_verified=True))
  (a.out/'summary.json').write_text(json.dumps(rows,indent=2));print('BITMAP_BOUND_HOST',len(rows))
-if __name__=='__main__':main()

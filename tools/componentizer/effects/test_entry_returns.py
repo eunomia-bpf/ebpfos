@@ -65,5 +65,3 @@ def main():
  with (out/'controls.csv').open('w')as f:
   writer=csv.DictWriter(f,fieldnames=rows[0],lineterminator='\n');writer.writeheader();writer.writerows(rows)
  print(json.dumps(dict(controls=len(rows),passed=True)))
-
-if __name__=='__main__':main()

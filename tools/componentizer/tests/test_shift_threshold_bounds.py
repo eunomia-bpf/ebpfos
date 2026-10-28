@@ -112,6 +112,3 @@ def main():
         summary.update(KVM=True,KVM_native_bpf_pairs=393216)
     (out/'summary.json').write_text(json.dumps(summary)+'\n')
     print(json.dumps(summary))
-
-
-if __name__=='__main__': main()

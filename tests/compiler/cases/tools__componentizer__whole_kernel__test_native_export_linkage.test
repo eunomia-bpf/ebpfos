@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__whole_kernel__test_native_export_linkage
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/whole_kernel/test_native_export_linkage.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/whole_kernel/test_native_export_linkage.py

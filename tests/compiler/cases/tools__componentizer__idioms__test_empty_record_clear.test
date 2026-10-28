@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__idioms__test_empty_record_clear
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/idioms/test_empty_record_clear.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/idioms/test_empty_record_clear.py

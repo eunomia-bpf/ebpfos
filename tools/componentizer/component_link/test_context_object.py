@@ -73,4 +73,3 @@ attributes #2 = { noinline memory(read) }
   assembly=subprocess.check_output(['llc-18','-mtriple=bpf','-mcpu=v3',result,'-o','-'],text=True)
   assert not __import__('re').search(r'r[0-9]+ &= r[0-9]+',assembly),assembly
  print('PASS: only declared program roots retain entry sections; members use .text and native declarations retain .ksyms; source member internal; checked reader global; untrusted BTF debug tag, volatile read and exported data preserved; pure scalar global; memory/pointer computations internal; pointer alternatives use CFG/PHI and BPF emits no register mask')
-if __name__=='__main__':main()

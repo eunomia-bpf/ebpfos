@@ -95,7 +95,3 @@ def main():
         table.writeheader()
         table.writerows(rows)
     print(json.dumps(dict(controls=len(rows), self_comparisons=len(rows), source='kernel/lib/xxhash.c', kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

@@ -1,0 +1,10 @@
+path,action,reason
+tools/ownership/test.py,move,Compiler test is a callable helper at tools/ownership/case_scan.py; LLVM lit and FileCheck execute it with the shared tool fixture.
+tools/ownership/test_ir.py,move,Compiler test is a callable helper at tools/ownership/case_ir.py; LLVM lit and FileCheck execute it with the shared tool fixture.
+tools/ownership/test_bulk_ir.py,move,Compiler test is a callable helper at tools/ownership/case_bulk_ir.py; LLVM lit and FileCheck execute it with the shared tool fixture.
+tools/ownership/test_byte_members_ir.py,move,Compiler test is a callable helper at tools/ownership/case_byte_members_ir.py; LLVM lit and FileCheck execute it with the shared tool fixture.
+tools/ownership/test_field_bounds_ir.py,move,Compiler test is a callable helper at tools/ownership/case_field_bounds_ir.py; LLVM lit and FileCheck execute it with the shared tool fixture.
+tools/ownership/test_first_field_ir.py,move,Compiler test is a callable helper at tools/ownership/case_first_field_ir.py; LLVM lit and FileCheck execute it with the shared tool fixture.
+tools/ownership/test_forward_ir.py,move,Compiler test is a callable helper at tools/ownership/case_forward_ir.py; LLVM lit and FileCheck execute it with the shared tool fixture.
+tools/ownership/test_object_array_ir.py,move,Compiler test is a callable helper at tools/ownership/case_object_array_ir.py; LLVM lit and FileCheck execute it with the shared tool fixture.
+tools/ownership/test_source_types_ir.py,move,Compiler test is a callable helper at tools/ownership/case_source_types_ir.py; LLVM lit and FileCheck execute it with the shared tool fixture.

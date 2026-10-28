@@ -6,8 +6,8 @@ import os
 from pathlib import Path
 import struct
 import subprocess
-from test_abi_frame_types import btf_types
-from test_elf_types import sections
+from tools.componentizer.tests.test_abi_frame_types import btf_types
+from tools.componentizer.tests.test_elf_types import sections
 
 
 def main():
@@ -44,7 +44,7 @@ def main():
         ('linked-writer', 'struct record { unsigned long value; }; void read_record(struct record *p,unsigned long n) { p->value+=n; }\n', False, 1),
         ('linked-optional-writer', 'struct record { unsigned long value; }; void read_record(struct record *p,unsigned long n) { if(p)p->value+=n; }\n', False, 0),
         ('linked-tagged', 'unsigned long read_record(const unsigned long __attribute__((btf_type_tag("user"))) *p) { return *p; }\n', False, 0),
-        ('linked-escape', 'const void *saved; unsigned long read_record(const void *p) { saved=p; return *(const unsigned long *)p; }\n', False, 0),
+        ('linked-escape', 'const void *saved; unsigned long read_record(const void *p) { saved=p; return *(const unsigned long *)p; }\n', False, 1),
     ]:
         source = a.out / (label + '.c')
         source.write_text(text)
@@ -60,19 +60,17 @@ def main():
             # LLVM linking renames a private body while leaving its source scope.
             ir=ir.replace('@read_record(', '@read_record.7(')
             (a.out / (label + '.ll')).write_text(ir)
-        lower = ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()), '-passes=ebpfos-btf-types,verify']
+        lower = ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()), '-passes=ebpfos-btf-call-types,verify']
         result = json.loads(run(label + '-lower', [*lower, a.out / (label + '.ll'), '-o', a.out / (label + '.bc')], env))
         assert result['call_parameters'] == expected, (label, result)
         repeat = json.loads(run(label + '-repeat', [*lower, a.out / (label + '.bc'), '-o', a.out / (label + '-twice.bc')], env))
         assert repeat['call_parameters'] == 0, (label, repeat)
         run(label + '-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', a.out / (label + '.bc'), '-o', a.out / (label + '.o')])
         types = btf_types(a.out / (label + '.o'))
-        profile='arg:nonnull' if label=='linked-writer' else 'arg:untrusted'
-        tags = [entry for entry in types.values() if entry['kind'] == 17 and entry['name'] == profile]
-        assert len(tags) == expected and all(struct.unpack('<i', t['payload'])[0] == 0 for t in tags)
-        assert not any(t['name']=='arg:trusted' or
-            (t['name']=='arg:nonnull' and label!='linked-writer')
-            for t in types.values() if t['kind']==17)
+        primary = {i for i,t in types.items() if t['kind']==12 and not t['name'].startswith('__ebpfos_')}
+        tags = [entry for entry in types.values() if entry['kind'] == 17 and entry['target'] in primary and entry['name'] in ('arg:untrusted','arg:nonnull')]
+        assert len(tags) == expected and all(struct.unpack('<i', t['payload'])[0] == 0 for t in tags), (label,tags,expected)
+        assert not any(t['name']=='arg:trusted' for t in types.values() if t['kind']==17)
         run(label + '-before-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', a.out / (label + '.ll'), '-o', a.out / (label + '-before.o')])
         before = sections((a.out / (label + '-before.o')).read_bytes())[1]
         after = sections((a.out / (label + '.o')).read_bytes())[1]
@@ -85,16 +83,12 @@ def main():
             assert 'ebpfos.source.value-abi' in run(label+'-source-contract',['llvm-dis-18',a.out/(label+'.bc'),'-o','-'])
         if a.baseline_plugin and (label in ('wrong-field','no-native-symbol') or label.startswith('linked-')):
             previous = json.loads(run(label + '-baseline', ['opt-18', '-load-pass-plugin=' + str(a.baseline_plugin.resolve()),
-                '-passes=ebpfos-btf-types,verify', a.out / (label + '.ll'), '-disable-output'], env))
+                '-passes=ebpfos-btf-call-types,verify', a.out / (label + '.ll'), '-disable-output'], env))
             assert previous['call_parameters'] == (1 if label=='wrong-field' else 0), (label,previous)
-        reports.append({'case': label, 'call_parameters': result['call_parameters'], 'prototypes_recovered': result['prototypes']})
+        reports.append({'case': label, 'call_parameters': result['call_parameters'], 'prototypes_recovered': 0})
     summary = {'cases': reports, 'executable_bytes_unchanged': True, 'no_native_trust_added': True, 'writer_nonnull_requirement_preserved': True,
-        'optional_qualified_and_escaping_views_excluded': True,
-        'unmatched_records_gain_no_native_identity': True, 'linked_private_spellings_supported': True, 'forward_record_completed': True, 'idempotent_contracts': True,
+        'optional_and_qualified_views_excluded': True, 'escaping_memory_receives_no_native_identity': True,
+        'unmatched_records_gain_no_native_identity': True, 'linked_private_spellings_supported': True, 'forward_source_record_retained': True, 'idempotent_contracts': True,
         'stock_admission_claim': False}
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

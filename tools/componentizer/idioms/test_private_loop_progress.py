@@ -55,5 +55,3 @@ exit:
         body=captured.split('@'+name+'(',1)[1].split('\n}',1)[0]
         assert ('!ebpfos.source.pure-progress' in body)==(name in ['private_binding','private_memory']),name
     print('13 source controls: 2 private facts; 11 observable, escaped, opaque or unpromised cases excluded')
-
-if __name__=='__main__':main()

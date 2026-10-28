@@ -25,4 +25,3 @@ def main():
   missing=d/'missing.bin';failure=subprocess.run(list(map(str,[a.contract.resolve(),d/'base.o','entry',missing,d/'missing.json','--btf-name','v_entry','--storage-section','.absent'])),capture_output=True,text=True);assert failure.returncode and 'missing storage section' in failure.stderr and not missing.exists()
   repeated=subprocess.run(list(map(str,[a.version.resolve(),bc,d/'bad.bc','v_','--share-data','--share-data'])),capture_output=True,text=True);assert repeated.returncode and 'repeated' in repeated.stderr
  print(json.dumps(dict(shared_namespaces=4,private_namespace=1,default_namespace_checked=True,unchanged_default=bool(a.previous_version),initializer_change_compatible=True,same_size_reorder_distinguished=True,same_size_signedness_distinguished=True,missing_section_refused=True,repeated_option_refused=True,scope='host LLVM/BTF/ELF diagnostics; no KVM admission claim')))
-if __name__=='__main__':main()

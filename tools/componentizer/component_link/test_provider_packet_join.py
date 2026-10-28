@@ -6,8 +6,8 @@ import json
 import os
 import subprocess
 from pathlib import Path
-from test_packet_imports import META
-from test_packet_layout_imports import sources as layout_sources
+from tools.componentizer.component_link.test_packet_imports import META
+from tools.componentizer.component_link.test_packet_layout_imports import sources as layout_sources
 
 
 def main():
@@ -187,7 +187,3 @@ int main(void) { for(unsigned long i=0;i<257;++i) {
     (a.out / 'summary.json').write_text(json.dumps(dict(controls=records, host_return_and_memory_pairs=host_pairs,
                                                      unchecked_join_semantics_failed=True, stock_BPF_codegen=True)))
     print(json.dumps(dict(controls=len(records), host_return_and_memory_pairs=host_pairs)))
-
-
-if __name__ == '__main__':
-    main()

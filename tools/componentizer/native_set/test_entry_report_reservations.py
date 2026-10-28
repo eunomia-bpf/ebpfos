@@ -86,7 +86,3 @@ define i64 @outside() section ".init.text" { ret i64 5 }
                 result, output = self.run_tool('old\n', report)
                 self.assertEqual(result.returncode, 2)
                 self.assertFalse(output.exists())
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__effects__test_type_authority_subobject_effects
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/effects/test_type_authority_subobject_effects.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/effects/test_type_authority_subobject_effects.py

@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Private IPA signatures and fixed stack storage; WK owns admission counts."""
 import argparse
@@ -83,7 +84,7 @@ def main():
     abi = after.split('define dso_local i64 @abi_control(', 1)[1].split('\n}', 1)[0]
     assert 'alloca %struct.record' in abi.split('scalar.args.missing:', 1)[0]
     run('repeat', [*lower, a.out / 'fixed.bc', '-o', a.out / 'twice.bc'])
-    assert (a.out / 'fixed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
+    assert assert_same_ir(a.out / 'fixed.bc', a.out / 'twice.bc') is None
     run('object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
         a.out / 'fixed.bc', '-o', a.out / 'fixed.o'])
 
@@ -131,7 +132,7 @@ def main():
         if not expected:
             run(name + '-before', ['opt-18', '-passes=verify', source,
                 '-o', a.out / (name + '-before.bc')])
-            assert (a.out / (name + '.bc')).read_bytes() == (a.out / (name + '-before.bc')).read_bytes()
+            assert assert_same_ir(a.out / (name + '.bc'), a.out / (name + '-before.bc')) is None
     # Two unrelated C contracts can have the same opaque LLVM signature. One
     # unrecoverable declaration must not disable a valid direct-only target;
     # escaped targets and indirect calls still require one consistent ABI.
@@ -235,7 +236,3 @@ declare !dbg !SCOPE i64 @unused_contract(i64, i32, i64, i32, i8, i16, i64)
         'stock_admission_claim': False}
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

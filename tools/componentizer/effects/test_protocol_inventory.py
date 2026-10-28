@@ -146,7 +146,3 @@ def main():
         table.writeheader()
         table.writerows(controls)
     print(json.dumps(dict(controls=len(controls), kvm_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

@@ -101,7 +101,3 @@ def main():
                   pointer_facts_unchanged=True, source_unchanged=True, idempotent=True)
     (a.out / 'checks.json').write_text(json.dumps(result))
     print(json.dumps(result))
-
-
-if __name__ == '__main__':
-    main()

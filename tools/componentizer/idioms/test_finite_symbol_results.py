@@ -241,5 +241,3 @@ def main():
         mutable_contents_and_writes=True,argument_identity_null_aliasing=True,byval_argument_excluded=True,
         idempotent=True,unit_link_checks=bool(a.units and a.linker),kvm_execution=False)
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-
-if __name__=='__main__':main()

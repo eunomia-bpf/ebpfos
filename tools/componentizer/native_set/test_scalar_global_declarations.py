@@ -68,5 +68,3 @@ def main():
             assert verdict['candidate']==expected,(label,verdict)
             if a.baseline:assert verdict['baseline']==label.startswith('complete_graph'),(label,verdict)
             print(label+' PASS '+str(verdict))
-
-if __name__=='__main__':main()

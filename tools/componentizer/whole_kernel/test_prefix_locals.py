@@ -109,4 +109,3 @@ def main():
   expected='unsupported_local_alignment' if label=='overaligned_use' else 'escaping_local_storage'
   assert r.returncode and expected in r.stderr,(label,r.returncode,r.stderr)
  print('prefix identity/lifetime retained; 6 escaping, live-object or alignment refusals: passed')
-if __name__=='__main__':main()

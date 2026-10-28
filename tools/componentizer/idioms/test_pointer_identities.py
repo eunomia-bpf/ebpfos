@@ -42,7 +42,3 @@ class PointerIdentities(unittest.TestCase):
                     expected = bytearray([0xa5]*128)
                     if count: expected[8] = value
                     self.assertEqual(bytes(buffer), expected)
-
-
-if __name__ == '__main__':
-    unittest.main()

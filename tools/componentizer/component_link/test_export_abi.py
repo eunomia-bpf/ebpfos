@@ -57,4 +57,3 @@ int main(void){struct count c={7};for(long i=-16;i<=16;++i)printf("%ld,%ld,%ld\\
  refusal=run([a.tool,out/'unsupported.bc',out/'refused.bc'],'unsupported-convention',False)
  run([a.tool,out/'unsupported.bc',out/'refused-direct.bc','--inline-entry',members],'unsupported-direct-convention',False)
  print('Unchanged Fast implementation; 33 C entries match original; other conventions refused.')
-if __name__=='__main__':main()

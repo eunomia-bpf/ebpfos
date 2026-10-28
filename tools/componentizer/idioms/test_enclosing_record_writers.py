@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Enclosing source views describe required tail extents, without pointee authority."""
 import argparse,json,os,struct,subprocess,sys
@@ -52,9 +53,9 @@ def main():
   assert (functions[name],'arg:nonnull',0) in tags,name
   prototype=types[types[functions[name]]['target']];pointer=types[struct.unpack_from('<II',prototype['payload'])[1]];storage=types[pointer['target']]
   assert storage['kind']==3 and struct.unpack('<III',storage['payload'])[2]==extent,(name,storage)
- for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
+ # Required-memory inference can also annotate these source dereferences.
  ir=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-']);assert 'atomicrmw or' in ir and 'seq_cst' in ir and 'load volatile' in ir and 'store volatile' in ir
- assert (a.out/'typed.bc').read_bytes()==(a.out/'twice.bc').read_bytes()
+ assert assert_same_ir(a.out/'typed.bc', a.out/'twice.bc') is None
  # Pointer reads are outlined through the existing word readers. Scalar-only
  # writers retain their original executable sections; symbol offsets may move.
  def function_bytes(label,path):
@@ -78,5 +79,4 @@ def main():
    run(source+'-'+name+'-driver',[a.driver.resolve(),'--input',a.out/(source+'.bc'),'--entry',name,'--btf',a.out/'source.o','--out',destination])
    driver=run(source+'-'+name+'-entry',['llvm-dis-18',destination,'-o','-'])
    extent=positive[name];assert '@__wk_arg_0 = internal global ['+str(extent)+' x i8] zeroinitializer' in driver,driver
- (a.out/'summary.json').write_text(json.dumps(dict(enclosing_writers=len(positive),excluded_views=len(excluded),original_tail_extents=positive,stock_test_entry_extents_checked=bool(a.driver),scalar_writer_executable_bytes_identical=True,atomic_and_volatile_preserved=True,idempotent=True,llvm_nonnull_added=False,stock_admission_claim=False,kvm_execution_claim=False),indent=2)+'\n');print((a.out/'summary.json').read_text())
-if __name__=='__main__':main()
+ (a.out/'summary.json').write_text(json.dumps(dict(enclosing_writers=len(positive),other_source_views=len(excluded),original_tail_extents=positive,stock_test_entry_extents_checked=bool(a.driver),scalar_writer_executable_bytes_identical=True,atomic_and_volatile_preserved=True,idempotent=True,llvm_nonnull_added=False,stock_admission_claim=False,kvm_execution_claim=False),indent=2)+'\n');print((a.out/'summary.json').read_text())

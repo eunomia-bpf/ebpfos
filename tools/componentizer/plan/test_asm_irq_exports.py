@@ -178,7 +178,3 @@ def main():
     with gzip.open(args.out / "controls.json.gz", "wt") as output:
         json.dump({"commands": commands, "controls": rows}, output, indent=2)
     print("IRQ_EFFECT_LEAVES_HOST_PASS positives=4 refusals=12 executed=0")
-
-
-if __name__ == "__main__":
-    main()

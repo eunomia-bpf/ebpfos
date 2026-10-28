@@ -75,5 +75,3 @@ void second(struct matrix *p) { p->slots[1][0]=0; }
    assert embedded['offset']=='8' and embedded['field']=='child.pointer' and embedded['btf_id']!=embedded['field_btf_id'],embedded
   summary.append(dict(case=name,fields=len(facts),writer_records=len(writers),passed=True))
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2));print('POINTER_FIELD_IDENTITY',len(summary))
-
-if __name__=='__main__':main()

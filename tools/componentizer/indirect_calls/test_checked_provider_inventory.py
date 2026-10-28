@@ -72,7 +72,3 @@ def main():
         run(request_file=bad, success=False)
     print(json.dumps(dict(controls=7, requests=len(current['entries']),
                           counts=current['counts'], admitted=0)))
-
-
-if __name__ == '__main__':
-    main()

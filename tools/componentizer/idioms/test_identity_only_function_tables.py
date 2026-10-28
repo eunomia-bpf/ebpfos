@@ -55,4 +55,3 @@ def main():
   rows.append(dict(case=name,converted=changed,expected=wanted))
  summary=dict(cases=rows,source_prototype_retained=True,table_initializer_retained=True,unknown_calls_refused=True,kvm_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-if __name__=='__main__':main()

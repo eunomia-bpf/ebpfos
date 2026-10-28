@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Defined cell addresses through chained GEPs and dense scalar records."""
 import argparse
@@ -162,12 +163,8 @@ define i32 @keep_unaligned_constant(i64 %i) {
         cases += 1
     run('native', ['opt-18', '-mtriple=x86_64-pc-linux-gnu', a.out / 'source.bc', '-o', a.out / 'native.bc'])
     run('native-after', [*lower, a.out / 'native.bc', '-o', a.out / 'native-after.bc'])
-    assert (a.out / 'native.bc').read_bytes() == (a.out / 'native-after.bc').read_bytes()
+    assert assert_same_ir(a.out / 'native.bc', a.out / 'native-after.bc') is None
     summary = dict(host_pairs=cases, folded_loads=counts['integer_table_loads'], exclusions=5, modular_addresses=True,
                    scalar_limit_words=32, predicate_projection=True, scalar_word_masks=True, native_unchanged=True, idempotent=True, stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

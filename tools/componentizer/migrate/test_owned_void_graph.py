@@ -72,4 +72,3 @@ int main(void){for(unsigned phase=0;phase<8;++phase){
 ''')
   run(['clang-18','-O2','-Wall','-Wextra','-Werror',d/'large.c','-o',d/'large']);run([d/'large'])
  print(json.dumps(dict(copies=12,pre_store_refusals=42,previous_nonnull_refusals=6,void_owned_subobject_kinds=6,large_graph_copies=16,large_graph_late_refusals=8,rcu_tags_preserved=True,user_percpu_function_external_and_const_refuse=True,scope='host BTF generator diagnostics; KVM evidence separate')))
-if __name__=='__main__':main()

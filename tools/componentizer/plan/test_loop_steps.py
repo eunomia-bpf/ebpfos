@@ -578,7 +578,3 @@ def main():
                 "-o", out / "negative-out.ll", env=env)
             if "step.yield:" in (out / "negative-out.ll").read_text():
                 raise RuntimeError("unsupported loop was checkpointed: " + root)
-
-
-if __name__ == "__main__":
-    main()

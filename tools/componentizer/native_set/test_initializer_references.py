@@ -24,7 +24,3 @@ def main():
         '-o', str(executable)
     ], check=True)
     subprocess.run([str(executable)], check=True)
-
-
-if __name__ == '__main__':
-    main()

@@ -108,4 +108,3 @@ def main():
    else:assert row['status']=='refused' and 'annotated' in row['reason'];controls.append(dict(control=row['native'],reason=row['reason']))
   (w/'owned-controls.json').write_text(json.dumps(controls,indent=2))
  (w/'summary.json').write_text(json.dumps(dict(adapters=4,refusals=2,host_pairs=16384,kernel_admission=False,pointer_record_validation_pending=True),indent=2));print(output,end='')
-if __name__=='__main__':main()

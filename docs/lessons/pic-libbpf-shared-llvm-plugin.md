@@ -173,3 +173,11 @@ The [RT task-loop fault trial/CSV](../../experiments/rt-linking/scheduler-loop-f
 ## sched_ext baseline loader, 2026-10-26
 
 The [sched_ext baseline/CSV](../../experiments/eval/sched-ext-baseline-20261026/analysis.md) first passes -static through the upstream scheduler Makefile to libbpf, which builds a shared library and selects non-PIC libelf.a; its TLS relocation refuses the shared link. This version does not implement BUILD_STATIC_ONLY. Build upstream dependencies with their normal flags, then statically link the already-built scheduler object against libbpf.a and its dependencies. Earlier output-directory and missing cgroup-field setup errors stay in the attempts CSV. The corrected upstream policy runs in KVM with 384 digests matching the host result; none of these setup repairs changes verifier semantics or the canonical image.
+
+The ORGT pytest/lit fixture repeats the transitive-header and non-PIC archive
+failures. One shared build supplies the selected kernel-tools includes, a PIC
+libbpf archive, ELF, zlib and zstd. Its dependency files include local headers;
+commands and macro variants have separate cache entries, so the assembly CLI
+and plugin cannot overwrite each other's binary. Locks and atomic publication
+prevent concurrent fixture builds from observing an incomplete output. Raw
+setup failures remain in `/var/tmp/orgt/`; they carry no KVM credit.

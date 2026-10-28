@@ -99,7 +99,3 @@ def main():
         w = Path(directory); (w / 'control.c').write_text(PREFIX + source[start:end] + SUFFIX)
         subprocess.run(['gcc', '-O1', '-fsanitize=address,undefined', w / 'control.c', '-o', w / 'control'], check=True)
         subprocess.run([w / 'control'], check=True)
-
-
-if __name__ == '__main__':
-    main()

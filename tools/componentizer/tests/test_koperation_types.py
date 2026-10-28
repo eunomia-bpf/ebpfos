@@ -1,3 +1,5 @@
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """Exercise native KOperation result metadata through LLVM and libbpf APIs."""
 import argparse
@@ -7,7 +9,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
-from test_elf_types import sections
+from tools.componentizer.tests.test_elf_types import sections
 
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = r'''
@@ -45,9 +47,7 @@ def main():
         run('clang','-target','bpf','-O1','-g','-c',out/'native.c','-o',out/'native.o')
         flags=run('llvm-config','--cxxflags','--ldflags','--libs','core','irreader','bitwriter').stdout.split()
         lib=ROOT/'.build/libbpf-syscall-probe/build'
-        run('clang++',ROOT/'tools/componentizer/tests/test_koperation_types.cpp',
-            '-I',ROOT/'kernel/tools/lib','-L',lib,'-lbpf','-Wl,-rpath,'+str(lib),
-            '-o',out/'inspect',*flags)
+        shutil.copy2(build('tests/test_koperation_types.cpp'), out / 'inspect')
         run(out/'inspect','make',out/'native.o','unused',out/'input.bc')
         env={**os.environ,'EBPFOS_TYPE_BTF':str(out/'native.o')}
         for before,after in [('input','typed'),('typed','twice')]:
@@ -60,6 +60,3 @@ def main():
             run('llc','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/(name+'.bc'),'-o',out/(name+'.o'))
         assert executable(out/'input.o')==executable(out/'typed.o')==executable(out/'twice.o')
         print('KOperation source type recovery: executable bytes preserved and metadata idempotent; host only.')
-
-if __name__=='__main__':
-    main()

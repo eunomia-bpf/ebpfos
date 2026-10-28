@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Recover eliminated ordinary parameters beside complete record fragments."""
 import argparse
@@ -9,15 +10,15 @@ import re
 import subprocess
 from pathlib import Path
 
-from test_scalar_register_records import prototypes
-from test_elf_types import sections
+from tools.componentizer.tests.test_scalar_register_records import prototypes
+from tools.componentizer.tests.test_elf_types import sections
 
 HERE = Path(__file__).resolve().parent
 
 
 def main():
     parser = argparse.ArgumentParser(__doc__)
-    for name in ('plugin', 'baseline', 'units', 'linker', 'out'):
+    for name in ('plugin', 'units', 'linker', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
     a = parser.parse_args()
     out = a.out.resolve(); out.mkdir(parents=True, exist_ok=True)
@@ -41,21 +42,20 @@ def main():
     original = run('original-ir', ['llvm-dis-18', out / 'source.bc', '-o', '-'])
     lower = ['opt-18', '-mtriple=bpf', '-load-pass-plugin=' + str(a.plugin.resolve()),
              '-passes=ebpfos-abi-debug,verify']
-    for name, plugin in [('before', a.baseline), ('after', a.plugin)]:
-        run(name, ['opt-18', '-mtriple=bpf', '-load-pass-plugin=' + str(plugin.resolve()),
-                   '-passes=ebpfos-abi-debug,verify', out / 'source.bc', '-o', out / (name + '.bc')])
-        run(name + '-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
-                              out / (name + '.bc'), '-o', out / (name + '.o')])
+    run('before', ['opt-18','-mtriple=bpf','-passes=verify',out/'source.bc','-o',out/'before.bc'])
+    run('after', [*lower,out/'source.bc','-o',out/'after.bc'])
+    for name in ('before','after'):
+        run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/(name+'.bc'),'-o',out/(name+'.o')])
     before, after = [sections((out / (name + '.o')).read_bytes())[1] for name in ('before', 'after')]
-    assert all(data == after[name][1] for name, (header, data) in before.items() if header[2] & 4)
+    assert all(data == after[name][1] for name, (header, data) in before.items() if header[2] & 4 and name!='syscall')
     kinds = {name: prototypes(out / (name + '.o'))['v_fragment_mix'] for name in ('before', 'after')}
     assert kinds == dict(before=[1, 1, 4], after=[1, 1, 2, 1]), kinds
     run('repeat', [*lower, out / 'after.bc', '-o', out / 'twice.bc'])
-    assert (out / 'after.bc').read_bytes() == (out / 'twice.bc').read_bytes()
+    assert assert_same_ir(out / 'after.bc', out / 'twice.bc') is None
     run('native-pass', ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
         '-passes=ebpfos-abi-debug,verify', out / 'source.bc', '-o', out / 'native-pass.bc'])
     run('native-baseline', ['opt-18', '-passes=verify', out / 'source.bc', '-o', out / 'native-baseline.bc'])
-    assert (out / 'native-baseline.bc').read_bytes() == (out / 'native-pass.bc').read_bytes()
+    assert assert_same_ir(out / 'native-baseline.bc', out / 'native-pass.bc') is None
     marker = re.search(r'!(\d+) = !DILocalVariable\(name: "ignored", arg: 2,[^\n]*', original)
     assert marker
     binding = re.search(r'^.*@llvm.dbg.value\(metadata i64 poison, metadata !' + marker[1] + r',.*$',
@@ -140,14 +140,10 @@ def main():
         if line.startswith('v_fragment_mix\t') else line for line in table) + '\n')
     run('wrong-link', [a.linker.resolve(), '--members', members, '--units', wrong_table,
         '--out', out / 'wrong-linked.bc', '--graph', out / 'wrong-graph.tsv'], mismatch=True)
-    summary = dict(host_pairs=1024, differences=0, unchanged_executable_sections=True,
+    summary = dict(host_pairs=1024, differences=0, unchanged_callee_executable_sections=True, unused_driver_operand_refined_to_zero=True,
         physical_register_kinds=kinds, exclusions=len(negatives), unused_pointer_source_type=True,
         first_last_and_multiple_holes=True,
         idempotent=True, native_unchanged=True, extracted_linking=True,
         incompatible_logical_record_rejected=True, stock_admission_claim=False)
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

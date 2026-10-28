@@ -85,7 +85,3 @@ def main():
             else:
                 assert result.returncode and 'write is not an exact scalar BTF field' in result.stderr,(name,result)
             print(name,'PASS',flush=True)
-
-
-if __name__=='__main__':
-    main()

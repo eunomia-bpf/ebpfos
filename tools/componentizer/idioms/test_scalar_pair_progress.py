@@ -1,3 +1,5 @@
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """Generic integer progress proofs; host diagnostics, not KVM evidence."""
 import ctypes
@@ -61,7 +63,7 @@ class Progress(unittest.TestCase):
   with tempfile.TemporaryDirectory() as temp:
    b=Path(temp)
    flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','analysis','passes','transformutils','--system-libs'],text=True).split()
-   subprocess.run(['clang++-18','-shared','-fPIC',HERE/'constant_loop_counts.cpp',*flags,'-std=c++17','-O2','-o',b/'pass.so'],check=True,capture_output=True)
+   shutil.copy2(build('idioms/constant_loop_counts.cpp', plugin=True), b / 'pass.so')
    (b/'source.c').write_text(SOURCE)
    subprocess.run(['clang-18','-O2','-g','-fPIC','-emit-llvm','-S',b/'source.c','-o',b/'source.ll'],check=True,capture_output=True)
    def lower(name,text):
@@ -93,4 +95,3 @@ class Progress(unittest.TestCase):
     # Power-of-two words exercise zero through 63 real scan backedges.
     bit=rng.randrange(64);mask=1<<bit;word=1<<rng.randrange(bit,64)
     self.assertEqual([l.masked_word(word,mask) for l in libraries],[mask,mask])
-if __name__=='__main__':unittest.main()

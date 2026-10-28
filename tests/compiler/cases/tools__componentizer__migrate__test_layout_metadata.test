@@ -1,0 +1,3 @@
+# REQUIRES: case-tools__componentizer__migrate__test_layout_metadata
+# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/migrate/test_layout_metadata.py')" | %FileCheck %s
+# CHECK: PASS: tools/componentizer/migrate/test_layout_metadata.py

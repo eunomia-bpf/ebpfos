@@ -426,7 +426,3 @@ int main(void) {for(unsigned i=0;i<4096;i++){word x=(word)i*0x9e3779b97f4a7c15UL
                   sized_prefix_exports=1,sized_prefix_refusals=5,finite_format_comparisons=8192,KVM=False)
     (args.out / 'result.json').write_text(json.dumps(result, indent=2))
     print(json.dumps(result))
-
-
-if __name__ == '__main__':
-    main()

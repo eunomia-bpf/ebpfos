@@ -42,5 +42,3 @@ def main():
         assert evidence and all(r['read_promotion']=='0'for r in evidence),(name,evidence)
         summary.append(dict(case=name,maximum=maximum,authority_tables_unchanged=5,read_promotions=0))
     (b/'summary.json').write_text(json.dumps(summary,indent=2));print('IMAGE_BOUND_WRITER_CONTROLS',len(summary))
-
-if __name__=='__main__':main()

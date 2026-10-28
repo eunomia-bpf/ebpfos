@@ -18,4 +18,3 @@ def main():
     run(case+'-'+arm+'-body',['llvm-diff-18',source,out,'observe']).check_returncode();obj=a.out/(case+'-'+arm+'.o');run(case+'-'+arm+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out,'-o',obj]).check_returncode();sections=run(case+'-'+arm+'-sections',['llvm-readelf-18','-S',obj]);sections.check_returncode();assert not re.search(rb'\s\.(?:data|bss|rodata|maps)(?:\s|\.)',sections.stdout),sections.stdout
    rows.append(dict(case=case,arm=arm,accepted=r.returncode==0,private_storage_emitted=False if expected else "",source_body_unchanged=True if expected else "",executed_original=False))
  (a.out/'summary.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
-if __name__=='__main__':main()

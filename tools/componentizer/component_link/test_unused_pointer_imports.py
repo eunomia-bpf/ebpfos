@@ -108,4 +108,3 @@ def main():
   (w/'layout.ll').write_text(changed);subprocess.run(['llvm-as-18',w/'layout.ll','-o',w/'layout.bc'],check=True,capture_output=True)
   invoke('source-layout-mismatch',a.imports,a.caller,w/'layout.bc',False)
  print(json.dumps(dict(checks=checks,failures=0),indent=2))
-if __name__=='__main__':main()

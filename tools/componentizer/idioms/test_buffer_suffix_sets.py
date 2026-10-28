@@ -36,4 +36,3 @@ word guarded_left(void *a,const void *b,word n,long left){__builtin_memcpy(a,b,n
  assert 'BUFFER_SUFFIX_SET' not in repeat
  (a.out/'summary.json').write_text(json.dumps(dict(positive=3,excluded=5,legacy_unchanged=True,idempotent=True))+'\n')
  print('BUFFER_SUFFIX_HOST positive=3 excluded=5 legacy=1 idempotent=1')
-if __name__=='__main__':main()

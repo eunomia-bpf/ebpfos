@@ -103,7 +103,3 @@ def main():
     result = dict(controls=controls, host_pairs=pairs, differences=0, KVM=False)
     (a.out / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps(dict(controls=len(controls)+5, host_pairs=pairs, differences=0)))
-
-
-if __name__ == '__main__':
-    main()

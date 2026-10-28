@@ -46,9 +46,5 @@ define i64 @probe(ptr %p,i64 %old) {{
 
     def test_register_source_creates_no_memory_effect(self):
         output=self.lower(64,'false',source='$2')
-        self.assertNotIn('load ',output)
+        self.assertNotRegex(output, '(?m)^\\s*(?:%[^\\n=]+\\s*=\\s*)?load\\b')
         self.assertNotIn(' asm ',output)
-
-
-if __name__=='__main__':
-    unittest.main()

@@ -1,14 +1,24 @@
-#!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-2.0-only
 """Complete traversals and early exits across the callback grouping boundary."""
+
 import argparse,json,re,subprocess
+
 from pathlib import Path
-p=argparse.ArgumentParser()
-for name in ['before','after','out']:p.add_argument('--'+name,type=Path,required=True)
-a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
+
+commands=[]
+
 def run(label,args):
  q=subprocess.run(list(map(str,args)),capture_output=True,text=True);(a.out/(label+'.log')).write_text(q.stdout+q.stderr);commands.append(dict(label=label,argv=list(map(str,args)),rc=q.returncode));(a.out/'commands.json').write_text(json.dumps(commands,indent=2));assert not q.returncode,(label,q.stderr);return q.stdout+q.stderr
-(a.out/'source.c').write_text(r"""
+
+summary=dict(inputs=516,host_comparisons=1032,group_boundary=8388610,nonnull_entries_retained=2,errors=0)
+
+
+def main():
+    global a, arm, host, log, name, original, output, p, plugin, text
+    p=argparse.ArgumentParser()
+    for name in ['before','after','out']:p.add_argument('--'+name,type=Path,required=True)
+    a=p.parse_args()
+    a.out.mkdir(parents=True,exist_ok=True)
+    (a.out/'source.c').write_text(r"""
 typedef unsigned long long word;
 struct state {word stop,reads,prefix,sum;};
 __attribute__((noinline)) word read_stop(volatile struct state *s) {return s->stop;}
@@ -22,8 +32,8 @@ __attribute__((noinline,nonnull(1))) word required(volatile struct state *s,word
  return n;
 }
 """)
-run('source',['clang-18','-O2','-g','-fno-unroll-loops','-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc'])
-(a.out/'host.c').write_text(r"""
+    run('source',['clang-18','-O2','-g','-fno-unroll-loops','-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc'])
+    (a.out/'host.c').write_text(r"""
 #include <stdio.h>
 #include <stdint.h>
 struct state {unsigned long long stop,reads,prefix,sum;};
@@ -49,21 +59,20 @@ int main(void) {
  return 0;
 }
 """)
-# The C source is the oracle; both transformed forms are checked against it.
-run('original-host',['clang-18','-O2',a.out/'source.bc',a.out/'host.c','-o',a.out/'original'])
-original=run('original-execute',[a.out/'original'])
-for arm,plugin in [('before',a.before),('after',a.after)]:
- log=run(arm,['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-source-loop-iterators,ebpfos-bounded-loop-callbacks,verify','-S',a.out/'source.bc','-o',a.out/(arm+'.ll')])
- text=(a.out/(arm+'.ll')).read_text()
- if arm=='before':assert 'bounded_loop_callback walk ' in log and '.bounded.group2' in text
- else:
-  assert 'finite_memory_loop_iterator walk ' in log and '.bounded.group' not in text
-  assert 'finite_memory_loop_iterator required ' in log
- # Nonnull is an actual source precondition, retained on the original entry.
- assert re.search(r'^define .*@required\(ptr [^\n]*nonnull',text,re.M),arm
- host=text.replace('inttoptr (i64 181 to ptr)','@host_bpf_loop')+'\ndeclare i64 @host_bpf_loop(i32,ptr,ptr,i64)\n'
- (a.out/(arm+'-host.ll')).write_text(host)
- run(arm+'-host',['clang-18','-O2',a.out/(arm+'-host.ll'),a.out/'host.c','-o',a.out/arm])
- output=run(arm+'-execute',[a.out/arm]);assert output==original,arm
-summary=dict(inputs=516,host_comparisons=1032,group_boundary=8388610,nonnull_entries_retained=2,errors=0)
-(a.out/'summary.json').write_text(json.dumps(summary,indent=2));print(summary)
+    run('original-host',['clang-18','-O2',a.out/'source.bc',a.out/'host.c','-o',a.out/'original'])
+    original=run('original-execute',[a.out/'original'])
+    for arm,plugin in [('before',a.before),('after',a.after)]:
+     log=run(arm,['opt-18','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-source-loop-iterators,ebpfos-bounded-loop-callbacks,verify','-S',a.out/'source.bc','-o',a.out/(arm+'.ll')])
+     text=(a.out/(arm+'.ll')).read_text()
+     if arm=='before':assert 'bounded_loop_callback walk ' in log and '.bounded.group2' in text
+     else:
+      assert 'finite_memory_loop_iterator walk ' in log and '.bounded.group' not in text
+      assert 'finite_memory_loop_iterator required ' in log
+     # Nonnull is an actual source precondition, retained on the original entry.
+     assert re.search(r'^define .*@required\(ptr [^\n]*nonnull',text,re.M),arm
+     host=text.replace('inttoptr (i64 181 to ptr)','@host_bpf_loop')+'\ndeclare i64 @host_bpf_loop(i32,ptr,ptr,i64)\n'
+     (a.out/(arm+'-host.ll')).write_text(host)
+     run(arm+'-host',['clang-18','-O2',a.out/(arm+'-host.ll'),a.out/'host.c','-o',a.out/arm])
+     output=run(arm+'-execute',[a.out/arm]);assert output==original,arm
+    (a.out/'summary.json').write_text(json.dumps(summary,indent=2))
+    print(summary)

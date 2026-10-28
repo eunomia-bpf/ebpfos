@@ -59,4 +59,3 @@ def main():
  assert hashlib.sha256((a.out/'source.bc').read_bytes()).hexdigest()==original
  records=[dict(function=name,new_span=list(span))for name,span in accepted]+[dict(function=name,unchanged=True)for name in ['dynamic','partial_pointer','outside','padding_store','pointer_union','nonzero','empty','pointer_overlap','ordinary_halves']]
  (a.out/'summary.json').write_text(json.dumps(records,indent=2)+'\n');print('bulk copy controls',len(records),'all old rows retained; pointer/nullability facts and source unchanged')
-if __name__=='__main__':main()

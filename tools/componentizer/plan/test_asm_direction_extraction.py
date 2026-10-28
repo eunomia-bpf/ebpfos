@@ -75,7 +75,3 @@ define i64 @root(i64 %seed) {
         rows.append(dict(control=name,clear=result[-1]['clear'],expected=expected))
     (out/'rows.json').write_text(json.dumps(rows,indent=2)+'\n')
     print('PASS decoded summary producer, extraction and three DF controls; host only')
-
-
-if __name__=='__main__':
-    main()

@@ -2,7 +2,7 @@
 """Keep separately lowered read-helper ABIs through the checked LLVM join."""
 import argparse,gzip,json,subprocess
 from pathlib import Path
-from test_packet_imports import META
+from tools.componentizer.component_link.test_packet_imports import META
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
@@ -79,5 +79,3 @@ int main(void){for(unsigned long i=0;i<4097;++i){
   (d/'oracle.c').write_text(oracle);run(label+'-native-build',['clang-18','-Wno-override-module',d/'linked.bc',d/'oracle.c','-o',d/'native']);run(label+'-native-pairs',[d/'native']);run(label+'-bpf',['llc-18','-mtriple=bpf','-mcpu=v4','-filetype=obj',d/'linked.bc','-o',d/'program.o'])
  text=run('volatile-ir',['llvm-dis-18',v/'linked.bc','-o','-']).stdout;assert text.count('load volatile i64')==2
  (a.out/'summary.json').write_text(json.dumps(dict(controls=records,host_return_and_memory_pairs=8194,volatile_loads_preserved=2),indent=2));print(json.dumps(dict(controls=len(records),host_return_and_memory_pairs=8194)))
-
-if __name__=='__main__':main()

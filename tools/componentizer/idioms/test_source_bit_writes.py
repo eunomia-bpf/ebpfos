@@ -38,4 +38,3 @@ def main():
  for name in NAMES[4:]:assert not any(r[0]==name for r in tables['after']),name
  for suffix in ['scalar','pointers','nulls']:assert(a.out/('before.'+suffix)).read_bytes()==(a.out/('after.'+suffix)).read_bytes(),suffix
  assert digest==hashlib.sha256((a.out/'source.bc').read_bytes()).hexdigest();checks=dict(source_functions=10,scalar_bit_cases=4,refused_cases=6,register_and_immediate_distinguished=True,old_retained=True,pointer_facts_unchanged=True,source_unchanged=True,idempotent=True);(a.out/'checks.json').write_text(json.dumps(checks));print(json.dumps(checks))
-if __name__=='__main__':main()

@@ -167,4 +167,3 @@ def main():
         atomic_slot_host_checks=128,kvm_execution_claim=False)
     summary['fixed_address_identity_host_checks']=3
     (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-if __name__=='__main__':main()

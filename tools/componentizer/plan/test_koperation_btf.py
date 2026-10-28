@@ -66,7 +66,3 @@ class BtfTest(unittest.TestCase):
                                              name, abi], capture_output=True, text=True)
                     self.assertEqual(result.returncode, 0 if matches else 1, result.stderr)
                     self.assertEqual(bool(result.stdout.strip()), matches)
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import csv
-from btf_report import read_btf
+from tools.ownership.btf_report import read_btf
 
 
 def main():
@@ -116,7 +116,3 @@ int access(struct sample *p) { return p->value; }
         assert all(row['reason'] == 'type_version_mismatch' and not row['owning_component']
                    for row in publish().values())
     print('Compiled BTF: bit widths, add-field versions, anonymous typedefs, interfaces, and ownership ambiguity: OK')
-
-
-if __name__ == '__main__':
-    main()

@@ -105,4 +105,3 @@ def main():
  run('bound-repeat-bodies',['llvm-diff-18',folder/'after.bc',folder/'repeat.bc'])
  (a.out/'writer-checks.json').write_text(json.dumps(writers,indent=2)+'\n')
  (a.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
-if __name__=='__main__':main()

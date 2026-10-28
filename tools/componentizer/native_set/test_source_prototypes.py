@@ -41,7 +41,3 @@ def main():
         assert candidate['memcpy']['status'] == 'failed'
         assert 'extent' in candidate['memcpy']['reason']
         print('PASS: three source prototypes; missing bodies and array-decayed extents refuse')
-
-
-if __name__ == '__main__':
-    main()

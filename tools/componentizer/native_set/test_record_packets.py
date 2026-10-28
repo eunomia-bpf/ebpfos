@@ -76,6 +76,3 @@ def main():
     export('pointer-record',pointer,'pointer_original',False)
     summary=dict(controls=len(checks),host_pairs=8192,kvm_claim=False,bpf_execution=False,checks=checks)
     (work/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary))
-
-if __name__=='__main__':
-    main()

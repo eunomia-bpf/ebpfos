@@ -4,7 +4,7 @@ from pathlib import Path
 import struct
 
 ROOT = Path(__file__).resolve().parents[3]
-from test_elf_types import sections, FIXED, VARIABLE
+from tools.componentizer.tests.test_elf_types import sections, FIXED, VARIABLE
 
 def btf_types(path):
     btf = sections(path.read_bytes())[1]['.BTF'][1]

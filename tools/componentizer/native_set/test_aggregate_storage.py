@@ -78,4 +78,3 @@ def main():
    lib.btf__free(b);assert allocated==(8 if arm=='after'or a.baseline_matches else 1),(arm,allocated)
    rows.append(dict(case='prepare',arm=arm,added=allocated,executed=False))
  (a.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
-if __name__=='__main__':main()

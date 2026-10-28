@@ -94,7 +94,3 @@ unsigned long f(void) {
             subprocess.run(['opt-18', '-passes=verify', '-disable-output'],
                            input=refreshed, text=True, capture_output=True, check=True)
             print(optimize + ',declaration_types_tags_and_unchanged_body,pass')
-
-
-if __name__ == '__main__':
-    main()

@@ -78,5 +78,3 @@ def main():
     result=dict(exact_typedef_destinations=2,incompatible_and_const_refused=2,
                 scalar_pointer_nullability_unchanged=True,source_unchanged=True)
     (a.out/'checks.json').write_text(json.dumps(result));print(json.dumps(result))
-
-if __name__=='__main__':main()

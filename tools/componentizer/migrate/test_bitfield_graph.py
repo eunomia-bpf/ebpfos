@@ -40,4 +40,3 @@ z.reserved=1;unsigned char aa[sizeof(a)];memcpy(aa,&a,sizeof(a));assert(rt_migra
 ''')
   run(['clang-18','-O2','-Wall','-Wextra','-Werror','-Wno-ignored-attributes',d/'test.c','-o',d/'test']);counts=json.loads(run([d/'test']));assert counts==dict(copies=128,pre_store_refusals=256)
  print(json.dumps(dict(**counts,empty_records=1,bitfields=5,previous_tool_refused=True,previous_refusal=old.stderr.strip(),qualified_pointer_nonnull_refused=True,scope='host diagnostics only')))
-if __name__=='__main__':main()

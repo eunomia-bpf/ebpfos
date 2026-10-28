@@ -116,7 +116,3 @@ def main():
     run('existing-function', [a.tool.resolve(), target, fresh, output, 'retained'], 1)
     assert not output.exists()
     print(json.dumps(dict(graph_controls=3, refusal_controls=8, kernel_execution=False)))
-
-
-if __name__ == '__main__':
-    main()

@@ -1,3 +1,5 @@
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """MC IRQ region binding; native builds, host state model and exclusions.
 
@@ -109,8 +111,7 @@ def main():
             plugin = work/'lifter.so'
             flags = subprocess.check_output(['llvm-config','--cxxflags','--ldflags',
                     '--libs','core','passes','mc','mcparser'],text=True).split()
-            run('clang++','-shared','-fPIC',ROOT/'tools/componentizer/plan/x86_ir_pass.cpp',
-                '-o',plugin,*flags,'-Wl,-z,defs')
+            shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), plugin)
         (work/'table.tsv').write_text('')
         env = dict(os.environ,P_X86_TABLE=str(work/'table.tsv'))
         forms = [BODY,
@@ -181,7 +182,3 @@ def main():
                     if text is negatives[-1] else {})})
             assert '@bpf_local_irq_save' not in (work/'negative-out.ll').read_text()
         print('IRQ_REGIONS_PASS forms=8 model=800000 exclusions=12; privileged native execution not claimed')
-
-
-if __name__ == '__main__':
-    main()

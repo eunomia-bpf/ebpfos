@@ -75,5 +75,3 @@ progress_transfer:
                     self.assertTrue(report['functions'][0]['lifted'],report)
                     self.assertEqual('define i64 @progress_transfer' in ir,projected,ir)
                     if projected:self.assertIn('getelementptr i8, ptr %pointer',ir)
-
-if __name__=='__main__':unittest.main()

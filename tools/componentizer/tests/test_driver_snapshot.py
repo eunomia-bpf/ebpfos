@@ -58,7 +58,3 @@ class SnapshotTests(unittest.TestCase):
                 self.assertEqual((result.returncode, result.stdout), (9, 'two words\n'))
                 self.assertEqual(old.read_bytes(), payload)
             self.assertFalse((root/'tools/componentizer/plan/commands.json').exists())
-
-
-if __name__ == '__main__':
-    unittest.main()

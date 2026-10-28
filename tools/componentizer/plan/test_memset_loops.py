@@ -84,7 +84,3 @@ def main():
         run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out/'lowered.bc', '-o', out/'bpf.o')
         run('clang', '-O2', out/'harness.c', out/'original.o', out/'lifted.o', '-o', out/'compare')
         run(out/'compare')
-
-
-if __name__ == '__main__':
-    main()

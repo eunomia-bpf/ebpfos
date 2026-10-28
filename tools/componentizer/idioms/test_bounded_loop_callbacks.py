@@ -326,6 +326,3 @@ int main(void){for(unsigned i=0;i<4096;++i){
     run(['clang-18','-O2',args.out/'ragged-control.c',args.out/'ragged-before.o',
          args.out/'ragged-after.o','-o',args.out/'ragged-control'])
     run([args.out/'ragged-control'])
-
-
-if __name__=='__main__':main()

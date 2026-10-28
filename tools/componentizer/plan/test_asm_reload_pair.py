@@ -56,5 +56,3 @@ define i64 @probe() {{
                 ir=self.lower(body,**kwargs)
                 self.assertIn('mov %cr3',ir)
                 self.assertNotIn('!ebpfos.koperation.func !',ir)
-
-if __name__=='__main__': unittest.main()

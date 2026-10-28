@@ -1,0 +1,11 @@
+check,passed,failed,skipped_or_unsupported,deleted,scope
+original compiler audit,23,0,0,2,23 live cases repaired; two removed-pass tests deleted
+original host audit,9,0,0,2,nine live cases repaired; two obsolete workflow subcases deleted
+make test host,2197,0,2,0,full host run; 21 guest cases deselected at collection
+make test lit initial full run,388,46,250,0,full run before the last three repairs and one retired fault-test deletion
+corrected failed lit cases,3,42,0,0,45 focused reruns; 638 other cases excluded
+compiler root final confirmation,38,0,0,0,all compiler-root cases execute; no empty guarded helper
+make kvm-test final target,7,0,17,0,real KVM; seventeen prepared-input cases skipped
+frozen old final codegen,3388,319,0,0,319 saved earlier-stage failures remain; zero changed outputs
+frozen latest final codegen,1997,0,0,0,zero changed outputs; saved final-stage inputs only
+frozen historical final codegen,1465,0,0,0,zero changed outputs; saved final-stage inputs only

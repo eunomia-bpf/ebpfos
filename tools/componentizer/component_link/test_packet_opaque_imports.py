@@ -3,7 +3,7 @@
 """Forward identical opaque declarations without inventing their layout."""
 import argparse,ctypes,json,subprocess,tempfile
 from pathlib import Path
-from test_packet_imports import META
+from tools.componentizer.component_link.test_packet_imports import META
 
 
 def sources():
@@ -107,6 +107,3 @@ word root(struct opaque *p,struct payload *q,word x){if(!p)return x^34981UL;word
     assert (functions[0](opaque,ctypes.byref(x),seed),x.value)==(functions[1](opaque,ctypes.byref(y),seed),y.value);pairs+=1
   result=dict(controls=len(checks),host_pairs=pairs,checks=checks,kvm=False,failures=0)
   (a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='checks'}))
-
-
-if __name__=='__main__':main()

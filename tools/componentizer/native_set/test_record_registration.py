@@ -52,7 +52,3 @@ void union_pointer(union nested *object) {}
             assert rows[name]['status'] == 'failed', rows[name]
             assert 'NATIVE_FUNCTION(' + name + ',' not in output.read_text()
         print('PASS: 3 record selections; 4 untyped/array/pointee refusals; original BTF ABI')
-
-
-if __name__ == '__main__':
-    main()

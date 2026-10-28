@@ -126,7 +126,3 @@ def main():
     (out / 'symbols.json').write_text(json.dumps({'before': before, 'after': after,
         'executable_sections_identical': True, 'repeated_object_identical': True}, indent=2) + '\n')
     print('LK_PRIVATE_SUBPROGRAMS_HOST_PASS actual MC DIV64 helper gains local FUNC and lowered-ABI BTF; executable bytes identical; repeated pass identical; no KVM claim')
-
-
-if __name__ == '__main__':
-    main()

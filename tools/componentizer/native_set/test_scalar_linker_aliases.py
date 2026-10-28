@@ -79,4 +79,3 @@ return first!=17 || second!=31 || backing!=31;}
     assert run(mode+'-'+arm+'-values',[d/(arm+'-values')])==b'17,31,31\n'
    checks.append(dict(case=mode,arm='host native/compiled',alias_bound=True,operations_preserved=True,strict_rc=0,executed=True))
  (a.out/'checks.json').write_text(json.dumps(checks,indent=2));print(json.dumps(dict(cases=len(modes),checks=len(checks),errors=0)))
-if __name__=='__main__':main()

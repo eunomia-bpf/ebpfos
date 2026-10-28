@@ -45,7 +45,3 @@ declare i64 @external()
             result = subprocess.run(command, capture_output=True)
             assert result.returncode == 5 and not result.stdout
     print('five metadata states and two absent-body controls pass; inputs unchanged; no code emitted')
-
-
-if __name__ == '__main__':
-    main()

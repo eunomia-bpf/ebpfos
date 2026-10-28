@@ -122,7 +122,3 @@ int main() {
                         folder / 'test.cpp', folder / 'kernel.o', '-l:libbpf.so.1',
                         '-lelf', '-lz', '-o', folder / 'test'], check=True)
         subprocess.run([folder / 'test'], check=True)
-
-
-if __name__ == '__main__':
-    main()

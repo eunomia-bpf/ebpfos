@@ -2,7 +2,7 @@
 """Check a source C import join, including native return-and-memory pairs."""
 import argparse,json,subprocess
 from pathlib import Path
-from test_packet_imports import META
+from tools.componentizer.component_link.test_packet_imports import META
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
@@ -64,5 +64,3 @@ int main(void) { for (unsigned long i=0;i<4097;++i) {
  check('same-fast',caller,provider.replace('define i64 @provider','define fastcc i64 @provider'),True)
  (a.out/'summary.json').write_text(json.dumps(dict(controls=records,host_return_and_memory_pairs=4097,stock_BPF_codegen=True,idempotent_conversion=True,new_timing_samples=0),indent=2))
  print(json.dumps(dict(controls=len(records),host_return_and_memory_pairs=4097)))
-
-if __name__=='__main__':main()

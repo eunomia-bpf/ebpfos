@@ -123,7 +123,3 @@ word reader(const struct node *p) { return p->value; }
             rows.append(dict(case=case, arm=arm, record_count=count, expected=expected))
     (a.out / 'summary.json').write_text(json.dumps(rows, indent=2) + '\n')
     print(json.dumps(dict(cases=9, rows=len(rows), object_unchanged=True, preserved_ids=True, repeat_counts=True)))
-
-
-if __name__ == '__main__':
-    main()

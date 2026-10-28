@@ -31,4 +31,3 @@ def main():
   assert not output.exists(),mode
   checks.append(dict(case=mode,rc=q.returncode,refused=True))
  print(json.dumps(dict(controls=len(checks),checks=checks,kvm=False,admitted=0)))
-if __name__=='__main__':main()

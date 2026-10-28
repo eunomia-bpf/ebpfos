@@ -57,7 +57,3 @@ define i64 @indirect(ptr %target) {
             self.assertEqual({row['function'] for row in report['transitions']}, {'caller', 'sum'})
             self.assertFalse(report['admission_measured'])
             self.assertFalse(report['closure_complete_admission_measured'])
-
-
-if __name__ == '__main__':
-    unittest.main()

@@ -105,6 +105,3 @@ def main():
             assert len(samples)==256 and all(r['pass']=='1'for r in samples),arm
         result.update(kvm_compiled_matches=256,separate_native_observations=256)
     (args.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
-
-
-if __name__=='__main__':main()

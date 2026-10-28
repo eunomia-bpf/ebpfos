@@ -1,3 +1,4 @@
+from tests.compiler.ir import scalar_subspans
 #!/usr/bin/env python3
 """Complete fresh function-static storage before resolving native BTF IDs."""
 import argparse,csv,gzip,importlib.util,json,re,subprocess
@@ -51,6 +52,7 @@ def main():
     assert {x['function']for x in declarations}==expected_writers,(arm,declarations)
     expected_locations={('record_cell',0,4)}
     if arm=='after':expected_locations|={('signed_cell',0,4),('byte_cell',0,1),('array_cell',4,4),('bool_cell',0,1)}
+    expected_locations={(name,at,width) for name,start,size in expected_locations for at,width in scalar_subspans({(start,size)})}
     assert {(x['function'],int(x['offset']),int(x['size']))for x in declarations}==expected_locations
     if arm=='after':
      run('native-write-roots',[generator,folder/(arm+'-image'),'--writers',folder/'native-write-roots.csv'])
@@ -65,4 +67,3 @@ def main():
    wrapper=folder/'failure.py';wrapper.write_text(relink.storage_encoder_wrapper(a.prepare.resolve(),pahole=pahole.resolve(),storage_completer=fail.resolve()));target=folder/'failure.btf'
    q=run('failure-prefix',['python3','-P',wrapper,'--btf_encode_detached='+str(target),folder/'native'],True);assert q.returncode==23 and target.read_bytes()==(folder/'before.btf').read_bytes()
  (a.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
-if __name__=='__main__':main()

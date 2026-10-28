@@ -82,4 +82,3 @@ def main():
   else:raise AssertionError('source declarations silently ignored without completer')
   rows.append(dict(case='wrapper-missing-completer',arm='after',bindings=0,kernel_executed=False))
  (a.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
-if __name__=='__main__':main()

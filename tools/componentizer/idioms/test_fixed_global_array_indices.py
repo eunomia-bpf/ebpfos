@@ -563,7 +563,3 @@ def main():
                             HERE / 'constant_pointer_offsets.cpp', *flags,
                             '-std=c++17', '-O2', '-o', plugin], check=True)
         run(plugin.resolve(), work)
-
-
-if __name__ == '__main__':
-    main()

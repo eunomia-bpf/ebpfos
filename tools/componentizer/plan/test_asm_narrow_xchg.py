@@ -58,8 +58,8 @@ define i{bits} @exchange(ptr align {alignment} %p,ptr %other,i{bits} %new) {{
                         self.assertIn(f'zext i{bits} %new to i32',out)
                         self.assertIn(f'to i{bits}',out)
                         self.assertNotIn('atomicrmw',out)
-                        self.assertNotIn('store ',out)
-                        self.assertNotIn('load ',out)
+                        self.assertNotRegex(out, '(?m)^\\s*(?:%[^\\n=]+\\s*=\\s*)?store\\b')
+                        self.assertNotRegex(out, '(?m)^\\s*(?:%[^\\n=]+\\s*=\\s*)?load\\b')
 
     def test_missing_binding_preserves_source_and_names_required_contract(self):
         for bits in (8,16):
@@ -68,8 +68,8 @@ define i{bits} @exchange(ptr align {alignment} %p,ptr %other,i{bits} %new) {{
             self.assertIn('KOperation binding missing: locked_xchg'+str(bits),diagnostic.stderr)
             self.assertIn(' asm sideeffect "xchg',out)
             self.assertNotIn('!ebpfos.koperation.func !',out)
-            self.assertNotIn('store ',out)
-            self.assertNotIn('load ',out)
+            self.assertNotRegex(out, '(?m)^\\s*(?:%[^\\n=]+\\s*=\\s*)?store\\b')
+            self.assertNotRegex(out, '(?m)^\\s*(?:%[^\\n=]+\\s*=\\s*)?load\\b')
 
     def test_guarded_operand_forms_do_not_borrow_the_descriptor(self):
         for bits in (8,16):
@@ -81,7 +81,3 @@ define i{bits} @exchange(ptr align {alignment} %p,ptr %other,i{bits} %new) {{
                     self.assertNotEqual(diagnostic.returncode,0)
                     self.assertIn(' asm ',out)
                     self.assertNotIn('!ebpfos.koperation.func !',out)
-
-
-if __name__ == '__main__':
-    unittest.main()

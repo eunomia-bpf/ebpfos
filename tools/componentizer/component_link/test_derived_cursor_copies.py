@@ -1,10 +1,13 @@
-#!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-2.0-only
 """Exercise saved cursor suffixes and sibling access obligations in the linker."""
+
 import argparse
+
 import json
+
 from pathlib import Path
+
 import re
+
 import subprocess
 
 SOURCE = r'''
@@ -30,11 +33,6 @@ word narrow_origin(struct cursor *p) {const unsigned char *q=(void *)(word)(unsi
 word partial_slot(struct cursor *p) {const unsigned char *q=p->next;word x=*q;*(unsigned *)&p->next=(unsigned)(word)(q+1);return x;}
 '''
 
-parser = argparse.ArgumentParser(description=__doc__)
-for name in ['before', 'after', 'out']:
-    parser.add_argument('--'+name, type=Path, required=True)
-args = parser.parse_args()
-args.out.mkdir(parents=True, exist_ok=True)
 commands = []
 
 def run(label, argv):
@@ -46,45 +44,55 @@ def run(label, argv):
     result.check_returncode()
     return result.stdout+result.stderr
 
-(args.out/'source.c').write_text(SOURCE)
-run('source', ['clang-18', '-target', 'bpf', '-O1', '-g',
-    '-fno-delete-null-pointer-checks', '-emit-llvm', '-S',
-    args.out/'source.c', '-o', args.out/'source.ll'])
-text = (args.out/'source.ll').read_text()
-names = re.findall(r'^define[^\n]*@(\w+)\(', text, re.M)
-for name in names:
-    scope = re.search(r'^define[^\n]*@'+name+r'\([^\n]*!dbg !(\d+)', text, re.M)[1]
-    text, count = re.subn(r'(^define[^\n]*@'+name+r'\(ptr)',
-        r'\1 "ebpfos.typed.object"', text, flags=re.M)
-    assert count == 1, name
-    text, count = re.subn(r'(^!\d+ = !DILocalVariable\([^\n]*arg: 1, scope: !'+scope+r',[^\n]*)(\))$',
-        r'\1, annotations: !900000\2', text, flags=re.M)
-    assert count == 1, name
-text += '\n!900000 = !{!900001,!900002}\n!900001 = !{!"btf_decl_tag",!"arg:trusted"}\n!900002 = !{!"btf_decl_tag",!"arg:nullable"}\n'
-(args.out/'input.ll').write_text(text)
-run('assemble', ['llvm-as-18', args.out/'input.ll', '-o', args.out/'input.bc'])
-(args.out/'members').write_text('\n'.join(names)+'\n')
-for name in names:
-    run('extract-'+name, ['llvm-extract-18', '--func='+name,
-        args.out/'input.bc', '-o', args.out/(name+'.bc')])
-(args.out/'units.tsv').write_text('function\tunit\n'+''.join(
-    name+'\t'+str((args.out/(name+'.bc')).resolve())+'\n' for name in names))
 positive = {'advance', 'skip', 'choice', 'origins'}
+
 counts = {}
-for arm, linker in [('before', args.before), ('after', args.after)]:
-    argv = [linker, '--compiled-units', '--units', args.out/'units.tsv',
-        '--members', args.out/'members', '--out', args.out/(arm+'.bc'),
-        '--graph', args.out/(arm+'.tsv')]
+
+
+def main():
+    global args, argv, arm, count, counts, linker, log, name, names, parser, scope, selected, summary, text
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ['before', 'after', 'out']:
+        parser.add_argument('--'+name, type=Path, required=True)
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out/'source.c').write_text(SOURCE)
+    run('source', ['clang-18', '-target', 'bpf', '-O1', '-g',
+        '-fno-delete-null-pointer-checks', '-emit-llvm', '-S',
+        args.out/'source.c', '-o', args.out/'source.ll'])
+    text = (args.out/'source.ll').read_text()
+    names = re.findall(r'^define[^\n]*@(\w+)\(', text, re.M)
     for name in names:
-        argv += ['--entry', name]
-    log = run(arm, argv)
-    selected = set(re.findall(r'^scalar_object_writer (\S+) argument=0 ', log, re.M))
-    assert selected == {'numeric'} | (positive if arm == 'after' else set()), (arm, selected)
-    counts[arm] = len(selected)
-for name in names:
-    run('unchanged-'+name, ['llvm-diff-18', args.out/'before.bc', args.out/'after.bc', name])
-summary = dict(controls=len(names), new_profiles=len(positive),
-    before_profiles=counts['before'], after_profiles=counts['after'],
-    excluded=len(names)-counts['after'], source_bodies_unchanged=len(names))
-(args.out/'summary.json').write_text(json.dumps(summary, indent=2))
-print(json.dumps(summary))
+        scope = re.search(r'^define[^\n]*@'+name+r'\([^\n]*!dbg !(\d+)', text, re.M)[1]
+        text, count = re.subn(r'(^define[^\n]*@'+name+r'\(ptr)',
+            r'\1 "ebpfos.typed.object"', text, flags=re.M)
+        assert count == 1, name
+        text, count = re.subn(r'(^!\d+ = !DILocalVariable\([^\n]*arg: 1, scope: !'+scope+r',[^\n]*)(\))$',
+            r'\1, annotations: !900000\2', text, flags=re.M)
+        assert count == 1, name
+    text += '\n!900000 = !{!900001,!900002}\n!900001 = !{!"btf_decl_tag",!"arg:trusted"}\n!900002 = !{!"btf_decl_tag",!"arg:nullable"}\n'
+    (args.out/'input.ll').write_text(text)
+    run('assemble', ['llvm-as-18', args.out/'input.ll', '-o', args.out/'input.bc'])
+    (args.out/'members').write_text('\n'.join(names)+'\n')
+    for name in names:
+        run('extract-'+name, ['llvm-extract-18', '--func='+name,
+            args.out/'input.bc', '-o', args.out/(name+'.bc')])
+    (args.out/'units.tsv').write_text('function\tunit\n'+''.join(
+        name+'\t'+str((args.out/(name+'.bc')).resolve())+'\n' for name in names))
+    for arm, linker in [('before', args.before), ('after', args.after)]:
+        argv = [linker, '--compiled-units', '--units', args.out/'units.tsv',
+            '--members', args.out/'members', '--out', args.out/(arm+'.bc'),
+            '--graph', args.out/(arm+'.tsv')]
+        for name in names:
+            argv += ['--entry', name]
+        log = run(arm, argv)
+        selected = set(re.findall(r'^scalar_object_writer (\S+) argument=0 ', log, re.M))
+        assert selected == {'numeric'} | (positive if arm == 'after' else set()), (arm, selected)
+        counts[arm] = len(selected)
+    for name in names:
+        run('unchanged-'+name, ['llvm-diff-18', args.out/'before.bc', args.out/'after.bc', name])
+    summary = dict(controls=len(names), new_profiles=len(positive),
+        before_profiles=counts['before'], after_profiles=counts['after'],
+        excluded=len(names)-counts['after'], source_bodies_unchanged=len(names))
+    (args.out/'summary.json').write_text(json.dumps(summary, indent=2))
+    print(json.dumps(summary))

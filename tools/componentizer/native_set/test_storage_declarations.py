@@ -59,7 +59,3 @@ def main():
     assert not any(line.startswith('define ') for line in text.splitlines())
     print(json.dumps(dict(unused_extern_retained=True, selected_header_width=32,
                           inherited_selection_ignored=True, executable_definitions=0)))
-
-
-if __name__ == '__main__':
-    main()

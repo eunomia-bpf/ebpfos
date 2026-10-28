@@ -123,7 +123,3 @@ target triple = "bpf"
     (args.out / 'summary.json').write_text(json.dumps(dict(pairs=pairs, supported=4,
         exclusions=len(exclusions), repeat_stable=True, native_unchanged=True), indent=2) + '\n')
     print(f'{pairs} host pairs, {len(exclusions)} exclusions')
-
-
-if __name__ == '__main__':
-    main()

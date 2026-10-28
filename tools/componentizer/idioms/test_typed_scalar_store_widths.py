@@ -1,13 +1,16 @@
 """Retain source field widths without changing any other IR operation."""
+
 from pathlib import Path
+
 import argparse,subprocess,re
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tool',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--before-symbols',action='store_true');a=p.parse_args();out=a.out.resolve();out.mkdir(exist_ok=True,parents=True)
+
 types='''struct halves {unsigned short a,b;};
 struct words {unsigned int a,b;};
 struct word {unsigned int a;};
 struct gap {unsigned short a;unsigned int b;};
 struct pointers {void *a,*b;};
 '''
+
 source=types+r'''
 void siblings(struct halves*p,unsigned short a,unsigned short b){p->a=a;p->b=b;}
 void wide_siblings(struct words*p,unsigned int a,unsigned int b){p->a=a;p->b=b;}
@@ -38,6 +41,7 @@ void symbol_atomic(unsigned short a,unsigned short b){__atomic_store_n(&native_h
 void symbol_volatile(unsigned short a,unsigned short b){*(volatile unsigned short*)&native_halves.a=a;*(volatile unsigned short*)&native_halves.b=b;}
 void different_symbols(unsigned short a,unsigned short b){native_halves.a=a;declared_halves.b=b;}
 '''
+
 reference=types+'''unsigned short h(struct halves*p){return p->a;}
 unsigned int w(struct words*p){return p->a;}
 unsigned int v(struct word*p){return p->a;}
@@ -49,23 +53,41 @@ struct word native_word;
 const struct halves constant_symbol={0};
 struct halves foreign_symbol;
 '''
+
 def run(label,cmd):
  r=subprocess.run(list(map(str,cmd)),capture_output=True);(out/(label+'.log')).write_bytes(r.stdout+r.stderr);r.check_returncode();return r.stdout.decode()
-(out/'source.c').write_text(source);(out/'reference.c').write_text(reference)
-run('source',['clang-18','-O0','-Xclang','-disable-O0-optnone','-g','-emit-llvm','-c',out/'source.c','-o',out/'raw.bc'])
-run('promote',['opt-18','-passes=mem2reg',out/'raw.bc','-o',out/'source.bc'])
-run('reference',['clang-18','-target','bpf','-O1','-g','-c',out/'reference.c','-o',out/'reference.o'])
-retained=4 if a.before_symbols else 10
-assert run('widths',[a.tool.resolve(),out/'source.bc',out/'reference.o',out/'after.bc']).strip()==f'WIDTHS {retained}'
-old=run('before-ir',['llvm-dis-18',out/'source.bc','-o','-']);new=run('after-ir',['llvm-dis-18',out/'after.bc','-o','-'])
+
 def normalize(text):return '\n'.join(l for l in text.splitlines()if not l.startswith('; ModuleID')).replace('store volatile ','store ')
-assert normalize(old)==normalize(new),'an operation other than source width retention changed'
-assert new.count('store volatile ')-old.count('store volatile ')==retained
+
 def bodies(text):return dict(re.findall(r'^define [^@]*@([^ (]+)[^\n]*\n(.*?)^}',text,re.M|re.S))
-before,after=bodies(old),bodies(new);assert before.keys()==after.keys()
+
 expected={'siblings':2,'wide_siblings':2}
-if not a.before_symbols:expected.update(symbol_halves=2,symbol_words=2,declared_symbol=2)
-for name,body in after.items():
-    assert body.count('store volatile ')-before[name].count('store volatile ')==expected.get(name,0),name
-assert run('repeat',[a.tool.resolve(),out/'after.bc',out/'reference.o',out/'repeat.bc']).strip()=='WIDTHS 0'
-print(f'TYPED_SCALAR_STORE_WIDTHS cases=20 retained={retained} other_operations_identical=1 repeat=0')
+
+
+def main():
+    global a, after, before, body, name, new, old, out, p, retained
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--tool',type=Path,required=True)
+    p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--before-symbols',action='store_true')
+    a=p.parse_args()
+    out=a.out.resolve()
+    out.mkdir(exist_ok=True,parents=True)
+    (out/'source.c').write_text(source)
+    (out/'reference.c').write_text(reference)
+    run('source',['clang-18','-O0','-Xclang','-disable-O0-optnone','-g','-emit-llvm','-c',out/'source.c','-o',out/'raw.bc'])
+    run('promote',['opt-18','-passes=mem2reg',out/'raw.bc','-o',out/'source.bc'])
+    run('reference',['clang-18','-target','bpf','-O1','-g','-c',out/'reference.c','-o',out/'reference.o'])
+    retained=4 if a.before_symbols else 10
+    assert run('widths',[a.tool.resolve(),out/'source.bc',out/'reference.o',out/'after.bc']).strip()==f'WIDTHS {retained}'
+    old=run('before-ir',['llvm-dis-18',out/'source.bc','-o','-'])
+    new=run('after-ir',['llvm-dis-18',out/'after.bc','-o','-'])
+    assert normalize(old)==normalize(new),'an operation other than source width retention changed'
+    assert new.count('store volatile ')-old.count('store volatile ')==retained
+    before,after=bodies(old),bodies(new)
+    assert before.keys()==after.keys()
+    if not a.before_symbols:expected.update(symbol_halves=2,symbol_words=2,declared_symbol=2)
+    for name,body in after.items():
+        assert body.count('store volatile ')-before[name].count('store volatile ')==expected.get(name,0),name
+    assert run('repeat',[a.tool.resolve(),out/'after.bc',out/'reference.o',out/'repeat.bc']).strip()=='WIDTHS 0'
+    print(f'TYPED_SCALAR_STORE_WIDTHS cases=20 retained={retained} other_operations_identical=1 repeat=0')

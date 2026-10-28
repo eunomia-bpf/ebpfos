@@ -242,7 +242,3 @@ __attribute__((noinline)) struct result original(struct input value,word key) {
     fragment_check('record inference retains pointer type contracts',tagged_ir)
     (work / 'checks.json').write_text(json.dumps(checks, indent=2) + '\n')
     print(f'{len(checks)} controls passed; 24576 host pairs; KVM execution remains separate')
-
-
-if __name__ == '__main__':
-    main()

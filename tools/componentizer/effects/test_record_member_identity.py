@@ -139,7 +139,3 @@ void mixed_children(void *p,void *q,unsigned pick){}
         with (out/'effects-results.csv').open('w') as h:
             d = csv.DictWriter(h, list(effects[0]), lineterminator='\n'); d.writeheader(); d.writerows(effects)
     print(json.dumps(dict(controls=len(results), effects_controls=len(effects), passed=True, verifier_runs=0)))
-
-
-if __name__ == '__main__':
-    main()

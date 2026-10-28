@@ -104,7 +104,3 @@ __attribute__((noinline)) unsigned long reader(const unsigned long *p){
     result = dict(controls=controls, host_pairs=pairs, kvm=False)
     (args.out / 'summary.json').write_text(json.dumps(result) + '\n')
     print(json.dumps(dict(controls=len(controls), host_pairs=pairs)))
-
-
-if __name__ == '__main__':
-    main()

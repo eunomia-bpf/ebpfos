@@ -93,7 +93,3 @@ int main(void) { unsigned long mismatches=0;
     checks.append('8192 host return and complete-state comparisons')
     print(json.dumps(dict(status='PASS', controls=len(checks), checks=checks,
                           host_cases=8192, binary=str(binary))))
-
-
-if __name__ == '__main__':
-    main()

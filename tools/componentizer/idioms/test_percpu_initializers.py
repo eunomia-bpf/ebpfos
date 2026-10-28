@@ -88,7 +88,3 @@ int main(int argc,char **argv) {
                                 nulls=int(field['nulls']), passed=True))
     (args.out/'summary.json').write_text(json.dumps(summary, indent=2))
     print('CPU_INITIALIZERS', len(summary))
-
-
-if __name__ == '__main__':
-    main()

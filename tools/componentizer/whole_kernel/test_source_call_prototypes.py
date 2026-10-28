@@ -58,7 +58,3 @@ long root(struct payload *p) { return provider(p) + unavailable(p) + invoke(call
                 attrs=next(x for x in text.splitlines()if x.startswith('attributes #'+group[1]+' ='))
                 assert ('noinline'in attrs)==(name=='provider')
         print('source-provider extraction preserves source inline and explicit noinline attributes PASS')
-
-
-if __name__ == '__main__':
-    main()

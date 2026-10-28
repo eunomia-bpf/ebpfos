@@ -152,4 +152,3 @@ def main():
         body=ir.split('@'+name+'.step(',1)[1].split('\n}',1)[0];assert 'store ptr' in body,name
     run(['llc-18','-filetype=obj',current,'-o',out/'source.o']);run(['clang-18','-O2','-no-pie',out/'control.c',out/'source.o','-o',out/'control'])
     print(run([out/'control']).stdout.strip())
-if __name__=='__main__':main()

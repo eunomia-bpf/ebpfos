@@ -2,7 +2,7 @@
 """Check constant-specialized C exports without changing source arguments."""
 import argparse,json,subprocess
 from pathlib import Path
-from test_packet_imports import META
+from tools.componentizer.component_link.test_packet_imports import META
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
@@ -79,5 +79,3 @@ int main(void) { for(unsigned long i=0;i<4097;++i) {
  check('global-constant',source=null_caller.replace('ptr null','ptr @buffer')+'\n@buffer = external global i64\n',body=null_provider.replace('ptr null','ptr @buffer')+'\n@buffer = global i64 0\n')
  (a.out/'summary.json').write_text(json.dumps(dict(controls=records,host_return_and_memory_pairs=4097,stock_BPF_codegen=True,idempotent=True),indent=2))
  print(json.dumps(dict(controls=len(records),host_return_and_memory_pairs=4097)))
-
-if __name__=='__main__':main()

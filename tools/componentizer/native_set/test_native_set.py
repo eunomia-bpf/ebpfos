@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 """Host controls for declared imports, ABI refusals and actual BTF emission."""
@@ -190,7 +191,7 @@ long early_bound_caller(long n) { return __ebpfos_bound_sample(n); }
     run('opt', '-passes=no-op-module', work / 'static-native.bc', '-o', work / 'static-before.bc')
     run('opt', static, '-passes=ebpfos-static-call-discovery,verify', work / 'static-native.bc',
         '-o', work / 'static-discovered.bc', env=env)
-    assert (work / 'static-before.bc').read_bytes() == (work / 'static-discovered.bc').read_bytes()
+    assert assert_same_ir(work / 'static-before.bc', work / 'static-discovered.bc') is None
     discovered = {row['key']: row for row in json.loads((work / 'static-discovery.json').read_text())['bindings']}
     assert {row['function'] for row in discovered['__SCK__sample']['known_targets']} == {'target_add', 'target_xor'}
     run('opt', static, '-passes=ebpfos-static-call-lower,verify', work / 'static-native.bc',
@@ -271,7 +272,7 @@ __attribute__((btf_decl_tag("bpf_kfunc"))) unsigned long native_frame(unsigned l
         default=run('opt',plugin,'-passes=ebpfos-native-set,verify',work/'reconcile.bc',
                     '-o',work/('default-'+label+'.bc'),env=settings)
         assert '"native_inline_frames":0' in default.stdout and '"native_entries":1' in default.stdout
-        assert (work/('default-'+label+'.bc')).read_bytes()==(work/('reconciled-'+label+'.bc')).read_bytes()
+        assert assert_same_ir(work/('default-'+label+'.bc'), work/('reconciled-'+label+'.bc')) is None
     # Source-x86 frames still require the real native template. A BPF target
     # selects the existing late pass; it grants no source reconstruction fact.
     run('clang','-O1','-g','-emit-llvm','-c',work/'reconcile.c','-o',work/'reconcile-x86.bc')
@@ -338,7 +339,7 @@ unsigned long native_frame(void) { return 0; }
     absent = {k: v for k, v in env.items() if k != 'EBPFOS_NATIVE_SET'}
     run('opt', '-passes=no-op-module', work / 'inline-source.bc', '-o', work / 'inline-noop.bc')
     run('opt', plugin, '-passes=ebpfos-native-set', work / 'inline-source.bc', '-o', work / 'inline-absent.bc', env=absent)
-    assert (work / 'inline-noop.bc').read_bytes() == (work / 'inline-absent.bc').read_bytes()
+    assert assert_same_ir(work / 'inline-noop.bc', work / 'inline-absent.bc') is None
     print('native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS')
     assembly = next(line for line in before.splitlines() if ' asm ' in line)
     shift = next(line for line in before.splitlines() if ' = shl ' in line)
@@ -447,7 +448,7 @@ void void_caller(void) { observer(1); native_void_frame(); observer(2); }
     run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'void-inline-import.bc',
         '-o', work / 'void-inline-twice.bc', env=env)
     run('opt', '-passes=no-op-module', work / 'void-inline-import.bc', '-o', work / 'void-inline-control.bc')
-    assert (work / 'void-inline-twice.bc').read_bytes() == (work / 'void-inline-control.bc').read_bytes()
+    assert assert_same_ir(work / 'void-inline-twice.bc', work / 'void-inline-control.bc') is None
     print('native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence PASS')
     instructions = [line for line in before.splitlines() if ' asm ' in line]
     output = instructions[0].strip().split(' = ')[0]
@@ -599,7 +600,7 @@ unsigned long native_multiblock_frame(void) { return 0; }
                     env={**env, 'EBPFOS_NATIVE_INLINE_IR': str(work / 'computational-template.bc')})
     run('opt', '-passes=no-op-module', work / 'computational-inline.bc', '-o', work / 'computational-noop.bc')
     assert '"native_inline_frames":0' in preserved.stdout
-    assert (work / 'computational-import.bc').read_bytes() == (work / 'computational-noop.bc').read_bytes()
+    assert assert_same_ir(work / 'computational-import.bc', work / 'computational-noop.bc') is None
     print('native_inline_computational_scalar_frame_keeps_existing_lowering PASS')
 
 
@@ -905,7 +906,7 @@ def main():
                    if key not in ('EBPFOS_NATIVE_SET', 'EBPFOS_TYPE_BTF')}
         run('opt', plugin, '-passes=ebpfos-native-set', work / 'source.bc', '-o', work / 'disabled.bc', env=no_list)
         run('opt', '-passes=no-op-module', work / 'source.bc', '-o', work / 'noop.bc')
-        assert (work / 'disabled.bc').read_bytes() == (work / 'noop.bc').read_bytes()
+        assert assert_same_ir(work / 'disabled.bc', work / 'noop.bc') is None
         print('disabled_noop PASS')
         forwarded_address_controls(work, plugin, env)
         static = LIST.replace('NATIVE_FUNCTION(native_read, native_read, KF_TRUSTED_ARGS)',
@@ -1146,7 +1147,3 @@ define i1 @caller(i32 %n) {
                          '-disable-output', env=env, good=False)
             assert 'native set' in failed.stderr or 'native-set' in failed.stderr, failed.stderr
             print(name + '_refusal PASS')
-
-
-if __name__ == '__main__':
-    main()

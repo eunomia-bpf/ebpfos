@@ -184,5 +184,3 @@ exit:
             run(mode+'-compare',[d/'compare']);checks=64
         rows.append(dict(case=mode,objects=n,transformed=transformed,host_comparisons=checks,kvm_admitted=False))
     (a.out/'summary.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
-
-if __name__=='__main__':main()

@@ -37,7 +37,3 @@ def main():
         if run.returncode:
             raise RuntimeError(label + ': ' + run.stderr[-3000:])
         print(run.stdout, end='')
-
-
-if __name__ == '__main__':
-    main()

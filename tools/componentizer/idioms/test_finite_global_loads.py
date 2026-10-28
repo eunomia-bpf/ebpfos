@@ -136,7 +136,3 @@ def main():
     summary = dict(host_paired_cases=cases,differences=0,finite_global_reads=7,mutable_updates=4,widths=[8,16,32,64],exclusions=exclusions)
     (a.out / 'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

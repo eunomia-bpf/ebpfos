@@ -40,4 +40,3 @@ def main():
    run(label+'-codegen',['llc-18','-mtriple=bpf','-mcpu=v4','-filetype=obj',d/'after.bc','-o',d/'after.o']);symbols=run(label+'-symbols',['llvm-readelf-18','--symbols','--wide',d/'after.o']);match=next(x for x in symbols.splitlines()if x.rstrip().endswith('callback'));assert ('LOCAL'in match)==local
   rows.append(dict(control=label,callback_internal=local,entry_global=True,executable_IR_unchanged=True,repeated_linkage_stable=True))
  (out/'summary.json.gz').write_bytes(gzip.compress(json.dumps(dict(controls=rows,kvm=False)).encode()));print(json.dumps(dict(controls=rows,kvm=False)))
-if __name__=='__main__':main()

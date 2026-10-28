@@ -65,4 +65,3 @@ def main():
   expected=(0,1) if n=='write_input' else (0,0)
   assert rows[n]==expected,(n,rows[n])
  summary=dict(closed_copies=len(positive),excluded=len(negative),extracted_read_contract_checked=True,changed_definition_rechecked=True,stock_admission_claim=False,kvm_execution_claim=False);(a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(summary)
-if __name__=='__main__':main()

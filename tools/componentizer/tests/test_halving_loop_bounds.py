@@ -96,7 +96,3 @@ def main():
             expected = 64 if adjusted else 1
         assert actual == expected, line
     print('8 guard controls; 80 native boundary comparisons pass (host diagnostics)')
-
-
-if __name__ == '__main__':
-    main()

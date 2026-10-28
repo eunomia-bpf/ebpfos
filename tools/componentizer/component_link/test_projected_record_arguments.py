@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Erased opaque formals need no layout; surviving source values still do."""
 import argparse,json,subprocess
@@ -110,11 +111,8 @@ def main():
  check('different-surviving-layout','!8,!17,!5','!17,!5',['ptr','i64'],False,lambda c,b:(c,b.replace('name: "word", file: !1, size: 64','name: "word", file: !1, size: 128')))
  check('pointer-write','!8,!17,!5','!17,!5',['ptr','i64'],True,lambda c,b:(c+BPF_ENTRY,b.replace(' %r=add i64 %a1, 7',' %old=load i64, ptr %a0, align 8\n %sum=add i64 %old, %a1\n store i64 %sum, ptr %a0, align 8\n %r=xor i64 %sum, %a1')))
  run([a.previous,'--source-closure',ordinary/'caller.bc',ordinary/'previous.bc',ordinary/'provider.bc'])
- assert(ordinary/'previous.bc').read_bytes()==(ordinary/'joined.bc').read_bytes()
+ assertassert_same_ir(ordinary/'previous.bc', ordinary/'joined.bc') is None
  old=run([a.previous,'--source-closure',d/'caller.bc',d/'previous.bc',d/'provider.bc'],False);assert 'incompatible logical source prototype'in old.stderr
  (d/'oracle.c').write_text('extern unsigned long root(unsigned long);int main(void){for(unsigned long i=0;i<4096;++i)if(root(i*0x9e3779b97f4a7c15UL)!=i*0x9e3779b97f4a7c15UL+7)return 1;return 0;}')
  run(['clang-18','-Wno-override-module',d/'joined.bc',d/'oracle.c','-o',d/'host']);run([d/'host'])
  (a.out/'summary.json').write_text(json.dumps(dict(cases=checks,host_pairs=4096),indent=2));print('projected record arguments:',len(checks),'controls;4096 host pairs PASS')
-
-
-if __name__=='__main__':main()

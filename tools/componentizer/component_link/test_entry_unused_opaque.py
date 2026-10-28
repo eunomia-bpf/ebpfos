@@ -112,7 +112,3 @@ def main():
         c.writeheader()
         c.writerows(rows)
     print(len(names), 'controls /', len(rows), 'paired checker results pass')
-
-
-if __name__ == '__main__':
-    main()

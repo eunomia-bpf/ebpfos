@@ -92,7 +92,3 @@ class CheckedLoopReplay(unittest.TestCase):
                 capture_output=True, text=True)
             self.assertNotEqual(retry.returncode, 0, retry.stderr)
             self.assertIn('unlowered x86 assembly', retry.stderr)
-
-
-if __name__ == '__main__':
-    unittest.main()

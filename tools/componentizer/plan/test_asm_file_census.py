@@ -67,7 +67,3 @@ retq
                 self.assertEqual(row['opcodes'], {'MOV64rr': 1, 'RET64': 1})
                 self.assertTrue(row['source_candidates'][0]['nonrelocated_bytes_match'])
             self.assertEqual(results[0]['functions'], results[1]['functions'])
-
-
-if __name__ == '__main__':
-    unittest.main()

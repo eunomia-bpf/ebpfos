@@ -1,3 +1,5 @@
+import shutil
+from tests.toolchain import build
 #!/usr/bin/env python3
 """MC PAUSE lifting: native random inputs and exclusions for real instructions."""
 from pathlib import Path
@@ -58,8 +60,7 @@ def main():
             plugin=work/'lifter.so'
             flags=subprocess.check_output(['llvm-config','--cxxflags','--ldflags','--libs',
                                             'core','passes','native','x86asmparser','x86desc','x86info'],text=True).split()
-            run('clang++','-shared','-fPIC',ROOT/'tools/componentizer/plan/x86_ir_pass.cpp',
-                '-o',plugin,*flags,'-Wl,-z,defs')
+            shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), plugin)
         table=work/'table.tsv';table.write_text('')
         env=dict(os.environ,P_X86_TABLE=str(table))
         (work/'source.c').write_text(SOURCE);(work/'harness.c').write_text(HARNESS)
@@ -78,7 +79,3 @@ def main():
                    '-disable-output',work/'negative.ll',env=env,capture_output=True,text=True)
         if 'changed=0 unmapped=2' not in result.stderr: raise RuntimeError('instruction/section was swallowed')
         print('PAUSE_PASS comparisons=200000 regressions=2 negative=2')
-
-
-if __name__ == '__main__':
-    main()

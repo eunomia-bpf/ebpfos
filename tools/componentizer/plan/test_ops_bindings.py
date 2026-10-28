@@ -72,7 +72,3 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=list(cases[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(cases)
-
-
-if __name__ == '__main__':
-    main()

@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Argument-ABI regression controls; admission counts belong to WK."""
 import argparse
@@ -81,7 +82,7 @@ def main():
         ' %n = musttail call i64 @target(' + values + ')\n ret i64 %n\n}\n')
     run('unsupported-before', ['opt-18', '-passes=verify', unsupported, '-o', a.out / 'unsupported-before.bc'])
     run('unsupported-after', [*opt, unsupported, '-o', a.out / 'unsupported-after.bc'])
-    assert (a.out / 'unsupported-before.bc').read_bytes() == (a.out / 'unsupported-after.bc').read_bytes()
+    assert assert_same_ir(a.out / 'unsupported-before.bc', a.out / 'unsupported-after.bc') is None
 
     # Native imports have no compiled body that can decode a scalar packet.
     # An ordinary direct global with the same LLVM shape still gets packed.
@@ -158,7 +159,7 @@ def main():
         HERE / 'fixtures/scalar_arg_packets.c', '-o', native])
     run('native-before', ['opt-18', '-passes=verify', native, '-o', a.out / 'native-before.bc'])
     run('native-after', [*opt, native, '-o', a.out / 'native-after.bc'])
-    assert (a.out / 'native-before.bc').read_bytes() == (a.out / 'native-after.bc').read_bytes()
+    assert assert_same_ir(a.out / 'native-before.bc', a.out / 'native-after.bc') is None
 
     # Clang drops a zero-sized source record even on a public function. Its
     # surviving physical arguments must all have exact whole source bindings.
@@ -210,7 +211,7 @@ def main():
     run('empty-native-before', ['opt-18', '-passes=verify', a.out / 'empty-native.bc',
         '-o', a.out / 'empty-native-before.bc'])
     run('empty-native-after', [*opt, a.out / 'empty-native.bc', '-o', a.out / 'empty-native-after.bc'])
-    assert (a.out / 'empty-native-before.bc').read_bytes() == (a.out / 'empty-native-after.bc').read_bytes()
+    assert assert_same_ir(a.out / 'empty-native-before.bc', a.out / 'empty-native-after.bc') is None
 
     # A declaration's uniqued debug scope cannot be mutated like a definition.
     declaration = a.out / 'declaration.ll'
@@ -267,7 +268,3 @@ define i64 @root(i64 %x) {
         'stock_admission_claim': False}
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

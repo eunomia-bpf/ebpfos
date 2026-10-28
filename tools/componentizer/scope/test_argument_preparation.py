@@ -32,7 +32,3 @@ class ArgumentPreparation(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'actual compiler failure'):
                 prepare_arguments('A', 'source', 'btf', 'tool', directory, command)
             self.assertFalse(target.exists())
-
-
-if __name__ == '__main__':
-    unittest.main()

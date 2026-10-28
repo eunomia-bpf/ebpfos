@@ -54,4 +54,3 @@ unsigned evaluate(struct envelope *p){return p->u8;}
   assert r.returncode and b'incompatible logical source prototype' in r.stderr and not output.exists()
   failures.append('packed_argument_role')
   print(json.dumps(dict(named_enum_width_sign_cases=8,complete_source_prototype_roundtrips=1,incompatible_prototypes_refused=failures,scope='host Clang/BTF/declaration checks; no KVM execution claim')))
-if __name__=='__main__':main()

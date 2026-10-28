@@ -91,4 +91,3 @@ class Specialization(unittest.TestCase):
   q,r=self.compose(index='load:0',value=1<<32,root='loaded');self.assertNotEqual(q.returncode,0);self.assertEqual(r['refusal'],'constant outside argument width')
  def test_partial_continuation_refuses(self):
   q,r=self.compose(index='load:0',root='external_exit');self.assertNotEqual(q.returncode,0);self.assertEqual(r['refusal'],'load continuation has an external exit')
-if __name__=='__main__':unittest.main()

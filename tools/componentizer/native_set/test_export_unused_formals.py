@@ -106,7 +106,3 @@ int main(void) { for(unsigned long i=0;i<4096;i++) for(unsigned f=0;f<2;f++) {
         check('different conversion width refuses',body=boolean_ir.replace('DW_OP_LLVM_convert, 8, DW_ATE_unsigned','DW_OP_LLVM_convert, 16, DW_ATE_unsigned'))
         check('signed Boolean conversion refuses',body=boolean_ir.replace('DW_OP_LLVM_convert, 1, DW_ATE_unsigned','DW_OP_LLVM_convert, 1, DW_ATE_signed'))
         print(json.dumps(dict(status='PASS',controls=len(checks),host_cases=12288,checks=checks),indent=2))
-
-
-if __name__ == '__main__':
-    main()

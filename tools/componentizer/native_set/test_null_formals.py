@@ -96,4 +96,3 @@ def main():
     assert 'result_store_pairs,8192\n' in text and text.endswith('differences,0\n'),text
     summary=dict(caller_controls=32,export_controls=8,btf_controls=2,host_pairs=8192,original_body_unchanged=True,forwarders=0,kvm_claim=False)
     (out/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary))
-if __name__=='__main__':main()

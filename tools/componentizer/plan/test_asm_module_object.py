@@ -38,5 +38,3 @@ class ModuleAssembly(unittest.TestCase):
                 words=(ctypes.c_uint32*3)(value,value,value)
                 library.module_store(ctypes.byref(words,4))
                 self.assertEqual(list(words),[value,0x1234,value])
-
-if __name__=='__main__':unittest.main()

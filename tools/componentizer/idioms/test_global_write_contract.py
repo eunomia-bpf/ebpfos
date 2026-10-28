@@ -61,6 +61,3 @@ def main():
                 assert '!ebpfos.source.write.globals' in after
             print(name,'PASS',flush=True)
     print('GLOBAL_WRITE_CONTRACT_HOST_PASS controls=11')
-
-
-if __name__=='__main__': main()

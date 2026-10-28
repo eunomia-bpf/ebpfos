@@ -1,3 +1,5 @@
+import shutil
+from tests.toolchain import build
 """Compiler-artifact dependencies, including cached and archived WK objects."""
 import csv
 import gzip
@@ -12,10 +14,10 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
-import compiled_calls
+import compiled_calls as compiled_calls
 from cache import Cache
 from reachability import Reachability
-import run
+import run as run
 
 
 class CompiledCalls(unittest.TestCase):
@@ -24,9 +26,7 @@ class CompiledCalls(unittest.TestCase):
         cls.temp = tempfile.TemporaryDirectory()
         cls.base = Path(cls.temp.name)
         cls.tool = cls.base/'compiled-calls'
-        subprocess.run(['clang++-18', '-O2', '-Wall', '-Wextra', '-std=c++17',
-                        str(Path(__file__).with_name('compiled_calls.cpp')),
-                        '-lelf', '-lz', '-o', str(cls.tool)], check=True)
+        shutil.copy2(build('whole_kernel/compiled_calls.cpp'), cls.tool)
         ir = cls.base/'calls.ll'
         ir.write_text('''target triple = "bpf"
 @data = external global i64
@@ -61,8 +61,8 @@ define i64 @caller(i64 %x) {
         (self.build/'compiled-calls').symlink_to(self.tool)
         self.run = self.base/'run'
         (self.run/'objects').mkdir(parents=True)
-        self.inventory = [dict(id='1', function='caller', callees='source,binding', indirect='1'),
-                          dict(id='2', function='source', callees='', indirect='0')]
+        self.inventory = [dict(id='1', function='caller', callees='source,binding', native_callees='', indirect='1'),
+                          dict(id='2', function='source', callees='', native_callees='', indirect='0')]
         stream = io.StringIO()
         writer = csv.DictWriter(stream, fieldnames=list(self.inventory[0]), delimiter='\t',
                                 lineterminator='\n')
@@ -72,7 +72,8 @@ define i64 @caller(i64 %x) {
         (self.run/'functions.tsv.gz').write_bytes(self.source)
         self.object = gzip.compress(self.object_bytes, mtime=0)
         (self.run/'objects/1.o.gz').write_bytes(self.object)
-        self.rows = {1: dict(compiled=True), 2: dict(compiled=False)}
+        self.rows = {1: dict(id=1, function='caller', compiled=True, verification='pending'),
+                     2: dict(id=2, function='source', compiled=False, verification='not_compiled')}
 
     def query(self, path):
         manifest = self.base/'objects.tsv'
@@ -88,7 +89,7 @@ define i64 @caller(i64 %x) {
         for path in [self.obj, self.run/'objects/1.o.gz']:
             result, table = self.query(path)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(table.read_text(), 'id\tcallees\n1\tactual\n')
+            self.assertEqual(table.read_text(), 'id\tcallees\tnative_callees\n1\tactual\t\n')
         # Neither the undefined data symbol nor the defined local call is an edge.
         self.assertEqual(self.obj.read_bytes(), self.object_bytes)
 
@@ -112,7 +113,7 @@ define i64 @caller() { ret i64 0 }
         subprocess.run(['llc-18','-filetype=obj',source,'-o',obj],check=True)
         result,table=self.query(obj)
         self.assertEqual(result.returncode,0,result.stderr)
-        self.assertEqual(table.read_text(),'id\tcallees\n1\tasm_exc_invalid_op,exc_invalid_op\n')
+        self.assertEqual(table.read_text(),'id\tcallees\tnative_callees\n1\tasm_exc_invalid_op,exc_invalid_op\t\n')
 
     def test_linked_exception_records_keep_each_handler(self):
         # LLVM linking retains private records from separate source units.
@@ -136,7 +137,7 @@ define i64 @other() { ret i64 1 }
         result,table=self.query(obj)
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(table.read_text(),
-            'id\tcallees\n1\tasm_exc_invalid_op,exc_invalid_op,exc_page_fault\n')
+            'id\tcallees\tnative_callees\n1\tasm_exc_invalid_op,exc_invalid_op,exc_page_fault\t\n')
 
     def test_union_retains_source_binding_and_unknown_target_obligations(self):
         with patch.object(run, 'CACHE', None):
@@ -210,7 +211,3 @@ define i64 @other() { ret i64 1 }
         (self.build/'compiled-calls').unlink()
         self.assertIs(self.retain(), self.inventory)
         self.assertEqual((self.run/'functions.tsv.gz').read_bytes(), self.source)
-
-
-if __name__ == '__main__':
-    unittest.main()

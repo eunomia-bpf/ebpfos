@@ -48,7 +48,3 @@ def main():
         assert [c['symbol'] for c in records['module_assembly']['calls']]==['module_target']
     assert hashlib.sha256(fixture.read_bytes()).hexdigest()==digest, 'source IR changed'
     print('16 inline cases + module call, unknown/partial/data controls, deterministic output and unchanged input: pass')
-
-
-if __name__ == '__main__':
-    main()

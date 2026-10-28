@@ -40,6 +40,3 @@ unsigned long name_only(unsigned long value) { return cpu_named(value); }
             reports.append([{k:v for k,v in row.items()if k!='mode'}for row in rows])
         assert reports[0]==reports[1]==reports[2]
     print('D: real this_cpu_ptr helper; direct-call propagation; plain and CPU-name-only roots excluded; both report modes repeat without bitcode output or input changes')
-
-
-if __name__=='__main__':main()

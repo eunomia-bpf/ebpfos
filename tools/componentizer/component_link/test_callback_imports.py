@@ -207,4 +207,3 @@ int main(void) { unsigned long p=0; for(unsigned long i=0;i<257;i++) {
   link(name,other,provider,False)
  summary=dict(controls=len(checks),positive_shapes=len(shapes),host_pairs=pairs,composition_cases=composition_cases,checks=checks,kvm=False,admissions='unmeasured')
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps({k:v for k,v in summary.items() if k!='checks'}))
-if __name__=='__main__':main()

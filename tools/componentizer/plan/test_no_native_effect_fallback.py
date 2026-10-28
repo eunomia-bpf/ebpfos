@@ -49,7 +49,3 @@ define { i64, i64 } @probe(i32 %selector) {
         assert 'bpf_ebpfos_effect_cpu_rdmsr' not in final, final
         assert 'asm sideeffect' in final and '__ex_table' in final, final
         print('NO_NATIVE_EFFECT_FALLBACK_PASS recorded RDMSR import rule emits no native effect; unsupported assembly and exception metadata remain visible; no BPF load or KVM claim')
-
-
-if __name__ == '__main__':
-    main()

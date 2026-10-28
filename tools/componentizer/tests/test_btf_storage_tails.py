@@ -29,7 +29,7 @@ int main(void){return 0;}
 '''
 def main():
  p=argparse.ArgumentParser(description=__doc__)
- for n in ['before','globals','before_check','check','fields','pahole','out']:p.add_argument('--'+n.replace('_','-'),type=Path,required=True)
+ for n in ['globals','check','fields','pahole','out']:p.add_argument('--'+n.replace('_','-'),type=Path,required=True)
  a=p.parse_args();a.out.mkdir(exist_ok=True,parents=True);commands=[];rows=[]
  def run(label,cmd,allow=False):
   cmd=list(map(str,cmd));q=subprocess.run(cmd,capture_output=True);commands.append(dict(label=label,argv=cmd,rc=q.returncode));(a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');(a.out/(label+'.log.gz')).write_bytes(gzip.compress(q.stdout+q.stderr))
@@ -39,14 +39,13 @@ def main():
  run('native-types',[a.pahole.resolve(),'-j1','--btf_encode_detached='+str(a.out/'native.btf'),'--btf_features=encode_force,var,global_var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func',a.out/'native'])
  run('image',['llvm-objcopy-18','--add-section=.BTF='+str(a.out/'native.btf'),a.out/'native',a.out/'image'])
  run('source',['clang-18','-O0','-g','-target','bpf','-emit-llvm','-c',source,'-o',a.out/'source.bc'])
- for arm,tool,check in [('before',a.before,a.before_check),('after',a.globals,a.check)]:
+ for arm,tool,check in [('after',a.globals,a.check)]:
   q=run(arm+'-layouts',[check.resolve(),a.out/'source.bc',a.out/'image',arm]);rows.append(json.loads(q.stdout))
   q=run(arm+'-bind',[tool.resolve(),a.out/'source.bc',a.out/'image',a.out/(arm+'.bc')]);bound={x['symbol']for x in json.loads(q.stdout)if x['status']=='typed kernel symbol'};expected={'hidden'}if arm=='before'else{'one','two','three','four','five','six','hidden'};assert bound==expected,(arm,bound,expected)
   strict=run(arm+'-strict',[tool.resolve(),a.out/'source.bc',a.out/'image',a.out/(arm+'-strict.bc'),'--require-bound'],arm=='before');assert strict.returncode==(6 if arm=='before'else 0)
   run(arm+'-bodies',['llvm-diff-18',a.out/'source.bc',a.out/(arm+'.bc'),'first','second','third','fourth','fifth','sixth','retained','main'])
   table=a.out/(arm+'-writes.tsv');run(arm+'-fields',[a.fields.resolve(),'--input',a.out/(arm+'.bc'),'--btf',a.out/'image','--table',a.out/(arm+'-facts.tsv'),'--report',a.out/(arm+'-sites.tsv'),'--load-table',table]);declarations=list(csv.DictReader(table.open(),delimiter='\t'));rows.append(dict(arm=arm,bindings=len(bound),load_declarations=len(declarations),executed=False))
  # Binding preserves the physical instructions; no pointer load/store is rewritten.
- run('paired-bodies',['llvm-diff-18',a.out/'before.bc',a.out/'after.bc','first','second','third','fourth','fifth','sixth','retained','main'])
+ run('paired-bodies',['llvm-diff-18',a.out/'source.bc',a.out/'after.bc','first','second','third','fourth','fifth','sixth','retained','main'])
  run('repeat',[a.globals.resolve(),a.out/'after.bc',a.out/'image',a.out/'repeat.bc']);run('repeat-bodies',['llvm-diff-18',a.out/'after.bc',a.out/'repeat.bc','first','second','third','fourth','fifth','sixth','retained','main'])
  (a.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))
-if __name__=='__main__':main()

@@ -134,7 +134,3 @@ int main(void) { for(unsigned long i=0;i<4096;i++) {
         subprocess.run([work / 'compare'], check=True)
         check('4096 host return and complete-state comparisons', True)
     print(json.dumps(dict(status='PASS', controls=len(checks), checks=checks, host_cases=4096)))
-
-
-if __name__ == '__main__':
-    main()

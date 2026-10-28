@@ -112,4 +112,3 @@ def main():
   link('reverse-unit-order',caller.replace('@provider','@zz_provider'),provider.replace('@provider','@zz_provider'),True)
   result=dict(controls=len(checks),checks=checks,host_pairs=host_pairs,kvm=False,failures=0)
   (a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='checks'}))
-if __name__=='__main__':main()

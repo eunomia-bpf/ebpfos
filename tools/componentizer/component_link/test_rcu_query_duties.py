@@ -133,7 +133,3 @@ int main(void) {
         if result.stderr:
             print(result.stderr, end='', file=sys.stderr)
         raise SystemExit(result.returncode)
-
-
-if __name__ == '__main__':
-    main()

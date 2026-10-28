@@ -1,3 +1,4 @@
+from tests.compiler.ir import assert_same_ir
 #!/usr/bin/env python3
 """Scalarized record/allocator ABI diagnostics; WK owns image admission."""
 import argparse
@@ -162,13 +163,9 @@ word v_record_mix(word a,word b,word c,word d,scalar_record p,scalar_union v,sca
 
     native_opt = [x for x in opt if x != '-mtriple=bpf']
     run('native', [*native_opt, original, '-o', a.out / 'native.bc'])
-    assert original.read_bytes() == (a.out / 'native.bc').read_bytes()
+    assert assert_same_ir(original, a.out / 'native.bc') is None
     summary = dict(host_pairs=len(inputs), differences=0, source_records=3,
                    allocation_attribute_cases=3, extracted_record_declaration=True,
                    excluded_record_types=3, incompatible_bitfields_rejected=True,
                    idempotent=True, native_unchanged=True, stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n'); print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()

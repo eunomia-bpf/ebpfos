@@ -119,7 +119,3 @@ def main():
                    old_profile_regression_detected=True, admission_claim=False, execution_claim=False)
     (args.out / 'summary.json').write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary))
-
-
-if __name__ == '__main__':
-    main()
