@@ -34,8 +34,8 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | L3 | Cgroup attachment for selection per process | V |
 | L4 | Generated operations-table objects for selection per object, and bpftool listing | V |
 | L5 | Owned-type layout changes: CO-RE relocation, side tables, the migration epoch | V |
-| X1 | Hybrid owned-type access: the compiler emits an owned-type BTF tag, and the verifier applies a bounded-region rule to scalar fields | U |
-| X2 | Field-range facts as BTF tags | U |
+| X1 | Hybrid owned-type access: the compiler emits an owned-type BTF tag, and the verifier applies a bounded-region rule to scalar fields  **Blocked:** verifier implemented and make test/KVM pass; production compiler ownership tags are missing.| U |
+| X2 | Field-range facts as BTF tags  **Blocked:** no closed all-writer proof or production field-range tags.| U |
 | X3 | Options E and F on by default, with the options each function relies on recorded | U |
 | X4 | Remaining verifier-failure classes, largest first, one upstreamable rule each | U |
 | W1 | Privileged trusted load path: rewriting and fixups without the safety proof, with the tier recorded | WK |
