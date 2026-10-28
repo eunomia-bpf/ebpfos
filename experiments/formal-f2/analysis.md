@@ -1,5 +1,25 @@
 # F2: rollback, transfer and mixed trust
 
+The raw-trace progress extension is merged in
+`53284df5b87129c6574c75b449c192565e6fd9c7`.
+`Core/EvolutionTraceProgress.lean` proves fair and bounded response events on
+ordinary machine/event streams, deriving rather than assuming the annotation.
+The productive predicate is strict decrease of the existing request measure
+before the first matching response. Joined infinite invariant, operation,
+atomic-switch and scope guarantees use the same actual stream. Suffix results
+track any pending state; invocation results derive that state from a real
+invocation and place its response strictly afterwards. Repeated identifiers
+are distinguished by trace positions, without runtime generation checks.
+Each suffix has its own explicit productive scheduling assumption. Completion
+may abort; native step termination and CPU scheduling remain separate.
+
+`make formal` passes. The full root suite passed for this continuation in
+`results/formal-observe-final/make-test.log`: 1,581 host passes, seven skips,
+70 deselections, 346 lit passes and 201 unsupported. Later owned changes are
+Lean proofs and documentation only. The final frozen proof project builds in
+real KVM at `results/formal-trace-progress/proof/`, using trace-config.json.
+F3 next applies this raw-trace interface to the executable instances.
+
 The observed-response extension is merged in
 `298d7140647303c717106e4a9ad0cc64016ae14d`. Core/EvolutionResponse.lean tracks
 one episode with a ghost response observation. After its actual response,
