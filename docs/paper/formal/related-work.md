@@ -31,6 +31,17 @@ Software Updating and Safe Concurrent Programming*, POPL 2008](https://www.cs.uc
 [Neamtiu and Hicks, *Safe and Timely Dynamic Updates for Multi-threaded
 Programs*, PLDI 2009](https://www.cs.ucr.edu/~neamtiu/pubs/pldi09neamtiu.pdf).
 
+The contextual-effect foundation also has a Coq soundness proof. This should
+be credited without extending its scope to all subsequent DSU applications.
+Asynchronous workflows have their own update-consistency models: Essential
+Safety uses semantic-change classification to relax update timing, while
+excluding active components. Thus neither mechanized effect reasoning nor
+admitting updates because their behavior is preserved is new alone.
+[Pratikakis et al., *Formalizing Soundness of Contextual Effects*, TPHOLs
+2008](https://www.cs.ucr.edu/~neamtiu/pubs/tphols08pratikakis.pdf);
+[Sokolowski, Weisenburger and Salvaneschi, *Change Is the Only Constant:
+Dynamic Updates for Workflows*, ICSE 2022](https://programming-group.com/assets/pdf/papers/2022_Change-Is-the-Only-Constant-Dynamic-Updates-for-Workflows.pdf).
+
 Correctness of the change itself is a separate obligation. Hayden et al.
 combine old and new programs with a state transformer and client-oriented
 specifications, proving a correspondence that allows ordinary verification

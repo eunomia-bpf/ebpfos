@@ -127,6 +127,28 @@ safe transition spans for performance constants. Tenant-specific kernel views
 and effect-aware concurrent switching are already close baselines; the
 static-only admission and general replacement obligations remain distinct.
 
+Round 3 adds two further limits on broad novelty claims. [Swift et al., *Live
+Update for Device Drivers*, Wisconsin Technical Report 1634, 2008](https://research.cs.wisc.edu/techreports/2008/TR1634.pdf)
+already updates supported unmodified Linux drivers using class-specific shadow
+drivers, interface monitoring and state replay. [Watson et al., *Retcon: Live
+Updates for Embedded Event-Driven Applications*, IPSN 2024](https://people.eecs.berkeley.edu/~prabal/pubs/papers/watson24retcon.pdf)
+derives update conditions from unchanged event-driven applications. Retcon
+generates runtime predicates and excludes multicore/multithreaded cases in its
+discussion; neither work establishes the requested static-only concurrent
+kernel combination. Both bodies were read in part.
+
+The effect and workflow proof comparisons also matter. [Pratikakis et al.,
+*Formalizing Soundness of Contextual Effects*, TPHOLs 2008](https://www.cs.ucr.edu/~neamtiu/pubs/tphols08pratikakis.pdf)
+mechanizes contextual-effect soundness in Coq. This is a foundation used by
+the earlier line of DSU reasoning, not evidence that every transactional
+version-consistency result was mechanized there. [Sokolowski, Weisenburger and
+Salvaneschi, *Change Is the Only Constant: Dynamic Updates for Workflows*,
+ICSE 2022](https://programming-group.com/assets/pdf/papers/2022_Change-Is-the-Only-Constant-Dynamic-Updates-for-Workflows.pdf)
+uses semantic-change classification to relax safe update timing for asynchronous
+workflows. Its condition excludes currently active components, and identifying
+semantics-preserving changes is conservatively approximated. Neither effect
+analysis nor using equivalence to admit more updates is new in isolation.
+
 Two current static-checking baselines are [Sun and Su, *Prove It to the Kernel:
 Precise Extension Analysis via Proof-Guided Abstraction Refinement*, SOSP 2025](https://haosun.info/assets/pdf/BCF.pdf)
 and [Wu et al., *VEP: A Two-stage Verification Toolchain for Full eBPF Programmability*,
@@ -249,6 +271,15 @@ code, component recovery, concurrent refinement, object versions, specialization
 and current tenant/tuning systems. The FM 2011 unloading paper was read in full;
 the other additions have explicit partial-reading labels. This round changes
 the novelty assessment and is not an empty round.
+
+Round 3: adversarial searches for concurrent mechanized DSU, unchanged kernel
+code, per-object/process versions and 2025–2026 evolution added five rows,
+bringing the catalog to 81. Four strengthen comparisons (contextual-effect
+mechanization, Retcon, shadow-driver updating and Essential Safety); the fifth
+screens the 2026-10-24 AaOS preprint at abstract level. A ring-0 metaphor is not
+evidence of host-kernel updating. This is another nonempty round. The
+[query log](search-rounds-2026-10-28.csv) records representative early searches
+and exact later queries; it is not a complete browser transcript.
 
 The two-empty-round stopping condition is **not yet satisfied**. Full-text
 access and reading gaps are independent of search saturation.

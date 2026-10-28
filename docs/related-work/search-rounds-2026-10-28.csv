@@ -7,3 +7,13 @@ round,query,method,outcome,added_ids
 2,"""Morpheus"" ""Domain Specific Run Time Optimization"" ASPLOS 2022",title resolution; primary manuscript and artifact,Live eBPF/DPDK optimization; domain-specific runtime machinery,morpheus
 2,"""Live-SWE-agent"" authors",metadata check; primary arXiv record,Corrected authors; self-evolving scaffold rather than host-kernel replacement,live-swe
 2,"""Efficient Scheduler Live Update for Linux Kernel with Modularization"" authors",metadata and citations; primary project README,Resolved Plugsched record; Enoki citation lead,enoki
+3,"""dynamic software updating"" ""mechanized"" ""concurrent""",adversarial web search; primary-source follow-up,Contextual-effect proof and workflow citation leads,contextproof;essential-safety
+3,"""kernel"" ""update"" ""per-object"" verification",adversarial web search; primary-source follow-up,Existing kernel/driver update leads,driver-live-update
+3,"""kernel"" ""unmodified"" ""live update"" static verification",adversarial web search; primary-source follow-up,Retcon and shadow-driver primary sources,retcon;driver-live-update
+3,"""spatiotemporal"" consistency ""Cordis""",adversarial web search; primary-source follow-up,Same Cordis preprint; secondary summaries excluded,
+3,"""2026"" ""kernel"" ""live update"" verification",adversarial web search; primary-source follow-up,LUO and known current-kernel records; no distinct closer mechanism,
+3,"""2025"" ""kernel"" ""live update"" verification",adversarial web search; primary-source follow-up,LUO documentation and presentation leads,
+3,"""kernel"" ""per-process"" ""shared"" versions verification",adversarial web search; primary-source follow-up,Known kernel-view and unrelated integrity-monitoring leads,
+3,"""agent"" ""operating system"" evolution verification 2026",adversarial web search; primary-source follow-up,New AaOS abstract screened; agent-layer systems distinguished from host updates,aaos
+3,"""Formalizing Soundness of Contextual Effects"" pdf",adversarial web search; primary-source follow-up,Read primary paper excerpts and Coq scope,contextproof
+3,"""Weisenburger"" ""dynamic software updating"" ICSE 2022 consistency",adversarial web search; primary-source follow-up,Read primary workflow model and semantic-change definition,essential-safety
