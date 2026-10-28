@@ -42,7 +42,9 @@ Integer MEMORY results use a caller-owned hidden result buffer; ordinary global
 verification requires the complete scalar output before returning its address.
 The sixth native argument uses BPF register 12, mapped directly to x86 R9.
 Native stack arguments, integer by-value records and hidden result buffers now
-use ordinary global contracts and the original native stack layout. The verifier
+use ordinary global contracts and the original native stack layout. The existing
+entry link binds these globals directly at native symbols, with the same logical
+BTF value types and no executable ABI adapter. The verifier
 keeps local, incoming, outgoing and result areas distinct. Native kfunc/callx
 boundaries with stack-passed values and pointer-bearing value contracts remain
 C4 work; these focused executions are not a Linux-source admission claim.

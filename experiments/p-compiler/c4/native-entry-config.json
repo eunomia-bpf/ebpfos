@@ -1,0 +1,24 @@
+{
+  "tools/componentizer/tests/native_abi": [
+    "--work",
+    "/var/tmp/ebpfos-p/c4/native-entry-v4",
+    "--out",
+    "/workspaces/repository/results/p-c4/native-entry-v4",
+    "--image",
+    "/workspaces/ebpfos-p-inputs/c4/native-entry-image/bzImage",
+    "--kernel-build",
+    "/var/tmp/ebpfos-p/c4/kernel-build",
+    "--codegen",
+    "/workspaces/ebpfos-p-inputs/c4/production-codegen"
+  ],
+  "configuration": {
+    "tier": "ordinary verifier; actual BPF entry link to native module functions",
+    "status": "C4 open; native kfunc/callx stack values and pointer-bearing value contracts remain",
+    "kernel_source": "/workspaces/ebpfos-p-inputs/c4/kernel-source",
+    "kernel_patch": "/workspaces/ebpfos-p-inputs/c4/native-entry-kernel.patch",
+    "image": "/workspaces/ebpfos-p-inputs/c4/native-entry-image",
+    "image_scope": "Preserved kernel source archive with P patches; excludes concurrent U/V changes",
+    "full_suite": "results/p-c4/make-test-native-entry-v1.log",
+    "kernel_commit": "ae62add6909d6f8b3e90a3cf664af8efb0ec27f7; merged source; recorded image uses the preserved archive plus P patches"
+  }
+}

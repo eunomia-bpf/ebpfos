@@ -17,41 +17,58 @@ __attribute__((noinline)) struct abi_wide compiled_sret(word input)
  struct abi_wide value={input*3+7,input*5+11,input*13+17};
  return value;
 }
-SEC("syscall") int scalar7(void *ctx)
+#ifdef P_STACK_LINK
+#define P_STACK_SECTION "socket"
+#else
+#define P_STACK_SECTION "syscall"
+#endif
+static __always_inline word fixture_input(struct fixture_context *state)
 {
- struct fixture_context *state=ctx;
- word x=state->input;
- state->result=compiled7(x,x+1,x+2,x+3,x+4,x+5,x+6);
+#ifdef P_STACK_LINK
  return 0;
+#else
+ return state->input;
+#endif
 }
-SEC("syscall") int scalar10(void *ctx)
+static __always_inline int fixture_result(struct fixture_context *state,word value)
 {
- struct fixture_context *state=ctx;
- word x=state->input;
- state->result=compiled10(x,x+1,x+2,x+3,x+4,x+5,x+6,x+7,x+8,x+9);
+#ifdef P_STACK_LINK
+ return value;
+#else
+ state->result=value;
  return 0;
+#endif
 }
-SEC("syscall") int byval24(void *ctx)
+SEC(P_STACK_SECTION) int scalar7(void *ctx)
 {
  struct fixture_context *state=ctx;
- word x=state->input;
+ word x=fixture_input(state);
+ return fixture_result(state,compiled7(x,x+1,x+2,x+3,x+4,x+5,x+6));
+}
+SEC(P_STACK_SECTION) int scalar10(void *ctx)
+{
+ struct fixture_context *state=ctx;
+ word x=fixture_input(state);
+ return fixture_result(state,compiled10(x,x+1,x+2,x+3,x+4,x+5,x+6,x+7,x+8,x+9));
+}
+SEC(P_STACK_SECTION) int byval24(void *ctx)
+{
+ struct fixture_context *state=ctx;
+ word x=fixture_input(state);
  struct abi_wide value={x,x+1,x+2};
- state->result=compiled_byval(value,x+3);
- return 0;
+ return fixture_result(state,compiled_byval(value,x+3));
 }
-SEC("syscall") int byval_rollback(void *ctx)
+SEC(P_STACK_SECTION) int byval_rollback(void *ctx)
 {
  struct fixture_context *state=ctx;
- word x=state->input;
+ word x=fixture_input(state);
  struct abi_pair value={x+5,x+6};
- state->result=compiled_rollback(x,x+1,x+2,x+3,x+4,value,x+7);
- return 0;
+ return fixture_result(state,compiled_rollback(x,x+1,x+2,x+3,x+4,value,x+7));
 }
-SEC("syscall") int result24(void *ctx)
+SEC(P_STACK_SECTION) int result24(void *ctx)
 {
  struct fixture_context *state=ctx;
- struct abi_wide value=compiled_sret(state->input);
- state->result=value.a*19+value.b*23+value.c*29;
- return 0;
+ struct abi_wide value=compiled_sret(fixture_input(state));
+ return fixture_result(state,value.a*19+value.b*23+value.c*29);
 }
 char _license[] SEC("license")="GPL";

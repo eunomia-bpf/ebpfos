@@ -4,6 +4,21 @@
 #include <linux/miscdevice.h>
 #include <linux/uaccess.h>
 #include "stack_types.h"
+/* Separate native bodies make an unchanged/fallback entry observable. */
+noinline __used word compiled7(word a,word b,word c,word d,word e,word f,word g) { return 0; }
+noinline __used word compiled10(word a,word b,word c,word d,word e,word f,word g,word h,word i,word j) { return 0; }
+noinline __used word compiled_byval(struct abi_wide value,word input) { return 0; }
+noinline __used word compiled_rollback(word a,word b,word c,word d,word e,struct abi_pair value,word z) { return 0; }
+noinline __used struct abi_wide compiled_sret(word input) { return (struct abi_wide){}; }
+EXPORT_SYMBOL_GPL(compiled7);
+EXPORT_SYMBOL_GPL(compiled10);
+EXPORT_SYMBOL_GPL(compiled_byval);
+EXPORT_SYMBOL_GPL(compiled_rollback);
+EXPORT_SYMBOL_GPL(compiled_sret);
+static unsigned long volatile native_targets[] = {
+ (unsigned long)compiled7,(unsigned long)compiled10,(unsigned long)compiled_byval,
+ (unsigned long)compiled_rollback,(unsigned long)compiled_sret
+};
 static long stack_ioctl(struct file *file, unsigned int command, unsigned long address)
 {
  struct stack_request request;
@@ -12,12 +27,14 @@ static long stack_ioctl(struct file *file, unsigned int command, unsigned long a
  word x;
  long error = -EINVAL;
  command -= STACK_REQUEST_BASE;
+ bool native_target = command & 0x100U;
+ command &= ~0x100U;
  if (command >= 5 || copy_from_user(&request, (void __user *)address, sizeof(request))) return -EINVAL;
- program = bpf_prog_get_type(request.fd, BPF_PROG_TYPE_SYSCALL);
+ program = bpf_prog_get_type(request.fd, native_target ? BPF_PROG_TYPE_TRACING : BPF_PROG_TYPE_SYSCALL);
  if (IS_ERR(program)) return PTR_ERR(program);
  if (!program->aux->func || program->aux->func_cnt != 2 || !program->aux->func[1]->jited ||
      (!program->aux->trusted_kernel && !program->aux->func_info_aux[1].verified)) goto out;
- entry = (unsigned long)program->aux->func[1]->bpf_func;
+ entry = native_target ? READ_ONCE(native_targets[command]) : (unsigned long)program->aux->func[1]->bpf_func;
  request.tier = program->aux->trusted_kernel ? 1 : 0;
  x = request.input;
  switch (command) {

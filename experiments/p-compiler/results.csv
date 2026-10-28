@@ -50,3 +50,9 @@ C4,p-c4/production-native-backend,upstream-target-build,passed,,0,,Compiler driv
 C4,p-c4/make-test-verified-stack-v1,test-suite-summary,passed,1923,0,,1577 host and 346 lit tests passed; 6 skips and 201 unsupported; suite times 596.26 and 133.83 seconds; C4 remains open
 C4,p-c4/stack-verified-v7,ordinary-verifier-KVM,passed,5120,0,9.35,Production target; five forms and thirteen raw contract controls passed; oversized result-size rounding refused before allocation; existing privileged scalar input policy retained
 C4,p-c4/stack-verified-v7,global-member-tier,passed,5,0,,Five independently verified global members and zero static caller-context fallback members in this fixture; Linux-image census remains WK work
+C4,p-c4/native-entry-v1,native-entry-ABI,setup_failed,,1,2.04,Fixture driver used system UAPI instead of exported kernel headers; no KVM run
+C4,p-c4/native-entry-v2,native-entry-ABI,setup_failed,,1,11.06,Kernel noinline macro expanded inside attribute spelling; module compile failed; no KVM run
+C4,p-c4/native-entry-v3,native-entry-ABI,setup_failed,,1,9.01,KVM fixture accepted only syscall-program FDs while entry links use tracing programs; first BPF object loaded but no entry was linked
+C4,p-c4/native-entry-v4,native-entry-ABI-KVM,passed,2560,0,9.67,Five native symbols linked through BPF_LINK_CREATE; actual C calls reached verified compiled members; original zero bodies observed before linking and after detach; native stack and result buffer layouts preserved
+C4,p-c4/native-entry-v4,global-member-tier,passed,5,0,,Five independent global members and zero static caller-context fallbacks in this fixture; C4 native kfunc/callx stack values remain open
+C4,p-c4/make-test-native-entry-v1,test-suite-summary,passed,1925,0,,1579 host and 346 lit tests passed; 7 skips and 201 unsupported; suite times 592.94 and 137.97 seconds
