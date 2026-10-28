@@ -61,6 +61,13 @@ static int ready(void)
  if (fd < 0) return -1;
  int n = read(fd, text, sizeof(text));close(fd);return n > 0 ? atoi(text) : -1;
 }
+static int text_controls(void)
+{ return access("/sys/module/entry_link_fixture/parameters/text_test", F_OK) == 0; }
+static void text_action(int action,long expected)
+{
+ char value[16],text[32]={};snprintf(value,sizeof(value),"%d",action);parameter("text_test",value);
+ int fd=open("/sys/module/entry_link_fixture/parameters/text_result",O_RDONLY);check("text_result_open",fd>=0,1);check("text_result_read",read(fd,text,sizeof(text)-1)>0,1);close(fd);check("text_owner_result",strtol(text,NULL,10),expected);
+}
 static struct bpf_link_info inspect(int fd, uint32_t *targets, uint32_t *programs, uint32_t count)
 {
  struct bpf_link_info info = {};uint32_t length = sizeof(info);
@@ -68,8 +75,19 @@ static struct bpf_link_info inspect(int fd, uint32_t *targets, uint32_t *program
  check("link_info", result(bpf_link_get_info_by_fd(fd, &info, &length)), 0);
  check("link_type", info.type, BPF_LINK_TYPE_ENTRY);return info;
 }
-int main(void)
+#ifdef BPF_F_TRUSTED_KERNEL
+static int trusted_prepare(struct bpf_program *prog, struct bpf_prog_load_opts *opts, long unused)
 {
+ /* These arithmetic fixture functions have no stack objects or spills. */
+ static const uint32_t frames[16] = {};
+ if (opts->func_info_cnt > sizeof(frames)/sizeof(frames[0])) return -E2BIG;
+ opts->trusted_stack_sizes = frames;opts->trusted_stack_size_cnt = opts->func_info_cnt;
+ return 0;
+}
+#endif
+int main(int argc, char **argv)
+{
+ int trusted = argc > 1 && !strcmp(argv[1], "--trusted");
  struct btf *base = btf__parse("/sys/kernel/btf/vmlinux", NULL);
  struct btf *types = btf__parse_split("/sys/kernel/btf/entry_link_fixture", base);
  int btffd = module_btf(), progs[5], first[2], second[2], bad[2], link, other;
@@ -107,7 +125,16 @@ int main(void)
  check("bad_final_create", result(rt_entry_link_create(btffd, targets, bad, 2)), -EPROTOTYPE);probe(8, 11);
  uint32_t repeated[] = {targets[0], targets[0]};
  check("duplicate_targets", result(rt_entry_link_create(btffd, repeated, first, 2)), -EINVAL);probe(8, 11);
+ if (text_controls()) {
+  text_action(1,0);check("existing_kprobe_owner",result(rt_entry_link_create(btffd,targets,first,2)),-EBUSY);text_action(2,0);
+  text_action(3,0);check("existing_ftrace_owner",result(rt_entry_link_create(btffd,targets,first,2)),-EBUSY);text_action(4,0);text_action(7,0);
+ }
  link = rt_entry_link_create(btffd, targets, first, 2);check("create", link >= 0, 1);probe(108, 211);
+ if (text_controls()) {
+  text_action(8,0);text_action(9,-EBUSY);text_action(4,0);
+  text_action(1,-EBUSY);text_action(3,-EBUSY);
+  text_action(5,0);text_action(6,-EBUSY);text_action(4,0);
+ }
  struct bpf_link_info info = inspect(link, observed, ids, 2);
  check("member_count", info.entry.count, 2);check("initial_revision", info.entry.revision, 1);
  check("member_a", observed[0], targets[0]);check("member_b", observed[1], targets[1]);
@@ -128,6 +155,14 @@ int main(void)
  }
  check("privilege_child", unpriv > 0, 1);
  static char verifier_log[2][65536];
+#ifdef BPF_F_TRUSTED_KERNEL
+ if (trusted) {
+  struct libbpf_prog_handler_opts handler = { .sz = sizeof(handler), .prog_prepare_load_fn = trusted_prepare };
+  check("trusted_handler",libbpf_register_prog_handler("socket",BPF_PROG_TYPE_TRACING,BPF_TRACE_REPLACE,&handler)>=0,1);
+ }
+#else
+ check("trusted_tier_available",trusted,0);
+#endif
  struct bpf_object *object = bpf_object__open_file("/versions.o", NULL);
  check("bpf_object_open", libbpf_get_error(object), 0);
  struct bpf_program *programs[2] = {
@@ -138,7 +173,11 @@ int main(void)
   check("bpf_program_present", programs[i] != NULL, 1);
   bpf_program__set_type(programs[i], BPF_PROG_TYPE_TRACING);
   bpf_program__set_expected_attach_type(programs[i], BPF_TRACE_REPLACE);
-  bpf_program__set_flags(programs[i], BPF_F_EBPFOS_COMPONENT);
+  unsigned int flags = BPF_F_EBPFOS_COMPONENT;
+#ifdef BPF_F_TRUSTED_KERNEL
+  if (trusted) flags |= BPF_F_TRUSTED_KERNEL;
+#endif
+  bpf_program__set_flags(programs[i], flags);
   bpf_program__set_log_buf(programs[i], verifier_log[i], sizeof(verifier_log[i]));
   bpf_program__set_log_level(programs[i], 2);
   check("bpf_attach_target", bpf_program__set_attach_target(programs[i], 0, attach[i]), 0);
@@ -149,7 +188,30 @@ int main(void)
   FILE *verifier = fopen(path, "w");
   if (verifier) {fwrite(verifier_log[i], 1, strnlen(verifier_log[i], sizeof(verifier_log[i])), verifier);fclose(verifier);}
  }
- check("bpf_verify_and_jit", loaded, 0);
+ check(trusted ? "trusted_load_and_jit" : "bpf_verify_and_jit", loaded, 0);
+#ifdef BPF_F_TRUSTED_KERNEL
+ for (int i=0;i<2;++i) {
+  struct bpf_prog_info state = {};uint32_t length=sizeof(state);
+  check("BPF_tier_info",result(bpf_prog_get_info_by_fd(bpf_program__fd(programs[i]),&state,&length)),0);
+  check("BPF_tier",state.tier,trusted ? BPF_PROG_TIER_TRUSTED : BPF_PROG_TIER_VERIFIED);
+  if (trusted) check("trusted_has_no_proof",state.verified_insns,0);
+ }
+#endif
+#ifdef BPF_F_TRUSTED_KERNEL
+ if (trusted) {
+  struct bpf_object *pointer=bpf_object__open_file("/pointer.o",NULL);check("pointer_object",libbpf_get_error(pointer),0);
+  struct bpf_program *program=bpf_object__find_program_by_name(pointer,"load_pointer");check("pointer_program",program!=NULL,1);
+  bpf_program__set_type(program,BPF_PROG_TYPE_TRACING);bpf_program__set_expected_attach_type(program,BPF_TRACE_REPLACE);
+  bpf_program__set_flags(program,BPF_F_EBPFOS_COMPONENT|BPF_F_TRUSTED_KERNEL);
+  check("pointer_attach_target",bpf_program__set_attach_target(program,0,"entry_pointer"),0);
+  check("pointer_trusted_load",bpf_object__load(pointer),0);
+  uint32_t target=btf__find_by_name_kind(types,"entry_pointer",BTF_KIND_FUNC);int program_fd=bpf_program__fd(program);
+  int pointer_link=rt_entry_link_create(btffd,&target,&program_fd,1);check("pointer_link",pointer_link>=0,1);
+  char text[64]={};long a,b;int identity=0,fd=open("/proc/entry_link_probe",O_RDONLY);check("pointer_observer_open",fd>=0,1);check("pointer_observer_read",read(fd,text,sizeof(text)-1)>0,1);close(fd);
+  check("pointer_observer_parse",sscanf(text,"%ld,%ld,%d",&a,&b,&identity),3);check("pointer_identity",identity,1);
+  check("pointer_detach",result(bpf_link_detach(pointer_link)),0);close(pointer_link);bpf_object__close(pointer);
+ }
+#endif
  int verified[2] = {bpf_program__fd(programs[0]), bpf_program__fd(programs[1])};
  int mixed[2] = {first[0], verified[1]};
  FILE *compiled = fopen("/output/bpf-info.csv", "w");
@@ -159,7 +221,7 @@ int main(void)
   check("bpf_info", result(bpf_prog_get_info_by_fd(verified[i], &compiled_info, &compiled_len)), 0);
   if (compiled) fprintf(compiled, "%d,%u,%u,%u,%u\n", i, compiled_info.id, compiled_info.type,
    compiled_info.verified_insns, compiled_info.jited_prog_len);
-  check("verified_instructions", compiled_info.verified_insns > 0, 1);
+  check("verified_instructions", compiled_info.verified_insns > 0, !trusted);
   check("jited_instructions", compiled_info.jited_prog_len > 0, 1);
  }
  if (compiled) fclose(compiled);
@@ -182,6 +244,7 @@ int main(void)
  check("bpftool_links", system("/bpftool -j link show > /output/bpftool-link.json 2>/output/bpftool-link.err"), 0);
  check("bpftool_plain", system("/bpftool link show > /output/bpftool-link.txt 2>/output/bpftool-link-plain.err"), 0);
  check("detach", result(bpf_link_detach(link)), 0);probe(8, 11);
+ if (text_controls()) {text_action(1,0);text_action(2,0);text_action(3,0);text_action(4,0);}
  info = inspect(link, observed, ids, 2);check("detached", info.entry.detached, 1);check("unbound_a", ids[0], 0);check("unbound_b", ids[1], 0);
  check("update_detached", result(rt_entry_link_update(link, second, NULL, 2)), -ENOLINK);
  check("unlink_pin", result(unlink("/sys/fs/bpf/entry")), 0);close(link);

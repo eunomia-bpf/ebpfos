@@ -1,0 +1,11 @@
+item,run,status,detail
+L1,build-initial,failed,notrace macro used as a local identifier; fixed before execution
+L1,build-second,failed,retired has_ftrace guard in epoch header; removed before execution
+L1,reserved,KVM_pass,"{""assertions"":200,""complete"":true,""kvm_runs"":1,""links"":1,""staged_native_programs"":5,""targets"":2,""trusted"":false}"
+L1,ftrace,KVM_pass,"{""assertions"":287,""complete"":true,""kvm_runs"":1,""links"":1,""staged_native_programs"":5,""targets"":2,""trusted"":false}"
+L1,mixed,KVM_pass,"{""assertions"":287,""complete"":true,""kvm_runs"":1,""links"":1,""staged_native_programs"":5,""targets"":2,""trusted"":false}"
+L1,trusted-initial,KVM_failed,pointer replacement rejected by legacy scalar-only load ABI rule; scalar trusted linking already succeeds; retained raw output
+L1,final/reserved,KVM_pass,"{""assertions"":200,""complete"":true,""kvm_runs"":1,""links"":1,""staged_native_programs"":5,""targets"":2,""trusted"":false}"
+L1,final/ftrace,KVM_pass,"{""assertions"":287,""complete"":true,""kvm_runs"":1,""links"":1,""staged_native_programs"":5,""targets"":2,""trusted"":false}"
+L1,final/mixed,KVM_pass,"{""assertions"":287,""complete"":true,""kvm_runs"":1,""links"":1,""staged_native_programs"":5,""targets"":2,""trusted"":false}"
+L1,final/trusted,KVM_pass,"{""assertions"":300,""complete"":true,""kvm_runs"":1,""links"":1,""staged_native_programs"":5,""targets"":2,""trusted"":true}"

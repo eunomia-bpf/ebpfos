@@ -1,0 +1,9 @@
+{
+  "item": "L1",
+  "kernel_inputs": "/workspaces/v-inputs/l1",
+  "raw": "results/v-l1",
+  "build": "Clang/LLVM/LLD 18.1.3 with pahole 1.31, single V kernel link",
+  "implementation": "ftrace entry NOPs leased at cold creation; conflicting tracing/probe owners refused; one journal transaction for all entries; no intermediate tracing handler",
+  "trusted_dependency": "WK W1 BPF_F_TRUSTED_KERNEL; no verifier proof flags are fabricated",
+  "status": "implementation under make test and KVM testing"
+}

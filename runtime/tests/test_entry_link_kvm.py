@@ -29,17 +29,20 @@ def test_entry_link_transactions(request, tmp_path):
     memory = subprocess.check_output(['free', '-g'], text=True)
     (output / 'memory-kvm.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1]) >= 6
+    trusted = os.environ.get('EBPFOS_ENTRY_LINK_TRUSTED') == '1'
+    if trusted:
+        files['pointer.o'] = inputs / 'pointer.o'
     launch = '''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
 module_rc=$?
 echo "$module_rc" > /output/insmod.rc
 if [ "$module_rc" != 0 ]; then exit "$module_rc"; fi
-/controller > /output/controller.stdout 2> /output/controller.stderr
+/controller @OPTION@ > /output/controller.stdout 2> /output/controller.stderr
 controller_rc=$?
 echo "$controller_rc" > /output/controller.rc
 if [ "$controller_rc" != 0 ]; then exit "$controller_rc"; fi
 /bin/busybox rmmod entry_link_fixture > /output/rmmod.stdout 2> /output/rmmod.stderr
-'''
+'''.replace('@OPTION@', '--trusted' if trusted else '')
     config = dict(image=str(image), files={k: str(v) for k, v in files.items()},
                   launch=launch.splitlines(), memory_mib=2048, cpus=4,
                   scope='native staged module fixtures; no Linux-source BPF admission')
@@ -55,6 +58,8 @@ if [ "$controller_rc" != 0 ]; then exit "$controller_rc"; fi
     assert read('launch.rc').strip() == '0', read('rmmod.stderr')
     rows = list(csv.DictReader(io.StringIO(read('entry-link.csv'))))
     assert rows and all(row['passed'] == '1' for row in rows)
+    if trusted:
+        assert {'trusted_load_and_jit', 'trusted_has_no_proof', 'pointer_link', 'pointer_identity'} <= {row['check'] for row in rows}
     for name in ('bad_final_create', 'bad_final_update', 'partial_update',
                  'stale_update', 'owner_conflict', 'old_frame_ready',
                  'old_program_retained', 'old_program_retired', 'mixed_update', 'bpf_update',
@@ -77,4 +82,4 @@ if [ "$controller_rc" != 0 ]; then exit "$controller_rc"; fi
     assert not read('rmmod.stderr').strip()
     (output / 'readback.json').write_text(json.dumps(dict(
         assertions=len(rows), staged_native_programs=len(native), links=len(entries),
-        targets=2, kvm_runs=1, complete=True), indent=2) + '\n')
+        targets=2, kvm_runs=1, trusted=trusted, complete=True), indent=2) + '\n')
