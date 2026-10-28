@@ -1,0 +1,13 @@
+unit_kind,observed_options,scope_complete,compiler_requests,before_compiled,after_compiled,compiled_losses,native_callers,new_verifier_admissions,new_entry_checks
+helper,A,False,5,5,5,0,5,not measured,0
+helper,A+B,False,3,3,3,0,3,not measured,0
+helper,A+B+C,False,28,28,28,0,28,not measured,0
+helper,uncompiled,False,13,13,0,13,13,not measured,0
+helper,unrecorded,False,92,92,92,0,92,not measured,0
+original,A,False,564,564,564,0,359,not measured,0
+original,A+B,False,524,524,524,0,223,not measured,0
+original,A+B+C,False,5,5,5,0,4,not measured,0
+original,A+C,False,14,14,14,0,12,not measured,0
+original,C,False,84,84,84,0,67,not measured,0
+original,uncompiled,False,379,379,0,379,354,not measured,0
+original,unrecorded,False,5118,5118,5118,0,2427,not measured,0

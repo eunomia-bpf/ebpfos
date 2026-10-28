@@ -1,0 +1,11 @@
+{
+  "peer_commit": "7f95fe3fec",
+  "peer_report": "experiments/p-native-whole-20261028",
+  "source_census": "results/wk-20261027T160117Z",
+  "source_name_cohort": "all affected compiled callers plus compiled frozen roots, not a whole-image verifier census",
+  "variant": "opt-in native selection plus refreshed image storage descriptions, retained C/A/B recipe with archived C interfaces",
+  "new_WK_execution": false,
+  "default_native_routing_enabled": false,
+  "scope_metadata": "observed options preserved; every final scope incomplete; no verifier inference",
+  "canonical_source_tier_changed": false
+}

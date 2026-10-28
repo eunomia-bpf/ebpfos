@@ -1,0 +1,41 @@
+cohort,function,source_id,native_caller,before_compiled,after_compiled,after_stage,observed_tier,tier_complete,new_verifier_admission,diagnostic
+frozen_20261019_3707,__x64_sys_mmap,1070,True,True,False,codegen,uncompiled,False,not measured,"kernel-src/arch/x86/kernel/sys_x86_64.c:89:9: in function __x64_sys_mmap i64 (ptr): 0x622c38907a40: i64 = GlobalAddress<ptr @ksys_mmap_pgoff> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:89:9 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 ] ] too many arguments"
+frozen_20261019_3707,__x64_sys_mmap_pgoff,12076,True,True,False,codegen,uncompiled,False,not measured,"kernel-src/mm/mmap.c:617:9: in function __x64_sys_mmap_pgoff i64 (ptr): 0x5cb50b6da9f0: i64 = GlobalAddress<ptr @ksys_mmap_pgoff> 0, kernel-src/mm/mmap.c:617:9 @[ kernel-src/mm/mmap.c:613:1 @[ kernel-src/mm/mmap.c:613:1 ] ] too many arguments"
+frozen_20261019_3707,bpf_iter_task_new,9139,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_20261019_3707,has_pid_permissions,14527,True,True,False,native-boundary,uncompiled,False,not measured, native-set in_group_p: source ABI differs from matching-image FUNC_PROTO
+frozen_20261019_3707,is_tracing_stopped,7358,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_20261019_3707,tracing_is_enabled,7342,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_20261019_3707,tracing_is_on,7151,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_20261019_3707,tracing_start,7359,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_20261019_3707,tracing_stop,7360,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_20261019_3707,vfsgid_in_group_p,14327,True,True,False,native-boundary,uncompiled,False,not measured, native-set in_group_p: source ABI differs from matching-image FUNC_PROTO
+frozen_current_1997,ZSTD_initFseState,15687,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,acpi_processor_init_invariance_cppc,1856,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,apic_is_clustered_box,2062,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,cmt_latency_data,514,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,cppc_khz_to_perf,17397,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,cppc_perf_to_khz,17394,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,cpuidle_install_idle_handler,20199,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,cpuidle_not_available,20183,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,do_compute_shiftstate,17898,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,grt_latency_data,513,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,handle_xfd_event,809,True,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,inat_get_avx_attribute,20903,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,inat_get_escape_attribute,20901,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,inat_get_xop_attribute,20904,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,intel_detect_tlb,1698,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,is_console_locked,5185,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,is_trusted_reg,8754,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,lnl_latency_data,515,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,oops_may_print,2812,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+frozen_current_1997,topology_get_primary_thread,1682,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+historical_1465,acpi_processor_init_invariance_cppc,1856,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+historical_1465,apic_is_clustered_box,2062,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+historical_1465,cpuidle_install_idle_handler,20199,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+historical_1465,cpuidle_not_available,20183,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+historical_1465,handle_xfd_event,809,True,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+historical_1465,inat_get_avx_attribute,20903,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+historical_1465,inat_get_escape_attribute,20901,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+historical_1465,inat_get_xop_attribute,20904,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+historical_1465,is_console_locked,5185,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage
+historical_1465,oops_may_print,2812,False,True,False,kernel-globals,uncompiled,False,not measured, live Linux allocation lacks real kernel storage

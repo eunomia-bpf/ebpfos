@@ -1,0 +1,12 @@
+check,value
+verdict,PASS
+all_baseline_raw_triplets_retained,35
+complete_candidate_raw_triplets,12
+raw_root_names_and_body_markers_match,True
+prepared_object_hashes_unchanged,35
+identical_failure_retries,False
+selected_body_gains,[]
+observed_body_losses,[]
+missing_candidate_verdicts,"[9732, 9974, 11316, 11595, 11605, 11606, 11610, 11611, 14352, 15090, 15417, 15418, 15624, 15627, 15753, 15755, 17107, 17465, 17477, 17478, 18106, 20354, 20735]"
+whole_image_claim,False
+complete_scope_claim,False

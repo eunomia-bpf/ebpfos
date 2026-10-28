@@ -1,0 +1,13 @@
+arm,root_refusal_class,complete_records
+baseline,no final root refusal,13
+baseline,verifier_limit,11
+baseline,load_entry,4
+baseline,blocked_subprogram,2
+baseline,pointer_provenance,2
+baseline,btf_prototype,2
+baseline,btf_metadata,1
+budget,load_entry,4
+budget,no final root refusal,3
+budget,blocked_subprogram,2
+budget,verifier_limit,2
+budget,pointer_provenance,1

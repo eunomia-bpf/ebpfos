@@ -1,0 +1,24 @@
+id,function,reason,retry
+9732,bpf_core_essential_name_len,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+9974,bpf_core_names_match,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+11316,pgdat_balanced,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+11595,cmdline_parse_kernelcore,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+11605,absent_pages_in_range,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+11606,__absent_pages_in_range,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+11610,get_pfn_range_for_nid,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+11611,node_map_pfn_alignment,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+14352,llist_add.15339,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+15090,match_wildcard,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+15417,gcd,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+15418,lcm_not_zero,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+15624,ZSTD_findFrameCompressedSize,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+15627,ZSTD_decompressionMargin,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+15753,glob_match_len,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+15755,glob_match,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+17107,acpi_ut_safe_strcat,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+17465,pnp_bus_match,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+17477,match_device,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+17478,compare_pnp_id,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+18106,ucs_recompose,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+20354,hid_ignore,candidate guest ended without a complete exported verdict; individual outcome unknown,False
+20735,strlen,candidate guest ended without a complete exported verdict; individual outcome unknown,False
