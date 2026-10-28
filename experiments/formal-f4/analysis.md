@@ -1,5 +1,46 @@
 # F4: paper and related work
 
+The fair-response paper extension is merged in
+`1f681c69b9a8f1670bc68835659ea8ebfb248938`. The paper names the finite-descent,
+weak-fair completion and bounded-gap total-transition results, enabled private
+work, actual response events, identifier reuse, joined infinite safety and
+the starvation counterexample. Every new theorem states its Lean declaration.
+The observed episode permits arbitrary later actual execution without resetting
+its ghost completion. A response may abort; fairness does not promise commit.
+
+The scalar instance derives body certificates from LLVM/ELF data while keeping
+native scheduling/progress explicit. The plugin witness interleaves a direct
+old-object read with preparation and abort, then reuses the identifier. Its
+chosen scheduling gap is proved, not transferred to POSIX. The new native
+blocking-operation example executes both abort responses before operation
+release, with no version or permission guard in that operation.
+
+The paper and supplied RELWORK larger-contribution section distinguish model
+productive turns from fair CPU scheduling and native termination. Forward
+safety simulation is not presented as a liveness bridge. Weak fairness and
+finite descent are credited as proof ingredients, without priority or Linux
+timing claims. The distributed instance retains its separate drain/storage/
+network assumptions. All eleven supplied search rounds and partial-reading
+limits remain intact; no independent search was run.
+
+`make formal` passes. Full `make test LIT_JOBS=8` passed under
+`results/formal-fair-progress/make-test.log`: 1,579 host tests, seven skips,
+67 deselections, 346 supported lit cases and 201 unsupported. Later owned
+changes are proofs/documentation and a standalone native example, which builds
+with -Wall -Wextra -Werror and passes KVM. Full proofs and all native examples
+passed together under `results/formal-fair-instances/instances/`.
+The final complete proof project and current LaTeX build together in real KVM
+under `results/formal-fair-paper/paper/`, with `formal=0 paper=0` in status.txt.gz.
+fair-config.json retains the source/runtime recipe. The fresh host PDF is
+`/var/tmp/ebpfos-formal/paper-fair/main.pdf`; raw host output is
+`results/formal-fair-paper/host-paper-build.log`. Existing TeX underfull and
+bibliography-rerun warnings stay visible; PDF generation exits zero.
+
+No native controller timing, arbitrary blocked-call termination, fair CPU
+scheduling or distributed delivery guarantee follows without the stated
+progress interfaces. No ordinary-call safety check or runtime observation flag
+was added, and nothing was submitted outside the authorized repository.
+
 The joined physical-transfer paper is merged in
 `cd26dc39a62db2bf3937ca3047c9b546af250b8d`. Its named Lean results derive
 model heap effects and observed results, prove direct relocated commands,

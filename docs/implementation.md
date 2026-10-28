@@ -46,7 +46,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | F1 | **Done:** weak-fair episode completion and bounded-gap total-transition bounds retain joined infinite safety, atomic switch and scope guarantees; full tests and KVM pass; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** actual fair/bounded response events retain joined infinite guarantees through later identifier reuse; unfair-starvation counterexample is checked; full tests and KVM pass; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | **Done:** interleaved old-object read/abort/reuse and scalar fair-response instances are checked; new native abort-while-blocked example and full proofs pass KVM; all three maps keep scheduler/network limits; [completed item](../experiments/formal-f3/analysis.md). | FORMAL |
-| F4 | **Done:** paper and supplied RELWORK positioning name joined direct-memory transfer, continuation and current-state representation/code return proofs, with exact instance and migration-work limits; tests and KVM pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
+| F4 | **Done:** paper and supplied RELWORK positioning name fair/bounded observed responses, identifier reuse and starvation with explicit native-progress and network limits; full tests and KVM builds pass; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 
 Later, and not scheduled now:
 - bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;
