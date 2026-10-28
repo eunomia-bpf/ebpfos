@@ -57,3 +57,12 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
   Instances are eBPFOS and a distributed rolling upgrade. Spatiotemporal consistency and the stronger guarantees become consequences of the composition theorem for eBPFOS. Lane FORMAL writes the paper on this line ([consistency.md](consistency.md)).
 - **2026-10-28** (operator: "把理论的对象从"系统"换成"一次改动" 我觉不对? ... 也丢掉了有趣的保证吴运行时检查等等"): the formal work keeps the whole running system as its object. Its headline is that static checks alone give guarantees that normally need separate systems or a mediating runtime: per-scope refinement, cross-scope non-interference, switch linearizability and rollback availability, with no run-time checks. The two-version obligations are the proof method. The second instance is an in-process shared-memory system instead of a distributed rolling upgrade ([consistency.md](consistency.md)).
 - **2026-10-28** (operator: "过时的清理一下? 形式化验证单独一个顶层文件夹, 文档也丢进去? ... 分布式实例 干嘛删掉? 留着是不是更好?" and "我觉得应该全部整理一下?"): the formal design was consolidated into one current text in [../../formal/design.md](../../formal/design.md). The distributed rolling upgrade is kept as a third instance, next to eBPFOS and an in-process shared-memory system. Each file under docs/design/ now states its current position as one text, and the history stays in this file and in git.
+- **2026-10-28** (operator: "14,646 这里你应该报编译成 ebpf 的, 不是连接的? 我们是不是要求编译成 bpf 的就等于可以 dyn link 的? dyn link 的单元是 component? component 先尽可能小, 可以接近单个函数, 不能单个替换的, 比如说 inline 或者noinstr 算是 componet 一部分, 不单独替换?"):
+  - Everything compiled to eBPF must be dyn-linkable: every compiled function belongs to a component that links.
+  - The headline reports functions compiled to eBPF first, then verified, trusted and native. Native relinkability is no longer a headline number.
+  - The dyn-link unit is the component.
+  - Components are as small as possible, close to a single function. A function that cannot be replaced alone is part of the component it is attached to, and is never switched alone:
+    - callers holding inline copies join the component of the inlined function;
+    - noinstr functions join their caller;
+    - functions without a patchable entry join their caller.
+  - Minimal components replace the seeds, dominance and min-cut grouping as the default ([components.md](components.md)). Shared types whose layout a version changes follow [shared-data.md](shared-data.md).
