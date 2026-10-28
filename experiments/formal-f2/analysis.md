@@ -1,5 +1,31 @@
 # F2: rollback, transfer and mixed trust
 
+The joint representation/code return is merged in
+`f366919ab5dd3f4328945547e3f845081e5d8561`. `Core/EvolutionMemoryRecovery.lean`
+constructs a global representation epoch followed by the complete retained
+binding return. It returns to the captured format while keeping current
+retained values, object descriptors/references, proof tiers and admitted code.
+Required entries remain runnable on every transition; untouched bindings frame.
+The result follows arbitrary physical histories with migration, internal
+private writes, live admission, switches and promotion.
+
+The extra epoch makes the model count inverse edits plus four transitions.
+It does not bound field-copy instructions, population traversal or migration
+latency. A successful return still requires global operation quiescence,
+released affected dependency leases, held saved providers and required saved
+bindings. Private bytes are initialized by the selected format, not rewound to
+old snapshots. The observational inverse and default-initialization lemmas are
+checked. Matching compiled artifacts and general native migration extraction
+remain explicit interface obligations.
+
+`make formal` passes. The full root suite completed under
+`results/formal-memory-refinement/make-test.log`: 1,578 host tests, seven skips,
+66 deselections, 346 supported lit cases and 201 unsupported. Subsequent owned
+changes are Lean and documentation only. The final full proof project builds
+in real KVM under `results/formal-memory-return/proof/`, using memory-config.json.
+No real kernel migration or native instruction bound is inferred from this
+proof compilation.
+
 The mixed-trust complete-return extension is merged in
 `5c3ab8d4a654295589bad732818716a8fe14d8f4`. `Core/EvolutionTrustRecovery.lean`
 constructs the retained return after arbitrary live admission and promotion.
