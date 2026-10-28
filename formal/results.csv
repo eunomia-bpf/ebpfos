@@ -24,3 +24,4 @@ F3,scalar_full_test,passed,results/formal-f3-scalar-callable/make-test.log,Full 
 F3,merged_instances,passed,cd4d7e803f,Source/ISA and scoped-entry certificates merged; make formal and make test pass; verified scalar kernel coexistence/upgrade/return and native plugin/distributed executions pass in KVM
 F4,scalar_paper_host,passed,/var/tmp/ebpfos-formal/paper-scalar.log,Paper includes checked scalar source/ISA and scoped-entry theorems plus precise native platform assumptions
 F4,scalar_paper_guest,passed,results/formal-f4-scalar/paper/status.txt.gz,Updated paper and full proof project compile in KVM; kernel scalar execution is separately retained under formal-f3-scalar-callable
+F4,scalar_paper_merged,passed,3eff5c5d57,Updated theorem statements and related-work positioning merged; make formal and full make test pass; revised Lean project and LaTeX paper compile in KVM

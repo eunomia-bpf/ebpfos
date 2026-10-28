@@ -46,7 +46,7 @@ Progress is measured by items done, not by function counts. Each lane works its 
 | F1 | **Done:** local two-version obligations, live admission and same-table staged composition in Lean; [completed item](../experiments/formal-f1/analysis.md). | FORMAL |
 | F2 | **Done:** retained rollback availability and runnable return, state-transfer histories and explicit mixed trust in Lean; [completed item](../experiments/formal-f2/analysis.md). | FORMAL |
 | F3 | **Done:** three instances: checked eBPFOS scalar LLVM/ELF and scoped-entry bridge with native platform contracts, in-process shared memory, and distributed storage/messages; [completed item](../experiments/formal-f3/analysis.md). General kernel bodies remain outside the proved fragment. | FORMAL |
-| F4 | **In progress:** update the paper and related-work assessment for the new checked eBPFOS fragment and its exact native platform contracts. | FORMAL |
+| F4 | **Done:** paper and related work include the checked scalar eBPFOS source/ISA and scoped-entry bridge, all three instances and exact trust boundaries; [completed item](../experiments/formal-f4/analysis.md). | FORMAL |
 
 Later, and not scheduled now:
 - bootstrap (P8): a loader admits every component before handoff, and the verifier and JIT themselves run as components;
