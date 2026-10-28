@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-28T03:59:43.177498+00:00",
+  "publication_ref": "7cbc19f94994ff6c8f91c08d37e20e1852f85273",
+  "inventory_paths": 611,
+  "deleted_paths": 387,
+  "deleted_logical_bytes": 12397277520,
+  "retained_paths": 224,
+  "retained_catalog_bytes": 659113830,
+  "initial_available_rounded_gib": 31,
+  "available_after_bytes": 47581003776,
+  "new_output_limit_bytes": 1000000000,
+  "output_limit_release": "hourly check reporting more than 30 GB free",
+  "scope": "untracked RT result paths with committed analysis and adjacent CSV on origin/main; no other lane outputs, reusable inputs or unpublished evidence removed"
+}
